@@ -425,3 +425,10 @@ scripts/prepare_shadow_revenge_status_graphs.py -text
 # Preserve the recorded LF bytes of the current world-tip Sprite metadata.
 unity/Assets/Official/Combat/ElementFeedback/Resources/Combat/ElementFeedback/Sprite_0e50575f7f806d14.asset.meta text eol=lf
 unity/Assets/Official/Combat/ElementFeedback/Resources/Combat/ElementFeedback/Sprite_1a727abd2fbb3047.asset.meta text eol=lf
+
+# Native speed receipts cover exact CRLF payload and metadata bytes.
+unity/Assets/Game/Runtime/Official/BattleSpeedUI/** text eol=crlf whitespace=cr-at-eol
+unity/Assets/Game/Runtime/Official/BattleSpeedUI.meta text eol=crlf
+unity/Assets/Official/Combat/Speed/** text eol=crlf whitespace=cr-at-eol,-blank-at-eol
+unity/Assets/Official/Combat/Speed.meta text eol=crlf
+assets/reference/battle-hud/current-speed-ui-native-source-manifest.json text eol=crlf

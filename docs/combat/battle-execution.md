@@ -110,7 +110,7 @@ HUD 图像的旧文件名只作为加载键保留，实际绑定固定来源的�
 
 主战斗界面的原生迁移使用官方模块装配与生命周期；本地服务承接战斗状态、配置和资源依赖，保留显隐互斥及模块调度，见[模块装配来源](../../assets/reference/battle-hud/current-module-runtime-source-manifest.json)。
 
-倍速按钮按官方玩法模式、条件及回退规则选择可用档位，标签和实际倍率分别读取对应配置，见[倍速来源](../../assets/reference/battle-hud/current-speed-settings-source-manifest.json)。
+倍速按钮按官方玩法模式、条件及回退规则选择可用档位，标签和实际倍率分别读取对应配置，见[倍速来源](../../assets/reference/battle-hud/current-speed-settings-source-manifest.json)。 原生倍速组件保留完整层级、动画状态和红点生命周期，外部状态、音效与请求通过明确的本地服务边界绑定；正式主界面接线尚未完成，见[原生倍速来源](../../assets/reference/battle-hud/current-speed-ui-native-source-manifest.json)。
 
 - 同场冒险者按各自单位的外观档案绑定原生角色模型，共用模型、换装及技能演出模块。
 - 开场和其他战斗共用血条规则。首领级怪物只显示顶部大血条，左侧使用对应首领的头像。单位状态图标保留。行动动画期间显示本次行动时间，切换后再显示下次时间。
