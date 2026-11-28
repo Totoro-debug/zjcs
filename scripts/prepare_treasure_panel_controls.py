@@ -12,10 +12,11 @@ DEST = ROOT / 'unity/Assets/Game/Runtime/Official/TreasurePanelUI'
 RECEIPT = ROOT / 'assets/reference/treasure-panel-controls-source-manifest.json'
 TEMPLATE = ROOT / 'scripts/templates/treasure_panel/ITreasurePanelServices.cs'
 NAMES = ('ITreasureTab', 'TreasureRow', 'TreasurePieceTab', 'TreasurePieceTabItem', 'TreasureSuitTab',
-    'ItemIconTreasurePiecePanel')
+    'ItemIconTreasurePiecePanel', 'TreasureSortGroup', 'TreasureSortGroupItem', 'TreasureMultiLayerItem')
 REFERENCES = ['Zjcs.Official.ProfessionUI', 'Zjcs.Official.WorldUI',
     'Zjcs.Official.TreasureUI', 'Zjcs.Official.TreasureIconUI',
-    'Zjcs.Official.TreasurePromoteUI', 'Zjcs.Official.TreasureDetailUI', 'Unity.ugui']
+    'Zjcs.Official.TreasurePromoteUI', 'Zjcs.Official.TreasureDetailUI',
+    'Zjcs.Official.ItemFilterListUI', 'Zjcs.Official.PartnersUI', 'Unity.ugui']
 
 
 def sha(raw):
@@ -32,6 +33,9 @@ def adapt(name, text):
     text = text.replace('MeManager.MainPlayer.', 'Services.')
     text = text.replace('UIUtils.Instantiate(', 'Services.InstantiateItem(')
     text = text.replace('Object.op_Implicit((Object)(object)QualityImg)', '(bool)QualityImg')
+    text = text.replace(': BaseSortGroup<', ': Zjcs.Official.PartnersUI.BaseSortGroup<')
+    text = text.replace(': BaseSortGroupItem<', ': Zjcs.Official.PartnersUI.BaseSortGroupItem<')
+    text = text.replace(': BaseMultiLayerItem', ': Zjcs.Official.ItemFilterListUI.BaseMultiLayerItem')
     if name in ('ITreasureTab', 'TreasureRow', 'TreasurePieceTabItem'):
         base = 'UIBase' if name == 'TreasurePieceTabItem' else 'MonoBehaviour'
         text = text.replace(': ' + base, ': ' + base + ', ITreasurePanelActor', 1)
@@ -69,13 +73,14 @@ def prepare(check=False):
         inputs.append(path)
     outputs = {}
     for name, relative in [(name, 'client-source/' + name + '.cs') for name in NAMES] + [
+            ('TreasureSortType', 'client-source/TreasureSortType.cs')] + [
             (name, 'common-source/Common/' + name + '.cs') for name in ('TreasureRowData', 'TreasureTabCatalog')]:
         path = code / relative
         if sha(path.read_bytes()) != archived[path.relative_to(ROOT).as_posix()]:
             raise ValueError('Original decompiled treasure panel source changed: ' + name)
         inputs.append(path)
         text = path.read_text('utf-8-sig')
-        raw = adapt(name, text) if name in NAMES else text.replace(
+        raw = adapt(name, text) if name in NAMES or name == 'TreasureSortType' else text.replace(
             'namespace Common;', 'namespace Zjcs.Official.TreasurePanelUI\n{').encode() + b'\n}\n'
         outputs[DEST / (name + '.cs')] = raw
     outputs[DEST / TEMPLATE.name] = TEMPLATE.read_bytes()

@@ -28,8 +28,10 @@ if($stage.ExitCode -ne 0){throw ('Original dependency staging failed: '+$stageEr
 Get-Content -LiteralPath $stageLog -Tail 3 | Write-Output
 & $Python (Join-Path $PSScriptRoot 'prepare_treasure_panel_controls.py') --check
 if($LASTEXITCODE -ne 0){throw 'Original treasure row controllers differ.'}
+& $Python (Join-Path $PSScriptRoot 'prepare_item_filter_list.py') --check
+if($LASTEXITCODE -ne 0){throw 'Original layered-list dependencies differ.'}
 $wanted=@{}
-$receipts=@('treasure-panel-controls','treasure-panel-native')
+$receipts=@('treasure-panel-controls','treasure-panel-native','item-filter-list','multi-loop-scroll')
 if($Scope -ne 'Rows'){
     & $Python (Join-Path $PSScriptRoot 'prepare_treasure_panel_data.py') --check
     if($LASTEXITCODE -ne 0){throw 'Original treasure list data differs.'}
@@ -37,8 +39,11 @@ if($Scope -ne 'Rows'){
 }
 foreach($name in $receipts){
     $receipt=Get-Content -LiteralPath (Join-Path $repository ('assets/reference/'+$name+'-source-manifest.json')) -Raw|ConvertFrom-Json
-    foreach($entry in $receipt.outputs.PSObject.Properties){
-        if($entry.Name.StartsWith('unity/')){$wanted[$entry.Name]=$entry.Value}
+    foreach($groupName in @('outputs','reused','shared_core')){
+        $group=$receipt.$groupName
+        if($null -ne $group){foreach($entry in $group.PSObject.Properties){
+            if($entry.Name.StartsWith('unity/')){$wanted[$entry.Name]=$entry.Value}
+        }}
     }
 }
 $native=Get-Content -LiteralPath (Join-Path $repository 'assets/reference/treasure-panel-native-source-manifest.json') -Raw|ConvertFrom-Json
