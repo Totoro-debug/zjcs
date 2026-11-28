@@ -17,6 +17,7 @@ public static class BattleFrenzyTotemHarness
     }
     public static void Run(FightOfficialCombatCatalog catalog,FightOfficialSkillItemCatalog items,FightDamageFormula formula)
     {
+        CheckSoloPlacement(catalog,items,formula);
         int cases=0,advances=0,auras=0;
         foreach(bool pvp in new[]{false,true})
         foreach(int facing in new[]{0,1,2,3})
@@ -133,6 +134,29 @@ public static class BattleFrenzyTotemHarness
         }
         Console.WriteLine("Frenzy Totem: "+cases+" PVE/PVP cultivation/facing cases, "+auras
             +" aura applications, "+advances+" immediate 20-percent action advances, original lifespan and cold restore passed.");
+    }
+
+    static void CheckSoloPlacement(FightOfficialCombatCatalog catalog,FightOfficialSkillItemCatalog items,FightDamageFormula formula)
+    {
+        foreach(int facing in new[]{0,1,2,3})
+        {
+            var owner=Unit(1,1,5,5,1000);owner.Direction=facing;owner.MoveDist=4;
+            var enemy=Unit(2,2,15,15,1);
+            var skill=catalog.CreateSkill(12060,0,10080,7,2,5,null);
+            owner.Skills.Add(skill);owner.SkillState.Slots.Add(new FightSkillSlotState {Slot=0,LimitedTimes=1});
+            var checkpoint=new FightBattleCheckpoint {StageId=1001,RandomSeed=13,
+                Grid=new FightBattleGrid {Width=20,Height=20},MaxRound=30,ResultRules=new FightBattleResultRules()};
+            checkpoint.Units.Add(owner);checkpoint.Units.Add(enemy);
+            var battle=FightBattleExecutor.Begin(checkpoint,formula,new FightDamageSettlement(),catalog,items);
+            var step=battle.Step(0,1).Event;
+            var cast=step.SkillCasts.Single(value=>value.SkillItemId==10080);
+            var spawn=cast.HitSelections.SelectMany(value=>value.SpawnedUnits).Single();
+            Check(owner.X==5 && owner.Y==5 && !step.Movements.Any(value=>value.UnitId==owner.Id),
+                "A positional summon moved its caster to put its own reference inside the empty-cell range.");
+            Check(Math.Abs(spawn.X-5)+Math.Abs(spawn.Y-5)==1,
+                "The solo totem did not select a legal original scope cell beside its caster.");
+        }
+        Console.WriteLine("Frenzy Totem: four solo-caster placement cases passed without fictitious allies or approach movement.");
     }
 
     static void CheckImmediateAdvances(FightBattleStepEvent step,FightBattleCheckpoint state,

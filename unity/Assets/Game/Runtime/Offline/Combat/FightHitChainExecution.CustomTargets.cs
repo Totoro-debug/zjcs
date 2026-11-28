@@ -8,12 +8,23 @@ namespace Zjcs.Combat.Official
         private readonly Dictionary<FightBattleHitDefinition, List<FightBattleHitDefinition>> customChildren
             = new Dictionary<FightBattleHitDefinition, List<FightBattleHitDefinition>>();
 
+        internal static bool UsesCustomSummonPlacement(FightBattleSkillDefinition skill)
+        {
+            if (skill == null || skill.SkillTargetType != 2) return false;
+            foreach (var hit in FightBattleHitCollector.CollectAll(skill, includeRootViews: true))
+                if (hit.IsCustomTarget && SupportsSummonPlacement(hit.EntityId)) return true;
+            return false;
+        }
+
+        private static bool SupportsSummonPlacement(int entityId)
+            => entityId == 12063 || entityId == 13303 || entityId == 13673;
+
         private FightHitTargetSelection SelectCustom(Step step, FightHitTargetSelectionContext context,
             FightBattleHitTiming.Flight flight)
         {
             // These three missing server resolvers place one summon within the
             // caster's authored four-cell scope, near the ordinary AI target.
-            if (step.Hit.EntityId != 12063 && step.Hit.EntityId != 13303 && step.Hit.EntityId != 13673)
+            if (!SupportsSummonPlacement(step.Hit.EntityId))
                 throw new NotSupportedException("Unconfirmed custom target placement: " + step.Hit.EntityId);
             var center = new FightGridPoint(context.Source.X, context.Source.Y);
             var offsets = FightBattleTargeting.TransformScope(step.Hit.Scope,

@@ -287,6 +287,12 @@ namespace Zjcs.Combat.Official
             int ridiculeTargetId = 0, bool confused = false, bool releaseWhileConfused = false,
             FightRandomStream random = null)
         {
+            // PosCanStand summon ranges constrain the chosen empty cell. Their
+            // ordinary friendly/enemy target is the placement reference, which
+            // may be the caster or stand outside that range.
+            if (FightHitChainExecution.UsesCustomSummonPlacement(skill))
+                return SelectCandidates(actor, units, skill.TargetType, ridiculeTargetId,
+                    confused, releaseWhileConfused, skill, random);
             List<FightBattleUnitState> candidates = SelectCandidates(actor, units, skill.TargetType,
                 ridiculeTargetId, confused, releaseWhileConfused, skill, random,
                 inRangeOnly: true, keepAllCandidates: true);

@@ -2939,6 +2939,11 @@ namespace Zjcs.Combat.Official
         private bool MoveIntoSkillRange(FightBattleUnitState actor,
             FightBattleSkillDefinition skill, List<FightBattleMovementEvent> movements)
         {
+            if (FightHitChainExecution.UsesCustomSummonPlacement(skill))
+            {
+                var references = FightBattleTargeting.Select(actor, units, skill.TargetType, skill: skill);
+                if (references.Count > 0 && references[0].Id == actor.Id) return false;
+            }
             if (FightSkillJumpPolicy.UsesStandableLanding(skill, statusCatalog)
                 && FightBattleTargeting.TryPlanJumpSlash(actor, units, skill, checkpoint.Grid, out _, out _)) return false;
             if (IsStraightDash(skill) && TryPlanStraightDash(actor, skill, out _, out _)) return false;

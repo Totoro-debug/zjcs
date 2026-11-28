@@ -112,6 +112,14 @@ namespace Zjcs.Presentation.Home
                     && model.TryGetComponent<MeshRenderer>(out var renderer) && renderer.enabled
                     && model.TryGetComponent<MeshFilter>(out var filter) && filter.sharedMesh
                     && filter.sharedMesh.vertexCount > 0);
+            internal void WriteDiagnostic(FightBattleCheckpoint checkpoint, bool captured)
+            {
+                receipt.modelCaptured = captured;
+                File.WriteAllText(Path.Combine(output, "acquired-frenzy-totem-diagnostic.json"),
+                    FightBattleCheckpointSerializer.Save(checkpoint));
+                File.WriteAllText(Path.Combine(output, "acquired-frenzy-totem-receipt.json"),
+                    JsonUtility.ToJson(receipt, true));
+            }
             internal void Complete(bool captured)
             {
                 receipt.modelCaptured = captured;

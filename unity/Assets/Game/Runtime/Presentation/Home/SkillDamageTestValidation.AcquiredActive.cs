@@ -1507,6 +1507,8 @@ namespace Zjcs.Presentation.Home
             if (psychicWard && (!checkpoint.Finished || casts == 0 || hits == 0 || !captured))
                 File.WriteAllText(Path.Combine(output, "acquired-sage-psychic-ward-diagnostic.json"),
                     FightBattleCheckpointSerializer.Save(checkpoint));
+            if (totem != null && (!checkpoint.Finished || casts == 0 || hits == 0 || !captured))
+                totem.WriteDiagnostic(checkpoint, captured);
             Require(checkpoint.Finished && casts > 0 && hits > 0 && captured,
                 "The acquired/cultivated active skill did not finish its damage battle.");
             if (passiveCompanion == 10547) CompleteAcquiredDesperateValor(output);
@@ -1611,7 +1613,7 @@ namespace Zjcs.Presentation.Home
             var final = report?.FinalReport;
             Require(final != null && (heavenlyRain
                 ? final.Skills.Any(row => row.SkillItemId == skillId && row.CureHits > 0 && row.Heal > 0)
-                : statusSkill || final.TotalDamageDealt > 0),
+                : statusSkill || frenzyTotem || final.TotalDamageDealt > 0),
                 "Original damage-test result omitted the equipped skill's settled effect.");
             click(result.GetComponentsInChildren<Button>().Single(value => value.name == "Setting"));
             yield return new WaitForSecondsRealtime(.5f);
