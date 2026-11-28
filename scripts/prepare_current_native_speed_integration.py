@@ -33,7 +33,10 @@ def retire_legacy_speed():
     outputs={p:encode(p)for p in (original,runtime,graphics)}
     data[source]['source_sha256']=hashlib.sha256(outputs[original]).hexdigest()
     data[source]['output_sha256']=hashlib.sha256(outputs[runtime]).hexdigest()
-    data[source]['native_modules']=[dict(key='speed',manifest=OfficialSource().version,resource='Combat/Speed/FightMainPanelSpeedUI')]
+    speed_module=dict(key='speed',manifest=OfficialSource().version,resource='Combat/Speed/FightMainPanelSpeedUI')
+    modules=data[source].get('native_modules',[])
+    data[source]['native_modules']=[speed_module if r['key']=='speed' else r for r in modules]
+    if not any(r['key']=='speed' for r in modules):data[source]['native_modules'].append(speed_module)
     data[graphic_source]['output_sha256']=hashlib.sha256(outputs[graphics]).hexdigest()
     outputs.update({p:encode(p)for p in (source,graphic_source)})
     return outputs,previous
@@ -72,7 +75,7 @@ def prepare(work,refresh=False):
         target=work/'native-speed-integration-staged'/path.relative_to(ROOT);target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(value)
         rows.append(dict(path=path.relative_to(ROOT).as_posix(),staged=target.relative_to(ROOT).as_posix(),sha256=hashlib.sha256(value).hexdigest()))
     project=work/'movement-effects-unity'
-    seeds=[p for directory in ('StageStatusUI','RoundUI','HUD/Resources') for p in (ROOT/'unity/Assets/Official/Combat'/directory).rglob('*') if p.is_file() and p.suffix!='.meta']
+    seeds=[p for directory in ('StageStatusUI','RoundUI','HUD/Resources','Boss/Resources') for p in (ROOT/'unity/Assets/Official/Combat'/directory).rglob('*') if p.is_file() and p.suffix!='.meta']
     seeds.extend(p for p in (ROOT/'unity/Assets/Game/Resources/Combat').glob('battle-*.json'))
     if refresh:
         previous_proof=json.loads((work/RECEIPT.name).read_bytes())

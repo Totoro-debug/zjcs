@@ -39,6 +39,21 @@ namespace Zjcs.Presentation.Combat
 
         public GameObject Find(string path) => nodes.TryGetValue(path, out GameObject value) ? value : null;
 
+        public void BindNativeSubtree(string path, GameObject instance)
+        {
+            if (instance == null || !path.EndsWith("/" + instance.name, StringComparison.Ordinal))
+                throw new ArgumentException("The native subtree does not match its original HUD path.");
+            foreach (string key in new List<string>(nodes.Keys))
+                if (key == path || key.StartsWith(path + "/", StringComparison.Ordinal)) nodes.Remove(key);
+            BindNativeNode(path, instance.transform);
+        }
+
+        private void BindNativeNode(string path, Transform node)
+        {
+            nodes.Add(path, node.gameObject);
+            foreach (Transform child in node) BindNativeNode(path + "/" + child.name, child);
+        }
+
         public OfficialBattleHudAnimationPlayer InitializeAnimations(string prefabKey, GameObject instance,
             bool useManualTick = false)
         {

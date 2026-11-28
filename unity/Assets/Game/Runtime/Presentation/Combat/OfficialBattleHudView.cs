@@ -25,26 +25,6 @@ namespace Zjcs.Presentation.Combat
             public int LayerIndex;
         }
 
-        private sealed class BossHpBarSprites
-        {
-            public Sprite[] Hp;
-            public Sprite Shield;
-            public Sprite Empty;
-            public Color[] ShieldColors;
-            public float MoveSpeed;
-        }
-
-        private sealed class BossHpBarRuntime
-        {
-            public int UnitId;
-            public FightBattleUnitState Unit;
-            public double TargetHp;
-            public double TargetTotal;
-            public double DisplayHp;
-            public double DisplayTotal;
-            public bool Initialized;
-        }
-
         private const string RoundTextPath = "/FightMainPanel/Content/Top/FixedContent/RoundTitle/RoundText";
         private const string RoundTitlePath = "/FightMainPanel/Content/Top/FixedContent/RoundTitle";
         private const string RoundHintAnimation = "UIGameTop_GameProgress_Hint";
@@ -61,9 +41,8 @@ namespace Zjcs.Presentation.Combat
         private const string BossBehindPath = "/FightMainPanelBossUI/Anim/BehindItem";
         private const int MaxBossCount = 2;
         private readonly List<FightBattleUnitState> bossUnits = new List<FightBattleUnitState>();
-        private readonly Dictionary<string, BossHpBarRuntime> bossHpBarStates =
-            new Dictionary<string, BossHpBarRuntime>(StringComparer.Ordinal);
-        private BossHpBarSprites bossHpBarSprites;
+        private readonly Dictionary<string, OfficialBattleNativeBossHealth> nativeBossHealth =
+            new Dictionary<string, OfficialBattleNativeBossHealth>(StringComparer.Ordinal);
         private FightMainPanelStageStatus stageStatusStrip;
         private readonly List<int> stageStatusIds = new List<int>();
         private WorldGameSkillIcon[] skillSlots;
@@ -125,9 +104,17 @@ namespace Zjcs.Presentation.Combat
         public RectTransform MountBoss(Transform parent)
         {
             bossRoot = bossRenderer.Create("boss", parent);
-            ConfigureBossPortrait(BossFrontPath);
-            ConfigureBossPortrait(BossBehindPath);
             bossRoot.SetActive(false);
+            foreach (string path in new[] { BossFrontPath, BossBehindPath })
+            {
+                var item = bossRenderer.Find(path);
+                if (item == null) throw new InvalidOperationException("The Boss item slot is missing: " + path);
+                var health = OfficialBattleNativeBossHealth.Mount(item.transform);
+                health.transform.SetSiblingIndex(1);
+                nativeBossHealth.Add(path, health);
+                bossRenderer.BindNativeSubtree(path + "/HpBg", health.gameObject);
+                ConfigureBossPortrait(path);
+            }
             return (RectTransform)bossRoot.transform;
         }
 
@@ -273,7 +260,6 @@ namespace Zjcs.Presentation.Combat
             }
             if (bossUnits.Count == 0)
             {
-                bossHpBarStates.Clear();
                 bossRoot.SetActive(false);
                 return;
             }
@@ -286,7 +272,6 @@ namespace Zjcs.Presentation.Combat
             }
             else
             {
-                bossHpBarStates.Remove(BossBehindPath);
                 bossRenderer.SetActive(BossBehindPath, false);
             }
         }
@@ -361,14 +346,7 @@ namespace Zjcs.Presentation.Combat
                 portrait.sprite = portraitResolver?.Invoke(unit);
                 portrait.enabled = portrait.sprite != null;
             }
-            BossHpBarRuntime hpRuntime = BossHpBarRuntimeFor(path, unit);
-            BossHpBarDisplay bar = CalculateBossHpBarDisplay(unit,
-                hpRuntime.DisplayHp, hpRuntime.DisplayTotal);
-            ApplyBossHpBar(path, bar);
-            string pliesPath = path + "/HpBg/CurrentPliesText";
-            bossRenderer.SetActive(pliesPath, bar.RemainingPlies > 1);
-            if (bar.RemainingPlies > 1)
-                bossRenderer.SetText(pliesPath, "X" + bar.RemainingPlies.ToString(CultureInfo.InvariantCulture));
+            nativeBossHealth[path].Bind(unit);
             string name = nameResolver == null ? null : nameResolver(unit);
             GameObject nameNode = bossRenderer.Find(path + "/TextName");
             TMP_Text nameText = nameNode == null ? null : nameNode.GetComponent<TMP_Text>();
@@ -481,106 +459,6 @@ namespace Zjcs.Presentation.Combat
             return result;
         }
 
-        private BossHpBarRuntime BossHpBarRuntimeFor(string path, FightBattleUnitState unit)
-        {
-            if (!bossHpBarStates.TryGetValue(path, out BossHpBarRuntime runtime))
-            {
-                runtime = new BossHpBarRuntime();
-                bossHpBarStates.Add(path, runtime);
-            }
-            long hp = Math.Max(0L, unit.Hp);
-            long shield = FightBattleShieldRuntime.PersistentShieldTotal(unit);
-            double total = shield > long.MaxValue - hp ? long.MaxValue : hp + shield;
-            if (!runtime.Initialized || runtime.UnitId != unit.Id)
-            {
-                runtime.DisplayHp = hp;
-                runtime.DisplayTotal = total;
-                runtime.Initialized = true;
-            }
-            runtime.UnitId = unit.Id;
-            runtime.Unit = unit;
-            runtime.TargetHp = hp;
-            runtime.TargetTotal = total;
-            return runtime;
-        }
-
-        private BossHpBarSprites BossHpSprites()
-        {
-            if (bossHpBarSprites != null) return bossHpBarSprites;
-            BattleBossHpBarBinding binding = resolvedCatalog.FindPrefab("boss_item")?.bossHpBar;
-            if (binding == null || binding.hpSpriteFiles == null || binding.hpSpriteFiles.Length == 0
-                || binding.shieldColors == null || binding.shieldColors.Length == 0)
-                throw new InvalidOperationException("Official boss HP bar variants are missing.");
-
-            var hpSprites = new Sprite[binding.hpSpriteFiles.Length];
-            for (int i = 0; i < hpSprites.Length; i++)
-            {
-                hpSprites[i] = resolvedCatalog.FindSprite(binding.hpSpriteFiles[i]);
-                if (hpSprites[i] == null)
-                    throw new InvalidOperationException("Official boss HP bar sprite is missing: "
-                        + binding.hpSpriteFiles[i]);
-            }
-            var shieldColors = new Color[binding.shieldColors.Length];
-            for (int i = 0; i < shieldColors.Length; i++)
-            {
-                float[] rgba = binding.shieldColors[i]?.rgba;
-                if (rgba == null || rgba.Length < 4)
-                    throw new InvalidOperationException("Official boss HP bar shield color is malformed.");
-                shieldColors[i] = new Color(rgba[0], rgba[1], rgba[2], rgba[3]);
-            }
-            Sprite shield = resolvedCatalog.FindSprite(binding.shieldSpriteFile);
-            Sprite empty = resolvedCatalog.FindSprite(binding.emptyBarSpriteFile);
-            if (shield == null || empty == null)
-                throw new InvalidOperationException("Official boss HP shield or empty-bar sprite is missing.");
-            bossHpBarSprites = new BossHpBarSprites
-            {
-                Hp = hpSprites,
-                Shield = shield,
-                Empty = empty,
-                ShieldColors = shieldColors,
-                MoveSpeed = binding.moveSpeed
-            };
-            return bossHpBarSprites;
-        }
-
-        private void ApplyBossHpBar(string path, BossHpBarDisplay bar)
-        {
-            BossHpBarSprites sprites = BossHpSprites();
-            Image top = ImageAt(path + "/HpBg/TopImg");
-            Image center = ImageAt(path + "/HpBg/CenterImg");
-            Image bottom = ImageAt(path + "/HpBg/BottomImg");
-            ApplyBossLayer(top, bar.TopUsesShield, bar.LayerIndex, false,
-                bar.TopFill, sprites);
-            ApplyBossLayer(center, bar.CenterUsesShield, bar.LayerIndex, false,
-                bar.CenterFill, sprites);
-            ApplyBossLayer(bottom, bar.BottomUsesShield, bar.LayerIndex + 1,
-                bar.BottomEmpty, 1f, sprites);
-            bossRenderer.SetActive(path + "/HpBg/CenterImg", bar.ShowCenter);
-        }
-
-        private static void ApplyBossLayer(Image image, bool useShield, int layerIndex,
-            bool empty, float fill, BossHpBarSprites sprites)
-        {
-            if (image == null) return;
-            if (empty)
-            {
-                image.sprite = sprites.Empty;
-                image.color = Color.white;
-            }
-            else if (useShield)
-            {
-                image.sprite = sprites.Shield;
-                image.color = sprites.ShieldColors[layerIndex % sprites.ShieldColors.Length];
-            }
-            else
-            {
-                image.sprite = sprites.Hp[layerIndex % sprites.Hp.Length];
-                image.color = Color.white;
-            }
-            if (image.type == Image.Type.Filled)
-                image.fillAmount = Mathf.Clamp01(fill);
-        }
-
         private Image ImageAt(string path)
         {
             GameObject node = bossRenderer.Find(path);
@@ -602,33 +480,8 @@ namespace Zjcs.Presentation.Combat
 
         public void Tick(float deltaTime)
         {
-            TickBossHpBars();
-        }
-
-        private void TickBossHpBars()
-        {
-            if (bossHpBarStates.Count == 0) return;
-            BossHpBarSprites sprites = BossHpSprites();
-            foreach (KeyValuePair<string, BossHpBarRuntime> entry in bossHpBarStates)
-            {
-                BossHpBarRuntime runtime = entry.Value;
-                if (runtime.Unit == null) continue;
-                runtime.DisplayHp += (runtime.TargetHp - runtime.DisplayHp) * sprites.MoveSpeed;
-                runtime.DisplayTotal += (runtime.TargetTotal - runtime.DisplayTotal) * sprites.MoveSpeed;
-                if (Math.Abs(runtime.DisplayTotal - runtime.TargetTotal) < 1.0
-                    && Math.Abs(runtime.DisplayHp - runtime.TargetHp) < 1.0)
-                {
-                    runtime.DisplayHp = runtime.TargetHp;
-                    runtime.DisplayTotal = runtime.TargetTotal;
-                }
-                BossHpBarDisplay bar = CalculateBossHpBarDisplay(runtime.Unit,
-                    runtime.DisplayHp, runtime.DisplayTotal);
-                ApplyBossHpBar(entry.Key, bar);
-                string countPath = entry.Key + "/HpBg/CurrentPliesText";
-                bossRenderer.SetActive(countPath, bar.RemainingPlies > 1);
-                if (bar.RemainingPlies > 1)
-                    bossRenderer.SetText(countPath, "X" + bar.RemainingPlies.ToString(CultureInfo.InvariantCulture));
-            }
+            foreach (var health in nativeBossHealth.Values)
+                if (health != null && health.isActiveAndEnabled) health.RefreshSource();
         }
 
         public GameObject Find(string path) => renderer.Find(path);

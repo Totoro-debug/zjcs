@@ -16,7 +16,7 @@ from prepare_unity_profession_reward_sprites import Dumper
 def sha(raw):return hashlib.sha256(raw).hexdigest()
 
 
-def bind(recovery,data,*,target,payload,outputs,script_paths,managed_namespace,managed_assembly,dependency_paths):
+def bind(recovery,data,*,target,payload,outputs,script_paths,managed_namespace,managed_assembly,dependency_paths,detached_root=None):
     layout=object.__new__(CurrentBattleHudSources);layout.apk=recovery.apk;layout.recovery=recovery
     docs={int(k):v for k,v in copy.deepcopy(data['documents']).items()}
     objects={key:layout.original(key)for key in data['objectMap']};external=dict(data['external']);inputs=[];shared={}
@@ -183,6 +183,8 @@ def bind(recovery,data,*,target,payload,outputs,script_paths,managed_namespace,m
         fields=next(iter(docs[data['objectMap'][key]].values()))
         for name,value in recovery.fields(obj).items():
             if name=='m_Script':continue
+            if data['objectMap'][key]==detached_root and name=='m_Father':
+                fields[name]=dict(fileID=0);count+=1;continue
             fields[name]=convert(value,obj);count+=1
         originals.append(dict(original=key,type=obj.type.name,sha256=sha(obj.get_raw_data()),source=recovery.apk.provenance(obj)))
     for row in data['scripts']:

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 using TMPro;
 using UnityEngine;
 using Zjcs.Official.WorldUI;
@@ -10,6 +11,8 @@ namespace Zjcs.Official.SystemMessages
     // Dynamic glyphs belong to the mounted view. Keep the source atlas immutable.
     public sealed class SystemMessageFontBinding : IDisposable
     {
+        static readonly FieldInfo atlasCache=typeof(TMP_FontAsset).GetField("m_AtlasTexture",BindingFlags.Instance|BindingFlags.NonPublic)
+            ??throw new MissingFieldException(typeof(TMP_FontAsset).FullName,"m_AtlasTexture");
         readonly List<Object> owned=new List<Object>();
         readonly Dictionary<TMP_FontAsset,TMP_FontAsset> fonts=new Dictionary<TMP_FontAsset,TMP_FontAsset>();
         bool disposed;
@@ -31,9 +34,15 @@ namespace Zjcs.Official.SystemMessages
                             textures[i]=Object.Instantiate(source.atlasTextures[i]);owned.Add(textures[i]);
                         }
                         font.atlasTextures=textures;
+                        // TMP initializes this cache while Instantiate still points at
+                        // the source array. Its public array setter leaves it intact.
+                        atlasCache.SetValue(font,textures[0]);
                         var material=Object.Instantiate(source.material);owned.Add(material);
                         material.mainTexture=textures[0];font.material=material;
-                        font.ReadFontAssetDefinition();fonts.Add(source,font);
+                        font.ReadFontAssetDefinition();
+                        if(font.atlasTexture!=textures[0] || font.atlasTexture==source.atlasTexture)
+                            throw new InvalidOperationException("The native view must own its primary font atlas cache.");
+                        fonts.Add(source,font);
                     }
                     text.font=font;text.fontSharedMaterial=font.material;
                     var language=text.GetComponent<WorldMultiLanguageText>();
