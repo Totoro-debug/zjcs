@@ -6,10 +6,8 @@ $ErrorActionPreference = 'Stop'
 $repository = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $project = [IO.Path]::GetFullPath($ProjectPath)
 $validationBase = [IO.Path]::GetFullPath((Join-Path $repository 'output/validation'))
-if (-not $project.StartsWith($validationBase + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase) -or
-    -not (Test-Path -LiteralPath (Join-Path $project 'ProjectSettings/ProjectVersion.txt'))) {
-    throw 'Select an existing independent Unity project below output/validation; the shared main project is forbidden.'
-}
+. (Join-Path $PSScriptRoot 'assert_home_validation_project.ps1')
+Assert-HomeValidationProject -Repository $repository -Project $project
 if (@(Get-CimInstance Win32_Process -Filter "Name='Unity.exe'" | Where-Object {
     $_.CommandLine -and $_.CommandLine.Replace('\', '/').Contains($project.Replace('\', '/'))
 }).Count -ne 0) { throw 'Do not stage into a running Unity project.' }
