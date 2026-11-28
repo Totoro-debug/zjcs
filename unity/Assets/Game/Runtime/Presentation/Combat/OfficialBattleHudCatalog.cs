@@ -516,7 +516,7 @@ namespace Zjcs.Presentation.Combat
                 throw new InvalidOperationException("Official battle status icon catalog hash does not match.");
 
             BattleHudRuntimeSourceManifest source = JsonUtility.FromJson<BattleHudRuntimeSourceManifest>(unitBarsManifestText.text);
-            if (source == null || source.manifest != "854_156383"
+            if (source == null || source.manifest != "911_156995"
                 || source.source_path != "Assets/Official/Combat/HUD/unit-bars.json"
                 || source.output_path != "Assets/Game/Resources/Combat/unit-bars-runtime.json"
                 || source.output_sha256 != Sha256(Encoding.UTF8.GetBytes(unitBarsText.text)))
@@ -524,8 +524,8 @@ namespace Zjcs.Presentation.Combat
 
             BattleUnitBarRuntimeData bars = JsonUtility.FromJson<BattleUnitBarRuntimeData>(unitBarsText.text);
             BattleStatusIconData statuses = JsonUtility.FromJson<BattleStatusIconData>(statusIconsText.text);
-            if (bars == null || bars.manifest != "854_156383"
-                || bars.sourceSha256 != source.source_sha256 || bars.entities == null || bars.entities.Length != 503
+            if (bars == null || bars.manifest != "911_156995"
+                || bars.sourceSha256 != source.source_sha256 || bars.entities == null || bars.entities.Length != 593
                 || bars.factions == null || bars.factions.Length != 2
                 || statuses == null || statuses.manifest != "854_156383"
                 || statuses.statusEntityCount != 1595 || statuses.entries == null || statuses.entries.Length != 715

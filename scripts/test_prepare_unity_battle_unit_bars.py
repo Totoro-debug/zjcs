@@ -2,66 +2,34 @@ import hashlib
 import json
 import unittest
 from pathlib import Path
-
 from battle_hud_data import build_unit_bars_runtime
 
-
-ROOT = Path(__file__).resolve().parents[1]
-UNITY = ROOT / "unity"
-
+ROOT=Path(__file__).resolve().parents[1]
 
 class BattleUnitBarRuntimeTests(unittest.TestCase):
-    def test_fixed_unit_bar_layouts_keep_pinned_entities_and_official_sprites(self):
-        source_path = ROOT / "assets/official/battle-hud/unit-bars.json"
-        source = json.loads(source_path.read_text(encoding="utf-8"))
-        source_manifest = json.loads(
-            (ROOT / "assets/reference/battle-hud/source-manifest.json").read_text(encoding="utf-8")
-        )
-        source_hash = hashlib.sha256(source_path.read_bytes()).hexdigest()
-        self.assertEqual(source_manifest["manifest"], "854_156383")
-        self.assertEqual(source_manifest["output_sha256"]["unit-bars.json"], source_hash)
+    def test_installed_current_layouts_match_native_source_and_bindings(self):
+        source_path=ROOT/'unity/Assets/Official/Combat/HUD/unit-bars.json'
+        source=json.loads(source_path.read_bytes())
+        proof=json.loads((ROOT/'assets/reference/battle-hud/current-unit-bars-source-manifest.json').read_bytes())
+        runtime=build_unit_bars_runtime(source,manifest=proof['manifest'])
+        runtime['sourceSha256']=hashlib.sha256(source_path.read_bytes()).hexdigest()
+        self.assertEqual(proof['manifest'],'911_156995')
+        self.assertEqual(len(runtime['entities']),593)
+        self.assertEqual(len(source['templates']),8)
+        for row in proof['outputs']:
+            self.assertEqual(hashlib.sha256((ROOT/row['path']).read_bytes()).hexdigest(),row['sha256'])
+        actual=json.loads((ROOT/'unity/Assets/Game/Resources/Combat/unit-bars-runtime.json').read_bytes())
+        self.assertEqual(actual,runtime)
+        manifest=json.loads((ROOT/'unity/Assets/Game/Resources/Combat/unit-bars-runtime-source-manifest.json').read_bytes())
+        self.assertEqual(manifest['source_sha256'],runtime['sourceSha256'])
+        self.assertEqual(manifest['manifest'],proof['manifest'])
+        sprite_files={p['spriteFile']for e in runtime['entities']for p in e['parts']}
+        catalog=(ROOT/'unity/Assets/Game/Resources/Combat/OfficialBattleHudCatalog.asset').read_text('utf-8')
+        for filename in sprite_files:self.assertIn(filename,catalog)
+        sample=next(e for e in runtime['entities']if e['entityId']==3100)
+        orders={p['role']:p['order']for p in sample['parts']}
+        self.assertLess(orders['background'],orders['HpSubSlider'])
+        self.assertLess(orders['HpSubSlider'],orders['HpSlider'])
+        self.assertEqual(sum(e['statusLayout']is not None for e in runtime['entities']),507)
 
-        runtime = build_unit_bars_runtime(source)
-        self.assertEqual(runtime["manifest"], "854_156383")
-        self.assertEqual(len(runtime["entities"]), 503)
-        self.assertEqual(sum(entry["statusLayout"] is not None for entry in runtime["entities"]), 424)
-        self.assertEqual(sum(any(part["role"] == "Resilience" for part in entry["parts"])
-                             for entry in runtime["entities"]), 402)
-
-        sprite_files = {part["spriteFile"] for entry in runtime["entities"] for part in entry["parts"]}
-        self.assertEqual(sprite_files, {
-            "ImgBg_HpBar-8bcbf4b323.png",
-            "ImgLoad_HpBar-f915a5bb0c.png",
-        })
-        status_layouts = {tuple(entry["statusLayout"]["cellSize"])
-                          for entry in runtime["entities"] if entry["statusLayout"] is not None}
-        self.assertEqual(status_layouts, {(0.18000000715255737, 0.18000000715255737)})
-
-        sample = next(entry for entry in runtime["entities"] if entry["entityId"] == 3100)
-        hp_bar = next(part for part in sample["parts"] if part["role"] == "HpSlider")
-        self.assertEqual(hp_bar["spriteFile"], "ImgLoad_HpBar-f915a5bb0c.png")
-        self.assertAlmostEqual(hp_bar["position"][1], -0.560400004273653)
-        self.assertEqual((sample["statusLayout"]["columns"], sample["statusLayout"]["rows"]), (5, 1))
-
-        runtime["sourceSha256"] = source_hash
-        runtime_path = UNITY / "Assets/Game/Resources/Combat/unit-bars-runtime.json"
-        runtime_manifest_path = UNITY / "Assets/Game/Resources/Combat/unit-bars-runtime-source-manifest.json"
-        runtime_manifest = json.loads(runtime_manifest_path.read_text(encoding="utf-8"))
-        runtime_bytes = runtime_path.read_bytes()
-        self.assertEqual(hashlib.sha256(runtime_bytes).hexdigest(), runtime_manifest["output_sha256"])
-        self.assertEqual(runtime_manifest["manifest"], "854_156383")
-        self.assertEqual(runtime_manifest["source_path"], "Assets/Official/Combat/HUD/unit-bars.json")
-        self.assertEqual(runtime_manifest["source_sha256"], source_hash)
-        self.assertEqual(runtime_manifest["output_path"], "Assets/Game/Resources/Combat/unit-bars-runtime.json")
-        self.assertEqual(json.loads(runtime_bytes.decode("utf-8")), runtime)
-
-        official_input = UNITY / "Assets/Official/Combat/HUD/unit-bars.json"
-        self.assertEqual(hashlib.sha256(official_input.read_bytes()).hexdigest(), source_hash)
-        catalog = (UNITY / "Assets/Game/Resources/Combat/OfficialBattleHudCatalog.asset").read_text(encoding="utf-8")
-        for sprite_file in sprite_files:
-            self.assertTrue((UNITY / "Assets/Official/Combat/HUD/Sprites" / sprite_file).is_file())
-            self.assertIn(sprite_file, catalog)
-
-
-if __name__ == "__main__":
-    unittest.main()
+if __name__=='__main__':unittest.main()

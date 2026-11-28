@@ -203,7 +203,7 @@ def build_boss_hp_bar_binding(prefab):
         "moveSpeed": move_speed,
     }
 
-def build_unit_bars_runtime(source):
+def build_unit_bars_runtime(source, manifest=VERSION):
     entries = []
     for entity_id, entity in sorted(source["entities"].items(), key=lambda item: int(item[0])):
         parts = []
@@ -253,4 +253,4 @@ def build_unit_bars_runtime(source):
             "hpAddColor": [source_faction["HpAddColor"][channel] for channel in ("r", "g", "b", "a")],
             "hpSubColor": [source_faction["HpSubColor"][channel] for channel in ("r", "g", "b", "a")],
         })
-    return {"manifest": VERSION, "sourceSha256": "", "entities": entries, "factions": factions}
+    return {"manifest": manifest, "sourceSha256": "", "entities": entries, "factions": factions}
