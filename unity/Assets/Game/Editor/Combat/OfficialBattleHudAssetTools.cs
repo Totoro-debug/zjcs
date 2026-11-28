@@ -55,7 +55,7 @@ namespace Zjcs.Editor.Combat
                 || manifest.output_sha256 != Sha256(Encoding.UTF8.GetBytes(runtime.text)))
                 throw new BuildFailedException("Official battle HUD runtime payload does not match its source manifest.");
             BattleHudCatalogData data = JsonUtility.FromJson<BattleHudCatalogData>(runtime.text);
-            if (data == null || data.manifest != "854_156383" || data.prefabs == null || data.prefabs.Length != 30)
+            if (data == null || data.manifest != "854_156383" || data.prefabs == null || data.prefabs.Length != 29)
                 throw new BuildFailedException("Official battle HUD contains an incomplete prefab set.");
             foreach (BattleHudPrefab prefab in data.prefabs)
                 if (prefab == null || prefab.BuildRoot() == null)
@@ -140,7 +140,7 @@ namespace Zjcs.Editor.Combat
             EditorUtility.SetDirty(catalog);
             AssetDatabase.SaveAssets();
             catalog.Load();
-            Debug.Log("Official battle HUD imported: 30 prefab trees, 701 sprites, and FZY4K TMP font.");
+            Debug.Log("Official battle HUD imported: 29 retained prefab trees, 701 sprites, and FZY4K TMP font.");
             ValidateRenderer();
         }
 
@@ -288,8 +288,8 @@ namespace Zjcs.Editor.Combat
             {
                 var renderer = new OfficialBattleHudRenderer(catalog);
                 BattleHudCatalogData data = catalog.Load();
-                if (data.prefabs.Length != 30)
-                    throw new BuildFailedException("Official battle HUD must contain all 30 prefab trees.");
+                if (data.prefabs.Length != 29)
+                    throw new BuildFailedException("Official battle HUD must contain all 29 retained prefab trees.");
                 int images = 0, texts = 0, buttons = 0, layouts = 0, fitters = 0, elements = 0, scrolls = 0;
                 foreach (BattleHudPrefab prefab in data.prefabs)
                 {
@@ -348,7 +348,7 @@ namespace Zjcs.Editor.Combat
                 OfficialBattleWorldTipsAcceptance.Run();
                 OfficialBattleStatusCounterAcceptance.Run();
                 OfficialBattleElementFeedbackAcceptance.Run();
-                Debug.Log("Official battle HUD renderer validated: 30 prefab trees, " + images + " images, " + texts
+                Debug.Log("Official battle HUD renderer validated: 29 retained prefab trees, " + images + " images, " + texts
                     + " texts, " + buttons + " buttons, " + layouts + " layout groups, " + fitters + " fitters, "
                     + elements + " layout elements, and " + scrolls + " scroll views.");
             }

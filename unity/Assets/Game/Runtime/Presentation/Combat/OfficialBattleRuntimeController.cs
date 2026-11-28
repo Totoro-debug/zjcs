@@ -18,6 +18,7 @@ namespace Zjcs.Presentation.Combat
         private OfficialBattleCameraView cameraView;
         private OfficialBattleSceneView sceneView;
         private OfficialBattleHudView hudView;
+        private OfficialBattleNativeSpeed nativeSpeed;
         private GameObject hudRoot;
         private Func<FightBattleUnitState, Sprite> timelinePortraitResolver;
         private Func<FightBattleUnitState, Sprite> timelineFactionResolver;
@@ -91,6 +92,7 @@ namespace Zjcs.Presentation.Combat
             soundScene?.SetVisible(visible);
             if (visible) cameraView?.SetVisible(true);
             if (hudRoot != null) hudRoot.SetActive(visible);
+            nativeSpeed?.SetVisible(visible);
             skillGraphPlayback?.SetDamageUIVisible(visible);
             if (returning && Checkpoint != null)
             {
@@ -251,6 +253,13 @@ namespace Zjcs.Presentation.Combat
                     nextNativeModels, animationGroupResolver, nativeNpcFactory,
                     nextSkillGraphPlayback?.Scope, restoreCheckpoint, request.PlayerAppearance,
                     request.PlayerAppearanceResolver);
+                nativeSpeed=new OfficialBattleNativeSpeed(transform,checkpoint.StageId,
+                    () => request.StatueProgress?.Save?.Player ?? request.PlayerAppearance?.ReadPlayer(),
+                    request.StatueProgress,request.SpeedConditionMet,() => (float)speedMultiplier,
+                    SetNativeSpeed,ApplyTimeScale,() => soundScene?.SoundHost ?? request.SkillPlayableSoundHost ?? Zjcs.Official.ProfessionUI.OfficialWwiseEvent.Host);
+                if(request.SpeedModeType!=0 && request.SpeedModeType!=(int)nativeSpeed.Mode)
+                    throw new InvalidOperationException("The requested speed mode differs from the original stage mapping.");
+                nextHud.BindNativeSpeed(nativeSpeed);
                 nextHud.ControlClicked += OnHudControlClicked;
                 nextHud.SpeedCycled += OnSpeedCycled;
                 if (sessionOptions.ShowMainPanelDelay <= 0)
@@ -317,7 +326,8 @@ namespace Zjcs.Presentation.Combat
                 skillGraphPlayback?.BindSceneHosts(cameraView, visibilityHost: sceneView, masterResolver: sceneView);
                 if (hudRoot != null) hudRoot.SetActive(hudVisible);
                 skillGraphPlayback?.SetDamageUIVisible(hudVisible);
-                ConfigureSpeeds(combatCatalog.SpeedSettings, request.SpeedModeType, request.SpeedConditionMet);
+                ConfigureSpeeds(nativeSpeed.CreateSettings(), (int)nativeSpeed.Mode, request.SpeedConditionMet);
+                nativeSpeed.Initialize();
                 soundScene?.PlayMusic(checkpoint.StageId, fightTheme?.FightThemeId ?? 0);
             }
             catch
@@ -328,6 +338,7 @@ namespace Zjcs.Presentation.Combat
                 }
                 else
                 {
+                    nativeSpeed?.Dispose();nativeSpeed=null;
                     nextSkillGraphPlayback?.Dispose();
                     soundScene?.Dispose();
                     soundScene = null;
@@ -517,6 +528,15 @@ namespace Zjcs.Presentation.Combat
             SpeedChanged?.Invoke(speedIndex);
         }
 
+        private void SetNativeSpeed(float value)
+        {
+            if(speedSettings==null)throw new InvalidOperationException("The local battle speed table is not initialized.");
+            if(nativeSpeed!=null){unlockedSpeeds.Clear();unlockedSpeeds.AddRange(nativeSpeed.ResolveSpeedIndices());}
+            int index=speedSettings.Speeds.FindIndex(speed=>(float)speed==value);
+            if(index<0 || !unlockedSpeeds.Contains(index))throw new InvalidOperationException("The current battle speed is locked.");
+            SetSpeedIndex(index);
+        }
+
         public bool SetSpeedIndex(int index)
         {
             if (speedSettings == null || !unlockedSpeeds.Contains(index) || index == speedIndex) return false;
@@ -567,6 +587,7 @@ namespace Zjcs.Presentation.Combat
 
         private void Update()
         {
+            nativeSpeed?.Tick();
             phases.Tick(Time.unscaledDeltaTime);
             if (phases.IsPreparing && preparationView != null)
             {
@@ -660,6 +681,8 @@ namespace Zjcs.Presentation.Combat
             if (executor != null && modeAdapter is IOfficialBattleCheckpointPersistence persistence)
                 persistence.SaveCheckpointBeforeSessionRelease(executor.State);
             leaveDialog.Dispose();
+            nativeSpeed?.Dispose();
+            nativeSpeed=null;
             // Original graph Stop callbacks still need the live camera and unit hosts.
             skillGraphPlayback?.Dispose();
             skillGraphPlayback = null;
@@ -787,6 +810,7 @@ namespace Zjcs.Presentation.Combat
             hudView?.RefreshPhase(next, sessionOptions);
             hudView?.RefreshPrepareCountdown(next == FightBattlePhase.Preparing
                 ? phases.CountdownRemaining : 0);
+            if(next==FightBattlePhase.End)nativeSpeed?.Finish();
             if (next == FightBattlePhase.End && ownsTimeScale)
             {
                 Time.timeScale = 1f;

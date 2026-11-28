@@ -364,7 +364,7 @@ namespace Zjcs.Presentation.Combat
                     || source.output_sha256 != Sha256(Encoding.UTF8.GetBytes(runtimePanels.text)))
                     throw new InvalidOperationException("Official battle HUD source hashes do not match.");
                 data = JsonUtility.FromJson<BattleHudCatalogData>(runtimePanels.text);
-                if (data == null || data.manifest != "854_156383" || data.prefabs == null || data.prefabs.Length != 30)
+                if (data == null || data.manifest != "854_156383" || data.prefabs == null || data.prefabs.Length != 29)
                     throw new FormatException("Official battle HUD data is incomplete or from an unsupported manifest.");
                 foreach (BattleHudPrefab prefab in data.prefabs)
                     if (prefab == null || prefab.BuildRoot() == null)

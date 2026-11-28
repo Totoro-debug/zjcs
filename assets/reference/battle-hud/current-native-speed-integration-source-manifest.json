@@ -1,0 +1,164 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": [
+    {
+      "path": "assets/reference/battle-hud/current-panel-source-manifest.json",
+      "sha256": "0223ecea1a5273651f64c459e46068b865e26125b7c39d56a2a1c61ab9c66ccd"
+    },
+    {
+      "path": ".tools/source-packages/current/911_156995/battle-hud-native/recovered-hud/FightMainPanel-b0782cd8a31176fce424ae3a98f96c7656a6048bdd2a31997f075140aaadf90a.json",
+      "sha256": "b0782cd8a31176fce424ae3a98f96c7656a6048bdd2a31997f075140aaadf90a"
+    },
+    {
+      "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/FightConst.cs",
+      "sha256": "27b6b51cd014f644805e0435c5a91c2ad1613a57bd1fbb6ec1120b13b4bafc7b"
+    },
+    {
+      "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ErrCode.cs",
+      "sha256": "18f9397d5cb16f2c231bd93b65d32c6e96d0f41250a6fb47dd9d7b86415c24ae"
+    }
+  ],
+  "languages": {
+    "wwisebnk_assets_launch_config_binary_language_zh_cn_text_g_bytes.rawfile": {
+      "origin": "apk_zip",
+      "apk_entry": "assets/yoo/WwiseBnk/495eff606d09ccff377d3b54ba4c1bc4.rawfile",
+      "manifest": "911_156995",
+      "apk_manifest": "895_156822",
+      "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+      "raw_size": 5556,
+      "raw_sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365",
+      "sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365"
+    },
+    "wwisebnk_assets_config_binary_language_zh_cn_text_g_bytes.rawfile": {
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/WwiseBnk/70b7320eb60b7ed662804cf712d4ea53.rawfile",
+      "manifest": "911_156995",
+      "size": 5862572,
+      "sha256": "2c702b912d9a7c18125af79c25a3aa9d28ffe120c1c12a44da80acf570f22e2f"
+    }
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Combat/Speed/Resources/Combat/Speed/native-mount.json",
+      "sha256": "644f90c9187ac65c6c7ef097072df3af2cdef4233b378355d77a5c10f86337ed"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Speed/Resources/Combat/Speed/native-mount.json.meta",
+      "sha256": "7cb8dd2ca37e8a895508f369f35f2dd2e436654772d2b091949f728208a8eefa"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/HUD/panels.json",
+      "sha256": "113e91714705579d760d9c57fab6e34d2406c5f37844991962907858f88edb06"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/HUD/panels-runtime.json",
+      "sha256": "5cd4cf3a605ad28b8ddf12e44acf6ee5db2c26f642039a9a154a245fb616757f"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Combat/battle-hud-graphic-bindings.json",
+      "sha256": "3fe29b5032f6eb6541342fde9c8526ffee80a268a0f54afd3902c831d0655960"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/HUD/panels-runtime-source-manifest.json",
+      "sha256": "8512c70b8a19f4df1e1a898400aec56228e297c0579ff70fa7867fba5dbf99dc"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Combat/battle-hud-graphic-bindings-source-manifest.json",
+      "sha256": "4d00ad95d7fe3e2b2cba113b00e2ea538a13d296acf4d1d7516fdd7327665e3f"
+    }
+  ],
+  "generator": {
+    "path": "scripts/prepare_current_native_speed_integration.py",
+    "sha256": "d04658dfab9ad1cc1efe80ed13b0241678de6b544a470b26ad095c72501d2a05"
+  },
+  "slot": {
+    "order": 5,
+    "asset_guid": "3e86a932f1626b94cbb84ddf9a54e329",
+    "slot": "cab-af668be24e8d18043bffc26c8f701a1f:531583877296218268",
+    "slot_path": "/FightMainPanel/Content/Bottom/Anim/LeftBtnContent/LeftBtnListGo",
+    "asset": {
+      "address": "UI/Fight/FightMainPanel/Speed/FightMainPanelSpeedUI.prefab",
+      "path": "Assets/Prefabs/UI/Fight/FightMainPanel/Speed/FightMainPanelSpeedUI.prefab",
+      "guid": "3e86a932f1626b94cbb84ddf9a54e329",
+      "tags": [
+        "Payd_Priority"
+      ],
+      "bundle": "defaultpackage_assets_prefabs_ui_fight_fightmainpanel_speed_fightmainpanelspeedui.bundle"
+    },
+    "prefab": "cab-cc9b286eeab33067805627ff83b36708:6905810525523483556",
+    "module_type": "FightMainPanelSpeedModule",
+    "operation": "instantiate",
+    "component": "cab-cc9b286eeab33067805627ff83b36708:7865092138428406692",
+    "existing_game_object": null
+  },
+  "rotation_component": {
+    "assembly": "Assembly-CSharp",
+    "namespace": "",
+    "nativeFileID": 114146109142143575,
+    "original": "cab-af668be24e8d18043bffc26c8f701a1f:-1059861948068601700",
+    "scriptFileID": 924984599,
+    "type": "FightMainPanelSyncRotateAnimation"
+  },
+  "runtime": [
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattleNativeSpeed.cs",
+      "sha256": "5ef2e658a5c351349b79b25cf4a225c1502212c1e73b797175797b9f4f0814c7"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattleNativeSpeedLayout.cs",
+      "sha256": "19ead18d6e1403efcee570e889a0a28c5ceaef83e1491a03875d9e22d3c0f344"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattleSpeedFightHost.cs",
+      "sha256": "fa3f04d6af2ad22b82853fa2f3e67af5a67fa6c487a0229717df6bb5b0a22998"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattleHudView.cs",
+      "sha256": "d222970cd354bdd11933d221d073130390c855df727e60672bf80ad2f6e912d1"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattleRuntimeController.cs",
+      "sha256": "ed7f1f8b452f6e1373987964c234562272cbc5a0d391b2107bcac56500cfcc93"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattleHudCatalog.cs",
+      "sha256": "61ca1646e6011cc6d35d6b8d8a3eeed3695cc4eb4ea9731f5cdf1748a088f81c"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/Combat/Zjcs.Presentation.Combat.asmdef",
+      "sha256": "4f7e44d4a58a7fd8a230577218bd0a09e74fe645e0c796eb8f71876577c2253e"
+    }
+  ],
+  "fixture": {
+    "path": "scripts/fixtures/current_native_speed_integration_validation.cs",
+    "sha256": "f630075d0c6aad347056cc0d7ae952eeb8741dbd6a4ae5cb043e7fcdd6666a94"
+  },
+  "editor": {
+    "path": "scripts/fixtures/current_native_speed_integration_editor.cs",
+    "sha256": "da2abfc602920acfbf33778ac2cf41fcd8067c1b48df4edb13fc24ec3612d12e"
+  },
+  "previous_outputs": [
+    {
+      "path": "unity/Assets/Official/Combat/HUD/panels.json",
+      "sha256": "fc67362482f43325681c5b7560840d3eb72657c1304ef89647dce94b0ebc22c9"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/HUD/panels-runtime.json",
+      "sha256": "f331018ba32e5a28f731e724f21e9fc1bfbeb64b29d1cacbd39cc56f50e5d385"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/HUD/panels-runtime-source-manifest.json",
+      "sha256": "d30a8c4f15cffaee497ccdb32a2f0fb76cb1955d04241bf794663f032a63ee7e"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Combat/battle-hud-graphic-bindings.json",
+      "sha256": "93354ea0edbe9fa0ce6027da9b581f5476c700d748abfa6251d74a7cc3c3c476"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Combat/battle-hud-graphic-bindings-source-manifest.json",
+      "sha256": "7d9e4d052ccb48e4dfd3014333f44f68e8a4217dcfa274b0c3bb71025967e6be"
+    }
+  ],
+  "scope": "Current native speed module bound to the production main HUD, local battle controller, profile history and current system-message panel. Other main-HUD modules retain their own migration scope."
+}

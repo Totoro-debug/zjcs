@@ -50,7 +50,7 @@ namespace Zjcs.Presentation.Combat
         private const string RoundHintAnimation = "UIGameTop_GameProgress_Hint";
         private const int RoundCountDown = 5;
         private readonly OfficialBattleHudRenderer renderer;
-        private readonly OfficialBattleHudRenderer speedRenderer;
+        private OfficialBattleNativeSpeed nativeSpeed;
         private readonly OfficialBattleHudRenderer bossRenderer;
         private readonly OfficialBattleHudCatalog resolvedCatalog;
         private readonly OfficialBattleHudRenderer statusRenderer;
@@ -92,7 +92,6 @@ namespace Zjcs.Presentation.Combat
             OfficialBattleHudCatalog resolved = catalog ?? OfficialBattleHudCatalog.LoadDefault();
             resolvedCatalog = resolved;
             renderer = new OfficialBattleHudRenderer(resolved);
-            speedRenderer = new OfficialBattleHudRenderer(resolved);
             bossRenderer = new OfficialBattleHudRenderer(resolved);
             statusRenderer = new OfficialBattleHudRenderer(resolved);
         }
@@ -115,13 +114,10 @@ namespace Zjcs.Presentation.Combat
             OfficialBattleFunctionEntryBindings.Mount(renderer,
                 () => stageStatusDialog != null && stageStatusDialog.gameObject.activeInHierarchy);
             sceneTimeline = OfficialBattleSceneTimelineView.Mount(root, sceneCamera);
-            speedRoot = speedRenderer.Create("speed", root.transform, (path, node) =>
-            {
-                Button button = node.GetComponent<Button>();
-                if (button != null && path == SpeedButtonPath)
-                    button.onClick.AddListener(() => SpeedCycled?.Invoke());
-            });
-            speedRoot.name = "FightMainPanelSpeedUI";
+            if(nativeSpeed==null)throw new InvalidOperationException("Bind the current native speed scene services before mounting the HUD.");
+            var speedSlot=renderer.Find(nativeSpeed.SlotPath);
+            if(speedSlot==null)throw new InvalidOperationException("The original speed module slot is missing.");
+            speedRoot=nativeSpeed.Mount(speedSlot.transform,root.transform);
             // FightMainPanel's boss module slot: the original vertical layout owns
             // the boss bar's position below the fixed round/timeline content.
             GameObject bossParent = renderer.Find("/FightMainPanel/Content/Top/DynamicContent/TopContent");
@@ -140,22 +136,14 @@ namespace Zjcs.Presentation.Combat
             return (RectTransform)bossRoot.transform;
         }
 
-        /// <summary>
-        /// Binds the official speed button to the resolved speed table. The button text is the
-        /// official <c>SpeedUIs</c> label, not the multiplier; the lock icon is shown when no
-        /// alternative official speed is currently selectable.
-        /// </summary>
-        public void RefreshSpeed(FightBattleSpeedSettings settings, int index,
-            IReadOnlyList<int> unlocked)
+        public void BindNativeSpeed(OfficialBattleNativeSpeed value)
         {
-            if (settings == null || speedRoot == null) return;
-            bool canSwitch = unlocked != null && unlocked.Count > 1;
-            speedRenderer.SetText(SpeedLabelPath, settings.Label(index));
-            speedRenderer.SetActive(SpeedLockedPath, !canSwitch);
-            GameObject button = speedRenderer.Find(SpeedButtonPath);
-            Button component = button == null ? null : button.GetComponent<Button>();
-            if (component != null) component.interactable = true;
+            if(root!=null)throw new InvalidOperationException("Bind speed services before mounting the main HUD.");
+            nativeSpeed=value??throw new ArgumentNullException(nameof(value));
         }
+        public GameObject NativeSpeedRoot=>speedRoot;
+        public void RefreshSpeed(FightBattleSpeedSettings settings,int index,IReadOnlyList<int> unlocked)
+        { nativeSpeed?.NotifySpeedChanged(); }
 
         public void Refresh(FightBattleCheckpoint checkpoint)
         {
