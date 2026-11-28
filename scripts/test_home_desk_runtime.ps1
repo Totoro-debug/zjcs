@@ -1,7 +1,8 @@
 param(
     [Parameter(Mandatory)][string]$ProjectPath,
     [string]$Editor='D:/Tool/Unity/Editor/Unity.exe',
-    [string]$Python='D:/miniconda3/envs/comm/python.exe'
+    [string]$Python='D:/miniconda3/envs/comm/python.exe',
+    [ValidateRange(1,120)][int]$TimeoutMinutes=20
 )
 $ErrorActionPreference='Stop'
 $repository=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
@@ -79,7 +80,7 @@ foreach($phase in @('Import','Run')) {
     while(-not $process.WaitForExit(10000)) {
         (Get-Item -LiteralPath $work).LastWriteTime=Get-Date
         (Get-Item -LiteralPath (Split-Path $project)).LastWriteTime=Get-Date
-        if($timer.Elapsed.TotalMinutes -ge 20) {
+        if($timer.Elapsed.TotalMinutes -ge $TimeoutMinutes) {
             Stop-Process -Id $process.Id
             throw ('Workbench '+$phase+' timed out: '+$log)
         }
