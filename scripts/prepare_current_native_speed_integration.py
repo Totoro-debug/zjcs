@@ -112,6 +112,7 @@ def check(proof):
     source=OfficialSource()
     if proof['manifest']!=source.version or proof['apk_sha256']!=source.apk_sha256:raise ValueError('Current integration source differs')
     verify_recorded_source(proof['generator']);verify_recorded_source(proof['fixture']);verify_recorded_source(proof['editor'])
+    for row in proof.get('scene_lifetime',{}).get('inputs',[]):verify_recorded_source(row)
     for row in proof['inputs']+proof['runtime']:
         if identity(ROOT/row['path'])!=row:raise ValueError('Current integration input differs: '+row['path'])
 

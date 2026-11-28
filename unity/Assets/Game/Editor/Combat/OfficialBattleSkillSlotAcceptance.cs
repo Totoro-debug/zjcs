@@ -21,6 +21,7 @@ namespace Zjcs.Editor.Combat
             try
             {
                 var view = new OfficialBattleHudView(OfficialBattleHudCatalog.LoadDefault());
+                OfficialBattleHudValidationScope.Bind(view, canvas.transform);
                 GameObject root = view.Mount(canvas.transform);
                 BattleSkillSlotData data = OfficialBattleSkillSlotBindings.Load();
                 Require(!OfficialBattleSkillSlotBindings.IsPetFunctionUnlocked(0)

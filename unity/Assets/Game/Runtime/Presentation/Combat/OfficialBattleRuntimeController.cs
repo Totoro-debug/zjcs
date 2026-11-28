@@ -261,7 +261,6 @@ namespace Zjcs.Presentation.Combat
                     throw new InvalidOperationException("The requested speed mode differs from the original stage mapping.");
                 nextHud.BindNativeSpeed(nativeSpeed);
                 nextHud.ControlClicked += OnHudControlClicked;
-                nextHud.SpeedCycled += OnSpeedCycled;
                 if (sessionOptions.ShowMainPanelDelay <= 0)
                 {
                     nextHudRoot = nextHud.Mount(hudParent, hostPresentation?.Camera);
@@ -698,7 +697,6 @@ namespace Zjcs.Presentation.Combat
             if (hudView != null)
             {
                 hudView.ControlClicked -= OnHudControlClicked;
-                hudView.SpeedCycled -= OnSpeedCycled;
             }
             phases.PhaseChanged -= OnPhaseChanged;
             phases.AutoStartRequested -= OnAutoStartRequested;
@@ -790,11 +788,6 @@ namespace Zjcs.Presentation.Combat
             var adapter = modeAdapter;
             HudControlClicked?.Invoke(OfficialBattleHudView.CloseButtonPath);
             adapter?.OnBattleHudControlClicked(OfficialBattleHudView.CloseButtonPath);
-        }
-
-        private void OnSpeedCycled()
-        {
-            CycleSpeed();
         }
 
         private string UnitName(FightBattleUnitState unit)

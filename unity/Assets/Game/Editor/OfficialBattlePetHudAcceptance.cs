@@ -69,6 +69,7 @@ namespace Zjcs.Editor.Combat
                 scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
                 scaler.referenceResolution = new Vector2(1080, 1920);
                 view = new OfficialBattleHudView(OfficialBattleHudCatalog.LoadDefault());
+                Zjcs.Editor.Combat.OfficialBattleHudValidationScope.Bind(view, canvas.transform);
                 view.Mount(canvas.transform);
                 Verify(view);
                 VerifyDischarge(view);

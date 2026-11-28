@@ -111,7 +111,7 @@ namespace Zjcs.Editor.Combat
                 var canvas = new GameObject("CurrentSkillIconHud", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler)).GetComponent<Canvas>();
                 canvas.renderMode = RenderMode.ScreenSpaceCamera; canvas.worldCamera = camera; canvas.planeDistance = 1;
                 var scaler = canvas.GetComponent<CanvasScaler>(); scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize; scaler.referenceResolution = new Vector2(1080, 1920); scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
-                var view = new OfficialBattleHudView(OfficialBattleHudCatalog.LoadDefault()); var hud = view.Mount(canvas.transform, camera);
+                var view = new OfficialBattleHudView(OfficialBattleHudCatalog.LoadDefault()); OfficialBattleHudValidationScope.Bind(view, canvas.transform); var hud = view.Mount(canvas.transform, camera);
                 var checkpoint = new FightBattleCheckpoint(); var player = new FightBattleUnitState { Id = 1, Hp = 100, MaxHp = 100 }; checkpoint.Units.Add(player);
                 int[] samples = { 10000, 10125, 10270, 10718 };
                 for (int i = 0; i < samples.Length; i++) player.Skills.Add(new FightBattleSkillDefinition { Slot = i, ItemId = samples[i] });

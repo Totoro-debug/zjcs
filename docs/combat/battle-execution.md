@@ -113,7 +113,7 @@ HUD 图像的旧文件名只作为加载键保留，实际绑定固定来源的�
 
 主战斗界面的原生迁移使用官方模块装配与生命周期；本地服务承接战斗状态、配置和资源依赖，保留显隐互斥及模块调度，见[模块装配来源](../../assets/reference/battle-hud/current-module-runtime-source-manifest.json)。
 
-倍速按钮按官方玩法模式、条件及回退规则选择可用档位，标签和实际倍率分别读取对应配置，见[倍速来源](../../assets/reference/battle-hud/current-speed-settings-source-manifest.json)。 原生倍速组件保留完整层级、动画状态和红点生命周期，在正式主界面的原生布局槽绑定实际战斗倍率、音效和本地请求；限制提示共用原生系统提示面板，旧倍速层级与输入绑定随替换移除，见[原生倍速来源](../../assets/reference/battle-hud/current-speed-ui-native-source-manifest.json)及[正式接线来源](../../assets/reference/battle-hud/current-native-speed-integration-source-manifest.json)。 关卡身份、入场方式、玩法映射、功能开放条件和限制提示文本共用固定来源的[倍速上下文](../../assets/reference/battle-hud/current-speed-context-source-manifest.json)。
+倍速按钮按官方玩法模式、条件及回退规则选择可用档位，标签和实际倍率分别读取对应配置，见[倍速来源](../../assets/reference/battle-hud/current-speed-settings-source-manifest.json)。 原生倍速组件保留完整层级、动画状态和红点生命周期，在正式主界面的原生布局槽绑定实际战斗倍率、音效和本地请求；限制提示共用原生系统提示面板，旧倍速层级与输入绑定随替换移除，见[原生倍速来源](../../assets/reference/battle-hud/current-speed-ui-native-source-manifest.json)及[正式接线来源](../../assets/reference/battle-hud/current-native-speed-integration-source-manifest.json)。 关卡身份、入场方式、玩法映射、功能开放条件和限制提示文本共用固定来源的[倍速上下文](../../assets/reference/battle-hud/current-speed-context-source-manifest.json)。 独立预览和验证场景显式绑定同一原生倍速服务，并随所属场景释放控件实例及动态字体，使用隔离的内存角色状态。
 
 单机倍速红点采用本地记录：成功切换后标记已点击，并保存历史最高实际倍率；解锁更高倍率后重新提示。此项为用户确认的单机适配规则。
 

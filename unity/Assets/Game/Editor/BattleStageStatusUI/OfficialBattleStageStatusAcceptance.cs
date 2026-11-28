@@ -132,7 +132,7 @@ namespace Zjcs.Editor.BattleStageStatus
     canvasObject.GetComponent<Canvas>().renderMode=RenderMode.ScreenSpaceOverlay;
     var scaler=canvasObject.GetComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;scaler.referenceResolution=new Vector2(1080,1920);scaler.screenMatchMode=CanvasScaler.ScreenMatchMode.Expand;
     var eventObject=new GameObject("EventSystem",typeof(EventSystem));eventObject.transform.SetParent(root.transform,false);var events=eventObject.GetComponent<EventSystem>();
-    var catalog=OfficialBattleHudCatalog.LoadDefault();var hud=new OfficialBattleHudView(catalog);hud.Mount(canvasObject.transform,camera);
+    var catalog=OfficialBattleHudCatalog.LoadDefault();var hud=new OfficialBattleHudView(catalog);Zjcs.Editor.Combat.OfficialBattleHudValidationScope.Bind(hud,canvasObject.transform);hud.Mount(canvasObject.transform,camera);
     int[] ids={26030,26004,26005,26006,26007,26008,26009,26010,26011,26012,26013,26014,26015,26016};
     var state=new FightBattleCheckpoint{StageId=1001,PreparationPending=true,StageStatus=new FightBattleStageStatusConfig()};state.StageStatus.Status.AddRange(ids);
     hud.RefreshStageStatus(state);hud.RefreshPhase(FightBattlePhase.Preparing,new OfficialBattleSessionOptions());hud.Refresh(state);

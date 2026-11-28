@@ -45,7 +45,11 @@ namespace Zjcs.Official.SystemMessages
         public void Dispose()
         {
             if(disposed)return;disposed=true;
-            for(int i=owned.Count-1;i>=0;i--)if(owned[i]!=null)Object.Destroy(owned[i]);
+            for(int i=owned.Count-1;i>=0;i--)if(owned[i]!=null)
+            {
+                if(Application.isPlaying)Object.Destroy(owned[i]);
+                else Object.DestroyImmediate(owned[i]);
+            }
             owned.Clear();fonts.Clear();
         }
     }

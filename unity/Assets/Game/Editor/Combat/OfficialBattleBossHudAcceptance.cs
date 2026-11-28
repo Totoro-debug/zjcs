@@ -17,6 +17,7 @@ namespace Zjcs.Editor.Combat
     {
         private const string Key = "Zjcs.BossHudAcceptance";
         private static OfficialBattleHudView view;
+        private static OfficialBattleHudValidationScope speedScope;
         private static GameObject canvas, root;
         private static FightBattleCheckpoint checkpoint;
         private static OfficialBattleHudCatalog catalog;
@@ -92,6 +93,7 @@ namespace Zjcs.Editor.Combat
                 scaler.matchWidthOrHeight = .5f;
                 catalog = OfficialBattleHudCatalog.LoadDefault();
                 view = new OfficialBattleHudView(catalog);
+                speedScope = OfficialBattleHudValidationScope.Bind(view, canvas.transform);
                 root = view.Mount(canvas.transform);
                 checkpoint = new FightBattleCheckpoint { StageId = 1, MaxRound = 14, RandomSeed = 1 };
                 checkpoint.Units.Add(new FightBattleUnitState { Id = 2, MonsterId = 3803,
@@ -151,9 +153,10 @@ namespace Zjcs.Editor.Combat
                     var hits = new System.Collections.Generic.List<RaycastResult>();
                     events.RaycastAll(pointer, hits);
                     Require(hits.Any(h => h.gameObject == button.gameObject || h.gameObject.transform.IsChildOf(button.transform)), "HUD pointer target is obscured.");
-                    int clicks = 0; view.SpeedCycled += () => clicks++;
+                    int before = speedScope.SuccessfulSwitches;
                     ExecuteEvents.Execute(button.gameObject, pointer, ExecuteEvents.pointerClickHandler);
-                    Require(clicks == 1, "Simulated HUD click failed.");
+                    speedScope.Flush();
+                    Require(speedScope.SuccessfulSwitches == before + 1 && speedScope.Multiplier > 1, "Simulated native HUD speed change failed.");
                     checkpoint.Units[0].Hp = 400;
                     var second = new FightBattleUnitState { Id = 3, MonsterId = 3613,
                         MonsterType = 3, Side = 2, Hp = 200, MaxHp = 200, LastMaxHp = 200 };

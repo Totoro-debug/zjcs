@@ -126,7 +126,7 @@ namespace Zjcs.Presentation.Combat
                 return speedRoot;
             }
             catch{Dispose();throw;}
-            finally{Object.Destroy(staging);}
+            finally{Release(staging);}
         }
         [Serializable] sealed class RotationData {public Vector3 mSpeed;public Transform[] mSyncRotateObjects=new Transform[0];}
         public void Initialize(){if(initialized)return;initialized=true;OnInitialized?.Invoke();}
@@ -217,14 +217,21 @@ namespace Zjcs.Presentation.Combat
         public void AddSyncRotateAnimationProvider(ISyncRotateAnimationProvider provider)=>rotation.AddSyncProvider(provider);
         public void RemoveSyncRotateAnimationProvider(ISyncRotateAnimationProvider provider){if(rotation!=null)rotation.RemoveSyncProvider(provider);}
         public void RequestFlushVisibility(){module?.OnActivate();}
-        public void Dispose()
+        static void Release(Object value)
+        {
+            if(value==null)return;
+            if(Application.isPlaying)Object.Destroy(value);else Object.DestroyImmediate(value);
+        }
+        public void Dispose()=>Dispose(true);
+        internal void DisposeFromFight()=>Dispose(false);
+        void Dispose(bool releaseFight)
         {
             if(disposed)return;
             if(module!=null)module.OnDispose();
             if(speedRoot!=null)speedRoot.SetActive(false);if(messageRoot!=null)messageRoot.SetActive(false);
             speedFonts?.Dispose();messageFonts?.Dispose();requests.Clear();
-            Object.Destroy(speedRoot);Object.Destroy(messageRoot);if(rotation!=null)Object.Destroy(rotation);
-            disposed=true;if(fight!=null)Object.Destroy(fight.gameObject);
+            Release(speedRoot);Release(messageRoot);Release(rotation);
+            disposed=true;if(releaseFight && fight!=null)Release(fight.gameObject);
         }
     }
 }

@@ -220,6 +220,7 @@ namespace Zjcs.Editor.BattleRound
     var guardKinds=new[]{BattleRoundGuardKind.Arena,BattleRoundGuardKind.LegionFight,BattleRoundGuardKind.MultiGroupRivalry};
     var hud=new OfficialBattleHudView(hudCatalog,unit=>unit.Id>=4 && unit.Id<=6
      ?new OfficialBattleRoundGuardAppearance{Kind=guardKinds[unit.Id-4],Sex=Zjcs.Official.ProfessionUI.Sex.Female,Profession=101}:null);
+    var speedScope=Zjcs.Editor.Combat.OfficialBattleHudValidationScope.Bind(hud,canvasObject.transform);
     GameObject hudRoot=hud.Mount(canvasObject.transform,camera);
     scene=UnityEngine.Object.FindObjectOfType<GameRoundScene>();
     Require(scene!=null && scene.IconRoot.name=="Slot" && scene.Line.name=="Linear", "Original scene component references were lost.");
@@ -334,10 +335,11 @@ namespace Zjcs.Editor.BattleRound
     alpha.Alpha=.4f;alpha.RefreshAlpha();
     Require(scene.GetComponentsInChildren<SpriteRenderer>().Select(r=>r.color).SequenceEqual(colors),"Original empty alpha references were populated by the host.");
     alpha.Alpha=1;alpha.RefreshAlpha();
-    int speedClicks=0;hud.SpeedCycled+=()=>speedClicks++;
-    Transform speed=hudRoot.transform.Find("FightMainPanelSpeedUI/Btn");
+    int speedClicks=speedScope.SuccessfulSwitches;
+    Transform speed=hud.NativeSpeedRoot.transform.Find("Btn");
     yield return Click(events,RectTransformUtility.WorldToScreenPoint(null,((RectTransform)speed).TransformPoint(((RectTransform)speed).rect.center)),speed);
-    Require(speedClicks==1,"Native scene blocked the original HUD speed pointer.");
+    speedScope.Flush();
+    Require(speedScope.SuccessfulSwitches==speedClicks+1 && speedScope.Multiplier>1,"Native scene blocked the original HUD speed pointer.");
     var hurt=new FightBattleStepEvent();
     hurt.DamageEvents.Add(new FightBattleDamageEvent {TargetId=1,Damage=-1,HitEntityId=1,DamageType=1});
     hud.RefreshTimeline(restored,portrait,null,true,hurt);yield return new WaitForSeconds(.05f);

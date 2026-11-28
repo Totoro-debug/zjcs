@@ -39,6 +39,8 @@ namespace Zjcs.Editor.Combat
             var catalog = OfficialBattleHudCatalog.LoadDefault();
             var view = new OfficialBattleHudView(catalog);
             var lateView = new OfficialBattleHudView(catalog);
+            OfficialBattleHudValidationScope.Bind(view, canvas.transform);
+            OfficialBattleHudValidationScope.Bind(lateView, canvas.transform);
             var checkpoint = new FightBattleCheckpoint();
             var source = new FightBattleUnitState { Id = 1, CharacterType = 1, Hp = 100, MaxHp = 100, Direction = 3 };
             source.Skills.Add(new FightBattleSkillDefinition { Slot = 0, ItemId = 10032 });

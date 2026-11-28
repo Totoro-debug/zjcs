@@ -39,6 +39,7 @@ namespace Zjcs.Editor.Combat
                 scaler.matchWidthOrHeight = 1;
                 var prior = UnityEngine.Object.FindObjectsOfType<OfficialBattleSceneTimelineView>(true);
                 view = new OfficialBattleHudView(OfficialBattleHudCatalog.LoadDefault());
+                OfficialBattleHudValidationScope.Bind(view, canvas.transform);
                 view.Mount(canvas.transform);
                 foreach (Graphic graphic in canvas.GetComponentsInChildren<Graphic>(true)) graphic.enabled = false;
                 timeline = UnityEngine.Object.FindObjectsOfType<OfficialBattleSceneTimelineView>(true).Except(prior).Single();

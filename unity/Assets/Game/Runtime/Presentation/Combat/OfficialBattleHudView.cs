@@ -54,10 +54,6 @@ namespace Zjcs.Presentation.Combat
         private readonly OfficialBattleHudRenderer bossRenderer;
         private readonly OfficialBattleHudCatalog resolvedCatalog;
         private readonly OfficialBattleHudRenderer statusRenderer;
-        private const string SpeedRootPath = "/FightMainPanelSpeedUI";
-        private const string SpeedButtonPath = "/FightMainPanelSpeedUI/Btn";
-        private const string SpeedLabelPath = "/FightMainPanelSpeedUI/Btn/Text";
-        private const string SpeedLockedPath = "/FightMainPanelSpeedUI/Btn/Locked";
         private GameObject speedRoot;
         private GameObject bossRoot;
         private const string BossRootPath = "/FightMainPanelBossUI";
@@ -81,7 +77,6 @@ namespace Zjcs.Presentation.Combat
         private readonly Func<FightBattleUnitState, OfficialBattleRoundGuardAppearance> timelineGuardAppearance;
 
         public event Action<string> ControlClicked;
-        public event Action SpeedCycled;
 
         public OfficialBattleHudView(OfficialBattleHudCatalog catalog,
             Func<FightBattleUnitState, OfficialBattleRoundGuardAppearance> guardAppearance = null,
