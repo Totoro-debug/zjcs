@@ -6,8 +6,10 @@ and writers before preparing it; a changing input causes preparation to fail.
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
+import stat
 
 from validation_workspace import validation_root
 
@@ -30,11 +32,19 @@ def files(root):
         base = root / name
         if not base.is_dir() or base.is_symlink() or base.is_junction():
             raise ValueError('Missing or linked input: ' + str(base))
-        for path in base.rglob('*'):
-            if path.is_symlink() or path.is_junction():
-                raise ValueError('Linked input: ' + str(path))
-            if path.is_file():
-                result.append(path.relative_to(root))
+        pending = [base]
+        while pending:
+            # On Windows scandir caches file attributes from the directory
+            # listing. Avoid reopening every asset for several Path queries.
+            with os.scandir(pending.pop()) as entries:
+                for entry in entries:
+                    attributes = getattr(entry.stat(follow_symlinks=False), 'st_file_attributes', 0)
+                    if entry.is_symlink() or attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+                        raise ValueError('Linked input: ' + entry.path)
+                    if entry.is_dir(follow_symlinks=False):
+                        pending.append(Path(entry.path))
+                    elif entry.is_file(follow_symlinks=False):
+                        result.append(Path(entry.path).relative_to(root))
     return sorted(result)
 
 
