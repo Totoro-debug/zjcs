@@ -1489,6 +1489,17 @@ namespace Zjcs.Combat.Official
                 || status.HpLimitMaxCount >= 0
                     && status.HpLimitTriggeredCount >= status.HpLimitMaxCount)
                 return false;
+            ApplyHpLimitResponses(unit, status, catalog, units, random, configuredTriggerSkills);
+            status.HpLimitTriggeredCount++;
+            if (status.HpLimitAutoRemove) FightStatusLifecycle.End(unit, status);
+            return true;
+        }
+
+        internal static void ApplyHpLimitResponses(FightBattleUnitState unit,
+            FightBattleStatusState status, FightOfficialCombatCatalog catalog,
+            IReadOnlyList<FightBattleUnitState> units, FightRandomStream random,
+            List<FightBattleStatusSkillInvocation> configuredTriggerSkills)
+        {
             foreach (FightBattleStatusStateTrigger trigger in status.HpLimitStatuses)
                 ApplyThresholdStatus(unit, status, trigger, catalog, units, random);
             foreach (FightBattleStatusStateTrigger trigger in status.HpLimitSkills)
@@ -1507,9 +1518,6 @@ namespace Zjcs.Combat.Official
                         ApplyAroundInvoke(unit, status, invoke, catalog, units, random,
                             configuredTriggerSkills);
                 }
-            status.HpLimitTriggeredCount++;
-            if (status.HpLimitAutoRemove) FightStatusLifecycle.End(unit, status);
-            return true;
         }
 
         private static int ApplyAroundInvoke(FightBattleUnitState owner,

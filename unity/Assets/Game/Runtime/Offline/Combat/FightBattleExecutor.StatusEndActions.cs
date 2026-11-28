@@ -12,6 +12,16 @@ namespace Zjcs.Combat.Official
                 || !FightStatusLifecycle.AllowsEndAction(ended)
                 || !statusCatalog.TryReadOwnStatusEndActions(ended.ClassId, out bool checkAlive,
                     out var skills, out var statuses) || checkAlive && !owner.IsAlive) return;
+            // SpectralRevival's description exempts a battle already won from its
+            // end-of-form death. Use the same result predicate as final settlement,
+            // including future waves, without finishing the step prematurely.
+            if (ended.ActionType == 71)
+            {
+                var outcome = EvaluateOutcome(turns.GlobalRound());
+                if (owner.Side == 1 ? outcome.Won
+                    : outcome.Finished && !outcome.Won && !outcome.Invalid
+                        && (outcome.Reason == 2 || outcome.Reason == FightBattleResultRules.GuardFailedReason)) return;
+            }
             ApplyComponentStatuses(ended, statuses, owner, owner);
             var invocations = new List<FightBattleStatusSkillInvocation>();
             foreach (var trigger in skills)

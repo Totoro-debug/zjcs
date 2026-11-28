@@ -412,3 +412,15 @@ scripts/prepare_repelling_wind_status_graphs.py -text
 
 # Native HUD texture payloads use the existing Git LFS mechanism.
 unity/Assets/Official/Combat/HUD/Images/*.texture2d.asset filter=lfs diff=lfs merge=lfs -text
+
+# Preserve the original Shadow Revenge graph and serialized view bindings.
+unity/Assets/Official/Combat/ShadowRevengeStatusGraphs/** -text whitespace=-blank-at-eol
+unity/Assets/Official/Combat/ShadowRevengeStatusGraphs.meta -text
+unity/Assets/Game/Resources/Combat/shadow-revenge-current-status-graphs* -text
+unity/Assets/Game/Runtime/Presentation/Combat/Shaders/ShadowRevengeStatus_* -text
+unity/Assets/Game/Runtime/Official/BattleGridItemEntities/MyFightStatusDamageGetType.cs* -text
+assets/reference/battle-animation/shadow-revenge-current-status-graphs-source-manifest.json -text
+scripts/prepare_shadow_revenge_status_graphs.py -text
+
+# Native HUD texture payloads use the existing Git LFS mechanism.
+unity/Assets/Official/Combat/HUD/Images/*.texture2d.asset filter=lfs diff=lfs merge=lfs -text

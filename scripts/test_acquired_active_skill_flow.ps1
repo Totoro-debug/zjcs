@@ -134,6 +134,27 @@ function Assert-AcquiredPassiveFlowEvidence([string]$Run, [int]$PassiveId) {
         }
         return
     }
+    if ($PassiveId -eq 10586) {
+        foreach ($file in @('companion-shadow-revenge-form-checkpoint.json',
+            'companion-shadow-revenge-death-checkpoint.json','companion-shadow-revenge-receipt.json',
+            'acquired-active-ui-passive-battle.png')) {
+            if (-not (Test-Path -LiteralPath (Join-Path $Run $file))) { throw 'Missing actual spectral form, death or restoration evidence.' }
+        }
+        $receipt = Get-Content (Join-Path $Run 'companion-shadow-revenge-receipt.json') -Raw | ConvertFrom-Json
+        if ($receipt.forms -ne 1 -or ($receipt.immuneHits -lt 1 -and $receipt.protectedSteps -lt 1) -or $receipt.comparisons -lt 1 -or
+            -not $receipt.forcedDeath -or -not $receipt.restored -or -not $receipt.captured) {
+            throw 'Shadow Revenge did not verify its actual fatal response, cultivated damage, original form and direct death.'
+        }
+        $form = Get-Content (Join-Path $Run 'companion-shadow-revenge-form-checkpoint.json') -Raw | ConvertFrom-Json
+        $owner = $form.checkpoint.Units | Where-Object Id -eq 1
+        $clock = ($owner.Statuses | Where-Object ClassId -eq 24301).Components.GlobalRoundUpdate
+        $condition = @($clock.Conditions | Where-Object { $_.Duration -and $_.Round -eq 4 -and $_.Relation -eq 2 })
+        if (-not $clock.RulesSupported -or -not $clock.IncludeApplicationRound -or
+            $clock.StartedGlobalRound -lt 1 -or $condition.Count -ne 1) {
+            throw 'Shadow Revenge did not persist the confirmed inclusive global-round clock and original condition.'
+        }
+        return
+    }
     if ($PassiveId -eq 10581) {
         foreach ($file in @('companion-cultivated-save.json','companion-potential-rebirth-checkpoint.json',
             'companion-potential-rebirth-receipt.json','acquired-active-ui-passive-battle.png')) {

@@ -300,7 +300,7 @@ namespace Zjcs.Presentation.Home
             click(FlameFlowButton(value => value.name == "StageDamageTestBtn"));
             yield return new WaitForSecondsRealtime(.5f);
             var settings = FindObjectsOfType<Transform>().Single(value => value.name == "damage_test");
-            if (manaBurst || abyssalHand || passiveCompanion == 10609 || warlockWater || warlockMeteor || passiveCompanion == 10545)
+            if (manaBurst || abyssalHand || passiveCompanion == 10609 || passiveCompanion == 10586 || warlockWater || warlockMeteor || passiveCompanion == 10545)
             {
                 int formation = passiveCompanion == 10545 || manaBurst || abyssalHand ? 2 : warlockWater || warlockMeteor ? 4 : 3;
                 var dropdown = settings.GetComponentsInChildren<Zjcs.Official.WorldUI.WorldUIDropdown>().Single();
@@ -319,7 +319,7 @@ namespace Zjcs.Presentation.Home
                 var choice = settings.GetComponentsInChildren<Toggle>().Single(value =>
                     value.transform.parent.name == "ToggleText" && value.GetComponentsInParent<Transform>()
                         .Any(parent => parent.name == setting));
-                if (setting == "MonsterHp" && (waterBlade || soulPiercer || chaosRune || rockSummon || sageDarkBlast || passiveCompanion == 10545))
+                if (setting == "MonsterHp" && (waterBlade || soulPiercer || chaosRune || rockSummon || sageDarkBlast && passiveCompanion != 10586 || passiveCompanion == 10545))
                     choice = settings.GetComponentsInChildren<Toggle>().Single(value => value != choice
                         && value.GetComponentsInParent<Transform>().Any(parent => parent.name == setting));
                 if (setting == "MonsterHurt" && (overloadProtection || psychicWard || passiveCompanion == 10580 || passiveCompanion == 10600 || passiveCompanion == 10590))
@@ -1210,6 +1210,11 @@ namespace Zjcs.Presentation.Home
                         lightScorchStatusCaptured = true;
                     }
                 }
+                if (passiveCompanion == 10586 && !capturedPassive && IsNativeSkillParticleVisible("playable_24301"))
+                {
+                    yield return CaptureAcquiredActive(output, "passive-battle");
+                    capturedPassive = true;
+                }
                 if (passiveCompanion == 10581 && !capturedPassive && potentialRebirth.cures > 0
                     && IsNativeSkillParticleVisible("playable11770"))
                 {
@@ -1495,6 +1500,7 @@ namespace Zjcs.Presentation.Home
             if (passiveCompanion == 10605) CompleteAcquiredIceGuardian(capturedPassive);
             if (passiveCompanion == 10581) CompleteAcquiredPotentialRebirth(capturedPassive);
             if (passiveCompanion == 10577) CompleteAcquiredLightScorch(capturedPassive);
+            if (passiveCompanion == 10586) CompleteAcquiredShadowRevenge(capturedPassive, output);
             if (passiveCompanion == 10566) CompleteAcquiredRepellingWind(capturedPassive);
             Require(passiveCompanion != 10604 || capturedPassive
                 && File.Exists(Path.Combine(output, "companion-quick-casting-checkpoint.json")),

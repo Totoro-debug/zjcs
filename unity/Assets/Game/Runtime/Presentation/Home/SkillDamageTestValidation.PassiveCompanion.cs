@@ -47,6 +47,7 @@ namespace Zjcs.Presentation.Home
             supported |= active == 10008 && player.Wardrobe.Profession == 7 && itemId == 10545;
             supported |= active == 10093 && player.Wardrobe.Profession == 13 && itemId == 10604;
             supported |= active == 10103 && player.Wardrobe.Profession == 17 && itemId == 10528;
+            supported |= active == 10103 && player.Wardrobe.Profession == 17 && itemId == 10586;
             supported |= active == 10064 && player.Wardrobe.Profession == 16 && itemId == 10585;
             Require(supported && source.Player.Wardrobe.Profession == player.Wardrobe.Profession
                 && source.Player.Level == player.Level && source.Player.SubRank == player.SubRank
@@ -87,6 +88,7 @@ namespace Zjcs.Presentation.Home
             if (itemId == 10519) PrepareAcquiredWildBladeSiphon(actor);
             if (itemId == 10574) PrepareAcquiredJudgmentBlade();
             if (itemId == 10590) PrepareAcquiredSoulGuardian(actor);
+            if (itemId == 10586) PrepareAcquiredShadowRevenge(actor);
         }
 
         private static void VerifyAcquiredPassiveStep(FightBattleStepEvent step, FightBattleCheckpoint checkpoint,
@@ -95,6 +97,11 @@ namespace Zjcs.Presentation.Home
             ref int fireLifeCures)
         {
             if (itemId == 10585) return;
+            if (itemId == 10586)
+            {
+                VerifyAcquiredShadowRevengeStep(step, checkpoint, output);
+                return;
+            }
             if (itemId == 10570) return;
             if (itemId == 10527) return;
             if (itemId == 10545)

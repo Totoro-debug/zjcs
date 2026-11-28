@@ -164,6 +164,7 @@ namespace Zjcs.Combat.Official
             if (status != null) FightStatusLifecycle.Initialize(status, StatusClockRound(status));
             RecordGridStatus(owner, status, FightBattleGridViewEventKind.StatusStart);
             RecordStatusView(owner, status, FightBattleStatusViewEventKind.Start);
+            StartConfiguredDeathStatus(owner, status);
             RefreshShieldAttackPresence(owner, status);
             var context = movementStartContext;
             if (context == null || statusCatalog == null || status == null
@@ -213,6 +214,38 @@ namespace Zjcs.Combat.Official
             float delay = 0f;
             ExecuteConfiguredStatusSkills(invocations, context.Casts, context.DamageEvents,
                 context.Movements, ref delay, out float duration, out float actionDuration);
+            context.Duration = Math.Max(context.Duration, Math.Max(delay, duration));
+            context.ActionDuration = Math.Max(context.ActionDuration, actionDuration);
+        }
+
+        private void StartConfiguredDeathStatus(FightBattleUnitState owner, FightBattleStatusState status)
+        {
+            if (owner == null || status == null || !status.HasDieComponent || owner.Hp <= 0) return;
+            // Original FightStatusDieComponent.Start calls SetHp(0) directly, bypassing
+            // damage, shields and every fatal-damage lower-limit listener.
+            owner.Hp = 0;
+            owner.HpUpdated?.Invoke(owner);
+            var context = movementStartContext;
+            if (context == null) { SynchronizeDeathForbidden(owner); return; }
+            float delay = Math.Max(0f, context.StatusStartTime), duration = 0f, actionDuration = -1f;
+            ExecuteRoleDeathSkills(owner, delay, context.Casts, context.DamageEvents,
+                context.Movements, ref delay, ref duration, ref actionDuration);
+            if (owner.Hp <= 0)
+            {
+                var killer = ResolveUnit(FightBattleStatusOrigin.Resolve(status).UnitId);
+                var invocations = new System.Collections.Generic.List<FightBattleStatusSkillInvocation>();
+                FightStatusTriggerRuntime.ApplyKillSkills(killer, owner,
+                    statusCatalog?.GetStatusApplicationSkillContext(status.RootSkillId), units,
+                    statusCatalog, random, invocations);
+                if (invocations.Count > 0)
+                {
+                    ExecuteConfiguredStatusSkills(invocations, context.Casts, context.DamageEvents,
+                        context.Movements, ref delay, out float nestedDuration, out float nestedActionDuration);
+                    duration = Math.Max(duration, nestedDuration);
+                    actionDuration = Math.Max(actionDuration, nestedActionDuration);
+                }
+            }
+            SynchronizeTurn(owner);
             context.Duration = Math.Max(context.Duration, Math.Max(delay, duration));
             context.ActionDuration = Math.Max(context.ActionDuration, actionDuration);
         }

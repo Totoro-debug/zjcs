@@ -237,6 +237,7 @@ namespace Zjcs.Combat.Official
                 EndActionReasons = template.EndActionReasons,
                 ActionType = template.ActionType,
                 HasBackToLifeComponent = template.HasBackToLifeComponent,
+                HasDieComponent = template.HasDieComponent,
                 SkillReplay = template.SkillReplay?.Copy(),
                 DurationRound = template.DurationRound,
                 CurDurationRound = template.DurationRound,

@@ -208,7 +208,9 @@ namespace Zjcs.Presentation.Combat
                     new OfficialBattleStatusPlayback.CatalogReplacement("Combat/star-burst-current-graphs",
                         "Combat/light-scorch-current-status-graphs", 24234),
                     new OfficialBattleStatusPlayback.CatalogReplacement("Combat/first-promotion-statuses",
-                        "Combat/extinction-blade-current-status-graphs", 24113) },
+                        "Combat/extinction-blade-current-status-graphs", 24113),
+                    new OfficialBattleStatusPlayback.CatalogReplacement("Combat/first-promotion-statuses",
+                        "Combat/shadow-revenge-current-status-graphs", 24000) },
                 "Combat/first-promotion-statuses", "Combat/additional-statuses", "Combat/profession-statuses",
                 "Combat/profession-current-graphs", "Combat/conqueror-current-graphs", "Combat/fear-current-graphs",
                 "Combat/standfast-soul-current-graphs", "Combat/tactical-adaptation-current-graphs",
@@ -236,6 +238,7 @@ namespace Zjcs.Presentation.Combat
                 "Combat/summon-fury-current-status-graphs",
                 "Combat/extra-healing-current-status-graphs",
                 "Combat/doom-link-current-status-graphs",
+                "Combat/shadow-revenge-current-status-graphs",
                 "Combat/potential-rebirth-current-status-graphs", "Combat/quick-casting-current-status-graphs",
                 "Combat/light-scorch-current-status-graphs", "Combat/divine-thunder-current-status-graphs", "Combat/ice-guardian-current-status-graphs", "Combat/water-vortex-current-status-graphs",
                 "Combat/repelling-wind-current-status-graphs");

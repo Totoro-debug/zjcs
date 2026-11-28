@@ -16,7 +16,8 @@ namespace Zjcs.Combat.Official
             // holder's live properties before any configured HP-limit skill runs.
             FightStatusTriggerRuntime.RecalculateCurrentHpStackSources(owner, statusCatalog, random);
             RebuildBattleProperties();
-            var invocations = FightStatusTriggerRuntime.CollectHpLimitSkills(owner, source, units, random);
+            var invocations = FightStatusTriggerRuntime.CollectHpLimitResponses(owner, source,
+                statusCatalog, units, random);
             foreach (var invocation in invocations) invocation.Delay = Math.Max(0f, hitDelay);
             ExecuteConfiguredStatusSkills(invocations, casts, damageEvents, movements, ref delay,
                 out float recoveryDuration, out float recoveryActionDuration);
@@ -27,13 +28,15 @@ namespace Zjcs.Combat.Official
 
     public static partial class FightStatusTriggerRuntime
     {
-        internal static List<FightBattleStatusSkillInvocation> CollectHpLimitSkills(
+        internal static List<FightBattleStatusSkillInvocation> CollectHpLimitResponses(
             FightBattleUnitState owner, FightBattleStatusState source,
+            FightOfficialCombatCatalog catalog,
             IReadOnlyList<FightBattleUnitState> units, FightRandomStream random)
         {
             var result = new List<FightBattleStatusSkillInvocation>();
-            foreach (var trigger in source.HpLimitSkills)
-                AppendThresholdSkill(owner, source, trigger, random, result, null, units);
+            // Fatal settlement already consumed the listener once. Its statuses,
+            // skills and invokes share the ordinary HP-limit response order.
+            ApplyHpLimitResponses(owner, source, catalog, units, random, result);
             return result;
         }
     }

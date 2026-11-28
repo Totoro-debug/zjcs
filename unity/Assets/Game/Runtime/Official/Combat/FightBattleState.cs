@@ -881,6 +881,7 @@ namespace Zjcs.Combat.Official
         public int StatusType;
         public int ActionType;
         public bool HasBackToLifeComponent;
+        public bool HasDieComponent;
         public FightBattleStatusReplayState SkillReplay;
         // Official FightStatusComponentInfo base fields. DurationRound < 0 means infinite.
         public int DurationRound;

@@ -55,7 +55,8 @@ namespace Zjcs.Combat.Official
                 ridiculeTargetId = RidiculeSourceId(actor);
             foreach (FightBattleUnitState unit in units)
             {
-                if (!IsSelectable(unit) || IsCureBlockedByRole(unit, skill)
+                if (!IsSelectable(unit) || IsExcludedPrimaryAttackTarget(actor, unit)
+                    || IsCureBlockedByRole(unit, skill)
                     || IsHiddenFromEnemySelection(actor, unit) || HasIgnoredStatus(unit, skill)
                     || IsActionBlockedByStatus(unit, skill == null ? null
                         : skill.BlockingTargetActionTypes)) continue;
@@ -692,6 +693,18 @@ namespace Zjcs.Combat.Official
                 else if (rightIndex >= 0) return 1;
             }
             return Compare(left, right, skill);
+        }
+
+        private static bool IsExcludedPrimaryAttackTarget(FightBattleUnitState actor,
+            FightBattleUnitState target)
+        {
+            if (actor == null || target == null || actor.Side == target.Side) return false;
+            // SpectralRevival (71) forbids an enemy's primary selection only.
+            // Scope collection, friendly support, occupancy and own turns keep their normal rules.
+            foreach (var status in target.Statuses)
+                if (status != null && status.ActionType == 71
+                    && status.ForbiddenType == 0 && status.StackCount > 0) return true;
+            return false;
         }
 
         private static bool IsCureBlockedByRole(FightBattleUnitState unit, FightBattleSkillDefinition skill)

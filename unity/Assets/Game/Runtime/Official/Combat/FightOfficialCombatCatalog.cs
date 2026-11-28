@@ -1137,6 +1137,7 @@ namespace Zjcs.Combat.Official
                     && Bool(Component(components, "StatusEndComponent"), "RemoveApplyEntity"),
                 ActionType = action == null ? 0 : Int(action, "ActionType"),
                 HasBackToLifeComponent = HasBackToLifeComponent(classId),
+                HasDieComponent = Component(components, "FightStatusDieComponent") != null,
                 HasLogicComponent = logicComponent != null,
                 LogicDefinitionResolved = logicComponent != null
                     && logicComponent.TryGetValue("Triggers", out object logicTriggers)

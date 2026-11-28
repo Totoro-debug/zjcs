@@ -12,15 +12,44 @@ namespace Zjcs.Combat.Official
         public int MaxInvokeCount;
         public int InvokeCount;
         public bool StartChecked;
+        public bool IncludeApplicationRound;
+        public int StartedGlobalRound = -1;
         public int LastGlobalRound = -1;
+        public List<FightBattleGlobalRoundCondition> Conditions = new List<FightBattleGlobalRoundCondition>();
         public List<FightBattleStatusCooldownInvoke> Invokes = new List<FightBattleStatusCooldownInvoke>();
 
         public FightBattleStatusGlobalRoundUpdateState Copy()
         {
             var copy = (FightBattleStatusGlobalRoundUpdateState)MemberwiseClone();
+            copy.Conditions = Conditions.ConvertAll(value => new FightBattleGlobalRoundCondition {
+                Round = value.Round, Duration = value.Duration, Relation = value.Relation });
             copy.Invokes = Invokes.ConvertAll(value => new FightBattleStatusCooldownInvoke {
                 Target = value.Target, Change = value.Change });
             return copy;
+        }
+    }
+
+    [Serializable]
+    public sealed class FightBattleGlobalRoundCondition
+    {
+        public int Round;
+        public bool Duration;
+        public int Relation;
+
+        public bool Matches(int currentRound, int startedRound, bool includeApplicationRound = false)
+        {
+            if (Round < 0) return true;
+            long value = Duration ? Math.Max(0L, (long)currentRound - startedRound
+                + (includeApplicationRound ? 1L : 0L)) : currentRound;
+            switch (Relation) // Common.ContrastiveRelation, retaining the original enum values.
+            {
+                case 0: return value == Round;
+                case 1: return value >= Round;
+                case 2: return value > Round;
+                case 3: return value <= Round;
+                case 4: return value < Round;
+                default: throw new InvalidOperationException("Unsupported global-round comparison.");
+            }
         }
     }
 
@@ -40,9 +69,19 @@ namespace Zjcs.Combat.Official
                 TryAtStart = Bool(source, "TryAtStart"),
                 RemoveWhenNotEnoughTimes = Bool(source, "RemoveWhenNotEnoughTimes"),
                 MaxInvokeCount = Int(source, "MaxInvokeCount", -1),
-                RulesSupported = FieldArray(source, "Conditions").Count == 0
-                    && FieldArray(source, "StatusCfgs").Count == 0 && FieldArray(source, "Skills").Count == 0
+                RulesSupported = FieldArray(source, "StatusCfgs").Count == 0 && FieldArray(source, "Skills").Count == 0
             };
+            foreach (object value in FieldArray(source, "Conditions"))
+            {
+                var condition = Object(value, "global round status condition");
+                int relation = Int(condition, "ContrastiveRelation", 3);
+                if (StringField(condition, "_type") != "StatusSkillConditionGlobalRoundSetting"
+                    || Int(condition, "ConditionType") != 5 || relation < 0 || relation > 4)
+                { result.RulesSupported = false; continue; }
+                result.Conditions.Add(new FightBattleGlobalRoundCondition {
+                    Round = Int(condition, "GlobalRound", -1),
+                    Duration = Bool(condition, "DurationRound", true), Relation = relation });
+            }
             foreach (object value in FieldArray(source, "InvokeList"))
             {
                 var invoke = Object(value, "global round status invocation");
@@ -62,7 +101,7 @@ namespace Zjcs.Combat.Official
         {
             var info = status?.Components?.GlobalRoundUpdate;
             return owner != null && !owner.Ended && info != null && info.RulesSupported
-                && !info.StartChecked && info.TryAtStart;
+                && !info.StartChecked;
         }
 
         private int StartGlobalRoundStatus(FightBattleUnitState owner, FightBattleStatusState status)
@@ -70,7 +109,9 @@ namespace Zjcs.Combat.Official
             var info = status?.Components?.GlobalRoundUpdate;
             if (info == null || info.StartChecked) return 0;
             info.StartChecked = true;
-            info.LastGlobalRound = turns.GlobalRound();
+            // Confirmed offline Shadow Revenge duration counts its application round.
+            info.IncludeApplicationRound = status.ClassId == 24301;
+            info.StartedGlobalRound = info.LastGlobalRound = turns.GlobalRound();
             return info.TryAtStart ? InvokeGlobalRoundStatus(owner, status) : 0;
         }
 
@@ -80,6 +121,9 @@ namespace Zjcs.Combat.Official
             if (info == null || !info.RulesSupported || owner == null || owner.Ended
                 || status.ForbiddenType != 0 || !owner.Statuses.Contains(status)) return 0;
             if (info.MaxInvokeCount >= 0 && info.InvokeCount >= info.MaxInvokeCount) return 0;
+            foreach (var condition in info.Conditions)
+                if (!condition.Matches(info.LastGlobalRound, info.StartedGlobalRound,
+                    info.IncludeApplicationRound)) return 0;
             info.InvokeCount++;
             foreach (var invoke in info.Invokes)
             {

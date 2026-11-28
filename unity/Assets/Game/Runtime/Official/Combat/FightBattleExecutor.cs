@@ -3095,12 +3095,14 @@ namespace Zjcs.Combat.Official
 
         private void UpdateOutcome(int round)
         {
+            checkpoint.Outcome = EvaluateOutcome(round);
+            checkpoint.Finished = checkpoint.Outcome.Finished;
+        }
+
+        private FightBattleOutcome EvaluateOutcome(int round)
+        {
             if (checkpoint.ResultRules != null)
-            {
-                checkpoint.Outcome = checkpoint.ResultRules.Evaluate(checkpoint, round);
-                checkpoint.Finished = checkpoint.Outcome.Finished;
-                return;
-            }
+                return checkpoint.ResultRules.Evaluate(checkpoint, round);
             long playerHp = RequiredUnit(1).Hp;
             long enemyHp = 0;
             long enemyMax = 0;
@@ -3133,10 +3135,9 @@ namespace Zjcs.Combat.Official
             // global round limit. Reason 4 distinguishes it from the global timeout (reason 3).
             bool playerRoundLimit = checkpoint.IsPlayerRoundLimit && checkpoint.PlayerRoundLimit > 0
                 && RequiredUnit(1).SkillState.Round >= checkpoint.PlayerRoundLimit;
-            checkpoint.Finished = victory || defeated || timeout || playerRoundLimit;
-            checkpoint.Outcome = new FightBattleOutcome
+            return new FightBattleOutcome
             {
-                Finished = checkpoint.Finished,
+                Finished = victory || defeated || timeout || playerRoundLimit,
                 Won = victory,
                 Reason = victory ? 1 : defeated ? 2 : timeout ? 3 : playerRoundLimit ? 4 : 0,
                 Round = round,
