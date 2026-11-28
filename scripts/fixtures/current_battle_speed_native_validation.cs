@@ -32,6 +32,7 @@ public sealed class CurrentBattleSpeedNativeValidationRunner:MonoBehaviour
     IEnumerator Check()
     {
         var catalog=CurrentBattleSpeedContextChecks.Run();
+        CurrentBattleSpeedHistoryChecks.Run();
         float oldScale=Time.timeScale;
         var host=new GameObject("Current speed source state");
         var canvasObject=new GameObject("Native speed canvas",typeof(RectTransform),typeof(Canvas),typeof(CanvasScaler),typeof(GraphicRaycaster));

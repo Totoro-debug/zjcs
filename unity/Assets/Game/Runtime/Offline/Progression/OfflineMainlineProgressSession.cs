@@ -58,6 +58,7 @@ namespace Zjcs.Offline.Progression
         public string CharacterName = string.Empty;
         public bool CharacterCreated;
         public bool HasManualMeetNpc;
+        public OfflineBattleSpeedProgress BattleSpeed = new OfflineBattleSpeedProgress();
         public int InitialWeaponType;
         public string GuildName = string.Empty;
         public List<OfflineItemStack> Inventory = new List<OfflineItemStack>();
