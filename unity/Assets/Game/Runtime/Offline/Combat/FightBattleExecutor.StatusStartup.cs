@@ -113,6 +113,9 @@ namespace Zjcs.Combat.Official
             if (ended != null) ended.StackChanged = null;
             statusMutex.Remove(owner, ended);
             FightStatusTriggerRuntime.RemoveMoveRangeChildren(owner, ended, units);
+            if (owner != null && owner.Ended)
+                foreach (var remaining in new System.Collections.Generic.List<FightBattleStatusState>(owner.Statuses))
+                    FightStatusTriggerRuntime.RemoveMoveRangeChildren(owner, remaining, units);
             if (statusCatalog != null && ended != null && ended.HasPropertyComponent)
                 FightStatusPropertyRuntime.RebuildAll(units, statusCatalog, formula);
             RefreshShieldAttackPresence(owner, ended);

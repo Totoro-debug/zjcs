@@ -241,7 +241,7 @@ namespace Zjcs.Presentation.Combat
                 "Combat/shadow-revenge-current-status-graphs",
                 "Combat/potential-rebirth-current-status-graphs", "Combat/quick-casting-current-status-graphs",
                 "Combat/light-scorch-current-status-graphs", "Combat/divine-thunder-current-status-graphs", "Combat/ice-guardian-current-status-graphs", "Combat/water-vortex-current-status-graphs",
-                "Combat/repelling-wind-current-status-graphs");
+                "Combat/repelling-wind-current-status-graphs", "Combat/frenzy-totem-current-status-graphs");
             statusViews.Restore();
         }
 

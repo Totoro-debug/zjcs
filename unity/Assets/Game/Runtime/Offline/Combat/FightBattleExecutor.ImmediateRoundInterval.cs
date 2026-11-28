@@ -2,10 +2,10 @@ namespace Zjcs.Combat.Official
 {
     public sealed partial class FightBattleExecutor
     {
-        // Confirmed offline timing for Battlecry's original 24384 component:
+        // Confirmed offline timing for Battlecry 24384 and Frenzy Totem 24387:
         // advance the next action when applied, without another round-start advance.
         private static bool AdvancesOnApplication(FightBattleStatusState status)
-            => status?.ClassId == 24384;
+            => status?.ClassId == 24384 || status?.ClassId == 24387;
 
         private static bool AllowsRoleBuffRecipient(FightBattleSkillDefinition skill,
             FightBattleUnitState owner)

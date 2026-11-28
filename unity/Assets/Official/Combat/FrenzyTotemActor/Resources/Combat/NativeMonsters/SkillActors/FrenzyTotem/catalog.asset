@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Name: Original full-binary battle monsters
+  m_EditorClassIdentifier: ''
+  m_Script: {fileID: 11500000, guid: 7c82caa682647b14ebcfc2dc80b360c8, type: 3}
+  inventory: {fileID: 4900000, guid: 97d46a40bd38552e853980cb97770d40, type: 3}
+  shader: {fileID: 4800000, guid: 77dcaf7657775410a8742b426af786b2, type: 3}
+  shaderBindings: []
+  bindings:
+  - File: 3190/model.bytes
+    Asset: {fileID: 4900000, guid: 1ff49cfec006581886f247616e856299, type: 3}
+  - File: animators/AppearanceAssets/Summons/summons_3190/block_01.anim
+    Asset: {fileID: 7400000, guid: a1f7a1dd19c6ed63710cf8d81bc00060, type: 2}
+  - File: animators/AppearanceAssets/Summons/summons_3190/die_01.anim
+    Asset: {fileID: 7400000, guid: 8469d31570a2e19142988c874adb7983, type: 2}
+  - File: animators/AppearanceAssets/Summons/summons_3190/floating_01.anim
+    Asset: {fileID: 7400000, guid: 3e1b502f325b5557f7ba79135c3bddc1, type: 2}
+  - File: animators/AppearanceAssets/Summons/summons_3190/generate_01.anim
+    Asset: {fileID: 7400000, guid: 1e55a1dfd75d3797cae343bba133c0c5, type: 2}
+  - File: animators/AppearanceAssets/Summons/summons_3190/hit_01.anim
+    Asset: {fileID: 7400000, guid: c3216926f3fa25788a12e6ad77370572, type: 2}
+  - File: animators/AppearanceAssets/Summons/summons_3190/hit_02.anim
+    Asset: {fileID: 7400000, guid: 890605533887bcb797d17dbc0902b64b, type: 2}
+  - File: animators/AppearanceAssets/Summons/summons_3190/idle_01.anim
+    Asset: {fileID: 7400000, guid: 0308782b8b7d9e08bf45d6fa889b4c92, type: 2}
+  - File: animators/AppearanceAssets/Summons/summons_3190/skill_01.anim
+    Asset: {fileID: 7400000, guid: 463405044be8553afcd3e9c4056c2dae, type: 2}
+  - File: animators/AppearanceAssets/Summons/summons_3190/stun_01.anim
+    Asset: {fileID: 7400000, guid: 19ceacf815ef891c8769a67df5bc5722, type: 2}
+  - File: animators/AppearanceAssets/Summons/summons_3190/summons_3190_Controller.controller
+    Asset: {fileID: 9100000, guid: 8d9cdaa0ec47a2479383ef7328e66ed7, type: 2}
+  - File: textures/47d44cb418c9b8b15b931c893e649144675bbe58707e9c9c41534c501e64cba5.asset
+    Asset: {fileID: 2800000, guid: 4952cfc50f4c542d865ce363f9738233, type: 2}
+  - File: textures/87eec55ac622d4084ca884b0b3470d8748f0ff36cacec305425fa44975de58a4.asset
+    Asset: {fileID: 2800000, guid: 50b9e454899152058c89b093ec3ac981, type: 2}
+  presentationResourceRoot: Combat/NativeMonsters/SkillActors/FrenzyTotem
+  replacesCommonCatalog: {fileID: 11400000, guid: 457a275f17af5d0ea34b364411944141, type: 2}
+  replacesCommonEntities:
+  - 3190

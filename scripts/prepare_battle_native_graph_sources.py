@@ -60,6 +60,7 @@ def main():
         'repelling-wind-current-skill-graphs',
         'final-shadow-current-skill-graphs',
         'water-summon-current-skill-graphs',
+        'frenzy-totem-current-skill-graphs',
     )
     receipts = {
         'skill-native-graphs': 'skill-native-graph-assets-source-manifest',

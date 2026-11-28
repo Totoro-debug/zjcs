@@ -1,0 +1,58 @@
+{
+  "entities": [
+    3190,
+    12060,
+    12061,
+    12062,
+    12063,
+    19810,
+    24008,
+    24193,
+    24387,
+    25107,
+    56790,
+    56791,
+    56792,
+    56793,
+    19811
+  ],
+  "rule_pack_fragments": [
+    "FightMonster_part1.g.bytes",
+    "FightSkill_part101.g.bytes",
+    "FightSkill_part2339.g.bytes",
+    "FightSkill_part491.g.bytes",
+    "FightSkill_part701.g.bytes",
+    "FightSkill_part709.g.bytes",
+    "FightSkill_part720.g.bytes",
+    "FightSkill_part755.g.bytes"
+  ],
+  "visibility_bundles": [
+    56790
+  ],
+  "scope_numeric": true,
+  "summon_inheritance_entities": [
+    3190
+  ],
+  "current_managed_views": true,
+  "runtime_rule_packs": [
+    "unity/Assets/Game/Resources/Combat/SkillRules/10080.json"
+  ],
+  "code": [
+    "FightSkillComponentInfo",
+    "FightHitSummonComponentInfo",
+    "FightHitCustomTargetComponentInfo",
+    "FightHitRandomTargetComponentInfo",
+    "FightHitFixedComponentInfo",
+    "FightDamageComponentInfo",
+    "FightStatusMoveRangeComponentInfo",
+    "BattleFormulaHandler"
+  ],
+  "current_native_receipts": [
+    "assets/reference/battle-animation/frenzy-totem-current-skill-graphs-source-manifest.json",
+    "assets/reference/battle-animation/frenzy-totem-current-status-graphs-source-manifest.json",
+    "assets/reference/battle-animation/common-movement-current-skill-graphs-source-manifest.json"
+  ],
+  "baseline_rule_packs": [
+    "unity/Assets/Game/Resources/Combat/SkillRules/10071.json"
+  ]
+}

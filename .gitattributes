@@ -441,3 +441,9 @@ unity/Assets/Official/Combat/WaterSummonActor.meta -text whitespace=cr-at-eol,-b
 unity/Assets/Game/Runtime/Offline/BattleSpeedUI/** text eol=crlf whitespace=cr-at-eol
 unity/Assets/Game/Runtime/Offline/BattleSpeedUI.meta text eol=crlf
 assets/reference/battle-hud/current-speed-context-source-manifest.json text eol=crlf
+
+# Preserve the original Frenzy Totem actor and status prefab payloads.
+unity/Assets/Official/Combat/FrenzyTotemActor/** -text whitespace=cr-at-eol,-blank-at-eol
+unity/Assets/Official/Combat/FrenzyTotemActor.meta -text whitespace=cr-at-eol,-blank-at-eol
+unity/Assets/Official/Combat/FrenzyTotemStatusGraphs/** -text whitespace=cr-at-eol,-blank-at-eol
+unity/Assets/Official/Combat/FrenzyTotemStatusGraphs.meta -text whitespace=cr-at-eol,-blank-at-eol
