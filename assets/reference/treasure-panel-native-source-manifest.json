@@ -197,13 +197,20 @@
     ".tools/source-packages/current/911_156995/home-treasure-ui-native/native-export/ExportedProject/Assets/Image/UI/ItemQuality/ItemQuality_Atlas/ImgRelic_StarMul.asset": "5f639a6bbbd7cf8525f66c96ac667c23bc50c0a5f4e6767175a8f25a3c460683",
     ".tools/source-packages/current/911_156995/home-treasure-ui-native/native-export/ExportedProject/Assets/Animation/UI/Star_Twinkle_Off.anim": "c8d879669025cb226f0e457c7d1436321af59d11d59c79053bf4814ca5c92555",
     ".tools/source-packages/current/911_156995/home-treasure-ui-native/native-export/ExportedProject/Assets/Animation/UI/Star_Twinkle_On.anim": "a3cf8c2e8b1b9b336ed10bb1705e643d61c47d998f660702a104a6b51ebb6b00",
+    ".tools/source-packages/current/911_156995/code-manifest.json": "a47317188c8d1f947b56ff1af73b4cd811a079860799915cf9103603afc200e9",
+    ".tools/source-packages/current/911_156995/client-decompilation-manifest.json": "d18ccfe361df375cbea9f8e44a40f67e76bf0b0af3e49533376b21d6aa95e9d5",
+    ".tools/source-packages/current/911_156995/official-code/client-source/ItemIcon.cs": "b2bd1ddd43a412dce54808821e5895953a0b693708ad82d6ee4a3a74020901f2",
+    ".tools/source-packages/current/911_156995/official-code/client-source/ItemIconTreasure.cs": "b75af50e6e53494b8888741f9aa3e51433a43f2acabcded594e57189f58d7bd2",
+    ".tools/source-packages/current/911_156995/official-code/client-source/ItemIconTreasurePanel.cs": "d6684a0e98190c0fba0d353c9f52eb1144ae7bf6df277d744a435136a37c1387",
+    ".tools/source-packages/current/911_156995/official-code/client-source/ItemIconTreasurePiece.cs": "006c2212b2f6971fb09a6f1be38f6c7991dd069337cbd45eb6b47888db205c51",
+    ".tools/source-packages/current/911_156995/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
     "unity/Assets/Game/Runtime/Official/ProfessionUI/ItemIconAttachmentConfig.cs": "1cd869a81485f11c86161ca7239725be93a289dda0e79f7ca099ec2a36adcec8",
     "unity/Assets/Game/Runtime/Official/ProfessionUI/ItemIconAttachmentConfig.cs.meta": "d38df13c60578f9afe33c0c79659dff03c675f931c160b010919a7b8286888a3",
     "unity/Assets/Game/Runtime/Offline/ProfessionUI/OfflineProfessionImageCatalog.cs": "96b0f859ff834b5bdf6e8ff8312e7ed9332550571a09eb5c52228ebf3ccfe915",
     "unity/Assets/Game/Runtime/Offline/ProfessionUI/OfflineProfessionImageCatalog.cs.meta": "ca99072f583f870732573cb8397c064291deafdc86a1674f2f947ccb24797447",
     "unity/Assets/Game/Runtime/Offline/TreasureUI/OfflineTreasureSlotsAssets.cs": "3b965f3cd41c81a1a974820db0b6330fd803b1d9ff62a7ba11ffb3e84a209cd5",
     "unity/Assets/Game/Runtime/Offline/TreasureUI/OfflineTreasureSlotsAssets.cs.meta": "fc5d4f0ddf7acda9662a1148aa2d3b8735ce39783b190305969376203447a519",
-    "scripts/prepare_treasure_panel_native.py": "4502f77fd58861baa31f1ac463aba167e5a1616bf8d37239349cecd733596853",
+    "scripts/prepare_treasure_panel_native.py": "a6181e23e7652ed9fc3d3dc8142f844cb185919dbc81238ec9cd2cc04fa7c6c6",
     "scripts/prepare_treasure_panel_controls.py": "5266e0d9a401384e50bd1d5d8d66729b30f7bb9f2c9c068f683006d70e695b58",
     "assets/reference/treasure-panel-controls-source-manifest.json": "68f16334d2ef5490fadeb2dba825c60ec7dbc1aa134fa141ebcbfbc17b1cc659",
     "scripts/home_native_prefab.py": "67de43418912256252ef7c2c30aa512df8ed2019856996d4b3ae84b4defc7fd7",
@@ -1626,7 +1633,7 @@
           }
         },
         "nativeMeta_sha256": "85bff767b0c3037a9cf7b17616bb7737ad45854be888ff75bd4e7c61835eba43",
-        "output_sha256": "e40faa10e59f19010a261c140e96e948839fbf6ec73228f4b85ba0cb15c1dec4"
+        "output_sha256": "ecbc3db57da7edefa1412ce7e4db6eee3a1014871306dcabdf94c59f6095be61"
       },
       {
         "name": "TreasurePanelTreasurePiece",
@@ -1657,7 +1664,7 @@
           }
         },
         "nativeMeta_sha256": "fb2bff7364a18899efdedc90b8bf34fab0f885df6df6c6abfa0d07d6f73ff9ef",
-        "output_sha256": "bad99b478d364c7a5dcb655431685a428183c957a8b000acd01fe63d5330ef13"
+        "output_sha256": "f20b0c448f587e766c3f808d7c41443f2b8baa4b9cf235b664fe431c6868089c"
       },
       {
         "name": "Prefab_b6ec078178991f41",
@@ -7604,11 +7611,11 @@
       "guid": "f30ab96b816b09c0937b262c97a557ad",
       "geometry": null,
       "restored_original_empty_values": [
-        "/m_CreationSettings/characterSequence",
-        "/m_CreationSettings/referencedTextAssetGUID",
-        "/m_CreationSettings/sourceFontFileName",
         "/m_SourceFontFileGUID",
-        "/m_fontInfo/Name"
+        "/m_fontInfo/Name",
+        "/m_CreationSettings/characterSequence",
+        "/m_CreationSettings/sourceFontFileName",
+        "/m_CreationSettings/referencedTextAssetGUID"
       ]
     },
     "cab-43221b4d126447a2b398f3477e814a2c:8668477128756491714": {
@@ -9139,7 +9146,7 @@
     "unity/Assets/Game/Resources/Treasure/NativePanelRows/OriginalPanelAttachmentConfig.asset.meta": "ed86cb22726c8e982776a3b3524295cad3a77660924dad663e8b853cdb3c44b0",
     "unity/Assets/Game/Resources/Treasure/NativePanelRows/OriginalPanelAttachmentImages.asset": "0b6b01459248d230a99c5b7ffafb36d4eec5d696f3907403b58164e8ef3c6bd5",
     "unity/Assets/Game/Resources/Treasure/NativePanelRows/OriginalPanelAttachmentImages.asset.meta": "cc50c3845c0cd7d0787cd091bf3adc14fe4aec4b06cf21046d8f486bf20a1bb1",
-    "unity/Assets/Game/Resources/Treasure/NativePanelRows/OfflineTreasurePanelAssets.asset": "afc35a5c07d99904a3fe77854a4f98f11ac99ffd8cf60920f7ca2130fb3857ad",
+    "unity/Assets/Game/Resources/Treasure/NativePanelRows/OfflineTreasurePanelAssets.asset": "80719deffef13c1272cc18d5d44321b26c5744f2f6e7dd4614581e47f59d94cf",
     "unity/Assets/Game/Resources/Treasure/NativePanelRows/OfflineTreasurePanelAssets.asset.meta": "6684dece95a3c8f725bf0fe87140c5668397419d19c2a98078d26146675c7d1d"
   },
   "dynamic_sprites": [],

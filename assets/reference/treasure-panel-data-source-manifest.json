@@ -1,0 +1,185 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/911_156995/client-decompilation-manifest.json": "d18ccfe361df375cbea9f8e44a40f67e76bf0b0af3e49533376b21d6aa95e9d5",
+    "scripts/templates/treasure_panel/TreasurePanelDataSource.cs": "8a46ff75e1f5b2b01313855f25f5f8d92e3ec375ffb058696723690a7aec552c",
+    "scripts/prepare_treasure_panel_data.py": "c0e9997f924df3d5ac054590349937ca42c3c9d7b482091711577fa4a3ab34aa",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/Player.cs": "e96ddc2bb91a1d310f847ff51c93966d119ac3045db9cd191455fbeda3f983f6",
+    ".tools/source-packages/current/911_156995/official-code/common-source/ItemComparerBase.cs": "7dce0e79a3d6aecea20f56c7c323d9c609213ba482f76202f667a971d48080c0",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/TreasureComparer.cs": "0a9cb75256e1507a13fe30cd8840ad3884ce26973adcd326267caee224a1d3a3",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/TreasurePieceComparer.cs": "fd65b6c104d15f8921cd71dd56155c9325abc3aa441cf80cb9fd41edf5059740",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/TreasureSuitComparer.cs": "d6449efb8b1ccae464127e17f61f2baa3f280c148eb804db615bce4514d0367f",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/EnumUtils.cs": "589bb0fdaf662413d7860044e0dcbdd6fc7bf8cbf166fd43043848940b320886",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/TreasureStarConfigHelp.cs": "b02ac58afc175d6bd69281e4c83f9907884b1e76e452bd088370fe54d2e4db02",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/TreasureUpgradeInfoParser.cs": "dfd402026d8397938707663d936d058a310aec3666a721c2bf6fdff61d5bd8ac",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/ElementType.cs": "ab024210d5614725aaff5fb5fc36dce43788ff6bf3d9ec1cf67bedb830b8925e",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/Quality.cs": "5d309081493dd97b6cf42c4c995092abcd427ca4ae9efa0259c3af9e57401fa3",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/ItemType.cs": "8a1a33483ed28de00b9bc37dd60899ae0cb2fa7d7bd821b42f6e43cdcb3dbcaf",
+    ".tools/source-packages/current/911_156995/official-code/common-source/ItemComparerType.cs": "637d402cfb9190465a2d02cb739eee19fe097bc45c0d086790dbb28429201c01",
+    ".tools/source-packages/current/911_156995/official-code/common-source/ComparerOrderType.cs": "cd176dba5fc1b8e2b8d8db020ee7c06db9c316ebec5d256020c76a81517c31fc",
+    ".tools/source-packages/current/911_156995/code-manifest.json": "a47317188c8d1f947b56ff1af73b4cd811a079860799915cf9103603afc200e9",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/TbItemInfo.cs": "45527afad5dfc59ad9a71e78d3ab1bab5701c0fc621c8d918f61c3bffdc947e3",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/ItemInfo.cs": "c3b71fe9b9ca0f4bbe7cf8913c1b3db52a9b06a7cf6e91a0842ec130fceb7227",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/ItemEffect.cs": "bad642dadc92e47e31a231691b3739dfe066f9cda973432decf492b637c19ea6",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/ItemEffectWrapItem.cs": "b411505be181c04a3c47d309866e28621588fc9f8aaff1a761ff4181f4fe8fc5",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/ItemEffectAutoIncrease.cs": "a13e64a337dac83fd309fc312f58adba1a0f955fc043e97f13b611c661557a8c",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/TbTreasureSuitInfo.cs": "c88702b14176a0483be71d00ae73b46e6568ae319a811bec33dd78d3c40a32b6",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/TreasureSuitInfo.cs": "5bfd1870a37b396d3110588d38ab5f0201dd619d847543639cb03c1836e157a6",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/ItemPartInfo.cs": "685012dc0b4db06adf6b1b5f4d37e04ac1197b2391763694badfdbf1ae278cea",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/TbTreasureInfo.cs": "80fe9a1f801811e60f8421d6da6770415a2a5c6f02c663e679d254b0a4d95431",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/TreasureDataBase.cs": "72ab8ddd35c026327bf49e7c3e6b9570cd5539775ae7b4867eb1edb4e8fbf49d",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/TreasureDataEquipSplitTimes.cs": "a070a3a495d115801213e9f46c7eafeb7447d561e94e21762332fcf658835e9e",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/TreasureData.cs": "7ecec37da9f6484b1b6dbb4c0eba7a7a84939b3b1fdf278b821b652a78928877",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/TreasureDataEquipLevel.cs": "4e3fece06bf66a6378711bf9f0a7b9d11f3dd8af0cd108da3949bf4b79857315",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/TreasureDataCostItem.cs": "f9908489c947bd259d84e56bb34a664147d61360cc0323a822201839ced8973a",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/TreasureDataGameEndResult.cs": "8e000afced2a6c4b59d2750abfa6d2ad3f92a130486cfbdd7aa0eee981b5ca53",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/TreasureDataBattleStatus.cs": "a2ead8cf3079bbd33cfb288e82bd02355692ad542851141c904d873d32e09793",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/TreasureDataMapExploreData.cs": "1094948074dcd0ff4ffe11a6648480f6d0b22c43f97c1f1f1c69b8f87a0638bb",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/TreasureDataGameDestroyMonsterKind.cs": "2bd30b3d210df905b3871e7bb20cccc058eefaff91140f497bf903995f1d7f3f",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/TreasureDataTaskCompleteTimes.cs": "dd85547a511eeb329dc5786cf1ffbf0c69cb4eab3e43fd319680677b9bddb7da",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/TreasureDataGetItem.cs": "4c456655cc9a1508d0442b5d8d9de38dd0d3e94a40295f2e9e811d7f1de3d419",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/ITreasureEffect.cs": "4776ce4d85204b6754c8ef0e4d1b63e1345bd6d532b2e16b1715f5bb778662dd",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/TreasureEffectTask.cs": "ac95ff9ef1916cf75f70912c60fccc6dc30ac58e03fbab3ba83b20e8986e7e62",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/TreasureInfo.cs": "32db4cddd07db08cabf2182a7505ee4c98fe42a2fcf0d225372ea94e91cf47a2",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/TbTreasureUpgradeInfo.cs": "fc1b618e1898cb3bf872ebf725b451d8e4c40a3fa8406aac6d5b409deed7c702",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/TreasureUpgradeInfo.cs": "c36b0919391c4b30c1a45c41d617da359fd414d9ec7eba17487a5b9f56679d96",
+    ".tools/source-packages/current/911_156995/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "unity/Assets/Game/Resources/Treasure/treasure-rules.json": "8372fa3a136a956edbe9ff69e8bcd63c4b4140ce6592cd791ca3b73ec9ed4084",
+    "scripts/official_tables.py": "df2b357649272fd7883707e1f490d6e7e98ff664224f2e3fecabfd50ce894372",
+    "scripts/official_apk.py": "4525f07b1ff359fc52d7c33005833985e4210877bb41219ef03314fcf39571fb"
+  },
+  "tables": {
+    "item": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "3644532119292667704",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "sha256": "0f777902783fc584a8043fc14a2df8fe0f07bbb3fcd3887e564657c2f17e285d",
+      "object_sha256": "e2af079f692787fe422024ce53e26bf3766a4d9f07a77c828561c7841a91d3f2"
+    },
+    "treasure_suit": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "-2551715952852499895",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "sha256": "007631442392a89bfc7dd58251be0598a52ff0be9d0dd5e702b3c3fa9de9c778",
+      "object_sha256": "f6f89439f72e5686b5cd1f7266a55d97574c4219f3021a4cd13c0363d86dbbb8"
+    },
+    "treasure": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "7733361644517771591",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "sha256": "06a1b4c37100a4e565671394bfb60ded0c9bbaafdc56a78445876a68424a3aa5",
+      "object_sha256": "f1f5d8e8f124b3731224c86e6d3a03d70a23e15dd78600b2b7ddddca4dda974f"
+    },
+    "treasure_upgrade_material": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "3061692665422546068",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "sha256": "40b3c16f2b9369aaf1d8821904ac183034f9e67de0e492bf39bdcbe0fb11e104",
+      "object_sha256": "ef2f3fcbc382f742965481b2b2f255a8fc3565b28f4404ad60978d6c1b1060c7"
+    }
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/TreasurePanelData/ElementType.cs": "512ff1ee4eb148fbb493cd166cf8c664f0784503305b3ff52c7fdd7a6fdcd19d",
+    "unity/Assets/Game/Runtime/Official/TreasurePanelData/Quality.cs": "c78ce967f5cbc84059d8047debe80a6d1ec0605ded77b4a3031b5490fb80a8d1",
+    "unity/Assets/Game/Runtime/Official/TreasurePanelData/ItemType.cs": "9a560ffd364652e1d9250a240bb6e5e02294144cd7a6eca44f2df2d324ccf0b9",
+    "unity/Assets/Game/Runtime/Official/TreasurePanelData/TreasurePanelDataSource.cs": "8a46ff75e1f5b2b01313855f25f5f8d92e3ec375ffb058696723690a7aec552c",
+    "unity/Assets/Game/Runtime/Official/TreasurePanelData/ItemComparerType.cs": "0268ed473ba59df6766e2cf4bda1e53434aae5dd503dce122cfbffd9e63712db",
+    "unity/Assets/Game/Runtime/Official/TreasurePanelData/ComparerOrderType.cs": "b107e9b6050b00307ff65ee72546addcc81af7b077f1de8d5a823935b3b71e65",
+    "unity/Assets/Game/Runtime/Official/TreasurePanelData/OfficialTreasurePanelData.cs": "9afae5ff0546f275ef98df98ef54db9988f8ccf8a23b206d26900594bcd5e77f",
+    "unity/Assets/Game/Runtime/Official/TreasurePanelData/Zjcs.Official.TreasurePanelData.asmdef": "a910efdc8c1e665b26240d93be979af8bdf4d8561b218386cfea3d511372ac1e",
+    "unity/Assets/Game/Runtime/Official/TreasurePanelData/ElementType.cs.meta": "9473fd48d6ccdcf29e4c1b0c4c40bea207a67a65278e60d705a97b52682c7597",
+    "unity/Assets/Game/Runtime/Official/TreasurePanelData/Quality.cs.meta": "48d7000ec09234ddd2b544b34dac6234f62d24c501db22550c491e3578a67b21",
+    "unity/Assets/Game/Runtime/Official/TreasurePanelData/ItemType.cs.meta": "a7f3902a398c08226c2729d4be82b40577f26b4b599092b65bff441dc5bde169",
+    "unity/Assets/Game/Runtime/Official/TreasurePanelData/TreasurePanelDataSource.cs.meta": "053bc6c8adce0027a53f5f58233a9a4dfc5df04049614cd6d2f9880dd12d4ad5",
+    "unity/Assets/Game/Runtime/Official/TreasurePanelData/ItemComparerType.cs.meta": "98442c48473d665a2254709771548ddc0042e3c159c8dddb753473f431933011",
+    "unity/Assets/Game/Runtime/Official/TreasurePanelData/ComparerOrderType.cs.meta": "8147eea7ec5bbd78024ea7571407f59e096d0cce564865c7b645bfd48f25a500",
+    "unity/Assets/Game/Runtime/Official/TreasurePanelData/OfficialTreasurePanelData.cs.meta": "0c099dfd22a686a40e5877c67fd6c84ea2f55d11f5d2f85d63666f6731478240",
+    "unity/Assets/Game/Runtime/Official/TreasurePanelData/Zjcs.Official.TreasurePanelData.asmdef.meta": "c34f1a2faaf1e67f53179148866e9988cb8fd3a7513ffe54b936993d43c8f792",
+    "unity/Assets/Game/Runtime/Official/TreasurePanelData.meta": "d82f30e74b92583f3736504c495b863c4ebf7e419f84762b36c13c866cdeff86",
+    "unity/Assets/Game/Resources/Treasure/treasure-panel-catalog.json": "2de06b42f885d60fb69947f2a9eb61579c5fc4b36478fd10a85c8ca060b8c477",
+    "unity/Assets/Game/Resources/Treasure/treasure-panel-catalog.json.meta": "fb1a121f5504e4b14e79cfafed331ea9ba4e5f678e30a36fd1bde300f70e3114"
+  },
+  "default_priorities": {
+    "treasure": [
+      [
+        "Owned",
+        "Desc"
+      ],
+      [
+        "Active",
+        "Desc"
+      ],
+      [
+        "Quality",
+        "Desc"
+      ],
+      [
+        "Star",
+        "Desc"
+      ],
+      [
+        "ClassId",
+        "Desc"
+      ]
+    ],
+    "piece": [
+      [
+        "Owned",
+        "Desc"
+      ],
+      [
+        "Quality",
+        "Desc"
+      ],
+      [
+        "Progress",
+        "Desc"
+      ]
+    ],
+    "suit": [
+      [
+        "Quality",
+        "Desc"
+      ]
+    ]
+  },
+  "adaptations": [
+    "Explicit saved-player/catalog ports and owned mutable suit metadata; no second inventory or persisted list.",
+    "Original summary/non-suit/fragment and element-catalog method bodies; the original summary does not invoke the non-suit method.",
+    "Default comparison priorities and score expressions extracted from the original; wider UI sorting is separate.",
+    "Only fragment invalidation is consumed here; plan removal and automatic slot assignment remain with their existing player owners."
+  ],
+  "runtime_bindings": {
+    "unity/Assets/Game/Runtime/Offline/TreasureUI/OfflineTreasurePanelServices.cs": "122b60f9178d398b7f62df23640861cdb4499901a5a30e3160515fce250a0dcb",
+    "unity/Assets/Game/Runtime/Offline/TreasureUI/OfflineTreasurePanelServices.cs.meta": "436ab028bf10a1ae80899ccc387520f5e1d2f62e722c687fe2fc7ee5756efc29",
+    "unity/Assets/Game/Runtime/Offline/TreasureUI/Zjcs.Offline.TreasureUI.asmdef": "77060d895f045a4fb8996875bf36bdbb0353edadec7cb8d2576c4cce619e2206"
+  }
+}

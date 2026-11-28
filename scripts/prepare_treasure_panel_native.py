@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 import uuid
 
@@ -49,6 +50,11 @@ def prepare():
                 name, SCOPE, prepare_component=component, external_asset_types=('Sprite', 'AnimationClip', 'GameObject'))
             prefabs[name], selections[name] = pointer, selection
         requested, keys = set(), set()
+        controller_paths = [recovery.apk.source.prepared_path / 'official-code/client-source' / (name + '.cs')
+            for name in ('ItemIcon', 'ItemIconTreasure', 'ItemIconTreasurePanel', 'ItemIconTreasurePiece')]
+        binding.inputs.update(recovery.apk.source.verify_code_files(controller_paths))
+        for path in controller_paths:
+            keys.update(re.findall(r'"((?:treasure|ui_ItemIcon)_[\w .]+)"', path.read_text('utf-8-sig')))
 
         def collect(value):
             if isinstance(value, dict):

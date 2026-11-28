@@ -1,5 +1,6 @@
 param(
     [Parameter(Mandatory)][string]$ProjectPath,
+    [ValidateSet('Rows','Data','Locale')][string]$Scope='Rows',
     [string]$Editor='D:/Tool/Unity/Editor/Unity.exe',
     [string]$Python='D:/miniconda3/envs/comm/python.exe'
 )
@@ -12,12 +13,29 @@ if(@(Get-CimInstance Win32_Process -Filter "Name='Unity.exe'"|Where-Object {
     $_.CommandLine -and $_.CommandLine.Replace('\','/').Contains($project.Replace('\','/'))
 }).Count){throw 'Do not stage into a running source project.'}
 . (Join-Path $PSScriptRoot 'validation_workspace.ps1')
-$work=New-ZjcsValidationWorkspace -Name treasure-panel-rows
-& (Join-Path $PSScriptRoot 'test_treasure_promote_native.ps1') -ProjectPath $project -PreparedWork $work -StageOnly -Editor $Editor -Python $Python
+$work=New-ZjcsValidationWorkspace -Name ('treasure-panel-'+$Scope.ToLowerInvariant())
+$stageLog=Join-Path $work 'stage.log'
+$stageError=Join-Path $work 'stage.err'
+$stageArguments=@('-NoLogo','-NoProfile','-NonInteractive','-File',('"'+(Join-Path $PSScriptRoot 'test_treasure_promote_native.ps1')+'"'),
+    '-ProjectPath',('"'+$project+'"'),'-PreparedWork',('"'+$work+'"'),'-StageOnly','-Editor',('"'+$Editor+'"'),'-Python',('"'+$Python+'"'))
+# The large dependency receipts belong to the staging worker and are fully released before Unity starts.
+$stage=Start-Process -FilePath (Join-Path $PSHOME 'pwsh.exe') -ArgumentList $stageArguments -WindowStyle Hidden -PassThru `
+    -RedirectStandardOutput $stageLog -RedirectStandardError $stageError
+$stage.PriorityClass='BelowNormal'
+while(-not $stage.WaitForExit(10000)){(Get-Item -LiteralPath $work).LastWriteTime=Get-Date}
+$stage.Refresh()
+if($stage.ExitCode -ne 0){throw ('Original dependency staging failed: '+$stageError)}
+Get-Content -LiteralPath $stageLog -Tail 3 | Write-Output
 & $Python (Join-Path $PSScriptRoot 'prepare_treasure_panel_controls.py') --check
 if($LASTEXITCODE -ne 0){throw 'Original treasure row controllers differ.'}
 $wanted=@{}
-foreach($name in @('treasure-panel-controls','treasure-panel-native')){
+$receipts=@('treasure-panel-controls','treasure-panel-native')
+if($Scope -ne 'Rows'){
+    & $Python (Join-Path $PSScriptRoot 'prepare_treasure_panel_data.py') --check
+    if($LASTEXITCODE -ne 0){throw 'Original treasure list data differs.'}
+    $receipts+='treasure-panel-data'
+}
+foreach($name in $receipts){
     $receipt=Get-Content -LiteralPath (Join-Path $repository ('assets/reference/'+$name+'-source-manifest.json')) -Raw|ConvertFrom-Json
     foreach($entry in $receipt.outputs.PSObject.Properties){
         if($entry.Name.StartsWith('unity/')){$wanted[$entry.Name]=$entry.Value}
@@ -38,10 +56,14 @@ foreach($entry in $wanted.GetEnumerator()){
     if((Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash.ToLowerInvariant() -ne $entry.Value){throw 'Row input changed while staging.'}
 }
 $wanted|ConvertTo-Json|Set-Content -LiteralPath (Join-Path $work 'row-source-inputs.json') -Encoding utf8
-& $Python (Join-Path $PSScriptRoot 'prepare_treasure_panel_validation.py') --project $project --work $work
+$fixtureArguments=@('--project',$project,'--work',$work)
+if($Scope -eq 'Data'){$fixtureArguments+='--data'}
+if($Scope -eq 'Locale'){$fixtureArguments+='--locale'}
+& $Python (Join-Path $PSScriptRoot 'prepare_treasure_panel_validation.py') @fixtureArguments
 if($LASTEXITCODE -ne 0){throw 'Original row fixture preparation failed.'}
-$memory=Get-CimInstance Win32_OperatingSystem
-if($memory.FreePhysicalMemory -lt 4MB -or $memory.FreeVirtualMemory -lt 8MB){throw 'Not enough available memory for independent row verification.'}
+$wanted=$null;$native=$null;$receipt=$null;$entry=$null;$script=$null
+[GC]::Collect([GC]::MaxGeneration,[GCCollectionMode]::Forced,$true,$true)
+[GC]::WaitForPendingFinalizers()
 . (Join-Path $PSScriptRoot 'unity_internal_display.ps1')
 $names=@('ZJCS_TREASURE_PROMOTE_PROJECT','ZJCS_TREASURE_PROMOTE_OUTPUT','ZJCS_VALIDATION_DIR','ZJCS_REPOSITORY_ROOT','ZJCS_BATTLE_INPUT_AUTOMATION')
 $previous=@{};foreach($name in $names){$previous[$name]=[Environment]::GetEnvironmentVariable($name)}
@@ -49,6 +71,9 @@ try{
     $env:ZJCS_TREASURE_PROMOTE_PROJECT=$project;$env:ZJCS_TREASURE_PROMOTE_OUTPUT=$work
     $env:ZJCS_VALIDATION_DIR=$work;$env:ZJCS_REPOSITORY_ROOT=$repository;$env:ZJCS_BATTLE_INPUT_AUTOMATION='1'
     foreach($phase in @('Import','Run')){
+        $memory=Get-CimInstance Win32_OperatingSystem
+        $requiredVirtual=if($phase -eq 'Run' -and $Scope -ne 'Locale'){14MB}else{8MB}
+        if($memory.FreePhysicalMemory -lt 4MB -or $memory.FreeVirtualMemory -lt $requiredVirtual){throw 'Not enough available memory for independent row verification.'}
         $log=Join-Path $work ($phase.ToLowerInvariant()+'.log')
         $arguments=@('-noaudio','-force-d3d11','-job-worker-count','2','-gc-helper-count','2','-projectPath',('"'+$project+'"'),
             '-executeMethod',('TreasurePanelRowsNativeValidation.'+$phase),'-logFile',('"'+$log+'"'))
@@ -65,8 +90,9 @@ try{
             }
         }
         $process.Refresh()
-        $marker=if($phase -eq 'Import'){'TREASURE_PANEL_ROWS_IMPORT_PASSED'}else{'TREASURE_PANEL_ROWS_NATIVE_PASSED'}
+        $kind=$Scope.ToUpperInvariant()
+        $marker=if($phase -eq 'Import'){'TREASURE_PANEL_'+$kind+'_IMPORT_PASSED'}else{'TREASURE_PANEL_'+$kind+'_NATIVE_PASSED'}
         if($process.ExitCode -ne 0 -or -not (Select-String -LiteralPath $log -SimpleMatch $marker -Quiet)){throw ('Native row '+$phase+' failed: '+$log)}
     }
-    Write-Output ('TREASURE_PANEL_ROWS_PASSED: '+$work)
+    Write-Output ('TREASURE_PANEL_'+$Scope.ToUpperInvariant()+'_PASSED: '+$work)
 }finally{foreach($name in $names){[Environment]::SetEnvironmentVariable($name,$previous[$name])}}
