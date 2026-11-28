@@ -165769,6 +165769,14 @@
     {
       "path": "unity/Assets/Official/Combat/HUD/Sprites/skill_10005-2df065be9c.png.meta",
       "sha256": "badd77a7adcc3e7f9241b0d5c6567c09569ae470f6d7df5cf585c18a747b0d5d"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/HUD/Sprites/BG_Abnormal-56ca57608c.png",
+      "sha256": "1480e8df6c6d7f220065f2467eba65ddb670bfdd9e6607b103671833538f9243"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/HUD/Sprites/BG_Abnormal-56ca57608c.png.meta",
+      "sha256": "bdbe9d8a2babf162cc27f6a80d15c9f2a0600f7dc81d28c40e5d5b9ba925c108"
     }
   ],
   "remaining": [
@@ -170679,15 +170687,6 @@
       "images": [
         "ImgActing_Bg-11315aad9d.png"
       ]
-    },
-    {
-      "consumer": {
-        "path": "unity/Assets/Official/Combat/Status/Resources/Combat/Status/BattleStatusItem.prefab",
-        "sha256": "1c0eeae88f0aff61e972aa681ba014ee85e361c79dc832de0476714e8dc24f8b"
-      },
-      "images": [
-        "BG_Abnormal-56ca57608c.png"
-      ]
     }
   ],
   "previous_consumer_receipts": [
@@ -173060,5 +173059,40 @@
     "unity/Assets/Official/Combat/HUD/Images/skill_10005-2df065be9c.sprite.asset.meta": "ceb3b693992bb1b4846652d7e63b23d7d41c901d8144fa1b2ed016b36204bc88",
     "unity/Assets/Game/Resources/Combat/OfficialBattleHudCatalog.asset": "10984dc72a21e291f6d2bb6644be977b30a42d3f4dc6c0ee60db336192663ca4",
     "unity/Assets/Official/Combat/HUD/Images.meta": "ed5acbe81a4d05841442618350b2a766800b6b676c8640d51aa8c0b6f8ac347f"
-  }
+  },
+  "consumer_resource_updates": [
+    {
+      "generator": {
+        "path": "scripts/prepare_current_world_status_item.py",
+        "sha256": "36c8ea01c466ebea36e28818b0d3e76f9b52ee1d332998360f383cbba110a5d2"
+      },
+      "receipt": "assets/reference/battle-hud/status-item-source-manifest.json",
+      "input_receipt": {
+        "path": "assets/reference/battle-hud/current-images-source-manifest.json",
+        "sha256": "398ef6710e0e46884f2a1a98a3ffce922b3f7a6691db9631e7fe41d809204601"
+      },
+      "previous_consumers": [
+        {
+          "consumer": {
+            "path": "unity/Assets/Official/Combat/Status/Resources/Combat/Status/BattleStatusItem.prefab",
+            "sha256": "1c0eeae88f0aff61e972aa681ba014ee85e361c79dc832de0476714e8dc24f8b"
+          },
+          "images": [
+            "BG_Abnormal-56ca57608c.png"
+          ]
+        }
+      ],
+      "retired_resource_hashes": [
+        {
+          "path": "unity/Assets/Official/Combat/HUD/Sprites/BG_Abnormal-56ca57608c.png",
+          "sha256": "1480e8df6c6d7f220065f2467eba65ddb670bfdd9e6607b103671833538f9243"
+        },
+        {
+          "path": "unity/Assets/Official/Combat/HUD/Sprites/BG_Abnormal-56ca57608c.png.meta",
+          "sha256": "bdbe9d8a2babf162cc27f6a80d15c9f2a0600f7dc81d28c40e5d5b9ba925c108"
+        }
+      ],
+      "operation": "Complete current native world status prefab and source bindings retire this last old background-image dependency."
+    }
+  ]
 }

@@ -1,142 +1,541 @@
 {
-  "manifest": "884_156692",
-  "inputs": [
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "prefab": {
+    "name": "BattleStatusItem",
+    "originalRoot": "cab-de60032d05abc72a0656809528f549b2:-5058304332039698242",
+    "originalSource": {
+      "bundle": "defaultpackage_share_8d552416d6fa015c7dcd0bf21f91223f.bundle",
+      "bundle_hash": "a92e27ec46012cee724d3d2b99f06464",
+      "path_id": "-5058304332039698242",
+      "origin": "apk_zip",
+      "manifest": "911_156995",
+      "apk_manifest": "895_156822",
+      "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+      "apk_entry": "assets/yoo/DefaultPackage/a92e27ec46012cee724d3d2b99f06464.bundle",
+      "raw_size": 1897,
+      "raw_sha256": "75ccfe5c7f62bd8b3bc7b10d88444e840769052e12a22bd229347a0700b55653"
+    },
+    "nativeSource": ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/Prefabs/Fight/Status/BattleStatusItem.prefab",
+    "native_sha256": "d397b7049f5ccbe4d4524830d7697e65e35398a54eb41716b4e67930f39e6123",
+    "mapped_objects": 15,
+    "recovered_components": 4,
+    "unresolved": 0,
+    "pendingBindings": {},
+    "output": "BattleStatusItem.json",
+    "nativeMeta_sha256": "a71d436db6919c8de2279402eab03b785e7169b7629459ef20aca3dcb5c369da",
+    "output_sha256": "a496d44c3d5ed517e34da79a664d52ddd08ee656d9a2ad6ec9c1785b62648761",
+    "restored_layout": [
+      {
+        "original": "cab-de60032d05abc72a0656809528f549b2:5129534678583822526",
+        "field": "m_LocalRotation",
+        "previous": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "restored": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        }
+      },
+      {
+        "original": "cab-de60032d05abc72a0656809528f549b2:1916042695259670718",
+        "field": "m_LocalRotation",
+        "previous": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "restored": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        }
+      },
+      {
+        "original": "cab-de60032d05abc72a0656809528f549b2:-7084999020145063746",
+        "field": "m_LocalRotation",
+        "previous": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "restored": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        }
+      }
+    ],
+    "verified_layout_fields": 56
+  },
+  "individual_native_export": {
+    "receipt": {
+      "path": ".tools/source-packages/current/911_156995/native-conversion/native-export-source-manifest.json",
+      "sha256": "088c5b1f776f1a588b80aa3faf9f1eddf0122b42225ceaac623876d213149dd9"
+    },
+    "completed": false,
+    "scope": "Only the hash-checked individual prefab and all original objects are used; no complete global export is claimed."
+  },
+  "objects": [
     {
-      "path": ".tools/source-packages/current/884_156692/native-conversion/native-export-all/ExportedProject/Assets/Prefabs/Fight/Status/BattleStatusItem.prefab",
-      "sha256": "38ec49ee75580494bdab0532661bdf5f38206d9126d20926feea187881b95ba0"
+      "original": "cab-de60032d05abc72a0656809528f549b2:-5058304332039698242",
+      "type": "GameObject",
+      "sha256": "86a56736fae002e6c544ef2856f1d7ca9b696b290df1527f86fa60df131d6c50",
+      "source": {
+        "bundle": "defaultpackage_share_8d552416d6fa015c7dcd0bf21f91223f.bundle",
+        "bundle_hash": "a92e27ec46012cee724d3d2b99f06464",
+        "path_id": "-5058304332039698242",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/a92e27ec46012cee724d3d2b99f06464.bundle",
+        "raw_size": 1897,
+        "raw_sha256": "75ccfe5c7f62bd8b3bc7b10d88444e840769052e12a22bd229347a0700b55653"
+      }
     },
     {
-      "path": ".tools/source-packages/current/884_156692/native-conversion/native-export-all/ExportedProject/Assets/TextMesh Pro/Fonts/FZY4K.ttf",
-      "sha256": "90023872dffe6a58503de655bd0631bf3334ce3b6b72cc75a6625b685c94c386"
+      "original": "cab-de60032d05abc72a0656809528f549b2:5129534678583822526",
+      "type": "RectTransform",
+      "sha256": "73d99922139545ef5b410a17c594c02416e759d5999a1a1d74b858fe24219096",
+      "source": {
+        "bundle": "defaultpackage_share_8d552416d6fa015c7dcd0bf21f91223f.bundle",
+        "bundle_hash": "a92e27ec46012cee724d3d2b99f06464",
+        "path_id": "5129534678583822526",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/a92e27ec46012cee724d3d2b99f06464.bundle",
+        "raw_size": 1897,
+        "raw_sha256": "75ccfe5c7f62bd8b3bc7b10d88444e840769052e12a22bd229347a0700b55653"
+      }
     },
     {
-      "path": ".tools/source-packages/current/884_156692/native-conversion/native-export-all/ExportedProject/Assets/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic_0.asset",
-      "sha256": "c775159727acc550a82b0ecc2ad98ff788ac29d2643147df18222189b88e8e70"
+      "original": "cab-de60032d05abc72a0656809528f549b2:5426047660340627646",
+      "type": "MonoBehaviour",
+      "sha256": "8170f4176ad7b4fd10952aa9f6e8474ad9107409abd06218574557b96ab2ada0",
+      "source": {
+        "bundle": "defaultpackage_share_8d552416d6fa015c7dcd0bf21f91223f.bundle",
+        "bundle_hash": "a92e27ec46012cee724d3d2b99f06464",
+        "path_id": "5426047660340627646",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/a92e27ec46012cee724d3d2b99f06464.bundle",
+        "raw_size": 1897,
+        "raw_sha256": "75ccfe5c7f62bd8b3bc7b10d88444e840769052e12a22bd229347a0700b55653"
+      }
     },
     {
-      "path": ".tools/source-packages/current/884_156692/native-conversion/native-export-all/ExportedProject/Assets/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF Material_2.mat",
-      "sha256": "f465cf50b955ba2a9f593f4594bcc53e831682c68fce2eec2bfca9e873f8b69a"
+      "original": "cab-de60032d05abc72a0656809528f549b2:8539370906708756670",
+      "type": "GameObject",
+      "sha256": "71e0ff1848a933e4fb1f2f93d07cb7955eb96a9ce6d276ecfd2e164f56fcc749",
+      "source": {
+        "bundle": "defaultpackage_share_8d552416d6fa015c7dcd0bf21f91223f.bundle",
+        "bundle_hash": "a92e27ec46012cee724d3d2b99f06464",
+        "path_id": "8539370906708756670",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/a92e27ec46012cee724d3d2b99f06464.bundle",
+        "raw_size": 1897,
+        "raw_sha256": "75ccfe5c7f62bd8b3bc7b10d88444e840769052e12a22bd229347a0700b55653"
+      }
     },
     {
-      "path": "unity/Assets/Game/Runtime/Official/WorldUI/FightStatusItem.cs",
-      "sha256": "cda8b169c9b43c69e0a3623877946e4ea7478a2c46b4bad1d4909108933987aa"
+      "original": "cab-de60032d05abc72a0656809528f549b2:1916042695259670718",
+      "type": "RectTransform",
+      "sha256": "346f7dc30d620064b2cf9650763216bf5c901c2d525c9a18f401dbd21053c969",
+      "source": {
+        "bundle": "defaultpackage_share_8d552416d6fa015c7dcd0bf21f91223f.bundle",
+        "bundle_hash": "a92e27ec46012cee724d3d2b99f06464",
+        "path_id": "1916042695259670718",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/a92e27ec46012cee724d3d2b99f06464.bundle",
+        "raw_size": 1897,
+        "raw_sha256": "75ccfe5c7f62bd8b3bc7b10d88444e840769052e12a22bd229347a0700b55653"
+      }
     },
     {
-      "path": "unity/Assets/Game/Runtime/Official/World/NativeText/TMPEffect.cs",
-      "sha256": "a91bca648f40bde3666d2d3f9bacf31edce18055bee1d35f590f27c510bef9da"
+      "original": "cab-de60032d05abc72a0656809528f549b2:-3388488784389257026",
+      "type": "SpriteRenderer",
+      "sha256": "81a988d4fabf54bef990f65d1fee1e512d71044576f013d41c6ec1ee25adf476",
+      "source": {
+        "bundle": "defaultpackage_share_8d552416d6fa015c7dcd0bf21f91223f.bundle",
+        "bundle_hash": "a92e27ec46012cee724d3d2b99f06464",
+        "path_id": "-3388488784389257026",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/a92e27ec46012cee724d3d2b99f06464.bundle",
+        "raw_size": 1897,
+        "raw_sha256": "75ccfe5c7f62bd8b3bc7b10d88444e840769052e12a22bd229347a0700b55653"
+      }
     },
     {
-      "path": "unity/Assets/Official/Combat/ElementFeedback/Resources/Combat/ElementFeedback/Font_993fe9f48bba80bc.asset",
-      "sha256": "75645ae0769a95b6f4fa053090d0e85a4f4f7970426688dce9a93b08f287a790"
+      "original": "cab-de60032d05abc72a0656809528f549b2:-799415535197861698",
+      "type": "GameObject",
+      "sha256": "68220180e70c0fc2aed0d1b662f177dce76f50b1baa0aaee939d52bb4a0f26ad",
+      "source": {
+        "bundle": "defaultpackage_share_8d552416d6fa015c7dcd0bf21f91223f.bundle",
+        "bundle_hash": "a92e27ec46012cee724d3d2b99f06464",
+        "path_id": "-799415535197861698",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/a92e27ec46012cee724d3d2b99f06464.bundle",
+        "raw_size": 1897,
+        "raw_sha256": "75ccfe5c7f62bd8b3bc7b10d88444e840769052e12a22bd229347a0700b55653"
+      }
     },
     {
-      "path": "unity/Assets/Official/Combat/ElementFeedback/Resources/Combat/ElementFeedback/Material_57b7f2adeb457a8f.mat",
-      "sha256": "afe38731d0a8ffadf9f75a3c303aef80da6c661d05c4c27d0d1e2390738b6431"
+      "original": "cab-de60032d05abc72a0656809528f549b2:-7084999020145063746",
+      "type": "RectTransform",
+      "sha256": "c24885bbd29fa3c3c473149004757deb8df8017af759888cf138b4bb9cb7a064",
+      "source": {
+        "bundle": "defaultpackage_share_8d552416d6fa015c7dcd0bf21f91223f.bundle",
+        "bundle_hash": "a92e27ec46012cee724d3d2b99f06464",
+        "path_id": "-7084999020145063746",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/a92e27ec46012cee724d3d2b99f06464.bundle",
+        "raw_size": 1897,
+        "raw_sha256": "75ccfe5c7f62bd8b3bc7b10d88444e840769052e12a22bd229347a0700b55653"
+      }
     },
     {
-      "path": "unity/Assets/Official/Combat/HUD/Sprites/BG_Abnormal-56ca57608c.png",
-      "sha256": "1480e8df6c6d7f220065f2467eba65ddb670bfdd9e6607b103671833538f9243"
+      "original": "cab-de60032d05abc72a0656809528f549b2:6048129747450546366",
+      "type": "SpriteRenderer",
+      "sha256": "020e8d9ed0b8b410272d8b36d4f5e3f74cf1b2d80ae88884fab360c85e8040a0",
+      "source": {
+        "bundle": "defaultpackage_share_8d552416d6fa015c7dcd0bf21f91223f.bundle",
+        "bundle_hash": "a92e27ec46012cee724d3d2b99f06464",
+        "path_id": "6048129747450546366",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/a92e27ec46012cee724d3d2b99f06464.bundle",
+        "raw_size": 1897,
+        "raw_sha256": "75ccfe5c7f62bd8b3bc7b10d88444e840769052e12a22bd229347a0700b55653"
+      }
     },
     {
-      "path": "unity/Assets/Official/Combat/battle-rules.json",
-      "sha256": "9e1f1cf7332760f55ad27b39966f5a97bb8b227d0d8bff8c98a5c856dafd6803"
+      "original": "cab-de60032d05abc72a0656809528f549b2:-4859167526026655554",
+      "type": "GameObject",
+      "sha256": "81211c7157459fd545bbc97ea4e661231b7d364633b7bd81b6f64a1ca44d2bb2",
+      "source": {
+        "bundle": "defaultpackage_share_8d552416d6fa015c7dcd0bf21f91223f.bundle",
+        "bundle_hash": "a92e27ec46012cee724d3d2b99f06464",
+        "path_id": "-4859167526026655554",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/a92e27ec46012cee724d3d2b99f06464.bundle",
+        "raw_size": 1897,
+        "raw_sha256": "75ccfe5c7f62bd8b3bc7b10d88444e840769052e12a22bd229347a0700b55653"
+      }
     },
     {
-      "path": "unity/Assets/Official/Combat/battle-rules-source-manifest.json",
-      "sha256": "cef8b0b5a12460f2bdb2b4d8031f95fb8d560a391a9170641e401b67ef08968b"
+      "original": "cab-de60032d05abc72a0656809528f549b2:7861765639552518334",
+      "type": "RectTransform",
+      "sha256": "0eb5a625013ff7f87ceeb16040db02ac69c0ea4b33d7d338f051d8b62b4b3b2a",
+      "source": {
+        "bundle": "defaultpackage_share_8d552416d6fa015c7dcd0bf21f91223f.bundle",
+        "bundle_hash": "a92e27ec46012cee724d3d2b99f06464",
+        "path_id": "7861765639552518334",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/a92e27ec46012cee724d3d2b99f06464.bundle",
+        "raw_size": 1897,
+        "raw_sha256": "75ccfe5c7f62bd8b3bc7b10d88444e840769052e12a22bd229347a0700b55653"
+      }
     },
     {
-      "path": "unity/Assets/Game/Resources/Combat/battle-status-icons.json",
-      "sha256": "ac23e85cfcf855ec4c997f62b28e91ed1ee580f182bcf393f3783cfe57a8a6f4"
+      "original": "cab-de60032d05abc72a0656809528f549b2:-6803609212808902466",
+      "type": "MeshRenderer",
+      "sha256": "8295a13ba22274a76a2c481a5119623c1da245cefe8694dfc8ba21dffe3964f1",
+      "source": {
+        "bundle": "defaultpackage_share_8d552416d6fa015c7dcd0bf21f91223f.bundle",
+        "bundle_hash": "a92e27ec46012cee724d3d2b99f06464",
+        "path_id": "-6803609212808902466",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/a92e27ec46012cee724d3d2b99f06464.bundle",
+        "raw_size": 1897,
+        "raw_sha256": "75ccfe5c7f62bd8b3bc7b10d88444e840769052e12a22bd229347a0700b55653"
+      }
     },
     {
-      "path": ".tools/source-packages/current/884_156692/official-code/client-source/FightStatusItem.cs",
+      "original": "cab-de60032d05abc72a0656809528f549b2:-2392490814679070530",
+      "type": "MonoBehaviour",
+      "sha256": "be6bb3b64bebd3f1746f0739edcb0b593fa22c56bd8f0834b173998895f76d87",
+      "source": {
+        "bundle": "defaultpackage_share_8d552416d6fa015c7dcd0bf21f91223f.bundle",
+        "bundle_hash": "a92e27ec46012cee724d3d2b99f06464",
+        "path_id": "-2392490814679070530",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/a92e27ec46012cee724d3d2b99f06464.bundle",
+        "raw_size": 1897,
+        "raw_sha256": "75ccfe5c7f62bd8b3bc7b10d88444e840769052e12a22bd229347a0700b55653"
+      }
+    },
+    {
+      "original": "cab-de60032d05abc72a0656809528f549b2:-4697252407075845954",
+      "type": "MonoBehaviour",
+      "sha256": "eb04e9ad10682c0585f5e82554f25c297a3b8358cef3a32a90a413068eb145ea",
+      "source": {
+        "bundle": "defaultpackage_share_8d552416d6fa015c7dcd0bf21f91223f.bundle",
+        "bundle_hash": "a92e27ec46012cee724d3d2b99f06464",
+        "path_id": "-4697252407075845954",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/a92e27ec46012cee724d3d2b99f06464.bundle",
+        "raw_size": 1897,
+        "raw_sha256": "75ccfe5c7f62bd8b3bc7b10d88444e840769052e12a22bd229347a0700b55653"
+      }
+    },
+    {
+      "original": "cab-de60032d05abc72a0656809528f549b2:-8905970119386707778",
+      "type": "MonoBehaviour",
+      "sha256": "0a747deb2ac2750d1a2e848c0927f1d599493673c037428458168acd882230f8",
+      "source": {
+        "bundle": "defaultpackage_share_8d552416d6fa015c7dcd0bf21f91223f.bundle",
+        "bundle_hash": "a92e27ec46012cee724d3d2b99f06464",
+        "path_id": "-8905970119386707778",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/a92e27ec46012cee724d3d2b99f06464.bundle",
+        "raw_size": 1897,
+        "raw_sha256": "75ccfe5c7f62bd8b3bc7b10d88444e840769052e12a22bd229347a0700b55653"
+      }
+    }
+  ],
+  "restored_fields": 271,
+  "bindings": [
+    {
+      "original": "cab-43221b4d126447a2b398f3477e814a2c:-1054575886599457342",
+      "type": "MonoBehaviour",
+      "object_sha256": "993fe9f48bba80bc3f729c6cfabf269fdf7b91ac69fb2d013625ee8ac8a68031",
+      "source": {
+        "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
+        "bundle_hash": "b1e5db39fe5aaac57bdb73ee09395051",
+        "path_id": "-1054575886599457342",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b1e5db39fe5aaac57bdb73ee09395051.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 409847,
+        "bundle_sha256": "e9ae57151af00ec7351d388073647428805b4be8e5535cc2d015563bd4ad69cf"
+      },
+      "pointer": {
+        "fileID": 11400000,
+        "guid": "34e6df40d0da8e016871a60aabdd890c",
+        "type": 2
+      }
+    },
+    {
+      "original": "cab-43221b4d126447a2b398f3477e814a2c:8668477128756491714",
+      "type": "Material",
+      "object_sha256": "57b7f2adeb457a8f4f3b3842127ac1bdf497f87992d883bbfee812a4525383be",
+      "source": {
+        "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
+        "bundle_hash": "b1e5db39fe5aaac57bdb73ee09395051",
+        "path_id": "8668477128756491714",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b1e5db39fe5aaac57bdb73ee09395051.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 409847,
+        "bundle_sha256": "e9ae57151af00ec7351d388073647428805b4be8e5535cc2d015563bd4ad69cf"
+      },
+      "pointer": {
+        "fileID": 2100000,
+        "guid": "643a73dba3b5d827597f27c94e9a5af5",
+        "type": 2
+      }
+    },
+    {
+      "original": "cab-3d6069bc867f9fc367f7d44a6b200580:-8971257960700171704",
+      "type": "Sprite",
+      "object_sha256": "25df50789d8c00e339e6c0c24893ef550a16b281761dc71774b2bc8dc0a758bc",
+      "source": {
+        "bundle": "defaultpackage_assets_image_itemicon_props_buff_atlas.bundle",
+        "bundle_hash": "51ed933fc904c7d2eb92a577fc1c7c09",
+        "path_id": "-8971257960700171704",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/51ed933fc904c7d2eb92a577fc1c7c09.bundle",
+        "raw_size": 24024,
+        "raw_sha256": "c48717dec9aa679a9c1cc0e53d6a32a6553476e48626d10ff7a45a20616be0c4"
+      },
+      "pointer": {
+        "fileID": 21300000,
+        "guid": "bcc70e6c8b950cf83aa614c02eb4d29f",
+        "type": 2
+      }
+    },
+    {
+      "original": "cab-014000ed2538cb87d1aa4612be612002:-7504259843138580660",
+      "type": "Material",
+      "object_sha256": "442b0fb54cfb17fa1a6b66f2d9609745a1b2b13e9dccc6d4b652b8c54a7bae03",
+      "source": {
+        "bundle": "defaultpackage_unityshaders.bundle",
+        "bundle_hash": "3b6a3003933ca56077e80f8d2dd1f456",
+        "path_id": "-7504259843138580660",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/3b6a3003933ca56077e80f8d2dd1f456.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2934299,
+        "bundle_sha256": "84cbf86ce11fb98716818e563fd01b4c3989e7b5f713a4621af20c7c2603fd2d"
+      },
+      "pointer": {
+        "fileID": 10754,
+        "guid": "0000000000000000f000000000000000",
+        "type": 0
+      }
+    }
+  ],
+  "shared_resources": {
+    "unity/Assets/Official/Combat/DamageUI/Resources/Combat/DamageUI/LanguageFont.asset": "a59ee137e29eb6cf87c7f219874dc2be0f9c9199f08e999211a1f6647aab1710",
+    "unity/Assets/Official/Combat/DamageUI/Resources/Combat/DamageUI/LanguageFont.asset.meta": "ae1f74209b222bea01404a8b513edb9002f3f665a4399526ee31dae13ddf2db6",
+    "unity/Assets/Official/Combat/DamageUI/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF Material_0.mat": "9c10917db8c7268ef407d999a75482be1e93cd1940f84b456a60eee526d94d9e",
+    "unity/Assets/Official/Combat/DamageUI/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF Material_0.mat.meta": "1fcd0f4e5404d180c67426708e6cd6988c7d23c7cab139302ddb816425d91c2c",
+    "unity/Assets/Official/Combat/HUD/Images/BG_Abnormal-56ca57608c.sprite.asset": "0426203e2cc59d7e69cfbefbb819f5d0cd99481e694fb0d4bbec7138aaf14a81",
+    "unity/Assets/Official/Combat/HUD/Images/BG_Abnormal-56ca57608c.sprite.asset.meta": "c97c89b1baadfb7499fa7faba1f381a8c2fb2e8fab5113d011c4f31770ff17ba"
+  },
+  "current_code": [
+    {
+      "path": ".tools/source-packages/current/911_156995/official-code/client-source/FightStatusItem.cs",
       "sha256": "92b3c698b21d860d7758123c82420303ddba7f34ca33238ec3c422a1b25e48cf"
     },
     {
-      "path": ".tools/source-packages/current/884_156692/official-code/client-source/FightStatusItemBase.cs",
+      "path": ".tools/source-packages/current/911_156995/official-code/client-source/FightStatusItemBase.cs",
       "sha256": "a2eb4b8d0431eee2bab87be95e599e4d4e87371c1f20103c66efd3e4cd856143"
+    }
+  ],
+  "inputs": [
+    {
+      "path": ".tools/source-packages/current/911_156995/native-conversion/component-fields-all/source-manifest.json",
+      "sha256": "d98cccda099686a282de1603515520f57751c4459e01a1fd30cf540d49062b77"
     },
     {
-      "path": ".tools/source-packages/current/884_156692/official-code/client-source/FightStatusController.cs",
-      "sha256": "22d9a2ef0d7f4c6a4059517775c66da7d188412ae81c8e0f1f9a67c2ee837bab"
+      "path": ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/Prefabs/Fight/Status/BattleStatusItem.prefab",
+      "sha256": "d397b7049f5ccbe4d4524830d7697e65e35398a54eb41716b4e67930f39e6123"
     },
     {
-      "path": ".tools/source-packages/current/884_156692/official-code/client-source/MyFightStatusRoundStart.cs",
-      "sha256": "6e3793b3c5affea7908502892e9624d69589ed3fcc4f6d6770442094b29ff6dd"
+      "path": ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/Prefabs/Fight/Status/BattleStatusItem.prefab.meta",
+      "sha256": "a71d436db6919c8de2279402eab03b785e7169b7629459ef20aca3dcb5c369da"
     },
     {
-      "path": ".tools/source-packages/current/884_156692/official-code/common-source/Common/FightStatusRoundStartComponent.cs",
-      "sha256": "8ae5b3ceba853982ca7a2c30735d201836967b1f6164bd973992978217ec99d0"
+      "path": "assets/reference/battle-hud/damage-ui-native-source-manifest.json",
+      "sha256": "61c0471278f585e4bca7775549e244affeb39ca2cfdda0db71b23aada3f30c3d"
+    }
+  ],
+  "service_adapter_template": {
+    "path": "unity/Assets/Game/Runtime/Official/HomePlayerPanelUI/HomePanelDisposableBag.cs",
+    "sha256": "a2811615d8f7f003c7390248c08b3d6b8a833940b242f80fb5c958d6b331923f"
+  },
+  "previous_receipt": {
+    "path": "assets/reference/battle-hud/status-item-source-manifest.json",
+    "sha256": "88b8ca8379a14092228202746c759f785d90ebd1827943877494069a410a2e7c"
+  },
+  "previous_hud_receipt": {
+    "path": "assets/reference/battle-hud/current-images-source-manifest.json",
+    "sha256": "398ef6710e0e46884f2a1a98a3ffce922b3f7a6691db9631e7fe41d809204601"
+  },
+  "previous_runtime": {
+    "path": "unity/Assets/Game/Runtime/Official/WorldUI/FightStatusItem.cs",
+    "sha256": "cda8b169c9b43c69e0a3623877946e4ea7478a2c46b4bad1d4909108933987aa"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WorldUI/FightStatusItem.cs",
+      "sha256": "d0abc70c11ac9e479993da823412cd56217c06819bd3623b2d4c23300fcd90ca"
     },
     {
-      "path": "unity/Assets/Game/Runtime/Official/WorldUI/FightStatusItem.cs.meta",
-      "sha256": "462cf59df032ec8ed4c57f7d0bd008610cc1bfcbfaf11d97eaffcfbc14a917ef"
+      "path": "unity/Assets/Game/Runtime/Official/WorldUI/FightStatusItemBase.cs",
+      "sha256": "4f72dde1ff05b6ffe623a18bdcfaa2a3c9dbdc4aa74b3fb182fa8074414d0fb5"
     },
     {
-      "path": "unity/Assets/Game/Runtime/Official/World/NativeText/TMPEffect.cs.meta",
-      "sha256": "af602f224b9bf014dc051480db5d18c7443115793fea4406cb9781abf643fcd3"
+      "path": "unity/Assets/Game/Runtime/Official/WorldUI/WorldStatusSpriteServices.cs",
+      "sha256": "43ad80feb09510be2389d524673ea6881c3a060e3f1f6290d181ec1701ce16fe"
     },
     {
-      "path": "unity/Library/PackageCache/com.unity.textmeshpro@3.0.6/Scripts/Runtime/TextMeshPro.cs.meta",
-      "sha256": "bfc1c894d80c341bb285b62a75d087caa4d8b3d76eff799b6cda9f36849fd63e"
+      "path": "unity/Assets/Game/Runtime/Official/WorldUI/FightStatusItemBase.cs.meta",
+      "sha256": "6a9f334d19e6809fe2249e7c54ff48bb1cdd99ccd66f6bc9e4e7cc233f11e7f2"
     },
     {
-      "path": "unity/Assets/Official/Combat/ElementFeedback/Resources/Combat/ElementFeedback/Font_993fe9f48bba80bc.asset.meta",
-      "sha256": "e7156dc00b6a205320ad264e20af141a7573f4206f464006b528a5b2bcfa91fd"
+      "path": "unity/Assets/Game/Runtime/Official/WorldUI/WorldStatusSpriteServices.cs.meta",
+      "sha256": "995383e38e0b4d91ec69252bd25e284d1f19eedb3f18ff031c53696e24ebb5e0"
     },
     {
-      "path": "unity/Assets/Official/Combat/ElementFeedback/Resources/Combat/ElementFeedback/Material_57b7f2adeb457a8f.mat.meta",
-      "sha256": "f14bf7fdbb9069e753f33131e12f3f32876eedae4cd56db3a5f57ad5263374eb"
+      "path": "unity/Assets/Official/Combat/Status/Resources/Combat/Status/BattleStatusItem.prefab",
+      "sha256": "8885d19633d874a73a8228a6d9d2ebd4456769fbf9ea153b3b34524c7e06eedc"
+    }
+  ],
+  "removals": [
+    {
+      "path": "unity/Assets/Official/Combat/HUD/Sprites/BG_Abnormal-56ca57608c.png",
+      "sha256": "1480e8df6c6d7f220065f2467eba65ddb670bfdd9e6607b103671833538f9243"
     },
     {
       "path": "unity/Assets/Official/Combat/HUD/Sprites/BG_Abnormal-56ca57608c.png.meta",
       "sha256": "bdbe9d8a2babf162cc27f6a80d15c9f2a0600f7dc81d28c40e5d5b9ba925c108"
     }
   ],
-  "converter_receipt": {
-    "path": ".tools/source-packages/current/884_156692/native-conversion/native-export-all-source-manifest.json",
-    "sha256": "264d79bcd2da2d47f86bc9e1c1956cd4e07853e09ad2248b691e2c92dd125d3c"
-  },
   "generator": {
-    "path": "scripts/prepare_battle_status_item.py",
-    "sha256": "9397942af2491e1c8ab78aac7b3b0d0d543b842aeefb5a603d747f5faf8ce0ea"
+    "path": "scripts/prepare_current_world_status_item.py",
+    "sha256": "36c8ea01c466ebea36e28818b0d3e76f9b52ee1d332998360f383cbba110a5d2"
   },
-  "outputs": [
-    {
-      "path": "unity/Assets/Official/Combat/Status/Resources/Combat/Status/BattleStatusItem.prefab",
-      "sha256": "1c0eeae88f0aff61e972aa681ba014ee85e361c79dc832de0476714e8dc24f8b"
-    },
-    {
-      "path": "unity/Assets/Official/Combat/Status/Resources/Combat/Status/BattleStatusItem.prefab.meta",
-      "sha256": "9a3ba8a39ffea28b6051d99d7df16eb4da2a48408ee571bf5aaee10d1243db87"
-    }
+  "adaptations": [
+    "Complete current hierarchy, component order, original language/count component and serialized fields.",
+    "Original Sprite and string Show overloads, count formatting/visibility and enable/disable resource ownership.",
+    "Explicit desktop sprite-operation service; existing desktop R3 bag port; unused injected fight-root service omitted.",
+    "Native boolean fields use Unity integer YAML encoding; original activation/enabled values are preserved.",
+    "Reuse exact current Sprite and font/material objects already installed by their source identity."
   ],
-  "runtime": [
-    {
-      "path": "unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattleUnitWorldHudView.cs",
-      "sha256": "945605b32a78b4b8e18116f9f5465a08565a6c3044b460135523e1782166e78a"
-    },
-    {
-      "path": "unity/Assets/Game/Runtime/Official/Combat/FightStatusLifecycle.cs",
-      "sha256": "a36ce1206fdef7a6bf06cc44623f4c76ed133762a66a38d11a19eb5b82bb8ceb"
-    },
-    {
-      "path": "scripts/test_battle_round_merge.ps1",
-      "sha256": "16cd12122e2e42eb44750f8e7333e7a5ffcdea3228567f018d307fa6caf5f606"
-    },
-    {
-      "path": "unity/Assets/Game/Editor/Combat/OfficialBattleStatusCounterAcceptance.cs",
-      "sha256": "4ac26c8615356ef162f34e74b186d8dc5499d02ea744abb5ea38019db29c97a3"
-    },
-    {
-      "path": "unity/Assets/Game/Editor/HomeBattleHostPlayModeAcceptance.RoundStartup.cs",
-      "sha256": "d8d258a9ef57853b3f75d6cbdc155793640d284317f0363de777240a20eb6da9"
-    },
-    {
-      "path": "unity/Assets/Game/Editor/HomeBattleHostPlayModeAcceptance.StatusIcons.cs",
-      "sha256": "34fcf11a786fd6619867609940457c007c6649e907a159d69a643407eafb4adb"
-    }
-  ],
-  "adaptation": "Original native prefab; explicit sprite overload and literal count formatter. Original builtin sprite material, sorting, TMP parameters and TMPEffect retained. Bind identical official FZY4K TTF through the installed native world-tip font/material port; no alternate font or artwork. Historical 854 unit-bar cell/layout binding remains separately pinned and unchanged. Remaining invocation counts follow the current shared GetRemainCount and client MyFightStatusRoundStart producer against separately verified historical rules/display flags."
+  "current_hud_receipt": {
+    "path": "assets/reference/battle-hud/current-images-source-manifest.json",
+    "sha256": "cb81f7faf8891eff81e92e9378602241462efd5efad70af54e574b2f2f4cce27"
+  },
+  "installed": {
+    "unity/Assets/Game/Runtime/Official/WorldUI/FightStatusItem.cs": "d0abc70c11ac9e479993da823412cd56217c06819bd3623b2d4c23300fcd90ca",
+    "unity/Assets/Game/Runtime/Official/WorldUI/FightStatusItemBase.cs": "4f72dde1ff05b6ffe623a18bdcfaa2a3c9dbdc4aa74b3fb182fa8074414d0fb5",
+    "unity/Assets/Game/Runtime/Official/WorldUI/WorldStatusSpriteServices.cs": "43ad80feb09510be2389d524673ea6881c3a060e3f1f6290d181ec1701ce16fe",
+    "unity/Assets/Game/Runtime/Official/WorldUI/FightStatusItemBase.cs.meta": "6a9f334d19e6809fe2249e7c54ff48bb1cdd99ccd66f6bc9e4e7cc233f11e7f2",
+    "unity/Assets/Game/Runtime/Official/WorldUI/WorldStatusSpriteServices.cs.meta": "995383e38e0b4d91ec69252bd25e284d1f19eedb3f18ff031c53696e24ebb5e0",
+    "unity/Assets/Official/Combat/Status/Resources/Combat/Status/BattleStatusItem.prefab": "8885d19633d874a73a8228a6d9d2ebd4456769fbf9ea153b3b34524c7e06eedc"
+  }
 }

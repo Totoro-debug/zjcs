@@ -10,13 +10,8 @@ from official_apk import ROOT
 from prepare_current_round_ui_validation import stage
 
 
-def prepare(work):
-    proof_path = work/'current-hud-images-source-manifest.json'
-    if not proof_path.exists():
-        proof_path = ROOT/'assets/reference/battle-hud/current-images-source-manifest.json'
-    proof = json.loads(proof_path.read_bytes())
-    project = stage(work)
-    staged = {row['path']:ROOT/row.get('staged',row['path']) for row in proof['outputs']}
+def copy_asset_closure(project, pending, staged=None):
+    staged = staged or {}
     metas = subprocess.check_output(['rg','--no-heading','--with-filename',r'^guid: [a-f0-9]{32}\r?$',
         'unity/Assets','unity/Library/PackageCache','-g','*.meta'],cwd=ROOT,text=True,encoding='utf-8').splitlines()
     index = {}
@@ -28,10 +23,7 @@ def prepare(work):
             match = re.search(rb'(?m)^guid: ([a-f0-9]{32})',source.read_bytes())
             if match:
                 index[match[1].decode()] = ROOT/name[:-5]
-    pending = [ROOT/'unity/Assets/Game/Resources/Combat'/name for name in (
-        'OfficialBattleHudCatalog.asset',
-        'battle-hud-graphic-bindings.json','battle-hud-graphic-bindings-source-manifest.json')]
-    pending.append(ROOT/'unity/Assets/Official/Combat/HudMaterials/Resources/Combat/OfficialBattleHudMaterialAssets.asset')
+    pending = list(pending)
     copied = set()
     while pending:
         path = pending.pop()
@@ -57,6 +49,21 @@ def prepare(work):
                     # TMP/UGUI package scripts were staged by the round project.
                     if not any(p.read_bytes().find(value)>=0 for p in (project/'Assets').rglob('*.cs.meta')):
                         raise ValueError('Restore an actual HUD asset dependency: '+key+' from '+name)
+    return copied
+
+
+def prepare(work):
+    proof_path = work/'current-hud-images-source-manifest.json'
+    if not proof_path.exists():
+        proof_path = ROOT/'assets/reference/battle-hud/current-images-source-manifest.json'
+    proof = json.loads(proof_path.read_bytes())
+    project = stage(work)
+    staged = {row['path']:ROOT/row.get('staged',row['path']) for row in proof['outputs']}
+    pending = [ROOT/'unity/Assets/Game/Resources/Combat'/name for name in (
+        'OfficialBattleHudCatalog.asset',
+        'battle-hud-graphic-bindings.json','battle-hud-graphic-bindings-source-manifest.json')]
+    pending.append(ROOT/'unity/Assets/Official/Combat/HudMaterials/Resources/Combat/OfficialBattleHudMaterialAssets.asset')
+    copied = copy_asset_closure(project,pending,staged)
     editor = project/'Assets/Editor'
     definition = editor/'RoundUiValidation.asmdef'
     assembly = json.loads(definition.read_bytes())

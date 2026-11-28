@@ -1,29 +1,57 @@
-using TMPro;
-using UnityEngine;
-
 namespace Zjcs.Official.WorldUI
 {
-    // Original FightStatusItem.Show/UpdateCount. The local catalog supplies the
-    // loaded sprites; the original "{0}" language binding formats the count only.
-    public sealed class FightStatusItem : MonoBehaviour
-    {
-        [SerializeField] private SpriteRenderer mBgSprite;
-        [SerializeField] private SpriteRenderer mIconSprite;
-        [SerializeField] private TMP_Text mStackCountText;
+using MultiLanguageText = WorldMultiLanguageText;
+using UnityEngine;
 
-        public void Show(Sprite iconSprite, Sprite bgSprite, int count)
-        {
-            mIconSprite.sprite = iconSprite;
-            mBgSprite.sprite = bgSprite;
-            UpdateCount(count);
-        }
+public class FightStatusItem : FightStatusItemBase
+{
+	[SerializeField]
+	private SpriteRenderer mBgSprite;
 
-        public void UpdateCount(int count)
-        {
-            string text = count > 0 ? count.ToString() : string.Empty;
-            bool visible = !string.IsNullOrEmpty(text);
-            mStackCountText.gameObject.SetActive(visible);
-            if (visible) mStackCountText.text = text;
-        }
-    }
+	[SerializeField]
+	private SpriteRenderer mIconSprite;
+
+	[SerializeField]
+	private MultiLanguageText mStackCountText;
+
+	public override void Show(Sprite iconSprite, Sprite bgSprite, int count)
+	{
+		mIconSprite.sprite = iconSprite;
+		mBgSprite.sprite = bgSprite;
+		UpdateCount(count);
+	}
+
+	public override void Show(string icon, string iconBg, int count)
+	{
+		if (!string.IsNullOrEmpty(icon))
+		{
+			mIconSprite.sprite = WorldStatusDisposable.AddTo(ResourceLoader.LoadSprite(icon), ref mDisposableBag).Result;
+		}
+		else
+		{
+			mIconSprite.sprite = null;
+		}
+		if (!string.IsNullOrEmpty(iconBg))
+		{
+			mBgSprite.sprite = WorldStatusDisposable.AddTo(ResourceLoader.LoadSprite(iconBg), ref mDisposableBag).Result;
+		}
+		else
+		{
+			mBgSprite.sprite = null;
+		}
+		UpdateCount(count);
+	}
+
+	public override void UpdateCount(int count)
+	{
+		string countText = FightStatusItemBase.GetCountText(count);
+		bool flag = !string.IsNullOrEmpty(countText);
+		((Component)mStackCountText).gameObject.SetActive(flag);
+		if (flag)
+		{
+			mStackCountText.Format(countText);
+		}
+	}
+}
+
 }
