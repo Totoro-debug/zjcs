@@ -57,32 +57,37 @@ namespace Zjcs.Combat.Official
         }
 
         /// <summary>
-        /// Speed indexes selectable for one play mode, in configured order. A mode without an entry
-        /// falls back to the unconditional first speed; a condition without an evaluator stays
-        /// locked instead of being silently opened.
+        /// Select the exact mode, then mode None, then all configured speeds. Preserve the
+        /// configured order and duplicates; an empty or fully locked mode stays empty.
+        /// A condition without an evaluator stays locked.
         /// </summary>
         public List<int> Resolve(int modeType, Func<int, bool> conditionMet)
         {
             var result = new List<int>();
             FightBattleSpeedMode mode = null;
             foreach (FightBattleSpeedMode candidate in Modes)
-                if (candidate != null && candidate.Type == modeType) { mode = candidate; break; }
-            if (mode == null || mode.Speeds.Count == 0)
+                if (candidate.Type == modeType) { mode = candidate; break; }
+            if (mode == null && modeType != 0)
+                foreach (FightBattleSpeedMode candidate in Modes)
+                    if (candidate.Type == 0) { mode = candidate; break; }
+            if (mode == null)
             {
-                if (Speeds.Count > 0) result.Add(0);
+                for (int i = 0; i < Speeds.Count; i++) result.Add(i);
                 return result;
             }
             foreach (FightBattleSpeedEntry entry in mode.Speeds)
             {
-                if (entry == null || entry.Index < 0 || entry.Index >= Speeds.Count) continue;
                 bool allowed = true;
                 foreach (int condition in entry.Conditions)
                 {
                     if (conditionMet == null || !conditionMet(condition)) { allowed = false; break; }
                 }
-                if (allowed && !result.Contains(entry.Index)) result.Add(entry.Index);
+                if (allowed)
+                {
+                    _ = Speeds[entry.Index]; // The original reads the selected value after its conditions.
+                    result.Add(entry.Index);
+                }
             }
-            if (result.Count == 0) result.Add(0);
             return result;
         }
     }
