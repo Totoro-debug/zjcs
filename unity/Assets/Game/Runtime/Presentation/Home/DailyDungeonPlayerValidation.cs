@@ -142,7 +142,7 @@ namespace Zjcs.Presentation.Home
             yield return Settle();
             Click(Button("DailyDungeonEntry", "EntryBtn")); yield return Settle();
             var appearances = JsonUtility.FromJson<DungeonOfficialBindingsDocument>(File.ReadAllText(
-                Path.Combine(Application.streamingAssetsPath, "Dungeons/UI/884_156692/official-bindings.json"))).artwork;
+                Path.Combine(Application.streamingAssetsPath, "Dungeons/UI/official-bindings.json"))).artwork;
             foreach (Transform card in Root("DailyDungeonEntryPanel").GetComponentsInChildren<Transform>(true)
                 .Where(value => value.name.StartsWith("Dungeon_", StringComparison.Ordinal)))
             {

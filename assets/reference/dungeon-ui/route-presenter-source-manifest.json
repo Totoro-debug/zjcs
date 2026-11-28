@@ -8,7 +8,7 @@
   },
   "ui_bindings": {
     "path": "unity/Assets/StreamingAssets/Dungeons/UI/official-bindings.json",
-    "sha256": "9109e4c4d1ca5b31e1be104d51c2dd60748b8539128e47a9a3994eddbe96638e",
+    "sha256": "d7295c938cc84c85931d1f8a7265b02d9d47c713b5f611dc14db88b20ee53290",
     "hashLineEndings": "raw"
   },
   "native_prefabs": [
@@ -69,13 +69,13 @@
   },
   "shared_bindings": {
     "path": "unity/Assets/Game/Runtime/Presentation/World/OfficialDungeonUiBindingRuntime.cs",
-    "sha256": "875475ba8346a6456a5bc6e9436f26c17b5d769ce9bd54ae597ef482605348a4",
+    "sha256": "4c413a8e5419824859acc7e92b4b2f8df3f96efe96bdfae2681dc03ef88fa27b",
     "hashLineEndings": "LF"
   },
   "callers": [
     {
       "path": "unity/Assets/Game/Runtime/Presentation/Home/HomeHudView.Dungeons.cs",
-      "sha256": "f1de833274ab4af24f33dbf5557f078bd393d709ca05a3630cd62494e9e25a05",
+      "sha256": "cc7cd55c86a4fe85dea46731c45d8a40957ddd3687c1d20d510e1f70676dc976",
       "hashLineEndings": "LF"
     },
     {
@@ -105,5 +105,6 @@
     "hashLineEndings": "LF"
   },
   "operation": "Extract the already validated Map12 route presentation into one module: original cell pooling, coordinates, normal/choose views, roads, grades, selection order and eligible room callbacks. Home and Map12 retain their existing session, room result and exit decisions.",
-  "scope": "No new art or audio payload. The original 871 native UI identity is preserved separately from the selected 884 code references. No active online matchmaking or route reward rule is added."
+  "scope": "No new art or audio payload. The original 871 native UI identity is preserved separately from the selected 884 code references. No active online matchmaking or route reward rule is added.",
+  "current_image_bindings": "assets/reference/dungeon-ui/current-images-source-manifest.json"
 }

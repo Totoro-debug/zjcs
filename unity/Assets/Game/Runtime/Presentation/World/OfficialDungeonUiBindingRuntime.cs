@@ -12,7 +12,7 @@ namespace Zjcs.Presentation.World
 {
     internal static partial class OfficialDungeonUiBindingRuntime
     {
-        [Serializable] private sealed class Document { public string manifest; public Prefab[] prefabs; public RouteStyles routeStyles; }
+        [Serializable] private sealed class Document { public string manifest, imagesManifest; public Prefab[] prefabs; public RouteStyles routeStyles; }
         [Serializable] private sealed class Prefab
         { public string name; public PopupBinding popup; public TransformBinding[] transforms; public SafeAreaBinding[] safeAreas; public LayoutBinding[] layouts; public ScrollBinding[] scrolls; public ButtonBinding[] buttons;
           public RoomViewBinding roomView; public RouteWindowBinding routeWindow; public GradeItemBinding gradeItem; public PrivateDetailBinding privateDetail; public PrivateDialogBinding privateDialog; public PrivateUnlockBinding privateUnlock;
@@ -325,10 +325,10 @@ namespace Zjcs.Presentation.World
 
         public static void Apply(GameObject root, string prefabName, Action<AudioClip, GameObject> postSound = null)
         {
-            string path = Path.Combine(Application.streamingAssetsPath, "Dungeons", "UI", "884_156692", "official-bindings.json");
+            string path = Path.Combine(Application.streamingAssetsPath, "Dungeons", "UI", "official-bindings.json");
             if (!File.Exists(path)) throw new FileNotFoundException("Official dungeon UI bindings are missing.", path);
             Document document = LoadDocument();
-            Prefab binding = document?.manifest == "884_156692"
+            Prefab binding = document?.manifest == "884_156692" && document.imagesManifest == "911_156995"
                 ? document.prefabs?.FirstOrDefault(value => value.name == prefabName) : null;
             if (binding?.transforms == null || binding.images == null || binding.texts == null)
                 throw new InvalidDataException("Official dungeon UI bindings are incomplete: " + prefabName);
@@ -436,9 +436,9 @@ namespace Zjcs.Presentation.World
         private static Document LoadDocument()
         {
             if (cachedDocument != null) return cachedDocument;
-            string path = Path.Combine(Application.streamingAssetsPath, "Dungeons", "UI", "884_156692", "official-bindings.json");
+            string path = Path.Combine(Application.streamingAssetsPath, "Dungeons", "UI", "official-bindings.json");
             Document document = JsonUtility.FromJson<Document>(File.ReadAllText(path));
-            if (document?.manifest != "884_156692") throw new InvalidDataException("Official dungeon binding version mismatch.");
+            if (document?.manifest != "884_156692" || document.imagesManifest != "911_156995") throw new InvalidDataException("Official dungeon binding version mismatch.");
             cachedDocument = document;
             return document;
         }
@@ -854,27 +854,7 @@ namespace Zjcs.Presentation.World
 
         private static Sprite LoadSprite(SpriteBinding binding)
         {
-            if (binding == null || string.IsNullOrWhiteSpace(binding.file)) return null;
-            if (binding.file.Contains("..") || Path.IsPathRooted(binding.file))
-                throw new InvalidDataException("Official dungeon UI Sprite path is invalid.");
-            string key = binding.file + ":" + binding.sha256;
-            if (loadedSprites.TryGetValue(key, out var cached) && cached != null) return cached;
-            string spritePath = binding.file.Replace('/', Path.DirectorySeparatorChar);
-            string uiRoot = Path.Combine(Application.streamingAssetsPath, "Dungeons", "UI");
-            string versionedPath = Path.Combine(uiRoot, "884_156692", spritePath);
-            string path = File.Exists(versionedPath) ? versionedPath : Path.Combine(uiRoot, spritePath);
-            if (!File.Exists(path)) throw new FileNotFoundException("Official dungeon UI Sprite is missing.", path);
-            byte[] bytes = File.ReadAllBytes(path);
-            if (!string.Equals(Hash(bytes), binding.sha256, StringComparison.OrdinalIgnoreCase))
-                throw new InvalidDataException("Official dungeon UI Sprite hash mismatch: " + binding.file);
-            var texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
-            if (!texture.LoadImage(bytes, true)) throw new InvalidDataException("Official dungeon UI Sprite decode failed.");
-            Sprite sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height),
-                ReadVector2(binding.pivot, new UnityEngine.Vector2(0.5f, 0.5f)), Mathf.Max(0.01f, binding.pixelsPerUnit),
-                0, SpriteMeshType.FullRect, ReadVector4(binding.border, UnityEngine.Vector4.zero));
-            sprite.name = binding.name;
-            loadedSprites[key] = sprite;
-            return sprite;
+            return binding == null ? null : Zjcs.Official.DungeonImages.OfficialDungeonSpriteCatalog.Load(binding.file, binding.sha256);
         }
 
         private static string Hash(byte[] bytes)

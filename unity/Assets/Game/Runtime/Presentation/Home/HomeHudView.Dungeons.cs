@@ -39,7 +39,6 @@ namespace Zjcs.Presentation.Home
         private float fantasyTowerStageRowHeight;
         private DailyDungeonBattleRunner activeDungeonBattle;
         private ArenaBattleRunner activeArenaBattle;
-        private readonly Dictionary<string, Sprite> dungeonUiSprites = new Dictionary<string, Sprite>(StringComparer.Ordinal);
         private DailyDungeonUiBindingModule dungeonUiBindingModule;
         private int selectedDungeonId;
         private int selectedDifficulty;
@@ -1960,22 +1959,7 @@ namespace Zjcs.Presentation.Home
 
         private Sprite LoadDungeonUiSprite(string bundle, string spriteName)
         {
-            string key = bundle + "/" + spriteName;
-            if (dungeonUiSprites.TryGetValue(key, out Sprite cached)) return cached;
-            string path = Path.Combine(Application.streamingAssetsPath, "Dungeons", "UI", "884_156692", "Sprites",
-                Path.GetFileNameWithoutExtension(bundle), spriteName + ".png");
-            if (!File.Exists(path)) return null;
-            Texture2D texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
-            if (!texture.LoadImage(File.ReadAllBytes(path), true))
-            {
-                UnityEngine.Object.Destroy(texture);
-                return null;
-            }
-            Sprite sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height),
-                new Vector2(0.5f, 0.5f), 100f);
-            sprite.name = spriteName;
-            dungeonUiSprites.Add(key, sprite);
-            return sprite;
+            return Zjcs.Official.DungeonImages.OfficialDungeonSpriteCatalog.LoadOriginal(bundle, spriteName);
         }
 
         private static void SetPrefabActive(GameObject root, string name, bool active)

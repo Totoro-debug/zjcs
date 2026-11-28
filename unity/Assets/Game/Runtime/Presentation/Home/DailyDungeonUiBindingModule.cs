@@ -22,8 +22,6 @@ namespace Zjcs.Presentation.Home
         private DungeonNpcAdventureRewardBinding[] npcAdventureRewards;
         private readonly Dictionary<string, DungeonOfficialPrefabBinding> dungeonOfficialBindings =
             new Dictionary<string, DungeonOfficialPrefabBinding>(StringComparer.Ordinal);
-        private readonly Dictionary<string, Sprite> dungeonUiSprites =
-            new Dictionary<string, Sprite>(StringComparer.Ordinal);
         private bool disposed;
         private static readonly HashSet<string> ResultPrefabs = new HashSet<string>(StringComparer.Ordinal)
         {
@@ -352,14 +350,6 @@ namespace Zjcs.Presentation.Home
             if (disposed) return;
             disposed = true;
             languageTexts.Dispose();
-            foreach (Sprite sprite in dungeonUiSprites.Values)
-            {
-                if (sprite == null) continue;
-                Texture2D texture = sprite.texture;
-                UnityEngine.Object.Destroy(sprite);
-                if (texture != null) UnityEngine.Object.Destroy(texture);
-            }
-            dungeonUiSprites.Clear();
             dungeonOfficialBindings.Clear();
             difficultyTitles = null;
         }
@@ -373,15 +363,12 @@ namespace Zjcs.Presentation.Home
             bool adventure = prefabName.Contains("NpcAdventure") || prefabName == "TravelNotesPanel";
             string fileName = adventure ? "npc-adventure-bindings.json" : result ? "result-bindings.json"
                 : leaderboard ? "leaderboard-bindings.json" : "official-bindings.json";
-            string path = Path.Combine(Application.streamingAssetsPath, "Dungeons", "UI", "884_156692", fileName);
-            bool selectedVersion = File.Exists(path);
-            if (!selectedVersion)
-                path = Path.Combine(Application.streamingAssetsPath, "Dungeons", "UI", fileName);
+            string path = Path.Combine(Application.streamingAssetsPath, "Dungeons", "UI", fileName);
             if (!File.Exists(path)) throw new FileNotFoundException("Official dungeon UI bindings are missing.", path);
             DungeonOfficialBindingsDocument document = JsonUtility.FromJson<DungeonOfficialBindingsDocument>(
                 File.ReadAllText(path));
-            string expectedManifest = selectedVersion || result || leaderboard || adventure ? "884_156692" : "871_156598";
-            if (document == null || document.manifest != expectedManifest || document.prefabs == null)
+            string expectedManifest = "884_156692";
+            if (document == null || document.manifest != expectedManifest || document.imagesManifest != "911_156995" || document.prefabs == null)
                 throw new FormatException("Official dungeon UI bindings have an unsupported manifest.");
             if (result) difficultyTitles = document.difficulties;
             if (adventure && document.rewardItems != null) npcAdventureRewards = document.rewardItems;
@@ -396,30 +383,7 @@ namespace Zjcs.Presentation.Home
 
         private Sprite LoadBoundDungeonUiSprite(DungeonOfficialSpriteBinding binding)
         {
-            if (binding == null || string.IsNullOrEmpty(binding.file)) return null;
-            if (binding.file.Contains("..") || Path.IsPathRooted(binding.file))
-                throw new FormatException("Official dungeon UI sprite path is invalid: " + binding.file);
-            string relative = binding.file.Replace('/', Path.DirectorySeparatorChar);
-            string path = HomeAssetCatalog.LocalFilePath(Path.Combine(Application.streamingAssetsPath, "Dungeons", "UI", "884_156692", relative));
-            if (!File.Exists(path))
-                path = HomeAssetCatalog.LocalFilePath(Path.Combine(Application.streamingAssetsPath, "Dungeons", "UI", relative));
-            if (!File.Exists(path))
-                throw new FileNotFoundException("Official dungeon UI sprite is missing: " + binding.file, path);
-            string cacheKey = binding.file;
-            if (dungeonUiSprites.TryGetValue(cacheKey, out Sprite cached)) return cached;
-            Texture2D texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
-            if (!texture.LoadImage(File.ReadAllBytes(path), true))
-            {
-                UnityEngine.Object.Destroy(texture);
-                throw new InvalidDataException("Official dungeon UI sprite could not be decoded: " + path);
-            }
-            Vector2 pivot = ReadVector2(binding.pivot, new Vector2(0.5f, 0.5f));
-            Vector4 border = ReadVector4(binding.border, Vector4.zero);
-            Sprite sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), pivot,
-                Mathf.Max(0.01f, binding.pixelsPerUnit), 0, SpriteMeshType.FullRect, border);
-            sprite.name = binding.name;
-            dungeonUiSprites.Add(cacheKey, sprite);
-            return sprite;
+            return binding == null ? null : Zjcs.Official.DungeonImages.OfficialDungeonSpriteCatalog.Load(binding.file, binding.sha256);
         }
 
         internal static Transform FindNode(Transform root, string siblingPath,
@@ -489,7 +453,7 @@ namespace Zjcs.Presentation.Home
     internal sealed class DungeonOfficialBindingsDocument
     {
         public DungeonNpcAdventureRewardBinding[] rewardItems;
-        public string manifest;
+        public string manifest, imagesManifest;
         public DungeonOfficialPrefabBinding[] prefabs;
         public DungeonOfficialDifficultyTitle[] difficulties;
         public DungeonOfficialArtwork[] artwork;
@@ -733,7 +697,7 @@ namespace Zjcs.Presentation.Home
     [Serializable]
     internal sealed class DungeonOfficialSpriteBinding
     {
-        public string file;
+        public string file, sha256;
         public string name;
         public float[] pivot;
         public float[] border;
