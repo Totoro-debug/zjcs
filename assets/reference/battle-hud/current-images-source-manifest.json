@@ -165777,6 +165777,22 @@
     {
       "path": "unity/Assets/Official/Combat/HUD/Sprites/BG_Abnormal-56ca57608c.png.meta",
       "sha256": "bdbe9d8a2babf162cc27f6a80d15c9f2a0600f7dc81d28c40e5d5b9ba925c108"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/HUD/Sprites/ImgActing_Bg-11315aad9d.png",
+      "sha256": "57173895d4e13d1d43cd45d00441c059a62641b4e23e847b28da6eff883c3005"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/HUD/Sprites/ImgActing_Bg-11315aad9d.png.meta",
+      "sha256": "5603a79efac49fc5cc4b10a3267f3653bb73eabbb0c949e6d63b7eb92aaedf43"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/HUD/Sprites/ImgArrow-676497dfd9.png",
+      "sha256": "15444dca6b83f5d71167f3dc888ad7fa8d453eed399878ff05a64c5986a4b14a"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/HUD/Sprites/ImgArrow-676497dfd9.png.meta",
+      "sha256": "b0abe9465a21eac48973153aee59de6af9a76122a76ae0337d2a38059bf0553b"
     }
   ],
   "remaining": [
@@ -170669,26 +170685,7 @@
       "sha256": "badd77a7adcc3e7f9241b0d5c6567c09569ae470f6d7df5cf585c18a747b0d5d"
     }
   ],
-  "retained_legacy_consumers": [
-    {
-      "consumer": {
-        "path": "unity/Assets/Official/Combat/ElementFeedback/Resources/Combat/ElementFeedback/Sprite_1a727abd2fbb3047.asset",
-        "sha256": "ab0b115e37fce0807ce18e1f4bb73097a34f19e2fa800cbad8069b8acb4c55c8"
-      },
-      "images": [
-        "ImgArrow-676497dfd9.png"
-      ]
-    },
-    {
-      "consumer": {
-        "path": "unity/Assets/Official/Combat/ElementFeedback/Resources/Combat/ElementFeedback/Sprite_0e50575f7f806d14.asset",
-        "sha256": "39bc79c4b8821cc2ccf841fb57d363e1691cff8059cb27a89879fc4bab505764"
-      },
-      "images": [
-        "ImgActing_Bg-11315aad9d.png"
-      ]
-    }
-  ],
+  "retained_legacy_consumers": [],
   "previous_consumer_receipts": [
     {
       "path": "assets/reference/npc-icons-source-manifest.json",
@@ -173093,6 +173090,56 @@
         }
       ],
       "operation": "Complete current native world status prefab and source bindings retire this last old background-image dependency."
+    },
+    {
+      "generator": {
+        "path": "scripts/prepare_current_world_tip_images.py",
+        "sha256": "43c0ff5d000adf62571b9727960f4ba4f5bd55da80f8446e72aa5afe972c89a0"
+      },
+      "receipt": "assets/reference/battle-hud/current-world-tip-images-source-manifest.json",
+      "input_receipt": {
+        "path": "assets/reference/battle-hud/current-images-source-manifest.json",
+        "sha256": "cb81f7faf8891eff81e92e9378602241462efd5efad70af54e574b2f2f4cce27"
+      },
+      "previous_consumers": [
+        {
+          "consumer": {
+            "path": "unity/Assets/Official/Combat/ElementFeedback/Resources/Combat/ElementFeedback/Sprite_1a727abd2fbb3047.asset",
+            "sha256": "ab0b115e37fce0807ce18e1f4bb73097a34f19e2fa800cbad8069b8acb4c55c8"
+          },
+          "images": [
+            "ImgArrow-676497dfd9.png"
+          ]
+        },
+        {
+          "consumer": {
+            "path": "unity/Assets/Official/Combat/ElementFeedback/Resources/Combat/ElementFeedback/Sprite_0e50575f7f806d14.asset",
+            "sha256": "39bc79c4b8821cc2ccf841fb57d363e1691cff8059cb27a89879fc4bab505764"
+          },
+          "images": [
+            "ImgActing_Bg-11315aad9d.png"
+          ]
+        }
+      ],
+      "retired_resource_hashes": [
+        {
+          "path": "unity/Assets/Official/Combat/HUD/Sprites/ImgActing_Bg-11315aad9d.png",
+          "sha256": "57173895d4e13d1d43cd45d00441c059a62641b4e23e847b28da6eff883c3005"
+        },
+        {
+          "path": "unity/Assets/Official/Combat/HUD/Sprites/ImgActing_Bg-11315aad9d.png.meta",
+          "sha256": "5603a79efac49fc5cc4b10a3267f3653bb73eabbb0c949e6d63b7eb92aaedf43"
+        },
+        {
+          "path": "unity/Assets/Official/Combat/HUD/Sprites/ImgArrow-676497dfd9.png",
+          "sha256": "15444dca6b83f5d71167f3dc888ad7fa8d453eed399878ff05a64c5986a4b14a"
+        },
+        {
+          "path": "unity/Assets/Official/Combat/HUD/Sprites/ImgArrow-676497dfd9.png.meta",
+          "sha256": "b0abe9465a21eac48973153aee59de6af9a76122a76ae0337d2a38059bf0553b"
+        }
+      ],
+      "operation": "Keep world-tip loading aliases; install complete current native Sprites and retire their final obsolete cropped-texture dependencies."
     }
   ]
 }

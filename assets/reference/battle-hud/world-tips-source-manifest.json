@@ -1908,7 +1908,7 @@
     }
   ],
   "output_path": "unity/Assets/Game/Resources/Combat/world-tips.json",
-  "output_sha256": "5a005fd4abba5ca0592bc3ade13ca8e08611540a594dc5b2e2d909edbc62219f",
+  "output_sha256": "182557ae47db2fa26ed3f4ff20f40861a69041a0e0cab39bed72add12ad9992b",
   "operation": "Follow the actual configured DamageScene prefabs. Restore native transforms/RectTransforms, TMP fields and original font/material identities, single-outline TMPEffect, localized text, full clip bindings, sorting, camera scale, lifetime, height and scene offset. Reuse existing native assets only when their raw official identities match.",
   "cache_policy": "Read the original APK first. A retained current cloud file is reusable only when its bytes satisfy the requested 854 manifest MD5 and size plus its own source-receipt SHA256. Changed bundles are never substituted.",
   "extraction_tools": [
@@ -2067,7 +2067,7 @@
   "runtime": [
     {
       "path": "unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattleWorldTips.cs",
-      "sha256": "d385ceb34fade059eabc2f4dcf3fdc5da3fc2ca1f4148ede00945e7d216eec21"
+      "sha256": "56189b90948c6a6ec4ec767e8e858f3150c3cf08342e4c10d70a8c35ddbb33b9"
     },
     {
       "path": "unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattleDamageFloat.cs",
@@ -2087,7 +2087,7 @@
     },
     {
       "path": "unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattleSceneView.cs",
-      "sha256": "7526f12e76d8d78cfcaeaf6e435ca28f9e3d1d47d9ff531ad865e851233d9506"
+      "sha256": "a275134618c9f353b53ea8f317321e80cfc1b899a1cfa4c99d88203a3a58a1a8"
     },
     {
       "path": "unity/Assets/Game/Runtime/Official/Combat/FightBattleState.cs",
@@ -2099,7 +2099,7 @@
     },
     {
       "path": "unity/Assets/Game/Editor/Combat/OfficialBattleWorldTipsAssetTools.cs",
-      "sha256": "9862be5f19a0c6eb0833cbdbff8a61b04b8d4d33321f49be7ab57a9870545b8d"
+      "sha256": "46170a7371edd4762465d25572b25ccb98b054697bdb491b8ffcac8821ecb972"
     },
     {
       "path": "unity/Assets/Game/Editor/Combat/OfficialBattleWorldTipsAcceptance.cs",
@@ -2122,7 +2122,7 @@
   "native_sprites": [
     {
       "path": "unity/Assets/Official/Combat/ElementFeedback/Resources/Combat/ElementFeedback/Sprite_0e50575f7f806d14.asset",
-      "sha256": "39bc79c4b8821cc2ccf841fb57d363e1691cff8059cb27a89879fc4bab505764"
+      "sha256": "ae8f9531e3179b0b8fdcc0e66e5abf3e6f3066af1743b50297bfded3343896ff"
     },
     {
       "path": "unity/Assets/Official/Combat/ElementFeedback/Resources/Combat/ElementFeedback/Sprite_0e50575f7f806d14.asset.meta",
@@ -2130,7 +2130,7 @@
     },
     {
       "path": "unity/Assets/Official/Combat/ElementFeedback/Resources/Combat/ElementFeedback/Sprite_1a727abd2fbb3047.asset",
-      "sha256": "ab0b115e37fce0807ce18e1f4bb73097a34f19e2fa800cbad8069b8acb4c55c8"
+      "sha256": "21c555c218bb82db5b431a8e099bef458126204a5aab575bb7cd85073e4237ea"
     },
     {
       "path": "unity/Assets/Official/Combat/ElementFeedback/Resources/Combat/ElementFeedback/Sprite_1a727abd2fbb3047.asset.meta",
@@ -2138,5 +2138,20 @@
     }
   ],
   "disperse_notification": "User-confirmed local wiring: emit once when one disperse operation removes at least one status. Probability failure or no removable status emits nothing. This supplies the missing server call to FightDisperseModification, not a recovered server implementation.",
-  "anchor_binding": "Port CharacterDamageUI.UpdateAttach/UpdateOffset and CharacterDamageUIManager.UpdateDamageUIOffset: sample the actual entity transform when creating or stacking a float; flatten local Z. DamageFloatSize retains execution order 101, camera reference/size caching, and LateUpdate scaling independently of scaled animation time. Existing no-view grid fallback and full entity/event scheduling are still incomplete."
+  "anchor_binding": "Port CharacterDamageUI.UpdateAttach/UpdateOffset and CharacterDamageUIManager.UpdateDamageUIOffset: sample the actual entity transform when creating or stacking a float; flatten local Z. DamageFloatSize retains execution order 101, camera reference/size caching, and LateUpdate scaling independently of scaled animation time. Existing no-view grid fallback and full entity/event scheduling are still incomplete.",
+  "image_resource_updates": [
+    {
+      "generator": {
+        "path": "scripts/prepare_current_world_tip_images.py",
+        "sha256": "43c0ff5d000adf62571b9727960f4ba4f5bd55da80f8446e72aa5afe972c89a0"
+      },
+      "receipt": "assets/reference/battle-hud/current-world-tip-images-source-manifest.json",
+      "input_receipt": {
+        "path": "assets/reference/battle-hud/world-tips-source-manifest.json",
+        "sha256": "2077058d2f9107db46a8d83a7e99541eb502a85c81707c8deb7ae16f673c645a"
+      },
+      "manifest": "911_156995",
+      "scope": "Only the two native world-tip image aliases are migrated. Remaining historical world-tip rules and prefab data retain their actual source."
+    }
+  ]
 }

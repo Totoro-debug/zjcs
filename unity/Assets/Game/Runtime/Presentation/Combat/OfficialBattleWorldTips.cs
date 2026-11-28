@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Zjcs.Presentation.Combat
@@ -32,6 +33,21 @@ namespace Zjcs.Presentation.Combat
     public static class OfficialBattleWorldTips
     {
         private static BattleWorldTipData current;
+        public static void BindSprites(BattleWorldTipBinding binding, Dictionary<string,GameObject> nodes)
+        {
+            foreach (var source in binding.sprites)
+            {
+                var sprite=nodes[source.path].GetComponent<SpriteRenderer>();
+                sprite.sprite=Resources.Load<Sprite>(OfficialBattleElementFeedbackCatalog.ResourceRoot+source.sprite);
+                sprite.sharedMaterial=Resources.Load<Material>(OfficialBattleElementFeedbackCatalog.ResourceRoot+source.material);
+                if (sprite.sprite==null || sprite.sharedMaterial==null) throw new InvalidOperationException("Original world tip Sprite assets are missing.");
+                sprite.drawMode=(SpriteDrawMode)source.drawMode;
+                sprite.tileMode=(SpriteTileMode)source.tileMode;
+                sprite.size=new Vector2(source.size[0],source.size[1]);
+                sprite.sortingOrder=source.order;
+            }
+        }
+
         public static BattleWorldTipData Load()
         {
             if (current==null)

@@ -18,6 +18,10 @@ namespace Zjcs.Editor.Combat
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
             var data=JsonUtility.FromJson<BattleWorldTipData>(File.ReadAllText("Assets/Game/Resources/Combat/world-tips.json"));
             var catalog=OfficialBattleHudCatalog.LoadDefault();
+            bool native=data.spriteAssets.Any(entry=>entry.sourcePath.EndsWith(".asset",StringComparison.Ordinal));
+            var images=native ? OfficialCurrentNativeImageValidation.Validate(Path.Combine(
+                OfficialCurrentNativeImageValidation.RepositoryRoot,
+                "assets/reference/battle-hud/current-world-tip-images-source-manifest.json")) : null;
             foreach (var entry in data.spriteAssets)
             {
                 string sourcePath=entry.sourcePath.Substring("unity/".Length);
@@ -28,6 +32,12 @@ namespace Zjcs.Editor.Combat
                 if (original==null || original.rect.width!=entry.rect.width || original.rect.height!=entry.rect.height)
                     throw new InvalidDataException("Original world tip texture binding is missing or cropped.");
                 string path=Root+entry.key+".asset";
+                if (images!=null)
+                {
+                    if (!images.ByPath.ContainsKey(path) || AssetDatabase.GetAssetPath(original)!=sourcePath)
+                        throw new InvalidDataException("Current native world tip Sprite binding changed: "+entry.key);
+                    continue;
+                }
                 var sprite=AssetDatabase.LoadAssetAtPath<Sprite>(path);
                 if (sprite==null)
                 {

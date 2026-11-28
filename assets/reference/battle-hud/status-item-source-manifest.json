@@ -528,7 +528,7 @@
   ],
   "current_hud_receipt": {
     "path": "assets/reference/battle-hud/current-images-source-manifest.json",
-    "sha256": "cb81f7faf8891eff81e92e9378602241462efd5efad70af54e574b2f2f4cce27"
+    "sha256": "ff5bc32affab16d0aec709b8e5d8ad002991ffd0bcddf25bf8a2196dfaa4e9d4"
   },
   "installed": {
     "unity/Assets/Game/Runtime/Official/WorldUI/FightStatusItem.cs": "d0abc70c11ac9e479993da823412cd56217c06819bd3623b2d4c23300fcd90ca",
@@ -537,5 +537,19 @@
     "unity/Assets/Game/Runtime/Official/WorldUI/FightStatusItemBase.cs.meta": "6a9f334d19e6809fe2249e7c54ff48bb1cdd99ccd66f6bc9e4e7cc233f11e7f2",
     "unity/Assets/Game/Runtime/Official/WorldUI/WorldStatusSpriteServices.cs.meta": "995383e38e0b4d91ec69252bd25e284d1f19eedb3f18ff031c53696e24ebb5e0",
     "unity/Assets/Official/Combat/Status/Resources/Combat/Status/BattleStatusItem.prefab": "8885d19633d874a73a8228a6d9d2ebd4456769fbf9ea153b3b34524c7e06eedc"
-  }
+  },
+  "dependency_receipt_updates": [
+    {
+      "generator": {
+        "path": "scripts/prepare_current_world_tip_images.py",
+        "sha256": "43c0ff5d000adf62571b9727960f4ba4f5bd55da80f8446e72aa5afe972c89a0"
+      },
+      "receipt": "assets/reference/battle-hud/current-world-tip-images-source-manifest.json",
+      "previous": {
+        "path": "assets/reference/battle-hud/current-images-source-manifest.json",
+        "sha256": "cb81f7faf8891eff81e92e9378602241462efd5efad70af54e574b2f2f4cce27"
+      },
+      "operation": "HUD image consumer retirement changes metadata; all installed status payloads remain identical."
+    }
+  ]
 }
