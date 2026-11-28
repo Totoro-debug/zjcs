@@ -58,6 +58,7 @@ def main():
         'extra-healing-current-skill-graphs',
         'doom-link-current-skill-graphs',
         'repelling-wind-current-skill-graphs',
+        'final-shadow-current-skill-graphs',
     )
     receipts = {
         'skill-native-graphs': 'skill-native-graph-assets-source-manifest',

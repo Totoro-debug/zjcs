@@ -92,6 +92,7 @@ namespace Zjcs.Presentation.Home
             bool sageDarkBlast = skillId == 10103;
             bool abyssalHand = skillId == 10040;
             bool manaBurst = skillId == 10064;
+            bool finalShadow = skillId == 10078;
             int fighterCompanion = FighterActiveCompanion(skillId);
             int destroyerCompanion = DestroyerActiveCompanion(skillId);
             bool flameSoul = destroyerCompanion == 10599;
@@ -103,11 +104,11 @@ namespace Zjcs.Presentation.Home
             bool fourthPromotion = surgingTide || waterBlade || lightSwordArray || diversionHarassment || heavenlyLightBlades || vortexSurge || hellfire || swordWindDance || soulPiercer || dreadShadow || destroyer || alienation || chaosRune || rockSummon || voodooDoll || heavenlyRain || sageDarkBlast || psychicWard;
             fourthPromotion |= fireLeap || flowingFire;
             bool statusSkill = swiftWind || asuraHand || crisisGuard || skillId == 10024 || skillId == 10046 || skillId == 10051 || skillId == 10066 || hellfire || battlecry || protectiveRunes || psychicWard;
-            bool thirdPromotion = manaBurst || abyssalHand || fighterCompanion > 0 || hunt || swiftWind || extinction || asuraHand || eclipseSlashes || crisisGuard || starShatteringSlash || shieldCharge || holyPurification || skillId == 10017 || warlockExplosion || warlockThunder || warlockWind || warlockWater || warlockMeteor;
+            bool thirdPromotion = finalShadow || manaBurst || abyssalHand || fighterCompanion > 0 || hunt || swiftWind || extinction || asuraHand || eclipseSlashes || crisisGuard || starShatteringSlash || shieldCharge || holyPurification || skillId == 10017 || warlockExplosion || warlockThunder || warlockWind || warlockWater || warlockMeteor;
             Require(thirdPromotion || fourthPromotion || skillId == 10000 || skillId == 10008 || skillId == 10009 || skillId == 10010 || skillId == 10011 || skillId == 10012 || skillId == 10013 || skillId == 10014 || skillId == 10015 || skillId == 10016 || skillId == 10018 || skillId == 10024 || skillId == 10026 || skillId == 10028 || skillId == 10035 || skillId == 10043 || skillId == 10044 || skillId == 10046 || skillId == 10048 || skillId == 10049 || skillId == 10051 || skillId == 10053 || skillId == 10066,
                 "Select an implemented active-skill acquisition diagnostic.");
             fourthPromotion |= HasGuardianCompanion(skillId);
-            int profession = manaBurst || abyssalHand ? 16 : fighterCompanion > 0 || hunt || swiftWind || extinction || asuraHand || eclipseSlashes ? 7 : warlockExplosion || warlockThunder || warlockWind || warlockWater || warlockMeteor ? 12 : fireLeap || flowingFire ? 8 : alienation || chaosRune || rockSummon || voodooDoll || heavenlyRain || sageDarkBlast || psychicWard ? 17 : destroyer ? 13 : hellfire || swordWindDance || soulPiercer || dreadShadow ? 8 : fourthPromotion ? 4 : thirdPromotion ? 3 : skillId == 10000 || skillId == 10028 || skillId == 10035 ? 10 : skillId == 10010 || skillId == 10044 || skillId == 10046 || skillId == 10048 || skillId == 10049 || skillId == 10066 ? 2 : skillId == 10008 || skillId == 10009 || skillId == 10010 || skillId == 10011 || skillId == 10012 || skillId == 10013 || skillId == 10014 || skillId == 10015 || skillId == 10018 || skillId == 10024 || skillId == 10043 || skillId == 10051 ? 1 : 6;
+            int profession = finalShadow || manaBurst || abyssalHand ? 16 : fighterCompanion > 0 || hunt || swiftWind || extinction || asuraHand || eclipseSlashes ? 7 : warlockExplosion || warlockThunder || warlockWind || warlockWater || warlockMeteor ? 12 : fireLeap || flowingFire ? 8 : alienation || chaosRune || rockSummon || voodooDoll || heavenlyRain || sageDarkBlast || psychicWard ? 17 : destroyer ? 13 : hellfire || swordWindDance || soulPiercer || dreadShadow ? 8 : fourthPromotion ? 4 : thirdPromotion ? 3 : skillId == 10000 || skillId == 10028 || skillId == 10035 ? 10 : skillId == 10010 || skillId == 10044 || skillId == 10046 || skillId == 10048 || skillId == 10049 || skillId == 10066 ? 2 : skillId == 10008 || skillId == 10009 || skillId == 10010 || skillId == 10011 || skillId == 10012 || skillId == 10013 || skillId == 10014 || skillId == 10015 || skillId == 10018 || skillId == 10024 || skillId == 10043 || skillId == 10051 ? 1 : 6;
             var assets = OfficialCharacterAssetCatalog.LoadDefault();
             var rules = assets.LoadSkillRules();
             var definition = rules.Skills.Single(value => value.ClassId == skillId);
@@ -319,7 +320,7 @@ namespace Zjcs.Presentation.Home
                 var choice = settings.GetComponentsInChildren<Toggle>().Single(value =>
                     value.transform.parent.name == "ToggleText" && value.GetComponentsInParent<Transform>()
                         .Any(parent => parent.name == setting));
-                if (setting == "MonsterHp" && (waterBlade || soulPiercer || chaosRune || rockSummon || sageDarkBlast && passiveCompanion != 10586 || passiveCompanion == 10545))
+                if (setting == "MonsterHp" && (finalShadow || waterBlade || soulPiercer || chaosRune || rockSummon || sageDarkBlast && passiveCompanion != 10586 || passiveCompanion == 10545))
                     choice = settings.GetComponentsInChildren<Toggle>().Single(value => value != choice
                         && value.GetComponentsInParent<Transform>().Any(parent => parent.name == setting));
                 if (setting == "MonsterHurt" && (overloadProtection || psychicWard || passiveCompanion == 10580 || passiveCompanion == 10600 || passiveCompanion == 10590))
@@ -361,7 +362,7 @@ namespace Zjcs.Presentation.Home
             if (flowingFire) Require(active.EntityId == (fireSkin ? 13590 : 12090)
                 && active.UseItemId == (fireSkin ? 10185 : 10100) && active.SkillSkinId == skillSkinId,
                 "The production battle assembler lost the saved flowing-fire appearance.");
-            if (skillId == 10049) yield return MoveChallengeIntoRange(battle.Controller);
+            if (skillId == 10049 || finalShadow) yield return MoveChallengeIntoRange(battle.Controller);
             if (skillId == 10066)
             {
                 var combat = OfficialCombatAssetCatalog.LoadDefault().Load();
@@ -414,11 +415,14 @@ namespace Zjcs.Presentation.Home
             abyssal?.Prepare(checkpoint);
             var mana = manaBurst ? new AcquiredManaBurst(output) : null;
             mana?.Prepare(checkpoint);
+            var finalFlow = finalShadow ? new AcquiredFinalShadow(output) : null;
+            finalFlow?.Prepare(checkpoint);
             PrepareAcquiredAffinity(checkpoint, passiveCompanion);
             summonFury?.Prepare(checkpoint);
             battle.Controller.StepCompleted += step => {
                 abyssal?.Observe(step.Event, checkpoint);
                 mana?.Observe(step.Event, checkpoint);
+                finalFlow?.Observe(step.Event, checkpoint);
                 if (swiftWind) VerifyAcquiredSwiftWindStep(step.Event, checkpoint);
                 if (asuraHand) VerifyAcquiredAsuraStep(step.Event, checkpoint, output);
                 if (spiralWindBlade)
@@ -471,6 +475,7 @@ namespace Zjcs.Presentation.Home
                         : crisisGuard ? cast.SkillEntityId == 11170
                         : skillId == 10035 ? cast.SkillEntityId == 10900
                         : starShatteringSlash ? cast.SkillEntityId == 10940
+                        : finalShadow ? cast.SkillEntityId == 11750
                         : manaBurst ? cast.SkillEntityId == 11390
                         : abyssalHand ? cast.SkillEntityId == 10950
                         : skillId == 10043 ? cast.SkillEntityId == 10590
@@ -570,7 +575,7 @@ namespace Zjcs.Presentation.Home
                         hits += damageEvents.Length;
                         continue;
                     }
-                    if (manaBurst)
+                    if (manaBurst || finalShadow)
                     {
                         hits += damageEvents.Length;
                         continue;
@@ -950,6 +955,11 @@ namespace Zjcs.Presentation.Home
                 {
                     yield return CaptureAcquiredActive(output, "extra-healing");
                     extraHealing.Captured();
+                }
+                if (finalFlow != null && captured && finalFlow.NeedsChildCapture && IsNativeSkillParticleVisible("playable11360"))
+                {
+                    yield return CaptureAcquiredActive(output, "final-shadow-erosion");
+                    finalFlow.CapturedChild();
                 }
                 if (mana != null && mana.NeedsStatusCapture && IsNativeSkillParticleVisible("playable24222"))
                 {
@@ -1407,6 +1417,11 @@ namespace Zjcs.Presentation.Home
                         if (!IsNativeSkillParticleVisible("playable11380") && !IsNativeSkillParticleVisible("playable_damage_11382"))
                         { yield return null; continue; }
                     }
+                    else if (finalShadow)
+                    {
+                        if (!IsNativeSkillParticleVisible("playable11750") && !IsNativeSkillParticleVisible("playable11751"))
+                        { yield return null; continue; }
+                    }
                     else if (manaBurst)
                     {
                         if (!IsNativeSkillParticleVisible("playable11390") && !IsNativeSkillParticleVisible("playable11391"))
@@ -1464,6 +1479,7 @@ namespace Zjcs.Presentation.Home
             if (hunt) CompleteAcquiredHuntJudgment(output);
             abyssal?.Complete(captured);
             mana?.Complete(captured);
+            finalFlow?.Complete(captured);
             summonFury?.Complete(captured && capturedOpening);
             extraHealing?.Complete();
             doomLink?.Complete();

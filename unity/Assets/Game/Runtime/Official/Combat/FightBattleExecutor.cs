@@ -1276,6 +1276,7 @@ namespace Zjcs.Combat.Official
                     ExecuteDamageSharing(damageShares, casts, damageEvents, movements, hitDelay,
                         ref lastDelay, ref statusTriggerDuration, ref statusTriggerActionDuration);
                     CleanupGridItems();
+                    ApplyExistingStatusTriggers(actor, target, hit, hitDelay);
                     ApplyChildSkill(actor, target, skill, hit, casts, damageEvents, movements, ref lastDelay, hitDelay);
                 }
                 if (summonGrid)

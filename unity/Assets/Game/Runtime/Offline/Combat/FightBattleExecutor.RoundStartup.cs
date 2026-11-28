@@ -190,7 +190,7 @@ namespace Zjcs.Combat.Official
 
         private int ExecuteRoundStartStatus(FightBattleUnitState owner, FightBattleUnitState listener,
             FightBattleStatusState status, bool atStatusStart, int phase = 0,
-            bool autoSelfAtBattleStart = false)
+            bool autoSelfAtBattleStart = false, bool consumeCount = true)
         {
             if (status == null || !status.HasRoundStartTrigger || !status.RoundStartRulesSupported
                 || !atStatusStart && status.RoundStartPhase != phase
@@ -200,7 +200,9 @@ namespace Zjcs.Combat.Official
             int before = status.RoundStartTriggeredCount;
             var invocations = FightStatusTriggerRuntime.CollectRoundStartInvocations(owner, listener,
                 units, random, statusCatalog, status, atStatusStart, phase, autoSelfAtBattleStart);
-            if (status.RoundStartTriggeredCount != before)
+            int invoked = status.RoundStartTriggeredCount - before;
+            if (!consumeCount) status.RoundStartTriggeredCount = before;
+            if (invoked > 0)
             {
                 RecordStatusView(owner, status, FightBattleStatusViewEventKind.Update);
                 RecordStatusView(owner, status, FightBattleStatusViewEventKind.Invoke);
@@ -208,11 +210,11 @@ namespace Zjcs.Combat.Official
             ExecuteHpStartupSkills(invocations);
             // User-confirmed offline boundary: finish the final invocation before removing
             // its source. Unlimited triggers never exhaust this counter.
-            if (status.RoundStartTriggeredCount > before && status.RoundStartRemoveWhenNotEnoughTimes
+            if (consumeCount && invoked > 0 && status.RoundStartRemoveWhenNotEnoughTimes
                 && FightStatusLifecycle.RoundStartMaximumCount(status) >= 0
                 && FightStatusLifecycle.RoundStartMaximumCount(status) - status.RoundStartTriggeredCount < status.RoundStartMeetCount
                 && owner.Statuses.Contains(status)) FightStatusLifecycle.End(owner, status);
-            return status.RoundStartTriggeredCount - before;
+            return invoked;
         }
     }
 }
