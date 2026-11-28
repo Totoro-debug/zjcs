@@ -1,0 +1,22 @@
+{
+  "entities": [25065, 24300, 24301, 24000],
+  "rule_pack_fragments": ["FightSkill_part700.g.bytes", "FightSkill_part715.g.bytes", "FightSkill_part753.g.bytes"],
+  "visibility_bundles": ["25065", "24300", "24301", "24000"],
+  "scope_numeric": true,
+  "current_managed_views": true,
+  "runtime_rule_packs": ["unity/Assets/Game/Resources/Combat/SkillRules/10586.json"],
+  "current_native_receipts": ["assets/reference/battle-animation/shadow-revenge-current-status-graphs-source-manifest.json"],
+  "client_code": ["MyFightStatusHpLimit", "MyFightStatusDie", "MyFightStatusDamageGetType", "MyFightStatusGlobalRoundUpdate", "MyFightStatusHitApplyDamage", "MyStatusEnd"],
+  "code": [
+    "FightStatusComponentInfo",
+    "FightStatusDieComponent",
+    "FightStatusHpLimitComponentInfo",
+    "FightStatusDamageGetTypeComponentInfo",
+    "FightStatusGlobalRoundUpdateComponentInfo",
+    "StatusSkillConditionGlobalRoundSetting",
+    "StatusEndComponentInfo",
+    "FightStatusHitApplyDamageComponentInfo",
+    "FightStatusChangeSkillCDInvokeCfg",
+    "BattleFormulaHandler"
+  ]
+}
