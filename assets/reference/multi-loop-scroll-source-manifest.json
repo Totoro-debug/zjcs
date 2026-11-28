@@ -1,0 +1,57 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/911_156995/client-decompilation-manifest.json": "d18ccfe361df375cbea9f8e44a40f67e76bf0b0af3e49533376b21d6aa95e9d5",
+    ".tools/source-packages/current/911_156995/official-code/loop-scrollrect-source/UnityEngine.UI/LoopScrollRectBase.cs": "b7426089053515fa5cc8e1189cda1fd112fa9836b64d7910ce1f1ae15a8e110d",
+    ".tools/source-packages/current/911_156995/official-code/loop-scrollrect-source/UnityEngine.UI/LoopVerticalScrollRect.cs": "eaaae9cfc566dee032695466b71e2d9019047203b847c219150d9319afd2a651",
+    ".tools/source-packages/current/911_156995/official-code/loop-scrollrect-source/UnityEngine.UI/LoopScrollRectMulti.cs": "06506ff67bf20c6ccd1d8fc30207039149b30bb9c5ae7c56612188339301ef39",
+    ".tools/source-packages/current/911_156995/official-code/loop-scrollrect-source/UnityEngine.UI/LoopScrollMultiPrefabSource.cs": "02729a4e724926c8abe649c684bb7c12c64dd383583e9b5c03e9b9047de06fa5",
+    ".tools/source-packages/current/911_156995/official-code/loop-scrollrect-source/UnityEngine.UI/LoopScrollMultiDataSource.cs": "a94904a79240bb1bdeeaf53b9a14e4d0c25d81c082945319c7e24d3a21940aa9",
+    ".tools/source-packages/current/911_156995/official-code/loop-scrollrect-source/UnityEngine.UI/LoopVerticalScrollRectMulti.cs": "0d6cdeded936848f1708bd1fb6cb56c6f091c9e4460664fb0d9c959ebfba3784",
+    ".tools/source-packages/current/911_156995/official-code/loop-scrollrect-source/UnityEngine.UI/LoopHorizontalScrollRectMulti.cs": "b2254d2b25ead07eb8e5fe3d48de887a5d87d334b54a13a7166abc2c22c7caa8",
+    "scripts/prepare_multi_loop_scroll.py": "179a2a3091831752da5172a7d1f3c41efcfaad2c77c8ac2cb864f23f23713650",
+    "scripts/prepare_mainline_loop_scroll.py": "b082d51de7cabf1c3cb0bdb8b7d69c04b3d3202c17a5b66725486f70975399d9",
+    "scripts/fixtures/multi_loop_scroll_validation.cs": "7f8c7637b899e11dc35844f5983abb9bb5665ac5ce602490f77f7c7d39c88978",
+    "scripts/prepare_multi_loop_scroll_validation.py": "6e54161407e8838a113e96a1cf0a6af0692b59093f5309628d22dba42c0c9559",
+    "scripts/test_multi_loop_scroll.ps1": "00b6a728e938a126d95e840bb97f21448b903d8c7b54440e58a10f5f7ed2e7ba"
+  },
+  "shared_core": {
+    "unity/Assets/Game/Runtime/Official/WorldUI/LoopScroll/LoopHorizontalScrollRect.cs": "552d9389913040cfc2b1e5c96d2771804fba0d41cbc446de6062057218a72033",
+    "unity/Assets/Game/Runtime/Official/WorldUI/LoopScroll/LoopHorizontalScrollRect.cs.meta": "c8ad7e77dd9667ad483e89cdfdb50774638249bf36898523a9c49fd4d56e6306",
+    "unity/Assets/Game/Runtime/Official/WorldUI/LoopScroll/LoopScrollDataSource.cs": "1fb6607a64fca43494762ca8f6027015b267491ea7e715e778a63b0b66eeff5e",
+    "unity/Assets/Game/Runtime/Official/WorldUI/LoopScroll/LoopScrollDataSource.cs.meta": "63f6a85dda855fc72e7cf2f4ebc4e00a4f56e2929958adc70e5ee506d22c3376",
+    "unity/Assets/Game/Runtime/Official/WorldUI/LoopScroll/LoopScrollGridLayoutGroup.cs": "98f2cbcd596f5e32e8afcb2e274410db7b108d595cf46f10c651b2a33c379f7c",
+    "unity/Assets/Game/Runtime/Official/WorldUI/LoopScroll/LoopScrollGridLayoutGroup.cs.meta": "4beb9881264f612d2a3b48fc134cab0ed870cfc9bbc11a182348889e70c4610f",
+    "unity/Assets/Game/Runtime/Official/WorldUI/LoopScroll/LoopScrollPrefabSource.cs": "65043194f1e8d0929d23b050433d8f69ba9309cca9a1eea029f3e76cfb7b3f78",
+    "unity/Assets/Game/Runtime/Official/WorldUI/LoopScroll/LoopScrollPrefabSource.cs.meta": "97b83fc68ac758e1de3c79ea9e476b3d6e1cd8ca9d1cf32c921b508078eabe87",
+    "unity/Assets/Game/Runtime/Official/WorldUI/LoopScroll/LoopScrollRect.cs": "39967415532571ac52c3825c05bc7adc05676b57c132ed9c74cb954eb9c5e248",
+    "unity/Assets/Game/Runtime/Official/WorldUI/LoopScroll/LoopScrollRect.cs.meta": "e9bfe78d2198aa4559e577d8d64a2bc84dd4b825d4cde016d896db2aaaf8a046",
+    "unity/Assets/Game/Runtime/Official/WorldUI/LoopScroll/LoopScrollRectBase.cs": "49e1dbdf594746b86472381cac6d22474641bed31778671f18e4ef6d5d01466a",
+    "unity/Assets/Game/Runtime/Official/WorldUI/LoopScroll/LoopScrollRectBase.cs.meta": "9c368e8ea4969f8736f8179eb13c2a1c17b5854ef6f1d4e10e62f2471e73ad4f",
+    "unity/Assets/Game/Runtime/Official/WorldUI/LoopScroll/LoopScrollSinglePrefabSource.cs": "0c0c4892cd7bb758adbc7fab2e7431f7d3569c7b653f37245b6d4543cd3ae17f",
+    "unity/Assets/Game/Runtime/Official/WorldUI/LoopScroll/LoopScrollSinglePrefabSource.cs.meta": "096f5ee4400ea48e5a8b93599857f87835e2cb39fc016d29eca9b4de3f1f2d4e",
+    "unity/Assets/Game/Runtime/Official/WorldUI/LoopScroll/LoopScrollSizeHelper.cs": "384ff1385884b499c1be988e6424b3a7365458f26007d013d56d6c9c4f852272",
+    "unity/Assets/Game/Runtime/Official/WorldUI/LoopScroll/LoopScrollSizeHelper.cs.meta": "294ce1dd69c32735c61bf2cc260f7e7c3a8183829507d491dabda6a69cf85246",
+    "unity/Assets/Game/Runtime/Official/WorldUI/LoopScroll/LoopScrollSizeUtils.cs": "fe1f22f18159cf7702888864c7d4d6d6f97676c53539479a3bfdd193ab8435eb",
+    "unity/Assets/Game/Runtime/Official/WorldUI/LoopScroll/LoopScrollSizeUtils.cs.meta": "c5de9a9006e9e0b0b63351df81c03db95ff226ac0cac7ab941e38629703364a2",
+    "unity/Assets/Game/Runtime/Official/WorldUI/LoopScroll/LoopVerticalScrollRect.cs": "018aabd5d9ae3b903dd6248db707742d38522d946d677230f87c56753f3a85fa",
+    "unity/Assets/Game/Runtime/Official/WorldUI/LoopScroll/LoopVerticalScrollRect.cs.meta": "414507773dc7d18d769163ee0efe43b0c656b159f60ca4884b6b40478ef33649"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/WorldUI/LoopScroll/LoopScrollRectMulti.cs": "2a348ed1308e1d1745587da2de53ae0ea5c275ddf74cb37d386ce9af9b152fad",
+    "unity/Assets/Game/Runtime/Official/WorldUI/LoopScroll/LoopScrollRectMulti.cs.meta": "7af480cf0eea1687f624e4b891da09bb5cb5c708a2a34ac18a0ce84e3013b4a0",
+    "unity/Assets/Game/Runtime/Official/WorldUI/LoopScroll/LoopScrollMultiPrefabSource.cs": "1569fb24e132d8ffc80692da24a224d2c0dc3b29b773b717279031feeb72ba24",
+    "unity/Assets/Game/Runtime/Official/WorldUI/LoopScroll/LoopScrollMultiPrefabSource.cs.meta": "7faf6aaae2a0890150d3b9de2012d0dde2b4a7eaeb6aad93ab3a5c065888b5a2",
+    "unity/Assets/Game/Runtime/Official/WorldUI/LoopScroll/LoopScrollMultiDataSource.cs": "33c105de879116fa2259330b04466c6607c9e6f70313ea6f7e15af91250ebd3d",
+    "unity/Assets/Game/Runtime/Official/WorldUI/LoopScroll/LoopScrollMultiDataSource.cs.meta": "bb89af7067015da1f7f821db0be04d371a1f20cc371eed5858b883e84824d8a6",
+    "unity/Assets/Game/Runtime/Official/WorldUI/LoopScroll/LoopVerticalScrollRectMulti.cs": "1e89baf7c046c87bae51aab6c1bb034e43efedf65a3ade1e1667c07298745e04",
+    "unity/Assets/Game/Runtime/Official/WorldUI/LoopScroll/LoopVerticalScrollRectMulti.cs.meta": "3d473f9362b79b065dc0c3e2651160e9f4e7b1bf0765247ea76d20ace5846b2c",
+    "unity/Assets/Game/Runtime/Official/WorldUI/LoopScroll/LoopHorizontalScrollRectMulti.cs": "5c9163a96ece4c6d7687e792766bd94420f465d0d164d939f53781db44990a45",
+    "unity/Assets/Game/Runtime/Official/WorldUI/LoopScroll/LoopHorizontalScrollRectMulti.cs.meta": "b8b3b01c4f96684e848735adfa3770d7ccb91652eaed5d6d0261ec14270ad6b4"
+  },
+  "adaptations": [
+    "Retain original vertical/horizontal layout, mixed-prefab selection, reverse indices, separate pools, borrow/return and refill order.",
+    "Repair only decompiler engine calls and replace scene DI with the same owning-scope factory port used by single-prefab scrolls; direct Unity instantiation remains the default.",
+    "Current-source shared base and vertical-scroll method bodies match the installed common core after the established decompiler repairs."
+  ]
+}
