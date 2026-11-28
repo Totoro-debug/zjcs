@@ -92,6 +92,9 @@ public static class BattleWaterSummonHarness
             {
                 var healthBefore=checkpoint.Units.Where(unit=>unit.Side==water.Side && unit.Hp>0 && !unit.Ended)
                     .ToDictionary(unit=>unit.Id,unit=>Tuple.Create(unit.Hp,unit.MaxHp));
+                var cureSource=water.Properties.ToDictionary(value=>value.Id,value=>value.Value);
+                var cureTargets=checkpoint.Units.ToDictionary(unit=>unit.Id,
+                    unit=>unit.Properties.ToDictionary(value=>value.Id,value=>value.Value));
                 var nextSkillState=FightBattleCheckpointSerializer.Load(FightBattleCheckpointSerializer.Save(checkpoint))
                     .Units.Single(unit=>unit.Id==water.Id).SkillState;
                 var nextSkills=new FightSkillState(nextSkillState);
@@ -106,6 +109,19 @@ public static class BattleWaterSummonHarness
                     Check((hit.SkillEntityId==16250 || hit.SkillEntityId==16260) && hit.DamageValue>=0
                         && hit.AfterHp>=hit.BeforeHp && hit.AfterHp<=hit.MaxHp,
                         "Original water cure became damage or exceeded maximum HP.");
+                    // The shared formula has its own arithmetic tests. Verify this
+                    // summon routes the current child cultivation/PVP properties,
+                    // caster properties and actual target into that same formula.
+                    var cureProperties=new System.Collections.Generic.Dictionary<int,long>(cureSource);
+                    foreach(var property in catalog.CalculateSkillPropsOnBattle(hit.SkillEntityId,1,level,water.SubRank,pvp))
+                        cureProperties[property.Key]=(cureProperties.TryGetValue(property.Key,out long current)?current:0)+property.Value;
+                    Check(formula.PropertyId("SkillCureByHp")==210,"Original water healing property changed.");
+                    var expectedCure=formula.CalculateCure(cureProperties,cureTargets[hit.TargetId],210,170);
+                    Check(hit.HasDamageValue && hit.DamageValue==expectedCure.Cure
+                        && hit.AbsoluteDamage==expectedCure.AbsoluteCure
+                        && hit.AfterHp==Math.Min(hit.MaxHp,hit.BeforeHp+expectedCure.Cure),
+                        "Water healing did not settle the current cultivated coefficient, fixed cure, modifiers or HP cap: "
+                        +hit.SkillEntityId+" actual="+hit.DamageValue+" expected="+expectedCure.Cure);
                     if (hit.TargetId==actor.Id)
                         Check(!actor.Statuses.Any(status=>status.ClassId==24150)
                             && actor.Statuses.Any(status=>status.ClassId==24070),

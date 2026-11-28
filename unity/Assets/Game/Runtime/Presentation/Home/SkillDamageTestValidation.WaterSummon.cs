@@ -91,6 +91,7 @@ namespace Zjcs.Presentation.Home
                     var summon = checkpoint.Units.Single(u => u.Id == summonId);
                     summon.Skills.RemoveAll(s => s.Slot == 0);
                     summon.SkillState.Slots.RemoveAll(s => s.Slot == 0);
+                    summon.Hp = summon.Turn.Hp = Math.Max(1L, summon.MaxHp / 4);
                 }
                 if (summonId > 0 && !checkpoint.Units.Single(u => u.Id == summonId).IsAlive && !receipt.expired)
                 {
@@ -124,11 +125,11 @@ namespace Zjcs.Presentation.Home
             internal void Complete(bool captured)
             {
                 receipt.modelCaptured = captured;
+                File.WriteAllText(Path.Combine(output, "acquired-water-summon-receipt.json"), JsonUtility.ToJson(receipt, true));
                 Require(receipt.summons == 1 && receipt.singleCures > 0 && receipt.areaCures > 0
                     && receipt.hpRestorations > 0 && receipt.expired && receipt.restored
                     && captured && receipt.singleCaptured && receipt.areaCaptured,
                     "Water Spirit did not render its model and both heals, restore HP, expire and restore.");
-                File.WriteAllText(Path.Combine(output, "acquired-water-summon-receipt.json"), JsonUtility.ToJson(receipt, true));
                 Debug.Log("[Acquired active combat] 10071 cultivated summon, both healing skills, native model, lifespan and restore passed.");
             }
         }
