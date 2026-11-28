@@ -528,7 +528,7 @@
   ],
   "current_hud_receipt": {
     "path": "assets/reference/battle-hud/current-images-source-manifest.json",
-    "sha256": "ff5bc32affab16d0aec709b8e5d8ad002991ffd0bcddf25bf8a2196dfaa4e9d4"
+    "sha256": "e73662f7ad570ec0213432e41e4e43d0a405a2c9a5823a3675932687ad24aba3"
   },
   "installed": {
     "unity/Assets/Game/Runtime/Official/WorldUI/FightStatusItem.cs": "d0abc70c11ac9e479993da823412cd56217c06819bd3623b2d4c23300fcd90ca",
@@ -550,6 +550,18 @@
         "sha256": "cb81f7faf8891eff81e92e9378602241462efd5efad70af54e574b2f2f4cce27"
       },
       "operation": "HUD image consumer retirement changes metadata; all installed status payloads remain identical."
+    },
+    {
+      "generator": {
+        "path": "scripts/prepare_current_round_title_images.py",
+        "sha256": "915d250bc3fdec0ee1e1a9a96da459438d2b76849b3b17d4d63c7e82646c346b"
+      },
+      "receipt": "assets/reference/battle-hud/current-round-title-images-source-manifest.json",
+      "previous": {
+        "path": "assets/reference/battle-hud/current-images-source-manifest.json",
+        "sha256": "ff5bc32affab16d0aec709b8e5d8ad002991ffd0bcddf25bf8a2196dfaa4e9d4"
+      },
+      "operation": "Only two unrelated image aliases change; all status and world-tip payloads and bindings remain identical."
     }
   ]
 }

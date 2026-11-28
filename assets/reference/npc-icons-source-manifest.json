@@ -71201,7 +71201,7 @@
     },
     {
       "path": "unity/Assets/Game/Resources/Combat/OfficialBattleHudCatalog.asset",
-      "sha256": "10984dc72a21e291f6d2bb6644be977b30a42d3f4dc6c0ee60db336192663ca4"
+      "sha256": "721fc566c833211b49925bb3f81d56676011daab243494e6f5d050badb5bdc42"
     },
     {
       "path": "unity/Assets/Official/Shared/NpcImages.meta",
@@ -76362,7 +76362,7 @@
     "unity/Assets/Official/Combat/NpcPortraits/Resources/Combat/OfficialBattleNpcPortraitCatalog.asset": "5923e26f15dae31f97a94981f3195f84eeb60b461891d536fb1204b217adb6b1",
     "unity/Assets/Official/Combat/NpcPortraits/Resources/Combat/battle-npc-portraits.json": "28b48c8280412f319b152b35009a715510ede504577f8b944ab268ba0167cbac",
     "unity/Assets/Game/Resources/Partners/OfficialPartnerNpcIconImages.asset": "c47cfa99f1d3f1415644659ea49cf035e63fc13769e8536d912c5e5a08c28e28",
-    "unity/Assets/Game/Resources/Combat/OfficialBattleHudCatalog.asset": "10984dc72a21e291f6d2bb6644be977b30a42d3f4dc6c0ee60db336192663ca4",
+    "unity/Assets/Game/Resources/Combat/OfficialBattleHudCatalog.asset": "721fc566c833211b49925bb3f81d56676011daab243494e6f5d050badb5bdc42",
     "unity/Assets/Official/Shared/NpcImages.meta": "52a7878a38e79532b9e679d7b202b1a37eb413e192f85a064529f008ebb6c042",
     "unity/Assets/Official/Shared.meta": "8c04f72c909efce2ed01099494751eab6220921c8fedab45a6f986efb060b542"
   },
@@ -80216,6 +80216,21 @@
       "path": "unity/Assets/Game/Resources/Combat/OfficialBattleHudCatalog.asset",
       "previous_sha256": "3f116170db885bdca93a04b9d46e97163d95070be60d02911b255a9af5b7a1e3",
       "sha256": "10984dc72a21e291f6d2bb6644be977b30a42d3f4dc6c0ee60db336192663ca4",
+      "operation": "Keep every NPC image alias and native pointer unchanged while composing current HUD image bindings into the shared consumer catalog."
+    },
+    {
+      "generator": {
+        "path": "scripts/prepare_current_hud_images.py",
+        "sha256": "20c5729661af3d4a0bded9940efaefd575c35250d8bdf632b85484a8c1e2c864"
+      },
+      "receipt": "assets/reference/battle-hud/current-images-source-manifest.json",
+      "input_receipt": {
+        "path": "assets/reference/npc-icons-source-manifest.json",
+        "sha256": "4bfa6c776805b631be3ea8dbcc92cafdf6a052a89f1e70b5cbdec2f7b5d73c0a"
+      },
+      "path": "unity/Assets/Game/Resources/Combat/OfficialBattleHudCatalog.asset",
+      "previous_sha256": "10984dc72a21e291f6d2bb6644be977b30a42d3f4dc6c0ee60db336192663ca4",
+      "sha256": "721fc566c833211b49925bb3f81d56676011daab243494e6f5d050badb5bdc42",
       "operation": "Keep every NPC image alias and native pointer unchanged while composing current HUD image bindings into the shared consumer catalog."
     }
   ]

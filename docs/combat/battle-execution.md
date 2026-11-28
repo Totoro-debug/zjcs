@@ -102,7 +102,7 @@
 
 NPC 与职业图像按固定来源的表和地址共用原生 Sprite 及完整纹理，战斗、HUD 与伙伴图像目录共同引用，并保留已有加载标识。图像资源可用性不改变所属功能的开放范围；见[图像来源](../../assets/reference/npc-icons-source-manifest.json)。
 
-HUD 图像的旧文件名只作为加载键保留，实际绑定固定来源的原生 Sprite、网格、图集及完整 mip 数据；同名图像通过原始地址或预制体引用区分。共享目录的来源凭据按各次实际资源变更组合维护，保留其他模块的有效绑定，见[HUD 图像来源](../../assets/reference/battle-hud/current-images-source-manifest.json)。编辑器按当前原生图像凭据校验资源，旧 PNG 导入入口不得重建已迁移图像。
+HUD 图像的旧文件名只作为加载键保留，实际绑定固定来源的原生 Sprite、网格、图集及完整 mip 数据；同名图像通过原始地址或预制体引用区分。共享目录的来源凭据按各次实际资源变更组合维护，保留其他模块的有效绑定，见[HUD 图像来源](../../assets/reference/battle-hud/current-images-source-manifest.json)。编辑器按当前原生图像凭据校验资源，旧 PNG 导入入口不得重建已迁移图像。 回合标题的录像图像按完整预制体节点确定原生引用，沿用已有加载键，见[回合标题图像来源](../../assets/reference/battle-hud/current-round-title-images-source-manifest.json)。
 
 角色头顶状态图标保留固定来源的完整原生层级和数量文本组件，沿官方分支显示、格式化和隐藏数量；本地图像加载句柄随原有启停生命周期持有与释放，复用视图时重新建立资源作用域。字体、材质和背景按原始对象身份共用已迁移资源，见[状态图标来源](../../assets/reference/battle-hud/status-item-source-manifest.json)。
 
