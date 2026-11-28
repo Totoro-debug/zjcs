@@ -13,14 +13,18 @@ DEST = ROOT / 'unity/Assets/Game/Resources/Treasure/treasure-rules.json'
 RECEIPT = ROOT / 'assets/reference/treasure-rules-source-manifest.json'
 
 
-def write_oracle(destination):
+def write_oracle(destination, *, selected=False):
     from prepare_pet_score_chest_preview import original_method
     prior = json.loads(RECEIPT.read_bytes())
-    code = ROOT / '.tools/source-packages/current' / prior['manifest'] / 'official-code/common-source/Common'
+    source = OfficialSource() if selected else None
+    code = ((source.prepared_path / 'official-code') if selected else
+            ROOT / '.tools/source-packages/current' / prior['manifest'] / 'official-code') / 'common-source/Common'
+    code_proof = source.verify_code_files([code / (name + '.cs') for name in
+        ('TreasureInfo', 'TreasureSuitInfoParser', 'TreasureUpgradeInfoParser', 'Formula')]) if selected else {}
     texts = {}
     for name in ('TreasureInfo', 'TreasureSuitInfoParser', 'TreasureUpgradeInfoParser', 'Formula'):
         path = code / (name + '.cs')
-        if sha(path.read_bytes()) != prior['decoder_inputs'][path.relative_to(ROOT).as_posix()]:
+        if not selected and sha(path.read_bytes()) != prior['decoder_inputs'][path.relative_to(ROOT).as_posix()]:
             raise ValueError('Original Treasure oracle source differs: ' + name)
         texts[name] = path.read_text('utf8')
     result = 'using System;\nusing System.Collections.Generic;\nusing System.Linq;\n'
@@ -39,33 +43,45 @@ def write_oracle(destination):
     result += original_method(texts['Formula'], 'public static int GetPieceIdByTreasureId(') + '\n}\n'
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(result, 'utf8', newline='\n')
-    apk = Apk(prior['manifest'], reuse_current_cache=True)
+    apk = Apk(source.version if selected else prior['manifest'], reuse_current_cache=True)
     constructors = Constructors(code.parent.parent)
-    rows = {}
+    rows = {}; table_proof = {}
+    def table_bytes(name):
+        obj = apk.asset('defaultpackage_assets_config_luban.bundle', '/' + name + '.g.bytes')
+        raw = obj.read().m_Script.encode('utf8', 'surrogateescape')
+        if not selected and sha(raw) != prior['inputs'][name + '.g.bytes']:
+            raise ValueError('Original oracle table differs: ' + name)
+        table_proof[name] = dict(source=apk.provenance(obj), sha256=sha(raw))
+        return raw
     try:
         for name, kind in (
             ('treasure', 'TbTreasureInfo'), ('treasure_suit', 'TbTreasureSuitInfo'),
             ('treasure_levelup_material', 'TbTreasureLevelInfo'), ('treasure_upgrade_material', 'TbTreasureUpgradeInfo'),
             ('treasure_bless', 'TbTreasureBlessInfo'), ('random_treasure_exchange', 'TbRandomTreasureExchangeInfo')):
-            raw = apk.asset('defaultpackage_assets_config_luban.bundle', '/' + name + '.g.bytes').read().m_Script.encode('utf8', 'surrogateescape')
-            if sha(raw) != prior['inputs'][name + '.g.bytes']:
-                raise ValueError('Original oracle table differs: ' + name)
+            raw = table_bytes(name)
             rows[name] = constructors.table(raw, kind)
-        raw = apk.asset('defaultpackage_assets_config_luban.bundle', '/game_settings.g.bytes').read().m_Script.encode('utf8', 'surrogateescape')
-        if sha(raw) != prior['inputs']['game_settings.g.bytes']:
-            raise ValueError('Original oracle settings differ')
+        raw = table_bytes('game_settings')
         settings = constructors.table(raw, 'TbGameSettings')
         rows['settings'] = {key: settings[key] for key in ('TreasureMaxSlotCount', 'TreasureSlotElementTypes',
             'TreasureSlotPropAddRate', 'TreasureMaxLevel', 'TreasurePlanMaxCount', 'TreasureSettings')}
-        raw = apk.asset('defaultpackage_assets_config_luban.bundle', '/item.g.bytes').read().m_Script.encode('utf8', 'surrogateescape')
-        if sha(raw) != prior['inputs']['item.g.bytes']:
-            raise ValueError('Original oracle item table differs')
+        raw = table_bytes('item')
         treasure_ids = {row['ClassId'] for row in rows['treasure']}
         rows['items'] = [{'ClassId': row['ClassId'], 'Quality': row['Quality']}
                          for row in constructors.table(raw, 'TbItemInfo') if row['ClassId'] in treasure_ids]
     finally:
         apk.reader.close()
     destination.with_suffix('.json').write_text(json.dumps(rows, ensure_ascii=False, indent=2) + '\n', 'utf8', newline='\n')
+    if selected:
+        decoder_paths=[]
+        for name,text in constructors.sources.items():
+            if not text:continue
+            path=constructors.source_root/(name+'.cs')
+            if not path.is_file():path=constructors.source_root.parent/'Common.LubanGen'/(name+'.cs')
+            decoder_paths.append(path)
+        code_proof.update(source.verify_code_files(decoder_paths))
+        destination.with_suffix('.source.json').write_text(json.dumps(dict(manifest=source.version,
+            code=code_proof,tables=table_proof,outputs={path.name:sha(path.read_bytes()) for path in
+                (destination,destination.with_suffix('.json'))}),ensure_ascii=False,indent=2)+'\n','utf8',newline='\n')
 
 
 def sha(raw: bytes) -> str:
@@ -282,8 +298,11 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
     parser.add_argument('--oracle', type=Path)
+    parser.add_argument('--oracle-current', action='store_true', help='Use the fixed current source for the oracle and record its provenance.')
     args = parser.parse_args()
+    if args.oracle_current and not args.oracle:
+        parser.error('--oracle-current requires --oracle')
     if args.oracle:
-        write_oracle(args.oracle)
+        write_oracle(args.oracle, selected=args.oracle_current)
     else:
         prepare(check=args.check)

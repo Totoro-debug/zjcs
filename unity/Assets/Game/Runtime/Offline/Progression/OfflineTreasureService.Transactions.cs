@@ -62,53 +62,9 @@ namespace Zjcs.Offline.Progression
                     return new TreasureCultivationResult(ProgressionResultStatus.Unchanged);
                 committed = session.ApplyInventoryTransaction(receipt, next =>
                 {
-                    var player = new TransactionPlayer(this, next.Player, nowUnixSeconds);
-                    Dictionary<int, long> requested;
-                    if (operation == Cultivation.Activate)
-                    {
-                        errorCode = Checks.CanActivateTreasure(id, player);
-                        requested = errorCode == 0
-                            ? GetUpgrade(player.GetItemById(id).Info.Quality, player.GetItemById(id).State.Star).Materials : null;
-                    }
-                    else if (operation == Cultivation.Merge)
-                    {
-                        errorCode = Checks.CanMergeTreasure(id, player);
-                        requested = errorCode == 0 ? GetMergeMaterials(id) : null;
-                    }
-                    else
-                    {
-                        errorCode = Checks.GetTreasureNextLevelUpgradeMaterial(id, player, true, useCommonItem, out requested);
-                        if (errorCode == 0)
-                            errorCode = Checks.CanTreasureUpgrade(id, requested, player, autoMergeMaterial);
-                    }
+                    errorCode = PlanCultivation(next.Player, id, nowUnixSeconds, operation,
+                        useCommonItem, autoMergeMaterial, notifications, out payment);
                     if (errorCode != 0) throw new InvalidOperationException("Original treasure rule rejected the request.");
-
-                    payment = Checks.GetTreasureUpgradeMaterial(new Dictionary<int, long>(requested),
-                        operation == Cultivation.Upgrade && autoMergeMaterial, player);
-                    foreach (var cost in payment)
-                        if (!OfflineInventoryOperations.Consume(next.Player, cost.Key, cost.Value, nowUnixSeconds).IsApplied)
-                            throw new InvalidOperationException("Treasure material debit failed.");
-
-                    if (operation == Cultivation.Merge)
-                    {
-                        bool existingItem = player.GetItemById(id) != null;
-                        if (!OfflineInventoryOperations.Grant(next.Player, id, 1, nowUnixSeconds).IsApplied)
-                            throw new InvalidOperationException("Treasure item grant failed.");
-                        var parameters = next.Player.CharacterProperties.Treasures;
-                        // Parameters belong to an actual item. A new item cannot inherit an orphaned record.
-                        if (!existingItem) parameters.RemoveAll(row => row.ClassId == id);
-                        if (!parameters.Any(row => row.ClassId == id))
-                            parameters.Add(new OfflineCharacterTreasure { ClassId = id,
-                                Star = 0, HitCount = catalog.GetTreasure(id).InitialHitCount });
-                    }
-                    var item = player.GetItemById(id);
-                    var transition = new OfficialTreasureStateTransitions(notifications);
-                    if (operation == Cultivation.Upgrade) transition.UpgradeTreasureStar(item);
-                    else transition.TreasureActivate(item);
-                    var saved = next.Player.CharacterProperties.Treasures.First(row => row.ClassId == id);
-                    saved.Active = item.State.Active;
-                    saved.Star = item.State.Star;
-                    saved.HitCount = item.State.HitCount;
                 });
             }
             catch (IOException exception)
@@ -126,6 +82,64 @@ namespace Zjcs.Offline.Progression
             // Observers see only durable state. Rejections and replays produce no success events.
             notifications.Deliver();
             return new TreasureCultivationResult(committed.Status, 0, costs: payment);
+        }
+
+        // Operates only on the transaction's clone; both single and batch requests use these exact checks and debits.
+        private int PlanCultivation(OfflinePlayerProgress playerState, int id, long nowUnixSeconds,
+            Cultivation operation, bool useCommonItem, bool autoMergeMaterial,
+            ITreasureTransitionNotifications notifications, out Dictionary<int, long> payment,
+            bool canUseCommonMaterial = true)
+        {
+            payment = null;
+            int errorCode;
+            var player = new TransactionPlayer(this, playerState, nowUnixSeconds);
+            Dictionary<int, long> requested;
+            if (operation == Cultivation.Activate)
+            {
+                errorCode = Checks.CanActivateTreasure(id, player);
+                requested = errorCode == 0
+                    ? GetUpgrade(player.GetItemById(id).Info.Quality, player.GetItemById(id).State.Star).Materials : null;
+            }
+            else if (operation == Cultivation.Merge)
+            {
+                errorCode = Checks.CanMergeTreasure(id, player);
+                requested = errorCode == 0 ? GetMergeMaterials(id) : null;
+            }
+            else
+            {
+                errorCode = Checks.GetTreasureNextLevelUpgradeMaterial(id, player, true, useCommonItem, out requested);
+                if (errorCode == 0)
+                    errorCode = Checks.CanTreasureUpgrade(id, requested, player, autoMergeMaterial, canUseCommonMaterial);
+            }
+            if (errorCode != 0) return errorCode;
+
+            payment = Checks.GetTreasureUpgradeMaterial(new Dictionary<int, long>(requested),
+                operation == Cultivation.Upgrade && autoMergeMaterial, player);
+            foreach (var cost in payment)
+                if (!OfflineInventoryOperations.Consume(playerState, cost.Key, cost.Value, nowUnixSeconds).IsApplied)
+                    throw new InvalidOperationException("Treasure material debit failed.");
+
+            if (operation == Cultivation.Merge)
+            {
+                bool existingItem = player.GetItemById(id) != null;
+                if (!OfflineInventoryOperations.Grant(playerState, id, 1, nowUnixSeconds).IsApplied)
+                    throw new InvalidOperationException("Treasure item grant failed.");
+                var parameters = playerState.CharacterProperties.Treasures;
+                // Parameters belong to an actual item. A new item cannot inherit an orphaned record.
+                if (!existingItem) parameters.RemoveAll(row => row.ClassId == id);
+                if (!parameters.Any(row => row.ClassId == id))
+                    parameters.Add(new OfflineCharacterTreasure { ClassId = id,
+                        Star = 0, HitCount = catalog.GetTreasure(id).InitialHitCount });
+            }
+            var item = player.GetItemById(id);
+            var transition = new OfficialTreasureStateTransitions(notifications);
+            if (operation == Cultivation.Upgrade) transition.UpgradeTreasureStar(item);
+            else transition.TreasureActivate(item);
+            var saved = playerState.CharacterProperties.Treasures.First(row => row.ClassId == id);
+            saved.Active = item.State.Active;
+            saved.Star = item.State.Star;
+            saved.HitCount = item.State.HitCount;
+            return 0;
         }
 
         private sealed class TransactionPlayer : ITreasureCultivationPlayer

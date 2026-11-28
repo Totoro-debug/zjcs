@@ -1,0 +1,36 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/911_156995/official-code/common-source/PlayerServiceProxyImpl.cs": "b3c7e39e7f8234d37c9d4d65963bd606191d55cdd43667484d80e0996d78ceec",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/TreasureOperationType.cs": "754194edde26666a198c50ebd317dad94d4e4b78ef295063e5a80a4c0644826e",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/ItemType.cs": "8a1a33483ed28de00b9bc37dd60899ae0cb2fa7d7bd821b42f6e43cdcb3dbcaf",
+    "scripts/templates/treasure_cultivation/TreasureBatchServices.cs": "f26d1922739038e817a6cd1ce88c8e38471f4c863f9588fbf94a675d8d437282",
+    "scripts/prepare_treasure_batch.py": "eb9bd100a5b612082fcd2a511aa20cb2e84d9bb3c3cb6867b6407ff2adda325f",
+    ".tools/source-packages/current/911_156995/client-decompilation-manifest.json": "d18ccfe361df375cbea9f8e44a40f67e76bf0b0af3e49533376b21d6aa95e9d5",
+    "scripts/fixtures/treasure_batch_validation.cs": "28fd48327353d75623ffc699df26fb3296ea1c2969506b428d79893166dec84e",
+    "scripts/test_treasure_batch.ps1": "49928406d9fd89c965291bbfb22e0ecd3666eb5be6339e2a5e18dd505ad4128c",
+    "scripts/prepare_treasure_rules.py": "e137099708dc64097330bd7c07c12347eae1145e723c740208b379a61792ecde"
+  },
+  "dependencies": {
+    "assets/reference/treasure-panel-data-source-manifest.json": "14bc9942c76ba60da68de9ab44ab8dab5ddc0471098dc7d9c8d74b891ff1ca57",
+    "assets/reference/treasure-cultivation-checks-source-manifest.json": "568b0345b33e5238bb99942d908a340a6fcf92dfbe39d99f95ad0e7551265eff"
+  },
+  "runtime_bindings": {
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureService.Batch.cs": "b3ac5103a8c9a3c2b24824a955040abdce0e352f9deb2cdfe18a6962c8e3de53",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureService.Batch.cs.meta": "aae125c4b711cea705e3271ee27a33acf57bfb2ce3bd34cbd4c018150ca52d31",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureService.Transactions.cs": "b2b31ceb734dbd4596b3924763b944c538ac846864d8e7b2fff0fd3b1dc4cf81"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/TreasureCultivation/OfficialTreasureBatchResponses.cs": "2b9637577f80e1856c22a7257a51076de9abe17e528671b5be90efb0514662f2",
+    "unity/Assets/Game/Runtime/Official/TreasureCultivation/TreasureBatchServices.cs": "f26d1922739038e817a6cd1ce88c8e38471f4c863f9588fbf94a675d8d437282",
+    "unity/Assets/Game/Runtime/Official/TreasureCultivation/TreasureOperationType.cs": "d19747fd5463c9889963db3ec7773b8d46dcc5fd784f92934c99abaf859b1a26",
+    "unity/Assets/Game/Runtime/Official/TreasureCultivation/OfficialTreasureBatchResponses.cs.meta": "b650a1dfda8fdd420fdc8eae74d4824409bddc33af37b9ba5ce22bf265e41d04",
+    "unity/Assets/Game/Runtime/Official/TreasureCultivation/TreasureBatchServices.cs.meta": "fb93de84ac519199bb668dc56db2dd863ddb85a15de14b668f8590353e55fec8",
+    "unity/Assets/Game/Runtime/Official/TreasureCultivation/TreasureOperationType.cs.meta": "a9dd89f55271dd782062b6e8247689645b9bee44f801b292ff52311b9f2875f6"
+  },
+  "adaptations": [
+    "Debit and grant the whole batch in one existing role transaction before delivering the original successful response.",
+    "Original batch response bodies keep silent state changes, refresh order, tuple increment semantics and final list operation.",
+    "User-approved local scheduler: current element in original item-table order; skip insufficient; no common fragments or material auto-merge; repeat promotion to ordinary maximum, excluding awakening."
+  ]
+}
