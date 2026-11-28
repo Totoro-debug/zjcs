@@ -1,0 +1,51 @@
+{
+  "entities": [
+    10840,
+    10841,
+    10842,
+    3184,
+    16250,
+    16251,
+    16252,
+    16260,
+    16261,
+    16262,
+    24008,
+    19810,
+    19811
+  ],
+  "rule_pack_fragments": [
+    "FightSkill_part41.g.bytes",
+    "FightSkill_part311.g.bytes",
+    "FightSkill_part491.g.bytes",
+    "FightSkill_part701.g.bytes",
+    "FightMonster_part1.g.bytes"
+  ],
+  "visibility_bundles": [
+    16250,
+    16260
+  ],
+  "scope_numeric": true,
+  "summon_inheritance_entities": [
+    3184
+  ],
+  "current_managed_views": true,
+  "runtime_rule_packs": [
+    "unity/Assets/Game/Resources/Combat/SkillRules/10071.json"
+  ],
+  "code": [
+    "FightSkillComponentInfo",
+    "FightHitSummonComponentInfo",
+    "FightHitSummonMonsterCfg",
+    "FightHitFixedComponentInfo",
+    "FightDamageComponentInfo",
+    "FightStatusComponentInfo",
+    "StatusEndComponentInfo",
+    "FightStatusActionInvisibleComponent",
+    "BattleFormulaHandler"
+  ],
+  "current_native_receipts": [
+    "assets/reference/battle-animation/water-summon-current-skill-graphs-source-manifest.json",
+    "assets/reference/battle-animation/common-movement-current-skill-graphs-source-manifest.json"
+  ]
+}

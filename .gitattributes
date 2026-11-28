@@ -432,3 +432,7 @@ unity/Assets/Game/Runtime/Official/BattleSpeedUI.meta text eol=crlf
 unity/Assets/Official/Combat/Speed/** text eol=crlf whitespace=cr-at-eol,-blank-at-eol
 unity/Assets/Official/Combat/Speed.meta text eol=crlf
 assets/reference/battle-hud/current-speed-ui-native-source-manifest.json text eol=crlf
+
+# Preserve original Water Spirit actor payload bytes and serialized empty fields.
+unity/Assets/Official/Combat/WaterSummonActor/** -text whitespace=cr-at-eol,-blank-at-eol
+unity/Assets/Official/Combat/WaterSummonActor.meta -text whitespace=cr-at-eol,-blank-at-eol

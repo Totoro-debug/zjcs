@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Name: Original full-binary battle monsters
+  m_EditorClassIdentifier: ''
+  m_Script: {fileID: 11500000, guid: 7c82caa682647b14ebcfc2dc80b360c8, type: 3}
+  inventory: {fileID: 4900000, guid: bcb5820a35bf5f7ea2495f68e497587a, type: 3}
+  shader: {fileID: 4800000, guid: 43ab4bfad72e5acb991a98ccbf8d841c, type: 3}
+  shaderBindings: []
+  bindings:
+  - File: 3184/model.bytes
+    Asset: {fileID: 4900000, guid: bf1610f46f2d50b9b3a08cad5ffa3d5a, type: 3}
+  - File: animators/AppearanceAssets/Summons/summons_3184/block_01.anim
+    Asset: {fileID: 7400000, guid: f3d01c414933d75e76c292ddeb446d74, type: 2}
+  - File: animators/AppearanceAssets/Summons/summons_3184/die_01.anim
+    Asset: {fileID: 7400000, guid: cf8ae01908251d643b2bfb613d0427fc, type: 2}
+  - File: animators/AppearanceAssets/Summons/summons_3184/floating_01.anim
+    Asset: {fileID: 7400000, guid: c3a0c704c61b841989ae0721cebada58, type: 2}
+  - File: animators/AppearanceAssets/Summons/summons_3184/generate_01.anim
+    Asset: {fileID: 7400000, guid: 46b123c278bec561f5d74fa2d532786e, type: 2}
+  - File: animators/AppearanceAssets/Summons/summons_3184/hit_01.anim
+    Asset: {fileID: 7400000, guid: 1b8a8aa43c506173dbe79ccbd5250a66, type: 2}
+  - File: animators/AppearanceAssets/Summons/summons_3184/hit_02.anim
+    Asset: {fileID: 7400000, guid: fa0e9acc876a240a4e9a207ece7b439d, type: 2}
+  - File: animators/AppearanceAssets/Summons/summons_3184/idle_01.anim
+    Asset: {fileID: 7400000, guid: cec597cb5ba0369a85d287c13086b696, type: 2}
+  - File: animators/AppearanceAssets/Summons/summons_3184/monster_3184_Controller.controller
+    Asset: {fileID: 9100000, guid: 0ae9f37100915af05bed2a795d6e7226, type: 2}
+  - File: animators/AppearanceAssets/Summons/summons_3184/run_01.anim
+    Asset: {fileID: 7400000, guid: fe071f363064d6da21e5b1509d4c3818, type: 2}
+  - File: animators/AppearanceAssets/Summons/summons_3184/skill_01.anim
+    Asset: {fileID: 7400000, guid: 651e534b5eb2246a1ceb039e500ed96a, type: 2}
+  - File: animators/AppearanceAssets/Summons/summons_3184/skill_02.anim
+    Asset: {fileID: 7400000, guid: 16b6cd4ccbd074dadb670fa08bece1d0, type: 2}
+  - File: animators/AppearanceAssets/Summons/summons_3184/stun_01.anim
+    Asset: {fileID: 7400000, guid: 4b724af23d592d64e173b738cb86fa97, type: 2}
+  - File: textures/307a40a9a546b00f2d63b2c9753e69229d453bc1fa28c83f95570cf40ced9043.asset
+    Asset: {fileID: 2800000, guid: f2738692749857b284863d733557df3c, type: 2}
+  - File: textures/30ada42e54b4145238d41018b5ca94857cda492ec7675b798c026be86cc221bf.asset
+    Asset: {fileID: 2800000, guid: 630277f457ab5d728294021ba76ee987, type: 2}
+  - File: textures/87eec55ac622d4084ca884b0b3470d8748f0ff36cacec305425fa44975de58a4.asset
+    Asset: {fileID: 2800000, guid: c4bab9809d54515580a6eceb1446ed40, type: 2}
+  presentationResourceRoot: Combat/NativeMonsters/SkillActors/WaterSpirit

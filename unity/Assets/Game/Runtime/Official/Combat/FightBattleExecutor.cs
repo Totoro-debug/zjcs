@@ -1544,8 +1544,8 @@ namespace Zjcs.Combat.Official
                 int itemId = activeSkillItems[slot];
                 FightOfficialSkillItem item = skillItems.Required(itemId);
                 if (item.EntityId <= 0) continue;
-                IReadOnlyDictionary<int, long> skillProps = statusCatalog.CalculateSkillProps(
-                    item.EntityId, 1, level, summon.SubRank);
+                IReadOnlyDictionary<int, long> skillProps = statusCatalog.CalculateSkillPropsOnBattle(
+                    item.EntityId, 1, level, summon.SubRank, checkpoint.IsPvp);
                 FightBattleSkillDefinition definition = statusCatalog.CreateSkill(item.EntityId,
                     slot, itemId, 1, level, summon.SubRank, ToPropertyList(skillProps));
                 long cooldown = statusCatalog.CalculateSkillCooldown(item.EntityId, 1, level,

@@ -59,6 +59,7 @@ def main():
         'doom-link-current-skill-graphs',
         'repelling-wind-current-skill-graphs',
         'final-shadow-current-skill-graphs',
+        'water-summon-current-skill-graphs',
     )
     receipts = {
         'skill-native-graphs': 'skill-native-graph-assets-source-manifest',

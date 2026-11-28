@@ -681,7 +681,7 @@ namespace Zjcs.Combat.Official
                 {
                     // Healing targets the eligible ally with the lowest health percentage.
                     // Compare the fractions exactly, before the normal range-order tie breaker.
-                    if ((skill.EntityId == 10720 || skill.EntityId == 12020)
+                    if ((skill.EntityId == 10720 || skill.EntityId == 12020 || skill.EntityId == 16250)
                         && left.MaxHp > 0 && right.MaxHp > 0)
                     {
                         int health = CompareHealthPercentage(left.Hp, left.MaxHp, right.Hp, right.MaxHp);

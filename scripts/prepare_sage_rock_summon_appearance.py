@@ -10,10 +10,23 @@ from official_tables import Constructors
 from prepare_battle_skill_actor import build
 
 
-def verify_combat_tables(actor):
+def verify_combat_tables(actor, inheritance_rule_pack=None):
     directory = ROOT / 'unity/Assets/Official/Combat'
     battle = json.loads((directory / 'battle-rules.json').read_bytes())['tables']
     properties = json.loads((directory / 'skill-rules.json').read_bytes())['tables']
+    if inheritance_rule_pack is not None:
+        from profession_skill_rule_baselines import read_verified_rule_pack
+        _, _, pack, _ = read_verified_rule_pack(ROOT, inheritance_rule_pack)
+        assert pack.get('scope_numeric') and str(actor) in pack['entities']
+        scoped = pack['tables']
+        assert any(row['EntityId'] == actor for row in scoped['summon_monster_fix_prop'])
+        properties = dict(properties)
+        for name, key in [('summon_monster_fix_prop', 'EntityId'),
+                          ('summon_monster_add_prop', 'ClassId'),
+                          ('summon_rank_additive_factor', 'RankGroup'),
+                          ('entity_prop_group_level', 'GroupId')]:
+            ids = {row[key] for row in scoped[name]}
+            properties[name] = [row for row in properties[name] if row[key] not in ids] + scoped[name]
     rules = json.loads((directory / 'rules.json').read_bytes())
     fixed, = [row for row in properties['summon_monster_fix_prop'] if row['EntityId'] == actor]
     inherited, = [row for row in properties['summon_monster_add_prop'] if row['ClassId'] == actor]
@@ -47,7 +60,9 @@ def verify_combat_tables(actor):
                     resilience = row['ResilienceInfo']
                     if resilience['DisappearStatusIds'] is None:
                         resilience['DisappearStatusIds'] = []
-            assert selected and selected == expected, ('Current summon table selection differs', name, ids)
+            canonical = lambda row: json.dumps(row, sort_keys=True)
+            assert selected and sorted(selected, key=canonical) == sorted(expected, key=canonical), (
+                'Current summon table selection differs', name, ids)
             proof.append(dict(table=name, source=apk.provenance(original), rows=len(selected),
                               row_sha256=hashlib.sha256(json.dumps(
                                   selected, ensure_ascii=False, sort_keys=True).encode()).hexdigest()))
