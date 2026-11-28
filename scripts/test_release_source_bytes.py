@@ -27,6 +27,11 @@ class ReleaseSourceBytesTests(unittest.TestCase):
         self.write_json('assets/reference/skill-ui-native-data-source-manifest.json', {'inputs': []})
         self.write_json('unity/Assets/Game/Resources/Combat/battle-skill-qualities-source-manifest.json', {
             'manifest': '911_156995', 'output_sha256': self.digest(self.quality_bytes)})
+        self.graphic_path = 'unity/Assets/Game/Resources/Combat/battle-hud-graphic-bindings.json'
+        self.graphic_bytes = b'{"manifest":"854_156383","bindings":[]}\r\n'
+        self.write(self.graphic_path, self.graphic_bytes.replace(b'\r\n', b'\n'))
+        self.write_json('unity/Assets/Game/Resources/Combat/battle-hud-graphic-bindings-source-manifest.json', {
+            'manifest': '854_156383', 'output_sha256': self.digest(self.graphic_bytes)})
 
     @staticmethod
     def digest(raw):
@@ -44,6 +49,7 @@ class ReleaseSourceBytesTests(unittest.TestCase):
         self.write(self.quality_path, self.quality_bytes.replace(b'\r\n', b'\n'))
         prepare(self.source)
         self.assertEqual((self.source / self.quality_path).read_bytes(), self.quality_bytes)
+        self.assertEqual((self.source / self.graphic_path).read_bytes(), self.graphic_bytes)
         prepare(self.source)
         self.assertEqual((self.source / self.quality_path).read_bytes(), self.quality_bytes)
 
