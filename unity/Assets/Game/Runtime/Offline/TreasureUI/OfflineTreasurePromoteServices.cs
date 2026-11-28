@@ -34,8 +34,8 @@ namespace Zjcs.Offline.TreasureUI
         private readonly Action<Action> dispatchResponse;
         private bool disposed;
         private readonly OfflineTreasureIconServices icons;
-        private readonly HashSet<int> knownItems;
-        public event Action<IProfessionItemData> OnTreasureAdd;
+        private readonly OfflineTreasurePieceServices pieces;
+        public event Action<IProfessionItemData> OnTreasureAdd { add=>pieces.OnTreasureAdd+=value;remove=>pieces.OnTreasureAdd-=value; }
         public ITreasureIconServices Icons=>icons;
         public ITreasurePropertyTables Tables { get; }
         public ITreasurePropertyPlayer Player { get; }
@@ -76,21 +76,13 @@ namespace Zjcs.Offline.TreasureUI
             this.dispatchResponse=dispatchResponse??throw new ArgumentNullException(nameof(dispatchResponse));
             Properties=new TreasurePropertyQueries(tables,season);Calculator=new TreasurePropertyCalculator(tables);
             costs=new OfflineTreasureCostRules(rules,id=>configuration.GetItem(id).Quality);
-            knownItems=new HashSet<int>(session.Save.Player.Inventory.Select(item=>item.ItemId));
-            icons.OnItemCountUpdate+=ObserveItem;
+            pieces=new OfflineTreasurePieceServices(session,tips.Cultivation,rules,configuration,icons);
         }
-        private void ObserveItem(IProfessionItemData item,long previous,object source)
-        {
-            bool present=session.Save.Player.Inventory.Any(row=>row.ItemId==item.Id);
-            bool added=present&&!knownItems.Contains(item.Id);
-            if(present)knownItems.Add(item.Id);else knownItems.Remove(item.Id);
-            if(added&&configuration.GetItem(item.Id)?.ItemType==305)OnTreasureAdd?.Invoke(item);
-        }
-        public void Dispose(){disposed=true;icons.OnItemCountUpdate-=ObserveItem;OnTreasureAdd=null;}
-        public int GetItemType(int id)=>configuration.GetItem(id).ItemType;
-        public int GetTreasureIdByPieceId(int id)=>tips.Cultivation.GetTreasureIdByPieceId(id);
-        public int CanMergeTreasure(int id)=>tips.Cultivation.CanMergeTreasure(id);
-        public Dictionary<int,long> GetMergeMaterials(int id)=>costs.GetMergeMaterials(id);
+        public void Dispose(){disposed=true;pieces.Dispose();}
+        public int GetItemType(int id)=>pieces.GetItemType(id);
+        public int GetTreasureIdByPieceId(int id)=>pieces.GetTreasureIdByPieceId(id);
+        public int CanMergeTreasure(int id)=>pieces.CanMergeTreasure(id);
+        public Dictionary<int,long> GetMergeMaterials(int id)=>pieces.GetMergeMaterials(id);
         public string QualityBackground(Quality quality)=>"Assets/Image/UI/Common/ImgTreasureQuality_"+quality;
         public bool LimitCommonMaterial(int id)=>tips.Cultivation.GetTreasure(id).LimitUseCommonMaterial;
         public bool CanUseCommonMaterial(int id)=>!LimitCommonMaterial(id)&&UpgradeUseCommonMaterailEnable;
@@ -180,13 +172,8 @@ namespace Zjcs.Offline.TreasureUI
             return costs.GetUpgradeMaterials(id,star,Tables.GetTreasure(id).StarMax).TryGetValue(pieceId,out long count)?count:0;
         }
         public long GetStarUpCommonPiece(int id,int star)=>costs.GetUpgradeMaterials(id,star,star+1).TryGetValue(CommonPieceClassId,out long count)?count:0;
-        public long GetUpgradePieceCount(int pieceId)
-        {
-            int id=tips.Cultivation.GetTreasureIdByPieceId(pieceId);
-            int star=tips.Cultivation.GetItemById(id)?.State.Star??-1;
-            return costs.GetUpgradeMaterials(id,star,star+1).TryGetValue(pieceId,out long count)?count:0;
-        }
-        public bool PieceCanMerge(int pieceId)=>tips.Cultivation.PieceCanMerge(pieceId);
+        public long GetUpgradePieceCount(int pieceId)=>pieces.GetUpgradePieceCount(pieceId);
+        public bool PieceCanMerge(int pieceId)=>pieces.PieceCanMerge(pieceId);
         public void SetAutoMergeWhenLevelUp(bool value)
         {
             var result=tips.SetAutoMergeWhenLevelUp(value,"treasure-promote-auto-"+Guid.NewGuid().ToString("N"));

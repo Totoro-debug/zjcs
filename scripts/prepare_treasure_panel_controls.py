@@ -11,8 +11,9 @@ from official_source import ROOT, OfficialSource
 DEST = ROOT / 'unity/Assets/Game/Runtime/Official/TreasurePanelUI'
 RECEIPT = ROOT / 'assets/reference/treasure-panel-controls-source-manifest.json'
 TEMPLATE = ROOT / 'scripts/templates/treasure_panel/ITreasurePanelServices.cs'
+SET_TEMPLATE = ROOT / 'scripts/templates/treasure_panel/ITreasureSetServices.cs'
 NAMES = ('ITreasureTab', 'TreasureRow', 'TreasurePieceTab', 'TreasurePieceTabItem', 'TreasureSuitTab',
-    'ItemIconTreasurePiecePanel', 'TreasureSortGroup', 'TreasureSortGroupItem', 'TreasureMultiLayerItem')
+    'ItemIconTreasurePiecePanel', 'TreasureSortGroup', 'TreasureSortGroupItem', 'TreasureMultiLayerItem', 'TreasureSet')
 REFERENCES = ['Zjcs.Official.ProfessionUI', 'Zjcs.Official.WorldUI',
     'Zjcs.Official.TreasureUI', 'Zjcs.Official.TreasureIconUI',
     'Zjcs.Official.TreasurePromoteUI', 'Zjcs.Official.TreasureDetailUI',
@@ -24,6 +25,27 @@ def sha(raw):
 
 
 def adapt(name, text):
+    if name == 'TreasureSet':
+        text = 'using Zjcs.Official.ItemFilterListUI;\n' + text
+        text = text.replace('MeManager.MainPlayer.OnTreasureRefresh', 'Services.Icons.OnTreasureRefresh')
+        text = text.replace('MeManager.MainPlayer.GetItemById(', 'Services.Icons.GetItemById(')
+        text = text.replace('Formula.GetPieceIdByTreasureId(', 'Services.GetPieceIdByTreasureId(')
+        text = text.replace('Formula.GetTreasureIdByPieceId(', 'Services.GetTreasureIdByPieceId(')
+        text = text.replace('Parsers.Instance.ItemInfoParser.Get(classId).ItemType == ItemType.TreasurePiece', 'Services.IsTreasurePiece(classId)')
+        for method in ('CanActivateTreasure', 'CanMergeTreasure'):
+            text = re.sub(r'TreasureHelper\.' + method + r'\((\w+), MeManager.MainPlayer\)', r'Services.' + method + r'(\1)', text)
+        text = re.sub(r'ServiceProxyBase<PlayerServiceProxyImpl>\.Instance\.OperPlayerTreasureActivate\(new PlayerTreasureActivateRequest\s*\{\s*Index = itemData.ItemIndex\s*\}\);',
+            'Services.ActivateTreasure(id);', text)
+        text = re.sub(r'ServiceProxyBase<PlayerServiceProxyImpl>\.Instance\.OperPlayerTreasureMerge\(new PlayerTreasureMergeRequest\s*\{\s*TreasureId = treasureIdByPieceId\s*\}\);',
+            'Services.MergeTreasure(treasureIdByPieceId);', text)
+        text = text.replace('go.GetComponent<TreasurePieceDialog>().ShowBtns();', 'Services.ShowPieceDialogButtons(go);')
+        text = text.replace(': BaseMultiLayerItemSet', ': BaseMultiLayerItemSet, ITreasureSetActor', 1)
+        position = text.index('\n{', text.index('class ')) + 2
+        text = text[:position] + '''
+    private ITreasureSetServices services;
+    private ITreasureSetServices Services => services ?? throw new System.InvalidOperationException("Bind original treasure set services before activation.");
+    public void ConfigureSet(ITreasureSetServices value) => services = value ?? throw new System.ArgumentNullException(nameof(value));
+''' + text[position:]
     text = re.sub(r'^using Common;\s*$', '', text, flags=re.M)
     text = text.replace('internal class', 'public class')
     text = text.replace('MultiLanguageText', 'WorldMultiLanguageText')
@@ -65,7 +87,7 @@ def prepare(check=False):
     if decoded['manifest'] != source.version or archive['manifest'] != source.version:
         raise ValueError('Original treasure panel source identity differs')
     archived = {row['path']: row['sha256'] for project in archive['projects'] for row in project['files']}
-    inputs = [proof, decompiled, TEMPLATE, Path(__file__)]
+    inputs = [proof, decompiled, TEMPLATE, SET_TEMPLATE, Path(__file__)]
     for name in ('Assembly-CSharp.dll', 'Console.dll'):
         path = code / 'managed/decoded' / name
         if sha(path.read_bytes()) != decoded['assemblies'][name]['decoded_sha256']:
@@ -84,6 +106,7 @@ def prepare(check=False):
             'namespace Common;', 'namespace Zjcs.Official.TreasurePanelUI\n{').encode() + b'\n}\n'
         outputs[DEST / (name + '.cs')] = raw
     outputs[DEST / TEMPLATE.name] = TEMPLATE.read_bytes()
+    outputs[DEST / SET_TEMPLATE.name] = SET_TEMPLATE.read_bytes()
     assembly = DEST / 'Zjcs.Official.TreasurePanelUI.asmdef'
     outputs[assembly] = (json.dumps(dict(name='Zjcs.Official.TreasurePanelUI', references=REFERENCES), indent=2) + '\n').encode()
     for path in list(outputs):

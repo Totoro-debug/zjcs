@@ -19,9 +19,9 @@ using System.Collections.Generic;
 
 public class TreasureCanMergeRedDotItem : ProfessionRedDotItemBase
 {
-    private ITreasurePromoteServices services;
-    private ITreasurePromoteServices Services=>services??throw new InvalidOperationException("Bind original treasure promotion services before activation.");
-    public void Configure(ITreasurePromoteServices value)=>services=value??throw new ArgumentNullException(nameof(value));
+    private ITreasurePieceServices services;
+    private ITreasurePieceServices Services=>services??throw new InvalidOperationException("Bind original treasure promotion services before activation.");
+    public void Configure(ITreasurePieceServices value)=>services=value??throw new ArgumentNullException(nameof(value));
 
 	private int mItemId;
 

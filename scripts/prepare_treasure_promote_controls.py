@@ -81,6 +81,8 @@ def adapt(name,text):
     private ITreasurePromoteServices Services=>services??throw new InvalidOperationException("Bind original treasure promotion services before activation.");
     public void Configure(ITreasurePromoteServices value)=>services=value??throw new ArgumentNullException(nameof(value));
 '''+text[at:]
+        if name in ('ItemIconTreasurePiece','TreasureCanMergeRedDotItem'):
+            text=text.replace('ITreasurePromoteServices','ITreasurePieceServices')
     text=text.replace('mItemData.GetItemParamTreasure()', 'Services.Icons.GetState(mItemData)')
     text=text.replace('itemData.Info.ElementType','(ElementType)Services.Icons.GetElement(itemData.Info.ClassId)')
     text=text.replace('mItemData.Info.ElementType','(ElementType)Services.Icons.GetElement(mItemData.Info.ClassId)')
@@ -242,7 +244,7 @@ def prepare(check=False):
         importer='AssemblyDefinitionImporter' if path.suffix=='.asmdef' else 'MonoImporter'
         outputs[Path(str(path)+'.meta')]=('fileFormatVersion: 2\nguid: '+token+'\n'+importer+':\n  externalObjects: {}\n').encode()
     outputs[Path(str(DEST)+'.meta')]=('fileFormatVersion: 2\nguid: '+hashlib.md5(b'zjcs:treasure-promote:folder').hexdigest()+'\nfolderAsset: yes\nDefaultImporter:\n  externalObjects: {}\n').encode()
-    for relative in ('Official/TreasurePromoteUI/ITreasurePromoteServices.cs','Official/ProfessionUI/IProfessionMaterialServices.cs',
+    for relative in ('Official/TreasurePromoteUI/ITreasurePromoteServices.cs','Official/TreasurePromoteUI/ITreasurePieceServices.cs','Official/ProfessionUI/IProfessionMaterialServices.cs',
         'Offline/TreasureUI/OfflineTreasurePromoteServices.cs','Offline/TreasureUI/OfflineTreasurePromoteWindowView.cs',
         'Offline/TreasureUI/OfflineTreasureMaterialServices.cs','Offline/TreasureUI/OfflineTreasureUseItemBindings.cs',
         'Official/HomeHudUI/OfficialHomeTopBarAssetCatalog.cs',

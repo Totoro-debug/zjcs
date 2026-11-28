@@ -20,6 +20,9 @@ namespace Zjcs.Offline.TreasureUI
             foreach(var tip in root.GetComponentsInChildren<TreasurePlayerRedDotItemBase>(true))tip.ConfigureTreasure(services);
             foreach(var tip in root.GetComponentsInChildren<Zjcs.Official.HomeMainUiControls.TipDotObject>(true))tip.TipDotSystem=services.TipDotSystem;
             foreach(var attachment in root.GetComponentsInChildren<ItemIconAttachment>(true))attachment.Bind(attachments);
+            // Native outline effects build meshes in OnEnable, before language components apply their font provider.
+            var regionalFont=font();
+            foreach(var text in root.GetComponentsInChildren<TMP_Text>(true))text.font=regionalFont;
             foreach(var text in root.GetComponentsInChildren<WorldMultiLanguageText>(true))
             {text.Localizer=localize;text.FontProvider=font;}
         }

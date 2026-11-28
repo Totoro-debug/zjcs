@@ -22,7 +22,7 @@ from prepare_treasure_ui_native import prepare as prepare_cache, BUNDLE
 DEST = ROOT / 'unity/Assets/Game/Resources/Treasure/NativePanelRows'
 RECEIPT = ROOT / 'assets/reference/treasure-panel-native-source-manifest.json'
 SCOPE = 'zjcs:treasure-native-panel-rows'
-PREFABS = ('TreasurePanelSuitItem', 'TreasurePanelTreasurePiece')
+PREFABS = ('TreasurePanelSuitItem', 'TreasurePanelTreasurePiece', 'TreasurePanelTreasureSet')
 
 
 class PanelBinding(SlotBinding):
@@ -33,6 +33,7 @@ class PanelBinding(SlotBinding):
             register_script(self, name, runtime / 'TreasurePanelUI' / (name + '.cs'))
         for name in ('ItemIconTreasurePiece', 'TreasureCanMergeRedDotItem'):
             register_script(self, name, runtime / 'TreasurePromoteUI' / (name + '.cs'))
+        register_script(self, 'TMPColorGradient', runtime / 'World/NativeLabelUI/TMPColorGradient.cs')
 
 
 def prepare():

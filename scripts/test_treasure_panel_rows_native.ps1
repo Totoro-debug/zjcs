@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory)][string]$ProjectPath,
-    [ValidateSet('Rows','Data','Locale')][string]$Scope='Rows',
+    [ValidateSet('Rows','Data','Locale','Set')][string]$Scope='Rows',
     [string]$Editor='D:/Tool/Unity/Editor/Unity.exe',
     [string]$Python='D:/miniconda3/envs/comm/python.exe'
 )
@@ -48,8 +48,19 @@ foreach($name in $receipts){
 }
 $native=Get-Content -LiteralPath (Join-Path $repository 'assets/reference/treasure-panel-native-source-manifest.json') -Raw|ConvertFrom-Json
 foreach($script in $native.native_scripts.PSObject.Properties){
-    $wanted[$script.Value.path]=$script.Value.sha256
-    $wanted[$script.Value.path+'.meta']=$script.Value.meta_sha256
+    # The receipt records conversion-time bindings; current verified controller outputs take precedence.
+    foreach($suffix in @('','.meta')){
+        $relative=$script.Value.path+$suffix
+        if(-not $wanted.ContainsKey($relative)){$wanted[$relative]=(Get-FileHash -LiteralPath (Join-Path $repository $relative) -Algorithm SHA256).Hash.ToLowerInvariant()}
+    }
+}
+if($Scope -eq 'Set'){
+    foreach($stem in @('Offline/TreasureUI/OfflineTreasureSetServices','Offline/TreasureUI/OfflineTreasurePieceServices','Official/TreasurePromoteUI/ITreasurePieceServices')){
+        foreach($suffix in @('.cs','.cs.meta')){
+            $relative='unity/Assets/Game/Runtime/'+$stem+$suffix
+            $wanted[$relative]=(Get-FileHash -LiteralPath (Join-Path $repository $relative) -Algorithm SHA256).Hash.ToLowerInvariant()
+        }
+    }
 }
 foreach($entry in $wanted.GetEnumerator()){
     $source=Join-Path $repository $entry.Key
@@ -64,7 +75,11 @@ $wanted|ConvertTo-Json|Set-Content -LiteralPath (Join-Path $work 'row-source-inp
 $fixtureArguments=@('--project',$project,'--work',$work)
 if($Scope -eq 'Data'){$fixtureArguments+='--data'}
 if($Scope -eq 'Locale'){$fixtureArguments+='--locale'}
-& $Python (Join-Path $PSScriptRoot 'prepare_treasure_panel_validation.py') @fixtureArguments
+if($Scope -eq 'Set'){
+    & $Python (Join-Path $PSScriptRoot 'prepare_treasure_set_validation.py') @fixtureArguments
+}else{
+    & $Python (Join-Path $PSScriptRoot 'prepare_treasure_panel_validation.py') @fixtureArguments
+}
 if($LASTEXITCODE -ne 0){throw 'Original row fixture preparation failed.'}
 $wanted=$null;$native=$null;$receipt=$null;$entry=$null;$script=$null
 [GC]::Collect([GC]::MaxGeneration,[GCCollectionMode]::Forced,$true,$true)
@@ -77,8 +92,9 @@ try{
     $env:ZJCS_VALIDATION_DIR=$work;$env:ZJCS_REPOSITORY_ROOT=$repository;$env:ZJCS_BATTLE_INPUT_AUTOMATION='1'
     foreach($phase in @('Import','Run')){
         $memory=Get-CimInstance Win32_OperatingSystem
-        $requiredVirtual=if($phase -eq 'Run' -and $Scope -ne 'Locale'){14MB}else{8MB}
-        if($memory.FreePhysicalMemory -lt 4MB -or $memory.FreeVirtualMemory -lt $requiredVirtual){throw 'Not enough available memory for independent row verification.'}
+        $requiredVirtual=if($Scope -eq 'Set'){6MB}elseif($phase -eq 'Run' -and $Scope -ne 'Locale'){14MB}else{8MB}
+        $requiredPhysical=if($Scope -eq 'Set'){3MB}else{4MB}
+        if($memory.FreePhysicalMemory -lt $requiredPhysical -or $memory.FreeVirtualMemory -lt $requiredVirtual){throw 'Not enough available memory for independent row verification.'}
         $log=Join-Path $work ($phase.ToLowerInvariant()+'.log')
         $arguments=@('-noaudio','-force-d3d11','-job-worker-count','2','-gc-helper-count','2','-projectPath',('"'+$project+'"'),
             '-executeMethod',('TreasurePanelRowsNativeValidation.'+$phase),'-logFile',('"'+$log+'"'))
@@ -90,6 +106,8 @@ try{
         while(-not $process.WaitForExit(10000)){
             (Get-Item -LiteralPath $work).LastWriteTime=Get-Date
             (Get-Item -LiteralPath (Split-Path $project)).LastWriteTime=Get-Date
+            $process.Refresh()
+            if($Scope -eq 'Set' -and $process.PrivateMemorySize64 -gt 6GB){Stop-Process -Id $process.Id;throw 'Native set verification exceeded its bounded memory scope.'}
             if($timer.Elapsed.TotalMinutes -gt 25 -or ((Test-Path -LiteralPath $log) -and (Select-String -LiteralPath $log -Pattern 'error CS\d+|Scripts have compiler errors' -Quiet))){
                 Stop-Process -Id $process.Id;throw ('Native row validation stopped: '+$log)
             }

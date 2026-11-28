@@ -18,9 +18,9 @@ using UnityEngine;
 
 public class ItemIconTreasurePiece : ItemIcon
 {
-    private ITreasurePromoteServices services;
-    private ITreasurePromoteServices Services=>services??throw new InvalidOperationException("Bind original treasure promotion services before activation.");
-    public void Configure(ITreasurePromoteServices value)=>services=value??throw new ArgumentNullException(nameof(value));
+    private ITreasurePieceServices services;
+    private ITreasurePieceServices Services=>services??throw new InvalidOperationException("Bind original treasure promotion services before activation.");
+    public void Configure(ITreasurePieceServices value)=>services=value??throw new ArgumentNullException(nameof(value));
 
 	[SerializeField]
 	private TreasureCanMergeRedDotItem mTreasurePieceRed;

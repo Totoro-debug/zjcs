@@ -117,7 +117,7 @@
     ".tools/source-packages/current/911_156995/home-treasure-ui-native/native-export/ExportedProject/Assets/Image/UI/Common/Mask/ImgMask_Piece.asset": "0cb597f2ec23750a46d6cf2bfb8448c77ef40081678391dcbec7269935d086ac",
     ".tools/source-packages/current/911_156995/home-treasure-ui-native/native-export/ExportedProject/Assets/Image/UI/Common/Mask/ImgMask_PieceTop.asset": "71a8508f7f7a1c0ca1e4a9e232706405dd47c1929ad23d7a4bb13a48f1a93519",
     "scripts/prepare_treasure_promote_native.py": "2365575768990ffe3ec5f99138db28ac0fafc01c9b3c37b4f16d0f4a6f7104a6",
-    "scripts/prepare_treasure_promote_controls.py": "25057f23448ea673e5e44904d4996539fd6d2aaa4c05ead0c0d40754288d4d88",
+    "scripts/prepare_treasure_promote_controls.py": "86a109ee0c5e2234e3adc6fd7f178992ecad55841a5cd516a3ed586c92aaa536",
     "scripts/prepare_treasure_detail_native.py": "f6ed9a299ece37813fbb5e2f5b1cc6d6d1c0a63e43f38a8764328ead7239818d",
     "scripts/prepare_treasure_detail_configuration.py": "404d355965b8deddbd752607d1492f89cfc8837da3473760f8446deb4abe1756",
     "unity/Assets/Game/Runtime/Offline/TreasureUI/OfflineTreasurePromoteAssets.cs": "85acabe06c75fe418ed5a24a64eea4a330cea75f7a0e609d71a50fd808162cd1",
@@ -15738,7 +15738,7 @@
           }
         },
         "nativeMeta_sha256": "b971965e125b752af7583286648ced402785072f804c9ced487df7adf92c1279",
-        "output_sha256": "1513ecbba399fb5d54185c31d08a4dc93d3e89512a23ace97e40fb4700502b02"
+        "output_sha256": "23366c66d4ed699c6a23fe4f118da24094b69e82ebca1960a3ab8341b978776f"
       },
       {
         "name": "UseItemGroupItem",
@@ -21030,6 +21030,16 @@
       "sha256": "e798e1f556d7fd4311ed67a47f45c851efb6fc63dc80ae34fa8dabd217ad8668",
       "meta_sha256": "5abe0cf1338be349c2474cc5352b55a9b9e314398f107a96c135305c5f67e033"
     },
+    "SafeAction2": {
+      "path": "unity/Assets/Game/Runtime/Official/ProfessionUI/SafeAction2.cs",
+      "pointer": {
+        "fileID": 11500000,
+        "guid": "719eb19ca2b7b16e9f4226658be58b5c",
+        "type": 3
+      },
+      "sha256": "bd48a503648b10690f7bb7fb15de61413a9d2839c4fd4f5778f060b7a717bb01",
+      "meta_sha256": "371b81faa52c8e00c434e3d18bcb872cbdaa580e44fa5a016242ec1b72cc34f1"
+    },
     "SeparatorSlotData": {
       "path": "unity/Assets/Game/Runtime/Official/ProfessionUI/SeparatorSlotData.cs",
       "pointer": {
@@ -22027,7 +22037,7 @@
         "guid": "ea0cc15f4cc25ce940d069fd8295b799",
         "type": 3
       },
-      "sha256": "1f095e170fe71bcc4409198d6310a77e25e6e4e873578584b18a1d693181faed",
+      "sha256": "94cc423ad01b450da93577db670335238b47ddbbddc579db8902b3c1919943a4",
       "meta_sha256": "e6441f7c9f551f0119355c4ea6d6639b999484cdc46b812355e8c7042a676b45"
     },
     "TreasureCanMergeRedDotItem": {
@@ -22037,7 +22047,7 @@
         "guid": "889c937700845d4411d5eadf77aa5124",
         "type": 3
       },
-      "sha256": "168a3e3681163e68bcd091a5413b882290c7f43930635f92c2fb513d0fe89196",
+      "sha256": "36f93ec06de79829b279f8df14050adbe0eb071840f1699069982421f1de12e3",
       "meta_sha256": "30177a13c47b4c1ef38adbaeb4e4acf94c7f9ee08c713ef4e47fb48e5a09f572"
     },
     "PropEffectPlayAgent": {
@@ -22684,11 +22694,11 @@
       "guid": "0996aa31ab1b0567b51fb26b21e527dd",
       "geometry": null,
       "restored_original_empty_values": [
-        "/m_CreationSettings/characterSequence",
-        "/m_CreationSettings/sourceFontFileName",
-        "/m_CreationSettings/referencedTextAssetGUID",
         "/m_fontInfo/Name",
-        "/m_SourceFontFileGUID"
+        "/m_SourceFontFileGUID",
+        "/m_CreationSettings/characterSequence",
+        "/m_CreationSettings/referencedTextAssetGUID",
+        "/m_CreationSettings/sourceFontFileName"
       ]
     },
     "cab-43221b4d126447a2b398f3477e814a2c:8668477128756491714": {
@@ -23600,12 +23610,12 @@
       "guid": "fb3e6fc9f9d7c3c00e313714acb1db8a",
       "geometry": null,
       "restored_original_empty_values": [
-        "/m_CreationSettings/referencedFontAssetGUID",
-        "/m_CreationSettings/characterSequence",
-        "/m_CreationSettings/sourceFontFileName",
-        "/m_CreationSettings/referencedTextAssetGUID",
         "/m_fontInfo/Name",
-        "/m_SourceFontFileGUID"
+        "/m_SourceFontFileGUID",
+        "/m_CreationSettings/characterSequence",
+        "/m_CreationSettings/referencedFontAssetGUID",
+        "/m_CreationSettings/referencedTextAssetGUID",
+        "/m_CreationSettings/sourceFontFileName"
       ]
     },
     "cab-43221b4d126447a2b398f3477e814a2c:-3668330291226905850": {
@@ -27231,7 +27241,7 @@
   },
   "dynamic_sprites": [
     {
-      "path": "output/validation/treasure-promote-native-676c4fe494b3447bb30a133e3ae1293c/dynamic-source/typed/dynamic/ProfessionDynamic/ImgQuality_White-031a03cab0ff.sprite.asset",
+      "path": "output/validation/treasure-promote-native-d5552f14584444ba95560075e975ed01/dynamic-source/typed/dynamic/ProfessionDynamic/ImgQuality_White-031a03cab0ff.sprite.asset",
       "native_relative_path": "ProfessionDynamic/ImgQuality_White-031a03cab0ff.sprite.asset",
       "guid": "bd9cff9ba270fa895ee53fd598ad3d16",
       "sha256": "1eabf7d9d47b63532ad05d54df89fd6dad9d0e35947b5766253b0794d3a1b11c",
@@ -27302,7 +27312,7 @@
       },
       "expected": {
         "name": "ImgQuality_White",
-        "path": "output/validation/treasure-promote-native-676c4fe494b3447bb30a133e3ae1293c/dynamic-source/typed/dynamic/ProfessionDynamic/ImgQuality_White-031a03cab0ff.sprite.asset",
+        "path": "output/validation/treasure-promote-native-d5552f14584444ba95560075e975ed01/dynamic-source/typed/dynamic/ProfessionDynamic/ImgQuality_White-031a03cab0ff.sprite.asset",
         "guid": "bd9cff9ba270fa895ee53fd598ad3d16",
         "rect": {
           "x": 0.0,
@@ -27446,7 +27456,7 @@
       }
     },
     {
-      "path": "output/validation/treasure-promote-native-676c4fe494b3447bb30a133e3ae1293c/dynamic-source/typed/dynamic/ProfessionDynamic/ImgQuality_Blue-42b8cb9630f8.sprite.asset",
+      "path": "output/validation/treasure-promote-native-d5552f14584444ba95560075e975ed01/dynamic-source/typed/dynamic/ProfessionDynamic/ImgQuality_Blue-42b8cb9630f8.sprite.asset",
       "native_relative_path": "ProfessionDynamic/ImgQuality_Blue-42b8cb9630f8.sprite.asset",
       "guid": "d5f8f74aeb096fee20237b52b0ceb08e",
       "sha256": "02b005ea6f8babe3854b3fb846a6b229b9f204debe3d7ce7a52206aad94d9b03",
@@ -27517,7 +27527,7 @@
       },
       "expected": {
         "name": "ImgQuality_Blue",
-        "path": "output/validation/treasure-promote-native-676c4fe494b3447bb30a133e3ae1293c/dynamic-source/typed/dynamic/ProfessionDynamic/ImgQuality_Blue-42b8cb9630f8.sprite.asset",
+        "path": "output/validation/treasure-promote-native-d5552f14584444ba95560075e975ed01/dynamic-source/typed/dynamic/ProfessionDynamic/ImgQuality_Blue-42b8cb9630f8.sprite.asset",
         "guid": "d5f8f74aeb096fee20237b52b0ceb08e",
         "rect": {
           "x": 0.0,
@@ -27661,7 +27671,7 @@
       }
     },
     {
-      "path": "output/validation/treasure-promote-native-676c4fe494b3447bb30a133e3ae1293c/dynamic-source/typed/dynamic/ProfessionDynamic/ImgQuality_Purple-0b40a5302159.sprite.asset",
+      "path": "output/validation/treasure-promote-native-d5552f14584444ba95560075e975ed01/dynamic-source/typed/dynamic/ProfessionDynamic/ImgQuality_Purple-0b40a5302159.sprite.asset",
       "native_relative_path": "ProfessionDynamic/ImgQuality_Purple-0b40a5302159.sprite.asset",
       "guid": "c19f6ad93d9cbc912b9af8d73ad6a94f",
       "sha256": "4e135017e95c7d7da337767ff7370ae065389a830857fbd4e6f0abddea0f170f",
@@ -27732,7 +27742,7 @@
       },
       "expected": {
         "name": "ImgQuality_Purple",
-        "path": "output/validation/treasure-promote-native-676c4fe494b3447bb30a133e3ae1293c/dynamic-source/typed/dynamic/ProfessionDynamic/ImgQuality_Purple-0b40a5302159.sprite.asset",
+        "path": "output/validation/treasure-promote-native-d5552f14584444ba95560075e975ed01/dynamic-source/typed/dynamic/ProfessionDynamic/ImgQuality_Purple-0b40a5302159.sprite.asset",
         "guid": "c19f6ad93d9cbc912b9af8d73ad6a94f",
         "rect": {
           "x": 0.0,
@@ -27876,7 +27886,7 @@
       }
     },
     {
-      "path": "output/validation/treasure-promote-native-676c4fe494b3447bb30a133e3ae1293c/dynamic-source/typed/dynamic/ProfessionDynamic/ImgQuality_Orange-78887320b0cb.sprite.asset",
+      "path": "output/validation/treasure-promote-native-d5552f14584444ba95560075e975ed01/dynamic-source/typed/dynamic/ProfessionDynamic/ImgQuality_Orange-78887320b0cb.sprite.asset",
       "native_relative_path": "ProfessionDynamic/ImgQuality_Orange-78887320b0cb.sprite.asset",
       "guid": "b50fd42843b084ec9b1c5f74bc19cfdf",
       "sha256": "e6e651d894d76b974b1c14c9fbbb5a178692ecf08d91aff1550030614d11219c",
@@ -27947,7 +27957,7 @@
       },
       "expected": {
         "name": "ImgQuality_Orange",
-        "path": "output/validation/treasure-promote-native-676c4fe494b3447bb30a133e3ae1293c/dynamic-source/typed/dynamic/ProfessionDynamic/ImgQuality_Orange-78887320b0cb.sprite.asset",
+        "path": "output/validation/treasure-promote-native-d5552f14584444ba95560075e975ed01/dynamic-source/typed/dynamic/ProfessionDynamic/ImgQuality_Orange-78887320b0cb.sprite.asset",
         "guid": "b50fd42843b084ec9b1c5f74bc19cfdf",
         "rect": {
           "x": 0.0,
@@ -28091,7 +28101,7 @@
       }
     },
     {
-      "path": "output/validation/treasure-promote-native-676c4fe494b3447bb30a133e3ae1293c/dynamic-source/typed/dynamic/ProfessionDynamic/ImgQuality_Gold-5f018c42e0ce.sprite.asset",
+      "path": "output/validation/treasure-promote-native-d5552f14584444ba95560075e975ed01/dynamic-source/typed/dynamic/ProfessionDynamic/ImgQuality_Gold-5f018c42e0ce.sprite.asset",
       "native_relative_path": "ProfessionDynamic/ImgQuality_Gold-5f018c42e0ce.sprite.asset",
       "guid": "c4dd759ed982578a1153bd033d25a7ee",
       "sha256": "56661e5ded700647ccaf3ebe2015e675d401d4bc9431e6d4fde4270494447314",
@@ -28162,7 +28172,7 @@
       },
       "expected": {
         "name": "ImgQuality_Gold",
-        "path": "output/validation/treasure-promote-native-676c4fe494b3447bb30a133e3ae1293c/dynamic-source/typed/dynamic/ProfessionDynamic/ImgQuality_Gold-5f018c42e0ce.sprite.asset",
+        "path": "output/validation/treasure-promote-native-d5552f14584444ba95560075e975ed01/dynamic-source/typed/dynamic/ProfessionDynamic/ImgQuality_Gold-5f018c42e0ce.sprite.asset",
         "guid": "c4dd759ed982578a1153bd033d25a7ee",
         "rect": {
           "x": 0.0,
@@ -28306,7 +28316,7 @@
       }
     },
     {
-      "path": "output/validation/treasure-promote-native-676c4fe494b3447bb30a133e3ae1293c/dynamic-source/typed/dynamic/ProfessionDynamic/ImgQuality_Red-caa09e69432a.sprite.asset",
+      "path": "output/validation/treasure-promote-native-d5552f14584444ba95560075e975ed01/dynamic-source/typed/dynamic/ProfessionDynamic/ImgQuality_Red-caa09e69432a.sprite.asset",
       "native_relative_path": "ProfessionDynamic/ImgQuality_Red-caa09e69432a.sprite.asset",
       "guid": "2eec0af116311869632ceb9e1656b0b4",
       "sha256": "f0c71f1abb00e38859b958a593dddee2d54f1af97966588f4c623a3e6913bd61",
@@ -28377,7 +28387,7 @@
       },
       "expected": {
         "name": "ImgQuality_Red",
-        "path": "output/validation/treasure-promote-native-676c4fe494b3447bb30a133e3ae1293c/dynamic-source/typed/dynamic/ProfessionDynamic/ImgQuality_Red-caa09e69432a.sprite.asset",
+        "path": "output/validation/treasure-promote-native-d5552f14584444ba95560075e975ed01/dynamic-source/typed/dynamic/ProfessionDynamic/ImgQuality_Red-caa09e69432a.sprite.asset",
         "guid": "2eec0af116311869632ceb9e1656b0b4",
         "rect": {
           "x": 0.0,
@@ -28521,7 +28531,7 @@
       }
     },
     {
-      "path": "output/validation/treasure-promote-native-676c4fe494b3447bb30a133e3ae1293c/dynamic-source/typed/dynamic/ProfessionDynamic/ImgQuality_Multicolour-93374ebc6583.sprite.asset",
+      "path": "output/validation/treasure-promote-native-d5552f14584444ba95560075e975ed01/dynamic-source/typed/dynamic/ProfessionDynamic/ImgQuality_Multicolour-93374ebc6583.sprite.asset",
       "native_relative_path": "ProfessionDynamic/ImgQuality_Multicolour-93374ebc6583.sprite.asset",
       "guid": "c79698621df812596c92c78e77a2088f",
       "sha256": "30c46a721881cb2482e82353f122eaf9fc0a6a4a1f6a3d4d23e1fb0c7475b49b",
@@ -28592,7 +28602,7 @@
       },
       "expected": {
         "name": "ImgQuality_Multicolour",
-        "path": "output/validation/treasure-promote-native-676c4fe494b3447bb30a133e3ae1293c/dynamic-source/typed/dynamic/ProfessionDynamic/ImgQuality_Multicolour-93374ebc6583.sprite.asset",
+        "path": "output/validation/treasure-promote-native-d5552f14584444ba95560075e975ed01/dynamic-source/typed/dynamic/ProfessionDynamic/ImgQuality_Multicolour-93374ebc6583.sprite.asset",
         "guid": "c79698621df812596c92c78e77a2088f",
         "rect": {
           "x": 0.0,
@@ -28736,7 +28746,7 @@
       }
     },
     {
-      "path": "output/validation/treasure-promote-native-676c4fe494b3447bb30a133e3ae1293c/dynamic-source/typed/dynamic/ProfessionDynamic/item_41400-6551896d21eb.sprite.asset",
+      "path": "output/validation/treasure-promote-native-d5552f14584444ba95560075e975ed01/dynamic-source/typed/dynamic/ProfessionDynamic/item_41400-6551896d21eb.sprite.asset",
       "native_relative_path": "ProfessionDynamic/item_41400-6551896d21eb.sprite.asset",
       "guid": "e5c8ddefae6d7f198459755dbbbbf1de",
       "sha256": "c43e48dfae80803b661d5659abbace36f5e96520a4ba23a8393b90ab1b5e02f7",
@@ -28760,7 +28770,7 @@
       "atlas": null,
       "expected": {
         "name": "item_41400",
-        "path": "output/validation/treasure-promote-native-676c4fe494b3447bb30a133e3ae1293c/dynamic-source/typed/dynamic/ProfessionDynamic/item_41400-6551896d21eb.sprite.asset",
+        "path": "output/validation/treasure-promote-native-d5552f14584444ba95560075e975ed01/dynamic-source/typed/dynamic/ProfessionDynamic/item_41400-6551896d21eb.sprite.asset",
         "guid": "e5c8ddefae6d7f198459755dbbbbf1de",
         "rect": {
           "x": 0.0,
@@ -28893,7 +28903,7 @@
       }
     },
     {
-      "path": "output/validation/treasure-promote-native-676c4fe494b3447bb30a133e3ae1293c/dynamic-source/typed/dynamic/ProfessionDynamic/ImgTreasureQuality_Blue-bc8b42be3112.sprite.asset",
+      "path": "output/validation/treasure-promote-native-d5552f14584444ba95560075e975ed01/dynamic-source/typed/dynamic/ProfessionDynamic/ImgTreasureQuality_Blue-bc8b42be3112.sprite.asset",
       "native_relative_path": "ProfessionDynamic/ImgTreasureQuality_Blue-bc8b42be3112.sprite.asset",
       "guid": "7a7438615a2a495ba22413983e369f17",
       "sha256": "cc559484a51b324fb937dcaf0a7896d912de58e30ddf5efe2e07c8aacfe708ee",
@@ -28960,7 +28970,7 @@
       },
       "expected": {
         "name": "ImgTreasureQuality_Blue",
-        "path": "output/validation/treasure-promote-native-676c4fe494b3447bb30a133e3ae1293c/dynamic-source/typed/dynamic/ProfessionDynamic/ImgTreasureQuality_Blue-bc8b42be3112.sprite.asset",
+        "path": "output/validation/treasure-promote-native-d5552f14584444ba95560075e975ed01/dynamic-source/typed/dynamic/ProfessionDynamic/ImgTreasureQuality_Blue-bc8b42be3112.sprite.asset",
         "guid": "7a7438615a2a495ba22413983e369f17",
         "rect": {
           "x": 0.0,
@@ -29181,7 +29191,7 @@
       }
     },
     {
-      "path": "output/validation/treasure-promote-native-676c4fe494b3447bb30a133e3ae1293c/dynamic-source/typed/dynamic/ProfessionDynamic/ImgTreasureQuality_Purple-9ed0920de43b.sprite.asset",
+      "path": "output/validation/treasure-promote-native-d5552f14584444ba95560075e975ed01/dynamic-source/typed/dynamic/ProfessionDynamic/ImgTreasureQuality_Purple-9ed0920de43b.sprite.asset",
       "native_relative_path": "ProfessionDynamic/ImgTreasureQuality_Purple-9ed0920de43b.sprite.asset",
       "guid": "7cba75433343e3393e28ad9c07ec0fb9",
       "sha256": "548d4a24d3acfdfc22aa3b4f52af75316c525cf8220525fbf3955882f829595a",
@@ -29248,7 +29258,7 @@
       },
       "expected": {
         "name": "ImgTreasureQuality_Purple",
-        "path": "output/validation/treasure-promote-native-676c4fe494b3447bb30a133e3ae1293c/dynamic-source/typed/dynamic/ProfessionDynamic/ImgTreasureQuality_Purple-9ed0920de43b.sprite.asset",
+        "path": "output/validation/treasure-promote-native-d5552f14584444ba95560075e975ed01/dynamic-source/typed/dynamic/ProfessionDynamic/ImgTreasureQuality_Purple-9ed0920de43b.sprite.asset",
         "guid": "7cba75433343e3393e28ad9c07ec0fb9",
         "rect": {
           "x": 0.0,
@@ -29469,7 +29479,7 @@
       }
     },
     {
-      "path": "output/validation/treasure-promote-native-676c4fe494b3447bb30a133e3ae1293c/dynamic-source/typed/dynamic/ProfessionDynamic/ImgTreasureQuality_Orange-6caf51ebae95.sprite.asset",
+      "path": "output/validation/treasure-promote-native-d5552f14584444ba95560075e975ed01/dynamic-source/typed/dynamic/ProfessionDynamic/ImgTreasureQuality_Orange-6caf51ebae95.sprite.asset",
       "native_relative_path": "ProfessionDynamic/ImgTreasureQuality_Orange-6caf51ebae95.sprite.asset",
       "guid": "09c79aedef82aaac5e735cffcf5e17e0",
       "sha256": "0118155d727419f9cb8a9f2deec3955f0d9cd76012bc8f78a718959f566fb499",
@@ -29536,7 +29546,7 @@
       },
       "expected": {
         "name": "ImgTreasureQuality_Orange",
-        "path": "output/validation/treasure-promote-native-676c4fe494b3447bb30a133e3ae1293c/dynamic-source/typed/dynamic/ProfessionDynamic/ImgTreasureQuality_Orange-6caf51ebae95.sprite.asset",
+        "path": "output/validation/treasure-promote-native-d5552f14584444ba95560075e975ed01/dynamic-source/typed/dynamic/ProfessionDynamic/ImgTreasureQuality_Orange-6caf51ebae95.sprite.asset",
         "guid": "09c79aedef82aaac5e735cffcf5e17e0",
         "rect": {
           "x": 0.0,
@@ -29757,7 +29767,7 @@
       }
     },
     {
-      "path": "output/validation/treasure-promote-native-676c4fe494b3447bb30a133e3ae1293c/dynamic-source/typed/dynamic/ProfessionDynamic/ImgTreasureQuality_Gold-c7f950116b34.sprite.asset",
+      "path": "output/validation/treasure-promote-native-d5552f14584444ba95560075e975ed01/dynamic-source/typed/dynamic/ProfessionDynamic/ImgTreasureQuality_Gold-c7f950116b34.sprite.asset",
       "native_relative_path": "ProfessionDynamic/ImgTreasureQuality_Gold-c7f950116b34.sprite.asset",
       "guid": "5ae91e3d8cdea983e83d5499320eba39",
       "sha256": "90180d4ff7ee121e062ec71968a9ce16c7e12e19bf7c441553e9bc32e432c6b0",
@@ -29824,7 +29834,7 @@
       },
       "expected": {
         "name": "ImgTreasureQuality_Gold",
-        "path": "output/validation/treasure-promote-native-676c4fe494b3447bb30a133e3ae1293c/dynamic-source/typed/dynamic/ProfessionDynamic/ImgTreasureQuality_Gold-c7f950116b34.sprite.asset",
+        "path": "output/validation/treasure-promote-native-d5552f14584444ba95560075e975ed01/dynamic-source/typed/dynamic/ProfessionDynamic/ImgTreasureQuality_Gold-c7f950116b34.sprite.asset",
         "guid": "5ae91e3d8cdea983e83d5499320eba39",
         "rect": {
           "x": 0.0,
@@ -30045,7 +30055,7 @@
       }
     },
     {
-      "path": "output/validation/treasure-promote-native-676c4fe494b3447bb30a133e3ae1293c/dynamic-source/typed/dynamic/ProfessionDynamic/ImgTreasureQuality_Red-8a7b4e7586c0.sprite.asset",
+      "path": "output/validation/treasure-promote-native-d5552f14584444ba95560075e975ed01/dynamic-source/typed/dynamic/ProfessionDynamic/ImgTreasureQuality_Red-8a7b4e7586c0.sprite.asset",
       "native_relative_path": "ProfessionDynamic/ImgTreasureQuality_Red-8a7b4e7586c0.sprite.asset",
       "guid": "d5cf72bf9d63353957b34bd8eab73cdf",
       "sha256": "95aa03eb40327f6d73c0ea4ab8aaef23096989a05098270429e4eb5f3d08fa0f",
@@ -30112,7 +30122,7 @@
       },
       "expected": {
         "name": "ImgTreasureQuality_Red",
-        "path": "output/validation/treasure-promote-native-676c4fe494b3447bb30a133e3ae1293c/dynamic-source/typed/dynamic/ProfessionDynamic/ImgTreasureQuality_Red-8a7b4e7586c0.sprite.asset",
+        "path": "output/validation/treasure-promote-native-d5552f14584444ba95560075e975ed01/dynamic-source/typed/dynamic/ProfessionDynamic/ImgTreasureQuality_Red-8a7b4e7586c0.sprite.asset",
         "guid": "d5cf72bf9d63353957b34bd8eab73cdf",
         "rect": {
           "x": 0.0,
@@ -30335,7 +30345,7 @@
   ],
   "dynamic_textures": [
     {
-      "path": "output/validation/treasure-promote-native-676c4fe494b3447bb30a133e3ae1293c/dynamic-source/typed/dynamic/ProfessionDynamic/sactx-0-1024x512-ASTC 6x6-ItemQuality_Atlas-748d1aea-f1673328b82e.texture2d.asset",
+      "path": "output/validation/treasure-promote-native-d5552f14584444ba95560075e975ed01/dynamic-source/typed/dynamic/ProfessionDynamic/sactx-0-1024x512-ASTC 6x6-ItemQuality_Atlas-748d1aea-f1673328b82e.texture2d.asset",
       "native_relative_path": "ProfessionDynamic/sactx-0-1024x512-ASTC 6x6-ItemQuality_Atlas-748d1aea-f1673328b82e.texture2d.asset",
       "guid": "34fe4cbdbed79a668623bca7b7fd4688",
       "sha256": "db9c9f489e7be2529dcb328b7f0af12b6198bf467375547495eb415cc92928b4",
@@ -30410,7 +30420,7 @@
       "format": 4
     },
     {
-      "path": "output/validation/treasure-promote-native-676c4fe494b3447bb30a133e3ae1293c/dynamic-source/typed/dynamic/ProfessionDynamic/item_41400-defa822b0fd6.texture2d.asset",
+      "path": "output/validation/treasure-promote-native-d5552f14584444ba95560075e975ed01/dynamic-source/typed/dynamic/ProfessionDynamic/item_41400-defa822b0fd6.texture2d.asset",
       "native_relative_path": "ProfessionDynamic/item_41400-defa822b0fd6.texture2d.asset",
       "guid": "a8ae71d614177c559af194564f32cc68",
       "sha256": "334e02b4d5c6ba96c1ccadbf014a863931861849428174b17dccbc4b365b983a",
@@ -30485,7 +30495,7 @@
       "format": 4
     },
     {
-      "path": "output/validation/treasure-promote-native-676c4fe494b3447bb30a133e3ae1293c/dynamic-source/typed/dynamic/ProfessionDynamic/sactx-0-2048x1024-ASTC 6x6-Common2_Atlas-ff2f2c50-d64e7abbd8d5.texture2d.asset",
+      "path": "output/validation/treasure-promote-native-d5552f14584444ba95560075e975ed01/dynamic-source/typed/dynamic/ProfessionDynamic/sactx-0-2048x1024-ASTC 6x6-Common2_Atlas-ff2f2c50-d64e7abbd8d5.texture2d.asset",
       "native_relative_path": "ProfessionDynamic/sactx-0-2048x1024-ASTC 6x6-Common2_Atlas-ff2f2c50-d64e7abbd8d5.texture2d.asset",
       "guid": "3cf5c1e0ec95f7ecc23b99358ef52465",
       "sha256": "8b78be1858b8133fc3c2b04778ac652757edf61ed712638ea517c5956275f070",
