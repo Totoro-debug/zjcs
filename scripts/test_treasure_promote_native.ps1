@@ -1,6 +1,7 @@
 param(
     [Parameter(Mandatory)][string]$ProjectPath,
     [string]$PreparedWork='',
+    [switch]$StageOnly,
     [string]$Editor='D:/Tool/Unity/Editor/Unity.exe',
     [string]$Python='D:/miniconda3/envs/comm/python.exe'
 )
@@ -39,6 +40,7 @@ foreach($file in @('Official/WorldUI/WorldNativeGradientData.cs','Official/Profe
     'Official/HomeHudUI/OfficialHomeTopBarAssetCatalog.cs',
     'Official/HomeCurrencyActionsUI/HomeCurrencyActionFactory.cs','Offline/HomeUI/OfflineHomeCurrencyPlayer.cs',
     'Offline/ProfessionUI/OfflineProfessionPropertyScope.cs','Offline/ProfessionUI/OfflineProfessionAppearanceBindings.cs',
+    'Offline/ProfessionUI/OfflineProfessionApplicationEvents.cs',
     'Offline/ProfessionUI/ProfessionNativeSceneRenderer.cs','Offline/ProfessionUI/ProfessionNativeSceneRendererSettings.cs',
     'Offline/ProfessionUI/ProfessionNativeMeshBatches.cs',
     'Offline/HomeCurrencyUI/OfflineHomeCurrencyWindows.cs',
@@ -120,7 +122,7 @@ $fixture=Join-Path $project 'Assets/Editor/TreasurePromoteNativeValidation'
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/treasure_promote_native_validation.cs') -Destination (Join-Path $fixture 'TreasurePromoteNativeValidation.cs') -Force
 @{name='TreasurePromoteNativeValidation';includePlatforms=@('Editor');references=@(
     'Launch','Zjcs.Editor','Zjcs.Presentation.Home','Zjcs.Offline.Home','Zjcs.Offline.HomeUI',
-    'Zjcs.Offline.HomeCurrencyUI','Zjcs.Offline.HomeUI','Zjcs.Offline.HomeExperienceUI','Zjcs.Offline.HomeHudUI','Zjcs.Offline.PartnersUI',
+    'Zjcs.Offline.HomeCurrencyUI','Zjcs.Offline.HomeExperienceUI','Zjcs.Offline.HomeHudUI','Zjcs.Offline.PartnersUI',
     'Zjcs.Offline.ProfessionUI','Zjcs.Offline.TreasureUI','Zjcs.Offline.Progression','Zjcs.Offline.State','Zjcs.Offline.CharacterCreation',
     'Zjcs.Official.ProfessionUI','Zjcs.Official.TreasureUI','Zjcs.Official.TreasureIconUI','Zjcs.Official.TreasureSlotsUI','Zjcs.Official.TreasurePromoteUI','Zjcs.Official.TreasureDetailUI',
     'Zjcs.Official.TreasureCultivation','Zjcs.Official.ItemDetailUI','Zjcs.Official.HomeCurrencyWindowsUI',
@@ -131,6 +133,7 @@ $wanted['scripts/fixtures/treasure_promote_native_validation.cs']=(Get-FileHash 
 $staged=Get-Content -LiteralPath (Join-Path $work 'stage-request.json') -Raw|ConvertFrom-Json -AsHashtable
 $staged['scripts/fixtures/treasure_promote_native_validation.cs']=$wanted['scripts/fixtures/treasure_promote_native_validation.cs']
 $staged|ConvertTo-Json|Set-Content -LiteralPath (Join-Path $work 'staged-source.json') -Encoding utf8
+if($StageOnly){Write-Output ('SOURCE_STAGE_READY: '+$work);return}
 . (Join-Path $PSScriptRoot 'unity_internal_display.ps1')
 $oldProject=$env:ZJCS_TREASURE_PROMOTE_PROJECT;$oldOutput=$env:ZJCS_TREASURE_PROMOTE_OUTPUT;$oldAutomation=$env:ZJCS_BATTLE_INPUT_AUTOMATION
 try{

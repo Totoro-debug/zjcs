@@ -310,7 +310,7 @@ namespace Zjcs.Presentation.Home
                 renderedWardrobe = JsonUtility.ToJson(renderedPlayer.Wardrobe);
                 appearance = new OfflineProfessionAppearanceBindings(renderedPlayer.CharacterProperties.LocalActorIdentities.PlayerId,
                     () => home.profile.Save.Player, id => home.progression.Catalog.ItemType(id), professionTables, control, animations, defaults);
-                materials = new AppearanceAssetManager(config, changed.Subscribe);
+                materials = new AppearanceAssetManager(config, OfflineProfessionApplicationEvents.SubscribeLowMemory);
                 textures = new NativeSpineAppearanceBindings(assets.WeaponAppearance, materials);
                 rackServices = new HomeNativeWeaponRackServices(() => appearance, () => appearance,
                     new ProfessionAppearanceResolver(professionTables), professionTables, changed.Subscribe, textures, this);
@@ -675,6 +675,7 @@ namespace Zjcs.Presentation.Home
                     lastPlayerLevel = next.Level;
                     hangUpTipSource?.NotifyLevelChanged(lastPlayerLevel);
                 }
+                materials?.Update();
                 nativeTime?.Tick();
                 foreach (EntityState state in entities.Values)
                 {
