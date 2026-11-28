@@ -39,7 +39,11 @@ namespace Zjcs.Presentation.Home
                     target.Statuses.Add(status);
                     remaining[target.Id] = FightStatusLifecycle.RoundStartRemainingCount(status);
                 }
-                actor.SkillState.Slots.Single(s => s.Slot == 0).LimitedTimes = 1;
+                // Start this isolated encounter with its initial cooldown already
+                // elapsed, so the authored three-turn erosion is still present.
+                var slot = actor.SkillState.Slots.Single(s => s.Slot == 0);
+                slot.LastRound = -(int)slot.Cooldown;
+                slot.HasInitializedLastRound = true;
                 maximumDeltaTime = Time.maximumDeltaTime;
                 Time.maximumDeltaTime = Mathf.Min(maximumDeltaTime, 1f / 60f);
             }
