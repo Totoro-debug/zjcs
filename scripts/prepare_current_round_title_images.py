@@ -113,9 +113,9 @@ def check_inputs(proof):
         if identity(ROOT/row['path'])!=row:raise ValueError('Current round-title input changed: '+row['path'])
 
 
-def activate(work):
-    work=work_directory(work);proof=json.loads((work/RECEIPT.name).read_bytes());check_inputs(proof)
-    result=json.loads((work/'round-title-images-result.json').read_bytes())
+def activate(work,receipt=RECEIPT,channel='round-title-images'):
+    work=work_directory(work);proof=json.loads((work/receipt.name).read_bytes());check_inputs(proof)
+    result=json.loads((work/(channel+'-result.json')).read_bytes())
     if not result.get('passed')or result.get('inputs')!=fingerprint(proof):raise ValueError('Complete the exact native round-title GPU and production HUD flow first')
     if identity(HUD)!=proof['previous_hud_receipt'] or identity(ROOT/proof['previous_consumer_layout']['path'])!=proof['previous_consumer_layout']:
         raise ValueError('The shared HUD inputs changed before activation')
@@ -154,28 +154,38 @@ def activate(work):
         if path in rows:rows[path]['sha256']=digest
         else:hud['outputs'].append(dict(path=path,sha256=digest))
         hud['installed'][path]=digest
-    hud.setdefault('consumer_resource_updates',[]).append(dict(generator=proof['generator'],receipt=RECEIPT.relative_to(ROOT).as_posix(),
+    hud.setdefault('consumer_resource_updates',[]).append(dict(generator=proof['generator'],receipt=receipt.relative_to(ROOT).as_posix(),
         input_receipt=proof['previous_hud_receipt'],retired_resource_hashes=proof['removals'],operation=proof['scope']))
     write_receipt(HUD,hud)
-    update=dict(generator=proof['generator'],receipt=RECEIPT.relative_to(ROOT).as_posix(),previous=proof['previous_hud_receipt'],
-        operation='Only two unrelated image aliases change; all status and world-tip payloads and bindings remain identical.')
+    update=dict(generator=proof['generator'],receipt=receipt.relative_to(ROOT).as_posix(),previous=proof['previous_hud_receipt'],
+        operation='Only the declared image aliases change; all status and world-tip payloads and bindings remain identical.')
     status['current_hud_receipt']=identity(HUD);status.setdefault('dependency_receipt_updates',[]).append(update);write_receipt(status_path,status)
     tips['current_hud_receipt']=identity(HUD)
     tips['consumer_receipts']=[identity(ROOT/r['path'])for r in tips['consumer_receipts']]
     tips.setdefault('dependency_receipt_updates',[]).append(update);write_receipt(tips_path,tips)
+    if receipt!=RECEIPT and RECEIPT.exists():
+        earlier=json.loads(RECEIPT.read_bytes())
+        aliases={r[1].decode():r[2].decode()for r in CATALOG_ROW.findall(CATALOG.read_bytes())}
+        for binding in earlier['bindings']:
+            if aliases[binding['file']]!=binding['pointer']['guid']:raise ValueError('An earlier current image alias changed')
+        for row in earlier['outputs']:
+            if row['path']in installed:row['sha256']=installed[row['path']]
+        earlier['consumer_receipts']=[identity(ROOT/r['path'])for r in earlier['consumer_receipts']]
+        earlier.setdefault('dependency_receipt_updates',[]).append(update);write_receipt(RECEIPT,earlier)
     proof['previous_dependency_receipts']=previous_dependencies
     proof['outputs']=[dict(path=r['path'],sha256=r['sha256'])for r in proof['outputs']]
     proof['consumer_receipts']=[identity(HUD),*consumers,identity(status_path),identity(tips_path)]
-    write_receipt(RECEIPT,proof);verify()
+    if receipt!=RECEIPT and RECEIPT.exists():proof['consumer_receipts'].append(identity(RECEIPT))
+    write_receipt(receipt,proof);verify(receipt)
 
 
-def verify():
-    proof=json.loads(RECEIPT.read_bytes());check_inputs(proof)
+def verify(receipt=RECEIPT):
+    proof=json.loads(receipt.read_bytes());check_inputs(proof)
     for row in proof['outputs']+proof['consumer_receipts']:
         if identity(ROOT/row['path'])!=row:raise ValueError('Installed round-title image or shared receipt differs: '+row['path'])
     for row in proof['removals']:
         if (ROOT/row['path']).exists():raise ValueError('An obsolete round-title image remains')
-    print('Verified two complete current round-title image aliases; old PNGs and metadata removed without backups.',flush=True)
+    print('Verified',len(proof['bindings']),'complete current image aliases; old PNGs and metadata removed without backups.',flush=True)
 
 
 if __name__=='__main__':

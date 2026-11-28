@@ -528,7 +528,7 @@
   ],
   "current_hud_receipt": {
     "path": "assets/reference/battle-hud/current-images-source-manifest.json",
-    "sha256": "e73662f7ad570ec0213432e41e4e43d0a405a2c9a5823a3675932687ad24aba3"
+    "sha256": "e180fdc1351cf93cd1674ccac6e6d91214fc17df21a8a15fa90c180f81b10f11"
   },
   "consumer_receipts": [
     {
@@ -537,7 +537,7 @@
     },
     {
       "path": "assets/reference/battle-hud/status-item-source-manifest.json",
-      "sha256": "679eb7c1aa26a368e3a06619eb2dad1d43acf90ae291f45f88431d793f654185"
+      "sha256": "3982f84a4bc15013891d31371cc2867acd578138950b8c846e8a06f18f26b932"
     }
   ],
   "dependency_receipt_updates": [
@@ -552,6 +552,18 @@
         "sha256": "ff5bc32affab16d0aec709b8e5d8ad002991ffd0bcddf25bf8a2196dfaa4e9d4"
       },
       "operation": "Only two unrelated image aliases change; all status and world-tip payloads and bindings remain identical."
+    },
+    {
+      "generator": {
+        "path": "scripts/prepare_current_embedded_hud_images.py",
+        "sha256": "8e3e33d3610cf1afa73fdb7e24a9cb0b2298d2a5ce529c2078e20214ec693255"
+      },
+      "receipt": "assets/reference/battle-hud/current-embedded-images-source-manifest.json",
+      "previous": {
+        "path": "assets/reference/battle-hud/current-images-source-manifest.json",
+        "sha256": "e73662f7ad570ec0213432e41e4e43d0a405a2c9a5823a3675932687ad24aba3"
+      },
+      "operation": "Only the declared image aliases change; all status and world-tip payloads and bindings remain identical."
     }
   ]
 }

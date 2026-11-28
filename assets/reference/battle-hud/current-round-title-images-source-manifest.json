@@ -502,7 +502,7 @@
     },
     {
       "path": "unity/Assets/Game/Resources/Combat/OfficialBattleHudCatalog.asset",
-      "sha256": "721fc566c833211b49925bb3f81d56676011daab243494e6f5d050badb5bdc42"
+      "sha256": "9ceb2dcfa7f22119182ea573454f58f2c872991b7b67077392a5c2239fb9ba1b"
     }
   ],
   "removals": [
@@ -571,27 +571,41 @@
   "consumer_receipts": [
     {
       "path": "assets/reference/battle-hud/current-images-source-manifest.json",
-      "sha256": "e73662f7ad570ec0213432e41e4e43d0a405a2c9a5823a3675932687ad24aba3"
+      "sha256": "e180fdc1351cf93cd1674ccac6e6d91214fc17df21a8a15fa90c180f81b10f11"
     },
     {
       "path": "assets/reference/npc-icons-source-manifest.json",
-      "sha256": "b623c448d46f22086dd2d994d7b3d6a79e0d10ea15acea3ca03b522f17fc0cc0"
+      "sha256": "24d104f80dbd45ddf9af01bc57129fcc4a974dd0d51aa632af1301d4d3d7a7d5"
     },
     {
       "path": "assets/reference/battle-hud/npc-portraits-source-manifest.json",
-      "sha256": "1c8d08e2eb7eeb3a4871a99bd3a062239a95f367314ee97dc49318345332d4e5"
+      "sha256": "03470f1cbf6934595759fd50bddb5a5d1e3fc5569deb117f4411ee0f802d57aa"
     },
     {
       "path": "assets/reference/partner-npc-icons-source-manifest.json",
-      "sha256": "a087ab37da8759d8561ed2f1ae358bf02146b4ed2ad26286c31295682b7f5459"
+      "sha256": "4742489a0804cfa5458f21429ff908f60941c4c957ec1aab3907931aaa0364a1"
     },
     {
       "path": "assets/reference/battle-hud/status-item-source-manifest.json",
-      "sha256": "679eb7c1aa26a368e3a06619eb2dad1d43acf90ae291f45f88431d793f654185"
+      "sha256": "3982f84a4bc15013891d31371cc2867acd578138950b8c846e8a06f18f26b932"
     },
     {
       "path": "assets/reference/battle-hud/current-world-tip-images-source-manifest.json",
-      "sha256": "7e90319197c81391bbe58bf112430caee313e2bf87e4587ba80c2fad75595988"
+      "sha256": "9508df0dcd9c5ad4a628ef32d33b0bfadf504e76d3306b824281aa63a000c546"
+    }
+  ],
+  "dependency_receipt_updates": [
+    {
+      "generator": {
+        "path": "scripts/prepare_current_embedded_hud_images.py",
+        "sha256": "8e3e33d3610cf1afa73fdb7e24a9cb0b2298d2a5ce529c2078e20214ec693255"
+      },
+      "receipt": "assets/reference/battle-hud/current-embedded-images-source-manifest.json",
+      "previous": {
+        "path": "assets/reference/battle-hud/current-images-source-manifest.json",
+        "sha256": "e73662f7ad570ec0213432e41e4e43d0a405a2c9a5823a3675932687ad24aba3"
+      },
+      "operation": "Only the declared image aliases change; all status and world-tip payloads and bindings remain identical."
     }
   ]
 }
