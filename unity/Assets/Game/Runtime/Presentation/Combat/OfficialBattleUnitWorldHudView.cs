@@ -31,6 +31,8 @@ namespace Zjcs.Presentation.Combat
         private readonly Dictionary<string, BarGraphic> bars =
             new Dictionary<string, BarGraphic>(StringComparer.Ordinal);
         private readonly List<GameObject> statusItems = new List<GameObject>();
+        private readonly List<Zjcs.Official.SystemMessages.SystemMessageFontBinding> statusFonts =
+            new List<Zjcs.Official.SystemMessages.SystemMessageFontBinding>();
         private readonly List<FightBattleStatusState> visibleStatuses = new List<FightBattleStatusState>();
         private string statusSignature;
         private string effectRole;
@@ -207,6 +209,8 @@ namespace Zjcs.Presentation.Combat
             OfficialBattleSceneBindings.DestroyCreatedObject(root);
             OfficialBattleSceneBindings.DestroyCreatedObject(barMaterial);
             bars.Clear();
+            foreach (var fonts in statusFonts) fonts.Dispose();
+            statusFonts.Clear();
             statusItems.Clear();
             visibleStatuses.Clear();
         }
@@ -342,7 +346,7 @@ namespace Zjcs.Presentation.Combat
                 {
                     var prefab = Resources.Load<GameObject>("Combat/Status/BattleStatusItem");
                     if (prefab == null) throw new InvalidOperationException("Original world status prefab is missing.");
-                    item = UnityEngine.Object.Instantiate(prefab, statusRoot, false);
+                    item = CreateStatusItem(prefab);
                     statusItems.Add(item);
                 }
                 RectTransform itemRect = item.GetComponent<RectTransform>();
@@ -360,6 +364,29 @@ namespace Zjcs.Presentation.Combat
                 shown++;
             }
             SetUnusedStatusItemsActive(shown);
+        }
+
+        private GameObject CreateStatusItem(GameObject prefab)
+        {
+            var staging = new GameObject("Native status item staging");
+            staging.SetActive(false);
+            GameObject item = null;
+            Zjcs.Official.SystemMessages.SystemMessageFontBinding fonts = null;
+            try
+            {
+                item = UnityEngine.Object.Instantiate(prefab, staging.transform, false);
+                fonts = new Zjcs.Official.SystemMessages.SystemMessageFontBinding(item);
+                item.transform.SetParent(statusRoot, false);
+                statusFonts.Add(fonts);
+                return item;
+            }
+            catch
+            {
+                fonts?.Dispose();
+                OfficialBattleSceneBindings.DestroyCreatedObject(item);
+                throw;
+            }
+            finally { OfficialBattleSceneBindings.DestroyCreatedObject(staging); }
         }
 
         private static string StatusCountText(FightBattleStatusState status, IReadOnlyList<FightBattleUnitState> units,

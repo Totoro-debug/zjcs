@@ -360,7 +360,7 @@
       },
       "pointer": {
         "fileID": 11400000,
-        "guid": "34e6df40d0da8e016871a60aabdd890c",
+        "guid": "fd5baa0884345b239aa9b83f562a6bef",
         "type": 2
       }
     },
@@ -380,7 +380,7 @@
       },
       "pointer": {
         "fileID": 2100000,
-        "guid": "643a73dba3b5d827597f27c94e9a5af5",
+        "guid": "9c2a2e3e5b705d37b959258e96c6cbf6",
         "type": 2
       }
     },
@@ -428,12 +428,18 @@
     }
   ],
   "shared_resources": {
-    "unity/Assets/Official/Combat/DamageUI/Resources/Combat/DamageUI/LanguageFont.asset": "a59ee137e29eb6cf87c7f219874dc2be0f9c9199f08e999211a1f6647aab1710",
-    "unity/Assets/Official/Combat/DamageUI/Resources/Combat/DamageUI/LanguageFont.asset.meta": "ae1f74209b222bea01404a8b513edb9002f3f665a4399526ee31dae13ddf2db6",
-    "unity/Assets/Official/Combat/DamageUI/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF Material_0.mat": "9c10917db8c7268ef407d999a75482be1e93cd1940f84b456a60eee526d94d9e",
-    "unity/Assets/Official/Combat/DamageUI/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF Material_0.mat.meta": "1fcd0f4e5404d180c67426708e6cd6988c7d23c7cab139302ddb816425d91c2c",
     "unity/Assets/Official/Combat/HUD/Images/BG_Abnormal-56ca57608c.sprite.asset": "0426203e2cc59d7e69cfbefbb819f5d0cd99481e694fb0d4bbec7138aaf14a81",
-    "unity/Assets/Official/Combat/HUD/Images/BG_Abnormal-56ca57608c.sprite.asset.meta": "c97c89b1baadfb7499fa7faba1f381a8c2fb2e8fab5113d011c4f31770ff17ba"
+    "unity/Assets/Official/Combat/HUD/Images/BG_Abnormal-56ca57608c.sprite.asset.meta": "c97c89b1baadfb7499fa7faba1f381a8c2fb2e8fab5113d011c4f31770ff17ba",
+    "unity/Assets/Official/Shared/SystemMessages/Dependencies/Fonts/5651524bc55825bf.asset": "b3bac8980ce757c8d1c09c4a4650c06659d34f89a794325bd0d2429df37f2ccc",
+    "unity/Assets/Official/Shared/SystemMessages/Dependencies/Fonts/5651524bc55825bf.asset.meta": "1a9a314033bc07c6966482f5199bc0f00598cad0aae6722f490c92cdeefc78fc",
+    "unity/Assets/Official/Shared/SystemMessages/Dependencies/Fonts/1b39d4099dd6bdf3.asset": "a2c21f95143124ef2a48bef047f283b6f117c76554a78da90f65b5d71d02aae8",
+    "unity/Assets/Official/Shared/SystemMessages/Dependencies/Fonts/1b39d4099dd6bdf3.asset.meta": "c06286d8471305c1986992df6b5404415e50c22b0fd778447a67b0a0a8c2624c",
+    "unity/Assets/Official/Shared/SystemMessages/Dependencies/Fonts/d14b87fc8d67ef08.TTF": "90023872dffe6a58503de655bd0631bf3334ce3b6b72cc75a6625b685c94c386",
+    "unity/Assets/Official/Shared/SystemMessages/Dependencies/Fonts/d14b87fc8d67ef08.TTF.meta": "97186a7cac0286154eb4bc27a7e719f4de1826ab5c5f4d9ccb9f50ac29ea76c3",
+    "unity/Assets/Official/Shared/SystemMessages/Dependencies/Fonts/10c3182f57ff38f0.mat": "2e1d46fcf855fb02f3272d03f5ca13554e189a3540f9ad5b71b8773218714a44",
+    "unity/Assets/Official/Shared/SystemMessages/Dependencies/Fonts/10c3182f57ff38f0.mat.meta": "76d3381b3d3de387a4a1d00f2953b96c2db1cc3ce82f8a8d711b80f6e8512001",
+    "unity/Assets/Official/Shared/SystemMessages/Dependencies/Fonts/f17b852ad851bce4.shader": "4151ad242557938735f3e6ee464cc625b028d877ccce8b528b0442eb685a536e",
+    "unity/Assets/Official/Shared/SystemMessages/Dependencies/Fonts/f17b852ad851bce4.shader.meta": "dfd1d553260e12678feaefa05d71d47b8331e1cd799dbd0e8440dea5cf5022d3"
   },
   "current_code": [
     {
@@ -457,10 +463,6 @@
     {
       "path": ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/Prefabs/Fight/Status/BattleStatusItem.prefab.meta",
       "sha256": "a71d436db6919c8de2279402eab03b785e7169b7629459ef20aca3dcb5c369da"
-    },
-    {
-      "path": "assets/reference/battle-hud/damage-ui-native-source-manifest.json",
-      "sha256": "61c0471278f585e4bca7775549e244affeb39ca2cfdda0db71b23aada3f30c3d"
     }
   ],
   "service_adapter_template": {
@@ -502,7 +504,7 @@
     },
     {
       "path": "unity/Assets/Official/Combat/Status/Resources/Combat/Status/BattleStatusItem.prefab",
-      "sha256": "8885d19633d874a73a8228a6d9d2ebd4456769fbf9ea153b3b34524c7e06eedc"
+      "sha256": "738fe68c3bef71185ec11111eba1a7c959a008afe1eb98271fed8e5373aeb5c9"
     }
   ],
   "removals": [
@@ -536,7 +538,7 @@
     "unity/Assets/Game/Runtime/Official/WorldUI/WorldStatusSpriteServices.cs": "43ad80feb09510be2389d524673ea6881c3a060e3f1f6290d181ec1701ce16fe",
     "unity/Assets/Game/Runtime/Official/WorldUI/FightStatusItemBase.cs.meta": "6a9f334d19e6809fe2249e7c54ff48bb1cdd99ccd66f6bc9e4e7cc233f11e7f2",
     "unity/Assets/Game/Runtime/Official/WorldUI/WorldStatusSpriteServices.cs.meta": "995383e38e0b4d91ec69252bd25e284d1f19eedb3f18ff031c53696e24ebb5e0",
-    "unity/Assets/Official/Combat/Status/Resources/Combat/Status/BattleStatusItem.prefab": "8885d19633d874a73a8228a6d9d2ebd4456769fbf9ea153b3b34524c7e06eedc"
+    "unity/Assets/Official/Combat/Status/Resources/Combat/Status/BattleStatusItem.prefab": "738fe68c3bef71185ec11111eba1a7c959a008afe1eb98271fed8e5373aeb5c9"
   },
   "dependency_receipt_updates": [
     {
@@ -586,6 +588,48 @@
         "sha256": "e180fdc1351cf93cd1674ccac6e6d91214fc17df21a8a15fa90c180f81b10f11"
       },
       "operation": "Complete current bitmap fonts and independent native material/texture/shader dependencies retain existing font loading keys; old PNGs, approximate materials and unused font Sprite aliases are retired."
+    }
+  ],
+  "font_resource_binding": [
+    {
+      "original": "cab-43221b4d126447a2b398f3477e814a2c:-1054575886599457342",
+      "type": "MonoBehaviour",
+      "object_sha256": "993fe9f48bba80bc3f729c6cfabf269fdf7b91ac69fb2d013625ee8ac8a68031",
+      "source": {
+        "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
+        "bundle_hash": "b1e5db39fe5aaac57bdb73ee09395051",
+        "path_id": "-1054575886599457342",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b1e5db39fe5aaac57bdb73ee09395051.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 409847,
+        "bundle_sha256": "e9ae57151af00ec7351d388073647428805b4be8e5535cc2d015563bd4ad69cf"
+      },
+      "pointer": {
+        "fileID": 11400000,
+        "guid": "fd5baa0884345b239aa9b83f562a6bef",
+        "type": 2
+      }
+    },
+    {
+      "original": "cab-43221b4d126447a2b398f3477e814a2c:8668477128756491714",
+      "type": "Material",
+      "object_sha256": "57b7f2adeb457a8f4f3b3842127ac1bdf497f87992d883bbfee812a4525383be",
+      "source": {
+        "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
+        "bundle_hash": "b1e5db39fe5aaac57bdb73ee09395051",
+        "path_id": "8668477128756491714",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b1e5db39fe5aaac57bdb73ee09395051.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 409847,
+        "bundle_sha256": "e9ae57151af00ec7351d388073647428805b4be8e5535cc2d015563bd4ad69cf"
+      },
+      "pointer": {
+        "fileID": 2100000,
+        "guid": "9c2a2e3e5b705d37b959258e96c6cbf6",
+        "type": 2
+      }
     }
   ]
 }

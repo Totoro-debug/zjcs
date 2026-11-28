@@ -204,7 +204,7 @@ namespace Zjcs.Presentation.Combat
 
     [Serializable] public sealed class BattleStatusIconData
     {
-        public string manifest, entryTableSha256, battleRulesSha256, spriteManifestSha256, stageStatusRulesSha256;
+        public string manifest, entryTableSha256, statusConfigurationSha256, spriteManifestSha256, stageStatusRulesSha256;
         public int statusEntityCount;
         public BattleStatusDisplay[] entries;
     }
@@ -304,11 +304,11 @@ namespace Zjcs.Presentation.Combat
     public sealed class OfficialBattleHudCatalog : ScriptableObject
     {
         public const string DefaultResourcePath = "Combat/OfficialBattleHudCatalog";
-        private const string StatusIconCatalogSha256 = "ac23e85cfcf855ec4c997f62b28e91ed1ee580f182bcf393f3783cfe57a8a6f4";
-        private const string StatusIconEntryTableSha256 = "97550f16026c2e17ed7d41a6a598c2386c1e6db0728cdbd9f7ef426d629b27bb";
-        private const string StatusIconBattleRulesSha256 = "9e1f1cf7332760f55ad27b39966f5a97bb8b227d0d8bff8c98a5c856dafd6803";
-        private const string StatusIconSpriteManifestSha256 = "01962eb1dbfbebe32f4b161fdb57775827de9de6c3aa151b220052b79f42b485";
-        private const string StatusIconStageRulesSha256 = "f8c0f515d2f44c5d0847d5422b49d8823578d55de69f59f2d10ec5db83091256";
+        private const string StatusIconCatalogSha256 = "2a7e0ba76987acb76ddac9904949cb31504e232fa49c0bd57a186fa3c6ec4ae1";
+        private const string StatusIconEntryTableSha256 = "bbca265c06aa25c79386d56e034ac6d7e53c21f5c54d99c4b35f035a58c81aa4";
+        private const string StatusIconConfigurationSha256 = "327a9b355b98fe3c7ff867d6c0488346eafd1f7f1dffce4f21452b395043deee";
+        private const string StatusIconSpriteManifestSha256 = "02b4f681e284f18e9c9a10d55c33131c09d3bc0171b7fb8129f2ea5e20645862";
+        private const string StatusIconStageRulesSha256 = "3e291056e7ad40cde95f2269305edbc913d6eb687b3e80214dc207fac1454a88";
         private const string BattleWorldUiSourceSha256 = "5c9a4daa0c4c9722df2ecbcbbe735749de491f423c2aef24d5010bfcd886bdf4";
         [SerializeField] private TextAsset runtimePanels;
         [SerializeField] private TextAsset originalPanels;
@@ -527,10 +527,10 @@ namespace Zjcs.Presentation.Combat
             if (bars == null || bars.manifest != "911_156995"
                 || bars.sourceSha256 != source.source_sha256 || bars.entities == null || bars.entities.Length != 593
                 || bars.factions == null || bars.factions.Length != 2
-                || statuses == null || statuses.manifest != "854_156383"
-                || statuses.statusEntityCount != 1595 || statuses.entries == null || statuses.entries.Length != 715
+                || statuses == null || statuses.manifest != "911_156995"
+                || statuses.statusEntityCount != 1751 || statuses.entries == null || statuses.entries.Length != 787
                 || statuses.entryTableSha256 != StatusIconEntryTableSha256
-                || statuses.battleRulesSha256 != StatusIconBattleRulesSha256
+                || statuses.statusConfigurationSha256 != StatusIconConfigurationSha256
                 || statuses.spriteManifestSha256 != StatusIconSpriteManifestSha256
                 || statuses.stageStatusRulesSha256 != StatusIconStageRulesSha256)
                 throw new FormatException("Official battle unit-bar or status display data is incomplete.");

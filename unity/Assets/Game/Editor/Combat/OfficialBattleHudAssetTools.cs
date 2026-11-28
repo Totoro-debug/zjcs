@@ -363,8 +363,8 @@ namespace Zjcs.Editor.Combat
             TextAsset source = Resources.Load<TextAsset>("Combat/battle-status-icons");
             BattleHudStatusIconCatalogData data = source == null
                 ? null : JsonUtility.FromJson<BattleHudStatusIconCatalogData>(source.text);
-            if (data == null || data.manifest != "854_156383" || data.statusEntityCount != 1595
-                || data.entries == null || data.entries.Length != 715)
+            if (data == null || data.manifest != "911_156995" || data.statusEntityCount != 1751
+                || data.entries == null || data.entries.Length != 787)
                 throw new BuildFailedException("Official battle status icon catalog is incomplete.");
 
             var statusIds = new System.Collections.Generic.HashSet<int>();
@@ -383,7 +383,7 @@ namespace Zjcs.Editor.Combat
                         + (entry == null ? "<null>" : entry.statusId.ToString()));
                 if (icon != null || background != null) entriesWithSprites++;
             }
-            if (entriesWithSprites != 714)
+            if (entriesWithSprites != 785)
                 throw new BuildFailedException("Official battle status sprite coverage differs from the source table.");
             Debug.Log("Official battle status sprites validated: " + data.entries.Length
                 + " status entries and " + entriesWithSprites + " entries with official sprites.");

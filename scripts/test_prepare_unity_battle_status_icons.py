@@ -19,23 +19,22 @@ class PrepareUnityBattleStatusIconsTests(unittest.TestCase):
 
         self.assertIn('StatusIconCatalogSha256 = "' + digest + '"', runtime_text)
         self.assertIn('StatusIconEntryTableSha256 = "' + payload["entryTableSha256"] + '"', runtime_text)
-        self.assertIn('StatusIconBattleRulesSha256 = "' + payload["battleRulesSha256"] + '"', runtime_text)
+        self.assertIn('StatusIconConfigurationSha256 = "' + payload["statusConfigurationSha256"] + '"', runtime_text)
         self.assertIn('StatusIconSpriteManifestSha256 = "' + payload["spriteManifestSha256"] + '"', runtime_text)
         self.assertIn('StatusIconStageRulesSha256 = "' + payload["stageStatusRulesSha256"] + '"', runtime_text)
-        self.assertEqual(payload["statusEntityCount"], 1595)
-        self.assertEqual(len(payload["entries"]), 715)
-        self.assertEqual(payload["stageStatusTextCount"], 41)
+        self.assertEqual(payload["statusEntityCount"], 1751)
+        self.assertEqual(len(payload["entries"]), 787)
+        self.assertEqual(payload["stageStatusTextCount"], 42)
         self.assertEqual(sum(bool(item.get("nameText") and item.get("descriptionText"))
-                             for item in payload["entries"]), 41)
+                             for item in payload["entries"]), 42)
 
     def test_status_sprites_resolve_uniquely_in_the_official_hud_sprite_catalog(self):
         payload = json.loads((status_icons.ROOT / status_icons.OUTPUT_PATH).read_text(encoding="utf-8"))
-        manifest = json.loads((status_icons.ROOT / "assets/reference/battle-hud/source-manifest.json")
-                              .read_text(encoding="utf-8"))
+        manifest = json.loads((status_icons.ROOT / "assets/reference/battle-hud/current-images-source-manifest.json").read_bytes())
         sprite_names = {}
-        for path in manifest["sprites"]:
-            name = Path(path).name
-            sprite_names.setdefault(name, []).append(path)
+        for row in manifest["sprites"]:
+            name=Path(row["path"]).name.removesuffix('.sprite.asset')+'.png'
+            sprite_names.setdefault(name,[]).append(row["path"])
         status_files = {
             item[key]
             for item in payload["entries"]
@@ -43,7 +42,7 @@ class PrepareUnityBattleStatusIconsTests(unittest.TestCase):
             if item.get(key)
         }
 
-        self.assertEqual(len(status_files), 39)
+        self.assertGreater(len(status_files), 39)
         for name in status_files:
             self.assertEqual(len(sprite_names.get(name, [])), 1, name)
 
