@@ -136,6 +136,22 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual((root / self.asset.relative_to(self.repository)).read_bytes(),
                          b'// original\nclass Test {}\n')
         self.assertEqual((root / asset.relative_to(self.repository)).read_bytes(), payload)
+        copied = root / asset.relative_to(self.repository)
+        receipt = self.workspace / 'committed-source-snapshot.json'
+        cached = json.loads(receipt.read_bytes())
+        # Importing an existing working-source copy records the expanded blob's
+        # identity rather than the commit's small LFS pointer identity.
+        cached['files'][asset.relative_to(self.repository).as_posix()]['oid'] = 'expanded-copy'
+        receipt.write_text(json.dumps(cached), 'utf8')
+        stamp = copied.stat().st_mtime_ns
+        with patch('committed_unity_snapshot.restore_lfs', side_effect=AssertionError('verified payload must be reused')):
+            snapshot(self.repository, self.workspace)
+        self.assertEqual(copied.stat().st_mtime_ns, stamp)
+        self.assertEqual(copied.read_bytes(), payload)
+        # Same-size corruption must still restore the committed bytes.
+        copied.write_bytes(b'x' * len(payload))
+        snapshot(self.repository, self.workspace)
+        self.assertEqual(copied.read_bytes(), payload)
 
     def test_links_are_rejected_with_cached_parents(self):
         root = self.workspace

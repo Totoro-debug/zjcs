@@ -51,6 +51,17 @@ def blob_hash(path):
     return digest.hexdigest()
 
 
+def reuse_lfs_payload(path, pointer):
+    if not pointer.startswith(b'version https://git-lfs.github.com/spec/v1\n') or not path.is_file():
+        return False
+    fields = dict(line.split(b' ', 1) for line in pointer.splitlines())
+    if path.stat().st_size != int(fields[b'size']):
+        return False
+    with path.open('rb') as stream:
+        digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+    return fields[b'oid'] == ('sha256:' + digest).encode()
+
+
 def restore_lfs(repository, path):
     if path.stat().st_size > 1024:
         return
@@ -183,6 +194,18 @@ def snapshot(repository, workspace, commit='HEAD'):
                 path = checked_path(root, name, verified)
                 path.parent.mkdir(parents=True, exist_ok=True)
                 remaining = int(size)
+                if remaining <= 1024:
+                    data = process.stdout.read(remaining)
+                    if len(data) != remaining or process.stdout.read(1) != b'\n':
+                        raise ValueError('Incomplete committed source or blob separator: ' + name)
+                    # A copied working source already contains the full LFS
+                    # payload. Validate it against this commit before replacing
+                    # it with a pointer and starting another smudge process.
+                    if reuse_lfs_payload(path, data):
+                        continue
+                    path.write_bytes(data)
+                    restore_lfs(repository, path)
+                    continue
                 with path.open('wb') as destination:
                     while remaining:
                         data = process.stdout.read(min(remaining, 1024 * 1024))
