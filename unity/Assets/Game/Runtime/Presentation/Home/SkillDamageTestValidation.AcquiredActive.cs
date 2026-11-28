@@ -93,6 +93,8 @@ namespace Zjcs.Presentation.Home
             bool abyssalHand = skillId == 10040;
             bool manaBurst = skillId == 10064;
             bool finalShadow = skillId == 10078;
+            bool waterSummon = skillId == 10071;
+            bool frenzyTotem = skillId == 10080;
             int fighterCompanion = FighterActiveCompanion(skillId);
             int destroyerCompanion = DestroyerActiveCompanion(skillId);
             bool flameSoul = destroyerCompanion == 10599;
@@ -104,11 +106,11 @@ namespace Zjcs.Presentation.Home
             bool fourthPromotion = surgingTide || waterBlade || lightSwordArray || diversionHarassment || heavenlyLightBlades || vortexSurge || hellfire || swordWindDance || soulPiercer || dreadShadow || destroyer || alienation || chaosRune || rockSummon || voodooDoll || heavenlyRain || sageDarkBlast || psychicWard;
             fourthPromotion |= fireLeap || flowingFire;
             bool statusSkill = swiftWind || asuraHand || crisisGuard || skillId == 10024 || skillId == 10046 || skillId == 10051 || skillId == 10066 || hellfire || battlecry || protectiveRunes || psychicWard;
-            bool thirdPromotion = finalShadow || manaBurst || abyssalHand || fighterCompanion > 0 || hunt || swiftWind || extinction || asuraHand || eclipseSlashes || crisisGuard || starShatteringSlash || shieldCharge || holyPurification || skillId == 10017 || warlockExplosion || warlockThunder || warlockWind || warlockWater || warlockMeteor;
+            bool thirdPromotion = frenzyTotem || waterSummon || finalShadow || manaBurst || abyssalHand || fighterCompanion > 0 || hunt || swiftWind || extinction || asuraHand || eclipseSlashes || crisisGuard || starShatteringSlash || shieldCharge || holyPurification || skillId == 10017 || warlockExplosion || warlockThunder || warlockWind || warlockWater || warlockMeteor;
             Require(thirdPromotion || fourthPromotion || skillId == 10000 || skillId == 10008 || skillId == 10009 || skillId == 10010 || skillId == 10011 || skillId == 10012 || skillId == 10013 || skillId == 10014 || skillId == 10015 || skillId == 10016 || skillId == 10018 || skillId == 10024 || skillId == 10026 || skillId == 10028 || skillId == 10035 || skillId == 10043 || skillId == 10044 || skillId == 10046 || skillId == 10048 || skillId == 10049 || skillId == 10051 || skillId == 10053 || skillId == 10066,
                 "Select an implemented active-skill acquisition diagnostic.");
             fourthPromotion |= HasGuardianCompanion(skillId);
-            int profession = finalShadow || manaBurst || abyssalHand ? 16 : fighterCompanion > 0 || hunt || swiftWind || extinction || asuraHand || eclipseSlashes ? 7 : warlockExplosion || warlockThunder || warlockWind || warlockWater || warlockMeteor ? 12 : fireLeap || flowingFire ? 8 : alienation || chaosRune || rockSummon || voodooDoll || heavenlyRain || sageDarkBlast || psychicWard ? 17 : destroyer ? 13 : hellfire || swordWindDance || soulPiercer || dreadShadow ? 8 : fourthPromotion ? 4 : thirdPromotion ? 3 : skillId == 10000 || skillId == 10028 || skillId == 10035 ? 10 : skillId == 10010 || skillId == 10044 || skillId == 10046 || skillId == 10048 || skillId == 10049 || skillId == 10066 ? 2 : skillId == 10008 || skillId == 10009 || skillId == 10010 || skillId == 10011 || skillId == 10012 || skillId == 10013 || skillId == 10014 || skillId == 10015 || skillId == 10018 || skillId == 10024 || skillId == 10043 || skillId == 10051 ? 1 : 6;
+            int profession = frenzyTotem || waterSummon || finalShadow || manaBurst || abyssalHand ? 16 : fighterCompanion > 0 || hunt || swiftWind || extinction || asuraHand || eclipseSlashes ? 7 : warlockExplosion || warlockThunder || warlockWind || warlockWater || warlockMeteor ? 12 : fireLeap || flowingFire ? 8 : alienation || chaosRune || rockSummon || voodooDoll || heavenlyRain || sageDarkBlast || psychicWard ? 17 : destroyer ? 13 : hellfire || swordWindDance || soulPiercer || dreadShadow ? 8 : fourthPromotion ? 4 : thirdPromotion ? 3 : skillId == 10000 || skillId == 10028 || skillId == 10035 ? 10 : skillId == 10010 || skillId == 10044 || skillId == 10046 || skillId == 10048 || skillId == 10049 || skillId == 10066 ? 2 : skillId == 10008 || skillId == 10009 || skillId == 10010 || skillId == 10011 || skillId == 10012 || skillId == 10013 || skillId == 10014 || skillId == 10015 || skillId == 10018 || skillId == 10024 || skillId == 10043 || skillId == 10051 ? 1 : 6;
             var assets = OfficialCharacterAssetCatalog.LoadDefault();
             var rules = assets.LoadSkillRules();
             var definition = rules.Skills.Single(value => value.ClassId == skillId);
@@ -320,7 +322,7 @@ namespace Zjcs.Presentation.Home
                 var choice = settings.GetComponentsInChildren<Toggle>().Single(value =>
                     value.transform.parent.name == "ToggleText" && value.GetComponentsInParent<Transform>()
                         .Any(parent => parent.name == setting));
-                if (setting == "MonsterHp" && (finalShadow || waterBlade || soulPiercer || chaosRune || rockSummon || sageDarkBlast && passiveCompanion != 10586 || passiveCompanion == 10545))
+                if (setting == "MonsterHp" && (frenzyTotem || waterSummon || finalShadow || waterBlade || soulPiercer || chaosRune || rockSummon || sageDarkBlast && passiveCompanion != 10586 || passiveCompanion == 10545))
                     choice = settings.GetComponentsInChildren<Toggle>().Single(value => value != choice
                         && value.GetComponentsInParent<Transform>().Any(parent => parent.name == setting));
                 if (setting == "MonsterHurt" && (overloadProtection || psychicWard || passiveCompanion == 10580 || passiveCompanion == 10600 || passiveCompanion == 10590))
@@ -404,6 +406,10 @@ namespace Zjcs.Presentation.Home
             int tearApplications = 0, tearEnds = 0, tearHits = 0;
             int battlecryAdvances = 0;
             int confusionApplications = 0, confusionEnds = 0;
+            var totem = frenzyTotem ? new AcquiredFrenzyTotem(output) : null;
+            totem?.Prepare(checkpoint);
+            var water = waterSummon ? new AcquiredWaterSummon(output) : null;
+            water?.Prepare(checkpoint);
             var rock = rockSummon ? new AcquiredRockSummon() : null;
             var summonFury = passiveCompanion == 10527 ? new AcquiredSummonFury(output) : null;
             var extraHealing = passiveCompanion == 10570 ? new AcquiredExtraHealing(output) : null;
@@ -507,6 +513,8 @@ namespace Zjcs.Presentation.Home
                         : protectiveRunes ? cast.SkillEntityId == 12110
                         : chaosRune ? cast.SkillEntityId == 11380
                         : psychicWard ? cast.SkillEntityId == 11760
+                        : frenzyTotem ? cast.SkillEntityId == 12060
+                        : waterSummon ? cast.SkillEntityId == 10840
                         : rockSummon ? cast.SkillEntityId == 12140
                         : voodooDoll ? cast.SkillEntityId == 12200
                         : heavenlyRain ? cast.SkillEntityId == 12020
@@ -606,6 +614,7 @@ namespace Zjcs.Presentation.Home
                         hits += damageEvents.Length;
                         continue;
                     }
+                    if (water != null || totem != null) continue;
                     if (rock != null)
                     {
                         rock.VerifySummon(cast, step.Event, checkpoint, actor, active, output);
@@ -924,6 +933,8 @@ namespace Zjcs.Presentation.Home
                         hits++;
                     }
                 }
+                if (totem != null) hits += totem.Observe(step.Event, checkpoint);
+                if (water != null) hits += water.Observe(step.Event, checkpoint);
                 if (rock != null) hits += rock.VerifyAttacks(step.Event, checkpoint);
                 sageSummonSecret?.Observe(step.Event, checkpoint, rock);
                 summonFury?.Observe(step.Event, checkpoint);
@@ -955,6 +966,26 @@ namespace Zjcs.Presentation.Home
                 {
                     yield return CaptureAcquiredActive(output, "extra-healing");
                     extraHealing.Captured();
+                }
+                if (totem != null && totem.IsVisible() && totem.NeedsAuraCapture && IsNativeSkillParticleVisible("playable24193"))
+                {
+                    yield return CaptureAcquiredActive(output, "totem-aura");
+                    totem.CapturedAura();
+                }
+                if (totem != null && totem.IsVisible() && totem.NeedsActionCapture && IsNativeSkillParticleVisible("playable56790"))
+                {
+                    yield return CaptureAcquiredActive(output, "totem-inspiration");
+                    totem.CapturedAction();
+                }
+                if (water != null && water.IsVisible() && water.NeedsSingleCapture && IsNativeSkillParticleVisible("playable16251"))
+                {
+                    yield return CaptureAcquiredActive(output, "water-single-heal");
+                    water.CapturedSingle();
+                }
+                if (water != null && water.IsVisible() && water.NeedsAreaCapture && IsNativeSkillParticleVisible("playable16260"))
+                {
+                    yield return CaptureAcquiredActive(output, "water-area-heal");
+                    water.CapturedArea();
                 }
                 if (finalFlow != null && captured && finalFlow.NeedsChildCapture && IsNativeSkillParticleVisible("playable11360"))
                 {
@@ -1449,6 +1480,14 @@ namespace Zjcs.Presentation.Home
                         if (!doll.IsVisible()) { yield return null; continue; }
                         doll.Captured();
                     }
+                    else if (totem != null)
+                    {
+                        if (!totem.IsVisible()) { yield return null; continue; }
+                    }
+                    else if (water != null)
+                    {
+                        if (!water.IsVisible()) { yield return null; continue; }
+                    }
                     else if (rock != null)
                     {
                         if (!rock.IsVisible() || !rock.IsAttackVisible()) { yield return null; continue; }
@@ -1480,6 +1519,8 @@ namespace Zjcs.Presentation.Home
             abyssal?.Complete(captured);
             mana?.Complete(captured);
             finalFlow?.Complete(captured);
+            water?.Complete(captured);
+            totem?.Complete(captured);
             summonFury?.Complete(captured && capturedOpening);
             extraHealing?.Complete();
             doomLink?.Complete();

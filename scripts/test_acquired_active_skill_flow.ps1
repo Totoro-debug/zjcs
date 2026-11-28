@@ -2,9 +2,9 @@ param(
     [Parameter(Mandatory, ParameterSetName='Player')][string]$Player,
     [Parameter(Mandatory, ParameterSetName='Play')][string]$Project,
     [Parameter(Mandatory)][string]$Workspace,
-    [ValidateSet(10000,10002,10008,10009,10010,10011,10012,10013,10014,10015,10016,10017,10018,10024,10026,10028,10032,10035,10037,10039,10040,10043,10044,10046,10047,10048,10049,10051,10053,10056,10057,10059,10062,10063,10064,10065,10066,10069,10070,10068,10073,10074,10077,10078,10079,10082,10083,10084,10085,10086,10088,10089,10091,10092,10093,10095,10096,10097,10098,10099,10100,10101,10102,10103,10104)][int]$SkillId = 10026,
+    [ValidateSet(10000,10002,10008,10009,10010,10011,10012,10013,10014,10015,10016,10017,10018,10024,10026,10028,10032,10035,10037,10039,10040,10043,10044,10046,10047,10048,10049,10051,10053,10056,10057,10059,10062,10063,10064,10065,10066,10069,10070,10071,10068,10073,10074,10077,10078,10079,10080,10082,10083,10084,10085,10086,10088,10089,10091,10092,10093,10095,10096,10097,10098,10099,10100,10101,10102,10103,10104)][int]$SkillId = 10026,
     [Parameter(ParameterSetName='Player')]
-    [ValidateSet(10000,10002,10008,10009,10010,10011,10012,10013,10014,10015,10016,10017,10018,10024,10026,10028,10032,10035,10037,10039,10040,10043,10044,10046,10047,10048,10049,10051,10053,10056,10057,10059,10062,10063,10064,10065,10066,10069,10070,10068,10073,10074,10077,10078,10079,10082,10083,10084,10085,10086,10088,10089,10091,10092,10093,10095,10096,10097,10098,10099,10100,10101,10102,10103,10104)][int[]]$AdditionalSkillIds = @(),
+    [ValidateSet(10000,10002,10008,10009,10010,10011,10012,10013,10014,10015,10016,10017,10018,10024,10026,10028,10032,10035,10037,10039,10040,10043,10044,10046,10047,10048,10049,10051,10053,10056,10057,10059,10062,10063,10064,10065,10066,10069,10070,10071,10068,10073,10074,10077,10078,10079,10080,10082,10083,10084,10085,10086,10088,10089,10091,10092,10093,10095,10096,10097,10098,10099,10100,10101,10102,10103,10104)][int[]]$AdditionalSkillIds = @(),
     [string]$PassiveSave,
     [string]$ActiveSave,
     [ValidateSet(0,39521,39523)][int]$SkillSkinId = 0,
@@ -643,6 +643,30 @@ try {
         }
         if ($SkillId -eq 10063) { Assert-AcquiredAsuraHandEvidence $skillRun }
         if ($SkillId -eq 10065) { Assert-AcquiredEclipseSlashesEvidence $skillRun }
+        if ($SkillId -eq 10080) {
+            foreach ($file in @('acquired-frenzy-totem-checkpoint.json','acquired-frenzy-totem-receipt.json',
+                'acquired-active-ui-totem-aura.png','acquired-active-ui-totem-inspiration.png')) {
+                if (-not (Test-Path (Join-Path $skillRun $file))) { throw 'Frenzy Totem action, aura or native rendering evidence is missing.' }
+            }
+            $receipt = Get-Content (Join-Path $skillRun 'acquired-frenzy-totem-receipt.json') -Raw | ConvertFrom-Json
+            if ($receipt.summons -ne 1 -or $receipt.actions -lt 1 -or $receipt.auras -lt 1 -or $receipt.advances -lt 1 -or
+                -not $receipt.expired -or -not $receipt.restored -or -not $receipt.modelCaptured -or
+                -not $receipt.auraCaptured -or -not $receipt.actionCaptured) {
+                throw 'Frenzy Totem lost its actual cultivated summon, immediate action advance, aura, native model, expiry or restore.'
+            }
+        }
+        if ($SkillId -eq 10071) {
+            foreach ($file in @('acquired-water-summon-checkpoint.json','acquired-water-summon-receipt.json',
+                'acquired-active-ui-water-single-heal.png','acquired-active-ui-water-area-heal.png')) {
+                if (-not (Test-Path (Join-Path $skillRun $file))) { throw 'Water Spirit healing, lifespan or native rendering evidence is missing.' }
+            }
+            $receipt = Get-Content (Join-Path $skillRun 'acquired-water-summon-receipt.json') -Raw | ConvertFrom-Json
+            if ($receipt.summons -ne 1 -or $receipt.singleCures -lt 1 -or $receipt.areaCures -lt 1 -or
+                $receipt.hpRestorations -lt 1 -or -not $receipt.expired -or -not $receipt.restored -or
+                -not $receipt.modelCaptured -or -not $receipt.singleCaptured -or -not $receipt.areaCaptured) {
+                throw 'Water Spirit lost its actual cultivated summon, both healing skills, native model, expiry or restore.'
+            }
+        }
         if ($SkillId -eq 10078) {
             foreach ($file in @('acquired-final-shadow-checkpoint.json','acquired-final-shadow-receipt.json','acquired-active-ui-final-shadow-erosion.png')) {
                 if (-not (Test-Path (Join-Path $skillRun $file))) { throw 'Final Shadow main hit, forced erosion or native child evidence is missing.' }
@@ -755,7 +779,7 @@ try {
         if ($SkillId -eq 10096 -and -not (Test-Path -LiteralPath (Join-Path $skillRun 'acquired-heavenly-rain-checkpoint.json'))) {
             throw 'The original cultivated healing checkpoint was not persisted.'
         }
-        if ($SkillId -in @(10002,10032,10037,10039,10040,10047,10056,10057,10059,10062,10063,10064,10065,10068,10069,10070,10073,10074,10077,10078,10079,10082,10083,10084,10085,10086,10088,10089,10091,10092,10093,10095,10096,10097,10098,10099,10100,10101,10102,10103,10104)) {
+        if ($SkillId -in @(10002,10032,10037,10039,10040,10047,10056,10057,10059,10062,10063,10064,10065,10068,10069,10070,10071,10073,10074,10077,10078,10079,10080,10082,10083,10084,10085,10086,10088,10089,10091,10092,10093,10095,10096,10097,10098,10099,10100,10101,10102,10103,10104)) {
             # The Player asserts the original effects for each equipped cast.
             Write-Output "Acquired active skill-page flow passed: $skillRun"
             continue
