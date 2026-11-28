@@ -84,7 +84,8 @@ namespace Zjcs.Combat.Official
             IReadOnlyList<FightBattleUnitState> units, int round, bool driving = true,
             ISet<int> excludedSlots = null, int globalRound = 0,
             Func<FightBattleSkillDefinition, bool?> configuredCureAvailability = null,
-            bool ignoreCooldown = false)
+            bool ignoreCooldown = false,
+            Func<FightBattleSkillDefinition, bool?> configuredPositionAvailability = null)
         {
             if (actor == null) throw new ArgumentNullException(nameof(actor));
             if (units == null) throw new ArgumentNullException(nameof(units));
@@ -102,6 +103,7 @@ namespace Zjcs.Combat.Official
                 if (skill == null || !skill.RangeVerified) continue;
                 if (!CanReleaseUnderControl(actor, skill)) continue;
                 if (!ConditionAllows(actor, units, skill, round, globalRound)) continue;
+                if (configuredPositionAvailability?.Invoke(skill) == false) continue;
                 if (skill.MustHaveValidCost && skill.CostType != 0
                     && (skill.CostType == 2
                         ? FightBattleShieldRuntime.PersistentShieldTotal(actor) <= 0

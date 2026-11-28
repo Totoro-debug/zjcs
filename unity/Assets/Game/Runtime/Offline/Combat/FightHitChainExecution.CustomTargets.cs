@@ -22,14 +22,30 @@ namespace Zjcs.Combat.Official
         private FightHitTargetSelection SelectCustom(Step step, FightHitTargetSelectionContext context,
             FightBattleHitTiming.Flight flight)
         {
-            // These three missing server resolvers place one summon within the
-            // caster's authored four-cell scope, near the ordinary AI target.
+            // Missing server resolvers use the confirmed per-skill placement
+            // policy, while sharing the original scope and occupancy checks.
             if (!SupportsSummonPlacement(step.Hit.EntityId))
                 throw new NotSupportedException("Unconfirmed custom target placement: " + step.Hit.EntityId);
             var center = new FightGridPoint(context.Source.X, context.Source.Y);
             var offsets = FightBattleTargeting.TransformScope(step.Hit.Scope,
                 step.Hit.ScopeTransform, context.Source, step.Cast);
             customChildren.TryGetValue(step.Original, out var children);
+            if (step.Hit.EntityId == 12063)
+            {
+                if (TrySelectNearestFriendlyCell(step.Hit, children, context,
+                    out var friend, out var cell, out int index))
+                {
+                    float delay = step.Hit.ScopeEntries != null && index < step.Hit.ScopeEntries.Count
+                        ? step.Hit.ScopeEntries[index].Delay : 0f;
+                    float trigger = FightBattleHitTiming.EffectDelay(step.Hit, step.Cast, center, flight) + delay;
+                    foreach (var child in children)
+                        pending.Add(new Step { Original = child, Hit = child.AtDelay(trigger + child.CustomLinkDelay),
+                            Cast = step.Cast.WithHitOrigin(center), CustomTarget = friend, CustomCell = cell,
+                            Order = ++serial });
+                }
+                return new FightHitTargetSelection(new List<FightBattleUnitState>(),
+                    new List<FightHitOccurrence>(), new List<FightGridPoint>(), new List<FightGridPoint> { center });
+            }
             FightBattleUnitState target = null;
             foreach (var candidate in context.Targets)
                 if (FightBattleTargeting.IsEligibleSkillTarget(context.TargetingSource ?? context.Source,
@@ -67,7 +83,38 @@ namespace Zjcs.Combat.Official
                 new List<FightHitOccurrence>(), new List<FightGridPoint>(), new List<FightGridPoint> { center });
         }
 
-        private static bool CanPlaceChildren(List<FightBattleHitDefinition> children,
+        internal static bool TrySelectNearestFriendlyCell(FightBattleHitDefinition parent,
+            IReadOnlyList<FightBattleHitDefinition> children, FightHitTargetSelectionContext context,
+            out FightBattleUnitState friend, out FightGridPoint selected, out int selectedIndex)
+        {
+            friend = null; selected = default; selectedIndex = -1;
+            if (children == null || children.Count == 0) return false;
+            if (context.CanPlaceSummon == null)
+                throw new InvalidOperationException("Custom summon placement requires the battle occupancy check.");
+            var center = new FightGridPoint(context.Source.X, context.Source.Y);
+            var offsets = FightBattleTargeting.TransformScope(parent.Scope,
+                parent.ScopeTransform, context.Source, context.Cast);
+            if (offsets == null) return false;
+            int bestDistance = int.MaxValue;
+            for (int index = 0; index < offsets.Count; index++)
+            {
+                var cell = center + offsets[index];
+                if (!CanPlaceChildren(children, context, cell, 0)) continue;
+                foreach (var candidate in context.Units)
+                {
+                    if (!FightBattleTargeting.IsEligibleSkillTarget(context.TargetingSource ?? context.Source,
+                        candidate, context.Skill)) continue;
+                    int distance = BodyDistance(cell, candidate);
+                    // Keep the first configured cell on a tie. The caster is a
+                    // normal friendly reference, with no extra distance tiebreak.
+                    if (distance >= bestDistance) continue;
+                    bestDistance = distance; friend = candidate; selected = cell; selectedIndex = index;
+                }
+            }
+            return selectedIndex >= 0;
+        }
+
+        private static bool CanPlaceChildren(IReadOnlyList<FightBattleHitDefinition> children,
             FightHitTargetSelectionContext context, FightGridPoint cell, int ignoredUnitId)
         {
             foreach (var child in children)

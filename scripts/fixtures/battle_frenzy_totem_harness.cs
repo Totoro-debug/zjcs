@@ -18,6 +18,8 @@ public static class BattleFrenzyTotemHarness
     public static void Run(FightOfficialCombatCatalog catalog,FightOfficialSkillItemCatalog items,FightDamageFormula formula)
     {
         CheckSoloPlacement(catalog,items,formula);
+        CheckFriendlyPlacementOrder(catalog);
+        CheckBlockedAvailability(catalog,items,formula);
         int cases=0,advances=0,auras=0;
         foreach(bool pvp in new[]{false,true})
         foreach(int facing in new[]{0,1,2,3})
@@ -157,6 +159,64 @@ public static class BattleFrenzyTotemHarness
                 "The solo totem did not select a legal original scope cell beside its caster.");
         }
         Console.WriteLine("Frenzy Totem: four solo-caster placement cases passed without fictitious allies or approach movement.");
+    }
+
+    static void CheckFriendlyPlacementOrder(FightOfficialCombatCatalog catalog)
+    {
+        var source=Unit(1,1,5,5,1000);var friend=Unit(3,1,9,5,1);var enemy=Unit(2,2,6,6,1);
+        var skill=catalog.CreateSkill(12060,0,10080,7,2,5,null);
+        var hits=FightBattleHitCollector.CollectAll(skill,true);
+        var parent=hits.Single(h=>h.EntityId==12063);
+        parent.Scope=new List<FightGridPoint>{new FightGridPoint(3,0),new FightGridPoint(1,0)};
+        parent.ScopeTransform=null;
+        var children=new[]{hits.Single(h=>h.EntityId==12061)};
+        var context=new FightHitTargetSelectionContext {Source=source,TargetingSource=source,Skill=skill,
+            Units=new List<FightBattleUnitState>{source,friend,enemy},CanPlaceSummon=(h,p,ignored)=>true};
+        Check(FightHitChainExecution.TrySelectNearestFriendlyCell(parent,children,context,out var selectedFriend,
+            out var cell,out int index) && selectedFriend.Id==friend.Id && cell.Equals(new FightGridPoint(8,5)) && index==0,
+            "Equal friendly distance did not preserve original scope order ahead of distance to the caster.");
+        friend.Side=2;
+        Check(FightHitChainExecution.TrySelectNearestFriendlyCell(parent,children,context,out selectedFriend,
+            out cell,out index) && selectedFriend.Id==source.Id && cell.Equals(new FightGridPoint(6,5)) && index==1,
+            "A hostile reference overrode the caster's valid friendly position.");
+        context.CanPlaceSummon=(h,p,ignored)=>false;
+        Check(!FightHitChainExecution.TrySelectNearestFriendlyCell(parent,children,context,out _,out _,out _),
+            "The fully blocked totem fell back onto the caster.");
+        Console.WriteLine("Frenzy Totem: all-friend selection, source inclusion, configured-cell ties and no-empty-cell rejection passed.");
+    }
+
+    static void CheckBlockedAvailability(FightOfficialCombatCatalog catalog,FightOfficialSkillItemCatalog items,FightDamageFormula formula)
+    {
+        var owner=Unit(1,1,5,5,1000);owner.MoveDist=4;
+        var enemy=Unit(2,2,15,15,1);
+        var skill=catalog.CreateSkill(12060,0,10080,7,2,5,null);skill.LimitedTimes=1;
+        owner.Skills.Add(skill);owner.SkillState.Slots.Add(catalog.CreateSkillSlot(skill,4));
+        var cp=new FightBattleCheckpoint {StageId=1001,RandomSeed=13,
+            Grid=new FightBattleGrid {Width=20,Height=20},MaxRound=30,ResultRules=new FightBattleResultRules()};
+        cp.Units.Add(owner);cp.Units.Add(enemy);
+        for(int x=0;x<20;x++)for(int y=0;y<20;y++)cp.Grid.BlockedPositions.Add(new FightGridPoint(x,y));
+        var battle=FightBattleExecutor.Begin(cp,formula,new FightDamageSettlement(),catalog,items);
+        int before=owner.SkillState.Slots[0].LastRound;
+        var blocked=battle.Step(0,1).Event;
+        Check(!blocked.SkillCasts.Any(c=>c.SkillEntityId==12060) && cp.Units.Count==2
+            && owner.SkillState.Slots[0].ReleasedTimes==0 && owner.SkillState.Slots[0].LastRound==before
+            && new FightSkillState(owner.SkillState).CanRelease(0),
+            "A blocked totem consumed its one-use allowance or four-turn cooldown.");
+        string saved=FightBattleCheckpointSerializer.Save(cp);
+        var restored=FightBattleCheckpointSerializer.Load(saved);
+        var cold=FightBattleExecutor.Restore(restored,formula,new FightDamageSettlement(),catalog,items);
+        cp.Grid.BlockedPositions.Clear();restored.Grid.BlockedPositions.Clear();
+        bool cast=false;
+        for(int i=0;i<10 && !cast;i++)
+        {
+            var step=battle.Step(cp.Sequence,cp.Counter+1).Event;
+            cold.Step(restored.Sequence,restored.Counter+1);
+            cast=step.SkillCasts.Any(c=>c.SkillEntityId==12060);
+        }
+        Check(cast && owner.SkillState.Slots[0].ReleasedTimes==1
+            && FightBattleCheckpointSerializer.Save(cp)==FightBattleCheckpointSerializer.Save(restored),
+            "The totem did not become available after a legal cell opened, or its cold continuation diverged.");
+        Console.WriteLine("Frenzy Totem: blocked four-turn cooldown and one-use allowance retained; unblocked cast and cold continuation passed.");
     }
 
     static void CheckImmediateAdvances(FightBattleStepEvent step,FightBattleCheckpoint state,

@@ -309,14 +309,16 @@ namespace Zjcs.Combat.Official
                 FightBattleSkillDefinition skill = FightBattleTargeting.FindReadySkill(
                     actor, units, actorRound, excludedSlots: checkedSlots,
                     globalRound: globalRound,
-                    configuredCureAvailability: candidate => ConfiguredCureAvailability(actor, candidate));
+                    configuredCureAvailability: candidate => ConfiguredCureAvailability(actor, candidate),
+                    configuredPositionAvailability: candidate => ConfiguredPositionAvailability(actor, candidate));
                 if (skill == null) break;
 
                 var excludedForNextSkill = new HashSet<int>(checkedSlots) { skill.Slot };
                 skill.UseLastAiPriority = FightBattleTargeting.FindReadySkill(actor, units,
                     actorRound, excludedSlots: excludedForNextSkill,
                     globalRound: globalRound,
-                    configuredCureAvailability: candidate => ConfiguredCureAvailability(actor, candidate)) == null;
+                    configuredCureAvailability: candidate => ConfiguredCureAvailability(actor, candidate),
+                    configuredPositionAvailability: candidate => ConfiguredPositionAvailability(actor, candidate)) == null;
 
                 List<FightBattleUnitState> targets = FightBattleTargeting.SelectInSkillRange(actor,
                     units, skill, random: random);

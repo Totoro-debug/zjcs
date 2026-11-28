@@ -30,6 +30,9 @@ public static class BattleCustomTargetsHarness
             var expected=legal.OrderBy(cell=>Math.Min(Math.Abs(cell.X-7)+Math.Abs(cell.Y-5),
                 Math.Abs(cell.X-7)+Math.Abs(cell.Y-6)))
                 .ThenBy(cell=>Math.Abs(cell.X-5)+Math.Abs(cell.Y-5)).First();
+            if(id==12060)
+                expected=legal.OrderBy(cell=>Math.Min(Math.Abs(cell.X-5)+Math.Abs(cell.Y-5),
+                    Math.Min(Math.Abs(cell.X-7)+Math.Abs(cell.Y-5),Math.Abs(cell.X-7)+Math.Abs(cell.Y-6)))).First();
             var ctx=new FightHitTargetSelectionContext {Source=source,TargetingSource=source,Skill=skill,
                 Units=new List<FightBattleUnitState>{source,target},Targets=new List<FightBattleUnitState>{target},
                 Primary=target,Grid=new FightBattleGrid {Width=16,Height=16},Random=new FightRandomStream(11),
@@ -42,13 +45,15 @@ public static class BattleCustomTargetsHarness
                 var selection=traversal.Select(step,ctx,null);
                 if(step.Hit.IsCustomTarget) {parents++;Check(selection.Targets.Count==0,"Parent settled damage");continue;}
                 children++;
-                Check(step.CustomTarget.Id==target.Id,"Custom resolver reselected its AI target");
+                Check(id==12060 ? step.CustomTarget.Side==source.Side : step.CustomTarget.Id==target.Id,
+                    "Custom resolver selected an invalid reference");
                 Check(selection.EffectCenters.Single().Equals(mode==0?expected:origin),"Wrong ranked/fallback landing cell");
                 Check(step.SummonOnSourceFallback==(mode==1),"Fallback bypass leaked to ordinary placement");
                 Check(step.Cast.FacingIndex==direction && step.Cast.FlipX==flip,"Child lost orientation");
                 Check(Math.Abs(step.Hit.Delay-(.2f+parent.CustomTargetHitLinks[0].Delay))<.0001f,"Child lost edge delay");
             }
-            Check(parents==1 && children==(mode==2?0:1),"Expected exactly one summon or no legal fallback");
+            Check(parents==1 && children==(mode==2 || id==12060 && mode==1?0:1),
+                "Expected exactly one summon or the confirmed blocked-cell behavior");
         }
         foreach (int id in new[] { 12060, 13300, 13670 })
         foreach(int mode in new[]{0,1,2,3})
@@ -70,7 +75,22 @@ public static class BattleCustomTargetsHarness
                         cp.Grid.BlockedPositions.Add(new FightGridPoint(x,y));
             var executor=FightBattleExecutor.Begin(cp,formula,new FightDamageSettlement(),catalog,items);
             var result=executor.Step(0,1);
-            var cast=result.Event.SkillCasts.Single(value=>value.SkillEntityId==id);
+            var cast=result.Event.SkillCasts.SingleOrDefault(value=>value.SkillEntityId==id);
+            if(id==12060 && mode>0)
+            {
+                Check(cast==null && source.SkillState.Slots[0].ReleasedTimes==0,
+                    "The blocked totem cast or consumed a release instead of waiting for a legal empty cell.");
+                Check(new FightSkillState(source.SkillState).LeftCooldown(0)<=0,
+                    "The blocked totem consumed its initial ready cooldown.");
+                string skipped=FightBattleCheckpointSerializer.Save(cp);
+                var restoredSkipped=FightBattleCheckpointSerializer.Load(skipped);
+                var resumedSkipped=FightBattleExecutor.Restore(restoredSkipped,formula,new FightDamageSettlement(),catalog,items);
+                executor.Step(cp.Sequence,cp.Counter+1);resumedSkipped.Step(restoredSkipped.Sequence,restoredSkipped.Counter+1);
+                Check(FightBattleCheckpointSerializer.Save(cp)==FightBattleCheckpointSerializer.Save(restoredSkipped),
+                    "The blocked totem changed on cold continuation.");
+                continue;
+            }
+            Check(cast!=null,"An available custom summon did not cast.");
             var parent=source.Skills[0].HitGraphEntities.Single(value=>value.HitComponentType=="FightHitCustomTargetComponent");
             var parentReceipt=cast.HitSelections.Single(value=>value.HitEntityId==parent.EntityId);
             Check(parentReceipt.Targets.Count==0,"Actual executor settled custom parent damage");
