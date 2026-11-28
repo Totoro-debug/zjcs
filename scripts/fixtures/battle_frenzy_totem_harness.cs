@@ -70,6 +70,22 @@ public static class BattleFrenzyTotemHarness
             var auraStep=runner.Step(checkpoint.Sequence,checkpoint.Counter+1).Event;
             CheckImmediateAdvances(auraStep,checkpoint,auraNext);
             var events=new List<FightBattleStepEvent> {first,auraStep};
+            var auraProperties=catalog.CalculateSkillProps(24193,rank,level,subRank);
+            long attackScale=auraProperties[251];
+            foreach(var recipient in new[]{owner,ally})
+            {
+                var aura=recipient.Statuses.Single(value=>value.ClassId==24193 && value.CreatorId==totem.Id);
+                Check(aura.SourceSkillRank==rank && aura.SourceSkillLevel==level
+                    && aura.ResolvedProperties.Single(value=>value.Id==251).Value==attackScale,
+                    "The totem aura lost its original summoned passive cultivation or attack coefficient: rank="
+                    +aura.SourceSkillRank+", level="+aura.SourceSkillLevel+", scale="
+                    +string.Join(",",aura.ResolvedProperties.Select(value=>value.Id+":"+value.Value))
+                    +", expected="+attackScale);
+                long baseAttack=recipient.BaseProperties.Where(value=>value.Id==1).Sum(value=>value.Value);
+                long expectedAttack=baseAttack+(long)(baseAttack*(attackScale/10000.0));
+                Check(recipient.Properties.Single(value=>value.Id==1).Value==expectedAttack,
+                    "The totem aura did not apply its current cultivated attack increase.");
+            }
             var unrelated=catalog.CreateStatus(24193,owner.Id,enemy.Id,
                 FightStatusLifecycle.NextInstanceId(owner),56790,14472,1,level,subRank);
             FightStatusLifecycle.Apply(owner,unrelated,owner.SkillState.Round,unrelated.InstanceId);
