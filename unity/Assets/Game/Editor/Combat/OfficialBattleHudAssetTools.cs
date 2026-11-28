@@ -62,7 +62,7 @@ namespace Zjcs.Editor.Combat
                     throw new BuildFailedException("Official battle HUD prefab has no root node.");
 
             string[] textureGuids = AssetDatabase.FindAssets("t:Texture2D", new[] { Payload + "Sprites" });
-            if (textureGuids.Length != 701) throw new BuildFailedException("Expected 701 official battle HUD sprites.");
+            if (textureGuids.Length != 696) throw new BuildFailedException("Expected 696 official battle HUD sprites.");
             var bindings = new BattleHudSpriteBinding[textureGuids.Length];
             var spriteSettings = new System.Collections.Generic.Dictionary<string, BattleHudSprite>();
             foreach (BattleHudPrefab prefab in data.prefabs) CollectSpriteSettings(prefab.root, spriteSettings);
@@ -140,7 +140,7 @@ namespace Zjcs.Editor.Combat
             EditorUtility.SetDirty(catalog);
             AssetDatabase.SaveAssets();
             catalog.Load();
-            Debug.Log("Official battle HUD imported: 29 retained prefab trees, 701 sprites, and FZY4K TMP font.");
+            Debug.Log("Official battle HUD imported: 29 retained prefab trees, 696 sprites, and FZY4K TMP font.");
             ValidateRenderer();
         }
 

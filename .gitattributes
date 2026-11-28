@@ -459,3 +459,11 @@ unity/Assets/Official/Shared/SystemMessages/Dependencies/Fonts/*.TTF filter=lfs 
 unity/Assets/Official/Shared/SystemMessages/Dependencies/Fonts/*.otf filter=lfs diff=lfs merge=lfs -text
 unity/Assets/Official/Shared/SystemMessages/Dependencies/Images/*.texture2d.asset filter=lfs diff=lfs merge=lfs -text
 assets/reference/battle-hud/current-system-message-source-manifest.json text eol=crlf
+
+# Complete current bitmap fonts keep native serialization and independent dependencies.
+unity/Assets/Official/Combat/Numbers/Dependencies/** -text whitespace=cr-at-eol,-blank-at-eol
+unity/Assets/Official/Combat/Numbers/Dependencies.meta -text whitespace=cr-at-eol,-blank-at-eol
+unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/*.fontsettings text eol=crlf
+unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/*.fontsettings.meta -text
+unity/Assets/Official/Combat/Numbers/Dependencies/Converted/*.asset filter=lfs diff=lfs merge=lfs -text
+assets/reference/battle-hud/current-number-fonts-source-manifest.json text eol=crlf

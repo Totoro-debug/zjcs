@@ -104,6 +104,8 @@ NPC 与职业图像按固定来源的表和地址共用原生 Sprite 及完整�
 
 HUD 图像的旧文件名只作为加载键保留，实际绑定固定来源的原生 Sprite、网格、图集及完整 mip 数据；同名图像通过原始地址或预制体引用区分。共享目录的来源凭据按各次实际资源变更组合维护，保留其他模块的有效绑定，见[HUD 图像来源](../../assets/reference/battle-hud/current-images-source-manifest.json)。编辑器按当前原生图像凭据校验资源，旧 PNG 导入入口不得重建已迁移图像。 回合标题、内置遮罩和特效图像按原生对象引用绑定，沿用已有加载键并保留完整图集与 mip，见[回合标题图像来源](../../assets/reference/battle-hud/current-round-title-images-source-manifest.json)和[内嵌图像来源](../../assets/reference/battle-hud/current-embedded-images-source-manifest.json)。
 
+战斗数字字体保留官方字形与排版指标，材质、着色器和图集使用完整本地依赖；原加载键继续可用，旧 PNG 重建入口停用，见[数字字体来源](../../assets/reference/battle-hud/current-number-fonts-source-manifest.json)。
+
 角色头顶状态图标保留固定来源的完整原生层级和数量文本组件，沿官方分支显示、格式化和隐藏数量；本地图像加载句柄随原有启停生命周期持有与释放，复用视图时重新建立资源作用域。字体、材质和背景按原始对象身份共用已迁移资源，见[状态图标来源](../../assets/reference/battle-hud/status-item-source-manifest.json)。
 
 战斗场景提示的背景和箭头沿用现有资源加载键，绑定固定来源的完整原生 Sprite 和共享图集；编辑器校验原生几何与实际绑定，见[场景提示图像来源](../../assets/reference/battle-hud/current-world-tip-images-source-manifest.json)。

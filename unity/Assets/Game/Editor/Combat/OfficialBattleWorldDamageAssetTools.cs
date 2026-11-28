@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Security.Cryptography;
 using UnityEditor;
 using UnityEngine;
 
@@ -7,82 +8,38 @@ namespace Zjcs.Editor.Combat
 {
     public static class OfficialBattleWorldDamageAssetTools
     {
-        private const string Root = "Assets/Official/Combat/Numbers/Resources/Combat/Numbers/";
-        [Serializable] private sealed class Payload { public string manifest; public BitmapFont[] fonts; }
-        [Serializable] private sealed class BitmapFont
-        {
-            public string key, name, shader;
-            public float size, lineSpacing, ascent, descent;
-            public Glyph[] glyphs;
-            public Scalar[] floats;
-            public Tint[] colors;
-            public float[] textureScale, textureOffset;
-        }
-        [Serializable] private sealed class Glyph
-        {
-            public int index;
-            public Rectangle uv, vert;
-            public float advance;
-            public bool flipped;
-        }
-        [Serializable] private sealed class Rectangle { public float x,y,width,height; public Rect Value => new Rect(x,y,width,height); }
-        [Serializable] private sealed class Scalar { public string name; public float value; }
-        [Serializable] private sealed class Tint { public string name; public float[] rgba; }
-
+        [Serializable] sealed class Proof { public string manifest;public Output[] outputs;public Alias[] aliases; }
+        [Serializable] sealed class Output { public string path,sha256; }
+        [Serializable] sealed class Alias { public string path,name,material;public Data font; }
+        [Serializable] sealed class Data { public float m_FontSize,m_LineSpacing;public Glyph[] m_CharacterRects; }
+        [Serializable] sealed class Glyph { public int index; }
+        static string Project=>Path.GetFullPath(Path.Combine(Application.dataPath,".."));
+        static string Physical(string path)=>Path.Combine(Project,path.Substring("unity/".Length));
+        static void Require(bool value,string detail){if(!value)throw new InvalidDataException(detail);}
         public static void Import()
         {
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
-            var data = JsonUtility.FromJson<Payload>(File.ReadAllText(Root + "world-damage.json"));
-            if (data.manifest != "854_156383") throw new InvalidDataException("Unpinned original world damage payload.");
-            foreach (var entry in data.fonts)
+            string path=Path.Combine(Project,"../assets/reference/battle-hud/current-number-fonts-source-manifest.json");
+            Require(File.Exists(path),"Install the complete current native number-font conversion and its source receipt first.");
+            var proof=JsonUtility.FromJson<Proof>(File.ReadAllText(path));
+            Require(proof!=null && proof.manifest=="911_156995" && proof.aliases!=null && proof.aliases.Length==5,"Current native number-font source differs.");
+            foreach(var row in proof.outputs)
             {
-                if (entry.shader != "UI/GameDamage") throw new InvalidDataException("Unexpected original bitmap font shader.");
-                string texturePath = Root + entry.key + ".png";
-                var importer = (TextureImporter)AssetImporter.GetAtPath(texturePath);
-                importer.textureType = TextureImporterType.Default;
-                importer.npotScale = TextureImporterNPOTScale.None;
-                importer.sRGBTexture = true;
-                importer.alphaIsTransparency = false;
-                importer.mipmapEnabled = false;
-                importer.textureCompression = TextureImporterCompression.Uncompressed;
-                importer.maxTextureSize = 4096;
-                importer.SaveAndReimport();
-                string materialPath = Root + entry.key + ".mat";
-                var shader = Shader.Find("Zjcs/Opening/DamageBitmap");
-                if (shader == null) throw new InvalidDataException("The Windows UI/GameDamage shader translation is missing.");
-                var material = AssetDatabase.LoadAssetAtPath<Material>(materialPath);
-                if (material == null) { material = new Material(shader); AssetDatabase.CreateAsset(material, materialPath); }
-                material.shader = shader;
-                material.mainTexture = AssetDatabase.LoadAssetAtPath<Texture2D>(texturePath);
-                material.mainTextureScale = new Vector2(entry.textureScale[0],entry.textureScale[1]);
-                material.mainTextureOffset = new Vector2(entry.textureOffset[0],entry.textureOffset[1]);
-                foreach (var value in entry.floats) material.SetFloat(value.name,value.value);
-                foreach (var value in entry.colors) material.SetColor(value.name,new Color(value.rgba[0],value.rgba[1],value.rgba[2],value.rgba[3]));
-                EditorUtility.SetDirty(material);
-                string fontPath = Root + entry.key + ".fontsettings";
-                var font = AssetDatabase.LoadAssetAtPath<Font>(fontPath);
-                if (font == null) { font = new Font(entry.name); AssetDatabase.CreateAsset(font,fontPath); }
-                var serialized = new SerializedObject(font);
-                serialized.FindProperty("m_FontSize").floatValue = entry.size;
-                serialized.FindProperty("m_LineSpacing").floatValue = entry.lineSpacing;
-                serialized.FindProperty("m_Ascent").floatValue = entry.ascent;
-                serialized.FindProperty("m_Descent").floatValue = entry.descent;
-                serialized.ApplyModifiedPropertiesWithoutUndo();
-                font.material = material;
-                var glyphs = new CharacterInfo[entry.glyphs.Length];
-                for (int i=0;i<glyphs.Length;i++)
-                {
-                    var glyph=entry.glyphs[i];
-#pragma warning disable 0618
-                    glyphs[i]=new CharacterInfo { index=glyph.index,uv=glyph.uv.Value,vert=glyph.vert.Value,
-                        advance=Mathf.RoundToInt(glyph.advance),flipped=glyph.flipped,size=Mathf.RoundToInt(entry.size) };
-#pragma warning restore 0618
-                }
-                font.characterInfo=glyphs;
-                EditorUtility.SetDirty(font);
+                if(row.path.EndsWith(".cs",StringComparison.Ordinal))continue;
+                using(var hash=SHA256.Create())
+                    Require(BitConverter.ToString(hash.ComputeHash(File.ReadAllBytes(Physical(row.path)))).Replace("-","").ToLowerInvariant()==row.sha256,
+                        "Current native number-font bytes differ: "+row.path);
             }
-            AssetDatabase.SaveAssets();
-            Debug.Log("Original configured world damage fonts imported: " + data.fonts.Length + ".");
+            foreach(var row in proof.aliases)
+            {
+                var font=AssetDatabase.LoadAssetAtPath<Font>(row.path.Substring("unity/".Length));
+                var material=AssetDatabase.LoadAssetAtPath<Material>(row.material.Substring("unity/".Length));
+                Require(font!=null && font.name==row.name && font.fontSize==(int)row.font.m_FontSize
+                    && font.characterInfo.Length==row.font.m_CharacterRects.Length,"Current native bitmap font differs: "+row.path);
+                Require(material!=null && font.material==material && material.mainTexture!=null && material.shader.isSupported,
+                    "Current native bitmap material dependencies are incomplete: "+row.path);
+            }
+            Debug.Log("Validated five complete current native number fonts and their original material dependencies.");
         }
     }
 }

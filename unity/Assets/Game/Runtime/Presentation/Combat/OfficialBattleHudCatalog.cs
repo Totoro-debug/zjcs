@@ -554,7 +554,7 @@ namespace Zjcs.Presentation.Combat
         private void ValidateBindings()
         {
             if (runtimePanels == null || originalPanels == null || sourceManifest == null || font == null
-                || sprites == null || sprites.Length != 701)
+                || sprites == null || sprites.Length != 696)
                 throw new InvalidOperationException("Official battle HUD sources, sprites, or FZY4K font are not bound.");
             foreach (BattleHudSpriteBinding binding in sprites)
                 if (binding == null || string.IsNullOrEmpty(binding.file) || binding.sprite == null)

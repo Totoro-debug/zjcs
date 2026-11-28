@@ -123,7 +123,7 @@
     },
     {
       "path": "unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattleHudCatalog.cs",
-      "sha256": "61ca1646e6011cc6d35d6b8d8a3eeed3695cc4eb4ea9731f5cdf1748a088f81c"
+      "sha256": "5825bb6ef8e892a51c476a41c1bdf544c28cfa9776d0a85dae7ca51349fce729"
     },
     {
       "path": "unity/Assets/Game/Runtime/Presentation/Combat/Zjcs.Presentation.Combat.asmdef",
@@ -160,5 +160,19 @@
       "sha256": "7d9e4d052ccb48e4dfd3014333f44f68e8a4217dcfa274b0c3bb71025967e6be"
     }
   ],
-  "scope": "Current native speed module bound to the production main HUD, local battle controller, profile history and current system-message panel. Other main-HUD modules retain their own migration scope."
+  "scope": "Current native speed module bound to the production main HUD, local battle controller, profile history and current system-message panel. Other main-HUD modules retain their own migration scope.",
+  "dependency_receipt_updates": [
+    {
+      "generator": {
+        "path": "scripts/prepare_current_number_fonts.py",
+        "sha256": "726e7ac92f12fb8354bd2adfd906aeee1a5df84eae8497953423b8999764a736"
+      },
+      "receipt": "assets/reference/battle-hud/current-number-fonts-source-manifest.json",
+      "previous": {
+        "path": "assets/reference/battle-hud/current-images-source-manifest.json",
+        "sha256": "e180fdc1351cf93cd1674ccac6e6d91214fc17df21a8a15fa90c180f81b10f11"
+      },
+      "operation": "Complete current bitmap fonts and independent native material/texture/shader dependencies retain existing font loading keys; old PNGs, approximate materials and unused font Sprite aliases are retired."
+    }
+  ]
 }

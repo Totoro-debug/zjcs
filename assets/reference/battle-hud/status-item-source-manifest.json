@@ -528,7 +528,7 @@
   ],
   "current_hud_receipt": {
     "path": "assets/reference/battle-hud/current-images-source-manifest.json",
-    "sha256": "e180fdc1351cf93cd1674ccac6e6d91214fc17df21a8a15fa90c180f81b10f11"
+    "sha256": "02b4f681e284f18e9c9a10d55c33131c09d3bc0171b7fb8129f2ea5e20645862"
   },
   "installed": {
     "unity/Assets/Game/Runtime/Official/WorldUI/FightStatusItem.cs": "d0abc70c11ac9e479993da823412cd56217c06819bd3623b2d4c23300fcd90ca",
@@ -574,6 +574,18 @@
         "sha256": "e73662f7ad570ec0213432e41e4e43d0a405a2c9a5823a3675932687ad24aba3"
       },
       "operation": "Only the declared image aliases change; all status and world-tip payloads and bindings remain identical."
+    },
+    {
+      "generator": {
+        "path": "scripts/prepare_current_number_fonts.py",
+        "sha256": "726e7ac92f12fb8354bd2adfd906aeee1a5df84eae8497953423b8999764a736"
+      },
+      "receipt": "assets/reference/battle-hud/current-number-fonts-source-manifest.json",
+      "previous": {
+        "path": "assets/reference/battle-hud/current-images-source-manifest.json",
+        "sha256": "e180fdc1351cf93cd1674ccac6e6d91214fc17df21a8a15fa90c180f81b10f11"
+      },
+      "operation": "Complete current bitmap fonts and independent native material/texture/shader dependencies retain existing font loading keys; old PNGs, approximate materials and unused font Sprite aliases are retired."
     }
   ]
 }

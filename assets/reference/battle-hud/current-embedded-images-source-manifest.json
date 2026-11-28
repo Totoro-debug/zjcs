@@ -1268,7 +1268,7 @@
     },
     {
       "path": "unity/Assets/Game/Resources/Combat/OfficialBattleHudCatalog.asset",
-      "sha256": "9ceb2dcfa7f22119182ea573454f58f2c872991b7b67077392a5c2239fb9ba1b"
+      "sha256": "ca5544dbb3926f73ca91be53640dc66e8df477df8efbffdcb5cc3253ffe35335"
     }
   ],
   "removals": [
@@ -1353,31 +1353,45 @@
   "consumer_receipts": [
     {
       "path": "assets/reference/battle-hud/current-images-source-manifest.json",
-      "sha256": "e180fdc1351cf93cd1674ccac6e6d91214fc17df21a8a15fa90c180f81b10f11"
+      "sha256": "02b4f681e284f18e9c9a10d55c33131c09d3bc0171b7fb8129f2ea5e20645862"
     },
     {
       "path": "assets/reference/npc-icons-source-manifest.json",
-      "sha256": "24d104f80dbd45ddf9af01bc57129fcc4a974dd0d51aa632af1301d4d3d7a7d5"
+      "sha256": "47d3e148df013d84e97cc8e6591cb5011bc3c0e0d4ff007bacca89b30b4308fc"
     },
     {
       "path": "assets/reference/battle-hud/npc-portraits-source-manifest.json",
-      "sha256": "03470f1cbf6934595759fd50bddb5a5d1e3fc5569deb117f4411ee0f802d57aa"
+      "sha256": "0381b04451d9fef525807b4fa6879e51de516a590bcdb4766fbf74a52b6d1a8f"
     },
     {
       "path": "assets/reference/partner-npc-icons-source-manifest.json",
-      "sha256": "4742489a0804cfa5458f21429ff908f60941c4c957ec1aab3907931aaa0364a1"
+      "sha256": "a26058a8c8ced444cbffa45cdfeebaaf011f9c25395c3a2295a0b7fe2b5f3694"
     },
     {
       "path": "assets/reference/battle-hud/status-item-source-manifest.json",
-      "sha256": "3982f84a4bc15013891d31371cc2867acd578138950b8c846e8a06f18f26b932"
+      "sha256": "cfe60d1aac0c5132c69624540ef213f3d1fb00fba855a02eb9a9c17d14dfc430"
     },
     {
       "path": "assets/reference/battle-hud/current-world-tip-images-source-manifest.json",
-      "sha256": "9508df0dcd9c5ad4a628ef32d33b0bfadf504e76d3306b824281aa63a000c546"
+      "sha256": "61e4772cd9ab0bf3aa2a1866b257f368ee7de421b6ef4171e6bf2add66e9492f"
     },
     {
       "path": "assets/reference/battle-hud/current-round-title-images-source-manifest.json",
-      "sha256": "ec1e6bbe4081249adec61ce62c36067741ceb6097ddac3015573fa7608d4d04f"
+      "sha256": "c31ae6267b2f1cadad3d9e3534f5b230e979da385b398d201577dd0db33245a3"
+    }
+  ],
+  "dependency_receipt_updates": [
+    {
+      "generator": {
+        "path": "scripts/prepare_current_number_fonts.py",
+        "sha256": "726e7ac92f12fb8354bd2adfd906aeee1a5df84eae8497953423b8999764a736"
+      },
+      "receipt": "assets/reference/battle-hud/current-number-fonts-source-manifest.json",
+      "previous": {
+        "path": "assets/reference/battle-hud/current-images-source-manifest.json",
+        "sha256": "e180fdc1351cf93cd1674ccac6e6d91214fc17df21a8a15fa90c180f81b10f11"
+      },
+      "operation": "Complete current bitmap fonts and independent native material/texture/shader dependencies retain existing font loading keys; old PNGs, approximate materials and unused font Sprite aliases are retired."
     }
   ]
 }

@@ -1,0 +1,2927 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": [
+    {
+      "path": "assets/reference/battle-hud/damage-ui-native-source-manifest.json",
+      "sha256": "61c0471278f585e4bca7775549e244affeb39ca2cfdda0db71b23aada3f30c3d"
+    }
+  ],
+  "canonical_inputs": [
+    {
+      "path": "unity/Assets/Official/Combat/DamageUI/Fonts/AbyssCritDamagerNumber.asset",
+      "sha256": "a5c6f17cc4ac9702bec9092f33a84690c89bc87f7bf4d525fbdbc3b898816a20",
+      "origin": "working_tree",
+      "commit": "efd8dc6b6ea47e6658caebf2525115f8cd38431a"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DamageUI/TextMesh Pro/BmpFonts/DamageFontMat.mat",
+      "sha256": "0f49099be9e84ca676170334c77e0b79963dc567e48cb393c9f6887cd0d5ca8e",
+      "origin": "working_tree",
+      "commit": "efd8dc6b6ea47e6658caebf2525115f8cd38431a"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DamageUI/TextMesh Pro/BmpFonts/DamageFontMat.mat.meta",
+      "sha256": "af9c7d6e3ef6487b2ef0c703279be9fa740438dd27542c38967d1daf2683a124",
+      "origin": "working_tree",
+      "commit": "efd8dc6b6ea47e6658caebf2525115f8cd38431a"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DamageUI/Converted/42c2432bfe5250e0.shader",
+      "sha256": "6d6624542899952b4708be4b4174833149bd782d521c2f72f47b854196a2017e",
+      "origin": "working_tree",
+      "commit": "efd8dc6b6ea47e6658caebf2525115f8cd38431a"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DamageUI/Converted/42c2432bfe5250e0.shader.meta",
+      "sha256": "0c180a065cb59e94bb3d6e8600140b9434e0071c08f183919145d759089d72b1",
+      "origin": "working_tree",
+      "commit": "efd8dc6b6ea47e6658caebf2525115f8cd38431a"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DamageUI/Converted/78dfc8344addc949.asset",
+      "sha256": "81c4b73e7a5494ce344647e545c0130021956fe06a9eb9af506c00bbd84ef473",
+      "origin": "working_tree",
+      "commit": "efd8dc6b6ea47e6658caebf2525115f8cd38431a"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DamageUI/Converted/78dfc8344addc949.asset.meta",
+      "sha256": "7be3199df0d7e2ad7fe632765200c17e8d7fb3222801821f1f37f215d2e9b095",
+      "origin": "working_tree",
+      "commit": "efd8dc6b6ea47e6658caebf2525115f8cd38431a"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DamageUI/Fonts/AbyssDamageNumber.asset",
+      "sha256": "ee1d82c4d0620ff902879f2b27de51d4b884aa7e211dd22d61cd7286cc057cfd",
+      "origin": "working_tree",
+      "commit": "efd8dc6b6ea47e6658caebf2525115f8cd38431a"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DamageUI/Fonts/CritDamageNumber.asset",
+      "sha256": "b20785067b7e1688e192ed62de0c317204f3cc672020023a33452c62705cc113",
+      "origin": "working_tree",
+      "commit": "efd8dc6b6ea47e6658caebf2525115f8cd38431a"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DamageUI/Fonts/CureNumber.asset",
+      "sha256": "f2edd6ec73e558962ed4f52d7cf01405687307ad0d1b276c55b1d80b2842ed5f",
+      "origin": "working_tree",
+      "commit": "efd8dc6b6ea47e6658caebf2525115f8cd38431a"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DamageUI/Fonts/DamageNumber.asset",
+      "sha256": "ccf23a272deda20091d1b086d25da5e3b0aee684581a69a86759e68513aea231",
+      "origin": "working_tree",
+      "commit": "efd8dc6b6ea47e6658caebf2525115f8cd38431a"
+    }
+  ],
+  "aliases": [
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/AbyssCritDamagerNumber_88c2eba0671d.fontsettings",
+      "resource": "Combat/Numbers/AbyssCritDamagerNumber_88c2eba0671d",
+      "name": "AbyssCritDamagerNumber",
+      "original": "cab-4fcd7c89f23a8feeac58ea426778be67:-6375788033640046168",
+      "original_sha256": "88c2eba0671d82cc6ca43120e76bec6e2973bcbc336f00934567ef46d75d59d3",
+      "native": {
+        "path": "unity/Assets/Official/Combat/DamageUI/Fonts/AbyssCritDamagerNumber.asset",
+        "sha256": "a5c6f17cc4ac9702bec9092f33a84690c89bc87f7bf4d525fbdbc3b898816a20"
+      },
+      "font": {
+        "serializedVersion": 5,
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_Name": "AbyssCritDamagerNumber",
+        "m_LineSpacing": 36,
+        "m_DefaultMaterial": {
+          "fileID": 2100000,
+          "guid": "7d22e5d6e7d03a6e70dfdd495d28286b",
+          "type": 2
+        },
+        "m_FontSize": 36,
+        "m_Texture": {
+          "fileID": 0
+        },
+        "m_AsciiStartOffset": 0,
+        "m_Tracking": 1,
+        "m_CharacterSpacing": 0,
+        "m_CharacterPadding": 1,
+        "m_ConvertCase": 0,
+        "m_CharacterRects": [
+          {
+            "serializedVersion": 2,
+            "index": 48,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.5449219,
+              "y": 0.4375,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 29,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 49,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.5839844,
+              "y": 0.875,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": -3,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 21,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 50,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.6230469,
+              "y": 0.21875,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 1,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 29,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 51,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.6230469,
+              "y": 0.328125,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 29,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 52,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 0.74609375,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 29,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 53,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 0.85546875,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 31,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 54,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.076171875,
+              "y": 0.59375,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 27,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 55,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.115234375,
+              "y": 0.59375,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 40,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 56,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.15429688,
+              "y": 0.59375,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 57,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.076171875,
+              "y": 0.703125,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 31,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 66,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.076171875,
+              "y": 0.8125,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 25,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 69,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.115234375,
+              "y": 0.703125,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": -4,
+              "y": 25,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 75,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.15429688,
+              "y": 0.703125,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 25,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 77,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.115234375,
+              "y": 0.8125,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 25,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 36,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 80,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.15429688,
+              "y": 0.8125,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": -4,
+              "y": 25,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 84,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.22851562,
+              "y": 0.1484375,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": -4,
+              "y": 25,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 19975,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.26757812,
+              "y": 0.1484375,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 23,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 20140,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.30664062,
+              "y": 0.1484375,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 24,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 20159,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.34570312,
+              "y": 0.1484375,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 23,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 20740,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.38476562,
+              "y": 0.1484375,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 27,
+              "width": 38,
+              "height": -58
+            },
+            "advance": 38,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 20806,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.42382812,
+              "y": 0.1484375,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 28,
+              "width": 38,
+              "height": -60
+            },
+            "advance": 38,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 33836,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.22851562,
+              "y": 0.2578125,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 24,
+              "width": 34,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          }
+        ],
+        "m_KerningValues": {},
+        "m_PixelScale": 0.1,
+        "m_FontData": null,
+        "m_Ascent": 29,
+        "m_Descent": 7,
+        "m_DefaultStyle": 0,
+        "m_FontNames": [],
+        "m_FallbackFonts": [],
+        "m_FontRenderingMode": 0,
+        "m_UseLegacyBoundsCalculation": 0,
+        "m_ShouldRoundAdvanceValue": 1
+      },
+      "material": "unity/Assets/Official/Combat/Numbers/Dependencies/TextMesh Pro/BmpFonts/DamageFontMat.mat",
+      "previous": {
+        "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/AbyssCritDamagerNumber_88c2eba0671d.fontsettings",
+        "sha256": "1b9e2db1f4e123ccdf4c404a6828d5e14b91890b4c7172e2f34eb90390392bf3"
+      },
+      "retired_image": "font-c4f53cd2d87a.png"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/AbyssDamageNumber_78cf3f0e4e44.fontsettings",
+      "resource": "Combat/Numbers/AbyssDamageNumber_78cf3f0e4e44",
+      "name": "AbyssDamageNumber",
+      "original": "cab-4fcd7c89f23a8feeac58ea426778be67:3852667543686503156",
+      "original_sha256": "78cf3f0e4e44b3038f54649d0078c8b26a5ab0001568cab17885f6268332773c",
+      "native": {
+        "path": "unity/Assets/Official/Combat/DamageUI/Fonts/AbyssDamageNumber.asset",
+        "sha256": "ee1d82c4d0620ff902879f2b27de51d4b884aa7e211dd22d61cd7286cc057cfd"
+      },
+      "font": {
+        "serializedVersion": 5,
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_Name": "AbyssDamageNumber",
+        "m_LineSpacing": 36,
+        "m_DefaultMaterial": {
+          "fileID": 2100000,
+          "guid": "7d22e5d6e7d03a6e70dfdd495d28286b",
+          "type": 2
+        },
+        "m_FontSize": 36,
+        "m_Texture": {
+          "fileID": 0
+        },
+        "m_AsciiStartOffset": 0,
+        "m_Tracking": 1,
+        "m_CharacterSpacing": 0,
+        "m_CharacterPadding": 1,
+        "m_ConvertCase": 0,
+        "m_CharacterRects": [
+          {
+            "serializedVersion": 2,
+            "index": 48,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.26757812,
+              "y": 0.2578125,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 29,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 49,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.30664062,
+              "y": 0.2578125,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": -3,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 21,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 50,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.34570312,
+              "y": 0.2578125,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 1,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 29,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 51,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.38476562,
+              "y": 0.2578125,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 29,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 52,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.42382812,
+              "y": 0.2578125,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 29,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 53,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.22851562,
+              "y": 0.3671875,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 31,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 54,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.26757812,
+              "y": 0.3671875,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 27,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 55,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.30664062,
+              "y": 0.3671875,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 40,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 56,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.34570312,
+              "y": 0.3671875,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 57,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.38476562,
+              "y": 0.3671875,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 31,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 66,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.42382812,
+              "y": 0.3671875,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 25,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 69,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.22851562,
+              "y": 0.4765625,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": -4,
+              "y": 25,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 75,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.26757812,
+              "y": 0.4765625,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 25,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 77,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.30664062,
+              "y": 0.4765625,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 25,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 36,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 80,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.34570312,
+              "y": 0.4765625,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": -4,
+              "y": 25,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 84,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.38476562,
+              "y": 0.4765625,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": -4,
+              "y": 25,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 19975,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.42382812,
+              "y": 0.4765625,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 23,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 20140,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.22851562,
+              "y": 0.5859375,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 24,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 20159,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.22851562,
+              "y": 0.6953125,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 23,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 20740,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.22851562,
+              "y": 0.8046875,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 27,
+              "width": 38,
+              "height": -58
+            },
+            "advance": 38,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 20806,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.26757812,
+              "y": 0.5859375,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 28,
+              "width": 38,
+              "height": -60
+            },
+            "advance": 38,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 33836,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.26757812,
+              "y": 0.6953125,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 24,
+              "width": 34,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          }
+        ],
+        "m_KerningValues": {},
+        "m_PixelScale": 0.1,
+        "m_FontData": null,
+        "m_Ascent": 29,
+        "m_Descent": 7,
+        "m_DefaultStyle": 0,
+        "m_FontNames": [],
+        "m_FallbackFonts": [],
+        "m_FontRenderingMode": 0,
+        "m_UseLegacyBoundsCalculation": 0,
+        "m_ShouldRoundAdvanceValue": 1
+      },
+      "material": "unity/Assets/Official/Combat/Numbers/Dependencies/TextMesh Pro/BmpFonts/DamageFontMat.mat",
+      "previous": {
+        "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/AbyssDamageNumber_78cf3f0e4e44.fontsettings",
+        "sha256": "9be1ec55679733c77df098b16edaa8c63f65f7be070f7728917d61a5039163ce"
+      },
+      "retired_image": "font-404e256baaf9.png"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/CritDamageNumber_84400dd860a8.fontsettings",
+      "resource": "Combat/Numbers/CritDamageNumber_84400dd860a8",
+      "name": "CritDamageNumber",
+      "original": "cab-4fcd7c89f23a8feeac58ea426778be67:-535428117610708160",
+      "original_sha256": "84400dd860a8e15ae8ee18352be64f027aec4c5b66eb885e981a72be52af5808",
+      "native": {
+        "path": "unity/Assets/Official/Combat/DamageUI/Fonts/CritDamageNumber.asset",
+        "sha256": "b20785067b7e1688e192ed62de0c317204f3cc672020023a33452c62705cc113"
+      },
+      "font": {
+        "serializedVersion": 5,
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_Name": "CritDamageNumber",
+        "m_LineSpacing": 36,
+        "m_DefaultMaterial": {
+          "fileID": 2100000,
+          "guid": "7d22e5d6e7d03a6e70dfdd495d28286b",
+          "type": 2
+        },
+        "m_FontSize": 36,
+        "m_Texture": {
+          "fileID": 0
+        },
+        "m_AsciiStartOffset": 0,
+        "m_Tracking": 1,
+        "m_CharacterSpacing": 0,
+        "m_CharacterPadding": 1,
+        "m_ConvertCase": 0,
+        "m_CharacterRects": [
+          {
+            "serializedVersion": 2,
+            "index": 48,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.26757812,
+              "y": 0.8046875,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 31,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 49,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.30664062,
+              "y": 0.5859375,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": -3,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 22,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 50,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.34570312,
+              "y": 0.5859375,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 1,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 29,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 51,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.38476562,
+              "y": 0.5859375,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 29,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 52,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.42382812,
+              "y": 0.5859375,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 28,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 53,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.30664062,
+              "y": 0.6953125,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 31,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 54,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.30664062,
+              "y": 0.8046875,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 28,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 55,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.34570312,
+              "y": 0.6953125,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 40,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 56,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.38476562,
+              "y": 0.6953125,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 31,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 57,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.42382812,
+              "y": 0.6953125,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 31,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 66,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.34570312,
+              "y": 0.8046875,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 25,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 69,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.38476562,
+              "y": 0.8046875,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": -4,
+              "y": 25,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 75,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.42382812,
+              "y": 0.8046875,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 25,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 77,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.46679688,
+              "y": 0,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 25,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 35,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 80,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.46679688,
+              "y": 0.109375,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": -4,
+              "y": 25,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 84,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.46679688,
+              "y": 0.21875,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": -4,
+              "y": 25,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 19975,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.46679688,
+              "y": 0.328125,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 23,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 20140,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.46679688,
+              "y": 0.4375,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 23,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 31,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 20159,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.46679688,
+              "y": 0.546875,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 23,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 20740,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.46679688,
+              "y": 0.65625,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 28,
+              "width": 38,
+              "height": -58
+            },
+            "advance": 38,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 20806,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.46679688,
+              "y": 0.765625,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 38,
+              "height": -60
+            },
+            "advance": 38,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 33836,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.46679688,
+              "y": 0.875,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 24,
+              "width": 34,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          }
+        ],
+        "m_KerningValues": {},
+        "m_PixelScale": 0.1,
+        "m_FontData": null,
+        "m_Ascent": 29,
+        "m_Descent": 7,
+        "m_DefaultStyle": 0,
+        "m_FontNames": [],
+        "m_FallbackFonts": [],
+        "m_FontRenderingMode": 0,
+        "m_UseLegacyBoundsCalculation": 0,
+        "m_ShouldRoundAdvanceValue": 1
+      },
+      "material": "unity/Assets/Official/Combat/Numbers/Dependencies/TextMesh Pro/BmpFonts/DamageFontMat.mat",
+      "previous": {
+        "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/CritDamageNumber_84400dd860a8.fontsettings",
+        "sha256": "bab44d8474e790df8b0ab431f11239117e7dc5f600952019505e5bfdde1637e8"
+      },
+      "retired_image": "font-c50ddcc38d7e.png"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/CureNumber_4da1300f962a.fontsettings",
+      "resource": "Combat/Numbers/CureNumber_4da1300f962a",
+      "name": "CureNumber",
+      "original": "cab-4fcd7c89f23a8feeac58ea426778be67:4883737102524996081",
+      "original_sha256": "4da1300f962abc236864b235e28e32e96fe3508f7b8dd1a226884df2d6100755",
+      "native": {
+        "path": "unity/Assets/Official/Combat/DamageUI/Fonts/CureNumber.asset",
+        "sha256": "f2edd6ec73e558962ed4f52d7cf01405687307ad0d1b276c55b1d80b2842ed5f"
+      },
+      "font": {
+        "serializedVersion": 5,
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_Name": "CureNumber",
+        "m_LineSpacing": 36,
+        "m_DefaultMaterial": {
+          "fileID": 2100000,
+          "guid": "7d22e5d6e7d03a6e70dfdd495d28286b",
+          "type": 2
+        },
+        "m_FontSize": 36,
+        "m_Texture": {
+          "fileID": 0
+        },
+        "m_AsciiStartOffset": 0,
+        "m_Tracking": 1,
+        "m_CharacterSpacing": 0,
+        "m_CharacterPadding": 1,
+        "m_ConvertCase": 0,
+        "m_CharacterRects": [
+          {
+            "serializedVersion": 2,
+            "index": 48,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.5058594,
+              "y": 0,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 29,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 49,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.5058594,
+              "y": 0.109375,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": -3,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 20,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 50,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.5058594,
+              "y": 0.21875,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 1,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 29,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 51,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.5058594,
+              "y": 0.328125,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 52,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.5058594,
+              "y": 0.4375,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 29,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 53,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.5058594,
+              "y": 0.546875,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 54,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.5058594,
+              "y": 0.65625,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 28,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 55,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.5058594,
+              "y": 0.765625,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 40,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 56,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.5058594,
+              "y": 0.875,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 31,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 57,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.5449219,
+              "y": 0,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 31,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 66,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.5839844,
+              "y": 0,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 25,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 69,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.6230469,
+              "y": 0,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": -4,
+              "y": 25,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 75,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.6621094,
+              "y": 0,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 25,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 77,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.7011719,
+              "y": 0,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 25,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 36,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 80,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.7402344,
+              "y": 0,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": -4,
+              "y": 25,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 84,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.7792969,
+              "y": 0,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": -4,
+              "y": 25,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 19975,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.8183594,
+              "y": 0,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 23,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 20140,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.8574219,
+              "y": 0,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 23,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 20159,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.8964844,
+              "y": 0,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 23,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 20740,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.9355469,
+              "y": 0,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 38,
+              "height": -58
+            },
+            "advance": 38,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 20806,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.5449219,
+              "y": 0.109375,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 38,
+              "height": -60
+            },
+            "advance": 38,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 33836,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.5449219,
+              "y": 0.21875,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 23,
+              "width": 34,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          }
+        ],
+        "m_KerningValues": {},
+        "m_PixelScale": 0.1,
+        "m_FontData": null,
+        "m_Ascent": 29,
+        "m_Descent": 7,
+        "m_DefaultStyle": 0,
+        "m_FontNames": [],
+        "m_FallbackFonts": [],
+        "m_FontRenderingMode": 0,
+        "m_UseLegacyBoundsCalculation": 0,
+        "m_ShouldRoundAdvanceValue": 1
+      },
+      "material": "unity/Assets/Official/Combat/Numbers/Dependencies/TextMesh Pro/BmpFonts/DamageFontMat.mat",
+      "previous": {
+        "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/CureNumber_4da1300f962a.fontsettings",
+        "sha256": "6b06d710a03feaf90f7596ed7b21408c522bcc719fed6a8e7ba2c96ef086f8e9"
+      },
+      "retired_image": "font-930c874ce62e.png"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/DamageNumber_70f2bdccd150.fontsettings",
+      "resource": "Combat/Numbers/DamageNumber_70f2bdccd150",
+      "name": "DamageNumber",
+      "original": "cab-4fcd7c89f23a8feeac58ea426778be67:1921646520947638257",
+      "original_sha256": "70f2bdccd150b681791b79081ecd09c9595574272e11e50c0705825c84690f39",
+      "native": {
+        "path": "unity/Assets/Official/Combat/DamageUI/Fonts/DamageNumber.asset",
+        "sha256": "ccf23a272deda20091d1b086d25da5e3b0aee684581a69a86759e68513aea231"
+      },
+      "font": {
+        "serializedVersion": 5,
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_Name": "DamageNumber",
+        "m_LineSpacing": 36,
+        "m_DefaultMaterial": {
+          "fileID": 2100000,
+          "guid": "7d22e5d6e7d03a6e70dfdd495d28286b",
+          "type": 2
+        },
+        "m_FontSize": 36,
+        "m_Texture": {
+          "fileID": 0
+        },
+        "m_AsciiStartOffset": 0,
+        "m_Tracking": 1,
+        "m_CharacterSpacing": 0,
+        "m_CharacterPadding": 1,
+        "m_ConvertCase": 0,
+        "m_CharacterRects": [
+          {
+            "serializedVersion": 2,
+            "index": 48,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.5449219,
+              "y": 0.328125,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 29,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 49,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.9355469,
+              "y": 0.109375,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": -3,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 21,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 50,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.5449219,
+              "y": 0.546875,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 1,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 29,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 51,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.5449219,
+              "y": 0.65625,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 29,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 52,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.5449219,
+              "y": 0.765625,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 29,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 53,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.5449219,
+              "y": 0.875,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 31,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 54,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.5839844,
+              "y": 0.109375,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 27,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 55,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.6230469,
+              "y": 0.109375,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 40,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 56,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.6621094,
+              "y": 0.109375,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 57,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.7011719,
+              "y": 0.109375,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 29,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 31,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 66,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.7402344,
+              "y": 0.109375,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 25,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 69,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.7792969,
+              "y": 0.109375,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": -4,
+              "y": 25,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 75,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.8183594,
+              "y": 0.109375,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 25,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 77,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.8574219,
+              "y": 0.109375,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 25,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 36,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 80,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.8964844,
+              "y": 0.109375,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": -4,
+              "y": 25,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 84,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.6230469,
+              "y": 0.4375,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": -4,
+              "y": 25,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 19975,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.5839844,
+              "y": 0.21875,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 23,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 20140,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.5839844,
+              "y": 0.328125,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 24,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 20159,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.5839844,
+              "y": 0.4375,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 23,
+              "width": 38,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 20740,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.5839844,
+              "y": 0.546875,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 27,
+              "width": 38,
+              "height": -58
+            },
+            "advance": 38,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 20806,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.5839844,
+              "y": 0.65625,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 28,
+              "width": 38,
+              "height": -60
+            },
+            "advance": 38,
+            "flipped": 0
+          },
+          {
+            "serializedVersion": 2,
+            "index": 33836,
+            "uv": {
+              "serializedVersion": 2,
+              "x": 0.5839844,
+              "y": 0.765625,
+              "width": 0.037109375,
+              "height": 0.10546875
+            },
+            "vert": {
+              "serializedVersion": 2,
+              "x": 0,
+              "y": 24,
+              "width": 34,
+              "height": -54
+            },
+            "advance": 30,
+            "flipped": 0
+          }
+        ],
+        "m_KerningValues": {},
+        "m_PixelScale": 0.1,
+        "m_FontData": null,
+        "m_Ascent": 29,
+        "m_Descent": 7,
+        "m_DefaultStyle": 0,
+        "m_FontNames": [],
+        "m_FallbackFonts": [],
+        "m_FontRenderingMode": 0,
+        "m_UseLegacyBoundsCalculation": 0,
+        "m_ShouldRoundAdvanceValue": 1
+      },
+      "material": "unity/Assets/Official/Combat/Numbers/Dependencies/TextMesh Pro/BmpFonts/DamageFontMat.mat",
+      "previous": {
+        "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/DamageNumber_70f2bdccd150.fontsettings",
+        "sha256": "94d849111095b93842e99cdb964ff7e9692ca6b5f0f184586bf45823ba720e63"
+      },
+      "retired_image": "font-e7e196f9b23d.png"
+    }
+  ],
+  "dependencies": [
+    {
+      "source": "unity/Assets/Official/Combat/DamageUI/TextMesh Pro/BmpFonts/DamageFontMat.mat",
+      "path": "unity/Assets/Official/Combat/Numbers/Dependencies/TextMesh Pro/BmpFonts/DamageFontMat.mat",
+      "guid": "2e0f866d36e4576d88f8a4bc5d37eb5b"
+    },
+    {
+      "source": "unity/Assets/Official/Combat/DamageUI/Converted/42c2432bfe5250e0.shader",
+      "path": "unity/Assets/Official/Combat/Numbers/Dependencies/Converted/42c2432bfe5250e0.shader",
+      "guid": "c72042ea80335ccebb7f2aeda9e5b0bc"
+    },
+    {
+      "source": "unity/Assets/Official/Combat/DamageUI/Converted/78dfc8344addc949.asset",
+      "path": "unity/Assets/Official/Combat/Numbers/Dependencies/Converted/78dfc8344addc949.asset",
+      "guid": "8aa8c143762c5590aa36efdff25a2933"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Dependencies/Converted/42c2432bfe5250e0.shader",
+      "sha256": "6d6624542899952b4708be4b4174833149bd782d521c2f72f47b854196a2017e"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Dependencies/Converted/42c2432bfe5250e0.shader.meta",
+      "sha256": "93ddf8d26c5195c54343113764cea738b072d5dd080b243024056065554b079c"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Dependencies/Converted/78dfc8344addc949.asset",
+      "sha256": "81c4b73e7a5494ce344647e545c0130021956fe06a9eb9af506c00bbd84ef473"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Dependencies/Converted/78dfc8344addc949.asset.meta",
+      "sha256": "2824ba0096ed1a17600b6e1e434dd5a0ce1563c4d96d9db5f2b63b7a69dafc18"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Dependencies/TextMesh Pro/BmpFonts/DamageFontMat.mat",
+      "sha256": "20c0da9de00db0a6cdbeb3ae973ca18cbdd49803f4ac08e3cbdee954cee5128d"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Dependencies/TextMesh Pro/BmpFonts/DamageFontMat.mat.meta",
+      "sha256": "1c59a4ed81bf9f7dd304e900e6ab818e7d66e7dc0fb6013f8a6e2635b0eaa667"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/AbyssCritDamagerNumber_88c2eba0671d.fontsettings",
+      "sha256": "68985826d695153dd7bb341ae7fd32d5a6865730ddfb5ac39a7398134b158a3f"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/AbyssCritDamagerNumber_88c2eba0671d.fontsettings.meta",
+      "sha256": "e63d5044874b810a0f632183dab52e90a93cb8d601c5f16ca32bc1c54dc22cae"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/AbyssDamageNumber_78cf3f0e4e44.fontsettings",
+      "sha256": "0ed9633773d306ff30a6d0dc4d21575fa5f937fdef17d248092a5a8b2adafb29"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/AbyssDamageNumber_78cf3f0e4e44.fontsettings.meta",
+      "sha256": "5e3d2b986b1efa695b0335574821563277a8a10a7ee4d7dd41385da6fbc22526"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/CritDamageNumber_84400dd860a8.fontsettings",
+      "sha256": "3ae60d650c0b08a48ea7a070aa3b487b862e40a107a121940dea54776490c33c"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/CritDamageNumber_84400dd860a8.fontsettings.meta",
+      "sha256": "7b855991297abb2f80771c649bc53bd8ffde94778acd2a87a3f7b30b639506f1"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/CureNumber_4da1300f962a.fontsettings",
+      "sha256": "0acfbfb76a8a6b5fdf337b6dc51409ebd757842362cbda8e49073d0eb79683c9"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/CureNumber_4da1300f962a.fontsettings.meta",
+      "sha256": "f49177e28882bf78feb66a3a1f7b0b2b58731bda5548f1e23268e102b5de662b"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/DamageNumber_70f2bdccd150.fontsettings",
+      "sha256": "8468c55d1662e7dfa8d300508e9559bbddc2c1520bb80ad0cbfb626cc2b3640e"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/DamageNumber_70f2bdccd150.fontsettings.meta",
+      "sha256": "476bb6a6cfeea9c16131cea6d864e1ab635294a3e3174a9ce8f43504704b2407"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Combat/OfficialBattleHudCatalog.asset",
+      "sha256": "ca5544dbb3926f73ca91be53640dc66e8df477df8efbffdcb5cc3253ffe35335"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattleHudCatalog.cs",
+      "sha256": "5825bb6ef8e892a51c476a41c1bdf544c28cfa9776d0a85dae7ca51349fce729"
+    },
+    {
+      "path": "unity/Assets/Game/Editor/Combat/OfficialBattleHudAssetTools.cs",
+      "sha256": "e51ae6b8e1715848470e3018c9b31689afa009e3259ac7f7c7a6e3721a90f2d5"
+    },
+    {
+      "path": "unity/Assets/Game/Editor/Combat/OfficialBattleWorldDamageAssetTools.cs",
+      "sha256": "a932aee181756ecb4779e4de14d65a8e2ab13115b7604d1cf453104248c8cc93"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Dependencies/TextMesh Pro.meta",
+      "sha256": "526e2179dd1302b17c0e6f655b80910ef16c6e3dfafd674405654f601eedd618"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Dependencies/Converted.meta",
+      "sha256": "befc52a6a1f8788c0d18a88bbf31f2d855410f50ab0abb58b4a9b7864b24ed82"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Dependencies.meta",
+      "sha256": "35cb08fe2aa8ff47fe4e00a59aa79e88d261e80c5808cde5cbfb4afd23db203d"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Dependencies/TextMesh Pro/BmpFonts.meta",
+      "sha256": "d10da6b9b341c18f7548ddb0ba80a332db41c9ad9e50e7401fff2d6f8eab27dc"
+    }
+  ],
+  "removals": [
+    {
+      "path": "unity/Assets/Official/Combat/HUD/Sprites/font-c4f53cd2d87a.png",
+      "sha256": "fbcbafea44647983900776d8d5bf01237bb91cf872d48430c15e1a37ec4608e3"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/HUD/Sprites/font-c4f53cd2d87a.png.meta",
+      "sha256": "7a2ae1131f0a10e87a920002ac6a40624d2c58d09746c0580605225972265b1f"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/AbyssCritDamagerNumber_88c2eba0671d.png",
+      "sha256": "fbcbafea44647983900776d8d5bf01237bb91cf872d48430c15e1a37ec4608e3"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/AbyssCritDamagerNumber_88c2eba0671d.png.meta",
+      "sha256": "7dee3d924fed35b38b88e84ea8337be8f66d976ec084b5dd4f6e1e801f562d50"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/AbyssCritDamagerNumber_88c2eba0671d.mat",
+      "sha256": "64d5fac01cb494f152a56a43a57f4e3d08d1af2aaaead0b8a12f10c84aa3bbfb"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/AbyssCritDamagerNumber_88c2eba0671d.mat.meta",
+      "sha256": "f6f0967c57a300fbfe6d2dcd69e1ef4531fb6976653a8129c86d8215fd9b544a"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/HUD/Sprites/font-404e256baaf9.png",
+      "sha256": "fbcbafea44647983900776d8d5bf01237bb91cf872d48430c15e1a37ec4608e3"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/HUD/Sprites/font-404e256baaf9.png.meta",
+      "sha256": "15667945dae91194d1ea2781fb2e842c7da1020e51aad0ae4ac4efecfc4c4238"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/AbyssDamageNumber_78cf3f0e4e44.png",
+      "sha256": "fbcbafea44647983900776d8d5bf01237bb91cf872d48430c15e1a37ec4608e3"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/AbyssDamageNumber_78cf3f0e4e44.png.meta",
+      "sha256": "d52b87bb81c9e13a266217922b09f98e61adc001aee02b740b735d447bcc279a"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/AbyssDamageNumber_78cf3f0e4e44.mat",
+      "sha256": "e80902d85a4ffb7464e5672199b4a809bb4032cf3447966884ffcd601fab35ca"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/AbyssDamageNumber_78cf3f0e4e44.mat.meta",
+      "sha256": "42bfeba07239a0381f3258b8a78f0bc7c99a9c7a616b37af3a72c196b8ef4c2f"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/HUD/Sprites/font-c50ddcc38d7e.png",
+      "sha256": "fbcbafea44647983900776d8d5bf01237bb91cf872d48430c15e1a37ec4608e3"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/HUD/Sprites/font-c50ddcc38d7e.png.meta",
+      "sha256": "f199adf2e55e2e8c80abc035bdc2c907d93188149614dbd09935b799fe270bb8"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/CritDamageNumber_84400dd860a8.png",
+      "sha256": "fbcbafea44647983900776d8d5bf01237bb91cf872d48430c15e1a37ec4608e3"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/CritDamageNumber_84400dd860a8.png.meta",
+      "sha256": "410dd5cb2e21d0464d641dce83dd878532f97664429d6792002c86aef9504083"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/CritDamageNumber_84400dd860a8.mat",
+      "sha256": "477409325976867caa580b7fcc1f750286a92d9d9c1c32ca64ce4c0db949b410"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/CritDamageNumber_84400dd860a8.mat.meta",
+      "sha256": "7c1a8a6dfd30ddf580c2f27a3ac9ffa4ab6a7aaaf3bac78efa64d6254ed465f7"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/HUD/Sprites/font-930c874ce62e.png",
+      "sha256": "fbcbafea44647983900776d8d5bf01237bb91cf872d48430c15e1a37ec4608e3"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/HUD/Sprites/font-930c874ce62e.png.meta",
+      "sha256": "94b092f9ca2402949d8d25c3ac12209123f52198b64357e099e62cc427e1d0c0"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/CureNumber_4da1300f962a.png",
+      "sha256": "fbcbafea44647983900776d8d5bf01237bb91cf872d48430c15e1a37ec4608e3"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/CureNumber_4da1300f962a.png.meta",
+      "sha256": "08edba659edfdbae0e78fa6901ce583d8d3b248507f9017a9745ba53b05dd201"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/CureNumber_4da1300f962a.mat",
+      "sha256": "70063d1bd990ee344f2821291162cda1826658a22611c9330dfab4a9bf7e12cf"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/CureNumber_4da1300f962a.mat.meta",
+      "sha256": "711acae0f3c3b43f0412ae472004101ccbb6b8ccd423b73c30dca83dfa514f18"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/HUD/Sprites/font-e7e196f9b23d.png",
+      "sha256": "fbcbafea44647983900776d8d5bf01237bb91cf872d48430c15e1a37ec4608e3"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/HUD/Sprites/font-e7e196f9b23d.png.meta",
+      "sha256": "601b35bb93e00b7dd2d9ad120e5b93166e1d8b65f4c2af9c28cd46e43b959560"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/DamageNumber_70f2bdccd150.png",
+      "sha256": "fbcbafea44647983900776d8d5bf01237bb91cf872d48430c15e1a37ec4608e3"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/DamageNumber_70f2bdccd150.png.meta",
+      "sha256": "63f3f21e6e4a7016f208d04669a8e8ef65f57f07d8808ed7400eec52e1c0bd31"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/DamageNumber_70f2bdccd150.mat",
+      "sha256": "e7acc06540aca99231c0438a5a6834487f89dd360c69f568ab771a992a82a7b2"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Numbers/Resources/Combat/Numbers/DamageNumber_70f2bdccd150.mat.meta",
+      "sha256": "d189e845bd9070f43fc720840a7a00156bc723ebf7bbedb6a9d04c83b04c9deb"
+    }
+  ],
+  "fixture": {
+    "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/number-fonts-fixture.json",
+    "sha256": "5534c50be50ed038bbd7b4ecfe741c50d95dc105ad039e388b4be5018ab05a25"
+  },
+  "generator": {
+    "path": "scripts/prepare_current_number_fonts.py",
+    "sha256": "726e7ac92f12fb8354bd2adfd906aeee1a5df84eae8497953423b8999764a736"
+  },
+  "previous_hud_receipt": {
+    "path": "assets/reference/battle-hud/current-images-source-manifest.json",
+    "sha256": "e180fdc1351cf93cd1674ccac6e6d91214fc17df21a8a15fa90c180f81b10f11"
+  },
+  "validation": [
+    {
+      "path": "scripts/templates/OfficialBattleNumberFontAssetTools.cs",
+      "sha256": "ef31b5fd708c763702d2bb575b674569b3e84d6501232c2967e699564b417aa2"
+    },
+    {
+      "path": "scripts/fixtures/current_number_fonts_validation.cs",
+      "sha256": "c4f41703e6542d2cb7f4619abdbc3b2e7a21f1b78e037f7eb646d5c37e68b5d6"
+    },
+    {
+      "path": "scripts/fixtures/current_round_title_images_validation.cs",
+      "sha256": "df29147cb83f2ba43e1f3d6350060df7be1deee092972b2db8e27ed39db60360"
+    },
+    {
+      "path": "scripts/fixtures/current_npc_icons_validation.cs",
+      "sha256": "19db4069d5f2e7ebf864b90e4ef8ab89d87c20098b72a588b4bf173d8bf26318"
+    },
+    {
+      "path": "scripts/fixtures/current_native_speed_integration_validation.cs",
+      "sha256": "f630075d0c6aad347056cc0d7ae952eeb8741dbd6a4ae5cb043e7fcdd6666a94"
+    }
+  ],
+  "scope": "Complete current bitmap fonts and independent native material/texture/shader dependencies retain existing font loading keys; old PNGs, approximate materials and unused font Sprite aliases are retired.",
+  "previous_receipts": [
+    {
+      "path": "assets/reference/npc-icons-source-manifest.json",
+      "sha256": "24d104f80dbd45ddf9af01bc57129fcc4a974dd0d51aa632af1301d4d3d7a7d5"
+    },
+    {
+      "path": "assets/reference/battle-hud/npc-portraits-source-manifest.json",
+      "sha256": "03470f1cbf6934595759fd50bddb5a5d1e3fc5569deb117f4411ee0f802d57aa"
+    },
+    {
+      "path": "assets/reference/partner-npc-icons-source-manifest.json",
+      "sha256": "4742489a0804cfa5458f21429ff908f60941c4c957ec1aab3907931aaa0364a1"
+    },
+    {
+      "path": "assets/reference/battle-hud/status-item-source-manifest.json",
+      "sha256": "3982f84a4bc15013891d31371cc2867acd578138950b8c846e8a06f18f26b932"
+    },
+    {
+      "path": "assets/reference/battle-hud/current-world-tip-images-source-manifest.json",
+      "sha256": "9508df0dcd9c5ad4a628ef32d33b0bfadf504e76d3306b824281aa63a000c546"
+    },
+    {
+      "path": "assets/reference/battle-hud/current-round-title-images-source-manifest.json",
+      "sha256": "ec1e6bbe4081249adec61ce62c36067741ceb6097ddac3015573fa7608d4d04f"
+    },
+    {
+      "path": "assets/reference/battle-hud/current-embedded-images-source-manifest.json",
+      "sha256": "fa26f28d56b17f296b79439128eb748aac38d054c643d391f5fe57ac05f87210"
+    },
+    {
+      "path": "assets/reference/battle-hud/current-native-speed-integration-source-manifest.json",
+      "sha256": "c38e92fd9d631d5829b40cc70baa716881ff818d2bb2819081a4a3715bf59f94"
+    },
+    {
+      "path": "assets/reference/battle-hud/world-damage-source-manifest.json",
+      "sha256": "b38d5a81fd866f6f148fca0a50c2a80368503e613d7df6ea6bc298677a312c52"
+    }
+  ],
+  "consumer_receipts": [
+    {
+      "path": "assets/reference/npc-icons-source-manifest.json",
+      "sha256": "47d3e148df013d84e97cc8e6591cb5011bc3c0e0d4ff007bacca89b30b4308fc"
+    },
+    {
+      "path": "assets/reference/battle-hud/npc-portraits-source-manifest.json",
+      "sha256": "0381b04451d9fef525807b4fa6879e51de516a590bcdb4766fbf74a52b6d1a8f"
+    },
+    {
+      "path": "assets/reference/partner-npc-icons-source-manifest.json",
+      "sha256": "a26058a8c8ced444cbffa45cdfeebaaf011f9c25395c3a2295a0b7fe2b5f3694"
+    },
+    {
+      "path": "assets/reference/battle-hud/current-images-source-manifest.json",
+      "sha256": "02b4f681e284f18e9c9a10d55c33131c09d3bc0171b7fb8129f2ea5e20645862"
+    },
+    {
+      "path": "assets/reference/battle-hud/status-item-source-manifest.json",
+      "sha256": "cfe60d1aac0c5132c69624540ef213f3d1fb00fba855a02eb9a9c17d14dfc430"
+    },
+    {
+      "path": "assets/reference/battle-hud/current-world-tip-images-source-manifest.json",
+      "sha256": "61e4772cd9ab0bf3aa2a1866b257f368ee7de421b6ef4171e6bf2add66e9492f"
+    },
+    {
+      "path": "assets/reference/battle-hud/current-round-title-images-source-manifest.json",
+      "sha256": "c31ae6267b2f1cadad3d9e3534f5b230e979da385b398d201577dd0db33245a3"
+    },
+    {
+      "path": "assets/reference/battle-hud/current-embedded-images-source-manifest.json",
+      "sha256": "22c0ddcdb7be3dfe6e018d234c8f79d0930dbff384342a759bc42eb9789081ef"
+    },
+    {
+      "path": "assets/reference/battle-hud/current-native-speed-integration-source-manifest.json",
+      "sha256": "b2698c7047eea6bbfe7e519b534921660f06467031d24433327f7a1491589c41"
+    },
+    {
+      "path": "assets/reference/battle-hud/world-damage-source-manifest.json",
+      "sha256": "80304a19743ed3c92c6b94bee461deeb7801257029c005ea494825d5c5ea6770"
+    }
+  ]
+}
