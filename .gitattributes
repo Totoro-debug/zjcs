@@ -447,3 +447,15 @@ unity/Assets/Official/Combat/FrenzyTotemActor/** -text whitespace=cr-at-eol,-bla
 unity/Assets/Official/Combat/FrenzyTotemActor.meta -text whitespace=cr-at-eol,-blank-at-eol
 unity/Assets/Official/Combat/FrenzyTotemStatusGraphs/** -text whitespace=cr-at-eol,-blank-at-eol
 unity/Assets/Official/Combat/FrenzyTotemStatusGraphs.meta -text whitespace=cr-at-eol,-blank-at-eol
+
+# Current native system-message payloads retain exact bytes and use existing LFS.
+unity/Assets/Game/Runtime/Official/SystemMessages/** text eol=crlf whitespace=cr-at-eol
+unity/Assets/Game/Runtime/Official/SystemMessages.meta text eol=crlf
+unity/Assets/Official/Shared/SystemMessages/** text eol=crlf whitespace=cr-at-eol,-blank-at-eol
+unity/Assets/Official/Shared/SystemMessages.meta text eol=crlf
+unity/Assets/Official/Shared/SystemMessages/Dependencies/Fonts/*.asset filter=lfs diff=lfs merge=lfs -text
+unity/Assets/Official/Shared/SystemMessages/Dependencies/Fonts/*.ttf filter=lfs diff=lfs merge=lfs -text
+unity/Assets/Official/Shared/SystemMessages/Dependencies/Fonts/*.TTF filter=lfs diff=lfs merge=lfs -text
+unity/Assets/Official/Shared/SystemMessages/Dependencies/Fonts/*.otf filter=lfs diff=lfs merge=lfs -text
+unity/Assets/Official/Shared/SystemMessages/Dependencies/Images/*.texture2d.asset filter=lfs diff=lfs merge=lfs -text
+assets/reference/battle-hud/current-system-message-source-manifest.json text eol=crlf
