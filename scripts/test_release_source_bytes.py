@@ -1,0 +1,59 @@
+import hashlib
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from release_source_bytes import prepare
+
+
+class ReleaseSourceBytesTests(unittest.TestCase):
+    def setUp(self):
+        validation = Path(__file__).resolve().parents[1] / 'output/validation'
+        validation.mkdir(parents=True, exist_ok=True)
+        self.temporary = tempfile.TemporaryDirectory(prefix='source-bytes-', dir=validation)
+        self.addCleanup(self.temporary.cleanup)
+        self.source = Path(self.temporary.name) / 'source'
+        self.quality_path = 'unity/Assets/Game/Resources/Combat/battle-skill-qualities.json'
+        self.quality_bytes = b'{"manifest":"911_156995","items":[{"itemId":10078,"quality":2}]}\r\n'
+        gradient = b'{}\n'
+        self.write('unity/Assets/Official/Skills/skill-quality-gradient.json', gradient)
+        self.write_json('unity/Assets/Official/Skills/source-manifest.json', {
+            'files': [{'path': 'Assets/Official/Skills/skill-quality-gradient.json',
+                       'sha256': self.digest(gradient), 'bytes': len(gradient)}]})
+        self.write('unity/Assets/Official/Equipment/Runtime/equipment-runtime-rules.json', gradient)
+        self.write_json('unity/Assets/Official/Equipment/Runtime/source-manifest.json', {
+            'output': {'sha256': self.digest(gradient), 'bytes': len(gradient)}})
+        self.write_json('assets/reference/skill-ui-native-data-source-manifest.json', {'inputs': []})
+        self.write_json('unity/Assets/Game/Resources/Combat/battle-skill-qualities-source-manifest.json', {
+            'manifest': '911_156995', 'output_sha256': self.digest(self.quality_bytes)})
+
+    @staticmethod
+    def digest(raw):
+        return hashlib.sha256(raw).hexdigest()
+
+    def write(self, relative, raw):
+        path = self.source / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(raw)
+
+    def write_json(self, relative, value):
+        self.write(relative, json.dumps(value).encode('utf8'))
+
+    def test_archived_quality_payload_recovers_exact_receipted_bytes(self):
+        self.write(self.quality_path, self.quality_bytes.replace(b'\r\n', b'\n'))
+        prepare(self.source)
+        self.assertEqual((self.source / self.quality_path).read_bytes(), self.quality_bytes)
+        prepare(self.source)
+        self.assertEqual((self.source / self.quality_path).read_bytes(), self.quality_bytes)
+
+    def test_changed_quality_content_is_rejected_without_rewriting_it(self):
+        changed = self.quality_bytes.replace(b'"quality":2', b'"quality":3')
+        self.write(self.quality_path, changed)
+        with self.assertRaisesRegex(ValueError, 'Source bytes cannot be recovered'):
+            prepare(self.source)
+        self.assertEqual((self.source / self.quality_path).read_bytes(), changed)
+
+
+if __name__ == '__main__':
+    unittest.main()

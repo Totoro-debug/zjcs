@@ -40,6 +40,8 @@ def prepare(source):
     add(gradient['path'], gradient['sha256'], gradient['bytes'])
     equipment = json.loads((project / 'Assets/Official/Equipment/Runtime/source-manifest.json').read_bytes())['output']
     add('Assets/Official/Equipment/Runtime/equipment-runtime-rules.json', equipment['sha256'], equipment['bytes'])
+    qualities = json.loads((project / 'Assets/Game/Resources/Combat/battle-skill-qualities-source-manifest.json').read_bytes())
+    add('Assets/Game/Resources/Combat/battle-skill-qualities.json', qualities['output_sha256'])
     ui = json.loads((source / 'assets/reference/skill-ui-native-data-source-manifest.json').read_bytes())
     for row in ui['inputs']:
         add(row['path'], row['sha256'], row['bytes'])
