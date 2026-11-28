@@ -226,7 +226,7 @@ private long PieceScore(PanelItemInfo itemInfo, ItemComparerType comparerType)
 	}
     private static long InfoScore(PanelItemInfo itemInfo,ItemComparerType comparerType)
         =>comparerType==ItemComparerType.Quality?(long)itemInfo.Quality:throw new InvalidOperationException("Unexpected original default info key.");
-private static int Compare<T>(T x,T y,Func<T,ItemComparerType,long> GetScore, List<(ItemComparerType comparerType, ComparerOrderType orderType)> priorityList)
+internal static int Compare<T>(T x,T y,Func<T,ItemComparerType,long> GetScore, List<(ItemComparerType comparerType, ComparerOrderType orderType)> priorityList)
 	{
 		foreach (var priority in priorityList)
 		{

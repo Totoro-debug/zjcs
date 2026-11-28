@@ -1,0 +1,180 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/911_156995/code-manifest.json": "a47317188c8d1f947b56ff1af73b4cd811a079860799915cf9103603afc200e9",
+    ".tools/source-packages/current/911_156995/client-decompilation-manifest.json": "d18ccfe361df375cbea9f8e44a40f67e76bf0b0af3e49533376b21d6aa95e9d5",
+    ".tools/source-packages/current/911_156995/official-code/client-source/TreasureElementTab.cs": "ede800f3f29a9f2fef417c7456c7216fa9093829534dfaa0ddc8a60ceb9fe11a",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/TreasureComparer.cs": "0a9cb75256e1507a13fe30cd8840ad3884ce26973adcd326267caee224a1d3a3",
+    ".tools/source-packages/current/911_156995/official-code/common-source/ItemComparerBase.cs": "7dce0e79a3d6aecea20f56c7c323d9c609213ba482f76202f667a971d48080c0",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/LanguageUtils.cs": "9247a48d4b6bc6616ca676576ffdc7898e4c74b44aace89fb36f000a910d24b3",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/EnumExt.cs": "18d5c4c77471eaaebc8847307295026e4c15162ae50f0c32468cfe4a941ef680",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/PropType.cs": "265a81dbeab87b90e3a1c1423884610ed43ea9b535e488e20de0e0c41f9831b0",
+    ".tools/source-packages/current/911_156995/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/911_156995/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "unity/Assets/Game/Resources/Treasure/treasure-properties.json": "ee5488f919742755427c5a27f56a1e0fd673f26e2a705946a23c5cbd43344e8d",
+    "assets/reference/treasure-properties-source-manifest.json": "e82033034a7492c0f0e20cac989514c429319cbd5a4c10222c883151e998e4cd",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/ProfessionPropertyType.cs": "9f8ee28264c3fff2b420a5a0b4b6075940736ee7cd5f205ba344497681b8ea9d",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/Quality.cs": "872b3d959d28c2458c804d03f15760ecdb156ef99d478f2f6a165cccdc7c7388",
+    "unity/Assets/Game/Runtime/Official/PartnersUI/Quality.cs": "af865e9a292f6ee1c2221dd3a55eef5bd98c95b29ecb1a1ee377f6de3903edf2",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/Quality.cs": "5d309081493dd97b6cf42c4c995092abcd427ca4ae9efa0259c3af9e57401fa3",
+    "scripts/templates/treasure_panel/ITreasureElementListServices.cs": "15ef65e567f48ac4ae8f5cf47dd71e8759569b14679632255b20337c1b8ed37e",
+    "scripts/templates/treasure_panel/ITreasureElementComparerSource.cs": "a8ada1bf7109612a25584558caf2e4e47272388e4dac6a54d40f9c2e4ff70afc",
+    "scripts/prepare_treasure_element_list.py": "58f6665dad202ee990bf7967097145cf8bf1b1758313a1fdaa0c017b79d74c1f",
+    "scripts/prepare_treasure_panel_data.py": "f9a1315ec73109aa79379b7e3a71b845e0bbf3a9bc093c968f66e2e9769f8cf3",
+    "scripts/prepare_treasure_panel_controls.py": "4de2ebacebea90b86daf892a31cf05ca9a91fa63bb7ac2a124f862b1fb9c7b17"
+  },
+  "priorities": {
+    "TreasurePanelComparerPropPriorityList": [
+      [
+        "Prop",
+        "Asc"
+      ],
+      [
+        "Quality",
+        "Desc"
+      ],
+      [
+        "Star",
+        "Desc"
+      ],
+      [
+        "ClassId",
+        "Desc"
+      ]
+    ],
+    "AscTreasurePanelComparerPropPriorityList": [
+      [
+        "Prop",
+        "Desc"
+      ],
+      [
+        "Quality",
+        "Desc"
+      ],
+      [
+        "Star",
+        "Desc"
+      ],
+      [
+        "ClassId",
+        "Desc"
+      ]
+    ],
+    "TreasurePanelComparerLevelPriorityList": [
+      [
+        "Quality",
+        "Desc"
+      ],
+      [
+        "Star",
+        "Desc"
+      ],
+      [
+        "ClassId",
+        "Desc"
+      ]
+    ],
+    "AscTreasurePanelComparerLevelPriorityList": [
+      [
+        "Quality",
+        "Desc"
+      ],
+      [
+        "Star",
+        "Desc"
+      ],
+      [
+        "ClassId",
+        "Desc"
+      ]
+    ],
+    "TreasurePanelComparerQualityPriorityList": [
+      [
+        "Quality",
+        "Desc"
+      ],
+      [
+        "CanActive",
+        "Asc"
+      ],
+      [
+        "CanMerge",
+        "Asc"
+      ],
+      [
+        "CanUpgrade",
+        "Desc"
+      ],
+      [
+        "CanWakeUp",
+        "Desc"
+      ],
+      [
+        "Active",
+        "Desc"
+      ],
+      [
+        "Star",
+        "Desc"
+      ],
+      [
+        "ClassId",
+        "Desc"
+      ]
+    ],
+    "AscTreasurePanelComparerQualityPriorityList": [
+      [
+        "Quality",
+        "Asc"
+      ],
+      [
+        "CanActive",
+        "Asc"
+      ],
+      [
+        "CanMerge",
+        "Asc"
+      ],
+      [
+        "CanUpgrade",
+        "Desc"
+      ],
+      [
+        "CanWakeUp",
+        "Desc"
+      ],
+      [
+        "Active",
+        "Desc"
+      ],
+      [
+        "Star",
+        "Desc"
+      ],
+      [
+        "ClassId",
+        "Desc"
+      ]
+    ]
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/TreasurePanelUI/ITreasureElementListServices.cs": "15ef65e567f48ac4ae8f5cf47dd71e8759569b14679632255b20337c1b8ed37e",
+    "unity/Assets/Game/Runtime/Official/TreasurePanelData/ITreasureElementComparerSource.cs": "a8ada1bf7109612a25584558caf2e4e47272388e4dac6a54d40f9c2e4ff70afc",
+    "unity/Assets/Game/Runtime/Official/TreasurePanelData/OfficialTreasurePanelComparer.cs": "6903a24342317ec16bf41de063e2f383ce37553ed0e6e472a548085ad554fb6e",
+    "unity/Assets/Game/Runtime/Official/TreasurePanelUI/TreasureElementList.cs": "65c9b3fad6882dfeda98d53ca44002d2339dcdc3331baf2de356277175ccdc45",
+    "unity/Assets/Game/Runtime/Official/TreasurePanelUI/ITreasureElementListServices.cs.meta": "e0afc61c27e892180d4320bd6f480a9caebf11bc64077c48166a4163a0c60b27",
+    "unity/Assets/Game/Runtime/Official/TreasurePanelData/ITreasureElementComparerSource.cs.meta": "e61f2e9ee2f2811477a11811472716e519c55c8d0dd6ec098953b0d11baa8311",
+    "unity/Assets/Game/Runtime/Official/TreasurePanelData/OfficialTreasurePanelComparer.cs.meta": "288156302744c8247ad52eb512a3a12918a93ff13081904038971c53c8587cfd",
+    "unity/Assets/Game/Runtime/Official/TreasurePanelUI/TreasureElementList.cs.meta": "0b251894ccea8712ec158fa1883f5f728662533c8e0d36ee938ae31699eaeb54"
+  },
+  "adaptations": [
+    "Complete element list source/filter/sort/group bodies composed separately from the page lifecycle.",
+    "Preserve primary-only reversal, callback order, absent item score, language-suffix fallback and input-list aliasing.",
+    "Bridge the existing shared quality enum by numeric value; retain original property enum names in language keys.",
+    "Reuse the original common comparison loop and existing property/configuration/player owners."
+  ],
+  "runtime_bindings": {
+    "unity/Assets/Game/Runtime/Offline/TreasureUI/OfflineTreasureElementListServices.cs": "463a2e152cba075ca146d8e0ead5119905e186621cc7520483c71abcd1661fb1",
+    "unity/Assets/Game/Runtime/Offline/TreasureUI/OfflineTreasureElementListServices.cs.meta": "a8e0c64f87f48a698c254a2eea44a6434c42a98abf702c439a7aa09dfece9f19"
+  }
+}

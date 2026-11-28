@@ -148,7 +148,7 @@ def build():
     # Keep the source's comparison loop, subtraction and sign conversion, including null-item scoring.
     loop = original_method(base, 'protected int Comparer(PlayerItemDataWrap x, PlayerItemDataWrap y,')
     loop = loop.replace('protected int Comparer(PlayerItemDataWrap x, PlayerItemDataWrap y,',
-        'private static int Compare<T>(T x,T y,Func<T,ItemComparerType,long> GetScore,')
+        'internal static int Compare<T>(T x,T y,Func<T,ItemComparerType,long> GetScore,')
     result = original_method(base, 'public static int ComparerResult(')
     result = re.sub(r'\t\tdefault:\s*\{.*?\n\t\t\}',
         '\t\tdefault: UnityEngine.Debug.LogError("unsupport comparerOrderType : " + type); return 0;', result, flags=re.S)
