@@ -31,6 +31,7 @@ public sealed class CurrentBattleSpeedNativeValidationRunner:MonoBehaviour
     static void Require(bool value,string detail){if(!value)throw new InvalidOperationException(detail);}
     IEnumerator Check()
     {
+        var catalog=CurrentBattleSpeedContextChecks.Run();
         float oldScale=Time.timeScale;
         var host=new GameObject("Current speed source state");
         var canvasObject=new GameObject("Native speed canvas",typeof(RectTransform),typeof(Canvas),typeof(CanvasScaler),typeof(GraphicRaycaster));
@@ -44,7 +45,7 @@ public sealed class CurrentBattleSpeedNativeValidationRunner:MonoBehaviour
             camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=new Color(.05f,.07f,.09f);camera.targetTexture=target;
             var canvas=canvasObject.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceCamera;canvas.worldCamera=camera;canvas.planeDistance=1;
             var scaler=canvasObject.GetComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;scaler.referenceResolution=new Vector2(720,1280);scaler.matchWidthOrHeight=.5f;
-            var state=new State();var fight=host.AddComponent<CurrentSpeedNativeFight>();fight.Value=state;
+            var state=new State(catalog);var fight=host.AddComponent<CurrentSpeedNativeFight>();fight.Value=state;
             state.Fight=fight;var root=new Root(state);
             var prefab=Resources.Load<GameObject>("Combat/Speed/FightMainPanelSpeedUI");Require(prefab!=null,"Complete current native speed prefab loads");
             instance=Object.Instantiate(prefab,canvasObject.transform,false);
@@ -77,11 +78,11 @@ public sealed class CurrentBattleSpeedNativeValidationRunner:MonoBehaviour
             Require(animators.Single(v=>v.gameObject==instance).GetCurrentAnimatorStateInfo(0).IsName("GamePanel_SpeedIcon_SpeedUp"),"StateSwitcher managed reference drives the original speed-up controller state");
             Canvas.ForceUpdateCanvases();Capture(camera,button.transform as RectTransform,target,"current-native-speed-up.png");
             state.Limited=true;state.OnTeamUpdate.Invoke();int before=state.RequestCount;click();
-            Require(itemUI.LockedGO.activeSelf && state.RequestCount==before && state.Message=="limit:accelerate","Official function restriction precedes the other click guards");
-            state.Limited=false;state.Team=new object();state.OnTeamUpdate.Invoke();click();Require(state.Message=="ui_game_speed_ui_tip_text","Real-team restriction uses its source message");
+            Require(itemUI.LockedGO.activeSelf && state.RequestCount==before && state.Message==catalog.GetTextFormated("function_limit_level",5),"Official function restriction precedes the other click guards");
+            state.Limited=false;state.Team=new object();state.OnTeamUpdate.Invoke();click();Require(state.Message==catalog.GetText("ui_game_speed_ui_tip_text"),"Real-team restriction uses its source message");
             state.Team=null;state.Member=true;state.OnTeamUpdate.Invoke();click();Require(state.ErrorId==6105,"Member restriction retains its original error");
-            state.Member=false;state.Stage.Join=true;state.OnTeamUpdate.Invoke();click();Require(state.Message=="ui_game_speed_tip_join_cause_text","Join-in-middle restriction retains its source message");
-            state.Stage.Join=false;state.Match=true;state.OnTeamUpdate.Invoke();click();Require(state.Message=="ui_game_speed_change_tip_in_match_text","Match restriction precedes normal switching");
+            state.Member=false;state.Stage.Join=true;state.OnTeamUpdate.Invoke();click();Require(state.Message==catalog.GetText("ui_game_speed_tip_join_cause_text"),"Join-in-middle restriction retains its source message");
+            state.Stage.Join=false;state.Match=true;state.OnTeamUpdate.Invoke();click();Require(state.Message==catalog.GetText("ui_game_speed_change_tip_in_match_text"),"Match restriction precedes normal switching");
             state.Match=false;state.TeamChallenge=true;state.OnTeamUpdate.Invoke();before=state.RequestCount;click();Require(state.RequestCount==before,"Team challenge suppresses switching");
             state.TeamChallenge=false;state.OnTeamUpdate.Invoke();state.Clicked=true;state.MaxSeen=2;state.EmitBlackboard();Require(!dot.IsShow,"Clicked red dot stays hidden when the best unlocked speed was seen");
             state.MaxSeen=1;state.EmitBlackboard();Require(dot.IsShow,"Higher currently unlocked speed restores the red dot");
@@ -141,8 +142,10 @@ public sealed class CurrentBattleSpeedNativeValidationRunner:MonoBehaviour
         IBattleSpeedPlayerGame,IBattleSpeedRoleCharacter,IBattleSpeedCharacter,IBattleSpeedConditions,IBattleSpeedLanguage,
         IBattleSpeedMessages,IBattleSpeedRequests,IBattleSpeedGamePlayManager,IBattleSpeedTipDotSystem,IBattleSpeedAudio
     {
-        public State()
+        readonly Zjcs.Offline.BattleSpeedUI.OfflineBattleSpeedCatalog catalog;
+        public State(Zjcs.Offline.BattleSpeedUI.OfflineBattleSpeedCatalog catalog)
         {
+            this.catalog=catalog;
             var source=SourceCurrentSpeedData.Create();Speeds=source.Speeds;SpeedUIs=source.SpeedUIs;
             PlayModeSpeeds=source.PlayModeSpeeds.Select(m=>new BattleSpeedMode{Type=(GamePlayModeType)m.Type,Speeds=m.Speeds.Select(e=>new BattleSpeedEntry{SpeedIndex=e.SpeedIndex,Conditions=e.Conditions}).ToList()}).ToList();
         }
@@ -153,7 +156,7 @@ public sealed class CurrentBattleSpeedNativeValidationRunner:MonoBehaviour
         public long StageId=>1;public FightCreateModeType FightCreateMode=>Match?FightCreateModeType.Match:(FightCreateModeType)0;
         public IBattleSpeedStageInfo StageInfo=>Stage;IBattleHudStageInfo IBattleHudFightComponent.StageInfo=>Stage;
         public bool HasFightRoot=>true;public IBattleSpeedPlayer MainPlayer=>this;public object MainTeam=>Team;public IBattleSpeedPlayers Players=>this;
-        public IBattleSpeedSettings Settings=>this;public IBattleSpeedStages Stages=>this;public IBattleSpeedModes Modes=>this;public IBattleSpeedLanguage Language=>this;
+        public IBattleSpeedSettings Settings=>catalog;public IBattleSpeedStages Stages=>this;public IBattleSpeedModes Modes=>this;public IBattleSpeedLanguage Language=>catalog;
         public IBattleSpeedMessages Messages=>this;public IBattleSpeedRequests Requests=>this;public IBattleSpeedFightRoot FightRoot=>this;public IBattleSpeedGamePlayManager GamePlay=>this;
         public IBattleSpeedTipDotSystem TipDots=>this;public IBattleSpeedAudio Audio=>this;public float MaxSpeed=>50;
         public bool TryGet(long id,out IBattleSpeedStageInfo info){info=Stage;return true;}public bool IsTeamChallengeStage(StageType type)=>TeamChallenge;public bool IsDomainTeamChallengeStage(StageType type)=>false;

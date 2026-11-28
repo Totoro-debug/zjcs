@@ -14,19 +14,26 @@ def fingerprint(proof):
     data=dict(outputs=[dict(path=r['path'],sha256=r['sha256']) for r in proof['outputs']+proof['scripts']['outputs']],
         shared=proof['shared_resources'],fixture=hashlib.sha256(fixture.read_bytes()).hexdigest(),
         editor=hashlib.sha256(template.read_bytes()).hexdigest())
+    context=proof.get('context')
+    if context is not None:
+        data['context']=dict(outputs=[dict(path=r['path'],sha256=r['sha256'])for r in context['outputs']],
+            reference=context['reference'],fixture=hashlib.sha256((ROOT/'scripts/fixtures/current_battle_speed_context_checks.cs').read_bytes()).hexdigest())
     return hashlib.sha256(json.dumps(data,sort_keys=True).encode()).hexdigest()
 
 
 def prepare(work):
     work=work_directory(work);project=work/'movement-effects-unity'
     proof=json.loads((work/'current-speed-ui-native-source-manifest.json').read_bytes())
-    for row in proof['outputs']+proof['scripts']['outputs']:
+    context=json.loads((work/'current-speed-context-source-manifest.json').read_bytes());proof['context']=context
+    for row in proof['outputs']+proof['scripts']['outputs']+context['outputs']:
         source=ROOT/row['staged'];target=project/Path(row['path']).relative_to('unity');target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,target)
     target=project/'Assets/Game/Validation/CurrentNativeSpeed';target.mkdir(parents=True,exist_ok=True)
     shutil.copyfile(ROOT/'scripts/fixtures/current_battle_speed_native_validation.cs',target/'CurrentBattleSpeedNativeValidationRunner.cs')
+    shutil.copyfile(ROOT/'scripts/fixtures/current_battle_speed_context_checks.cs',target/'CurrentBattleSpeedContextChecks.cs')
+    shutil.copyfile(ROOT/context['reference']['path'],target/'OriginalSpeedContextReference.cs')
     (target/'CurrentNativeSpeedValidation.asmdef').write_text(json.dumps(dict(name='CurrentNativeSpeedValidation',references=[
         'Zjcs.Official.BattleSpeedUI','Zjcs.Official.BattleHudUI','Zjcs.Official.WorldUI','Zjcs.Official.ProfessionUI',
-        'Zjcs.Official.World.NativeLabelUI','CurrentSpeedValidation','Unity.ugui','Unity.TextMeshPro']),indent=2)+'\n',encoding='utf-8')
+        'Zjcs.Official.World.NativeLabelUI','Zjcs.Offline.BattleSpeedUI','CurrentSpeedValidation','Unity.ugui','Unity.TextMeshPro']),indent=2)+'\n',encoding='utf-8')
     template=(ROOT/'scripts/fixtures/current_battle_speed_unity_validation_editor.cs').read_text('utf-8-sig')
     template=template.replace('CurrentBattleSpeedUnityValidation','CurrentBattleSpeedNativeValidation').replace('speed-ui-','native-speed-ui-')
     template=template.replace('new Result{passed=failure==null,error=failure}',

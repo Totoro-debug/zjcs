@@ -436,3 +436,8 @@ assets/reference/battle-hud/current-speed-ui-native-source-manifest.json text eo
 # Preserve original Water Spirit actor payload bytes and serialized empty fields.
 unity/Assets/Official/Combat/WaterSummonActor/** -text whitespace=cr-at-eol,-blank-at-eol
 unity/Assets/Official/Combat/WaterSummonActor.meta -text whitespace=cr-at-eol,-blank-at-eol
+
+# Current speed context payloads retain their verified CRLF bytes.
+unity/Assets/Game/Runtime/Offline/BattleSpeedUI/** text eol=crlf whitespace=cr-at-eol
+unity/Assets/Game/Runtime/Offline/BattleSpeedUI.meta text eol=crlf
+assets/reference/battle-hud/current-speed-context-source-manifest.json text eol=crlf
