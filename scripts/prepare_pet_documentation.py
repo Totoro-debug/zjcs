@@ -78,6 +78,11 @@ TABLES = ("pet", "pet_evolution", "skill", "item", "game_settings", "npc_pet",
 PHASES = {1: "Childhood", 2: "Adulthood", 3: "CompleteForm"}
 TYPES = {0: "Attacker", 1: "Tank", 2: "Assistance"}
 QUALITIES = {3: "Purple", 4: "Orange", 5: "Gold"}
+COMMON_MIGRATION_ROWS = (
+    "| 整体是否完成 | 未完成；尚无本只从正常获取、养成到战斗及读档的完整交付结论。 |",
+    "| 数值 | 品质、类型、等级属性组、技能培养及能力树配置已有本地载荷，公共属性与战力计算已接入；全部培养档位及实战数值仍待逐只比对。 |",
+    "| 养成与存档 | 已有持有、技能方案装配、随行及培养字段的本地保存结构；喂养、进化、潜力、能力树、改名和重置的完整正式入口与读档仍未完成。 |",
+)
 
 
 def acquisition(pet, data, text):
@@ -200,6 +205,7 @@ def render(data, text):
              "按所选官方 APK 及已下载配套官方资源中的幻兽、进化、技能和简体中文配置整理，每只幻兽单独成章；各输入的实际来源分别记录在来源凭据中。保留幼年与成年援护的配置差异，战斗技能同时记录本体主动、被动及另行配置的附加技能。仅移除颜色、下划线等显示标记，技能原文中的固定数值保持不变。", "",
              "获取方式记录客户端可证实的奖励和候选关系，不表示限时活动目前开放。约尔德拉为 NPC 关联幻兽，也保留其可提取资料；未将其写成可由玩家抽取的幻兽。", "",
              "迁移详情分别说明资源接入、规则配置和正式流程的边界；配置已收录不能据此判定整只迁移完成。养成及单机约定见[幻兽系统](pets.md)，结缘和兑换的共用实现见[幻兽结缘](../city-and-home/functions/pet-gacha.md)。", ""]
+    lines += ["## 共用迁移范围", "", "| 项目 | 迁移详情 |", "| --- | --- |", *COMMON_MIGRATION_ROWS, "", "## 幻兽目录", ""]
     for pet in data["pet"]:
         ident = pet["ClassId"]
         lines.append(f'- [{cell(text(f"pet_{ident}_name"))}](#pet-{ident})')
@@ -253,13 +259,11 @@ def render(data, text):
             if source_evidence["npc_ids"]:
                 get_status = "仅证实 NPC 关联；NPC 援护与存档恢复仍待完整流程验证，未配置玩家日常获取。"
             note = "\n".join(["| 项目 | 迁移详情 |", "| --- | --- |",
-                "| 整体是否完成 | 未完成；尚无本只从正常获取、养成到战斗及读档的完整交付结论。 |",
                 "| 美术资源 | " + art + " |",
                 "| 技能 | 援护与" + ("实体化、战斗主动／被动" if entity_ids else "幼年战斗关联") + "配置已收录，公共战斗执行已接入部分规则；逐技能触发时机、状态组合与完整演出仍待验证。 |",
-                "| 数值 | 品质、类型、等级属性组、技能培养及能力树配置已有本地载荷，公共属性与战力计算已接入；全部培养档位及实战数值仍待逐只比对。 |",
-                "| 获取方式 | " + get_status + "碎片合成配方已收录，正常合成入口及持有状态仍待验证。 |",
-                "| 养成与存档 | 已有持有、技能方案装配、随行及培养字段的本地保存结构；喂养、进化、潜力、能力树、改名和重置的完整正式入口与读档仍未完成。 |"])
-        for required in ("整体是否完成", "美术资源", "技能", "数值", "获取方式", "养成与存档"):
+                "| 获取方式 | " + get_status + "碎片合成配方已收录，正常合成入口及持有状态仍待验证。 |"])
+        note = "\n".join(line for line in note.splitlines() if line not in COMMON_MIGRATION_ROWS)
+        for required in ("美术资源", "技能", "获取方式"):
             if f"| {required} |" not in note:
                 raise ValueError(f"Missing migration detail for pet {ident}: {required}")
         lines += ["### 迁移详情", "", note, ""]
@@ -291,7 +295,7 @@ def build(write=False):
                           selected_rows_sha256=sha("\n".join(re.search(
                               r'^\| <a id="' + re.escape(anchor) + r'"></a>.*$', glossary, re.M)[0]
                               for anchor in terms).encode("utf8")))],
-            conversion="Decode selected source tables and Chinese strings. Preserve official wording and phase-specific skills; resolve Entry, PetEntity and PetEnergyEntry hyperlinks. Preserve maintained migration detail tables on regeneration. Acquisition describes configured candidates, not current event availability.")
+            conversion="Decode selected source tables and Chinese strings. Preserve official wording and phase-specific skills; resolve Entry, PetEntity and PetEnergyEntry hyperlinks. Keep shared migration rows in the catalogue introduction and preserve per-pet overrides on regeneration. Acquisition describes configured candidates, not current event availability.")
         for path, content in outputs.items():
             if write:
                 path.write_bytes(content.encode("utf8"))
