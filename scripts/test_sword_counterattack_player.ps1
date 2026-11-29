@@ -40,7 +40,7 @@ try {
         $env:ZJCS_DIRECTIONAL_SKILL_FACING=$direction
         $env:ZJCS_SWORD_COUNTERATTACK_SHIELD=$(if($mode -eq 'shield'){'1'}else{'0'})
         $process=Start-UnityOnInternalDisplay -Editor $executable -ArgumentList @(
-            '-screen-fullscreen','0','-screen-width','675','-screen-height','1463',
+            '-screen-fullscreen','0','-screen-width','675','-screen-height','1463','-muteAudio',
             '-logFile',('"'+(Join-Path $run 'player.log')+'"'),'--zjcs-validate-skills',('"'+$run+'"'))
         $process.PriorityClass='BelowNormal'
         while(-not $process.WaitForExit(30000)){Write-Output "Running counterattack $mode $direction : $run"}

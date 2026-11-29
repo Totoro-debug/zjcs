@@ -37,7 +37,7 @@ try {
         $env:ZJCS_VALIDATION_DIR=$run
         $env:ZJCS_ACTIVE_LOADOUT_MODE=$mode
         $log=Join-Path $run 'runtime.log'
-        $arguments=@('-logFile',('"'+$log+'"'))
+        $arguments=@('-muteAudio','-logFile',('"'+$log+'"'))
         if($PSCmdlet.ParameterSetName -eq 'Play'){
             $arguments+=@('-projectPath',('"'+$projectPath+'"'))
         } else {
