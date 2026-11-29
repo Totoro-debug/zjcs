@@ -114,6 +114,7 @@ def prepare_compile(work):
     shutil.copyfile(ROOT / 'unity/ProjectSettings/ProjectVersion.txt', settings / 'ProjectVersion.txt')
     editor = project / 'Assets/Editor'
     editor.mkdir(exist_ok=True)
+    shutil.copyfile(ROOT / 'scripts/fixtures/initial_character_profile_validation.cs', editor / 'InitialCharacterProfileValidation.cs')
     (editor / 'InitialMainlineCompileCheck.cs').write_text(
         'public static class InitialMainlineCompileCheck { public static void Run() { '
         'UnityEngine.Debug.Log("INITIAL_MAINLINE_COMPILE_PASSED"); UnityEditor.EditorApplication.Exit(0); } }', 'utf8')

@@ -1609,7 +1609,7 @@ namespace Zjcs.Offline.Progression
 
         private static bool ValidateWardrobe(OfflineWardrobeProgress wardrobe, List<OfflineItemStack> inventory)
         {
-            if (wardrobe.Sex < 0 || wardrobe.Sex > 1 || wardrobe.Profession <= 0
+            if (wardrobe.Sex < 0 || wardrobe.Sex > 1 || wardrobe.Profession < 0
                 || wardrobe.FashionExperience < 0 || wardrobe.WornTitleId < 0
                 || wardrobe.AppearanceLevel < 0
                 || wardrobe.BaseSkins.Count > 64 || wardrobe.WornSkins.Count > 64
