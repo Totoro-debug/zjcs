@@ -173,6 +173,77 @@ class SnapshotTests(unittest.TestCase):
         for name in ('', '.', 'source/unity/Assets/Native/other.cs'):
             self.assertEqual(checked_path(root, name, verified), root / name)
 
+    def prepare_working_lfs_payload(self):
+        payload = b'original native texture\0' * 100
+        digest = hashlib.sha256(payload).hexdigest()
+        asset = self.asset.with_name('WorkingTexture.asset')
+        asset.write_bytes(('version https://git-lfs.github.com/spec/v1\n'
+                           f'oid sha256:{digest}\nsize {len(payload)}\n').encode())
+        self.commit('working texture pointer')
+        asset.write_bytes(payload)
+        return asset, payload
+
+    def test_first_export_reuses_verified_working_lfs_without_smudge(self):
+        asset, payload = self.prepare_working_lfs_payload()
+        original_run = subprocess.run
+
+        def run(arguments, *args, **kwargs):
+            if arguments[-2:] == ['lfs', 'smudge']:
+                raise AssertionError('Verified working payload must not start Git LFS')
+            return original_run(arguments, *args, **kwargs)
+
+        with patch('committed_unity_snapshot.subprocess.run', side_effect=run):
+            root = snapshot(self.repository, self.workspace)
+        self.assertEqual((root / asset.relative_to(self.repository)).read_bytes(), payload)
+        self.assertEqual(asset.read_bytes(), payload)
+
+    def test_same_size_modified_working_payload_is_not_reused(self):
+        asset, payload = self.prepare_working_lfs_payload()
+        asset.write_bytes(b'x' * len(payload))
+        original_run = subprocess.run
+
+        def run(arguments, *args, **kwargs):
+            if arguments[-2:] == ['lfs', 'smudge']:
+                raise RuntimeError('Committed payload restoration is required')
+            return original_run(arguments, *args, **kwargs)
+
+        with patch('committed_unity_snapshot.subprocess.run', side_effect=run):
+            with self.assertRaisesRegex(RuntimeError, 'restoration is required'):
+                snapshot(self.repository, self.workspace)
+        self.assertEqual(asset.read_bytes(), b'x' * len(payload))
+
+    def test_working_payload_changed_during_copy_is_rejected(self):
+        asset, payload = self.prepare_working_lfs_payload()
+
+        def copy(source, target):
+            Path(target).write_bytes(b'x' * len(payload))
+
+        with patch('committed_unity_snapshot.shutil.copyfile', side_effect=copy):
+            with self.assertRaisesRegex(ValueError, 'differs from committed pointer'):
+                snapshot(self.repository, self.workspace)
+        self.assertEqual(asset.read_bytes(), payload)
+
+    def test_interrupted_first_export_resumes_with_bulk_archive(self):
+        with patch('committed_unity_snapshot.restore_lfs', side_effect=RuntimeError('interrupted')):
+            with self.assertRaisesRegex(RuntimeError, 'interrupted'):
+                snapshot(self.repository, self.workspace)
+        cache = self.workspace / 'source/unity/Library/cache'
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        cache.write_bytes(b'independent import cache')
+        original_popen = subprocess.Popen
+        archives = []
+
+        def start(arguments, *args, **kwargs):
+            if 'archive' in arguments:
+                archives.append(arguments)
+            return original_popen(arguments, *args, **kwargs)
+
+        with patch('committed_unity_snapshot.subprocess.Popen', side_effect=start):
+            root = snapshot(self.repository, self.workspace)
+        self.assertEqual(len(archives), 1)
+        self.assertEqual((root / self.asset.relative_to(self.repository)).read_bytes(), b'// original\nclass Test {}\n')
+        self.assertEqual(cache.read_bytes(), b'independent import cache')
+
     def test_resume_interrupted_incremental_export(self):
         root = snapshot(self.repository, self.workspace)
         added = self.asset.with_name('Added.cs')

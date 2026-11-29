@@ -6,6 +6,7 @@ import os
 from pathlib import Path, PurePosixPath
 import subprocess
 import tarfile
+import shutil
 
 
 INPUTS = ('unity/Assets', 'unity/Packages', 'unity/ProjectSettings', 'assets/reference')
@@ -62,7 +63,7 @@ def reuse_lfs_payload(path, pointer):
     return fields[b'oid'] == ('sha256:' + digest).encode()
 
 
-def restore_lfs(repository, path):
+def restore_lfs(repository, path, relative=None):
     if path.stat().st_size > 1024:
         return
     pointer = path.read_bytes()
@@ -71,9 +72,13 @@ def restore_lfs(repository, path):
     fields = dict(line.split(b' ', 1) for line in pointer.splitlines())
     temporary = path.with_name(path.name + '.snapshot-tmp')
     try:
-        with temporary.open('wb') as destination:
-            subprocess.run(['git', '-C', str(repository), 'lfs', 'smudge'], input=pointer,
-                           stdout=destination, check=True)
+        working = checked_path(repository, relative) if relative is not None else None
+        if working is not None and reuse_lfs_payload(working, pointer):
+            shutil.copyfile(working, temporary)
+        else:
+            with temporary.open('wb') as destination:
+                subprocess.run(['git', '-C', str(repository), 'lfs', 'smudge'], input=pointer,
+                               stdout=destination, check=True)
         with temporary.open('rb') as stream:
             digest = hashlib.file_digest(stream, 'sha256').hexdigest()
         if temporary.stat().st_size != int(fields[b'size']) or 'sha256:' + digest != fields[b'oid'].decode():
@@ -115,6 +120,7 @@ def snapshot(repository, workspace, commit='HEAD'):
     if not previous and root.exists() and any(root.iterdir()):
         raise ValueError('Refusing to replace an unowned source directory')
     old_files = previous['files'] if previous else {}
+    initial_archive = previous is None or all(record['size'] < 0 for record in old_files.values())
     verified = set()
     # Inspect only build inputs; Library, Temp and isolated saves stay independent.
     for relative in INPUTS:
@@ -129,8 +135,8 @@ def snapshot(repository, workspace, commit='HEAD'):
                 if relative_name not in old_files and relative_name not in files:
                     raise ValueError('Unexpected snapshot input: ' + str(path))
     print('Committed source inventory verified; comparing cached file bytes.', flush=True)
-    changed = [] if previous else list(files)
-    for name, oid in (files.items() if previous else ()):
+    changed = list(files) if initial_archive else []
+    for name, oid in (files.items() if not initial_archive else ()):
         path = checked_path(root, name, verified)
         old = old_files.get(name)
         stat = path.stat() if path.is_file() else None
@@ -139,7 +145,7 @@ def snapshot(repository, workspace, commit='HEAD'):
                 continue
         changed.append(name)
     root.mkdir(exist_ok=True)
-    if not previous:
+    if initial_archive:
         # Own partial exports too, so an interrupted first export can be resumed.
         receipt.write_text(json.dumps(dict(format=1, repository=str(repository), commit=target_commit,
             files={name: dict(oid=oid, size=-1, mtime_ns=-1) for name, oid in files.items()})), 'utf8')
@@ -165,7 +171,7 @@ def snapshot(repository, workspace, commit='HEAD'):
                         # Recover the blob itself if an archive filter changed it.
                         if digest.hexdigest() != files[member.name]:
                             path.write_bytes(git(repository, 'cat-file', 'blob', files[member.name]))
-                        restore_lfs(repository, path)
+                        restore_lfs(repository, path, member.name)
                     else:
                         raise ValueError('Unexpected archived input: ' + member.name)
             # tarfile stops at the archive terminator, before Git's padded
@@ -204,7 +210,7 @@ def snapshot(repository, workspace, commit='HEAD'):
                     if reuse_lfs_payload(path, data):
                         continue
                     path.write_bytes(data)
-                    restore_lfs(repository, path)
+                    restore_lfs(repository, path, name)
                     continue
                 with path.open('wb') as destination:
                     while remaining:
@@ -215,7 +221,7 @@ def snapshot(repository, workspace, commit='HEAD'):
                         remaining -= len(data)
                 if process.stdout.read(1) != b'\n':
                     raise ValueError('Invalid committed blob separator')
-                restore_lfs(repository, path)
+                restore_lfs(repository, path, name)
             process.stdin.close()
             if process.wait() != 0:
                 raise RuntimeError('Committed source update failed')
