@@ -57,7 +57,7 @@ def install(work):
     if identity(catalog)!=proof['production_catalog']and catalog_raw.get('current_packages')!=REGISTRY:
         raise ValueError('Preserve concurrent sound catalog changes')
     entries={row['file']:row for row in catalog_raw['packages']};entries[target.name]=dict(file=target.name,bank=selected['name'],language='')
-    catalog_raw['packages']=[entries[name]for name in sorted(entries)];catalog_raw['current_packages']=REGISTRY
+    catalog_raw['packages']=list(entries.values());catalog_raw['current_packages']=REGISTRY
     write(registry,current);write(catalog,catalog_raw)
     runtime=ROOT/'unity/Assets/Game/Runtime/Offline/BattleNativePlayables/OfflineBattleWwiseRuntime.Bgm.cs'
     build=ROOT/'unity/Assets/Game/Editor/BattleSounds/OfficialBattleWwisePackageBuild.cs'
