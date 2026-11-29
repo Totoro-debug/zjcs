@@ -1,6 +1,8 @@
 using System;
-using UnityEngine;
+using Zjcs.Official.HomeAwardUI;
 using Zjcs.Official.ProfessionUI;
+using Object = UnityEngine.Object;
+using UnityEngine;
 
 namespace Zjcs.Official.BattleResultUI
 {
@@ -10,30 +12,77 @@ namespace Zjcs.Official.BattleResultUI
         ItemIcon GetIcon(int itemId, Transform parent);
         void RecycleIcon(ItemIcon icon);
     }
-
-    // Selected AwardPanelItem, including pooled visibility and original show animation.
-    public sealed class AwardPanelItem : MonoBehaviour, IOfficialBattleAwardListItem, IGameObjectPoolItem
+    public interface ICurrentBattleAwardIconHost
     {
-        [SerializeField] private Transform mAnchor;
-        [SerializeField] private Animation mShowAnimation;
-        private ItemAwardIcon mAwardIcon;
-        private bool mIsActive;
-        public Component Component => this;
-        public void Init(IBattleAwardIconHost host, OfficialBattleAwardEntry data)
-        {
-            if (mAwardIcon == null) mAwardIcon = host.InstantiateAward(mAnchor, data);
-            else mAwardIcon.Init(host, data);
-        }
-        private void OnDisable() { if (mAwardIcon != null) mAwardIcon.Clear(); }
-        public void Show()
-        {
-            if (mIsActive) return;
-            mIsActive = true;
-            mAnchor.gameObject.SetActive(true);
-            mShowAnimation.Play();
-        }
-        public void Hide() { mIsActive = false; mAnchor.gameObject.SetActive(false); }
-        public void OnGameObjectPoolReset() => mIsActive = false;
-        public void OnGameObjectPoolClear() { }
+        HomeAwardIcon InstantiateAward(Transform parent, AwardData data,
+            Action<HomeAwardIcon, AwardData> initializeIcon, bool autoTransition, bool isSelf);
     }
+public sealed class AwardPanelItem : MonoBehaviour, IOfficialBattleAwardListItem, IGameObjectPoolItem
+{
+    public Component Component => this;
+    private ItemAwardIcon legacyAwardIcon;
+    public void Init(IBattleAwardIconHost host, OfficialBattleAwardEntry data)
+    {
+        if (legacyAwardIcon == null) legacyAwardIcon = host.InstantiateAward(mAnchor, data);
+        else legacyAwardIcon.Init(host, data);
+    }
+
+	[SerializeField]
+	private Transform mAnchor;
+
+	[SerializeField]
+	private Animation mShowAnimation;
+
+	private HomeAwardIcon mAwardIcon;
+
+	private bool mIsActive;
+
+	public ICurrentBattleAwardIconHost ItemIconManager { get; set; }
+
+	public void Init(AwardData awardData, Action<HomeAwardIcon, AwardData> initItemIcon, bool isSelf = true)
+	{
+		if ((Object)(object)mAwardIcon == (Object)null)
+		{
+			mAwardIcon = ItemIconManager.InstantiateAward(mAnchor, awardData, initItemIcon, autoTransition: true, isSelf);
+		}
+		else
+		{
+			mAwardIcon.Init(awardData, initItemIcon, autoTransition: true, isSelf);
+		}
+	}
+
+	private void OnDisable()
+	{
+        if (legacyAwardIcon != null) legacyAwardIcon.Clear();
+		if ((Object)(object)mAwardIcon != (Object)null)
+		{
+			mAwardIcon.Clear();
+		}
+	}
+
+	public void Show()
+	{
+		if (!mIsActive)
+		{
+			mIsActive = true;
+			((Component)mAnchor).gameObject.SetActive(true);
+			mShowAnimation.Play();
+		}
+	}
+
+	public void Hide()
+	{
+		mIsActive = false;
+		((Component)mAnchor).gameObject.SetActive(false);
+	}
+
+	public void OnGameObjectPoolReset()
+	{
+		mIsActive = false;
+	}
+
+	public void OnGameObjectPoolClear()
+	{
+	}
+}
 }

@@ -1,0 +1,50 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "generator": {
+    "path": "scripts/record_current_dungeon_award_item.py",
+    "sha256": "7c8828bba483146a21c72a9f716337b494de01949499073a82042bd874d1467b"
+  },
+  "source_generator": {
+    "path": "scripts/prepare_current_dungeon_award_item.py",
+    "sha256": "fbaf69ad90fbc2d199ed204d85646bc35c44d0e5e93119054bd805519beac7c3"
+  },
+  "compatibility": {
+    "original": {
+      "path": ".tools/source-packages/current/911_156995/official-code/client-source/AwardPanelItem.cs",
+      "sha256": "d8954c37c789e1f7eeaf4653aae2384a20c33311c4659c20607596d2b0b56761"
+    },
+    "port": {
+      "path": "unity/Assets/Game/Runtime/Official/BattleResultUI/AwardPanelItem.cs",
+      "sha256": "f40639aedaecdc984aed42d4abda770288ca7d03ea12a9f750f5ad9402d35c7c"
+    },
+    "adapters": "Complete current row body; explicit current item manager, shared HomeAwardIcon/AwardData types and existing pool/list interfaces. The prior battle-entry Init overload and its independently owned legacy icon remain for existing consumers; both icons clear on disable."
+  },
+  "validation": {
+    "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-award-item/validation-inputs.json",
+    "sha256": "cee77ae4fe816172d91cf2c75c1d7d4abc5607a499d94411465bea5e73c14a79"
+  },
+  "validation_result": {
+    "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/dungeon-award-item-result.json",
+    "sha256": "abf84ebcd6ee1798a9ccf82e8fc3783d4b75a40d360de852ac8a03e44aeb29fd"
+  },
+  "main_compile": {
+    "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-award-item-main-compile.log",
+    "sha256": "85d351f9e2bb0b947331aa5ecf37685195b7f182c82b43a814e87d127fc77c4e"
+  },
+  "installed_outputs": [
+    {
+      "path": "unity/Assets/Game/Runtime/Official/BattleResultUI/AwardPanelItem.cs",
+      "sha256": "f40639aedaecdc984aed42d4abda770288ca7d03ea12a9f750f5ad9402d35c7c"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/BattleResultUI/AwardPanelItem.cs.meta",
+      "sha256": "e1ed54ff125fc914abff936d4c8927cad336175ff49f42f3ddb1e5b35bbfa28c"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/BattleResultUI/Zjcs.Official.BattleResultUI.asmdef",
+      "sha256": "0cb0e043458594ab9a1bd69c7379db1395a70afd37d86cf6a200f1dd0670cb74"
+    }
+  ],
+  "scope": "Full current AwardPanelItem controller body and explicit current icon manager preserve the native serialized fields/GUID. Actual current native row and HomeAwardIcon passed hidden-anchor creation, original data/callback/auto-transition/self arguments, reuse initialization, disable cleanup and reopen. Existing battle-entry callers retain their separate adapter overload. Complete item services and rendered full settlement-window integration remain pending."
+}
