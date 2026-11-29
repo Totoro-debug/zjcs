@@ -48,9 +48,16 @@ namespace Zjcs.Presentation.Combat
                 // AvailableProfessions includes the original PrePro inheritance closure.
                 if (profession <= 0 ? !definition.AvailableWithoutProfession
                     : !(definition.AvailableProfessions ?? Array.Empty<int>()).Contains(profession)) continue;
+                // PassiveSkillData.UseSkillId / FightSourceInfo.GetSkillItemClassId:
+                // resolve the appearance after validating ownership of the original skill.
+                int skinId = player.Wardrobe?.SkillSkins?.FirstOrDefault(value => value.SkillId == itemId)?.SkillSkinId ?? 0;
+                int useItemId = items.RequiredForSkin(itemId, skinId).ItemId;
+                OfflineSkillDefinition useDefinition = progression.SkillDefinition(useItemId);
+                if (useDefinition == null || (profession <= 0 ? !useDefinition.AvailableWithoutProfession
+                    : !(useDefinition.AvailableProfessions ?? Array.Empty<int>()).Contains(profession))) continue;
                 bindings.Add(new FightOfficialPassiveSkillBinding
                 {
-                    ItemId = itemId,
+                    ItemId = useItemId,
                     Rank = rank,
                     Level = progression.SkillProgression.SlotLevel(profile, 101, slot, seasonId),
                     SubRank = player.SubRank

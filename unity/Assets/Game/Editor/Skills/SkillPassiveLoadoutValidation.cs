@@ -31,6 +31,11 @@ namespace Zjcs.Editor.Skills
         public static void Run()
         {
             ProjectTools.Validate();
+            RunLoadouts();
+        }
+
+        public static void RunLoadouts()
+        {
             string workspace = Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR");
             if (string.IsNullOrEmpty(workspace) || !File.Exists(Path.Combine(workspace, ".zjcs-validation.json")))
                 throw new InvalidOperationException("Use a marked validation workspace.");
@@ -101,6 +106,34 @@ namespace Zjcs.Editor.Skills
             Debug.Log("[Passive loadout] Original profession tables passed " + comparisons + " property/status comparisons; "
                 + valid + " available plan cases, " + exclusions + " ownership/type/inactive-plan exclusions and "
                 + statusCount + " initial status provenance checks.");
+            CheckAppearances(combat, items, progression, professions);
+        }
+
+        private static void CheckAppearances(FightOfficialCombatCatalog combat, FightOfficialSkillItemCatalog items,
+            OfflineCharacterProgressionService progression, Dictionary<int, ProfessionRow> professions)
+        {
+            int count = 0, statuses = 0;
+            foreach (int profession in new[] { 1, 10, 2, 6, 11, 15 })
+            foreach (int plan in Enumerable.Range(0, 7))
+            foreach (int slot in Enumerable.Range(0, 4))
+            foreach (int skinId in new[] { 0, 39500, 39501, int.MaxValue })
+            {
+                var player = Player(10571, profession, plan, slot);
+                player.Wardrobe.SkillSkins.Add(new OfflineSkillAppearance { SkillId = 10571, SkillSkinId = skinId });
+                string before = JsonUtility.ToJson(player);
+                int useId = skinId == 39501 ? 10128 : 10571;
+                bool available = Available(professions, 10571, profession) && Available(professions, useId, profession);
+                Check(combat, items, progression, player, 10571, slot, available, ref statuses, useId);
+                Require(JsonUtility.ToJson(player) == before, "Passive appearance assembly changed the saved loadout.");
+                count++;
+                player.Skills.Skills.Clear();
+                Check(combat, items, progression, player, 10571, slot, false, ref statuses, useId); count++;
+                // Owning only the appearance's effect item cannot replace owning its base skill.
+                player.Skills.Skills.Add(new OfflineOwnedSkill { ClassId = 10128, Rank = 17 });
+                Check(combat, items, progression, player, 10571, slot, false, ref statuses, useId); count++;
+            }
+            Debug.Log("[Passive appearance loadout] Original/normal/Xuanwu/unknown appearance selection passed "
+                + count + " plan, slot, ownership and profession cases with " + statuses + " inherited statuses.");
         }
 
         private static OfflinePlayerProgress Player(int id, int profession, int plan, int slot)
@@ -132,9 +165,9 @@ namespace Zjcs.Editor.Skills
 
         private static void Check(FightOfficialCombatCatalog combat, FightOfficialSkillItemCatalog items,
             OfflineCharacterProgressionService progression, OfflinePlayerProgress player, int itemId, int slot,
-            bool available, ref int statusCount)
+            bool available, ref int statusCount, int expectedItemId = 0)
         {
-            var item = items.Required(itemId);
+            var item = items.Required(expectedItemId > 0 ? expectedItemId : itemId);
             int level = player.Skills.PassiveSlotLevels[slot] + new[] { 1, 4, 0, 3 }[slot];
             var expected = new Dictionary<int, long>();
             if (available)
@@ -153,9 +186,9 @@ namespace Zjcs.Editor.Skills
                 "Battle passive graph selection differs." + context);
             foreach (var status in unit.Statuses)
             {
-                Require(status.ApplyingSkillItemId == itemId && status.RootSkillId == item.EntityId
+                Require(status.ApplyingSkillItemId == item.ItemId && status.RootSkillId == item.EntityId
                     && status.SourceSkillRank == 17 && status.SourceSkillLevel == level && status.SourceSubRank == player.SubRank
-                    && status.Origin.IsSet && status.Origin.UnitId == unit.Id && status.Origin.SkillItemId == itemId,
+                    && status.Origin.IsSet && status.Origin.UnitId == unit.Id && status.Origin.SkillItemId == item.ItemId,
                     "Passive status lost original cultivation/source." + context);
                 statusCount++;
             }
