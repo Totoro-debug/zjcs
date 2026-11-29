@@ -1,0 +1,66 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "generator": {
+    "path": "scripts/prepare_current_dungeon_window_bgm.py",
+    "sha256": "e353302602d998aa12f8a0afee9455920e95a98f036ffe2d2ac7e549be0d242a"
+  },
+  "compatibility": {
+    "original": {
+      "path": ".tools/source-packages/current/911_156995/official-code/client-source/PopupWindowBgmController.cs",
+      "sha256": "26a537049dc06f111b49a68de4e65e0b3a0633386618a48bec87b363e03561d9"
+    },
+    "port": {
+      "path": "unity/Assets/Game/Runtime/Official/WorldWindowBgm/PopupWindowBgmController.cs",
+      "sha256": "e2e14f413aac5ce4292c49a1d1a483507b731f46df4641b6fee0592efa8796ba"
+    },
+    "window_name_source": {
+      "path": ".tools/source-packages/current/911_156995/official-code/framework-firstpass-source/PopupWindow.cs",
+      "sha256": "10b8ac6305f45ec01dc6a0a66bb062cd4ff567d4d3a7b447570a2ca348b7873a"
+    },
+    "popup_port": {
+      "path": "unity/Assets/Game/Runtime/Official/WorldUI/WorldPopupWindow.cs",
+      "sha256": "2ee37245f013ea99d7f439060acef961b5a54f37214ff1a39583a93b4ea87aaf"
+    },
+    "adapters": "Complete original controller with popup type/member aliases, namespace and explicit dependency injection. Original window-name property is restored in the shared popup port; original BgmEventConfig and BgmManager are reused."
+  },
+  "validation": {
+    "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-window-bgm/validation-inputs.json",
+    "sha256": "d7342ef6dbf1bad92d2efd9255d6d8f37216339a4bbe247eede5dd835c69809f"
+  },
+  "validation_result": {
+    "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/dungeon-window-bgm-result.json",
+    "sha256": "f7119a7ee16fc38b0195b98b4fdab21f9a501473d83f55877f8115f12230ea4f"
+  },
+  "installed_outputs": [
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WorldWindowBgm/PopupWindowBgmController.cs",
+      "sha256": "e2e14f413aac5ce4292c49a1d1a483507b731f46df4641b6fee0592efa8796ba"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WorldWindowBgm/PopupWindowBgmController.cs.meta",
+      "sha256": "85ab19a9e62b10f1b9a5d74be02d2bf32a5eadbdceeaad041178f7747605d33d"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WorldWindowBgm/Zjcs.Official.WorldWindowBgm.asmdef",
+      "sha256": "f2f1c4fb2fc3c9e37cce402159f5f1c54cad233bd2f97991b6fa91f871208b82"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WorldWindowBgm/Zjcs.Official.WorldWindowBgm.asmdef.meta",
+      "sha256": "a3d15952c1f89316fca0731391f8e8bcbcd09351af10aec8c850976bbb98856b"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WorldWindowBgm.meta",
+      "sha256": "447635c5ad150bf0330b67cc1a93f8a417409b15ef8b121bb50a1f4f7b8fc1e0"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WorldUI/WorldPopupWindow.cs",
+      "sha256": "2ee37245f013ea99d7f439060acef961b5a54f37214ff1a39583a93b4ea87aaf"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WorldUI/WorldPopupWindow.cs.meta",
+      "sha256": "611a232d5d05455ec089274856956e29195c4441c91367a6869400b30266921a"
+    }
+  ],
+  "scope": "Complete current popup-window BGM controller with explicit manager injection and original window-name key property. Actual popup events, original BGM manager stack, event-name conversion, pause/play/stop/resume and hide/destroy disposal passed. Native result music-bank payload and complete result-window integration remain pending."
+}

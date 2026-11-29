@@ -12,6 +12,7 @@ namespace Zjcs.Official.WorldUI
     {
         public enum EState { None, Showing, Show, Hiding, Hide }
         public EState State { get; private set; }
+        public string WindowName { get; set; }
         public AnimationClip mShowClip, mHideClip, mLoopClip;
         public event Action<WorldPopupWindow> OnShowing, OnHiding, OnShow, OnHide;
         public WorldGAction OnCanvasSortingOrderChanged = new WorldGAction();
