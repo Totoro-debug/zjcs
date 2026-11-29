@@ -16,7 +16,8 @@ def main():
     common = source.prepared_path / 'official-code/common-source/Common'
     inputs = source.verify_code_files([code / (name + '.cs') for name in (
         'ItemNewMarkManager', 'HomeSkinUtils', 'HomeSkinContent', 'HomeSkinFurnitureContent',
-        'HomeSkinThemeContent', 'HomeSkinEnvironmentContent', 'HomeSkinPanel', 'HomeViewController')] + [common / (name + '.cs') for name in (
+        'HomeSkinThemeContent', 'HomeSkinEnvironmentContent', 'HomeSkinPanel', 'HomeViewController')] +
+        [source.prepared_path / 'official-code/framework-firstpass-source/UIClickSound.cs'] + [common / (name + '.cs') for name in (
         'AppearanceDataEx', 'PlayerHomeDecorationDataExt', 'PlayerItemDataWrap', 'PlayerItemParamExpireTimeWrap')])
     for relative in (
         'scripts/record_home_decoration_session_sources.py',
@@ -26,6 +27,7 @@ def main():
         'unity/Assets/Game/Runtime/Offline/Progression/OfflinePlayerSessionNotifications.cs',
         'unity/Assets/Game/Runtime/Offline/PartnersUI/OfflineUiBindingModule.cs',
         'unity/Assets/Game/Runtime/Official/WorldUI/WorldPopupWindow.cs',
+        'unity/Assets/Game/Runtime/Official/ProfessionUI/OfficialWwiseEvent.cs',
         'unity/Assets/Game/Runtime/Official/WorldUI/LoopScroll/LoopScrollSinglePrefabSource.cs',
         'unity/Assets/Game/Runtime/Official/HomeDecorationUI/IHomeDecorationContentServices.cs',
         'unity/Assets/Game/Runtime/Official/HomeDecorationUI/IHomeDecorationItemServices.cs'):

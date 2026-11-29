@@ -25,6 +25,7 @@ namespace Zjcs.Offline.HomeDecorationUI
         public IProfessionItemIconContext Icons;
         public IItemIconAttachmentManager Attachments;
         public Action<AudioClip, GameObject> PostSound;
+        public IProfessionSoundHost SoundBanks;
         public ICameraControlManager Camera;
         public ViewInput Input;
     }
@@ -50,7 +51,7 @@ namespace Zjcs.Offline.HomeDecorationUI
             this.services = services ?? throw new ArgumentNullException(nameof(services));
             if (!bindings.Canvas || bindings.Fonts == null || !bindings.LanguageFont || bindings.Localize == null ||
                 bindings.Screen == null || bindings.Images == null || bindings.Icons == null || bindings.Attachments == null ||
-                bindings.PostSound == null || bindings.Camera == null || bindings.Input == null)
+                bindings.PostSound == null || bindings.SoundBanks == null || bindings.Camera == null || bindings.Input == null)
                 throw new ArgumentException("Bind actual decoration window services before activation.");
             try {
                 inactiveRoot = new GameObject("InactiveHomeDecorationBindings", typeof(RectTransform));
@@ -91,6 +92,8 @@ namespace Zjcs.Offline.HomeDecorationUI
             foreach (var safe in root.GetComponentsInChildren<SafeArea>(true)) safe.ScreenAdaptService = bindings.Screen;
             foreach (var sound in root.GetComponentsInChildren<WorldButtonSound>(true)) sound.Post = bindings.PostSound;
             foreach (var sound in root.GetComponentsInChildren<WorldPopupWindowSound>(true)) sound.Post = bindings.PostSound;
+            foreach (var sound in root.GetComponentsInChildren<UIClickSound>(true))
+                if (sound.AkEvent != null) sound.AkEvent.InstanceHost = bindings.SoundBanks;
             foreach (var icon in root.GetComponentsInChildren<ItemIcon>(true)) icon.Bind(bindings.Icons);
             foreach (var cell in root.GetComponentsInChildren<ItemIconAttachment>(true)) cell.Bind(bindings.Attachments);
             foreach (var progress in root.GetComponentsInChildren<WorldItemProgress>(true))

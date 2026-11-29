@@ -143,6 +143,11 @@ public sealed class HomeDecorationWindowChecks : MonoBehaviour
         public void PopupInfoDialog(IProfessionItemData data, IWindowOperator owner, long required, Action<GameObject> callback) => throw Unexpected();
         public void PopupInfoDialog(IProfessionItemInfo info, IWindowOperator owner, long required, Action<GameObject> callback) => throw Unexpected();
     }
+    sealed class SoundProbe : IProfessionSoundHost
+    {
+        public readonly List<(uint Event, GameObject Emitter)> Events = new List<(uint, GameObject)>();
+        public uint PostEvent(uint id, GameObject emitter) { Events.Add((id, emitter)); return (uint)Events.Count; }
+    }
     int checks, errors;
     string output;
     Camera renderCamera;
@@ -150,6 +155,7 @@ public sealed class HomeDecorationWindowChecks : MonoBehaviour
     OfflineHomeDecorationWindow window;
     ItemIconAttachmentManager attachments;
     FontAssetFontService fonts;
+    SoundProbe sounds = new SoundProbe();
     void Require(bool result, string message) { if (!result) throw new InvalidDataException(message); Debug.Log("WINDOW_CHECK(" + (++checks) + "): " + message); }
     void Observe(string message, string stack, LogType type) { if (type == LogType.Error || type == LogType.Exception || type == LogType.Assert) errors++; }
     IEnumerator Start()
@@ -182,7 +188,11 @@ public sealed class HomeDecorationWindowChecks : MonoBehaviour
         var hits = new List<RaycastResult>(); EventSystem.current.RaycastAll(data, hits);
         Require(hits.Count > 0 && ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject) == root,
             "Native graphic raycast reaches the visible control before injecting its click");
+        var sound = root.GetComponent<UIClickSound>(); int previous = sounds.Events.Count;
         Require(ExecuteEvents.Execute(root, data, ExecuteEvents.pointerClickHandler), "Injected pointer click reaches the native control");
+        if (sound && sound.enabled && sound.AkEvent.IsValid)
+            Require(sounds.Events.Count == previous + 1 && sounds.Events.Last() == (sound.AkEvent.Id, root)
+                && sound.AkEvent.PlayingId == (uint)sounds.Events.Count, "Native click posts its original event/emitter and retains the playing ID");
     }
     void Capture(string name)
     {
@@ -208,12 +218,13 @@ public sealed class HomeDecorationWindowChecks : MonoBehaviour
         var rows = tables.Rows("item").ToDictionary(row => Convert.ToInt32(row["ClassId"]));
         var catalog = new OfflineHomeDecorationCatalog(tables, id => new Info(rows[id]));
         int bed = Convert.ToInt32(tables.Rows("furniture_skin").First(row => Convert.ToInt32(row["FurnitureType"]) == 0 && !(bool)row["IsDefault"])["SkinItemId"]);
+        int preview = Convert.ToInt32(tables.Rows("furniture_skin").First(row => Convert.ToInt32(row["FurnitureType"]) == 0 && !(bool)row["IsDefault"] && Convert.ToInt32(row["SkinItemId"]) != bed)["SkinItemId"]);
         int theme = Convert.ToInt32(tables.Rows("home_theme_skin").First(row => !(bool)row["IsDefault"])["SkinItemId"]);
         int environment = Convert.ToInt32(tables.Rows("home_environment_skin").First(row => !(bool)row["IsDefault"])["SkinItemId"]);
         var slots = new ProfileSlotCatalog(Path.Combine(output, "saves")); string slot = slots.CreateSlot();
         var profile = OfflineMainlineProgressSession.OpenCharacter(slots, slot);
         profile.ApplyInventoryTransaction("native-window:owned", save => {
-            foreach (int id in new[] { bed, theme, environment }) save.Player.Inventory.Add(new OfflineItemStack { ItemId = id, Count = 1 });
+            foreach (int id in new[] { bed, theme, environment, 4266 }) save.Player.Inventory.Add(new OfflineItemStack { ItemId = id, Count = 1 });
         });
         var home = OpenHome(slots, slot);
         var scene = new Scene();
@@ -252,11 +263,12 @@ public sealed class HomeDecorationWindowChecks : MonoBehaviour
         var loader = new OfflineProfessionImageResourceLoader(images);
         attachments = new ItemIconAttachmentManager(loader, () => assets.attachmentConfig, new Zjcs.Official.ProfessionUI.GAction());
         var texts = OfflineHomeDecorationTexts.LoadDefault();
-        window = new OfflineHomeDecorationWindow(new OfflineHomeDecorationWindowBindings {
+        var bindings = new OfflineHomeDecorationWindowBindings {
             Canvas = canvas, Fonts = fonts, LanguageFont = hud.defaultFont, Localize = texts.Text,
             Screen = screen, Images = loader, Attachments = attachments, Camera = scene, Input = scene,
-            Icons = new Icons { Assets = assets, Catalog = catalog, Services = services, Texts = texts }, PostSound = (_, __) => { }
-        }, services);
+            Icons = new Icons { Assets = assets, Catalog = catalog, Services = services, Texts = texts }, SoundBanks = sounds, PostSound = (_, __) => { }
+        };
+        window = new OfflineHomeDecorationWindow(bindings, services);
         scene.Window = window;
         yield return Wait(() => Items().Any(item => item.ItemInfo.ItemInfo.ClassId == bed));
         Require(scene.Calls.Contains("Player:PlayerReset:False") && scene.Calls.Contains("Pet:EditHomeSkin:False") && scene.Calls.Contains("block"),
@@ -265,6 +277,11 @@ public sealed class HomeDecorationWindowChecks : MonoBehaviour
         Click(Items().Single(item => item.ItemInfo.ItemInfo.ClassId == bed).ItemIcon.Button.gameObject);
         yield return Wait(() => home.SkinOf(0, 0)?.SkinItemId == bed);
         Require(OpenHome(slots, slot).SkinOf(0, 0)?.SkinItemId == bed, "Native furniture click persists before feedback");
+        Click(window.Root.GetComponentsInChildren<HomeSkinFurnitureSubTabItem>(false).Single(tab => tab.NameText.myKey == "Efurniture.Cart").ItemToggle.gameObject);
+        yield return Wait(() => Items().Any(item => item.ItemInfo.ItemInfo.ClassId == 4266));
+        Click(Items().Single(item => item.ItemInfo.ItemInfo.ClassId == 4266).ItemIcon.Button.gameObject);
+        Require(home.SkinOf(0, (int)EFurniture.Cart) == null && scene.Calls.Contains("ui_preview_furniture_skin_not_unlock"),
+            "Original furniture ownership guard blocks the native click and publishes its original message key");
         foreach (var pair in new[] { (HomeSkinType.Theme, theme, 1), (HomeSkinType.Environment, environment, 2) }) {
             Click(window.Panel.MainTabItems.Single(tab => tab.TabType == pair.Item1).gameObject);
             yield return Wait(() => Items().Any(item => item.ItemInfo.ItemInfo.ClassId == pair.Item2));
@@ -279,6 +296,23 @@ public sealed class HomeDecorationWindowChecks : MonoBehaviour
         Require(scene.Listeners == 0 && scene.Calls.Contains("unblock:941") && scene.Calls.Contains("Player:PlayerReset:True") && scene.Calls.Contains("Pet:EditHomeSkin:True"),
             "Native close completes camera return, releases input and finishes actor behaviours");
         Require(brain.GetViewPos() == new Vector3(2, 5, -10) && Mathf.Approximately(brain.GetViewSize(), 7), "Closing restores captured view state");
+        var savedFiles = Directory.GetFiles(Path.Combine(output, "saves"), "*", SearchOption.AllDirectories).ToDictionary(path => path, File.ReadAllBytes);
+        var previewServices = new OfflineHomeDecorationPanelServices(catalog, slots, slot, profile, home, OfficialHomeRules.LoadDefault(), scene);
+        ((Icons)bindings.Icons).Services = previewServices;
+        window = new OfflineHomeDecorationWindow(bindings, previewServices, previewItemId: preview); scene.Window = window;
+        yield return Wait(() => scene.Previews.Any(data => data.ItemId == preview && !data.IsReset));
+        Require(savedFiles.All(pair => File.ReadAllBytes(pair.Key).SequenceEqual(pair.Value)) &&
+            Directory.GetFiles(Path.Combine(output, "saves"), "*", SearchOption.AllDirectories).Length == savedFiles.Count,
+            "Opening a non-owned preview through the real native window does not change any durable save or backup");
+        Capture("preview");
+        int defaultBed = catalog.FurnitureParser.GetDefaultSkin(EFurniture.Bed).SkinItemId;
+        Click(Items().Single(item => item.ItemInfo.ItemInfo.ClassId == defaultBed).ItemIcon.Button.gameObject);
+        yield return Wait(() => home.SkinOf(0, 0)?.SkinItemId == defaultBed);
+        Click(window.Panel.CloseBtn.gameObject); yield return Wait(() => !window.IsOpen);
+        Require(scene.Previews.Last().IsReset && scene.Previews.Last().ItemId == defaultBed && OpenHome(slots, slot).SkinOf(0, 0)?.SkinItemId == defaultBed,
+            "Native preview teardown restores the current saved selection after a selection change");
+        Require(scene.Listeners == 0 && scene.Calls.Count(value => value == "block") == 2 && scene.Calls.Count(value => value == "unblock:941") == 2,
+            "Repeated native window entry releases each view listener and scene input token");
         attachments.Dispose(); fonts.Dispose();
         screen.Dispose();
         Destroy(images); Destroy(cameraScope); Destroy(canvas.gameObject); Destroy(renderCamera.gameObject); target.Release(); Destroy(target);
