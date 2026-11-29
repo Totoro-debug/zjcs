@@ -138,10 +138,14 @@ public sealed class HomeDecorationContentChecks : MonoBehaviour
     {
         AudioListener.volume = 0; Application.runInBackground = true; Application.logMessageReceived += Observe;
         var previous = ProfessionGameObjectPoolBridge.Provider;
-        var routine = Check();
-        while (true) {
+        var routines = new Stack<IEnumerator>(); routines.Push(Check());
+        while (routines.Count > 0) {
             object current;
-            try { if (!routine.MoveNext()) break; current = routine.Current; }
+            try {
+                if (!routines.Peek().MoveNext()) { routines.Pop(); continue; }
+                current = routines.Peek().Current;
+                if (current is IEnumerator nested) { routines.Push(nested); continue; }
+            }
             catch (Exception error) { ProfessionGameObjectPoolBridge.Provider = previous; Application.logMessageReceived -= Observe;
                 HomeDecorationContentValidation.Finish(error); yield break; }
             yield return current;
@@ -209,6 +213,14 @@ public sealed class HomeDecorationContentChecks : MonoBehaviour
         var scroll = slot.AddComponent<ScrollRect>(); scroll.viewport = (RectTransform)slot.transform; scroll.content = (RectTransform)slot.transform;
         type.GetField("mScrollRect", Hidden).SetValue(content, scroll);
         content.HomeSkinItemScrollRect = slot.AddComponent<LoopHorizontalScrollRect>();
+        // This state/controller check has no visible cells. Give the real loop
+        // control a zero-size viewport and a distinct empty content node.
+        // Native row creation and rendered layout belong to the full UI flow.
+        var cells = new GameObject("Empty loop content", typeof(RectTransform)); cells.transform.SetParent(slot.transform, false);
+        ((RectTransform)slot.transform).sizeDelta = Vector2.zero;
+        ((RectTransform)cells.transform).sizeDelta = Vector2.zero;
+        content.HomeSkinItemScrollRect.viewport = (RectTransform)slot.transform;
+        content.HomeSkinItemScrollRect.content = (RectTransform)cells.transform;
         ProfessionGameObjectPoolBridge.Provider = (owner, prefab, parent, stays) => {
             var clone = Instantiate(prefab, parent, stays); clone.GetComponent<TTab>().Services = services; return clone;
         };
