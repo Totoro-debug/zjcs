@@ -134,7 +134,8 @@ try {
         [Environment]::SetEnvironmentVariable($key, $settings[$key], 'Process')
     }
     foreach ($item in $ItemIds) { foreach ($direction in $Directions) {
-        $prefix = if ($PortableFlameEnemyEntry) { "portable-flame-enemy-entry-$direction-" } elseif ($PortableFlameAllyMovement) { "portable-flame-ally-movement-$direction-" } elseif ($PortableFlameReplacement) { "portable-flame-replacement-$direction-" } elseif ($PortableFlameMovement) { "portable-flame-movement-$direction-" } elseif ($PortableFlameColdScene) { "portable-flame-cold-$direction-" } elseif ($SunsetSwordSound) { "sunset-sword-sound-$direction-" } elseif ($PortableFlameLife) { "portable-flame-life-$direction-" } else { "native-$item-$direction-" }
+        # Keep the isolated portrait cache below Mono's Windows path limit too.
+        $prefix = if ($PortableFlameEnemyEntry) { "pf-entry-$direction-" } elseif ($PortableFlameAllyMovement) { "pf-ally-$direction-" } elseif ($PortableFlameReplacement) { "pf-replace-$direction-" } elseif ($PortableFlameMovement) { "pf-move-$direction-" } elseif ($PortableFlameColdScene) { "pf-cold-$direction-" } elseif ($SunsetSwordSound) { "sunset-audio-$direction-" } elseif ($PortableFlameLife) { "pf-life-$direction-" } else { "native-$item-$direction-" }
         $run = Join-Path $workspacePath ($prefix + [guid]::NewGuid().ToString('N'))
         New-Item -ItemType Directory -Path $run | Out-Null
         $env:ZJCS_FIRST_PROMOTION_SKILL = [string]$item
