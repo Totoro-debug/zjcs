@@ -29,6 +29,7 @@ namespace Zjcs.Presentation.Home
             string slot = slots.CreateSlot();
             var save = new OfflineMainlineSave();
             var profile = save.Player;
+            OfflineItemAutoIncrease.InitializeNewCharacter(profile, DateTime.UtcNow);
             profile.CharacterCreated = true; profile.CharacterName = "矢量回弹验证";
             profile.Level = 50; profile.Rank = 2; profile.SubRank = 5;
             profile.Experience = assets.Load().CumulativeLevelExperience[50];
