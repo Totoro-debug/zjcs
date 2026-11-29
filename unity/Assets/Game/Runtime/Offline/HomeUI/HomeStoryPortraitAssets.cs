@@ -10,6 +10,7 @@ namespace Zjcs.Offline.HomeUI
     public sealed class HomeStoryPortraitAssets : ScriptableObject, IHomeHudResourceLoader
     {
         [Serializable] public sealed class SpriteBinding { public string Guid; public Sprite Sprite; }
+        public GameObject Portrait8401;
         public GameObject Portrait8402;
         public GameObject Portrait8411;
         public SpriteBinding[] Sprites;

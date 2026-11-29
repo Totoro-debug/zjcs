@@ -148,6 +148,16 @@ class InitialMainlineSourceTests(unittest.TestCase):
         self.assertEqual(len(receipt['objects']), 12)
         self.assertEqual({row['type'] for row in receipt['bindings']}, {'Sprite', 'AnimationClip'})
 
+    def test_initial_portrait_source_closure(self):
+        receipt = json.loads((ROOT / 'assets/reference/character-creation/initial-story-portrait-source-manifest.json').read_bytes())
+        self.assertEqual(receipt['manifest'], json.loads((ROOT / 'official-source.json').read_bytes())['active'])
+        for path, digest in {**receipt['inputs'], **receipt['installed_output_sha256']}.items():
+            with self.subTest(path=path):
+                self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
+        self.assertEqual(set(receipt['roots']), {'Npc_Portrait_8401'})
+        self.assertEqual(len(receipt['sprite_proxy_bindings']), 4)
+        self.assertEqual({row['source']['manifest'] for row in receipt['objects'].values()}, {receipt['manifest']})
+
 
 if __name__ == '__main__':
     unittest.main()

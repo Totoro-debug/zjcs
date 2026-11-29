@@ -13,6 +13,8 @@ from validation_workspace import validation_directory
 
 
 class StoryPortraitBinding(PartnerGiftBinding):
+    numbers = (8402, 8411)
+
     def register_scripts(self):
         super().register_scripts()
         path = self.work / 'home-story-portrait-code/PortraitFace.cs'
@@ -27,7 +29,7 @@ class StoryPortraitBinding(PartnerGiftBinding):
     def build(self):
         bundle = 'defaultpackage_assets_prefabs_ui_portrait.bundle'
         prefabs = []
-        for number in (8402, 8411):
+        for number in self.numbers:
             name = 'Npc_Portrait_' + str(number)
             relative = 'Prefabs/UI/Portrait/' + name + '.prefab'
             native = self.native / relative

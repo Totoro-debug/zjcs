@@ -27,7 +27,8 @@ namespace Zjcs.Offline.HomeStory
 
         public IHomeHudAssetHandle<GameObject> LoadPortrait(string path)
         {
-            var prefab = path == "UI/Portrait/Npc_Portrait_8402" ? portraits.Portrait8402
+            var prefab = path == "UI/Portrait/Npc_Portrait_8401" ? portraits.Portrait8401
+                : path == "UI/Portrait/Npc_Portrait_8402" ? portraits.Portrait8402
                 : path == "UI/Portrait/Npc_Portrait_8411" ? portraits.Portrait8411 : null;
             if (!prefab) throw new InvalidOperationException("Unbound original story portrait: " + path);
             return new Handle(prefab);
