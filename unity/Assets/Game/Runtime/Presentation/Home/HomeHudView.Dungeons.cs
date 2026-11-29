@@ -1849,29 +1849,40 @@ namespace Zjcs.Presentation.Home
                 return;
             }
             if (dailyDungeonLeaveConfirmRoot != null) return;
-            GameObject prefab = Resources.Load<GameObject>("Dungeons/UI/884_156692/DailyDungeonConfirmEnterPanel");
+            GameObject prefab = Resources.Load<GameObject>("Dungeons/UI/DailyDungeonConfirmEnterPanel");
             if (prefab == null) throw new InvalidOperationException("Official daily dungeon confirmation panel is missing.");
-            dailyDungeonLeaveConfirmRoot = UnityEngine.Object.Instantiate(prefab, canvas.transform, false);
-            dailyDungeonLeaveConfirmRoot.name = "DailyDungeonLeaveConfirm";
-            dailyDungeonLeaveConfirmRoot.transform.SetAsLastSibling();
-            PlaceModalCanvasOnTop(dailyDungeonLeaveConfirmRoot);
-            ApplyOfficialDungeonBindings(dailyDungeonLeaveConfirmRoot, "DailyDungeonConfirmEnterPanel");
-            SetNamedText(dailyDungeonLeaveConfirmRoot.transform, "TitleText", "离开副本路线");
-            SetNamedText(dailyDungeonLeaveConfirmRoot.transform, "Txt", "离开后按已通过行数结算当前评级奖励及房间掉落；未达到评级时仅结算房间掉落");
-            SetNamedText(dailyDungeonLeaveConfirmRoot.transform, "CommonBtn_11", "保存并返回");
-            SetNamedText(dailyDungeonLeaveConfirmRoot.transform, "CommonBtn_12", "离开并结算");
-            BindPrefabButton(dailyDungeonLeaveConfirmRoot, "CommonBtn_11", () =>
+            var staging = new GameObject("InactiveDailyDungeonLeaveStaging");
+            staging.SetActive(false);
+            try
             {
-                CloseDailyDungeonLeaveConfirm();
-                CloseDailyDungeonRoute();
-            });
-            BindPrefabButton(dailyDungeonLeaveConfirmRoot, "CommonBtn_12", LeaveDailyDungeonRoute);
+                dailyDungeonLeaveConfirmRoot = UnityEngine.Object.Instantiate(prefab, staging.transform, false);
+                dailyDungeonLeaveConfirmRoot.name = "DailyDungeonLeaveConfirm";
+                ApplyOfficialDungeonBindings(dailyDungeonLeaveConfirmRoot, "DailyDungeonConfirmEnterPanel");
+                dailyDungeonLeaveConfirmRoot.GetComponent<World.OfficialDungeonLeaveView>().Bind(() =>
+                {
+                    CloseDailyDungeonLeaveConfirm();
+                    CloseDailyDungeonRoute();
+                }, LeaveDailyDungeonRoute);
+                dailyDungeonLeaveConfirmRoot.transform.SetParent(canvas.transform, false);
+                dailyDungeonLeaveConfirmRoot.transform.SetAsLastSibling();
+                PlaceModalCanvasOnTop(dailyDungeonLeaveConfirmRoot);
+                dailyDungeonLeaveConfirmRoot.GetComponent<Zjcs.Official.WorldUI.WorldPopupWindow>().Show();
+            }
+            catch
+            {
+                if (dailyDungeonLeaveConfirmRoot != null) UnityEngine.Object.Destroy(dailyDungeonLeaveConfirmRoot);
+                dailyDungeonLeaveConfirmRoot = null;
+                throw;
+            }
+            finally { UnityEngine.Object.Destroy(staging); }
         }
 
         private void CloseDailyDungeonLeaveConfirm()
         {
-            if (dailyDungeonLeaveConfirmRoot != null) UnityEngine.Object.Destroy(dailyDungeonLeaveConfirmRoot);
+            GameObject window = dailyDungeonLeaveConfirmRoot;
             dailyDungeonLeaveConfirmRoot = null;
+            if (window == null) return;
+            window.GetComponent<Zjcs.Official.WorldUI.WorldPopupWindow>().Hide(() => UnityEngine.Object.Destroy(window));
         }
 
         private static void SetNamedText(Transform root, string name, string value)

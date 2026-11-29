@@ -512,3 +512,10 @@ unity/Assets/Game/Resources/Dungeons/UI/DailyDungeonRoomItem.prefab* -text white
 unity/Assets/Official/Dungeons/Fragments/** -text whitespace=cr-at-eol,-blank-at-eol
 unity/Assets/Official/Dungeons/Fragments.meta -text whitespace=cr-at-eol,-blank-at-eol
 unity/Assets/Official/Dungeons/Fragments/Converted/*.asset filter=lfs diff=lfs merge=lfs -text
+
+# Current local leave view retains the native hierarchy and language atlas bytes.
+unity/Assets/Game/Resources/Dungeons/UI/DailyDungeonConfirmEnterPanel.prefab* -text whitespace=cr-at-eol,-blank-at-eol
+unity/Assets/Official/Dungeons/Confirmation/** -text whitespace=cr-at-eol,-blank-at-eol
+unity/Assets/Official/Dungeons/Confirmation.meta -text whitespace=cr-at-eol,-blank-at-eol
+unity/Assets/Official/Dungeons/Confirmation/LanguageFont.asset filter=lfs diff=lfs merge=lfs -text
+unity/Assets/Official/Dungeons/Confirmation/Converted/*.asset filter=lfs diff=lfs merge=lfs -text

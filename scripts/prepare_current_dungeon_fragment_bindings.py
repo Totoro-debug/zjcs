@@ -10,8 +10,10 @@ from prepare_dungeon_ui_bindings import prefab_bindings
 from UnityPy.classes.PPtr import PPtr
 
 
-def stage(work):
-    work=work_directory(work);folder=work/'current-dungeon-fragments';recovery,_=open_current_recovery(work)
+def stage(work,name='DailyDungeonRoomItem'):
+    if name not in ('DailyDungeonRoomItem','DailyDungeonConfirmEnterPanel'):raise ValueError('Select a reviewed current dungeon view')
+    work=work_directory(work);folder=work/('current-dungeon-leave' if name=='DailyDungeonConfirmEnterPanel' else 'current-dungeon-fragments')
+    folder.mkdir(exist_ok=True);recovery,_=open_current_recovery(work)
     try:
         images_path=ROOT/'assets/reference/dungeon-ui/current-images-source-manifest.json'
         images=json.loads(images_path.read_bytes());sprites={r['identity'].lower():r for r in images['sprites']}
@@ -28,7 +30,7 @@ def stage(work):
             return dict(file=alias['key'],sha256=alias['sha256'],guid=alias['guid'],name=expected['name'],
                 pixelsPerUnit=expected['ppu'],pivot=[expected['pivot']['x']/rect['width'],expected['pivot']['y']/rect['height']],
                 border=[expected['border'][axis] for axis in 'xyzw'],source=dict(alias['source'],kind='Sprite',object_sha256=row['object_sha256']))
-        data,original=prefab_bindings(recovery.apk,Fields(),None,'DailyDungeonRoomItem','prefabs_ui_dailydungeon','/DailyDungeonRoomItem.prefab',sprite_resolver=image)
+        data,original=prefab_bindings(recovery.apk,Fields(),None,name,'prefabs_ui_dailydungeon','/'+name+'.prefab',sprite_resolver=image)
         data['manifest']=recovery.apk.version
         target=ROOT/'unity/Assets/StreamingAssets/Dungeons/UI/official-bindings.json';document=json.loads(target.read_bytes())
         index,=[i for i,r in enumerate(document['prefabs']) if r['name']==data['name']];document['prefabs'][index]=data
@@ -36,9 +38,11 @@ def stage(work):
         proof=dict(manifest=recovery.apk.version,source=original,generator=identity(Path(__file__).resolve()),mapper=identity(ROOT/'scripts/prepare_dungeon_ui_bindings.py'),
             images=list(used.values()),output=dict(path=target.relative_to(ROOT).as_posix(),previous=identity(target),staged=identity(staged)))
         (folder/'bindings-source-manifest.json').write_text(json.dumps(proof,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-        print('Staged current ordinary-room binding:',len(data['transforms']),'transforms;',len(data['images']),'images.',flush=True)
+        print('Staged current',name,'binding:',len(data['transforms']),'transforms;',len(data['images']),'images.',flush=True)
     finally:recovery.apk.close()
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--work',required=True,type=Path);stage(parser.parse_args().work.resolve())
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--work',required=True,type=Path)
+    parser.add_argument('--prefab',choices=('DailyDungeonRoomItem','DailyDungeonConfirmEnterPanel'),default='DailyDungeonRoomItem')
+    args=parser.parse_args();stage(args.work.resolve(),args.prefab)
