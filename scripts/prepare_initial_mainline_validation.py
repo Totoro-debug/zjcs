@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import shutil
 import wave
+import uuid
 
 from validation_workspace import require_temporary_unity_project
 from validation_assemblies import stage_runtime_modules, resolve_runtime_modules
@@ -57,9 +58,7 @@ def prepare_compile(work):
     work = work.resolve()
     if work.parent != ROOT / 'output/validation' or not (work / '.zjcs-validation.json').is_file():
         raise ValueError('An owned validation workspace is required')
-    project = work / 'compile-unity'
-    if project.exists():
-        raise FileExistsError('Refusing to overwrite a compilation snapshot')
+    project = work / ('compile-unity-' + uuid.uuid4().hex[:8])
     runtime = ROOT / 'unity/Assets/Game/Runtime'
     modules, selected, _ = resolve_runtime_modules(runtime, ['Zjcs.Presentation.Home'])
     roots = [modules[name].parent for name in sorted(selected)] + [ROOT / 'unity/Packages', ROOT / 'unity/Assets/Spine']
@@ -72,15 +71,39 @@ def prepare_compile(work):
             if path.is_symlink() or path.is_junction():
                 raise ValueError('Linked compilation input: ' + str(path))
             if path.is_file():
+                if folder.is_relative_to(runtime):
+                    suffix = Path(str(path)[:-5]).suffix if path.suffix == '.meta' else path.suffix
+                    if suffix not in ('.cs', '.asmdef', '.asmref'):
+                        continue
+                if path in hashes:
+                    continue
                 hashes[path] = hashlib.sha256(path.read_bytes()).hexdigest()
     stage_runtime_modules(project, runtime, ['Zjcs.Presentation.Home'])
     shutil.copytree(ROOT / 'unity/Packages', project / 'Packages')
     shutil.copytree(ROOT / 'unity/Assets/Spine', project / 'Assets/Spine')
-    for source, expected in hashes.items():
-        target = project / source.relative_to(ROOT / 'unity')
-        if not target.is_file() or hashlib.sha256(target.read_bytes()).hexdigest() != expected \
-                or hashlib.sha256(source.read_bytes()).hexdigest() != expected:
+    latest = set()
+    for folder in roots:
+        for path in folder.rglob('*'):
+            if path.is_symlink() or path.is_junction():
+                raise ValueError('Linked compilation input: ' + str(path))
+            if not path.is_file():
+                continue
+            if folder.is_relative_to(runtime):
+                suffix = Path(str(path)[:-5]).suffix if path.suffix == '.meta' else path.suffix
+                if suffix not in ('.cs', '.asmdef', '.asmref'):
+                    continue
+            latest.add(path)
+    if latest != set(hashes):
+        raise RuntimeError('Compilation input file list changed during preparation')
+    observed = {}
+    for target in project.rglob('*'):
+        if not target.is_file():
+            continue
+        source = ROOT / 'unity' / target.relative_to(project)
+        expected = hashes.get(source, hashlib.sha256(source.read_bytes()).hexdigest())
+        if hashlib.sha256(target.read_bytes()).hexdigest() != expected or hashlib.sha256(source.read_bytes()).hexdigest() != expected:
             raise RuntimeError('Compilation input changed: ' + str(source))
+        observed[source.relative_to(ROOT / 'unity').as_posix()] = expected
     settings = project / 'ProjectSettings'
     settings.mkdir(exist_ok=True)
     shutil.copyfile(ROOT / 'unity/ProjectSettings/ProjectVersion.txt', settings / 'ProjectVersion.txt')
@@ -89,6 +112,7 @@ def prepare_compile(work):
     (editor / 'InitialMainlineCompileCheck.cs').write_text(
         'public static class InitialMainlineCompileCheck { public static void Run() { '
         'UnityEngine.Debug.Log("INITIAL_MAINLINE_COMPILE_PASSED"); UnityEditor.EditorApplication.Exit(0); } }', 'utf8')
+    (project / 'compilation-inputs.json').write_text(json.dumps(observed, indent=2), 'utf8')
     print(project)
 
 
