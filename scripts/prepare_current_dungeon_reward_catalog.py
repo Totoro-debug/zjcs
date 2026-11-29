@@ -29,8 +29,10 @@ class RewardImages(HudSprites):
         return row
 
 
-def stage(work):
-    work=work_directory(work);folder=work/'current-dungeon-reward-catalog';folder.mkdir(exist_ok=True)
+def stage(work,folder_name='current-dungeon-reward-catalog'):
+    if not folder_name.startswith('current-dungeon-reward-')or Path(folder_name).name!=folder_name:
+        raise ValueError('Use an owned reward staging folder name')
+    work=work_directory(work);folder=work/folder_name;folder.mkdir(exist_ok=True)
     data=build(metadata_only=True);apk=data['apk']
     try:
         for path in data['configs']:
@@ -83,22 +85,25 @@ def stage(work):
         native.outputs[CATALOG]=text.encode();native.outputs[Path(str(CATALOG)+'.meta')]=Path(str(CATALOG)+'.meta').read_bytes()
         port=SCRIPT.read_text('utf-8-sig').replace('private const string ExpectedManifest = "884_156692";',
             'private const string ExpectedManifest = "'+apk.version+'";')
-        if port==SCRIPT.read_text('utf-8-sig'):raise ValueError('Review the independently changed reward catalog provider')
+        if 'private const string ExpectedManifest = "'+apk.version+'";'not in port:
+            raise ValueError('Review the independently changed reward catalog provider')
         old_counts={'EquipDetailDialog':861,'CommonEquipPieceUseDetailDialog':71,'CommonItemPieceUseDetailDialog':1,'ItemDetailDialog':231}
         counts=dict(data['detail_dialog_counts'])
         if set(counts)!=set(old_counts):raise ValueError('Migrate newly needed native item-detail dialog families')
         for name,count in counts.items():
             before='["'+name+'"] = '+str(old_counts[name]);after='["'+name+'"] = '+str(count)
-            if before not in port:raise ValueError('Review the reward dialog coverage guard')
+            if before not in port and after not in port:raise ValueError('Review the reward dialog coverage guard')
             port=port.replace(before,after)
-        if 'items.Length != 1164'not in port:raise ValueError('Review the current reward count guard')
+        if 'items.Length != 1164'not in port and 'items.Length != '+str(len(selected))not in port:
+            raise ValueError('Review the current reward count guard')
         port=port.replace('items.Length != 1164','items.Length != '+str(len(selected)))
         native.outputs[SCRIPT]=port.encode();native.outputs[Path(str(SCRIPT)+'.meta')]=Path(str(SCRIPT)+'.meta').read_bytes()
         outputs=[]
         for path,raw in native.outputs.items():
             target=folder/'staged'/path.relative_to(ROOT);target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(raw)
             outputs.append(dict(path=path.relative_to(ROOT).as_posix(),previous=identity(path)if path.is_file()else None,staged=identity(target)))
-        retired=[p for p in OLD.rglob('*')if p.is_file()]+[Path(str(OLD)+'.meta')]
+        retired=[p for p in OLD.rglob('*')if p.is_file()]
+        if Path(str(OLD)+'.meta').is_file():retired.append(Path(str(OLD)+'.meta'))
         proof=dict(manifest=apk.version,apk_sha256=apk.source.apk_sha256,generator=identity(Path(__file__).resolve()),
             metadata_generator=identity(ROOT/'scripts/prepare_daily_dungeon_reward_icons.py'),factory_compatibility=data['factory_compatibility'],
             inputs=data['inputs'],code_inputs=data['code_inputs'],code_sources=data['code_sources'],
@@ -112,4 +117,4 @@ def stage(work):
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--work',required=True,type=Path);stage(parser.parse_args().work.resolve())
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--work',required=True,type=Path);parser.add_argument('--folder-name',default='current-dungeon-reward-catalog');args=parser.parse_args();stage(args.work.resolve(),args.folder_name)
