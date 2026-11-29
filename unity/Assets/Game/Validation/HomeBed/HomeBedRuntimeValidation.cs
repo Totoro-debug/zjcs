@@ -391,9 +391,16 @@ public static class HomeBedRuntimeValidation
 
     private static IEnumerator CloseModalDialogsAndAwards(HomeFeatureRuntime runtime)
     {
-        float deadline = Time.realtimeSinceStartup + 10f;
+        float deadline = Time.realtimeSinceStartup + 60f;
         while (Time.realtimeSinceStartup < deadline)
         {
+            // Level-up windows close through their original animation callback.
+            // They are separate from the HUD's modal owner and still block scene input.
+            if (Object.FindObjectOfType<Zjcs.Official.HomeLevelUpUI.LevelUpNotifyTip>() != null)
+            {
+                yield return null;
+                continue;
+            }
             var confirm = Object.FindObjectOfType<WorldConfirmDialog>();
             if (confirm != null && confirm.gameObject.activeInHierarchy)
             {
@@ -413,9 +420,11 @@ public static class HomeBedRuntimeValidation
                 yield return new WaitForSecondsRealtime(0.25f);
                 continue;
             }
-            break;
+            yield return WaitFrames(3);
+            yield break;
         }
-        yield return WaitFrames(3);
+        yield return Capture("bed-modal-close-timeout.png");
+        Require(false, "All reward, confirmation and level-up windows must finish before the next scene click");
     }
 
     private static IEnumerator WaitForFastProgressAndConfirmations(float maxSeconds)
