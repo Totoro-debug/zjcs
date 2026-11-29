@@ -108,6 +108,27 @@ public static class BattleWwisePackageBuildHarness
         File.WriteAllBytes(packagePath, corrupted);
         Reject(Zjcs.Editor.OfficialBattleWwisePackageBuild.Validate, "same-size corrupt current package");
         File.WriteAllBytes(packagePath, newBytes);
+        string currentPath = "assets/reference/battle-animation/current-sound-packages-source-manifest.json";
+        string addedRelative = "unity/" + Zjcs.Offline.BattleNativePlayables.OfflineBattleWwisePackages.AssetDirectory + "/Battle_ME_00.pck";
+        byte[] addedBytes = Encoding.UTF8.GetBytes("current native settlement music bank");
+        File.WriteAllBytes(Path.Combine(root, addedRelative), addedBytes);
+        var added = Identity(addedRelative, addedBytes);
+        Write(Path.Combine(root, "official-source.json"), new { active = "current-source" });
+        Write(Path.Combine(root, currentPath), new { manifest = "current-source", base_source = source, outputs = new[] { added } });
+        UnityEngine.Resources.Catalog = JsonSerializer.Serialize(new {
+            manifest = "original-source", sdk_version = "2022.1.18.8567", current_packages = currentPath,
+            packages = new[] { new { file = "Minimum.pck", bank = "Minimum" }, new { file = "Battle_ME_00.pck", bank = "Battle_ME_00" } } });
+        Zjcs.Editor.OfficialBattleWwisePackageBuild.Validate();
+        Write(Path.Combine(root, currentPath), new { manifest = "wrong-source", base_source = source, outputs = new[] { added } });
+        Reject(Zjcs.Editor.OfficialBattleWwisePackageBuild.Validate, "current registry version differs from active source");
+        Write(Path.Combine(root, currentPath), new { manifest = "current-source", base_source = source, outputs = new[] { added, added } });
+        Reject(Zjcs.Editor.OfficialBattleWwisePackageBuild.Validate, "duplicate current package");
+        Write(Path.Combine(root, currentPath), new { manifest = "current-source", base_source = source, outputs = new[] { Identity(addedRelative.Replace("Battle_ME_00.pck", "../Battle_ME_00.pck"), addedBytes) } });
+        Reject(Zjcs.Editor.OfficialBattleWwisePackageBuild.Validate, "current package escapes its directory");
+        Write(Path.Combine(root, currentPath), new { manifest = "current-source", base_source = source, outputs = new[] { added } });
+        File.WriteAllBytes(Path.Combine(root, addedRelative), new byte[addedBytes.Length]);
+        Reject(Zjcs.Editor.OfficialBattleWwisePackageBuild.Validate, "corrupt added package");
+        File.WriteAllBytes(Path.Combine(root, addedRelative), addedBytes);
         string executable = Path.Combine(root, "Player/Zjcs.exe");
         Directory.CreateDirectory(Path.GetDirectoryName(executable)); File.WriteAllBytes(executable, new byte[] { 0 });
         string previousEnvironment = Environment.GetEnvironmentVariable("ZJCS_WINDOWS_RELEASE_EXE");
@@ -122,8 +143,10 @@ public static class BattleWwisePackageBuildHarness
             Zjcs.Editor.OfficialBattleWwisePackageBuild.DeliverConfiguredPlayer();
             if (Hash(File.ReadAllBytes(delivered)) != Hash(newBytes))
                 throw new Exception("Changed player package was not replaced atomically");
+            if (Hash(File.ReadAllBytes(Path.Combine(root, "Player/Zjcs_Data/StreamingAssets/Combat/Wwise/Battle_ME_00.pck"))) != Hash(addedBytes))
+                throw new Exception("Current added package was not delivered to the isolated player");
         }
         finally { Environment.SetEnvironmentVariable("ZJCS_WINDOWS_RELEASE_EXE", previousEnvironment); }
-        return "Windows Wwise package sources passed: historical/current bindings, six corrupt source/package rejections, verified delivery and replacement.";
+        return "Windows Wwise package sources passed: historical/current bindings, active-source additions, corrupt source/package and directory escape rejections, verified delivery and replacement.";
     }
 }

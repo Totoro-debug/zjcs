@@ -1,0 +1,69 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "generator": {
+    "path": "scripts/install_current_dungeon_native_music.py",
+    "sha256": "31e04befeded85617d6bcdc2f73f1a3772c5bb40aa56d3b59587ba3bbaae3b34"
+  },
+  "validation": {
+    "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-native-music/validation-inputs.json",
+    "sha256": "8e0ce971a8584155bd68ac673fb5802197e49e8f82f90173432730883346fae4"
+  },
+  "validation_result": {
+    "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/dungeon-native-music-result.json",
+    "sha256": "abf84ebcd6ee1798a9ccf82e8fc3783d4b75a40d360de852ac8a03e44aeb29fd"
+  },
+  "native_window": {
+    "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-result-window/source-manifest.json",
+    "sha256": "a4262f995c5f07da3c66ae3546b90d1df51a7f3cb6b653a937227fd8b2e25cb3"
+  },
+  "events": {
+    "414602257": {
+      "package": "Battle_ME_00",
+      "bank_id": 3357352075,
+      "type": 4,
+      "sha256": "eba95100af7bed7e97ad5f868ceaaf5a8ea1f8e590e2926e37915b0d2fc569de"
+    },
+    "1666017479": {
+      "package": "Battle_ME_00",
+      "bank_id": 3357352075,
+      "type": 4,
+      "sha256": "a971144bf92bde21af9827ef16e2cb7b58962b3ed77a39f7b2562c53ca323172"
+    }
+  },
+  "packages": {
+    "path": "assets/reference/battle-animation/current-sound-packages-source-manifest.json",
+    "sha256": "0cf95be2e84a012c7a807d1c31ab109d345711030647659ef671266410aefd3f"
+  },
+  "installed_outputs": [
+    {
+      "path": "unity/Assets/Official/Combat/NativeSound/Packages/Battle_ME_00.pck",
+      "sha256": "a568d3a99a16baca3654e26c91aaac90af5e0fbd895441f910acb738c03a5fb8"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/NativeSound/Packages/Battle_ME_00.pck.meta",
+      "sha256": "e59950e006532ef1d7574b5d6678324a3299c4c9748112df64f8a091766c12de"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/NativeSound/Resources/Combat/Wwise/catalog.json",
+      "sha256": "3c41fde2fef79dae8661320e2022b4f08403356150d6cc1fa8c192a8e828bd88"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/BattleNativePlayables/OfflineBattleWwiseRuntime.Bgm.cs",
+      "sha256": "2c47b7ad65607d8c931735bf74f453f48fd3f5e2da3e744c864a5998e3b94e4f"
+    },
+    {
+      "path": "unity/Assets/Game/Editor/BattleSounds/OfficialBattleWwisePackageBuild.cs",
+      "sha256": "f737817a91186c301a686202aa01b2ab7d33f8524c94fd7d99bc308de06dff24"
+    }
+  ],
+  "scope": "Actual current settlement bank and original popup music config passed native Windows engine playback with one shared battle/window music manager and dedicated emitter/listener. Hide and visible destruction stop settlement music and restore the underlying battle; reuse and engine disposal passed. Full live settlement-window activation remains separate.",
+  "main_compile_and_packages": {
+    "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-native-music-main-packages.log",
+    "sha256": "56f579206bebeb9849b3a0e766c726fbd7b2e971438000a8bb47c9333b1b9116"
+  },
+  "package_build_fixture": {
+    "path": "scripts/fixtures/battle_wwise_package_build_harness.cs",
+    "sha256": "f9b043845ac0ff2ffbae3dfa3fa68ce6e56ac7be451e325237144ebd3306a743"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "manifest": "911_156995",
+  "packages": [
+    {
+      "name": "Battle_ME_00",
+      "source": {
+        "name": "wwisebnk_assets_wwisedata_android_battle_me_00_pck.rawfile",
+        "source": {
+          "origin": "apk_zip",
+          "apk_entry": "assets/yoo/WwiseBnk/b418e068abfc3eb3f2db94865a9c1805.rawfile",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "raw_size": 2460523,
+          "raw_sha256": "ee9da0d2982c828c4878b9920160c12f4c701bf0fb464aecfa4d02aea5bf4c56"
+        },
+        "original_sha256": "ee9da0d2982c828c4878b9920160c12f4c701bf0fb464aecfa4d02aea5bf4c56",
+        "path": "battle_me_00.pck",
+        "sha256": "a568d3a99a16baca3654e26c91aaac90af5e0fbd895441f910acb738c03a5fb8",
+        "bytes": 2460527,
+        "header_growth": 4,
+        "languages": [
+          {
+            "id": 0,
+            "name": "sfx"
+          }
+        ],
+        "entries": [
+          {
+            "kind": "bank",
+            "id": 3357352075,
+            "language": 0,
+            "bytes": 137228,
+            "sha256": "a019915fcba87929512e1654452ef76eabfb97ec3524f32c754de259d64d46b4"
+          },
+          {
+            "kind": "media",
+            "id": 576247282,
+            "language": 0,
+            "bytes": 1072194,
+            "sha256": "a04b7fab6f570b38ea32a5e0a9989565b307559bc93807cc7a5c5ff5def3523a"
+          },
+          {
+            "kind": "media",
+            "id": 619010748,
+            "language": 0,
+            "bytes": 1250985,
+            "sha256": "38fbd591d4bdda250b70ea505d98c7bcd3907b1dc05389d1339ce66caded9873"
+          }
+        ]
+      },
+      "events": {
+        "414602257": {
+          "package": "Battle_ME_00",
+          "bank_id": 3357352075,
+          "type": 4,
+          "sha256": "eba95100af7bed7e97ad5f868ceaaf5a8ea1f8e590e2926e37915b0d2fc569de"
+        },
+        "1666017479": {
+          "package": "Battle_ME_00",
+          "bank_id": 3357352075,
+          "type": 4,
+          "sha256": "a971144bf92bde21af9827ef16e2cb7b58962b3ed77a39f7b2562c53ca323172"
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Combat/NativeSound/Packages/Battle_ME_00.pck",
+      "sha256": "a568d3a99a16baca3654e26c91aaac90af5e0fbd895441f910acb738c03a5fb8",
+      "bytes": 2460527
+    },
+    {
+      "path": "unity/Assets/Official/Combat/NativeSound/Packages/Battle_ME_00.pck.meta",
+      "sha256": "e59950e006532ef1d7574b5d6678324a3299c4c9748112df64f8a091766c12de",
+      "bytes": 60
+    }
+  ],
+  "base_source": {
+    "path": "assets/reference/battle-animation/windows-sound-runtime-source-manifest.json",
+    "sha256": "3e20347386edfc84173aa9ebb34acacb374fb004493b7d32935b255e51877cb1",
+    "bytes": 183409
+  },
+  "scope": "Current selected native packages, verified from the configured APK/CDN and converted only at the Windows lookup header. The historical base and current routing receipts continue to identify the other installed packages."
+}

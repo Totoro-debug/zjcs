@@ -21,6 +21,17 @@ namespace Zjcs.Offline.BattleNativePlayables
         private BgmManager bgmManager;
         private GameObject bgmRoot;
 
+        // Popup and battle music use the same original stack and native engine.
+        // Resolve before a popup's first activation so OnShowing is fully bound.
+        public static IBgmManager WindowMusicManager()
+        {
+            if (!Application.isPlaying)
+                throw new InvalidOperationException("Window music requires Play Mode.");
+            var owner = GetOrCreate();
+            owner.EnsureMusic();
+            return owner.bgmManager;
+        }
+
         private void EnsureMusic()
         {
             if (bgmManager != null) return;
