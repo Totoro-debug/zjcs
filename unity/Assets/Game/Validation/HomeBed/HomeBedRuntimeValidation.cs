@@ -922,29 +922,6 @@ public static class HomeBedRuntimeValidation
     }
 
     private static IEnumerator ScrollToControl(Selectable control)
-    {
-        float deadline = Time.realtimeSinceStartup + 8;
-        var scroll = control.GetComponentInParent<ScrollRect>();
-        while (Time.realtimeSinceStartup < deadline)
-        {
-            Canvas.ForceUpdateCanvases();
-            var rect = (RectTransform)control.transform;
-            var canvas = control.GetComponentInParent<Canvas>();
-            var camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
-            var point = RectTransformUtility.WorldToScreenPoint(camera, rect.TransformPoint(rect.rect.center));
-            var data = new PointerEventData(EventSystem.current) { position = point };
-            var hits = new List<RaycastResult>();
-            EventSystem.current.RaycastAll(data, hits);
-            if (hits.Count > 0 && (hits[0].gameObject == control.gameObject || hits[0].gameObject.transform.IsChildOf(control.transform)))
-                yield break;
-            Require(scroll && scroll.viewport, "A clipped decoration card belongs to its original scroll viewport");
-            float localY = scroll.viewport.InverseTransformPoint(rect.TransformPoint(rect.rect.center)).y;
-            data.position = RectTransformUtility.WorldToScreenPoint(camera, scroll.viewport.TransformPoint(scroll.viewport.rect.center));
-            data.scrollDelta = new Vector2(0, localY < scroll.viewport.rect.center.y ? -3 : 3);
-            ExecuteEvents.Execute(scroll.gameObject, data, ExecuteEvents.scrollHandler);
-            yield return WaitFrames(3);
-        }
-        yield return Capture("unreachable-bed-decoration.png");
-        Require(false, "Simulated scrolling must expose the decoration card to the actual UI raycast");
-    }
+        => Zjcs.Validation.HomeCommon.HomeValidationInput.ScrollIntoView(control, Require,
+            () => Capture("unreachable-bed-decoration.png"));
 }

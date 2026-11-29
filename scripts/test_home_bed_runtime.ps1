@@ -78,8 +78,16 @@ try {
     if (-not (Test-Path -LiteralPath $resultPath)) { throw "Bed verification produced no result: $log" }
     $result = Get-Content -LiteralPath $resultPath -Raw | ConvertFrom-Json
     if ($process.ExitCode -ne 0 -or -not $result.passed) { throw "Bed verification failed: $($result.error) ($work)" }
-    foreach ($frame in @('01-bed-repair-notice.png','03-bed-repair-dialog.png','03b-bed-repair-effect.png',
-        '05-bed-dialog-open.png','08-bed-quick-receive-award.png','12-bed-quick-off-dialog.png','19-skin-4201-default.png')) {
+    $frames = @('01-bed-repair-notice.png','02-bed-can-repair.png','03-bed-repair-dialog.png',
+        '03b-bed-repair-effect.png','04-bed-repaired.png','05-bed-dialog-open.png',
+        '06-bed-tip-level-0.png','07-bed-tip-level-1.png','08-bed-quick-receive-award.png',
+        '10-bed-item-fast-tipdot.png','11-bed-fast-selection-dialog.png','12-bed-quick-off-dialog.png')
+    foreach ($skinFrame in @('13-skin-4215-christmas.png','14-skin-4222-chinesestyle.png',
+        '15-skin-4234-anniversary.png','16-skin-4244-odyssey.png','17-skin-4254-nonhuman.png',
+        '18-skin-4257-halloween.png','19-skin-4201-default.png')) {
+        $frames += $skinFrame, ('restored-' + $skinFrame)
+    }
+    foreach ($frame in $frames) {
         if (-not (Test-Path -LiteralPath (Join-Path $work $frame))) { throw "Missing rendered bed frame: $frame" }
     }
     Write-Output "HOME_BED_RUNTIME_PASSED: $($result.checks) checks; $work"

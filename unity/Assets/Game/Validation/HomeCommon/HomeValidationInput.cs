@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -10,6 +11,34 @@ namespace Zjcs.Validation.HomeCommon
     // Dispatch through the actual raycast and event hierarchy inside the test process.
     public static class HomeValidationInput
     {
+        public static IEnumerator ScrollIntoView(Selectable control, Action<bool, string> require,
+            Func<IEnumerator> captureFailure = null)
+        {
+            float deadline = Time.realtimeSinceStartup + 8;
+            var scroll = control.GetComponentInParent<ScrollRect>();
+            while (Time.realtimeSinceStartup < deadline)
+            {
+                Canvas.ForceUpdateCanvases();
+                var rect = (RectTransform)control.transform;
+                var canvas = control.GetComponentInParent<Canvas>();
+                var camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+                var point = RectTransformUtility.WorldToScreenPoint(camera, rect.TransformPoint(rect.rect.center));
+                var data = new PointerEventData(EventSystem.current) { position = point };
+                var hits = new List<RaycastResult>();
+                EventSystem.current.RaycastAll(data, hits);
+                if (hits.Count > 0 && (hits[0].gameObject == control.gameObject || hits[0].gameObject.transform.IsChildOf(control.transform)))
+                    yield break;
+                require(scroll && scroll.viewport, "A clipped control belongs to its original scroll viewport");
+                float localY = scroll.viewport.InverseTransformPoint(rect.TransformPoint(rect.rect.center)).y;
+                data.position = RectTransformUtility.WorldToScreenPoint(camera, scroll.viewport.TransformPoint(scroll.viewport.rect.center));
+                data.scrollDelta = new Vector2(0, localY < scroll.viewport.rect.center.y ? -3 : 3);
+                ExecuteEvents.Execute(scroll.gameObject, data, ExecuteEvents.scrollHandler);
+                for (int i = 0; i < 3; i++) yield return null;
+            }
+            if (captureFailure != null) yield return captureFailure();
+            require(false, "Simulated scrolling must expose the control to the actual UI raycast: " + control.name);
+        }
+
         public static void Click(Selectable control, Action<bool, string> require, Camera camera = null)
         {
             require(control && control.gameObject.activeInHierarchy && control.IsInteractable(),
