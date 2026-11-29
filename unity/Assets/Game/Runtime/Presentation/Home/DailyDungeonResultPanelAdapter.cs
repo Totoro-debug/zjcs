@@ -9,7 +9,7 @@ using Zjcs.Offline.World;
 
 namespace Zjcs.Presentation.Home
 {
-    public sealed class DailyDungeonResultPanelAdapter : MonoBehaviour, LoopScrollDataSource
+    public sealed partial class DailyDungeonResultPanelAdapter : MonoBehaviour, LoopScrollDataSource
     {
         private sealed class RewardDisplayRow
         {

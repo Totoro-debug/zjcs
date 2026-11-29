@@ -1,0 +1,150 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "generator": {
+    "path": "scripts/record_current_dungeon_result_window_controller.py",
+    "sha256": "5b6b9c0b7b320e6787907dc3eacff9af97d29522d1b818c32f63e6e939e8140d"
+  },
+  "controller_compatibility": {
+    "original": {
+      "path": ".tools/source-packages/current/911_156995/official-code/client-source/AwardContent.cs",
+      "sha256": "4bd23e66b59ab601a82f6abed395cafe6fad7de53417300abe6724119fb5abd3"
+    },
+    "port": {
+      "path": "unity/Assets/Game/Runtime/Official/DungeonSettlementUI/DailyDungeonAwardContent.cs",
+      "sha256": "abc56dd1245289596a2c02a182038c4cdee4b6e3cbcf1c304e4cf2f412247c3c"
+    },
+    "adapters": "Full current controller; namespace/type aliases, explicit player/merge/filter/item-init services, unused parser cache removed, and Queue.TryDequeue out syntax. Original layout, delay, state, queue order, visibility and cleanup retained."
+  },
+  "staged_native_source": {
+    "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-result-window/source-manifest.json",
+    "sha256": "a4262f995c5f07da3c66ae3546b90d1df51a7f3cb6b653a937227fd8b2e25cb3"
+  },
+  "validation": {
+    "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-result-window/validation-inputs.json",
+    "sha256": "4ec2fc82be2184894acd3df3c43137c06ef8101f2d4aa9865bc3df7f6c0daf5c"
+  },
+  "validation_result": {
+    "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/dungeon-result-window-result.json",
+    "sha256": "f7119a7ee16fc38b0195b98b4fdab21f9a501473d83f55877f8115f12230ea4f"
+  },
+  "native_adaptations": [
+    {
+      "kind": "Current native shared prefab",
+      "original": "cab-de95aac315346986b5f6db51f3deb43b:-3721068013351032459",
+      "target": {
+        "path": "unity/Assets/Game/Resources/Dungeons/UI/DailyDungeonEndPanelItem.prefab",
+        "sha256": "dbb1d4da989b2d2a4bd808fd50c8e882c67370c28ee7c55cb3529466d125b000"
+      },
+      "pointer": {
+        "fileID": 1709254077376921,
+        "guid": "cf535e4f478b52c0a8ab86f5d101c434",
+        "type": 3
+      }
+    },
+    {
+      "kind": "Current native quality-change effect",
+      "original": "cab-324a994370f06c7ba73ffa5e9aff6702:6314318155804458167",
+      "target": {
+        "path": "unity/Assets/Game/Resources/Dungeons/Effects/Prefabs/playable_dailydungeon_reward_drop_normal.prefab",
+        "sha256": "a9ed77e663abcdc40fdfec5f672d23813eb702a003195ec39c68b4b42505e396"
+      },
+      "pointer": {
+        "fileID": 1709254077376921,
+        "guid": "ba4dbd1ca6cb5816b7fd1aede7716f2b",
+        "type": 3
+      }
+    },
+    {
+      "kind": "Current native quality-change effect",
+      "original": "cab-324a994370f06c7ba73ffa5e9aff6702:-4735339355710878979",
+      "target": {
+        "path": "unity/Assets/Game/Resources/Dungeons/Effects/Prefabs/playable_dailydungeon_reward_surprisedrop_purple.prefab",
+        "sha256": "35eddded69cd1b7eb18bd8be2914a70088f28afb0f918bb512f1ed67f88a0240"
+      },
+      "pointer": {
+        "fileID": 1709254077376921,
+        "guid": "7a59389853fb50e2850e03911da12573",
+        "type": 3
+      }
+    },
+    {
+      "kind": "Current native quality-change effect",
+      "original": "cab-324a994370f06c7ba73ffa5e9aff6702:55015584128665435",
+      "target": {
+        "path": "unity/Assets/Game/Resources/Dungeons/Effects/Prefabs/playable_dailydungeon_reward_surprisedrop_orange.prefab",
+        "sha256": "fed301e0ed513feb0ff6325d289ccc65bdfbf21070377bd89a32913f268b878a"
+      },
+      "pointer": {
+        "fileID": 1709254077376921,
+        "guid": "8dbdc1ed9f27595fbd2fee21d74b874c",
+        "type": 3
+      }
+    },
+    {
+      "kind": "Current native quality-change effect",
+      "original": "cab-324a994370f06c7ba73ffa5e9aff6702:393299089255700891",
+      "target": {
+        "path": "unity/Assets/Game/Resources/Dungeons/Effects/Prefabs/playable_dailydungeon_reward_surprisedrop_gold.prefab",
+        "sha256": "2fddd8210e05cdeaf21289faf5ca6d51c3a2e759dec768a7e8cd0ddb52966124"
+      },
+      "pointer": {
+        "fileID": 1709254077376921,
+        "guid": "c807920fe9f95846949e07578f695941",
+        "type": 3
+      }
+    },
+    {
+      "kind": "Current native shared prefab",
+      "original": "cab-82d23b85b0bcf142fec6421d13000785:-3703834781206472839",
+      "target": {
+        "path": "unity/Assets/Game/Resources/Dungeons/UI/AwardPanelItem.prefab",
+        "sha256": "849ed4abb5645d507c02f9a742819f0ca441f035880b3b1889cc255c0ad49055"
+      },
+      "pointer": {
+        "fileID": 1709254077376921,
+        "guid": "3328227a8c6261244a9adf783bafbdac",
+        "type": 3
+      }
+    }
+  ],
+  "installed_outputs": [
+    {
+      "path": "unity/Assets/Game/Runtime/Official/DungeonSettlementUI/DailyDungeonAwardContent.cs",
+      "sha256": "abc56dd1245289596a2c02a182038c4cdee4b6e3cbcf1c304e4cf2f412247c3c"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/DungeonSettlementUI/DailyDungeonAwardContent.cs.meta",
+      "sha256": "8a4ed70103e3eb78aee2902785ca30fe1ee81b2810753e62184891bd9928807c"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/DungeonSettlementUI/IDailyDungeonAwardContentHost.cs",
+      "sha256": "141241c5ec9aa2923a798dec12a0b0143491ffedb2cfaa5a23ad95f9950cb20f"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/DungeonSettlementUI/IDailyDungeonAwardContentHost.cs.meta",
+      "sha256": "c471ca7c5e748c0ebc2bdac0419d0e51efd481e46db3aa63072386d0de6041c3"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonResultPanelAdapter.Native.cs",
+      "sha256": "a31ed0654791b483b0e7c018a4857e12326c02db5626c685f80f9d15d8b40cfa"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonResultPanelAdapter.Native.cs.meta",
+      "sha256": "725dae4130c76b7b911d931e394c7958b764900958b9e72d44a2cba9c539c4d8"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/DungeonSettlementUI/Zjcs.Official.DungeonSettlementUI.asmdef",
+      "sha256": "3c3c1a33ed8eaa8a0fcc2af7ea149ace756b6f004e3e88cd4afc7698de1d0ecc"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonResultPanelAdapter.cs",
+      "sha256": "56d11464d95fb5256bf7ebda6cdeb1c89f4b4499bd56ad8c923dee91aa38ea8b"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/Home/Zjcs.Presentation.Home.asmdef",
+      "sha256": "bce0cf785a97d246e9c1000342d5293cc5fc889ae7893ae75d673a210e8c7e58"
+    }
+  ],
+  "scope": "Complete current native main-window graph staged in generic paths; imported hierarchy, typed native fields, current shared prefab references, exact BGM event identities and inactive instantiation passed. Full current AwardContent source port passed actual native scroll merge/filter/order/delay/state and clear/reuse checks through explicit item services. Only source provider and serialized fields installed; native main-window payload, local claim/close bindings, music-bank playback and complete rendered result flow remain pending. No legacy main-window asset retired by this step."
+}

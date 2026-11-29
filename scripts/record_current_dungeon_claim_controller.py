@@ -28,7 +28,10 @@ def record(work):
             discard_isolated_font_cache(work,leave,row)
         if identity(ROOT/row['path'])!=row:raise ValueError('Native claim validation input changed: '+row['path'])
     if validation['compiled_runner']['sha256']!=validation['runner']['sha256']:raise ValueError('Compile the exact claim lifecycle runner')
-    inputs=sorted(path for path in DIRECTORY.rglob('*')if path.is_file())+[Path(str(DIRECTORY)+'.meta')]
+    inputs=[]
+    for name in ('DailyDungeonCostMoneyContent.cs','DailyDungeonDifficulty.cs','IDailyDungeonClaimHost.cs','Zjcs.Official.DungeonSettlementUI.asmdef'):
+        inputs.extend((DIRECTORY/name,Path(str(DIRECTORY/name)+'.meta')))
+    inputs.append(Path(str(DIRECTORY)+'.meta'))
     receipt=dict(manifest=config.version,apk_sha256=config.apk_sha256,generator=identity(Path(__file__).resolve()),
         compatibility=compatibility,validation=identity(validation_path),validation_result=identity(result),
         native_source=[row['source']for row in proof['prefabs']],native_adaptations=proof['native_adaptations'],

@@ -9,8 +9,8 @@ from prepare_current_battle_hud import identity,work_directory
 
 
 def prepare(work,kind='controls'):
-    if kind not in ('controls','difficulty-tabs','arena-rating','reward-slot','award-row','item-icon','item-award','player-row','claim'):raise ValueError('Select a reviewed native control family')
-    title={'controls':'Controls','difficulty-tabs':'DifficultyTabs','arena-rating':'ArenaRating','reward-slot':'RewardSlot','award-row':'AwardRow','item-icon':'ItemIcon','item-award':'ItemAward','player-row':'PlayerRow','claim':'Claim'}[kind];slug=kind.replace('-','_')
+    if kind not in ('controls','difficulty-tabs','arena-rating','reward-slot','award-row','item-icon','item-award','player-row','claim','result-window'):raise ValueError('Select a reviewed native control family')
+    title={'controls':'Controls','difficulty-tabs':'DifficultyTabs','arena-rating':'ArenaRating','reward-slot':'RewardSlot','award-row':'AwardRow','item-icon':'ItemIcon','item-award':'ItemAward','player-row':'PlayerRow','claim':'Claim','result-window':'ResultWindow'}[kind];slug=kind.replace('-','_')
     work=work_directory(work);folder=work/('current-dungeon-'+kind);project=work/'movement-effects-unity'
     (work/('dungeon-'+kind+'-result.json')).write_text(json.dumps(dict(passed=False,pending=True))+'\n',encoding='utf-8')
     receipt=folder/'source-manifest.json';proof=json.loads(receipt.read_bytes());rows={r['path']:r for r in proof['outputs']}
@@ -23,12 +23,24 @@ def prepare(work,kind='controls'):
             if row['path'].endswith('.meta') and (ROOT/row['path'][:-5]).is_file():
                 tokens=re.findall(r'^guid: ([a-f0-9]{32})$',(ROOT/row['path']).read_text(),re.M)
                 if tokens:canonical[tokens[0]]=row['path'][:-5]
+    clone_guids={}
+    if kind=='result-window':
+        for meta in (project/'Assets').rglob('*.meta'):
+            target=Path(str(meta)[:-5])
+            if not target.is_file():continue
+            tokens=re.findall(r'^guid: ([a-f0-9]{32})$',meta.read_text('utf-8-sig'),re.M)
+            if tokens:clone_guids.setdefault(tokens[0],[]).append(target)
     for row in proof['outputs']:
         source=ROOT/row['staged']['path']
         if identity(source)!=row['staged']:raise ValueError('Current staged control changed')
         if row['path'].endswith('.meta'):continue
         meta=ROOT/rows[row['path']+'.meta']['staged']['path'];token,=re.findall(r'^guid: ([a-f0-9]{32})$',meta.read_text(),re.M)
-        if token in canonical and canonical[token]!=row['path']:
+        own_target=project/Path(row['path']).relative_to('unity')
+        clone_matches=[p for p in clone_guids.get(token,[]) if p!=own_target]
+        if kind=='result-window' and token not in canonical and clone_matches:
+            if len(clone_matches)!=1 or clone_matches[0].read_bytes()!=source.read_bytes():raise ValueError('Review the isolated shared dependency GUID: '+row['path'])
+            target=clone_matches[0];aliases[row['path']]=target.relative_to(project).as_posix()
+        elif token in canonical and canonical[token]!=row['path']:
             original=ROOT/canonical[token]
             if original.read_bytes()!=source.read_bytes():raise ValueError('Shared current control dependency differs')
             target=project/isolated.get(canonical[token],original.relative_to(ROOT/'unity').as_posix())
@@ -48,6 +60,9 @@ def prepare(work,kind='controls'):
     reference=None
     controller_compatibility=None
     binding_proof=None
+    if kind=='result-window':
+        from prepare_current_dungeon_result_window_validation import copy_runtime
+        runtime.extend(copy_runtime(project))
     if kind=='claim':
         from prepare_current_dungeon_claim_controller import verify
         controller_compatibility=verify()
@@ -182,4 +197,4 @@ def prepare(work,kind='controls'):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--work',required=True,type=Path)
-    parser.add_argument('--kind',choices=('controls','difficulty-tabs','arena-rating','reward-slot','award-row','item-icon','item-award','player-row','claim'),default='controls');args=parser.parse_args();prepare(args.work.resolve(),args.kind)
+    parser.add_argument('--kind',choices=('controls','difficulty-tabs','arena-rating','reward-slot','award-row','item-icon','item-award','player-row','claim','result-window'),default='controls');args=parser.parse_args();prepare(args.work.resolve(),args.kind)
