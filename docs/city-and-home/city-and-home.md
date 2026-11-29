@@ -18,6 +18,7 @@
 | 名称 | 状态 |
 | --- | --- |
 | [建筑修复、解锁、升级与装潢](buildings/management.md) | 部分完成 |
+| [家具装潢索引与公共规则](decoration/README.md) | 详见装潢目录 |
 | [床](buildings/bed.md) | 部分完成 |
 | [工作台](buildings/workbench.md) | 部分完成 |
 | [餐桌电话](buildings/dining-table.md) | 部分完成 |

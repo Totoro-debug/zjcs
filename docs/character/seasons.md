@@ -19,4 +19,4 @@
 
 ## 赛季商店
 
-官方商店配置按商品组和赛季条件提供幻彩。兑换币为命运之证，个别幻彩的配置价格为零。各商品的获取方式见[技能幻彩](../skills/skill-appearances.md)。
+官方商店配置按商品组和赛季条件提供幻彩。兑换币为命运之证，个别幻彩的配置价格为零。各商品的获取方式见[技能幻彩](../skills/skill-appearances.md)和[家具装潢](../city-and-home/decoration/standalone.md)。

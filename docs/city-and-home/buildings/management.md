@@ -8,6 +8,8 @@
 
 维护各建筑共用的未修复、可修复、已修复状态，产出项解锁与升级，以及家具、主题和环境装潢。床、小推车、果树等设施的专属行为见[建筑导航](../city-and-home.md#建筑)。
 
+套装、逐件获取条件与迁移状态见[家具装潢索引](../decoration/README.md)。
+
 ## 当前完成详情
 
 - 建筑状态以官方资格和本地所有权计算，修复和升级执行费用检查。产出解锁、等级与装潢选择按角色保存。[配置来源](../../../assets/reference/home-rules-current-source-manifest.json) · [条件来源](../../../assets/reference/home-condition-source-manifest.json)

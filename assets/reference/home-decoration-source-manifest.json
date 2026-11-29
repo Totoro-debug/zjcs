@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "official_manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "home_configuration_manifest": "assets/reference/home-rules-current-source-manifest.json",
+  "bundles": {
+    "defaultpackage_assets_config_luban.bundle": {
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+      "manifest": "911_156995",
+      "size": 2634707,
+      "sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+    }
+  },
+  "tables": {
+    "activity_festival_shop": {
+      "sha256": "4e965b16d0e768a81ae48240649255e21faf49298b02636d086e1db6860853d6",
+      "bundle": "defaultpackage_assets_config_luban.bundle",
+      "path_id": "-4277370062413040181"
+    },
+    "activity_pay_gift": {
+      "sha256": "dd34621f5df97b54631e859f927b1b2dbe1d1d05a54664bccf9949df2136dde3",
+      "bundle": "defaultpackage_assets_config_luban.bundle",
+      "path_id": "-7230333464670643563"
+    },
+    "activity_sign_days": {
+      "sha256": "455842201e0d663e3b7e32d7b5b1bd5bfbda7e41544d18d75b5d6e36f3d00aa0",
+      "bundle": "defaultpackage_assets_config_luban.bundle",
+      "path_id": "8498931722082638462"
+    },
+    "battle_pass": {
+      "sha256": "8a7af211fe9aedbccb9c5a48518fb97e58776de309e1a7f5093aeb41a92f0f31",
+      "bundle": "defaultpackage_assets_config_luban.bundle",
+      "path_id": "-3836990769922335176"
+    },
+    "battle_pass_level": {
+      "sha256": "5c5500083b33403b7c9404d6710b757d46c664b2b8cc89d9e0fb28c2b67850e6",
+      "bundle": "defaultpackage_assets_config_luban.bundle",
+      "path_id": "3804168056293456529"
+    },
+    "reward_rule": {
+      "sha256": "7a2da753b8d9ad1e6c39a1349a5a322b15fa878fbf535c8ad2114363a815826d",
+      "bundle": "defaultpackage_assets_config_luban.bundle",
+      "path_id": "7169546492845704538"
+    },
+    "shop": {
+      "sha256": "18186e4aef71e0a0c5766a65bb6c1ccd21d3701077eada47b437ea5230d8dfe2",
+      "bundle": "defaultpackage_assets_config_luban.bundle",
+      "path_id": "9090572909619536595"
+    },
+    "shop_goods": {
+      "sha256": "e89a6ba82b32439e42326807e51f03e47e969a52db0668fca0c141cb36c453b1",
+      "bundle": "defaultpackage_assets_config_luban.bundle",
+      "path_id": "-6430580785086135250"
+    },
+    "web_pay_gift": {
+      "sha256": "cf41f122873f023a13bbbc1413b97e3e55d41f2d2e154c581269658ea41a03c8",
+      "bundle": "defaultpackage_assets_config_luban.bundle",
+      "path_id": "-2420644008471924777"
+    }
+  },
+  "decompiled_sources": {
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/ActivityPayGiftInfoParser.cs": "153eaf952caf866d94cb2ebdd217591eb19d3bae3f29a32561da573a29a42ca9",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/TimeOffsetType.cs": "45e6e9fc3171f3f679c2332ef9dcc9285f97c7ce623a04764779a76d3e9018a3",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/Quality.cs": "5d309081493dd97b6cf42c4c995092abcd427ca4ae9efa0259c3af9e57401fa3",
+    ".tools/source-packages/current/911_156995/official-code/client-source/ActivityPayGiftDetailDialog.cs": "47be00d4344176d4ce70052018b4d4fe08b434113870bdbd286c65e4037310f5"
+  }
+}

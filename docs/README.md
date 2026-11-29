@@ -35,6 +35,7 @@
 | 名称 | 状态 |
 | --- | --- |
 | [人物属性、经验、位阶与衣柜](character/character.md) | 未完成 |
+| [人物装扮索引、套装与公共规则](wardrobe/README.md) | 详见装扮索引 |
 | [新建存档与角色创建](character/character-creation.md) | 未完成 |
 | [职业、晋升与自由转职](character/professions.md) | 未完成 |
 | [装备、强化、继承与星石](character/equipment.md) | 未完成 |
@@ -50,6 +51,7 @@
 | 名称 | 状态 |
 | --- | --- |
 | [主城与建筑索引（按主城、建筑、功能分类）](city-and-home/city-and-home.md) | 部分完成 |
+| [家具装潢套装、获取来源与逐件状态](city-and-home/decoration/README.md) | 详见装潢目录 |
 
 ### 游记
 
