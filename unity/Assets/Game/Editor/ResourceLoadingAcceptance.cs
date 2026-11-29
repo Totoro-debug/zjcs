@@ -145,6 +145,8 @@ namespace Zjcs.Editor
                     var firstSlots = data.CreateSlotPose(first); var secondSlots = data.CreateSlotPose(second);
                     if (ReferenceEquals(firstSlots, secondSlots)) throw new InvalidOperationException("Cached player data shares slot state.");
                 }
+                home.CloseForNavigation();
+                yield return null; yield return null;
                 if (EventSystem.current == null) new GameObject("DiagnosticEventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
                 var flow = new GameObject("DiagnosticOpeningFlow").AddComponent<CharacterOpeningFlow>();
                 flow.Begin("loading-" + Guid.NewGuid().ToString("N"), () => { }, UnityEngine.Debug.Log);
@@ -158,6 +160,7 @@ namespace Zjcs.Editor
                     yield return null;
                 }
                 string firstLine = line.text;
+                yield return Capture("opening-dialogue");
                 Button next = null;
                 foreach (var button in FindObjectsOfType<Button>())
                     if (button.name.EndsWith("NextBtn", StringComparison.Ordinal) && button.gameObject.activeInHierarchy) { next = button; break; }
@@ -169,7 +172,7 @@ namespace Zjcs.Editor
                     yield return null; yield return null;
                 }
                 if (line != null && line.text == firstLine) throw new InvalidOperationException("Process-local dialogue click did not advance the opening.");
-                yield return Capture("opening-dialogue");
+                yield return Capture("opening-dialogue-advanced");
                 flow.StopAllCoroutines();
                 typeof(CharacterOpeningFlow).GetMethod("Cleanup", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).Invoke(flow, null);
                 Destroy(flow.gameObject);
