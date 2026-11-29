@@ -28,11 +28,19 @@ namespace Zjcs.Official.WorldUI
             Canvas.ForceUpdateCanvases();
             width = Screen.width;
             height = Screen.height;
+            if (width <= 0 || height <= 0) return;
             Rect safe = Screen.safeArea;
-            float factor = canvas.rootCanvas.scaleFactor;
-            float bottom = DisableBottomAdapt ? 0f : safe.yMin / factor + PaddingBottom;
-            float top = DisableTopAdapt ? root.rect.height : safe.yMax / factor + PaddingTop;
-            var area = new Rect(safe.x / factor, bottom, safe.width / factor, Mathf.Max(0f, top - bottom));
+            // ScreenWidthAdapterUtils.GetSystemUISafeArea converts each axis
+            // using the root rectangle, including camera/world-space canvases.
+            Vector2 size = root.rect.size;
+            float xFactor = size.x / width, yFactor = size.y / height;
+            float xMin = Mathf.Max(0f, safe.xMin * xFactor);
+            float xMax = Mathf.Min(size.x, safe.xMax * xFactor);
+            float yMin = Mathf.Max(0f, safe.yMin * yFactor);
+            float yMax = Mathf.Min(size.y, safe.yMax * yFactor);
+            float bottom = DisableBottomAdapt ? 0f : yMin + PaddingBottom;
+            float top = DisableTopAdapt ? size.y : yMax + PaddingTop;
+            var area = new Rect(xMin, bottom, Mathf.Max(0f, xMax - xMin), Mathf.Max(0f, top - bottom));
             SetDefaultSize();
             self.sizeDelta += area.size - self.rect.size;
             var corners = new Vector3[4];

@@ -1526,13 +1526,14 @@ namespace Zjcs.Presentation.Home
         private void OpenDailyDungeonRoute()
         {
             CloseDungeonDetail();
-            GameObject prefab = Resources.Load<GameObject>("Dungeons/UI/884_156692/DailyDungeonBigMapDialog");
+            GameObject prefab = Resources.Load<GameObject>("Dungeons/UI/DailyDungeonBigMapDialog");
             if (prefab == null) throw new InvalidOperationException("Official daily dungeon route map is missing.");
             dailyDungeonDialogRoot = UnityEngine.Object.Instantiate(prefab, canvas.transform, false);
             dailyDungeonDialogRoot.name = "DailyDungeonBigMapDialog";
             dailyDungeonDialogRoot.transform.SetAsLastSibling();
             PlaceModalCanvasOnTop(dailyDungeonDialogRoot);
             RenderDailyDungeonRoute();
+            dailyDungeonDialogRoot.GetComponent<WorldPopupWindow>().Show();
         }
 
         private void OpenDailyDungeonAction()

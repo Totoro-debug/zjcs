@@ -333,7 +333,7 @@ namespace Zjcs.Presentation.World
             if (binding?.transforms == null || binding.images == null || binding.texts == null)
                 throw new InvalidDataException("Official dungeon UI bindings are incomplete: " + prefabName);
 
-            if ((prefabName == "DailyDungeonGradeItem" || prefabName == "DailyDungeonBigMapRoomItem") && binding.manifest != "911_156995")
+            if ((prefabName == "DailyDungeonGradeItem" || prefabName == "DailyDungeonBigMapRoomItem" || prefabName == "DailyDungeonBigMapDialog") && binding.manifest != "911_156995")
                 throw new InvalidDataException("Current native dungeon grade bindings are missing.");
 
             TMP_FontAsset dungeonFont = null;

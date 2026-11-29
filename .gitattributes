@@ -492,3 +492,13 @@ unity/Assets/Official/Dungeons/Images/*.texture2d.asset filter=lfs diff=lfs merg
 # Current native room dependency receipts cover exact payload and metadata bytes.
 unity/Assets/Official/Dungeons/Room/** -text whitespace=cr-at-eol,-blank-at-eol
 unity/Assets/Official/Dungeons/Room.meta -text whitespace=cr-at-eol,-blank-at-eol
+
+# Current native route window and local NPC actor preserve exact payload bytes.
+unity/Assets/Game/Resources/Dungeons/UI/DailyDungeonBigMapDialog.prefab* -text whitespace=cr-at-eol,-blank-at-eol
+unity/Assets/StreamingAssets/Dungeons/UI/official-bindings.json -text
+unity/Assets/Official/Dungeons/Window/** -text whitespace=cr-at-eol,-blank-at-eol
+unity/Assets/Official/Dungeons/Window.meta -text whitespace=cr-at-eol,-blank-at-eol
+unity/Assets/Official/Dungeons/Actors/** -text whitespace=cr-at-eol,-blank-at-eol
+unity/Assets/Official/Dungeons/Actors.meta -text whitespace=cr-at-eol,-blank-at-eol
+unity/Assets/Official/Dungeons/Actors/Textures/*.asset filter=lfs diff=lfs merge=lfs -text
+unity/Assets/Official/Dungeons/Actors/*.bytes filter=lfs diff=lfs merge=lfs -text

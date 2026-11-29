@@ -227,7 +227,7 @@ namespace Zjcs.Presentation.World
         private void OpenMap12PrivateDungeonRoute()
         {
             if (map12PrivateDungeonRouteDialog != null) return;
-            GameObject prefab = Resources.Load<GameObject>("Dungeons/UI/884_156692/DailyDungeonBigMapDialog");
+            GameObject prefab = Resources.Load<GameObject>("Dungeons/UI/DailyDungeonBigMapDialog");
             if (prefab == null) throw new InvalidOperationException("Official daily dungeon route map is missing.");
             map12PrivateDungeonRouteDialog = Instantiate(prefab, hud.ui.OverlayRoot, false);
             map12PrivateDungeonRouteDialog.name = "DailyDungeonBigMapDialog";

@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using Zjcs.Offline.World;
 using Zjcs.Official.WorldUI;
+using Zjcs.Official.ProfessionUI;
 
 namespace Zjcs.Presentation.World
 {
@@ -21,6 +22,34 @@ namespace Zjcs.Presentation.World
         private OfficialDungeonUiBindingRuntime.RouteWindowView window;
         private DailyDungeonRoomSelectionState selection;
         private int displayedSeconds = -1;
+        private Action closeRequested;
+        private RouteWindowService windows;
+
+        private sealed class RouteWindowService : IProfessionWindowService, IDisposable
+        {
+            private readonly Action close;
+            private readonly Dictionary<Action, IDisposable> observers = new Dictionary<Action, IDisposable>();
+            public RouteWindowService(Action value) => close = value;
+            public void CloseLast() => close();
+            public void Close(GameObject window) => close();
+            public void ObserveDestroyed(WorldPopupWindow window, Action callback)
+            {
+                StopObservingDestroyed(window, callback);
+                observers.Add(callback, window.OnWindowDestory.Subscribe(callback));
+            }
+            public void StopObservingDestroyed(WorldPopupWindow window, Action callback)
+            {
+                if (observers.TryGetValue(callback, out var subscription))
+                { subscription.Dispose(); observers.Remove(callback); }
+            }
+            public void Dispose()
+            {
+                foreach (var subscription in observers.Values) subscription.Dispose();
+                observers.Clear();
+            }
+        }
+
+        private void OnDestroy() => windows?.Dispose();
 
         public static void Refresh(GameObject root, DailyDungeonModule module,
             Action<int> selectRoom, Action close)
@@ -38,8 +67,21 @@ namespace Zjcs.Presentation.World
             }
             Button closeButton = root.GetComponentsInChildren<Button>(true).Single(value => value.name == "CloseBtn");
             if (presenter.closeHandler != null) closeButton.onClick.RemoveListener(presenter.closeHandler);
-            presenter.closeHandler = () => close();
-            closeButton.onClick.AddListener(presenter.closeHandler);
+            presenter.closeRequested = close;
+            var nativeClose = closeButton.GetComponent<CloseWindowBtn>();
+            if (nativeClose != null)
+            {
+                if (presenter.windows == null)
+                {
+                    presenter.windows = new RouteWindowService(() => presenter.closeRequested());
+                    nativeClose.Init(presenter.windows);
+                }
+            }
+            else
+            {
+                presenter.closeHandler = () => presenter.closeRequested();
+                closeButton.onClick.AddListener(presenter.closeHandler);
+            }
             presenter.module = module;
             presenter.selectRoom = selectRoom;
             presenter.Render();
