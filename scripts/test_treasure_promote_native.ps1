@@ -100,7 +100,7 @@ print('Coherent original portrait dependency receipts:',len(seen))
 if($LASTEXITCODE -ne 0){throw 'Original main-city portrait dependency closure is incomplete.'}
 @'
 import hashlib,json,pathlib,shutil,sys
-repository,project,work=map(pathlib.Path,sys.argv[1:])
+repository,project,work=(pathlib.Path(value).resolve() for value in sys.argv[1:])
 def digest(path):
     with path.open('rb') as stream:return hashlib.file_digest(stream,'sha256').hexdigest()
 native=json.loads((repository/'assets/reference/treasure-promote-native-source-manifest.json').read_bytes())
@@ -108,8 +108,8 @@ for name,expected in native['inputs'].items():
     if digest(repository/name)!=expected:raise ValueError('Consumed original treasure promotion input differs: '+name)
 for name,expected in json.loads((work/'stage-request.json').read_text('utf-8-sig')).items():
     source=(repository/name).resolve();target=(project/name.removeprefix('unity/')).resolve()
-    if not name.startswith('unity/') or not source.is_relative_to(repository.resolve()) or not target.is_relative_to(project.resolve()):
-        raise ValueError('Stage only source assets into the explicit independent project: '+name)
+    if not name.startswith('unity/') or not source.is_relative_to(repository) or not target.is_relative_to(project):
+        raise ValueError('Stage only source assets into the explicit independent project: '+repr(dict(name=name,source=str(source),repository=str(repository),target=str(target),project=str(project))))
     if digest(source)!=expected:raise ValueError('Source differs: '+name)
     if not target.exists() or digest(target)!=expected:
         target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,target)
@@ -119,7 +119,7 @@ if($LASTEXITCODE -ne 0){throw 'Exact source staging failed.'}
 Copy-Item -LiteralPath (Join-Path $repository 'assets/reference/treasure-promote-native-source-manifest.json') -Destination (Join-Path $work 'native.json') -Force
 $fixture=Join-Path $project 'Assets/Editor/TreasurePromoteNativeValidation'
 [void](New-Item -ItemType Directory -Path $fixture -Force)
-foreach($generated in @('TreasurePanelRowsChecks.cs','TreasureElementListChecks.cs','TreasureElementListReference.cs','TreasureElementTabChecks.cs')){
+foreach($generated in @('TreasurePanelRowsChecks.cs','TreasureElementListChecks.cs','TreasureElementListReference.cs','TreasureElementTabChecks.cs','TreasureWindowImportChecks.cs')){
     foreach($suffix in @('','.meta')){
         $stale=Join-Path $fixture ($generated+$suffix)
         if(Test-Path -LiteralPath $stale -PathType Leaf){Remove-Item -LiteralPath $stale}

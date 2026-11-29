@@ -1,10 +1,12 @@
 param(
     [Parameter(Mandatory)][string]$ProjectPath,
     [ValidateSet('Rows','Data','Locale','Set','Element','Tab')][string]$Scope='Rows',
+    [switch]$IncludeWindowImport,
     [string]$Editor='D:/Tool/Unity/Editor/Unity.exe',
     [string]$Python='D:/miniconda3/envs/comm/python.exe'
 )
 $ErrorActionPreference='Stop'
+if($IncludeWindowImport -and $Scope -ne 'Tab'){throw 'Whole-window import checks extend the element-page regression scope.'}
 $repository=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $project=[IO.Path]::GetFullPath($ProjectPath)
 . (Join-Path $PSScriptRoot 'assert_home_validation_project.ps1')
@@ -46,6 +48,11 @@ if($Scope -eq 'Tab'){
     & $Python (Join-Path $PSScriptRoot 'prepare_treasure_element_tab.py') --check
     if($LASTEXITCODE -ne 0){throw 'Original element page differs.'}
     $receipts+=@('treasure-element-tab','treasure-element-native','treasure-slots')
+    if($IncludeWindowImport){
+        & $Python (Join-Path $PSScriptRoot 'prepare_treasure_window.py') --check
+        if($LASTEXITCODE -ne 0){throw 'Original window controllers differ.'}
+        $receipts+=@('treasure-window','treasure-window-native')
+    }
     $relative='unity/Assets/Game/Runtime/Offline/TreasureUI/Zjcs.Offline.TreasureUI.asmdef'
     $wanted[$relative]=(Get-FileHash -LiteralPath (Join-Path $repository $relative) -Algorithm SHA256).Hash.ToLowerInvariant()
 }
@@ -72,11 +79,19 @@ if($Scope -eq 'Tab'){
         $relative=$script.Value.path+$suffix
         if(-not $wanted.ContainsKey($relative)){$wanted[$relative]=(Get-FileHash -LiteralPath (Join-Path $repository $relative) -Algorithm SHA256).Hash.ToLowerInvariant()}
     }}
+    if($IncludeWindowImport){
+        $windowNative=Get-Content -LiteralPath (Join-Path $repository 'assets/reference/treasure-window-native-source-manifest.json') -Raw|ConvertFrom-Json
+        foreach($script in $windowNative.native_scripts.PSObject.Properties){foreach($suffix in @('','.meta')){
+            $relative=$script.Value.path+$suffix
+            if(-not $wanted.ContainsKey($relative)){$wanted[$relative]=(Get-FileHash -LiteralPath (Join-Path $repository $relative) -Algorithm SHA256).Hash.ToLowerInvariant()}
+        }}
+    }
 }
 if($Scope -in @('Set','Element','Tab')){
     $stems=@('Offline/TreasureUI/OfflineTreasureSetServices','Offline/TreasureUI/OfflineTreasurePieceServices','Official/TreasurePromoteUI/ITreasurePieceServices')
     if($Scope -in @('Element','Tab')){$stems+='Offline/TreasureUI/OfflineTreasureElementListServices'}
     if($Scope -eq 'Tab'){$stems+=@('Offline/TreasureUI/OfflineTreasureElementTabServices','Offline/TreasureUI/OfflineTreasurePanelBinding','Offline/TreasureUI/OfflineTreasureSlotsPanel','Official/HomeHudUI/HomeHudResourceScope')}
+    if($IncludeWindowImport){$stems+=@('Offline/TreasureUI/OfflineTreasureWindowServices','Offline/TreasureUI/OfflineTreasureWindowView')}
     foreach($stem in $stems){
         foreach($suffix in @('.cs','.cs.meta')){
             $relative='unity/Assets/Game/Runtime/'+$stem+$suffix
@@ -100,12 +115,13 @@ if($Scope -eq 'Locale'){$fixtureArguments+='--locale'}
 if($Scope -in @('Set','Element','Tab')){
     if($Scope -eq 'Element'){$fixtureArguments+='--element'}
     if($Scope -eq 'Tab'){$fixtureArguments+='--tab'}
+    if($IncludeWindowImport){$fixtureArguments+='--window-import'}
     & $Python (Join-Path $PSScriptRoot 'prepare_treasure_set_validation.py') @fixtureArguments
 }else{
     & $Python (Join-Path $PSScriptRoot 'prepare_treasure_panel_validation.py') @fixtureArguments
 }
 if($LASTEXITCODE -ne 0){throw 'Original row fixture preparation failed.'}
-$wanted=$null;$native=$null;$elementNative=$null;$receipt=$null;$entry=$null;$script=$null
+$wanted=$null;$native=$null;$elementNative=$null;$windowNative=$null;$receipt=$null;$entry=$null;$script=$null
 [GC]::Collect([GC]::MaxGeneration,[GCCollectionMode]::Forced,$true,$true)
 [GC]::WaitForPendingFinalizers()
 . (Join-Path $PSScriptRoot 'unity_internal_display.ps1')

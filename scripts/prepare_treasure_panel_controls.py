@@ -18,7 +18,8 @@ REFERENCES = ['Zjcs.Official.ProfessionUI', 'Zjcs.Official.WorldUI',
     'Zjcs.Official.TreasureUI', 'Zjcs.Official.TreasureIconUI',
     'Zjcs.Official.TreasurePromoteUI', 'Zjcs.Official.TreasureDetailUI',
     'Zjcs.Official.ItemFilterListUI', 'Zjcs.Official.PartnersUI', 'Zjcs.Official.TreasureCultivation',
-    'Zjcs.Official.World.NativeLabelUI', 'UniTask', 'Unity.ugui']
+    'Zjcs.Official.World.NativeLabelUI', 'Zjcs.Official.HomeTipDots', 'Zjcs.Official.BattleSkillPlayables',
+    'Zjcs.Official.TreasureSlotsUI', 'UniTask', 'Unity.ugui']
 
 
 def sha(raw):

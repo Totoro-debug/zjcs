@@ -9,7 +9,8 @@ from prepare_pet_score_chest_preview import original_method
 from validation_workspace import require_temporary_unity_project
 
 
-def prepare(project, work, element=False, tab=False):
+def prepare(project, work, element=False, tab=False, window_import=False):
+    if window_import:tab=True
     project = require_temporary_unity_project(project)
     work = work.resolve()
     if work.parent != ROOT / 'output/validation' or not (work / '.zjcs-validation.json').is_file():
@@ -88,6 +89,15 @@ def prepare(project, work, element=False, tab=False):
         for name in ('TreasureElementListChecks.cs','TreasureElementListReference.cs'):
             target=fixture/name
             if target.exists():target.unlink()
+    if window_import:
+        import_helper=ROOT/'scripts/fixtures/treasure_window_import_validation.cs'
+        helper_text=helper_text.replace('CheckOriginalElementTabImport();Debug.Log','CheckOriginalElementTabImport();CheckOriginalWindowImport();Debug.Log')
+        (fixture/'TreasureWindowImportChecks.cs').write_bytes(import_helper.read_bytes())
+        extra.extend((import_helper,fixture/'TreasureWindowImportChecks.cs'))
+    else:
+        for suffix in ('','.meta'):
+            target=fixture/('TreasureWindowImportChecks.cs'+suffix)
+            if target.exists():target.unlink()
     (fixture / 'TreasurePromoteNativeValidation.cs').write_text(text, 'utf8', newline='\n')
     (fixture / 'TreasurePanelRowsChecks.cs').write_text(helper_text,'utf8',newline='\n')
     assembly = fixture / 'TreasurePromoteNativeValidation.asmdef'
@@ -111,5 +121,6 @@ if __name__ == '__main__':
     parser.add_argument('--work', type=Path, required=True)
     parser.add_argument('--element',action='store_true')
     parser.add_argument('--tab',action='store_true')
+    parser.add_argument('--window-import',action='store_true')
     args = parser.parse_args()
-    prepare(args.project, args.work,args.element,args.tab)
+    prepare(args.project, args.work,args.element,args.tab,args.window_import)

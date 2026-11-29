@@ -62,6 +62,7 @@ namespace Zjcs.Offline.TreasureUI
             foreach(var actor in root.GetComponentsInChildren<MonoBehaviour>(true).OfType<ITreasurePanelActor>())actor.Configure(panel);
             foreach(var actor in root.GetComponentsInChildren<MonoBehaviour>(true).OfType<ITreasureSetActor>())actor.ConfigureSet(sets);
             foreach(var icon in root.GetComponentsInChildren<ItemIconTreasurePiece>(true))icon.Configure(pieces);
+            foreach(var dot in root.GetComponentsInChildren<ProfessionRedDotMultiItem>(true))dot.Configure(common);
             foreach(var dot in root.GetComponentsInChildren<TreasureCanMergeRedDotItem>(true))
             {dot.Configure(pieces);((ProfessionPlayerUIBase)dot).Configure(common);}
             foreach(var list in root.GetComponentsInChildren<MultiLayerItemPanel>(true))list.InstantiateItem=Instantiate;
