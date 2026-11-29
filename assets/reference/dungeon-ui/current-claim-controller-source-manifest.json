@@ -1,0 +1,116 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "generator": {
+    "path": "scripts/record_current_dungeon_claim_controller.py",
+    "sha256": "8b955956aa34dd57c6b832aac194af868db4eeb146e7918281652291a7b4d6f4"
+  },
+  "compatibility": {
+    "original": {
+      "path": ".tools/source-packages/current/911_156995/official-code/client-source/DailyDungeonCostMoneyContent.cs",
+      "sha256": "90418fe6d98ce17851abc2e1e6d3593fd3410c2743f17c68cfc0e2c74ea37e17"
+    },
+    "port": {
+      "path": "unity/Assets/Game/Runtime/Official/DungeonSettlementUI/DailyDungeonCostMoneyContent.cs",
+      "sha256": "830d8123792cac089f347e84d032bba7267c2701a429b5fa5ba3184488011de1"
+    },
+    "generator": {
+      "path": "scripts/prepare_current_dungeon_claim_controller.py",
+      "sha256": "628f6704e46f55f3df373ad9ec92f781bec41b71b3aa5529658641d76e07aa8b"
+    },
+    "difficulty": {
+      "original": {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/DailyDungeonDifficulty.cs",
+        "sha256": "4dd0d86ee4569eb20f0f1bbdb068c3354ef3490a9535b95afcf7c1d345bf3bfd"
+      },
+      "port": {
+        "path": "unity/Assets/Game/Runtime/Official/DungeonSettlementUI/DailyDungeonDifficulty.cs",
+        "sha256": "b776ba196c49cc996184214248e7cb360fd1b2672469cf417c1102dabe8c0fdb"
+      }
+    },
+    "clock_contract": {
+      "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/TimeUtils.cs",
+      "sha256": "28540b6c48098d377b3df6bfae92bc2dc659ba69492b2d78df126e66779775b7"
+    },
+    "host": {
+      "path": "unity/Assets/Game/Runtime/Official/DungeonSettlementUI/IDailyDungeonClaimHost.cs",
+      "sha256": "b090760c1ae92324d0b396d05c21c4e651fbbe05514f79abacdee01a119d5db5"
+    }
+  },
+  "validation": {
+    "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-claim/validation-inputs.json",
+    "sha256": "0cf490f737789f71258048331d7156e1ce21b69a3db687c854e4dc6435452dd5"
+  },
+  "validation_result": {
+    "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/dungeon-claim-result.json",
+    "sha256": "f7119a7ee16fc38b0195b98b4fdab21f9a501473d83f55877f8115f12230ea4f"
+  },
+  "native_source": [
+    {
+      "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-claim-native/DailyDungeonCostMoneyContent.json",
+      "sha256": "b031e4d9dd5880abde9fe045ad80e76834b2ed70045c25a203749a8aedfd6f5d"
+    }
+  ],
+  "native_adaptations": [
+    {
+      "kind": "Original native subtree context",
+      "context": {
+        "source": {
+          "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-result-window-native/GameEndPanelDailyDungeon.json",
+          "sha256": "ed71367a7785f5c74760dffe5a5456fdf587d0349403264f40d67845b642a791"
+        },
+        "original_parent": {
+          "fileID": 224689010887986514
+        },
+        "root_transform": 224934287144746640,
+        "operation": "Exact original native subtree; only its outside parent reference is detached for standalone validation."
+      }
+    },
+    {
+      "kind": "Shared original language state configuration",
+      "source": {
+        "path": "unity/Assets/Game/Runtime/Official/PartnersUI/Detail/StateMultiLanguageConfig.cs",
+        "sha256": "846d181962d8dcca39fd4c22952150d87d376b34202c5f036e35afde909aeab5"
+      }
+    }
+  ],
+  "installed_outputs": [
+    {
+      "path": "unity/Assets/Game/Runtime/Official/DungeonSettlementUI/DailyDungeonCostMoneyContent.cs",
+      "sha256": "830d8123792cac089f347e84d032bba7267c2701a429b5fa5ba3184488011de1"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/DungeonSettlementUI/DailyDungeonCostMoneyContent.cs.meta",
+      "sha256": "a2a5addff2f5ab6b6215690cdcb93e5c108bd1cdb223eea0227aa74fd36e9159"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/DungeonSettlementUI/DailyDungeonDifficulty.cs",
+      "sha256": "b776ba196c49cc996184214248e7cb360fd1b2672469cf417c1102dabe8c0fdb"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/DungeonSettlementUI/DailyDungeonDifficulty.cs.meta",
+      "sha256": "0900cc88219218187b358a434fa46cd18a3ca5568ded7d476f4280256934507c"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/DungeonSettlementUI/IDailyDungeonClaimHost.cs",
+      "sha256": "b090760c1ae92324d0b396d05c21c4e651fbbe05514f79abacdee01a119d5db5"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/DungeonSettlementUI/IDailyDungeonClaimHost.cs.meta",
+      "sha256": "cab8212067c586a2999232b78f375eb5f50ef6cabc43e8d2cec01ec221ab6c40"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/DungeonSettlementUI/Zjcs.Official.DungeonSettlementUI.asmdef",
+      "sha256": "68850af4fdef9930f2cd42a051d2ce4d51ffdc85ba2fc7163d75e72593d2ec78"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/DungeonSettlementUI/Zjcs.Official.DungeonSettlementUI.asmdef.meta",
+      "sha256": "ad87d7652db9c0e5eb30f4ccdc54684b96611f32ec83788eb9ec753d63dab2e7"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/DungeonSettlementUI.meta",
+      "sha256": "46e7dec077f5347ad42c564f756f0f35645d7f41496d2f5b875f6ae71a43aa34"
+    }
+  ],
+  "scope": "Complete current claim controller source adapted through explicit player/event/clock/dialog/request services. Exact native subtree import, original serialized fields and managed states, confirmation arguments and count recomputation, concurrent-request guard, failure/retry/success, purchase entry, day-decision delegation, benefit/day/count subscriptions, private route and native rendered states passed. Standalone subtree remains validation input; complete result-window and local inventory host integration remain pending."
+}

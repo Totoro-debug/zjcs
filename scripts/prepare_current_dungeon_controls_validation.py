@@ -9,17 +9,17 @@ from prepare_current_battle_hud import identity,work_directory
 
 
 def prepare(work,kind='controls'):
-    if kind not in ('controls','difficulty-tabs','arena-rating','reward-slot','award-row','item-icon','item-award','player-row'):raise ValueError('Select a reviewed native control family')
-    title={'controls':'Controls','difficulty-tabs':'DifficultyTabs','arena-rating':'ArenaRating','reward-slot':'RewardSlot','award-row':'AwardRow','item-icon':'ItemIcon','item-award':'ItemAward','player-row':'PlayerRow'}[kind];slug=kind.replace('-','_')
+    if kind not in ('controls','difficulty-tabs','arena-rating','reward-slot','award-row','item-icon','item-award','player-row','claim'):raise ValueError('Select a reviewed native control family')
+    title={'controls':'Controls','difficulty-tabs':'DifficultyTabs','arena-rating':'ArenaRating','reward-slot':'RewardSlot','award-row':'AwardRow','item-icon':'ItemIcon','item-award':'ItemAward','player-row':'PlayerRow','claim':'Claim'}[kind];slug=kind.replace('-','_')
     work=work_directory(work);folder=work/('current-dungeon-'+kind);project=work/'movement-effects-unity'
     (work/('dungeon-'+kind+'-result.json')).write_text(json.dumps(dict(passed=False,pending=True))+'\n',encoding='utf-8')
     receipt=folder/'source-manifest.json';proof=json.loads(receipt.read_bytes());rows={r['path']:r for r in proof['outputs']}
     canonical={};aliases={};isolated={};compiled=[]
     for name in ('window-validation-inputs.json','room-validation-inputs.json'):
         isolated.update(json.loads((work/'current-dungeon-route'/name).read_bytes()).get('aliases',{}))
-    for name in ('current-room','current-window','current-fragments','current-leave','current-purchase','current-controls'):
-        document=json.loads((ROOT/'assets/reference/dungeon-ui'/(name+'-source-manifest.json')).read_bytes())
-        for row in document['installed_outputs']:
+    for manifest in (ROOT/'assets/reference/dungeon-ui').glob('current-*-source-manifest.json'):
+        document=json.loads(manifest.read_bytes())
+        for row in document.get('installed_outputs',[]):
             if row['path'].endswith('.meta') and (ROOT/row['path'][:-5]).is_file():
                 tokens=re.findall(r'^guid: ([a-f0-9]{32})$',(ROOT/row['path']).read_text(),re.M)
                 if tokens:canonical[tokens[0]]=row['path'][:-5]
@@ -46,7 +46,18 @@ def prepare(work,kind='controls'):
         shutil.copyfile(source,target);shutil.copyfile(Path(str(source)+'.meta'),Path(str(target)+'.meta'))
         runtime.append(dict(source=identity(source),compiled=identity(target)))
     reference=None
+    controller_compatibility=None
     binding_proof=None
+    if kind=='claim':
+        from prepare_current_dungeon_claim_controller import verify
+        controller_compatibility=verify()
+        for source in (ROOT/'unity/Assets/Game/Runtime/Official/DungeonSettlementUI').rglob('*'):
+            if not source.is_file():continue
+            target=project/source.relative_to(ROOT/'unity');target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,target)
+            runtime.append(dict(source=identity(source),compiled=identity(target)))
+        for assembly in list((project/'Assets/CurrentDungeonImageConsumers').glob('*.asmdef'))+list((project/'Assets/Editor').glob('*.asmdef')):
+            data=json.loads(assembly.read_bytes());data['references']=sorted(set(data['references'])|{'Zjcs.Official.DungeonSettlementUI','Zjcs.Official.PartnerDetailUI'})
+            assembly.write_bytes((json.dumps(data,indent=2)+'\n').encode());compiled.append(identity(assembly))
     if kind=='award-row':
         original=ROOT/'unity/Assets/Game/Runtime/Official/BattleResultUI'
         for source in original.rglob('*'):
@@ -164,11 +175,11 @@ def prepare(work,kind='controls'):
     text=text.replace('CurrentDungeonWindowAssetsValidation','CurrentDungeon'+title+'AssetsValidation').replace('dungeon-window-flow','dungeon-'+kind)
     (project/('Assets/Editor/CurrentDungeon'+title+'Validation.cs')).write_text(text,encoding='utf-8')
     (folder/'validation-inputs.json').write_text(json.dumps(dict(source=identity(receipt),generator=identity(Path(__file__).resolve()),editor=identity(editor),runner=identity(runner),
-        compiled_runner=identity(target),runtime=runtime,outputs=compiled,aliases=aliases,reference=reference,native_host_context=host_context,bindings=binding_proof,
+        compiled_runner=identity(target),runtime=runtime,outputs=compiled,aliases=aliases,reference=reference,controller_compatibility=controller_compatibility,native_host_context=host_context,bindings=binding_proof,
         consumers=[identity(ROOT/'unity/Assets/Game/Runtime/Presentation/Home'/name) for name in (('DailyDungeonResultPanelAdapter.cs','HomeHudView.NpcAdventureBattle.cs') if kind=='award-row' else ('DailyDungeonUiBindingModule.cs','DailyDungeonResultItemIconAdapter.cs','DailyDungeonResultPlayerRowAdapter.cs','DailyDungeonResultPanelAdapter.cs','HomeHudView.NpcAdventureBattle.cs','HomeHudView.Dungeons.cs'))] if kind in ('award-row','item-icon','item-award','player-row') else []),indent=2)+'\n',encoding='utf-8')
     print('Prepared current native controls:',len(fixture['prefabs']),'prefabs;',len(compiled),'dependencies.',flush=True)
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--work',required=True,type=Path)
-    parser.add_argument('--kind',choices=('controls','difficulty-tabs','arena-rating','reward-slot','award-row','item-icon','item-award','player-row'),default='controls');args=parser.parse_args();prepare(args.work.resolve(),args.kind)
+    parser.add_argument('--kind',choices=('controls','difficulty-tabs','arena-rating','reward-slot','award-row','item-icon','item-award','player-row','claim'),default='controls');args=parser.parse_args();prepare(args.work.resolve(),args.kind)

@@ -84,7 +84,10 @@ def stage(work,*,names=NAMES,folder_name='current-dungeon-controls',resources=Co
             if not meta.is_file() and name=='ItemIcon':meta=ROOT/'unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Prefabs/UI/Item/ItemIcon.prefab.meta'
             if not meta.is_file() and name=='ItemAwardIcon':meta=ROOT/'unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Prefabs/UI/Item/ItemAwardIcon.prefab.meta'
             if not meta.is_file() and name=='DailyDungeonEndPanelItem':meta=ROOT/'unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Prefabs/UI/DailyDungeon/DailyDungeonEndPanelItem.prefab.meta'
-            write(prefab,native_bytes(converted));write(prefab+'.meta',meta.read_bytes())
+            if meta.is_file():metadata=meta.read_bytes()
+            elif hasattr(binding,'new_prefab_metadata'):metadata=binding.new_prefab_metadata(name,data)
+            else:raise ValueError('Provide the original prefab metadata or an explicit native-subtree container identity: '+name)
+            write(prefab,native_bytes(converted));write(prefab+'.meta',metadata)
             prefabs.append(dict(name=name,source=identity(path),selection=selected,documents=len(converted),
                 transforms=sum(next(iter(r)) in ('Transform','RectTransform') for r in converted.values()),restorations=restored))
             print('Staged current native control:',name,len(converted),'documents.',flush=True)
@@ -101,7 +104,8 @@ def stage(work,*,names=NAMES,folder_name='current-dungeon-controls',resources=Co
                     'current-dungeon-award-row':'AwardRow',
                     'current-dungeon-item-icon':'ItemIcon',
                     'current-dungeon-item-award':'ItemAward',
-                    'current-dungeon-player-row':'PlayerRow'}[folder_name]
+                    'current-dungeon-player-row':'PlayerRow',
+                    'current-dungeon-claim':'Claim'}[folder_name]
             target='unity/Assets/Official/Dungeons/'+family+'/'+relative.as_posix();write(target,raw)
             kind,={r['type'] for r in binding.proof.values() if r.get('guid')==token}
             file_id={'Material':2100000,'Shader':4800000,'AnimationClip':7400000,'MonoBehaviour':11400000,'Texture2D':2800000,'Sprite':21300000,'TextAsset':4900000,'AnimatorController':9100000,'AnimatorOverrideController':22100000,'TipDotGraphConditionNode':11400000}.get(kind)
