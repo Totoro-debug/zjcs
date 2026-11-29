@@ -201,7 +201,13 @@ function Enter-UnityProjectLaunch {
         $pattern = '(?i)-projectPath\s+"?' + [regex]::Escape($project) + '(?:\s|"|$)'
         while ($true) {
             $editors = @(Get-CimInstance Win32_Process -Filter "Name = 'Unity.exe'" -ErrorAction Stop |
-                Where-Object { $_.CommandLine -and $_.CommandLine.Replace('\', '/') -match $pattern })
+                Where-Object { $_.CommandLine -and $_.CommandLine.Replace('\', '/') -match $pattern } |
+                Where-Object {
+                    $candidate = Get-Process -Id $_.ProcessId -ErrorAction SilentlyContinue
+                    if (-not $candidate) { return $false }
+                    try { return -not $candidate.HasExited -and $candidate.ProcessName -eq 'Unity' }
+                    finally { $candidate.Dispose() }
+                })
             if ($editors.Count -eq 0) { return $mutex }
             Write-Host "Waiting for the running Unity project: $project"
             $existing = Get-Process -Id $editors[0].ProcessId -ErrorAction SilentlyContinue
