@@ -19,6 +19,7 @@
 | 名称 | 状态 |
 | --- | --- |
 | [战斗执行](combat/battle-execution.md) | 未完成 |
+| [怪物索引、公共规则与逐怪物资料](monsters/README.md) | 详见怪物索引 |
 | [NPC邀请、站位与战前准备](combat/npc-assistance.md) | 未完成 |
 
 ### 共用规则、界面与工程
@@ -37,6 +38,7 @@
 | [新建存档与角色创建](character/character-creation.md) | 未完成 |
 | [职业、晋升与自由转职](character/professions.md) | 未完成 |
 | [装备、强化、继承与星石](character/equipment.md) | 未完成 |
+| [装备系列、词条与套装加成](equipment/README.md) | 详见装备目录 |
 | [行囊、物品与宝箱](character/inventory.md) | 未完成 |
 | [技能目录、特殊词条与幻彩](character/skills.md) | 详见技能目录 |
 | [幻兽编队、养成与改名](character/pets.md) | 未完成 |
