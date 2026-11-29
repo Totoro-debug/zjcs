@@ -90,7 +90,7 @@ def build(write):
     titles = {}
     existing_notes = {}
     for page in PAGES:
-        path = ROOT / f"docs/character/skills-{page}.md"
+        path = ROOT / f"docs/skills/skills-{page}.md"
         old = path.read_text(encoding="utf-8-sig")
         titles[page] = old.splitlines()[0]
         routes[page] = [(int(rank), int(profession), title) for title, rank, profession in re.findall(
@@ -114,7 +114,7 @@ def build(write):
     page_complete = {}
     glossary = {}
     for page in PAGES:
-        lines = [titles[page], "", "[总索引](../README.md) · [技能目录](skills.md)", "", "状态：未完成", ""]
+        lines = [titles[page], "", "[总索引](../README.md) · [技能目录](../character/skills.md)", "", "状态：未完成", ""]
         scoped_statuses = []
         for rank, profession, title in routes[page]:
             prof = professions[profession]
@@ -174,13 +174,13 @@ def build(write):
             raise ValueError("No requested skills routed to " + page)
         page_complete[page] = all(status == "已完成" for status in scoped_statuses)
         lines[4] = "状态：" + ("已完成" if page_complete[page] else "未完成")
-        documents[f"docs/character/skills-{page}.md"] = "\n".join(lines).encode("utf8")
-    glossary_lines = ["# 战技与秘法特殊词条", "", "[总索引](../README.md) · [技能目录](skills.md)", "",
+        documents[f"docs/skills/skills-{page}.md"] = "\n".join(lines).encode("utf8")
+    glossary_lines = ["# 战技与秘法特殊词条", "", "[总索引](../README.md) · [技能目录](../character/skills.md)", "",
                       "| 特殊词条 | 解释 |", "| --- | --- |"]
     for anchor, (name, description) in glossary.items():
         glossary_lines.append(f'| <a id="{anchor}"></a>{name} | {description} |')
-    documents[f"docs/character/{GLOSSARY_PAGE}"] = "\n".join(glossary_lines + [""]).encode("utf8")
-    common = ["# 技能目录", "", f"[总索引](../README.md) · [战技与秘法特殊词条]({GLOSSARY_PAGE})", "", "状态：未完成", "",
+    documents[f"docs/skills/{GLOSSARY_PAGE}"] = "\n".join(glossary_lines + [""]).encode("utf8")
+    common = ["# 技能目录", "", f"[总索引](../README.md) · [战技与秘法特殊词条](../skills/{GLOSSARY_PAGE})", "", "状态：未完成", "",
               "本次迁移范围：一阶初始职业与二阶首次转职的全部技能，共 104 项；转职后继承前置职业技能。", "",
               "技能记录包含技能类型、技能 ID、技能名、官方描述、特殊词条链接、是否完成与实现要点。", "",
               "| 职业技能 | 是否完成 |", "| --- | --- |"]
@@ -188,7 +188,7 @@ def build(write):
               "fighter": "斗士（二阶）", "warlock": "术士（二阶）", "sage": "贤者（二阶）"}
     for page in PAGES:
         status = "已完成" if page_complete[page] else "未完成"
-        common.append(f"| [{labels[page]}](skills-{page}.md) | {status} |")
+        common.append(f"| [{labels[page]}](../skills/skills-{page}.md) | {status} |")
     if all(page_complete.values()):
         common[4] = "状态：已完成"
     common.extend(["", '<a id="自定义实现"></a>', '<a id="尚未实现"></a>', "", "## 实现要点", "",

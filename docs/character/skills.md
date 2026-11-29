@@ -1,6 +1,6 @@
 # 技能目录
 
-[总索引](../README.md) · [战技与秘法特殊词条](skills-glossary.md) · [技能幻彩](skill-appearances.md)
+[总索引](../README.md) · [战技与秘法特殊词条](../skills/skills-glossary.md) · [技能幻彩](../skills/skill-appearances.md)
 
 状态：三阶技能尚有专项验证未完成。
 
@@ -10,12 +10,12 @@
 
 | 职业技能 | 是否完成 |
 | --- | --- |
-| [战士（一阶）](skills-warrior.md) | 已完成 |
-| [法师（一阶）](skills-mage.md) | 已完成 |
-| [骑士路线（二至四阶）](skills-knight.md) | 已完成 |
-| [斗士路线（二至四阶）](skills-fighter.md) | 已完成 |
-| [术士路线（二至四阶）](skills-warlock.md) | 已完成 |
-| [贤者路线（二至四阶）](skills-sage.md) | 未完成 |
+| [战士（一阶）](../skills/skills-warrior.md) | 已完成 |
+| [法师（一阶）](../skills/skills-mage.md) | 已完成 |
+| [骑士路线（二至四阶）](../skills/skills-knight.md) | 已完成 |
+| [斗士路线（二至四阶）](../skills/skills-fighter.md) | 已完成 |
+| [术士路线（二至四阶）](../skills/skills-warlock.md) | 已完成 |
+| [贤者路线（二至四阶）](../skills/skills-sage.md) | 未完成 |
 
 <a id="自定义实现"></a>
 <a id="尚未实现"></a>

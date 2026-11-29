@@ -23,7 +23,7 @@ RULES = ROOT / "unity/Assets/Official/Combat/rules.json"
 SKILL_RULES = ROOT / "unity/Assets/Official/Combat/skill-rules.json"
 BATTLE_RULES = ROOT / "unity/Assets/Official/Combat/battle-rules.json"
 ANIMATION_MANIFEST = ROOT / "assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json"
-DOCS = ROOT / "docs/character"
+DOCS = ROOT / "docs/skills"
 MANIFEST = ROOT / "assets/reference/battle-rules/fourth-profession-skill-migration-source-manifest.json"
 
 PROFESSION_FILES = {
@@ -33,7 +33,7 @@ PROFESSION_FILES = {
     17: "skills-sage.md",
 }
 
-# These two rows are official combat-only variants shown on the detail pages;
+# These two rows are official combat-only variants listed in the skill appearances catalog;
 # they are intentionally absent from profession_base.Skills.
 BUILT_IN = {10184: 4, 10185: 8}
 
@@ -75,6 +75,11 @@ def verify(write: bool = False) -> dict[str, Any]:
     entities.update(battle_rules["entities"])
     by_item = {int(row["ClassId"]): row for row in rules["skill"]}
     professions = {int(row["Profession"]): row for row in rules["profession_base"]}
+    appearances = (DOCS / "skill-appearances.md").read_text(encoding="utf-8-sig")
+    appearance_ids = {int(value) for value in re.findall(r'^\| <a id="skill-(\d+)"></a>\1 \|', appearances, re.M)}
+    if missing := BUILT_IN.keys() - appearance_ids:
+        raise AssertionError(f"skill appearances catalog is missing fourth-promotion variants: {sorted(missing)}")
+
     skills: list[dict[str, Any]] = []
 
     for profession, file_name in PROFESSION_FILES.items():
@@ -84,10 +89,10 @@ def verify(write: bool = False) -> dict[str, Any]:
         if len(ids) != len(statuses):
             raise AssertionError(f"{file_name}: malformed rank-four table")
         expected = list(professions[profession]["Skills"])
-        official = expected + [item for item, owner in BUILT_IN.items() if owner == profession]
-        if ids != official:
-            raise AssertionError(f"{file_name}: docs and official rows differ: {ids} != {official}")
-        for item_id in ids:
+        if ids != expected:
+            raise AssertionError(f"{file_name}: docs and official rows differ: {ids} != {expected}")
+        variants = [item for item, owner in BUILT_IN.items() if owner == profession]
+        for item_id in ids + variants:
             row = by_item.get(item_id)
             if row is None:
                 raise AssertionError(f"missing official skill item: {item_id}")

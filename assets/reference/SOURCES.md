@@ -24,4 +24,4 @@
 
 公共战斗持续状态的官方 `MyFightStatus`／`MyAction` 生命周期、既有状态与 3204 模型资源凭据，以及模型重建接线 SHA-256 见[状态与模型生命周期来源](battle-animation/status-model-lifecycle-source-manifest.json)，生成入口为 `scripts/record_battle_status_model_sources.py`。本项复用既有原生资产，未改写美术载荷；实现及验证范围见[公共战斗页](../../docs/combat/battle-execution.md)。
 
-反射装甲 25035 原逻辑图、伤害结果定义、缺失服务端处理器与适配／验证身份见[反射装甲规则来源](battle-rules/reflection-armor-source-manifest.json)。原完整 25035 prefab 复用所选 884 的既有 APK 核对与原生导出缓存，输入、四项脚本重绑定及输出哈希见[补充状态实体来源](battle-animation/additional-status-assets-source-manifest.json)；原 11480／11481／11482 资产与声音复用[原生技能图来源](battle-animation/skill-native-graph-assets-source-manifest.json)。新增状态资产尚未生成素材快照；实现、单机确认与验证范围仅在[骑士页](../../docs/character/skills-knight.md#rank-3)维护。
+反射装甲 25035 原逻辑图、伤害结果定义、缺失服务端处理器与适配／验证身份见[反射装甲规则来源](battle-rules/reflection-armor-source-manifest.json)。原完整 25035 prefab 复用所选 884 的既有 APK 核对与原生导出缓存，输入、四项脚本重绑定及输出哈希见[补充状态实体来源](battle-animation/additional-status-assets-source-manifest.json)；原 11480／11481／11482 资产与声音复用[原生技能图来源](battle-animation/skill-native-graph-assets-source-manifest.json)。新增状态资产尚未生成素材快照；实现、单机确认与验证范围仅在[骑士页](../../docs/skills/skills-knight.md#rank-3)维护。

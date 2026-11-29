@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RULES = ROOT / "unity/Assets/Official/Combat/rules.json"
 SKILL_RULES = ROOT / "unity/Assets/Official/Combat/skill-rules.json"
 BATTLE_RULES = ROOT / "unity/Assets/Official/Combat/battle-rules.json"
-DOCS = ROOT / "docs/character"
+DOCS = ROOT / "docs/skills"
 MANIFEST = ROOT / "assets/reference/battle-rules/third-profession-skill-migration-source-manifest.json"
 
 PROFESSION_FILES = {

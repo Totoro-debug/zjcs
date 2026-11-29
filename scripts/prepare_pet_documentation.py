@@ -69,7 +69,7 @@ def load_inputs():
 
 
 PAGE = ROOT / "docs/character/pet-catalog.md"
-GLOSSARY = ROOT / "docs/character/skills-glossary.md"
+GLOSSARY = ROOT / "docs/skills/skills-glossary.md"
 RECEIPT = ROOT / "assets/reference/pet-documentation-source-manifest.json"
 TABLES = ("pet", "pet_evolution", "skill", "item", "game_settings", "npc_pet",
           "gacha", "chest", "reward_rule", "random_reward", "shop", "shop_goods_group",
@@ -170,7 +170,7 @@ def render(data, text):
         if found and found[0] != row:
             raise ValueError("Review wording conflict with existing glossary: " + anchor)
         terms[anchor] = row
-        return f"[{name}](skills-glossary.md#{anchor})"
+        return f"[{name}](../skills/skills-glossary.md#{anchor})"
 
     def skill_row(stage, kind, ident):
         skill = skills[ident]
@@ -195,7 +195,7 @@ def render(data, text):
         description = cell(description) if description else "隐藏配置项；官方未提供独立技能说明，效果参见所列词条。"
         return f'| {stage} | {kind} | {ident} {cell(text(f"item_{ident}_name"))} | {description} | {"、".join(links) or "无"} |'
 
-    lines = ["# 幻兽资料与迁移详情", "", "[总索引](../README.md) · [幻兽系统](pets.md) · [特殊词条](skills-glossary.md) · [来源凭据](../../assets/reference/pet-documentation-source-manifest.json)", "",
+    lines = ["# 幻兽资料与迁移详情", "", "[总索引](../README.md) · [幻兽系统](pets.md) · [特殊词条](../skills/skills-glossary.md) · [来源凭据](../../assets/reference/pet-documentation-source-manifest.json)", "",
              "状态：未完成", "",
              "按所选官方 APK 及已下载配套官方资源中的幻兽、进化、技能和简体中文配置整理，每只幻兽单独成章；各输入的实际来源分别记录在来源凭据中。保留幼年与成年援护的配置差异，战斗技能同时记录本体主动、被动及另行配置的附加技能。仅移除颜色、下划线等显示标记，技能原文中的固定数值保持不变。", "",
              "获取方式记录客户端可证实的奖励和候选关系，不表示限时活动目前开放。约尔德拉为 NPC 关联幻兽，也保留其可提取资料；未将其写成可由玩家抽取的幻兽。", "",
@@ -240,7 +240,7 @@ def render(data, text):
         entity_ids = [r["EntitySkill"] for r in evolutions if r["EntitySkill"]]
         if entity_ids:
             energy = skills[entity_ids[0]]
-            lines += [f'实体化基础初始能量：{energy["InitEnergy"]}；能量上限：{energy["TriggerNeedEnergy"]}。能力树另有初始能量加成，充能说明见[幻兽能量](skills-glossary.md#term-9-101)。', ""]
+            lines += [f'实体化基础初始能量：{energy["InitEnergy"]}；能量上限：{energy["TriggerNeedEnergy"]}。能力树另有初始能量加成，充能说明见[幻兽能量](../skills/skills-glossary.md#term-9-101)。', ""]
         if ident in existing_notes:
             note = existing_notes[ident]
         else:
