@@ -6,6 +6,7 @@ using Zjcs.Official.HomeEntityCreation;
 using Zjcs.Official.HomeUI;
 using Zjcs.Official.ProfessionUI;
 using Zjcs.Offline.HomeUI;
+using Zjcs.Offline.Home;
 
 namespace Zjcs.Offline.HomeDecorationUI
 {
@@ -14,6 +15,7 @@ namespace Zjcs.Offline.HomeDecorationUI
     public sealed class OfflineHomeDecorationCatalog
     {
         readonly Dictionary<int, HomeDecorationItemType> itemTypes;
+        readonly OfficialCurrentHomeRuleAssetCatalog tables;
         readonly Func<int, IProfessionItemInfo> resolveItem;
         readonly Dictionary<int, IProfessionItemInfo> items = new Dictionary<int, IProfessionItemInfo>();
         public List<EFurniture> FurnitureSortOrder { get; }
@@ -27,6 +29,7 @@ namespace Zjcs.Offline.HomeDecorationUI
             Func<int, IProfessionItemInfo> resolveItem)
         {
             if (!tables) throw new ArgumentNullException(nameof(tables));
+            this.tables = tables;
             this.resolveItem = resolveItem ?? throw new ArgumentNullException(nameof(resolveItem));
             var order = tables.Record("home_decoration");
             FurnitureSortOrder = Order<EFurniture>(order["EFurnitureSortOrder"]);
@@ -49,6 +52,25 @@ namespace Zjcs.Offline.HomeDecorationUI
             return item;
         }
         public HomeDecorationItemType GetItemType(IProfessionItemInfo item) => itemTypes[item.ClassId];
+
+        public void BindSelectionRules(OfficialHomeRules rules)
+        {
+            if (rules == null) throw new ArgumentNullException(nameof(rules));
+            // The same current records drive the original lists and the existing
+            // saved-selection transaction. Do not retain an older selection allowlist.
+            rules.Data.furnitureSkins = tables.Rows("furniture_skin").Select(row => new HomeFurnitureSkinRecord {
+                skinItemId = Convert.ToInt32(row["SkinItemId"]), furnitureType = Convert.ToInt32(row["FurnitureType"]),
+                prefabName = (string)row["PrefabName"], isDefault = (bool)row["IsDefault"], order = Convert.ToInt32(row["Order"])
+            }).ToArray();
+            rules.Data.themeSkins = tables.Rows("home_theme_skin").Select(row => new HomeThemeSkinRecord {
+                skinItemId = Convert.ToInt32(row["SkinItemId"]), themeType = Convert.ToInt32(row["ThemeType"]),
+                prefabName = (string)row["PrefabName"], isDefault = (bool)row["IsDefault"], order = Convert.ToInt32(row["Order"])
+            }).ToArray();
+            rules.Data.environmentSkins = tables.Rows("home_environment_skin").Select(row => new HomeEnvironmentSkinRecord {
+                skinItemId = Convert.ToInt32(row["SkinItemId"]), environmentType = Convert.ToInt32(row["EnvironmentType"]),
+                prefabName = (string)row["PrefabName"], isDefault = (bool)row["IsDefault"], order = Convert.ToInt32(row["Order"])
+            }).ToArray();
+        }
 
         sealed class Parser<T> : IHomeDecorationSkinParser<T> where T : Enum
         {

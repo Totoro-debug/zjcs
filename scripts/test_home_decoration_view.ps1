@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$ProjectPath,
-    [ValidateSet('View','Content','Native','Catalog','Actors')][string]$Scenario = 'View',
+    [ValidateSet('View','Content','Native','Catalog','Actors','Session')][string]$Scenario = 'View',
     [string]$NativeStagePath,
     [string]$Editor = 'D:/Tool/Unity/Editor/Unity.exe',
     [ValidateRange(1,180)][int]$TimeoutMinutes = 15
@@ -27,8 +27,10 @@ $work = New-ZjcsValidationWorkspace -Name ('home-decoration-' + $Scenario.ToLowe
 $log = Join-Path $work 'runtime.log'
 $previous = $env:ZJCS_DECORATION_PROJECT
 $previousStage = $env:ZJCS_DECORATION_NATIVE_STAGE
+$previousOutput = $env:ZJCS_DECORATION_OUTPUT
 try {
     $env:ZJCS_DECORATION_PROJECT = $project
+    $env:ZJCS_DECORATION_OUTPUT = $work
     if ($Scenario -eq 'Native') {
         if (-not $NativeStagePath) { throw 'Native validation requires its staged source manifest.' }
         $env:ZJCS_DECORATION_NATIVE_STAGE = [IO.Path]::GetFullPath($NativeStagePath)
@@ -55,4 +57,5 @@ try {
 } finally {
     $env:ZJCS_DECORATION_PROJECT = $previous
     $env:ZJCS_DECORATION_NATIVE_STAGE = $previousStage
+    $env:ZJCS_DECORATION_OUTPUT = $previousOutput
 }
