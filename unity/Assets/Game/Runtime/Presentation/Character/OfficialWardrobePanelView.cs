@@ -36,6 +36,7 @@ namespace Zjcs.Presentation.Character
         private readonly List<OfficialCharacterPanelNode> sourceOrder = new List<OfficialCharacterPanelNode>();
         private readonly List<GameObject> pooledCards = new List<GameObject>();
         private readonly List<BottomTabEntry> bottomTabs = new List<BottomTabEntry>();
+        private CharacterPanelNodeFactory spriteFactory;
         private Dictionary<string, object> templates;
         private Dictionary<string, object> texts;
         private Dictionary<string, object> previewTemplate;
@@ -81,6 +82,7 @@ namespace Zjcs.Presentation.Character
             string profileSavesRoot = null)
         {
             assets = assetCatalog != null ? assetCatalog : throw new ArgumentNullException(nameof(assetCatalog));
+            spriteFactory = new CharacterPanelNodeFactory(assets);
             progression = characterProgression != null ? characterProgression
                 : throw new ArgumentNullException(nameof(characterProgression));
             model = characterModel;
@@ -119,9 +121,9 @@ namespace Zjcs.Presentation.Character
             canvasRect.offsetMax = Vector2.zero;
             OfficialCharacterPanelNode wardrobeRoot = ReadNode(TemplateRoot("wardrobe"));
             BuildNode(wardrobeRoot, transform);
-            appearanceContentRoot = NodeEnding("/AppendAppearanceContent");
-            skillContentParent = NodeEnding("/Content/MiddleGo");
-            skillVideoParent = NodeEnding("/Content/TopGo");
+            appearanceContentRoot = NodeEnding("/AppendAppearanceContent/AppearanceListContent");
+            skillContentParent = NodeEnding("/AppendAppearanceContent");
+            skillVideoParent = NodeEnding("/AppearancePanel/BgPanel1");
             if (appearanceContentRoot == null || skillContentParent == null || skillVideoParent == null)
                 throw new FormatException("The original wardrobe page is missing its content or preview mount.");
             OfficialCharacterPanelNode animationSource = sourceNodes.Values.FirstOrDefault(value =>
@@ -140,6 +142,7 @@ namespace Zjcs.Presentation.Character
             string initialGroup = FindGroupPathForCategory(itemType);
             if (!string.IsNullOrEmpty(initialGroup)) SelectFirstTab(initialGroup);
             RefreshWardrobe();
+            ShowWardrobeAppearancePage();
             lastInventorySignature = InventorySignature();
         }
 
@@ -290,7 +293,8 @@ namespace Zjcs.Presentation.Character
                 skillAppearanceView = gameObject.AddComponent<OfficialSkillAppearancePanelView>();
                 try
                 {
-                    skillAppearanceView.Initialize(assets, progression, skillContentParent, skillVideoParent);
+                    skillAppearanceView.Initialize(assets, progression, skillContentParent, skillVideoParent,
+                        NodeEnding("/AppendAppearanceContent/AppearanceSkillContent"), NodeEnding("/BgPanel1/SkillColorfulBg"));
                 }
                 catch
                 {
@@ -299,7 +303,7 @@ namespace Zjcs.Presentation.Character
                     throw;
                 }
             }
-            appearanceContentRoot.gameObject.SetActive(false);
+            SetBottomTabActiveObjects(1);
             skillAppearanceOpen = true;
             selectedBottomTabIndex = 1;
             RefreshBottomTabSelection();
@@ -310,9 +314,31 @@ namespace Zjcs.Presentation.Character
         {
             skillAppearanceOpen = false;
             if (skillAppearanceView != null) skillAppearanceView.SetVisible(false);
-            if (appearanceContentRoot != null) appearanceContentRoot.gameObject.SetActive(true);
+            SetBottomTabActiveObjects(0);
             selectedBottomTabIndex = 0;
             RefreshBottomTabSelection();
+        }
+
+        private void SetBottomTabActiveObjects(int selectedIndex)
+        {
+            // AppearancePanel.RefreshTabGroup / OnTabItemChanged toggles each authored ActiveGos list.
+            if (!sourceNodes.TryGetValue("/AppearancePanel", out OfficialCharacterPanelNode source)
+                || !TryBinding(source, "AppearancePanel", out Dictionary<string, object> panel))
+                throw new FormatException("The original wardrobe page binding is missing.");
+            var tabs = CharacterModelPackage.AsObject(panel["mTabItemDict"], "wardrobe page dictionary");
+            foreach (object raw in CharacterModelPackage.AsArray(tabs["mSerializeBuffer"], "wardrobe pages"))
+            {
+                var entry = CharacterModelPackage.AsObject(raw, "wardrobe page");
+                int index = Convert.ToInt32(entry["Key"], CultureInfo.InvariantCulture);
+                var value = CharacterModelPackage.AsObject(entry["Value"], "wardrobe page content");
+                foreach (object path in CharacterModelPackage.AsArray(value["ActiveGos"], "wardrobe page active objects"))
+                {
+                    string nodePath = Convert.ToString(path, CultureInfo.InvariantCulture);
+                    if (!nodes.TryGetValue(nodePath, out RectTransform node))
+                        throw new FormatException("The original wardrobe page object is missing: " + nodePath);
+                    node.gameObject.SetActive(index == selectedIndex);
+                }
+            }
         }
 
         private void SelectBottomTab(int index)
@@ -1318,6 +1344,7 @@ namespace Zjcs.Presentation.Character
             {
                 Image image = instance.AddComponent<Image>();
                 image.sprite = source.image.sprite == null ? null : assets.FindSprite(source.image.sprite.file);
+                image.sprite = spriteFactory.RestoreSpriteBorder(image.sprite, source.image.sprite);
                 image.color = CharacterPanelNodeFactory.ImageColor(
                     source.image, ColorValue(source.image.color, Color.white));
                 image.type = (Image.Type)Mathf.Clamp(source.image.type, 0, 3);
@@ -1377,6 +1404,7 @@ namespace Zjcs.Presentation.Character
                 element.flexibleHeight = Value(source.layout_element.flexible, 1, -1f);
             }
             if (source.layout != null) AddLayout(source, instance);
+            CharacterPanelNodeFactory.ApplyContentSizeFitter(source, instance);
             foreach (OfficialCharacterPanelNode child in source.children ?? Array.Empty<OfficialCharacterPanelNode>())
                 BuildNode(child, rect);
             return rect;
@@ -1413,6 +1441,7 @@ namespace Zjcs.Presentation.Character
                 anchor_min = Floats(data, "anchor_min"), anchor_max = Floats(data, "anchor_max"),
                 anchored_position = Floats(data, "anchored_position"), size_delta = Floats(data, "size_delta"),
                 pivot = Floats(data, "pivot"), scale = Floats(data, "scale"), rotation = Number(data, "rotation", 0f),
+                size_fitter = Ints(data, "size_fitter"),
                 scripts = data.TryGetValue("scripts", out object scripts) && scripts is List<object> scriptList
                     ? scriptList.Select(value => Convert.ToString(value, CultureInfo.InvariantCulture)).ToArray() : Array.Empty<string>(),
                 button = Boolean(data, "button", false), mask = Boolean(data, "mask", false),

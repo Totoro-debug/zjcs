@@ -226,13 +226,7 @@ namespace Zjcs.Presentation.Character
                 group.cellSize = Vector(data.cell, Vector2.zero);
                 group.spacing = Vector(data.spacing, Vector2.zero);
             }
-            if (HasScript(source, "ContentSizeFitter"))
-            {
-                var fitter = instance.AddComponent<ContentSizeFitter>();
-                bool vertical = source.layout == null || source.layout.axis == 1;
-                fitter.horizontalFit = (ContentSizeFitter.FitMode)IntValue(source.size_fitter, 0, vertical ? 0 : 2);
-                fitter.verticalFit = (ContentSizeFitter.FitMode)IntValue(source.size_fitter, 1, vertical ? 2 : 0);
-            }
+            ApplyContentSizeFitter(source, instance);
             if (HasScript(source, "ScrollRect")) AddScrollRect(instance);
             foreach (OfficialCharacterPanelNode child in source.children ?? Array.Empty<OfficialCharacterPanelNode>())
                 Build(child, rect, nodes, buttons);
@@ -432,7 +426,16 @@ namespace Zjcs.Presentation.Character
             rect.anchoredPosition = Vector2.zero;
         }
 
-        private Sprite RestoreSpriteBorder(Sprite sprite, OfficialCharacterPanelSprite source)
+        internal static void ApplyContentSizeFitter(OfficialCharacterPanelNode source, GameObject instance)
+        {
+            if (!HasScript(source, "ContentSizeFitter")) return;
+            var fitter = instance.AddComponent<ContentSizeFitter>();
+            bool vertical = source.layout == null || source.layout.axis == 1;
+            fitter.horizontalFit = (ContentSizeFitter.FitMode)IntValue(source.size_fitter, 0, vertical ? 0 : 2);
+            fitter.verticalFit = (ContentSizeFitter.FitMode)IntValue(source.size_fitter, 1, vertical ? 2 : 0);
+        }
+
+        internal Sprite RestoreSpriteBorder(Sprite sprite, OfficialCharacterPanelSprite source)
         {
             if (sprite == null || source?.border == null || source.border.Length != 4) return sprite;
             var border = new Vector4(source.border[0], source.border[1], source.border[2], source.border[3]);

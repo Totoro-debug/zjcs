@@ -17,7 +17,7 @@ def main():
     names = ('FightPassiveSkillAgentComponent', 'PassiveSkillData', 'FightSkillBaseInfo', 'FightSourceInfo')
     inputs = source.verify_code_files([code / (name + '.cs') for name in names])
     inputs.update(source.verify_code_files([source.prepared_path / 'official-code/client-source' / (name + '.cs')
-        for name in ('AppearancePanel', 'AppendAppearanceSkillContent')]))
+        for name in ('AppearancePanel', 'AppendAppearanceSkillContent', 'SkillSkinGridItem', 'ItemIconSkill', 'ItemIcon')]))
     retained = [ROOT / path for path in (
         'unity/Assets/Official/Combat/rules.json',
         'unity/Assets/Official/CharacterCreation/wardrobe-ui.json',
@@ -32,14 +32,16 @@ def main():
         retained_inputs=[dict(path=path.relative_to(ROOT).as_posix(),
             sha256=hashlib.sha256(path.read_bytes()).hexdigest()) for path in retained],
         methods=['FightPassiveSkillAgentComponent.EquipPassiveSkill', 'PassiveSkillData.UseSkillId',
-            'PassiveSkillData.Init', 'FightSkillBaseInfo.GetUseSkillId', 'FightSourceInfo.GetSkillItemClassId'],
+            'PassiveSkillData.Init', 'FightSkillBaseInfo.GetUseSkillId', 'FightSourceInfo.GetSkillItemClassId',
+            'AppearancePanel.RefreshTabGroup', 'AppearancePanel.OnTabItemChanged',
+            'SkillSkinGridItem.InitView', 'ItemIconSkill.Init', 'ItemIconSkill.HideSkillStar', 'ItemIcon.HideText'],
         boundary='Owned base skill supplies rank and slot cultivation; the equipped appearance resolves the combat skill. Existing configuration retains its recorded provenance.')
     target = ROOT / 'assets/reference/battle-rules/passive-skill-appearance-source-manifest.json'
     if args.record:
-        target.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        target.write_bytes((json.dumps(receipt, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
     elif json.loads(target.read_bytes()) != receipt:
         raise ValueError('Passive appearance source receipt changed')
-    print('Current official passive appearance resolution verified: six classes and retained Xuanwu mapping/layout.')
+    print('Current official passive appearance resolution and skin icon initialization verified: nine classes and retained Xuanwu mapping/layout.')
 
 
 if __name__ == '__main__':

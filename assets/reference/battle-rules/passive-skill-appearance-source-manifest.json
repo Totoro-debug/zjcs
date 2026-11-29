@@ -19,6 +19,18 @@
       "sha256": "5671e222072925d97fdc49fd638f4f1511e6e9f5f448a19f223669eb46612c7d"
     },
     {
+      "path": ".tools/source-packages/current/911_156995/official-code/client-source/ItemIcon.cs",
+      "sha256": "b2bd1ddd43a412dce54808821e5895953a0b693708ad82d6ee4a3a74020901f2"
+    },
+    {
+      "path": ".tools/source-packages/current/911_156995/official-code/client-source/ItemIconSkill.cs",
+      "sha256": "bc296b9b30ba608351d4d4e8dcfb07613738cca815db15dbc682a7b6b66f0941"
+    },
+    {
+      "path": ".tools/source-packages/current/911_156995/official-code/client-source/SkillSkinGridItem.cs",
+      "sha256": "b28abfaa31499acd820175d76d7a56039a4246e38deefd0fe67a0ca591639b4e"
+    },
+    {
       "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/FightPassiveSkillAgentComponent.cs",
       "sha256": "f79d0dcaf15b6d65ed5ced605b430310dfcc0cb64696108af867466f19cf8ecd"
     },
@@ -66,7 +78,13 @@
     "PassiveSkillData.UseSkillId",
     "PassiveSkillData.Init",
     "FightSkillBaseInfo.GetUseSkillId",
-    "FightSourceInfo.GetSkillItemClassId"
+    "FightSourceInfo.GetSkillItemClassId",
+    "AppearancePanel.RefreshTabGroup",
+    "AppearancePanel.OnTabItemChanged",
+    "SkillSkinGridItem.InitView",
+    "ItemIconSkill.Init",
+    "ItemIconSkill.HideSkillStar",
+    "ItemIcon.HideText"
   ],
   "boundary": "Owned base skill supplies rank and slot cultivation; the equipped appearance resolves the combat skill. Existing configuration retains its recorded provenance."
 }

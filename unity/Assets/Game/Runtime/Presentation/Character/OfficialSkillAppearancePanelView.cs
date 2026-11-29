@@ -68,7 +68,8 @@ namespace Zjcs.Presentation.Character
         private bool visible;
 
         public void Initialize(OfficialCharacterAssetCatalog assetCatalog,
-            OfflineCharacterProgressionService characterProgression, Transform contentParent, Transform videoParent)
+            OfflineCharacterProgressionService characterProgression, Transform contentParent, Transform videoParent,
+            RectTransform originalContentMount = null, RectTransform originalVideoMount = null)
         {
             assets = assetCatalog != null ? assetCatalog : throw new ArgumentNullException(nameof(assetCatalog));
             progression = characterProgression != null ? characterProgression
@@ -105,14 +106,19 @@ namespace Zjcs.Presentation.Character
             var factory = new CharacterPanelNodeFactory(assets);
             Dictionary<string, object> rootData = CharacterModelPackage.AsObject(data["root"], "skill appearance root");
             gridLayoutData = FindNodeData(rootData, "/AppearanceSkillContent/ScrollRect/Viewport/Grid");
-            contentRoot = factory.Build(CharacterPanelNodeFactory.Read(rootData), contentParent, nodes, buttons);
+            // Bind the embedded instance, including its authored child layout and text.
+            contentRoot = originalContentMount != null ? originalContentMount
+                : factory.Build(CharacterPanelNodeFactory.Read(rootData), contentParent, nodes, buttons);
+            if (originalContentMount != null) IndexAppearanceNodes(contentRoot, "/AppearanceSkillContent");
             Dictionary<string, object> videoData = CharacterModelPackage.AsObject(data["video_root"], "skill appearance video root");
-            videoRoot = factory.Build(CharacterPanelNodeFactory.Read(videoData), videoParent, nodes, buttons);
+            videoRoot = originalVideoMount != null ? originalVideoMount
+                : factory.Build(CharacterPanelNodeFactory.Read(videoData), videoParent, nodes, buttons);
+            if (originalVideoMount != null) IndexAppearanceNodes(videoRoot, "/SkillColorfulBg");
 
             Transform videoActionGroup = FindByName(videoRoot, "BtnGroup");
-            if (videoActionGroup != null) videoActionGroup.gameObject.SetActive(false);
-            takeInButton = ButtonAt("/AppearanceSkillContent/BtnGroup/TakeInBtn");
-            takeOffButton = ButtonAt("/AppearanceSkillContent/BtnGroup/TakeOffBtn");
+            if (videoActionGroup != null) videoActionGroup.gameObject.SetActive(true);
+            takeInButton = ButtonAt("/SkillColorfulBg/BtnGroup/TakeInBtn");
+            takeOffButton = ButtonAt("/SkillColorfulBg/BtnGroup/TakeOffBtn");
             if (takeInButton != null) takeInButton.onClick.AddListener(WearSelected);
             if (takeOffButton != null) takeOffButton.onClick.AddListener(TakeOffSelected);
 
@@ -321,6 +327,13 @@ namespace Zjcs.Presentation.Character
             RectTransform iconRoot = factory.Build(CharacterPanelNodeFactory.Read(skillIconTemplate),
                 slot, iconNodes, iconButtons);
             iconRoot.name = "ItemIconSkill_" + skin.ItemId.ToString(CultureInfo.InvariantCulture);
+            // ItemIconSkill.Init(ItemInfo) hides level text and skill stars for a skin icon.
+            foreach (string path in new[] { "/ItemIconSkill/Content/BgCountText", "/ItemIconSkill/Content/SkillStarInfo" })
+            {
+                if (!iconNodes.TryGetValue(path, out RectTransform counter))
+                    throw new FormatException("The original skill skin icon counter binding is missing: " + path);
+                counter.gameObject.SetActive(false);
+            }
             Button select = iconRoot.GetComponent<Button>();
             if (select == null) throw new FormatException("The original ItemIconSkill prefab has no button.");
             select.onClick.AddListener(() => SelectSkin(skin.ItemId));
@@ -516,6 +529,15 @@ namespace Zjcs.Presentation.Character
         private Button ButtonAt(string path)
         {
             return buttons.TryGetValue(path, out Button button) ? button : null;
+        }
+
+        private void IndexAppearanceNodes(RectTransform root, string path)
+        {
+            nodes[path] = root;
+            var button = root.GetComponent<Button>();
+            if (button != null) buttons[path] = button;
+            foreach (Transform child in root)
+                if (child is RectTransform rect) IndexAppearanceNodes(rect, path + "/" + child.name);
         }
 
         private RectTransform NodeEnding(string suffix)
