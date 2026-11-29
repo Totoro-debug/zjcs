@@ -44,7 +44,7 @@
 | [法师职业技能详情（一阶）](character/skills-mage.md) | 已完成 |
 | [骑士路线职业技能详情（二至四阶）](character/skills-knight.md) | 未完成 |
 | [斗士路线职业技能详情（二至四阶）](character/skills-fighter.md) | 未完成 |
-| [术士路线职业技能详情（二至四阶）](character/skills-warlock.md) | 未完成 |
+| [术士路线职业技能详情（二至四阶）](character/skills-warlock.md) | 已完成 |
 | [贤者路线职业技能详情（二至四阶）](character/skills-sage.md) | 未完成 |
 | [幻兽编队、养成与改名](character/pets.md) | 未完成 |
 | [幻兽资料与逐只迁移详情](character/pet-catalog.md) | 未完成 |
