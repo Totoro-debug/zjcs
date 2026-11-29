@@ -10,6 +10,22 @@ from prepare_profession_skill_rule_pack import build
 from validation_workspace import validation_directory
 
 
+def write_reference(work, data, provenance):
+    source = OfficialSource()
+    original.CURRENT = source.prepared_path
+    original.SOURCE = source.prepared_path / 'official-code/common-source/Common'
+    original.USED.clear()
+    reference = growth.generate().replace('public static class Reference {', 'public static partial class Reference {')
+    from prepare_first_promotion_growth_reference import PASSIVE
+    reference += PASSIVE
+    code_identity = source.verify_code_files(sorted(original.USED))
+    (work / 'first-promotion-growth-reference.cs').write_text(reference, encoding='utf8')
+    (work / 'first-promotion-growth-input.json').write_text(json.dumps(data), encoding='utf8')
+    (work / 'skill-pack-growth-source.json').write_text(json.dumps(dict(
+        formula_manifest=source.version, **provenance, verified_code=code_identity,
+        reference_sha256=hashlib.sha256(reference.encode()).hexdigest()), indent=2), encoding='utf8')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--item', type=int, required=True)
@@ -25,15 +41,6 @@ def main():
     assert pack.get('scope_numeric'), 'The oracle requires a scoped numeric pack'
     source = OfficialSource()
     assert pack['manifest'] == source.version, 'Use the configured current source'
-    original.CURRENT = source.prepared_path
-    original.SOURCE = source.prepared_path / 'official-code/common-source/Common'
-    original.USED.clear()
-    reference = growth.generate()
-    # Active pack checks exercise entity growth; passive contribution is empty.
-    reference = reference.replace('public static class Reference {', 'public static partial class Reference {')
-    from prepare_first_promotion_growth_reference import PASSIVE
-    reference += PASSIVE
-    code_identity = source.verify_code_files(sorted(original.USED))
     rules = json.loads((original.CONFIG / 'rules.json').read_bytes())
     skills = [row for row in rules['skill'] if row['ClassId'] == args.item]
     assert len(skills) == 1 and not skills[0]['PassivePropFactors'], 'Use an active skill without passive property factors'
@@ -43,12 +50,8 @@ def main():
                 ranks=sorted({row['Rank'] for row in rules['skill_rank'] if row['Rank'] > 0}))
     # The pack's raw rows already carry the selected parser's explicit zero values
     # and defaults; do not apply a different version's defaults in the oracle.
-    (work / 'first-promotion-growth-reference.cs').write_text(reference, encoding='utf8')
-    (work / 'first-promotion-growth-input.json').write_text(json.dumps(data), encoding='utf8')
-    (work / 'skill-pack-growth-source.json').write_text(json.dumps(dict(
-        manifest=source.version, item_id=args.item, pack=original.identity(pack_path),
-        verified_code=code_identity, reference_sha256=hashlib.sha256(reference.encode()).hexdigest()),
-        indent=2), encoding='utf8')
+    write_reference(work, data, dict(configuration_manifest=pack['manifest'], item_id=args.item,
+                                     pack=original.identity(pack_path)))
     print('Prepared selected official growth methods for skill', args.item)
 
 

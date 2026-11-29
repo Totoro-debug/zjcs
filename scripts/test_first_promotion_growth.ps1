@@ -1,11 +1,13 @@
-param([switch]$Record, [switch]$CurrentSource)
+param([switch]$Record, [switch]$CurrentSource, [switch]$RecordedHistory)
 $ErrorActionPreference='Stop'
+if ($RecordedHistory -and ($Record -or $CurrentSource)) { throw 'Recorded history verifies retained inputs without replacing source receipts.' }
 . (Join-Path $PSScriptRoot 'combat_sources.ps1')
 . (Join-Path $PSScriptRoot 'validation_workspace.ps1')
 $root=Split-Path -Parent $PSScriptRoot
 Invoke-ZjcsValidation -Name 'first-promotion-growth' -ScriptBlock {
     param($workspace)
     $argsList=@('-B',(Join-Path $PSScriptRoot 'prepare_first_promotion_growth_reference.py'))
+    if($RecordedHistory){$argsList=@('-B',(Join-Path $PSScriptRoot 'prepare_recorded_skill_growth_reference.py'))}
     if($Record){$argsList+='--record'}
     if($CurrentSource){$argsList+='--current-source'}
     & python @argsList
