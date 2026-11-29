@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using Zjcs.Combat.Official;
 
@@ -73,9 +74,30 @@ public static class BattleVoidBlessingHarness
                     .ToDictionary(p => p.Key, p => p.Value);
                 Require(formula.ReadProperty(childProperties, 210) == 0.05,
                     "Original five-percent source-maximum coefficient changed: " + label);
-                long expectedCure = (long)(actor.MaxHp * formula.ReadProperty(childProperties, 210));
+                var parentHit = FightBattleHitCollector.CollectAll(skill).Single(hit => hit.ChildSkillId == child);
+                var centre = parentHit.ScopeEntries.Single(entry => entry.Position.X == 0 && entry.Position.Y == 0);
+                Require(Math.Abs(centre.Delay - (itemId == 10060 ? 0f : .01f)) < .000001f
+                    && parentHit.ScopeEntries.Where(entry => entry.Position.X != 0 || entry.Position.Y != 0)
+                        .All(entry => entry.Delay == 0f), "Original source/ally cell timing changed: " + label
+                            + " centre=" + centre.Delay + " others=" + string.Join(",", parentHit.ScopeEntries
+                                .Where(entry => entry.Position.X != 0 || entry.Position.Y != 0).Select(entry => entry.Delay)));
+                // The original variant delays its source cell by .01s. Its
+                // immediate child on the ally starts before that source receives
+                // its own bonus. The base graph visits the source cell first.
+                long cureSourceMaximum = centre.Delay > 0f ? 1000000 : actor.MaxHp;
+                long expectedCure = (long)(cureSourceMaximum * formula.ReadProperty(childProperties, 210));
+                if (heals[0].AfterHp - heals[0].BeforeHp != expectedCure)
+                {
+                    string output = Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR");
+                    if (!string.IsNullOrEmpty(output) && Directory.Exists(output))
+                        File.WriteAllText(Path.Combine(output, "void-blessing-failure-" + itemId + ".json"),
+                            FightBattleCheckpointSerializer.Save(checkpoint));
+                }
                 Require(heals[0].AfterHp - heals[0].BeforeHp == expectedCure,
-                    "Original five-percent source-maximum healing differs: " + label);
+                    "Original five-percent source-maximum healing differs: " + label
+                        + " expected=" + expectedCure + " raw=" + heals[0].DamageValue
+                        + " before=" + heals[0].BeforeHp + " after=" + heals[0].AfterHp
+                        + " sourceMax=" + actor.MaxHp + " delay=" + heals[0].Delay);
                 expectedHp += expectedCure;
             }
             else Require(heals.Length == 0, "Healthy ally received the low-health child: " + label);
@@ -93,6 +115,45 @@ public static class BattleVoidBlessingHarness
             cases++;
         }
         return "Void blessing passed: " + cases + " original cultivation, maximum-HP, low-health healing and checkpoint cases.";
+    }
+
+    public static string RunSelfCure(FightOfficialCombatCatalog catalog, FightDamageFormula formula,
+        FightOfficialSkillItemCatalog items)
+    {
+        int cases = 0;
+        foreach (int itemId in new[] { 10060, 10127 })
+        foreach (int[] growth in new[] { new[] { 1, 1, 1 }, new[] { 2, 20, 1 }, new[] { 6, 40, 2 } })
+        {
+            var actor = Unit(1, 1, 5, 1000000, 20);
+            var ally = Unit(2, 1, 6, 2000000, 100);
+            var enemy = Unit(3, 2, 8, 3000000, 100);
+            var item = items.Required(itemId);
+            var skill = catalog.CreateSkill(item.EntityId, 0, itemId, growth[0], growth[1], growth[2],
+                catalog.CalculateSkillProps(item.EntityId, growth[0], growth[1], growth[2])
+                    .Select(p => new FightPropertyValue { Id = p.Key, Value = p.Value }).ToList());
+            actor.Skills.Add(skill); actor.SkillState.Slots.Add(catalog.CreateSkillSlot(skill, 0));
+            var checkpoint = new FightBattleCheckpoint { StageId = 1001, MaxRound = 10, RandomSeed = 71,
+                Grid = new FightBattleGrid { Width = 14, Height = 12 } };
+            checkpoint.Units.AddRange(new[] { actor, ally, enemy });
+            var runner = FightBattleExecutor.Begin(checkpoint, formula, new FightDamageSettlement(), catalog, items);
+            string before = FightBattleCheckpointSerializer.Save(checkpoint);
+            var step = runner.Step(0, 1).Event;
+            int child = itemId == 10060 ? 11620 : 12733;
+            var heals = step.DamageEvents.Where(hit => hit.IsCure && hit.SkillEntityId == child).ToArray();
+            string label = itemId + "/" + string.Join("-", growth);
+            Require(heals.Length == 1 && heals[0].SourceId == actor.Id && heals[0].TargetId == actor.Id,
+                "Low-health source did not receive its own original child: " + label);
+            long expectedCure = (long)(actor.MaxHp * .05);
+            Require(heals[0].DamageValue == expectedCure && heals[0].AfterHp - heals[0].BeforeHp == expectedCure
+                && actor.Hp == (long)Math.Ceiling(actor.MaxHp * .2) + expectedCure,
+                "Self cure did not use the source maximum after its own bonus: " + label);
+            var restored = FightBattleCheckpointSerializer.Load(before);
+            FightBattleExecutor.Restore(restored, formula, new FightDamageSettlement(), catalog, items).Step(0, 1);
+            Require(FightBattleCheckpointSerializer.Save(restored) == FightBattleCheckpointSerializer.Save(checkpoint),
+                "Self-cure source or order changed after cold restoration: " + label);
+            cases++;
+        }
+        return "Void blessing self cure passed: " + cases + " post-bonus source, original child and restoration cases.";
     }
 
     public static string RunBoundary(FightOfficialCombatCatalog catalog, FightDamageFormula formula,
