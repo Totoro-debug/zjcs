@@ -25,6 +25,11 @@ public static class BattleReturnStrikeHarness
             catalog.CalculateSkillProps(10600, 7, 20, 5)
                 .Select(pair => new FightPropertyValue { Id = pair.Key, Value = pair.Value }).ToList());
 
+    private static FightBattleSkillDefinition AreaStrike(FightOfficialCombatCatalog catalog)
+        => catalog.CreateSkill(10630, 0, 10011, 7, 20, 5,
+            catalog.CalculateSkillProps(10630, 7, 20, 5)
+                .Select(pair => new FightPropertyValue { Id = pair.Key, Value = pair.Value }).ToList());
+
     private static FightBattleStatusState Secret(FightOfficialCombatCatalog catalog,
         FightBattleUnitState unit, int rank, int level, int subRank)
         => catalog.CreateStatus(25003, unit.Id, unit.Id, 75000 + unit.Id, 25003, 10509,
@@ -43,8 +48,13 @@ public static class BattleReturnStrikeHarness
             var checkpoint = new FightBattleCheckpoint { StageId = 1001, MaxRound = 20,
                 RandomSeed = seed, Grid = new FightBattleGrid { Width = 20, Height = 20 } };
             var actor = Unit(1, 5); var target = Unit(2, 6);
+            // Primary selection cannot turn toward SpectralRevival. Place the
+            // original directional area toward the target in this fixture.
+            if (mode == "immunity") actor.Direction = 3;
             checkpoint.Units.AddRange(new[] { actor, target });
-            var skill = Slash(catalog);
+            // SpectralRevival prevents primary selection, while original area
+            // collection can still reach the target and settle actual immunity.
+            var skill = mode == "immunity" ? AreaStrike(catalog) : Slash(catalog);
             if (mode == "child-denied" || mode == "child-whitelist") skill.CanTriggerChild = false;
             if (mode == "child-whitelist") skill.CanTriggerStatusEntityIds.Add(25003);
             if (mode == "cure" || mode == "pure-status")
@@ -78,7 +88,26 @@ public static class BattleReturnStrikeHarness
             resume.Step(restored.Sequence, restored.Counter + 1);
             Check(FightBattleCheckpointSerializer.Save(checkpoint) == FightBattleCheckpointSerializer.Save(restored),
                 "initial checkpoint restore diverged: " + context);
-            var damage = step.DamageEvents.Single(value => value.SkillEntityId == 10600);
+            if (mode == "immunity")
+            {
+                Check(FightBattleTargeting.Select(actor, checkpoint.Units, 1, skill: Slash(catalog)).Count == 0,
+                    "SpectralRevival primary-selection exclusion changed: " + context);
+                var immuneHits = step.DamageEvents.Where(value => value.SkillEntityId == skill.EntityId
+                    && value.TargetId == target.Id).ToArray();
+                // 10630 authors three hits (10631/10632/10633).
+                Check(immuneHits.Length == 3 && immuneHits.All(value => value.Immunity && value.Damage == 0)
+                    && checkpoint.Units.All(unit => !unit.Statuses.Any(value => value.ClassId == 24268)),
+                    "original area hits did not settle immunity without defensive stacks: " + context
+                        + " hits=" + immuneHits.Length + " flags=" + string.Join(",", immuneHits.Select(value => value.Immunity))
+                        + " statuses=" + string.Join(",", target.Statuses.Select(value => value.ClassId)));
+                cases++;
+                continue;
+            }
+            var slashHits = step.DamageEvents.Where(value => value.SkillEntityId == 10600).ToArray();
+            Check(slashHits.Length == 1, "expected one incoming slash: " + context
+                + " casts=" + string.Join(",", step.SkillCasts.Select(value => value.SkillEntityId))
+                + " damage=" + string.Join(",", step.DamageEvents.Select(value => value.SkillEntityId)));
+            var damage = slashHits[0];
             bool eligible = (holders & 1) != 0 && (mode == "normal" || mode == "full-shield" || mode == "child-whitelist");
             var buffs = target.Statuses.Where(value => value.ClassId == 24268).ToArray();
             Check(buffs.Length == (eligible ? 1 : 0), "received-damage gate differs: " + context);
