@@ -28,7 +28,7 @@ public abstract class HomeSkinSubTabItem<T> : UIBase, IHomeDecorationItemNewMark
 
 	private bool mShowNewMark;
 
-	public IHomeDecorationItemServices Services { private get; set; }
+	public IHomeDecorationSubTabServices Services { protected get; set; }
 
 	public void Init(T themeType, ToggleGroup toggleGroup, bool isSelect, Action<T> onSelect)
 	{

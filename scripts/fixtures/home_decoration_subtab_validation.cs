@@ -1,11 +1,14 @@
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 using Zjcs.Official.HomeDecorationUI;
 using Zjcs.Official.ProfessionUI;
 using Zjcs.Official.WorldUI;
 using UnityEngine.UI;
+using Zjcs.Official.HomeUI;
+using Zjcs.Official.HomeEntityCreation;
 
-namespace UnityEngine { }
+namespace UnityEngine { public class Object { } }
 namespace UnityEngine.Events
 {
     public delegate void UnityAction<T>(T value);
@@ -41,7 +44,7 @@ namespace Zjcs.Official.ProfessionUI
 }
 namespace Zjcs.Official.WorldUI
 {
-    public sealed class WorldMultiLanguageText { }
+    public sealed class WorldMultiLanguageText { public string Key; public void SetKey(string key) { Key = key; } }
     public sealed class WorldStateSwitcher<T> { public T State; public void SetState(T state) { State = state; } }
 }
 
@@ -62,19 +65,52 @@ public static class HomeDecorationSubTabChecks
         }
         public Func<IProfessionItemInfo, bool> ServicesCanShow;
     }
-    sealed class Services : IHomeDecorationItemServices
+    sealed class Services : IHomeDecorationSubTabServices
     {
         public bool CanShow;
         public int Registrations, Unregistrations;
         public IHomeDecorationItemNewMark Registered, Unregistered;
+        public HomeDecorationItemType ItemType;
+        public int ParserCalls, WearabilityCalls;
         public void Register(IHomeDecorationItemNewMark marker) { Registered = marker; Registrations++; }
         public void UnRegister(IHomeDecorationItemNewMark marker) { Unregistered = marker; Unregistrations++; }
-        public bool CanShowNewMark(IProfessionItemInfo info) { return CanShow; }
+        public bool CanShowNewMark(IProfessionItemInfo info) { WearabilityCalls++; return CanShow; }
+        public HomeDecorationItemType GetItemType(IProfessionItemInfo info) { return info.ClassId == 999 ? 0 : ItemType; }
+        public EFurniture GetSkinItemFurnitureType(IProfessionItemInfo info) { ParserCalls++; return info.ClassId == 1 ? EFurniture.Bed : EFurniture.Desk; }
+        public HomeThemeType GetThemeType(int id) { ParserCalls++; return id == 1 ? HomeThemeType.House : HomeThemeType.Background; }
+        public HomeEnvironmentType GetEnvironmentType(int id) { ParserCalls++; return id == 1 ? HomeEnvironmentType.Weather : HomeEnvironmentType.None; }
         public IEnumerable<IProfessionItemData> FindItemsById(int id) { throw new Exception("Subtabs do not query owned copies"); }
         public void RemoveNewItem(IProfessionItemData item) { throw new Exception("Subtabs do not consume new marks"); }
     }
     static int checks;
     static void Require(bool value, string message) { if (!value) throw new Exception(message); checks++; }
+    static void CheckCategory<T>(HomeSkinSubTabItem<T> tab, T category, HomeDecorationItemType itemType, string nameKey) where T : Enum
+    {
+        var services = new Services { CanShow = true, ItemType = itemType };
+        tab.Services = services; tab.ItemToggle = new Toggle();
+        tab.NameText = new WorldMultiLanguageText(); tab.NewMarkStateSwitcher = new WorldStateSwitcher<bool>();
+        tab.Init(category, new ToggleGroup(), false, null);
+        tab.GetType().GetMethod("OnEnableAndInited", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(tab, null);
+        Require(tab.NameText.Key == nameKey, "The original category uses its exact official language key: " + nameKey);
+        tab.BeforeNewItemUpdate();
+        tab.OnNewItemUpdate(new Item { Info = new Info { ClassId = 999 } }); tab.AfterNewItemUpdate();
+        Require(!tab.NewMarkStateSwitcher.State && services.ParserCalls == 0 && services.WearabilityCalls == 0,
+            "Wrong item types are rejected before category parser and player eligibility calls");
+        tab.OnNewItemUpdate(new Item { Info = new Info { ClassId = 2 } }); tab.AfterNewItemUpdate();
+        Require(!tab.NewMarkStateSwitcher.State && services.ParserCalls == 1 && services.WearabilityCalls == 0,
+            "A decoration in another slot never asks the player to wear it");
+        services.CanShow = false;
+        tab.OnNewItemUpdate(new Item { Info = new Info { ClassId = 1 } }); tab.AfterNewItemUpdate();
+        Require(!tab.NewMarkStateSwitcher.State && services.WearabilityCalls == 1,
+            "A matching category preserves the player's failed eligibility decision");
+        services.CanShow = true;
+        tab.OnNewItemUpdate(new Item { Info = new Info { ClassId = 1 } }); tab.AfterNewItemUpdate();
+        Require(tab.NewMarkStateSwitcher.State && services.WearabilityCalls == 2,
+            "An eligible matching decoration marks its original category");
+        tab.GetType().GetMethod("OnDisableAndInited", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(tab, null);
+        Require(services.Registrations == 1 && services.Unregistrations == 1,
+            "Concrete category disable follows the shared marker lifecycle");
+    }
     public static int Run()
     {
         checks = 0;
@@ -121,6 +157,11 @@ public static class HomeDecorationSubTabChecks
         Require(!mark.State, "Pooled tabs do not retain the previous category's mark");
         tab.Disable();
         Require(service.Registrations == 2 && service.Unregistrations == 2, "Repeated use balances marker registration");
+        Require((int)HomeDecorationItemType.FurnitureSkin == 428 && (int)HomeDecorationItemType.HomeThemeSkin == 429
+            && (int)HomeDecorationItemType.HomeEnvironmentSkin == 430, "Original category item IDs are preserved");
+        CheckCategory(new HomeSkinFurnitureSubTabItem(), EFurniture.Bed, HomeDecorationItemType.FurnitureSkin, "Efurniture.Bed");
+        CheckCategory(new HomeSkinThemeSubTabItem(), HomeThemeType.House, HomeDecorationItemType.HomeThemeSkin, "HomeThemeType.House");
+        CheckCategory(new HomeSkinEnvironmentSubTabItem(), HomeEnvironmentType.Weather, HomeDecorationItemType.HomeEnvironmentSkin, "HomeEnvironmentType.Weather");
         return checks;
     }
 }
