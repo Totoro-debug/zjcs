@@ -94,6 +94,12 @@ namespace Zjcs.Offline.HomeDecorationUI
             foreach (var sound in root.GetComponentsInChildren<WorldPopupWindowSound>(true)) sound.Post = bindings.PostSound;
             foreach (var sound in root.GetComponentsInChildren<UIClickSound>(true))
                 if (sound.AkEvent != null) sound.AkEvent.InstanceHost = bindings.SoundBanks;
+            foreach (var sound in root.GetComponentsInChildren<ButtonSound>(true))
+                if (sound.ClickEvent != null) sound.ClickEvent.InstanceHost = bindings.SoundBanks;
+            foreach (var sound in root.GetComponentsInChildren<PopupWindowSound>(true)) {
+                if (sound.ShowSound != null) sound.ShowSound.InstanceHost = bindings.SoundBanks;
+                if (sound.HideSound != null) sound.HideSound.InstanceHost = bindings.SoundBanks;
+            }
             foreach (var icon in root.GetComponentsInChildren<ItemIcon>(true)) icon.Bind(bindings.Icons);
             foreach (var cell in root.GetComponentsInChildren<ItemIconAttachment>(true)) cell.Bind(bindings.Attachments);
             foreach (var progress in root.GetComponentsInChildren<WorldItemProgress>(true))

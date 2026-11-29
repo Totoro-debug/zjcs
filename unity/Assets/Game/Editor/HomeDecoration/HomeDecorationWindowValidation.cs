@@ -188,11 +188,14 @@ public sealed class HomeDecorationWindowChecks : MonoBehaviour
         var hits = new List<RaycastResult>(); EventSystem.current.RaycastAll(data, hits);
         Require(hits.Count > 0 && ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject) == root,
             "Native graphic raycast reaches the visible control before injecting its click");
-        var sound = root.GetComponent<UIClickSound>(); int previous = sounds.Events.Count;
+        var expected = root.GetComponents<UIClickSound>().Where(sound => sound.enabled).Select(sound => sound.AkEvent)
+            .Concat(root.GetComponents<ButtonSound>().Where(sound => sound.enabled).Select(sound => sound.ClickEvent))
+            .Where(sound => sound != null && sound.IsValid).ToArray();
+        int previous = sounds.Events.Count;
         Require(ExecuteEvents.Execute(root, data, ExecuteEvents.pointerClickHandler), "Injected pointer click reaches the native control");
-        if (sound && sound.enabled && sound.AkEvent.IsValid)
-            Require(sounds.Events.Count == previous + 1 && sounds.Events.Last() == (sound.AkEvent.Id, root)
-                && sound.AkEvent.PlayingId == (uint)sounds.Events.Count, "Native click posts its original event/emitter and retains the playing ID");
+        Require(sounds.Events.Count == previous + expected.Length && expected.All(sound =>
+            sounds.Events.Skip(previous).Contains((sound.Id, root)) && sound.PlayingId > 0),
+            "Native click posts its original events/emitter and retains their playing IDs");
     }
     void Capture(string name)
     {

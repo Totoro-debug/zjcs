@@ -17,7 +17,7 @@ def main():
     inputs = source.verify_code_files([code / (name + '.cs') for name in (
         'ItemNewMarkManager', 'HomeSkinUtils', 'HomeSkinContent', 'HomeSkinFurnitureContent',
         'HomeSkinThemeContent', 'HomeSkinEnvironmentContent', 'HomeSkinPanel', 'HomeViewController')] +
-        [source.prepared_path / 'official-code/framework-firstpass-source/UIClickSound.cs'] + [common / (name + '.cs') for name in (
+        [source.prepared_path / 'official-code/framework-firstpass-source' / (name + '.cs') for name in ('UIClickSound', 'ButtonSound', 'PopupWindowSound')] + [common / (name + '.cs') for name in (
         'AppearanceDataEx', 'PlayerHomeDecorationDataExt', 'PlayerItemDataWrap', 'PlayerItemParamExpireTimeWrap')])
     for relative in (
         'scripts/record_home_decoration_session_sources.py',
