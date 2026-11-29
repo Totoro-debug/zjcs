@@ -43,6 +43,7 @@
 | [邮箱与附件](functions/mail.md) | 部分完成 |
 | [技能祈愿、材料购买与兑换](functions/wishes.md) | 部分完成 |
 | [幻兽结缘与兑换](functions/pet-gacha.md) | 部分完成 |
+| [古遗物收藏、任务与培养](functions/relics.md) | 部分完成 |
 | [古遗物扭蛋与女神牌](functions/treasure-gacha.md) | 部分完成 |
 | [NPC伙伴、好感与餐桌通话](functions/partners.md) | 部分完成 |
 

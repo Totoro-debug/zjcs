@@ -48,7 +48,6 @@
 | [贤者路线职业技能详情（二至四阶）](character/skills-sage.md) | 未完成 |
 | [幻兽编队、养成与改名](character/pets.md) | 未完成 |
 | [幻兽资料与逐只迁移详情](character/pet-catalog.md) | 未完成 |
-| [古遗物收藏、任务与培养](character/relics.md) | 未完成 |
 | [赛季记录、赐福与装备柜](character/seasons.md) | 未完成 |
 
 ### 主城与建筑
