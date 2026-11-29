@@ -12,6 +12,9 @@ using Zjcs.Offline.State;
 using Zjcs.Official.HomeDecorationUI;
 using Zjcs.Official.HomeUI;
 using Zjcs.Official.ProfessionUI;
+using Zjcs.Official.HomeCamera;
+using Zjcs.Official.HomeEntityBindings;
+using Zjcs.Official.HomeHudUI;
 
 // Real isolated character/home files; this verifies the window's data boundary,
 // not the visible native window, icons, camera, or scene actors.
@@ -43,6 +46,26 @@ public static class HomeDecorationSessionValidation
         public void BeforeNewItemUpdate() { Items.Clear(); Phases.Add(name + ":before"); }
         public void OnNewItemUpdate(IProfessionItemData item) { Items.Add(item.Info.ClassId); Phases.Add(name + ":item"); }
         public void AfterNewItemUpdate() { Phases.Add(name + ":after"); }
+    }
+    sealed class Scene : IOfflineHomeDecorationScene
+    {
+        public readonly List<string> Calls = new List<string>();
+        public DragControllerBase CurrentDragController => null;
+        public HomeViewControlConfig ViewControlConfig => Resources.Load<HomeViewControlConfig>("Home/Decoration/HomeViewControlConfig");
+        public bool BloomEnabled => false;
+        public bool HasFurniture(EFurniture furniture) => furniture == EFurniture.Bed;
+        public void Preview(HomeSkinPreviewData data) => Calls.Add("preview:" + data.ItemId + ":" + data.IsReset);
+        public void SelectionSaved() => Calls.Add("saved");
+        public void SystemMessage(string key) => Calls.Add(key);
+        public void ForceExecuteBehaviour(string behaviour, HomeCharacterType kind, int id, bool finish)
+            => Calls.Add(behaviour + ":" + kind + ":" + id + ":" + finish);
+        public void SetHomeSceneUIActive(bool active) => Calls.Add("scene:" + active);
+        public void SetActiveUIVisible(UIBase owner, bool visible) => Calls.Add("hud:" + visible);
+        public void SetShowTipDot(bool show) => Calls.Add("tip:" + show);
+        public long BlockGameObjectInput() { Calls.Add("block"); return 782; }
+        public void UnblockInput(long id) => Calls.Add("unblock:" + id);
+        public bool IsFunctionLimit(FunctionType type) => type == FunctionType.HomeEnvironmentSkin;
+        public void CloseWindow(GameObject owner) => Calls.Add("close:" + owner.name);
     }
     static int checks;
     static void Require(bool condition, string message)
@@ -149,6 +172,27 @@ public static class HomeDecorationSessionValidation
             Require(profile.IsNewSessionItem(4266), "Closing the decoration scope preserves other session marks");
             bool disposed = false; try { service.Synchronize(); } catch (ObjectDisposedException) { disposed = true; }
             Require(disposed, "A closed service rejects further synchronization");
+            var scene = new Scene();
+            var panelServices = new OfflineHomeDecorationPanelServices(catalog, slots, slot, profile, home, rules, scene);
+            Require(panelServices.ViewControlConfig && !panelServices.BloomEnabled && panelServices.CurrentDragController == null
+                && panelServices.IsFunctionLimit(FunctionType.HomeEnvironmentSkin) && !panelServices.IsFunctionLimit(FunctionType.HomeFurnitureSkin),
+                "Panel configuration and category access come from its owning scene");
+            panelServices.ForceExecuteBehaviour("PlayerReset", HomeCharacterType.Player, 3, true);
+            panelServices.SetHomeSceneUIActive(false); panelServices.SetActiveUIVisible(null, false); panelServices.SetShowTipDot(false);
+            panelServices.UnblockInput(panelServices.BlockGameObjectInput());
+            var owner = new GameObject("NativeDecorationOwner"); panelServices.CloseWindow(owner); UnityEngine.Object.DestroyImmediate(owner);
+            Require(scene.Calls.SequenceEqual(new[] { "PlayerReset:Player:3:True", "scene:False", "hud:False", "tip:False", "block", "unblock:782", "close:NativeDecorationOwner" }),
+                "Panel operations preserve actor arguments, visibility calls and the exact input token");
+            int events = 0;
+            panelServices.OnItemCountUpdate += (item, before, source) => { Require(item.Info.ClassId == 4243 && before == 0 && item.Count == 1,
+                "Scene scope reloads the committed bag before dispatching its item event"); events++; };
+            writer.ApplyInventoryTransaction("decoration:panel-notification", save => save.Player.Inventory.Add(new OfflineItemStack { ItemId = 4243, Count = 1 }));
+            Require(events == 0 && panelServices.GetItemAmount(4243) == 0, "Commit notifications defer reload to the window frame");
+            panelServices.LateUpdate(); panelServices.LateUpdate();
+            Require(events == 1 && panelServices.GetItemAmount(4243) == 1, "One committed change synchronizes once without per-frame disk reload");
+            panelServices.Dispose(); panelServices.Dispose();
+            writer.ApplyInventoryTransaction("decoration:closed-panel-notification", save => save.Player.Inventory.Add(new OfflineItemStack { ItemId = 4244, Count = 1 }));
+            Require(events == 1 && panelServices.GetItemAmount(4244) == 0, "Closed panel releases its durable-change subscription");
             Debug.Log("HOME_DECORATION_SESSION_CHECKS=" + checks);
             Debug.Log("HOME_DECORATION_SESSION_PASSED"); EditorApplication.Exit(0);
         } catch (Exception error) { Debug.LogException(error); EditorApplication.Exit(1); }

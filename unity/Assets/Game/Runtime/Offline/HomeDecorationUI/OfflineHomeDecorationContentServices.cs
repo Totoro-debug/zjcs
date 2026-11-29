@@ -21,7 +21,7 @@ namespace Zjcs.Offline.HomeDecorationUI
 
     // One real character/home save scope supplies all three original contents.
     // The enclosing window closes its contents before disposing this service.
-    public sealed class OfflineHomeDecorationContentServices : IHomeDecorationContentServices, IProfessionItemPlayer, IDisposable
+    public class OfflineHomeDecorationContentServices : IHomeDecorationContentServices, IProfessionItemPlayer, IDisposable
     {
         sealed class Item : IProfessionItemData
         {
@@ -145,7 +145,7 @@ namespace Zjcs.Offline.HomeDecorationUI
                 needUpdate = true; OnItemCountUpdate?.Invoke(Data(id), before, null);
             }
         }
-        public void LateUpdate()
+        public virtual void LateUpdate()
         {
             Alive();
             // Selected ItemNewMarkManager scheduling. Membership lives in the
@@ -170,7 +170,7 @@ namespace Zjcs.Offline.HomeDecorationUI
             foreach (var mark in marks) try { mark.AfterNewItemUpdate(); } catch (Exception error) { Debug.LogException(error); }
             updating = false;
         }
-        public void Dispose()
+        public virtual void Dispose()
         {
             if (disposed) return;
             disposed = true; registered.Clear(); additions.Clear(); OnItemCountUpdate = null;
