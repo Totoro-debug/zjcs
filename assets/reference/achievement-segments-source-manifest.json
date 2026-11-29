@@ -1,0 +1,57 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/AchievementType.cs": "c2109c47e6e1933ca7758f4609d753146ea98c4eccba06fbfa637fb7ec3a4cf8",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/IAchievementData.cs": "90011d16f696b51a2fcb72d98110d5988b9d37cf7534e3d3d6e8ac7cda5ff992",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/AchievementDataBase.cs": "e3a6d82b73137cf83a43c2c3c025967d083539da39806c5960acca36ac9c02b8",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/AchievementDataCountTypeBase.cs": "5560c6b04242a528f0d6ad172fbff4522d7aedae2ccedd7a5a43c674675d9253",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/AchievementDataTreasureStarCount.cs": "a220f542d4fd07ccc240080661abc7d4bfdf0b989ef53056c43fd8edc245138d",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/AchievementDataTreasureTimeSandCostItem.cs": "a813695e2d20b197602d75638bde9eec7c581552c4d89619dc5452e3a7ee04ba",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/AchievementSegment.cs": "91a8fd53e816846e864d99feccddcee0c784bc48b0cb2c20bcf909626eeda704",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/AchievementInfo.cs": "6e43b6634994a8adb4ca078f0632cc3e056ea7490b1c95a25e3f6dfb9db9f6a4",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/AchievementInfoReadOnlyList.cs": "e5029f532da01ac841044f998b01f42ce01faccbdb8ba95c8defe871b1d81c8f",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/AchievementRawInfoParser.cs": "f3e7ac5f049315e5c6cef382a85b1bcf58d919846fa1a8f2eeb832cc5419419e",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/AchievementDataKey.cs": "533c436096be7c9d19e25ac242693bc56c5e1870d62fc3f935319c33b6371139",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/AchievementRawInfo.cs": "c76469d5dcfacc479ff8c3edc10895dde38727a8e900782b43a17c72cf7ca300",
+    "scripts/prepare_achievement_segments.py": "54bd56fa4c32a5483ec741955eee3071b2a20d3d548893b95c55cda7e12cd25c",
+    "scripts/templates/achievement_rules/AchievementSegmentPorts.cs": "148ff00430db55a7460deb85ac63c7a859a53e37b8de3c920b54e5db0fd73e29",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/Tables.cs": "313a976684183e646240e3e8373ad02ed654db60d8f002a4a300c104c0aef2f8",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/TbAchievementRawInfo.cs": "d83dd6cd9b072258f0c054a570e0c3e36e8568227e0eb995187ce8b4ff4ee29c"
+  },
+  "runtime_bindings": {
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureGiftCatalog.cs": "8a6ec008a8f6133c8982703dfcfdfb593cbd255eea84fdf276d8de2c813f3c7e",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureGiftCatalog.cs.meta": "4cc930f5c1d112bb1ea4ad873f10920b14704f30d5d336034c608e7439f356b1",
+    "unity/Assets/Game/Runtime/Offline/Progression/Zjcs.Offline.Progression.asmdef": "36739574ce06e0b8f21786e7d9a8fa54a84002da6e5df92c9b289f98ff506b6d",
+    "scripts/fixtures/achievement_segments_validation.cs": "dfc0622f987009bad28d9bc52c1d66f9d5035c95125e2e154162a291876118f7",
+    "scripts/test_achievement_segments.ps1": "187915296842a1f4c3ff38ec98f51d4c344418db7f4516b7e47c53476e78d74e"
+  },
+  "achievement_table": {
+    "source": {
+      "bundle": "defaultpackage_assets_config_luban.bundle",
+      "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+      "path_id": "2512796603372558678",
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+      "manifest": "911_156995",
+      "bundle_size": 2634707,
+      "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+    },
+    "decoded_sha256": "a8c028ebfc3a24ecbebfb47a46b83f2638572b0ec2a9431d9650ce1fc72e4a10",
+    "constructor": "TbAchievementRawInfo"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/AchievementRules/OfficialAchievementSegments.cs": "acee9f39a77f05910a52dd11542616a32a3f481dc1d134fb3a78da02e0805b71",
+    "unity/Assets/Game/Resources/Treasure/treasure-gifts.json": "917f9e0d369434ea8f78c18e5ed28bd39256b5d9465b911f809c331712453ae2",
+    "unity/Assets/Game/Runtime/Official/AchievementRules/Zjcs.Official.AchievementRules.asmdef": "cade9f46c9315fcdc9ab255c71f2220f514dc2fbe432c508c9d3d1acaab044bb",
+    "unity/Assets/Game/Runtime/Official/AchievementRules/OfficialAchievementSegments.cs.meta": "dcbc797b73306d1434e6d9e8fabae9ad28b6a48c33051b4c6a5be11f6ffa6d7a",
+    "unity/Assets/Game/Resources/Treasure/treasure-gifts.json.meta": "508afaa1d5a22fc0d06fe4f02e71ca55ae01e50b80405c62e4995e790ac81d21",
+    "unity/Assets/Game/Runtime/Official/AchievementRules/Zjcs.Official.AchievementRules.asmdef.meta": "336c7ec1634eb0a0a9fd7eb0a123fd16c905aaef66acedb867654bd1e2539b86",
+    "unity/Assets/Game/Runtime/Official/AchievementRules.meta": "bef60b912d3368e0427b9aafa44d65b76e69df0e15e117bbc2eaeed8ba8b2dc8"
+  },
+  "adaptations": [
+    "Original segmented single/cyclic ordering, anchors, ID encoding, lazy lists, key/group maps and error branches retained.",
+    "Explicit parser ownership replaces the global parser in generated entries and lazy lists; host supplies original data/key factories.",
+    "Binary table loading and task evaluation remain outside this read-only table index; network serialization attributes are not needed.",
+    "Unsigned shift is expressed as an unsigned cast for the Unity C# compiler; decompiled KeyValuePair ref calls use equivalent assignments."
+  ]
+}
