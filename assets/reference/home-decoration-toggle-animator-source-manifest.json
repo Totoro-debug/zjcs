@@ -1,0 +1,21 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    ".tools/source-packages/current/911_156995/code-manifest.json": "a47317188c8d1f947b56ff1af73b4cd811a079860799915cf9103603afc200e9",
+    ".tools/source-packages/current/911_156995/client-decompilation-manifest.json": "d18ccfe361df375cbea9f8e44a40f67e76bf0b0af3e49533376b21d6aa95e9d5",
+    ".tools/source-packages/current/911_156995/official-code/framework-firstpass-source/UIToggleAnimator.cs": "68bcdade44e2b26ae4aa1de8fbdcc614e7c1a2403d330b9bbe93df3f11c09885",
+    ".tools/source-packages/current/911_156995/official-code/framework-firstpass-source/UIToggleStatusBase.cs": "3909960d6a42e75197a5b76faa3cd7b375dc5a2e6486b1425697b3605fa97ecb",
+    ".tools/source-packages/current/911_156995/official-code/managed/decoded/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09",
+    "scripts/prepare_home_decoration_toggle_animator.py": "b4a7d5a8907a5712f426025713151001167c238037e1847f48ecff1d2b174b10",
+    "unity/Assets/Game/Runtime/Official/SkillsUI/UIToggleStatusBase.cs": "0e9c3280ae8423b91370ee307051a5574e8d8b0d4ac9644ce3ad902438822567",
+    "scripts/prepare_home_decoration_content.py": "98fbc9efdadeca4e0ab41d944629d5fd5d49e6abd981b3c1db5e1575022e1325",
+    "scripts/prepare_home_auto_increase_runtime.py": "e4ed305e0493b8a6413faac72a54f2b20b579b3168d1824263e9917cb1e9d292"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/SkillsUI/UIToggleAnimator.cs": "5a27739fd0b745eefb472188c0dab7e0582300c2d40f2ef0ba7ca6e7d545d4d7",
+    "unity/Assets/Game/Runtime/Official/SkillsUI/UIToggleAnimator.cs.meta": "462f42637b588e4eb14ddc85636c2c42b24e8d48d8638292ed95368404bc9ed1"
+  },
+  "adaptation": "Namespace only; original toggle-on/off Animator bool assignments, instant end-state play and null-target branch retained; existing status base verified against the current source.",
+  "scope": "Shared toggle animator code; native animator/prefab binding and rendered transitions pending."
+}
