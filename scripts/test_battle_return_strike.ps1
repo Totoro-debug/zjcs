@@ -1,8 +1,15 @@
+param([switch]$RecordedHistory)
 $ErrorActionPreference='Stop'
 . (Join-Path $PSScriptRoot 'combat_sources.ps1')
 $root=Split-Path -Parent $PSScriptRoot
 $proof=Get-Content (Join-Path $root 'assets/reference/battle-rules/return-strike-source-manifest.json') -Raw|ConvertFrom-Json
-foreach($entry in @($proof.original_code)+@($proof.original_assemblies)+@($proof.verifier)+@($proof.configuration.runtime_source_manifests)+@($proof.runtime_inputs)+@($proof.native_inputs)) {
+$entries=@($proof.original_code)+@($proof.original_assemblies)+@($proof.verifier)+@($proof.configuration.runtime_source_manifests)+@($proof.runtime_inputs)+@($proof.native_inputs)
+if($RecordedHistory){
+    & python -B (Join-Path $PSScriptRoot 'verify_recorded_skill_module.py') --module return-strike
+    if($LASTEXITCODE -ne 0){throw 'Retained return-strike identities did not verify.'}
+    $entries=@()
+}
+foreach($entry in $entries) {
     if((Get-FileHash -LiteralPath (Join-Path $root $entry.path) -Algorithm SHA256).Hash.ToLowerInvariant() -ne $entry.sha256) {
         throw "Return strike source identity changed: $($entry.path)"
     }

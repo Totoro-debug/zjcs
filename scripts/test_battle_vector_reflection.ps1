@@ -1,8 +1,15 @@
+param([switch]$RecordedHistory)
 $ErrorActionPreference='Stop'
 . (Join-Path $PSScriptRoot 'combat_sources.ps1')
 $root=Split-Path -Parent $PSScriptRoot
 $proof=Get-Content (Join-Path $root 'assets/reference/battle-rules/vector-reflection-source-manifest.json') -Raw|ConvertFrom-Json
-foreach($entry in @($proof.original_code)+@($proof.original_assemblies)+@($proof.native_inputs)+@($proof.runtime_inputs)+@($proof.verifier)) {
+$entries=@($proof.original_code)+@($proof.original_assemblies)+@($proof.native_inputs)+@($proof.runtime_inputs)+@($proof.verifier)
+if($RecordedHistory){
+    & python -B (Join-Path $PSScriptRoot 'verify_recorded_skill_module.py') --module vector-reflection
+    if($LASTEXITCODE -ne 0){throw 'Retained vector-reflection identities did not verify.'}
+    $entries=@()
+}
+foreach($entry in $entries) {
     if((Get-FileHash -LiteralPath (Join-Path $root $entry.path) -Algorithm SHA256).Hash.ToLowerInvariant() -ne $entry.sha256) {
         throw "Vector reflection source identity changed: $($entry.path)"
     }
