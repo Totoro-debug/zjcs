@@ -1,0 +1,90 @@
+"""Install validated native tab/layout controls and retire their old resource paths."""
+import argparse
+import json
+from pathlib import Path
+import re
+import uuid
+from official_apk import ROOT
+from official_source import OfficialSource
+from prepare_current_battle_hud import identity,work_directory
+from conversion_provenance import verify_recorded_source
+from install_current_dungeon_leave import discard_isolated_font_cache
+
+RECEIPT=ROOT/'assets/reference/dungeon-ui/current-controls-source-manifest.json'
+
+
+def install(work,refresh=False):
+    work=work_directory(work);folder=work/'current-dungeon-controls';source=OfficialSource()
+    proof_path=folder/'source-manifest.json';proof=json.loads(proof_path.read_bytes())
+    validation_path=folder/'validation-inputs.json';validation=json.loads(validation_path.read_bytes());result=work/'dungeon-controls-result.json'
+    if proof['manifest']!=source.version or proof['apk_sha256']!=source.apk_sha256:raise ValueError('Current control source differs')
+    if validation['source']!=identity(proof_path) or json.loads(result.read_bytes()).get('passed') is not True:raise ValueError('Validate these exact current native controls first')
+    for row in (proof['generator'],validation['generator'],validation['editor'],validation['runner']):verify_recorded_source(row)
+    for row in validation['runtime']:
+        if identity(ROOT/row['source']['path'])!=row['source'] or identity(ROOT/row['compiled']['path'])!=row['compiled'] or row['source']['sha256']!=row['compiled']['sha256']:
+            raise ValueError('Actual compiled control port differs')
+    for row in validation['outputs']:
+        if row['path'].endswith('/Assets/Official/Dungeons/Confirmation/LanguageFont.asset') and identity(ROOT/row['path'])!=row:
+            discard_isolated_font_cache(work,json.loads((RECEIPT.parent/'current-leave-source-manifest.json').read_bytes()),row)
+        if identity(ROOT/row['path'])!=row:raise ValueError('Validated control dependency changed: '+row['path'])
+    original=[source.prepared_path/'official-code/client-source'/name for name in ('LayoutElementClamper.cs','UnityEngine.UI.Ext/TabItem.cs','UnityEngine.UI.Ext/TabAnimatorTransition.cs','UnityEngine.UI.Ext/TabGroup.cs')]
+    source.verify_code_files(original)
+    if not refresh:
+        canonical={}
+        for name in ('current-room','current-window','current-fragments','current-leave','current-purchase'):
+            document=json.loads((RECEIPT.parent/(name+'-source-manifest.json')).read_bytes())
+            for row in document['installed_outputs']:
+                if row['path'].endswith('.meta') and (ROOT/row['path'][:-5]).is_file():
+                    tokens=re.findall(r'^guid: ([a-f0-9]{32})$',(ROOT/row['path']).read_text(),re.M)
+                    if tokens:canonical[tokens[0]]=row['path'][:-5]
+        rows={r['path']:r for r in proof['outputs']};selected=[];reused=[]
+        for row in proof['outputs']:
+            if row['path'].endswith('.meta'):continue
+            meta=rows[row['path']+'.meta'];token,=re.findall(r'^guid: ([a-f0-9]{32})$',(ROOT/meta['staged']['path']).read_text(),re.M)
+            if token in canonical and row['path']!=canonical[token]:
+                target=ROOT/canonical[token]
+                if target.read_bytes()!=(ROOT/row['staged']['path']).read_bytes():raise ValueError('Shared current control dependency differs')
+                reused.append(dict(path=row['path'],canonical=identity(target),guid=token))
+            else:selected.extend((row,meta))
+        for row in selected:
+            if identity(ROOT/row['staged']['path'])!=row['staged']:raise ValueError('Current staged control changed')
+            target=ROOT/row['path']
+            if row['previous'] is None:
+                if target.exists():raise ValueError('Preserve existing control dependency: '+row['path'])
+            elif identity(target)!=row['previous']:raise ValueError('Preserve another session change: '+row['path'])
+        retire=[identity(ROOT/('unity/Assets/Game/Resources/Dungeons/UI/884_156692/'+p['name']+'.prefab'+suffix)) for p in proof['prefabs'] for suffix in ('','.meta')]
+        folders=set();base=ROOT/'unity/Assets/Official/Dungeons'
+        for row in selected:
+            parent=(ROOT/row['path']).parent
+            while parent.is_relative_to(base) and parent!=base:
+                if not Path(str(parent)+'.meta').is_file():folders.add(parent)
+                parent=parent.parent
+        for row in selected:
+            target=ROOT/row['path'];target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes((ROOT/row['staged']['path']).read_bytes())
+        metadata=[]
+        for target in sorted(folders):
+            meta=Path(str(target)+'.meta');token=uuid.uuid5(uuid.NAMESPACE_URL,'zjcs:current-dungeon-folder:'+target.relative_to(ROOT).as_posix()).hex
+            meta.write_bytes(('fileFormatVersion: 2\nguid: '+token+'\nfolderAsset: yes\nDefaultImporter:\n  externalObjects: {}\n').encode());metadata.append(identity(meta))
+        installed=dict(proof,original_code=[identity(p) for p in original],reused=reused,validation=identity(validation_path),validation_result=identity(result),
+            installation_generator=identity(Path(__file__).resolve()),installed_outputs=[identity(ROOT/r['path']) for r in selected]+metadata,retire=retire,retired=False)
+        RECEIPT.write_bytes((json.dumps(installed,ensure_ascii=False,indent=2)+'\n').replace('\n','\r\n').encode())
+        print('Installed current native controls. Delete the superseded resource pairs before importing the main project.',flush=True)
+        return
+    installed=json.loads(RECEIPT.read_bytes())
+    if any((ROOT/r['path']).exists() for r in installed['retire']):raise ValueError('Retire the replaced control assets first')
+    for row in installed['installed_outputs']:
+        if identity(ROOT/row['path'])!=row:raise ValueError('Installed current control changed')
+    installed['retired']=True;installed['installation_generator']=identity(Path(__file__).resolve())
+    installed['scope']='Current native information button and team-invite tab installed at generic paths with their existing GUIDs. Full hierarchy/component import, layout limits, process-local pointer clicks, grouped selection/callbacks, original animator states and rendering passed. Difficulty-tab achievement graph migration remains separate.'
+    RECEIPT.write_bytes((json.dumps(installed,ensure_ascii=False,indent=2)+'\n').replace('\n','\r\n').encode())
+    image_path=RECEIPT.parent/'current-images-source-manifest.json';images=json.loads(image_path.read_bytes());existing={r['path'] for r in images['outputs']}
+    for row in installed['installed_outputs']:
+        if row['path'].endswith('.prefab') and row['path'] not in existing:images['outputs'].append(row)
+    image_path.write_bytes((json.dumps(images,ensure_ascii=False,indent=2)+'\n').replace('\n','\r\n').encode())
+    from prepare_current_dungeon_images import refresh_consumers
+    refresh_consumers();print('Finalized current native control resources.',flush=True)
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--work',required=True,type=Path)
+    parser.add_argument('--refresh-consumers',action='store_true');args=parser.parse_args();install(args.work.resolve(),args.refresh_consumers)
