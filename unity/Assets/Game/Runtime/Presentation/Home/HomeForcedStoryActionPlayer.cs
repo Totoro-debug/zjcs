@@ -26,6 +26,7 @@ namespace Zjcs.Presentation.Home
         private string behaviour;
 
         public bool IsRunning => index < commands.Count;
+        public Exception Failure { get; private set; }
 
         public HomeForcedStoryActionPlayer(JObject source, Action<JObject> execute,
             Func<TimedSelection> selectTimedBehaviour = null)
@@ -60,6 +61,7 @@ namespace Zjcs.Presentation.Home
             behaviour = behaviourId;
             index = 0;
             waiting = false;
+            Failure = null;
             // A story action requests the behaviour and immediately continues its story graph.
             Tick(0f);
         }
@@ -97,6 +99,17 @@ namespace Zjcs.Presentation.Home
         {
             if (unscaledDeltaTime < 0 || float.IsNaN(unscaledDeltaTime) || float.IsInfinity(unscaledDeltaTime))
                 throw new ArgumentOutOfRangeException(nameof(unscaledDeltaTime));
+            try { TickCore(unscaledDeltaTime); }
+            catch (Exception error)
+            {
+                Failure = error;
+                index = commands.Count;
+                throw;
+            }
+        }
+
+        private void TickCore(float unscaledDeltaTime)
+        {
             float scale = (float)source["homeTimeScale"];
             runtimeTime += unscaledDeltaTime * scale;
             while (index < commands.Count)

@@ -44,6 +44,19 @@ public static class HomeForcedStoryActionsValidation
             Require(scheduled.IsRunning, "Wait enters Running on its first tick");
             scheduled.Tick(0);
             Require(!scheduled.IsRunning, "A different timed selection exits even when preview failure would keep waiting");
+            int attempts = 0;
+            var failing = new HomeForcedStoryActionPlayer(source, command =>
+            {
+                attempts++;
+                if ((string)command["_type"] == "ActionPlayOverrideClipNode")
+                    throw new InvalidOperationException("Deliberately unavailable native motion");
+            });
+            bool rejected = false;
+            try { failing.Force("Player", "StoryStun"); }
+            catch (InvalidOperationException) { rejected = true; }
+            Require(rejected && failing.Failure != null && !failing.IsRunning, "A failed native action stops its graph");
+            failing.Tick(1);
+            Require(attempts == 3, "A missing native motion is not retried on every Home frame");
             UnityEngine.Debug.Log("HOME_FORCED_STORY_ACTIONS_PASSED: original prone/wake sequence, interruption, portal timing and timed-selection exit.");
             EditorApplication.Exit(0);
         }
