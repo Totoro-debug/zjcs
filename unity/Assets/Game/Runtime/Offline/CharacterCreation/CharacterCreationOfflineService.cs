@@ -26,6 +26,7 @@ namespace Zjcs.Offline.CharacterCreation
         public const int SwordInitialWeaponType = 200;
         public const int WandInitialWeaponType = 201;
         public const int DefaultProfession = 1;
+        public const int InitialProfession = 0; // Common.Profession.None, before the original promotion dialogue.
         // Approved offline starting state: Common.SubRank.Norank (初心者).
         public const int InitialSubRank = 1;
         private const int ChineseRegion = 0;
@@ -322,7 +323,7 @@ namespace Zjcs.Offline.CharacterCreation
                 out List<OfflineAppearanceSkin> wornItems, out error))
                 return false;
 
-            IReadOnlyDictionary<int, int> defaults = characterCatalog.DefaultSkins(sex, DefaultProfession);
+            IReadOnlyDictionary<int, int> defaults = characterCatalog.DefaultSkins(sex, InitialProfession);
             if (defaults.Count == 0)
                 return Fail("官方角色初始外观缺失，无法创建角色。", out error);
 
@@ -346,7 +347,7 @@ namespace Zjcs.Offline.CharacterCreation
                 player.InitialWeaponType = 0;
                 OfflineItemAutoIncrease.InitializeNewCharacter(player, DateTime.UtcNow);
                 player.Wardrobe.Sex = sex;
-                player.Wardrobe.Profession = DefaultProfession;
+                player.Wardrobe.Profession = InitialProfession;
                 player.Wardrobe.BaseSkins = defaults.OrderBy(pair => pair.Key)
                     .Select(pair => new OfflineAppearanceSkin { Type = pair.Key, Id = pair.Value }).ToList();
                 player.Wardrobe.WornSkins = wornSkins;
@@ -390,8 +391,6 @@ namespace Zjcs.Offline.CharacterCreation
                 player =>
                 {
                     player.InitialWeaponType = weaponType;
-                    OfflineSkillProgression.EnsureInitialSkill(player.Skills,
-                        characterCatalog.InitialActiveSkill(weaponType == WandInitialWeaponType));
                 }, "initial-weapon:" + slotId);
             if (result.Status != ProgressionResultStatus.Applied)
                 return Fail(string.IsNullOrEmpty(result.Message) ? "初始武器没有保存。" : result.Message, out error);

@@ -1,6 +1,326 @@
 {
   "guides": [
     {
+      "name": "FirstStory",
+      "order": 0,
+      "resPath": "Map10Story/BasicGuide/FirstStory",
+      "nativeStory": true,
+      "nodes": [
+        {
+          "id": 1,
+          "type": "StartStoryNode",
+          "name": "Start Story",
+          "payload": "{\"m_Name\":\"Start Story\",\"NodeId\":1,\"Entry\":{},\"Exit\":{},\"CanStart\":1,\"HideMainUI\":0,\"InStoryMode\":0,\"_type\":\"StartStoryNode\",\"ports\":{\"CanStart\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"32\",\"port\":\"Entry\"}]}}}",
+          "ports": [
+            {
+              "name": "CanStart",
+              "connections": []
+            },
+            {
+              "name": "Entry",
+              "connections": []
+            },
+            {
+              "name": "Exit",
+              "connections": [
+                {
+                  "node": 32,
+                  "port": "Entry"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "type": "WaitStartStoryNode",
+          "name": "Wait Start Story",
+          "payload": "{\"m_Name\":\"Wait Start Story\",\"NodeId\":2,\"Entry\":{},\"Exit\":{},\"CanStart\":1,\"ConditionSatisfied\":1,\"NewMode\":0,\"ArrowReplayWhenMetConditions\":0,\"_type\":\"WaitStartStoryNode\",\"ports\":{\"CanStart\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"ConditionSatisfied\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[]}}}",
+          "ports": [
+            {
+              "name": "CanStart",
+              "connections": []
+            },
+            {
+              "name": "ConditionSatisfied",
+              "connections": []
+            },
+            {
+              "name": "Entry",
+              "connections": []
+            },
+            {
+              "name": "Exit",
+              "connections": []
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "type": "FinishStoryNode",
+          "name": "Finish Story",
+          "payload": "{\"m_Name\":\"Finish Story\",\"NodeId\":3,\"Entry\":{},\"Exit\":{},\"_type\":\"FinishStoryNode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"37\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[]}}}",
+          "ports": [
+            {
+              "name": "Entry",
+              "connections": [
+                {
+                  "node": 37,
+                  "port": "Exit"
+                }
+              ]
+            },
+            {
+              "name": "Exit",
+              "connections": []
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "type": "FinishStoryConditionNode",
+          "name": "Finish Story Condition",
+          "payload": "{\"m_Name\":\"Finish Story Condition\",\"NodeId\":4,\"Entry\":{},\"Exit\":{},\"_type\":\"FinishStoryConditionNode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[]}}}",
+          "ports": [
+            {
+              "name": "Entry",
+              "connections": []
+            },
+            {
+              "name": "Exit",
+              "connections": []
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "type": "HideAllUINode",
+          "name": "Hide All UI",
+          "payload": "{\"m_Name\":\"Hide All UI\",\"NodeId\":10,\"Entry\":{},\"Exit\":{},\"_type\":\"HideAllUINode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"32\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"33\",\"port\":\"Entry\"}]}}}",
+          "ports": [
+            {
+              "name": "Entry",
+              "connections": [
+                {
+                  "node": 32,
+                  "port": "Exit"
+                }
+              ]
+            },
+            {
+              "name": "Exit",
+              "connections": [
+                {
+                  "node": 33,
+                  "port": "Entry"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 23,
+          "type": "DialogNode",
+          "name": "Dialog",
+          "payload": "{\"m_Name\":\"Dialog\",\"NodeId\":23,\"Entry\":{},\"Exit\":{},\"DialogId\":0,\"DialogItems\":[],\"AutoCloseDialog\":1,\"AutoPlayConfig\":{\"IsAutoPlay\":0,\"AutoPlayWaitTime\":0.0,\"AutoPlayDura\":0.0},\"IsHideOtherUI\":1,\"IsNeedMoveCamera\":1,\"DialogVariantType\":0,\"Immediately\":0,\"_type\":\"DialogNode\",\"ports\":{\"DialogId\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"DialogItems\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"Immediately\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"33\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"35\",\"port\":\"Entry\"}]}}}",
+          "ports": [
+            {
+              "name": "DialogId",
+              "connections": []
+            },
+            {
+              "name": "DialogItems",
+              "connections": []
+            },
+            {
+              "name": "Immediately",
+              "connections": []
+            },
+            {
+              "name": "Entry",
+              "connections": [
+                {
+                  "node": 33,
+                  "port": "Exit"
+                }
+              ]
+            },
+            {
+              "name": "Exit",
+              "connections": [
+                {
+                  "node": 35,
+                  "port": "Entry"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 31,
+          "type": "PlayEnterGameTransitionNode",
+          "name": "Play Enter Game Transition",
+          "payload": "{\"m_Name\":\"Play Enter Game Transition\",\"NodeId\":31,\"Entry\":{},\"Exit\":{},\"_type\":\"PlayEnterGameTransitionNode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"36\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"37\",\"port\":\"Entry\"}]}}}",
+          "ports": [
+            {
+              "name": "Entry",
+              "connections": [
+                {
+                  "node": 36,
+                  "port": "Exit"
+                }
+              ]
+            },
+            {
+              "name": "Exit",
+              "connections": [
+                {
+                  "node": 37,
+                  "port": "Entry"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 32,
+          "type": "ShowBlackMaskNode",
+          "name": "Show Black Mask",
+          "payload": "{\"m_Name\":\"Show Black Mask\",\"NodeId\":32,\"Entry\":{},\"Exit\":{},\"_type\":\"ShowBlackMaskNode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"1\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"10\",\"port\":\"Entry\"}]}}}",
+          "ports": [
+            {
+              "name": "Entry",
+              "connections": [
+                {
+                  "node": 1,
+                  "port": "Exit"
+                }
+              ]
+            },
+            {
+              "name": "Exit",
+              "connections": [
+                {
+                  "node": 10,
+                  "port": "Entry"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 33,
+          "type": "WaitForSecondsNode",
+          "name": "Wait For Seconds",
+          "payload": "{\"m_Name\":\"Wait For Seconds\",\"NodeId\":33,\"Entry\":{},\"Exit\":{},\"Seconds\":0.5,\"NeedMask\":0,\"_type\":\"WaitForSecondsNode\",\"ports\":{\"Seconds\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"10\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"23\",\"port\":\"Entry\"}]}}}",
+          "ports": [
+            {
+              "name": "Seconds",
+              "connections": []
+            },
+            {
+              "name": "Entry",
+              "connections": [
+                {
+                  "node": 10,
+                  "port": "Exit"
+                }
+              ]
+            },
+            {
+              "name": "Exit",
+              "connections": [
+                {
+                  "node": 23,
+                  "port": "Entry"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 35,
+          "type": "HomePlayerPlayActionNode",
+          "name": "Home Player Play Action",
+          "payload": "{\"m_Name\":\"Home Player Play Action\",\"NodeId\":35,\"Entry\":{},\"Exit\":{},\"BehaviourType\":\"StoryStun\",\"_type\":\"HomePlayerPlayActionNode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"23\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"36\",\"port\":\"Entry\"}]}}}",
+          "ports": [
+            {
+              "name": "Entry",
+              "connections": [
+                {
+                  "node": 23,
+                  "port": "Exit"
+                }
+              ]
+            },
+            {
+              "name": "Exit",
+              "connections": [
+                {
+                  "node": 36,
+                  "port": "Entry"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 36,
+          "type": "CloseBlackMaskNode",
+          "name": "Close Black Mask",
+          "payload": "{\"m_Name\":\"Close Black Mask\",\"NodeId\":36,\"Entry\":{},\"Exit\":{},\"_type\":\"CloseBlackMaskNode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"35\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"31\",\"port\":\"Entry\"}]}}}",
+          "ports": [
+            {
+              "name": "Entry",
+              "connections": [
+                {
+                  "node": 35,
+                  "port": "Exit"
+                }
+              ]
+            },
+            {
+              "name": "Exit",
+              "connections": [
+                {
+                  "node": 31,
+                  "port": "Entry"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 37,
+          "type": "ShowAllUINode",
+          "name": "Show All UI",
+          "payload": "{\"m_Name\":\"Show All UI\",\"NodeId\":37,\"Entry\":{},\"Exit\":{},\"_type\":\"ShowAllUINode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"31\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"3\",\"port\":\"Entry\"}]}}}",
+          "ports": [
+            {
+              "name": "Entry",
+              "connections": [
+                {
+                  "node": 31,
+                  "port": "Exit"
+                }
+              ]
+            },
+            {
+              "name": "Exit",
+              "connections": [
+                {
+                  "node": 3,
+                  "port": "Entry"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "dialogues": [],
+      "graphPropertiesJson": "{\"m_GameObject\":{\"m_FileID\":0,\"m_PathID\":0},\"m_Enabled\":1,\"m_Script\":{\"m_FileID\":1,\"m_PathID\":6672162475386946227},\"m_Name\":\"FirstStory\",\"NodeIdRecoder\":37}"
+    },
+    {
       "name": "RepaireFurniture2",
       "order": 1,
       "resPath": "Map10Story/BasicGuide/RepaireFurniture2",

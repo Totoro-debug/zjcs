@@ -22,7 +22,6 @@ namespace Zjcs.Presentation.CharacterCreation
     public sealed class CharacterCreationFlowController : MonoBehaviour
     {
         private const string SlotPrefix = "slot-";
-        private const int StoryHomePlayerSortingLayer = 11;
         private static readonly string[] Tabs = { "整体", "头发", "脸部", "特征" };
         private CharacterOpeningFlow opening;
         private CharacterCreationOfflineService service;
@@ -67,10 +66,6 @@ namespace Zjcs.Presentation.CharacterCreation
         private CharacterCreationNativeModelPreview femalePreview;
         private Transform maleModelNode;
         private Transform femaleModelNode;
-        private HomeAssetCatalog firstStoryHomeAssets;
-        private HomeSceneView firstStoryHomeScene;
-        private GameObject firstStoryHomeActor;
-        private CharacterCreationMeshFramePlayer firstStoryHomeActorAnimation;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void StartWithFirstScene()
@@ -143,7 +138,6 @@ namespace Zjcs.Presentation.CharacterCreation
 
         private void OnDestroy()
         {
-            DisposeFirstStoryHome();
             titleFont?.Dispose();
         }
 
@@ -191,7 +185,6 @@ namespace Zjcs.Presentation.CharacterCreation
         {
             if (!PersistDraft()) return;
             Zjcs.Offline.Progression.OfflineMainlineProgressSession.EndPlayerSession();
-            DisposeFirstStoryHome();
             ClearScreen();
             canvas.GetComponent<CanvasScaler>().referenceResolution = new Vector2(1080, 1920);
             canvas.GetComponent<CanvasScaler>().screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
@@ -266,13 +259,9 @@ namespace Zjcs.Presentation.CharacterCreation
                         draft = service.OpenDraft(id);
                         BeginOpening();
                     }
-                    else if (service.GetInitialWeaponType(id) == 0)
-                    {
-                        ShowInitialWeapon();
-                    }
                     else
                     {
-                        ShowComplete("角色已创建：" + service.GetCharacterName(id));
+                        EnterHome();
                     }
                 }
                 catch (Exception error)
@@ -1286,81 +1275,15 @@ namespace Zjcs.Presentation.CharacterCreation
                 return;
             }
             ClearScreen();
-            try
-            {
-                PrepareFirstStoryHome();
-            }
-            catch (Exception storyHomeError)
-            {
-                Debug.LogException(storyHomeError, this);
-                DisposeFirstStoryHome();
-                ShowStatus("主城演出资源不可用，继续剧情剩余节点。");
-            }
-            opening.FirstStoryHomeAction = PlayFirstStoryHomeAction;
-            opening.PlayFirstStory(ShowInitialWeapon, message => ShowStatus(message));
-        }
-
-        private void ShowInitialWeapon()
-        {
-            if (opening != null) opening.FirstStoryHomeAction = null;
-            DisposeFirstStoryHome();
-            ClearScreen();
-            screen = CreateScreen("选择初始职业");
-            AddText(screen.transform, "选择使用剑或法杖", 24, new Color32(242, 218, 174, 255),
-                new Vector2(0.1f, 0.68f), new Vector2(0.9f, 0.76f), TextAlignmentOptions.Center);
-            Button sword = AddButton(screen.transform, "战士", 30,
-                () => ChooseWeapon(CharacterCreationOfflineService.SwordInitialWeaponType),
-                new Color32(110, 82, 49, 255), 92);
-            Button wand = AddButton(screen.transform, "法师", 30,
-                () => ChooseWeapon(CharacterCreationOfflineService.WandInitialWeaponType),
-                new Color32(60, 77, 92, 255), 92);
-            Place(sword.GetComponent<RectTransform>(), new Vector2(0.12f, 0.42f), new Vector2(0.88f, 0.53f));
-            Place(wand.GetComponent<RectTransform>(), new Vector2(0.12f, 0.27f), new Vector2(0.88f, 0.38f));
-            Button back = AddButton(screen.transform, "返回存档", 20, () => ShowSlots(),
-                new Color32(55, 66, 67, 255), 64);
-            Place(back.GetComponent<RectTransform>(), new Vector2(0.2f, 0.1f), new Vector2(0.8f, 0.17f));
-        }
-
-        private void ChooseWeapon(int weaponType)
-        {
-            if (!service.TrySetInitialWeapon(slotId, weaponType, out string error))
-            {
-                ShowSlots(error);
-                return;
-            }
             draft = null;
-            ShowComplete("角色已创建：" + service.GetCharacterName(slotId));
-        }
-
-        private void ShowComplete(string message)
-        {
-            if (!string.IsNullOrEmpty(slotId) && service.HasCharacter(slotId)
-                && service.GetInitialWeaponType(slotId) != 0)
-                HomePetShopSession.Begin(SaveSelectionProbe.ProfileRoot, slotId);
-            ClearScreen();
-            screen = CreateScreen("角色创建完成");
-            AddText(screen.transform, message, 26, new Color32(250, 224, 180, 255),
-                new Vector2(0.08f, 0.52f), new Vector2(0.92f, 0.62f), TextAlignmentOptions.Center);
-            Button character = AddButton(screen.transform, "人物", 24, OpenCharacterProfile,
-                new Color32(77, 92, 79, 255), 74);
-            Place(character.GetComponent<RectTransform>(), new Vector2(0.16f, 0.4f), new Vector2(0.84f, 0.49f));
-            Button enterMap = AddButton(screen.transform, "进入冒险", 24, EnterInitialIsland,
-                new Color32(76, 91, 71, 255), 74);
-            Place(enterMap.GetComponent<RectTransform>(), new Vector2(0.16f, 0.29f), new Vector2(0.84f, 0.38f));
-            Button enterHome = AddButton(screen.transform, "进入家园", 24, EnterHome,
-                new Color32(74, 88, 96, 255), 74);
-            Place(enterHome.GetComponent<RectTransform>(), new Vector2(0.16f, 0.18f), new Vector2(0.84f, 0.27f));
-            Button slots = AddButton(screen.transform, "返回存档", 24, () => ShowSlots(),
-                new Color32(122, 86, 46, 255), 74);
-            Place(slots.GetComponent<RectTransform>(), new Vector2(0.16f, 0.07f), new Vector2(0.84f, 0.16f));
+            EnterHome();
         }
 
         private void EnterHome()
         {
-            if (string.IsNullOrEmpty(slotId) || !service.HasCharacter(slotId)
-                || service.GetInitialWeaponType(slotId) == 0)
+            if (string.IsNullOrEmpty(slotId) || !service.HasCharacter(slotId))
             {
-                ShowComplete("请先完成角色创建和职业选择。");
+                ShowSlots("请先完成角色创建。");
                 return;
             }
 
@@ -1379,7 +1302,7 @@ namespace Zjcs.Presentation.CharacterCreation
                     homeRuntime = null;
                 }
                 if (screen != null) screen.SetActive(true);
-                ShowComplete("家园未能打开：" + error.Message);
+                ShowSlots("家园未能打开：" + error.Message);
             }
         }
 
@@ -1387,7 +1310,7 @@ namespace Zjcs.Presentation.CharacterCreation
         {
             homeRuntime = null;
             if (screen != null) screen.SetActive(true);
-            ShowComplete("已返回主菜单");
+            ShowSlots();
         }
 
         private void OpenInitialIslandFromHome()
@@ -1403,7 +1326,7 @@ namespace Zjcs.Presentation.CharacterCreation
             if (string.IsNullOrEmpty(slotId) || !service.HasCharacter(slotId)
                 || service.GetInitialWeaponType(slotId) == 0)
             {
-                ShowComplete("请先完成角色创建和职业选择。");
+                ShowSlots("请先完成主线的初始武器选择。");
                 return;
             }
 
@@ -1429,8 +1352,7 @@ namespace Zjcs.Presentation.CharacterCreation
                     () =>
                     {
                         if (runtime.RequestedMapClassId == 15) EnterInitialIsland();
-                        else if (mapClassId == 11) EnterHome();
-                        else if (screen != null) screen.SetActive(true);
+                        else EnterHome();
                     });
                 if (screen != null) screen.SetActive(false);
             }
@@ -1440,7 +1362,7 @@ namespace Zjcs.Presentation.CharacterCreation
                 if (runtimeObject != null) Destroy(runtimeObject);
                 if (model != null) Destroy(model);
                 if (screen != null) screen.SetActive(true);
-                ShowComplete("冒险地图未能打开：" + error.Message);
+                ShowSlots("冒险地图未能打开：" + error.Message);
             }
         }
 
@@ -1449,7 +1371,7 @@ namespace Zjcs.Presentation.CharacterCreation
             if (string.IsNullOrEmpty(slotId) || !service.HasCharacter(slotId)
                 || service.GetInitialWeaponType(slotId) == 0)
             {
-                ShowComplete("请先完成角色创建和职业选择。");
+                ShowSlots("请先完成主线的初始武器选择。");
                 return;
             }
             if (characterFeatureRoot == null)
@@ -1474,7 +1396,7 @@ namespace Zjcs.Presentation.CharacterCreation
                 characterFeatureRoot.SetActive(false);
                 canvas.GetComponent<CanvasScaler>().referenceResolution = new Vector2(720, 1280);
                 if (screen != null) screen.SetActive(true);
-                ShowComplete("人物界面未能打开：" + error.Message);
+                ShowSlots("人物界面未能打开：" + error.Message);
             }
         }
 
@@ -1684,54 +1606,6 @@ namespace Zjcs.Presentation.CharacterCreation
                 if (selected.Value.HasDye)
                     changes.Add(selected.Key, service.GetDyeHsvChanges(appearance, selected.Key));
             return changes;
-        }
-
-        private void PrepareFirstStoryHome()
-        {
-            DisposeFirstStoryHome();
-            if (draft == null) draft = service.OpenDraft(slotId);
-            firstStoryHomeAssets ??= HomeAssetCatalog.LoadDefault();
-            firstStoryHomeScene = new HomeSceneView(firstStoryHomeAssets, transform);
-            foreach (HomeFurnitureScene furniture in firstStoryHomeAssets.Scene.furniture ?? Array.Empty<HomeFurnitureScene>())
-                firstStoryHomeScene.SetFurnitureState(furniture.type,
-                    furniture.type == 0 ? HomeFurnitureState.Functional : HomeFurnitureState.Locked);
-
-            firstStoryHomeActor = new GameObject("FirstStoryHomePlayer");
-            firstStoryHomeActor.transform.SetParent(firstStoryHomeScene.Root.transform, false);
-            firstStoryHomeActor.transform.localPosition = new Vector3(4.5f, -5.44f, 0f);
-            firstStoryHomeActor.transform.localScale = Vector3.one * 0.4f;
-            SortingGroup sorting = firstStoryHomeActor.AddComponent<SortingGroup>();
-            sorting.sortingLayerName = "Default";
-            sorting.sortingOrder = firstStoryHomeScene.GetNextSortingOrder(StoryHomePlayerSortingLayer, 10);
-
-            firstStoryHomeActorAnimation = firstStoryHomeActor.AddComponent<CharacterCreationMeshFramePlayer>();
-            firstStoryHomeActorAnimation.Initialize(draft.body_type);
-            CharacterAppearanceDraft appearance = ActiveAppearance();
-            Dictionary<int, CharacterCreationSkinInfo> skins = ResolveSelectedSkins(appearance);
-            firstStoryHomeActorAnimation.ApplySkins(skins.Values.Select(info => info.Name));
-            firstStoryHomeActorAnimation.ApplyDye(ResolveDyeChanges(appearance, skins));
-        }
-
-        private IEnumerator PlayFirstStoryHomeAction(string behaviour)
-        {
-            if (behaviour != "StoryStun" || firstStoryHomeActor == null
-                || firstStoryHomeActorAnimation == null) return null;
-            firstStoryHomeActorAnimation.Play("home/idle_01");
-            SortingGroup sorting = firstStoryHomeActor.GetComponent<SortingGroup>();
-            if (sorting != null)
-                sorting.sortingOrder = firstStoryHomeScene.GetNextSortingOrder(StoryHomePlayerSortingLayer, 11);
-            return null;
-        }
-
-        private void DisposeFirstStoryHome()
-        {
-            firstStoryHomeActorAnimation = null;
-            firstStoryHomeActor = null;
-            if (firstStoryHomeScene != null)
-            {
-                firstStoryHomeScene.Dispose();
-                firstStoryHomeScene = null;
-            }
         }
 
         private void ResetDIYContentTabGroup()

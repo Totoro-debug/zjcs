@@ -1,8 +1,11 @@
 using System;
 using System.IO;
+using Newtonsoft.Json.Linq;
 using UnityEngine;
 using UnityEngine.Rendering;
-using Zjcs.Presentation.CharacterCreation;
+using Zjcs.Offline.ProfessionUI;
+using Zjcs.Offline.Progression;
+using Zjcs.Offline.State;
 
 namespace Zjcs.Presentation.Home
 {
@@ -22,20 +25,34 @@ namespace Zjcs.Presentation.Home
     {
         private GameObject actor;
         private bool disposed;
+        private readonly HomeSceneView scene;
+        private JObject actionSource;
+        private HomeForcedStoryActionPlayer storyActions;
+        private OfflineProfessionBattlePlayerResources nativeResources;
+        private OfflineProfessionBattlePlayerResources.HomePlayer nativePlayer;
+        private OfflineMainlineProgressSession profile;
 
         public Transform Transform => actor == null ? null : actor.transform;
 
         public HomePlayerActorView(HomeSceneView scene, string runtimePath, string slotId, string savesRoot)
         {
             if (scene == null) throw new ArgumentNullException(nameof(scene));
+            this.scene = scene;
             HomePlayerRuntimeData runtime = JsonUtility.FromJson<HomePlayerRuntimeData>(File.ReadAllText(runtimePath));
             if (runtime?.position == null || runtime.position.Length != 3
                 || runtime.scale == null || runtime.scale.Length != 3
                 || runtime.sorting_layer_name != "Mansion_Front01" || runtime.animation != "home/idle_01")
                 throw new InvalidDataException("Official home player runtime data is missing or unsupported.");
-            actor = CharacterCreationNativeModelFactory.CreateWorldModel(slotId, savesRoot, out _);
             try
             {
+                profile = OfflineMainlineProgressSession.OpenCharacter(new ProfileSlotCatalog(savesRoot), slotId);
+                if (!profile.Save.Player.CharacterCreated)
+                    throw new InvalidOperationException("Create the character before entering its original Home.");
+                var characterCatalog = OfficialCharacterAssetCatalog.LoadDefault().Load();
+                nativeResources = new OfflineProfessionBattlePlayerResources();
+                nativePlayer = nativeResources.CreateHome(scene.Root.transform, 10001, ReadPlayer,
+                    item => characterCatalog.ItemType(item));
+                actor = nativePlayer.Actor.Root;
                 actor.name = "HomePlayer";
                 actor.transform.SetParent(scene.Root.transform, false);
                 actor.transform.localPosition = new Vector3(runtime.position[0], runtime.position[1], runtime.position[2]);
@@ -45,25 +62,84 @@ namespace Zjcs.Presentation.Home
                 if (sorting == null) sorting = actor.AddComponent<SortingGroup>();
                 sorting.sortingLayerName = "Default";
                 sorting.sortingOrder = scene.GetNextSortingOrder(runtime.sorting_layer, runtime.sorting_order);
-                Animator animator = actor.GetComponent<Animator>();
-                if (!Zjcs.Presentation.Combat.OfficialBattleCharacterAnimationCatalog.TryResolve(
-                    animator.runtimeAnimatorController, runtime.animation, out string state))
-                    throw new InvalidDataException("Original home idle animation is unavailable.");
-                animator.Play(Animator.StringToHash(state), 0, 0f);
-                animator.Update(0f);
             }
             catch
             {
-                if (actor != null) UnityEngine.Object.Destroy(actor);
+                nativePlayer?.Dispose();
+                nativeResources?.Dispose();
                 throw;
             }
+        }
+
+        private OfflinePlayerProgress ReadPlayer()
+        {
+            profile.Reload();
+            return profile.Save.Player;
+        }
+
+        public void RefreshAppearance()
+        {
+            if (disposed) throw new ObjectDisposedException(nameof(HomePlayerActorView));
+            nativePlayer.RefreshAppearance();
+        }
+
+        public void PlayStoryBehaviour(string behaviour)
+        {
+            if (disposed) throw new ObjectDisposedException(nameof(HomePlayerActorView));
+            actionSource ??= HomeForcedStoryActionPlayer.LoadSource();
+            storyActions ??= new HomeForcedStoryActionPlayer(actionSource, ExecuteStoryAction);
+            storyActions.Force("Player", behaviour);
+            nativePlayer.Actor.FlushTrigger();
+        }
+
+        public void Tick(float unscaledDeltaTime)
+        {
+            if (disposed) return;
+            nativeResources.Update();
+            storyActions?.Tick(unscaledDeltaTime);
+            nativePlayer.Actor.FlushTrigger();
+        }
+
+        private void ExecuteStoryAction(JObject command)
+        {
+            switch ((string)command["_type"])
+            {
+                case "ActionSnapToAnchorNode":
+                    JObject anchor = actionSource["anchors"]?[(string)command["AnchorId"]] as JObject
+                        ?? throw new InvalidDataException("Original Home player anchor is missing.");
+                    JToken point = anchor["LocalPosition"];
+                    actor.transform.localPosition = new Vector3((float)point["x"], (float)point["y"], (float)point["z"]);
+                    ApplyStorySorting(anchor["Sorting"]);
+                    break;
+                case "ActionApplyRenderPresetNode":
+                    ApplyStorySorting(actionSource["renderPresets"]?[(string)command["PresetId"]]);
+                    break;
+                case "ActionPlayOverrideClipNode":
+                    nativePlayer.Actor.PlayMotion((string)command["_clipName"]);
+                    break;
+                default:
+                    throw new NotSupportedException("Original Home player action is not bound: " + (string)command["_type"]);
+            }
+        }
+
+        private void ApplyStorySorting(JToken sorting)
+        {
+            string layer = (string)sorting?["SortingLayerName"];
+            int? originalLayer = (int?)actionSource["sortingLayers"]?[layer ?? string.Empty];
+            if (!originalLayer.HasValue) throw new InvalidDataException("Original Home player sorting layer is missing: " + layer);
+            var group = actor.GetComponent<SortingGroup>();
+            group.sortingLayerName = "Default";
+            group.sortingOrder = scene.GetNextSortingOrder(originalLayer.Value, (int)sorting["SortingOrder"]);
         }
 
         public void Dispose()
         {
             if (disposed) return;
             disposed = true;
-            if (actor != null) UnityEngine.Object.Destroy(actor);
+            nativePlayer?.Dispose();
+            nativePlayer = null;
+            nativeResources?.Dispose();
+            nativeResources = null;
             actor = null;
         }
     }

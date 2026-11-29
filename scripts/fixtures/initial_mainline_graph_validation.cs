@@ -12,6 +12,7 @@ public static class InitialMainlineGraphValidation
     {
         public bool IsReady => true;
         public readonly List<string> Events = new List<string>();
+        public readonly List<string> Steps = new List<string>();
         public readonly HashSet<int> Rewards = new HashSet<int>();
         public bool Complete;
         public bool TryEvaluateCondition(HomeTutorialGuide guide, HomeTutorialNode node, out bool result, out string reason)
@@ -25,6 +26,7 @@ public static class InitialMainlineGraphValidation
             IReadOnlyList<HomeTutorialDialogue> dialogues, string receipt, bool resume, out string reason)
         {
             reason = null;
+            Steps.Add(node.type);
             if (node.type == "OptionDialogNode") return HomeTutorialHostResult.Pending;
             Fields fields = UnityEngine.JsonUtility.FromJson<Fields>(node.payload);
             if (node.type == "ChooseInitialWeaponNode") Events.Add("weapon:" + fields.WeaponType);
@@ -47,6 +49,21 @@ public static class InitialMainlineGraphValidation
             var catalog = HomeTutorialCatalog.LoadInitialMainline();
             string saves = Path.Combine(work, "graph-saves-" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(saves);
+            {
+                var host = new Host();
+                string save = Path.Combine(saves, "first-story.json");
+                var runner = new HomeTutorialRunner(catalog, host, save);
+                Require(runner.QueueGuide("FirstStory"), "Original first story is part of the shared Home catalog");
+                for (int ticks = 0; ticks < 40 && !host.Complete && !runner.IsBlocked; ticks++) runner.Tick(.1f);
+                Require(host.Complete && !runner.IsBlocked, "Original first story completes: " + runner.LastError);
+                Require(host.Steps.SequenceEqual(new[] { "StartStoryNode", "ShowBlackMaskNode", "HideAllUINode",
+                    "DialogNode", "HomePlayerPlayActionNode", "CloseBlackMaskNode", "PlayEnterGameTransitionNode", "ShowAllUINode" }),
+                    "Original black-screen dialogue, actor action and reveal order are preserved");
+                runner = new HomeTutorialRunner(catalog, host, save);
+                Require(runner.IsGuideCompleted("FirstStory") && runner.LocalStoryCount("FirstStory") == 1
+                    && runner.LocalStoryState("FirstStory") == 2 && !runner.QueueGuide("FirstStory"),
+                    "Original first-story completion restores once without replaying its presentation");
+            }
             foreach (int choice in new[] { 0, 1 })
             {
                 string save = Path.Combine(saves, "guide-branch-" + choice + ".json");
@@ -80,7 +97,7 @@ public static class InitialMainlineGraphValidation
                 Require(host.Complete && !runner.IsBlocked, "Original selector recovers claimed equipment: " + runner.LastError);
                 Require(host.Events.SequenceEqual(new[] { "reward:" + (claimed == 10 ? 14 : 15) }), "Claimed equipment is not duplicated or reselected");
             }
-            UnityEngine.Debug.Log("INITIAL_MAINLINE_GRAPH_PASSED: both original option branches, equipment/skill reward order, durable choice and completion recovery.");
+            UnityEngine.Debug.Log("INITIAL_MAINLINE_GRAPH_PASSED: original first-story presentation order/completion recovery, both option branches, equipment/skill reward order and durable choice.");
             EditorApplication.Exit(0);
         }
         catch (Exception error) { UnityEngine.Debug.LogException(error); EditorApplication.Exit(1); }

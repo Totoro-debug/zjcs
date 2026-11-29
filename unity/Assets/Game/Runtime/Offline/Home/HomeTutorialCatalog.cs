@@ -120,7 +120,7 @@ namespace Zjcs.Offline.Home
         public static HomeTutorialCatalog LoadInitialMainline()
         {
             return Load(Path.Combine(Application.streamingAssetsPath, "Home", "initial-tutorials.json"),
-                new[] { "RepaireFurniture2", "InitialWeapon", "FirstWearEquip", "FirstEquipSkill", "FirstEnterMap" });
+                new[] { "FirstStory", "RepaireFurniture2", "InitialWeapon", "FirstWearEquip", "FirstEquipSkill", "FirstEnterMap" });
         }
 
         private static HomeTutorialCatalog Load(string path, string[] requiredGuides)

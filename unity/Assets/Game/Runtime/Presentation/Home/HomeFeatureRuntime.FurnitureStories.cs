@@ -228,6 +228,7 @@ namespace Zjcs.Presentation.Home
 
             private void RestoreAfterStory()
             {
+                CloseInitialTransition();
                 activeStory = null;
                 activeCompleted = null;
                 routineGeneration++;

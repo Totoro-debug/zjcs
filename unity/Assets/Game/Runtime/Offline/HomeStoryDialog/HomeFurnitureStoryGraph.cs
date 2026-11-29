@@ -16,6 +16,14 @@ namespace Zjcs.Offline.HomeStoryDialog
             public int Id { get; internal set; }
             public string Type { get; internal set; }
             public JObject Data { get; internal set; }
+
+            public static Node FromSource(int id, string type, string source)
+            {
+                JObject data = JObject.Parse(source);
+                if ((int?)data["NodeId"] != id || (string)data["_type"] != type)
+                    throw new InvalidDataException("Original story node identity differs from its execution record.");
+                return new Node { Id = id, Type = type, Data = data };
+            }
         }
 
         public interface IHost

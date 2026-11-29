@@ -188,10 +188,14 @@ def stage(work):
             'UnityEngine.UI.GraphicRaycaster': package / 'GraphicRaycaster.cs',
         }
         binding = bind_transition(recovery, panel, outputs, scripts)
+        popup, = [row for row in panel['scripts'] if row['type'] == 'PopupWindow']
+        popup_fields = panel['documents'][str(popup['nativeFileID'])]['MonoBehaviour']
+        add(TARGET.parent / 'bindings.json', (json.dumps(dict(WindowType=popup_fields['mWindowType']),
+            indent=2) + '\n').encode('utf8'), 'TextScriptImporter')
         folders = set()
         for path in outputs:
             parent = path.parent
-            while not parent.exists() and parent.is_relative_to(ROOT / 'unity/Assets'):
+            while parent.is_relative_to(DEST) or parent == RUNTIME:
                 folders.add(parent)
                 parent = parent.parent
         for parent in folders:

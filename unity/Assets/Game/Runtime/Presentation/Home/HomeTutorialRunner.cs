@@ -187,7 +187,8 @@ namespace Zjcs.Presentation.Home
             "ShowAllUINode", "ShowFullMaskNode", "StartStoryNode", "WaitAllNoTipWindowClosedNode",
             "WaitCookingSelectItemNode", "WaitPublicBottomBarActiveNode", "WaitStoryUIActiveNode",
             "WaitTabItemStateNode", "WaitWindowOpenedNode",
-            "ChooseInitialWeaponNode", "SelectFirstEquipNode", "WearSkillNode", "HomeToMapNode"
+            "ChooseInitialWeaponNode", "SelectFirstEquipNode", "WearSkillNode", "HomeToMapNode",
+            "ShowBlackMaskNode", "CloseBlackMaskNode", "PlayEnterGameTransitionNode"
         };
         private readonly HomeTutorialCatalog catalog;
         private readonly IHomeTutorialHost host;

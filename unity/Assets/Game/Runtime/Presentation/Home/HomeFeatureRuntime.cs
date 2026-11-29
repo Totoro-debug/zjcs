@@ -856,6 +856,7 @@ namespace Zjcs.Presentation.Home
             tutorialRunner = new HomeTutorialRunner(tutorials, tutorialHost,
                 Path.Combine(slots.GetSlotDirectory(slotId), "home-tutorials.json"));
             tutorialHost.RecordOptionSelection = tutorialRunner.RecordOptionSelection;
+            InitializeInitialMainline();
             LoadingStep("state-and-tutorials");
         }
 
@@ -1985,6 +1986,7 @@ namespace Zjcs.Presentation.Home
 
         private void Close(bool invokeCallback)
         {
+            DisposeInitialMainline();
             DisposeHangUpHud();
             tutorialRunner?.Suspend();
             tutorialRunner = null;
@@ -2039,13 +2041,15 @@ namespace Zjcs.Presentation.Home
             TickAstrologicalCharge();
             naturalTimeLimit?.RefreshCommittedProfile();
             environment?.Tick(Time.unscaledDeltaTime);
+            homePlayer?.Tick(Time.unscaledDeltaTime);
             storage?.Tick(environment != null ? environment.DayPhase : 0f);
             scene?.Tick(Time.unscaledDeltaTime);
             hangUpHud?.Tick();
             hud?.Tick();
             SynchronizeHomeTipDots();
             wishes?.Tick();
-            if (tutorialAutoStartEnabled && tutorialRunner != null && !IsFurnitureStoryRunning)
+            bool initialMainlineActive = tutorialAutoStartEnabled && !IsFurnitureStoryRunning && TickInitialMainline();
+            if (!initialMainlineActive && tutorialAutoStartEnabled && tutorialRunner != null && !IsFurnitureStoryRunning)
             {
                 if (!tutorialRunner.IsBlocked && !tutorialRunner.HasActiveGuide && !tutorialRunner.HasQueuedGuide)
                 {
@@ -2082,6 +2086,7 @@ namespace Zjcs.Presentation.Home
 
         private void OnDestroy()
         {
+            DisposeInitialMainline();
             CloseNativeStorage();
             furnitureStories?.Dispose();
             furnitureStories = null;

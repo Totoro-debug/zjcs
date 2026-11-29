@@ -4,10 +4,214 @@
     "unity/Assets/Official/Home/Source/initial-mainline-stories.json": "0f85d4e06e9bc30e5718bba475b901113b0705f45b3ab1833dd0fc7b627a8b4d",
     "assets/reference/character-creation/initial-mainline-source-manifest.json": "5facf6be652bfc51546a46ecf33bb9db3fe63bcf0dcf7ca9774f82fba21e6e2d",
     "unity/Assets/Game/Resources/Home/HomeStoryDialogAssets.asset": "92e052a778f27f294a9e0389d91bdbbe56f853476acaece5e0c7dddd2750eaab",
-    "scripts/prepare_initial_mainline_runtime.py": "f2219d67d8dbcb83525a139b88a11635d6b3f7ea7486474d5c6d650497d63ea8",
+    "scripts/prepare_initial_mainline_runtime.py": "459d26b39fcf32a2210bc843a9956096ebedb3e3c5353a7a216369c4952c9b6f",
     "scripts/prepare_unity_map11_dialogue_audio.py": "c30c4b9fc60e2eb4f02d9b1fa14fc2d43d582400f7ff5856bb4264d98a6e1e76",
     "scripts/prepare_character_creation_opening_audio.py": "18a4233776ba30ea43d4b39e465da46eed52368f247241e3bc43a35e83f03527",
-    "scripts/prepare_current_home_furniture_story_audio.py": "a5fca0dbbce26f759335ae894bc3aa21cf27f686a65e0665b87c9a8048459407"
+    "scripts/prepare_current_home_furniture_story_audio.py": "a5fca0dbbce26f759335ae894bc3aa21cf27f686a65e0665b87c9a8048459407",
+    ".tools/source-packages/current/911_156995/code-manifest.json": "a47317188c8d1f947b56ff1af73b4cd811a079860799915cf9103603afc200e9",
+    ".tools/source-packages/current/911_156995/client-decompilation-manifest.json": "d18ccfe361df375cbea9f8e44a40f67e76bf0b0af3e49533376b21d6aa95e9d5",
+    ".tools/source-packages/current/911_156995/official-code/client-source/HomeInitCamera.cs": "6f1ef9dedeca4c036b2f58742350a8aed9ee1d4ecc76f33ad24a3bc80110c770",
+    ".tools/source-packages/current/911_156995/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe"
+  },
+  "initial_camera": {
+    "source": {
+      "bundle": "defaultpackage_assets_scenes_main.bundle",
+      "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+      "path_id": "4521",
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+      "manifest": "911_156995",
+      "bundle_size": 248313,
+      "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+    },
+    "object_sha256": "3935620006ead81b30cb042bcebf58148218437905c07bc95292e10f3c367e13",
+    "fields": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 1122
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 158
+      },
+      "m_Name": "",
+      "InitPos": {
+        "x": -6.800000190734863,
+        "y": -1.7999999523162842,
+        "z": 0.0
+      },
+      "CameraTrans": {
+        "m_FileID": 0,
+        "m_PathID": 1347
+      },
+      "StoryKey": "RepaireFurniture2"
+    },
+    "focus": {
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "1347",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      },
+      "object_sha256": "28cf2624d6a0ffee3e854dfffef8433177a711d36359b197038924e439f9f04c",
+      "name": "FocusObj",
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 405
+        },
+        "m_LocalRotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "m_LocalPosition": {
+          "x": 0.49000000953674316,
+          "y": -1.7999999523162842,
+          "z": 0.0
+        },
+        "m_LocalScale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "m_Children": [],
+        "m_Father": {
+          "m_FileID": 0,
+          "m_PathID": 1329
+        }
+      }
+    },
+    "schemas": {
+      "Assembly-CSharp:HomeInitCamera": [
+        {
+          "level": 0,
+          "type": "HomeInitCamera",
+          "name": "Base",
+          "flags": 0
+        },
+        {
+          "level": 1,
+          "type": "PPtr<GameObject>",
+          "name": "m_GameObject",
+          "flags": 16384
+        },
+        {
+          "level": 2,
+          "type": "int",
+          "name": "m_FileID",
+          "flags": 0
+        },
+        {
+          "level": 2,
+          "type": "SInt64",
+          "name": "m_PathID",
+          "flags": 0
+        },
+        {
+          "level": 1,
+          "type": "UInt8",
+          "name": "m_Enabled",
+          "flags": 16384
+        },
+        {
+          "level": 1,
+          "type": "PPtr<MonoScript>",
+          "name": "m_Script",
+          "flags": 16384
+        },
+        {
+          "level": 2,
+          "type": "int",
+          "name": "m_FileID",
+          "flags": 0
+        },
+        {
+          "level": 2,
+          "type": "SInt64",
+          "name": "m_PathID",
+          "flags": 0
+        },
+        {
+          "level": 1,
+          "type": "string",
+          "name": "m_Name",
+          "flags": 16384
+        },
+        {
+          "level": 1,
+          "type": "Vector3",
+          "name": "InitPos",
+          "flags": 0
+        },
+        {
+          "level": 2,
+          "type": "float",
+          "name": "x",
+          "flags": 0
+        },
+        {
+          "level": 2,
+          "type": "float",
+          "name": "y",
+          "flags": 0
+        },
+        {
+          "level": 2,
+          "type": "float",
+          "name": "z",
+          "flags": 0
+        },
+        {
+          "level": 1,
+          "type": "PPtr<$Transform>",
+          "name": "CameraTrans",
+          "flags": 0
+        },
+        {
+          "level": 2,
+          "type": "int",
+          "name": "m_FileID",
+          "flags": 0
+        },
+        {
+          "level": 2,
+          "type": "SInt64",
+          "name": "m_PathID",
+          "flags": 0
+        },
+        {
+          "level": 1,
+          "type": "string",
+          "name": "StoryKey",
+          "flags": 0
+        },
+        {
+          "level": 2,
+          "type": "Array",
+          "name": "Array",
+          "flags": 16384
+        },
+        {
+          "level": 3,
+          "type": "int",
+          "name": "size",
+          "flags": 0
+        },
+        {
+          "level": 3,
+          "type": "char",
+          "name": "data",
+          "flags": 0
+        }
+      ]
+    }
   },
   "packages": [
     {
@@ -518,7 +722,8 @@
     }
   ],
   "outputs": {
-    "unity/Assets/StreamingAssets/Home/initial-tutorials.json": "7290246bf609e7c100e20602ab3f78a7239810cfe96450645ae2ac6e002bdee1",
+    "unity/Assets/StreamingAssets/Home/initial-tutorials.json": "49b053abbf064bd09a104de17434f9e62c0f0ece1f95ff422f27864429629878",
+    "unity/Assets/Game/Resources/Home/initial-story-camera.json": "3ae3d78ccd0d90fbcc3ebac74c03ae894d72abecd132429e042579533cd6ac9d",
     "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_1_01.wav": "fcb11a61a036f3ba512db3164742eb8500c62e2b0300933d7c0a724d2f933d6e",
     "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_1_02.wav": "708155a77b0f9cbef9a605a0eec221c40cc865a0dc72dab357770edaeec45199",
     "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_1_03.wav": "436bb1f5da53e766c37c2f908107fcc45802cb843a28a4e4ccc34a2d4ffab8ff",

@@ -10,7 +10,7 @@ using Zjcs.Offline.Home;
 namespace Zjcs.Presentation.Home
 {
     /// <summary>Connects the fixed official graph to the local Home session and HUD.</summary>
-    public sealed class HomeTutorialHost : IHomeTutorialHost, IDisposable
+    public sealed partial class HomeTutorialHost : IHomeTutorialHost, IDisposable
     {
         private readonly HomeFeatureRuntime runtime;
         private readonly HomeHudView hud;
@@ -47,6 +47,8 @@ namespace Zjcs.Presentation.Home
         public bool TryEvaluateCondition(HomeTutorialGuide currentGuide, HomeTutorialNode currentNode,
             out bool result, out string reason)
         {
+            if (currentGuide?.nativeStory == true)
+                return runtime.TryEvaluateInitialTutorialCondition(currentGuide, currentNode, out result, out reason);
             HomeTutorialNodePayload payload = Payload(currentNode);
             result = false;
             reason = null;
@@ -109,7 +111,7 @@ namespace Zjcs.Presentation.Home
             }
             if (!isResume || receipt != nodeReceipt)
             {
-                ClearNodePresentation();
+                ClearNodePresentation(guide?.nativeStory != true);
                 guide = currentGuide;
                 node = currentNode;
                 receipt = nodeReceipt;
@@ -118,7 +120,7 @@ namespace Zjcs.Presentation.Home
                 collectedHangUp = -1;
                 selectedOptionIndex = -1;
             }
-            return StartOrPoll(dialogues, isResume, out reason);
+            return currentGuide.nativeStory ? BeginNativeNode(out reason) : StartOrPoll(dialogues, isResume, out reason);
         }
 
         public HomeTutorialHostResult PollNode(HomeTutorialGuide currentGuide,
@@ -129,11 +131,12 @@ namespace Zjcs.Presentation.Home
                 reason = "Tutorial host lost the pending official node and cannot report success.";
                 return HomeTutorialHostResult.Unsupported;
             }
-            return PollCurrent(out reason);
+            return currentGuide.nativeStory ? PollNativeNode(out reason) : PollCurrent(out reason);
         }
 
         public void EndGuide(HomeTutorialGuide endedGuide, bool completed)
         {
+            if (endedGuide.nativeStory) runtime.EndInitialTutorial(endedGuide.name, completed);
             ClearNodePresentation();
             hud.SetTutorialMainUiVisible(true);
             runtime.SetTutorialCameraDragEnabled(true);
@@ -657,13 +660,16 @@ namespace Zjcs.Presentation.Home
             return HomeTutorialHostResult.Succeeded;
         }
 
-        private void ClearNodePresentation()
+        private void ClearNodePresentation(bool restoreEnvironment = true)
         {
             RemoveButtonListener();
             hud?.ClearOfficialTutorialDialogue();
-            hud?.HideTutorialMask();
-            hud?.SetTutorialMainUiVisible(true);
-            runtime?.SetTutorialCameraDragEnabled(true);
+            if (restoreEnvironment)
+            {
+                hud?.HideTutorialMask();
+                hud?.SetTutorialMainUiVisible(true);
+                runtime?.SetTutorialCameraDragEnabled(true);
+            }
             movementX = null;
             movementY = null;
             dialogueCompleted = false;

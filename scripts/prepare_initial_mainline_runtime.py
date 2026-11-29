@@ -8,7 +8,9 @@ import subprocess
 import tempfile
 import wave
 
-from official_apk import ROOT
+from official_apk import Apk, ROOT
+from current_component_schemas import CurrentSchemas
+from UnityPy.classes.PPtr import PPtr
 from official_source import OfficialSource
 from official_bundle_reader import OfficialBundleReader
 from prepare_character_creation_opening_audio import parse_pck
@@ -23,7 +25,7 @@ CATALOG = ROOT / 'unity/Assets/StreamingAssets/Home/initial-tutorials.json'
 ASSET = ROOT / 'unity/Assets/Game/Resources/Home/HomeInitialMainlineStoryAssets.asset'
 AUDIO = ROOT / 'unity/Assets/Official/Home/InitialMainlineAudio'
 RECEIPT = ROOT / 'assets/reference/character-creation/initial-mainline-runtime-source-manifest.json'
-GUIDES = ('RepaireFurniture2', 'InitialWeapon', 'FirstWearEquip', 'FirstEquipSkill', 'FirstEnterMap')
+GUIDES = ('FirstStory', 'RepaireFurniture2', 'InitialWeapon', 'FirstWearEquip', 'FirstEquipSkill', 'FirstEnterMap')
 
 
 def sha(raw):
@@ -63,6 +65,21 @@ def build(work):
         files[relative] = sha(raw)
 
     stage(CATALOG, encode(dict(guides=guides, sourceSha256=proof['output']['sha256'])))
+    schemas = CurrentSchemas()
+    with Apk.current() as apk:
+        objects = apk.objects('defaultpackage_assets_scenes_main.bundle')
+        initializer, = [obj for obj in objects if obj.type.name == 'MonoBehaviour'
+            and obj.read(check_read=False).m_Script.read().m_ClassName == 'HomeInitCamera']
+        fields = schemas.read(initializer)
+        focus = PPtr(**fields['CameraTrans'], assetsfile=initializer.assets_file).deref()
+        focus_name = focus.read().m_GameObject.read().m_Name
+        if focus_name != 'FocusObj':
+            raise ValueError('Bind the changed original Home initial camera target')
+        camera = dict(StoryKey=fields['StoryKey'], FocusPosition=fields['InitPos'])
+        stage(ROOT / 'unity/Assets/Game/Resources/Home/initial-story-camera.json', encode(camera))
+        initial_camera = dict(source=apk.provenance(initializer), object_sha256=sha(initializer.get_raw_data()),
+            fields=fields, focus=dict(source=apk.provenance(focus), object_sha256=sha(focus.get_raw_data()),
+                name=focus_name, fields=focus.read_typetree()), schemas=schemas.records)
     keys = {row['VoiceEventKey'] for groups in data['dialogues'].values() for lines in groups.values()
             for row in lines if row['DialogType'] == 1 and row['VoiceEventKey']}
     voice_records, packages = [], []
@@ -116,7 +133,9 @@ def build(work):
     inputs = {p.relative_to(ROOT).as_posix(): sha(p.read_bytes()) for p in
         (SOURCE, SOURCE_RECEIPT, template, Path(__file__), ROOT / 'scripts/prepare_unity_map11_dialogue_audio.py',
          ROOT / 'scripts/prepare_character_creation_opening_audio.py', ROOT / 'scripts/prepare_current_home_furniture_story_audio.py')}
-    receipt = dict(manifest=source.version, inputs=inputs, packages=packages, voices=voice_records, outputs=files)
+    inputs.update(source.verify_code_files([source.prepared_path / 'official-code/client-source/HomeInitCamera.cs']))
+    receipt = dict(manifest=source.version, inputs=inputs, initial_camera=initial_camera,
+        packages=packages, voices=voice_records, outputs=files)
     (work / RECEIPT.name).write_bytes(encode(receipt))
     print('Prepared initial mainline:', len(guides), 'graphs,', len(voice_records), 'native voice clips', flush=True)
 

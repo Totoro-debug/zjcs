@@ -158,6 +158,18 @@ class InitialMainlineSourceTests(unittest.TestCase):
         self.assertEqual(len(receipt['sprite_proxy_bindings']), 4)
         self.assertEqual({row['source']['manifest'] for row in receipt['objects'].values()}, {receipt['manifest']})
 
+    def test_initial_camera_source_closure(self):
+        receipt = json.loads((ROOT / 'assets/reference/character-creation/initial-mainline-runtime-source-manifest.json').read_bytes())
+        for path, digest in {**receipt['inputs'], **receipt['outputs']}.items():
+            with self.subTest(path=path):
+                self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
+        original = receipt['initial_camera']
+        camera = json.loads((ROOT / 'unity/Assets/Game/Resources/Home/initial-story-camera.json').read_bytes())
+        self.assertEqual(original['source']['manifest'], receipt['manifest'])
+        self.assertEqual(camera['StoryKey'], original['fields']['StoryKey'])
+        self.assertEqual(camera['FocusPosition'], original['fields']['InitPos'])
+        self.assertEqual(original['focus']['name'], 'FocusObj')
+
 
 if __name__ == '__main__':
     unittest.main()
