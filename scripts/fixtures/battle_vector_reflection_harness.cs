@@ -83,7 +83,10 @@ public static class BattleVectorReflectionHarness
             var cp=new FightBattleCheckpoint{StageId=1001,MaxRound=10,RandomSeed=seed,
                 Grid=new FightBattleGrid{Width=20,Height=20,DefaultGroundType=0}};
             var actor=Unit(1,5,5);var target=Unit(2,6,5);cp.Units.Add(actor);cp.Units.Add(target);
-            var slash=Skill(catalog,10600,10008);slash.LimitedTimes=1;
+            if(mode=="immunity")actor.Direction=3;
+            // Original caster-area hits reach SpectralRevival without changing
+            // its primary-selection exclusion or its damage-immunity component.
+            var slash=mode=="immunity"?Skill(catalog,10630,10011):Skill(catalog,10600,10008);slash.LimitedTimes=1;
             actor.Skills.Add(slash);actor.SkillState.Slots.Add(catalog.CreateSkillSlot(slash,0));
             target.Statuses.Add(Status(catalog,target,7,30,8));
             target.Properties.Add(new FightPropertyValue{Id=formula.PropertyId("BlockPercent"),Value=mode=="not-block"?-10000:10000});
@@ -107,6 +110,18 @@ public static class BattleVectorReflectionHarness
             var step=executor.Step(cp.Sequence,cp.Counter+1).Event;resume.Step(restored.Sequence,restored.Counter+1);
             Check(FightBattleCheckpointSerializer.Save(cp)==FightBattleCheckpointSerializer.Save(restored),"restored hit/counterattack diverged");
             var counters=step.SkillCasts.Where(s=>s.SkillEntityId==11230).ToArray();
+            if(mode=="immunity")
+            {
+                Check(FightBattleTargeting.Select(actor,cp.Units,1,skill:Skill(catalog,10600,10008)).Count==0,
+                    "SpectralRevival primary-selection exclusion changed");
+                var immuneHits=step.DamageEvents.Where(value=>value.SkillEntityId==slash.EntityId
+                    &&value.TargetId==target.Id).ToArray();
+                Check(immuneHits.Length==3&&immuneHits.All(value=>value.Immunity&&value.Damage==0)&&counters.Length==0,
+                    "original area hits did not settle immunity without a counterattack; hits="+immuneHits.Length
+                        +" flags="+string.Join(",",immuneHits.Select(value=>value.Immunity))+" counters="+counters.Length);
+                count++;
+                continue;
+            }
             var incoming=step.DamageEvents.Single(d=>d.SkillEntityId==10600);
             bool missed=mode=="dodge"||mode=="blinding"||mode=="immunity";
             Check(incoming.Block==(mode!="not-block"),"controlled incoming block result differs");
