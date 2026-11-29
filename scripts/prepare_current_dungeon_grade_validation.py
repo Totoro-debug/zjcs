@@ -12,12 +12,23 @@ def prepare(work):
     work = work_directory(work); folder = work / 'current-dungeon-route'
     project = work / 'movement-effects-unity'
     receipt = folder / 'grade-source-manifest.json'; proof = json.loads(receipt.read_bytes())
+    compiled_runtime = []
     for row in proof['outputs']:
         source = ROOT / row['staged']['path']
         if identity(source) != row['staged']:
             raise ValueError('Current grade staged payload changed')
         target = project / Path(row['path']).relative_to('unity')
         target.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(source, target)
+        if row['path'].startswith('unity/Assets/Game/Runtime/Presentation/World/'):
+            compiled = project / 'Assets/CurrentDungeonImageConsumers' / source.name
+            if not compiled.is_file():
+                raise ValueError('Locate the actual isolated world consumer first')
+            shutil.copyfile(source, compiled)
+            compiled_runtime.append(dict(source=identity(source), compiled=identity(compiled)))
+    for row in proof['retire']:
+        retired = project / Path(row['path']).relative_to('unity')
+        if retired.resolve().is_relative_to(project.resolve()) and retired.is_file():
+            retired.unlink()
     source = ROOT / 'scripts/fixtures/current_dungeon_runtime_flow_validation.cs'
     text = source.read_text('utf-8-sig').replace('CurrentDungeonRuntimeFlowRunner', 'CurrentDungeonGradeFlowRunner')
     anchor = '        var target=root.GetComponentsInChildren<Button>(true)'
@@ -45,7 +56,7 @@ def prepare(work):
     (project / 'Assets/Editor/CurrentDungeonGradeFlowValidation.cs').write_text(editor, encoding='utf-8')
     (folder / 'grade-validation-inputs.json').write_text(json.dumps(dict(source=identity(receipt),
         generator=identity(Path(__file__).resolve()), runner=identity(source), preview=identity(extra),
-        compiled_runner=identity(consumer)), indent=2)+'\n', encoding='utf-8')
+        compiled_runner=identity(consumer), compiled_runtime=compiled_runtime), indent=2)+'\n', encoding='utf-8')
     print('Prepared current native grade and actual route flow validation.', flush=True)
 
 

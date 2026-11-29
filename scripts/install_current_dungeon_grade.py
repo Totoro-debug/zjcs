@@ -11,7 +11,7 @@ from prepare_current_battle_hud import identity, work_directory
 RECEIPT = ROOT / 'assets/reference/dungeon-ui/current-grade-source-manifest.json'
 
 
-def install(work, finalize=False):
+def install(work, finalize=False, refresh_validation=False):
     work = work_directory(work); folder = work / 'current-dungeon-route'
     proof_path = folder / 'grade-source-manifest.json'; proof = json.loads(proof_path.read_bytes())
     source = OfficialSource()
@@ -30,6 +30,20 @@ def install(work, finalize=False):
     for row in proof['outputs']:
         if identity(ROOT / row['staged']['path']) != row['staged']:
             raise ValueError('Validated grade bytes changed')
+    for row in inputs.get('compiled_runtime', []):
+        if row['source']['sha256'] != row['compiled']['sha256'] or identity(ROOT / row['compiled']['path']) != row['compiled']:
+            raise ValueError('The actual isolated consumer does not match the production grade binder')
+    if refresh_validation:
+        installed = json.loads(RECEIPT.read_bytes())
+        for row in installed['installed_outputs']:
+            if identity(ROOT / row['path']) != row:
+                raise ValueError('Installed grade bytes changed before validation refresh')
+        installed['validation'] = identity(validation)
+        installed['validation_result'] = identity(result_path)
+        installed['validation_refresh'] = identity(Path(__file__).resolve())
+        RECEIPT.write_bytes((json.dumps(installed, ensure_ascii=False, indent=2)+'\n').replace('\n','\r\n').encode())
+        print('Refreshed grade validation against the actual production consumer and absent old resource.', flush=True)
+        return
     if not finalize:
         for row in proof['outputs']:
             if identity(ROOT / row['path']) != row['previous']:
@@ -74,5 +88,6 @@ def install(work, finalize=False):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__); parser.add_argument('--work', required=True, type=Path)
-    parser.add_argument('--finalize', action='store_true'); args = parser.parse_args()
-    install(args.work.resolve(), args.finalize)
+    parser.add_argument('--finalize', action='store_true')
+    parser.add_argument('--refresh-validation', action='store_true'); args = parser.parse_args()
+    install(args.work.resolve(), args.finalize, args.refresh_validation)

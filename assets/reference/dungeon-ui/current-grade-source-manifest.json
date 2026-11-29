@@ -173,7 +173,7 @@
   },
   "validation": {
     "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-route/grade-validation-inputs.json",
-    "sha256": "d8c2af84da40c9e3a4bd318f64ab076584b9fefd1c0ef406285bfc6cb866cf64"
+    "sha256": "faf1d2a6db20c893b34d5acc855c497de1414fae27cdfbe352dd26ce641c94d5"
   },
   "validation_result": {
     "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/dungeon-grade-flow-result.json",
@@ -197,5 +197,9 @@
       "sha256": "db40b507bd70a5b1426ac632a188583fa1efa4bdf18d3bb84ea00faef9b8170f"
     }
   ],
-  "retired": true
+  "retired": true,
+  "validation_refresh": {
+    "path": "scripts/install_current_dungeon_grade.py",
+    "sha256": "50fd1fcc9a3cbdf6a06804e767402c5d955d29d9362c4a429b766c11b47a6878"
+  }
 }
