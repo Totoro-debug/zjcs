@@ -76,6 +76,25 @@ def open_recovery(work):
     return recovery, proof
 
 
+def serialized_references(docs):
+    """Non-null authored component pointers, including cross-prefab local IDs."""
+    result = []
+    def visit(value, path, owner):
+        if isinstance(value, dict):
+            if 'fileID' in value:
+                if value['fileID']:
+                    result.append(dict(component_id=int(owner), property_path=path,
+                        file_id=value['fileID'], guid=value.get('guid', '')))
+                return
+            for key, child in value.items():
+                if key != 'references': visit(child, path + '.' + key if path else key, owner)
+        elif isinstance(value, list):
+            for i, child in enumerate(value): visit(child, path + '.Array.data[' + str(i) + ']', owner)
+    for key, document in docs.items():
+        if 'MonoBehaviour' in document: visit(document['MonoBehaviour'], '', key)
+    return result
+
+
 def stage(work):
     work = work_directory(work)
     folder = work / 'current-home-decoration-bound'; folder.mkdir(exist_ok=True)
@@ -141,6 +160,7 @@ def stage(work):
                                 root_id=root_id, guid=token, documents=len(docs),
                                 game_objects=sum('GameObject' in row for row in docs.values()),
                                 components=sum('GameObject' not in row for row in docs.values()),
+                                references=serialized_references(docs),
                                 restorations=restored))
         file_ids = dict(Material=2100000, Shader=4800000, AnimationClip=7400000, MonoBehaviour=11400000,
                         Texture2D=2800000, Sprite=21300000, AnimatorController=9100000, AnimatorOverrideController=22100000)

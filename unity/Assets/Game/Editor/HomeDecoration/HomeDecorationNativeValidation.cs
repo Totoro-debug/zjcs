@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Security.Cryptography;
 using UnityEditor;
@@ -10,7 +11,8 @@ using UnityEngine;
 public static class HomeDecorationNativeValidation
 {
     [Serializable] sealed class Stage { public Prefab[] prefabs; public Output[] outputs; }
-    [Serializable] sealed class Prefab { public string name, guid; public long root_id; public int game_objects, components; }
+    [Serializable] sealed class Prefab { public string name, guid; public long root_id; public int game_objects, components; public Reference[] references; }
+    [Serializable] sealed class Reference { public long component_id, file_id; public string property_path, guid; }
     [Serializable] sealed class Output { public string path; public Payload staged; }
     [Serializable] sealed class Payload { public string path, sha256; }
     static int checks, references, clips;
@@ -46,6 +48,7 @@ public static class HomeDecorationNativeValidation
                     guid == expected.guid && id == expected.root_id, "Original root local ID survives: " + expected.name);
                 var transforms = root.GetComponentsInChildren<Transform>(true);
                 var components = root.GetComponentsInChildren<Component>(true);
+                var componentIds = new Dictionary<long, Component>();
                 Require(transforms.Length == expected.game_objects && components.Length == expected.components,
                     "Complete original hierarchy survives: " + expected.name);
                 foreach (var transform in transforms)
@@ -53,14 +56,32 @@ public static class HomeDecorationNativeValidation
                         "No missing component: " + expected.name + "/" + transform.name);
                 foreach (var component in components) {
                     Require(component != null, "No missing serialized component: " + expected.name);
+                    Require(AssetDatabase.TryGetGUIDAndLocalFileIdentifier(component, out string _, out long componentId),
+                        "Component local ID survives: " + expected.name);
+                    componentIds.Add(componentId, component);
                     using (var serialized = new SerializedObject(component)) {
                         var property = serialized.GetIterator();
                         while (property.Next(true)) {
+                            if (property.propertyType == SerializedPropertyType.ManagedReference)
+                                Require(property.managedReferenceId == -2 || property.managedReferenceValue != null,
+                                    "Missing original managed state config: " + expected.name + "/" + property.propertyPath);
                             if (property.propertyType != SerializedPropertyType.ObjectReference) continue;
                             Require(property.objectReferenceInstanceIDValue == 0 || property.objectReferenceValue != null,
                                 "Unresolved original reference: " + expected.name + "/" + component.name + "/" + property.propertyPath);
                             if (property.objectReferenceValue != null) references++;
                         }
+                    }
+                }
+                foreach (var authored in expected.references) {
+                    using (var serialized = new SerializedObject(componentIds[authored.component_id])) {
+                        var property = serialized.FindProperty(authored.property_path);
+                        Require(property != null && property.propertyType == SerializedPropertyType.ObjectReference &&
+                            property.objectReferenceValue != null,
+                            "Authored non-null reference was dropped: " + expected.name + "/" + authored.component_id + "/" + authored.property_path);
+                        if (authored.guid != null && authored.guid.StartsWith("0000000000000000", StringComparison.Ordinal)) continue;
+                        Require(AssetDatabase.TryGetGUIDAndLocalFileIdentifier(property.objectReferenceValue, out string actualGuid, out long actualId)
+                            && actualId == authored.file_id && actualGuid == (string.IsNullOrEmpty(authored.guid) ? expected.guid : authored.guid),
+                            "Authored reference points at a different object: " + expected.name + "/" + authored.component_id + "/" + authored.property_path);
                     }
                 }
                 foreach (string dependency in AssetDatabase.GetDependencies(path, true)) {
