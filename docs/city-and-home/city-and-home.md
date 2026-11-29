@@ -45,7 +45,7 @@
 | [幻兽结缘与兑换](functions/pet-gacha.md) | 部分完成 |
 | [古遗物收藏、任务与培养](functions/relics.md) | 部分完成 |
 | [古遗物扭蛋与女神牌](functions/treasure-gacha.md) | 部分完成 |
-| [NPC伙伴、好感与餐桌通话](functions/partners.md) | 部分完成 |
+| [伙伴索引、好感与餐桌通话](functions/partners.md) | 部分完成 |
 
 ## 共用约定
 
