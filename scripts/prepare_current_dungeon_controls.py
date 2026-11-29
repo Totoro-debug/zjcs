@@ -32,7 +32,7 @@ class ControlResources(PurchaseResources):
         }.items():register_script(self,name,ROOT/'unity/Assets/Game/Runtime/Official/WorldUI'/path)
 
 
-def stage(work,*,names=NAMES,folder_name='current-dungeon-controls',resources=ControlResources,recovered_folder='current-dungeon-native'):
+def stage(work,*,names=NAMES,folder_name='current-dungeon-controls',resources=ControlResources,recovered_folder='current-dungeon-native',resource_folder='Dungeons/UI',dependency_root=None):
     work=work_directory(work);folder=work/folder_name;folder.mkdir(exist_ok=True)
     recovery,recovered=open_current_recovery(work)
     try:
@@ -69,6 +69,8 @@ def stage(work,*,names=NAMES,folder_name='current-dungeon-controls',resources=Co
                 if pointer['guid'] in binding.redirects:binding.script_guids.add(binding.redirects[pointer['guid']]['guid'])
             for key,file_id in data['objectMap'].items():
                 obj=binding.original(key);binding.learn(recovery.fields(obj),next(iter(docs[str(file_id)].values())),obj)
+            missing=sorted({'.'.join(filter(None,(row['namespace'],row['type'])))for row in data['scripts']}-binding.scripts.keys())
+            if missing:raise ValueError('Port current control components: '+', '.join(missing))
             for row in data['scripts']:
                 fields=docs[str(row['nativeFileID'])]['MonoBehaviour'];changes=restore_original_empty_values(recovery.fields(binding.original(row['original'])),fields)
                 if changes:restored.append(dict(original=row['original'],fields=changes))
@@ -77,7 +79,7 @@ def stage(work,*,names=NAMES,folder_name='current-dungeon-controls',resources=Co
                 fields['m_Script']=binding.scripts[full]
             if hasattr(binding,'prepare_documents'):binding.prepare_documents(docs,data)
             binding.script_guids.add(font_guid);converted=binding.replace(docs)
-            prefab='unity/Assets/Game/Resources/Dungeons/UI/'+name+'.prefab'
+            prefab='unity/Assets/Game/Resources/'+resource_folder+'/'+name+'.prefab'
             meta=ROOT/(prefab+'.meta')
             if not meta.is_file():meta=ROOT/('unity/Assets/Game/Resources/Dungeons/UI/884_156692/'+name+'.prefab.meta')
             if not meta.is_file() and name=='AwardPanelItem':meta=ROOT/'unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Prefabs/UI/Award/AwardPanelItem.prefab.meta'
@@ -97,7 +99,7 @@ def stage(work,*,names=NAMES,folder_name='current-dungeon-controls',resources=Co
             if isinstance(item,dict):binding.replace(item)
         for relative,token,item in binding.queue:
             raw=native_bytes(binding.replace(item)) if isinstance(item,dict) else item
-            family={'current-dungeon-controls':'Controls',
+            family=None if dependency_root else {'current-dungeon-controls':'Controls',
                     'current-dungeon-difficulty-tabs':'DifficultyTabs',
                     'current-dungeon-arena-rating':'ArenaRating',
                     'current-dungeon-reward-slot':'RewardSlot',
@@ -107,7 +109,7 @@ def stage(work,*,names=NAMES,folder_name='current-dungeon-controls',resources=Co
                     'current-dungeon-player-row':'PlayerRow',
                     'current-dungeon-claim':'Claim',
                     'current-dungeon-result-window':'ResultWindow'}[folder_name]
-            target='unity/Assets/Official/Dungeons/'+family+'/'+relative.as_posix();write(target,raw)
+            target=(dependency_root or 'unity/Assets/Official/Dungeons/'+family)+'/'+relative.as_posix();write(target,raw)
             kind,={r['type'] for r in binding.proof.values() if r.get('guid')==token}
             file_id={'Material':2100000,'Shader':4800000,'AnimationClip':7400000,'MonoBehaviour':11400000,'Texture2D':2800000,'Sprite':21300000,'TextAsset':4900000,'AnimatorController':9100000,'AnimatorOverrideController':22100000,'TipDotGraphConditionNode':11400000}.get(kind)
             if file_id is None and isinstance(item,dict) and len(item)==1:
@@ -117,10 +119,15 @@ def stage(work,*,names=NAMES,folder_name='current-dungeon-controls',resources=Co
             if file_id is None:raise ValueError('Declare current control importer: '+kind)
             importer='ShaderImporter:\n  externalObjects: {}\n' if kind=='Shader' else 'NativeFormatImporter:\n  externalObjects: {}\n  mainObjectFileID: '+str(file_id)+'\n'
             write(target+'.meta',('fileFormatVersion: 2\nguid: '+token+'\n'+importer).encode())
+        if binding.audio_outputs:
+            if not dependency_root:raise ValueError('Declare the shared control audio destination')
+            for relative,(token,raw)in binding.audio_outputs.items():
+                target=dependency_root+'/'+relative.as_posix();write(target,raw)
+                write(target+'.meta',('fileFormatVersion: 2\nguid: '+token+'\nAudioImporter:\n  externalObjects: {}\n  serializedVersion: 7\n  defaultSettings:\n    loadType: 0\n    sampleRateSetting: 0\n    compressionFormat: 0\n    quality: 1\n  forceToMono: 0\n  normalize: 0\n  preloadAudioData: 1\n  loadInBackground: 0\n  ambisonic: 0\n  3D: 0\n').encode())
         proof=dict(manifest=recovery.apk.version,apk_sha256=recovery.apk.source.apk_sha256,prefabs=prefabs,generator=identity(Path(__file__).resolve()),
             binding_generator=identity(Path(__import__(resources.__module__).__file__).resolve()),
             images=list(used.values()),language_font=identity(font),outputs=outputs,runtime_scripts=binding.script_sources,dependencies=binding.proof,native_inputs=binding.inputs,
-            native_adaptations=getattr(binding,'native_adaptations',[]),
+            native_adaptations=getattr(binding,'native_adaptations',[]),audio=binding.audio_proof,
             scope='Complete current native tab and layout controls staged against existing official ports. Native import, selection/animation, layout bounds and rendering remain to be validated before installation.')
         (folder/'source-manifest.json').write_text(json.dumps(proof,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
         print('Staged current native controls:',len(prefabs),'prefabs;',len(binding.queue),'dependencies.',flush=True)

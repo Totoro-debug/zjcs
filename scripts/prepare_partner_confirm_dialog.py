@@ -219,14 +219,8 @@ def install(work):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--install', action='store_true')
-    args = parser.parse_args()
-    for relative in NEW_SCRIPTS:
-        metadata(ROOT / 'unity/Assets/Game/Runtime' / relative)
-    work = validation_directory()
-    if args.install:
-        install(work)
-    else:
-        PartnerConfirmBinding(work).build()
+    parser.parse_args()
+    parser.error('The legacy confirmation producer is retired. Use recover_current_shared_confirm.py, prepare_current_shared_confirm.py, prepare_current_shared_confirm_validation.py and install_current_shared_confirm.py with an owned --work directory. PartnerConfirmBinding remains an imported helper for consumers not yet migrated.')
 
 
 if __name__ == '__main__':

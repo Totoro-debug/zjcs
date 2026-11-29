@@ -8,10 +8,10 @@ from official_apk import ROOT
 from prepare_current_battle_hud import identity,work_directory
 
 
-def prepare(work,kind='controls'):
-    if kind not in ('controls','difficulty-tabs','arena-rating','reward-slot','award-row','item-icon','item-award','player-row','claim','result-window'):raise ValueError('Select a reviewed native control family')
-    title={'controls':'Controls','difficulty-tabs':'DifficultyTabs','arena-rating':'ArenaRating','reward-slot':'RewardSlot','award-row':'AwardRow','item-icon':'ItemIcon','item-award':'ItemAward','player-row':'PlayerRow','claim':'Claim','result-window':'ResultWindow'}[kind];slug=kind.replace('-','_')
-    work=work_directory(work);folder=work/('current-dungeon-'+kind);project=work/'movement-effects-unity'
+def prepare(work,kind='controls',*,folder_name=None):
+    if kind not in ('controls','difficulty-tabs','arena-rating','reward-slot','award-row','item-icon','item-award','player-row','claim','result-window','shared-confirm'):raise ValueError('Select a reviewed native control family')
+    title={'controls':'Controls','difficulty-tabs':'DifficultyTabs','arena-rating':'ArenaRating','reward-slot':'RewardSlot','award-row':'AwardRow','item-icon':'ItemIcon','item-award':'ItemAward','player-row':'PlayerRow','claim':'Claim','result-window':'ResultWindow','shared-confirm':'SharedConfirm'}[kind];slug=kind.replace('-','_')
+    work=work_directory(work);folder=work/(folder_name or 'current-dungeon-'+kind);project=work/'movement-effects-unity'
     (work/('dungeon-'+kind+'-result.json')).write_text(json.dumps(dict(passed=False,pending=True))+'\n',encoding='utf-8')
     receipt=folder/'source-manifest.json';proof=json.loads(receipt.read_bytes());rows={r['path']:r for r in proof['outputs']}
     canonical={};aliases={};isolated={};compiled=[]
@@ -24,7 +24,7 @@ def prepare(work,kind='controls'):
                 tokens=re.findall(r'^guid: ([a-f0-9]{32})$',(ROOT/row['path']).read_text(),re.M)
                 if tokens:canonical[tokens[0]]=row['path'][:-5]
     clone_guids={}
-    if kind=='result-window':
+    if kind in ('result-window','shared-confirm'):
         for meta in (project/'Assets').rglob('*.meta'):
             target=Path(str(meta)[:-5])
             if not target.is_file():continue
@@ -37,7 +37,7 @@ def prepare(work,kind='controls'):
         meta=ROOT/rows[row['path']+'.meta']['staged']['path'];token,=re.findall(r'^guid: ([a-f0-9]{32})$',meta.read_text(),re.M)
         own_target=project/Path(row['path']).relative_to('unity')
         clone_matches=[p for p in clone_guids.get(token,[]) if p!=own_target]
-        if kind=='result-window' and token not in canonical and clone_matches:
+        if kind in ('result-window','shared-confirm') and token not in canonical and clone_matches:
             if len(clone_matches)!=1 or clone_matches[0].read_bytes()!=source.read_bytes():raise ValueError('Review the isolated shared dependency GUID: '+row['path'])
             target=clone_matches[0];aliases[row['path']]=target.relative_to(project).as_posix()
         elif token in canonical and canonical[token]!=row['path']:
@@ -49,6 +49,11 @@ def prepare(work,kind='controls'):
         else:
             target=project/Path(row['path']).relative_to('unity');target.parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(source,target);shutil.copyfile(meta,Path(str(target)+'.meta'))
+        if kind=='shared-confirm'and target.suffix.lower()=='.wav':
+            # Earlier isolated native aliases used Unity's default compressed
+            # importer. Exercise the actual current lossless importer as well
+            # as the already-identical WAV and GUID.
+            shutil.copyfile(meta,Path(str(target)+'.meta'))
         compiled.append(identity(target))
     source=ROOT/proof['language_font']['path'];target=project/Path(proof['language_font']['path']).relative_to('unity')
     if identity(source)!=proof['language_font']:raise ValueError('Current native language font changed')
@@ -60,6 +65,12 @@ def prepare(work,kind='controls'):
     reference=None
     controller_compatibility=None
     binding_proof=None
+    if kind=='shared-confirm':
+        from prepare_current_shared_confirm_controller import verify
+        controller_compatibility=verify()
+        for name in ('WorldConfirmDialog.cs','WorldConfirmDialog.cs.meta','WorldConfirmTextArgs.cs','WorldConfirmTextArgs.cs.meta'):
+            source=ROOT/'unity/Assets/Game/Runtime/Official/WorldUI'/name;target=project/source.relative_to(ROOT/'unity')
+            shutil.copyfile(source,target);runtime.append(dict(source=identity(source),compiled=identity(target)))
     if kind=='result-window':
         from prepare_current_dungeon_result_window_validation import copy_runtime
         runtime.extend(copy_runtime(project))
