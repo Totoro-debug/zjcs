@@ -13,6 +13,8 @@ namespace Zjcs.Presentation.Combat
         private float hitPassiveNativeClock;
         private bool hitPassiveStepObserved, hitPassiveCaptured;
         private FightBattleStatusState hitPassiveImmunity;
+        private bool hitPassiveFreeze;
+        private int hitPassiveFrozenTarget;
 
         private static OfficialBattleGraphCapabilityValidation ConfigureHitPassive(FightBattleCheckpoint checkpoint)
         {
@@ -28,6 +30,12 @@ namespace Zjcs.Presentation.Combat
             Require(Environment.GetEnvironmentVariable("ZJCS_FIRST_PROMOTION_SKILL") == active.ToString(),
                 "The fixture must use the original matching active skill.");
             var probe = ConfigureFirstPromotion(checkpoint);
+            probe.hitPassiveFreeze = Environment.GetEnvironmentVariable("ZJCS_HIT_PASSIVE_FREEZE_ACCEPTANCE") == "1";
+            Require(!probe.hitPassiveFreeze || item == 10560 && (mode == "damage" || mode == "shield"),
+                "The original freeze diagnostic requires the water passive and a meaningful hit.");
+            // Seed 1 covers the original 30% branch in both native preparation snapshots.
+            // The child status probability and effect-hit calculation remain unchanged.
+            if (probe.hitPassiveFreeze) checkpoint.RandomSeed = 1;
             var player = checkpoint.Units.Single(value => value.Id == 1);
             var target = checkpoint.Units.First(value => value.Side != player.Side);
             int statusId = item == 10512 ? 25005 : item == 10560 ? 25026 : 25025;
@@ -63,7 +71,7 @@ namespace Zjcs.Presentation.Combat
             }
             probe.hitPassiveItem = item; probe.hitPassiveStatus = statusId;
             probe.hitPassiveChild = childId; probe.hitPassiveMode = mode;
-            probe.firstPromotionCaptureAfter = 1.5f;
+            probe.firstPromotionCaptureAfter = probe.hitPassiveFreeze ? 3f : 1.5f;
             return probe;
         }
 
@@ -84,6 +92,15 @@ namespace Zjcs.Presentation.Combat
                     "SpectralRevival primary-selection exclusion changed.");
             }
             var hit = hits[0];
+            if (hitPassiveFreeze)
+            {
+                var frozen = checkpoint.Units.Single(value => value.Id == hit.TargetId).Statuses
+                    .Single(value => value.ClassId == 24215);
+                Require(frozen.CreatorId == player.Id && frozen.ApplyingSkillItemId == 10560
+                    && frozen.SourceSkillRank == 2 && frozen.SourceSkillLevel == 20 && frozen.DurationRound == 1,
+                    "Original freeze lost its passive source, cultivation or one-round duration.");
+                hitPassiveFrozenTarget = hit.TargetId;
+            }
             Require(hitPassiveMode != "dodge" || hit.Dodge, "Expected an actual dodge.");
             Require(hitPassiveMode != "blinding" || hit.Blinding, "Expected an actual blinded attack.");
             Require(hitPassiveMode != "immunity" || hit.Immunity, "Expected actual immunity.");
@@ -112,10 +129,27 @@ namespace Zjcs.Presentation.Combat
             hitPassiveNativeCasts++; hitPassiveNativeClock = Time.time;
         }
 
-        private bool CaptureHitPassiveFrame()
+        private bool CaptureHitPassiveFrame(OfficialBattleRuntimeController controller)
         {
             if (!ValidateHitPassive || hitPassiveNativeCasts == 0 || hitPassiveCaptured
                 || Time.time - hitPassiveNativeClock < .35f) return false;
+            if (hitPassiveFreeze)
+            {
+                var target = controller.TryGetUnitTransform(hitPassiveFrozenTarget);
+                var agent = target ? target.GetComponent<Zjcs.Official.BattleStatusPlayables.MyFightStatusAgent>() : null;
+                bool ready = agent && agent.MyStatuses.Any(value => {
+                    var entity = value ? value.GetComponent<Zjcs.Official.EntityLifecycle.MyEntity>() : null;
+                    return entity && entity.Entity != null && entity.Entity.ClassId == 24215;
+                });
+                if (!ready)
+                {
+                    Require(Time.time - hitPassiveNativeClock < 2f, "The original freeze view was not bound to its actual target.");
+                    return false;
+                }
+                System.IO.File.WriteAllText(System.IO.Path.Combine(Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR"),
+                    "hit-passive-freeze-" + hitPassiveMode + ".json"), FightBattleCheckpointSerializer.Save(controller.Checkpoint));
+                Debug.Log("[Hit passive freeze] Original 30% application, inherited source, one-round status and native graph passed: 10560/" + hitPassiveMode);
+            }
             hitPassiveCaptured = true; CaptureName = "hit-passive-native"; return true;
         }
 

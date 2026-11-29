@@ -398,7 +398,7 @@ namespace Zjcs.Presentation.Combat
             ObserveFirstPromotionGeneration(controller);
             if (CaptureElementHarmonyFrame(controller)) return;
             if (CaptureWindShadowFrame()) return;
-            if (CaptureHitPassiveFrame()) return;
+            if (CaptureHitPassiveFrame(controller)) return;
             if (Environment.GetEnvironmentVariable("ZJCS_THUNDER_MYSTERY_ACCEPTANCE") == "1"
                 && thunderNativeCasts > 0 && !thunderCaptured && Time.time - thunderNativeClock >= .35f)
             { thunderCaptured = true; CaptureName = "thunder-mystery-native"; return; }

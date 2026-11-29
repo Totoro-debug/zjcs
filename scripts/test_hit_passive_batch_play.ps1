@@ -2,7 +2,8 @@ param(
     [Parameter(Mandatory,ParameterSetName='Play')][string]$Project,
     [Parameter(Mandatory,ParameterSetName='Player')][string]$Player,
     [Parameter(Mandatory)][string]$Workspace,
-    [Parameter(Mandatory)][ValidateCount(1,2)][string[]]$Cases
+    [Parameter(Mandatory)][ValidateCount(1,2)][string[]]$Cases,
+    [switch]$Frozen
 )
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'validation_workspace.ps1')
@@ -26,6 +27,9 @@ foreach ($caseName in $Cases) {
         throw "Invalid hit passive case: $caseName"
     }
 }
+if ($Frozen -and @($Cases | Where-Object { $_ -notin @('10560/damage','10560/shield') }).Count) {
+    throw 'The original freeze branch belongs to meaningful water-passive hits.'
+}
 $memory = Get-CimInstance Win32_OperatingSystem
 if ($memory.FreePhysicalMemory -lt 4194304 -or $memory.FreeVirtualMemory -lt 8388608) {
     throw 'Available memory is too low to start isolated skill validation.'
@@ -41,6 +45,7 @@ $settings = @{
     ZJCS_FIRST_PROMOTION_SKILL = '10000'; ZJCS_DIRECTIONAL_SKILL_FACING = 'right'
     ZJCS_HIT_PASSIVE_BATCH = '1'; ZJCS_HIT_PASSIVE_CASES = ($Cases -join ',')
     ZJCS_HIT_PASSIVE_ITEM = '10512'; ZJCS_HIT_PASSIVE_MODE = 'damage'
+    ZJCS_HIT_PASSIVE_FREEZE_ACCEPTANCE = $(if ($Frozen) { '1' } else { $null })
 }
 $previous = @{}
 try {
@@ -90,6 +95,10 @@ try {
             }
             if (-not (Select-String -LiteralPath (Join-Path $run 'player.log') -SimpleMatch "[Hit passive] Original child dispatch and checkpoint passed: $item/$mode")) {
                 throw "Native passive assertion missing: $case"
+            }
+            if ($Frozen -and (-not (Test-Path -LiteralPath (Join-Path $run "hit-passive-freeze-$mode.json")) -or
+                -not (Select-String -LiteralPath (Join-Path $run 'player.log') -SimpleMatch "[Hit passive freeze] Original 30% application, inherited source, one-round status and native graph passed: 10560/$mode"))) {
+                throw "Original freeze application or native graph was not verified: $case"
             }
     }
     Write-Output "Hit passive $($PSCmdlet.ParameterSetName) cases passed: $run"
