@@ -1741,7 +1741,7 @@
     },
     {
       "path": "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonResultPlayerRowAdapter.cs",
-      "sha256": "b78030a07bd432d12819f0590fad36061dde330f6bf36e5eae3d7887c7dde154"
+      "sha256": "34b03a09db96d08063a600bbaa592c6fd2fedc892e6762debd780019381aefdd"
     },
     {
       "path": "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonResultPlayerRowAdapter.cs.meta",
@@ -1750,10 +1750,17 @@
   ],
   "retired": true,
   "compatible_live_host": {
-    "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Prefabs/UI/DailyDungeon/DailyDungeonEndPanelItem.prefab",
-    "sha256": "8444f7ff113a6fe6c163c3765a461edb5bfe2558e06199db1c9cf64a890ca72b"
+    "path": "unity/Assets/Game/Resources/Dungeons/UI/DailyDungeonEndPanelItem.prefab",
+    "sha256": "dbb1d4da989b2d2a4bd808fd50c8e882c67370c28ee7c55cb3529466d125b000"
   },
   "shared_runtime_consumers": {
-    "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonResultPlayerRowAdapter.cs": "assets/reference/dungeon-ui/current-item-icon-source-manifest.json"
+    "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonResultPlayerRowAdapter.cs": "assets/reference/dungeon-ui/current-player-row-source-manifest.json"
+  },
+  "current_player_row_provider": {
+    "source": "assets/reference/dungeon-ui/current-player-row-source-manifest.json",
+    "validation_result": {
+      "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/dungeon-player-row-result.json",
+      "sha256": "f7119a7ee16fc38b0195b98b4fdab21f9a501473d83f55877f8115f12230ea4f"
+    }
   }
 }

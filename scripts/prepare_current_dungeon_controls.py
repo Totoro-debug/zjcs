@@ -75,6 +75,7 @@ def stage(work,*,names=NAMES,folder_name='current-dungeon-controls',resources=Co
                 full='.'.join(filter(None,(row['namespace'],row['type'])))
                 if full not in binding.scripts:raise ValueError('Port current control component: '+full)
                 fields['m_Script']=binding.scripts[full]
+            if hasattr(binding,'prepare_documents'):binding.prepare_documents(docs,data)
             binding.script_guids.add(font_guid);converted=binding.replace(docs)
             prefab='unity/Assets/Game/Resources/Dungeons/UI/'+name+'.prefab'
             meta=ROOT/(prefab+'.meta')
@@ -82,6 +83,7 @@ def stage(work,*,names=NAMES,folder_name='current-dungeon-controls',resources=Co
             if not meta.is_file() and name=='AwardPanelItem':meta=ROOT/'unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Prefabs/UI/Award/AwardPanelItem.prefab.meta'
             if not meta.is_file() and name=='ItemIcon':meta=ROOT/'unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Prefabs/UI/Item/ItemIcon.prefab.meta'
             if not meta.is_file() and name=='ItemAwardIcon':meta=ROOT/'unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Prefabs/UI/Item/ItemAwardIcon.prefab.meta'
+            if not meta.is_file() and name=='DailyDungeonEndPanelItem':meta=ROOT/'unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Prefabs/UI/DailyDungeon/DailyDungeonEndPanelItem.prefab.meta'
             write(prefab,native_bytes(converted));write(prefab+'.meta',meta.read_bytes())
             prefabs.append(dict(name=name,source=identity(path),selection=selected,documents=len(converted),
                 transforms=sum(next(iter(r)) in ('Transform','RectTransform') for r in converted.values()),restorations=restored))
@@ -98,10 +100,11 @@ def stage(work,*,names=NAMES,folder_name='current-dungeon-controls',resources=Co
                     'current-dungeon-reward-slot':'RewardSlot',
                     'current-dungeon-award-row':'AwardRow',
                     'current-dungeon-item-icon':'ItemIcon',
-                    'current-dungeon-item-award':'ItemAward'}[folder_name]
+                    'current-dungeon-item-award':'ItemAward',
+                    'current-dungeon-player-row':'PlayerRow'}[folder_name]
             target='unity/Assets/Official/Dungeons/'+family+'/'+relative.as_posix();write(target,raw)
             kind,={r['type'] for r in binding.proof.values() if r.get('guid')==token}
-            file_id={'Material':2100000,'Shader':4800000,'AnimationClip':7400000,'MonoBehaviour':11400000,'Texture2D':2800000,'Sprite':21300000,'AnimatorController':9100000,'AnimatorOverrideController':22100000,'TipDotGraphConditionNode':11400000}.get(kind)
+            file_id={'Material':2100000,'Shader':4800000,'AnimationClip':7400000,'MonoBehaviour':11400000,'Texture2D':2800000,'Sprite':21300000,'TextAsset':4900000,'AnimatorController':9100000,'AnimatorOverrideController':22100000,'TipDotGraphConditionNode':11400000}.get(kind)
             if file_id is None and isinstance(item,dict) and len(item)==1:
                 root_id,root=next(iter(item.items()))
                 if int(root_id)==11400000 and set(root)=={'MonoBehaviour'} and root['MonoBehaviour'].get('m_GameObject')=={'fileID':0}:
@@ -112,6 +115,7 @@ def stage(work,*,names=NAMES,folder_name='current-dungeon-controls',resources=Co
         proof=dict(manifest=recovery.apk.version,apk_sha256=recovery.apk.source.apk_sha256,prefabs=prefabs,generator=identity(Path(__file__).resolve()),
             binding_generator=identity(Path(__import__(resources.__module__).__file__).resolve()),
             images=list(used.values()),language_font=identity(font),outputs=outputs,runtime_scripts=binding.script_sources,dependencies=binding.proof,native_inputs=binding.inputs,
+            native_adaptations=getattr(binding,'native_adaptations',[]),
             scope='Complete current native tab and layout controls staged against existing official ports. Native import, selection/animation, layout bounds and rendering remain to be validated before installation.')
         (folder/'source-manifest.json').write_text(json.dumps(proof,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
         print('Staged current native controls:',len(prefabs),'prefabs;',len(binding.queue),'dependencies.',flush=True)

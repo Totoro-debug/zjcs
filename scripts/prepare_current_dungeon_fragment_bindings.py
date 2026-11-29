@@ -12,7 +12,7 @@ from UnityPy.classes.PPtr import PPtr
 
 def stage(work,name='DailyDungeonRoomItem'):
     folders={'DailyDungeonRoomItem':'current-dungeon-fragments','DailyDungeonConfirmEnterPanel':'current-dungeon-leave','DailyDungeonBuyCountDialog':'current-dungeon-purchase',
-             'DailyDungeonEndPaneAwardlItem':'current-dungeon-reward-slot','AwardPanelItem':'current-dungeon-award-row','ItemIcon':'current-dungeon-item-icon','ItemAwardIcon':'current-dungeon-item-award'}
+             'DailyDungeonEndPaneAwardlItem':'current-dungeon-reward-slot','AwardPanelItem':'current-dungeon-award-row','ItemIcon':'current-dungeon-item-icon','ItemAwardIcon':'current-dungeon-item-award','DailyDungeonEndPanelItem':'current-dungeon-player-row'}
     if name not in folders:raise ValueError('Select a reviewed current dungeon view')
     work=work_directory(work);folder=work/folders[name]
     folder.mkdir(exist_ok=True);recovery,_=open_current_recovery(work)
@@ -35,7 +35,7 @@ def stage(work,name='DailyDungeonRoomItem'):
         bundle='prefabs_ui_item' if name in ('ItemIcon','ItemAwardIcon') else 'prefabs_ui_award' if name=='AwardPanelItem' else 'prefabs_ui_dailydungeon'
         data,original=prefab_bindings(recovery.apk,Fields(),None,name,bundle,'/'+name+'.prefab',sprite_resolver=image)
         data['manifest']=recovery.apk.version
-        filename='result-bindings.json' if name in ('DailyDungeonEndPaneAwardlItem','AwardPanelItem','ItemIcon','ItemAwardIcon') else 'official-bindings.json'
+        filename='result-bindings.json' if name in ('DailyDungeonEndPaneAwardlItem','AwardPanelItem','ItemIcon','ItemAwardIcon','DailyDungeonEndPanelItem') else 'official-bindings.json'
         target=ROOT/'unity/Assets/StreamingAssets/Dungeons/UI'/filename;document=json.loads(target.read_bytes())
         index,=[i for i,r in enumerate(document['prefabs']) if r['name']==data['name']];document['prefabs'][index]=data
         staged=folder/'bindings.json';staged.write_bytes((json.dumps(document,ensure_ascii=False,sort_keys=True,indent=2)+'\n').encode())
@@ -48,5 +48,5 @@ def stage(work,name='DailyDungeonRoomItem'):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--work',required=True,type=Path)
-    parser.add_argument('--prefab',choices=('DailyDungeonRoomItem','DailyDungeonConfirmEnterPanel','DailyDungeonBuyCountDialog','DailyDungeonEndPaneAwardlItem','AwardPanelItem','ItemIcon','ItemAwardIcon'),default='DailyDungeonRoomItem')
+    parser.add_argument('--prefab',choices=('DailyDungeonRoomItem','DailyDungeonConfirmEnterPanel','DailyDungeonBuyCountDialog','DailyDungeonEndPaneAwardlItem','AwardPanelItem','ItemIcon','ItemAwardIcon','DailyDungeonEndPanelItem'),default='DailyDungeonRoomItem')
     args=parser.parse_args();stage(args.work.resolve(),args.prefab)

@@ -14,11 +14,9 @@ using Zjcs.Offline.ProfessionUI;
 
 namespace Zjcs.Presentation.Home
 {
-    public sealed class DailyDungeonResultPlayerRowAdapter : MonoBehaviour
+    public sealed partial class DailyDungeonResultPlayerRowAdapter : MonoBehaviour
     {
         private DailyDungeonChestCatalog chestCatalog;
-        private PartnerNativeUiActor chest;
-        private SkeletonGraphicAnimSequence chestSequence;
         private DailyDungeonUiBindingModule bindings;
         private HomeFeatureRuntime runtime;
         private IReadOnlyList<DailyDungeonClaimRewardDisplayItem> chestRewards;
@@ -45,28 +43,20 @@ namespace Zjcs.Presentation.Home
                 "Dungeons/UI/884_156692/Native/Playables/audio-catalog"));
             if (!FindObjectOfType<AudioListener>()) gameObject.AddComponent<AudioListener>();
             effects = new OfflineBattleNativePlayableScope(transform, sound);
-            chest = GetComponentInChildren<PartnerNativeUiActor>(true);
-            if (!chest) throw new InvalidOperationException("The original result chest native binding is missing.");
-            var asset = Resources.Load<PartnerNativeUiSkeletonAsset>(
-                chestCatalog.chests.Single(value => value.chestId == id).resource);
-            chest.SelectAsset(asset);
-            chestSequence = chest.GetComponent<SkeletonGraphicAnimSequence>();
-            chestSequence.Configure(component => chest);
-            chestSequence.SetSkeletonGraphic(chest.Graphic);
-            chestSequence.OnAnimStart = name =>
-            {
-                if (name != "open_01") return;
-                ChestOpened = true;
-                PlayEffect(playables.grades.Single(value => value.chestId == chestId).effect, chest.gameObject);
-                StartCoroutine(RevealChestRewards());
-            };
+            ConfigureNativeChest(chestCatalog,id,
+                target => PlayEffect(playables.openChest, target),
+                target => PlayEffect(playables.grades.Single(value => value.chestId == chestId).effect, target),
+                () =>
+                {
+                    ChestOpened = true;
+                    StartCoroutine(RevealChestRewards());
+                });
         }
 
         public void OpenRewards(IReadOnlyList<DailyDungeonClaimRewardDisplayItem> rewards)
         {
             chestRewards = rewards;
-            chestSequence.Play();
-            PlayEffect(playables.openChest, gameObject);
+            ChestUI.OpenChest();
         }
 
         private void PlayEffect(string path, GameObject target)
@@ -78,20 +68,15 @@ namespace Zjcs.Presentation.Home
 
         private IEnumerator RevealChestRewards()
         {
-            Transform root = DailyDungeonUiBindingModule.FindNode(transform, chestCatalog.row.awardRoot, null);
-            var prefab = Resources.Load<GameObject>(
-                "Dungeons/UI/DailyDungeonEndPaneAwardlItem");
             var iconPrefab = Resources.Load<GameObject>(DailyDungeonResultItemIconAdapter.ResourcePath);
             var awards = new List<DailyDungeonResultAwardSlotAdapter>();
             for (int i = 0; i < (chestRewards?.Count ?? 0); i++)
             {
                 var reward = chestRewards[i];
-                GameObject slot = Instantiate(prefab, root, false);
+                var award = CreateNativeAwardSlot();
+                GameObject slot = award.gameObject;
                 bindings.Apply(slot, "DailyDungeonEndPaneAwardlItem");
                 slot.name = "DailyDungeonChestAward_" + reward.ItemId;
-                slot.transform.localScale = Vector3.one * chestCatalog.row.defaultSlotScale;
-                var award = slot.GetComponent<DailyDungeonResultAwardSlotAdapter>();
-                if (!award) throw new InvalidOperationException("Current native dungeon award binding is missing.");
                 GameObject icon = Instantiate(iconPrefab, award.IconSlot, false);
                 bindings.Apply(icon, "ItemIcon");
                 icon.AddComponent<DailyDungeonResultItemIconAdapter>().Configure(runtime, reward.ItemId, reward.Count);
@@ -106,30 +91,11 @@ namespace Zjcs.Presentation.Home
                 }
                 awards.Add(award);
             }
-            var scroll = GetComponentInChildren<DailyDungeonAwardAutoScroll>(true);
-            if (!scroll) throw new InvalidOperationException("The original daily award auto scroll is unbound.");
-            if (awards.Count <= chestCatalog.row.scrollMinCount) scroll.LockDrag();
-            bool scrollStarted = false;
-            for (int i = 0; i < awards.Count; i++)
-            {
-                awards[i].ShowAward();
-                if (!scrollStarted && i + 1 > chestCatalog.row.scrollMinCount)
-                {
-                    scrollStarted = true;
-                    var layout = root.GetComponent<HorizontalOrVerticalLayoutGroup>();
-                    float spacing = layout ? layout.spacing : 0;
-                    scroll.Play(scroll.CalcDurationByStep(((RectTransform)awards[i].transform).rect.height
-                        + spacing, chestCatalog.row.showInterval));
-                }
-                if (chestCatalog.row.showInterval > 0 && i + 1 < awards.Count)
-                    yield return new WaitForSeconds(chestCatalog.row.showInterval);
-            }
+            yield return ShowNativeAwardSlots(awards);
         }
 
         private const string DefaultSpineMaterialPath =
             DailyDungeonChestCatalog.DefaultMaterialPath;
-        private const string DyeSpineMaterialPath =
-            "Dungeons/UI/884_156692/Materials/Spine/SkeletonGraphicDye";
         private readonly Dictionary<Graphic, Material> originalSpineMaterials =
             new Dictionary<Graphic, Material>();
         private readonly Dictionary<Graphic, Material> runtimeSpineMaterials =
@@ -140,9 +106,8 @@ namespace Zjcs.Presentation.Home
 
             BindRuntimeSpineMaterials();
 
-            TMP_Text name = FindNamedComponent<TMP_Text>("PlayerName");
-            if (name != null)
-                name.text = string.IsNullOrWhiteSpace(host.CharacterName) ? "本地玩家" : host.CharacterName;
+            if (NameText != null)
+                SetNativePlayerName(string.IsNullOrWhiteSpace(host.CharacterName) ? "本地玩家" : host.CharacterName);
 
             var portrait = OfficialBattleCharacterPortraits.ForProfile(gameObject,
                 host.DailyDungeonProgression, host.ActiveProfileSlotId, host.SavesRoot);
@@ -180,7 +145,7 @@ namespace Zjcs.Presentation.Home
         private void BindRuntimeSpineMaterials()
         {
             Material defaultTemplate = Resources.Load<Material>(DefaultSpineMaterialPath);
-            Material dyeTemplate = Resources.Load<Material>(DyeSpineMaterialPath);
+            Material dyeTemplate = DyeMaterial;
             if (defaultTemplate == null || defaultTemplate.shader == null
                 || dyeTemplate == null || dyeTemplate.shader == null)
                 throw new InvalidOperationException("Official daily dungeon Windows Spine materials are missing.");

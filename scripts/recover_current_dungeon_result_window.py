@@ -19,17 +19,17 @@ ROOTS=(
 )
 
 
-def recover(work):
-    work=work_directory(work);folder=work/'current-dungeon-result-window-native';source=OfficialSource();recovery,_=open_current_recovery(work)
+def recover(work,*,roots=ROOTS,folder_name='current-dungeon-result-window-native'):
+    work=work_directory(work);folder=work/folder_name;source=OfficialSource();recovery,_=open_current_recovery(work)
     try:
         cache=recovery.cache;checkpoint_path=cache/'native-export-source-manifest.json';checkpoint=json.loads(checkpoint_path.read_bytes())
         if checkpoint['manifest']!=source.version or checkpoint['input_manifest_sha256']!=identity(cache/'source-manifest.json')['sha256'] or checkpoint['code_manifest_sha256']!=identity(source.prepared_path/'code-manifest.json')['sha256']:
             raise ValueError('Current native result-window checkpoint differs')
-        needed={'ExportedProject/Assets/'+relative+suffix for _,_,relative in ROOTS for suffix in ('','.meta')}
+        needed={'ExportedProject/Assets/'+relative+suffix for _,_,relative in roots for suffix in ('','.meta')}
         verified={r['path']:r['sha256'] for r in checkpoint['outputs'] if r['path'] in needed}
         if needed!=verified.keys():raise ValueError('Export the missing current result-window inputs: '+str(sorted(needed-verified.keys())))
         recovery.native_verified=verified
-        index_path=cache/'component-fields-all/source-manifest.json';wanted={bundle for _,bundle,_ in ROOTS};selected_path=folder/'component-index.json';folder.mkdir(exist_ok=True)
+        index_path=cache/'component-fields-all/source-manifest.json';wanted={bundle for _,bundle,_ in roots};selected_path=folder/'component-index.json';folder.mkdir(exist_ok=True)
         selected=json.loads(selected_path.read_bytes()) if selected_path.is_file() else None
         if selected is None or selected['source']!=identity(index_path):
             reader=ComponentRecords(index_path);records=[row for row in reader.selected(lambda _:True) if row['bundle'] in wanted]
@@ -40,7 +40,7 @@ def recover(work):
         recovery.proof=dict(manifest=source.version,apk_sha256=source.apk_sha256,generator=identity(Path(__file__).resolve()),prefabs=[],
                             component_cache=identity(selected_path),native_checkpoint=identity(checkpoint_path),global_export_complete=False,
                             scope='Each selected current native root is verified against its checkpoint and original APK/CDN hierarchy; global export completion is not asserted. Runtime porting and installation remain pending.')
-        for name,bundle,relative in ROOTS:
+        for name,bundle,relative in roots:
             original,=[pointer.deref() for address,pointer in recovery.apk.container(bundle) if address=='Assets/'+relative and pointer.deref().type.name=='GameObject']
             path=recovery.native/relative;docs=documents(path.read_text('utf-8-sig'))
             native_root,=[key for key,row in docs.items() if 'GameObject' in row and row['GameObject']['m_Name']==name

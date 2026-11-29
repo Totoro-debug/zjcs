@@ -41,7 +41,8 @@ def install(work,refresh=False):
     # The code extraction uses namespace directories with a dot in some trees.
     if not original[1].is_file():original[1]=source.prepared_path/'official-code/client-source/AppearanceSystem.SkeletonGraphicAnimSequence.cs'
     source.verify_code_files(original)
-    live_host=ROOT/'unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Prefabs/UI/DailyDungeon/DailyDungeonEndPanelItem.prefab'
+    live_host=ROOT/'unity/Assets/Game/Resources/Dungeons/UI/DailyDungeonEndPanelItem.prefab'
+    if not live_host.is_file():live_host=ROOT/'unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Prefabs/UI/DailyDungeon/DailyDungeonEndPanelItem.prefab'
     sequence_guid=guid(ROOT/'unity/Assets/Game/Runtime/Official/PartnersUI/Detail/SkeletonGraphicAnimSequence.cs.meta')
     sequences=[row['MonoBehaviour'] for row in documents(live_host.read_text('utf-8-sig')).values()
                if 'MonoBehaviour' in row and row['MonoBehaviour'].get('m_Script',{}).get('guid')==sequence_guid]

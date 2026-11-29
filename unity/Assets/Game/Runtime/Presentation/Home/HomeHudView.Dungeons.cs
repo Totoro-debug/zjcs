@@ -1583,7 +1583,7 @@ namespace Zjcs.Presentation.Home
             }
             awardTimes = settlement.AwardTimes;
             dailyDungeonResultPanelAdapter = DailyDungeonResultPanelAdapter.Create(prefab, canvas.transform,
-                DungeonUiBindings);
+                DungeonUiBindings, player => EnsureDailyDungeonPartnerActorUi().BindTree(player));
             dailyDungeonClaimConfirmRoot = dailyDungeonResultPanelAdapter.gameObject;
             dailyDungeonClaimConfirmRoot.name = "GameEndPanelDailyDungeon";
             dailyDungeonClaimConfirmRoot.transform.SetAsLastSibling();

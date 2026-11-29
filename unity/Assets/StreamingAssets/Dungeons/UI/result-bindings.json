@@ -10541,7 +10541,7 @@
               0.0,
               0.0
             ],
-            "file": "Sprites/GuidConflicts/30542fcf26dad2a6fbe5cd3e356c5565/ImgBgYuan-172f98ac0468.png",
+            "file": "Sprites/defaultpackage_assets_image_ui_common/ImgBgYuan-172f98ac0468.png",
             "guid": "e37ab4f93858540db606c1c55be258f0",
             "name": "ImgBgYuan",
             "pivot": [
@@ -11017,7 +11017,7 @@
               0.0,
               0.0
             ],
-            "file": "Sprites/GuidConflicts/30542fcf26dad2a6fbe5cd3e356c5565/ImgBgYuan-172f98ac0468.png",
+            "file": "Sprites/defaultpackage_assets_image_ui_common/ImgBgYuan-172f98ac0468.png",
             "guid": "e37ab4f93858540db606c1c55be258f0",
             "name": "ImgBgYuan",
             "pivot": [
@@ -11148,7 +11148,6 @@
           "type": 0
         }
       ],
-      "layoutJson": "{\"layouts\": [{\"path\": \"0/0/1/0\", \"objects\": [\"DailyDungeonEndPanelItem\", \"Content\", \"Chest\", \"RewardContent\", \"ViewContent\"], \"type\": \"RectMask2D\", \"enabled\": true, \"padding\": [-100.0, 0.0, -100.0, 0.0], \"softness\": [0, 22]}, {\"path\": \"0/0/1/0/0\", \"objects\": [\"DailyDungeonEndPanelItem\", \"Content\", \"Chest\", \"RewardContent\", \"ViewContent\", \"RewardGo\"], \"type\": \"VerticalLayoutGroup\", \"enabled\": true, \"padding\": [0, 0, 0, 0], \"alignment\": 0, \"layoutSpacing\": 0.0, \"flags\": [1, 0, 1, 0, 0, 0, 1]}, {\"path\": \"0/0/1/0/0\", \"objects\": [\"DailyDungeonEndPanelItem\", \"Content\", \"Chest\", \"RewardContent\", \"ViewContent\", \"RewardGo\"], \"type\": \"ContentSizeFitter\", \"enabled\": true, \"fit\": [0, 2]}, {\"path\": \"0/2\", \"objects\": [\"DailyDungeonEndPanelItem\", \"Content\", \"GoLayout\"], \"type\": \"VerticalLayoutGroup\", \"enabled\": true, \"padding\": [0, 0, 12, 0], \"alignment\": 1, \"layoutSpacing\": 17.0, \"flags\": [0, 0, 0, 0, 0, 0, 0]}], \"scrolls\": [], \"buttons\": []}",
       "layouts": [
         {
           "enabled": true,
@@ -11247,7 +11246,20 @@
           "type": "VerticalLayoutGroup"
         }
       ],
-      "localizations": [],
+      "localizations": [
+        {
+          "enabled": true,
+          "key": "",
+          "objects": [
+            "DailyDungeonEndPanelItem",
+            "Content",
+            "GoLayout",
+            "PlayerName"
+          ],
+          "path": "0/2/0"
+        }
+      ],
+      "manifest": "911_156995",
       "name": "DailyDungeonEndPanelItem",
       "popup": null,
       "privateDetail": null,

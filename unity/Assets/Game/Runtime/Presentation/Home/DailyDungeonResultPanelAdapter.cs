@@ -18,6 +18,7 @@ namespace Zjcs.Presentation.Home
         }
 
         private HomeFeatureRuntime host;
+        private Action<GameObject> bindPlayerUi;
         private DailyDungeonUiBindingModule uiBindings;
         private DailyDungeonSettlementHudModel model;
         private Action claim;
@@ -36,11 +37,12 @@ namespace Zjcs.Presentation.Home
         private DailyDungeonResultPlayerRowAdapter playerRow;
 
         public static DailyDungeonResultPanelAdapter Create(GameObject prefab, Transform parent,
-            DailyDungeonUiBindingModule bindings)
+            DailyDungeonUiBindingModule bindings, Action<GameObject> bindPlayer)
         {
             if (prefab == null) throw new ArgumentNullException(nameof(prefab));
             if (parent == null) throw new ArgumentNullException(nameof(parent));
             if (bindings == null) throw new ArgumentNullException(nameof(bindings));
+            if (bindPlayer == null) throw new ArgumentNullException(nameof(bindPlayer));
 
             var staging = new GameObject("DailyDungeonResultStaging", typeof(RectTransform));
             staging.SetActive(false);
@@ -62,6 +64,7 @@ namespace Zjcs.Presentation.Home
             }
             instance.transform.SetParent(parent, false);
             adapter.uiBindings = bindings;
+            adapter.bindPlayerUi = bindPlayer;
             bindings.Apply(instance, "GameEndPanelDailyDungeon");
             UnityEngine.Object.Destroy(staging);
             return adapter;
@@ -159,12 +162,13 @@ namespace Zjcs.Presentation.Home
 
             Transform playerSlot = FindPath(transform, "Content/WinObj/Content/PlayerTeam");
             GameObject playerPrefab = Resources.Load<GameObject>(
-                "Dungeons/UI/884_156692/Native/Prefabs/UI/DailyDungeon/DailyDungeonEndPanelItem");
+                DailyDungeonResultPlayerRowAdapter.ResourcePath);
             if (playerSlot != null && playerPrefab != null)
             {
                 ClearChildren(playerSlot);
                 GameObject player = UnityEngine.Object.Instantiate(playerPrefab, playerSlot, false);
                 uiBindings.Apply(player, "DailyDungeonEndPanelItem");
+                bindPlayerUi(player);
                 player.name = "DailyDungeonLocalPlayer";
                 DailyDungeonResultPlayerRowAdapter playerAdapter =
                     player.GetComponent<DailyDungeonResultPlayerRowAdapter>();
