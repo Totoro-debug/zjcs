@@ -1,0 +1,1756 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "generator": {
+    "path": "scripts/prepare_current_dungeon_chests.py",
+    "sha256": "39fc322fa2d363356869a2e1722073eddcb6b72076557eea1fa1392565402329"
+  },
+  "converters": [
+    {
+      "path": "scripts/convert_official_skeletons.py",
+      "sha256": "0fb0a8a61ff0d8405789aa8ca79c62a39c193ac9506029fe2e4afb65765c4ca6"
+    },
+    {
+      "path": "scripts/prepare_partner_native_battle.py",
+      "sha256": "00a9a8949d846b3edbaf44599c6ab0b70a31a201739db8018a715671f64db23d"
+    },
+    {
+      "path": "scripts/prepare_native_character_geometry.py",
+      "sha256": "495ca231d89cfc0f04d3244fd554c018a6b35f7c25694a455c0e085e8ce427f6"
+    },
+    {
+      "path": "scripts/prepare_partner_card_native.py",
+      "sha256": "89f2205c2ee3ac0b21c54bc8705e6f78ddb889add05081e0e9a1d1494ebab7c6"
+    },
+    {
+      "path": "scripts/prepare_current_dungeon_route_resources.py",
+      "sha256": "c14b81bf89dec719d5c0e5a616c77f56da613586272f2ccff656742b9bfdbd04"
+    }
+  ],
+  "inputs": {
+    "cab-d7b98fe21df227624815f1db29b77a16:-2044257441374317939": {
+      "source": {
+        "bundle": "defaultpackage_assets_scriptableconfig_modules_dailydungeon.bundle",
+        "bundle_hash": "69d4c3ef97b29843c8c6d9aa721763f9",
+        "path_id": "-2044257441374317939",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/69d4c3ef97b29843c8c6d9aa721763f9.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 97091,
+        "bundle_sha256": "a367f2b3cb42387fff577d02aa54936b2ea6ddfbfcf7a503997f91a6b4dd0714"
+      },
+      "object_sha256": "69e4d8335dbdc7f523c2a076f67d2546e18165522b8873876ade2ac097c59434"
+    },
+    "cab-1459ea81a9c46f791d23980752a1d57a:-5196610300547952226": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_baoxiang_01.bundle",
+        "bundle_hash": "db049bf7db5f7ed876b10c6154dd80a8",
+        "path_id": "-5196610300547952226",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/db049bf7db5f7ed876b10c6154dd80a8.bundle",
+        "raw_size": 28724,
+        "raw_sha256": "bea7f498f728725a0afe1e0e0e1c20621dcb2d3aaf043b492c46053f4e1c0a36"
+      },
+      "object_sha256": "4ba544718687774d83884d9e83add33e8aeae915fe8b2a8bae6c9e9e7b527a83"
+    },
+    "cab-1459ea81a9c46f791d23980752a1d57a:-4544158713267609504": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_baoxiang_01.bundle",
+        "bundle_hash": "db049bf7db5f7ed876b10c6154dd80a8",
+        "path_id": "-4544158713267609504",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/db049bf7db5f7ed876b10c6154dd80a8.bundle",
+        "raw_size": 28724,
+        "raw_sha256": "bea7f498f728725a0afe1e0e0e1c20621dcb2d3aaf043b492c46053f4e1c0a36"
+      },
+      "object_sha256": "b1de03f655e607d6c25d5c65f220c2ce86d839b9a4255d2762479490c7cc0c47"
+    },
+    "cab-1459ea81a9c46f791d23980752a1d57a:-4529313384409511861": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_baoxiang_01.bundle",
+        "bundle_hash": "db049bf7db5f7ed876b10c6154dd80a8",
+        "path_id": "-4529313384409511861",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/db049bf7db5f7ed876b10c6154dd80a8.bundle",
+        "raw_size": 28724,
+        "raw_sha256": "bea7f498f728725a0afe1e0e0e1c20621dcb2d3aaf043b492c46053f4e1c0a36"
+      },
+      "object_sha256": "7946433daa6cf4d1f789c81c052bad8d8db97b9b1666213db63514aa4fa3dbea"
+    },
+    "cab-1459ea81a9c46f791d23980752a1d57a:672024930225628715": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_baoxiang_01.bundle",
+        "bundle_hash": "db049bf7db5f7ed876b10c6154dd80a8",
+        "path_id": "672024930225628715",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/db049bf7db5f7ed876b10c6154dd80a8.bundle",
+        "raw_size": 28724,
+        "raw_sha256": "bea7f498f728725a0afe1e0e0e1c20621dcb2d3aaf043b492c46053f4e1c0a36"
+      },
+      "object_sha256": "2dee26a1061bf0f9ef80c8211b713e503ee27857743f82e50ea2f952193829da"
+    },
+    "cab-1459ea81a9c46f791d23980752a1d57a:-7788774327399674795": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_baoxiang_01.bundle",
+        "bundle_hash": "db049bf7db5f7ed876b10c6154dd80a8",
+        "path_id": "-7788774327399674795",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/db049bf7db5f7ed876b10c6154dd80a8.bundle",
+        "raw_size": 28724,
+        "raw_sha256": "bea7f498f728725a0afe1e0e0e1c20621dcb2d3aaf043b492c46053f4e1c0a36"
+      },
+      "object_sha256": "1db54f858f96ba3e4029b74d15566200ad25f74ff5dec14250fdd77004519d8f"
+    },
+    "cab-1459ea81a9c46f791d23980752a1d57a:-2134980323444458201": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_baoxiang_01.bundle",
+        "bundle_hash": "db049bf7db5f7ed876b10c6154dd80a8",
+        "path_id": "-2134980323444458201",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/db049bf7db5f7ed876b10c6154dd80a8.bundle",
+        "raw_size": 28724,
+        "raw_sha256": "bea7f498f728725a0afe1e0e0e1c20621dcb2d3aaf043b492c46053f4e1c0a36"
+      },
+      "object_sha256": "cf8fe561f9e6b0349c21e63c71a4fdc28e9b5db800713e37dcd22f67ae303fb1"
+    },
+    "cab-e3572ed564a206e769d29d969e5563b0:-6550414021708048938": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_baoxiang_02.bundle",
+        "bundle_hash": "5141752f5f62262809619ba87f5ae3ff",
+        "path_id": "-6550414021708048938",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/5141752f5f62262809619ba87f5ae3ff.bundle",
+        "raw_size": 34126,
+        "raw_sha256": "d2ad9218e56469ec71d9871167b91ddbe6d5fc6be7b9f86a0cd40474456cd752"
+      },
+      "object_sha256": "089dd70babbcbf4007ae528e1ef6720beeab50933ed7b11f37e3462ae147a0bc"
+    },
+    "cab-e3572ed564a206e769d29d969e5563b0:8042104474597448580": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_baoxiang_02.bundle",
+        "bundle_hash": "5141752f5f62262809619ba87f5ae3ff",
+        "path_id": "8042104474597448580",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/5141752f5f62262809619ba87f5ae3ff.bundle",
+        "raw_size": 34126,
+        "raw_sha256": "d2ad9218e56469ec71d9871167b91ddbe6d5fc6be7b9f86a0cd40474456cd752"
+      },
+      "object_sha256": "6f8a35ec384c62f661c46e7b1fb23b6156d75a33a49af2882062f5f5585d962a"
+    },
+    "cab-e3572ed564a206e769d29d969e5563b0:2518941877834261618": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_baoxiang_02.bundle",
+        "bundle_hash": "5141752f5f62262809619ba87f5ae3ff",
+        "path_id": "2518941877834261618",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/5141752f5f62262809619ba87f5ae3ff.bundle",
+        "raw_size": 34126,
+        "raw_sha256": "d2ad9218e56469ec71d9871167b91ddbe6d5fc6be7b9f86a0cd40474456cd752"
+      },
+      "object_sha256": "36f19c0e11f4f92ed1ec13abc7370f815df2adfb4c607c209c20069302acb3bd"
+    },
+    "cab-e3572ed564a206e769d29d969e5563b0:1887042128329195823": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_baoxiang_02.bundle",
+        "bundle_hash": "5141752f5f62262809619ba87f5ae3ff",
+        "path_id": "1887042128329195823",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/5141752f5f62262809619ba87f5ae3ff.bundle",
+        "raw_size": 34126,
+        "raw_sha256": "d2ad9218e56469ec71d9871167b91ddbe6d5fc6be7b9f86a0cd40474456cd752"
+      },
+      "object_sha256": "1aa57844e55c0777517cd409ab5f4fbaa1efcd1585890ab4ffe21468ee455fda"
+    },
+    "cab-e3572ed564a206e769d29d969e5563b0:-5268631106591622603": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_baoxiang_02.bundle",
+        "bundle_hash": "5141752f5f62262809619ba87f5ae3ff",
+        "path_id": "-5268631106591622603",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/5141752f5f62262809619ba87f5ae3ff.bundle",
+        "raw_size": 34126,
+        "raw_sha256": "d2ad9218e56469ec71d9871167b91ddbe6d5fc6be7b9f86a0cd40474456cd752"
+      },
+      "object_sha256": "01c7804a905b89c6236379a2f203286db5ff33a5b81367a631734a77249238cb"
+    },
+    "cab-e3572ed564a206e769d29d969e5563b0:237970510160495843": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_baoxiang_02.bundle",
+        "bundle_hash": "5141752f5f62262809619ba87f5ae3ff",
+        "path_id": "237970510160495843",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/5141752f5f62262809619ba87f5ae3ff.bundle",
+        "raw_size": 34126,
+        "raw_sha256": "d2ad9218e56469ec71d9871167b91ddbe6d5fc6be7b9f86a0cd40474456cd752"
+      },
+      "object_sha256": "7df8cfd05cb03bebe6177f9c7b19acae7413f201e5b86ef6e235f8538847f377"
+    },
+    "cab-7a9bc2a5fe5eca8f9cb337cbf2864b63:-772696507678361346": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_baoxiang_03.bundle",
+        "bundle_hash": "58930a4b53cbd787bd358e0015062c48",
+        "path_id": "-772696507678361346",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/58930a4b53cbd787bd358e0015062c48.bundle",
+        "raw_size": 41247,
+        "raw_sha256": "bef75ccc45d59852198e7fa6bf37330dc89e365bdd6f61348a3fa13d1178a3ff"
+      },
+      "object_sha256": "e23f0669241d763c8b87d44fb947fe1de6279191ddcc4aad0dd17c6bc074a23a"
+    },
+    "cab-7a9bc2a5fe5eca8f9cb337cbf2864b63:-4021758944811308565": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_baoxiang_03.bundle",
+        "bundle_hash": "58930a4b53cbd787bd358e0015062c48",
+        "path_id": "-4021758944811308565",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/58930a4b53cbd787bd358e0015062c48.bundle",
+        "raw_size": 41247,
+        "raw_sha256": "bef75ccc45d59852198e7fa6bf37330dc89e365bdd6f61348a3fa13d1178a3ff"
+      },
+      "object_sha256": "cf5520d425f9806705bf342a2e80a949f3a27926bbf12550f18a94f3af5056ad"
+    },
+    "cab-7a9bc2a5fe5eca8f9cb337cbf2864b63:5839695956125675540": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_baoxiang_03.bundle",
+        "bundle_hash": "58930a4b53cbd787bd358e0015062c48",
+        "path_id": "5839695956125675540",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/58930a4b53cbd787bd358e0015062c48.bundle",
+        "raw_size": 41247,
+        "raw_sha256": "bef75ccc45d59852198e7fa6bf37330dc89e365bdd6f61348a3fa13d1178a3ff"
+      },
+      "object_sha256": "47f0091d9e4b263da868762acd15d56c37cb6cbf41b93d363e13ac0930999243"
+    },
+    "cab-7a9bc2a5fe5eca8f9cb337cbf2864b63:2671512454316082916": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_baoxiang_03.bundle",
+        "bundle_hash": "58930a4b53cbd787bd358e0015062c48",
+        "path_id": "2671512454316082916",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/58930a4b53cbd787bd358e0015062c48.bundle",
+        "raw_size": 41247,
+        "raw_sha256": "bef75ccc45d59852198e7fa6bf37330dc89e365bdd6f61348a3fa13d1178a3ff"
+      },
+      "object_sha256": "023999afeb7b34882970148b79b626ad13d6c5055d24415d80f40ddcfa465755"
+    },
+    "cab-7a9bc2a5fe5eca8f9cb337cbf2864b63:-900502813310835774": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_baoxiang_03.bundle",
+        "bundle_hash": "58930a4b53cbd787bd358e0015062c48",
+        "path_id": "-900502813310835774",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/58930a4b53cbd787bd358e0015062c48.bundle",
+        "raw_size": 41247,
+        "raw_sha256": "bef75ccc45d59852198e7fa6bf37330dc89e365bdd6f61348a3fa13d1178a3ff"
+      },
+      "object_sha256": "f2bbec922da230a3441896fd385418f00d603058cb65e79d079171c60eaab779"
+    },
+    "cab-7a9bc2a5fe5eca8f9cb337cbf2864b63:-9092637962932497962": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_baoxiang_03.bundle",
+        "bundle_hash": "58930a4b53cbd787bd358e0015062c48",
+        "path_id": "-9092637962932497962",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/58930a4b53cbd787bd358e0015062c48.bundle",
+        "raw_size": 41247,
+        "raw_sha256": "bef75ccc45d59852198e7fa6bf37330dc89e365bdd6f61348a3fa13d1178a3ff"
+      },
+      "object_sha256": "eed5735169e500b7f622e17ce71e4b0a1fde3931b2ddd73d69a5414a32580e2a"
+    },
+    "cab-aa759bb362f958b601e0982a63d2a387:-1214379280799784828": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_baoxiang_04.bundle",
+        "bundle_hash": "af8e157ee889a35c37b8956c49733904",
+        "path_id": "-1214379280799784828",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/af8e157ee889a35c37b8956c49733904.bundle",
+        "raw_size": 45496,
+        "raw_sha256": "b48e7e9780eebe50c41e5eb82901b09b286013b8646cd2a423b15a3b163a5f1c"
+      },
+      "object_sha256": "73ee3d5310713ce9d9f0a267e7ddedde52fddfd80a7747e7bcf6872ca332efe3"
+    },
+    "cab-aa759bb362f958b601e0982a63d2a387:-8144272301203934865": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_baoxiang_04.bundle",
+        "bundle_hash": "af8e157ee889a35c37b8956c49733904",
+        "path_id": "-8144272301203934865",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/af8e157ee889a35c37b8956c49733904.bundle",
+        "raw_size": 45496,
+        "raw_sha256": "b48e7e9780eebe50c41e5eb82901b09b286013b8646cd2a423b15a3b163a5f1c"
+      },
+      "object_sha256": "8fdcac0d08e49ea36745379395d6301391da6ffe44ee1d87541e41c20e32154e"
+    },
+    "cab-aa759bb362f958b601e0982a63d2a387:-1863075043478524874": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_baoxiang_04.bundle",
+        "bundle_hash": "af8e157ee889a35c37b8956c49733904",
+        "path_id": "-1863075043478524874",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/af8e157ee889a35c37b8956c49733904.bundle",
+        "raw_size": 45496,
+        "raw_sha256": "b48e7e9780eebe50c41e5eb82901b09b286013b8646cd2a423b15a3b163a5f1c"
+      },
+      "object_sha256": "e5a4691b489c1f43dcb61437ac466c9eae78d09deababa7242b3948e638ea0ec"
+    },
+    "cab-aa759bb362f958b601e0982a63d2a387:1211484540291299259": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_baoxiang_04.bundle",
+        "bundle_hash": "af8e157ee889a35c37b8956c49733904",
+        "path_id": "1211484540291299259",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/af8e157ee889a35c37b8956c49733904.bundle",
+        "raw_size": 45496,
+        "raw_sha256": "b48e7e9780eebe50c41e5eb82901b09b286013b8646cd2a423b15a3b163a5f1c"
+      },
+      "object_sha256": "c106d89f45e926dfd3f2a9ef06deb2a35708d67a29c12194df4ee9e12a863a4d"
+    },
+    "cab-aa759bb362f958b601e0982a63d2a387:-5525059876352867814": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_baoxiang_04.bundle",
+        "bundle_hash": "af8e157ee889a35c37b8956c49733904",
+        "path_id": "-5525059876352867814",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/af8e157ee889a35c37b8956c49733904.bundle",
+        "raw_size": 45496,
+        "raw_sha256": "b48e7e9780eebe50c41e5eb82901b09b286013b8646cd2a423b15a3b163a5f1c"
+      },
+      "object_sha256": "99c3030882f7186ca3dfd9e807feefb9acd448ead4f5f0f82f375517f0b502df"
+    },
+    "cab-aa759bb362f958b601e0982a63d2a387:3067603400376640227": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_baoxiang_04.bundle",
+        "bundle_hash": "af8e157ee889a35c37b8956c49733904",
+        "path_id": "3067603400376640227",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/af8e157ee889a35c37b8956c49733904.bundle",
+        "raw_size": 45496,
+        "raw_sha256": "b48e7e9780eebe50c41e5eb82901b09b286013b8646cd2a423b15a3b163a5f1c"
+      },
+      "object_sha256": "691dcd679c0f74141f3f64c7fa39e79407129d0bce4bc381750e5d6f5eb2a3ab"
+    }
+  },
+  "chests": [
+    {
+      "chestId": 1,
+      "resource": "Dungeons/Chests/map_baoXiang_01",
+      "source": "Assets/AppearanceAssets/Map/map_baoXiang_01/map_baoXiang_01_SkeletonData.asset",
+      "guid": "199ca4d2fd83e8bb5a86342d9739cfca",
+      "animations": [
+        "close_loop",
+        "open_01",
+        "open_loop"
+      ],
+      "binary_sha256": "f75fdba9453396c09ce9a3423a4e2377781834cc119781fdd3c2bab2ae9f8491",
+      "scale": 0.009999999776482582,
+      "defaultMix": 0.20000000298023224,
+      "bones": 4,
+      "slots": 4,
+      "reference_binary": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-chests/reference/map_baoXiang_01.skel.bytes",
+        "sha256": "f75fdba9453396c09ce9a3423a4e2377781834cc119781fdd3c2bab2ae9f8491"
+      },
+      "reference_atlas": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-chests/reference/map_baoXiang_01.atlas.txt",
+        "sha256": "f6c5fe4d0f585c1de18fd28a11d8ec308065ded140c86c4ba5b0766bf27cd47d"
+      }
+    },
+    {
+      "chestId": 2,
+      "resource": "Dungeons/Chests/map_baoXiang_02",
+      "source": "Assets/AppearanceAssets/Map/map_baoXiang_02/map_baoXiang_02_SkeletonData.asset",
+      "guid": "10cde7ce1a8d010bf4fdb00e47af945f",
+      "animations": [
+        "close_loop",
+        "open_01",
+        "open_loop"
+      ],
+      "binary_sha256": "b50f05139f32c546d0044c10d4e1f82a9a1cb822708e9f84dcfa2c056634ad99",
+      "scale": 0.009999999776482582,
+      "defaultMix": 0.20000000298023224,
+      "bones": 4,
+      "slots": 4,
+      "reference_binary": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-chests/reference/map_baoXiang_02.skel.bytes",
+        "sha256": "b50f05139f32c546d0044c10d4e1f82a9a1cb822708e9f84dcfa2c056634ad99"
+      },
+      "reference_atlas": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-chests/reference/map_baoXiang_02.atlas.txt",
+        "sha256": "63820b7d6454e496a53f90540b31aac49532a6172257f2e3f08f02859ec56db3"
+      }
+    },
+    {
+      "chestId": 3,
+      "resource": "Dungeons/Chests/map_baoXiang_03",
+      "source": "Assets/AppearanceAssets/Map/map_baoXiang_03/map_baoXiang_03_SkeletonData.asset",
+      "guid": "2bae925980ea091a7e24189c050ee724",
+      "animations": [
+        "close_loop",
+        "open_01",
+        "open_loop"
+      ],
+      "binary_sha256": "3eaa9888be5483f604c25e78c88bf9b729c83db62fceba97b10f1ac05105d564",
+      "scale": 0.009999999776482582,
+      "defaultMix": 0.20000000298023224,
+      "bones": 4,
+      "slots": 4,
+      "reference_binary": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-chests/reference/map_baoXiang_03.skel.bytes",
+        "sha256": "3eaa9888be5483f604c25e78c88bf9b729c83db62fceba97b10f1ac05105d564"
+      },
+      "reference_atlas": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-chests/reference/map_baoXiang_03.atlas.txt",
+        "sha256": "f0a00fe4707854f37a1dc586762398308b37d1ab966b486f0e7035e5147d093f"
+      }
+    },
+    {
+      "chestId": 4,
+      "resource": "Dungeons/Chests/map_baoXiang_04",
+      "source": "Assets/AppearanceAssets/Map/map_baoXiang_04/map_baoXiang_04_SkeletonData.asset",
+      "guid": "fdbe5b33c4edc4ea6642681ae54627e7",
+      "animations": [
+        "close_loop",
+        "open_01",
+        "open_loop"
+      ],
+      "binary_sha256": "92e343c8ff38bec7f8b9ec5a2c6b19eabf57c4c72521761e017f8dad6893ea14",
+      "scale": 0.009999999776482582,
+      "defaultMix": 0.20000000298023224,
+      "bones": 4,
+      "slots": 4,
+      "reference_binary": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-chests/reference/map_baoXiang_04.skel.bytes",
+        "sha256": "92e343c8ff38bec7f8b9ec5a2c6b19eabf57c4c72521761e017f8dad6893ea14"
+      },
+      "reference_atlas": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-chests/reference/map_baoXiang_04.atlas.txt",
+        "sha256": "cd618279da5e2d4740cdc4438a7cdecec537401070cf604e79ed373f81983fdc"
+      }
+    }
+  ],
+  "textures": [
+    {
+      "chestId": 1,
+      "source": {
+        "source": {
+          "bundle": "defaultpackage_assets_appearanceassets_map_map_baoxiang_01.bundle",
+          "bundle_hash": "db049bf7db5f7ed876b10c6154dd80a8",
+          "path_id": "-2134980323444458201",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/db049bf7db5f7ed876b10c6154dd80a8.bundle",
+          "raw_size": 28724,
+          "raw_sha256": "bea7f498f728725a0afe1e0e0e1c20621dcb2d3aaf043b492c46053f4e1c0a36"
+        },
+        "object_sha256": "cf8fe561f9e6b0349c21e63c71a4fdc28e9b5db800713e37dcd22f67ae303fb1"
+      },
+      "output": "unity/Assets/Official/Dungeons/Chests/Textures/map_baoXiang_01.asset",
+      "width": 136,
+      "height": 256,
+      "mips": 1,
+      "windows": {
+        "source": {
+          "input": "inputs/DefaultPackage/defaultpackage_assets_appearanceassets_map_map_baoxiang_01.bundle",
+          "cab": "CAB-1459ea81a9c46f791d23980752a1d57a",
+          "path_id": "-2134980323444458201",
+          "type": "Texture2D",
+          "object_sha256": "cf8fe561f9e6b0349c21e63c71a4fdc28e9b5db800713e37dcd22f67ae303fb1",
+          "name": "map_baoXiang_01",
+          "width": 136,
+          "height": 256,
+          "format": 48,
+          "format_name": "ASTC_RGB_4x4",
+          "mips": 1,
+          "images": 1,
+          "dimension": 2,
+          "stripped": 0
+        },
+        "generator_sha256": "56697a503021614dfd26553e035ad16485db6effefbd17d94583531c15736af7",
+        "original_fields": {
+          "m_Name": "map_baoXiang_01",
+          "m_ForcedFallbackFormat": 4,
+          "m_DownscaleFallback": false,
+          "m_IsAlphaChannelOptional": false,
+          "m_Width": 136,
+          "m_Height": 256,
+          "m_CompleteImageSize": 34816,
+          "m_MipsStripped": 0,
+          "m_TextureFormat": 48,
+          "m_MipCount": 1,
+          "m_IsReadable": false,
+          "m_IsPreProcessed": false,
+          "m_IgnoreMipmapLimit": false,
+          "m_MipmapLimitGroupName": "",
+          "m_StreamingMipmaps": false,
+          "m_StreamingMipmapsPriority": 0,
+          "m_ImageCount": 1,
+          "m_TextureDimension": 2,
+          "m_TextureSettings": {
+            "m_FilterMode": 1,
+            "m_Aniso": 1,
+            "m_MipBias": 0.0,
+            "m_WrapU": 1,
+            "m_WrapV": 1,
+            "m_WrapW": 0
+          },
+          "m_LightmapFormat": 0,
+          "m_ColorSpace": 1,
+          "m_PlatformBlob": [],
+          "m_StreamData": {
+            "offset": 0,
+            "size": 34816,
+            "path": "archive:/CAB-1459ea81a9c46f791d23980752a1d57a/CAB-1459ea81a9c46f791d23980752a1d57a.resS"
+          }
+        },
+        "native_format": 4,
+        "profile": "LDR_SRGB",
+        "guid": "9acc9e59a49c34acce20e64eec6071dc",
+        "file_id": 2800000,
+        "pixels_sha256": "abd996326d8b89afd1cbe4e1f333e57f4ba937dfdbbb62f49183d7fb85508347",
+        "pixel_bytes": 139264,
+        "mips": [
+          {
+            "level": 0,
+            "width": 136,
+            "height": 256,
+            "astc_offset": 0,
+            "astc_size": 34816,
+            "astc_sha256": "741feb3f5f250144d2aeb048785dbfbd173c3c3a8360a1f70325ae1a2747972c",
+            "rgba_offset": 0,
+            "rgba_size": 139264,
+            "rgba_sha256": "abd996326d8b89afd1cbe4e1f333e57f4ba937dfdbbb62f49183d7fb85508347",
+            "face": 0,
+            "source_face_offset": 0,
+            "native_offset": 0
+          }
+        ],
+        "outputs": [
+          {
+            "path": "Assets/Textures/ef/ef9bef94956197e434bcd2febf75ae87f4f86701fb3622f6fa99df5d255d16d1.asset",
+            "bytes": 279462,
+            "sha256": "d90c4a5d236817c872b97b63f82be37914cd86d3899fd2e76f257e5062049355"
+          },
+          {
+            "path": "Assets/Textures/ef/ef9bef94956197e434bcd2febf75ae87f4f86701fb3622f6fa99df5d255d16d1.asset.meta",
+            "bytes": 185,
+            "sha256": "c4b86aeb3e1d0268972b2d6a792c6e9ead1e0c90de8fcb97a0f0294417ee6bfe"
+          }
+        ]
+      },
+      "previous_meta": {
+        "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Chests/map_baoXiang_01.png.meta",
+        "sha256": "c8496287afd0d24946519fedf2b1cf7bed44accf79b61c9cd3e8a6b6c7da8084"
+      }
+    },
+    {
+      "chestId": 2,
+      "source": {
+        "source": {
+          "bundle": "defaultpackage_assets_appearanceassets_map_map_baoxiang_02.bundle",
+          "bundle_hash": "5141752f5f62262809619ba87f5ae3ff",
+          "path_id": "237970510160495843",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/5141752f5f62262809619ba87f5ae3ff.bundle",
+          "raw_size": 34126,
+          "raw_sha256": "d2ad9218e56469ec71d9871167b91ddbe6d5fc6be7b9f86a0cd40474456cd752"
+        },
+        "object_sha256": "7df8cfd05cb03bebe6177f9c7b19acae7413f201e5b86ef6e235f8538847f377"
+      },
+      "output": "unity/Assets/Official/Dungeons/Chests/Textures/map_baoXiang_02.asset",
+      "width": 148,
+      "height": 284,
+      "mips": 1,
+      "windows": {
+        "source": {
+          "input": "inputs/DefaultPackage/defaultpackage_assets_appearanceassets_map_map_baoxiang_02.bundle",
+          "cab": "CAB-e3572ed564a206e769d29d969e5563b0",
+          "path_id": "237970510160495843",
+          "type": "Texture2D",
+          "object_sha256": "7df8cfd05cb03bebe6177f9c7b19acae7413f201e5b86ef6e235f8538847f377",
+          "name": "map_baoXiang_02",
+          "width": 148,
+          "height": 284,
+          "format": 48,
+          "format_name": "ASTC_RGB_4x4",
+          "mips": 1,
+          "images": 1,
+          "dimension": 2,
+          "stripped": 0
+        },
+        "generator_sha256": "56697a503021614dfd26553e035ad16485db6effefbd17d94583531c15736af7",
+        "original_fields": {
+          "m_Name": "map_baoXiang_02",
+          "m_ForcedFallbackFormat": 4,
+          "m_DownscaleFallback": false,
+          "m_IsAlphaChannelOptional": false,
+          "m_Width": 148,
+          "m_Height": 284,
+          "m_CompleteImageSize": 42032,
+          "m_MipsStripped": 0,
+          "m_TextureFormat": 48,
+          "m_MipCount": 1,
+          "m_IsReadable": false,
+          "m_IsPreProcessed": false,
+          "m_IgnoreMipmapLimit": false,
+          "m_MipmapLimitGroupName": "",
+          "m_StreamingMipmaps": false,
+          "m_StreamingMipmapsPriority": 0,
+          "m_ImageCount": 1,
+          "m_TextureDimension": 2,
+          "m_TextureSettings": {
+            "m_FilterMode": 1,
+            "m_Aniso": 1,
+            "m_MipBias": 0.0,
+            "m_WrapU": 1,
+            "m_WrapV": 1,
+            "m_WrapW": 0
+          },
+          "m_LightmapFormat": 0,
+          "m_ColorSpace": 1,
+          "m_PlatformBlob": [],
+          "m_StreamData": {
+            "offset": 0,
+            "size": 42032,
+            "path": "archive:/CAB-e3572ed564a206e769d29d969e5563b0/CAB-e3572ed564a206e769d29d969e5563b0.resS"
+          }
+        },
+        "native_format": 4,
+        "profile": "LDR_SRGB",
+        "guid": "b707ffc76bdc2db99c875875a650e1ae",
+        "file_id": 2800000,
+        "pixels_sha256": "252cc63669c54a578fdd7cf5519c9f69da80220dc8286fa9ba0599f04494e36f",
+        "pixel_bytes": 168128,
+        "mips": [
+          {
+            "level": 0,
+            "width": 148,
+            "height": 284,
+            "astc_offset": 0,
+            "astc_size": 42032,
+            "astc_sha256": "981c440e64bf903f3476c0b30d8135a014f0f00dd98db83c4d868118cd5e3177",
+            "rgba_offset": 0,
+            "rgba_size": 168128,
+            "rgba_sha256": "252cc63669c54a578fdd7cf5519c9f69da80220dc8286fa9ba0599f04494e36f",
+            "face": 0,
+            "source_face_offset": 0,
+            "native_offset": 0
+          }
+        ],
+        "outputs": [
+          {
+            "path": "Assets/Textures/1b/1b7da7ea3d25862937da701389136af13f013045ddabdafc0c91844c3b6b640e.asset",
+            "bytes": 337190,
+            "sha256": "07eaa366f581c34e1314e62ce72b51bb5d14671bc130bc381f64e2f515b7ca1b"
+          },
+          {
+            "path": "Assets/Textures/1b/1b7da7ea3d25862937da701389136af13f013045ddabdafc0c91844c3b6b640e.asset.meta",
+            "bytes": 185,
+            "sha256": "4de0584fd516a6ccaf4f7216b0c0bac518c07f79b263e0969d5cd04de13f27e2"
+          }
+        ]
+      },
+      "previous_meta": {
+        "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Chests/map_baoXiang_02.png.meta",
+        "sha256": "b4bea4a5e30599433a34621de2fd0e336f5e61a7ea4fe1838ba3b8e592e5d595"
+      }
+    },
+    {
+      "chestId": 3,
+      "source": {
+        "source": {
+          "bundle": "defaultpackage_assets_appearanceassets_map_map_baoxiang_03.bundle",
+          "bundle_hash": "58930a4b53cbd787bd358e0015062c48",
+          "path_id": "-9092637962932497962",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/58930a4b53cbd787bd358e0015062c48.bundle",
+          "raw_size": 41247,
+          "raw_sha256": "bef75ccc45d59852198e7fa6bf37330dc89e365bdd6f61348a3fa13d1178a3ff"
+        },
+        "object_sha256": "eed5735169e500b7f622e17ce71e4b0a1fde3931b2ddd73d69a5414a32580e2a"
+      },
+      "output": "unity/Assets/Official/Dungeons/Chests/Textures/map_baoXiang_03.asset",
+      "width": 160,
+      "height": 340,
+      "mips": 1,
+      "windows": {
+        "source": {
+          "input": "inputs/DefaultPackage/defaultpackage_assets_appearanceassets_map_map_baoxiang_03.bundle",
+          "cab": "CAB-7a9bc2a5fe5eca8f9cb337cbf2864b63",
+          "path_id": "-9092637962932497962",
+          "type": "Texture2D",
+          "object_sha256": "eed5735169e500b7f622e17ce71e4b0a1fde3931b2ddd73d69a5414a32580e2a",
+          "name": "map_baoXiang_03",
+          "width": 160,
+          "height": 340,
+          "format": 48,
+          "format_name": "ASTC_RGB_4x4",
+          "mips": 1,
+          "images": 1,
+          "dimension": 2,
+          "stripped": 0
+        },
+        "generator_sha256": "56697a503021614dfd26553e035ad16485db6effefbd17d94583531c15736af7",
+        "original_fields": {
+          "m_Name": "map_baoXiang_03",
+          "m_ForcedFallbackFormat": 4,
+          "m_DownscaleFallback": false,
+          "m_IsAlphaChannelOptional": false,
+          "m_Width": 160,
+          "m_Height": 340,
+          "m_CompleteImageSize": 54400,
+          "m_MipsStripped": 0,
+          "m_TextureFormat": 48,
+          "m_MipCount": 1,
+          "m_IsReadable": false,
+          "m_IsPreProcessed": false,
+          "m_IgnoreMipmapLimit": false,
+          "m_MipmapLimitGroupName": "",
+          "m_StreamingMipmaps": false,
+          "m_StreamingMipmapsPriority": 0,
+          "m_ImageCount": 1,
+          "m_TextureDimension": 2,
+          "m_TextureSettings": {
+            "m_FilterMode": 1,
+            "m_Aniso": 1,
+            "m_MipBias": 0.0,
+            "m_WrapU": 1,
+            "m_WrapV": 1,
+            "m_WrapW": 0
+          },
+          "m_LightmapFormat": 0,
+          "m_ColorSpace": 1,
+          "m_PlatformBlob": [],
+          "m_StreamData": {
+            "offset": 0,
+            "size": 54400,
+            "path": "archive:/CAB-7a9bc2a5fe5eca8f9cb337cbf2864b63/CAB-7a9bc2a5fe5eca8f9cb337cbf2864b63.resS"
+          }
+        },
+        "native_format": 4,
+        "profile": "LDR_SRGB",
+        "guid": "50b6e28835579a9a758658a09fb1e900",
+        "file_id": 2800000,
+        "pixels_sha256": "36f8e2a363dac7d2e7e465628ae4c3272e238ee1331ffd409a2b079bbe9c5614",
+        "pixel_bytes": 217600,
+        "mips": [
+          {
+            "level": 0,
+            "width": 160,
+            "height": 340,
+            "astc_offset": 0,
+            "astc_size": 54400,
+            "astc_sha256": "50bfc8573a11fc109cfaa7bbe2a5942feaecadc89d55f4bce6525432e53a2d22",
+            "rgba_offset": 0,
+            "rgba_size": 217600,
+            "rgba_sha256": "36f8e2a363dac7d2e7e465628ae4c3272e238ee1331ffd409a2b079bbe9c5614",
+            "face": 0,
+            "source_face_offset": 0,
+            "native_offset": 0
+          }
+        ],
+        "outputs": [
+          {
+            "path": "Assets/Textures/68/68788994d1d9bd715fda785ffefbaedd9e4bc6fb26ba83a7578c2b034a173403.asset",
+            "bytes": 436134,
+            "sha256": "199f875eecdd55c6b937f79cc8d658e632f9621a435041322a90629fd156ac9b"
+          },
+          {
+            "path": "Assets/Textures/68/68788994d1d9bd715fda785ffefbaedd9e4bc6fb26ba83a7578c2b034a173403.asset.meta",
+            "bytes": 185,
+            "sha256": "6cfc974dee4dfae171577256299e226713d996abf5d63b5c7bcfcdc0b4ce747a"
+          }
+        ]
+      },
+      "previous_meta": {
+        "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Chests/map_baoXiang_03.png.meta",
+        "sha256": "6f1d39f591d304a519763c62ae96085180e6a575d977489ef10136b9c1bbc7fc"
+      }
+    },
+    {
+      "chestId": 4,
+      "source": {
+        "source": {
+          "bundle": "defaultpackage_assets_appearanceassets_map_map_baoxiang_04.bundle",
+          "bundle_hash": "af8e157ee889a35c37b8956c49733904",
+          "path_id": "3067603400376640227",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/af8e157ee889a35c37b8956c49733904.bundle",
+          "raw_size": 45496,
+          "raw_sha256": "b48e7e9780eebe50c41e5eb82901b09b286013b8646cd2a423b15a3b163a5f1c"
+        },
+        "object_sha256": "691dcd679c0f74141f3f64c7fa39e79407129d0bce4bc381750e5d6f5eb2a3ab"
+      },
+      "output": "unity/Assets/Official/Dungeons/Chests/Textures/map_baoXiang_04.asset",
+      "width": 160,
+      "height": 368,
+      "mips": 1,
+      "windows": {
+        "source": {
+          "input": "inputs/DefaultPackage/defaultpackage_assets_appearanceassets_map_map_baoxiang_04.bundle",
+          "cab": "CAB-aa759bb362f958b601e0982a63d2a387",
+          "path_id": "3067603400376640227",
+          "type": "Texture2D",
+          "object_sha256": "691dcd679c0f74141f3f64c7fa39e79407129d0bce4bc381750e5d6f5eb2a3ab",
+          "name": "map_baoXiang_04",
+          "width": 160,
+          "height": 368,
+          "format": 48,
+          "format_name": "ASTC_RGB_4x4",
+          "mips": 1,
+          "images": 1,
+          "dimension": 2,
+          "stripped": 0
+        },
+        "generator_sha256": "56697a503021614dfd26553e035ad16485db6effefbd17d94583531c15736af7",
+        "original_fields": {
+          "m_Name": "map_baoXiang_04",
+          "m_ForcedFallbackFormat": 4,
+          "m_DownscaleFallback": false,
+          "m_IsAlphaChannelOptional": false,
+          "m_Width": 160,
+          "m_Height": 368,
+          "m_CompleteImageSize": 58880,
+          "m_MipsStripped": 0,
+          "m_TextureFormat": 48,
+          "m_MipCount": 1,
+          "m_IsReadable": false,
+          "m_IsPreProcessed": false,
+          "m_IgnoreMipmapLimit": false,
+          "m_MipmapLimitGroupName": "",
+          "m_StreamingMipmaps": false,
+          "m_StreamingMipmapsPriority": 0,
+          "m_ImageCount": 1,
+          "m_TextureDimension": 2,
+          "m_TextureSettings": {
+            "m_FilterMode": 1,
+            "m_Aniso": 1,
+            "m_MipBias": 0.0,
+            "m_WrapU": 1,
+            "m_WrapV": 1,
+            "m_WrapW": 0
+          },
+          "m_LightmapFormat": 0,
+          "m_ColorSpace": 1,
+          "m_PlatformBlob": [],
+          "m_StreamData": {
+            "offset": 0,
+            "size": 58880,
+            "path": "archive:/CAB-aa759bb362f958b601e0982a63d2a387/CAB-aa759bb362f958b601e0982a63d2a387.resS"
+          }
+        },
+        "native_format": 4,
+        "profile": "LDR_SRGB",
+        "guid": "19291cf35638d211a5466975e7dbe134",
+        "file_id": 2800000,
+        "pixels_sha256": "0c8a2e1b96a4b12eca7843b28795f25daab16ab76b7dd6850b250279b63d593a",
+        "pixel_bytes": 235520,
+        "mips": [
+          {
+            "level": 0,
+            "width": 160,
+            "height": 368,
+            "astc_offset": 0,
+            "astc_size": 58880,
+            "astc_sha256": "298468a756d809c2d2881517ba242ae558761c8daf98a8667e2fc532ff5c1262",
+            "rgba_offset": 0,
+            "rgba_size": 235520,
+            "rgba_sha256": "0c8a2e1b96a4b12eca7843b28795f25daab16ab76b7dd6850b250279b63d593a",
+            "face": 0,
+            "source_face_offset": 0,
+            "native_offset": 0
+          }
+        ],
+        "outputs": [
+          {
+            "path": "Assets/Textures/50/50fce1aa73949bb983ff783a14e1de470a6d68febead2e852746eaf01adbf1f1.asset",
+            "bytes": 471974,
+            "sha256": "e7b9647f4ec1c2a64b76b6c2028ea910d734ddab9e85efd8ed9f4138cfcedeff"
+          },
+          {
+            "path": "Assets/Textures/50/50fce1aa73949bb983ff783a14e1de470a6d68febead2e852746eaf01adbf1f1.asset.meta",
+            "bytes": 185,
+            "sha256": "cd564cc5d205ed55411d6a8cfdc7c76271cb08013ddc8326ccc129f8263ff57e"
+          }
+        ]
+      },
+      "previous_meta": {
+        "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Chests/map_baoXiang_04.png.meta",
+        "sha256": "d67acc67c536ba8b793db1285a8fe5a4de5e3121c70960f07b2846da8971099f"
+      }
+    }
+  ],
+  "windows_inputs": {
+    "scripts/prepare_current_partner_native.py": "8e7b7f8aa20d1560fada4147ec290308f1a52522e0cdf77bcdf8f0c262561aa0",
+    "scripts/official_apk.py": "4525f07b1ff359fc52d7c33005833985e4210877bb41219ef03314fcf39571fb",
+    "scripts/official_manifest.py": "1aae5bd86af587511466e17308719c2e6b356be4117942809c7e6ba89e2d7399",
+    ".tools/source-packages/current/911_156995/native-conversion/native-export-source-manifest.json": "088c5b1f776f1a588b80aa3faf9f1eddf0122b42225ceaac623876d213149dd9",
+    ".tools/source-packages/current/911_156995/native-conversion/all-assets/windows-textures/source-manifest.json": "824cbce0b14a01f988f8307e213d88dc8c0f97879abe7a85ca96e9057b0cac52",
+    ".tools/source-packages/current/911_156995/native-conversion/all-assets/windows-shaders/source-manifest.json": "4089ae3dd571fc347e62a7c04de33efa58d45b8a3f27210e266c76c2dae086e2",
+    ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/Materials/Spine/SkeletonGraphicDefault_0.mat": "59e5e7f9486aeb5f25344d1ecbef1d058c0571ebf10a54be0642989568388179"
+  },
+  "windows_dependencies": {
+    "cab-1459ea81a9c46f791d23980752a1d57a:-2134980323444458201": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_baoxiang_01.bundle",
+        "bundle_hash": "db049bf7db5f7ed876b10c6154dd80a8",
+        "path_id": "-2134980323444458201",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/db049bf7db5f7ed876b10c6154dd80a8.bundle",
+        "raw_size": 28724,
+        "raw_sha256": "bea7f498f728725a0afe1e0e0e1c20621dcb2d3aaf043b492c46053f4e1c0a36"
+      },
+      "type": "Texture2D",
+      "original_sha256": "cf8fe561f9e6b0349c21e63c71a4fdc28e9b5db800713e37dcd22f67ae303fb1",
+      "native_path": null,
+      "output": "Converted/ef9bef94956197e4.asset",
+      "guid": "3052444085b0250d92d7b8fd1ea36029",
+      "geometry": null
+    },
+    "cab-e3572ed564a206e769d29d969e5563b0:237970510160495843": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_baoxiang_02.bundle",
+        "bundle_hash": "5141752f5f62262809619ba87f5ae3ff",
+        "path_id": "237970510160495843",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/5141752f5f62262809619ba87f5ae3ff.bundle",
+        "raw_size": 34126,
+        "raw_sha256": "d2ad9218e56469ec71d9871167b91ddbe6d5fc6be7b9f86a0cd40474456cd752"
+      },
+      "type": "Texture2D",
+      "original_sha256": "7df8cfd05cb03bebe6177f9c7b19acae7413f201e5b86ef6e235f8538847f377",
+      "native_path": null,
+      "output": "Converted/1b7da7ea3d258629.asset",
+      "guid": "f18436da33d9b7aceca9c19ecc692bb3",
+      "geometry": null
+    },
+    "cab-7a9bc2a5fe5eca8f9cb337cbf2864b63:-9092637962932497962": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_baoxiang_03.bundle",
+        "bundle_hash": "58930a4b53cbd787bd358e0015062c48",
+        "path_id": "-9092637962932497962",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/58930a4b53cbd787bd358e0015062c48.bundle",
+        "raw_size": 41247,
+        "raw_sha256": "bef75ccc45d59852198e7fa6bf37330dc89e365bdd6f61348a3fa13d1178a3ff"
+      },
+      "type": "Texture2D",
+      "original_sha256": "eed5735169e500b7f622e17ce71e4b0a1fde3931b2ddd73d69a5414a32580e2a",
+      "native_path": null,
+      "output": "Converted/68788994d1d9bd71.asset",
+      "guid": "09e9f0b7a6249243300a73cd36f5107a",
+      "geometry": null
+    },
+    "cab-aa759bb362f958b601e0982a63d2a387:3067603400376640227": {
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_baoxiang_04.bundle",
+        "bundle_hash": "af8e157ee889a35c37b8956c49733904",
+        "path_id": "3067603400376640227",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/af8e157ee889a35c37b8956c49733904.bundle",
+        "raw_size": 45496,
+        "raw_sha256": "b48e7e9780eebe50c41e5eb82901b09b286013b8646cd2a423b15a3b163a5f1c"
+      },
+      "type": "Texture2D",
+      "original_sha256": "691dcd679c0f74141f3f64c7fa39e79407129d0bce4bc381750e5d6f5eb2a3ab",
+      "native_path": null,
+      "output": "Converted/50fce1aa73949bb9.asset",
+      "guid": "5745d943c5020c00670a3212047c4578",
+      "geometry": null
+    },
+    "cab-93a9905a7bd47bfb2aa1d6b5b4bc21f4:8388615825660391160": {
+      "source": {
+        "bundle": "defaultpackage_share_14e2382a0a1164d12f01277269347fd9.bundle",
+        "bundle_hash": "bb7a71da421205a7f7aafffa3fcbc8f8",
+        "path_id": "8388615825660391160",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/bb7a71da421205a7f7aafffa3fcbc8f8.bundle",
+        "raw_size": 1208,
+        "raw_sha256": "6445e15c64090b02cfd23e15d726b30dc0afff4c3253ae2f9ffc4c8125f1a4ac"
+      },
+      "type": "Material",
+      "original_sha256": "cf51da2b35b9e3be98a079d9ddccbf764db2d7831fa613645113fad431dbc216",
+      "native_path": ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/Materials/Spine/SkeletonGraphicDefault_0.mat",
+      "output": "Materials/Spine/SkeletonGraphicDefault_0.mat",
+      "guid": "37dd70830ff31358ffa62333390b6662",
+      "geometry": null
+    },
+    "cab-014000ed2538cb87d1aa4612be612002:-2506585663452162707": {
+      "source": {
+        "bundle": "defaultpackage_unityshaders.bundle",
+        "bundle_hash": "3b6a3003933ca56077e80f8d2dd1f456",
+        "path_id": "-2506585663452162707",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/3b6a3003933ca56077e80f8d2dd1f456.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2934299,
+        "bundle_sha256": "84cbf86ce11fb98716818e563fd01b4c3989e7b5f713a4621af20c7c2603fd2d"
+      },
+      "type": "Shader",
+      "original_sha256": "cbb8921bff9f069af1274f02bfbc3ca132107028c24c8e66051a92a1678311bc",
+      "native_path": null,
+      "output": "Converted/5dfd400a7875c92f.shader",
+      "guid": "e9bb1d02dbdee96a8baba85d83536554",
+      "geometry": null
+    }
+  },
+  "current_row": {
+    "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-native/DailyDungeonEndPanelItem.json",
+    "sha256": "a30047602ccf9bf3621e5f25be46c1551e1413e844a2ba64ebd7b1449687f708"
+  },
+  "row_contract": {
+    "awardRoot": "0/0/1/0/0",
+    "showInterval": 0.20000000298023224,
+    "scrollMinCount": 3,
+    "defaultSlotScale": 1.0
+  },
+  "skeleton_runtime": {
+    "path": "unity/Assets/Game/Runtime/Offline/PartnersUI/PartnerNativeUiSkeletonAsset.cs",
+    "sha256": "9fdc76cb742e84ef757b46293ad2e2b03d23f25f3f2d303fb868eea352fad8f8"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Dungeons/Chests/Textures/map_baoXiang_01.asset",
+      "previous": null,
+      "staged": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-chests/staged/unity/Assets/Official/Dungeons/Chests/Textures/map_baoXiang_01.asset",
+        "sha256": "d90c4a5d236817c872b97b63f82be37914cd86d3899fd2e76f257e5062049355"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/Chests/Textures/map_baoXiang_01.asset.meta",
+      "previous": null,
+      "staged": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-chests/staged/unity/Assets/Official/Dungeons/Chests/Textures/map_baoXiang_01.asset.meta",
+        "sha256": "8d9cb347257f30dffda10cdaaf79e3a7e022f8bb3aa3ba7ccd59f6eba6889f96"
+      }
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_01.bytes",
+      "previous": null,
+      "staged": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-chests/staged/unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_01.bytes",
+        "sha256": "9a8601252eab9bfc580f5690fcfae504e906760a5b7153879387f1f55b4c19c2"
+      }
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_01.bytes.meta",
+      "previous": null,
+      "staged": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-chests/staged/unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_01.bytes.meta",
+        "sha256": "5bed9fbc3b84f3cde011db3998e2c8c12645a1ec811c4ff1983e04af7f071b82"
+      }
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_01.asset",
+      "previous": null,
+      "staged": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-chests/staged/unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_01.asset",
+        "sha256": "beb1f574333f7df6cd98484b0a9b7f517a766ccabb63e3628d56e9b5e821817b"
+      }
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_01.asset.meta",
+      "previous": null,
+      "staged": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-chests/staged/unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_01.asset.meta",
+        "sha256": "78fbca7d946a67c1d32ee403a47466b7bb3139ab7940b67735c2a66426c9f46e"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/Chests/Textures/map_baoXiang_02.asset",
+      "previous": null,
+      "staged": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-chests/staged/unity/Assets/Official/Dungeons/Chests/Textures/map_baoXiang_02.asset",
+        "sha256": "07eaa366f581c34e1314e62ce72b51bb5d14671bc130bc381f64e2f515b7ca1b"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/Chests/Textures/map_baoXiang_02.asset.meta",
+      "previous": null,
+      "staged": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-chests/staged/unity/Assets/Official/Dungeons/Chests/Textures/map_baoXiang_02.asset.meta",
+        "sha256": "6f6fe0153657b5af776076298178b3cb076d59ef670be43d8134147a85425fbc"
+      }
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_02.bytes",
+      "previous": null,
+      "staged": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-chests/staged/unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_02.bytes",
+        "sha256": "65aeb964ec192ba001131fe4f552318c5e1c7edd41817dd9d8a1b1d9c87141bb"
+      }
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_02.bytes.meta",
+      "previous": null,
+      "staged": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-chests/staged/unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_02.bytes.meta",
+        "sha256": "dac7e5023ed0fb06e84e9b7da8864883233d0465628865fe8531b3281e01d31a"
+      }
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_02.asset",
+      "previous": null,
+      "staged": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-chests/staged/unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_02.asset",
+        "sha256": "e6d80fb9836972590db1d2527b35c8c0e9832240a1c56a9920a417ae4b41452d"
+      }
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_02.asset.meta",
+      "previous": null,
+      "staged": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-chests/staged/unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_02.asset.meta",
+        "sha256": "ab12218c3dc145a0985bc242488aed2c317e10bbfeb2b34eccf7437093d4fc0e"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/Chests/Textures/map_baoXiang_03.asset",
+      "previous": null,
+      "staged": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-chests/staged/unity/Assets/Official/Dungeons/Chests/Textures/map_baoXiang_03.asset",
+        "sha256": "199f875eecdd55c6b937f79cc8d658e632f9621a435041322a90629fd156ac9b"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/Chests/Textures/map_baoXiang_03.asset.meta",
+      "previous": null,
+      "staged": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-chests/staged/unity/Assets/Official/Dungeons/Chests/Textures/map_baoXiang_03.asset.meta",
+        "sha256": "fd849c49af2a2c6ce218f6c6b5b16c4601806b6b2429c8caffa447f436f876c1"
+      }
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_03.bytes",
+      "previous": null,
+      "staged": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-chests/staged/unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_03.bytes",
+        "sha256": "ee2beab1822f0eaca6259668a78c4c873c4168df761aa2b11d0513c15b482ba6"
+      }
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_03.bytes.meta",
+      "previous": null,
+      "staged": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-chests/staged/unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_03.bytes.meta",
+        "sha256": "7686829f7d0e90e2d99da35569309fbd9bf691860ddbe204ffcc04cce02dbe19"
+      }
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_03.asset",
+      "previous": null,
+      "staged": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-chests/staged/unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_03.asset",
+        "sha256": "0e31d10824ce58af99d2d25d2cbd8495786625ce810bee3e8c1452b3f7484cd1"
+      }
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_03.asset.meta",
+      "previous": null,
+      "staged": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-chests/staged/unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_03.asset.meta",
+        "sha256": "339133f40f450a61e18b8be972056ab6ae0fb7055b6f55e847894e5ef3e660e6"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/Chests/Textures/map_baoXiang_04.asset",
+      "previous": null,
+      "staged": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-chests/staged/unity/Assets/Official/Dungeons/Chests/Textures/map_baoXiang_04.asset",
+        "sha256": "e7b9647f4ec1c2a64b76b6c2028ea910d734ddab9e85efd8ed9f4138cfcedeff"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/Chests/Textures/map_baoXiang_04.asset.meta",
+      "previous": null,
+      "staged": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-chests/staged/unity/Assets/Official/Dungeons/Chests/Textures/map_baoXiang_04.asset.meta",
+        "sha256": "b38a33fa3c965f2874604edbb48ba58fc34c46d453f3c3cc6322788f92db321d"
+      }
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_04.bytes",
+      "previous": null,
+      "staged": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-chests/staged/unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_04.bytes",
+        "sha256": "228bde034673ad2fa69438062e16006a2977cac8fbcab0f257e6bb89a54cb865"
+      }
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_04.bytes.meta",
+      "previous": null,
+      "staged": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-chests/staged/unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_04.bytes.meta",
+        "sha256": "6234687aca9db03c200b9c983aa80bfc7248f97a7e2d12985f57c36c6a908375"
+      }
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_04.asset",
+      "previous": null,
+      "staged": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-chests/staged/unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_04.asset",
+        "sha256": "9158c1b1c8a9f4fdb19ad6d234f97bb8288f9bcf0995acf37d0be550d9de6a0f"
+      }
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_04.asset.meta",
+      "previous": null,
+      "staged": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-chests/staged/unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_04.asset.meta",
+        "sha256": "e31af06f861500dc3ba3eb86b686838f0da0cd5016c098503c28160bc9acdf26"
+      }
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/catalog.json",
+      "previous": null,
+      "staged": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-chests/staged/unity/Assets/Game/Resources/Dungeons/Chests/catalog.json",
+        "sha256": "38647b8d5ed43d6fee20def6ecc542133925996c5862be022f9dc5f63ddbb5fd"
+      }
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/catalog.json.meta",
+      "previous": null,
+      "staged": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-chests/staged/unity/Assets/Game/Resources/Dungeons/Chests/catalog.json.meta",
+        "sha256": "b6bd1d7c029d946bb800c89be5bfc0aba71d83bfc458aa5aab6de86d2844d6f3"
+      }
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/Materials/SkeletonGraphicDefault.mat",
+      "previous": null,
+      "staged": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-chests/staged/unity/Assets/Game/Resources/Dungeons/Chests/Materials/SkeletonGraphicDefault.mat",
+        "sha256": "945bd2e832c66d9f4032fbe383b522e140f71ed0d13d824b7f293c8c02b00e11"
+      }
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/Materials/SkeletonGraphicDefault.mat.meta",
+      "previous": null,
+      "staged": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-chests/staged/unity/Assets/Game/Resources/Dungeons/Chests/Materials/SkeletonGraphicDefault.mat.meta",
+        "sha256": "ccee401e9c19fc7d7ad254fa47a0cd7f2a1edf1ae7d562fe0313755ea317dd10"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/Chests/Dependencies/Converted/5dfd400a7875c92f.shader",
+      "previous": null,
+      "staged": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-chests/staged/unity/Assets/Official/Dungeons/Chests/Dependencies/Converted/5dfd400a7875c92f.shader",
+        "sha256": "73b39f002b5b757a282f533f632368c9e7dcbceb60eb3858bcbc144d6014e01b"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/Chests/Dependencies/Converted/5dfd400a7875c92f.shader.meta",
+      "previous": null,
+      "staged": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-chests/staged/unity/Assets/Official/Dungeons/Chests/Dependencies/Converted/5dfd400a7875c92f.shader.meta",
+        "sha256": "704243baac74bb8e8328a5bbca97c298654b0dc003beb1c10a56447c3ce5089b"
+      }
+    }
+  ],
+  "sequence": {
+    "m_ObjectHideFlags": 0,
+    "m_CorrespondingSourceObject": {
+      "fileID": 0
+    },
+    "m_PrefabInstance": {
+      "fileID": 0
+    },
+    "m_PrefabAsset": {
+      "fileID": 0
+    },
+    "m_GameObject": {
+      "fileID": 1618682377417806
+    },
+    "m_Enabled": 1,
+    "m_EditorHideFlags": 0,
+    "m_Script": {
+      "fileID": -818336546,
+      "guid": "06dd3d5416bf43ea368cc39ff96e6d5a",
+      "type": 3
+    },
+    "m_Name": "",
+    "m_EditorClassIdentifier": null,
+    "mSkeletonGraphic": {
+      "fileID": 114571718729274231
+    },
+    "mAnimDataList": [
+      {
+        "AnimName": "close_loop",
+        "LoopTimes": 1,
+        "ExitTime": 0.0,
+        "NextMixDuration": 0.0
+      },
+      {
+        "AnimName": "open_01",
+        "LoopTimes": 1,
+        "ExitTime": 0.0,
+        "NextMixDuration": 0.0
+      },
+      {
+        "AnimName": "open_loop",
+        "LoopTimes": 1,
+        "ExitTime": 0.0,
+        "NextMixDuration": 0.0
+      }
+    ],
+    "mPlayOnEnable": 0
+  },
+  "runtime": [
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonChestCatalog.cs",
+      "sha256": "663d92a5ec0cbd93ef0033bcb75478ef0695f7fa1e73d19b0b269cccb60d2291"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonResultPlayerRowAdapter.cs",
+      "sha256": "eb3ff7ab1831b05abf6e90157f4e07974e85f313e9bbc78e74ccee79fd1094c9"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/PartnersUI/PartnerNativeUiPose.cs",
+      "sha256": "b83586c46553aab27465b154f48ac158c53de0139896f58f0539d6dd8cea6834"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/PartnersUI/PartnerNativeUiActor.cs",
+      "sha256": "d178d2d18593096b332af1248be130df9a454da24c555183d0abf6d22236aa77"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/PartnersUI/PartnerNativeUiSkeletonAsset.cs",
+      "sha256": "9fdc76cb742e84ef757b46293ad2e2b03d23f25f3f2d303fb868eea352fad8f8"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/ProfessionUI/ProfessionNativeUiGraphic.cs",
+      "sha256": "cf5bab4c7be6d8f6f370f7c3b2118b8e6dd481466735e836da741fb99b08405c"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/PartnersUI/Detail/SkeletonGraphicAnimSequence.cs",
+      "sha256": "95fb016a7cccf86fdcac18a2417fdf1ee346a397997e7da812f81c341fbea1af"
+    }
+  ],
+  "renderer_source": {
+    "source": {
+      "bundle": "defaultpackage_share_14e2382a0a1164d12f01277269347fd9.bundle",
+      "bundle_hash": "bb7a71da421205a7f7aafffa3fcbc8f8",
+      "path_id": "8388615825660391160",
+      "origin": "apk_zip",
+      "manifest": "911_156995",
+      "apk_manifest": "895_156822",
+      "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+      "apk_entry": "assets/yoo/DefaultPackage/bb7a71da421205a7f7aafffa3fcbc8f8.bundle",
+      "raw_size": 1208,
+      "raw_sha256": "6445e15c64090b02cfd23e15d726b30dc0afff4c3253ae2f9ffc4c8125f1a4ac"
+    },
+    "object_sha256": "cf51da2b35b9e3be98a079d9ddccbf764db2d7831fa613645113fad431dbc216"
+  },
+  "aliases": [],
+  "previous_folder_meta": {
+    "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Chests.meta",
+    "sha256": "03c8820ade4e0381b628d2cba84d568d4a6999aa25606f71f223e594e58c3151"
+  },
+  "retire": [
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Chests/catalog.json",
+      "sha256": "c9787d8cd66e37a75fb78747ccb6449670ca35662ef366225adab47380ecf63e"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Chests/catalog.json.meta",
+      "sha256": "e2580ef17be3dfc1d889ac01fb29cfc93659f59a9b686e8b7537452212f41075"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Chests/map_baoXiang_01.asset",
+      "sha256": "feea48f6e5ef90290ee32b3b9840ccd58e0496271fd2b568eb1a901dc837e7eb"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Chests/map_baoXiang_01.asset.meta",
+      "sha256": "e945e0044f9340dc44b96da11c6c4704140191c6cef66b6090a861a595bd8261"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Chests/map_baoXiang_01.bytes",
+      "sha256": "9a8601252eab9bfc580f5690fcfae504e906760a5b7153879387f1f55b4c19c2"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Chests/map_baoXiang_01.bytes.meta",
+      "sha256": "c1b005989ce136e61b40b70d978c4357511d7499685429957185980e59c6039a"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Chests/map_baoXiang_01.png",
+      "sha256": "c6197b132b85407b4d348cb2e14be90e42fb72e3bc31c96f84a0a368eb4c68ed"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Chests/map_baoXiang_01.png.meta",
+      "sha256": "c8496287afd0d24946519fedf2b1cf7bed44accf79b61c9cd3e8a6b6c7da8084"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Chests/map_baoXiang_02.asset",
+      "sha256": "fb8e4fa4711386d923f3d46b8a17dc7e4b0fe1867efecb32ff1d2edbaea0e16a"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Chests/map_baoXiang_02.asset.meta",
+      "sha256": "5e1eb9aa19b2112c1279da272c56328770c8c8046be58cf8cc7cfd91ea37fc19"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Chests/map_baoXiang_02.bytes",
+      "sha256": "65aeb964ec192ba001131fe4f552318c5e1c7edd41817dd9d8a1b1d9c87141bb"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Chests/map_baoXiang_02.bytes.meta",
+      "sha256": "5c41fe11df72083998bd9b353651dfb3365a3d64ddaa2de0fd209e0129bc1aab"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Chests/map_baoXiang_02.png",
+      "sha256": "b256554623026bb02989bd3fdd01efddc22bebe026dcda1dc8ba2bb9e3b2e551"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Chests/map_baoXiang_02.png.meta",
+      "sha256": "b4bea4a5e30599433a34621de2fd0e336f5e61a7ea4fe1838ba3b8e592e5d595"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Chests/map_baoXiang_03.asset",
+      "sha256": "675095a01213946188fea5da000d6f2a97908e62191b92bd94bc1a9583105b8b"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Chests/map_baoXiang_03.asset.meta",
+      "sha256": "1ace9c60ac4a7e4745fd32c10781afd464693e9b18c83a862d17745555219363"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Chests/map_baoXiang_03.bytes",
+      "sha256": "ee2beab1822f0eaca6259668a78c4c873c4168df761aa2b11d0513c15b482ba6"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Chests/map_baoXiang_03.bytes.meta",
+      "sha256": "b730524feb64c86161a2475143b29f526c98adbc04691ba0f87bd17e5ef142ca"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Chests/map_baoXiang_03.png",
+      "sha256": "2545adf30a378f0356efb24e2340915d1b5b2f8f6f8dfe3ab49546d1725f7fc8"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Chests/map_baoXiang_03.png.meta",
+      "sha256": "6f1d39f591d304a519763c62ae96085180e6a575d977489ef10136b9c1bbc7fc"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Chests/map_baoXiang_04.asset",
+      "sha256": "ecb89140c9ff002849e42f2d7045f2791f5cce2fee3f10527c83e151b529d742"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Chests/map_baoXiang_04.asset.meta",
+      "sha256": "0f34cb739117560ffad1bf1437b3cdf790dec932a33d3c5eae06b39be0e3b6cd"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Chests/map_baoXiang_04.bytes",
+      "sha256": "228bde034673ad2fa69438062e16006a2977cac8fbcab0f257e6bb89a54cb865"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Chests/map_baoXiang_04.bytes.meta",
+      "sha256": "9a6ebd6648f92b539c755ef7af3e3f6fd4f228cf18df6a5b91deb5eee0739cdf"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Chests/map_baoXiang_04.png",
+      "sha256": "f37adaec158ddd98a28868d29d5037a03d121ac49cb5c0b6fd910d554645f60d"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Chests/map_baoXiang_04.png.meta",
+      "sha256": "d67acc67c536ba8b793db1285a8fe5a4de5e3121c70960f07b2846da8971099f"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Chests.meta",
+      "sha256": "03c8820ade4e0381b628d2cba84d568d4a6999aa25606f71f223e594e58c3151"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Materials/Spine/SkeletonGraphicDefault.mat",
+      "sha256": "5e6ec471e1c860f00faa449c08399eba4044ed352509eaf7f14d37fe72dc9746"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Materials/Spine/SkeletonGraphicDefault.mat.meta",
+      "sha256": "1ee509d4475a11e95a14485d2188a754d58d0627b9cc687af25a569ceb332dfb"
+    }
+  ],
+  "scope": "Current APK-first settlement chest skeletons, full Windows textures, renderer material and original grade/row catalog installed at generic paths. All current animations were compared with the original SDK; actual local actor sequences and eight rendered states passed. Complete result-window and reward-effect migration remain separate.",
+  "original_code": [
+    {
+      "path": ".tools/source-packages/current/911_156995/official-code/client-source/DailyDungeonChestUI.cs",
+      "sha256": "0b21ffd7e0a9a74df84beb2a870c630f4678a1aead14c117a0343623f42c8a37"
+    },
+    {
+      "path": ".tools/source-packages/current/911_156995/official-code/client-source/AppearanceSystem/SkeletonGraphicAnimSequence.cs",
+      "sha256": "0f30e07c0c3400b9ef8b833d02bcddb7cac9d14f3edfab4fc816691c5b456a27"
+    }
+  ],
+  "validation": {
+    "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-chests/validation-inputs.json",
+    "sha256": "7533c3920ae62ce9d5eedb5d6b0e1540f8bf9142675e4040cce97edd7ab378b7"
+  },
+  "validation_result": {
+    "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/dungeon-chests-result.json",
+    "sha256": "f7119a7ee16fc38b0195b98b4fdab21f9a501473d83f55877f8115f12230ea4f"
+  },
+  "installation_generator": {
+    "path": "scripts/install_current_dungeon_chests.py",
+    "sha256": "6c563dcb126099ea4d4949152a0c6466777d8e6344018ba329dcdd0d391dcd90"
+  },
+  "installed_outputs": [
+    {
+      "path": "unity/Assets/Official/Dungeons/Chests/Textures/map_baoXiang_01.asset",
+      "sha256": "d90c4a5d236817c872b97b63f82be37914cd86d3899fd2e76f257e5062049355"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/Chests/Textures/map_baoXiang_01.asset.meta",
+      "sha256": "8d9cb347257f30dffda10cdaaf79e3a7e022f8bb3aa3ba7ccd59f6eba6889f96"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_01.bytes",
+      "sha256": "9a8601252eab9bfc580f5690fcfae504e906760a5b7153879387f1f55b4c19c2"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_01.bytes.meta",
+      "sha256": "5bed9fbc3b84f3cde011db3998e2c8c12645a1ec811c4ff1983e04af7f071b82"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_01.asset",
+      "sha256": "beb1f574333f7df6cd98484b0a9b7f517a766ccabb63e3628d56e9b5e821817b"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_01.asset.meta",
+      "sha256": "78fbca7d946a67c1d32ee403a47466b7bb3139ab7940b67735c2a66426c9f46e"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/Chests/Textures/map_baoXiang_02.asset",
+      "sha256": "07eaa366f581c34e1314e62ce72b51bb5d14671bc130bc381f64e2f515b7ca1b"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/Chests/Textures/map_baoXiang_02.asset.meta",
+      "sha256": "6f6fe0153657b5af776076298178b3cb076d59ef670be43d8134147a85425fbc"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_02.bytes",
+      "sha256": "65aeb964ec192ba001131fe4f552318c5e1c7edd41817dd9d8a1b1d9c87141bb"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_02.bytes.meta",
+      "sha256": "dac7e5023ed0fb06e84e9b7da8864883233d0465628865fe8531b3281e01d31a"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_02.asset",
+      "sha256": "e6d80fb9836972590db1d2527b35c8c0e9832240a1c56a9920a417ae4b41452d"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_02.asset.meta",
+      "sha256": "ab12218c3dc145a0985bc242488aed2c317e10bbfeb2b34eccf7437093d4fc0e"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/Chests/Textures/map_baoXiang_03.asset",
+      "sha256": "199f875eecdd55c6b937f79cc8d658e632f9621a435041322a90629fd156ac9b"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/Chests/Textures/map_baoXiang_03.asset.meta",
+      "sha256": "fd849c49af2a2c6ce218f6c6b5b16c4601806b6b2429c8caffa447f436f876c1"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_03.bytes",
+      "sha256": "ee2beab1822f0eaca6259668a78c4c873c4168df761aa2b11d0513c15b482ba6"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_03.bytes.meta",
+      "sha256": "7686829f7d0e90e2d99da35569309fbd9bf691860ddbe204ffcc04cce02dbe19"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_03.asset",
+      "sha256": "0e31d10824ce58af99d2d25d2cbd8495786625ce810bee3e8c1452b3f7484cd1"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_03.asset.meta",
+      "sha256": "339133f40f450a61e18b8be972056ab6ae0fb7055b6f55e847894e5ef3e660e6"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/Chests/Textures/map_baoXiang_04.asset",
+      "sha256": "e7b9647f4ec1c2a64b76b6c2028ea910d734ddab9e85efd8ed9f4138cfcedeff"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/Chests/Textures/map_baoXiang_04.asset.meta",
+      "sha256": "b38a33fa3c965f2874604edbb48ba58fc34c46d453f3c3cc6322788f92db321d"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_04.bytes",
+      "sha256": "228bde034673ad2fa69438062e16006a2977cac8fbcab0f257e6bb89a54cb865"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_04.bytes.meta",
+      "sha256": "6234687aca9db03c200b9c983aa80bfc7248f97a7e2d12985f57c36c6a908375"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_04.asset",
+      "sha256": "9158c1b1c8a9f4fdb19ad6d234f97bb8288f9bcf0995acf37d0be550d9de6a0f"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/map_baoXiang_04.asset.meta",
+      "sha256": "e31af06f861500dc3ba3eb86b686838f0da0cd5016c098503c28160bc9acdf26"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/catalog.json",
+      "sha256": "38647b8d5ed43d6fee20def6ecc542133925996c5862be022f9dc5f63ddbb5fd"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/catalog.json.meta",
+      "sha256": "b6bd1d7c029d946bb800c89be5bfc0aba71d83bfc458aa5aab6de86d2844d6f3"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/Materials/SkeletonGraphicDefault.mat",
+      "sha256": "945bd2e832c66d9f4032fbe383b522e140f71ed0d13d824b7f293c8c02b00e11"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/Materials/SkeletonGraphicDefault.mat.meta",
+      "sha256": "ccee401e9c19fc7d7ad254fa47a0cd7f2a1edf1ae7d562fe0313755ea317dd10"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/Chests/Dependencies/Converted/5dfd400a7875c92f.shader",
+      "sha256": "73b39f002b5b757a282f533f632368c9e7dcbceb60eb3858bcbc144d6014e01b"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/Chests/Dependencies/Converted/5dfd400a7875c92f.shader.meta",
+      "sha256": "704243baac74bb8e8328a5bbca97c298654b0dc003beb1c10a56447c3ce5089b"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests.meta",
+      "sha256": "03c8820ade4e0381b628d2cba84d568d4a6999aa25606f71f223e594e58c3151"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/Chests/Materials.meta",
+      "sha256": "c2fc1b41d046377dc9c9cfe51e7ca53ca970e8b5ea02f3ae72d17d6719367afb"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/Chests.meta",
+      "sha256": "0cfe1b30e97272008bfce73de5349ea9137fd280bdf509d4ca298bc051ab708e"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/Chests/Dependencies.meta",
+      "sha256": "a5428ff82d09cea87b80f8bdedd146e280387b385a0b4c959b810cc5b2022d4c"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/Chests/Dependencies/Converted.meta",
+      "sha256": "bb08ad585c2066794c28e2527c85a608b2468f9fb9ac266ba27c604d5366d6a9"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/Chests/Textures.meta",
+      "sha256": "7ba8de0bb0f493af7d5774e58a2f6434801cc6b03ea18a884eccf2956e65ebe8"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonChestCatalog.cs",
+      "sha256": "663d92a5ec0cbd93ef0033bcb75478ef0695f7fa1e73d19b0b269cccb60d2291"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonChestCatalog.cs.meta",
+      "sha256": "f849d47ef9c0433ec1dfe542c6d3fd4a5e2068d55f936d18fd17b957cf1f397a"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonResultPlayerRowAdapter.cs",
+      "sha256": "eb3ff7ab1831b05abf6e90157f4e07974e85f313e9bbc78e74ccee79fd1094c9"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonResultPlayerRowAdapter.cs.meta",
+      "sha256": "3c4745c785cb65cc62c20a1427ecbb4126084ee8c1395b25d0821116ef8d0bb6"
+    }
+  ],
+  "retired": true,
+  "compatible_live_host": {
+    "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Prefabs/UI/DailyDungeon/DailyDungeonEndPanelItem.prefab",
+    "sha256": "8444f7ff113a6fe6c163c3765a461edb5bfe2558e06199db1c9cf64a890ca72b"
+  }
+}

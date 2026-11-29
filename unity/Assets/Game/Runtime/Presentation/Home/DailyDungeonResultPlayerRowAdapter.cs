@@ -16,13 +16,7 @@ namespace Zjcs.Presentation.Home
 {
     public sealed class DailyDungeonResultPlayerRowAdapter : MonoBehaviour
     {
-        [Serializable] private sealed class ChestCatalog
-        { public ChestEntry[] chests; public GradeEntry[] grades; public AwardRow row; }
-        [Serializable] private sealed class ChestEntry { public int chestId; public string resource; }
-        [Serializable] private sealed class GradeEntry { public int grade, chestId; }
-        [Serializable] private sealed class AwardRow
-        { public string awardRoot; public float showInterval, defaultSlotScale; public int scrollMinCount; }
-        private ChestCatalog chestCatalog;
+        private DailyDungeonChestCatalog chestCatalog;
         private PartnerNativeUiActor chest;
         private SkeletonGraphicAnimSequence chestSequence;
         private DailyDungeonUiBindingModule bindings;
@@ -41,8 +35,7 @@ namespace Zjcs.Presentation.Home
         {
             runtime = host;
             bindings = uiBindings;
-            TextAsset catalog = Resources.Load<TextAsset>("Dungeons/UI/884_156692/Native/Chests/catalog");
-            chestCatalog = JsonUtility.FromJson<ChestCatalog>(catalog.text);
+            chestCatalog = DailyDungeonChestCatalog.Load();
             int id = chestCatalog.grades.Single(value => value.grade == grade).chestId;
             chestId = id;
             playables = JsonUtility.FromJson<PlayableCatalog>(Resources.Load<TextAsset>(
@@ -134,7 +127,7 @@ namespace Zjcs.Presentation.Home
         }
 
         private const string DefaultSpineMaterialPath =
-            "Dungeons/UI/884_156692/Materials/Spine/SkeletonGraphicDefault";
+            DailyDungeonChestCatalog.DefaultMaterialPath;
         private const string DyeSpineMaterialPath =
             "Dungeons/UI/884_156692/Materials/Spine/SkeletonGraphicDye";
         private readonly Dictionary<Graphic, Material> originalSpineMaterials =
