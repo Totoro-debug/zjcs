@@ -502,3 +502,13 @@ unity/Assets/Official/Dungeons/Actors/** -text whitespace=cr-at-eol,-blank-at-eo
 unity/Assets/Official/Dungeons/Actors.meta -text whitespace=cr-at-eol,-blank-at-eol
 unity/Assets/Official/Dungeons/Actors/Textures/*.asset filter=lfs diff=lfs merge=lfs -text
 unity/Assets/Official/Dungeons/Actors/*.bytes filter=lfs diff=lfs merge=lfs -text
+
+# Current native dungeon leaf prefabs preserve serialized dependency bytes.
+unity/Assets/Game/Resources/Dungeons/UI/ArenaGuardSkillGridSlot.prefab* -text whitespace=cr-at-eol,-blank-at-eol
+unity/Assets/Game/Resources/Dungeons/UI/ArenaRuleAwardTitle.prefab* -text whitespace=cr-at-eol,-blank-at-eol
+unity/Assets/Game/Resources/Dungeons/UI/DailyDungeonEndTransitionEffect.prefab* -text whitespace=cr-at-eol,-blank-at-eol
+unity/Assets/Game/Resources/Dungeons/UI/DailyDungeonMiniMapRoomItem.prefab* -text whitespace=cr-at-eol,-blank-at-eol
+unity/Assets/Game/Resources/Dungeons/UI/DailyDungeonRoomItem.prefab* -text whitespace=cr-at-eol,-blank-at-eol
+unity/Assets/Official/Dungeons/Fragments/** -text whitespace=cr-at-eol,-blank-at-eol
+unity/Assets/Official/Dungeons/Fragments.meta -text whitespace=cr-at-eol,-blank-at-eol
+unity/Assets/Official/Dungeons/Fragments/Converted/*.asset filter=lfs diff=lfs merge=lfs -text
