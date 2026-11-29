@@ -376,16 +376,7 @@ namespace Zjcs.Validation.HomeOutputDetail
             Click(button);
         }
         void Click(Button button)
-        {
-            var data = new PointerEventData(EventSystem.current) { position = Point(button.transform), button = PointerEventData.InputButton.Left };
-            var hits = new List<RaycastResult>(); EventSystem.current.RaycastAll(data, hits);
-            Require(hits.Count > 0 && (hits[0].gameObject == button.gameObject || hits[0].gameObject.transform.IsChildOf(button.transform)),
-                "simulated pointer reaches " + button.name + " at " + data.position + "; active=" + button.gameObject.activeInHierarchy
-                + "; hits=" + string.Join(",", hits.Take(5).Select(value => value.gameObject.name)));
-            ExecuteEvents.ExecuteHierarchy(hits[0].gameObject, data, ExecuteEvents.pointerDownHandler);
-            ExecuteEvents.ExecuteHierarchy(hits[0].gameObject, data, ExecuteEvents.pointerUpHandler);
-            ExecuteEvents.ExecuteHierarchy(hits[0].gameObject, data, ExecuteEvents.pointerClickHandler);
-        }
+            => Zjcs.Validation.HomeCommon.HomeValidationInput.Click(button, Require, home.Scene.Camera);
         IEnumerator Capture(string name)
         {
             // A camera capture must emulate overlay canvases being above world

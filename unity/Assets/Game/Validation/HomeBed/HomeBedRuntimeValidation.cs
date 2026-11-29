@@ -5,12 +5,13 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using TMPro;
+#if UNITY_EDITOR
 using UnityEditor;
 using UnityEditor.SceneManagement;
+#endif
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
-using Zjcs.Editor;
 using Zjcs.Offline.CharacterCreation;
 using Zjcs.Offline.Home;
 using Zjcs.Offline.HomeExperienceUI;
@@ -34,13 +35,16 @@ using Zjcs.Official.WorldUI;
 using Zjcs.Presentation.Home;
 using Object = UnityEngine.Object;
 
+#if UNITY_EDITOR
 [InitializeOnLoad]
+#endif
 public static class HomeBedRuntimeValidation
 {
     private const string Active = "Zjcs.HomeBedRuntimeValidation.Active";
     private static int errors;
     private static HomeFeatureRuntime home;
 
+#if UNITY_EDITOR
     static HomeBedRuntimeValidation()
     {
         EditorApplication.playModeStateChanged += state =>
@@ -128,7 +132,7 @@ public static class HomeBedRuntimeValidation
 
     private static void ConfigurePortraitView()
     {
-        typeof(Zjcs.Editor.Home.HomeAcceptanceLauncher)
+        Type.GetType("Zjcs.Editor.Home.HomeAcceptanceLauncher, Zjcs.Editor", true)
             .GetMethod("ConfigurePortraitGameView", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)
             .Invoke(null, new object[] { 675, 1463 });
     }
@@ -143,6 +147,34 @@ public static class HomeBedRuntimeValidation
         }
     }
 
+#endif
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    private static void Boot()
+    {
+        var args = Environment.GetCommandLineArgs();
+        int index = Array.IndexOf(args, Argument);
+        if (index < 0) return;
+        if (index + 1 >= args.Length) throw new ArgumentException("Bed verification requires its output directory.");
+        work = Path.GetFullPath(args[index + 1]);
+        if (!File.Exists(Path.Combine(work, ".zjcs-validation.json")))
+            throw new InvalidOperationException("Bed verification requires an owned validation workspace.");
+        var marker = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(Path.Combine(work, ".zjcs-validation.json")));
+        string repository = Path.GetFullPath((string)marker["repository"]);
+        string validation = Path.Combine(repository, "output", "validation") + Path.DirectorySeparatorChar;
+        if ((int)marker["format"] != 1 || !work.StartsWith(validation, StringComparison.OrdinalIgnoreCase))
+            throw new InvalidOperationException("Bed verification output is outside repository validation.");
+        errors = checksCount = 0;
+        Application.logMessageReceived += OnLog;
+        var runner = new GameObject("HomeBedValidationRunner");
+        Object.DontDestroyOnLoad(runner);
+        runner.AddComponent<Runner>();
+    }
+
+    public const string Argument = "--zjcs-validate-home-bed";
+    private static string work;
+    [Serializable] private sealed class Result { public bool passed; public string error; public int checks; }
+
     private static void OnLog(string text, string stack, LogType type)
     {
         if (type == LogType.Error || type == LogType.Exception || type == LogType.Assert)
@@ -154,8 +186,10 @@ public static class HomeBedRuntimeValidation
 
     private static void Finish(Exception error)
     {
+#if UNITY_EDITOR
         SessionState.SetBool(Active, false);
-        try { home?.Close(); } catch { }
+#endif
+        try { home?.Close(); } catch (Exception closeError) { error ??= closeError; }
         home = null;
         Application.logMessageReceived -= OnLog;
         if (error == null)
@@ -166,7 +200,13 @@ public static class HomeBedRuntimeValidation
         {
             Debug.LogException(error);
         }
+        File.WriteAllText(Path.Combine(Work, "bed-result.json"), JsonUtility.ToJson(new Result {
+            passed = error == null, error = error?.ToString(), checks = checksCount }, true));
+#if UNITY_EDITOR
         EditorApplication.Exit(error == null ? 0 : 1);
+#else
+        Application.Quit(error == null ? 0 : 1);
+#endif
     }
 
     private sealed class NativePointer : IHomeSceneClickPointer
@@ -196,7 +236,7 @@ public static class HomeBedRuntimeValidation
         }
     }
 
-    private static string Work => Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR");
+    private static string Work => work ?? Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR");
     private static int checksCount;
 
     private static void Require(bool condition, string message)
@@ -281,50 +321,10 @@ public static class HomeBedRuntimeValidation
             .First(c => c != null && c.enabled && c.gameObject.activeInHierarchy);
 
     private static void ClickUiButton(Button button)
-    {
-        Require(button != null && button.gameObject.activeInHierarchy && button.interactable,
-            "Target UI button must be clickable: " + (button ? button.name : "null"));
-        Canvas.ForceUpdateCanvases();
-        RectTransform rect = (RectTransform)button.transform;
-        Canvas canvas = rect.GetComponentInParent<Canvas>();
-        Camera cam = canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
-        Vector2 screenPoint = RectTransformUtility.WorldToScreenPoint(cam, rect.TransformPoint(rect.rect.center));
-        PointerEventData pointer = new PointerEventData(EventSystem.current)
-        {
-            position = screenPoint,
-            button = PointerEventData.InputButton.Left
-        };
-        List<RaycastResult> hits = new List<RaycastResult>();
-        EventSystem.current.RaycastAll(pointer, hits);
-        Require(hits.Count > 0 && (hits[0].gameObject == button.gameObject || hits[0].gameObject.transform.IsChildOf(button.transform)),
-            "Simulated pointer must hit button " + button.name + " at " + screenPoint + ", instead hit: " + string.Join(",", hits.Select(h => h.gameObject.name)));
-        ExecuteEvents.ExecuteHierarchy(hits[0].gameObject, pointer, ExecuteEvents.pointerDownHandler);
-        ExecuteEvents.ExecuteHierarchy(hits[0].gameObject, pointer, ExecuteEvents.pointerUpHandler);
-        ExecuteEvents.ExecuteHierarchy(hits[0].gameObject, pointer, ExecuteEvents.pointerClickHandler);
-    }
+        => Zjcs.Validation.HomeCommon.HomeValidationInput.Click(button, Require);
 
     private static void ClickUiToggle(Toggle toggle)
-    {
-        Require(toggle != null && toggle.gameObject.activeInHierarchy && toggle.interactable,
-            "Target Toggle must be clickable: " + (toggle ? toggle.name : "null"));
-        Canvas.ForceUpdateCanvases();
-        RectTransform rect = (RectTransform)toggle.transform;
-        Canvas canvas = rect.GetComponentInParent<Canvas>();
-        Camera cam = canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
-        Vector2 screenPoint = RectTransformUtility.WorldToScreenPoint(cam, rect.TransformPoint(rect.rect.center));
-        PointerEventData pointer = new PointerEventData(EventSystem.current)
-        {
-            position = screenPoint,
-            button = PointerEventData.InputButton.Left
-        };
-        List<RaycastResult> hits = new List<RaycastResult>();
-        EventSystem.current.RaycastAll(pointer, hits);
-        Require(hits.Count > 0 && (hits[0].gameObject == toggle.gameObject || hits[0].gameObject.transform.IsChildOf(toggle.transform)),
-            "Simulated pointer must hit toggle " + toggle.name + " at " + screenPoint + ", instead hit: " + string.Join(",", hits.Select(h => h.gameObject.name)));
-        ExecuteEvents.ExecuteHierarchy(hits[0].gameObject, pointer, ExecuteEvents.pointerDownHandler);
-        ExecuteEvents.ExecuteHierarchy(hits[0].gameObject, pointer, ExecuteEvents.pointerUpHandler);
-        ExecuteEvents.ExecuteHierarchy(hits[0].gameObject, pointer, ExecuteEvents.pointerClickHandler);
-    }
+        => Zjcs.Validation.HomeCommon.HomeValidationInput.Click(toggle, Require);
 
     private static IEnumerator Capture(string filename)
     {
@@ -436,8 +436,17 @@ public static class HomeBedRuntimeValidation
 
     private sealed class Runner : MonoBehaviour
     {
+        private float deadline;
+        private void Update()
+        {
+            if (deadline > 0 && Time.realtimeSinceStartup > deadline)
+                Finish(new TimeoutException("Bed verification timed out."));
+        }
         private IEnumerator Start()
         {
+            AudioListener.volume = 0;
+            Application.runInBackground = true;
+            deadline = Time.realtimeSinceStartup + 480;
             var steps = new Stack<IEnumerator>();
             steps.Push(RunChecks());
             Exception failure = null;
@@ -448,7 +457,7 @@ public static class HomeBedRuntimeValidation
                 {
                     if (!steps.Peek().MoveNext())
                     {
-                        steps.Pop();
+                        (steps.Pop() as IDisposable)?.Dispose();
                         continue;
                     }
                     current = steps.Peek().Current;
@@ -469,6 +478,11 @@ public static class HomeBedRuntimeValidation
             if (failure == null && errors > 0)
             {
                 failure = new InvalidOperationException("Unexpected Unity errors observed: " + errors);
+            }
+            while (steps.Count > 0)
+            {
+                try { (steps.Pop() as IDisposable)?.Dispose(); }
+                catch (Exception disposeError) { failure ??= disposeError; }
             }
             Finish(failure);
         }
