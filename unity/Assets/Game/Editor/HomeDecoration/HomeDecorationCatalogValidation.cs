@@ -46,6 +46,14 @@ public static class HomeDecorationCatalogValidation
             Verify(catalog.ThemeParser, source.Rows("home_theme_skin"), "ThemeType", HomeDecorationItemType.HomeThemeSkin, catalog);
             Verify(catalog.EnvironmentParser, source.Rows("home_environment_skin"), "EnvironmentType", HomeDecorationItemType.HomeEnvironmentSkin, catalog);
             Require(resolutions == 88, "All skin parsers share the item scope's 88 cached original ItemInfo objects");
+            var texts = OfflineHomeDecorationTexts.LoadDefault();
+            Require(new[] { "furniture_skin", "home_theme_skin", "home_environment_skin" }.SelectMany(source.Rows)
+                .Select(row => "item_" + row["SkinItemId"] + "_name").All(key => !string.IsNullOrEmpty(texts.Text(key)) && texts.Text(key) != key),
+                "Every current decoration, including newer IDs, resolves its packaged original name");
+            Require(texts.Text("ui_home_skin_furniture_tab") == "家具" && texts.Text("ui_home_skin_theme_tab") == "装饰"
+                && texts.Text("ui_home_skin_environment_tab") == "环境", "Original main-tab captions remain in their own categories");
+            Require(texts.Text("ui_null") == "ui_null" && texts.Text("{0}") == "{0}" && texts.Text(null) == string.Empty,
+                "Missing/literal/empty keys retain the original localization fallback");
             Require(catalog.GetItemInfo(-1) == null && catalog.FurnitureParser.Get(-1) == null
                 && catalog.ThemeParser.Get(-1) == null && catalog.EnvironmentParser.Get(-1) == null,
                 "Invalid item IDs retain the original missing-record result");
