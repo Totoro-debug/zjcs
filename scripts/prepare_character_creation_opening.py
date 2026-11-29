@@ -657,6 +657,7 @@ def convert_prefab(apk, sprites, schemas, path, bundle, target_dir):
                     fields = schemas.read(reader)
                     payload = decode_image(fields)
                     node["has_image"] = True
+                    node["image_enabled"] = bool(fields["m_Enabled"])
                     node["image_color"] = payload["color"]
                     node["image_type"] = payload["type"]
                     node["image_preserve_aspect"] = payload["preserve"]
@@ -1019,6 +1020,48 @@ def restore_ui_layout(apk):
     print(json.dumps(dict(layout_components=len(inputs), output=output), ensure_ascii=False))
 
 
+def restore_ui_image_states(apk):
+    """Recover serialized Image states without regenerating unrelated opening assets."""
+    from current_component_schemas import CurrentSchemas
+
+    schemas = CurrentSchemas()
+    target = PAYLOAD / 'ui/opening-ui.json'
+    ui = json.loads(target.read_bytes())
+    receipt = json.loads(REFERENCE.read_bytes())
+    inputs = []
+    for prefab in ui['prefabs']:
+        if prefab['key'] not in UI_PANELS:
+            continue
+        nodes = {}
+        def index(node):
+            nodes[node['path']] = node
+            for child in node['children']:
+                index(child)
+        index(prefab['root'])
+        path, bundle = UI_PANELS[prefab['key']]
+        def visit(go, parent=''):
+            node_path = parent + '/' + go.m_Name
+            for component in go.m_Component:
+                reader = component.component.deref()
+                if reader.type.name == 'MonoBehaviour':
+                    cls = reader.read(check_read=False).m_Script.read().m_ClassName
+                    if cls == 'Image':
+                        enabled = bool(schemas.read(reader)['m_Enabled'])
+                        nodes[node_path]['image_enabled'] = enabled
+                        inputs.append(dict(apk.provenance(reader), object_path=node_path,
+                            component_sha256=sha256(reader.get_raw_data()), enabled=enabled))
+                elif reader.type.name in ('RectTransform', 'Transform'):
+                    for child in reader.read().m_Children:
+                        visit(child.read().m_GameObject.read(), node_path)
+        visit(apk.asset(bundle, '/' + path.rsplit('/', 1)[-1]).read())
+    output = write_with_meta(target, json_bytes(ui))
+    receipt['outputs'] = [output if row['path'] == output['path'] else row for row in receipt['outputs']]
+    receipt['ui']['image_state_sources'] = without_source_versions(inputs)
+    receipt['ui']['image_state_generator_sha256'] = sha256(Path(__file__).read_bytes())
+    REFERENCE.write_bytes((json.dumps(receipt, ensure_ascii=False, indent=2) + '\n').encode('utf8'))
+    print(json.dumps(dict(image_components=len(inputs), disabled=sum(not row['enabled'] for row in inputs))))
+
+
 def read_opening_story_source(apk):
     from official_tables import Constructors
     from official_unity_schema import ScriptSchemas
@@ -1076,6 +1119,9 @@ def read_opening_story_source(apk):
 def main():
     from official_apk import Apk
     apk = Apk.current()
+    if "--ui-image-states-only" in sys.argv:
+        restore_ui_image_states(apk)
+        return
     if "--ui-layout-only" in sys.argv:
         restore_ui_layout(apk)
         return

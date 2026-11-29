@@ -84,6 +84,7 @@ namespace Zjcs.Presentation.Opening
                 Button = OpeningJson.Bool(node, "button"),
                 Mask = OpeningJson.Bool(node, "mask"),
                 HasImage = OpeningJson.Bool(node, "has_image"),
+                ImageEnabled = OpeningJson.Bool(node, "image_enabled", true),
                 HasText = OpeningJson.Bool(node, "has_text"),
                 CanvasGroup = OpeningJson.Bool(node, "canvas_group"),
                 CanvasGroupInteractable = OpeningJson.Bool(node, "canvas_group_interactable", true),
@@ -353,6 +354,7 @@ namespace Zjcs.Presentation.Opening
         public bool Button;
         public bool Mask;
         public bool HasImage;
+        public bool ImageEnabled = true;
         public bool HasText;
         public bool HasMesh;
         public bool MeshRaycastTarget;
@@ -779,6 +781,7 @@ namespace Zjcs.Presentation.Opening
             if (node.HasImage)
             {
                 Image image = gameObject.AddComponent<Image>();
+                image.enabled = node.ImageEnabled;
                 TryGetSprite(node.Sprite, out Sprite sprite);
                 image.sprite = sprite;
                 image.color = node.ImageColor;
