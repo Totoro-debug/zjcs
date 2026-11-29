@@ -92,10 +92,12 @@ class TreasureIconBinding(HomeNativeFurnitureBinding):
             path=self.native_path(source_guid,obj);relative=path.relative_to(self.native).as_posix();docs=documents(path.read_text('utf8'))
             native_id,=[key for key,d in docs.items() if 'GameObject' in d and
                 (docs[d['GameObject']['m_Component'][0]['component']['fileID']].get('Transform') or docs[d['GameObject']['m_Component'][0]['component']['fileID']].get('RectTransform'))['m_Father']['fileID']==0]
-            token=hashlib.md5((SCOPE+':prefab:'+identity(obj)).encode()).hexdigest()
+            prefab_scope=self.guid_prefix.rstrip(':')
+            token=hashlib.md5((prefab_scope+':prefab:'+identity(obj)).encode()).hexdigest()
             result=dict(fileID=native_id,guid=token,type=3);self.redirects[source_guid]=result;self.script_guids.add(token)
             name='Prefab_'+sha(identity(obj).encode())[:16]
-            _,_,actual,selection=bind_prefab(self,ITEM_BUNDLE,relative,name,SCOPE,source_root=obj,native_root_id=native_id,prepare_component=component,external_asset_types=('Sprite','AnimationClip','GameObject'))
+            original_bundle=self.recovery.apk.provenance(obj)['bundle']
+            _,_,actual,selection=bind_prefab(self,original_bundle,relative,name,prefab_scope,source_root=obj,native_root_id=native_id,prepare_component=component,external_asset_types=('Sprite','AnimationClip','GameObject'))
             if actual!=result:raise ValueError('Original UI prefab identity changed while resolving its closure')
             self.prefab_selections[identity(obj)]=dict(path=relative,output=name+'.prefab',pointer=result,selection=selection)
             return result

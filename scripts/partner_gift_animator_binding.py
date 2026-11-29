@@ -112,8 +112,14 @@ def verify_controller(binding, owner, docs, root):
     if len(parameters) != len(controller['m_AnimatorParameters']):
         raise ValueError('Original UI parameter count differs')
     for expected, found in zip(parameters, controller['m_AnimatorParameters']):
-        if expected['m_Type'] not in (4, 9) or found['m_Type'] != expected['m_Type'] or found['m_Name'] != names[expected['m_ID']]:
-            raise ValueError('Original UI bool/trigger parameter differs')
+        if expected['m_Type'] not in (1, 3, 4, 9) or found['m_Type'] != expected['m_Type'] or found['m_Name'] != names[expected['m_ID']]:
+            raise ValueError('Original UI parameter type/name differs')
+        if expected['m_Type'] in (1,3):
+            group='m_FloatValues' if expected['m_Type']==1 else 'm_IntValues'
+            value=constants['m_DefaultValues']['data'][group][expected['m_Index']]
+            if (not equal(found['m_DefaultFloat'],value if expected['m_Type']==1 else 0)
+                    or found['m_DefaultInt']!=(value if expected['m_Type']==3 else 0) or found['m_DefaultBool']):
+                raise ValueError('Original UI numeric parameter default differs')
         if expected['m_Type'] == 4:
             defaults = constants['m_DefaultValues']['data']['m_BoolValues']
             if (found['m_DefaultBool'] != defaults[expected['m_Index']]

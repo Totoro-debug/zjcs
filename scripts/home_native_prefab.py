@@ -42,13 +42,17 @@ def restore_root_animation_curve_paths(binding, owner, native):
             if curve['path'] is not None:
                 continue
             script = curve.get('script', {})
-            script_object = binding.objects.get(script.get('guid')) if script.get('fileID') else None
+            script_object = (getattr(binding,'prefab_reference_objects',{}).get((script.get('guid'),script.get('fileID')))
+                or binding.objects.get(script.get('guid'))) if script.get('fileID') else None
             if script.get('fileID') and script_object is None:
                 raise ValueError('Resolve original root animation curve script before restoring its path')
             script_key = identity(script_object) if script_object is not None else None
             def same_script(row):
                 original=pointer(row['script'],owner) if row['script']['m_PathID'] else None
                 if (identity(original) if original is not None else None)==script_key:return True
+                if original is not None and script_object is not None and original.type.name==script_object.type.name=='MonoScript':
+                    left,right=original.read(check_read=False),script_object.read(check_read=False)
+                    if any(getattr(left,key)!=getattr(right,key) for key in ('m_ClassName','m_Namespace','m_AssemblyName')):return False
                 return original is not None and script_object is not None and hasattr(binding,'same_original_reference') and binding.same_original_reference(original,script_object)
             matches = [row for row in bindings if row['path'] == 0
                 and row['attribute'] == zlib.crc32(curve['attribute'].encode('utf8'))
