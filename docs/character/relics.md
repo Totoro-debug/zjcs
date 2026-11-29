@@ -18,7 +18,7 @@
 
 [风元素](relics/wind.md) · [水元素](relics/water.md) · [火元素](relics/fire.md) · [光元素](relics/light.md) · [暗元素](relics/dark.md) · [深渊（Abyss）](relics/abyss.md) · [古遗物套装](relics/sets.md)
 
-国度按固定来源 `911_156995` 的扭蛋系列归属记录。系列之外的古遗物保留在国度归属待核对一章，来源栏记录已核对的获取途径。主词条取物品的元素亲和或庇护，古遗物效果取等级属性与任务说明。名称、品质、效果和套装数值以官方配置及简体中文文本为准。[属性来源](../../assets/reference/treasure-properties-source-manifest.json) · [物品与文本来源](../../assets/reference/treasure-detail-configuration-source-manifest.json)
+国度按固定来源 `911_156995` 的扭蛋系列归属记录。系列之外的古遗物集中记录在「国度归属待核对」章。来源栏注明已核对的获取途径和仍待确认的入口。主词条取物品的元素亲和或庇护，古遗物效果取等级属性与任务说明。名称、品质、效果和套装数值以官方配置及简体中文文本为准。[属性来源](../../assets/reference/treasure-properties-source-manifest.json) · [物品与文本来源](../../assets/reference/treasure-detail-configuration-source-manifest.json)
 
 “部分完成”表示配置、培养或属性查询已有本地实现，逐件从取得、培养到效果生效及读档恢复的完整流程仍待联验。扭蛋是否已接入读取当前本地奖池，探索来源依据官方地图区域掉落配置。任务计数及套装属性生效还需与所属玩法联验。[古遗物扭蛋](../city-and-home/functions/treasure-gacha.md)
 
