@@ -1,0 +1,60 @@
+"""Check the recovered onboarding closure and its official input receipts."""
+import hashlib
+import json
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = ROOT / 'unity/Assets/Official/Home/Source/initial-mainline-stories.json'
+
+
+class InitialMainlineSourceTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = json.loads(SOURCE.read_bytes())
+
+    def test_input_and_output_identity(self):
+        proof = json.loads((ROOT / 'assets/reference/character-creation/initial-mainline-source-manifest.json').read_bytes())
+        config = json.loads((ROOT / 'official-source.json').read_bytes())
+        self.assertEqual(proof['manifest'], config['active'])
+        self.assertEqual(hashlib.sha256(SOURCE.read_bytes()).hexdigest(), proof['output']['sha256'])
+        for path, digest in proof['sources'].items():
+            with self.subTest(path=path):
+                self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
+
+    def test_graph_and_dialogue_closure(self):
+        self.assertEqual(set(self.data['graphs']), set(self.data['serverRecords']))
+        for name, graph in self.data['graphs'].items():
+            nodes = graph['nodes']
+            self.assertEqual(sum(n['_type'] == 'StartStoryNode' for n in nodes.values()), 1)
+            for node in nodes.values():
+                for port in node['ports'].values():
+                    for link in port['connections']:
+                        self.assertIn(link['node'], nodes)
+                        self.assertIn(link['port'], nodes[link['node']]['ports'])
+                if node['_type'] in ('DialogNode', 'OptionDialogNode'):
+                    self.assertIn(str(node['DialogId']), self.data['dialogues'][name])
+            for rows in self.data['dialogues'].get(name, {}).values():
+                for row in rows:
+                    self.assertIn(f"dialog_{name}_{row['Id']}_{row['Order']}", self.data['localization'])
+
+    def test_weapon_choices_and_island_prerequisite(self):
+        graph = self.data['graphs']['InitialWeapon']['nodes']
+        choice, = [n for n in graph.values() if n['_type'] == 'OptionDialogNode']
+        reward_ids = {r['Id'] for r in self.data['fixedRewards']}
+        for index, weapon in enumerate((201, 200)):
+            node = graph[choice['ports'][f'Options {index}']['connections'][0]['node']]
+            self.assertEqual(node['_type'], 'ChooseInitialWeaponNode')
+            self.assertEqual(node['WeaponType'], weapon)
+            reward = graph[node['ports']['Exit']['connections'][0]['node']]
+            self.assertIn(reward['AwardId'], reward_ids)
+        condition, = [n for n in self.data['graphs']['FirstEnterMap']['nodes'].values()
+                      if n['_type'] == 'PlayerConditionNode']
+        self.assertEqual(json.loads(condition['Param'])['StoryKey'], 'FirstEquipSkill')
+        order = [r['StoryName'] for r in sorted(self.data['storyRows'], key=lambda r: r['Order'])]
+        self.assertEqual(order, ['FirstStory', 'RepaireFurniture2', 'InitialWeapon',
+                                 'FirstWearEquip', 'FirstEquipSkill', 'FirstEnterMap', 'FirstBattle'])
+
+
+if __name__ == '__main__':
+    unittest.main()
