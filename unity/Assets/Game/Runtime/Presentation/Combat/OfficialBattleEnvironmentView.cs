@@ -186,30 +186,8 @@ namespace Zjcs.Presentation.Combat
                         indices[i] = (int)index;
                     }
 
-                    var mesh = new Mesh { name = "Official Battle Scene Batch " + BatchCount.ToString("D3") };
-                    if (vertexCount > ushort.MaxValue) mesh.indexFormat = IndexFormat.UInt32;
-                    mesh.vertices = vertices;
-                    mesh.uv = uvs;
-                    mesh.colors = colors;
-                    mesh.triangles = indices;
-                    mesh.RecalculateBounds();
-                    meshes.Add(mesh);
-
-                    var batchObject = new GameObject("Batch " + BatchCount.ToString("D3"));
-                    batchObject.transform.SetParent(root, false);
-                    batchObject.AddComponent<MeshFilter>().sharedMesh = mesh;
-                    var renderer = batchObject.AddComponent<MeshRenderer>();
-                    var material = new Material(template)
-                    {
-                        name = "Official Battle Scene " + BatchCount.ToString("D3"),
-                        mainTexture = texture,
-                    };
-                    renderer.sharedMaterial = material;
-                    renderer.sortingOrder = metadata.layer * 1000 + metadata.order;
-                    renderer.shadowCastingMode = ShadowCastingMode.Off;
-                    renderer.receiveShadows = false;
-                    materials.Add(material);
-                    BatchCount++;
+                    AddBatch(new GeometryBatch { Vertices = vertices, Uvs = uvs, Colors = colors,
+                        Indices = indices, Texture = texture, Layer = metadata.layer, Order = metadata.order }, template);
 
                     if (offset == data.Length) break;
                     if (offset > data.Length - 5 || data[offset + 4] != (byte)'{')
@@ -227,6 +205,84 @@ namespace Zjcs.Presentation.Combat
             }
             if (Application.isPlaying) UnityEngine.Object.Destroy(template);
             else UnityEngine.Object.DestroyImmediate(template);
+        }
+
+        /// <summary>Decoded official geometry; coordinate conversion belongs to the input adapter.</summary>
+        public sealed class GeometryBatch
+        {
+            public Vector3[] Vertices;
+            public Vector2[] Uvs;
+            public Color[] Colors;
+            public int[] Indices;
+            public Texture2D Texture;
+            public int Layer, Order;
+        }
+
+        private OfficialBattleEnvironmentView(Transform parent)
+        {
+            var instance = new GameObject("Official Battle Environment");
+            instance.transform.SetParent(parent, false);
+            root = instance.transform;
+        }
+
+        public static OfficialBattleEnvironmentView LoadGeometry(Transform parent, IEnumerable<GeometryBatch> batches)
+        {
+            if (!parent) throw new ArgumentNullException(nameof(parent));
+            if (batches == null) throw new ArgumentNullException(nameof(batches));
+            var result = new OfficialBattleEnvironmentView(parent);
+            var shader = Shader.Find("Sprites/Default");
+            if (!shader) { result.Dispose(); throw new InvalidOperationException("Sprites/Default is unavailable."); }
+            var template = new Material(shader);
+            try
+            {
+                foreach (var batch in batches) result.AddBatch(batch, template);
+                return result;
+            }
+            catch { result.Dispose(); throw; }
+            finally
+            {
+                if (Application.isPlaying) UnityEngine.Object.Destroy(template);
+                else UnityEngine.Object.DestroyImmediate(template);
+            }
+        }
+
+        private void AddBatch(GeometryBatch batch, Material template)
+        {
+            if (batch == null || !batch.Texture || batch.Vertices == null || batch.Vertices.Length == 0
+                || batch.Uvs == null || batch.Uvs.Length != batch.Vertices.Length
+                || batch.Colors == null || batch.Colors.Length != batch.Vertices.Length
+                || batch.Indices == null || batch.Indices.Length == 0 || batch.Indices.Length % 3 != 0)
+                throw new InvalidDataException("Official battle-scene batch is malformed.");
+            foreach (int index in batch.Indices)
+                if (index < 0 || index >= batch.Vertices.Length)
+                    throw new InvalidDataException("Official battle-scene index exceeds its vertex count.");
+            if (!textures.ContainsValue(batch.Texture))
+                textures.Add("decoded:" + batch.Texture.GetInstanceID(), batch.Texture);
+            var mesh = new Mesh { name = "Official Battle Scene Batch " + BatchCount.ToString("D3") };
+            if (batch.Vertices.Length > ushort.MaxValue) mesh.indexFormat = IndexFormat.UInt32;
+            mesh.vertices = batch.Vertices;
+            mesh.uv = batch.Uvs;
+            mesh.colors = batch.Colors;
+            mesh.triangles = batch.Indices;
+            mesh.RecalculateBounds();
+            meshes.Add(mesh);
+
+            var batchObject = new GameObject("Batch " + BatchCount.ToString("D3"));
+            batchObject.transform.SetParent(root, false);
+            batchObject.AddComponent<MeshFilter>().sharedMesh = mesh;
+            var renderer = batchObject.AddComponent<MeshRenderer>();
+            var material = new Material(template)
+            {
+                name = "Official Battle Scene " + BatchCount.ToString("D3"),
+                mainTexture = batch.Texture,
+            };
+            renderer.sharedMaterial = material;
+            renderer.sortingOrder = batch.Layer * 1000 + batch.Order;
+            renderer.shadowCastingMode = ShadowCastingMode.Off;
+            renderer.receiveShadows = false;
+            materials.Add(material);
+            BatchCount++;
+
         }
 
         private static string ReadMetadata(byte[] data, ref int offset)

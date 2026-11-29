@@ -27,6 +27,7 @@ namespace Zjcs.Presentation.Combat
         public Camera SceneCamera { get; private set; }
         public BattleRoundDriver Driver { get; } = new BattleRoundDriver();
         public bool IsPlaying { get; internal set; }
+        public void SetPlaying(bool value) => IsPlaying = value;
         public event Action<BattleRoundDamage> Damage;
         public event Action<int, int, int, int> Die;
         public event Action<int> EntityAdded;
@@ -98,8 +99,27 @@ namespace Zjcs.Presentation.Combat
             Func<FightBattleUnitState, OfficialBattleRoundGuardAppearance> guardAppearance = null)
         {
             var all = checkpoint.Units.Where(unit => unit != null).ToDictionary(unit => unit.Id);
-            var roundIds = new HashSet<int>(checkpoint.Timeline?.Entries?.Where(entry => entry != null)
-                .Select(entry => entry.Id) ?? Enumerable.Empty<int>());
+            var entries = checkpoint.Timeline?.Entries?.Where(entry => entry != null && all.ContainsKey(entry.Id))
+                .Select(entry => new BattleRoundData { EntityId = entry.Id, PreTime = entry.Pre,
+                    NextTime = entry.Id == checkpoint.Timeline.Acting ? checkpoint.Timeline.Current : entry.Next,
+                    Interval = all[entry.Id].Turn?.IntervalTicks ?? 0 }).ToArray() ?? new BattleRoundData[0];
+            RefreshProjection(checkpoint, entries, checkpoint.Timeline?.Acting ?? 0, portrait, faction,
+                animate, step, guardAppearance);
+        }
+
+        public void RefreshRecorded(FightBattleCheckpoint checkpoint, IEnumerable<BattleRoundData> entries,
+            int acting, Func<FightBattleUnitState, Sprite> portrait, Func<FightBattleUnitState, Sprite> faction,
+            bool animate, FightBattleStepEvent step = null)
+            => RefreshProjection(checkpoint, entries, acting, portrait, faction, animate, step, null);
+
+        private void RefreshProjection(FightBattleCheckpoint checkpoint, IEnumerable<BattleRoundData> roundData,
+            int acting, Func<FightBattleUnitState, Sprite> portrait, Func<FightBattleUnitState, Sprite> faction,
+            bool animate, FightBattleStepEvent step,
+            Func<FightBattleUnitState, OfficialBattleRoundGuardAppearance> guardAppearance)
+        {
+            var all = checkpoint.Units.Where(unit => unit != null).ToDictionary(unit => unit.Id);
+            var source = roundData.ToArray();
+            var roundIds = new HashSet<int>(source.Select(entry => entry.EntityId));
             present.Clear(); visible.Clear();
             var addedEntities = new List<int>();
             foreach (var unit in all.Values.Where(unit => IsSpawned(checkpoint, unit.Id)))
@@ -115,33 +135,29 @@ namespace Zjcs.Presentation.Combat
                     guardAppearance?.Invoke(unit)));
                 addedEntities.Add(unit.Id);
             }
-            var entries = checkpoint.Timeline?.Entries?.Where(entry => entry != null && all.TryGetValue(entry.Id, out var unit)
-                && unit.Hp > 0 && !unit.Ended && present.Contains(entry.Id)).OrderBy(entry => entry.Next).ToArray()
-                ?? new FightTurnEntry[0];
+            var entries = source.Where(entry => all.TryGetValue(entry.EntityId, out var unit)
+                && unit.Hp > 0 && !unit.Ended && present.Contains(entry.EntityId)).OrderBy(entry => entry.NextTime).ToArray();
             int previous = Driver.CurActingEntityId;
-            int current = checkpoint.Timeline?.Acting ?? 0;
-            if (!entries.Any(entry => entry.Id == current)) current = entries.Length == 0 ? 0 : entries[0].Id;
+            int current = acting;
+            if (!entries.Any(entry => entry.EntityId == current)) current = entries.Length == 0 ? 0 : entries[0].EntityId;
             Driver.CurActingEntityId = current;
             var inserted = new List<BattleRoundData>();
             var updated = new List<BattleRoundData>();
             foreach (var entry in entries)
             {
-                var data = Driver.FindData(entry.Id);
-                double interval = all[entry.Id].Turn?.IntervalTicks ?? 0;
-                // The local executor has already scheduled the actor's next turn.
-                // Keep its displayed time at this action until the actor changes.
-                double nextTime = entry.Id == checkpoint.Timeline.Acting
-                    ? checkpoint.Timeline.Current : entry.Next;
+                var data = Driver.FindData(entry.EntityId);
+                double interval = entry.Interval;
+                double nextTime = entry.NextTime;
                 if (data == null)
                 {
-                    data = new BattleRoundData { EntityId = entry.Id };
+                    data = new BattleRoundData { EntityId = entry.EntityId };
                     Driver.DataList.Add(data); inserted.Add(data);
                 }
                 else if (data.NextTime != nextTime || data.Interval != interval) updated.Add(data);
-                data.PreTime = entry.Pre;
+                data.PreTime = entry.PreTime;
                 data.NextTime = nextTime; data.Interval = interval;
             }
-            var keep = new HashSet<int>(entries.Select(entry => entry.Id));
+            var keep = new HashSet<int>(entries.Select(entry => entry.EntityId));
             if (!initialized || !animate)
             {
                 StopAllCoroutines(); pendingDeaths.Clear();

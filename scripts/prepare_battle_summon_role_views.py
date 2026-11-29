@@ -28,7 +28,7 @@ ENTITIES = (3181, 3182, 3183, 3190, 3932, 3935)
 
 def main(*, entities_to_prepare=ENTITIES, base=BASE, receipt=RECEIPT,
          resource_root='Combat/SummonRoleViews', conversion_cache=None, external_assets=None,
-         lifecycle_names=None, entity_paths=None):
+         lifecycle_names=None, entity_paths=None, texture_cache=None):
     apk = Apk.current()
     if conversion_cache is None and apk.version != '884_156692':
         raise ValueError('Review summon role views for the selected version')
@@ -111,7 +111,7 @@ def main(*, entities_to_prepare=ENTITIES, base=BASE, receipt=RECEIPT,
                 1574993081: ('BattleMaterialPlayables', 'MyPlayableMaterialProperty')},
         runtime_receipts=('scene-player-animator-source-manifest.json',), generator=Path(__file__),
         native_cache=conversion_cache, native_manifest=apk.version, native_export_name=export_name,
-        external_assets=external_assets,
+        external_assets=external_assets, native_texture_cache=texture_cache,
         limits=['Ordered ECFightRoleCharacterView bindings and graph assets for the selected summons.'])
     write_changed(data_path, json.dumps(dict(schema=2, manifest=apk.version, roles=rows), ensure_ascii=False, indent=2) + '\n')
     meta(data_path)

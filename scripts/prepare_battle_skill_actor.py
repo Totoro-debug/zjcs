@@ -15,13 +15,15 @@ from prepare_battle_scene_appearance_runtime import identity, meta, write_change
 from prepare_battle_summon_role_views import main as build_role_views
 from prepare_partner_native_battle_attachments import build as build_attachments
 from validation_workspace import validation_directory
+from battle_actor_material_bindings import recover as recover_material_bindings
+from current_component_schemas import CurrentSchemas
 from verify_current_summon_properties import verify as verify_summon_properties
 
 
 def build(entity, *, cache, destination, resource_root, receipt_prefix, generator,
           lifecycle_names=None, combat_tables=None, verify_inherited_properties=True,
           reuse_verified_shader=True, reuse_verified_playable_shader=True, entity_paths=None,
-          inheritance_rule_pack=None, isolate_animator_guids=False, replace_common_entities=()):
+          inheritance_rule_pack=None, isolate_animator_guids=False, replace_common_entities=(), texture_cache=None):
     work = validation_directory()
     source = OfficialSource()
     managed = cache / 'inputs/Managed'
@@ -75,23 +77,34 @@ def build(entity, *, cache, destination, resource_root, receipt_prefix, generato
         shadow = nodes.get(shadow['parentKey'])
     with Apk.current() as apk:
         family = entity_prefab_family(apk, entity)
+        material_data, material_proof = recover_material_bindings(apk, CurrentSchemas(managed), [entity])
+    material_bindings = resources / 'actor-material-bindings.json'
+    write_changed(material_bindings, json.dumps(material_data, ensure_ascii=False, indent=2) + '\n')
+    meta(material_bindings)
+    material_receipt = receipt('material-bindings')
+    material_proof.update(generator=identity(Path(__file__)),
+        extractor=identity(ROOT / 'scripts/battle_actor_material_bindings.py'),
+        outputs=[identity(material_bindings), identity(Path(str(material_bindings) + '.meta'))])
+    write_changed(material_receipt, json.dumps(material_proof, ensure_ascii=False, indent=2) + '\n')
     role = dict(prefab=str(entity), parts=['/'.join(path)],
         sourcePrefab=f'Prefabs/EcEntity/Fight/{dict(fightmonster="FightMonster", fightpet="FightPet", fightother="FightOther")[family]}/{entity}.prefab')
     shadow_receipt = receipt('shadow')
     build_shadows(destination=resources / 'Shadows', data=resources / 'shadow-bindings.json', receipt=shadow_receipt,
         role_catalog=dict(manifest=source.version, roles=[role]), catalog_source=attachments,
-        resource_root=resource_root + '/Shadows', generator=generator, conversion_cache=cache)
+        resource_root=resource_root + '/Shadows', generator=generator, conversion_cache=cache, texture_cache=texture_cache)
     role_receipt = receipt('role-views')
     build_role_views(entities_to_prepare=[entity], base=resources, receipt=role_receipt,
         resource_root=resource_root, conversion_cache=cache,
         external_assets=verified_noise_mask_binding(cache) if reuse_verified_playable_shader else None,
-        lifecycle_names=lifecycle_names, entity_paths=entity_paths)
+        lifecycle_names=lifecycle_names, entity_paths=entity_paths, texture_cache=texture_cache)
     role_proof = json.loads(role_receipt.read_bytes())
-    additional = (model_receipt, appearance_receipt, states_receipt, controllers_receipt, attachments_receipt, shadow_receipt)
+    additional = (model_receipt, appearance_receipt, states_receipt, controllers_receipt, attachments_receipt, shadow_receipt, material_receipt)
     outputs = {row['path']: row for row in role_proof['outputs']}
     outputs[proof['output']['path']] = proof['output']
     attachment_meta = identity(Path(str(attachments) + '.meta'))
     outputs[attachment_meta['path']] = attachment_meta
+    for row in material_proof['outputs']:
+        outputs[row['path']] = row
     for selected in (model_receipt, appearance_receipt, states_receipt, controllers_receipt):
         for path, expected in json.loads(selected.read_bytes())['outputs'].items():
             row = identity(ROOT / path)

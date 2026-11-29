@@ -355,7 +355,7 @@ namespace Zjcs.Presentation.Combat
             }
         }
 
-        private static void OrientUnit(Transform root, FightBattleUnitState unit)
+        internal static void OrientUnit(Transform root, FightBattleUnitState unit)
         {
             Vector3 scale = root.localScale;
             bool flip = unit.HasFlipX ? unit.FlipX : unit.Direction == 1;

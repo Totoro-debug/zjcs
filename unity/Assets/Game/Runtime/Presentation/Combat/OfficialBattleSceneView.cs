@@ -967,7 +967,7 @@ namespace Zjcs.Presentation.Combat
             if (!units.TryGetValue(state.Id, out UnitView view))
             {
                 if (nativePlayableScope == null || !OfficialBattlePartnerNativeModelView.HasBinding(state.NpcClassId)
-                    && !CanCreatePlayer(state)) return false;
+                    && !OfficialBattleNpcMecanimModelView.HasBinding(state.NpcClassId) && !CanCreatePlayer(state)) return false;
                 view = GetOrCreate(state);
                 if (view == null) return false;
                 Transform body = Body(state.Id);
@@ -1422,6 +1422,15 @@ namespace Zjcs.Presentation.Combat
                 summonView.Hud = OfficialBattleUnitWorldHudView.Create(hudCatalog, state, model.Transform);
                 units.Add(state.Id, summonView);
                 return summonView;
+            }
+            var npcMecanim = OfficialBattleNpcMecanimModelView.TryCreate(state, catalog, root);
+            if (npcMecanim != null)
+            {
+                var npcView = new UnitView { State = state, NativeModel = npcMecanim };
+                PlayAnimation(npcView, state.Hp <= 0 ? "die_01" : "idle_01", state.Hp > 0);
+                npcView.Hud = OfficialBattleUnitWorldHudView.Create(hudCatalog, state, npcMecanim.Transform);
+                units.Add(state.Id, npcView);
+                return npcView;
             }
             if (nativeNpcFactory != null)
             {

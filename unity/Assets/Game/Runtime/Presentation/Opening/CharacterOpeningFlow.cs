@@ -158,6 +158,7 @@ namespace Zjcs.Presentation.Opening
 
         private void Cleanup()
         {
+            playback?.Dispose();
             playback = null;
             story?.Dispose();
             story = null;
@@ -211,6 +212,7 @@ namespace Zjcs.Presentation.Opening
 
         private void DestroyWorld()
         {
+            playback?.Dispose();
             if (battlefield != null) { battlefield.Dispose(); battlefield = null; }
             if (worldRoot != null) Destroy(worldRoot);
             worldRoot = null;

@@ -16,16 +16,10 @@ namespace Zjcs.Presentation.Opening
         public const string PayloadPath = "Opening/battlefield/game_902.json";
         private const string TextureResourcePath = "OpeningBattlefield/Textures/";
 
-        private readonly List<Mesh> meshes = new List<Mesh>();
+        private OfficialBattleEnvironmentView environment;
         private readonly List<Material> materials = new List<Material>();
         private readonly List<GameObject> particles = new List<GameObject>();
         private readonly GameObject root;
-        private readonly Dictionary<int, string> npcModels = new Dictionary<int, string>();
-        private readonly Dictionary<string, Dictionary<string, Color>> damageColors =
-            new Dictionary<string, Dictionary<string, Color>>(StringComparer.Ordinal);
-        private Color damageCureColor = Color.white;
-        private Color damageDefaultColor = Color.white;
-        private Vector3 damageSpacing;
         private readonly PlanarGridProjection gridProjection;
 
         private OpeningBattlefield(GameObject root, Camera camera, Transform unitRoot, Vector3 rootOffset,
@@ -88,15 +82,13 @@ namespace Zjcs.Presentation.Opening
                 textures[name] = loaded;
             }
 
-            Shader shader = Shader.Find("Sprites/Default");
-            if (shader == null) throw new InvalidOperationException("Unity's Sprites/Default shader is unavailable.");
-            var materialTemplate = new Material(shader) { name = "OpeningBattlefield" };
-
             var instance = new OpeningBattlefield(rootObject, null, unitObject.transform, rootOffset,
                 Vector2Int.zero, Vector2Int.zero, new List<Vector2Int>());
-            instance.materials.Add(materialTemplate);
+            var batches = new List<OfficialBattleEnvironmentView.GeometryBatch>();
             foreach (object entry in OpeningJson.Array(data["batches"], "batches"))
-                instance.CreateBatch(OpeningJson.Object(entry, "batch"), textures, materialTemplate, log);
+                batches.Add(ReadBatch(OpeningJson.Object(entry, "batch"), textures));
+            instance.environment = OfficialBattleEnvironmentView.LoadGeometry(rootObject.transform, batches);
+            instance.BatchCount = instance.environment.BatchCount;
 
             foreach (object entry in OpeningJson.Array(data["particles"], "particles"))
                 instance.CreateParticle(OpeningJson.Object(entry, "particle"), textures, log);
@@ -107,18 +99,8 @@ namespace Zjcs.Presentation.Opening
             {
                 BatchCount = instance.BatchCount,
             };
-            if (data.TryGetValue("damage_colors", out object colorValue))
-                instance.ReadDamageColors(OpeningJson.Object(colorValue, "damage colors"));
-            if (data.TryGetValue("npc_models", out object npcValue))
-            {
-                foreach (object item in OpeningJson.Array(npcValue, "npc models"))
-                {
-                    Dictionary<string, object> record = OpeningJson.Object(item, "npc model");
-                    result.npcModels[OpeningJson.Int(record, "class_id")] = OpeningJson.String(record, "skeleton");
-                }
-            }
             foreach (GameObject particle in instance.particles) result.particles.Add(particle);
-            foreach (Mesh mesh in instance.meshes) result.meshes.Add(mesh);
+            result.environment = instance.environment;
             foreach (Material material in instance.materials) result.materials.Add(material);
             return result;
         }
@@ -137,52 +119,6 @@ namespace Zjcs.Presentation.Opening
             List<object> entry = OpeningJson.Array(grid["entry"], "grid entry");
             return new Vector2Int(Convert.ToInt32(OpeningJson.ToNumber(entry[0])),
                 Convert.ToInt32(OpeningJson.ToNumber(entry[1])));
-        }
-
-        private void ReadDamageColors(Dictionary<string, object> data)
-        {
-            foreach (KeyValuePair<string, object> element in OpeningJson.Object(data["elements"], "damage elements"))
-            {
-                var variants = new Dictionary<string, Color>(StringComparer.Ordinal);
-                foreach (KeyValuePair<string, object> variant in
-                         OpeningJson.Object(element.Value, "damage variants"))
-                    variants[variant.Key] = ReadColor(OpeningJson.Array(variant.Value, "damage color"));
-                damageColors[element.Key] = variants;
-            }
-            damageCureColor = ReadColor(OpeningJson.Array(data["cure"], "cure color"));
-            damageDefaultColor = ReadColor(OpeningJson.Array(data["default"], "default color"));
-            damageSpacing = ReadVector(OpeningJson.Array(data["spacing"], "damage spacing"));
-        }
-
-        /// <summary>Official DamageUISpacing applied per stacked number on one target.</summary>
-        public Vector3 DamageSpacing => damageSpacing;
-
-        /// <summary>Official damage text colour for an element and result variant.</summary>
-        public Color ResolveDamageColor(string elementName, string variant, string resultType)
-        {
-            if (string.Equals(resultType, "Cure", StringComparison.Ordinal)) return damageCureColor;
-            string key = ElementKey(elementName);
-            if (key != null && damageColors.TryGetValue(key, out Dictionary<string, Color> variants))
-            {
-                if (!string.IsNullOrEmpty(variant) && variants.TryGetValue(variant, out Color color)) return color;
-                if (variants.TryGetValue("normal", out Color normal)) return normal;
-            }
-            return damageDefaultColor;
-        }
-
-        private static string ElementKey(string name)
-        {
-            switch (name)
-            {
-                case "None": return "0";
-                case "Wind": return "100";
-                case "Water": return "101";
-                case "Fire": return "102";
-                case "Light": return "103";
-                case "Dark": return "104";
-                case "Abyss": return "200";
-                default: return null;
-            }
         }
 
         private static Vector3 ReadGridOrigin(Dictionary<string, object> data)
@@ -207,14 +143,12 @@ namespace Zjcs.Presentation.Opening
             return result;
         }
 
-        private void CreateBatch(Dictionary<string, object> batch, Dictionary<string, Texture2D> textures,
-            Material template, Action<string> log)
+        private static OfficialBattleEnvironmentView.GeometryBatch ReadBatch(Dictionary<string, object> batch, Dictionary<string, Texture2D> textures)
         {
             string textureName = OpeningJson.String(batch, "texture");
             if (!textures.TryGetValue(textureName, out Texture2D texture))
             {
-                log("官方战场贴图未绑定，跳过批次: " + textureName);
-                return;
+                throw new InvalidOperationException("Official battlefield texture is unbound: " + textureName);
             }
             List<object> rawPositions = OpeningJson.Array(batch["positions"], "positions");
             List<object> rawUvs = OpeningJson.Array(batch["uvs"], "uvs");
@@ -242,27 +176,9 @@ namespace Zjcs.Presentation.Opening
             for (int i = 0; i < indices.Length; i++)
                 indices[i] = Convert.ToInt32(OpeningJson.ToNumber(rawIndices[i]));
 
-            var mesh = new Mesh { name = "OpeningBattlefield " + BatchCount.ToString("D3") };
-            if (count > ushort.MaxValue) mesh.indexFormat = IndexFormat.UInt32;
-            mesh.vertices = positions;
-            mesh.uv = uvs;
-            mesh.colors = colors;
-            mesh.triangles = indices;
-            mesh.RecalculateBounds();
-            meshes.Add(mesh);
-
-            var batchObject = new GameObject("Batch " + BatchCount.ToString("D3"));
-            batchObject.transform.SetParent(root.transform, false);
-            batchObject.AddComponent<MeshFilter>().sharedMesh = mesh;
-            var renderer = batchObject.AddComponent<MeshRenderer>();
-            var material = new Material(template) { name = "OpeningBattlefield " + textureName };
-            if (material.HasProperty("_MainTex")) material.SetTexture("_MainTex", texture);
-            renderer.sharedMaterial = material;
-            renderer.sortingOrder = OpeningJson.Int(batch, "layer") * 1000 + OpeningJson.Int(batch, "order");
-            renderer.shadowCastingMode = ShadowCastingMode.Off;
-            renderer.receiveShadows = false;
-            materials.Add(material);
-            BatchCount++;
+            return new OfficialBattleEnvironmentView.GeometryBatch { Vertices = positions, Uvs = uvs,
+                Colors = colors, Indices = indices, Texture = texture,
+                Layer = OpeningJson.Int(batch, "layer"), Order = OpeningJson.Int(batch, "order") };
         }
 
         private void CreateParticle(Dictionary<string, object> data, Dictionary<string, Texture2D> textures,
@@ -386,20 +302,14 @@ namespace Zjcs.Presentation.Opening
             return camera;
         }
 
-        /// <summary>Official battle Spine skeleton bound to an NPC class id (NpcClassId 84xx).</summary>
-        public bool TryGetNpcModel(int classId, out string key) => npcModels.TryGetValue(classId, out key);
-
-        /// <summary>Official grid cell to world position inside the stage root.</summary>
-        public Vector3 CellToWorld(int x, int y) => GridToWorld(x, y);
-
         public Vector3 GridToWorld(float x, float y) => gridProjection.GridToWorld(x, y);
 
         public void Dispose()
         {
             foreach (GameObject particle in particles) if (particle != null) UnityEngine.Object.Destroy(particle);
             particles.Clear();
-            foreach (Mesh mesh in meshes) if (mesh != null) UnityEngine.Object.Destroy(mesh);
-            meshes.Clear();
+            environment?.Dispose();
+            environment = null;
             foreach (Material material in materials) if (material != null) UnityEngine.Object.Destroy(material);
             materials.Clear();
             if (root != null) UnityEngine.Object.Destroy(root);

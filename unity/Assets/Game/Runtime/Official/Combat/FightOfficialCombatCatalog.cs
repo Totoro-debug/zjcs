@@ -640,7 +640,7 @@ namespace Zjcs.Combat.Official
             => CreateSkillCore(entityId, slot, itemId, rank, level, subRank, properties, false);
 
         private FightBattleSkillDefinition CreateSkillCore(int entityId, int slot, int itemId,
-            int rank, int level, int subRank, IList<FightPropertyValue> properties, bool ordinaryMovement)
+            int rank, int level, int subRank, IList<FightPropertyValue> properties, bool ordinaryMovement, bool requireHitGraph = true)
         {
             Dictionary<string, object> components = RequiredEntity(entityId);
             Dictionary<string, object> skill = Component(components, "FightSkillComponent");
@@ -748,7 +748,7 @@ namespace Zjcs.Combat.Official
                 }
                 if (summonLimit > 0) result.SummonCountLimit = summonLimit;
             }
-            if (!ordinaryMovement && result.HitGraphEntities.Count == 0 && (entityId != 50213 || !result.HasLogicComponent))
+            if (requireHitGraph && !ordinaryMovement && result.HitGraphEntities.Count == 0 && (entityId != 50213 || !result.HasLogicComponent))
                 throw new InvalidOperationException("Official skill has no resolved hit graph: " + entityId);
             return result;
         }

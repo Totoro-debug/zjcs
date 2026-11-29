@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Name: Shared original NPC Mecanim bindings
+  m_EditorClassIdentifier: ''
+  m_Script: {fileID: 11500000, guid: 045bda11db0857c88a8c0cc95dd6ed2a, type: 3}
+  Shader: {fileID: 4800000, guid: 77dcaf7657775410a8742b426af786b2, type: 3}
+  Entries:
+  - NpcId: 8401
+    EntityId: 4201
+    Skeleton: {fileID: 11400000, guid: 64f4676703e45f30b3dac84213a65cca, type: 2}
+    Controller: {fileID: 22100000, guid: 1e224f6e95c22adcd7325ed97dc5250c, type: 2}
+    Settings: {fileID: 4900000, guid: 93d9a1a53b0350bb90ffb748ca5723b2, type: 3}
+  - NpcId: 8402
+    EntityId: 4202
+    Skeleton: {fileID: 11400000, guid: 489ca9586c54589ea2df51251799d1bb, type: 2}
+    Controller: {fileID: 22100000, guid: 9313d78a5292b2d229aaaa7cf4eaa1a7, type: 2}
+    Settings: {fileID: 4900000, guid: c414045398735660a4b5f0e179c48d0a, type: 3}

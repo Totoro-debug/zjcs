@@ -16,7 +16,7 @@ namespace Zjcs.Presentation.Combat
             && movement.HasDirection && movement.HasFacing && movement.Path != null
             && movement.Path.Count > 1 && moveViews.ContainsClass(movement.MoveBehaviourId);
 
-        public void StartMovement(FightBattleMovementEvent movement, Transform source,
+        public EcEntityIdentifier StartMovement(FightBattleMovementEvent movement, Transform source,
             FightGridPoint? blockedPosition = null, Action<FightBattleMovementEvent> onBlockedContact = null)
         {
             if (disposed) throw new ObjectDisposedException(nameof(OfficialBattleSkillEntityPlayback));
@@ -28,8 +28,10 @@ namespace Zjcs.Presentation.Combat
             var end = movement.Path[movement.Path.Count - 1];
             lease.Projection.Position = new Pos2d(end.X, end.Y);
             lease.Projection.Mirrored = movement.EndFlipX;
-            moveViews.Create(MovementData(movement, new EcEntityIdentifier(5, ++movementSerial), blockedPosition),
+            var identity = new EcEntityIdentifier(5, ++movementSerial);
+            moveViews.Create(MovementData(movement, identity, blockedPosition),
                 onBlockedContact == null ? null : (Action)(() => onBlockedContact(movement)));
+            return identity;
         }
 
         internal float MovementDuration(FightBattleMovementEvent movement) =>

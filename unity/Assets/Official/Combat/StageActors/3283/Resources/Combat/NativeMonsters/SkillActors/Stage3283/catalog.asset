@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Name: Original full-binary battle monsters
+  m_EditorClassIdentifier: ''
+  m_Script: {fileID: 11500000, guid: 7c82caa682647b14ebcfc2dc80b360c8, type: 3}
+  inventory: {fileID: 4900000, guid: 9e93f5082cdf5de1960ba544f36086fb, type: 3}
+  shader: {fileID: 4800000, guid: 4b0c7258cbec5f54a59b3986d3049c9a, type: 3}
+  shaderBindings: []
+  bindings:
+  - File: 3283/model.bytes
+    Asset: {fileID: 4900000, guid: 6b076cb4106356d39498d528e5b6576b, type: 3}
+  - File: animators/AppearanceAssets/Monster/monster_3283/block_01.anim
+    Asset: {fileID: 7400000, guid: 643e595dbbfd4ff21ae26dad02b31df9, type: 2}
+  - File: animators/AppearanceAssets/Monster/monster_3283/die_01.anim
+    Asset: {fileID: 7400000, guid: 63f444a1dbdea6cff8dd3e29e06c30c4, type: 2}
+  - File: animators/AppearanceAssets/Monster/monster_3283/floating_01.anim
+    Asset: {fileID: 7400000, guid: 96799a4361074c5033501dfa839a3988, type: 2}
+  - File: animators/AppearanceAssets/Monster/monster_3283/hit_01.anim
+    Asset: {fileID: 7400000, guid: f3f7e65b977635dd9f12cf22a795bb7d, type: 2}
+  - File: animators/AppearanceAssets/Monster/monster_3283/hit_02.anim
+    Asset: {fileID: 7400000, guid: 54b3676a5d983700ac75926970d7f6c1, type: 2}
+  - File: animators/AppearanceAssets/Monster/monster_3283/idle_01.anim
+    Asset: {fileID: 7400000, guid: 3d89c25170b0d82abd8b48b82356ecaf, type: 2}
+  - File: animators/AppearanceAssets/Monster/monster_3283/monster_3283_Controller.controller
+    Asset: {fileID: 9100000, guid: 7502c833c80bf9d8604bd058e78d65af, type: 2}
+  - File: animators/AppearanceAssets/Monster/monster_3283/run_01.anim
+    Asset: {fileID: 7400000, guid: 01a879d41ec4617c7e4149f202b17a7a, type: 2}
+  - File: animators/AppearanceAssets/Monster/monster_3283/shoot.anim
+    Asset: {fileID: 7400000, guid: 7fc5104ef00825a188d62d29a9464700, type: 2}
+  - File: animators/AppearanceAssets/Monster/monster_3283/skill_01.anim
+    Asset: {fileID: 7400000, guid: 1061196af420a047869687d9baa9ee5d, type: 2}
+  - File: animators/AppearanceAssets/Monster/monster_3283/skill_02.anim
+    Asset: {fileID: 7400000, guid: dbc85b800330f0be74d76a0087dcc289, type: 2}
+  - File: animators/AppearanceAssets/Monster/monster_3283/stun_01.anim
+    Asset: {fileID: 7400000, guid: aea032531a405b32f60c5207b58a5efd, type: 2}
+  - File: textures/307a40a9a546b00f2d63b2c9753e69229d453bc1fa28c83f95570cf40ced9043.asset
+    Asset: {fileID: 2800000, guid: 65aaaf93510c550dadc86d8143a718a4, type: 2}
+  - File: textures/68b8a52f937aa0739e23f1d326dff9582399a27ff60046f4f25c22b488375e48.asset
+    Asset: {fileID: 2800000, guid: 6cc1e4cb49fa5236a4f7e1cd4870dcf1, type: 2}
+  - File: textures/6d1ada22c64e611ee045988d78a0fe78b9d954042a07716ee1dc7417b20fbe15.asset
+    Asset: {fileID: 2800000, guid: e2d30dc7cef3523f956441b482337714, type: 2}
+  - File: textures/87eec55ac622d4084ca884b0b3470d8748f0ff36cacec305425fa44975de58a4.asset
+    Asset: {fileID: 2800000, guid: bec67b9511ac57b294c7fb354d61e787, type: 2}
+  presentationResourceRoot: Combat/NativeMonsters/SkillActors/Stage3283

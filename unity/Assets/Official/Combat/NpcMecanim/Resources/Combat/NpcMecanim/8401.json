@@ -1,0 +1,215 @@
+{
+  "renderer": "0templateFightNpc_view/body/PlayerModel_Game",
+  "mecanim": "{\"initialSkinName\": \"\", \"initialFlipX\": false, \"initialFlipY\": false, \"updateWhenInvisible\": 0, \"separatorSlotNames\": [], \"zSpacing\": -9.999999747378752e-05, \"useClipping\": true, \"immutableTriangles\": false, \"pmaVertexColors\": true, \"clearStateOnDisable\": false, \"tintBlack\": false, \"singleSubmesh\": false, \"fixDrawOrder\": false, \"addNormals\": false, \"calculateTangents\": false, \"maskInteraction\": 0, \"maskMaterials\": {\"materialsMaskDisabled\": [], \"materialsInsideMask\": [], \"materialsOutsideMask\": []}, \"disableRenderingOnOverride\": true, \"physicsPositionInheritanceFactor\": {\"x\": 0.0, \"y\": 0.0}, \"physicsRotationInheritanceFactor\": 0.0, \"physicsMovementRelativeTo\": {\"m_FileID\": 0, \"m_PathID\": 0}, \"translator\": {\"autoReset\": true, \"useCustomMixMode\": true, \"layerMixModes\": [1], \"layerBlendModes\": [1]}, \"updateTiming\": 1}",
+  "sortingLayerId": 1182434123,
+  "sortingOrder": 0,
+  "castShadows": 1,
+  "receiveShadows": true,
+  "InitOnAwake": true,
+  "CreateOverrideController": true,
+  "NotCreateGraph": false,
+  "mResetAnimatorInitedOnDisable": false,
+  "floats": [
+    {
+      "name": "_BaseStrength",
+      "value": 0.5
+    },
+    {
+      "name": "_ColorEnhancement",
+      "value": 1.0
+    },
+    {
+      "name": "_DissolveLineWidth",
+      "value": 0.10000000149011612
+    },
+    {
+      "name": "_DissolveOffsetThreshold",
+      "value": 0.5
+    },
+    {
+      "name": "_DissolveThreshold",
+      "value": 0.0
+    },
+    {
+      "name": "_Distortion",
+      "value": 0.0
+    },
+    {
+      "name": "_DistortionTex_Rota",
+      "value": 0.0
+    },
+    {
+      "name": "_DistortionTex_Rotator",
+      "value": 0.0
+    },
+    {
+      "name": "_ExtraStrength",
+      "value": 1.0
+    },
+    {
+      "name": "_FordingOffset",
+      "value": 0.0
+    },
+    {
+      "name": "_FordingScale",
+      "value": 1.0
+    },
+    {
+      "name": "_HitEffectBlend",
+      "value": 0.0
+    },
+    {
+      "name": "_Hue",
+      "value": 0.0
+    },
+    {
+      "name": "_Light",
+      "value": 1.0
+    },
+    {
+      "name": "_LightAffectsAdditive",
+      "value": 0.0
+    },
+    {
+      "name": "_LightAtten",
+      "value": 0.5649999976158142
+    },
+    {
+      "name": "_Saturation",
+      "value": 1.0
+    },
+    {
+      "name": "_StencilComp",
+      "value": 8.0
+    },
+    {
+      "name": "_StencilOp",
+      "value": 0.0
+    },
+    {
+      "name": "_StencilRef",
+      "value": 1.0
+    },
+    {
+      "name": "_StraightAlphaInput",
+      "value": 1.0
+    },
+    {
+      "name": "_TintBlack",
+      "value": 0.0
+    },
+    {
+      "name": "_Value",
+      "value": 1.0
+    },
+    {
+      "name": "_ZWrite",
+      "value": 1.0
+    }
+  ],
+  "colors": [
+    {
+      "name": "_Black",
+      "value": {
+        "r": 0.0,
+        "g": 0.0,
+        "b": 0.0,
+        "a": 0.0
+      }
+    },
+    {
+      "name": "_BoundingBox",
+      "value": {
+        "r": 0.0,
+        "g": 0.0,
+        "b": 0.0,
+        "a": 0.0
+      }
+    },
+    {
+      "name": "_Color",
+      "value": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "name": "_DissolveColor",
+      "value": {
+        "r": 0.0,
+        "g": 0.0,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "name": "_DissolveOffset",
+      "value": {
+        "r": 0.0,
+        "g": 0.0,
+        "b": 0.0,
+        "a": 0.0
+      }
+    },
+    {
+      "name": "_DistortionTex_MoveCenter",
+      "value": {
+        "r": 0.0,
+        "g": 0.0,
+        "b": 0.5,
+        "a": 0.5
+      }
+    },
+    {
+      "name": "_DyeHsv1",
+      "value": {
+        "r": 0.0,
+        "g": 0.0,
+        "b": 0.0,
+        "a": 1.0
+      }
+    },
+    {
+      "name": "_DyeHsv2",
+      "value": {
+        "r": 0.0,
+        "g": 0.0,
+        "b": 0.0,
+        "a": 1.0
+      }
+    },
+    {
+      "name": "_DyeHsv3",
+      "value": {
+        "r": 0.0,
+        "g": 0.0,
+        "b": 0.0,
+        "a": 1.0
+      }
+    },
+    {
+      "name": "_FordingColor",
+      "value": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "name": "_HitEffectColor",
+      "value": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      }
+    }
+  ],
+  "keywords": [
+    "_LIGHT_ON"
+  ],
+  "renderQueue": -1
+}

@@ -40,8 +40,9 @@ def build(DEST=DEST, DATA=DATA, RECEIPT=RECEIPT, ROOTS=ROOTS, MAPPED=MAPPED,
           external_assets=None, native_scripts=None, operation=None, native_preprocess=None,
           native_script_bindings=None,
           graph_originals=None, native_manifest=None, native_cache=None,
-          native_export_name='native-export-all'):
+          native_export_name='native-export-all', native_texture_cache=None):
     cache = Path(native_cache).resolve() if native_cache else CACHE
+    texture_cache = Path(native_texture_cache) if native_texture_cache is not None else cache/'all-assets/windows-textures'
     exported = cache/native_export_name/'ExportedProject/Assets'
     code = cache.parent/'official-code' if native_cache else CODE
     work = Path(os.environ['ZJCS_VALIDATION_DIR']).resolve()
@@ -303,7 +304,7 @@ def build(DEST=DEST, DATA=DATA, RECEIPT=RECEIPT, ROOTS=ROOTS, MAPPED=MAPPED,
                     value = obj.read()
                     name = value.m_ParsedForm.m_Name if obj.type.name == 'Shader' else value.m_Name
                     native.setdefault((obj.type.name, name), {})[sha(obj.get_raw_data())] = (obj, value)
-        texture_receipt = cache/'all-assets/windows-textures/source-manifest.json'
+        texture_receipt = texture_cache/'source-manifest.json'
         texture_proof = json.loads(texture_receipt.read_bytes())
         assert texture_proof['manifest'] == apk.version and texture_proof['completed']
         texture_records = {row['source']['object_sha256']: row for row in texture_proof['textures']}
@@ -319,7 +320,7 @@ def build(DEST=DEST, DATA=DATA, RECEIPT=RECEIPT, ROOTS=ROOTS, MAPPED=MAPPED,
         def converted_pixels(object_sha):
             record = texture_records[object_sha]
             if record['native_format'] not in (3, 4): return None
-            converted = cache/'all-assets/windows-textures'/next(
+            converted = texture_cache/next(
                 row['path'] for row in record['outputs'] if row['path'].endswith('.asset'))
             raw = converted.read_bytes()
             pixels = bytes.fromhex(re.search(rb'(?m)^  _typelessdata: ([a-fA-F0-9]+)', raw)[1].decode())
@@ -468,7 +469,7 @@ def build(DEST=DEST, DATA=DATA, RECEIPT=RECEIPT, ROOTS=ROOTS, MAPPED=MAPPED,
                         start = mip['source_face_offset'] + mip['astc_offset']
                         size, expected_mip = mip['astc_size'], mip['astc_sha256']
                     assert sha(image_data[start:start+size]) == expected_mip
-                converted = cache/'all-assets/windows-textures'/next(row['path'] for row in record['outputs'] if row['path'].endswith('.asset'))
+                converted = texture_cache/next(row['path'] for row in record['outputs'] if row['path'].endswith('.asset'))
                 expected = next(row['sha256'] for row in record['outputs'] if row['path'].endswith('.asset'))
                 raw = converted.read_bytes(); assert sha(raw) == expected
                 rgba = bytes.fromhex(re.search(rb'(?m)^  _typelessdata: ([a-fA-F0-9]+)', raw)[1].decode())

@@ -148,8 +148,21 @@ namespace Zjcs.Presentation.Combat
         public OfficialBattleStatusPlayback(FightBattleExecutor executor, Transform root,
             OfflineBattleNativePlayableScope scope, Func<int, Transform> body, Func<int, bool> hasIcon,
             IReadOnlyList<CatalogReplacement> replacements, params string[] catalogs)
+            : this(executor?.State ?? throw new ArgumentNullException(nameof(executor)), root, scope, body, hasIcon, replacements, catalogs)
         {
-            this.executor = executor ?? throw new ArgumentNullException(nameof(executor));
+            this.executor = executor;
+        }
+
+        public OfficialBattleStatusPlayback(FightBattleCheckpoint checkpoint, Transform root,
+            OfflineBattleNativePlayableScope scope, Func<int, Transform> body, Func<int, bool> hasIcon,
+            params string[] catalogs)
+            : this(checkpoint, root, scope, body, hasIcon, Array.Empty<CatalogReplacement>(), catalogs) { }
+
+        private OfficialBattleStatusPlayback(FightBattleCheckpoint checkpoint, Transform root,
+            OfflineBattleNativePlayableScope scope, Func<int, Transform> body, Func<int, bool> hasIcon,
+            IReadOnlyList<CatalogReplacement> replacements, params string[] catalogs)
+        {
+            this.checkpoint = checkpoint ?? throw new ArgumentNullException(nameof(checkpoint));
             this.root = root ?? throw new ArgumentNullException(nameof(root));
             this.scope = scope ?? throw new ArgumentNullException(nameof(scope));
             this.body = body ?? throw new ArgumentNullException(nameof(body));
@@ -197,7 +210,7 @@ namespace Zjcs.Presentation.Combat
 
         public void Restore(FightBattleCheckpoint state = null)
         {
-            checkpoint = state ?? executor.State;
+            checkpoint = state ?? executor?.State ?? checkpoint;
             pending.Clear(); deferred.Clear();
             foreach (long key in new List<long>(leases.Keys)) End(key);
             foreach (var owner in checkpoint.Units)
@@ -231,6 +244,8 @@ namespace Zjcs.Presentation.Combat
         }
 
         /// <summary>Apply a transition captured while its live rule step is held.</summary>
+        public void ApplyRecordedStatus(FightBattleStatusViewEvent value) => ApplyLiveStatus(value);
+
         internal void ApplyLiveStatus(FightBattleStatusViewEvent value)
         {
             if (disposed) throw new ObjectDisposedException(nameof(OfficialBattleStatusPlayback));

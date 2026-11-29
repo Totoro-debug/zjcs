@@ -1,0 +1,252 @@
+{
+  "manifest": "911_156995",
+  "generator": {
+    "path": "scripts/prepare_battle_stage_actors.py",
+    "sha256": "7831b8469fd1f95514bb0ae10f7c3564d8a9c72b8b93c8a0a86076bb3d0d7bfd"
+  },
+  "shadow_graph_adapter": {
+    "path": "scripts/prepare_battle_character_shadows.py",
+    "sha256": "04f1a52c2aca516a0c6eb20b4a35a58852c0d635e377d426e0b3a4e402f9044b"
+  },
+  "original_export": {
+    "path": ".tools/source-packages/current/911_156995/shared-battle-stage-actors/native-export-source-manifest.json",
+    "sha256": "b0f7ae0ea0200246edc1c5bdce4889590316920fa0f2705f1d89867d3ba73ce6"
+  },
+  "visibility_catalog": {
+    "path": "unity/Assets/Official/Combat/StageActors/3283/Resources/Combat/NativeMonsters/SkillActors/Stage3283/attachments.json",
+    "sha256": "6f8bb973bc9c31cba9a7335d428db1464ca75f9754492d1234dc2b167ac08dc8"
+  },
+  "texture_conversion": {
+    "path": ".tools/source-packages/current/911_156995/native-conversion/all-assets/windows-textures/source-manifest.json",
+    "sha256": "824cbce0b14a01f988f8307e213d88dc8c0f97879abe7a85ca96e9057b0cac52"
+  },
+  "native_inputs": [
+    {
+      "path": ".tools/source-packages/current/911_156995/shared-battle-stage-actors/native-export/ExportedProject/Assets/Prefabs/EcEntity/Fight/FightMonster/3283.prefab",
+      "sha256": "78de364f0fa3ceacd19be2563caa4debbd361d6dc15e20c11142c6931b732c63"
+    },
+    {
+      "path": ".tools/source-packages/current/911_156995/shared-battle-stage-actors/native-export/ExportedProject/Assets/Image/shadow.asset.meta",
+      "sha256": "947be7d01e4c83089d6299cf02487106f7509f540084f4fc5864e684be54d31d"
+    },
+    {
+      "path": ".tools/source-packages/current/911_156995/shared-battle-stage-actors/native-export/ExportedProject/Assets/Image/shadow.asset",
+      "sha256": "bede98d2353e94dcc33318cb166537a97727d5f23ba0979a5cdc2b545e6fe6cf"
+    },
+    {
+      "path": ".tools/source-packages/current/911_156995/shared-battle-stage-actors/native-export/ExportedProject/Assets/Image/shadow.png.meta",
+      "sha256": "07911a64ef4a146e24fed0ea311cbed67bb0de6674f35d63000e343beaf85ec3"
+    },
+    {
+      "path": ".tools/source-packages/current/911_156995/shared-battle-stage-actors/native-export/ExportedProject/Assets/Image/shadow.png",
+      "sha256": "db5aee012d42048a8e3dea711db68fe6949d4f1ee5cd91359b53d9e4c26b41ff"
+    }
+  ],
+  "originals": [
+    {
+      "sprite": {
+        "bundle": "defaultpackage_share_8133ca011e754cbd65529825da08ddc4.bundle",
+        "bundle_hash": "c9953fe436882fe25d61636a4f435b8d",
+        "path_id": "5212472164433198905",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/c9953fe436882fe25d61636a4f435b8d.bundle",
+        "raw_size": 25912,
+        "raw_sha256": "404f3f44313a49c7aa7494c9c0e9cda7aa8fc4e0af0baab5941f3e85f06483b9"
+      },
+      "sprite_sha256": "f00a483a6a197e4f6f7de14ae712d465f2a30b3c49482b5b4dd3092db5c3beb1",
+      "texture": {
+        "bundle": "defaultpackage_share_8133ca011e754cbd65529825da08ddc4.bundle",
+        "bundle_hash": "c9953fe436882fe25d61636a4f435b8d",
+        "path_id": "-1641328942650294471",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/c9953fe436882fe25d61636a4f435b8d.bundle",
+        "raw_size": 25912,
+        "raw_sha256": "404f3f44313a49c7aa7494c9c0e9cda7aa8fc4e0af0baab5941f3e85f06483b9"
+      },
+      "texture_sha256": "ad70f13c82f55f772d92f750edcba2bcf37638901f4e433f0fcfc91213032be2"
+    }
+  ],
+  "converted": [
+    {
+      "record": {
+        "source": {
+          "input": "inputs/DefaultPackage/defaultpackage_share_8133ca011e754cbd65529825da08ddc4.bundle",
+          "cab": "CAB-a27db8b955802d7d7390ccbcff32da8c",
+          "path_id": "-1641328942650294471",
+          "type": "Texture2D",
+          "object_sha256": "ad70f13c82f55f772d92f750edcba2bcf37638901f4e433f0fcfc91213032be2",
+          "name": "shadow",
+          "width": 717,
+          "height": 272,
+          "format": 50,
+          "format_name": "ASTC_RGB_6x6",
+          "mips": 1,
+          "images": 1,
+          "dimension": 2,
+          "stripped": 0
+        },
+        "generator_sha256": "56697a503021614dfd26553e035ad16485db6effefbd17d94583531c15736af7",
+        "original_fields": {
+          "m_Name": "shadow",
+          "m_ForcedFallbackFormat": 4,
+          "m_DownscaleFallback": false,
+          "m_IsAlphaChannelOptional": false,
+          "m_Width": 717,
+          "m_Height": 272,
+          "m_CompleteImageSize": 88320,
+          "m_MipsStripped": 0,
+          "m_TextureFormat": 50,
+          "m_MipCount": 1,
+          "m_IsReadable": false,
+          "m_IsPreProcessed": false,
+          "m_IgnoreMipmapLimit": false,
+          "m_MipmapLimitGroupName": "",
+          "m_StreamingMipmaps": false,
+          "m_StreamingMipmapsPriority": 0,
+          "m_ImageCount": 1,
+          "m_TextureDimension": 2,
+          "m_TextureSettings": {
+            "m_FilterMode": 1,
+            "m_Aniso": 1,
+            "m_MipBias": 0.0,
+            "m_WrapU": 1,
+            "m_WrapV": 1,
+            "m_WrapW": 0
+          },
+          "m_LightmapFormat": 6,
+          "m_ColorSpace": 1,
+          "m_PlatformBlob": [],
+          "m_StreamData": {
+            "offset": 0,
+            "size": 88320,
+            "path": "archive:/CAB-a27db8b955802d7d7390ccbcff32da8c/CAB-a27db8b955802d7d7390ccbcff32da8c.resS"
+          }
+        },
+        "native_format": 4,
+        "profile": "LDR_SRGB",
+        "guid": "046407e01cfa0b4627578b17967061b6",
+        "file_id": 2800000,
+        "pixels_sha256": "a7f50fe80963b3be663d3c0678e6e5ec896d15147706b77bc1b50441b154ec13",
+        "pixel_bytes": 780096,
+        "mips": [
+          {
+            "level": 0,
+            "width": 717,
+            "height": 272,
+            "astc_offset": 0,
+            "astc_size": 88320,
+            "astc_sha256": "84b9bd96f8f39bb733dd19058792c7d0aef13408f7d3da4973bfcd8eb2d622c5",
+            "rgba_offset": 0,
+            "rgba_size": 780096,
+            "rgba_sha256": "a7f50fe80963b3be663d3c0678e6e5ec896d15147706b77bc1b50441b154ec13",
+            "face": 0,
+            "source_face_offset": 0,
+            "native_offset": 0
+          }
+        ],
+        "outputs": [
+          {
+            "path": "Assets/Textures/99/99a397f3e00482dd1e4365fddd1a00d0d624a1db7d3f9b6feee99acc0186e00b.asset",
+            "bytes": 1561117,
+            "sha256": "fa57d111ecb73946ee43acef1d6f06f93852c6847acdcd638d9c8c8a0116b2b1"
+          },
+          {
+            "path": "Assets/Textures/99/99a397f3e00482dd1e4365fddd1a00d0d624a1db7d3f9b6feee99acc0186e00b.asset.meta",
+            "bytes": 185,
+            "sha256": "f0870ed2ab9bafb08c7b64a79899b40b52d5c8adc4a276ae427622367fede303"
+          }
+        ]
+      },
+      "converted": {
+        "path": ".tools/source-packages/current/911_156995/native-conversion/all-assets/windows-textures/Assets/Textures/99/99a397f3e00482dd1e4365fddd1a00d0d624a1db7d3f9b6feee99acc0186e00b.asset",
+        "sha256": "fa57d111ecb73946ee43acef1d6f06f93852c6847acdcd638d9c8c8a0116b2b1"
+      },
+      "png_channel_max_delta": 1
+    }
+  ],
+  "follower": {
+    "path": "unity/Assets/Game/Runtime/Official/BattleSpinePlayables/AttachmentFollower.cs",
+    "sha256": "e9ac563e184ee7f5388f9a6c222adf4d2cefafb554444fad0f1738f3dccfc917"
+  },
+  "follower_meta": {
+    "path": "unity/Assets/Game/Runtime/Official/BattleSpinePlayables/AttachmentFollower.cs.meta",
+    "sha256": "21dfcfbf1e6e5a3f75df8821e2a04f9823d3378e874e98fff9d92a51453452be"
+  },
+  "bone_follower": {
+    "path": "unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattleShadowBoneFollower.cs",
+    "sha256": "e29349853b0c94402669ad31253c16dcb236f052a11e0ce6ecb5c6dabe7dbafa"
+  },
+  "bone_follower_meta": {
+    "path": "unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattleShadowBoneFollower.cs.meta",
+    "sha256": "4da4cb9f8317bcabd6acb439bf760e225d4f5986dc9ca7715089ff079d45f2f1"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Combat/StageActors/3283/Resources/Combat/NativeMonsters/SkillActors/Stage3283/shadow-bindings.json",
+      "sha256": "8e9a82823c67c9c027c4d7d9d00c99e61db625494ab2434f72770a9e7b5e3d0c"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/StageActors/3283/Resources/Combat/NativeMonsters/SkillActors/Stage3283/shadow-bindings.json.meta",
+      "sha256": "2eda186cbff81675ef753e693c0f60952033afd8fdd010d22a75f44efa91b659"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/StageActors/3283/Resources/Combat/NativeMonsters/SkillActors/Stage3283/Shadows/Prefabs/3283.prefab",
+      "sha256": "9be30c737eb546cdda8ecbc971863253809addf47c71f3fd1bbd07007e5aadb9"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/StageActors/3283/Resources/Combat/NativeMonsters/SkillActors/Stage3283/Shadows/Prefabs/3283.prefab.meta",
+      "sha256": "7c8106b78ce2ca611906c32ab6a9c4e1d074b27ebf37f3f8e5ea9efa95078dae"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/StageActors/3283/Resources/Combat/NativeMonsters/SkillActors/Stage3283/Shadows/Prefabs.meta",
+      "sha256": "497ba71880657e177d828cab3ba3382b92b2f7187420a41a6dedf0cfd2bc4ad7"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/StageActors/3283/Resources/Combat/NativeMonsters/SkillActors/Stage3283/Shadows/Sprites/shadow-21b9255c24b866c478feb88d7b3ba0c9.asset",
+      "sha256": "5daf1aae666e29f15d20fc148a3ec573b10ff74bbcd1c2695b3d6a79a18606ba"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/StageActors/3283/Resources/Combat/NativeMonsters/SkillActors/Stage3283/Shadows/Sprites/shadow-21b9255c24b866c478feb88d7b3ba0c9.asset.meta",
+      "sha256": "4b149a8ca324cbb453904cae590ff2bf51e98f82ce1ebc9d101e3be0803bb127"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/StageActors/3283/Resources/Combat/NativeMonsters/SkillActors/Stage3283/Shadows/Sprites.meta",
+      "sha256": "80cc3d5ec7359b07f60d621394970b02b9b619156bbb0fdabe757caeee567e09"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/StageActors/3283/Resources/Combat/NativeMonsters/SkillActors/Stage3283/Shadows/Textures/shadow-4a7c4d2610eccec4ba165e014a0371d9.asset",
+      "sha256": "fa57d111ecb73946ee43acef1d6f06f93852c6847acdcd638d9c8c8a0116b2b1"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/StageActors/3283/Resources/Combat/NativeMonsters/SkillActors/Stage3283/Shadows/Textures/shadow-4a7c4d2610eccec4ba165e014a0371d9.asset.meta",
+      "sha256": "c83eb97bea475ff56ff8f1b9b2c233c844962049a18648d1aedd77e3fc98d65b"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/StageActors/3283/Resources/Combat/NativeMonsters/SkillActors/Stage3283/Shadows/Textures.meta",
+      "sha256": "01ed5d4ad211b42a6d46479748b4d160f0edca0a1fa02c532657c96728401af1"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/StageActors/3283/Resources/Combat/NativeMonsters/SkillActors/Stage3283/Shadows.meta",
+      "sha256": "be32d2b367ed64bc45e6adb700e29ad600365417a90404b1e57c536c2bc0eb31"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/StageActors/3283/Resources/Combat/NativeMonsters/SkillActors/Stage3283.meta",
+      "sha256": "490bc67f29aa2cbef818bb29322b4e7005417783f794635ef23f91704964f6c8"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/StageActors/3283/Resources/Combat/NativeMonsters/SkillActors.meta",
+      "sha256": "dc7c03911548ac6ac51c728e427b4a219b0f9ecd1509c7aee59cddbd04abcec8"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/StageActors/3283/Resources/Combat/NativeMonsters.meta",
+      "sha256": "963358edf656d620744f51cfa3304425648ada1c1f3dec8bfa842f19e2d9efd7"
+    }
+  ],
+  "operation": "Recover every configured original ShadowBoneFollower subtree, retaining all GameObjects, Transforms, Sprite geometry, renderer fields and original follower settings. AttachmentFollower uses the migrated application implementation; the restricted shadow BoneFollower configuration uses independent Unity spatial math over live native bone ports. Rebind only the external skeleton pointer at runtime. Preserve native full-mip texture data and original Sprite vertices/UVs/pivot/rect; no replacement art or sampled follower positions."
+}

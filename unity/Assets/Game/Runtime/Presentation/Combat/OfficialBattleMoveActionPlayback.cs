@@ -136,6 +136,12 @@ namespace Zjcs.Presentation.Combat
             });
         }
 
+        public void Remove(EcEntityIdentifier id)
+        {
+            var value = active.Find(entry => entry.Id.Equals(id));
+            if (value != null) Remove(value);
+        }
+
         private void Remove(Active value)
         {
             active.Remove(value);

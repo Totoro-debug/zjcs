@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using Zjcs.Official.BattleMaterialPlayables;
+using Zjcs.Offline.ProfessionUI;
 
 namespace Zjcs.Presentation.Combat
 {
@@ -29,6 +30,14 @@ namespace Zjcs.Presentation.Combat
                     throw new InvalidOperationException("Original actor material bindings are invalid.");
             }
             var actor = Array.Find(catalog.actors, value => value.entityId == entityId);
+            var scoped = BattleNativeMonsterAssets.Locate(entityId)?.PresentationResource("actor-material-bindings");
+            var scopedAsset = string.IsNullOrEmpty(scoped) ? null : Resources.Load<TextAsset>(scoped);
+            if (scopedAsset)
+            {
+                var scopedCatalog = JsonUtility.FromJson<Catalog>(scopedAsset.text);
+                actor = Array.Find(scopedCatalog.actors, value => value.entityId == entityId)
+                    ?? throw new InvalidOperationException("Original scoped actor material binding is missing: " + entityId);
+            }
             if (actor == null) return null;
             var rendererNode = root.Find(actor.renderer);
             // A controlled/non-native actor may not contain this original model.

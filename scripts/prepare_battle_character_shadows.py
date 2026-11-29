@@ -26,7 +26,7 @@ def sha(raw):
 
 def main(destination=DEST, data=DATA, receipt=RECEIPT, role_catalog=None,
          catalog_source=None, resource_root='Combat/CharacterShadows', generator=None,
-         conversion_cache=None):
+         conversion_cache=None, texture_cache=None):
     DEST, DATA, RECEIPT = destination, data, receipt
     export, export_receipt = EXPORT, EXPORT_RECEIPT
     work = Path(os.environ['ZJCS_VALIDATION_DIR']).resolve()
@@ -68,7 +68,7 @@ def main(destination=DEST, data=DATA, receipt=RECEIPT, role_catalog=None,
     apk = Apk.current()
     if proof['manifest'] != apk.version or (conversion_cache is None and apk.version != '884_156692'):
         raise ValueError('Review the selected original shadow source version.')
-    texture_root = export.parents[2] / 'all-assets/windows-textures'
+    texture_root = Path(texture_cache) if texture_cache is not None else export.parents[2] / 'all-assets/windows-textures'
     texture_receipt = texture_root / 'source-manifest.json'
     texture_proof = json.loads(texture_receipt.read_bytes())
     if texture_proof['manifest'] != apk.version or not texture_proof['completed']:

@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Name: Original native monster appearance bindings
+  m_EditorClassIdentifier: ''
+  m_Script: {fileID: 11500000, guid: f4058afcb37d38e4ca68ea5bc329a10f, type: 3}
+  bindings:
+  - EntityId: 3282
+    SkeletonName: monster_3282
+    RendererPath: 0template1x1_view/body/MonsterModel_3282
+    MaterialPropertyPath: ''
+    AppearanceEnabled: 1
+    MaterialPropertyEnabled: 1
+    MaterialPropertyHasMeshRenderer: 1
+    Textures: {fileID: 11400000, guid: be0d68e2d16c5cd8b06bb82f3c0ff5db, type: 2}
+    Materials:
+    - {fileID: 2100000, guid: afc4e998be93584c9bf307119c199d3b, type: 2}

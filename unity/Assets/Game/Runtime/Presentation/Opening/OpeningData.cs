@@ -267,6 +267,7 @@ namespace Zjcs.Presentation.Opening
 
     public sealed class OpeningStageData
     {
+        public int Type;
         public int StageId;
         public int GameId;
         public string Scene = string.Empty;
@@ -389,7 +390,7 @@ namespace Zjcs.Presentation.Opening
 
     public sealed class OpeningRecordEntity
     {
-        public readonly Dictionary<int, float> RoundTimes = new Dictionary<int, float>();
+        public Dictionary<string, object> Raw { get; private set; }
         public int ClassId;
         public int EntityId;
         public string CharacterType = string.Empty;
@@ -415,6 +416,7 @@ namespace Zjcs.Presentation.Opening
         {
             var entity = new OpeningRecordEntity
             {
+                Raw = node,
                 ClassId = OpeningJson.Int(node, "ClassId"),
             };
             Dictionary<string, object> id = OpeningJson.Object(node["Id"], "entity id");
@@ -430,14 +432,6 @@ namespace Zjcs.Presentation.Opening
                 entity.Components.Add(name);
                 switch (name)
                 {
-                    case "FightRoundDriverComponent":
-                        foreach (object value in OpeningJson.Array(component["DataList"], "round data"))
-                        {
-                            var data=OpeningJson.Object(value,"round item");
-                            var roundId=OpeningJson.Object(data["EntityId"],"round entity");
-                            entity.RoundTimes[OpeningJson.Int(roundId,"EntityId")]=(float)OpeningJson.Number(data,"NextTime");
-                        }
-                        break;
                     case "FightRoleCharacterComponent":
                         entity.CharacterType = OpeningJson.String(component, "CharacterType");
                         break;
@@ -705,6 +699,7 @@ namespace Zjcs.Presentation.Opening
             var stage = new OpeningStageData
             {
                 StageId = OpeningJson.Int(root, "stage_id"),
+                Type = OpeningJson.Int(root, "type"),
                 GameId = OpeningJson.Int(root, "game_id"),
                 Scene = OpeningJson.String(root, "scene"),
             };

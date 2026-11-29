@@ -83,6 +83,7 @@
 - 倍速档位、提示及可用条件沿官方玩法规则。成功切换时保存已点击及历史最高实际倍率，解锁更高倍率重新提示。[倍速来源](../../assets/reference/battle-hud/current-speed-settings-source-manifest.json)
 - 普通存档按普通位面处理。洛天依主题继续沿原类型筛选与概率。[主题 NPC 原生实现](../../assets/reference/battle-animation/theme-ui-runtime-source-manifest.json)
 - 位移保留原生路径、逐段计时、碰撞和恢复，由同一演出时钟驱动。EC 视图承接当前原生配置的技能、命中、伤害和状态演出。
+- 初始剧情录像将官方实体通知接入同一角色、技能、命中、伤害、状态、移动、镜头、行动时间轴及战场几何模块；只读取录像结果，不重新结算战斗。共用 NPC 模型保留原始 Mecanim、完整延迟动画、应用控制器和材质属性绑定。[NPC 控制器来源](../../assets/reference/battle-animation/npc-mecanim-source-manifest.json)
 - 逻辑与表现的技能来源各自核验。纯属性秘法保存技能对应的培养分组、等级和默认值，显式零值继续生效。带技能或状态图的秘法可以独立迁移培养属性，保留原图。技能包按声明的实体绑定加载并检查完整引用与来源。共享技能及召唤物的记录按各自来源维护。[官方来源](../../assets/reference/SOURCES.md)
 
 ### 检查点
