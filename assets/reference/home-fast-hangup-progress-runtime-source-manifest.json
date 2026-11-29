@@ -505,15 +505,28 @@
     "unity/Assets/Game/Runtime/Official/HomeFastHangUpProgressUI/HomeFastHangUpProgressServices.cs.meta": "6209b16f85a62e9083be5e9014ebbb29327869cdc46232813eaec375497b9d01",
     "unity/Assets/Game/Runtime/Official/HomeFastHangUpProgressUI/OfficialHomeFastHangUpProgressAssetCatalog.cs": "d425575fc1f1965da9205cb1a065cfdf1f00a8ebc2341e68247059e8dd7d3f0a",
     "unity/Assets/Game/Runtime/Official/HomeFastHangUpProgressUI/OfficialHomeFastHangUpProgressAssetCatalog.cs.meta": "d26e35d577cead65ecdb27637275043e4bb22fcc6879fc866108047cf584db9c",
-    "unity/Assets/Game/Runtime/Official/HomeFastHangUpProgressUI/Zjcs.Official.HomeFastHangUpProgressUI.asmdef": "078f2e3a7d68d9dfcb50ab1f71b9ce672858e56c955597d5b538372f659fb4ac",
+    "unity/Assets/Game/Runtime/Official/HomeFastHangUpProgressUI/Zjcs.Official.HomeFastHangUpProgressUI.asmdef": "e5af5af84259ea052a6e9daf80de764884199eeba299d6d6f6bcda6a16f8d8f1",
     "unity/Assets/Game/Runtime/Official/HomeFastHangUpProgressUI/Zjcs.Official.HomeFastHangUpProgressUI.asmdef.meta": "da293065307beea0b42ea4a50073802e5653feff65fc59b6a0af6fbee20d1a78",
     "unity/Assets/Game/Runtime/Official/HomeFastHangUpProgressUI.meta": "e0ef2ea5d34190b3670513dfda78d5397f866fc5a61095d0a5e35e07da143769",
     "unity/Assets/Game/Runtime/Offline/HomeFastHangUpProgressUI/OfflineHomeFastHangUpProgressBindings.cs": "9d976b872eff647883576aa908f27cdac9b2a68a6064309816ce5e12fec27800",
     "unity/Assets/Game/Runtime/Offline/HomeFastHangUpProgressUI/OfflineHomeFastHangUpProgressBindings.cs.meta": "690b393832d873de6f17e4ad1eef6e08dc5bd8fe56385d04c5c2834f6f318226",
-    "unity/Assets/Game/Runtime/Offline/HomeFastHangUpProgressUI/Zjcs.Offline.HomeFastHangUpProgressUI.asmdef": "2c412f017017334208d410e228819d62cd8e1558526180eda1942f276856fba7",
+    "unity/Assets/Game/Runtime/Offline/HomeFastHangUpProgressUI/Zjcs.Offline.HomeFastHangUpProgressUI.asmdef": "58311024ab33f107e77da53f228333c78c3e2d9c308104133193964510b84a7e",
     "unity/Assets/Game/Runtime/Offline/HomeFastHangUpProgressUI/Zjcs.Offline.HomeFastHangUpProgressUI.asmdef.meta": "41d90264fefb9cb2bd21b9328efc26bde881bb54950f28f41c89a4cfa30e1c6f",
     "unity/Assets/Game/Runtime/Offline/HomeFastHangUpProgressUI.meta": "7bd0b65ed40a9d40006ed12d230f99f3e60a8a88b917061b73a0f9f25fe23aa0",
     "unity/Assets/Game/Runtime/Offline/ProfessionUI/ProfessionNativeUiGraphic.cs": "cf5bab4c7be6d8f6f370f7c3b2118b8e6dd481466735e836da741fb99b08405c"
   },
-  "adaptation": "Original progress controller, self appearance initialization and sex-specific/mutex-aware overrides. Explicit local services replace global managers; existing native current UI actor remains the animation endpoint. Native hierarchy and runtime verification are recorded separately."
+  "adaptation": "Original progress controller, self appearance initialization and sex-specific/mutex-aware overrides. Explicit local services replace global managers; existing native current UI actor remains the animation endpoint. Native hierarchy and runtime verification are recorded separately.",
+  "assembly_reference_update": {
+    "removed": "Zjcs.Official.CombatAppearance",
+    "owner": "Zjcs.Official.ProfessionUI",
+    "ownership_reference": {
+      "path": "unity/Assets/Game/Runtime/Official/CombatAppearance/Zjcs.Official.CombatAppearance.asmref",
+      "sha256": "5db6f3f0cd827a8ee553e203bccb6fa127f335da6a32f42c2564a852baa6396c"
+    },
+    "operation": "The existing asmref assigns the appearance types to ProfessionUI, which both consumers already reference. Remove the nonexistent assembly dependency; runtime C# and native resources are unchanged.",
+    "generator": {
+      "path": "scripts/prepare_home_fast_hangup_progress_runtime.py",
+      "sha256": "781e74ca468574c9a514704a837ccdd0aa3ce655100ee72b4e4591d9cb1cfb6f"
+    }
+  }
 }

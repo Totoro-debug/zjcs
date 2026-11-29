@@ -139,7 +139,7 @@ namespace Zjcs.Official.HomeFastHangUpProgressUI
     path=DEST/'Zjcs.Official.HomeFastHangUpProgressUI.asmdef'
     path.write_text(json.dumps(dict(name='Zjcs.Official.HomeFastHangUpProgressUI',references=[
         'Unity.ugui','Unity.TextMeshPro','Zjcs.Official.HomeFastHangUpUI','Zjcs.Official.HomeHangUpWindowsUI',
-        'Zjcs.Official.HomeUI','Zjcs.Official.ProfessionUI','Zjcs.Official.CombatAppearance','Zjcs.Official.WorldUI']),indent=2)+'\n',encoding='utf8',newline='\n')
+        'Zjcs.Official.HomeUI','Zjcs.Official.ProfessionUI','Zjcs.Official.WorldUI']),indent=2)+'\n',encoding='utf8',newline='\n')
     for item in (path,metadata(path),metadata(DEST,True)): outputs[item.relative_to(ROOT).as_posix()]=sha(item)
     offline = ROOT/'unity/Assets/Game/Runtime/Offline/HomeFastHangUpProgressUI'
     for path in offline.iterdir():
