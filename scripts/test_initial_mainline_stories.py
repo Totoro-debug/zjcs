@@ -138,6 +138,16 @@ class InitialMainlineSourceTests(unittest.TestCase):
         self.assertEqual(receipt['root_source']['type'], 'AnimatorOverrideController')
         self.assertEqual(receipt['tag_manager']['tags'][18], 'Character')
 
+    def test_initial_transition_source_identity(self):
+        receipt = json.loads((ROOT / 'assets/reference/character-creation/initial-mainline-transition-source-manifest.json').read_bytes())
+        self.assertEqual(receipt['manifest'], json.loads((ROOT / 'official-source.json').read_bytes())['active'])
+        self.assertEqual(receipt['source']['manifest'], receipt['manifest'])
+        for path, digest in {**receipt['inputs'], **receipt['outputs']}.items():
+            with self.subTest(path=path):
+                self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
+        self.assertEqual(len(receipt['objects']), 12)
+        self.assertEqual({row['type'] for row in receipt['bindings']}, {'Sprite', 'AnimationClip'})
+
 
 if __name__ == '__main__':
     unittest.main()

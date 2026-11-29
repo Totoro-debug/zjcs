@@ -12,6 +12,8 @@
 
 家园玩家模型复用正式角色的外观、骨骼、材质与部件服务，保留官方家园阶段、层间深度、离屏更新及倒地、起身动作覆盖；见[家园模型绑定](../../assets/reference/character-creation/home-native-player-source-manifest.json)。
 
+家园剧情转场使用官方层级、图片及显示动画，复用共用窗口生命周期；见[转场来源](../../assets/reference/character-creation/initial-mainline-transition-source-manifest.json)。
+
 创角界面、试穿品质底框与遮罩、外观分组及细节选项图标从项目固定来源迁移，保留官方 Sprite 的完整矩形、网格、UV、完整图集和贴图采样设置。创角、外观编辑、确认框及试穿控件布局按固定来源恢复，保留安全区、网格及变换参数；动画与音频沿各自来源凭据继续迁移。
 
 职业展示、头像与战斗的外观配置及皮肤、染色数据统一使用固定来源，保留原始预设、数据顺序和客户端解析规则；见[外观配置](../../assets/reference/profession-ui/appearance-config-source-manifest.json)及[数据表来源](../../assets/reference/profession-ui/appearance-tables-source-manifest.json)。

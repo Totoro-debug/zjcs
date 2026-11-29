@@ -151,13 +151,16 @@ def sync_sdk(project, records):
         raise RuntimeError('SDK input list changed while copying')
 
 
-def prepare(work):
+def prepare(work, additional_roots=()):
     work = work.resolve()
     if work.parent != ROOT / 'output/validation' or not (work / '.zjcs-validation.json').is_file():
         raise ValueError('An owned validation workspace is required')
     project = work / ('home-player-unity-' + uuid.uuid4().hex[:8])
     runtime = ROOT / 'unity/Assets/Game/Runtime'
-    modules, selected, _ = resolve_runtime_modules(runtime, MODULE_ROOTS)
+    roots = MODULE_ROOTS + list(additional_roots)
+    modules, selected, _ = resolve_runtime_modules(runtime, roots)
+    if set(roots) - selected:
+        raise ValueError('Requested player validation module is unavailable')
     code = code_inputs(runtime, modules, selected)
     package_root = ROOT / 'unity/Packages'
     packages_before = {}
@@ -168,7 +171,7 @@ def prepare(work):
             packages_before[path] = sha(path)
     fixture = ROOT / 'scripts/fixtures/home_story_player_rendering_validation.cs'
     fixture_hash = sha(fixture)
-    stage_runtime_modules(project, runtime, MODULE_ROOTS)
+    stage_runtime_modules(project, runtime, roots)
     raw = subprocess.run(['git', 'ls-files', '-z', 'unity/Assets', 'unity/Packages'], cwd=ROOT, check=True, capture_output=True).stdout
     files = {path.decode() for path in raw.split(b'\0') if path}
     proof = json.loads((ROOT / 'assets/reference/character-creation/home-native-player-source-manifest.json').read_bytes())
@@ -261,7 +264,7 @@ def prepare(work):
     print('Prepared', len(selected), 'shared modules and', len(copied), 'actual input files:', project, flush=True)
 
 
-def sync(work, project):
+def sync(work, project, additional_roots=()):
     work, project = work.resolve(), project.resolve()
     if work.parent != ROOT / 'output/validation' or not (work / '.zjcs-validation.json').is_file() \
             or project.parent != work or not project.name.startswith('home-player-unity-'):
@@ -269,16 +272,19 @@ def sync(work, project):
     records = json.loads((project / 'snapshot-inputs.json').read_bytes())
     fixture = ROOT / 'scripts/fixtures/home_story_player_rendering_validation.cs'
     runtime = ROOT / 'unity/Assets/Game/Runtime'
-    modules, selected, _ = resolve_runtime_modules(runtime, MODULE_ROOTS)
+    roots = MODULE_ROOTS + list(additional_roots)
+    modules, selected, _ = resolve_runtime_modules(runtime, roots)
+    if set(roots) - selected:
+        raise ValueError('Requested player validation module is unavailable')
     before = code_inputs(runtime, modules, selected)
     for relative, digest in records.items():
-        if relative.startswith('unity/Assets/Game/Runtime/') and is_code(relative) or relative == fixture.relative_to(ROOT).as_posix():
+        if relative.startswith('unity/Assets/Game/Runtime/') and is_code(relative) or relative.startswith('scripts/fixtures/'):
             continue
         source = ROOT / relative
         target = project / source.relative_to(ROOT / 'unity')
         if sha(source) != digest or sha(target) != digest:
             raise RuntimeError('Native player asset/package snapshot changed; prepare a new snapshot: ' + relative)
-    stage_runtime_modules(project, runtime, MODULE_ROOTS)
+    stage_runtime_modules(project, runtime, roots)
     copied = {relative: digest for relative, digest in records.items()
         if not (relative.startswith('unity/Assets/Game/Runtime/') and is_code(relative))}
     copied.update(verify_code(project, runtime, modules, selected, before))
@@ -320,5 +326,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--workspace', type=Path, required=True)
     parser.add_argument('--sync-project', type=Path)
+    parser.add_argument('--module-root', action='append', default=[])
     args = parser.parse_args()
-    sync(args.workspace, args.sync_project) if args.sync_project else prepare(args.workspace)
+    sync(args.workspace, args.sync_project, args.module_root) if args.sync_project else prepare(args.workspace, args.module_root)
