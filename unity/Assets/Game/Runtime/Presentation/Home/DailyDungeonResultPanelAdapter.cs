@@ -11,26 +11,12 @@ namespace Zjcs.Presentation.Home
 {
     public sealed class DailyDungeonResultPanelAdapter : MonoBehaviour, LoopScrollDataSource
     {
-        [Serializable]
-        private sealed class GradeSpriteCatalog
-        {
-            public GradeSpriteEntry[] gradeSprites;
-        }
-
-        [Serializable]
-        private sealed class GradeSpriteEntry
-        {
-            public int gradeType;
-            public string resourcePath;
-        }
-
         private sealed class RewardDisplayRow
         {
             public int ItemId;
             public long Count;
         }
 
-        private static Dictionary<int, string> gradeSpritePaths;
         private HomeFeatureRuntime host;
         private DailyDungeonUiBindingModule uiBindings;
         private DailyDungeonSettlementHudModel model;
@@ -344,18 +330,7 @@ namespace Zjcs.Presentation.Home
 
         private static Sprite LoadGradeSprite(int gradeType)
         {
-            if (gradeSpritePaths == null)
-            {
-                gradeSpritePaths = new Dictionary<int, string>();
-                TextAsset json = Resources.Load<TextAsset>("Dungeons/UI/884_156692/Native/grade-sprites");
-                if (json == null) return null;
-                GradeSpriteCatalog catalog = JsonUtility.FromJson<GradeSpriteCatalog>(json.text);
-                foreach (GradeSpriteEntry entry in catalog?.gradeSprites ?? Array.Empty<GradeSpriteEntry>())
-                    if (entry != null && !string.IsNullOrEmpty(entry.resourcePath))
-                        gradeSpritePaths[entry.gradeType] = entry.resourcePath;
-            }
-            return gradeSpritePaths.TryGetValue(gradeType, out string path)
-                ? Resources.Load<Sprite>(path) : null;
+            return Zjcs.Official.DungeonImages.OfficialDungeonResultGradeCatalog.Find(gradeType);
         }
 
         private static void SetPrefabActive(GameObject root, string path, bool active)
