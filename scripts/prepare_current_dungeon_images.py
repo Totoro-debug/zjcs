@@ -51,8 +51,8 @@ class DungeonImages(HudSprites):
         return row
 
 
-def stage(work):
-    work=work_directory(work);selected=binding_inputs();documents={name:json.loads(path.read_bytes())for name,path in selected.items()}
+def stage(work,additional_binding_proof=None):
+    work=work_directory(work);selected_files=binding_inputs();documents={name:json.loads(path.read_bytes())for name,path in selected_files.items()}
     aliases={}
     for document in documents.values():
         for row in sprite_records(document):
@@ -62,6 +62,18 @@ def stage(work):
             aliases[row['file']]=dict(selection=signature)
     for bundle,name,path_id in DIRECT_IMAGES:
         aliases['Sprites/'+Path(bundle).stem+'/'+name+'.png']=dict(selection=(bundle,path_id,name))
+    extra_inputs=[]
+    if additional_binding_proof is not None:
+        extra_path=Path(additional_binding_proof).resolve()
+        if not extra_path.is_relative_to(work):raise ValueError('Additional image selection must be in the owned workspace')
+        extra=json.loads(extra_path.read_bytes());source=OfficialSource()
+        if extra['manifest']!=source.version or extra['apk_sha256']!=source.apk_sha256:raise ValueError('Additional dungeon image source differs')
+        for row in extra['missing_sprites']:
+            origin=row['source'];name=row['name'];bundle=origin['bundle']
+            key='Sprites/'+Path(bundle).stem+'/'+name+'.png'
+            if key in aliases:raise ValueError('Additional dungeon image key already exists: '+key)
+            aliases[key]=dict(selection=(bundle,origin['path_id'],name),expected_sha256=row['object_sha256'])
+        extra_inputs.append(identity(extra_path))
     print('Selected',len(aliases),'logical dungeon image keys.',flush=True)
     outputs={};bindings=[];bundles={};native=None
     with Apk.current()as apk:
@@ -76,6 +88,8 @@ def stage(work):
                 candidates=[obj for obj in bundles[bundle].values()if obj.read().m_Name==name]
                 if len(candidates)!=1:raise ValueError('Resolve the current native dungeon image '+key+'; candidates='+str(len(candidates)))
                 selected,=candidates
+            if choice.get('expected_sha256')and hashlib.sha256(selected.get_raw_data()).hexdigest()!=choice['expected_sha256']:
+                raise ValueError('Additional current dungeon Sprite bytes differ: '+key)
             row=native.sprite(selected)
             bindings.append(dict(key=key,original=row['identity'],sprite_path=row['path'],guid=row['guid'],sha256=row['sha256'],source=apk.provenance(selected)))
             if len(bindings)%50==0:print('Staged current dungeon images',len(bindings),'/',len(aliases),flush=True)
@@ -84,7 +98,7 @@ def stage(work):
         for path,raw in outputs.items():
             target=work/'dungeon-images-staged'/path.relative_to(ROOT);target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(raw)
             rows.append(dict(path=path.relative_to(ROOT).as_posix(),staged=target.relative_to(ROOT).as_posix(),sha256=hashlib.sha256(raw).hexdigest()))
-        proof=dict(manifest=apk.version,apk_sha256=apk.source.apk_sha256,inputs=[identity(path)for path in selected.values()],
+        proof=dict(manifest=apk.version,apk_sha256=apk.source.apk_sha256,inputs=[identity(path)for path in selected_files.values()]+extra_inputs,
             bindings=bindings,sprites=list(native.sprites.values()),textures=list(native.textures.values()),outputs=rows,
             generator=identity(Path(__file__).resolve()),scope='Current native Sprite geometry, atlas render data, complete textures and mip payloads for every image key referenced by selected dungeon bindings. Runtime catalog, binding updates, validation and legacy removal remain pending.')
         (work/STAGED_PROOF).write_text(json.dumps(proof,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
@@ -144,7 +158,7 @@ MonoBehaviour:
     catalog=crlf(json.dumps(dict(manifest=proof['manifest'],entries=entries),ensure_ascii=False,separators=(',',':'))+'\n')
     add(RESOURCES/'catalog.json',catalog)
     for name in ('OfficialDungeonSpriteReference.cs','OfficialDungeonSpriteCatalog.cs'):
-        text=(ROOT/'scripts/templates'/name).read_text('utf-8-sig').replace('__CATALOG_SHA256__',hashlib.sha256(catalog).hexdigest())
+        text=(ROOT/'scripts/templates'/name).read_text('utf-8-sig').replace('__CATALOG_SHA256__',hashlib.sha256(catalog).hexdigest()).replace('__ENTRY_COUNT__',str(len(entries)))
         add(RUNTIME/name,crlf(text))
     add(RUNTIME/'Zjcs.Official.DungeonImages.asmdef',crlf(json.dumps(dict(name='Zjcs.Official.DungeonImages',rootNamespace='Zjcs.Official.DungeonImages'),indent=4)+'\n'))
     for name in DOCUMENTS:
@@ -272,7 +286,8 @@ def activate(work):
     verify_sources(proof)
     result=json.loads((work/'dungeon-ui-images-result.json').read_bytes())
     log=(work/'dungeon-images-gpu-final.log').read_text('utf-8',errors='replace')
-    if not result.get('passed')or'Current dungeon image GPU validation passed: 376 native Sprites, 186 complete textures'not in log:
+    expected='Current dungeon image GPU validation passed: '+str(len(proof['sprites']))+' native Sprites, '+str(len(proof['textures']))+' complete textures'
+    if not result.get('passed')or expected not in log:
         raise ValueError('Complete actual dungeon UI and exact current image GPU validation first')
     previous={r['path']:r for r in proof['previous_outputs']};payloads={}
     for row in proof['inputs']+proof['previous_outputs']:
@@ -348,7 +363,10 @@ def refresh_consumers():
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--work',type=Path,required=True)
+    parser.add_argument('--additional-binding-proof',type=Path)
     parser.add_argument('--package',action='store_true');parser.add_argument('--activate',action='store_true');parser.add_argument('--verify',action='store_true');parser.add_argument('--refresh-consumers',action='store_true');args=parser.parse_args()
     if args.verify:verify()
     elif args.refresh_consumers:refresh_consumers()
-    else:(activate if args.activate else package if args.package else stage)(args.work.resolve())
+    elif args.activate:activate(args.work.resolve())
+    elif args.package:package(args.work.resolve())
+    else:stage(args.work.resolve(),args.additional_binding_proof)

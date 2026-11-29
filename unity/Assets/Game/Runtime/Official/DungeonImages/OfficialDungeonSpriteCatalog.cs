@@ -9,7 +9,7 @@ namespace Zjcs.Official.DungeonImages
 {
     public static class OfficialDungeonSpriteCatalog
     {
-        const string CatalogSha256 = "6b6d1f558005f6e059eaf1d614cd8deebe01e741c2064f8d670c17cadf37f0eb";
+        const string CatalogSha256 = "f966c21ead747ad7489fe6a5ed1fa55ff3768cee6b10a085474cb10957997531";
         [Serializable] sealed class Document { public string manifest; public Entry[] entries; }
         [Serializable] sealed class Entry { public string key, resource, sha256, identity, name; }
         static Dictionary<string, Entry> entries;
@@ -50,7 +50,7 @@ namespace Zjcs.Official.DungeonImages
                 if (actual.ToString() != CatalogSha256) throw new InvalidDataException("Current dungeon Sprite catalog hash differs.");
             }
             var document = JsonUtility.FromJson<Document>(text.text);
-            if (document == null || document.manifest != "911_156995" || document.entries == null || document.entries.Length != 419)
+            if (document == null || document.manifest != "911_156995" || document.entries == null || document.entries.Length != 440)
                 throw new InvalidDataException("Current dungeon Sprite catalog is incomplete.");
             var index = new Dictionary<string, Entry>(StringComparer.Ordinal);
             foreach (var entry in document.entries)
