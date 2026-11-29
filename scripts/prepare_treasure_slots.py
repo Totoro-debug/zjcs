@@ -110,6 +110,15 @@ def prepare(check=False, oracle=None):
             if not path.is_file(): path = constructors.source_root.parent / 'Common.LubanGen' / (name + '.cs')
             inputs.append(path)
     text = TEMPLATE.read_text('utf8')
+    current=OfficialSource()
+    element_path=current.prepared_path/'official-code/common-source/Common/ElementType.cs'
+    current.verify_code_files([element_path])
+    old_element=code/'common-source/Common/ElementType.cs'
+    element=element_path.read_text('utf-8-sig').split('namespace Common;',1)[1].strip()
+    if re.sub(r'\s+','',old_element.read_text('utf-8-sig').split('namespace Common;',1)[1])!=re.sub(r'\s+','',element):
+        raise ValueError('Review element enum differences against the existing slot source')
+    inputs.extend((element_path,old_element))
+    text=text.replace('/*ELEMENT_ENUM*/',element)
     for owner, bodies in originals.items():
         text = text.replace('/*' + owner + '*/', '\n\n'.join(bodies if oracle else [adapted(body, owner) for body in bodies]))
     if oracle:

@@ -9,7 +9,7 @@ from prepare_pet_score_chest_preview import original_method
 from validation_workspace import require_temporary_unity_project
 
 
-def prepare(project, work, element=False):
+def prepare(project, work, element=False, tab=False):
     project = require_temporary_unity_project(project)
     work = work.resolve()
     if work.parent != ROOT / 'output/validation' or not (work / '.zjcs-validation.json').is_file():
@@ -38,7 +38,7 @@ def prepare(project, work, element=False):
     fixture = project / 'Assets/Editor/TreasurePromoteNativeValidation'
     helper_text=helper.read_text('utf8')
     extra=[]
-    if element:
+    if element or tab:
         from treasure_element_list_oracle import oracle
         from npc_travel_language import language
         from official_source import OfficialSource
@@ -63,6 +63,27 @@ def prepare(project, work, element=False):
         (work/'element-language.json').write_text(json.dumps(combined,ensure_ascii=False),'utf8')
         (work/'element-language-source.json').write_text(json.dumps(proof,ensure_ascii=False,indent=2),'utf8')
         extra=[element_helper,ROOT/'scripts/treasure_element_list_oracle.py',fixture/'TreasureElementListChecks.cs',fixture/'TreasureElementListReference.cs']
+        if tab:
+            from prepare_current_partner_native import documents
+            from prepare_partner_card_native import script_id
+            tab_helper=ROOT/'scripts/fixtures/treasure_element_tab_validation.cs'
+            native_path=selected.prepared_path/'home-treasure-ui-native/native-export/ExportedProject/Assets/Prefabs/UI/Treasure/TreasurePanel.prefab'
+            native=documents(native_path.read_text('utf8'))
+            controller,=[row['MonoBehaviour'] for row in native.values() if row.get('MonoBehaviour',{}).get('m_Script',{}).get('fileID')==script_id('','TreasureElementTab')]
+            current=controller['m_GameObject']['fileID'];ancestors=[]
+            while current:
+                go=native[current]['GameObject'];rect=native[go['m_Component'][0]['component']['fileID']]['RectTransform']
+                ancestors.append(dict(name=go['m_Name'],rect=rect));parent=rect['m_Father']['fileID']
+                current=native[parent]['RectTransform']['m_GameObject']['fileID'] if parent else 0
+            middle,=[row for row in ancestors if row['name']=='MiddleGo']
+            (work/'element-parent-layout.json').write_text(json.dumps(dict(layout=middle['rect'],source=native_path.relative_to(ROOT).as_posix(),sha256=hashlib.sha256(native_path.read_bytes()).hexdigest())), 'utf8')
+            needle='commonBindings.Dispose();pieces.Dispose();'
+            helper_text=helper_text.replace(needle,'yield return CheckElementTab(profile,rules,tips,slots,icons,config,canvas,attachments,pieces,commonBindings,hud,sound,services,itemContext,save,profiles,slot);\n        '+needle)
+            helper_text=helper_text.replace('TREASURE_PANEL_ELEMENT_IMPORT_PASSED','TREASURE_PANEL_TAB_IMPORT_PASSED')
+            helper_text=helper_text.replace('CheckOriginalElementComparers();Debug.Log', 'CheckOriginalElementTabImport();Debug.Log')
+            text=text.replace('TREASURE_PANEL_ELEMENT_NATIVE_PASSED','TREASURE_PANEL_TAB_NATIVE_PASSED')
+            (fixture/'TreasureElementTabChecks.cs').write_bytes(tab_helper.read_bytes())
+            extra.extend((tab_helper,fixture/'TreasureElementTabChecks.cs'))
     else:
         for name in ('TreasureElementListChecks.cs','TreasureElementListReference.cs'):
             target=fixture/name
@@ -72,8 +93,12 @@ def prepare(project, work, element=False):
     assembly = fixture / 'TreasurePromoteNativeValidation.asmdef'
     definition = json.loads(assembly.read_bytes())
     definition['references'] = list(dict.fromkeys(definition['references'] + ['Zjcs.Official.TreasurePanelUI', 'Zjcs.Official.ItemFilterListUI','Zjcs.Official.TreasurePanelData','Zjcs.Official.PartnersUI']))
+    if tab:definition['references']=list(dict.fromkeys(definition['references']+['Zjcs.Official.TreasureSlotsUI','Zjcs.Official.BattlePlanUI','Zjcs.Official.BattlePlanRules']))
     assembly.write_text(json.dumps(definition, indent=2) + '\n', 'utf8', newline='\n')
     receipt = json.loads((ROOT / 'assets/reference/treasure-panel-native-source-manifest.json').read_bytes())
+    if tab:
+        element_receipt=json.loads((ROOT/'assets/reference/treasure-element-native-source-manifest.json').read_bytes())
+        receipt['audio'].update(element_receipt['audio'])
     (work / 'set-native.json').write_text(json.dumps(dict(audio=receipt['audio'])), 'utf8')
     (work / 'set-fixture-inputs.json').write_text(json.dumps({path.relative_to(ROOT).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
         for path in [Path(__file__), base, helper, window, assembly, fixture / 'TreasurePromoteNativeValidation.cs', fixture / 'TreasurePanelRowsChecks.cs']+extra}, indent=2), 'utf8')
@@ -85,5 +110,6 @@ if __name__ == '__main__':
     parser.add_argument('--project', type=Path, required=True)
     parser.add_argument('--work', type=Path, required=True)
     parser.add_argument('--element',action='store_true')
+    parser.add_argument('--tab',action='store_true')
     args = parser.parse_args()
-    prepare(args.project, args.work,args.element)
+    prepare(args.project, args.work,args.element,args.tab)

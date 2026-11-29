@@ -25,6 +25,6 @@ namespace Zjcs.Official.HomeHudUI
         public static IHomeHudResourceLoader ActiveSceneLoader { get; set; }
 
         public static IHomeHudResourceLoader Resolve(GameObject source)
-            => source == null ? ActiveSceneLoader : source.GetComponentInParent<HomeHudResourceScope>()?.Loader;
+            => source == null ? ActiveSceneLoader : source.GetComponentInParent<HomeHudResourceScope>(true)?.Loader;
     }
 }

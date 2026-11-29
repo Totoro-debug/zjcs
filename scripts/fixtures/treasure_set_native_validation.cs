@@ -63,10 +63,16 @@ public static partial class TreasurePanelRowsNativeValidation
     private static void Click(Button button)
     {
         Canvas.ForceUpdateCanvases();var rect=(RectTransform)button.transform;
-        var point=RectTransformUtility.WorldToScreenPoint(camera,rect.TransformPoint(rect.rect.center));
-        var data=new PointerEventData(EventSystem.current){position=point,button=PointerEventData.InputButton.Left};
-        var hits=new List<RaycastResult>();EventSystem.current.RaycastAll(data,hits);
-        Require(hits.Count>0&&ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject)==button.gameObject,"Original native icon wins process-local raycast: "+button.name+" at "+point);
+        var data=new PointerEventData(EventSystem.current){button=PointerEventData.InputButton.Left};
+        var hits=new List<RaycastResult>();bool found=false;
+        // Full-panel close masks contain interactive children. Choose an exposed point on the authored target.
+        foreach(var uv in new[]{new Vector2(.5f,.5f),new Vector2(.05f,.05f),new Vector2(.95f,.05f),new Vector2(.05f,.95f),new Vector2(.95f,.95f)}){
+            data.position=RectTransformUtility.WorldToScreenPoint(camera,rect.TransformPoint(new Vector2(Mathf.Lerp(rect.rect.xMin,rect.rect.xMax,uv.x),Mathf.Lerp(rect.rect.yMin,rect.rect.yMax,uv.y))));
+            if(data.position.x<0||data.position.y<0||data.position.x>=target.width||data.position.y>=target.height)continue;
+            hits.Clear();EventSystem.current.RaycastAll(data,hits);
+            if(hits.Count>0&&ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject)==button.gameObject){found=true;break;}
+        }
+        Require(found,"Original native button has an exposed process-local raycast target: "+button.name);
         ExecuteEvents.ExecuteHierarchy(hits[0].gameObject,data,ExecuteEvents.pointerDownHandler);
         ExecuteEvents.ExecuteHierarchy(hits[0].gameObject,data,ExecuteEvents.pointerUpHandler);
         ExecuteEvents.ExecuteHierarchy(hits[0].gameObject,data,ExecuteEvents.pointerClickHandler);

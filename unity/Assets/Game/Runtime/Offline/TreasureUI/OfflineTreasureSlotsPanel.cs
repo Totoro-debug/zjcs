@@ -26,21 +26,29 @@ namespace Zjcs.Offline.TreasureUI
             var staging=new GameObject("Original treasure slots service injection");staging.SetActive(false);
             try {
                 Root=Object.Instantiate(prefab,staging.transform,false);
-                Root.AddComponent<HomeHudResourceScope>().Loader=resources;
+                BindTree(Root,services,resources,moderation,font,localize,sound);
                 Content=Root.GetComponent<TreasureSlotsPanelContent>();
                 if(!Content)throw new InvalidOperationException("The original slot panel controller is unbound.");
-                Content.Configure(services);
-                foreach(var slot in Root.GetComponentsInChildren<TreasureSlotItem>(true))slot.Configure(services);
-                foreach(var widget in Root.GetComponentsInChildren<PlanSwitchWidget>(true))widget.Configure(services.Plans);
                 PlanWidget=Root.GetComponentInChildren<PlanSwitchWidget>(true);
-                foreach(var mask in Root.GetComponentsInChildren<WorldContentModerationClickMask>(true))mask.Configure(moderation);
-                foreach(var text in Root.GetComponentsInChildren<TMP_Text>(true))text.font=font;
-                foreach(var text in Root.GetComponentsInChildren<WorldMultiLanguageText>(true)){text.Localizer=localize;text.FontProvider=()=>font;}
-                foreach(var click in Root.GetComponentsInChildren<WorldButtonSound>(true))click.Post=sound;
                 Root.SetActive(false);Root.transform.SetParent(parent,false);
             }
             catch{if(Root)Object.Destroy(Root);throw;}
             finally{Object.Destroy(staging);}
+        }
+        // Also bind the original slot subtree embedded in the element page.
+        public static void BindTree(GameObject root,ITreasureSlotsPanelServices services,IHomeHudResourceLoader resources,
+            IWorldContentModerationServices moderation,TMP_FontAsset font,Func<string,string> localize,Action<AudioClip,GameObject> sound)
+        {
+            if(!root||root.activeInHierarchy||services==null||resources==null||moderation==null||!font||localize==null||sound==null)
+                throw new ArgumentException("Bind the complete original slot tree before activation.");
+            root.AddComponent<HomeHudResourceScope>().Loader=resources;
+            foreach(var content in root.GetComponentsInChildren<TreasureSlotsPanelContent>(true))content.Configure(services);
+            foreach(var slot in root.GetComponentsInChildren<TreasureSlotItem>(true))slot.Configure(services);
+            foreach(var widget in root.GetComponentsInChildren<PlanSwitchWidget>(true))widget.Configure(services.Plans);
+            foreach(var mask in root.GetComponentsInChildren<WorldContentModerationClickMask>(true))mask.Configure(moderation);
+            foreach(var text in root.GetComponentsInChildren<TMP_Text>(true))text.font=font;
+            foreach(var text in root.GetComponentsInChildren<WorldMultiLanguageText>(true)){text.Localizer=localize;text.FontProvider=()=>font;}
+            foreach(var click in root.GetComponentsInChildren<WorldButtonSound>(true))click.Post=sound;
         }
         public void Show(ElementType element)
         {

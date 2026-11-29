@@ -7,7 +7,7 @@ using PlayerItemDataWrap = Zjcs.Official.TreasureSlots.SlotItem;
 
 namespace Zjcs.Official.TreasureSlots
 {
-    public enum ElementType { None = 0 }
+    /*ELEMENT_ENUM*/
     public enum BattlePlanType { Treasure = 3 }
     public sealed class TreasureSlotSettings
     {

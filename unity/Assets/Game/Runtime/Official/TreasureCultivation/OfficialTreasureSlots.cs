@@ -7,7 +7,16 @@ using PlayerItemDataWrap = Zjcs.Official.TreasureSlots.SlotItem;
 
 namespace Zjcs.Official.TreasureSlots
 {
-    public enum ElementType { None = 0 }
+    public enum ElementType
+{
+	None = 0,
+	Wind = 100,
+	Water = 101,
+	Fire = 102,
+	Light = 103,
+	Dark = 104,
+	Abyss = 200
+}
     public enum BattlePlanType { Treasure = 3 }
     public sealed class TreasureSlotSettings
     {

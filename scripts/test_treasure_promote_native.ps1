@@ -119,7 +119,7 @@ if($LASTEXITCODE -ne 0){throw 'Exact source staging failed.'}
 Copy-Item -LiteralPath (Join-Path $repository 'assets/reference/treasure-promote-native-source-manifest.json') -Destination (Join-Path $work 'native.json') -Force
 $fixture=Join-Path $project 'Assets/Editor/TreasurePromoteNativeValidation'
 [void](New-Item -ItemType Directory -Path $fixture -Force)
-foreach($generated in @('TreasurePanelRowsChecks.cs','TreasureElementListChecks.cs','TreasureElementListReference.cs')){
+foreach($generated in @('TreasurePanelRowsChecks.cs','TreasureElementListChecks.cs','TreasureElementListReference.cs','TreasureElementTabChecks.cs')){
     foreach($suffix in @('','.meta')){
         $stale=Join-Path $fixture ($generated+$suffix)
         if(Test-Path -LiteralPath $stale -PathType Leaf){Remove-Item -LiteralPath $stale}

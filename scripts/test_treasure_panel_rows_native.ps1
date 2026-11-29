@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory)][string]$ProjectPath,
-    [ValidateSet('Rows','Data','Locale','Set','Element')][string]$Scope='Rows',
+    [ValidateSet('Rows','Data','Locale','Set','Element','Tab')][string]$Scope='Rows',
     [string]$Editor='D:/Tool/Unity/Editor/Unity.exe',
     [string]$Python='D:/miniconda3/envs/comm/python.exe'
 )
@@ -37,10 +37,17 @@ if($Scope -ne 'Rows'){
     if($LASTEXITCODE -ne 0){throw 'Original treasure list data differs.'}
     $receipts+='treasure-panel-data'
 }
-if($Scope -eq 'Element'){
+if($Scope -in @('Element','Tab')){
     & $Python (Join-Path $PSScriptRoot 'prepare_treasure_element_list.py') --check
     if($LASTEXITCODE -ne 0){throw 'Original element-list operations differ.'}
     $receipts+='treasure-element-list'
+}
+if($Scope -eq 'Tab'){
+    & $Python (Join-Path $PSScriptRoot 'prepare_treasure_element_tab.py') --check
+    if($LASTEXITCODE -ne 0){throw 'Original element page differs.'}
+    $receipts+=@('treasure-element-tab','treasure-element-native','treasure-slots')
+    $relative='unity/Assets/Game/Runtime/Offline/TreasureUI/Zjcs.Offline.TreasureUI.asmdef'
+    $wanted[$relative]=(Get-FileHash -LiteralPath (Join-Path $repository $relative) -Algorithm SHA256).Hash.ToLowerInvariant()
 }
 foreach($name in $receipts){
     $receipt=Get-Content -LiteralPath (Join-Path $repository ('assets/reference/'+$name+'-source-manifest.json')) -Raw|ConvertFrom-Json
@@ -59,9 +66,17 @@ foreach($script in $native.native_scripts.PSObject.Properties){
         if(-not $wanted.ContainsKey($relative)){$wanted[$relative]=(Get-FileHash -LiteralPath (Join-Path $repository $relative) -Algorithm SHA256).Hash.ToLowerInvariant()}
     }
 }
-if($Scope -in @('Set','Element')){
+if($Scope -eq 'Tab'){
+    $elementNative=Get-Content -LiteralPath (Join-Path $repository 'assets/reference/treasure-element-native-source-manifest.json') -Raw|ConvertFrom-Json
+    foreach($script in $elementNative.native_scripts.PSObject.Properties){foreach($suffix in @('','.meta')){
+        $relative=$script.Value.path+$suffix
+        if(-not $wanted.ContainsKey($relative)){$wanted[$relative]=(Get-FileHash -LiteralPath (Join-Path $repository $relative) -Algorithm SHA256).Hash.ToLowerInvariant()}
+    }}
+}
+if($Scope -in @('Set','Element','Tab')){
     $stems=@('Offline/TreasureUI/OfflineTreasureSetServices','Offline/TreasureUI/OfflineTreasurePieceServices','Official/TreasurePromoteUI/ITreasurePieceServices')
-    if($Scope -eq 'Element'){$stems+='Offline/TreasureUI/OfflineTreasureElementListServices'}
+    if($Scope -in @('Element','Tab')){$stems+='Offline/TreasureUI/OfflineTreasureElementListServices'}
+    if($Scope -eq 'Tab'){$stems+=@('Offline/TreasureUI/OfflineTreasureElementTabServices','Offline/TreasureUI/OfflineTreasurePanelBinding','Offline/TreasureUI/OfflineTreasureSlotsPanel','Official/HomeHudUI/HomeHudResourceScope')}
     foreach($stem in $stems){
         foreach($suffix in @('.cs','.cs.meta')){
             $relative='unity/Assets/Game/Runtime/'+$stem+$suffix
@@ -82,14 +97,15 @@ $wanted|ConvertTo-Json|Set-Content -LiteralPath (Join-Path $work 'row-source-inp
 $fixtureArguments=@('--project',$project,'--work',$work)
 if($Scope -eq 'Data'){$fixtureArguments+='--data'}
 if($Scope -eq 'Locale'){$fixtureArguments+='--locale'}
-if($Scope -in @('Set','Element')){
+if($Scope -in @('Set','Element','Tab')){
     if($Scope -eq 'Element'){$fixtureArguments+='--element'}
+    if($Scope -eq 'Tab'){$fixtureArguments+='--tab'}
     & $Python (Join-Path $PSScriptRoot 'prepare_treasure_set_validation.py') @fixtureArguments
 }else{
     & $Python (Join-Path $PSScriptRoot 'prepare_treasure_panel_validation.py') @fixtureArguments
 }
 if($LASTEXITCODE -ne 0){throw 'Original row fixture preparation failed.'}
-$wanted=$null;$native=$null;$receipt=$null;$entry=$null;$script=$null
+$wanted=$null;$native=$null;$elementNative=$null;$receipt=$null;$entry=$null;$script=$null
 [GC]::Collect([GC]::MaxGeneration,[GCCollectionMode]::Forced,$true,$true)
 [GC]::WaitForPendingFinalizers()
 . (Join-Path $PSScriptRoot 'unity_internal_display.ps1')
@@ -100,8 +116,8 @@ try{
     $env:ZJCS_VALIDATION_DIR=$work;$env:ZJCS_REPOSITORY_ROOT=$repository;$env:ZJCS_BATTLE_INPUT_AUTOMATION='1'
     foreach($phase in @('Import','Run')){
         $memory=Get-CimInstance Win32_OperatingSystem
-        $requiredVirtual=if($Scope -eq 'Element'){8MB}elseif($Scope -eq 'Set'){6MB}elseif($phase -eq 'Run' -and $Scope -ne 'Locale'){14MB}else{8MB}
-        $requiredPhysical=if($Scope -in @('Set','Element')){3MB}else{4MB}
+        $requiredVirtual=if($Scope -in @('Element','Tab')){8MB}elseif($Scope -eq 'Set'){6MB}elseif($phase -eq 'Run' -and $Scope -ne 'Locale'){14MB}else{8MB}
+        $requiredPhysical=if($Scope -in @('Set','Element','Tab')){3MB}else{4MB}
         if($memory.FreePhysicalMemory -lt $requiredPhysical -or $memory.FreeVirtualMemory -lt $requiredVirtual){throw 'Not enough available memory for independent row verification.'}
         $log=Join-Path $work ($phase.ToLowerInvariant()+'.log')
         $arguments=@('-noaudio','-force-d3d11','-job-worker-count','2','-gc-helper-count','2','-projectPath',('"'+$project+'"'),
@@ -115,8 +131,8 @@ try{
             (Get-Item -LiteralPath $work).LastWriteTime=Get-Date
             (Get-Item -LiteralPath (Split-Path $project)).LastWriteTime=Get-Date
             $process.Refresh()
-            $maximumPrivate=if($Scope -eq 'Element'){8GB}else{6GB}
-            if($Scope -in @('Set','Element') -and $process.PrivateMemorySize64 -gt $maximumPrivate){Stop-Process -Id $process.Id;throw 'Native list verification exceeded its bounded memory scope.'}
+            $maximumPrivate=if($Scope -in @('Element','Tab')){8GB}else{6GB}
+            if($Scope -in @('Set','Element','Tab') -and $process.PrivateMemorySize64 -gt $maximumPrivate){Stop-Process -Id $process.Id;throw 'Native list verification exceeded its bounded memory scope.'}
             if($timer.Elapsed.TotalMinutes -gt 25 -or ((Test-Path -LiteralPath $log) -and (Select-String -LiteralPath $log -Pattern 'error CS\d+|Scripts have compiler errors' -Quiet))){
                 Stop-Process -Id $process.Id;throw ('Native row validation stopped: '+$log)
             }

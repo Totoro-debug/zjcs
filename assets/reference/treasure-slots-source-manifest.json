@@ -3,8 +3,8 @@
   "inputs": {
     ".tools/source-packages/current/911_156995/code-manifest.json": "a47317188c8d1f947b56ff1af73b4cd811a079860799915cf9103603afc200e9",
     ".tools/source-packages/current/911_156995/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
-    "scripts/templates/treasure_cultivation/TreasureSlotPorts.cs": "4a5d94ef1426d813ecbb6c994d0126e59ae62d1a39118b988ba909e75013b9fb",
-    "scripts/prepare_treasure_slots.py": "4051b8d6f7679d26ddb99a46f8ad00687a51b97fe96e4f708d6595c019427d24",
+    "scripts/templates/treasure_cultivation/TreasureSlotPorts.cs": "59054fd2e5eaab0afcaf48c4c64adf4c0605e4cfea36c755b3bc3924a0f5f266",
+    "scripts/prepare_treasure_slots.py": "6a3fa6f0502d5f9fff263ed622087339589c254bb88603b129f205709289faa6",
     ".tools/source-packages/current/911_156995/official-code/common-source/Common/PlayerTreasureSlotItemDataWrap.cs": "7a87732ea833c8ddd27fa72658ebb4c387c4bcb93a9d3f4cf74a0cb2c0107c91",
     ".tools/source-packages/current/911_156995/official-code/common-source/Common/PlayerTreasureElementSlotsDataWrap.cs": "25c0a433214336e317cc5857fd298a901b5c843d2abbbb5ca4013752c9393588",
     ".tools/source-packages/current/911_156995/official-code/common-source/Common/PlayerTreasureSlotDataWrap.cs": "d3ab83efd249300e046f6754e1921152361108172c9611149476cf9edb8a825c",
@@ -187,7 +187,8 @@
     ".tools/source-packages/current/911_156995/official-code/common-source/Common/ITreasureEffect.cs": "4776ce4d85204b6754c8ef0e4d1b63e1345bd6d532b2e16b1715f5bb778662dd",
     ".tools/source-packages/current/911_156995/official-code/common-source/Common/TreasureEffectTask.cs": "ac95ff9ef1916cf75f70912c60fccc6dc30ac58e03fbab3ba83b20e8986e7e62",
     ".tools/source-packages/current/911_156995/official-code/common-source/Common/TreasureInfo.cs": "32db4cddd07db08cabf2182a7505ee4c98fe42a2fcf0d225372ea94e91cf47a2",
-    ".tools/source-packages/current/911_156995/official-code/common-source/Common/ItemPartInfo.cs": "685012dc0b4db06adf6b1b5f4d37e04ac1197b2391763694badfdbf1ae278cea"
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/ItemPartInfo.cs": "685012dc0b4db06adf6b1b5f4d37e04ac1197b2391763694badfdbf1ae278cea",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/ElementType.cs": "ab024210d5614725aaff5fb5fc36dce43788ff6bf3d9ec1cf67bedb830b8925e"
   },
   "table_sources": {
     "game_settings": {
@@ -282,13 +283,13 @@
     "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureSlotProgress.cs.meta": "f50299c266044656b12a058ef060d0b4e5a37a547c88c1d191b9f030619d5e5a",
     "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureSlotService.cs": "973564387e49bd13504f7cc294201f1e6a122e79cdd360bb28c0d0dc23a7f40d",
     "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureSlotService.cs.meta": "84aa0aceaeebdbacff14a9e9e857f5e9df1d4b233ce6eb8496556b6ecd504936",
-    "unity/Assets/Game/Runtime/Offline/Progression/OfflineCharacterPropertyProgress.cs": "4a64cbc3732aa1a4ea3de42e75d8af8579abe6a4ec98f4aa99319f930ae05c1d",
-    "unity/Assets/Game/Runtime/Offline/Progression/OfflineCharacterConfiguredPropSource.cs": "c6a9a04072c2ee11898e027aa150ba32c19365ff33476b56f724d36dce9f0b91",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineCharacterPropertyProgress.cs": "9b69e4c6103a4d601493ef5a778ee104ba8c7a021d3e302ae52fc5bd445736e5",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineCharacterConfiguredPropSource.cs": "4666f3f56c0e75f6391ef4b57a25e82f825970ed713f473d9d5f499d29fb0dd1",
     "scripts/fixtures/treasure_slots_validation.cs": "f23ab43e24f664957d801221fffaa8c2f4f57d1f84fdbcc62081f7ba7a96b1ad",
     "scripts/test_treasure_slots.ps1": "1f5437234c288a78b17b25428af84e4c9e7ef34762f7e601fefb85b29405e735"
   },
   "outputs": {
-    "unity/Assets/Game/Runtime/Official/TreasureCultivation/OfficialTreasureSlots.cs": "b5b88b986152fba982b23638f6b92dd2e89db28301b8c741f4fd7ef6e14a6e51",
+    "unity/Assets/Game/Runtime/Official/TreasureCultivation/OfficialTreasureSlots.cs": "607ffd39f7d39440ee97468a52f54b72f0f92b4a7a4913092f72bcfdd480283d",
     "unity/Assets/Game/Resources/Treasure/treasure-slots.json": "4ae388bb4b9e7af101d2b93347527a5a4fad451cb5c6e527ed387fd987608ff4",
     "unity/Assets/Game/Runtime/Official/TreasureCultivation/OfficialTreasureSlots.cs.meta": "d4515c8216ee7c2ef39603057ae60ee51bf4ac4e89efc01be6cf1364fd5c5bf8",
     "unity/Assets/Game/Resources/Treasure/treasure-slots.json.meta": "a5be47135254b5ca46ba86c9990a722883ada7a485b1c7af226527acc4bafe5c"

@@ -17,7 +17,8 @@ NAMES = ('ITreasureTab', 'TreasureRow', 'TreasurePieceTab', 'TreasurePieceTabIte
 REFERENCES = ['Zjcs.Official.ProfessionUI', 'Zjcs.Official.WorldUI',
     'Zjcs.Official.TreasureUI', 'Zjcs.Official.TreasureIconUI',
     'Zjcs.Official.TreasurePromoteUI', 'Zjcs.Official.TreasureDetailUI',
-    'Zjcs.Official.ItemFilterListUI', 'Zjcs.Official.PartnersUI', 'Zjcs.Official.TreasureCultivation', 'Unity.ugui']
+    'Zjcs.Official.ItemFilterListUI', 'Zjcs.Official.PartnersUI', 'Zjcs.Official.TreasureCultivation',
+    'Zjcs.Official.World.NativeLabelUI', 'UniTask', 'Unity.ugui']
 
 
 def sha(raw):
