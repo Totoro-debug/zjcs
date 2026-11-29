@@ -8,7 +8,7 @@
   },
   "ui_bindings": {
     "path": "unity/Assets/StreamingAssets/Dungeons/UI/official-bindings.json",
-    "sha256": "e0816cf676017c35f8b19140885dcd4671d300fc409580329f2ceb5a263fce58",
+    "sha256": "8d8d110eb9e8e97524192ba9203f8612f62d048e4cb34fb4f7284d60508e86c6",
     "hashLineEndings": "raw"
   },
   "native_prefabs": [
@@ -19,7 +19,7 @@
     },
     {
       "path": "unity/Assets/Game/Resources/Dungeons/UI/DailyDungeonBigMapRoomItem.prefab",
-      "sha256": "9d973f6c20848b04486117db4251e49427a68fccd06e59712fd12625028337f9",
+      "sha256": "927cae66759ca3cec31e983c0764894b380308fedaf3c89a0d44429a8525bd9f",
       "hashLineEndings": "raw"
     },
     {
@@ -58,7 +58,7 @@
     },
     {
       "path": "unity/Assets/Game/Runtime/Official/WorldUI/WorldDailyDungeonRoomItem.cs",
-      "sha256": "48d1a8ee4f259ec3929e99ef467d61803621e0939b2401fb574a4ccef7f095e5",
+      "sha256": "d3347ea1d2ce0332725dce83586d0101a7239efc6135e9d2c3229bc6db927251",
       "hashLineEndings": "LF"
     }
   ],
@@ -69,7 +69,7 @@
   },
   "shared_bindings": {
     "path": "unity/Assets/Game/Runtime/Presentation/World/OfficialDungeonUiBindingRuntime.cs",
-    "sha256": "c1cb3183f9d7871e19208973dd3f8a63755fa00d6f346ffb29f0810711ad7baf",
+    "sha256": "00e3b7c27db8a4da9e81adcb57d81d829b05d36c63652af96a60366b6d47ee4c",
     "hashLineEndings": "LF"
   },
   "callers": [
@@ -107,5 +107,6 @@
   "operation": "Extract the already validated Map12 route presentation into one module: original cell pooling, coordinates, normal/choose views, roads, grades, selection order and eligible room callbacks. Home and Map12 retain their existing session, room result and exit decisions.",
   "scope": "No new art or audio payload. The original 871 native UI identity is preserved separately from the selected 884 code references. No active online matchmaking or route reward rule is added.",
   "current_image_bindings": "assets/reference/dungeon-ui/current-images-source-manifest.json",
-  "current_grade_bindings": "assets/reference/dungeon-ui/current-grade-source-manifest.json"
+  "current_grade_bindings": "assets/reference/dungeon-ui/current-grade-source-manifest.json",
+  "current_room_bindings": "assets/reference/dungeon-ui/current-room-source-manifest.json"
 }

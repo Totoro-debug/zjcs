@@ -10,6 +10,7 @@ namespace Zjcs.Official.WorldUI
     // prefab references and ScriptableObject sprites are supplied by the binder.
     public sealed class WorldDailyDungeonRoomItem : MonoBehaviour
     {
+        [Serializable]
         public sealed class Road
         {
             public GameObject Object;
@@ -18,7 +19,7 @@ namespace Zjcs.Official.WorldUI
             public Animation Animation;
         }
         public Image SelectImage, FrameImage, IconImage, RewardIconImage;
-        public GameObject ShowContentObj;
+        public GameObject ShowContentObj, SelectContentObj;
         public Road[] RoomRoadDatas;
         public Button ClickBtn;
         public Animation Animation, VoteAnimation;
@@ -34,6 +35,7 @@ namespace Zjcs.Official.WorldUI
             if (!route.Rooms.TryGetValue(roomId, out var room) || room.Type == 0)
             {
                 ShowContentObj.SetActive(false);
+                if (SelectContentObj != null) SelectContentObj.SetActive(false);
                 return;
             }
             WorldDailyDungeonRoute.RoomStyle style = route.Styles[room.Type];
@@ -53,6 +55,7 @@ namespace Zjcs.Official.WorldUI
             FrameImage.sprite = undiscovered ? style.NoPassFrame : style.PassFrame;
             SelectImage.sprite = style.Select;
             ShowContentObj.SetActive(true);
+            if (SelectContentObj != null) SelectContentObj.SetActive(isShowNextRoom);
             foreach (var preRoad in route.GetRoomPreRoadStatusList(roomId))
             {
                 int offset = route.GetRoomDirectionOffsetType(roomId, preRoad.preRoomId);

@@ -333,7 +333,7 @@ namespace Zjcs.Presentation.World
             if (binding?.transforms == null || binding.images == null || binding.texts == null)
                 throw new InvalidDataException("Official dungeon UI bindings are incomplete: " + prefabName);
 
-            if (prefabName == "DailyDungeonGradeItem" && binding.manifest != "911_156995")
+            if ((prefabName == "DailyDungeonGradeItem" || prefabName == "DailyDungeonBigMapRoomItem") && binding.manifest != "911_156995")
                 throw new InvalidDataException("Current native dungeon grade bindings are missing.");
 
             TMP_FontAsset dungeonFont = null;
@@ -621,7 +621,7 @@ namespace Zjcs.Presentation.World
                 scroll.inertia = item.inertia;
                 scroll.decelerationRate = item.decelerationRate;
                 scroll.scrollSensitivity = item.scrollSensitivity;
-                var prefab = Resources.Load<GameObject>("Dungeons/UI/884_156692/" + item.prefab);
+                var prefab = Resources.Load<GameObject>((item.prefab == "DailyDungeonBigMapRoomItem" ? "Dungeons/UI/" : "Dungeons/UI/884_156692/") + item.prefab);
                 if (prefab == null) throw new InvalidDataException("Official dungeon scroll prefab is missing: " + item.prefab);
                 scroll.DefaultPrefabSource = new LoopScrollSinglePrefabSource { Prefab = prefab };
                 scroll.enabled = item.enabled;
@@ -764,14 +764,13 @@ namespace Zjcs.Presentation.World
         public static WorldDailyDungeonRoomItem BindRouteRoom(GameObject root)
         {
             WorldDailyDungeonRoomItem existing = root.GetComponent<WorldDailyDungeonRoomItem>();
-            if (existing != null) return existing;
             const string prefabName = "DailyDungeonBigMapRoomItem";
             root.name = prefabName;
             Apply(root, prefabName);
             Prefab binding = LoadDocument().prefabs.Single(value => value.name == prefabName);
             RoomViewBinding fields = binding.roomView;
             if (fields?.roads == null) throw new InvalidDataException("Official dungeon room fields are missing.");
-            var view = root.AddComponent<WorldDailyDungeonRoomItem>();
+            var view = existing ?? root.AddComponent<WorldDailyDungeonRoomItem>();
             view.Animation = fields.animation == null ? null : Find(root.transform, fields.animation, null).GetComponent<Animation>();
             view.VoteAnimation = fields.voteAnimation == null ? null : Find(root.transform, fields.voteAnimation, null).GetComponent<Animation>();
             view.ShowContentObj = Find(root.transform, fields.content, null).gameObject;

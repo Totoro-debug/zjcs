@@ -184,7 +184,7 @@ class DungeonResources(PartnerCardBinding):
         return pointer
 
 
-def stage(work):
+def open_current_recovery(work):
     work=work_directory(work);source=OfficialSource();cache=source.prepared_path/'native-conversion'
     folder=work/'current-dungeon-route';native=work/'current-dungeon-native'
     proof=json.loads((native/'source-manifest.json').read_bytes())
@@ -196,6 +196,12 @@ def stage(work):
     recovery.field_cache=cache/'component-fields-all';recovery.schema_managed=cache/'inputs/Managed'
     recovery.cached={r['cab'].lower()+':'+r['path_id']:r for r in selected['records']}
     recovery.typed={};recovery.schemas=None
+    return recovery,proof
+
+
+def stage(work):
+    work=work_directory(work);source=OfficialSource();folder=work/'current-dungeon-route';native=work/'current-dungeon-native'
+    recovery,proof=open_current_recovery(work)
     try:
         modifier_source=source.prepared_path/'official-code/client-source/AppearanceSystem.SpineExt/LoadAllAnimationsSkeletonDataModifier.cs'
         source.verify_code_files([modifier_source]);text=modifier_source.read_text('utf-8-sig')
