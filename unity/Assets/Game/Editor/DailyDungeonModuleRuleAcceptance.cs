@@ -30,6 +30,23 @@ namespace Zjcs.Editor
             }
         }
 
+        // Run the same complete module rule suite independently of unrelated
+        // project presentation assets. Run() retains the full project gate.
+        public static void RunModuleRules()
+        {
+            try
+            {
+                RunRules();
+                Debug.Log("Daily dungeon module rules passed; project presentation assets were not checked by this entry.");
+                EditorApplication.Exit(0);
+            }
+            catch (Exception error)
+            {
+                Debug.LogException(error);
+                EditorApplication.Exit(1);
+            }
+        }
+
         private static void RunRules()
         {
             var perCandidateCounts = new DailyDungeonRuntimeReward
@@ -125,7 +142,7 @@ namespace Zjcs.Editor
             var legacyClaimState = new DailyDungeonSave
             {
                 claimStateVersion = 2,
-                localDate = DateTime.Now.ToString("yyyyMMdd", CultureInfo.InvariantCulture),
+                localDate = Zjcs.Offline.Progression.OfflineRefreshClock.DayStart(DateTime.Now).ToString("yyyyMMdd", CultureInfo.InvariantCulture),
                 remainingClaims = 3,
                 purchasedEntries = 1,
                 purchasedAvailableEntries = 1,
@@ -145,7 +162,7 @@ namespace Zjcs.Editor
             var rolloverState = new DailyDungeonSave
             {
                 claimStateVersion = 4,
-                localDate = DateTime.Now.AddDays(-1).ToString("yyyyMMdd", CultureInfo.InvariantCulture),
+                localDate = Zjcs.Offline.Progression.OfflineRefreshClock.DayStart(DateTime.Now).AddDays(-1).ToString("yyyyMMdd", CultureInfo.InvariantCulture),
                 usedEntries = 2,
                 purchasedEntries = 1,
                 purchasedAvailableEntries = 1,
@@ -362,7 +379,7 @@ namespace Zjcs.Editor
             var extraClaimState = new DailyDungeonSave
             {
                 claimStateVersion = 3,
-                localDate = DateTime.Now.ToString("yyyyMMdd", CultureInfo.InvariantCulture),
+                localDate = Zjcs.Offline.Progression.OfflineRefreshClock.DayStart(DateTime.Now).ToString("yyyyMMdd", CultureInfo.InvariantCulture),
                 remainingClaims = 3,
                 pendingClaims = new List<DailyDungeonPendingClaimSave> { extraClaimPending }
             };

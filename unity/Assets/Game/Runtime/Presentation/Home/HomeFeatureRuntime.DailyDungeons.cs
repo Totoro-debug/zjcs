@@ -45,11 +45,39 @@ namespace Zjcs.Presentation.Home
         public bool ClaimDailyDungeonRewards(string claimId, int times,
             out IReadOnlyList<DailyDungeonClaimRewardDisplayItem> rewards, out bool hasRewardDetails)
         {
-            DailyDungeonSettlementResult result = DungeonSettlement().Claim(claimId, times);
+            DailyDungeonSettlementResult result = CommitDailyDungeonClaim(claimId, times);
             hasRewardDetails = result.HasRewardDetails;
             rewards = result.Items.Select(value => new DailyDungeonClaimRewardDisplayItem(value.ItemId, value.Count, value.IsGradeReward)).ToArray();
-            if (result.InventoryCommitted) { ReloadContext(); hud?.RefreshAll(); }
             return result.Committed;
+        }
+
+        public Zjcs.Offline.DungeonSettlementUI.OfflineDailyDungeonPublicClaimSession CreateDailyDungeonClaimSession(
+            string claimId, Zjcs.Offline.DungeonSettlementUI.IDailyDungeonClaimWindows windows)
+            => new Zjcs.Offline.DungeonSettlementUI.OfflineDailyDungeonPublicClaimSession(
+                () => dailyDungeons, CommitDailyDungeonClaim, claimId, windows,
+                () => DateTimeOffset.FromUnixTimeSeconds(Now()).LocalDateTime);
+
+        public void BindDailyDungeonClaimControl(
+            Zjcs.Official.DungeonSettlementUI.DailyDungeonCostMoneyContent control,
+            DailyDungeonPendingClaimSave pending, Zjcs.Offline.DungeonSettlementUI.IDailyDungeonClaimWindows windows)
+        {
+            if(control==null)throw new ArgumentNullException(nameof(control));
+            if(pending?.run==null)throw new ArgumentNullException(nameof(pending));
+            var binding=control.gameObject.AddComponent<Zjcs.Offline.DungeonSettlementUI.OfflineDailyDungeonClaimBinding>();
+            var created=pending.run.finishedAtUtcTicks>0
+                ?new DateTime(pending.run.finishedAtUtcTicks,DateTimeKind.Utc).ToLocalTime()
+                :DateTimeOffset.FromUnixTimeSeconds(pending.run.finishedAtUnixSeconds).LocalDateTime;
+            binding.Bind(control,CreateDailyDungeonClaimSession(pending.id,windows),
+                new Zjcs.Official.DungeonSettlementUI.DailyDungeonClaimBattleInfo{DungeonBattleId=pending.run.dungeonId},
+                new Zjcs.Official.DungeonSettlementUI.DailyDungeonClaimResultInfo{
+                    Difficulty=(Zjcs.Official.DungeonSettlementUI.DailyDungeonDifficulty)pending.run.difficulty,CreateTime=created});
+        }
+
+        private DailyDungeonSettlementResult CommitDailyDungeonClaim(string claimId, int times)
+        {
+            DailyDungeonSettlementResult result = DungeonSettlement().Claim(claimId, times);
+            if (result.InventoryCommitted) { ReloadContext(); hud?.RefreshAll(); }
+            return result;
         }
 
         public IReadOnlyList<DailyDungeonClaimRewardDisplayItem> PreviewDailyDungeonRewards(string claimId,

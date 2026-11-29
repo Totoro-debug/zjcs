@@ -862,10 +862,12 @@ namespace Zjcs.Offline.World
             }
         }
 
+        public void RefreshDailyEntries(DateTime now) => ResetDailyEntries(now);
+
         protected void ResetDailyEntries(DateTime now)
         {
-            string day = now.ToString("yyyyMMdd", CultureInfo.InvariantCulture);
-            if (save.localDate == day) return;
+            string day = Zjcs.Offline.Progression.OfflineRefreshClock.DayStart(now).ToString("yyyyMMdd", CultureInfo.InvariantCulture);
+            if (string.CompareOrdinal(save.localDate, day) >= 0) return;
             DailyDungeonSave next = Clone(save);
             next.localDate = day;
             next.usedEntries = 0;

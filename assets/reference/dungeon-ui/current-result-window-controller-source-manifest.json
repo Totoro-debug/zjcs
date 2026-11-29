@@ -143,8 +143,11 @@
     },
     {
       "path": "unity/Assets/Game/Runtime/Presentation/Home/Zjcs.Presentation.Home.asmdef",
-      "sha256": "bce0cf785a97d246e9c1000342d5293cc5fc889ae7893ae75d673a210e8c7e58"
+      "sha256": "b6650a7b7d613632d6315d171d71b727402773427b3fd107228decf0270b3600"
     }
   ],
-  "scope": "Complete current native main-window graph staged in generic paths; imported hierarchy, typed native fields, current shared prefab references, exact BGM event identities and inactive instantiation passed. Full current AwardContent source port passed actual native scroll merge/filter/order/delay/state and clear/reuse checks through explicit item services. Only source provider and serialized fields installed; native main-window payload, local claim/close bindings, music-bank playback and complete rendered result flow remain pending. No legacy main-window asset retired by this step."
+  "scope": "Complete current native main-window graph staged in generic paths; imported hierarchy, typed native fields, current shared prefab references, exact BGM event identities and inactive instantiation passed. Full current AwardContent source port passed actual native scroll merge/filter/order/delay/state and clear/reuse checks through explicit item services. Only source provider and serialized fields installed; native main-window payload, local claim/close bindings, music-bank playback and complete rendered result flow remain pending. No legacy main-window asset retired by this step.",
+  "shared_runtime_consumers": {
+    "unity/Assets/Game/Runtime/Presentation/Home/Zjcs.Presentation.Home.asmdef": "assets/reference/dungeon-ui/current-local-claim-source-manifest.json"
+  }
 }
