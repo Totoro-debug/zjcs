@@ -48,7 +48,7 @@ def script_id(namespace, name):
 
 
 class PartnerCardBinding:
-    def __init__(self, work, *, recovery=None, resource_cache=None):
+    def __init__(self, work, *, recovery=None, resource_cache=None, allow_checkpoint=False):
         if work.parent != ROOT / 'output/validation' or not (work / '.zjcs-validation.json').is_file():
             raise ValueError('Create an owned validation workspace before binding partner assets')
         self.work = work
@@ -70,8 +70,15 @@ class PartnerCardBinding:
         export_name = self.recovery.export_name
         receipt_path = self.cache / (export_name + '-source-manifest.json')
         receipt = json.loads(receipt_path.read_bytes())
-        if receipt['manifest'] != self.recovery.apk.version or not receipt['completed']:
+        if receipt['manifest'] != self.recovery.apk.version or (not receipt['completed'] and not allow_checkpoint):
             raise ValueError('Native conversion receipt differs')
+        if allow_checkpoint:
+            if (receipt['input_manifest_sha256'] != sha((self.cache/'source-manifest.json').read_bytes())
+                or receipt['code_manifest_sha256'] != sha((self.cache.parent/'code-manifest.json').read_bytes())):
+                raise ValueError('Selected native checkpoint input identity differs')
+            # load() checks each requested asset and metadata against this exact
+            # checkpoint. Missing dependencies still fail; this flag does not
+            # assert that the global export is complete.
         self.inputs[receipt_path.relative_to(ROOT).as_posix()] = sha(receipt_path.read_bytes())
         self.checked = {r['path']: r['sha256'] for r in receipt['outputs']}
         prefix = 'ExportedProject/Assets/'
@@ -95,6 +102,9 @@ class PartnerCardBinding:
     @staticmethod
     def name_key(name):
         return re.sub(r'[\W_]', '', name.casefold())
+
+    def asset_guid(self, source_guid):
+        return hashlib.md5(('zjcs:partner-current:' + source_guid).encode()).hexdigest()
 
     def native_path(self, source_guid, obj):
         if source_guid in self.assets:
@@ -389,7 +399,7 @@ class PartnerCardBinding:
                     self.proof[identity(atlas)] = dict(source=self.recovery.apk.provenance(atlas),
                         type='SpriteAtlas', original_sha256=sha(atlas.get_raw_data()), usage='Packed sprite render data')
             target = path.relative_to(self.native)
-        target_guid = hashlib.md5(('zjcs:partner-current:' + source_guid).encode()).hexdigest()
+        target_guid = self.asset_guid(source_guid)
         pointer = dict(fileID=file_id, guid=target_guid, type=2 if target.suffix in ('.asset', '.mat', '.anim', '.controller') else 3)
         self.redirects[source_guid] = pointer
         self.proof[key] = dict(source=self.recovery.apk.provenance(obj), type=obj.type.name,
