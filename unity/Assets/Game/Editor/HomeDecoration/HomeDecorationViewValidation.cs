@@ -105,6 +105,20 @@ public sealed class HomeDecorationViewChecks : MonoBehaviour
     }
     IEnumerator Check()
     {
+        var nativeConfig = Resources.Load<HomeViewControlConfig>("Home/Decoration/HomeViewControlConfig");
+        Require(nativeConfig && nativeConfig.SkinViewControlData.ViewSizeMin == 4 && nativeConfig.SkinViewControlData.ViewSizeMax == 12
+            && nativeConfig.SkinViewControlData.ViewBoundExtendOffset == new Vector3(35, 10, 0)
+            && nativeConfig.SkinViewControlData.Horizontal && nativeConfig.SkinViewControlData.Vertical
+            && nativeConfig.SkinViewControlData.ZoomFactor == 1, "Original config imports all skin view controls");
+        Require(nativeConfig.FurnitureFocusDataDict.Count == 14 && nativeConfig.FurniturePhotoDataDict.Count == 14
+            && nativeConfig.ThemeFocusDataDict.Count == 3 && nativeConfig.ThemePhotoDataDict.Count == 3
+            && nativeConfig.EnvironmentFocusDataDict.Count == 1 && nativeConfig.EnvironmentPhotoDataDict.Count == 1,
+            "Every original focus and photo dictionary entry survives Unity import");
+        Require(Near(nativeConfig.FurnitureFocusDuration, .5f) && Near(nativeConfig.ThemeFocusDuration, .5f)
+            && Near(nativeConfig.EnvironmentFocusDuration, .5f)
+            && nativeConfig.TryGetFurnitureViewData(EFurniture.Bed, ViewDataType.Focus, out var nativeBed)
+            && Near(nativeBed.Pos.x, 8.303846f) && Near(nativeBed.Pos.y, -1.39f) && Near(nativeBed.ViewSize, 4.5885253f),
+            "The original bed focus data and animation durations load through the ported config");
         var scope = new GameObject("Inactive camera boundaries"); scope.SetActive(false);
         var brain = scope.AddComponent<CameraControlBrain>(); var services = new Services();
         brain.CameraControlManager = services; brain.InjectDependencies = value => { };
