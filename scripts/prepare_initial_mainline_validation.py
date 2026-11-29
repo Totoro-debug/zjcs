@@ -46,6 +46,10 @@ def prepare(work):
     actor_data = project / 'Assets/Resources/Home/forced-story-actions.json'
     shutil.copyfile(ROOT / 'unity/Assets/Game/Resources/Home/forced-story-actions.json', actor_data)
     shutil.copyfile(ROOT / 'scripts/fixtures/home_forced_story_actions_validation.cs', editor / 'HomeForcedStoryActionsValidation.cs')
+    shutil.copytree(ROOT / 'unity/Assets/Official/Home/NativeAnimators', project / 'Assets/Official/Home/NativeAnimators', dirs_exist_ok=True)
+    shutil.copyfile(ROOT / 'assets/reference/character-creation/home-animators-source-manifest.json',
+        project / 'Assets/Resources/Home/HomeAnimatorValidation.json')
+    shutil.copyfile(ROOT / 'scripts/fixtures/home_animators_validation.cs', editor / 'HomeAnimatorsValidation.cs')
     resources = project / 'Assets/StreamingAssets/Home'
     resources.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(ROOT / 'unity/Assets/StreamingAssets/Home/initial-tutorials.json', resources / 'initial-tutorials.json')
@@ -55,6 +59,7 @@ def prepare(work):
     shutil.copyfile(ROOT / 'unity/ProjectSettings/ProjectVersion.txt', project / 'ProjectSettings/ProjectVersion.txt')
     (project / 'Packages/manifest.json').write_text(json.dumps(dict(dependencies={
         'com.unity.modules.audio': '1.0.0', 'com.unity.modules.jsonserialize': '1.0.0',
+        'com.unity.modules.animation': '1.0.0',
         'com.unity.nuget.newtonsoft-json': '3.2.1'})), 'utf8')
     print(project)
 

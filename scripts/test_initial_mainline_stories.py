@@ -107,6 +107,23 @@ class InitialMainlineSourceTests(unittest.TestCase):
             skeletons.append((dependency['source']['bundle'], dependency['source']['path_id'], dependency['payload_sha256']))
         self.assertEqual(*skeletons, 'Home and formal world NPC share the same verified original skeleton asset')
 
+    def test_home_animator_and_forced_motion_identity(self):
+        receipt = json.loads((ROOT / 'assets/reference/character-creation/home-animators-source-manifest.json').read_bytes())
+        self.assertEqual(receipt['manifest'], json.loads((ROOT / 'official-source.json').read_bytes())['active'])
+        for path, digest in {**receipt['sources'], **receipt['outputs']}.items():
+            with self.subTest(path=path):
+                self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
+        self.assertEqual(receipt['selected_files_verified'], len(receipt['outputs']))
+        self.assertEqual(set(receipt['forced_motions']), {'home/wakeUp_01', 'home/wakeUp_02'})
+        self.assertFalse(receipt['forced_motions']['home/wakeUp_01']['loop'])
+        self.assertTrue(receipt['forced_motions']['home/wakeUp_02']['loop'])
+        actions = json.loads((ROOT / 'unity/Assets/Game/Resources/Home/forced-story-actions.json').read_bytes())
+        for binding in actions['behaviours']['Player'].values():
+            for node in actions['graphs'][binding['graphGuid']]['nodes'].values():
+                if node['_type'] == 'ActionPlayOverrideClipNode':
+                    clip, = [row for row in receipt['objects'] if row['type'] == 'AnimationClip' and row['name'] == node['_clipName']]
+                    self.assertEqual(clip['source']['path_id'], str(node['AnimationClip']['m_PathID']))
+
 
 if __name__ == '__main__':
     unittest.main()
