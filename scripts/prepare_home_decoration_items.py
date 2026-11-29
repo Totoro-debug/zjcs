@@ -126,7 +126,7 @@ def build():
         + '\n\n'.join(methods) + '\n}\n}\n').encode('utf8')
     item_types = (common / 'ItemType.cs').read_text('utf-8-sig')
     entries = []
-    for name in ('FurnitureSkin', 'HomeThemeSkin', 'HomeEnvironmentSkin'):
+    for name in ('None', 'FurnitureSkin', 'HomeThemeSkin', 'HomeEnvironmentSkin'):
         matches = re.findall(r'^\s*' + name + r' = \d+,?$', item_types, re.M)
         if len(matches) != 1:
             raise ValueError('Review original decoration item type: ' + name)
@@ -139,7 +139,7 @@ def build():
     payloads[destination / 'Zjcs.Official.HomeDecorationUI.asmdef'] = (json.dumps(dict(
         name='Zjcs.Official.HomeDecorationUI', references=['Zjcs.Official.ProfessionUI', 'Zjcs.Official.WorldUI',
             'UnityEngine.UI', 'Zjcs.Official.HomeUI', 'Zjcs.Official.HomeEntityCreation', 'Zjcs.Official.HomeCamera',
-            'Zjcs.Official.HomeHudUI', 'UniTask']), indent=2) + '\n').encode()
+            'Zjcs.Official.HomeHudUI', 'UniTask', 'Zjcs.Official.HomeEntityBindings']), indent=2) + '\n').encode()
     # Check all replacements before writing any runtime source.
     for path, raw in payloads.items():
         if path.exists() and path.read_bytes() != raw and previous.get('outputs', {}).get(path.relative_to(ROOT).as_posix()) != sha(path):

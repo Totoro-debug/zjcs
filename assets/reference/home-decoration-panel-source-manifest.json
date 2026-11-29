@@ -1,0 +1,25 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    ".tools/source-packages/current/911_156995/code-manifest.json": "a47317188c8d1f947b56ff1af73b4cd811a079860799915cf9103603afc200e9",
+    ".tools/source-packages/current/911_156995/client-decompilation-manifest.json": "d18ccfe361df375cbea9f8e44a40f67e76bf0b0af3e49533376b21d6aa95e9d5",
+    ".tools/source-packages/current/911_156995/official-code/client-source/HomeSkinPanel.cs": "db695d4ebe6c8c8e92a246cd619983959552804c97ddddf2ca78dcec6839c1a6",
+    ".tools/source-packages/current/911_156995/official-code/client-source/HomeCharacterType.cs": "06d3203980f0fcc2a2066fb63e7d74ce0405fcf4754d37cd4c16e7e2f3af5320",
+    ".tools/source-packages/current/911_156995/official-code/client-source/IHomeEnvironmentManager.cs": "16aaaa3d2e7fe791086621a488832cfb693f997099eb760fead953c392aff0ad",
+    ".tools/source-packages/current/911_156995/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    "scripts/prepare_home_decoration_panel.py": "3dfb15819cd150b5dbdbf1fabb4efdbe8149c22a295372e591b96ddade40ae83",
+    "scripts/templates/home_decoration_items/IHomeDecorationPanelServices.cs": "7d2ecbad95c2f3d291be899f83bc31544753a92c69080beedd3f35548c625321",
+    "unity/Assets/Game/Runtime/Official/HomeEntityBindings/HomeCharacterType.cs": "f8204685ae0a93228b4ca5cf839e46880fe7f152fc25e2bda4c2ac285f3c24d5",
+    "scripts/prepare_home_decoration_content.py": "98fbc9efdadeca4e0ab41d944629d5fd5d49e6abd981b3c1db5e1575022e1325",
+    "scripts/prepare_home_auto_increase_runtime.py": "e4ed305e0493b8a6413faac72a54f2b20b579b3168d1824263e9917cb1e9d292"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/HomeDecorationUI/HomeSkinPanel.cs": "ce4747da5fdd66a5417112d84174a3f623c5e4949ae8af4762345b072d51747c",
+    "unity/Assets/Game/Runtime/Official/HomeDecorationUI/HomeSkinPanel.cs.meta": "c164972f4a34328cdc400e4479a43d9212505a903df8729a3809562a152f8136",
+    "unity/Assets/Game/Runtime/Official/HomeDecorationUI/IHomeDecorationPanelServices.cs": "7d2ecbad95c2f3d291be899f83bc31544753a92c69080beedd3f35548c625321",
+    "unity/Assets/Game/Runtime/Official/HomeDecorationUI/IHomeDecorationPanelServices.cs.meta": "f9e86dbf6851cf7344cc79b19052c5db1b510fa2b6b07f5e15971550cd555554"
+  },
+  "adaptation": "Original category gate/preview override, content initialization and close order, scene/HUD/tip visibility, input token lifetime, camera attribute scope and actor/pet behaviour calls retained; typed services replace injected managers and unused resource injection is removed.",
+  "scope": "Original panel controller only; offline host and native prefab integration pending."
+}
