@@ -485,7 +485,8 @@ namespace Zjcs.Presentation.Home
                 int item = int.Parse(parts[0]); string mode = parts[1];
                 Environment.SetEnvironmentVariable("ZJCS_HIT_PASSIVE_ITEM", item.ToString());
                 Environment.SetEnvironmentVariable("ZJCS_HIT_PASSIVE_MODE", mode);
-                Environment.SetEnvironmentVariable("ZJCS_FIRST_PROMOTION_SKILL", item == 10562 ? "10008" : "10000");
+                Environment.SetEnvironmentVariable("ZJCS_FIRST_PROMOTION_SKILL", mode == "immunity"
+                    ? (item == 10562 ? "10011" : "10035") : item == 10562 ? "10008" : "10000");
                 output = Path.Combine(hitPassiveBatchRoot, item + "-" + mode);
                 Directory.CreateDirectory(output);
                 yield return Run();

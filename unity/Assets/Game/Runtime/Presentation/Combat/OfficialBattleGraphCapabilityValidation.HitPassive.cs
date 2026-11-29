@@ -20,7 +20,10 @@ namespace Zjcs.Presentation.Combat
             string mode = Environment.GetEnvironmentVariable("ZJCS_HIT_PASSIVE_MODE");
             Require(new[] { "damage", "shield", "dodge", "blinding", "immunity" }.Contains(mode),
                 "Unknown hit passive result fixture.");
-            int active = item == 10562 ? 10008 : 10000;
+            // SpectralRevival excludes primary attack targets. Authored caster
+            // scopes still hit it, retaining water damage for the ice secret.
+            int active = mode == "immunity" ? (item == 10562 ? 10011 : 10035)
+                : item == 10562 ? 10008 : 10000;
             Require(Environment.GetEnvironmentVariable("ZJCS_FIRST_PROMOTION_SKILL") == active.ToString(),
                 "The fixture must use the original matching active skill.");
             var probe = ConfigureFirstPromotion(checkpoint);
@@ -63,7 +66,19 @@ namespace Zjcs.Presentation.Combat
         {
             if (!ValidateHitPassive) return;
             var player = checkpoint.Units.Single(value => value.Id == 1);
-            var hit = step.DamageEvents.Single(value => value.SourceId == player.Id && value.SkillEntityId == skillId);
+            var hits = step.DamageEvents.Where(value => value.SourceId == player.Id && value.SkillEntityId == skillId).ToArray();
+            Require(hits.Length > 0 && (hitPassiveMode == "immunity" || hits.Length == 1),
+                "The original incoming hit graph did not execute.");
+            if (hitPassiveMode == "immunity")
+            {
+                Require(hits.Length == (hitPassiveItem == 10562 ? 3 : 1)
+                    && hits.All(value => value.Immunity && value.Damage == 0),
+                    "Every original scope hit must settle real immunity.");
+                Require(FightBattleTargeting.Select(player, checkpoint.Units, 1,
+                    skill: catalog.CreateSkill(10600, 0, 10008, 2, 20, 1, null)).Count == 0,
+                    "SpectralRevival primary-selection exclusion changed.");
+            }
+            var hit = hits[0];
             Require(hitPassiveMode != "dodge" || hit.Dodge, "Expected an actual dodge.");
             Require(hitPassiveMode != "blinding" || hit.Blinding, "Expected an actual blinded attack.");
             Require(hitPassiveMode != "immunity" || hit.Immunity, "Expected actual immunity.");

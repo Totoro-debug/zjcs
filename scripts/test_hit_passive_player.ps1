@@ -38,7 +38,8 @@ try {
             if ($memory.FreePhysicalMemory -lt 4194304 -or $memory.FreeVirtualMemory -lt 8388608) {
                 throw 'Available memory is too low to start isolated skill validation.'
             }
-            $active = if ($item -eq 10562) { 10008 } else { 10000 }
+            $active = if ($mode -eq 'immunity') { if ($item -eq 10562) { 10011 } else { 10035 } }
+                elseif ($item -eq 10562) { 10008 } else { 10000 }
             $existing = @(Get-ChildItem -LiteralPath $workspacePath -Directory | ForEach-Object { $_.FullName })
             $env:ZJCS_HIT_PASSIVE_ITEM = [string]$item
             $env:ZJCS_HIT_PASSIVE_MODE = $mode

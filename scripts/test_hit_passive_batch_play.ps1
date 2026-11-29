@@ -54,7 +54,8 @@ try {
             $case = Join-Path $run "$item-$mode"
             $caseResult = Get-Content -LiteralPath (Join-Path $case 'result.json') -Raw | ConvertFrom-Json
             if (-not $caseResult.passed) { throw "Hit passive case failed: $case" }
-            $active = if ($item -eq 10562) { 10008 } else { 10000 }
+            $active = if ($mode -eq 'immunity') { if ($item -eq 10562) { 10011 } else { 10035 } }
+                elseif ($item -eq 10562) { 10008 } else { 10000 }
             foreach ($phase in 1..4) {
                 if (-not (Test-Path -LiteralPath (Join-Path $case "first-promotion-$active-phase-$phase.png"))) {
                     throw "Source action frame missing: $case phase $phase"
