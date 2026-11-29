@@ -1,0 +1,554 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    "unity/Assets/Official/Home/Source/initial-mainline-stories.json": "0f85d4e06e9bc30e5718bba475b901113b0705f45b3ab1833dd0fc7b627a8b4d",
+    "assets/reference/character-creation/initial-mainline-source-manifest.json": "5facf6be652bfc51546a46ecf33bb9db3fe63bcf0dcf7ca9774f82fba21e6e2d",
+    "unity/Assets/Game/Resources/Home/HomeStoryDialogAssets.asset": "92e052a778f27f294a9e0389d91bdbbe56f853476acaece5e0c7dddd2750eaab",
+    "scripts/prepare_initial_mainline_runtime.py": "f2219d67d8dbcb83525a139b88a11635d6b3f7ea7486474d5c6d650497d63ea8",
+    "scripts/prepare_unity_map11_dialogue_audio.py": "c30c4b9fc60e2eb4f02d9b1fa14fc2d43d582400f7ff5856bb4264d98a6e1e76",
+    "scripts/prepare_character_creation_opening_audio.py": "18a4233776ba30ea43d4b39e465da46eed52368f247241e3bc43a35e83f03527",
+    "scripts/prepare_current_home_furniture_story_audio.py": "a5fca0dbbce26f759335ae894bc3aa21cf27f686a65e0665b87c9a8048459407"
+  },
+  "packages": [
+    {
+      "source": {
+        "origin": "apk_zip",
+        "apk_entry": "assets/yoo/WwiseBnk/f629e22a7581ebee0f25b6cb7a125ae8.rawfile",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "raw_size": 5247900,
+        "raw_sha256": "94181f577d5d45f51462de665f0d5e81d714ff96a727632e6071eeb77ac6da1c"
+      },
+      "sha256": "94181f577d5d45f51462de665f0d5e81d714ff96a727632e6071eeb77ac6da1c"
+    },
+    {
+      "source": {
+        "origin": "apk_zip",
+        "apk_entry": "assets/yoo/WwiseBnk/3a58a45027574c623abe98e25f3eaa84.rawfile",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "raw_size": 236441,
+        "raw_sha256": "eff6311c3106d6289bba7246a18537bd9cb74bb872edd4acb76d5b94c584ccad"
+      },
+      "sha256": "eff6311c3106d6289bba7246a18537bd9cb74bb872edd4acb76d5b94c584ccad"
+    }
+  ],
+  "voices": [
+    {
+      "event": "chapter_1_guide_1_01",
+      "path": "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_1_01.wav",
+      "wem_sha256": "546dc4e5f7f0861ce45c766cd17303cbb45aed2a78cacd0fc1faad7b439ecd8e",
+      "wav_sha256": "fcb11a61a036f3ba512db3164742eb8500c62e2b0300933d7c0a724d2f933d6e",
+      "actions": [
+        {
+          "id": 825923066,
+          "actionType": 1027,
+          "target": 306846062,
+          "mediaId": 772197425,
+          "transitionMs": 0,
+          "fadeCurve": 4
+        }
+      ]
+    },
+    {
+      "event": "chapter_1_guide_1_02",
+      "path": "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_1_02.wav",
+      "wem_sha256": "42f3da3410183e17ad86c76b54606b151e800c9136119b676076a403698ee35f",
+      "wav_sha256": "708155a77b0f9cbef9a605a0eec221c40cc865a0dc72dab357770edaeec45199",
+      "actions": [
+        {
+          "id": 421763533,
+          "actionType": 1027,
+          "target": 1053643069,
+          "mediaId": 278200510,
+          "transitionMs": 0,
+          "fadeCurve": 4
+        }
+      ]
+    },
+    {
+      "event": "chapter_1_guide_1_03",
+      "path": "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_1_03.wav",
+      "wem_sha256": "bbfc85793e14090a8ab88862812922b378bcef7c844191df2815c98a05e5db4b",
+      "wav_sha256": "436bb1f5da53e766c37c2f908107fcc45802cb843a28a4e4ccc34a2d4ffab8ff",
+      "actions": [
+        {
+          "id": 455611128,
+          "actionType": 1027,
+          "target": 980020876,
+          "mediaId": 902332834,
+          "transitionMs": 0,
+          "fadeCurve": 4
+        }
+      ]
+    },
+    {
+      "event": "chapter_1_guide_1_04",
+      "path": "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_1_04.wav",
+      "wem_sha256": "d6ff24793010f664be76288995afc2a1bf9dc8d1a5414d0593eeda86f79e2a93",
+      "wav_sha256": "d4abbba1e4ed680806761d1554f7136c878e7329ef636e4d068855bd3cfd8ec3",
+      "actions": [
+        {
+          "id": 569347238,
+          "actionType": 1027,
+          "target": 542218329,
+          "mediaId": 231857182,
+          "transitionMs": 0,
+          "fadeCurve": 4
+        }
+      ]
+    },
+    {
+      "event": "chapter_1_guide_1_05",
+      "path": "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_1_05.wav",
+      "wem_sha256": "36a46c0767c0d08dc73e42b1231d37af38bf7e695b3a7e0d3034438bb996626a",
+      "wav_sha256": "8ec7432f00750cc2a90fde5c025cc18db233a57486ae87dd7d19a42b5f34b830",
+      "actions": [
+        {
+          "id": 373739031,
+          "actionType": 1027,
+          "target": 861620278,
+          "mediaId": 210272469,
+          "transitionMs": 0,
+          "fadeCurve": 4
+        }
+      ]
+    },
+    {
+      "event": "chapter_1_guide_1_06",
+      "path": "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_1_06.wav",
+      "wem_sha256": "a05bf6157501a0a639ea4890dc34ff552e4289a5a34aca4a2633896f0c5b1c70",
+      "wav_sha256": "3374d36b18e79a8ed49eb58617bc39d09dd7ae4952fbf4f82f6a0b69e26d5727",
+      "actions": [
+        {
+          "id": 417718629,
+          "actionType": 1027,
+          "target": 111070935,
+          "mediaId": 503186776,
+          "transitionMs": 0,
+          "fadeCurve": 4
+        }
+      ]
+    },
+    {
+      "event": "chapter_1_guide_1_07",
+      "path": "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_1_07.wav",
+      "wem_sha256": "87479b6071f0bdcfc386ca0cbaca85e4df93ae808dae0af3153d9f0e6ff5470d",
+      "wav_sha256": "807bb9430675cdc8311ca01bb8c114192ab6285589e30156b322ea71ac638367",
+      "actions": [
+        {
+          "id": 491307506,
+          "actionType": 1027,
+          "target": 272606614,
+          "mediaId": 836651677,
+          "transitionMs": 0,
+          "fadeCurve": 4
+        }
+      ]
+    },
+    {
+      "event": "chapter_1_guide_1_08",
+      "path": "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_1_08.wav",
+      "wem_sha256": "44d632fa2cc185f67a9d1b094367a82b6995f03c0618c06683c63738b2511d23",
+      "wav_sha256": "2ed22707c52f2902501a19f8e003b4d181115a5c8764bd0d8a6374241b5feffe",
+      "actions": [
+        {
+          "id": 506967678,
+          "actionType": 1027,
+          "target": 600748346,
+          "mediaId": 453095911,
+          "transitionMs": 0,
+          "fadeCurve": 4
+        }
+      ]
+    },
+    {
+      "event": "chapter_1_guide_1_09",
+      "path": "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_1_09.wav",
+      "wem_sha256": "127d4ca1469cabdf34e63f03de25087466bbf09457bfa947889ac6a5f2a00037",
+      "wav_sha256": "4b7378d7687fdf1a63675eeeff79902a3ff4c0d8b637bf88cda6460438059df3",
+      "actions": [
+        {
+          "id": 285626292,
+          "actionType": 1027,
+          "target": 307268551,
+          "mediaId": 941809787,
+          "transitionMs": 0,
+          "fadeCurve": 4
+        }
+      ]
+    },
+    {
+      "event": "chapter_1_guide_1_10",
+      "path": "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_1_10.wav",
+      "wem_sha256": "b7aeeee264e77e9dec0449b7d9c7b0862ca3c7c5669a33d52da9cd10c78acff6",
+      "wav_sha256": "1077bdeeb62cdd769ac66d6daf25b6149ceb545e8b99c5a2263b235c63794012",
+      "actions": [
+        {
+          "id": 469123966,
+          "actionType": 1027,
+          "target": 417690112,
+          "mediaId": 749450023,
+          "transitionMs": 0,
+          "fadeCurve": 4
+        }
+      ]
+    },
+    {
+      "event": "chapter_1_guide_1_11",
+      "path": "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_1_11.wav",
+      "wem_sha256": "25db1f09afdb258ec129737c31a5310cf777d86e3be4945d4c5be00de60511d2",
+      "wav_sha256": "d96f839235c9024045691e2bc454f1f272fbf2e9904eebd80c31d889075d05e4",
+      "actions": [
+        {
+          "id": 629392134,
+          "actionType": 1027,
+          "target": 412631165,
+          "mediaId": 289848131,
+          "transitionMs": 0,
+          "fadeCurve": 4
+        }
+      ]
+    },
+    {
+      "event": "chapter_1_guide_1_12",
+      "path": "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_1_12.wav",
+      "wem_sha256": "fbdb72d6b72302c20be0d527d5b22b5a3ce69982af5f0009f9c466a9d95d23e6",
+      "wav_sha256": "aa4db3cbd74b1031b68dc2e3bd2e6abc621d7b5b707963b38671005acf71738d",
+      "actions": [
+        {
+          "id": 98542388,
+          "actionType": 1027,
+          "target": 860808615,
+          "mediaId": 991701574,
+          "transitionMs": 0,
+          "fadeCurve": 4
+        }
+      ]
+    },
+    {
+      "event": "chapter_1_guide_1_13",
+      "path": "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_1_13.wav",
+      "wem_sha256": "7102a529c6d5ccfd27d9efbb7b828ce783fc9fa062b092569c2861eba21e0e0d",
+      "wav_sha256": "61a7bc660a5b486f2984b2f03b531cf0d167b6acba3178ebd2685ca8a7f2a8a3",
+      "actions": [
+        {
+          "id": 332584929,
+          "actionType": 1027,
+          "target": 434621714,
+          "mediaId": 426516144,
+          "transitionMs": 0,
+          "fadeCurve": 4
+        }
+      ]
+    },
+    {
+      "event": "chapter_1_guide_1_14",
+      "path": "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_1_14.wav",
+      "wem_sha256": "03d2a722eeb5510cb3d070302a9641f54ed8a1a68655f7bbd64ceb18df4ba7fa",
+      "wav_sha256": "2f85b4db2e812406736818e4b8000f8aa81e528cc30269f9ac3d5f9f8d55a4ef",
+      "actions": [
+        {
+          "id": 572042695,
+          "actionType": 1027,
+          "target": 368946555,
+          "mediaId": 82595833,
+          "transitionMs": 0,
+          "fadeCurve": 4
+        }
+      ]
+    },
+    {
+      "event": "chapter_1_guide_2_01",
+      "path": "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_2_01.wav",
+      "wem_sha256": "2fd7c1706782eceba483b45f6b280f1057d1d5b4895f7e4875ea18cbf332cccb",
+      "wav_sha256": "91594c54699cd758d1a12d6b1a2ae0eff8da980a44ac9e5e8531daff78bb10f1",
+      "actions": [
+        {
+          "id": 194117704,
+          "actionType": 1027,
+          "target": 751793344,
+          "mediaId": 573335346,
+          "transitionMs": 0,
+          "fadeCurve": 4
+        }
+      ]
+    },
+    {
+      "event": "chapter_1_guide_2_02",
+      "path": "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_2_02.wav",
+      "wem_sha256": "ce3064299487f7bf22e87a5b5e53ce6e80c640c6722c3b02fdcfd9002a212b68",
+      "wav_sha256": "98cfdb0aecd8f9c7b5a1e5ea9ff5074954225afc2254ecd74daa0fd055ffbebd",
+      "actions": [
+        {
+          "id": 575252985,
+          "actionType": 1027,
+          "target": 319144293,
+          "mediaId": 809897135,
+          "transitionMs": 0,
+          "fadeCurve": 4
+        }
+      ]
+    },
+    {
+      "event": "chapter_1_guide_2_03",
+      "path": "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_2_03.wav",
+      "wem_sha256": "d99f6c4cfe1355e82f06fb74876b1152d02bc468debb6f68d8e3d82690382a7f",
+      "wav_sha256": "6d027bbd2598bb052f858a920b3cb3f828e017074affb27695b69cb208cb9769",
+      "actions": [
+        {
+          "id": 349912177,
+          "actionType": 1027,
+          "target": 767352271,
+          "mediaId": 634832992,
+          "transitionMs": 0,
+          "fadeCurve": 4
+        }
+      ]
+    },
+    {
+      "event": "chapter_1_guide_2_04",
+      "path": "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_2_04.wav",
+      "wem_sha256": "1c06890da39a952c68453dbfa3b2bdfdb77a473ec17ebe38a6755deef9879e28",
+      "wav_sha256": "f7d8b8595ba4337e0d07eec69d944c0fc9113785be0e348b69effc20d3ccb303",
+      "actions": [
+        {
+          "id": 860889234,
+          "actionType": 1027,
+          "target": 77052625,
+          "mediaId": 294707482,
+          "transitionMs": 0,
+          "fadeCurve": 4
+        }
+      ]
+    },
+    {
+      "event": "chapter_1_guide_2_05",
+      "path": "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_2_05.wav",
+      "wem_sha256": "4d025e40929849cc368bbbac960cbe33e63cdfa0c612eceee855bd033e7fb0dd",
+      "wav_sha256": "c327f0c159c8389c13ff44b80cd5e2756f9ed07e0fdf1ec63c2a7d0347d1e737",
+      "actions": [
+        {
+          "id": 444802377,
+          "actionType": 1027,
+          "target": 133762686,
+          "mediaId": 82072207,
+          "transitionMs": 0,
+          "fadeCurve": 4
+        }
+      ]
+    },
+    {
+      "event": "chapter_1_guide_2_06",
+      "path": "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_2_06.wav",
+      "wem_sha256": "bce8ac7610fbebe5e16dcde2f4dca82eb93cf9793a1974d49f8ec02a4e799f56",
+      "wav_sha256": "1759165001301fd36cd471c6df11adfe520babd08744cb613cd76dab11ec562d",
+      "actions": [
+        {
+          "id": 221649443,
+          "actionType": 1027,
+          "target": 560845114,
+          "mediaId": 32101041,
+          "transitionMs": 0,
+          "fadeCurve": 4
+        }
+      ]
+    },
+    {
+      "event": "chapter_1_guide_2_07",
+      "path": "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_2_07.wav",
+      "wem_sha256": "965298faecd0402e73be9768a84700742d0167d76f95cadc5d9e8c1acb5937ce",
+      "wav_sha256": "e4cb0854d2b160a73a1eff6d83f55ca6a400c414217f9703f92a221d87296fbb",
+      "actions": [
+        {
+          "id": 209671941,
+          "actionType": 1027,
+          "target": 1027697093,
+          "mediaId": 478794575,
+          "transitionMs": 0,
+          "fadeCurve": 4
+        }
+      ]
+    },
+    {
+      "event": "chapter_1_guide_3_01",
+      "path": "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_3_01.wav",
+      "wem_sha256": "87bea8b25cdc19c6dad2a2076b8ef88a175b57076a62112a78276ca2ce0e5844",
+      "wav_sha256": "63604eb68736bcb6cb6dbee57889fdca85c2a952544f9485977d2151c20b81e7",
+      "actions": [
+        {
+          "id": 257617436,
+          "actionType": 1027,
+          "target": 85738979,
+          "mediaId": 228552979,
+          "transitionMs": 0,
+          "fadeCurve": 4
+        }
+      ]
+    },
+    {
+      "event": "chapter_1_guide_4_01",
+      "path": "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_4_01.wav",
+      "wem_sha256": "6aec44b755f42f102e647f99fb0179b8a711f4e1c113f098273dcc3cc30c6d77",
+      "wav_sha256": "2d1aeaf3172555ff53c391f8a26a65b223997a814cd685bcdfde8e6e617946e2",
+      "actions": [
+        {
+          "id": 91555542,
+          "actionType": 1027,
+          "target": 942921215,
+          "mediaId": 472781563,
+          "transitionMs": 0,
+          "fadeCurve": 4
+        }
+      ]
+    },
+    {
+      "event": "chapter_1_guide_4_02",
+      "path": "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_4_02.wav",
+      "wem_sha256": "61e5f2296504ede390a193b34d98b30e38f2416cf8d01f23f8dc46849d28b658",
+      "wav_sha256": "17bf989c30c40523294dcbde3bfa182af55500b28026857caf35a52c76f7c3ec",
+      "actions": [
+        {
+          "id": 989377052,
+          "actionType": 1027,
+          "target": 690344081,
+          "mediaId": 116860686,
+          "transitionMs": 0,
+          "fadeCurve": 4
+        }
+      ]
+    },
+    {
+      "event": "chapter_1_guide_4_03",
+      "path": "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_4_03.wav",
+      "wem_sha256": "4f033d5f76106c8224720365589c7b888d266d01b0e9cc44b6345c837638bc4b",
+      "wav_sha256": "c3c4e548d9b5d8c65a4a2571ec408d3084e66f5fe06af26cb39762a0e6769893",
+      "actions": [
+        {
+          "id": 823787167,
+          "actionType": 1027,
+          "target": 305879863,
+          "mediaId": 919513135,
+          "transitionMs": 0,
+          "fadeCurve": 4
+        }
+      ]
+    },
+    {
+      "event": "chapter_1_guide_4_04",
+      "path": "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_4_04.wav",
+      "wem_sha256": "88124ccfe224b942305d681e375f2dbc27337fa8e203daa34e47f5d2a1ce18af",
+      "wav_sha256": "76f8673e48532167d0d124dde58ed02291772150c8b8c9cee1e0c3d04d19e7dc",
+      "actions": [
+        {
+          "id": 279291913,
+          "actionType": 1027,
+          "target": 966538107,
+          "mediaId": 397365367,
+          "transitionMs": 0,
+          "fadeCurve": 4
+        }
+      ]
+    },
+    {
+      "event": "chapter_1_guide_4_05",
+      "path": "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_4_05.wav",
+      "wem_sha256": "044881301e8081a304a2d2850985adc7bc57c6fbb1957c09c57c314c9a44e631",
+      "wav_sha256": "5101d75838c8bcec42549e44bd13682aa6fc6f3b21ec25f4beefa68c4b0709f2",
+      "actions": [
+        {
+          "id": 755951361,
+          "actionType": 1027,
+          "target": 953784366,
+          "mediaId": 326076798,
+          "transitionMs": 0,
+          "fadeCurve": 4
+        }
+      ]
+    },
+    {
+      "event": "chapter_1_guide_4_06",
+      "path": "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_4_06.wav",
+      "wem_sha256": "3232c378ece8cd001ac8937081ab51b3cd07e7b42bd292d64de814ad935e3257",
+      "wav_sha256": "d3d42bad2a80b45486d742f25676d6bc32b912eebb36c28912906e32f6d54b95",
+      "actions": [
+        {
+          "id": 317430655,
+          "actionType": 1027,
+          "target": 945920912,
+          "mediaId": 644189413,
+          "transitionMs": 0,
+          "fadeCurve": 4
+        }
+      ]
+    },
+    {
+      "event": "prologue_main_3_01",
+      "path": "unity/Assets/Official/Home/InitialMainlineAudio/prologue_main_3_01.wav",
+      "wem_sha256": "0ff4f0b9354a23295282d01691bc4fa519d0d341c88f642bed27d46f46fb1aa0",
+      "wav_sha256": "959564fb4ed448ca05392210eb9b7d7b7c733f6e7fdfe860da1ada7d3e3380cb",
+      "actions": [
+        {
+          "id": 789531638,
+          "actionType": 1027,
+          "target": 626296884,
+          "mediaId": 874019220,
+          "transitionMs": 0,
+          "fadeCurve": 4
+        }
+      ]
+    },
+    {
+      "event": "prologue_main_3_02",
+      "path": "unity/Assets/Official/Home/InitialMainlineAudio/prologue_main_3_02.wav",
+      "wem_sha256": "0ac8693f9aec4293c432ea72244ce5301c60f327c1c5e59e346cb02f30dece6c",
+      "wav_sha256": "28e74473537720792aaef84bc14aa27c85049fa70c15d056f5d2ed60fab500bf",
+      "actions": [
+        {
+          "id": 454967927,
+          "actionType": 1027,
+          "target": 487684447,
+          "mediaId": 382980456,
+          "transitionMs": 0,
+          "fadeCurve": 4
+        }
+      ]
+    }
+  ],
+  "outputs": {
+    "unity/Assets/StreamingAssets/Home/initial-tutorials.json": "7290246bf609e7c100e20602ab3f78a7239810cfe96450645ae2ac6e002bdee1",
+    "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_1_01.wav": "fcb11a61a036f3ba512db3164742eb8500c62e2b0300933d7c0a724d2f933d6e",
+    "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_1_02.wav": "708155a77b0f9cbef9a605a0eec221c40cc865a0dc72dab357770edaeec45199",
+    "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_1_03.wav": "436bb1f5da53e766c37c2f908107fcc45802cb843a28a4e4ccc34a2d4ffab8ff",
+    "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_1_04.wav": "d4abbba1e4ed680806761d1554f7136c878e7329ef636e4d068855bd3cfd8ec3",
+    "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_1_05.wav": "8ec7432f00750cc2a90fde5c025cc18db233a57486ae87dd7d19a42b5f34b830",
+    "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_1_06.wav": "3374d36b18e79a8ed49eb58617bc39d09dd7ae4952fbf4f82f6a0b69e26d5727",
+    "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_1_07.wav": "807bb9430675cdc8311ca01bb8c114192ab6285589e30156b322ea71ac638367",
+    "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_1_08.wav": "2ed22707c52f2902501a19f8e003b4d181115a5c8764bd0d8a6374241b5feffe",
+    "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_1_09.wav": "4b7378d7687fdf1a63675eeeff79902a3ff4c0d8b637bf88cda6460438059df3",
+    "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_1_10.wav": "1077bdeeb62cdd769ac66d6daf25b6149ceb545e8b99c5a2263b235c63794012",
+    "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_1_11.wav": "d96f839235c9024045691e2bc454f1f272fbf2e9904eebd80c31d889075d05e4",
+    "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_1_12.wav": "aa4db3cbd74b1031b68dc2e3bd2e6abc621d7b5b707963b38671005acf71738d",
+    "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_1_13.wav": "61a7bc660a5b486f2984b2f03b531cf0d167b6acba3178ebd2685ca8a7f2a8a3",
+    "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_1_14.wav": "2f85b4db2e812406736818e4b8000f8aa81e528cc30269f9ac3d5f9f8d55a4ef",
+    "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_2_01.wav": "91594c54699cd758d1a12d6b1a2ae0eff8da980a44ac9e5e8531daff78bb10f1",
+    "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_2_02.wav": "98cfdb0aecd8f9c7b5a1e5ea9ff5074954225afc2254ecd74daa0fd055ffbebd",
+    "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_2_03.wav": "6d027bbd2598bb052f858a920b3cb3f828e017074affb27695b69cb208cb9769",
+    "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_2_04.wav": "f7d8b8595ba4337e0d07eec69d944c0fc9113785be0e348b69effc20d3ccb303",
+    "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_2_05.wav": "c327f0c159c8389c13ff44b80cd5e2756f9ed07e0fdf1ec63c2a7d0347d1e737",
+    "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_2_06.wav": "1759165001301fd36cd471c6df11adfe520babd08744cb613cd76dab11ec562d",
+    "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_2_07.wav": "e4cb0854d2b160a73a1eff6d83f55ca6a400c414217f9703f92a221d87296fbb",
+    "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_3_01.wav": "63604eb68736bcb6cb6dbee57889fdca85c2a952544f9485977d2151c20b81e7",
+    "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_4_01.wav": "2d1aeaf3172555ff53c391f8a26a65b223997a814cd685bcdfde8e6e617946e2",
+    "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_4_02.wav": "17bf989c30c40523294dcbde3bfa182af55500b28026857caf35a52c76f7c3ec",
+    "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_4_03.wav": "c3c4e548d9b5d8c65a4a2571ec408d3084e66f5fe06af26cb39762a0e6769893",
+    "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_4_04.wav": "76f8673e48532167d0d124dde58ed02291772150c8b8c9cee1e0c3d04d19e7dc",
+    "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_4_05.wav": "5101d75838c8bcec42549e44bd13682aa6fc6f3b21ec25f4beefa68c4b0709f2",
+    "unity/Assets/Official/Home/InitialMainlineAudio/chapter_1_guide_4_06.wav": "d3d42bad2a80b45486d742f25676d6bc32b912eebb36c28912906e32f6d54b95",
+    "unity/Assets/Official/Home/InitialMainlineAudio/prologue_main_3_01.wav": "959564fb4ed448ca05392210eb9b7d7b7c733f6e7fdfe860da1ada7d3e3380cb",
+    "unity/Assets/Official/Home/InitialMainlineAudio/prologue_main_3_02.wav": "28e74473537720792aaef84bc14aa27c85049fa70c15d056f5d2ed60fab500bf",
+    "unity/Assets/Game/Resources/Home/HomeInitialMainlineStoryAssets.asset": "fc321f06ea28fd3c0198fe727ca49a155d419b7024673da711a32a58ae54157c"
+  }
+}

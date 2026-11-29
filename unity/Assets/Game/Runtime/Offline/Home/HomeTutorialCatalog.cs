@@ -54,6 +54,7 @@ namespace Zjcs.Offline.Home
     public sealed class HomeTutorialGuide
     {
         public string name;
+        public bool nativeStory;
         public int order;
         public string resPath;
         public HomeTutorialNode[] nodes;
@@ -113,12 +114,23 @@ namespace Zjcs.Offline.Home
         public static HomeTutorialCatalog LoadDefault()
         {
             string path = Path.Combine(Application.streamingAssetsPath, "Home", "tutorials.json");
+            return Load(path, RequiredGuides);
+        }
+
+        public static HomeTutorialCatalog LoadInitialMainline()
+        {
+            return Load(Path.Combine(Application.streamingAssetsPath, "Home", "initial-tutorials.json"),
+                new[] { "RepaireFurniture2", "InitialWeapon", "FirstWearEquip", "FirstEquipSkill", "FirstEnterMap" });
+        }
+
+        private static HomeTutorialCatalog Load(string path, string[] requiredGuides)
+        {
             if (!File.Exists(path)) throw new FileNotFoundException("Official home tutorial graph payload is missing.", path);
             HomeTutorialData data = JsonUtility.FromJson<HomeTutorialData>(File.ReadAllText(path));
             if (data == null || data.guides == null
-                || data.guides.Length != RequiredGuides.Length || string.IsNullOrEmpty(data.sourceSha256))
+                || data.guides.Length != requiredGuides.Length || string.IsNullOrEmpty(data.sourceSha256))
                 throw new FormatException("Official home tutorial payload is incomplete.");
-            foreach (string name in RequiredGuides)
+            foreach (string name in requiredGuides)
             {
                 HomeTutorialGuide guide = data.guides.FirstOrDefault(value => value.name == name);
                 if (guide == null || guide.nodes == null || guide.nodes.Length == 0 || guide.dialogues == null)

@@ -91,6 +91,9 @@ namespace Zjcs.Presentation.Home
         public int AwardId;
         public int FixedRewardId;
         public int[] Options;
+        public int[] Ins;
+        public string Key;
+        public int Value;
         public int IsOn;
         public int Active;
         public int Not;
@@ -183,7 +186,8 @@ namespace Zjcs.Presentation.Home
             "OptionDialogNode", "PlayMaskNode", "RepairFurnitureNode", "SetFreeCameraForcePosXNode",
             "ShowAllUINode", "ShowFullMaskNode", "StartStoryNode", "WaitAllNoTipWindowClosedNode",
             "WaitCookingSelectItemNode", "WaitPublicBottomBarActiveNode", "WaitStoryUIActiveNode",
-            "WaitTabItemStateNode", "WaitWindowOpenedNode"
+            "WaitTabItemStateNode", "WaitWindowOpenedNode",
+            "ChooseInitialWeaponNode", "SelectFirstEquipNode", "WearSkillNode", "HomeToMapNode"
         };
         private readonly HomeTutorialCatalog catalog;
         private readonly IHomeTutorialHost host;
@@ -193,6 +197,8 @@ namespace Zjcs.Presentation.Home
         private Dictionary<int, HomeTutorialNode> nodesById;
         private Dictionary<string, List<HomeTutorialConnectionSource>> incoming;
         private bool resumePending;
+        private HomeTutorialGuide indexedGuide;
+        private readonly Dictionary<string, bool> blackboard = new Dictionary<string, bool>(StringComparer.Ordinal);
 
         public string ActiveGuideName => activeGuide?.name ?? save.ActiveGuide;
         public int ActiveNodeId => save.ActiveNodeId;
@@ -384,6 +390,21 @@ namespace Zjcs.Presentation.Home
                         ApplyStoryState(node);
                         Advance("Exit");
                         continue;
+                    case "SetBlackboardDataBoolNode":
+                        blackboard[Payload(node).Key] = Payload(node).Value != 0;
+                        Advance("Exit");
+                        continue;
+                    case "SelectorNode":
+                        int selected = -1;
+                        int count = Payload(node).Ins?.Length ?? 0;
+                        for (int option = 0; option < count; option++)
+                        {
+                            if (!TryEvaluateInput(node, "Ins " + option, Payload(node).Ins[option] != 0,
+                                out bool met, out string selectorError)) { Block(selectorError); return; }
+                            if (met) { selected = option; break; }
+                        }
+                        Advance(selected < 0 ? "Exit" : "Outs " + selected);
+                        continue;
                     case "IfNode":
                         if (!TryEvaluateInput(node, "Input", Payload(node).Input != 0, out bool condition, out string conditionError))
                         {
@@ -504,6 +525,22 @@ namespace Zjcs.Presentation.Home
                 return false;
             }
             canStart = allowed && satisfied;
+            if (canStart && guide.nativeStory)
+            {
+                HomeTutorialNode start = guide.nodes.First(node => node.type == "StartStoryNode");
+                if (!TryEvaluateInput(start, "CanStart", Payload(start).CanStart != 0, out canStart, out reason)) return false;
+                var visited = new HashSet<int>();
+                HomeTutorialConnection link = catalog.FirstConnection(gate, "Exit");
+                while (canStart && link != null)
+                {
+                    HomeTutorialNode condition = NodeById(link.node);
+                    if (condition == null || !visited.Add(condition.id))
+                    { reason = "Initial mainline start condition chain is malformed: " + guide.name; return false; }
+                    if (condition.type == "FinishStoryConditionNode") break;
+                    if (!TryEvaluateOutput(condition, "Output", out canStart, out reason)) return false;
+                    link = catalog.FirstConnection(condition, "Output");
+                }
+            }
             return true;
         }
 
@@ -535,6 +572,19 @@ namespace Zjcs.Presentation.Home
             HomeTutorialNodePayload payload = Payload(node);
             switch (node.type)
             {
+                case "AndNode":
+                    if (!incoming.TryGetValue(InputKey(node.id, "Input"), out var inputs) || inputs.Count == 0)
+                    { result = payload.Input != 0; reason = null; return true; }
+                    foreach (var source in inputs)
+                    {
+                        if (!TryEvaluateOutput(source.Node, source.Port, out bool value, out reason)) { result = false; return false; }
+                        if (!value) { result = false; return true; }
+                    }
+                    result = true; reason = null; return true;
+                case "GetBlackboardDataBoolNode":
+                    result = blackboard.TryGetValue(payload.Key, out bool recorded) ? recorded : payload.Value != 0;
+                    reason = null;
+                    return true;
                 case "IsStoryStateNode":
                     result = StoryState(payload.StoryName) == payload.Status;
                     reason = null;
@@ -571,6 +621,11 @@ namespace Zjcs.Presentation.Home
                     reason = null;
                     return true;
                 case "CanGetFixedRewardNode":
+                case "IsPlayerEquippedInSelectSlotNode":
+                case "EquipPosCanWearConditionNode":
+                case "HasEmptySkillSlotNode":
+                case "HasNoWearSkillNode":
+                case "HasNoWearSkillConditionNode":
                 case "QueryPlayerConditionNode":
                 case "PlayerConditionNode":
                 case "PlayerOnSceneConditionNode":
@@ -578,7 +633,7 @@ namespace Zjcs.Presentation.Home
                 case "AllNoTipWinClosedConditionNode":
                 case "TabItemActiveConditionNode":
                 case "WaitHangUpUnlockMetConditionNode":
-                    return host.TryEvaluateCondition(activeGuide, node, out result, out reason);
+                    return host.TryEvaluateCondition(activeGuide ?? indexedGuide, node, out result, out reason);
                 default:
                     result = false;
                     reason = "No local condition evaluator is defined for official node " + node.type + ".";
@@ -764,6 +819,7 @@ namespace Zjcs.Presentation.Home
 
         private void BuildIndexes(HomeTutorialGuide guide)
         {
+            indexedGuide = guide;
             nodesById = guide.nodes.ToDictionary(value => value.id);
             incoming = new Dictionary<string, List<HomeTutorialConnectionSource>>(StringComparer.Ordinal);
             foreach (HomeTutorialNode node in guide.nodes)
