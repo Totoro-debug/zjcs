@@ -174,7 +174,7 @@
 
 **是否完成** 未完成
 
-**完成要点** 按原题目顺序记录个人答对数和最长连击。[成长试炼与活动小游戏](../settings/activity-minigames.md)
+**完成要点** 舞蹈的个人计分见[活动小游戏](../settings/activity-minigames.md)
 
 ## 怪奇巡游
 

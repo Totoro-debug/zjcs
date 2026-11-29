@@ -38,7 +38,7 @@
 
 **是否完成** 未完成
 
-**完成要点** 奖池和抽取费用见[幻化成猫](../settings/sign-ins.md#skill-appearance-activity-2073)。
+该抽取属于「罗小黑战记Ⅱ」联动。单次抽取消耗 1 个幻彩星辉。奖池包含 [喵王登场](../skills/skill-appearances.md#skill-10129)、[小黑突袭](../skills/skill-appearances.md#skill-10130)、[火焰喵喵](../skills/skill-appearances.md#skill-10131)、[黑咻之光](../skills/skill-appearances.md#skill-10132)。
 
 ## 妖精盲盒（外观礼包）
 

@@ -12,4 +12,4 @@
 
 **是否完成** 未完成
 
-**完成要点** 奖池与费用见[神魔争锋](../settings/sign-ins.md#skill-appearance-activity-301)。
+单次抽取消耗 1 个幻彩星辉。奖池包含 [霜歌圣使](../skills/skill-appearances.md#skill-10184)、[焚狱魔君](../skills/skill-appearances.md#skill-10185)、[辉曜天裁](../skills/skill-appearances.md#skill-10186)、[夜蚀魔影](../skills/skill-appearances.md#skill-10187)。

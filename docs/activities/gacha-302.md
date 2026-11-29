@@ -12,4 +12,4 @@
 
 **是否完成** 未完成
 
-**完成要点** 奖池与费用见[星虹幻梦](../settings/sign-ins.md#skill-appearance-activity-302)。
+单次抽取消耗 1 个幻彩星辉。奖池包含 [幻星掠影](../skills/skill-appearances.md#skill-10214)、[幻偶践临](../skills/skill-appearances.md#skill-10212)、[幻虹坠星](../skills/skill-appearances.md#skill-10213)、[幻境谢幕](../skills/skill-appearances.md#skill-10215)。

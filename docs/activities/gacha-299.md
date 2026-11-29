@@ -12,4 +12,4 @@
 
 **是否完成** 未完成
 
-**完成要点** 奖池与费用见[四圣威灵](../settings/sign-ins.md#skill-appearance-activity-299)。
+单次抽取消耗 1 个幻彩星辉。奖池包含 [玄武镇岳](../skills/skill-appearances.md#skill-10128)、[虎啸风云](../skills/skill-appearances.md#skill-10125)、[苍龙怒涛](../skills/skill-appearances.md#skill-10126)、[朱雀朝阳](../skills/skill-appearances.md#skill-10127)。

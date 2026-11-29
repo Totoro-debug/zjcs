@@ -12,4 +12,4 @@
 
 **是否完成** 未完成
 
-**完成要点** 奖池与费用见[符文战魂](../settings/sign-ins.md#skill-appearance-activity-303)。
+单次抽取消耗 1 个幻彩星辉。奖池包含 [雷颚终焉](../skills/skill-appearances.md#skill-10272)、[裂炎逐日](../skills/skill-appearances.md#skill-10270)、[贯星神羽](../skills/skill-appearances.md#skill-10271)、[尘蟒蚀界](../skills/skill-appearances.md#skill-10273)。
