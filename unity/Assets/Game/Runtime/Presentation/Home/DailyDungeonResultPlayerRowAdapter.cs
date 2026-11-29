@@ -20,11 +20,7 @@ namespace Zjcs.Presentation.Home
         private DailyDungeonUiBindingModule bindings;
         private HomeFeatureRuntime runtime;
         private IReadOnlyList<DailyDungeonClaimRewardDisplayItem> chestRewards;
-        [Serializable] private sealed class PlayableCatalog
-        { public ChestEffect[] grades; public QualityEffect[] qualities; public string openChest; }
-        [Serializable] private sealed class ChestEffect { public int chestId; public string effect; }
-        [Serializable] private sealed class QualityEffect { public int quality; public string open, loopEquip, loopPiece; }
-        private PlayableCatalog playables;
+        private DailyDungeonEffectsCatalog playables;
         private OfflineBattleNativePlayableScope effects;
         private int chestId;
         public bool ChestOpened { get; private set; }
@@ -36,11 +32,9 @@ namespace Zjcs.Presentation.Home
             chestCatalog = DailyDungeonChestCatalog.Load();
             int id = chestCatalog.grades.Single(value => value.grade == grade).chestId;
             chestId = id;
-            playables = JsonUtility.FromJson<PlayableCatalog>(Resources.Load<TextAsset>(
-                "Dungeons/UI/884_156692/Native/Playables/catalog").text);
+            playables = DailyDungeonEffectsCatalog.Load();
             var sound = gameObject.AddComponent<OfflineProfessionSoundHost>();
-            sound.Bind(Resources.Load<OfflineProfessionAudioCatalog>(
-                "Dungeons/UI/884_156692/Native/Playables/audio-catalog"));
+            sound.Bind(Resources.Load<OfflineProfessionAudioCatalog>(DailyDungeonEffectsCatalog.AudioResourcePath));
             if (!FindObjectOfType<AudioListener>()) gameObject.AddComponent<AudioListener>();
             effects = new OfflineBattleNativePlayableScope(transform, sound);
             ConfigureNativeChest(chestCatalog,id,
@@ -82,7 +76,7 @@ namespace Zjcs.Presentation.Home
                 icon.AddComponent<DailyDungeonResultItemIconAdapter>().Configure(runtime, reward.ItemId, reward.Count);
                 award.AwardGo.SetActive(false);
                 var info = DailyDungeonRewardAssetCatalog.LoadDefault().Find(reward.ItemId);
-                QualityEffect quality = playables.qualities.FirstOrDefault(value => value.quality == info.quality);
+                DailyDungeonEffectsCatalog.QualityEffect quality = playables.qualities.FirstOrDefault(value => value.quality == info.quality);
                 if (quality != null)
                 {
                     award.PlayOpenEffect = () => PlayEffect(quality.open, icon);
