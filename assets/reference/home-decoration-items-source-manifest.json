@@ -6,11 +6,12 @@
     ".tools/source-packages/current/911_156995/client-decompilation-manifest.json": "d18ccfe361df375cbea9f8e44a40f67e76bf0b0af3e49533376b21d6aa95e9d5",
     ".tools/source-packages/current/911_156995/official-code/client-source/HomeSkinItem.cs": "a902c067b9e4f70c2d3dc994df950ed2aca631f3910593e278ce34597c40eb5d",
     ".tools/source-packages/current/911_156995/official-code/client-source/HomeSkinItemInfo.cs": "7698080b91ae7e47e02172ae4eb86ca1971cefe8fccb7e84302b26b23e7b1547",
+    ".tools/source-packages/current/911_156995/official-code/client-source/HomeSkinSubTabItem.cs": "49d2f65665eed098aaac1e2611a5918bd6359d135e9b93b6348c4ad0c30fddb8",
     ".tools/source-packages/current/911_156995/official-code/client-source/IItemNewMark.cs": "df9f58e69f142a24f22a5b02d470927af0b7d9e2bafe5b483a117cefaebe340f",
     ".tools/source-packages/current/911_156995/official-code/client-source/IItemNewMarkManager.cs": "256ad41400cf47e027608ed3d9bc9bd0119d252bba5393919cb95b5afd09b557",
     ".tools/source-packages/current/911_156995/official-code/client-source/HomeSkinUtils.cs": "f36cae4670e8c41ff47d22f36b6ae7afb864eeec03f31ec86799476b40e14278",
     ".tools/source-packages/current/911_156995/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
-    "scripts/prepare_home_decoration_items.py": "a2d3b6945c030af71adfb6e436bcfccd51e23bcca4f4504aa4a7839187365b6e",
+    "scripts/prepare_home_decoration_items.py": "4f06affa70f61d027c2ee82479a906b141cd445c069374cc2d0daf56c48dd486",
     "scripts/templates/home_decoration_items/IHomeDecorationItemServices.cs": "a01c94609391e7fa6879815d97d0986c971a5035530cfdaf36f09ed8542971d9",
     "scripts/prepare_home_auto_increase_runtime.py": "e4ed305e0493b8a6413faac72a54f2b20b579b3168d1824263e9917cb1e9d292"
   },
@@ -20,11 +21,13 @@
     "unity/Assets/Game/Runtime/Official/HomeDecorationUI/HomeSkinItem.cs.meta": "662dd40fb908cd957f36336c11eb0189439dd30e95f5e259477ae2d643cd7b2f",
     "unity/Assets/Game/Runtime/Official/HomeDecorationUI/HomeSkinItemInfo.cs": "b5dc1f4facc5a43a8afbaa19f1075bbde5e9df5cfe4a1acfc05721346fe7b7c1",
     "unity/Assets/Game/Runtime/Official/HomeDecorationUI/HomeSkinItemInfo.cs.meta": "0b0d8d66d6bce7e22c30ebd3bc492d14c48f66fabff25a80f80f6babfd8c88ba",
+    "unity/Assets/Game/Runtime/Official/HomeDecorationUI/HomeSkinSubTabItem.cs": "3c24e548c81b5af82a6f44b850e9ef1a9acf414fcf2daf71dda329c6164d7ea7",
+    "unity/Assets/Game/Runtime/Official/HomeDecorationUI/HomeSkinSubTabItem.cs.meta": "f8abca4e34298c714c1956fe210a620c20a48eaddba86c12fd9bfdd79970fe30",
     "unity/Assets/Game/Runtime/Official/HomeDecorationUI/IHomeDecorationItemServices.cs": "a01c94609391e7fa6879815d97d0986c971a5035530cfdaf36f09ed8542971d9",
     "unity/Assets/Game/Runtime/Official/HomeDecorationUI/IHomeDecorationItemServices.cs.meta": "4d67faadbcc1b6d0ac6df218875c0d39518a011b33154fb88f01c55043a4720e",
-    "unity/Assets/Game/Runtime/Official/HomeDecorationUI/Zjcs.Official.HomeDecorationUI.asmdef": "c0082e35e7605ae7b8171b7aee42c49e8e2e6f7a4132f37e823c385d5437d8a0",
+    "unity/Assets/Game/Runtime/Official/HomeDecorationUI/Zjcs.Official.HomeDecorationUI.asmdef": "9850fb1deef2b411b8d634696d0498c34f7eca116f6948789c57bf2cd4a17c12",
     "unity/Assets/Game/Runtime/Official/HomeDecorationUI/Zjcs.Official.HomeDecorationUI.asmdef.meta": "8f78ba9aed9cbd8ec0273170a02658451d187d5f6c296dd303c27b0cf87e6bba"
   },
-  "adaptation": "Original card methods and item identity retained; player/new-mark services explicit; unused resource injection and empty disposable bag removed.",
-  "scope": "Card selection, icon state and new-item mark callbacks only; host integration and original rendered panel pending."
+  "adaptation": "Original card methods, item identity and generic subtab toggle/mark lifecycle retained; player/new-mark services explicit; unused card resource injection and empty disposable bag removed.",
+  "scope": "Card selection, icon state, generic subtab and new-item mark callbacks only; concrete categories, host integration and original rendered panel pending."
 }

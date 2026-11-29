@@ -1,4 +1,4 @@
-"""Migrate the original decoration card and its explicit player-mark boundary."""
+"""Migrate original decoration cards and shared subtab player-mark boundaries."""
 import json
 from pathlib import Path
 import re
@@ -11,7 +11,7 @@ from prepare_home_auto_increase_runtime import metadata, sha
 def build():
     source = OfficialSource()
     code = source.prepared_path / 'official-code/client-source'
-    names = ('HomeSkinItem', 'HomeSkinItemInfo', 'IItemNewMark', 'IItemNewMarkManager', 'HomeSkinUtils')
+    names = ('HomeSkinItem', 'HomeSkinItemInfo', 'HomeSkinSubTabItem', 'IItemNewMark', 'IItemNewMarkManager', 'HomeSkinUtils')
     paths = [code / (name + '.cs') for name in names]
     inputs = source.verify_code_files(paths)
     template = ROOT / 'scripts/templates/home_decoration_items/IHomeDecorationItemServices.cs'
@@ -27,15 +27,18 @@ def build():
               'using ItemInfo = Zjcs.Official.ProfessionUI.IProfessionItemInfo;\n'
               'using PlayerItemDataWrap = Zjcs.Official.ProfessionUI.IProfessionItemData;\n'
               'namespace Zjcs.Official.HomeDecorationUI\n{\n')
-    for name in ('HomeSkinItem', 'HomeSkinItemInfo'):
+    for name in ('HomeSkinItem', 'HomeSkinItemInfo', 'HomeSkinSubTabItem'):
         body = (code / (name + '.cs')).read_text('utf-8-sig').replace('\r\n', '\n')
         body = re.sub(r'^using [^\n]+;\n', '', body, flags=re.M)
-        if name == 'HomeSkinItem':
+        if name in ('HomeSkinItem', 'HomeSkinSubTabItem'):
             body = body.replace('IItemNewMark', 'IHomeDecorationItemNewMark')
             body, count = re.subn(r'\t\[Inject\]\n\tprivate IHomeDecorationItemNewMarkManager ItemNewMarkManager \{ get; set; \}',
                 '\tpublic IHomeDecorationItemServices Services { private get; set; }', body)
             if count != 1:
                 raise ValueError('Review original decoration mark manager injection')
+            body = body.replace('StateSwitcher<bool>', 'WorldStateSwitcher<bool>')
+            body = body.replace('ItemNewMarkManager.', 'Services.')
+        if name == 'HomeSkinItem':
             body, count = re.subn(r'\t\[Inject\]\n\tprivate IResourceLoader ResourceLoader \{ get; set; \}\n', '', body)
             if count != 1:
                 raise ValueError('Review original decoration resource injection')
@@ -48,15 +51,18 @@ def build():
                 body = body.replace(statement, '')
             if 'mDisposableBag' in body or 'ResourceLoader' in body:
                 raise ValueError('Review newly consumed decoration resource lifetime')
-            body = body.replace('StateSwitcher<bool>', 'WorldStateSwitcher<bool>')
-            body = body.replace('ItemNewMarkManager.', 'Services.')
             body = body.replace('HomeSkinUtils.CanShowNewMark(', 'Services.CanShowNewMark(')
             body = body.replace('MeManager.MainPlayer.FindItemsById(', 'Services.FindItemsById(')
             body = body.replace('RemoveNewItem(playerItemDataWrap.ItemIndex)', 'RemoveNewItem(playerItemDataWrap)')
-        payloads[destination / (name + '.cs')] = (header + body + '\n}\n').encode('utf8')
+        file_header = header
+        if name == 'HomeSkinSubTabItem':
+            file_header = header.replace('namespace Zjcs.',
+                'using UnityEngine.Events;\nusing UnityEngine.UI;\n'
+                'using MultiLanguageText = Zjcs.Official.WorldUI.WorldMultiLanguageText;\nnamespace Zjcs.', 1)
+        payloads[destination / (name + '.cs')] = (file_header + body + '\n}\n').encode('utf8')
     payloads[destination / 'IHomeDecorationItemServices.cs'] = template.read_bytes()
     payloads[destination / 'Zjcs.Official.HomeDecorationUI.asmdef'] = (json.dumps(dict(
-        name='Zjcs.Official.HomeDecorationUI', references=['Zjcs.Official.ProfessionUI', 'Zjcs.Official.WorldUI']), indent=2) + '\n').encode()
+        name='Zjcs.Official.HomeDecorationUI', references=['Zjcs.Official.ProfessionUI', 'Zjcs.Official.WorldUI', 'UnityEngine.UI']), indent=2) + '\n').encode()
     # Check all replacements before writing any runtime source.
     for path, raw in payloads.items():
         if path.exists() and path.read_bytes() != raw and previous.get('outputs', {}).get(path.relative_to(ROOT).as_posix()) != sha(path):
@@ -71,8 +77,8 @@ def build():
             outputs[item.relative_to(ROOT).as_posix()] = sha(item)
     receipt.write_text(json.dumps(dict(manifest=source.version, apk_sha256=source.apk_sha256,
         inputs=inputs, outputs=outputs,
-        adaptation='Original card methods and item identity retained; player/new-mark services explicit; unused resource injection and empty disposable bag removed.',
-        scope='Card selection, icon state and new-item mark callbacks only; host integration and original rendered panel pending.'),
+        adaptation='Original card methods, item identity and generic subtab toggle/mark lifecycle retained; player/new-mark services explicit; unused card resource injection and empty disposable bag removed.',
+        scope='Card selection, icon state, generic subtab and new-item mark callbacks only; concrete categories, host integration and original rendered panel pending.'),
         ensure_ascii=False, indent=2) + '\n', encoding='utf8', newline='\n')
     print('HOME_DECORATION_CARDS_PORTED: original selection and mark lifecycle retained', flush=True)
 
