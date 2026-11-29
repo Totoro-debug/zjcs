@@ -53,6 +53,7 @@ public static class HomeDecorationWindowValidation
         if (!Path.GetFullPath(Application.dataPath).Equals(Path.Combine(Path.GetFullPath(project), "Assets"), StringComparison.OrdinalIgnoreCase))
             throw new InvalidOperationException("Use the owning isolated project");
         EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+        Zjcs.Editor.ValidationGameView.Portrait(720, 1280);
         SessionState.SetBool(Active, true); SessionState.SetFloat(Active + ".Deadline", float.MaxValue);
         EditorApplication.EnterPlaymode();
     }
@@ -78,16 +79,6 @@ public sealed class HomeDecorationWindowChecks : MonoBehaviour
         public Quality Quality => (Quality)Convert.ToInt32(row["Quality"]);
         public bool CanOverlap => (bool)row["CanOverlap"];
         public object GetFakeIcon() => throw new InvalidOperationException("A recovered decoration icon failed to load: " + ClassId);
-    }
-    sealed class ScreenServices : IScreenAdaptService
-    {
-        readonly List<CanvasWidthAdjuster> controls = new List<CanvasWidthAdjuster>();
-        public IEnumerable<CanvasWidthAdjuster> CanvasWidthAdjusters => controls;
-        public int Pauses;
-        public void PauseShowBorder() { Pauses++; }
-        public void ResumeShowBorder() { Pauses--; }
-        public void RegisterCanvasWidthAdjuster(CanvasWidthAdjuster control) => controls.Add(control);
-        public void UnregisterCanvasWidthAdjuster(CanvasWidthAdjuster control) => controls.Remove(control);
     }
     sealed class Scene : IOfflineHomeDecorationScene, ICameraControlManager, IInputOperationModule
     {
@@ -242,15 +233,20 @@ public sealed class HomeDecorationWindowChecks : MonoBehaviour
         renderCamera.orthographic = true; renderCamera.transform.position = new Vector3(0, 0, -10);
         renderCamera.clearFlags = CameraClearFlags.SolidColor; renderCamera.backgroundColor = new Color(.03f, .04f, .06f);
         target = new RenderTexture(720, 1280, 24); target.Create(); renderCamera.targetTexture = target;
-        var canvas = new GameObject("Native window canvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster)).GetComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceCamera; canvas.worldCamera = renderCamera; canvas.planeDistance = 5;
-        var scaler = canvas.GetComponent<CanvasScaler>(); scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize; scaler.referenceResolution = new Vector2(720, 1280);
-        new GameObject("Native window injected events", typeof(EventSystem));
         var assets = OfflineHomeCurrencyAssets.LoadDefault(); var hud = OfflineHomeHudAssets.LoadDefault();
+        var screen = new ScreenAdaptService(); screen.Initialize();
+        var frameStaging = new GameObject("Inactive native frame binding"); frameStaging.SetActive(false);
+        var frame = Instantiate(hud.framePrefab, frameStaging.transform, false); frame.SetActive(false);
+        var canvas = frame.GetComponent<Canvas>();
+        foreach (var adjuster in frame.GetComponentsInChildren<CanvasWidthAdjuster>(true)) adjuster.ScreenAdaptService = screen;
+        foreach (var area in frame.GetComponentsInChildren<SafeArea>(true)) area.ScreenAdaptService = screen;
+        canvas.renderMode = RenderMode.ScreenSpaceCamera; canvas.worldCamera = renderCamera; canvas.planeDistance = 5;
+        frame.transform.SetParent(null, false); frame.SetActive(true); Destroy(frameStaging);
+        new GameObject("Native window injected events", typeof(EventSystem));
         fonts = hud.CreateFontService(); fonts.Initialize();
         var images = ScriptableObject.CreateInstance<OfflineProfessionImageCatalog>();
         var wearing = assets.attachmentConfig.Templates.Single(row => row.Type == ItemIconAttachmentType.WearingHomeSkin);
-        images.Entries = Resources.Load<OfflineProfessionImageCatalog>("Home/Decoration/Images").Entries.Concat(new[] {
+        images.Entries = Resources.Load<OfflineProfessionImageCatalog>("Home/Decoration/Images").Entries.Concat(assets.images.Entries).Concat(new[] {
             new OfflineProfessionImageCatalog.Entry { Path = "DecorationWearingAttachment", AssetGuid = wearing.GuidProxy.AssetGuid,
                 Asset = Resources.Load<GameObject>("Home/Decoration/UI/HomeSkinWearingIconGo") } }).ToArray();
         var loader = new OfflineProfessionImageResourceLoader(images);
@@ -258,7 +254,7 @@ public sealed class HomeDecorationWindowChecks : MonoBehaviour
         var texts = OfflineHomeDecorationTexts.LoadDefault();
         window = new OfflineHomeDecorationWindow(new OfflineHomeDecorationWindowBindings {
             Canvas = canvas, Fonts = fonts, LanguageFont = hud.defaultFont, Localize = texts.Text,
-            Screen = new ScreenServices(), Images = loader, Attachments = attachments, Camera = scene, Input = scene,
+            Screen = screen, Images = loader, Attachments = attachments, Camera = scene, Input = scene,
             Icons = new Icons { Assets = assets, Catalog = catalog, Services = services, Texts = texts }, PostSound = (_, __) => { }
         }, services);
         scene.Window = window;
@@ -284,6 +280,7 @@ public sealed class HomeDecorationWindowChecks : MonoBehaviour
             "Native close completes camera return, releases input and finishes actor behaviours");
         Require(brain.GetViewPos() == new Vector3(2, 5, -10) && Mathf.Approximately(brain.GetViewSize(), 7), "Closing restores captured view state");
         attachments.Dispose(); fonts.Dispose();
+        screen.Dispose();
         Destroy(images); Destroy(cameraScope); Destroy(canvas.gameObject); Destroy(renderCamera.gameObject); target.Release(); Destroy(target);
         Debug.Log("HOME_DECORATION_WINDOW_CHECKS=" + checks);
     }

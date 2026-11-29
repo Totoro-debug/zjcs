@@ -28,18 +28,25 @@ $log = Join-Path $work 'runtime.log'
 $previous = $env:ZJCS_DECORATION_PROJECT
 $previousStage = $env:ZJCS_DECORATION_NATIVE_STAGE
 $previousOutput = $env:ZJCS_DECORATION_OUTPUT
+$previousAutomation = $env:ZJCS_BATTLE_INPUT_AUTOMATION
+$previousValidation = $env:ZJCS_VALIDATION_DIR
+$previousRepository = $env:ZJCS_REPOSITORY_ROOT
 try {
     $env:ZJCS_DECORATION_PROJECT = $project
     $env:ZJCS_DECORATION_OUTPUT = $work
+    $env:ZJCS_BATTLE_INPUT_AUTOMATION = '1'
+    $env:ZJCS_VALIDATION_DIR = $work
+    $env:ZJCS_REPOSITORY_ROOT = $repository
     if ($Scenario -in @('Native','Icons')) {
         if (-not $NativeStagePath) { throw 'Native validation requires its staged source manifest.' }
         $env:ZJCS_DECORATION_NATIVE_STAGE = [IO.Path]::GetFullPath($NativeStagePath)
     }
     $graphics = if ($Scenario -in @('Icons','Window')) { '-force-d3d11' } else { '-nographics' }
-    $process = Start-UnityOnInternalDisplay -Editor $Editor -ArgumentList @(
-        '-batchmode',$graphics,'-muteAudio','-job-worker-count','2','-gc-helper-count','2',
+    $arguments = @($graphics,'-muteAudio','-job-worker-count','2','-gc-helper-count','2',
         '-projectPath',('"'+$project+'"'),'-executeMethod',($validationClass + '.Run'),
         '-logFile',('"'+$log+'"'))
+    if ($Scenario -ne 'Window') { $arguments = @('-batchmode') + $arguments }
+    $process = Start-UnityOnInternalDisplay -Editor $Editor -ArgumentList $arguments
     $process.PriorityClass = 'BelowNormal'
     Write-Output "Decoration $Scenario validation PID=$($process.Id): $work"
     $timer = [Diagnostics.Stopwatch]::StartNew()
@@ -59,4 +66,7 @@ try {
     $env:ZJCS_DECORATION_PROJECT = $previous
     $env:ZJCS_DECORATION_NATIVE_STAGE = $previousStage
     $env:ZJCS_DECORATION_OUTPUT = $previousOutput
+    $env:ZJCS_BATTLE_INPUT_AUTOMATION = $previousAutomation
+    $env:ZJCS_VALIDATION_DIR = $previousValidation
+    $env:ZJCS_REPOSITORY_ROOT = $previousRepository
 }
