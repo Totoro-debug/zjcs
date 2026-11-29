@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -98,6 +99,29 @@ def scoped_rows() -> tuple[list[int], dict[int, list[int]]]:
     return ids, rows
 
 
+def documentation_rows(text: str) -> dict[int, tuple[str, str]]:
+    """Read skill tables by their headers, including anchored appearance IDs."""
+    result: dict[int, tuple[str, str]] = {}
+    columns: list[str] = []
+    for line in text.splitlines():
+        if not line.strip().startswith("|"):
+            continue
+        fields = [value.strip() for value in line.strip().strip("|").split("|")]
+        if "是否完成" in fields and "实现要点" in fields:
+            columns = fields
+            continue
+        id_column = next((name for name in ("技能 ID", "战斗技能 ID") if name in columns), None)
+        if id_column is None or len(fields) != len(columns):
+            continue
+        identifier = re.sub(r"<[^>]*>", "", fields[columns.index(id_column)]).strip()
+        if identifier.isdigit():
+            item_id = int(identifier)
+            if item_id in result:
+                raise AssertionError(f"duplicate documented skill {item_id}")
+            result[item_id] = (fields[columns.index("是否完成")], fields[columns.index("实现要点")])
+    return result
+
+
 def verify(require_complete: bool = False) -> dict[str, Any]:
     ids, profession_rows = scoped_rows()
     rules = read("unity/Assets/Official/Combat/rules.json")
@@ -111,13 +135,12 @@ def verify(require_complete: bool = False) -> dict[str, Any]:
     graph_by_id = {row["skill_entity_id"]: row for row in graphs["skills"]}
     playable_by_id = {row["skill_entity_id"]: row for row in playables["skills"]}
     view_by_id = {row["skillEntityId"]: row for row in views["skills"]}
-    docs: dict[int, tuple[str, str]] = {}
+    docs: dict[int, dict[int, tuple[str, str]]] = {}
     for profession in PROFESSIONS:
         page = ROOT / f"docs/skills/skills-{PAGES[profession]}.md"
-        for line in page.read_text(encoding="utf-8-sig").splitlines():
-            fields = [value.strip() for value in line.strip("|").split("|")]
-            if len(fields) == 7 and fields[1].isdigit():
-                docs[int(fields[1])] = (fields[5], fields[6])
+        docs[profession] = documentation_rows(page.read_text(encoding="utf-8-sig"))
+    appearances = documentation_rows(
+        (ROOT / "docs/skills/skill-appearances.md").read_text(encoding="utf-8-sig"))
     records: list[dict[str, Any]] = []
     for item_id in ids:
         row = skills.get(item_id)
@@ -193,8 +216,15 @@ def verify(require_complete: bool = False) -> dict[str, Any]:
                 "passive_rank_prop_id": row.get("PassiveRankPropId", 0),
                 "passive_group_level_prop_id": row.get("PassiveGroupLevelPropId", 0),
             })
-        if require_complete and docs.get(item_id, ("", ""))[0] != "已完成":
-            raise AssertionError(f"documentation for skill {item_id} is not marked 已完成")
+        if require_complete:
+            for profession, values in profession_rows.items():
+                if item_id not in values:
+                    continue
+                # Internal appearance skills are documented on their own page.
+                documented = docs[profession].get(item_id, appearances.get(item_id, ("", "")))
+                if documented[0] != "已完成" or not documented[1]:
+                    raise AssertionError(
+                        f"documentation for skill {item_id} in profession {profession} is not marked 已完成 with implementation notes")
         records.append(record)
     module_hashes = []
     for module in COMMON_MODULES:
