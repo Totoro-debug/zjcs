@@ -40,15 +40,32 @@ namespace Zjcs.Presentation.World
             canvasRect.anchorMax = Vector2.one;
             canvasRect.sizeDelta = Vector2.zero;
             canvasRect.anchoredPosition = Vector2.zero;
+            // Canvas/CanvasScaler were enabled while this object was a root.
+            // Discard that root's driven scale after nesting under the host.
+            canvasRect.localScale = Vector3.one;
             Canvas canvas = canvasObject.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             canvas.overrideSorting = true;
             canvas.sortingOrder = 100;
             CanvasScaler scaler = canvasObject.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(720, 1280);
-            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
-            scaler.matchWidthOrHeight = 0.5f;
+            scaler.referenceResolution = new Vector2(1080, 1920);
+            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+            scaler.matchWidthOrHeight = 0f;
+
+            // A nested CanvasScaler does not drive its root canvas. Keep the
+            // same original world coordinate system on both entry paths.
+            parentScaler = canvas.rootCanvas.GetComponent<CanvasScaler>();
+            previousResolution = parentScaler.referenceResolution;
+            previousMatchMode = parentScaler.screenMatchMode;
+            previousMatch = parentScaler.matchWidthOrHeight;
+            previousScaleMode = parentScaler.uiScaleMode;
+            previousReferencePixelsPerUnit = parentScaler.referencePixelsPerUnit;
+            previousScaleFactor = parentScaler.scaleFactor;
+            parentScaler.uiScaleMode = scaler.uiScaleMode;
+            parentScaler.referenceResolution = scaler.referenceResolution;
+            parentScaler.screenMatchMode = scaler.screenMatchMode;
+            parentScaler.matchWidthOrHeight = scaler.matchWidthOrHeight;
 
             var profile = OfficialMainlineMapProfile.Get(mapClassId);
             if (profile.HasNativeUi)
@@ -63,14 +80,6 @@ namespace Zjcs.Presentation.World
                     Resources.Load<TextAsset>(profile.NativeUi("catalog")).text);
                 nativeData = data;
                 OfficialMap11CanvasScaler original = data.worldBindings.canvasScaler;
-                Canvas activeCanvas = canvas.rootCanvas;
-                parentScaler = activeCanvas.GetComponent<CanvasScaler>();
-                previousResolution = parentScaler.referenceResolution;
-                previousMatchMode = parentScaler.screenMatchMode;
-                previousMatch = parentScaler.matchWidthOrHeight;
-                previousScaleMode = parentScaler.uiScaleMode;
-                previousReferencePixelsPerUnit = parentScaler.referencePixelsPerUnit;
-                previousScaleFactor = parentScaler.scaleFactor;
                 parentScaler.uiScaleMode = (CanvasScaler.ScaleMode)original.scaleMode;
                 parentScaler.referencePixelsPerUnit = original.referencePixelsPerUnit;
                 parentScaler.scaleFactor = original.scaleFactor;
@@ -135,11 +144,31 @@ namespace Zjcs.Presentation.World
                 GameObject panelObject = renderer.CreateSubtree(panel.BuildRoot(), canvasObject.transform, bind);
                 panelObject.name = panel.key;
                 if (panel.key == "TalkDialog" || panel.key == "OptionTalkDialog")
+                {
+                    RestoreLegacyDialogueLayout(panelObject);
                     DialogueBackgroundAppearance.Apply(panelObject);
+                }
                 if (panel.key != "WorldCanvas") panelObject.SetActive(false);
                 renderers.Add(panel.key, renderer);
             }
             return canvasObject;
+        }
+
+        private static void RestoreLegacyDialogueLayout(GameObject panel)
+        {
+            // The legacy panel payload omitted SafeArea and decoded TMP wrapping
+            // incorrectly. Fields verified against 911_156995; see the dialogue
+            // layout source manifest. Preserve the original child rectangles.
+            var safe = panel.transform.Find("Content").gameObject
+                .AddComponent<Zjcs.Official.WorldUI.WorldSafeArea>();
+            safe.DisableBottomAdapt = true;
+            var text = panel.transform.Find("Content/CharacterAndTalkContent/TalkContent/TalkText")
+                .GetComponent<TMPro.TMP_Text>();
+            text.enableWordWrapping = true;
+            text.enableAutoSizing = true;
+            text.fontSizeMin = 18;
+            text.fontSizeMax = 42;
+            text.fontSize = 42;
         }
 
         public GameObject Find(string panelKey, string path)

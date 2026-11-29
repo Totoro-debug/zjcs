@@ -11,6 +11,12 @@ namespace Zjcs.Editor
     {
         private static IEnumerator VerifyDialogueInputSteps()
         {
+            if (UnityEditor.SessionState.GetInt(Key + ".uiMap", 12) == 10)
+            {
+                var legacy = VerifyLegacyDialogueLayout();
+                while (legacy.MoveNext()) yield return legacy.Current;
+                yield break;
+            }
             Application.runInBackground = true;
             foreach (MonoBehaviour startup in Object.FindObjectsOfType<MonoBehaviour>()
                 .Where(value => value.GetType().FullName == "Zjcs.Offline.Startup.OfflineStartupFlow"))
