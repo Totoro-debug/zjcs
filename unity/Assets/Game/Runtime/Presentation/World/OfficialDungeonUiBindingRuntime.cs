@@ -12,7 +12,7 @@ namespace Zjcs.Presentation.World
 {
     internal static partial class OfficialDungeonUiBindingRuntime
     {
-        [Serializable] private sealed class Document { public string manifest, imagesManifest; public Prefab[] prefabs; public RouteStyles routeStyles; }
+        [Serializable] private sealed class Document { public string manifest, imagesManifest, routeStylesManifest; public Prefab[] prefabs; public RouteStyles routeStyles; }
         [Serializable] private sealed class Prefab
         { public string name; public PopupBinding popup; public TransformBinding[] transforms; public SafeAreaBinding[] safeAreas; public LayoutBinding[] layouts; public ScrollBinding[] scrolls; public ButtonBinding[] buttons;
           public RoomViewBinding roomView; public RouteWindowBinding routeWindow; public GradeItemBinding gradeItem; public PrivateDetailBinding privateDetail; public PrivateDialogBinding privateDialog; public PrivateUnlockBinding privateUnlock;
@@ -438,7 +438,7 @@ namespace Zjcs.Presentation.World
             if (cachedDocument != null) return cachedDocument;
             string path = Path.Combine(Application.streamingAssetsPath, "Dungeons", "UI", "official-bindings.json");
             Document document = JsonUtility.FromJson<Document>(File.ReadAllText(path));
-            if (document?.manifest != "884_156692" || document.imagesManifest != "911_156995") throw new InvalidDataException("Official dungeon binding version mismatch.");
+            if (document?.manifest != "884_156692" || document.imagesManifest != "911_156995" || document.routeStylesManifest != "911_156995") throw new InvalidDataException("Official dungeon binding version mismatch.");
             cachedDocument = document;
             return document;
         }

@@ -372,7 +372,12 @@ namespace Zjcs.Presentation.Home
                 throw new FormatException("Official dungeon UI bindings have an unsupported manifest.");
             if (result) difficultyTitles = document.difficulties;
             if (adventure && document.rewardItems != null) npcAdventureRewards = document.rewardItems;
-            if (document.artwork != null) artwork = document.artwork;
+            if (document.artwork != null)
+            {
+                if (document.artworkManifest != "911_156995")
+                    throw new FormatException("Official dungeon artwork source differs.");
+                artwork = document.artwork;
+            }
             DungeonOfficialPrefabBinding binding = document.prefabs.FirstOrDefault(value =>
                 value != null && string.Equals(value.name, prefabName, StringComparison.Ordinal));
             if (binding == null || binding.transforms == null || binding.images == null || binding.texts == null)
@@ -453,7 +458,7 @@ namespace Zjcs.Presentation.Home
     internal sealed class DungeonOfficialBindingsDocument
     {
         public DungeonNpcAdventureRewardBinding[] rewardItems;
-        public string manifest, imagesManifest;
+        public string manifest, imagesManifest, artworkManifest;
         public DungeonOfficialPrefabBinding[] prefabs;
         public DungeonOfficialDifficultyTitle[] difficulties;
         public DungeonOfficialArtwork[] artwork;

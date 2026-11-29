@@ -518,7 +518,7 @@ def private_popup_binding(apk, schemas, reader, root, path):
         native_source_receipt=dict(path=receipt_path.relative_to(ROOT).as_posix(), sha256=sha256(receipt_path.read_bytes())))
 
 
-def prefab_bindings(apk, schemas, sprite_cache, key, bundle, asset_path):
+def prefab_bindings(apk, schemas, sprite_cache, key, bundle, asset_path, *, sprite_resolver=None):
     from prepare_character_creation_opening import decode_image, decode_text
 
     prefab = apk.asset(bundle, asset_path)
@@ -778,7 +778,7 @@ def prefab_bindings(apk, schemas, sprite_cache, key, bundle, asset_path):
                 }
                 file_id, path_id = decoded["sprite"]
                 if path_id:
-                    image["sprite"] = sprite_binding(sprite_cache, reader.assets_file, file_id, path_id)
+                    image["sprite"] = (sprite_resolver or sprite_binding)(sprite_cache, reader.assets_file, file_id, path_id)
                 images.append(image)
             elif script in ("TextMeshProUGUI", "TextMeshPro"):
                 decoded = decode_text(reader.get_raw_data(), key + ":" + path_key)
@@ -836,7 +836,8 @@ def route_texts(apk, keys, required_keys):
     return [dict(key=key, value=texts.get(key, key)) for key in keys], inputs, missing
 
 
-def route_settings(apk, schemas, sprites, prefabs):
+def route_settings(apk, schemas, sprites, prefabs, *, sprite_resolver=None, code_root=None,
+                   display_template=None, display_source=None):
     from official_manifest import read_asset_manifest
     assets = read_asset_manifest(apk.source.manifest_bytes("DefaultPackage", apk.archive))
     settings = next(asset for asset in assets if asset["path"].endswith("/DailyDungeonSettings.asset"))
@@ -854,7 +855,7 @@ def route_settings(apk, schemas, sprites, prefabs):
         if len(candidates) != 1:
             raise ValueError("Official route appearance GUID is not a unique Sprite: " + guid)
         target = candidates[0]
-        result = sprite_binding(sprites, target.assets_file, 0, target.path_id)
+        result = (sprite_resolver or sprite_binding)(sprites, target.assets_file, 0, target.path_id)
         result["sourceGuid"] = guid
         return result
 
@@ -865,18 +866,19 @@ def route_settings(apk, schemas, sprites, prefabs):
         for row in fields["RoomDatas"]]
     roads = [dict(status=row["RoadStatusType"], color=[row["Color"][key] for key in ("r", "g", "b", "a")])
              for row in fields["RoadStatusTypeAndColors"]]
-    enum_source = (CODE / "common-source/Common/BattleResultGradeType.cs").read_text(encoding="utf8")
+    selected_code = CODE if code_root is None else code_root
+    enum_source = (selected_code / "common-source/Common/BattleResultGradeType.cs").read_text(encoding="utf8")
     names = re.findall(r"^\s*(\w+),?\s*$", enum_source.split("{", 1)[1].rsplit("}", 1)[0], re.M)
     grades = [dict(grade=row["GradeType"], key="ui_daily_dungeon_grade_text_" + names[row["GradeType"]],
         color=[row["Color"][key] for key in ("r", "g", "b", "a")]) for row in fields["GradeDatas"]]
     grade_keys = [grade["key"] for grade in grades]
     template_path = ROOT / "unity/Assets/Official/World/Map/12/Source/templates.json"
-    template = json.loads(template_path.read_text(encoding="utf8"))["6103"]
+    template = json.loads(template_path.read_text(encoding="utf8"))["6103"] if display_template is None else display_template
     normal = template["StageBehStageDailyDungeonComponent"]["StageInfoList"]
     private = template["StageBehStageDailyDungeonPrivateMapComponent"]["StageBehInfo"]
     ids = {entry["DungeonBattleId"] for entry in normal}
     if len(ids) != 1: raise ValueError("Ambiguous original private-dialog display dungeon")
-    difficulty_source = (CODE / "common-source/Common/DailyDungeonDifficulty.cs").read_text(encoding="utf8")
+    difficulty_source = (selected_code / "common-source/Common/DailyDungeonDifficulty.cs").read_text(encoding="utf8")
     difficulty_names = {int(value): name for name, value in re.findall(r"(\w+)\s*=\s*(\d+)", difficulty_source)}
     display = dict(dungeonId=next(iter(ids)), privateDungeonId=private["DungeonBattleId"], privateDifficulty=private["Difficulty"],
         difficulties=[dict(value=entry["Difficulty"], name=difficulty_names[entry["Difficulty"]],
@@ -900,7 +902,7 @@ def route_settings(apk, schemas, sprites, prefabs):
         for row in fields["Datas"]]
     return dict(rooms=rooms, roads=roads, grades=grades, texts=texts, privateDisplay=display, artwork=artwork), dict(asset=settings, source=apk.provenance(reader),
         raw_sha256=sha256(reader.get_raw_data()), language_inputs=language_inputs, missing_translation_keys=missing,
-        display_source=dict(path=template_path.relative_to(ROOT).as_posix(), sha256=sha256(template_path.read_bytes()),
+        display_source=display_source if display_template is not None else dict(path=template_path.relative_to(ROOT).as_posix(), sha256=sha256(template_path.read_bytes()),
             public_component="StageBehStageDailyDungeonComponent", private_component="StageBehStageDailyDungeonPrivateMapComponent"))
 
 
