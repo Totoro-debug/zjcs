@@ -60,7 +60,7 @@ public static class HomeDecorationSessionValidation
             string project = Environment.GetEnvironmentVariable("ZJCS_DECORATION_PROJECT");
             string output = Path.GetFullPath(Environment.GetEnvironmentVariable("ZJCS_DECORATION_OUTPUT"));
             Require(Path.GetFullPath(Application.dataPath).Equals(Path.Combine(Path.GetFullPath(project), "Assets"),
-                StringComparison.OrdinalIgnoreCase) && output.StartsWith(Path.GetFullPath("D:/Desktop/zjcs/output/validation/") +
+                StringComparison.OrdinalIgnoreCase) && output.StartsWith(Path.GetFullPath("D:/Desktop/zjcs/output/validation") +
                 Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase), "Only the owning isolated project/save root");
             var tables = OfficialCurrentHomeRuleAssetCatalog.LoadDefault();
             var catalog = new OfflineHomeDecorationCatalog(tables, id => new Item { ClassId = id });
