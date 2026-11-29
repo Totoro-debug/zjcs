@@ -4,7 +4,8 @@ param(
     [Parameter(Mandatory)][string]$Workspace,
     [int[]]$SkillIds=@(10500,10501,10502,10505,10507,10509,10510,10513,10514,10516,10520,10521,10522,10524,10535,10537,10539,10540,10541,10544,10546,10550,10554,10555,10556,10559,10561,10563,10569,10571,10576,10578,10583,10588,10597,10602),
     [ValidateSet(0,1,2,3,4,6,7,8,10,11,12,13,15,16,17)][int]$Profession=0,
-    [switch]$AcquireFromPieces
+    [switch]$AcquireFromPieces,
+    [ValidateSet(0,39501)][int]$SkillSkinId=0
 )
 $ErrorActionPreference='Stop'
 . (Join-Path $PSScriptRoot 'unity_internal_display.ps1')
@@ -38,6 +39,10 @@ try {
     $env:ZJCS_REPOSITORY_ROOT=$repository
     $env:ZJCS_SKILLS_PASSIVE_FLOW='1'
     if($AcquireFromPieces){$env:ZJCS_SKILLS_PASSIVE_PIECES='1'}
+    if($SkillSkinId -gt 0){
+        if($SkillIds.Count -ne 1 -or $SkillIds[0] -ne 10571){throw 'The Xuanwu appearance inherits original secret 10571.'}
+        $env:ZJCS_SKILLS_PASSIVE_SKIN=[string]$SkillSkinId
+    }
     foreach($skill in $SkillIds){
         $owner=@($professions|Where-Object {$skill -in @($_.Skills)+@($_.FightUsedSkills)})
         $row=@($rules.skill|Where-Object ClassId -eq $skill)
@@ -100,6 +105,17 @@ try {
         }
         foreach($name in @('passive-save.json','passive-properties-level-1.json','passive-properties-level-2.json')){
             if(-not(Test-Path -LiteralPath (Join-Path $run $name))){throw "Missing passive state evidence: $name"}
+        }
+        if($SkillSkinId -gt 0){
+            foreach($phase in @('preview','equipped','removed','reloaded')){
+                if(-not(Test-Path -LiteralPath (Join-Path $run "passive-skin-$phase.png"))){throw "Missing native passive appearance screenshot: $phase"}
+            }
+            foreach($phase in @('equipped','removed')){
+                if(-not(Test-Path -LiteralPath (Join-Path $run "passive-skin-status-$phase.json"))){throw "Missing passive appearance battle state: $phase"}
+            }
+            if(-not(Select-String -LiteralPath (Join-Path $run 'player.log') -SimpleMatch '[Passive appearance flow] Original wardrobe preview, wear, remove, reload and inherited battle status passed: 39501')){
+                throw 'The original passive appearance flow did not finish.'
+            }
         }
         $errors=@(Select-String -LiteralPath (Join-Path $run 'player.log') -Pattern 'Exception:|NullReferenceException|AssertionException|Error:')
         if($PSCmdlet.ParameterSetName -eq 'Play'){

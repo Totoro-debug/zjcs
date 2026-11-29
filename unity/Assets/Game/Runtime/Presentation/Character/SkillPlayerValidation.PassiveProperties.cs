@@ -29,6 +29,9 @@ namespace Zjcs.Presentation.Character
             var definition = skillRules.Skills.Single(value => value.ClassId == itemId);
             Require(definition.ItemType == 101, "Passive fixture must use an original secret item.");
             bool fromPieces = Environment.GetEnvironmentVariable("ZJCS_SKILLS_PASSIVE_PIECES") == "1";
+            int skinId = int.Parse(Environment.GetEnvironmentVariable("ZJCS_SKILLS_PASSIVE_SKIN") ?? "0");
+            Require(skinId == 0 || itemId == 10571 && skinId == 39501,
+                "The passive appearance diagnostic requires original Golden Fortress and its Xuanwu item.");
             int rank = definition.RankCosts.Select(value => value.CurrentRank).DefaultIfEmpty(definition.MaximumRank).Min();
             var slots = new ProfileSlotCatalog(saveRoot);
             string slot = slots.CreateSlot();
@@ -47,6 +50,7 @@ namespace Zjcs.Presentation.Character
             save.Player.Experience = assets.Load().CumulativeLevelExperience[save.Player.Level];
             if (fromPieces) SupplyPassivePieceFixture(save, assets, definition, rank);
             else save.Player.Skills.Skills.Add(new OfflineOwnedSkill { ClassId = itemId, Rank = rank });
+            if (skinId > 0) save.Player.Inventory.Add(new OfflineItemStack { ItemId = skinId, Count = 1 });
             foreach (var cost in skillRules.SlotLevelCosts.Single(value => value.Level == 2).Items)
                 save.Player.Inventory.Add(new OfflineItemStack { ItemId = cost.ItemId, Count = cost.Count });
             File.WriteAllText(slots.GetProgressPath(slot), JsonUtility.ToJson(save, true));
@@ -104,6 +108,7 @@ namespace Zjcs.Presentation.Character
             yield return new WaitForSecondsRealtime(.4f);
             VerifyPassivePropertyFlow(runtime.Progression, slots, slot, itemId, rank, 2);
             yield return new WaitForEndOfFrame(); Capture("passive-reloaded");
+            if (skinId > 0) yield return ValidatePassiveAppearance(runtime, panel, slots, slot, itemId, skinId, rank, 2);
             File.WriteAllText(Path.Combine(output, "passive-save.json"), File.ReadAllText(slots.GetProgressPath(slot)));
             File.WriteAllText(Path.Combine(output, "result.json"), JsonUtility.ToJson(new Result { passed = true }, true));
             Debug.Log("[Passive property flow] Original secret " + itemId + " installed, cultivated and reloaded through pointer input; battle property wiring passed.");
@@ -111,6 +116,82 @@ namespace Zjcs.Presentation.Character
             Destroy(page);
             yield return null;
             Application.Quit(0);
+        }
+
+        private IEnumerator ValidatePassiveAppearance(CharacterFeatureRuntime runtime, CharacterSkillPanel panel,
+            ProfileSlotCatalog slots, string slot, int itemId, int skinId, int rank, int level)
+        {
+            for (int i = 0; panel.IsOpen && i < 8; i++)
+            {
+                Require(panel.HandleEscape(), "The original skill page did not close before entering the wardrobe.");
+                yield return null;
+            }
+            Require(!panel.IsOpen, "The original skill page remained open before entering the wardrobe.");
+            yield return new WaitForSecondsRealtime(.4f);
+            Click(ButtonNamed("AppearanceBtn"));
+            yield return new WaitForSecondsRealtime(.5f);
+            var bottomTabs = FindObjectsOfType<Button>(true).Where(value =>
+                value.transform.parent != null && value.transform.parent.name == "TabGroup"
+                && value.transform.parent.parent != null && value.transform.parent.parent.name == "TabBottom")
+                .OrderBy(value => value.name, StringComparer.Ordinal).ToArray();
+            Require(bottomTabs.Length == 3, "The original wardrobe bottom tabs changed.");
+            Click(bottomTabs[1]);
+            yield return new WaitForSecondsRealtime(.5f);
+            Click(FindPointerTarget(value => value.name == "AppearancePanelTabGroupItem_21 (1)"
+                && value.GetComponentsInParent<Transform>().Any(parent => parent.name == "AppearanceSkillContent"),
+                "original secret appearance tab"));
+            yield return new WaitForSecondsRealtime(.4f);
+            Click(ButtonNamed("ItemIconSkill_" + skinId));
+            yield return new WaitForSecondsRealtime(.6f);
+            yield return new WaitForEndOfFrame(); Capture("passive-skin-preview");
+            Click(ButtonNamed("TakeInBtn"));
+            yield return new WaitForSecondsRealtime(.4f);
+            VerifyPassiveAppearance(runtime.Progression, slots, slot, itemId, skinId, rank, level, true);
+            yield return new WaitForEndOfFrame(); Capture("passive-skin-equipped");
+            Click(ButtonNamed("TakeOffBtn"));
+            yield return new WaitForSecondsRealtime(.4f);
+            VerifyPassiveAppearance(runtime.Progression, slots, slot, itemId, skinId, rank, level, false);
+            yield return new WaitForEndOfFrame(); Capture("passive-skin-removed");
+            Click(ButtonNamed("TakeInBtn"));
+            yield return new WaitForSecondsRealtime(.3f);
+            runtime.ReloadProfile();
+            yield return new WaitForSecondsRealtime(.5f);
+            VerifyPassiveAppearance(runtime.Progression, slots, slot, itemId, skinId, rank, level, true);
+            Require(ButtonNamed("TakeOffBtn").gameObject.activeInHierarchy,
+                "The original wardrobe did not retain the equipped appearance after reload.");
+            yield return new WaitForEndOfFrame(); Capture("passive-skin-reloaded");
+            Debug.Log("[Passive appearance flow] Original wardrobe preview, wear, remove, reload and inherited battle status passed: " + skinId);
+        }
+
+        private void VerifyPassiveAppearance(OfflineCharacterProgressionService progression, ProfileSlotCatalog slots,
+            string slot, int itemId, int skinId, int rank, int level, bool equipped)
+        {
+            var player = progression.Player;
+            var disk = JsonUtility.FromJson<OfflineMainlineSave>(File.ReadAllText(slots.GetProgressPath(slot))).Player;
+            foreach (var profile in new[] { player, disk })
+            {
+                Require(OfflineSkillProgression.OwnedRank(profile.Skills, itemId) == rank
+                    && OfflineSkillProgression.OwnedRank(profile.Skills, 10128) == 0
+                    && profile.Skills.Plans[profile.Skills.SelectedPlan].PassiveSkills[0] == itemId,
+                    "Wearing a passive appearance changed original ownership, rank or equipped skill.");
+                int selected = profile.Wardrobe.SkillSkins.FirstOrDefault(value => value.SkillId == itemId)?.SkillSkinId ?? 0;
+                Require(selected == (equipped ? skinId : 0), "The persisted passive appearance differs.");
+                var assets = OfficialCombatAssetCatalog.LoadDefault();
+                var combat = assets.Load(); var items = assets.LoadSkillItems();
+                var unit = new FightBattleUnitState { Id = 1, CharacterType = 1, Level = profile.Level,
+                    SubRank = profile.SubRank, Profession = profile.Wardrobe.Profession };
+                OfficialBattlePlayerLoadoutAssembler.Assemble(combat, items, unit, profile, progression);
+                int useItemId = equipped ? 10128 : itemId;
+                Require(unit.Statuses.Count == 1, "A passive appearance omitted or duplicated its initial status.");
+                var status = unit.Statuses.Single();
+                Require(status.ClassId == (equipped ? 25160 : 25041)
+                    && status.ApplyingSkillItemId == useItemId && status.RootSkillId == items.Required(useItemId).EntityId
+                    && status.SourceSkillRank == rank && status.SourceSkillLevel == level
+                    && status.SourceSubRank == profile.SubRank,
+                    "The passive appearance failed to inherit the original rank, cultivation or source.");
+                File.WriteAllText(Path.Combine(output, "passive-skin-status-" + (equipped ? "equipped" : "removed") + ".json"),
+                    JsonUtility.ToJson(status, true));
+            }
         }
 
         private void VerifyPassivePropertyFlow(OfflineCharacterProgressionService progression, ProfileSlotCatalog slots,
