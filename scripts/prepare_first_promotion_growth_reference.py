@@ -9,6 +9,7 @@ import prepare_battle_arc_growth_reference as growth
 import prepare_battle_damage_reference as original
 from official_apk import Apk
 from official_tables import Constructors
+from official_source import OfficialSource
 from prepare_unity_character_catalog import decode_level_props
 from validation_workspace import validation_directory
 
@@ -38,7 +39,13 @@ def sha(raw):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--record', action='store_true')
+    parser.add_argument('--current-source', action='store_true',
+                        help='verify against the configured active source, retaining historical receipts separately')
     args = parser.parse_args()
+    selected_source = OfficialSource() if args.current_source else None
+    if selected_source is not None:
+        original.CURRENT = selected_source.prepared_path
+        original.SOURCE = original.CURRENT / 'official-code/common-source/Common'
     work = validation_directory()
     assert work.parent == original.ROOT / 'output/validation' and (work / '.zjcs-validation.json').is_file()
     proof_path = original.ROOT / 'assets/reference/battle-rules/first-promotion-source-manifest.json'
@@ -57,11 +64,12 @@ def main():
     assembly = original.CURRENT / 'official-code/managed/decoded/Console.dll'
     code_receipt = original.CURRENT / 'code-manifest.json'
     code = json.loads(code_receipt.read_bytes())
-    assert code['manifest'] == '884_156692'
+    expected_manifest = selected_source.version if selected_source is not None else scope['manifest']
+    assert code['manifest'] == expected_manifest
     assert original.identity(assembly)['sha256'] == code['assemblies']['Console.dll']['decoded_sha256']
     tables, inputs, differences = {}, {}, []
     with Apk.current() as apk:
-        assert apk.version == scope['manifest']
+        assert apk.version == expected_manifest
         constructors = Constructors(original.CURRENT / 'official-code')
         mapping = {name: cls for cls, name in re.findall(
             r'new (Tb\w+)\(loader\("([^"]+)"\)\)', constructors.source('Tables'))}
@@ -90,8 +98,15 @@ def main():
         selected_skills = {row['ClassId']: row for row in skills}
         for row in runtime_skills:
             assert all(selected_skills[row['ClassId']].get(key) == value for key, value in row.items())
-        assert sorted(groups, key=lambda row: (row['GroupId'], row['SubRank'])) == sorted(
-            runtime_groups, key=lambda row: (row['GroupId'], row['SubRank']))
+        selected_groups = {(row['GroupId'], row['SubRank']): row for row in groups}
+        historical_groups = {(row['GroupId'], row['SubRank']): row for row in runtime_groups}
+        assert len(selected_groups) == len(groups) and len(historical_groups) == len(runtime_groups), 'Duplicate growth group mapping'
+        group_differences = [dict(group=key[0], subrank=key[1], historical=historical_groups.get(key),
+                                  selected=selected_groups.get(key))
+                             for key in sorted(selected_groups.keys() | historical_groups.keys())
+                             if historical_groups.get(key) != selected_groups.get(key)]
+        assert not group_differences, ('Selected growth group mappings differ; no runtime inputs or source receipt changed',
+                                       len(group_differences), group_differences[:10])
         wanted = {row['LevelPropId'] for row in groups}
         wanted.update(row['RankPropId'] for row in entities)
         wanted.update(row[key] for row in skills for key in ('PassiveRankPropId', 'PassiveRankFactorId'))
@@ -119,7 +134,7 @@ def main():
         if not path.is_file():
             path = constructors.source_root.parent / 'Common.LubanGen' / (name + '.cs')
         constructor_code.append(original.identity(path))
-    receipt = dict(manifest=scope['manifest'], historical_configuration_manifest='854_156383',
+    receipt = dict(manifest=expected_manifest, historical_configuration_manifest='854_156383',
         scope=original.identity(proof_path), assembly=original.identity(assembly), code_receipt=original.identity(code_receipt),
         original=[original.identity(p) for p in sorted(original.USED)], constructors=constructor_code,
         tables=inputs, binary=binary, unconsumed_pvp_differences=differences,
@@ -137,7 +152,11 @@ def main():
         operation='Compare selected APK entity/group/skill/default tables and original binary rows to historical runtime inputs. '
             'Execute unchanged original group selection, row/default lookup and all skill/passive scaling methods with explicit '
             'data/cache/logging adapters. PVP fields are recorded but not consumed; no server scheduling or native presentation claim.')
-    target = original.ROOT / 'assets/reference/battle-rules/first-promotion-growth-source-manifest.json'
+    if selected_source is not None:
+        receipt['verified_code'] = selected_source.verify_code_files(
+            sorted(original.USED) + [original.ROOT / row['path'] for row in constructor_code])
+    filename = 'first-promotion-current-growth-source-manifest.json' if args.current_source else 'first-promotion-growth-source-manifest.json'
+    target = original.ROOT / 'assets/reference/battle-rules' / filename
     if args.record:
         target.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     else:

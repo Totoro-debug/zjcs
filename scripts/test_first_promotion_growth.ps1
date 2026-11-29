@@ -1,4 +1,4 @@
-param([switch]$Record)
+param([switch]$Record, [switch]$CurrentSource)
 $ErrorActionPreference='Stop'
 . (Join-Path $PSScriptRoot 'combat_sources.ps1')
 . (Join-Path $PSScriptRoot 'validation_workspace.ps1')
@@ -7,6 +7,7 @@ Invoke-ZjcsValidation -Name 'first-promotion-growth' -ScriptBlock {
     param($workspace)
     $argsList=@('-B',(Join-Path $PSScriptRoot 'prepare_first_promotion_growth_reference.py'))
     if($Record){$argsList+='--record'}
+    if($CurrentSource){$argsList+='--current-source'}
     & python @argsList
     if($LASTEXITCODE -ne 0){throw 'Original first-promotion growth preparation failed.'}
     Add-Type -Path (@(Get-FightCombatSources)+(Join-Path $workspace 'first-promotion-growth-reference.cs')+
