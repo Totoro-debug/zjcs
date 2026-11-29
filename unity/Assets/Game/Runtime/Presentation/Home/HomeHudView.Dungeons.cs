@@ -542,7 +542,7 @@ namespace Zjcs.Presentation.Home
                     "OfflineReward_", StringComparison.Ordinal)).ToArray())
                 UnityEngine.Object.Destroy(child.gameObject);
             GameObject itemIconPrefab = Resources.Load<GameObject>(
-                "Dungeons/UI/884_156692/Native/Prefabs/UI/Item/ItemIcon");
+                DailyDungeonResultItemIconAdapter.ResourcePath);
             if (itemIconPrefab == null)
                 throw new InvalidOperationException("Official daily dungeon item icon prefab is missing.");
             foreach (DailyDungeonAchievementReward reward in rewards ?? Array.Empty<DailyDungeonAchievementReward>())
@@ -1351,7 +1351,7 @@ namespace Zjcs.Presentation.Home
             for (int index = grid.childCount - 1; index >= 0; index--)
                 UnityEngine.Object.Destroy(grid.GetChild(index).gameObject);
 
-            const string itemIconPath = "Dungeons/UI/884_156692/Native/Prefabs/UI/Item/ItemIcon";
+            const string itemIconPath = DailyDungeonResultItemIconAdapter.ResourcePath;
             const string probabilityPath = "Dungeons/UI/884_156692/ProbabilityGo";
             GameObject itemIconPrefab = Resources.Load<GameObject>(itemIconPath);
             GameObject probabilityPrefab = Resources.Load<GameObject>(probabilityPath);

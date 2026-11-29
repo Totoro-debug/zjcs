@@ -2766,11 +2766,11 @@
     },
     {
       "path": "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonResultPanelAdapter.cs",
-      "sha256": "a443a721ecafef17b5105ffb03510582aa30ffa7ac3208a17b78da3f27584af6"
+      "sha256": "1219b78ca25e59083ced40aff0b916054feda08d62fb2b210aeaa26504becd08"
     },
     {
       "path": "unity/Assets/Game/Runtime/Presentation/Home/HomeHudView.NpcAdventureBattle.cs",
-      "sha256": "6ae02cdf0e155d4aec946e3e0f72f1d3beffbca3d2cec7fba47d4fd0bddc88b8"
+      "sha256": "03fe81afccf8a55905e9c16795f19864da2970d840e5ae1f2b1e0318a75d41e0"
     },
     {
       "path": "unity/Assets/Game/Runtime/Official/BattleResultUI/AwardPanelItem.cs",
@@ -2982,5 +2982,9 @@
         "output_sha256": "a673ab690d83d6bdda3c8b6967e963ebda1ac32ebac1969f3066ebc212212c75"
       }
     ]
+  },
+  "shared_runtime_consumers": {
+    "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonResultPanelAdapter.cs": "assets/reference/dungeon-ui/current-item-icon-source-manifest.json",
+    "unity/Assets/Game/Runtime/Presentation/Home/HomeHudView.NpcAdventureBattle.cs": "assets/reference/dungeon-ui/current-item-icon-source-manifest.json"
   }
 }

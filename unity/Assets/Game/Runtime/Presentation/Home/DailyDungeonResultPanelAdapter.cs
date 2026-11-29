@@ -272,7 +272,7 @@ namespace Zjcs.Presentation.Home
             GameObject awardIconPrefab = Resources.Load<GameObject>(
                 "Dungeons/UI/884_156692/Native/Prefabs/UI/Item/ItemAwardIcon");
             GameObject itemIconPrefab = Resources.Load<GameObject>(
-                "Dungeons/UI/884_156692/Native/Prefabs/UI/Item/ItemIcon");
+                DailyDungeonResultItemIconAdapter.ResourcePath);
             if (awardIconPrefab == null || itemIconPrefab == null)
                 throw new InvalidOperationException("Original daily dungeon reward item prefabs are missing.");
             GameObject awardIcon = UnityEngine.Object.Instantiate(awardIconPrefab, delay, false);

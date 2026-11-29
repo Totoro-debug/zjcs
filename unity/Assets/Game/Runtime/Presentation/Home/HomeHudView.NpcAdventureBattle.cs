@@ -354,7 +354,7 @@ namespace Zjcs.Presentation.Home
             GameObject awardIconPrefab = Resources.Load<GameObject>(
                 "Dungeons/UI/884_156692/Native/Prefabs/UI/Item/ItemAwardIcon");
             GameObject itemIconPrefab = Resources.Load<GameObject>(
-                "Dungeons/UI/884_156692/Native/Prefabs/UI/Item/ItemIcon");
+                DailyDungeonResultItemIconAdapter.ResourcePath);
             if (slotPrefab == null || awardIconPrefab == null || itemIconPrefab == null)
                 throw new InvalidOperationException("官方羁绊冒险奖励物品资源缺失。");
             foreach (NpcAdventureRewardItem reward in rewards ?? Array.Empty<NpcAdventureRewardItem>())

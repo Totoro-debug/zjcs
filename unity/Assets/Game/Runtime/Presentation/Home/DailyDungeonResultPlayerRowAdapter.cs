@@ -81,7 +81,7 @@ namespace Zjcs.Presentation.Home
             Transform root = DailyDungeonUiBindingModule.FindNode(transform, chestCatalog.row.awardRoot, null);
             var prefab = Resources.Load<GameObject>(
                 "Dungeons/UI/DailyDungeonEndPaneAwardlItem");
-            var iconPrefab = Resources.Load<GameObject>("Dungeons/UI/884_156692/Native/Prefabs/UI/Item/ItemIcon");
+            var iconPrefab = Resources.Load<GameObject>(DailyDungeonResultItemIconAdapter.ResourcePath);
             var awards = new List<DailyDungeonResultAwardSlotAdapter>();
             for (int i = 0; i < (chestRewards?.Count ?? 0); i++)
             {

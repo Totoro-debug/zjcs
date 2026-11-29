@@ -80,6 +80,7 @@ def stage(work,*,names=NAMES,folder_name='current-dungeon-controls',resources=Co
             meta=ROOT/(prefab+'.meta')
             if not meta.is_file():meta=ROOT/('unity/Assets/Game/Resources/Dungeons/UI/884_156692/'+name+'.prefab.meta')
             if not meta.is_file() and name=='AwardPanelItem':meta=ROOT/'unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Prefabs/UI/Award/AwardPanelItem.prefab.meta'
+            if not meta.is_file() and name=='ItemIcon':meta=ROOT/'unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Prefabs/UI/Item/ItemIcon.prefab.meta'
             write(prefab,native_bytes(converted));write(prefab+'.meta',meta.read_bytes())
             prefabs.append(dict(name=name,source=identity(path),selection=selected,documents=len(converted),
                 transforms=sum(next(iter(r)) in ('Transform','RectTransform') for r in converted.values()),restorations=restored))
@@ -94,7 +95,8 @@ def stage(work,*,names=NAMES,folder_name='current-dungeon-controls',resources=Co
                     'current-dungeon-difficulty-tabs':'DifficultyTabs',
                     'current-dungeon-arena-rating':'ArenaRating',
                     'current-dungeon-reward-slot':'RewardSlot',
-                    'current-dungeon-award-row':'AwardRow'}[folder_name]
+                    'current-dungeon-award-row':'AwardRow',
+                    'current-dungeon-item-icon':'ItemIcon'}[folder_name]
             target='unity/Assets/Official/Dungeons/'+family+'/'+relative.as_posix();write(target,raw)
             kind,={r['type'] for r in binding.proof.values() if r.get('guid')==token}
             file_id={'Material':2100000,'Shader':4800000,'AnimationClip':7400000,'MonoBehaviour':11400000,'Texture2D':2800000,'Sprite':21300000,'AnimatorController':9100000,'AnimatorOverrideController':22100000,'TipDotGraphConditionNode':11400000}.get(kind)
