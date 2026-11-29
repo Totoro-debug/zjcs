@@ -16,7 +16,7 @@ PLAYER = ('StoryStun', 'StoryWakeUp')
 NPC = ('IdleTreeRight', 'TurnLeft', 'PortalLeave', 'IdleFloorLeft')
 
 
-def build(work):
+def build(work, *, requests=None, output=OUTPUT, receipt_path=RECEIPT):
     if not (work / '.zjcs-validation.json').is_file():
         raise ValueError('An owned validation workspace is required')
     with Apk.current() as apk:
@@ -82,12 +82,10 @@ def build(work):
         for binding in ground_bindings:
             for unit in binding['Units']:
                 for point in unit['UnitDefinition']['PointDefinitions']:
-                    if point['PointId'] != 'player_wake_point':
-                        continue
                     if point['PointId'] in anchors:
-                        raise ValueError('Duplicate original player wake anchor')
+                        raise ValueError('Duplicate original ground anchor: ' + point['PointId'])
                     anchors[point['PointId']] = point
-        if set(anchors) != {'player_wake_point'}:
+        if 'player_wake_point' not in anchors:
             raise ValueError('Original ground has no player wake anchor')
 
         render = named_script('defaultpackage_assets_scriptableconfig_modules_home.bundle', 'HomeRenderRuleAsset')
@@ -100,8 +98,9 @@ def build(work):
         record(tags)
         layers = {row['name']: index for index, row in enumerate(tags.read_typetree()['m_SortingLayers'])}
         used_presets = set()
-        graphs, behaviours = {}, {}
-        for actor, requested in (('Player', PLAYER), ('Npc', NPC)):
+        graphs, behaviours, used_anchors = {}, {}, set()
+        selected = (('Player', PLAYER), ('Npc', NPC)) if requests is None else requests
+        for actor, requested in selected:
             catalog = read(named_script('defaultpackage_assets_scenes_main.bundle',
                 'HomeActionBehaviourCatalog', actor + 'BehaviourCatalog'))
             definitions = {row['BehaviourId']: row for row in catalog['Definitions']}
@@ -134,6 +133,8 @@ def build(work):
                         fields['_playableName'] = playable.read(check_read=False).m_Name
                     if kind == 'ActionApplyRenderPresetNode':
                         used_presets.add(fields['PresetId'])
+                    if kind == 'ActionSnapToAnchorNode':
+                        used_anchors.add(fields['AnchorId'])
                     nodes[str(fields['NodeId'])] = fields
                 for fields in nodes.values():
                     ports = {}
@@ -146,10 +147,13 @@ def build(work):
                 behaviours[actor][name] = dict(definition=definition, graphGuid=guid)
         if not used_presets.issubset(presets):
             raise ValueError('An original action has no render preset')
+        if not used_anchors.issubset(anchors):
+            raise ValueError('An original action has no ground anchor: ' + repr(used_anchors - anchors.keys()))
         for name in used_presets:
             if presets[name]['SortingLayerName'] not in layers:
                 raise ValueError('An original render preset has no sorting layer')
-        output = encode(dict(behaviours=behaviours, graphs=graphs, anchors=anchors,
+        raw = encode(dict(behaviours=behaviours, graphs=graphs,
+            anchors={key: anchors[key] for key in anchors if key in used_anchors},
             renderPresets={key: presets[key] for key in sorted(used_presets)}, sortingLayers=layers,
             homeTimeScale=environment['HomeTimeScale']))
         source_paths = [code / 'client-source' / (name + '.cs') for name in sorted(source_types)]
@@ -163,30 +167,37 @@ def build(work):
             'HomeEnvironmentManage.cs', 'HomeEnvironmentConfig.cs')]
         source_paths += [code / 'common-source/Common' / name for name in (
             'Profession.cs', 'ProfessionUtils.cs', 'PlayerProfessionDataEx.cs', 'RandomUtils.cs')]
+        if any(actor == 'Pet' for actor, _ in selected):
+            source_paths += [code / 'client-source' / name for name in (
+                'Home/HomePetBehaviour.cs', 'Home.ActorBehaviour/HomeBehaviourGraphOrchestrator.cs',
+                'Home.ActorBehaviour/ActionWaitPlannedDurationNode.cs')]
         sources = apk.source.verify_code_files(source_paths)
         for path in (Path(__file__), ROOT / 'scripts/official_unity_schema.py', code / 'global-metadata.dat'):
             sources[path.relative_to(ROOT).as_posix()] = sha(path.read_bytes())
         receipt = dict(manifest=apk.version, sources=sources, objects=records, schema_records=schemas.records,
-            output=dict(path=OUTPUT.relative_to(ROOT).as_posix(), sha256=sha(output)))
-        (work / OUTPUT.name).write_bytes(output)
-        (work / RECEIPT.name).write_bytes(encode(receipt))
+            output=dict(path=output.relative_to(ROOT).as_posix(), sha256=sha(raw)))
+        (work / output.name).write_bytes(raw)
+        (work / receipt_path.name).write_bytes(encode(receipt))
         print('Recovered current forced actions:', {key: list(value) for key, value in behaviours.items()}, flush=True)
 
 
-def install(work):
+def install(work, *, output=OUTPUT, receipt_path=RECEIPT):
     from official_source import OfficialSource
     if not (work / '.zjcs-validation.json').is_file():
         raise ValueError('An owned validation workspace is required')
-    receipt = json.loads((work / RECEIPT.name).read_bytes())
-    raw = (work / OUTPUT.name).read_bytes()
-    if receipt['manifest'] != OfficialSource().version or sha(raw) != receipt['output']['sha256']:
+    receipt = json.loads((work / receipt_path.name).read_bytes())
+    raw = (work / output.name).read_bytes()
+    if (receipt['manifest'] != OfficialSource().version or sha(raw) != receipt['output']['sha256']
+            or receipt['output']['path'] != output.relative_to(ROOT).as_posix()):
         raise ValueError('Staged Home forced actions differ from the selected official source')
     for path, digest in receipt['sources'].items():
         if sha((ROOT / path).read_bytes()) != digest:
             raise ValueError('Official forced action input changed: ' + path)
-    OUTPUT.write_bytes(raw)
-    meta(OUTPUT)
-    RECEIPT.write_bytes(encode(receipt))
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_bytes(raw)
+    meta(output)
+    receipt_path.parent.mkdir(parents=True, exist_ok=True)
+    receipt_path.write_bytes(encode(receipt))
 
 
 if __name__ == '__main__':

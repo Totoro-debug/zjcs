@@ -23,6 +23,7 @@ namespace Zjcs.Presentation.Home
         private float runtimeTime, waitStart;
         private int plannedDuration;
         private bool waiting;
+        private bool forceFinishing;
         private string behaviour;
 
         public bool IsRunning => index < commands.Count;
@@ -36,9 +37,9 @@ namespace Zjcs.Presentation.Home
             this.selectTimedBehaviour = selectTimedBehaviour;
         }
 
-        public static JObject LoadSource()
+        public static JObject LoadSource(string resource = "Home/forced-story-actions")
         {
-            TextAsset asset = Resources.Load<TextAsset>("Home/forced-story-actions");
+            TextAsset asset = Resources.Load<TextAsset>(resource);
             if (!asset) throw new InvalidDataException("Original Home forced action bindings are unavailable.");
             return JObject.Parse(asset.text);
         }
@@ -61,9 +62,18 @@ namespace Zjcs.Presentation.Home
             behaviour = behaviourId;
             index = 0;
             waiting = false;
+            forceFinishing = false;
             Failure = null;
             // A story action requests the behaviour and immediately continues its story graph.
             Tick(0f);
+        }
+
+        public void ForceFinish(string behaviourId)
+        {
+            // HomeBehaviourGraphOrchestrator only marks the running matching
+            // action; its sustain wait consumes the flag on the next graph tick.
+            if (IsRunning && string.Equals(behaviour, behaviourId, StringComparison.Ordinal))
+                forceFinishing = true;
         }
 
         private static void Flatten(JObject nodes, JObject node, List<JObject> result, HashSet<int> parents)
@@ -116,8 +126,13 @@ namespace Zjcs.Presentation.Home
             {
                 JObject command = commands[index];
                 string type = (string)command["_type"];
-                if (type == "ActionWaitNode" || type == "ActionWaitAndKeepNode")
+                if (type == "ActionWaitNode" || type == "ActionWaitAndKeepNode" || type == "ActionWaitPlannedDurationNode")
                 {
+                    if (type != "ActionWaitNode" && forceFinishing) {
+                        waiting = false;
+                        index++;
+                        continue;
+                    }
                     if (!waiting)
                     {
                         waiting = true;
