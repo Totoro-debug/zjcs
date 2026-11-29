@@ -1,3 +1,4 @@
+param([switch]$CurrentSource)
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'combat_sources.ps1')
 . (Join-Path $PSScriptRoot 'validation_workspace.ps1')
@@ -7,7 +8,9 @@ function Read-ArcInput($name) { [IO.File]::ReadAllText((Join-Path $inputPath "$n
 function Arc-Proof($name) { Get-Content (Join-Path $inputPath "$name-source-manifest.json") -Raw | ConvertFrom-Json }
 Invoke-ZjcsValidation -Name 'arc-shield-rules' -ScriptBlock {
     param($workspace)
-    & python -B (Join-Path $PSScriptRoot 'prepare_battle_status_property_reference.py') --output $workspace
+    $referenceArguments=@('-B',(Join-Path $PSScriptRoot 'prepare_battle_status_property_reference.py'),'--output',$workspace)
+    if($CurrentSource){$referenceArguments+='--current-source'}
+    & python @referenceArguments
     if ($LASTEXITCODE -ne 0) { throw 'Original status property reference preparation failed.' }
     $sources = @(Get-FightCombatSources) + @(
         (Join-Path $PSScriptRoot 'fixtures/battle_arc_shield_harness.cs'),

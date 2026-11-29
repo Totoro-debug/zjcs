@@ -1,9 +1,12 @@
+param([switch]$CurrentSource)
 . (Join-Path $PSScriptRoot 'test_battle_status_parameters.ps1')
 . (Join-Path $PSScriptRoot 'validation_workspace.ps1')
 
 Invoke-ZjcsValidation -Name 'skills-status-property-rules' -ScriptBlock {
     param($workspace)
-    & D:/miniconda3/envs/comm/python.exe -B (Join-Path $PSScriptRoot 'prepare_battle_status_property_reference.py') --output $workspace
+    $referenceArguments=@('-B',(Join-Path $PSScriptRoot 'prepare_battle_status_property_reference.py'),'--output',$workspace)
+    if($CurrentSource){$referenceArguments+='--current-source'}
+    & D:/miniconda3/envs/comm/python.exe @referenceArguments
     if ($LASTEXITCODE -ne 0) { throw 'Original status property reference preparation failed.' }
     Add-Type -Path (Join-Path $workspace 'status-property-reference.cs')
     $rulesPath = 'unity/Assets/Official/Combat/rules.json'

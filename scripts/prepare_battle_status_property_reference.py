@@ -125,6 +125,7 @@ public struct GLoggerWarnInterpolatedStringHandler {
 public struct GLoggerErrorInterpolatedStringHandler {
     public GLoggerErrorInterpolatedStringHandler(int a, int b, out bool enabled) { enabled = false; }
     public void AppendLiteral(string value) {}
+    public void AppendFormatted<T>(T value, int alignment, string format, string expression) {}
 }
 public static class Log {
     public static void Warn(ref GLoggerWarnInterpolatedStringHandler h, object a, string b, string c, int d) {}
@@ -228,6 +229,14 @@ def generate():
         'public void MergeProps(IReadOnlyDictionary<PropType, long> props1,',
         'public void MergePropsInPlace(Dictionary<PropType, long> dest, IReadOnlyDictionary<PropType, long> add)'):
         parts.append(method('BattleFormulaHandler', signature))
+    if 'private readonly struct MergePropsVisitor(' in original('BattleFormulaHandler'):
+        parts.append(method('BattleFormulaHandler', 'private readonly struct MergePropsVisitor('))
+        parts.append('}' + original('IPropVisitor').replace('namespace Common;', ''))
+        # Preserve the official visitor dispatch. The custom dictionary adapter
+        # supplies storage only, as in the independent growth reference.
+        parts.append('public class PropDictionaryForCustom : Dictionary<PropType,long> {}')
+        parts.append('public static class PropEnumerationExtensions {')
+        parts.append(method('PropEnumerationExtensions', 'public static void VisitProps<TVisitor>('))
     parts.append('}\npublic static class Formula {')
     parts.append(method('Formula', 'public static double Long2Double(long val)'))
     parts.append('}\npublic sealed class FightStatusComponentInfo { public bool IsOpenStack, ScalePropWhenChangeStacked;')
@@ -247,19 +256,38 @@ def generate():
 
 
 def main():
+    global CURRENT, SOURCE
     parser = argparse.ArgumentParser()
     parser.add_argument('--output', type=Path)
     parser.add_argument('--record', action='store_true')
+    parser.add_argument('--current-source', action='store_true',
+                        help='Compare retained status data with the configured current official methods')
     args = parser.parse_args()
-    code = json.loads((CURRENT / 'code-manifest.json').read_bytes())
-    assembly = CURRENT / 'official-code/managed/decoded/Console.dll'
-    assert code['manifest'] == '884_156692'
-    assert identity(assembly)['sha256'] == code['assemblies']['Console.dll']['decoded_sha256']
+    source = None
+    if args.current_source:
+        assert not args.record, 'Do not replace the historical receipt with current-source comparison results'
+        from official_source import OfficialSource
+        source = OfficialSource()
+        CURRENT = source.prepared_path
+        SOURCE = CURRENT / 'official-code/common-source/Common'
+    else:
+        code = json.loads((CURRENT / 'code-manifest.json').read_bytes())
+        assembly = CURRENT / 'official-code/managed/decoded/Console.dll'
+        assert code['manifest'] == '884_156692'
+        assert identity(assembly)['sha256'] == code['assemblies']['Console.dll']['decoded_sha256']
+    USED.clear()
     reference = generate()
+    verified_code = source.verify_code_files(sorted(USED)) if source else None
     if args.output:
         output = args.output.resolve()
         assert output.parent == ROOT / 'output/validation' and (output / '.zjcs-validation.json').is_file()
         write(output / 'status-property-reference.cs', reference)
+        if source:
+            write(output / 'status-property-reference-source.json', json.dumps(dict(
+                formula_manifest=source.version, verified_code=verified_code,
+                reference_sha256=hashlib.sha256(reference.encode()).hexdigest(),
+                boundary='Original status methods; precomputed skill growth, local entity/property storage and logging adapters'),
+                ensure_ascii=False, indent=2) + '\n')
     if args.record:
         runtime = ROOT / 'unity/Assets/Game/Runtime'
         adapters = [runtime / p for p in (
