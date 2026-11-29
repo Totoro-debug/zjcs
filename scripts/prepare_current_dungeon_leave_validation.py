@@ -12,6 +12,7 @@ def prepare(work,kind='leave'):
     if kind not in ('leave','purchase'):raise ValueError('Select a reviewed native dungeon validation')
     title=kind.title();prefab='DailyDungeonConfirmEnterPanel' if kind=='leave' else 'DailyDungeonBuyCountDialog'
     work=work_directory(work);folder=work/('current-dungeon-'+kind);project=work/'movement-effects-unity'
+    (work/('dungeon-'+kind+'-result.json')).write_text('{"passed":false,"pending":true}\n',encoding='utf-8')
     picture=work/('current-dungeon-'+kind+'.png')
     if picture.is_file():picture.unlink()
     receipt=folder/'source-manifest.json';proof=json.loads(receipt.read_bytes());outputs={r['path']:r for r in proof['outputs']}
@@ -74,8 +75,11 @@ def prepare(work,kind='leave'):
     text=wrapper.read_text('utf-8-sig').replace('CurrentDungeonWindowFlowValidation','CurrentDungeon'+title+'Validation').replace('CurrentDungeonWindowFlowRunner','CurrentDungeon'+title+'Runner')
     text=text.replace('CurrentDungeonWindowAssetsValidation','CurrentDungeon'+title+'AssetsValidation').replace('dungeon-window-flow','dungeon-'+kind)
     (project/('Assets/Editor/CurrentDungeon'+title+'Validation.cs')).write_text(text,encoding='utf-8')
+    consumers=[]
+    if kind=='leave':
+        consumers=[identity(ROOT/'unity/Assets/Game/Runtime/Presentation/Home'/name) for name in ('HomeHudView.Dungeons.cs','HomeHudView.Travel.cs')]
     (folder/'validation-inputs.json').write_text(json.dumps(dict(source=identity(receipt),bindings=identity(binding_path),generator=identity(Path(__file__).resolve()),
-        editor=identity(editor),runner=identity(runner),compiled_runner=identity(target),runtime=runtime,outputs=compiled,aliases=aliases),indent=2)+'\n',encoding='utf-8')
+        editor=identity(editor),runner=identity(runner),compiled_runner=identity(target),runtime=runtime,outputs=compiled,aliases=aliases,consumers=consumers),indent=2)+'\n',encoding='utf-8')
     print('Prepared current native',kind,'view:',len(compiled),'assets and actual local runtime verification.',flush=True)
 
 

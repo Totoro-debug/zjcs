@@ -589,27 +589,24 @@ namespace Zjcs.Presentation.Home
         private void ShowTravelConfirm(string title, string message, Action confirm)
         {
             if (npcTravelConfirmRoot != null) return;
-            GameObject prefab = Resources.Load<GameObject>("Dungeons/UI/884_156692/DailyDungeonConfirmEnterPanel");
-            if (prefab == null) throw new InvalidOperationException("Official confirmation panel is missing.");
-            npcTravelConfirmRoot = UnityEngine.Object.Instantiate(prefab, canvas.transform, false);
-            npcTravelConfirmRoot.name = "NpcTravelConfirm";
-            npcTravelConfirmRoot.transform.SetAsLastSibling();
-            SetNamedText(npcTravelConfirmRoot.transform, "TitleText", title);
-            SetNamedText(npcTravelConfirmRoot.transform, "Txt", message);
-            SetNamedText(npcTravelConfirmRoot.transform, "CommonBtn_11", "取消");
-            SetNamedText(npcTravelConfirmRoot.transform, "CommonBtn_12", "确认");
-            BindPrefabButton(npcTravelConfirmRoot, "CommonBtn_11", CloseNpcTravelConfirm);
-            BindPrefabButton(npcTravelConfirmRoot, "CommonBtn_12", () =>
+            npcTravelConfirmRoot = Zjcs.Presentation.World.OfficialDungeonLeaveView.Open(canvas.transform, "NpcTravelConfirm", view =>
             {
-                CloseNpcTravelConfirm();
-                confirm?.Invoke();
-            });
+                ApplyOfficialDungeonBindings(view.gameObject, "DailyDungeonConfirmEnterPanel");
+                view.Bind(title, message, "取消", "确认", CloseNpcTravelConfirm, () =>
+                {
+                    CloseNpcTravelConfirm();
+                    confirm?.Invoke();
+                });
+                PlaceModalCanvasOnTop(view.gameObject);
+            }).gameObject;
         }
 
         private void CloseNpcTravelConfirm()
         {
-            if (npcTravelConfirmRoot != null) UnityEngine.Object.Destroy(npcTravelConfirmRoot);
+            GameObject window = npcTravelConfirmRoot;
             npcTravelConfirmRoot = null;
+            if (window != null)
+                window.GetComponent<Zjcs.Official.WorldUI.WorldPopupWindow>().Hide(() => UnityEngine.Object.Destroy(window));
         }
 
         private void OpenAdjacentNpcTravel(int direction)

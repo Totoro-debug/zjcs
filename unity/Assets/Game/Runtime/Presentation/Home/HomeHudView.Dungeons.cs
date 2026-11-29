@@ -1844,32 +1844,16 @@ namespace Zjcs.Presentation.Home
                 return;
             }
             if (dailyDungeonLeaveConfirmRoot != null) return;
-            GameObject prefab = Resources.Load<GameObject>("Dungeons/UI/DailyDungeonConfirmEnterPanel");
-            if (prefab == null) throw new InvalidOperationException("Official daily dungeon confirmation panel is missing.");
-            var staging = new GameObject("InactiveDailyDungeonLeaveStaging");
-            staging.SetActive(false);
-            try
+            dailyDungeonLeaveConfirmRoot = World.OfficialDungeonLeaveView.Open(canvas.transform, "DailyDungeonLeaveConfirm", view =>
             {
-                dailyDungeonLeaveConfirmRoot = UnityEngine.Object.Instantiate(prefab, staging.transform, false);
-                dailyDungeonLeaveConfirmRoot.name = "DailyDungeonLeaveConfirm";
-                ApplyOfficialDungeonBindings(dailyDungeonLeaveConfirmRoot, "DailyDungeonConfirmEnterPanel");
-                dailyDungeonLeaveConfirmRoot.GetComponent<World.OfficialDungeonLeaveView>().Bind(() =>
+                ApplyOfficialDungeonBindings(view.gameObject, "DailyDungeonConfirmEnterPanel");
+                view.Bind(() =>
                 {
                     CloseDailyDungeonLeaveConfirm();
                     CloseDailyDungeonRoute();
                 }, LeaveDailyDungeonRoute);
-                dailyDungeonLeaveConfirmRoot.transform.SetParent(canvas.transform, false);
-                dailyDungeonLeaveConfirmRoot.transform.SetAsLastSibling();
-                PlaceModalCanvasOnTop(dailyDungeonLeaveConfirmRoot);
-                dailyDungeonLeaveConfirmRoot.GetComponent<Zjcs.Official.WorldUI.WorldPopupWindow>().Show();
-            }
-            catch
-            {
-                if (dailyDungeonLeaveConfirmRoot != null) UnityEngine.Object.Destroy(dailyDungeonLeaveConfirmRoot);
-                dailyDungeonLeaveConfirmRoot = null;
-                throw;
-            }
-            finally { UnityEngine.Object.Destroy(staging); }
+                PlaceModalCanvasOnTop(view.gameObject);
+            }).gameObject;
         }
 
         private void CloseDailyDungeonLeaveConfirm()

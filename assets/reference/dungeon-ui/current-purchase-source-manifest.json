@@ -3563,7 +3563,7 @@
     },
     {
       "path": "unity/Assets/Game/Runtime/Presentation/Home/HomeHudView.Dungeons.cs",
-      "sha256": "242b03a0f316783fa7f0c05d80c9b66f503af29e90de95b99345d26fa7adebbe"
+      "sha256": "cdb1a28a27e8fa96c77d6627ecfcb041a6b14ebff91c551244f32af1142f8d4a"
     },
     {
       "path": "unity/Assets/Game/Runtime/Presentation/Home/OfficialDungeonPurchaseView.cs",
@@ -3592,5 +3592,8 @@
       "sha256": "9f3a8c71b5b1bdb96f273f8df114c6d9afd516cf268afac5000bc37ce6c216e0"
     }
   ],
-  "retired": true
+  "retired": true,
+  "shared_runtime_consumers": {
+    "unity/Assets/Game/Runtime/Presentation/Home/HomeHudView.Dungeons.cs": "assets/reference/dungeon-ui/current-leave-source-manifest.json"
+  }
 }

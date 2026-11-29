@@ -49,6 +49,8 @@ def install(work,refresh=False):
     for row in validation['runtime']:
         if identity(ROOT/row['source']['path'])!=row['source'] or identity(ROOT/row['compiled']['path'])!=row['compiled'] or row['source']['sha256']!=row['compiled']['sha256']:
             raise ValueError('Actual compiled current leave view differs')
+    for row in validation.get('consumers',[]):
+        if identity(ROOT/row['path'])!=row:raise ValueError('Validated current confirmation consumer changed')
     for row in validation['outputs']:
         if row['path'].endswith('/Assets/Official/Dungeons/Confirmation/LanguageFont.asset') and identity(ROOT/row['path'])!=row:
             discard_isolated_font_cache(work,proof,row)
@@ -100,18 +102,27 @@ def install(work,refresh=False):
         print('Installed current native leave view and fields. Update its host, delete old runtime files, then refresh consumers.',flush=True)
         return
     installed=json.loads(RECEIPT.read_bytes())
+    validated_code={row['source']['path']:row['source'] for row in validation['runtime']}
+    validated_code.update({row['path']:row for row in validation.get('consumers',[])})
     for row in installed['installed_outputs']:
-        if identity(ROOT/row['path'])!=row:raise ValueError('Installed current leave view changed')
+        actual=identity(ROOT/row['path'])
+        if actual!=row and validated_code.get(row['path'])!=actual:raise ValueError('Installed current leave view changed')
     if any((ROOT/r['path']).exists() for r in installed['retire']):raise ValueError('Retire the two superseded confirmation files first')
     host=ROOT/'unity/Assets/Game/Runtime/Presentation/Home/HomeHudView.Dungeons.cs';text=host.read_text('utf-8-sig')
-    if 'Dungeons/UI/884_156692/DailyDungeonConfirmEnterPanel' in text or 'GetComponent<World.OfficialDungeonLeaveView>().Bind(' not in text:
+    if 'Dungeons/UI/884_156692/DailyDungeonConfirmEnterPanel' in text or 'World.OfficialDungeonLeaveView.Open(' not in text:
         raise ValueError('Wire the current native leave view into the existing local host first')
+    travel=ROOT/'unity/Assets/Game/Runtime/Presentation/Home/HomeHudView.Travel.cs';travel_text=travel.read_text('utf-8-sig')
+    if 'Dungeons/UI/884_156692/DailyDungeonConfirmEnterPanel' in travel_text or 'OfficialDungeonLeaveView.Open(' not in travel_text:
+        raise ValueError('Wire the current native confirmation into the travel host')
     view=ROOT/'unity/Assets/Game/Runtime/Presentation/World/OfficialDungeonLeaveView.cs'
     outputs={r['path']:r for r in installed['installed_outputs']}
-    for path in (host,view,Path(str(view)+'.meta')):outputs[path.relative_to(ROOT).as_posix()]=identity(path)
+    for path in (host,travel,view,Path(str(view)+'.meta')):outputs[path.relative_to(ROOT).as_posix()]=identity(path)
     installed['installed_outputs']=list(outputs.values())
     installed['retired']=True;installed['installation_generator']=identity(Path(__file__).resolve())
-    installed['scope']='Current native confirmation hierarchy installed at a generic path for its existing local route-leave purpose. Native import, matching language font/material, original popup opening event and show/hide clips, save-return/cold restore, graded pending claims, ungraded room settlement and callback replacement passed. Original online team coordination is outside this local view.'
+    installed['validation']=identity(validation_path);installed['validation_result']=identity(result)
+    for row in installed['runtime_scripts'].values():
+        if row['path']==view.relative_to(ROOT).as_posix():row.update(identity(view))
+    installed['scope']='Current native confirmation hierarchy installed at a generic path for local route-leave and travel refresh/recall hosts. The shared factory binds text, callbacks and placement before activation. Native import/font/material, show/hide clips and opening sound, route save/cold restore and settlement, travel text and cancel/confirm callback boundaries passed. Travel transaction rules remain owned by the existing host; online team coordination is outside this local view.'
     RECEIPT.write_bytes((json.dumps(installed,ensure_ascii=False,indent=2)+'\n').replace('\n','\r\n').encode())
     changed={r['path'] for r in installed['installed_outputs']}
     image_path=RECEIPT.parent/'current-images-source-manifest.json';images=json.loads(image_path.read_bytes());existing={r['path'] for r in images['outputs']}

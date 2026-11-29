@@ -336,7 +336,37 @@ def verify():
     print('Verified current dungeon native images and generic runtime image bindings.',flush=True)
 
 
+def refresh_shared_runtime_consumers():
+    """Reuse an exact, validated current provider for shared installed C# files."""
+    documents={};providers={};actual={}
+    version=OfficialSource().version
+    for path in sorted(RECEIPT.parent.glob('current-*-source-manifest.json')):
+        data=json.loads(path.read_bytes())
+        if data.get('manifest')==version and data.get('installed_outputs'):documents[path]=data
+    for path,data in documents.items():
+        result=data.get('validation_result')
+        if not result or not (ROOT/result['path']).is_file():continue
+        if identity(ROOT/result['path'])!=result or json.loads((ROOT/result['path']).read_bytes()).get('passed') is not True:continue
+        for row in data['installed_outputs']:
+            name=row['path']
+            if not name.endswith('.cs') or not (ROOT/name).is_file():continue
+            value=actual.setdefault(name,identity(ROOT/name))
+            if row.get('sha256')==value['sha256']:providers.setdefault(name,(path,value))
+    updated=[]
+    for path,data in documents.items():
+        changed=False
+        for row in data['installed_outputs']:
+            owner=providers.get(row['path'])
+            if owner is None or row.get('sha256')==owner[1]['sha256']:continue
+            row.update(owner[1]);data.setdefault('shared_runtime_consumers',{})[row['path']]=owner[0].relative_to(ROOT).as_posix();changed=True
+        if changed:
+            path.write_bytes((json.dumps(data,ensure_ascii=False,indent=2)+'\n').replace('\n','\r\n').encode());updated.append(path.relative_to(ROOT).as_posix())
+    if updated:print('Refreshed validated shared dungeon runtime consumers:',', '.join(updated),flush=True)
+    return updated
+
+
 def refresh_consumers():
+    refresh_shared_runtime_consumers()
     proof=json.loads(RECEIPT.read_bytes());changed={row['path']for row in proof['outputs']}
     consumers=('assets/reference/npc-adventure-ui/884_156692/source-manifest.json',
         'assets/reference/dungeon-ui/route-presenter-source-manifest.json',
