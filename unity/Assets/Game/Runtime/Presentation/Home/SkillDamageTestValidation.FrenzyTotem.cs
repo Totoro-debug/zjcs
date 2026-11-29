@@ -81,9 +81,11 @@ namespace Zjcs.Presentation.Home
                     long baseline = owner.Id == step.ActorId
                         ? checkpoint.Timeline.Current + owner.Turn.IntervalTicks : previousNext[owner.Id];
                     long delta = (long)Math.Round((double).2f * owner.Turn.IntervalTicks, MidpointRounding.AwayFromZero);
+                    WriteDiagnostic(checkpoint, IsVisible());
                     Require(checkpoint.Timeline.Entries.Single(e => e.Id == owner.Id).Next
-                        == Math.Max(checkpoint.Timeline.Current, baseline - delta),
+                        == baseline - delta,
                         "The real totem did not immediately advance its recipient's next action by 20 percent.");
+                    if (receipt.advances == 0) VerifyRestore(checkpoint);
                     receipt.advances++;
                 }
                 if (summonId > 0 && !checkpoint.Units.Single(u => u.Id == summonId).IsAlive && !receipt.expired)

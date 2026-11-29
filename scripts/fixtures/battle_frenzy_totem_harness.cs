@@ -17,6 +17,7 @@ public static class BattleFrenzyTotemHarness
     }
     public static void Run(FightOfficialCombatCatalog catalog,FightOfficialSkillItemCatalog items,FightDamageFormula formula)
     {
+        CheckNearReadyAdvance(catalog,items,formula);
         CheckSoloPlacement(catalog,items,formula);
         CheckFriendlyPlacementOrder(catalog);
         CheckBlockedAvailability(catalog,items,formula);
@@ -219,6 +220,45 @@ public static class BattleFrenzyTotemHarness
         Console.WriteLine("Frenzy Totem: blocked four-turn cooldown and one-use allowance retained; unblocked cast and cold continuation passed.");
     }
 
+    static void CheckNearReadyAdvance(FightOfficialCombatCatalog catalog,FightOfficialSkillItemCatalog items,FightDamageFormula formula)
+    {
+        var owner=Unit(1,1,5,5,1799);
+        var enemy=Unit(2,2,12,5,1581);
+        var skill=catalog.CreateSkill(12060,0,10080,7,2,5,null);
+        owner.Skills.Add(skill);
+        owner.SkillState.Slots.Add(new FightSkillSlotState {Slot=0,LimitedTimes=skill.LimitedTimes});
+        var state=new FightBattleCheckpoint {StageId=1001,RandomSeed=13,Grid=new FightBattleGrid {Width=20,Height=20},
+            MaxRound=30,ResultRules=new FightBattleResultRules()};
+        state.Units.Add(owner);state.Units.Add(enemy);
+        var runner=FightBattleExecutor.Begin(state,formula,new FightDamageSettlement(),catalog,items);
+        runner.Step(state.Sequence,state.Counter+1);
+        owner.Skills.Clear();owner.SkillState.Slots.Clear();
+        for(int i=0;i<8;i++)
+        {
+            var previous=state.Timeline.Entries.ToDictionary(e=>e.Id,e=>e.Next);
+            var step=runner.Step(state.Sequence,state.Counter+1).Event;
+            CheckImmediateAdvances(step,state,previous);
+            if(!step.StatusViewEvents.Any(v=>v.OwnerId==1 && v.Status.ClassId==24387
+                && v.Kind==FightBattleStatusViewEventKind.Start))continue;
+            // The current official FightStatusRoundChangeCfg retains the full
+            // interval deduction; FightRoundDriverComponent keeps this raw queue time.
+            long queued=state.Timeline.Entries.Single(e=>e.Id==1).Next;
+            Check(state.Timeline.Current==4658505 && previous[1]==4715356 && queued==4243820,
+                "The live-speed totem discarded its official excess advance.");
+            string saved=FightBattleCheckpointSerializer.Save(state);
+            var restored=FightBattleCheckpointSerializer.Load(saved);
+            var cold=FightBattleExecutor.Restore(restored,formula,new FightDamageSettlement(),catalog,items);
+            var warmStep=runner.Step(state.Sequence,state.Counter+1).Event;
+            var coldStep=cold.Step(restored.Sequence,restored.Counter+1).Event;
+            Check(warmStep.ActorId==1 && coldStep.ActorId==1 && state.Timeline.Current==queued
+                && FightBattleCheckpointSerializer.Save(state)==FightBattleCheckpointSerializer.Save(restored),
+                "Restoring an excess advance changed its queued actor, clock or settled state.");
+            Console.WriteLine("Frenzy Totem near-ready full advance and cold restoration passed.");
+            return;
+        }
+        throw new Exception("The live-speed totem did not reach its near-ready recipient.");
+    }
+
     static void CheckImmediateAdvances(FightBattleStepEvent step,FightBattleCheckpoint state,
         Dictionary<int,long> originalNext)
     {
@@ -231,7 +271,7 @@ public static class BattleFrenzyTotemHarness
                 "Inspiration did not execute once during its application step.");
             long baseline=owner.Id==step.ActorId?state.Timeline.Current+owner.Turn.IntervalTicks:originalNext[owner.Id];
             long delta=(long)Math.Round((double).2f*owner.Turn.IntervalTicks,MidpointRounding.AwayFromZero);
-            long expected=Math.Max(state.Timeline.Current,baseline-delta);
+            long expected=baseline-delta;
             var entry=state.Timeline.Entries.Single(value=>value.Id==owner.Id);
             Check(entry.Next==expected,"Inspiration did not immediately advance the next action by its original 20 percent: "
                 +owner.Id+" actual="+entry.Next+" expected="+expected);
