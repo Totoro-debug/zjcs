@@ -322,7 +322,7 @@ namespace Zjcs.Presentation.Home
                 var choice = settings.GetComponentsInChildren<Toggle>().Single(value =>
                     value.transform.parent.name == "ToggleText" && value.GetComponentsInParent<Transform>()
                         .Any(parent => parent.name == setting));
-                if (setting == "MonsterHp" && (frenzyTotem || waterSummon || finalShadow || waterBlade || soulPiercer || chaosRune || rockSummon || sageDarkBlast && passiveCompanion != 10586 || passiveCompanion == 10545))
+                if (setting == "MonsterHp" && (frenzyTotem || waterSummon || finalShadow || waterBlade || soulPiercer || chaosRune || rockSummon || sageDarkBlast || passiveCompanion == 10545))
                     choice = settings.GetComponentsInChildren<Toggle>().Single(value => value != choice
                         && value.GetComponentsInParent<Transform>().Any(parent => parent.name == setting));
                 if (setting == "MonsterHurt" && (overloadProtection || psychicWard || passiveCompanion == 10580 || passiveCompanion == 10600 || passiveCompanion == 10590))

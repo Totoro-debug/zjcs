@@ -21,6 +21,8 @@ namespace Zjcs.Presentation.Home
         private static void VerifyAcquiredShadowRevengeStep(FightBattleStepEvent step,
             FightBattleCheckpoint checkpoint, string output)
         {
+            Require(checkpoint.DamageTest != null && !checkpoint.DamageTest.EnableMonsterUnlimitHp,
+                "The spectral diagnostic requires finite enemy HP and real damage settlement.");
             var actor = checkpoint.Units.Single(unit => unit.Id == 1);
             var listener = actor.Statuses.Single(status => status.ClassId == 25065);
             Require(listener.HpLimitTriggeredCount <= 1, "The fatal secret fired more than once.");
