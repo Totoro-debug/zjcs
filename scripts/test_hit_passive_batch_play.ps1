@@ -1,5 +1,6 @@
 param(
-    [Parameter(Mandatory)][string]$Project,
+    [Parameter(Mandatory,ParameterSetName='Play')][string]$Project,
+    [Parameter(Mandatory,ParameterSetName='Player')][string]$Player,
     [Parameter(Mandatory)][string]$Workspace,
     [Parameter(Mandatory)][ValidateCount(1,2)][string[]]$Cases
 )
@@ -8,10 +9,15 @@ $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'unity_internal_display.ps1')
 $repository = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $workspacePath = (Get-Item -LiteralPath $Workspace).FullName.TrimEnd('\','/')
-$projectPath = (Get-Item -LiteralPath $Project).FullName
-if ([IO.Path]::GetDirectoryName($workspacePath) -ne (Get-ZjcsValidationRoot).TrimEnd('\','/') -or
-    -not $projectPath.StartsWith($workspacePath+[IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase)) {
-    throw 'Use a marked session and its isolated Unity project.'
+if ([IO.Path]::GetDirectoryName($workspacePath) -ne (Get-ZjcsValidationRoot).TrimEnd('\','/')) {
+    throw 'Use a marked validation session.'
+}
+if ($PSCmdlet.ParameterSetName -eq 'Play') {
+    $projectPath = (Get-Item -LiteralPath $Project).FullName
+    $targetPath = $projectPath
+} else { $targetPath = (Get-Item -LiteralPath $Player).FullName }
+if (-not $targetPath.StartsWith($workspacePath+[IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase)) {
+    throw 'Use the isolated Unity project or Player inside this session.'
 }
 $marker = Get-Content -LiteralPath (Join-Path $workspacePath '.zjcs-validation.json') -Raw | ConvertFrom-Json
 if ($marker.format -ne 1 -or $marker.repository -ne $repository) { throw 'Wrong validation workspace repository.' }
@@ -28,7 +34,9 @@ $run = Join-Path $workspacePath ('b'+[guid]::NewGuid().ToString('N').Substring(0
 New-Item -ItemType Directory -Path $run | Out-Null
 $settings = @{
     ZJCS_REPOSITORY_ROOT = $repository; ZJCS_VALIDATION_DIR = $run
-    ZJCS_SKILLS_AUTORUN = '1'; ZJCS_SKILLS_PASSIVE_FLOW = '1'
+    ZJCS_SKILLS_AUTORUN = $(if ($PSCmdlet.ParameterSetName -eq 'Play') { '1' } else { $null })
+    ZJCS_SKILLS_PASSIVE_FLOW = $(if ($PSCmdlet.ParameterSetName -eq 'Play') { '1' } else { $null })
+    ZJCS_SKILLS_VALIDATE_SUMMON_ONLY = $(if ($PSCmdlet.ParameterSetName -eq 'Player') { '1' } else { $null })
     ZJCS_GRAPH_CAPABILITY_ACCEPTANCE = '10600'; ZJCS_BATTLE_INPUT_AUTOMATION = '1'
     ZJCS_FIRST_PROMOTION_SKILL = '10000'; ZJCS_DIRECTIONAL_SKILL_FACING = 'right'
     ZJCS_HIT_PASSIVE_BATCH = '1'; ZJCS_HIT_PASSIVE_CASES = ($Cases -join ',')
@@ -40,14 +48,30 @@ try {
         $previous[$key] = [Environment]::GetEnvironmentVariable($key,'Process')
         [Environment]::SetEnvironmentVariable($key,$settings[$key],'Process')
     }
-    $editor = (Get-Content -LiteralPath (Join-Path $repository 'unity-tools.json') -Raw | ConvertFrom-Json).editorExecutable
-    $process = Start-UnityOnInternalDisplay -Editor $editor -ArgumentList @(
+    if ($PSCmdlet.ParameterSetName -eq 'Play') {
+        $executable = (Get-Content -LiteralPath (Join-Path $repository 'unity-tools.json') -Raw | ConvertFrom-Json).editorExecutable
+        $arguments = @(
         '-projectPath', ('"'+$projectPath+'"'), '-muteAudio', '-job-worker-count','2', '-gc-helper-count','2',
         '-logFile', ('"'+(Join-Path $run 'player.log')+'"'))
+    } else {
+        $executable = $targetPath
+        $arguments = @('-muteAudio','-screen-fullscreen','0','-screen-width','675','-screen-height','1463',
+            '-job-worker-count','2','-gc-helper-count','2','-logFile',('"'+(Join-Path $run 'player.log')+'"'),
+            '--zjcs-validate-skills',('"'+$run+'"'))
+    }
+    $process = Start-UnityOnInternalDisplay -Editor $executable -ArgumentList $arguments
     $process.PriorityClass = 'BelowNormal'
-    $process.WaitForExit()
+    $timer = [Diagnostics.Stopwatch]::StartNew()
+    while (-not $process.WaitForExit(30000)) {
+        if ($timer.Elapsed.TotalMinutes -gt 40) {
+            Stop-Process -Id $process.Id
+            throw "Hit passive batch timed out: $run"
+        }
+        Write-Output "Hit passive batch remains active: $run"
+    }
+    $process.Refresh()
     $result = Get-Content -LiteralPath (Join-Path $run 'result.json') -Raw | ConvertFrom-Json
-    if ($process.ExitCode -ne 0 -or -not $result.passed) { throw "Hit passive batch Play Mode failed: $run" }
+    if ($process.ExitCode -ne 0 -or -not $result.passed) { throw "Hit passive batch $($PSCmdlet.ParameterSetName) failed: $run" }
     foreach ($caseName in $Cases) {
             $parts = $caseName.Split('/')
             $item = [int]$parts[0]; $mode = $parts[1]
@@ -68,7 +92,7 @@ try {
                 throw "Native passive assertion missing: $case"
             }
     }
-    Write-Output "Hit passive Play Mode cases passed: $run"
+    Write-Output "Hit passive $($PSCmdlet.ParameterSetName) cases passed: $run"
 }
 finally {
     foreach ($key in $settings.Keys) { [Environment]::SetEnvironmentVariable($key,$previous[$key],'Process') }
