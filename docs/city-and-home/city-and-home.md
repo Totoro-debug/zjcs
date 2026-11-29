@@ -47,10 +47,6 @@
 | [古遗物扭蛋与女神牌](functions/treasure-gacha.md) | 部分完成 |
 | [NPC伙伴、好感与餐桌通话](functions/partners.md) | 部分完成 |
 
-## 状态口径与共用约定
+## 共用约定
 
-本会话主城功能在独立 Unity 源码复制工程和隔离存档中验证；建筑验证入口共用工程路径检查，拒绝主工程、Git worktree 和目录链接。共用主工程留给其他会话使用。构建输入与发布方式遵守[工程约定](../common/unity-project.md)。
-
-各建筑页分别记录原始功能描述、完成概要和单机适配实现；共用口径见[建筑管理](buildings/management.md#原始描述与完成口径)。主城、本地产出及多项设施玩法已有实现，整体仍有界面、入口和规则待补齐。完整可玩与交付按工程约定核实，包括真实运行、渲染、存档恢复和 Windows Player 验证。见[工程验证和发布约定](../common/unity-project.md)。
-
-[全模块刷新时刻](../common/refresh-time.md) · [离线开放与社交范围](../common/offline-access.md) · [本地存档](../settings/settings-and-save.md) · [世界阶段推进](../maps/manual-world-stage.md)。
+[建筑原文与完成口径](buildings/management.md#原始描述与完成口径) · [工程验证](../common/unity-project.md#验证约定) · [刷新时刻](../common/refresh-time.md) · [离线开放](../common/offline-access.md) · [本地存档](../settings/settings-and-save.md) · [世界阶段推进](../maps/manual-world-stage.md)
