@@ -521,6 +521,8 @@ namespace Zjcs.Presentation.CharacterCreation
             Transform inputRoot = RequireNode(setNameContent, "NameInput");
             TMP_InputField input = inputRoot.GetComponent<TMP_InputField>();
             if (input == null) throw new InvalidOperationException("Official character name TMP_InputField is missing.");
+            if (input.GetComponent<CharacterCreationNameCaret>() == null)
+                input.gameObject.AddComponent<CharacterCreationNameCaret>();
             input.characterLimit = service.GetOfficialNameMaximum();
             input.lineType = TMP_InputField.LineType.SingleLine;
             input.SetTextWithoutNotify(draft.name ?? string.Empty);

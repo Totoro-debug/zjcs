@@ -891,6 +891,26 @@ namespace Zjcs.Editor.CharacterCreation
             yield return WaitUntil(() => service.OpenDraft(slotId).name == "测",
                 "The name entered after clicking was not persisted in the slot draft.");
             yield return Capture(controller, "name-input-entered");
+            name.ProcessEvent(new Event { type = EventType.KeyDown, keyCode = KeyCode.Backspace });
+            Require(name.text.Length == 0, "Deleting the name did not restore an empty input.");
+            float blinkRate = name.caretBlinkRate;
+            name.caretBlinkRate = 0;
+            yield return null;
+            Canvas.ForceUpdateCanvases();
+            var caretRenderer = (CanvasRenderer)typeof(TMP_InputField)
+                .GetField("m_CachedInputRenderer", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(name);
+            Mesh caretMesh = caretRenderer.GetMesh();
+            Require(caretMesh != null && !caretRenderer.cull
+                && caretMesh.bounds.size.y * Mathf.Abs(caretRenderer.transform.lossyScale.y) > 0f
+                && caretMesh.bounds.size.x * Mathf.Abs(caretRenderer.transform.lossyScale.x) >= 2f,
+                "The focused empty name field did not render a caret at least two screen pixels wide.");
+            Require(name.placeholder != null && !name.placeholder.enabled,
+                "The empty name placeholder overlaps the focused caret.");
+            yield return Capture(controller, "name-input-empty-caret");
+            name.caretBlinkRate = blinkRate;
+            eventSystem.SetSelectedGameObject(null);
+            yield return null;
+            Require(name.placeholder.enabled, "The empty name placeholder did not return after losing focus.");
             Debug.Log("NAME_INPUT_PASSED: clicking restored focus and simulated Chinese text was saved to the draft.");
             Finish(true, null);
         }
