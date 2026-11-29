@@ -64,7 +64,10 @@ try {
                 $result = Get-Content -LiteralPath (Join-Path $run 'result.json') -Raw | ConvertFrom-Json
                 if ($process.ExitCode -ne 0 -or -not $result.passed) { throw "Play Mode failed: $item/$mode ($run)" }
             }
-            $created = @(Get-ChildItem -LiteralPath $workspacePath -Directory | Where-Object { $_.FullName -notin $existing })
+            $runPattern = if ($PSCmdlet.ParameterSetName -eq 'Player') { "native-$active-right-*" }
+                else { "hit-passive-play-$item-$mode-*" }
+            $created = @(Get-ChildItem -LiteralPath $workspacePath -Directory -Filter $runPattern |
+                Where-Object { $_.FullName -notin $existing })
             if ($created.Count -ne 1) { throw "Expected one Player run for $item/$mode." }
             $run = $created[0].FullName
             if (-not (Select-String -LiteralPath (Join-Path $run 'player.log') -SimpleMatch "[Hit passive] Original child dispatch and checkpoint passed: $item/$mode")) {
