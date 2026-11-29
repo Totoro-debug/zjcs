@@ -16,6 +16,8 @@
 
 ## 必要来源凭据
 
+一、二阶基础技能的[历史来源凭据](battle-rules/first-promotion-source-manifest.json)保留逐实体解码结果与完整技能条目投影哈希。历史复核逐项比较基础配置、依赖实体和版本适配，并检查所引用输入的身份；复用该凭据不代表重新解码当前 APK，也不证明原生演出或实机流程完成。
+
 模块文档链接对应清单。历史版本、对象身份、原始配置、脚本和生成结果由各清单维护。
 
 - [风魔之影](battle-rules/wind-shadow-source-manifest.json) · [技能碎片类型](skill-piece-types-source-manifest.json)

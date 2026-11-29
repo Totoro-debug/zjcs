@@ -35,7 +35,7 @@ def references(value, entities, field=''):
             raise AssertionError(('Review a new possible entity-reference field', field, value))
 
 
-def main():
+def migrated_definitions():
     combat = ROOT / 'unity/Assets/Official/Combat'
     rules = json.loads((combat / 'rules.json').read_bytes())
     item_ids = {item for row in rules['profession_base'] if row['Profession'] in PROFESSIONS
@@ -77,6 +77,48 @@ def main():
     protection = definitions['24083']['FightStatusComponent']
     assert protection['ForbiddenOnApplicatorDie'] is False
     protection['ForbiddenOnApplicatorDie'] = True
+    return definitions, skills, empty_defaults
+
+
+def verify_recorded_history(proof=None):
+    """Check immutable historical inputs against their previously decoded receipt.
+
+    This does not decode the active APK or certify a migration to its version.
+    """
+    if proof is None:
+        proof = json.loads((ROOT / 'assets/reference/battle-rules/first-promotion-source-manifest.json').read_bytes())
+    definitions, skills, empty_defaults = migrated_definitions()
+    configuration = proof['configuration']
+    assert proof['manifest'] == configuration['manifest'] == '884_156692'
+    assert proof['professions'] == sorted(PROFESSIONS)
+    assert proof['skill_item_ids'] == sorted(row['ClassId'] for row in skills)
+    assert proof['configured_entity_ids'] == sorted(map(int, definitions))
+    assert proof['explicit_empty_dispel_defaults'] == empty_defaults
+    for record in configuration['runtime_source_manifests'] + [proof['adapter']]:
+        assert identity(ROOT / record['path']) == record, ('Historical input identity changed', record['path'])
+    recorded = {}
+    for fragment in configuration['fragments']:
+        for key, entity in fragment['entities'].items():
+            assert key not in recorded, ('Duplicate historical entity', key)
+            recorded[key] = entity['components']
+    assert recorded.keys() == definitions.keys(), 'Historical entity scope changed'
+    for key, components in definitions.items():
+        assert components == recorded[key], ('Historical EC differs from migrated configuration', key)
+    table = proof['skill_table']
+    assert all(sorted(row) == table['runtime_fields'] for row in skills), 'Historical skill fields changed'
+    projection = json.dumps(sorted(skills, key=lambda row: row['ClassId']),
+                            sort_keys=True, separators=(',', ':')).encode()
+    assert hashlib.sha256(projection).hexdigest() == table['verified_projection_sha256'], 'Historical skill table differs'
+    print(f'Recorded historical source check passed: {len(skills)} skill rows; '
+          f'{len(definitions)} EC entities. Reused 884_156692 decoded provenance; '
+          'the active APK, native presentation and server scheduling were not verified by this check.')
+    return proof
+
+
+def main():
+    definitions, skills, empty_defaults = migrated_definitions()
+    selected = set(definitions)
+    item_ids = {row['ClassId'] for row in skills}
     verified = verify_selected_components(definitions, skills)
 
     apk = Apk.current()
@@ -126,9 +168,12 @@ def main():
 if __name__ == '__main__':
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--write-source-manifest', action='store_true')
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--write-source-manifest', action='store_true')
+    modes.add_argument('--recorded-history', action='store_true',
+                       help='check unchanged historical runtime inputs against the retained decoded receipt; does not check the active APK')
     args = parser.parse_args()
-    proof = main()
+    proof = verify_recorded_history() if args.recorded_history else main()
     if args.write_source_manifest:
         (ROOT / 'assets/reference/battle-rules/first-promotion-source-manifest.json').write_text(
             json.dumps(proof, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
