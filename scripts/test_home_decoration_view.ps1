@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$ProjectPath,
-    [ValidateSet('View','Content','Native')][string]$Scenario = 'View',
+    [ValidateSet('View','Content','Native','Catalog')][string]$Scenario = 'View',
     [string]$NativeStagePath,
     [string]$Editor = 'D:/Tool/Unity/Editor/Unity.exe',
     [ValidateRange(1,180)][int]$TimeoutMinutes = 15
