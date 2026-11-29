@@ -1,11 +1,17 @@
 """Check graph routing against the independent official client story exports."""
+import argparse
 import json
 from pathlib import Path
+import sys
 import unittest
 import wave
 import yaml
 
 from prepare_current_fruit_tree_stories import ROOT, OUTPUT, RECEIPT, sha
+from conversion_provenance import verify_recorded_source
+
+
+RETAINED_SOURCES = False
 
 
 class FruitTreeStorySourceTests(unittest.TestCase):
@@ -19,7 +25,10 @@ class FruitTreeStorySourceTests(unittest.TestCase):
         self.assertEqual(sha(Path(str(OUTPUT) + '.meta').read_bytes()), proof['output']['meta_sha256'])
         for path, digest in proof['sources'].items():
             with self.subTest(source=path):
-                self.assertEqual(sha((ROOT / path).read_bytes()), digest)
+                if RETAINED_SOURCES:
+                    verify_recorded_source(dict(path=path, sha256=digest))
+                else:
+                    self.assertEqual(sha((ROOT / path).read_bytes()), digest)
 
     def test_all_connections_match_client_export(self):
         for name, graph in self.story['graphs'].items():
@@ -93,4 +102,9 @@ class FruitTreeStorySourceTests(unittest.TestCase):
 
 
 if __name__ == '__main__':
-    unittest.main()
+    parser = argparse.ArgumentParser(description=__doc__, epilog='Other arguments are passed to unittest.')
+    parser.add_argument('--retained-sources', action='store_true',
+                        help='Verify recorded converter bytes from Git; original inputs and runtime payloads remain strict.')
+    options, remaining = parser.parse_known_args()
+    RETAINED_SOURCES = options.retained_sources
+    unittest.main(argv=[sys.argv[0], *remaining])
