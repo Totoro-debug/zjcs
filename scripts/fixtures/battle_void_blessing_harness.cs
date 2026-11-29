@@ -143,6 +143,16 @@ public static class BattleVoidBlessingHarness
             string label = itemId + "/" + string.Join("-", growth);
             Require(heals.Length == 1 && heals[0].SourceId == actor.Id && heals[0].TargetId == actor.Id,
                 "Low-health source did not receive its own original child: " + label);
+            var rootCast = step.SkillCasts.Single(value => value.SkillEntityId == item.EntityId);
+            var childCast = step.SkillCasts.Single(value => value.SkillEntityId == child);
+            var blessing = actor.Statuses.Single(value => value.ClassId == 24190);
+            double cureDelay = itemId == 10060 ? .3 : .4933;
+            Require(childCast.ActorId == actor.Id && childCast.Slot < 0
+                && Math.Abs(heals[0].Delay - rootCast.Delay - cureDelay) < .0001
+                && blessing.CreatorId == actor.Id && blessing.ApplyingSkillItemId == itemId
+                && blessing.SourceSkillRank == growth[0] && blessing.SourceSkillLevel == growth[1]
+                && blessing.SourceSubRank == growth[2],
+                "Self cure lost its authored timing or inherited blessing source: " + label);
             long expectedCure = (long)(actor.MaxHp * .05);
             Require(heals[0].DamageValue == expectedCure && heals[0].AfterHp - heals[0].BeforeHp == expectedCure
                 && actor.Hp == (long)Math.Ceiling(actor.MaxHp * .2) + expectedCure,
