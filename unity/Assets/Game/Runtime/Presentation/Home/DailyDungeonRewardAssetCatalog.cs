@@ -8,13 +8,13 @@ namespace Zjcs.Presentation.Home
     public sealed class DailyDungeonRewardAssetCatalog : ScriptableObject,
         IDailyDungeonRewardItemMetadataAdapter
     {
-        private const string ExpectedManifest = "884_156692";
+        private const string ExpectedManifest = "911_156995";
         private static readonly Dictionary<string, int> ExpectedDetailDialogCounts = new Dictionary<string, int>
         {
-            ["EquipDetailDialog"] = 861,
-            ["CommonEquipPieceUseDetailDialog"] = 71,
+            ["EquipDetailDialog"] = 1014,
+            ["CommonEquipPieceUseDetailDialog"] = 85,
             ["CommonItemPieceUseDetailDialog"] = 1,
-            ["ItemDetailDialog"] = 231,
+            ["ItemDetailDialog"] = 263,
         };
 
         [Serializable]
@@ -63,7 +63,7 @@ namespace Zjcs.Presentation.Home
         private void ValidateBindings()
         {
             if (validated) return;
-            if (manifest != ExpectedManifest || items == null || items.Length != 1164)
+            if (manifest != ExpectedManifest || items == null || items.Length != 1363)
                 throw new InvalidOperationException("Official daily dungeon reward assets are incomplete or from an unsupported version.");
 
             var next = new Dictionary<int, Item>(items.Length);

@@ -33,7 +33,7 @@ namespace Zjcs.Presentation.Home
                 throw new InvalidOperationException("Official daily dungeon reward binding is missing: " + itemId);
             itemAssets ??= OfficialCharacterAssetCatalog.LoadDefault();
             ConfigureVisuals(item.sprite, itemAssets.FindQualityBackgroundSprite(item.quality),
-                item.itemType, count, showCount);
+                item.itemType, count, showCount, item.canOverlap);
         }
     }
 }

@@ -11,7 +11,7 @@ namespace Zjcs.Presentation.Home
         public const string ResourcePath = "Dungeons/UI/ItemIcon";
 
         internal void ConfigureVisuals(Sprite iconSprite, Sprite qualitySprite, int itemType,
-            long count, bool showCount)
+            long count, bool showCount, bool canOverlap = true)
         {
             Transform itemIcon = FindItemIconRoot(transform);
             Transform content = FindPath(itemIcon, "Content");
@@ -31,7 +31,8 @@ namespace Zjcs.Presentation.Home
             icon.enabled = icon.sprite != null;
             icon.preserveAspect = true;
 
-            showCount = showCount && count > 1 && itemType != 110;
+            showCount = showCount && count > 1 && canOverlap
+                && itemType != (int)Zjcs.Official.HomeAwardUI.ItemType.RandomReward;
             countRoot.gameObject.SetActive(showCount);
             countLanguage.SetKey("{0}", showCount ? count.ToString() : string.Empty);
             Transform bottomText = FindPath(content, "BottomText");

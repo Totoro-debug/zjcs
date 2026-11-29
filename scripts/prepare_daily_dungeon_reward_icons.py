@@ -15,7 +15,7 @@ def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def build():
+def build(*, metadata_only=False):
     from official_apk import Apk
     from official_tables import Constructors
     from prepare_character_creation_opening import SpriteCache
@@ -23,9 +23,9 @@ def build():
     from PIL import Image
 
     apk = Apk.current()
-    if apk.version != "884_156692":
+    if not metadata_only and apk.version != "884_156692":
         raise ValueError("Review the reward icon source version before reproduction")
-    code = ROOT / ".tools/source-packages/current/884_156692/official-code"
+    code = apk.source.prepared_path / "official-code" if metadata_only else ROOT / ".tools/source-packages/current/884_156692/official-code"
     resources = ROOT / "unity/Assets/Game/Resources/Dungeons"
     configs = [resources / name for name in ("dungeons-runtime.json", "daily-dungeon-achievements.json",
                                             "daily-dungeon-top-achievements.json")]
@@ -152,6 +152,26 @@ def build():
         return False
 
     detail_dialog_counts = Counter(detail_dialog_type(items[item_id]) for item_id in item_ids)
+    if metadata_only:
+        from official_source import OfficialSource
+        from prepare_current_battle_hud import identity
+        selected=OfficialSource()
+        original_factory=code/'client-source/ItemDetailDialogFactory.cs'
+        historical=json.loads((ROOT/'assets/reference/dungeon-ui/daily-dungeon-reward-icons-source-manifest.json').read_bytes())
+        previous=next(row for row in historical['code_sources']if row['path'].endswith('/client-source/ItemDetailDialogFactory.cs'))
+        if digest(original_factory.read_bytes())!=previous['sha256']:
+            raise ValueError('Review changed official item detail factory branches before reusing this mapping')
+        consumed=[code/row['path'].split('/official-code/',1)[1]for row in historical['code_sources']]
+        code_inputs=selected.verify_code_files(consumed)
+        inputs={name:dict(source=apk.provenance(obj),sha256=digest(raw))for name,obj,raw in (
+            ('item',item_object,item_raw),('settings',settings_object,settings_raw),('random_reward',random_object,random_raw),
+            ('equip_piece_merge',equip_piece_object,equip_piece_raw),('item_piece_merge',item_piece_object,item_piece_raw))}
+        return dict(apk=apk,configs=configs,item_ids=item_ids,items=items,settings=settings,item_types=item_types,
+            item_type_names=item_type_names,equip_types=equip_types,skill_piece_types=skill_piece_types,
+            equip_piece_merges=equip_piece_merges,item_piece_merges=item_piece_merges,
+            detail_dialog_type=detail_dialog_type,is_filtration_item=is_filtration_item,detail_dialog_counts=detail_dialog_counts,
+            inputs=inputs,code_inputs=code_inputs,code_sources=[identity(path)for path in consumed],
+            factory_compatibility=dict(current=identity(original_factory),previous=previous))
     expected_detail_dialog_counts = Counter({
         "EquipDetailDialog": 861,
         "CommonEquipPieceUseDetailDialog": 71,
@@ -296,4 +316,4 @@ def build():
 
 
 if __name__ == "__main__":
-    build()
+    raise SystemExit('The historical icon export is retired. Use prepare_current_dungeon_reward_catalog.py with the configured source and an owned workspace.')
