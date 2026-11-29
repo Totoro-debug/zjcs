@@ -80,7 +80,10 @@ public static class BattleSwordCounterattackHarness
             var cp=new FightBattleCheckpoint{StageId=1001,MaxRound=10,RandomSeed=seed,
                 Grid=new FightBattleGrid{Width=20,Height=20,DefaultGroundType=0}};
             var actor=Unit(1,5,5);var target=Unit(2,6,5);cp.Units.Add(actor);cp.Units.Add(target);
-            var slash=Skill(catalog,10600,10008);slash.LimitedTimes=1;
+            // SpectralRevival excludes primary enemy selection. Reach its real
+            // immunity component through the original caster-area hit graph.
+            if(mode=="immunity")actor.Direction=3;
+            var slash=mode=="immunity"?Skill(catalog,10630,10011):Skill(catalog,10600,10008);slash.LimitedTimes=1;
             actor.Skills.Add(slash);actor.SkillState.Slots.Add(catalog.CreateSkillSlot(slash,0));
             target.Statuses.Add(Status(catalog,target,7,30,8));
             if(both)actor.Statuses.Add(Status(catalog,actor,3,21,2));
@@ -101,6 +104,22 @@ public static class BattleSwordCounterattackHarness
             var step=executor.Step(cp.Sequence,cp.Counter+1).Event;resume.Step(restored.Sequence,restored.Counter+1);
             Check(FightBattleCheckpointSerializer.Save(cp)==FightBattleCheckpointSerializer.Save(restored),"restored hit/counterattack diverged");
             var counters=step.SkillCasts.Where(s=>s.SkillEntityId==11210).ToArray();
+            if(mode=="immunity")
+            {
+                Check(FightBattleTargeting.Select(actor,cp.Units,1,skill:Skill(catalog,10600,10008)).Count==0,
+                    "SpectralRevival primary-selection exclusion changed");
+                var immuneHits=step.DamageEvents.Where(value=>value.SkillEntityId==slash.EntityId
+                    &&value.TargetId==target.Id).ToArray();
+                Check(immuneHits.Length==3&&immuneHits.All(value=>value.Immunity&&value.Damage==0)&&counters.Length==0,
+                    "original area hits did not settle immunity without a counterattack");
+                Check(target.Statuses.Single(value=>value.ClassId==25017).LogicTriggeredCount==0,
+                    "immune hits consumed the holder's counterattack trigger");
+                string immuneSaved=FightBattleCheckpointSerializer.Save(cp);
+                Check(executor.Step(cp.Sequence,cp.Counter).Replayed&&FightBattleCheckpointSerializer.Save(cp)==immuneSaved,
+                    "receipt replay changed the immune hit checkpoint");
+                count++;
+                continue;
+            }
             var incoming=step.DamageEvents.Single(d=>d.SkillEntityId==10600);
             bool missed=mode=="dodge"||mode=="blinding"||mode=="immunity";
             if(missed)Check(counters.Length==0&&incoming.Damage==0,"miss triggered a counterattack: "+mode);
