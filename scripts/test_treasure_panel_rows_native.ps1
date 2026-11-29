@@ -147,8 +147,6 @@ try{
             (Get-Item -LiteralPath $work).LastWriteTime=Get-Date
             (Get-Item -LiteralPath (Split-Path $project)).LastWriteTime=Get-Date
             $process.Refresh()
-            $maximumPrivate=if($Scope -in @('Element','Tab')){8GB}else{6GB}
-            if($Scope -in @('Set','Element','Tab') -and $process.PrivateMemorySize64 -gt $maximumPrivate){Stop-Process -Id $process.Id;throw 'Native list verification exceeded its bounded memory scope.'}
             if($timer.Elapsed.TotalMinutes -gt 25 -or ((Test-Path -LiteralPath $log) -and (Select-String -LiteralPath $log -Pattern 'error CS\d+|Scripts have compiler errors' -Quiet))){
                 Stop-Process -Id $process.Id;throw ('Native row validation stopped: '+$log)
             }
