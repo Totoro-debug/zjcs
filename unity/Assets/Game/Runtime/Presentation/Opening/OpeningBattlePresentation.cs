@@ -27,7 +27,7 @@ namespace Zjcs.Presentation.Opening
         private Dictionary<string, object> colors;
         private OfficialBattleHudCatalog catalog;
         private OfficialBattleHudView bossHud;
-        private FightOfficialCombatCatalog combatCatalog;
+        private OfficialCombatAssetCatalog.MonsterPresentation combatCatalog;
         private readonly FightBattleCheckpoint bossCheckpoint = new FightBattleCheckpoint();
         private Camera battleCamera;
         public string TimelinePath { get; private set; }
@@ -66,7 +66,7 @@ namespace Zjcs.Presentation.Opening
             rect.anchorMin = rect.anchorMax = new Vector2(.5f, 1f);
             rect.pivot = new Vector2(.5f, 1f);
             rect.anchoredPosition = Vector2.zero;
-            combatCatalog = OfficialCombatAssetCatalog.LoadDefault().Load();
+            combatCatalog = OfficialCombatAssetCatalog.LoadDefault().LoadMonsterPresentation();
         }
 
         public void AddUnit(OpeningRecordEntity entity, Transform root)

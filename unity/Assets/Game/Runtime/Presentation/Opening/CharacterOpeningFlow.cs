@@ -131,6 +131,12 @@ namespace Zjcs.Presentation.Opening
         private IEnumerator Prepare(Action<string> status, Action<bool> failed, bool ensureCamera = true)
         {
             failed(false);
+            // Keep the dependency load off the synchronous story/UI construction path.
+            var hudRequest = Resources.LoadAsync<OfficialBattleHudCatalog>(OfficialBattleHudCatalog.DefaultResourcePath);
+            ResourceRequest modelRequest = ensureCamera
+                ? Resources.LoadAsync<OfficialBattleModelCatalog>(OfficialBattleModelCatalog.DefaultResourcePath) : null;
+            yield return hudRequest;
+            if (modelRequest != null) yield return modelRequest;
             try
             {
                 assets = OpeningAssets.LoadDefault();

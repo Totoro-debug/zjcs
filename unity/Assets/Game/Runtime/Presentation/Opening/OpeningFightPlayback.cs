@@ -106,15 +106,35 @@ namespace Zjcs.Presentation.Opening
         /// </summary>
         public IEnumerator Prepare()
         {
+            var loading = System.Diagnostics.Stopwatch.StartNew();
+            bool report = !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("ZJCS_RESOURCE_LOADING_OUTPUT"));
+            void Step(string name)
+            {
+                if (report) log("[ResourceLoading] opening." + name + " " + loading.Elapsed.TotalMilliseconds.ToString("F1") + " ms");
+                loading.Restart();
+            }
             OpeningRecord record = assets.Record;
             MountPresentation();
+            Step("presentation");
+            yield return null;
             MountHud();
+            Step("record-hud");
+            yield return null;
             try { skillEffects = OpeningSkillEffectPlayer.LoadDefault(log); }
             catch (Exception error) { log("开场技能特效载荷不可用: " + error.Message); }
+            Step("effects");
+            yield return null;
+            loading.Restart();
             foreach (OpeningRecordEntity entity in record.Entities)
             {
                 entityState[entity.EntityId] = entity;
                 TryCreateUnit(entity);
+                if (loading.Elapsed.TotalMilliseconds >= 8)
+                {
+                    Step("unit-" + entity.EntityId);
+                    yield return null;
+                    loading.Restart();
+                }
             }
             FrameCamera();
             UpdateRoundText();

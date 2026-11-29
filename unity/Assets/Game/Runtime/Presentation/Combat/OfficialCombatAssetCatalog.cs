@@ -21,6 +21,53 @@ namespace Zjcs.Presentation.Combat
         [SerializeField] private TextAsset reportScoreSettings;
         [SerializeField] private TextAsset reportScoreSettingsSourceManifest;
 
+        [Serializable] private sealed class MonsterDocument { public MonsterTables tables; }
+        [Serializable] private sealed class MonsterTables { public MonsterRow[] monster; }
+        [Serializable] private sealed class MonsterRow { public int Id, MonsterType; public string CustomTypeName, Memo; }
+
+        // Recorded fights need display metadata, not executable skill/property graphs.
+        // Read the same verified battle payload, keeping the original lookup rules.
+        public sealed class MonsterPresentation
+        {
+            private readonly Dictionary<int, int> types = new Dictionary<int, int>();
+            private readonly Dictionary<int, string> names = new Dictionary<int, string>();
+            private MonsterPresentation(MonsterRow[] rows)
+            {
+                foreach (var row in rows)
+                {
+                    if (row == null) continue;
+                    if (!types.ContainsKey(row.Id)) types.Add(row.Id, row.MonsterType);
+                    string name = string.IsNullOrWhiteSpace(row.CustomTypeName) ? row.Memo : row.CustomTypeName;
+                    if (row.Id > 0 && !string.IsNullOrWhiteSpace(name) && !names.ContainsKey(row.Id)) names.Add(row.Id, name.Trim());
+                }
+            }
+            public IEnumerable<int> MonsterIds => types.Keys;
+            public int MonsterType(int id) => types.TryGetValue(id, out int value) ? value : 0;
+            public string MonsterName(int id) => id > 0 && names.TryGetValue(id, out string value) ? value : null;
+            internal static MonsterPresentation Parse(string json)
+            {
+                var document = JsonUtility.FromJson<MonsterDocument>(json);
+                if (document?.tables?.monster == null) throw new InvalidOperationException("Official monster display table is unavailable.");
+                return new MonsterPresentation(document.tables.monster);
+            }
+        }
+
+        private MonsterPresentation monsterPresentation;
+        public MonsterPresentation LoadMonsterPresentation()
+        {
+            if (monsterPresentation != null) return monsterPresentation;
+            var source = ReadManifest(battleSourceManifest, "battle-rules.json");
+            if (battleRules == null) throw new InvalidOperationException("Official battle rule TextAsset is not bound.");
+            string json = battleRules.text;
+            using (var sha = System.Security.Cryptography.SHA256.Create())
+            {
+                string actual = BitConverter.ToString(sha.ComputeHash(System.Text.Encoding.UTF8.GetBytes(json))).Replace("-", "").ToLowerInvariant();
+                if (!string.Equals(actual, source.OutputSha256, StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidOperationException("battle-rules.json SHA-256 differs from its source manifest.");
+            }
+            return monsterPresentation = MonsterPresentation.Parse(json);
+        }
+
         public static OfficialCombatAssetCatalog LoadDefault()
         {
             OfficialCombatAssetCatalog catalog = Resources.Load<OfficialCombatAssetCatalog>(DefaultResourcePath);

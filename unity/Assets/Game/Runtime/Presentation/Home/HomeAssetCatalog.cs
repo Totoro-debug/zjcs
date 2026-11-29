@@ -634,6 +634,12 @@ namespace Zjcs.Presentation.Home
         // Flatten before deserializing so both formats reach the same reconstruction.
         private static string FlattenNestedPanelExtensions(string json)
         {
+            // Flat exports already have their final shape. Avoid materializing and
+            // serializing the entire UI tree again (including all travel maps).
+            // Escaped Unicode keys can spell "children", so retain the full parser
+            // for those inputs as well as every explicitly nested document.
+            if (json.IndexOf("\"children\"", StringComparison.Ordinal) < 0
+                && json.IndexOf("\\u", StringComparison.Ordinal) < 0) return json;
             JObject document = JObject.Parse(json);
             if (!(document["panels"] is JArray panelList))
                 throw new InvalidDataException("The official home panel extension has no panel list.");

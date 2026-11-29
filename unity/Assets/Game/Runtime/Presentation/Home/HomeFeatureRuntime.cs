@@ -182,7 +182,8 @@ namespace Zjcs.Presentation.Home
         internal OfficialFantasyTowerCatalog FantasyTowerCatalog =>
             fantasyTowerCatalog ?? (fantasyTowerCatalog = OfficialFantasyTowerCatalog.LoadDefault());
         public OfflineNpcAssistanceProgress NpcAssistanceProgress => npcAssistanceProgress;
-        public FightOfficialNpcAssistanceCatalog NpcAssistanceCatalog => npcAssistanceCatalog;
+        public FightOfficialNpcAssistanceCatalog NpcAssistanceCatalog => npcAssistanceCatalog
+            ?? (npcAssistanceCatalog = OfficialCombatAssetCatalog.LoadDefault().LoadNpcAssistance());
         public OfficialPartnerRosterAssetCatalog PartnerRosterAssets => partnerRosterAssets;
         public OfflinePartnerRosterUiServices PartnerRoster => partnerRoster;
         public OfflinePartnerStarGodUiServices PartnerStarGod => partnerStarGod;
@@ -220,7 +221,17 @@ namespace Zjcs.Presentation.Home
         public TreasureGachaRuntimeCatalog TreasureGachaCatalog => treasureGachaCatalog;
         public OfflinePetGachaService PetGacha => petGacha;
         public PetGachaRuntimeCatalog PetGachaCatalog => petGachaCatalog;
-        public OfficialPetGachaAssetCatalog PetGachaAssets => petGachaAssets;
+        public OfficialPetGachaAssetCatalog PetGachaAssets
+        {
+            get
+            {
+                if (petGachaAssets != null) return petGachaAssets;
+                var loaded = Resources.Load<OfficialPetGachaAssetCatalog>("PetGacha/official-pet-gacha-assets");
+                if (loaded == null) throw new InvalidOperationException("Official pet gacha native models are not installed.");
+                loaded.Validate(petGachaCatalog);
+                return petGachaAssets = loaded;
+            }
+        }
         public int BlessingLevel { get; private set; } = 1;
         public HomeEnvironmentView Environment => environment;
         public HomeSceneView Scene => scene;
@@ -626,6 +637,14 @@ namespace Zjcs.Presentation.Home
         private void Open(string selected, string root, Transform uiParent, Action close, Action openMainland,
             IHomeSceneClickPointer nativePointer)
         {
+            var loadingWatch = string.IsNullOrEmpty(System.Environment.GetEnvironmentVariable("ZJCS_RESOURCE_LOADING_OUTPUT"))
+                ? null : System.Diagnostics.Stopwatch.StartNew();
+            void LoadingStep(string phase)
+            {
+                if (loadingWatch == null) return;
+                Debug.Log("[ResourceLoading] home." + phase + " " + loadingWatch.Elapsed.TotalMilliseconds.ToString("F1") + " ms");
+                loadingWatch.Restart();
+            }
             slotId = selected;
             savesRoot = root;
             this.uiParent = uiParent;
@@ -646,7 +665,8 @@ namespace Zjcs.Presentation.Home
             dailyDungeons = DailyDungeonModule.Open(slots, slotId);
             fantasyTower = OfflineFantasyTowerSession.Open(slots, slotId);
             npcAssistanceProgress = OfflineNpcAssistanceProgress.Open(slots, slotId);
-            npcAssistanceCatalog = OfficialCombatAssetCatalog.LoadDefault().LoadNpcAssistance();
+            LoadingStep("profile-and-dungeons");
+            LoadingStep("combat-rules");
             arena = OfflineArenaSession.Open(slots, slotId);
             npcTravelCatalog = OfficialNpcTravelCatalog.LoadDefault();
             npcAdventureBattleCatalog = OfficialNpcAdventureBattleCatalog.LoadDefault();
@@ -665,6 +685,7 @@ namespace Zjcs.Presentation.Home
                 "Home", "Travel", "ui.json"));
             catalog.LoadPanelExtension(Path.Combine(Application.streamingAssetsPath,
                 "TowerPush", "ui.json"));
+            LoadingStep("home-data");
             try
             {
                 treasureGachaCatalog = OfficialTreasureGachaAssets.LoadDefault();
@@ -677,11 +698,6 @@ namespace Zjcs.Presentation.Home
             try
             {
                 petGachaCatalog = OfficialPetGachaAssets.LoadDefault();
-                petGachaAssets = Resources.Load<OfficialPetGachaAssetCatalog>(
-                    "PetGacha/official-pet-gacha-assets");
-                if (petGachaAssets == null)
-                    throw new InvalidOperationException("Official pet gacha native models are not installed.");
-                petGachaAssets.Validate(petGachaCatalog);
                 petGacha = new OfflinePetGachaService(profile, petGachaCatalog);
             }
             catch (Exception error)
@@ -690,6 +706,7 @@ namespace Zjcs.Presentation.Home
                 Debug.LogWarning("Home pet gacha unavailable: " + error.Message);
             }
             rules = OfficialHomeRules.LoadDefault();
+            LoadingStep("gacha-and-rules");
             partnerCatalog = OfficialPartnerAssetCatalog.LoadDefault();
             var selectedHomeRules = OfficialCurrentHomeRuleAssetCatalog.LoadDefault();
             furnitureConditionPlayer = new OfflineHomeConditionPlayer(selectedHomeRules,
@@ -711,7 +728,9 @@ namespace Zjcs.Presentation.Home
             AdvanceFruitTree(openedAt);
             session = OpenSession();
             lastAdvanceUnix = openedAt;
+            LoadingStep("progression");
             scene = new HomeSceneView(catalog, transform);
+            LoadingStep("scene");
             nativeSceneInput = new OfflineHomeSceneInput(() => scene?.Camera,
                 () => EventSystem.current, new HomeSceneClickContext(this), nativePointer);
             foreach (NativeHomeBedActor actor in scene.NativeBedActors)
@@ -720,6 +739,7 @@ namespace Zjcs.Presentation.Home
                 nativeSceneInput.Bind(actor);
             }
             BuildHomePlayer();
+            LoadingStep("player");
             naturalTimeLimit = new Zjcs.Offline.HomeEnvironmentTime.OfflineHomeNaturalTimeLimit(
                 profile, selectedHomeRules, partnerCatalog.Conditions, type => session.OwnsFurniture(type));
             environment = new HomeEnvironmentView(scene, Now(), profile.Save.CreatedAtUnixSeconds, naturalTimeLimit);
@@ -806,6 +826,7 @@ namespace Zjcs.Presentation.Home
                 partnerDetailSource, partnerRoster, id => profile.Save.Player.CharacterProperties.Treasures
                     .Any(value => value.ClassId == id && value.Active), hud);
             hud.Build();
+            LoadingStep("partner-services-and-hud");
             BindBagTipNativeTree(hud.CanvasTransform.gameObject);
             BindHomeTipNativeTree(hud.CanvasTransform.gameObject);
             partnerUiBinding = OfflineUiBindingModule.Register(hud.CanvasTransform, new OfflineUiBindings {
@@ -835,6 +856,7 @@ namespace Zjcs.Presentation.Home
             tutorialRunner = new HomeTutorialRunner(tutorials, tutorialHost,
                 Path.Combine(slots.GetSlotDirectory(slotId), "home-tutorials.json"));
             tutorialHost.RecordOptionSelection = tutorialRunner.RecordOptionSelection;
+            LoadingStep("state-and-tutorials");
         }
 
         private static long Now() => DateTimeOffset.UtcNow.ToUnixTimeSeconds();

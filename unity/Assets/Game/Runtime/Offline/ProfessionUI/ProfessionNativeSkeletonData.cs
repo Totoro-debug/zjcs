@@ -45,13 +45,46 @@ namespace Zjcs.Offline.ProfessionUI
         public ProfessionNativeSkinCatalog SkinCatalog { get; }
         public IReadOnlyDictionary<string, object> SourceFields => source;
 
+        private sealed class CachedPlayerSource
+        {
+            internal TextAsset Asset;
+            internal ProfessionNativeSkeletonData Data;
+#if UNITY_EDITOR
+            internal Hash128 DependencyHash;
+#endif
+        }
+        // Only the two immutable player sources are shared. Every consumer still
+        // creates its own bone/slot poses, skins and animation playback state.
+        private static readonly Dictionary<string, CachedPlayerSource> playerSources = new Dictionary<string, CachedPlayerSource>(StringComparer.Ordinal);
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetPlayerSources()
+        {
+            playerSources.Clear();
+            Application.lowMemory -= ClearPlayerSources;
+            Application.lowMemory += ClearPlayerSources;
+        }
+        private static void ClearPlayerSources() => playerSources.Clear();
+
         public static ProfessionNativeSkeletonData LoadResource(string sex)
         {
             if (sex != "male" && sex != "female") throw new ArgumentException("Unknown official player skeleton sex.", nameof(sex));
             var asset = Resources.Load<TextAsset>("ProfessionUI/NativeSkeletons/" + sex);
             if (!asset) throw new FileNotFoundException("Packaged original player skeleton is unavailable: " + sex);
+            playerSources.TryGetValue(sex, out var cached);
+#if UNITY_EDITOR
+            var dependencyHash = UnityEditor.AssetDatabase.GetAssetDependencyHash(UnityEditor.AssetDatabase.GetAssetPath(asset));
+            if (cached != null && cached.Asset == asset && cached.DependencyHash == dependencyHash) return cached.Data;
+#else
+            if (cached != null && cached.Asset == asset) return cached.Data;
+#endif
             var result = Load(asset.bytes);
             if (result.Sex != sex) throw new InvalidDataException("Packaged original skeleton identity differs.");
+            playerSources[sex] = new CachedPlayerSource { Asset = asset, Data = result
+#if UNITY_EDITOR
+                , DependencyHash = dependencyHash
+#endif
+            };
             return result;
         }
 
