@@ -14,7 +14,7 @@ namespace Zjcs.Presentation.World
     {
         [Serializable] private sealed class Document { public string manifest, imagesManifest, routeStylesManifest; public Prefab[] prefabs; public RouteStyles routeStyles; }
         [Serializable] private sealed class Prefab
-        { public string name; public PopupBinding popup; public TransformBinding[] transforms; public SafeAreaBinding[] safeAreas; public LayoutBinding[] layouts; public ScrollBinding[] scrolls; public ButtonBinding[] buttons;
+        { public string name, manifest; public PopupBinding popup; public TransformBinding[] transforms; public SafeAreaBinding[] safeAreas; public LayoutBinding[] layouts; public ScrollBinding[] scrolls; public ButtonBinding[] buttons;
           public RoomViewBinding roomView; public RouteWindowBinding routeWindow; public GradeItemBinding gradeItem; public PrivateDetailBinding privateDetail; public PrivateDialogBinding privateDialog; public PrivateUnlockBinding privateUnlock;
           public LocalizationBinding[] localizations; public ObjectStateBinding[] initialStates, detailLockStates, previewStates, catalogueButtonStates;
           public TravelEntryBinding[] travelEntries; public RaycastGraphicBinding[] raycastGraphics;
@@ -332,6 +332,9 @@ namespace Zjcs.Presentation.World
                 ? document.prefabs?.FirstOrDefault(value => value.name == prefabName) : null;
             if (binding?.transforms == null || binding.images == null || binding.texts == null)
                 throw new InvalidDataException("Official dungeon UI bindings are incomplete: " + prefabName);
+
+            if (prefabName == "DailyDungeonGradeItem" && binding.manifest != "911_156995")
+                throw new InvalidDataException("Current native dungeon grade bindings are missing.");
 
             TMP_FontAsset dungeonFont = null;
             if (prefabName == "DailyDungeonDialogPrivateMap" || prefabName == "DailyDungeonBigMapDialog")
@@ -720,7 +723,7 @@ namespace Zjcs.Presentation.World
             RouteStyles styles = LoadDocument().routeStyles;
             Prefab binding = LoadDocument().prefabs.Single(value => value.name == window.GradePrefab);
             GradeItemBinding fields = binding.gradeItem;
-            GameObject prefab = Resources.Load<GameObject>("Dungeons/UI/884_156692/" + window.GradePrefab);
+            GameObject prefab = Resources.Load<GameObject>("Dungeons/UI/" + window.GradePrefab);
             if (fields == null || prefab == null) throw new InvalidDataException("Official route grade item is missing.");
             int minimum = grades.Min(value => value.Key), maximum = grades.Max(value => value.Key);
             foreach (var grade in grades)
@@ -729,7 +732,7 @@ namespace Zjcs.Presentation.World
                 if (style == null) continue;
                 GameObject item = UnityEngine.Object.Instantiate(prefab, window.GradeSlot, false);
                 Apply(item, window.GradePrefab);
-                var view = item.AddComponent<WorldDailyDungeonGradeItem>();
+                var view = item.GetComponent<WorldDailyDungeonGradeItem>() ?? item.AddComponent<WorldDailyDungeonGradeItem>();
                 view.Image = Find(item.transform, fields.image, null).GetComponent<Image>();
                 view.FillImage = Find(item.transform, fields.fill, null).GetComponent<Image>();
                 GameObject text = Find(item.transform, fields.text, null).gameObject;
