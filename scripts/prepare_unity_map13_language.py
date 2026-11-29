@@ -86,8 +86,10 @@ def build():
             if offset < 0 or at + 2 + length > len(raw): raise ValueError("Original language index is outside its file")
             decoded[key] = raw[at + 2:at + 2 + length].decode("utf8")
         for key, value in decoded.items(): all_entries.setdefault(key, value)  # Original first reader wins.
-        target = ROOT / "unity/Assets/StreamingAssets/Map13/NativeText" / (name + "-zh_CN.bytes")
-        write(target, raw); meta(target); outputs.append(target)
+        target = ROOT / "unity/Assets/StreamingAssets/Localization" / (name + "-zh_CN.bytes")
+        write(target, raw)
+        if not Path(str(target) + ".meta").exists(): meta(target)
+        outputs.append(target)
         files.append(dict(name=name, location=location, path=source_path(target), sha256=sha(raw), bytes=len(raw), md5=record["hash"], entries=count, source=origin, bundle=bundle))
     # Independent per-key reference values for the exact original world-label and culture paths.
     keys = set(re.findall(r'"([A-Za-z_][A-Za-z0-9_]*)"', (framework / "Framework/CultureTimeSpanArg.cs").read_text(encoding="utf8")))
@@ -99,7 +101,7 @@ def build():
     target = ROOT / "unity/Assets/Official/World/Map/13/Source/native-label-language.json"
     write(target, encode(dict(files=files, texts=[dict(key=k, value=v) for k, v in reference.items()], samples=samples, hashes=[dict(text=s, seed=str(seed), value=str(xxhash.xxh64_intdigest(s.encode(), seed=seed))) for s in vectors for seed in [0, 123, 2**64-1]])))
     meta(target); outputs.append(target)
-    for folder in [OFFLINE, ROOT / "unity/Assets/StreamingAssets/Map13", ROOT / "unity/Assets/StreamingAssets/Map13/NativeText"]:
+    for folder in [OFFLINE, ROOT / "unity/Assets/StreamingAssets/Localization"]:
         import_meta(folder, "DefaultImporter", folder=True)
     path = OFFLINE / "Zjcs.Offline.World.NativeLabelResources.asmdef"
     write(path, encode(dict(name="Zjcs.Offline.World.NativeLabelResources", autoReferenced=True)))

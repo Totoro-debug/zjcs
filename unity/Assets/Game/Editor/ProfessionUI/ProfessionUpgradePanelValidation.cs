@@ -233,10 +233,10 @@ namespace Zjcs.Editor.ProfessionUI
             previousImages = ProfessionImageResourceBridge.Provider; ProfessionImageResourceBridge.Provider = image => loader;
             previousPool = ProfessionGameObjectPoolBridge.Provider; ProfessionGameObjectPoolBridge.Provider = (scope, prefab, parent, world) => Object.Instantiate(prefab, parent, world);
             previousLanguage = WorldMultiLanguageText.Localize;
-            string languageRoot = Path.Combine(Application.streamingAssetsPath, "Map13/NativeText");
+            string languageRoot = Path.Combine(Application.streamingAssetsPath, "Localization");
             string launchPath = Path.Combine(languageRoot, "launch-zh_CN.bytes"), gamePath = Path.Combine(languageRoot, "game-zh_CN.bytes");
-            CheckBinary(launchPath, "a068ee47db184c96c8923172a104ed90b37f72e2b4adb5d73211d894d7ec9001");
-            CheckBinary(gamePath, "7e8be8308de8c611097b37b116c697510827379b1d6f7aca99949d1e05832f24");
+            CheckBinary(launchPath, "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365");
+            CheckBinary(gamePath, "2c702b912d9a7c18125af79c25a3aa9d28ffe120c1c12a44da80acf570f22e2f");
             launchLanguage = new LocalizationBinaryFileReader(launchPath); gameLanguage = new LocalizationBinaryFileReader(gamePath);
             WorldMultiLanguageText.Localize = key => launchLanguage.TryGetTextByKey(key, out var text) || gameLanguage.TryGetTextByKey(key, out text) ? text : key;
             fonts = new FontAssetFontService(loader, AssetDatabase.LoadAssetAtPath<OfflineProfessionFontConfig>(font.config_asset).Deserialize); fonts.Initialize();

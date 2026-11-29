@@ -1,0 +1,107 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "catalog": {
+    "path": "unity/Assets/Game/Resources/Dungeons/dungeons-runtime.json",
+    "sha256": "885b2e40f3bcb509ea26855f0024e7d3055c842a0280afdd0e5b9db18fdfd24a"
+  },
+  "enum": {
+    "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/DailyDungeonDifficulty.cs",
+    "sha256": "4dd0d86ee4569eb20f0f1bbdb068c3354ef3490a9535b95afcf7c1d345bf3bfd"
+  },
+  "language_inputs": {
+    "wwisebnk_assets_launch_config_binary_language_zh_cn_text_g_bytes.rawfile": {
+      "origin": "apk_zip",
+      "apk_entry": "assets/yoo/WwiseBnk/495eff606d09ccff377d3b54ba4c1bc4.rawfile",
+      "manifest": "911_156995",
+      "apk_manifest": "895_156822",
+      "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+      "raw_size": 5556,
+      "raw_sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365",
+      "sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365"
+    },
+    "wwisebnk_assets_config_binary_language_zh_cn_text_g_bytes.rawfile": {
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/WwiseBnk/70b7320eb60b7ed662804cf712d4ea53.rawfile",
+      "manifest": "911_156995",
+      "size": 5862572,
+      "sha256": "2c702b912d9a7c18125af79c25a3aa9d28ffe120c1c12a44da80acf570f22e2f"
+    }
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/StreamingAssets/Dungeons/UI/result-bindings.json",
+      "sha256": "c29ad29c9bbbcbb01f0da65f3e09477baa308153da670fe09aa5ffe81c8932ff"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonUiBindingModule.cs",
+      "sha256": "0cab368ab997da33688205441baadaee4a4cec27f6686d4af2bd87c68b2cbcb5"
+    },
+    {
+      "path": "unity/Assets/StreamingAssets/Localization/launch-zh_CN.bytes",
+      "sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365"
+    },
+    {
+      "path": "unity/Assets/StreamingAssets/Localization/launch-zh_CN.bytes.meta",
+      "sha256": "b55c420940425df0894c3131fb59ce734abcf23e64432430e4232771cd0ca864"
+    },
+    {
+      "path": "unity/Assets/StreamingAssets/Localization/game-zh_CN.bytes",
+      "sha256": "2c702b912d9a7c18125af79c25a3aa9d28ffe120c1c12a44da80acf570f22e2f"
+    },
+    {
+      "path": "unity/Assets/StreamingAssets/Localization/game-zh_CN.bytes.meta",
+      "sha256": "d940f6c539bdc4b3951823bdcf06a3f3b01f9a30ba2b904837ae546b8dbb8f66"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/World/NativeLabelResources/LocalLanguageFiles.cs",
+      "sha256": "0b5ffe9d80c330278eed87a9e3ea8ffd613cd93920067384f90614314f91058b"
+    },
+    {
+      "path": "unity/Assets/StreamingAssets/Localization.meta",
+      "sha256": "bf8ce6e4f8896ad455187d7e048f15daba5780c056b4328d9378a51a5344637b"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/Source/native-label-language.json",
+      "sha256": "9f54d87036590975d059c7bc0d7a722749e2e39a3a1734b992d0581d591ca326"
+    }
+  ],
+  "retired_language_files": [
+    {
+      "path": "unity/Assets/StreamingAssets/Map13/NativeText/launch-zh_CN.bytes",
+      "sha256": "a068ee47db184c96c8923172a104ed90b37f72e2b4adb5d73211d894d7ec9001"
+    },
+    {
+      "path": "unity/Assets/StreamingAssets/Map13/NativeText/launch-zh_CN.bytes.meta",
+      "sha256": "b55c420940425df0894c3131fb59ce734abcf23e64432430e4232771cd0ca864"
+    },
+    {
+      "path": "unity/Assets/StreamingAssets/Map13/NativeText/game-zh_CN.bytes",
+      "sha256": "7e8be8308de8c611097b37b116c697510827379b1d6f7aca99949d1e05832f24"
+    },
+    {
+      "path": "unity/Assets/StreamingAssets/Map13/NativeText/game-zh_CN.bytes.meta",
+      "sha256": "d940f6c539bdc4b3951823bdcf06a3f3b01f9a30ba2b904837ae546b8dbb8f66"
+    }
+  ],
+  "generator": {
+    "path": "scripts/prepare_current_dungeon_titles.py",
+    "sha256": "8f1511f81a802bdc90e9356dc396f16985525f013892973af8454bf84b6ec90b"
+  },
+  "scope": "Exact current localized result titles for every configured dungeon difficulty; retained result layout and behaviour keep their recorded source.",
+  "installer": {
+    "path": "scripts/install_current_dungeon_titles.py",
+    "sha256": "d59d04254b20408e5183c9cf081d1f747fa6f0e72d58a065f33640da175e3393"
+  },
+  "validation": {
+    "fixture": {
+      "path": "scripts/fixtures/current_dungeon_titles_validation.cs",
+      "sha256": "30973293f456faba0391f00900cb81f2a195164c2f9bd603ffc46aa4801318dc"
+    },
+    "preparer": {
+      "path": "scripts/prepare_current_dungeon_titles_validation.py",
+      "sha256": "44fdea173f9418983db2455f2888064956884c02d2aabb9f1ce2dfbd966ae817"
+    },
+    "scope": "Actual result lookup and original shared binary language reads; current region/culture reference text, hash vectors and long UTF8 buffers."
+  }
+}

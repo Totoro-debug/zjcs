@@ -115,7 +115,7 @@ def main():
      for relative in ('Assets/Spine.meta','Assets/Spine/Runtime.meta'):
       shutil.copy2(source/relative,project/relative)
     shutil.copytree(source/'Packages',project/'Packages',dirs_exist_ok=args.refresh)
-    shutil.copytree(source/'Assets/StreamingAssets/Map13/NativeText',project/'Assets/StreamingAssets/Map13/NativeText',dirs_exist_ok=args.refresh)
+    shutil.copytree(source/'Assets/StreamingAssets/Localization',project/'Assets/StreamingAssets/Localization',dirs_exist_ok=args.refresh)
     settings=project/'ProjectSettings';settings.mkdir(exist_ok=args.refresh)
     for n in ['ProjectVersion.txt','ProjectSettings.asset','TagManager.asset']:shutil.copy2(source/'ProjectSettings'/n,settings/n)
     print('Prepared isolated actual minimap coordinator:',len(selected),'assemblies,',len(seen),'original assets',flush=True)

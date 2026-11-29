@@ -126,9 +126,9 @@ namespace Zjcs.Editor.ProfessionUI
             ValidateNative();
             var config = AssetDatabase.LoadAssetAtPath<TextAsset>(fixture.config); tables = JsonUtility.FromJson<Tables>(config.text);
             Require(tables.prop_cfg.Length == 352 && tables.entry.Length == 891, "complete original property/entry tables");
-            var languageRoot = Path.Combine(Application.streamingAssetsPath, "Map13/NativeText");
-            HashFile(Path.Combine(languageRoot, "launch-zh_CN.bytes"), "a068ee47db184c96c8923172a104ed90b37f72e2b4adb5d73211d894d7ec9001");
-            HashFile(Path.Combine(languageRoot, "game-zh_CN.bytes"), "7e8be8308de8c611097b37b116c697510827379b1d6f7aca99949d1e05832f24");
+            var languageRoot = Path.Combine(Application.streamingAssetsPath, "Localization");
+            HashFile(Path.Combine(languageRoot, "launch-zh_CN.bytes"), "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365");
+            HashFile(Path.Combine(languageRoot, "game-zh_CN.bytes"), "2c702b912d9a7c18125af79c25a3aa9d28ffe120c1c12a44da80acf570f22e2f");
             text = new LocalizationBinaryTextService(new Language(), null, new ILanguageTextDataProvider[] { new LaunchLanguageBinaryTextDataProvider("Assets/Launch/") }, new LocalLanguageFiles(Application.streamingAssetsPath));
             text.AddDataProvider(new GameLanguageBinaryTextDataProvider("Assets/Config/")); LanguageManager.Initialize(text);
             var catalog = Object.Instantiate(AssetDatabase.LoadAssetAtPath<OfflineProfessionImageCatalog>(fixture.catalog));

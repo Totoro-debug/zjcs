@@ -33,7 +33,7 @@ def prepare(work):
         target=project/'Assets/StreamingAssets/Dungeons/UI'/name;target.parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(staged[(BASE/name).relative_to(ROOT).as_posix()],target)
     for name in ('launch-zh_CN.bytes','game-zh_CN.bytes'):
-        relative=Path('Assets/StreamingAssets/Map13/NativeText')/name;target=project/relative;target.parent.mkdir(parents=True,exist_ok=True)
+        relative=Path('Assets/StreamingAssets/Localization')/name;target=project/relative;target.parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(ROOT/'unity'/relative,target)
     prefabs=[ROOT/'unity/Assets/Game/Resources/Travel/884_156692/TravelNotesPanel.prefab']
     folder=ROOT/'unity/Assets/Game/Resources/Dungeons/UI/884_156692'

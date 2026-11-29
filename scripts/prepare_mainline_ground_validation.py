@@ -70,8 +70,8 @@ def main():
         pending.extend((source / 'Assets/Game/Resources/Map13/Native').glob('*.json'))
         # Original label data is installed under separate native Resources roots.
         pending.extend(source.glob('Assets/Official/World/Map/13/**/Resources/Map13/Native/region-label-data.json'))
-        shutil.copytree(source / 'Assets/StreamingAssets/Map13/NativeText',
-            project / 'Assets/StreamingAssets/Map13/NativeText')
+        shutil.copytree(source / 'Assets/StreamingAssets/Localization',
+            project / 'Assets/StreamingAssets/Localization')
     if labels:
         pending.append(source / 'Assets/Game/Resources/Map16/Native/region-label-data.json')
     else:

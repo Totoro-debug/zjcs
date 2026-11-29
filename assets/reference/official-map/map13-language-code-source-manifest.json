@@ -265,32 +265,36 @@
     {
       "name": "launch",
       "location": "Assets/Launch/Config/Binary/Language/zh_CN/text.g.bytes",
-      "path": "unity/Assets/StreamingAssets/Map13/NativeText/launch-zh_CN.bytes",
-      "sha256": "a068ee47db184c96c8923172a104ed90b37f72e2b4adb5d73211d894d7ec9001",
-      "bytes": 5532,
-      "md5": "a373f2acc39aeb5c4560f1456879b997",
+      "path": "unity/Assets/StreamingAssets/Localization/launch-zh_CN.bytes",
+      "sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365",
+      "bytes": 5556,
+      "md5": "495eff606d09ccff377d3b54ba4c1bc4",
       "entries": 108,
       "source": {
         "origin": "apk_zip",
-        "apk_entry": "assets/yoo/WwiseBnk/a373f2acc39aeb5c4560f1456879b997.rawfile",
-        "apk_sha256": "ea17b42477a2ee097837753cb96c2b71f6926c2fbc673bbff547a52707fcc0b9"
+        "apk_entry": "assets/yoo/WwiseBnk/495eff606d09ccff377d3b54ba4c1bc4.rawfile",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "raw_size": 5556,
+        "raw_sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365"
       },
       "bundle": "wwisebnk_assets_launch_config_binary_language_zh_cn_text_g_bytes.rawfile"
     },
     {
       "name": "game",
       "location": "Assets/Config/Binary/Language/zh_CN/text.g.bytes",
-      "path": "unity/Assets/StreamingAssets/Map13/NativeText/game-zh_CN.bytes",
-      "sha256": "7e8be8308de8c611097b37b116c697510827379b1d6f7aca99949d1e05832f24",
-      "bytes": 5293307,
-      "md5": "02c0651354843a70513ee448be3350f9",
-      "entries": 100100,
+      "path": "unity/Assets/StreamingAssets/Localization/game-zh_CN.bytes",
+      "sha256": "2c702b912d9a7c18125af79c25a3aa9d28ffe120c1c12a44da80acf570f22e2f",
+      "bytes": 5862572,
+      "md5": "70b7320eb60b7ed662804cf712d4ea53",
+      "entries": 110670,
       "source": {
         "origin": "official_cdn",
-        "url": "https://zhangjcsdl.leiting.com/patch/202610211330871/Android/WwiseBnk/02c0651354843a70513ee448be3350f9.rawfile",
-        "manifest": "871_156598",
-        "size": 5293307,
-        "sha256": "7e8be8308de8c611097b37b116c697510827379b1d6f7aca99949d1e05832f24"
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/WwiseBnk/70b7320eb60b7ed662804cf712d4ea53.rawfile",
+        "manifest": "911_156995",
+        "size": 5862572,
+        "sha256": "2c702b912d9a7c18125af79c25a3aa9d28ffe120c1c12a44da80acf570f22e2f"
       },
       "bundle": "wwisebnk_assets_config_binary_language_zh_cn_text_g_bytes.rawfile"
     }
@@ -583,7 +587,7 @@
     },
     {
       "path": "unity/Assets/Game/Runtime/Offline/World/NativeLabelResources/LocalLanguageFiles.cs",
-      "sha256": "2cf010600582ee06fd541efbb5083a50b485c7a4ce486139258d3d2ab0e5b216",
+      "sha256": "0b5ffe9d80c330278eed87a9e3ea8ffd613cd93920067384f90614314f91058b",
       "meta_sha256": "e04f237ff8a3cd81873fd9f4c90fcc19c5a550bc94ea7ec0233013786ba374d9"
     },
     {
@@ -593,18 +597,8 @@
     },
     {
       "path": "unity/Assets/Official/World/Map/13/Source/native-label-language.json",
-      "sha256": "e88c4db3b476f650024c1dc9f05b26f9637b5dc7990e17816f03f4d681c87d06",
+      "sha256": "9f54d87036590975d059c7bc0d7a722749e2e39a3a1734b992d0581d591ca326",
       "meta_sha256": "53f14cb56f4a04272bb2384a28df12e65a519243d78a0e8c0b68c5fc96ac7f13"
-    },
-    {
-      "path": "unity/Assets/StreamingAssets/Map13/NativeText/game-zh_CN.bytes",
-      "sha256": "7e8be8308de8c611097b37b116c697510827379b1d6f7aca99949d1e05832f24",
-      "meta_sha256": "5bb0bb14eba41706a51bc3e984d9eb61cd05cd976669a3c97e8925ca69380a2d"
-    },
-    {
-      "path": "unity/Assets/StreamingAssets/Map13/NativeText/launch-zh_CN.bytes",
-      "sha256": "a068ee47db184c96c8923172a104ed90b37f72e2b4adb5d73211d894d7ec9001",
-      "meta_sha256": "fc9ac15a484d9e301ee3c46e8847c260e2d255cecd4a58611637b461f2be8878"
     }
   ],
   "generator": {
@@ -624,5 +618,6 @@
   "operation": "Port original binary localization service/reader, original XXHash64, manager, all ten supported culture number/text/date formatters and culture argument branches. Preserve provider order, duplicate index overwrite, UTF8/length/buffer/seek/disposal, raw missing-key return, replacement and language reload order. Replace logging and raw-file handle type only; explicit local leases bind byte-identical packaged current rawfiles to original locations. Extract the pure original GetMissingKeyText function used by the binary service; CSV loading is outside this binary path.",
   "limitations": [
     "Formal map label/world services and global settings persistence remain unbound. This payload binds the selected official Chinese release files; other-language files are not claimed packaged."
-  ]
+  ],
+  "current_shared_localization": "assets/reference/dungeon-ui/current-titles-source-manifest.json"
 }

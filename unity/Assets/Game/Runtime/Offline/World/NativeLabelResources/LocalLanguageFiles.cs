@@ -19,7 +19,7 @@ namespace Zjcs.Offline.World.NativeLabelResources
         private readonly IReadOnlyDictionary<string, string> bindings;
         public LocalLanguageFiles(string streamingAssetsPath)
         {
-            string root = Path.Combine(streamingAssetsPath, "Map13", "NativeText");
+            string root = Path.Combine(streamingAssetsPath, "Localization");
             bindings = new Dictionary<string, string>(StringComparer.Ordinal)
             {
                 { "Assets/Launch/Config/Binary/Language/zh_CN/text.g.bytes", Path.Combine(root, "launch-zh_CN.bytes") },
