@@ -14,7 +14,7 @@ RECEIPT=ROOT/'assets/reference/dungeon-ui/current-controls-source-manifest.json'
 
 
 def install(work,refresh=False,kind='controls'):
-    if kind not in ('controls','difficulty-tabs'):raise ValueError('Select a reviewed native control family')
+    if kind not in ('controls','difficulty-tabs','arena-rating'):raise ValueError('Select a reviewed native control family')
     receipt=ROOT/('assets/reference/dungeon-ui/current-'+kind+'-source-manifest.json')
     work=work_directory(work);folder=work/('current-dungeon-'+kind);source=OfficialSource()
     proof_path=folder/'source-manifest.json';proof=json.loads(proof_path.read_bytes())
@@ -43,11 +43,22 @@ def install(work,refresh=False,kind='controls'):
     if kind=='difficulty-tabs':
         original.extend(source.prepared_path/'official-code/client-source'/(name+'.cs') for name in
             ('TipDotDailyDungeonAchievementConditionNode','TipDotDailyDungeonCanUnlockDifficultyConditionNode','TipDotDailyDungeonFreeCountCondtionNode'))
+    if kind=='arena-rating':
+        original.append(source.prepared_path/'official-code/client-source/ArenaOpponentCombatRatingInfo.cs')
+        formatter=source.prepared_path/'official-code/framework-firstpass-source/Framework/CultureNumberArg.cs'
+        original.append(formatter)
+        port=ROOT/'unity/Assets/Game/Runtime/Official/World/NativeLabelUI/Framework/CultureNumberArg.cs'
+        official_body=formatter.read_text('utf-8-sig').split('public sealed class CultureNumberArg',1)[1]
+        port_body=port.read_text('utf-8-sig').split('public sealed class CultureNumberArg',1)[1].rstrip()
+        if not port_body.endswith('}') or re.sub(r'\s','',port_body[:-1])!=re.sub(r'\s','',official_body):
+            raise ValueError('Review the current original compact-number argument before reusing its port')
+        compiled_formatter=work/'movement-effects-unity'/port.relative_to(ROOT/'unity')
+        if compiled_formatter.read_bytes()!=port.read_bytes():raise ValueError('Compile the actual compact-number argument port')
     source.verify_code_files(original)
     if not refresh:
         canonical={}
         families=['current-room','current-window','current-fragments','current-leave','current-purchase']
-        if kind=='difficulty-tabs':families.append('current-controls')
+        if kind in ('difficulty-tabs','arena-rating'):families.append('current-controls')
         for name in families:
             document=json.loads((receipt.parent/(name+'-source-manifest.json')).read_bytes())
             for row in document['installed_outputs']:
@@ -86,6 +97,8 @@ def install(work,refresh=False,kind='controls'):
         if kind=='difficulty-tabs':
             for name in ('TipDotDailyDungeonAchievementConditionNode','TipDotDailyDungeonCanUnlockDifficultyConditionNode','TipDotDailyDungeonFreeCountCondtionNode'):
                 code=ROOT/'unity/Assets/Game/Runtime/Official/ProfessionUI'/(name+'.cs');runtime.extend((identity(code),identity(Path(str(code)+'.meta'))))
+        if kind=='arena-rating':
+            code=ROOT/'unity/Assets/Game/Runtime/Official/ProfessionUI/ArenaOpponentCombatRatingInfo.cs';runtime.extend((identity(code),identity(Path(str(code)+'.meta'))))
         installed=dict(proof,original_code=[identity(p) for p in original],reused=reused,validation=identity(validation_path),validation_result=identity(result),
             installation_generator=identity(Path(__file__).resolve()),installed_outputs=[identity(ROOT/r['path']) for r in selected]+metadata+runtime,retire=retire,retired=False)
         receipt.write_bytes((json.dumps(installed,ensure_ascii=False,indent=2)+'\n').replace('\n','\r\n').encode())
@@ -96,9 +109,12 @@ def install(work,refresh=False,kind='controls'):
     for row in installed['installed_outputs']:
         if identity(ROOT/row['path'])!=row:raise ValueError('Installed current control changed')
     installed['retired']=True;installed['installation_generator']=identity(Path(__file__).resolve())
+    installed['validation']=identity(validation_path);installed['validation_result']=identity(result)
     installed['scope']='Current native information button and team-invite tab installed at generic paths with their existing GUIDs. Full hierarchy/component import, layout limits, process-local pointer clicks, grouped selection/callbacks, original animator states and rendering passed. Difficulty-tab achievement graph migration remains separate.'
     if kind=='difficulty-tabs':
         installed['scope']='Current native difficulty-tab templates, complete serialized graph dependencies and three original dungeon condition-node ports installed at generic paths. Native hierarchy/managed types, grouped selection animations and four renders passed. Predicates, query arguments/order, event filters, subscriptions, retained data and clone independence were compared with the verified unmodified current original client sources. Live entry-page graph ownership remains with its host migration.'
+    if kind=='arena-rating':
+        installed['scope']='Current native opponent combat-rating widget and original compact-number text update installed at a generic path. Full hierarchy/component import, source number formatting, repeated refresh, unused rank argument and rendering passed. Original prototype visibility is preserved; a separate isolated render explicitly enables the number slot for inspection. Arena host migration remains separate.'
     receipt.write_bytes((json.dumps(installed,ensure_ascii=False,indent=2)+'\n').replace('\n','\r\n').encode())
     image_path=receipt.parent/'current-images-source-manifest.json';images=json.loads(image_path.read_bytes());existing={r['path'] for r in images['outputs']}
     for row in installed['installed_outputs']:
@@ -110,5 +126,5 @@ def install(work,refresh=False,kind='controls'):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--work',required=True,type=Path)
-    parser.add_argument('--refresh-consumers',action='store_true');parser.add_argument('--kind',choices=('controls','difficulty-tabs'),default='controls')
+    parser.add_argument('--refresh-consumers',action='store_true');parser.add_argument('--kind',choices=('controls','difficulty-tabs','arena-rating'),default='controls')
     args=parser.parse_args();install(args.work.resolve(),args.refresh_consumers,args.kind)

@@ -9,9 +9,10 @@ from prepare_current_battle_hud import identity,work_directory
 
 
 def prepare(work,kind='controls'):
-    if kind not in ('controls','difficulty-tabs'):raise ValueError('Select a reviewed native control family')
-    title='Controls' if kind=='controls' else 'DifficultyTabs';slug=kind.replace('-','_')
+    if kind not in ('controls','difficulty-tabs','arena-rating'):raise ValueError('Select a reviewed native control family')
+    title={'controls':'Controls','difficulty-tabs':'DifficultyTabs','arena-rating':'ArenaRating'}[kind];slug=kind.replace('-','_')
     work=work_directory(work);folder=work/('current-dungeon-'+kind);project=work/'movement-effects-unity'
+    (work/('dungeon-'+kind+'-result.json')).write_text(json.dumps(dict(passed=False,pending=True))+'\n',encoding='utf-8')
     receipt=folder/'source-manifest.json';proof=json.loads(receipt.read_bytes());rows={r['path']:r for r in proof['outputs']}
     canonical={};aliases={};isolated={};compiled=[]
     for name in ('window-validation-inputs.json','room-validation-inputs.json'):
@@ -45,6 +46,10 @@ def prepare(work,kind='controls'):
         shutil.copyfile(source,target);shutil.copyfile(Path(str(source)+'.meta'),Path(str(target)+'.meta'))
         runtime.append(dict(source=identity(source),compiled=identity(target)))
     reference=None
+    if kind=='arena-rating':
+        source=ROOT/'unity/Assets/Game/Runtime/Official/ProfessionUI/ArenaOpponentCombatRatingInfo.cs';target=project/source.relative_to(ROOT/'unity')
+        shutil.copyfile(source,target);shutil.copyfile(Path(str(source)+'.meta'),Path(str(target)+'.meta'))
+        runtime.append(dict(source=identity(source),compiled=identity(target)))
     if kind=='difficulty-tabs':
         for name in ('TipDotDailyDungeonAchievementConditionNode','TipDotDailyDungeonCanUnlockDifficultyConditionNode','TipDotDailyDungeonFreeCountCondtionNode'):
             source=ROOT/'unity/Assets/Game/Runtime/Official/ProfessionUI'/(name+'.cs');target=project/source.relative_to(ROOT/'unity')
@@ -102,4 +107,4 @@ def prepare(work,kind='controls'):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--work',required=True,type=Path)
-    parser.add_argument('--kind',choices=('controls','difficulty-tabs'),default='controls');args=parser.parse_args();prepare(args.work.resolve(),args.kind)
+    parser.add_argument('--kind',choices=('controls','difficulty-tabs','arena-rating'),default='controls');args=parser.parse_args();prepare(args.work.resolve(),args.kind)

@@ -86,7 +86,9 @@ def stage(work,*,names=NAMES,folder_name='current-dungeon-controls',resources=Co
             if isinstance(item,dict):binding.replace(item)
         for relative,token,item in binding.queue:
             raw=native_bytes(binding.replace(item)) if isinstance(item,dict) else item
-            family='Controls' if folder_name=='current-dungeon-controls' else 'DifficultyTabs'
+            family={'current-dungeon-controls':'Controls',
+                    'current-dungeon-difficulty-tabs':'DifficultyTabs',
+                    'current-dungeon-arena-rating':'ArenaRating'}[folder_name]
             target='unity/Assets/Official/Dungeons/'+family+'/'+relative.as_posix();write(target,raw)
             kind,={r['type'] for r in binding.proof.values() if r.get('guid')==token}
             file_id={'Material':2100000,'Shader':4800000,'AnimationClip':7400000,'MonoBehaviour':11400000,'Texture2D':2800000,'Sprite':21300000,'AnimatorController':9100000,'AnimatorOverrideController':22100000,'TipDotGraphConditionNode':11400000}.get(kind)
