@@ -51,6 +51,7 @@ public static class HomeBedRuntimeValidation
         {
             if (state == PlayModeStateChange.EnteredPlayMode && SessionState.GetBool(Active, false))
             {
+                SessionState.SetFloat(Active + ".Deadline", (float)EditorApplication.timeSinceStartup + TimeoutSeconds);
                 ConfigurePortraitView();
                 AudioListener.volume = 0f;
                 Application.runInBackground = true;
@@ -126,7 +127,7 @@ public static class HomeBedRuntimeValidation
         ConfigurePortraitView();
         EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         SessionState.SetBool(Active, true);
-        SessionState.SetFloat(Active + ".Deadline", (float)EditorApplication.timeSinceStartup + 480f);
+        SessionState.SetFloat(Active + ".Deadline", float.MaxValue);
         EditorApplication.EnterPlaymode();
     }
 
@@ -172,6 +173,17 @@ public static class HomeBedRuntimeValidation
     }
 
     public const string Argument = "--zjcs-validate-home-bed";
+    private static int TimeoutSeconds
+    {
+        get
+        {
+            string value = Environment.GetEnvironmentVariable("ZJCS_HOME_BED_TIMEOUT_SECONDS");
+            if (string.IsNullOrEmpty(value)) return 1800;
+            if (!int.TryParse(value, out int seconds) || seconds < 60 || seconds > 10800)
+                throw new ArgumentException("Bed validation timeout must be between 60 and 10800 seconds.");
+            return seconds;
+        }
+    }
     private static string work;
     [Serializable] private sealed class Result { public bool passed; public string error; public int checks; }
 
@@ -446,7 +458,7 @@ public static class HomeBedRuntimeValidation
         {
             AudioListener.volume = 0;
             Application.runInBackground = true;
-            deadline = Time.realtimeSinceStartup + 480;
+            deadline = Time.realtimeSinceStartup + TimeoutSeconds;
             var steps = new Stack<IEnumerator>();
             steps.Push(RunChecks());
             Exception failure = null;

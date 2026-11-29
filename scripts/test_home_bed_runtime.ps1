@@ -30,7 +30,7 @@ $memory = Get-CimInstance Win32_OperatingSystem
 if ($memory.FreePhysicalMemory -lt 4MB -or $memory.FreeVirtualMemory -lt 8MB) {
     throw 'Not enough available memory to start Unity verification.'
 }
-$names = @('ZJCS_BED_PROJECT','ZJCS_VALIDATION_DIR','ZJCS_REPOSITORY_ROOT','ZJCS_BATTLE_INPUT_AUTOMATION')
+$names = @('ZJCS_BED_PROJECT','ZJCS_VALIDATION_DIR','ZJCS_REPOSITORY_ROOT','ZJCS_BATTLE_INPUT_AUTOMATION','ZJCS_HOME_BED_TIMEOUT_SECONDS')
 $previous = @{}
 foreach ($name in $names) { $previous[$name] = [Environment]::GetEnvironmentVariable($name) }
 function Wait-BedValidationProcess($Process, [string]$Log) {
@@ -49,6 +49,7 @@ try {
     $env:ZJCS_VALIDATION_DIR = $work
     $env:ZJCS_REPOSITORY_ROOT = $repository
     $env:ZJCS_BATTLE_INPUT_AUTOMATION = '1'
+    $env:ZJCS_HOME_BED_TIMEOUT_SECONDS = [string]($TimeoutMinutes * 60)
     if ($PSCmdlet.ParameterSetName -eq 'Editor') {
         $importLog = Join-Path $work 'import.log'
         $process = Start-UnityOnInternalDisplay -Editor $executable -ArgumentList @(
