@@ -36,7 +36,7 @@ def bindings(name: str) -> dict[str, str]:
                            (ROOT / name).read_text(encoding="utf-8"), re.M))
 
 
-def prepare() -> dict:
+def prepare(retained: dict | None = None) -> dict:
     character, combat = bindings(CHARACTER), bindings(COMBAT)
     inputs = []
     for target_field, source_field, filename in BINDINGS:
@@ -60,7 +60,8 @@ def prepare() -> dict:
                      "reuse CalcSkillPassiveProps, with original rank, effective slot level and SubRank inputs. "
                      "No source payload or expected payload hash is changed.",
         "inputs": inputs,
-        "original_code": [identity(original + name + ".cs")
+        "original_code": retained["original_code"] if retained is not None else
+                         [identity(original + name + ".cs")
                           for name in ("SkillPropChunck", "BattleFormulaHandler", "BattleFormula")],
         "selected_scope": identity("assets/reference/battle-rules/first-promotion-growth-source-manifest.json", normalize_text=True),
         "output_binding": identity(CHARACTER, normalize_text=True),
@@ -70,10 +71,29 @@ def prepare() -> dict:
     }
 
 
+def verify_recorded(retained: dict | None = None) -> dict:
+    if retained is None:
+        retained = json.loads(RECEIPT.read_text(encoding="utf-8"))
+    current = prepare(retained)
+    # Verify the actual six field/GUID pairs and complete payload identities.
+    # Other character-catalog fields belong to their respective modules.
+    for field in ("inputs", "selected_scope", "binding_preparation", "runtime_entry"):
+        if current[field] != retained[field]:
+            raise ValueError("Recorded passive binding scope differs: " + field)
+    return current
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--record", action="store_true")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--record", action="store_true")
+    modes.add_argument("--recorded-history", action="store_true",
+                       help="verify retained payloads and field bindings without rechecking the historical decompilation")
     args = parser.parse_args()
+    if args.recorded_history:
+        verify_recorded()
+        print("Recorded passive bindings verified: six identical TextAssets and three retained payload hashes; historical code identities reused, not redecoded.")
+        return
     receipt = prepare()
     if args.record:
         RECEIPT.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

@@ -1,7 +1,10 @@
+param([switch]$RecordedHistory)
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'combat_sources.ps1')
 $root = Split-Path -Parent $PSScriptRoot
-& python (Join-Path $PSScriptRoot 'prepare_skill_passive_property_bindings.py')
+$bindingArguments=@((Join-Path $PSScriptRoot 'prepare_skill_passive_property_bindings.py'))
+if($RecordedHistory){$bindingArguments+='--recorded-history'}
+& python @bindingArguments
 if ($LASTEXITCODE -ne 0) { throw 'Official passive property inputs failed verification.' }
 $inputs = Join-Path $root 'unity/Assets/Official/Combat'
 Add-Type -Path (@(Get-FightCombatSources) + (Join-Path $PSScriptRoot 'fixtures/battle_block_awareness_boundary_harness.cs'))
