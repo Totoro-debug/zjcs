@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$ProjectPath,
-    [ValidateSet('View','Content','Native','Catalog','Actors','Session','Icons')][string]$Scenario = 'View',
+    [ValidateSet('View','Content','Native','Catalog','Actors','Session','Icons','Window')][string]$Scenario = 'View',
     [string]$NativeStagePath,
     [string]$Editor = 'D:/Tool/Unity/Editor/Unity.exe',
     [ValidateRange(1,180)][int]$TimeoutMinutes = 15
@@ -35,7 +35,7 @@ try {
         if (-not $NativeStagePath) { throw 'Native validation requires its staged source manifest.' }
         $env:ZJCS_DECORATION_NATIVE_STAGE = [IO.Path]::GetFullPath($NativeStagePath)
     }
-    $graphics = if ($Scenario -eq 'Icons') { '-force-d3d11' } else { '-nographics' }
+    $graphics = if ($Scenario -in @('Icons','Window')) { '-force-d3d11' } else { '-nographics' }
     $process = Start-UnityOnInternalDisplay -Editor $Editor -ArgumentList @(
         '-batchmode',$graphics,'-muteAudio','-job-worker-count','2','-gc-helper-count','2',
         '-projectPath',('"'+$project+'"'),'-executeMethod',($validationClass + '.Run'),
