@@ -50,7 +50,7 @@ namespace Zjcs.Offline.World
 
     public sealed class DailyDungeonAchievementRules
     {
-        private const string ExpectedManifest = "854_156383";
+        private const string ExpectedManifest = "911_156995";
         private readonly DailyDungeonAchievementMilestone[] milestones;
 
         private DailyDungeonAchievementRules(DailyDungeonAchievementMilestone[] values)
@@ -69,36 +69,61 @@ namespace Zjcs.Offline.World
                 throw new InvalidDataException("Official daily dungeon achievement rules failed validation.");
 
             DailyDungeonAchievementDefinition[] rows = document.Rows;
-            DailyDungeonAchievementDefinition[] seeds = rows.Where(value => value != null && value.CycleCount > 0).ToArray();
-            DailyDungeonAchievementDefinition[] cycles = rows.Where(value => value != null && value.CycleIncrement > 0)
-                .OrderBy(value => value.Id).ToArray();
-            if (seeds.Length != 1 || cycles.Length == 0)
-                throw new InvalidDataException("Official daily dungeon achievement cycle rows are missing or ambiguous.");
-
-            var result = new List<DailyDungeonAchievementMilestone>();
-            foreach (DailyDungeonAchievementDefinition row in rows.Where(value => value != null
-                    && value.CycleCount == 0 && value.CycleIncrement == 0)
-                .OrderBy(value => value.Id))
-                result.Add(Create(result.Count, row, row.RequiredCount));
-
-            DailyDungeonAchievementDefinition seed = seeds[0];
-            int requiredCount = seed.RequiredCount;
-            result.Add(Create(result.Count, seed, requiredCount));
-            int cycleLength = checked(seed.CycleCount * cycles.Length);
-            if (cycleLength > 10000)
-                throw new InvalidDataException("Official daily dungeon achievement cycle is unexpectedly large.");
-            for (int index = 0; index < cycleLength; index++)
-            {
-                DailyDungeonAchievementDefinition row = cycles[index % cycles.Length];
-                requiredCount = checked(requiredCount + row.CycleIncrement);
-                result.Add(Create(result.Count, row, requiredCount));
-            }
+            var result = ExpandCurrentRows(rows);
             if (result.Count < 5 || result.Any(value => value.RequiredCount <= 0
                 || value.Rewards.Count == 0 || value.Rewards.Any(reward => reward == null
                     || reward.ItemId <= 0 || reward.Count <= 0)))
                 throw new InvalidDataException("Official daily dungeon achievement milestones are invalid.");
             return new DailyDungeonAchievementRules(result.ToArray());
         }
+
+        private static List<DailyDungeonAchievementMilestone> ExpandCurrentRows(DailyDungeonAchievementDefinition[] rows)
+        {
+            // AchievementRawInfoParser.BuildSegments: CycleCount belongs to the
+            // first increment row; the previous segment supplies its base count.
+            var result = new List<DailyDungeonAchievementMilestone>();
+            var increments = new List<DailyDungeonAchievementDefinition>();
+            int cycleCount = 0;
+            foreach (DailyDungeonAchievementDefinition row in rows.OrderBy(value => value.Id))
+            {
+                if (row == null) throw new InvalidDataException("Original dungeon achievement row is missing.");
+                if (row.CycleIncrement == 0)
+                {
+                    if (row.CycleCount > 0) throw new InvalidDataException("A single achievement cannot open a cycle.");
+                    FlushCycle();
+                    result.Add(Create(result.Count, row, row.RequiredCount));
+                    continue;
+                }
+                if (row.CycleIncrement < 0) throw new InvalidDataException("Original dungeon achievement increment is invalid.");
+                if (row.CycleCount > 0)
+                {
+                    FlushCycle();
+                    if (result.Count == 0) throw new InvalidDataException("An achievement cycle requires its preceding base.");
+                    cycleCount = row.CycleCount;
+                }
+                else if (increments.Count == 0) throw new InvalidDataException("An achievement increment has no cycle opener.");
+                increments.Add(row);
+            }
+            FlushCycle();
+            return result;
+
+            void FlushCycle()
+            {
+                if (increments.Count == 0) return;
+                int length = checked(cycleCount * increments.Count);
+                if (checked(result.Count + length) > 1048575)
+                    throw new InvalidDataException("Original achievement cycle exceeds its index space.");
+                int count = result[result.Count - 1].RequiredCount;
+                for (int index = 0; index < length; index++)
+                {
+                    DailyDungeonAchievementDefinition row = increments[index % increments.Count];
+                    count = checked(count + row.CycleIncrement);
+                    result.Add(Create(result.Count, row, count));
+                }
+                increments.Clear();
+            }
+        }
+
 
         public IReadOnlyList<DailyDungeonAchievementMilestone> Visible(long progress,
             IEnumerable<int> claimedIndexes, int showCount = 5, bool showReceived = false)

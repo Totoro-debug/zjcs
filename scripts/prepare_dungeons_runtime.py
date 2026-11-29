@@ -45,10 +45,7 @@ def condition_record(class_id: int, value: dict) -> dict:
     }
 
 
-def build() -> dict:
-    dungeons = json.loads(INPUTS[0].read_text(encoding="utf-8"))
-    rules = json.loads(INPUTS[1].read_text(encoding="utf-8"))
-    battle_stages = json.loads(INPUTS[2].read_text(encoding="utf-8"))
+def build_payload(dungeons: dict, rules: dict, battle_stages: dict, manifest: str) -> dict:
     battle_rows = dungeons["tables"]["daily_dungeon_battle"]
     condition_ids = set()
     for row in battle_rows:
@@ -336,7 +333,7 @@ def build() -> dict:
                 raise ValueError("Official dungeon formation differs from stage wave " + str(stage["id"]))
 
     payload = {
-        "manifest": SOURCE_MANIFEST,
+        "manifest": manifest,
         "settings": dict(rules["game_settings"]["DailyDungeonSetting"],
                          SuppressUnlockRank=rules["game_settings"]["SuppressUnlockRank"]),
         "dungeons": battle_output,
@@ -352,6 +349,11 @@ def build() -> dict:
             {"id": key, "values": level_numbers[key]} for key in sorted(level_number_ids)
         ],
     }
+    return payload
+
+
+def build() -> dict:
+    payload = build_payload(*(json.loads(path.read_text(encoding="utf-8")) for path in INPUTS), SOURCE_MANIFEST)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     encoded = (json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
     OUTPUT.write_bytes(encoded)
@@ -366,11 +368,11 @@ def build() -> dict:
             "bytes": len(encoded), "sha256": hashlib.sha256(encoded).hexdigest(),
         },
         "rows": {
-            "dungeons": len(battle_output), "maps": len(map_output),
-            "rooms": len(room_output), "conditions": len(condition_output),
-            "stages": len(stage_output),
-            "battleScenes": len(battle_scene_output),
-            "formations": len(formation_output),
+            "dungeons": len(payload["dungeons"]), "maps": len(payload["maps"]),
+            "rooms": len(payload["rooms"]), "conditions": len(payload["conditions"]),
+            "stages": len(payload["stages"]),
+            "battleScenes": len(payload["battleScenes"]),
+            "formations": len(payload["formations"]),
             "rewardRules": len(payload["rewardRules"]),
             "randomEquipmentPools": len(payload["randomEquipmentPools"]),
         },

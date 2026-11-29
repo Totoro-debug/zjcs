@@ -1,45 +1,4117 @@
 {
-  "manifest": "854_156383",
-  "inputs": [
-    {
-      "path": "assets/official/dungeons.json",
-      "bytes": 1981351,
-      "sha256": "ac63fe9560baf33cc99c262fb9c45e5f40687eaad3b4cad5cbb1f9f608085e76"
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "recovery": {
+    "manifest": "911_156995",
+    "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+    "inputs": [
+      {
+        "path": "assets/reference/official-map/current-resource-preparation-source-manifest.json",
+        "sha256": "d97e82950569ab121189c4b90f60dffd3274901f05410740988050c62947202d"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-data/tables.json",
+        "sha256": "570e9ad783c50535e2a8bcfc8843e55fef6785ba980e21a1bf6d4bc182da542e"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-data/daily_dungeon_battle.g.bytes",
+        "sha256": "a9b8a0f96ca83686da7411e49b8e2b44592fbb86a7c78feacbd043359c161b8b"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-data/daily_dungeon_map_group.g.bytes",
+        "sha256": "9cb2621f1f36848add6d35a40c96c76ea0939c2cc7039cf47d3378ad1d8d7dc5"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-data/daily_dungeon_room.g.bytes",
+        "sha256": "dd4cf5f81449b665567818e1737cd58a0e2281f37b0361a87e04748b5ed38bb5"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-data/conditions.g.bytes",
+        "sha256": "33153380ba779b1a207c3e140df5e51fb8ebc4f5959076997d2a060ebe5598c9"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-data/stage.g.bytes",
+        "sha256": "89afeea754f7c66e526931af6cc27836b20fb59b6aa7bd420ce3b83ee8c0f5c2"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-data/stage_monster_array.g.bytes",
+        "sha256": "d55afa7dc69899f769ec78e6050f4b3e575b6591f41cedaffc1068444aea3f96"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-data/reward_rule.g.bytes",
+        "sha256": "7a2da753b8d9ad1e6c39a1349a5a322b15fa878fbf535c8ad2114363a815826d"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-data/level_number.g.bytes",
+        "sha256": "930be69350f1d2ac93d93fd2d2356080dae03ee6c7f1f956bb88a767ca1e8150"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-data/random_reward.g.bytes",
+        "sha256": "ae26d48fd831e704adccd0dc73704b00f90b7ecfcbfbf57a9d0f70795d629322"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-data/equip.g.bytes",
+        "sha256": "beb2b76dc8bf5381bb7dac400f2410c94676494da2ab4df3a35a72b22cf3d064"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-data/item.g.bytes",
+        "sha256": "0f777902783fc584a8043fc14a2df8fe0f07bbb3fcd3887e564657c2f17e285d"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-data/game_settings.g.bytes",
+        "sha256": "2e1a3181062eb5a0ebe6bef3adb06ed08b45fac82dbc953a0993d6a8ce9958d8"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-data/achievement.g.bytes",
+        "sha256": "a8c028ebfc3a24ecbebfb47a46b83f2638572b0ec2a9431d9650ce1fc72e4a10"
+      }
+    ],
+    "official_code": [
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/AccountLostDaysCondition.cs",
+        "sha256": "29ff7820054fee727bb4a3933ff7eb5fda8cf91132f6490454a03614371b7592"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/AccumulatedPayCondition.cs",
+        "sha256": "3a5ca398960ee2742f9623d8116ebe31fc3fe22e5a3a7f11ca47962bd71206cf"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/AccumulatedPayStarValueCondition.cs",
+        "sha256": "13811b6d538d95be7118e508b0dd52fa484a1e7a261a740ba27bd87eb986f3ee"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/AchievementRawInfo.cs",
+        "sha256": "c76469d5dcfacc479ff8c3edc10895dde38727a8e900782b43a17c72cf7ca300"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ActivePaySetting.cs",
+        "sha256": "ce162fba3797df7875488dddf71a42189930d61eaec2c3d1ca4edfaebc6f3f0a"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ActivityComebackSetting.cs",
+        "sha256": "a8c9d7780faf61554dcf1517f4174fc6c70691efe599ecca046c88a7923ea12f"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ActivityGachaSetting.cs",
+        "sha256": "1a3e9d40a7cca72097305f4e0390021fd47549b4d094659e22de214b6372c8df"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ActivityGrowthAccelerationSetting.cs",
+        "sha256": "43af5f3d64eaaa21f5e46d0552647e981286f1711916e25a93d316b94c089c8b"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ActivityGrowthFundSetting.cs",
+        "sha256": "6b28811c44155405b52e9ebb557c1ab9179776097795328ab0a777ae077428a9"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ActivityJumpGameSetting.cs",
+        "sha256": "ea216032de01271dfd5528635042abd37a597696b71c3a2c60068ec058f0ff68"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ActivityLiveSignUpCondition.cs",
+        "sha256": "46edcb6663b4c95576a2412f9e89bd3661346e999b23e065ee883f6719999896"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ActivityMatch3GameSetting.cs",
+        "sha256": "4b2baf22637b715685c6f87fce43dbc8e2437aebca74af7aa500aaffc24080b1"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ActivityPayRebateSetting.cs",
+        "sha256": "51c88948a346e156bc7397e3eecab8d0859064fc758403132b1f29c8f106ceec"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ActivitySetting.cs",
+        "sha256": "8f3769714f483f286d456a1e14bc82685777ce226bb8e24d44fd55f6f7367e7c"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/AlwaysCondition.cs",
+        "sha256": "d5525bc8d9c519a74f2ed9d36c4a7ed550a5ccc041c348f1701fc8273b954860"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/AnyDailyDungeonUnlockCondition.cs",
+        "sha256": "1b6abd73ef0eb26afcea8ce058838a41e27662414a3c84b4fd9924875861ffc6"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/AnyMapGoddessActivedCondition.cs",
+        "sha256": "c63423be3c1c9347a38c00824f95e569550ac794053c69949f00abc9eaad2695"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/AppearanceGiftSetting.cs",
+        "sha256": "572f7fc920d38a729c5deed392f58a3814e817fb3dee7f80790b1b494963b480"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ArenaSetting.cs",
+        "sha256": "85f95fa85f3d8450531dfd673f6d710e8f21d2500cc3be120f4d1b3e8c41583d"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/AstrologicalContractChargeRateStage.cs",
+        "sha256": "5f960c2958331e785a3eb0aee5c11e73608a88198dd864e4139aacfbff3abdcf"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/AstrologicalSeasonSetting.cs",
+        "sha256": "a5ecc083e83cd3d364a968492b75f901a638fd393c3174b169814247cd47c442"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/AuctionSetting.cs",
+        "sha256": "fd4f4685176848cc49dfa3e930046ce36b338688ecd955ea7696f01b3fa3226f"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/AwardRetrieveItemCountCondition.cs",
+        "sha256": "31cf62fd19330de9555086d10a111cbf6572ddd385ab69cece7c875c91f8093c"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/AwardRetrieveItemMaxDaysCondition.cs",
+        "sha256": "e9822ec21c48416cddd8489aa40f7b2e20ef705913fc336c8b276e0fd2fbf309"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/AwardRetrieveNpcActionCondition.cs",
+        "sha256": "7525bac31846c8216a58eedc00fe877d386b5ff5a6414121de0a9fd14ccab5a9"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/AwardRetrieveNpcDialogCondition.cs",
+        "sha256": "2d5605e52733e2f2e5e00ba182fd3d83ff5b8ebc8362f1633ab6b5b1b233f233"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/AwardRetrieveSetting.cs",
+        "sha256": "71b826d485fefd2ce86cdabca45cf456536c7fdf79d624aa130c58841425d574"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/BagSetting.cs",
+        "sha256": "5b12db04681b9a9819c9b8ff8f51f7216cdecde9befd8921cf63af1b4a47cacb"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/BattleAISetting.cs",
+        "sha256": "7bbbd83863678f46292c40442a9b99d974bb5f5d01559572a191281781a3ec22"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/BattleRoyaleSetting.cs",
+        "sha256": "a2e10a06e0843e3919e186a0850c79d3fd2cf60652a50881a38dcd66eaf682a5"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/BattleSettings.cs",
+        "sha256": "7a30f57277735b3474263d69da328788fec4bda9d4d454dfdd0e9116940b8f86"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/BBQSetting.cs",
+        "sha256": "2f5a8a4d656bfcbe6b583b96c299b83d9337da85d2c5fdd41d033466ecaa74ff"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/BindEmailSettings.cs",
+        "sha256": "7872b51bb1a66bfc9a751ec614cce23d3a061349979b9829df1ad255942b3ff1"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/BindPhoneSettings.cs",
+        "sha256": "2faa3570a067b5812d3244847fc4d0496238454f5bee7ffe06b03112c0c4db7f"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/BlessLevelSettings.cs",
+        "sha256": "9a4aacb1b8349aefc695c42c6c19c1f5f8241083b65ed00e7d648809623c81f0"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/BulletScreenSetting.cs",
+        "sha256": "f8a1fc7ee597cfec9655121a2dffb7d626284295fc78f619b728533dedf94ab5"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/CanFightMonsterCondition.cs",
+        "sha256": "4002ff851d059397d4378ac4ca863d9ebfd601e6177f28e4ebbb71b6e9b8119a"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/CanGetItemsCondition.cs",
+        "sha256": "d008112b399f9fc2b6bc826c160d3ff007355cadf50f465f79ee3453e07bcd91"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/CelebrationPhotoAlbumPersonalNpcInRangeCondition.cs",
+        "sha256": "6b13155ea9da47c381dec7aac1fa63848ee778a06aa0a7decba4e7b3f064cfc9"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ChallengeStorySetting.cs",
+        "sha256": "22a6f70833e4299fc282ca1464686d9d9c2e1f27348b91b257b65794ca238f40"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ChallengeStorySettingNPCInfo.cs",
+        "sha256": "1c18d2c4ff52983bed2bc6f1ae6f6a0a3218fc5cf796fc45b1ee036696657bd5"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ChangeProfessionSetting.cs",
+        "sha256": "842b865f55217adfe3f6e2684af2c32875a272805dc4c77dba57ea5d1491820f"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ClientVersionUpdateActivitySetting.cs",
+        "sha256": "078432f90fe6069fcd1c3bad425e2a7e11a501108829b3c7f93a44808a06d34c"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/CloudDouDownloadClientSetting.cs",
+        "sha256": "ec27d3d534ebf917dfd55b7a2b8f42680e898138ee1e3851296b686791eb8666"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/CombatRatingOrRankSuppressCondition.cs",
+        "sha256": "2489b23f4cd5aa2e78fdde5668d565f2622d34d35275c09d94f67c76a5613182"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/CommonRetrySetting.cs",
+        "sha256": "0e359b767a53eafd5bbbbcd284f1f9f44c62fd0d410c499f9162f08433213e83"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/CompanionSetting.cs",
+        "sha256": "6622fb86558a5be29db16d46f21c3d435de5935282a0b37ae9eb3d612f97ee77"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/CompositeAndCondition.cs",
+        "sha256": "1a7d5ccf8f1dcf8401e1a46aeb4596bd464f5c8774edc50adcdb4d55b111571c"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/CompositeCondition.cs",
+        "sha256": "7de24926c7cea6aae865e15c8876195bc06e198f3fee2049ec0be8da7db3da6b"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/CompositeOrCondition.cs",
+        "sha256": "b4d4f14990bcc59bb196a4bfcc360df4d38f1142e040ec9015c14211b6530aca"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ConditionInfo.cs",
+        "sha256": "7621ca17ebe2cfa68b441ae7e6c8e370447ae89fab9a0222aaecc2e32161ceb3"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/DailyDungeonBattleInfo.cs",
+        "sha256": "4aeb2842fe2a12f90591e9ff320c48edba0c7e8dc5761ae731afc56a8d046c5f"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/DailyDungeonMapGroupInfo.cs",
+        "sha256": "2b7db658b795d2e937d479ed2af2cdefeb56ec62e3c4c510ef2346cc7a4778e6"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/DailyDungeonPersonalGradeCondition.cs",
+        "sha256": "d92c3d81565d6e9646b206ec6c2ac6253e4896c7b1f40da6598129b125376e2b"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/DailyDungeonRoomInfo.cs",
+        "sha256": "d2b1c8c6ae7e184548fb2671af3b64bedb339bed7d6185dcceaec3a81fd4e1ae"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/DailyDungeonSetting.cs",
+        "sha256": "ebec345f71c8586146e6bb4f6bf9be4c702a7930d20b7414f907986d5fecb3ea"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/DailyDungeonUnlockCondition.cs",
+        "sha256": "aa47920f53f955dfdf8d0ce842565eda78132a9287a1b0ae9d8407d994019dfd"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/DailyDungeonUnlockDifficultyCondition.cs",
+        "sha256": "58c975689ca84ebf5b94de0126965e8a3539d6e62f6f7e5c77e83dd48d922f2d"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/DailySignInfo.cs",
+        "sha256": "3b07198ba3d29b80d4e9035d7b5f55f7484741bff9a8988898ce7da6255b594b"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/DamageTestSetting.cs",
+        "sha256": "106c2e0c89c3713af7f9ec6c3e94328af81f88a98883ddf64a644e6dc29cc834"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/DebugLoginSetting.cs",
+        "sha256": "95747bedd134d22af7ea8ce978335116b0efc26dbc48fbd95d6e5f8d4af78f92"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/DemonBattlefieldGameSettings.cs",
+        "sha256": "e9b9efda54a5ad99a83ad39947090374ee7c7c202eeb0050462a7c26ec37af3f"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/DemonBattleLayerPassCondition.cs",
+        "sha256": "a4414a78f9797708208e869feda58d7c1cc53e0213535e4fa240553f383d6a3c"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/DemonBattlePassCondition.cs",
+        "sha256": "7bd0a4d84850b04b7cd684b1e17d7e8fe910ad8958333254de2c6812514aa90c"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/DemonInvadeConfig.cs",
+        "sha256": "47c55e9fc8775633fd71a62652feb84a72307ff6a17a0390470b37f20cade70e"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/DemonKingBattleSetting.cs",
+        "sha256": "f00763744bfd02b620f20b2c810bc1010b5ce930ae5e3033b0229e1945a59173"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/DemonKingChallengeableCondition.cs",
+        "sha256": "226f5e570219d6f2e693fe906fc284757b563237a451c6dd137a64a76e1b2af3"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/DialogSetting.cs",
+        "sha256": "d03364194c03c0ec13e8564e599bdcfadb160072ca24cee6dfc65ef47e3bbfed"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/DomainTeamChallengeArrangeDivisionSetting.cs",
+        "sha256": "571e59492e7206767b18b936e13316e13967298e13906b162bc09106907a1767"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/DomainTeamChallengeSetting.cs",
+        "sha256": "e4eec449510a154e3a9b5c0e8af1b09a7d9d7e5e7ae2530d492e04c998a5a464"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/DomainTeamChallengeSettingPlayData.cs",
+        "sha256": "1f1f6213adafb5f550bf9fe6f785d2fc8c4d3b8d6d6d89ebe19196daf5d43122"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/DomainTypeCondition.cs",
+        "sha256": "a08171d99aa1298878019fe9184139a65fdb38d3a489ba8b39ae96ff8e55c813"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/EnterGameSetting.cs",
+        "sha256": "81e6ef2f520625e4b03aee5291cce6cdeb899ca3137609c4c030b064910eb6b2"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/EnterpriseWXLinkedCondition.cs",
+        "sha256": "bf98e348dc8ae786526592f3337d85bfbfebe39ceaa23d77099415f085fd1d34"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/EquipInfo.cs",
+        "sha256": "512592031b230523b0394524beeb0ef0e8b95bcffd67699d91e052292c22405a"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/EquipLevelCondition.cs",
+        "sha256": "1a349d6d330ee8fc1b9a3dc931223333a28b5c9cc08145c0eb569954a573dd87"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/EquipSeasonLevelCondition.cs",
+        "sha256": "a680f05b579a58e2e9548bb26fc8c2bce7fc529055dbdacdf2ea33bb02b59f6b"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/FightComponent.cs",
+        "sha256": "a11a02f4b62422bc42760bd9ab4e751b6b2f1795ae819729eb2a349332c731dc"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/FightDailyDungeonConfigComponent.cs",
+        "sha256": "42a01862f9d394ac073f4412869094e40810c91049658b8195d4ec4a09514770"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/FightGridGroundComponent.cs",
+        "sha256": "176cb02a705693062e6906da23a6a0962bf848b9a59eae9202c1ff47cf7d2285"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/FightRoleGuardSpawnerComponent.cs",
+        "sha256": "c4d5494f840b14c6281c5166345cc85b8862a4585b8cfda3b37b7fd755f82db2"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/FightRoleMonsterNormalComponent.cs",
+        "sha256": "6c8c4886b94e933d45af6a52b62e0524916e79c68872301781f37d8d64de7eb6"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/FightRolePlayerSpawnerComponent.cs",
+        "sha256": "c18158640c0c052f052bf6d31dfba4b5289a966a06e8e79061af62206be202aa"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/FightSkillEntityAIPriorityOverride.cs",
+        "sha256": "7144e1b2fb3fc224d0bb935f41e498fd8a3562173731a015283157e3831902a9"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/FightSkillExtPassiveSkill.cs",
+        "sha256": "eb3c3959e9a94f3a2d15d5f7e789e526e9e2a942d56c76f15364b2781fe0ed8c"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/FightSkillSetting.cs",
+        "sha256": "1de38f15c32c0ae1eaf048373265a005c08f822eaf27732bc2dc597763e9b813"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/FirstPaySetting.cs",
+        "sha256": "89ca8bfeaeb614d633438d689b474bce25ef88a934ef56da2a302909101e6119"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/FreeBattleSetting.cs",
+        "sha256": "28962ab3925fbeb2873204f0d440829cae27ff2e94daa3971288ecb1a0170e93"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/GachaByproductsItems.cs",
+        "sha256": "765eefacc6d3045d1700db8b9d8af7168edd06839964f90e4a8d63dda649ed1b"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/GameArrayMonsterInfo.cs",
+        "sha256": "5132b042d1fde5e8b862d111c898611b8353baf8b76c8393a425ead003254ff4"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/GameArrayMonsterPosInfo.cs",
+        "sha256": "1cd3734c72ab6265059e1039ad578b3ac60525c22ed34c42a326ba04d06da38c"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/GameMatchInfo.cs",
+        "sha256": "fe4dfe020f5756b598a4ea17f162f96095152817858cdf5544615186126bf851"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/GamePlayModeBattleSpeed.cs",
+        "sha256": "ccc2f68700bed5f2e3b70392fff9f2bee4ab9100e823a60458c63fee29bac9c0"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/GamePlayModeSpeed.cs",
+        "sha256": "9644cda7bb23569ac4060b3628f064f05facb854a997201454cd2e411257d109"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/GameSettings.cs",
+        "sha256": "25c37afe72ab0119c465c83b67e95755eb3c3a8ba36e2f8b6b2f385e66c32a21"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/GameSettingsFightRecord.cs",
+        "sha256": "2909d59c92d09afc36b9d6859ea433fbd7b80cee3cbb442421ba989bf62cf1e7"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/GameSettingsFightRound.cs",
+        "sha256": "1c359e6f4252f15b953abc3c4dba2384b819f403937adf81dc2eefee21758ae7"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/GameSettingsFightVoteLeave.cs",
+        "sha256": "680ae2ac27ae77c4971d9a06bf372fc2aee51548cc2c96e47da7eeeda6649c13"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/GameSettingsJointStrike.cs",
+        "sha256": "49f314fa9c42c1508fedec8a8d5fd08d8049d5bee6cf8547cc4d0e9aeee45bc9"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/GemMergeStorySetting.cs",
+        "sha256": "869fc2ad3043d24e3c0026899f6d46ca77f915b1b4ccd8310a0ae34310b598f0"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/GemRankCondition.cs",
+        "sha256": "fdb16e50cb6a1ce3148049a62aeef58fe7d54f4badaa596da9d802004d84cb0e"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/GeneralRankUnlockCondition.cs",
+        "sha256": "0476ed8f5e4bcfed2d375066cb377a74e5fb149742be713f0058034f5e5832f7"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/GlobalIdData.cs",
+        "sha256": "7fdcc348043781ed154892c77cb32ca9179273f6d7232be49b86685e5fd431a8"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/GoogleLevelUpSettings.cs",
+        "sha256": "6b6c0f40e86625fe3d963950846fe71a386089cce513035245f453c0ed5f2781"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/GridGroundComponent.cs",
+        "sha256": "a8e44045530a11a6ede8b42e8eb70657faa5fb608ddef66cb685506601580af8"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/HandInItemTimesCondition.cs",
+        "sha256": "ba137d11db3a64ee78e17077ed6b69120b4510ab329db3a9df3bfc68d206d488"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/HasAnyNpcExclusiveGiftCondition.cs",
+        "sha256": "a9916c8d476c5d66bfa065aa071502525bf77168f526649c6d66c02e18a69a62"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/HasItemCondition.cs",
+        "sha256": "d4f63cedfbf3e8d02a84476cdbe5293bcc0b9fdfb7e9191529a942f92348ba6f"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/HasItemTypeCondition.cs",
+        "sha256": "9f4dfd935aa9ef3ded64235303624653d0de7ac79b89359f55ee0446895d8eb2"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/HasItemTypeWithQualityCondition.cs",
+        "sha256": "1a49d799ced32808d966acfcc8e38d0cfbb191630ae98ecfd241fb3ca4222cae"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/HasManualMeetNpcCondition.cs",
+        "sha256": "5850f44c4a8f6817bdb8b1e5573f1b5d1397a54ae4d7dc0d8bc76717c3f47171"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/HasNpcCountCondition.cs",
+        "sha256": "943cc94e67c2b65d1b8c5a78ba0485b663e55683665e20a527ee2b27e35e5ebe"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/HasOrUsedItemCondition.cs",
+        "sha256": "d37a5c11aa2efd3f9fab1650642cf0d0484fd5849fb77ade10978ded720e06eb"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/HasStatusCondition.cs",
+        "sha256": "12ae605fdead4f26b35f15e59df20d49d4d6fe64fa88158748f30bc734958694"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/HomeVisitSetting.cs",
+        "sha256": "f72ad05a6a96df0a5ff78c583d5155a168d28f3f5339cfc91b5b18df59ac0639"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ICondition.cs",
+        "sha256": "60fa9a7988cc1b976cef01d606f36bacd936d7879949dae145f3674ae5e749cd"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ImportantDelegateTaskRefreshConfig.cs",
+        "sha256": "dcab2830c934bf94717bb74ad94e4f06a15fcc3e955b800a561d45a6304f8428"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/InheritSetting.cs",
+        "sha256": "fd283d37373de23a14ddbf077816b49421dd5f30ec807f17021f2ddd0329e052"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/InitialWeaponCondition.cs",
+        "sha256": "aa873282f13ea2c0aa2b8cdb31c09416e840c6d6dc2299ef86cc1bb2c2c4f726"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/InLegionCondition.cs",
+        "sha256": "00f100fb7ad69aac97087739d218d3c7fca4bd4def227d056b7f66f28ddbf05c"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/IsActivityOpenCondition.cs",
+        "sha256": "20da77d2255fa5eba10607da2e218791769de02007745bc381244370ffea5842"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ItemEffect.cs",
+        "sha256": "bad642dadc92e47e31a231691b3739dfe066f9cda973432decf492b637c19ea6"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ItemEffectAutoIncrease.cs",
+        "sha256": "a13e64a337dac83fd309fc312f58adba1a0f955fc043e97f13b611c661557a8c"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ItemEffectWrapItem.cs",
+        "sha256": "b411505be181c04a3c47d309866e28621588fc9f8aaff1a761ff4181f4fe8fc5"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ItemFilterBase.cs",
+        "sha256": "627f33e494dfd55a7df4c20da698bc038a7a3a1756ad98e7be51e40cdc231e89"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ItemFilterForProfessionSkill.cs",
+        "sha256": "373769b1207a4014234b48aac0241f498f54b8df07f75d8c763c54fbe3b6d60b"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ItemFilterForProfessionUnlockedSkill.cs",
+        "sha256": "927226f14dfa93fc8e817242a50353329c80223eba860fd16c7cf959a2d6043b"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ItemInfo.cs",
+        "sha256": "c3b71fe9b9ca0f4bbe7cf8913c1b3db52a9b06a7cf6e91a0842ec130fceb7227"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ItemPartInfo.cs",
+        "sha256": "685012dc0b4db06adf6b1b5f4d37e04ac1197b2391763694badfdbf1ae278cea"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ItemSwapSettings.cs",
+        "sha256": "7899e7919b2d42bbb9a681b1688c957d3e0904ea5e1d022f0dbe26153341ade2"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/JigsawFastCompleteSetting.cs",
+        "sha256": "c7f03b8118fff5735a3a555465185e7cd92b49b7419dceb3e581f0f273c91dab"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/JointStrikeActiveOpenCondition.cs",
+        "sha256": "818ead03119149e2e9f10c6a6f2127eeee89fbd1aaea68b9f7dfcb3c25769dbd"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/KnowledgeQuizSetting.cs",
+        "sha256": "ab682c497a804cf03b4901e787e478aa6f83bea0e5a64101fbe77a5fc9eb572e"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/LanguageUtils.cs",
+        "sha256": "9247a48d4b6bc6616ca676576ffdc7898e4c74b44aace89fb36f000a910d24b3"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/LegionActivityTopSetting.cs",
+        "sha256": "50e73910310e43abc862413eb476cc4ee84ffd9bedf8e90b573f543704420edf"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/LegionFightSettings.cs",
+        "sha256": "2977b11c3c973e13cdc4b1688746e537123b1308953e926b140d759654892c43"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/LegionMapBuildingLevelCondition.cs",
+        "sha256": "6881b1eb38f9861c73b53811d5df6faa38b29fb6099dedb1e7a396732b8ef67e"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/LegionMapSetting.cs",
+        "sha256": "b0499e0ab50294a8bcdfdafb5eabe73655e39c8d91d49a172e549f7e1d71d929"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/LegionPlunderSetting.cs",
+        "sha256": "94e255f6854b8767ce71686291fdb5a7aad34312349da72dd03e1610c1ce1d72"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/LevelCondition.cs",
+        "sha256": "99f8200bc30dcb941fadd301f0d192ef8417955f9db82db309be9542372ca5cf"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/LevelNumber.cs",
+        "sha256": "8d2aa22c4bae5bc7ab0ac33fe7a879b8353f6a54b52e20ba829570cb4f73b227"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/LevelSubRankData.cs",
+        "sha256": "2e3cadec183460a5ffb5534438be4db17d2df61090f294009d8ec73ab3838777"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/LogicalNotCondition.cs",
+        "sha256": "e411c0dcacf70498bb229c211ce5c062e565de0d6e081ed8deae6fb21dc74467"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/LogicDomainServerDaysCondition.cs",
+        "sha256": "d27dcd00991a062fb266a6c671ea0144c9a133099d9073f7fed7453598bac387"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/LostImportantPlayerSetting.cs",
+        "sha256": "422702df1371ed684e61fb6554448421b0c0cfd41d23941243d5c6748cf0a744"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/MapChannelStatusLimitConfig.cs",
+        "sha256": "06210c9eb9be7f59aade5aca4941690376d210ffa1506b31fc7a4d6ece927891"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/MapCurrentRegionActivedCondition.cs",
+        "sha256": "341d945d3e1c7cc85cef6bc77a008691e73d518175e157c42dc481d146415c4b"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/MapExploreSetting.cs",
+        "sha256": "6a396f16911d1c6210a70358e1aeb8e70bab6e573062d1a14c699197b8c719d7"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/MapGalaxyIsClearedCondition.cs",
+        "sha256": "fce34eccee9ded3e7e2f40ddc9c472982127d3c4ddfaf4c9954ae325a178e5c8"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/MapGoddessCondition.cs",
+        "sha256": "70ae5661f663d2dc3bccda0061fc0156ba4f4702bf3ed5f3460fd9cae4cb7014"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/MapGroupLocationCondition.cs",
+        "sha256": "d51e568d8474f1ac04ca1c2181f4f25197cc03c71ffd077854b92314658dc899"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/MapHideAndSeekConfig.cs",
+        "sha256": "c64cef83a3a8412d7b1cfea5e9b2d540e90434043d0b99496c4449d40c43f030"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/MapKitchenConfig.cs",
+        "sha256": "925f249f498c8e19498d69ae5c094bf14c5be62c74ca09a01b04401809938ae5"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/MapLocationCondition.cs",
+        "sha256": "def782b1f2b231ae5557c7e4328d353deb8a4906fabcc3f1db56cadd3c2d27a5"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/MapLogicEntityEndByTagCondition.cs",
+        "sha256": "f79fe7eb136e9fc338db4326aa0fe6429b2dbc0e7dc2183d4195d3fef1d18f96"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/MapLostGoddessPropInfo.cs",
+        "sha256": "860b6b8c95efa17a0e5426e875fb2cd43c16e65d63109a64ffb2378d1d3d13f7"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/MapLostGoddessPropInfos.cs",
+        "sha256": "ba00431568b5395941cea69c6aa8ec722ab5fe51c4698203b3caf79c01c812c2"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/MapRegionActivedCondition.cs",
+        "sha256": "01bdb989f8b72248198bea27ffd8a24996a0e5943e052bcf6f86a47434867101"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/MapRegionGoddessCondition.cs",
+        "sha256": "28cc2f2d4c4e910b728532a893ed8b88148f9b234b88d6012619d2c9d18cef22"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/MapRegionUnhandleEntityConfig.cs",
+        "sha256": "072b5fde9db233d08ee54ccc91090aa76066dd1bd4707e52287bd28e27969a35"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/MapSelectUISetting.cs",
+        "sha256": "8f6f529304ce99dbfefbc7f1d54ab6e07efa6875b645d060bef217195d0faa70"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/MapUnlockCondition.cs",
+        "sha256": "4967a1cb05b4d1029b1590501eb1fb6e0957193c9c7827626eed5368dde779f8"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/MapWorldActivedCondition.cs",
+        "sha256": "44b6780760161608245e96fe0b0e304d21f243c9ce4221ee4055df1c6154c24c"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/MapWorldAloneStatusCondition.cs",
+        "sha256": "801ded9fd70165486c170ce34650012ae3cb13ea0920ffea1e8bbea4433dcbfb"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/Match3SkillScoreConfig.cs",
+        "sha256": "bf39806c621faefad0b17670d1a8b65e939402717c68b7f2724d82d2b02ccbdc"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/MaxProfessionRankCondition.cs",
+        "sha256": "a2dbe26e8ac46e01db42d038fc4a86b6bae4ad4e460d20c307a417ab3becc7bf"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/MaxRegisterInfo.cs",
+        "sha256": "fb0d6945dc208aef6102f8e33e6aa6e58437a40064a97c2225f8a340b7911ddf"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/MessagePushTimeSetting.cs",
+        "sha256": "8e5337367b5ef3bd0601562dda3e270dfe448f13052c2c7441e47c976a4f7ae2"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/MiniGameSettings.cs",
+        "sha256": "b4c60183a9b547483c964370eba0a6107e5b8b470b2b30fe688d8b72075feaa4"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/MopUp.cs",
+        "sha256": "200ede81f35b69b69968e4f5bcc37abd8a65ed6a85d9dce46b35b8383c019bf2"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/MultiGroupRivalryGameSettings.cs",
+        "sha256": "02c5ea13cccc3c51a40d059d881898899b776ad450579338593fb3d725225121"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/MultiplayerBattleSetting.cs",
+        "sha256": "41900af1a4abb38c00b94d31aef4cc012933ba7456a05a4550a485234303f4ba"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/MusicFestivalActivitySetting.cs",
+        "sha256": "db63cb586f507f0f9f3d8899ecb108ff9360684eaba7084a5d6aea3e926d656a"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/NewPlayerCompensationSettings.cs",
+        "sha256": "dacded63d3108776c862f833685a4ff7f93516d06f729347b26b2e4f82c4f40c"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/NoBlessCombatRatingCondition.cs",
+        "sha256": "30bbdc97e1b1e1373500c4add10fa2847c87e5666b01af8151fa484878503e69"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/NoneCondition.cs",
+        "sha256": "f52b9e5e8f51ffec64b2781a9a0395ca38f6032ed367960a6198fdd803ad586f"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/NpcAdventureFinishedNodeCondition.cs",
+        "sha256": "829030607010ec6705fae624f93e35af224792f991417de8b3d235a15c9d8a0a"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/NpcAdventureSettings.cs",
+        "sha256": "2b71e1cb3156820390a9846fa15188f0835433ea5d91b5e44d743dc26986a864"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/NpcAdventureUnlockCondition.cs",
+        "sha256": "88fad13924ffee04429707b0737061bb9e04ae666772d581c2e4ffb9f2d698ec"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/NpcFightProps.cs",
+        "sha256": "d95400881a3ca16a0af56626f662c2ddbb823d1587e0a1a73b8cc6b4dd7d093f"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/NpcFriendshipLevelCondition.cs",
+        "sha256": "a37c4060f58db869e01b7524649dd52a45a68c7ca17db1a9ee0358739953b445"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/NpcFriendshipMaxLevelCondition.cs",
+        "sha256": "f83d4ea6fa8a9ec4c78399401eaffcf64ba69b0f2add23f863d32696f455bbf6"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/NpcFriendshipTagSettings.cs",
+        "sha256": "3b0d4af1ed4879451c5be93b5aa161efe5f2b8c352724a5fc8195a44671bb294"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/NpcTalentTreeNodePreNodeActiveCountCondition.cs",
+        "sha256": "b6aa54f234b39431bb1f21a11bc1b17190412453720c3cddd2cfa1ebe5be3134"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/NpcTalentTreeSetting.cs",
+        "sha256": "cbe4713e571a9348df278b5ca342873e1b711cd07a1c0a6e672f450ca555cebc"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/OutputAdditionSetting.cs",
+        "sha256": "53ac244846299e5706d61e5d384b13910c18bab3012ba18c6e55f47f9629e384"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/Pay.cs",
+        "sha256": "2d7c254a5b4cf3851a11760ef48996d7b6ac639507fbeaa84cf43227811b8a2b"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/PayTestSetting.cs",
+        "sha256": "d00a76746f5100c9c65aa2204869169c6e14a1b86fbf3415846ee75f9dfcf095"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/PeriodicPayGiftSetting.cs",
+        "sha256": "04a5d066503d155f7f1654a149732c8f4ceb5ed98ccef6bf2c65f1dcfbab823f"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/PetSetting.cs",
+        "sha256": "cfd836c26f48758884530c3348d461b5d3641aef63dfaf6a1129878cd7969358"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/PlanesIconConfigSetting.cs",
+        "sha256": "4bbbc73a6829e95275dd4b195c57a7761b04bfc2d749cf833092cc418acf3efe"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/PlanesIdCondition.cs",
+        "sha256": "90357805e080cfb0a53bf92997239129b319c015c782393da38a5e58108cd061"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/PlanesMergeActivityEnableCondition.cs",
+        "sha256": "3be4a2b0ff9cfaf377bd571521cee5c0c7613ca6e4204cac618402a905a01171"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/PlanesMergeConfig.cs",
+        "sha256": "448e97987106773f19a2e9d2b320ee1921e0eb5b3e77dfb8753c8ae6b5f7501a"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/PlanesMergeNoticeConfig.cs",
+        "sha256": "f15511d44104b34f2edfdd583ef82eb45f629e1e82c72aaa7805e8e930e28ce9"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/PlanesMergeStepConfig.cs",
+        "sha256": "959a0b420dd95d3ebb680a3bc6fab2fa2e5e24c641631edf671aafdc52aa030f"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/PlanesMergeTimeConfig.cs",
+        "sha256": "0cb2918f55c3c86738706c712858a353e08c30457ed32f93726b5c0ce77d6eeb"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/PlanesSearchRegionConfig.cs",
+        "sha256": "77b4b1fe4d1e94d78733b80867dad9f71aa81ade8804c318d7589de04b26cc27"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/PlanesSearchSetting.cs",
+        "sha256": "6b5db68ee2ac922916b0180bc194c27f20315b15d4ed07e4f46a2e557288973f"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/PlayAsYouDownloadCondition.cs",
+        "sha256": "7a1007446987d58a5346a7878e4058a5d810629430509e938f2ad1047ae6b714"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/PlayDialogCountCondition.cs",
+        "sha256": "fee7af9488ca2f9c85164375091785933e6c8a2174157a03e94389df1b215462"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/PlayerChannelCondition.cs",
+        "sha256": "f8eb485a4ad60bddac86d61a99ce70b633ee08d95975c7b8accd2be3262637b6"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/PlayerChatDataSetting.cs",
+        "sha256": "1abd9eb6f71a12afb6424700ce8a63908e8a2f20950d0c0908401816a65a59e6"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/PlayerCreateTemplateInfo.cs",
+        "sha256": "9d63c14c6dc8e70f71e0ca470eccb109fb554998ce5b3d6d95350992e0708de0"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/PlayerLoginCondition.cs",
+        "sha256": "fd30349068dddffe259c42d4a533be57650beb11d01e27ea809ac3dc61392279"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/PlayerMediaCondition.cs",
+        "sha256": "15ad9b00374fb2f5801fb249fe1bff1e826874f5a706c258db5ab27c8d3009f6"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/PlayerProfessionCondition.cs",
+        "sha256": "aab00582befdfa0170aaaadc7b94fff520a3e7a297778ed094f1d6a207c41655"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/PlayerProfessionFactionCondition.cs",
+        "sha256": "bbdc25a4f79632e1cdc03418324198387dc20994772e5ea79dcc94c158ff3eeb"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/PlayerRankAtServerRankCondition.cs",
+        "sha256": "ea6f06e48c2e453a604c24160030a49f28336b6d15b3f34b1b130c25c4f3e9e4"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ProfessionUnlockCondition.cs",
+        "sha256": "429516e38dba7f7f5aaae990e6df008d083553875fbd63c8c9f8a0286afee545"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/PurifySetting.cs",
+        "sha256": "5b12da9f9ddc4a19cb2941a3aea3a3f92e1037392b50aa21adfb1d8093c6847a"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/RandomItemRangeProfessionSkillSelector.cs",
+        "sha256": "189397e4e1f058b2e32605bfe2bc7bcbdd596e90359462c0c5af6e9b761c202a"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/RandomItemRangeSelectorBase.cs",
+        "sha256": "4e0cf0fd57ebfcac881c520c19915b29a6b8eb4529b66468132292301d394fed"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/RandomItemRangeTreasureGachaSelector.cs",
+        "sha256": "5f7244dba61dab5be955e106471d06fcf875258241c5cc2c427ebebdf027966f"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/RandomProbabilityDisplaySetting.cs",
+        "sha256": "cc300f18f090c89a9539eedbee3d67d6ef42ff5b5fedd48ccfdc171b2f34be44"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/RandomRewardInfo.cs",
+        "sha256": "58981a4ba49925b3a85ccc64f5ea21a4a11ed24a4fb054671fa79fc8e2097848"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/RecentBuddySetting.cs",
+        "sha256": "ecd12804ea79ff314b0b0f132df49b80565062616a5c1845c8f88744e87a82a5"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/RecentDaysAccumulatedCostCondition.cs",
+        "sha256": "9b14b9eb6e7fff1413ab34479fef18e225a18739d1c656f007bd976dc489be88"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/RecentDaysAccumulatedPayCondition.cs",
+        "sha256": "1afffd531b64f49421232f5e5c1e583e977e9268a737fced36504cf6164c74d8"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/RecordFightNpcSetting.cs",
+        "sha256": "bd9d2abe2e002cd93b693ede13b5c16b5c8e0e9aa8420e7cc165ef66bd70c5a0"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/RefundBanRegionConfig.cs",
+        "sha256": "4abf0c2b5879502fa466b858bc14b338134079602f38a922826a84268a305ef3"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/RefundBanRule.cs",
+        "sha256": "e227b789ecd83b453c1ac42087a34996c6b445e77006523838c0dcb4969cdc38"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/RefundBanSettings.cs",
+        "sha256": "812729ea2026cafef022b9e9908cc182aed4c965b643b702c21ffcd7b9136935"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/RegionCodeCondition.cs",
+        "sha256": "4d1f14fd4fd30a44f59d0b6ac7eebcd704bdb990e054c34bd800820c7c0f0e21"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/RegisteredDaysCondition.cs",
+        "sha256": "26740c526b7af5d2f1d59cfcedefe9f91e2fafde3a3bbb99bcce1afb871280ac"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ReleaseTypeCondition.cs",
+        "sha256": "1de588d2bacd8ff7f5a7de8b72739b256aeb4518f071cd2e9fa68987eb9a533c"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ResetSkillSetting.cs",
+        "sha256": "019b8d0fd8cbf34134388e61e8d975493fbff86535d5cdf571a137f3fb5efecd"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/RewardRuleInfo.cs",
+        "sha256": "9c3443e9edd071a49b15691f6eca8acb509fda1ec1bb05c1ce0fcec02cc6c49f"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/RoleTradeSetting.cs",
+        "sha256": "539847d37b8e5d5683db84dbd7e2a91ac6efee555611b11262897b9c2b9b8b24"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/RoomMatchInfo.cs",
+        "sha256": "4ab31d55200a904088e1390663fe6b114f748ab4a7eb13e45ef35cb9fdfd3a3e"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ScratchCardActivitySetting.cs",
+        "sha256": "2fde08b4c13c7f7a8ba7e13ac262c9d7d42360efae5ea56bd22b8d25259ee108"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/SDKLoginCondition.cs",
+        "sha256": "bc5d7443add08a7a7f7cdb9bbb971921ed3b37337210837962a720808d84f4d6"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/Season5Settings.cs",
+        "sha256": "5ce90e06373ba2a0972d2bb433402d177b250525f55d4579922c1bf624debe44"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/SeasonBlessLevelCondition.cs",
+        "sha256": "ae4b5ad70beb74bcbf5c5eb2a112d16c5bab41f4947078805b88e5e27743e4f1"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/SecretAreaSettings.cs",
+        "sha256": "7a11183097530b6a2a890b3b3de2ebe733d1ffe792aa5e574dc2ede42e5e940c"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ServerDaysCondition.cs",
+        "sha256": "13174356ac4c1fc96e2f6de4e842c070a9412150ecb5c92c519d4618a855c49e"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ServerManageConfig.cs",
+        "sha256": "96fb07314972b08fabab530a4522d50c3b9402d84f582713c635d31108f91909"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ServerRankUnlockDaysCondition.cs",
+        "sha256": "f699a9792e9994ed535a006c7dc097316bb9bdafc61d903ceecab5dc7a95ac46"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ServerSeasonUnlockDaysCondition.cs",
+        "sha256": "036872e56f561817f29929b82ee80cac709fefd9e78320807d6183f7edec3fcd"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ServerTimeCondition.cs",
+        "sha256": "55e8721798e1a019e6abc7887773dc181c8b3ee6a19caca025b1cbfd7e0e7b72"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ShopBatchBuySetting.cs",
+        "sha256": "58c24ebc8627a7c92aec42b55ae59702df9b1752685112acca42f9be2f2f0ed2"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/SkillGachaCustomSelectionSettings.cs",
+        "sha256": "9f2e13d250ed13bb541393bb89b96bab5082d8ccd4c93fdf518b907f77a2deb8"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/SkillGachaSettings.cs",
+        "sha256": "36dbf94fb67c661e23584d056aace4ef808ecbf9c4f5bd0bbddc0d3493e58d48"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/SkillPieceChestSetting.cs",
+        "sha256": "c5df20d27afc828e4ee679171ba3602136d955d90d2d73805b8b8d4a83717e0a"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/SplitSettings.cs",
+        "sha256": "22f3a42a522684e11dc6243c4c3dc08ac3d85559c36c33c12cf072830c3516e1"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/StageBehStageDailyDungeonComponent.cs",
+        "sha256": "5f214ff38fe3a536508a4947b58614dfa4a5e0b0a9320567cef8fb95cdca2b82"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/StageBehStageDailyDungeonPrivateMapComponent.cs",
+        "sha256": "3d7c6fcd80f295f717754139f34e789fe941110f83896f20f8f23ccbcef81f16"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/StageInfo.cs",
+        "sha256": "2e74b84021e43ae63af965c3d05502bb0676d241f3bd6c09926541a9939ea1fb"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/StageMonsterArrayInfo.cs",
+        "sha256": "f7a630b6ce6c5476c9d2659a1b52d8efda3a054fc97bb1d1dbdacba62ac1a71d"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/StagePassCondition.cs",
+        "sha256": "f116338ed5c03a4f0ac22183861eb5a3eb2f5c63d09885356002217f5d4bf47a"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/StatusMutexGroup.cs",
+        "sha256": "1c2a4ddb6ee8e1d9d77d83753bc921d9720fc25d3a4c803ce755ae5804418f7a"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/StoreReviewSetting.cs",
+        "sha256": "9ffdbf6e0f8c1d8bb0c8b061a8d9276e26187059a73f52ad27255319786ea9f9"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/StoreReviewURL.cs",
+        "sha256": "82a9a9debf0df52fb1ce2dbde054a4482b4fd8f9d34b53d2a2776540b07ef143"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/StoryCountCondition.cs",
+        "sha256": "ade2e7a6d3bb8460303c5559fd26912d0a4f02b0fa7ba88151d609d13ca65659"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/StoryStatusCondition.cs",
+        "sha256": "810d9d0d67a3e2637e1edcb458eb9d4acf81ea87888a10bfd0211b6a72ff0c13"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/SubRankBetweenCondition.cs",
+        "sha256": "b3f4431ec9807425b40ed07bccfbac71bdcd8b21a24031948c626840c20f0d6d"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/SubRankCondition.cs",
+        "sha256": "26102d5eb5f05f137079b8b888fd3b236b42992124147d927e4197a553f3856c"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/Tables.cs",
+        "sha256": "313a976684183e646240e3e8373ad02ed654db60d8f002a4a300c104c0aef2f8"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/TaskSettings.cs",
+        "sha256": "4539747a5ab8447409606b55193544bf4b156caf0d9f09cf45cfbc75d2f2a80a"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/TbAchievementRawInfo.cs",
+        "sha256": "d83dd6cd9b072258f0c054a570e0c3e36e8568227e0eb995187ce8b4ff4ee29c"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/TbConditionInfo.cs",
+        "sha256": "c63e330312d43ad3e89e8e654863b8652d395246b33ba9796425c7ff996dae63"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/TbDailyDungeonBattleInfo.cs",
+        "sha256": "a9b01fc6d93007e9561ae67bd8cf496703fd8164dff2a8b48d1d4c41527264ac"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/TbDailyDungeonMapGroupInfo.cs",
+        "sha256": "b0c262ff9248bc5fb1bdb5e5be1121da4c9353989bab6f9a8e67c1c7037f8e38"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/TbDailyDungeonRoomInfo.cs",
+        "sha256": "2ecdd8303bf6817fa0c085c043835ec1e27a727115b7d072b4a15c87de76ad1a"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/TbEquipInfo.cs",
+        "sha256": "771dd5b5182d885f9ac3f95474d8145d357f8130acad2a805823906f5dc0684a"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/TbGameSettings.cs",
+        "sha256": "4474564fb05b56044586275733a8216bb19469288bade6fa84cc6510f701212c"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/TbItemInfo.cs",
+        "sha256": "45527afad5dfc59ad9a71e78d3ab1bab5701c0fc621c8d918f61c3bffdc947e3"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/TbLevelNumber.cs",
+        "sha256": "a41e708e6e973c5755bde0879ca32492e64902be51aac2c41120e2c287c7f1cd"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/TbRandomRewardInfo.cs",
+        "sha256": "ad68aba5b250428175ba04129fb8c4ed44ed11c515ae7d45f435d2ecc6837a6f"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/TbRewardRuleInfo.cs",
+        "sha256": "ba5603824d4c87642cf1f950379df87ebc84d05ca64fbd17bc1467646fe504c1"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/TbStageInfo.cs",
+        "sha256": "910e20cad04b3274093926c9382c671af0cf4b89df649d0839ce0962db7cc1f9"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/TbStageMonsterArrayInfo.cs",
+        "sha256": "60b9de8c8ba05fb2febaab35c4ac99fd3d70797ea79da83c4e5937e68b9014c2"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/TDAReportSetting.cs",
+        "sha256": "8e0c366f41f575757c5bccf7bc7f4f5aefcd036ed190db02bb66c9d6685220d3"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/TeamChallengeSetting.cs",
+        "sha256": "10141a9323acfd60a916e2f9f9da2c353d5c625facfbff9cdc0e4532907b7f6a"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/TeamMatchSetting.cs",
+        "sha256": "c356260cdcc829f8cbb5afb7f1facf978ea0caf3df08bc0d8eb6e83985499693"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ThirdPartyPayPopupSetting.cs",
+        "sha256": "f981d9b97834c1d60687b70106b2928f7cde6054d4ae2914ba028632f9fe889c"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ThumbsUpSettings.cs",
+        "sha256": "7ef2cd4cf904af3fa3cd97c90f91fcfe9afe93afbb5493c70e88c558682cab43"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/TopUpRebateSetting.cs",
+        "sha256": "602c07d5dfd92d73c4cf221e2fd039f2e9ad37df279f62434116fe71b6a42d7a"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/TradingPostSetting.cs",
+        "sha256": "0fc8630b99f30b95bc7f33dc5177bd4f35ffd0c258f1f1a426b73187cfd8f443"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/TreasureCommonMaterailSetting.cs",
+        "sha256": "4707b55f4f6ac9f9e9e503be9337acbfc7faeeadedbc7e0586e435377c79d1d5"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/TreasurePieceSplitSetting.cs",
+        "sha256": "7ad8ba16745e02e6df930557d678ac36623a046e6969167dfe7eaaec6790f4c2"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/TreasureSettings.cs",
+        "sha256": "f5d32468cc1b705af6e4788863ac4fd10a915bc92ac9461f439ea6e5e222447c"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/UniverseAccountSetting.cs",
+        "sha256": "aeefb4d12c4b9b72d448d9d766f231160cc264dd12343fe5d3a78b006d5e917e"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/VegetableDogActivitySetting.cs",
+        "sha256": "338c7c677690f1a8ddf490c9550e222fcfb2e14140a5def90c50c27b557ebbb5"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/WorldMapProgressCondition.cs",
+        "sha256": "0fd8b5193fa3ab9685836afd98b57aae9ee39a14f2fbdde45bf3d87e0701225d"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common.LubanGen/Pos2d.cs",
+        "sha256": "872527a4acb6bc4a8d538b5f1ee730773ebb0bf8334afaa1762e078dfa9c840a"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/MessagePack.Formatters.Common/DailyDungeonDifficultyFormatter.cs",
+        "sha256": "73b911b6fdf13f0170f4cc7ed6d5aab16fad8c8e24af10a02db97d1b2338479d"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/MessagePack.Formatters.Common/DirectionFormatter.cs",
+        "sha256": "baeb424b8215f6df8d00696f458eb6622fa91b8ef4bc5d15ab5b190dddfe7982"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/MessagePack.Formatters.Common/EntityPositionInfoFormatter.cs",
+        "sha256": "cb56a0150bddae1cc7a1dd50612fe9beef702d5bae315b3d3be3aa6db620b100"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/MessagePack.Formatters.Common/EntityStageInfoFormatter.cs",
+        "sha256": "d41662a485900902b5783d1f627e1983e0c25d35fd5f688356e8289cc747c59f"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/MessagePack.Formatters.Common/FactionInfoFormatter.cs",
+        "sha256": "81e0cb512beb1ac03e00121f68e684bb010444b4b0953e6c3b754871ae1c0d94"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/MessagePack.Formatters.Common/FightComponentInfoFormatter.cs",
+        "sha256": "1e46e3bd11afca400e917d5c0e5dbcfb446893eba974c7e1ea2b559378dba735"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/MessagePack.Formatters.Common/FightDailyDungeonConfigComponentInfoFormatter.cs",
+        "sha256": "849de246bf88fc159ee3fb1757f3a397adf3253de8d7f3d8c366f7f9504b96e5"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/MessagePack.Formatters.Common/FightRoleGuardSpawnerComponentInfoFormatter.cs",
+        "sha256": "454f638d364dc225140152c94f35a8959513bbdbf71e03f405e16661ac660251"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/MessagePack.Formatters.Common/FightRoleMonsterNormalComponentInfoFormatter.cs",
+        "sha256": "67143448e1a4a3f3769028699e2747d96cb55b1e3f2bc6dfb8d03a4e28f69097"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/MessagePack.Formatters.Common/FightRolePlayerSpawnerComponentInfoFormatter.cs",
+        "sha256": "a4c853fbf77ec6e09a8cb0c5592013a9a5e364bcc94d07eb1f7ab2033244eb08"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/MessagePack.Formatters.Common/GamePosInfoFormatter.cs",
+        "sha256": "d00695ddabfd64ef1de8a2ddf27ad845916a69b8238758eb4498129f9bbd1fcd"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/MessagePack.Formatters.Common/GridGroundComponentInfoFormatter.cs",
+        "sha256": "ec595fa82c5fffc7b669c45390ab5684ad2c4fbcc80dd99c586271ff5550eaf6"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/MessagePack.Formatters.Common/GroundTypeFormatter.cs",
+        "sha256": "48f32fbc167d3a9f69f0824c14d864bc77ee00abfc9e44cb1b05100077a4ae20"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/MessagePack.Formatters.Common/LoEntityComponentSpawnSupportInfoFormatter.cs",
+        "sha256": "9f8cde91a79a60f250ed810dfe938467b67a3b5c97d86f86462cb93704dcac33"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/MessagePack.Formatters.Common/MapEntityWorldStageTypeFormatter.cs",
+        "sha256": "fc03063b91e202775d17fa8ad101846701535e1ddf8a4cdb00d8150a44c26d2d"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/MessagePack.Formatters.Common/MapInfoWrapFormatter.cs",
+        "sha256": "1692180d76ba344bcef8213458a2d26e146558e11104feaa72d5b5a2c62d397a"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/MessagePack.Formatters.Common/MapRegionStatusFormatter.cs",
+        "sha256": "9f6b773a4f1939645b77eb3c0d9d3b801ee7b6d0c2f75d6a73fc89f667e82f31"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/MessagePack.Formatters.Common/MapWorldLoEntityInfoWrapFormatter.cs",
+        "sha256": "a2028fcb9698d4cf6d7d6df67174f8d829f27b14ee450e7100806d73e08b5231"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/MessagePack.Formatters.Common/Pos2dFormatter.cs",
+        "sha256": "7625a36013d02ba1732aa27c15ad8b131f41b56ffff72095b93781fe47d3fd4c"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/MessagePack.Formatters.Common/SpawnEntityLiteInfoFormatter.cs",
+        "sha256": "de4d93b9b252fc4634f72c1b30a383969ca77848bdf5d7c6e38c458491b2de04"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/MessagePack.Formatters.Common/StageBehStageDailyDungeonComponentInfoFormatter.cs",
+        "sha256": "d2449ce2ab1057e8b3399376f372ca9edac03d1b524d7060d34390d50725e6ca"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/MessagePack.Formatters.Common/StageBehStageDailyDungeonPrivateMapComponentInfoFormatter.cs",
+        "sha256": "a71dc3404eb87d9821193c5dca7873c7d152e33095f72136f5eb86256bf22f83"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/MessagePack.Formatters.Common/StageDailyDungeonInfoFormatter.cs",
+        "sha256": "e057f8dd27612ff7e77a6eea7d23cbecbd9bb8c0b85340ccf0f044b4307dcdfe"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/MessagePack.Formatters.Common/StageDailyDungeonPrivateMapInfoFormatter.cs",
+        "sha256": "9b6f77ce1fa118e02bc0a997c99bb118c857d39aac28fb7976bb546ae73dc38c"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/MessagePack.Resolvers/GeneratedStaticGSerializableFormatterResolver.cs",
+        "sha256": "f4106eeb910ca03d659b985445b03bbe4025e18516b348d110743aca6fdf4286"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Properties/AssemblyInfo.cs",
+        "sha256": "38a3b839a5cfa40b8edb9557d4a3eb719f92d30235d8ff287936261127bb189d"
+      }
+    ],
+    "scene_fragments": [
+      {
+        "address": "Assets/Config/EC/FightStage_part10.g.bytes",
+        "source": {
+          "bundle": "defaultpackage_assets_config_ec.bundle",
+          "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+          "path_id": "2893065243783568105",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 7692508,
+          "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7"
+        },
+        "payload_sha256": "b4947c15ff6f2a32a06a1ab910676045c23f1785bac8fa3c04899bb08eed58b8",
+        "game_ids": [
+          1527,
+          1530,
+          1531,
+          1532,
+          1535,
+          1536,
+          1537,
+          1540,
+          1541,
+          1542,
+          1545,
+          1546,
+          1547,
+          1550,
+          1551,
+          1552
+        ]
+      },
+      {
+        "address": "Assets/Config/EC/FightStage_part11.g.bytes",
+        "source": {
+          "bundle": "defaultpackage_assets_config_ec.bundle",
+          "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+          "path_id": "-6566414054011723655",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 7692508,
+          "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7"
+        },
+        "payload_sha256": "92820b55e79f8ff40f2013c24771ed05dfaf4d9af3efeab3dc822eb6d0bd9406",
+        "game_ids": [
+          1620,
+          1621,
+          1622,
+          1625,
+          1626,
+          1627,
+          1630,
+          1631,
+          1632,
+          1635,
+          1636
+        ]
+      },
+      {
+        "address": "Assets/Config/EC/FightStage_part12.g.bytes",
+        "source": {
+          "bundle": "defaultpackage_assets_config_ec.bundle",
+          "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+          "path_id": "-1136493237172329226",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 7692508,
+          "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7"
+        },
+        "payload_sha256": "d007a9cbd5f9bb03e0fabfa63b7a585d191912303420ec3c8bf6d71307f860d0",
+        "game_ids": [
+          1637,
+          1640,
+          1641,
+          1642,
+          1645,
+          1646,
+          1647,
+          1650,
+          1651,
+          1652,
+          1720,
+          1721,
+          1722
+        ]
+      },
+      {
+        "address": "Assets/Config/EC/FightStage_part13.g.bytes",
+        "source": {
+          "bundle": "defaultpackage_assets_config_ec.bundle",
+          "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+          "path_id": "6282237233616855607",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 7692508,
+          "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7"
+        },
+        "payload_sha256": "28ec7a173bddfc515690365425bbadd586a584deebcd7068e035cec9472272f6",
+        "game_ids": [
+          1725,
+          1726,
+          1727,
+          1730,
+          1731,
+          1732,
+          1733,
+          1735,
+          1736,
+          1737,
+          1740,
+          1741,
+          1742,
+          1745,
+          1746,
+          1747,
+          1750,
+          1751,
+          1752
+        ]
+      },
+      {
+        "address": "Assets/Config/EC/FightStage_part14.g.bytes",
+        "source": {
+          "bundle": "defaultpackage_assets_config_ec.bundle",
+          "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+          "path_id": "-7877268275767213958",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 7692508,
+          "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7"
+        },
+        "payload_sha256": "1beff289c00052288396136953d6814b91e6086ba903e037c5c2caea41e632c7",
+        "game_ids": [
+          1811,
+          1812,
+          1813,
+          1816,
+          1817,
+          1818,
+          1821,
+          1822,
+          1823,
+          1826,
+          1827,
+          1828,
+          1831,
+          1832,
+          1833,
+          1836,
+          1837
+        ]
+      },
+      {
+        "address": "Assets/Config/EC/FightStage_part15.g.bytes",
+        "source": {
+          "bundle": "defaultpackage_assets_config_ec.bundle",
+          "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+          "path_id": "44889225760355554",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 7692508,
+          "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7"
+        },
+        "payload_sha256": "64ba05f25412b167eab756720debd5f540f5b74c1aa31247526c3d8a60929000",
+        "game_ids": [
+          1841,
+          1842,
+          1843
+        ]
+      },
+      {
+        "address": "Assets/Config/EC/FightStage_part4.g.bytes",
+        "source": {
+          "bundle": "defaultpackage_assets_config_ec.bundle",
+          "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+          "path_id": "-2434998425902886696",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 7692508,
+          "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7"
+        },
+        "payload_sha256": "7b0ae4001114f70df614c8740e1e2c17212cb09ce1038ec144c9f871b7afdf61",
+        "game_ids": [
+          1040,
+          1140,
+          1141,
+          1142
+        ]
+      },
+      {
+        "address": "Assets/Config/EC/FightStage_part5.g.bytes",
+        "source": {
+          "bundle": "defaultpackage_assets_config_ec.bundle",
+          "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+          "path_id": "-2055565368900133839",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 7692508,
+          "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7"
+        },
+        "payload_sha256": "fd3ee1ac92e17e025f809327ae2028142776ecb7c46e4fea4d77e1708d2fd23e",
+        "game_ids": [
+          1240,
+          1241,
+          1242,
+          1243,
+          1244
+        ]
+      },
+      {
+        "address": "Assets/Config/EC/FightStage_part6.g.bytes",
+        "source": {
+          "bundle": "defaultpackage_assets_config_ec.bundle",
+          "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+          "path_id": "-8006415799593597027",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 7692508,
+          "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7"
+        },
+        "payload_sha256": "707172cf262a44bfd0a9a364ed31dd2048c3e18b75b96bc4c31f00d1ce41a294",
+        "game_ids": [
+          1245,
+          1246,
+          1247,
+          1248,
+          1340,
+          1341,
+          1342,
+          1343,
+          1344
+        ]
+      },
+      {
+        "address": "Assets/Config/EC/FightStage_part7.g.bytes",
+        "source": {
+          "bundle": "defaultpackage_assets_config_ec.bundle",
+          "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+          "path_id": "-593364201757795274",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 7692508,
+          "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7"
+        },
+        "payload_sha256": "81c9252eb3a90dc3e70d776d3bc4660811840fc026e5360a045724cb8e1f4da4",
+        "game_ids": [
+          1345,
+          1346,
+          1347,
+          1348,
+          1349,
+          1350,
+          1351,
+          1352,
+          1353,
+          1354
+        ]
+      },
+      {
+        "address": "Assets/Config/EC/FightStage_part8.g.bytes",
+        "source": {
+          "bundle": "defaultpackage_assets_config_ec.bundle",
+          "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+          "path_id": "4604197317403280079",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 7692508,
+          "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7"
+        },
+        "payload_sha256": "42cab3101238014c061f54602692cb0d43e344716425e36b759bf269b2057390",
+        "game_ids": [
+          1425,
+          1426,
+          1427,
+          1430,
+          1431,
+          1432,
+          1435,
+          1436,
+          1437,
+          1440,
+          1441,
+          1442,
+          1445,
+          1446,
+          1447,
+          1450
+        ]
+      },
+      {
+        "address": "Assets/Config/EC/FightStage_part9.g.bytes",
+        "source": {
+          "bundle": "defaultpackage_assets_config_ec.bundle",
+          "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+          "path_id": "-6498808850228420386",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 7692508,
+          "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7"
+        },
+        "payload_sha256": "7feb368aceddeefc1fefd647344a627ab00eaaa21ceb453810d945c0f5a7fc7a",
+        "game_ids": [
+          1451,
+          1452,
+          1455,
+          1456,
+          1457,
+          1520,
+          1521,
+          1522,
+          1525,
+          1526
+        ]
+      }
+    ],
+    "entry_fragments": [
+      {
+        "address": "Assets/Config/EC/WorldBuilding_part2.g.bytes",
+        "source": {
+          "bundle": "defaultpackage_assets_config_ec.bundle",
+          "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+          "path_id": "-5930839352768412906",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 7692508,
+          "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7"
+        },
+        "payload_sha256": "2bffd4564f4f4d42d20470374588d471d5f6877c3eb4e6cee035f122f68905b2",
+        "components": [
+          {
+            "entity": 6101,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 11,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 11,
+                  "Difficulty": 1
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6101,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 111,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6102,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 21,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 21,
+                  "Difficulty": 1
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6102,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 121,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6103,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 21,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 21,
+                  "Difficulty": 1
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6103,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 121,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6104,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 32,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 32,
+                  "Difficulty": 1
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 32,
+                  "Difficulty": 2
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6104,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 132,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6105,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 31,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 31,
+                  "Difficulty": 1
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6105,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 131,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6106,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 41,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 41,
+                  "Difficulty": 1
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6106,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 141,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6107,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 42,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 42,
+                  "Difficulty": 1
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 42,
+                  "Difficulty": 2
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6107,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 142,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6108,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 43,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 43,
+                  "Difficulty": 1
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 43,
+                  "Difficulty": 2
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6108,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 143,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6109,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 44,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 44,
+                  "Difficulty": 1
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 44,
+                  "Difficulty": 2
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6109,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 144,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6110,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 45,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 45,
+                  "Difficulty": 1
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 45,
+                  "Difficulty": 2
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 45,
+                  "Difficulty": 3
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6110,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 145,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6112,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 33,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 33,
+                  "Difficulty": 1
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 33,
+                  "Difficulty": 2
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 33,
+                  "Difficulty": 3
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6112,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 133,
+                "Difficulty": 50
+              }
+            }
+          }
+        ]
+      },
+      {
+        "address": "Assets/Config/EC/WorldBuilding_part3.g.bytes",
+        "source": {
+          "bundle": "defaultpackage_assets_config_ec.bundle",
+          "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+          "path_id": "-7418305976549516302",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 7692508,
+          "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7"
+        },
+        "payload_sha256": "ae587db5d4afc16a5004370fb5b3254b92d2d56883dd455cb9c232f66f3f23c8",
+        "components": [
+          {
+            "entity": 6113,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 51,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 51,
+                  "Difficulty": 1
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6113,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 151,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6114,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 52,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 52,
+                  "Difficulty": 1
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 52,
+                  "Difficulty": 2
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 52,
+                  "Difficulty": 3
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6114,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 152,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6115,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 53,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 53,
+                  "Difficulty": 1
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 53,
+                  "Difficulty": 2
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 53,
+                  "Difficulty": 3
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6115,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 153,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6116,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 54,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 54,
+                  "Difficulty": 1
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 54,
+                  "Difficulty": 2
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 54,
+                  "Difficulty": 3
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6116,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 154,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6117,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 55,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 55,
+                  "Difficulty": 1
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 55,
+                  "Difficulty": 2
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 55,
+                  "Difficulty": 3
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6117,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 155,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6118,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 56,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 56,
+                  "Difficulty": 1
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 56,
+                  "Difficulty": 2
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 56,
+                  "Difficulty": 3
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6118,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 156,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6119,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 57,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 57,
+                  "Difficulty": 1
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 57,
+                  "Difficulty": 2
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 57,
+                  "Difficulty": 3
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 57,
+                  "Difficulty": 4
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6120,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 61,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 61,
+                  "Difficulty": 1
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6120,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 161,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6121,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 62,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 62,
+                  "Difficulty": 1
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 62,
+                  "Difficulty": 2
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 62,
+                  "Difficulty": 3
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6121,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 162,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6122,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 63,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 63,
+                  "Difficulty": 1
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 63,
+                  "Difficulty": 2
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 63,
+                  "Difficulty": 3
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6122,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 163,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6123,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 64,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 64,
+                  "Difficulty": 1
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 64,
+                  "Difficulty": 2
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 64,
+                  "Difficulty": 3
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6123,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 164,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6124,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 65,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 65,
+                  "Difficulty": 1
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 65,
+                  "Difficulty": 2
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 65,
+                  "Difficulty": 3
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6124,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 165,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6125,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 66,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 66,
+                  "Difficulty": 1
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 66,
+                  "Difficulty": 2
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 66,
+                  "Difficulty": 3
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6125,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 166,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6126,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 67,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 67,
+                  "Difficulty": 1
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 67,
+                  "Difficulty": 2
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 67,
+                  "Difficulty": 3
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 67,
+                  "Difficulty": 4
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6126,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 167,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6127,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 71,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 71,
+                  "Difficulty": 1
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6127,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 171,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6128,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 72,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 72,
+                  "Difficulty": 1
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 72,
+                  "Difficulty": 2
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 72,
+                  "Difficulty": 3
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6128,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 172,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6129,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 73,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 73,
+                  "Difficulty": 1
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 73,
+                  "Difficulty": 2
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 73,
+                  "Difficulty": 3
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6129,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 173,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6130,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 74,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 74,
+                  "Difficulty": 1
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 74,
+                  "Difficulty": 2
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 74,
+                  "Difficulty": 3
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6130,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 174,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6131,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 75,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 75,
+                  "Difficulty": 1
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 75,
+                  "Difficulty": 2
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 75,
+                  "Difficulty": 3
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6131,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 175,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6132,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 76,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 76,
+                  "Difficulty": 1
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 76,
+                  "Difficulty": 2
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 76,
+                  "Difficulty": 3
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6132,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 176,
+                "Difficulty": 50
+              }
+            }
+          }
+        ]
+      },
+      {
+        "address": "Assets/Config/EC/WorldBuilding_part4.g.bytes",
+        "source": {
+          "bundle": "defaultpackage_assets_config_ec.bundle",
+          "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+          "path_id": "3567124344905647812",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/73b8316b014264c1939ea3f03dc83f43.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 7692508,
+          "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7"
+        },
+        "payload_sha256": "a7110dc5e2db6de29ae5a2febd2086f23ec1b9d9d26f5595f7741f755d98fe05",
+        "components": [
+          {
+            "entity": 6133,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 77,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 77,
+                  "Difficulty": 1
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 77,
+                  "Difficulty": 2
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 77,
+                  "Difficulty": 3
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 77,
+                  "Difficulty": 4
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6133,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 177,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6135,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 81,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 81,
+                  "Difficulty": 1
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6135,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 181,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6136,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 82,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 82,
+                  "Difficulty": 1
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 82,
+                  "Difficulty": 2
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 82,
+                  "Difficulty": 3
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6136,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 182,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6137,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 83,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 83,
+                  "Difficulty": 1
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 83,
+                  "Difficulty": 2
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 83,
+                  "Difficulty": 3
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6137,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 183,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6138,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 84,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 84,
+                  "Difficulty": 1
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 84,
+                  "Difficulty": 2
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 84,
+                  "Difficulty": 3
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6138,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 184,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6139,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 85,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 85,
+                  "Difficulty": 1
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 85,
+                  "Difficulty": 2
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 85,
+                  "Difficulty": 3
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6139,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 185,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6140,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 86,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 86,
+                  "Difficulty": 1
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 86,
+                  "Difficulty": 2
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 86,
+                  "Difficulty": 3
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6140,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 186,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6141,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 87,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 87,
+                  "Difficulty": 1
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 87,
+                  "Difficulty": 2
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 87,
+                  "Difficulty": 3
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 87,
+                  "Difficulty": 4
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6141,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 187,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6142,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 91,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 91,
+                  "Difficulty": 1
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6142,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 191,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6143,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 92,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 92,
+                  "Difficulty": 1
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 92,
+                  "Difficulty": 2
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 92,
+                  "Difficulty": 3
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6143,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 192,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6144,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 93,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 93,
+                  "Difficulty": 1
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 93,
+                  "Difficulty": 2
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 93,
+                  "Difficulty": 3
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6144,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 193,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6145,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 94,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 94,
+                  "Difficulty": 1
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 94,
+                  "Difficulty": 2
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 94,
+                  "Difficulty": 3
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6145,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 194,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6146,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 95,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 95,
+                  "Difficulty": 1
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 95,
+                  "Difficulty": 2
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 95,
+                  "Difficulty": 3
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6146,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 195,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6147,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 96,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 96,
+                  "Difficulty": 1
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 96,
+                  "Difficulty": 2
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 96,
+                  "Difficulty": 3
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6147,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 196,
+                "Difficulty": 50
+              }
+            }
+          },
+          {
+            "entity": 6148,
+            "type": "Common.StageBehStageDailyDungeonComponent",
+            "fields": {
+              "StageInfoList": [
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 97,
+                  "Difficulty": 0
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 97,
+                  "Difficulty": 1
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 97,
+                  "Difficulty": 2
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 97,
+                  "Difficulty": 3
+                },
+                {
+                  "Desc": "",
+                  "BtnText": "",
+                  "_unused_2": null,
+                  "DungeonBattleId": 87,
+                  "Difficulty": 4
+                }
+              ]
+            }
+          },
+          {
+            "entity": 6148,
+            "type": "Common.StageBehStageDailyDungeonPrivateMapComponent",
+            "fields": {
+              "StageBehInfo": {
+                "Desc": "",
+                "BtnText": "",
+                "DungeonBattleId": 197,
+                "Difficulty": 50
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "map_inputs": [
+      {
+        "map_id": 11,
+        "address": "/mapinfowrap_11.g.bytes",
+        "source": {
+          "bundle": "defaultpackage_assets_config_mapinfowrap.bundle",
+          "bundle_hash": "44a09dbf7f0c52cb36ec60f1ef68c469",
+          "path_id": "-113029612055151900",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/44a09dbf7f0c52cb36ec60f1ef68c469.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 648310,
+          "bundle_sha256": "54e8e67a39f1d7dc37a2249adb2f886f1feed90c13bf47b0a337d3191d652481"
+        },
+        "payload_sha256": "4a0f528c24644e6deeda967f8c5b19f9fc3cc0d1ba9935a5007e537d97aa6a3c"
+      },
+      {
+        "map_id": 12,
+        "address": "/mapinfowrap_12.g.bytes",
+        "source": {
+          "bundle": "defaultpackage_assets_config_mapinfowrap.bundle",
+          "bundle_hash": "44a09dbf7f0c52cb36ec60f1ef68c469",
+          "path_id": "6536184600444106648",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/44a09dbf7f0c52cb36ec60f1ef68c469.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 648310,
+          "bundle_sha256": "54e8e67a39f1d7dc37a2249adb2f886f1feed90c13bf47b0a337d3191d652481"
+        },
+        "payload_sha256": "7b2b5f8ddb98ae97e8d3dfb4746294423dc6fd7973bd6a117414c800f1cb8312"
+      },
+      {
+        "map_id": 13,
+        "address": "/mapinfowrap_13.g.bytes",
+        "source": {
+          "bundle": "defaultpackage_assets_config_mapinfowrap.bundle",
+          "bundle_hash": "44a09dbf7f0c52cb36ec60f1ef68c469",
+          "path_id": "-818819643049384394",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/44a09dbf7f0c52cb36ec60f1ef68c469.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 648310,
+          "bundle_sha256": "54e8e67a39f1d7dc37a2249adb2f886f1feed90c13bf47b0a337d3191d652481"
+        },
+        "payload_sha256": "9494ead7d023406f99a2f3b2ccfad7b83b04da081c21664942936a1890cf5e1f"
+      },
+      {
+        "map_id": 14,
+        "address": "/mapinfowrap_14.g.bytes",
+        "source": {
+          "bundle": "defaultpackage_assets_config_mapinfowrap.bundle",
+          "bundle_hash": "44a09dbf7f0c52cb36ec60f1ef68c469",
+          "path_id": "-124714658192460972",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/44a09dbf7f0c52cb36ec60f1ef68c469.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 648310,
+          "bundle_sha256": "54e8e67a39f1d7dc37a2249adb2f886f1feed90c13bf47b0a337d3191d652481"
+        },
+        "payload_sha256": "f42e9f4d9a6d8f130241bcfb155469fbfb52dec567e2cfc0cae316f3dfab780e"
+      },
+      {
+        "map_id": 17,
+        "address": "/mapinfowrap_17.g.bytes",
+        "source": {
+          "bundle": "defaultpackage_assets_config_mapinfowrap.bundle",
+          "bundle_hash": "44a09dbf7f0c52cb36ec60f1ef68c469",
+          "path_id": "-1272790564663971907",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/44a09dbf7f0c52cb36ec60f1ef68c469.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 648310,
+          "bundle_sha256": "54e8e67a39f1d7dc37a2249adb2f886f1feed90c13bf47b0a337d3191d652481"
+        },
+        "payload_sha256": "c49556fdc02679bfc95d8de2b3b9df08a2f26c26a6d9535ac963d3487df6ab90"
+      },
+      {
+        "map_id": 19,
+        "address": "/mapinfowrap_19.g.bytes",
+        "source": {
+          "bundle": "defaultpackage_assets_config_mapinfowrap.bundle",
+          "bundle_hash": "44a09dbf7f0c52cb36ec60f1ef68c469",
+          "path_id": "601380328535139142",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/44a09dbf7f0c52cb36ec60f1ef68c469.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 648310,
+          "bundle_sha256": "54e8e67a39f1d7dc37a2249adb2f886f1feed90c13bf47b0a337d3191d652481"
+        },
+        "payload_sha256": "05296204a843db7509f9f15305d7510523e7219504400049df7fc7b0ea11e852"
+      },
+      {
+        "map_id": 21,
+        "address": "/mapinfowrap_21.g.bytes",
+        "source": {
+          "bundle": "defaultpackage_assets_config_mapinfowrap.bundle",
+          "bundle_hash": "44a09dbf7f0c52cb36ec60f1ef68c469",
+          "path_id": "-6744504632058853477",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/44a09dbf7f0c52cb36ec60f1ef68c469.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 648310,
+          "bundle_sha256": "54e8e67a39f1d7dc37a2249adb2f886f1feed90c13bf47b0a337d3191d652481"
+        },
+        "payload_sha256": "92ef866759bb5ea771b7e58684e4b8edc9c7bc5e3226dcca043e1c42760ea82a"
+      },
+      {
+        "map_id": 23,
+        "address": "/mapinfowrap_23.g.bytes",
+        "source": {
+          "bundle": "defaultpackage_assets_config_mapinfowrap.bundle",
+          "bundle_hash": "44a09dbf7f0c52cb36ec60f1ef68c469",
+          "path_id": "-1393639072072098935",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/44a09dbf7f0c52cb36ec60f1ef68c469.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 648310,
+          "bundle_sha256": "54e8e67a39f1d7dc37a2249adb2f886f1feed90c13bf47b0a337d3191d652481"
+        },
+        "payload_sha256": "ecaf1744a108ea4b6ef3162bac9b037d7996fc2c6d87a13e5678962d014806e1"
+      },
+      {
+        "map_id": 25,
+        "address": "/mapinfowrap_25.g.bytes",
+        "source": {
+          "bundle": "defaultpackage_assets_config_mapinfowrap.bundle",
+          "bundle_hash": "44a09dbf7f0c52cb36ec60f1ef68c469",
+          "path_id": "2854615123480901184",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/44a09dbf7f0c52cb36ec60f1ef68c469.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 648310,
+          "bundle_sha256": "54e8e67a39f1d7dc37a2249adb2f886f1feed90c13bf47b0a337d3191d652481"
+        },
+        "payload_sha256": "50d150e8002ee738c331c91790aa3da055a38c9a4b49f12cdd25abd5839eb988"
+      }
+    ],
+    "language_inputs": {
+      "wwisebnk_assets_launch_config_binary_language_zh_cn_text_g_bytes.rawfile": {
+        "origin": "apk_zip",
+        "apk_entry": "assets/yoo/WwiseBnk/495eff606d09ccff377d3b54ba4c1bc4.rawfile",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "raw_size": 5556,
+        "raw_sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365",
+        "sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365"
+      },
+      "wwisebnk_assets_config_binary_language_zh_cn_text_g_bytes.rawfile": {
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/WwiseBnk/70b7320eb60b7ed662804cf712d4ea53.rawfile",
+        "manifest": "911_156995",
+        "size": 5862572,
+        "sha256": "2c702b912d9a7c18125af79c25a3aa9d28ffe120c1c12a44da80acf570f22e2f"
+      }
     },
-    {
-      "path": "assets/official/rules.json",
-      "bytes": 38093838,
-      "sha256": "f8c0f515d2f44c5d0847d5422b49d8823578d55de69f59f2d10ec5db83091256"
+    "missing_private_title_keys": [
+      "ui_daily_dungeon_item_title_without_difficulty_111",
+      "ui_daily_dungeon_item_title_without_difficulty_121",
+      "ui_daily_dungeon_item_title_without_difficulty_131",
+      "ui_daily_dungeon_item_title_without_difficulty_132",
+      "ui_daily_dungeon_item_title_without_difficulty_133",
+      "ui_daily_dungeon_item_title_without_difficulty_141",
+      "ui_daily_dungeon_item_title_without_difficulty_142",
+      "ui_daily_dungeon_item_title_without_difficulty_143",
+      "ui_daily_dungeon_item_title_without_difficulty_144",
+      "ui_daily_dungeon_item_title_without_difficulty_145",
+      "ui_daily_dungeon_item_title_without_difficulty_151",
+      "ui_daily_dungeon_item_title_without_difficulty_152",
+      "ui_daily_dungeon_item_title_without_difficulty_153",
+      "ui_daily_dungeon_item_title_without_difficulty_154",
+      "ui_daily_dungeon_item_title_without_difficulty_155",
+      "ui_daily_dungeon_item_title_without_difficulty_156",
+      "ui_daily_dungeon_item_title_without_difficulty_157",
+      "ui_daily_dungeon_item_title_without_difficulty_161",
+      "ui_daily_dungeon_item_title_without_difficulty_162",
+      "ui_daily_dungeon_item_title_without_difficulty_163",
+      "ui_daily_dungeon_item_title_without_difficulty_164",
+      "ui_daily_dungeon_item_title_without_difficulty_165",
+      "ui_daily_dungeon_item_title_without_difficulty_166",
+      "ui_daily_dungeon_item_title_without_difficulty_167",
+      "ui_daily_dungeon_item_title_without_difficulty_171",
+      "ui_daily_dungeon_item_title_without_difficulty_172",
+      "ui_daily_dungeon_item_title_without_difficulty_173",
+      "ui_daily_dungeon_item_title_without_difficulty_174",
+      "ui_daily_dungeon_item_title_without_difficulty_175",
+      "ui_daily_dungeon_item_title_without_difficulty_176",
+      "ui_daily_dungeon_item_title_without_difficulty_177",
+      "ui_daily_dungeon_item_title_without_difficulty_181",
+      "ui_daily_dungeon_item_title_without_difficulty_182",
+      "ui_daily_dungeon_item_title_without_difficulty_183",
+      "ui_daily_dungeon_item_title_without_difficulty_184",
+      "ui_daily_dungeon_item_title_without_difficulty_185",
+      "ui_daily_dungeon_item_title_without_difficulty_186",
+      "ui_daily_dungeon_item_title_without_difficulty_187",
+      "ui_daily_dungeon_item_title_without_difficulty_191",
+      "ui_daily_dungeon_item_title_without_difficulty_192",
+      "ui_daily_dungeon_item_title_without_difficulty_193",
+      "ui_daily_dungeon_item_title_without_difficulty_194",
+      "ui_daily_dungeon_item_title_without_difficulty_195",
+      "ui_daily_dungeon_item_title_without_difficulty_196",
+      "ui_daily_dungeon_item_title_without_difficulty_197"
+    ],
+    "unplaced_definitions": [
+      157
+    ],
+    "output": {
+      "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-dungeon-data/tables-and-scenes.json",
+      "sha256": "e14ab12ae3f6defc736a9acce1685acc941b4a1ca3e437fbae59bcc44074971e"
     },
-    {
-      "path": "assets/official/battle-stages.json",
-      "bytes": 5775413,
-      "sha256": "457b48bdc5928abeb15a60e3310ff2503abdba5be8a664a51035241427775389"
-    }
-  ],
-  "output": {
-    "path": "unity/Assets/Game/Resources/Dungeons/dungeons-runtime.json",
-    "bytes": 2981274,
-    "sha256": "90cdceb2d4282330721deae9f79a955cb6d6bb81826a323bcdaa6b019bb62268"
+    "generator": {
+      "path": "scripts/prepare_current_dungeon_runtime.py",
+      "sha256": "52cb1becaebea42e37b2b5aa44c877dab12174e154fa6043f0e9b166e3816fce"
+    },
+    "scope": "Current raw tables independently decoded with verified current constructors; exact EC scene fields, placed entrance identities and original language strings. Runtime mapping, rule compatibility, installation and gameplay validation remain pending."
   },
-  "derivedConfigurations": [
+  "mapper": {
+    "path": "scripts/prepare_dungeons_runtime.py",
+    "sha256": "217b481cad3e02982092cc305415f857ce5410b919d76fee54bd7f5cc7188d3a"
+  },
+  "generator": {
+    "path": "scripts/prepare_current_dungeon_runtime.py",
+    "sha256": "52cb1becaebea42e37b2b5aa44c877dab12174e154fa6043f0e9b166e3816fce"
+  },
+  "installer": {
+    "path": "scripts/install_current_dungeon_runtime.py",
+    "sha256": "d8bd043dd598e86f5658a6e90785bad621b5e97e6646f94a3cc7859de83c3031"
+  },
+  "sidecar_inputs": {
+    "files": [
+      {
+        "path": "scripts/prepare_daily_dungeon_achievement_runtime.py",
+        "sha256": "0af53c56dc1558d537ad48467df1119f5a646e776936362effd50ffde78c2ba2"
+      },
+      {
+        "path": "unity/Assets/Game/Resources/Dungeons/private-routes.json",
+        "sha256": "038473263af6495101b30739ca78dc86d7ae567974f6395647f2841e6485b6ec"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/DailyDungeonDifficulty.cs",
+        "sha256": "4dd0d86ee4569eb20f0f1bbdb068c3354ef3490a9535b95afcf7c1d345bf3bfd"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/BattleResultGradeType.cs",
+        "sha256": "07861fdfaf96161cd6cfd5488a781b1dcc5ba9a8a57bbd7967196aaf3c0ed53d"
+      },
+      {
+        "path": "scripts/templates/CurrentDailyDungeonAchievementExpansion.cs",
+        "sha256": "f00d0c8620792ac35df23edefeec1100d304324553f077c0e20b36fbb7abac46"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/DailyDungeonDifficulty.cs",
+        "sha256": "4dd0d86ee4569eb20f0f1bbdb068c3354ef3490a9535b95afcf7c1d345bf3bfd"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/BattleResultGradeType.cs",
+        "sha256": "07861fdfaf96161cd6cfd5488a781b1dcc5ba9a8a57bbd7967196aaf3c0ed53d"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/LanguageUtils.cs",
+        "sha256": "9247a48d4b6bc6616ca676576ffdc7898e4c74b44aace89fb36f000a910d24b3"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/AchievementTaskDailyDungeonGradeTop.cs",
+        "sha256": "59a1d1a560dfc1e33ce045460063a80df1749b8a17711b5a1ef447d724fdf70d"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/AchievementDataDailyDungeonGradeTop.cs",
+        "sha256": "f0796869477d5b6d4454f9d51f5e913009cdee95e83650f7e1cc7dcaa3cd3567"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/AchievementDataKeyDailyDungeonGradeTop.cs",
+        "sha256": "d07e25672252de2ae3dcb4e5ca4ef63263fa6012601019882217ac1b6868d4c1"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/AchievementDataDailyDungeonGetRewardCount.cs",
+        "sha256": "3502768432436121ffae8b0f233bf2563c82321671fae1d03939e20d0df238b9"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/AchievementTaskDailyDungeonGetRewardCount.cs",
+        "sha256": "b6fb4a4029ea0bc646f8f53e9242e8d35d01aec06734cd2866fa55c67dfd5fe0"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/AchievementRawInfoParser.cs",
+        "sha256": "f3e7ac5f049315e5c6cef382a85b1bcf58d919846fa1a8f2eeb832cc5419419e"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/AchievementSegment.cs",
+        "sha256": "91a8fd53e816846e864d99feccddcee0c784bc48b0cb2c20bcf909626eeda704"
+      },
+      {
+        "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/AchievementInfo.cs",
+        "sha256": "6e43b6634994a8adb4ca078f0632cc3e056ea7490b1c95a25e3f6dfb9db9f6a4"
+      }
+    ],
+    "language": {
+      "wwisebnk_assets_launch_config_binary_language_zh_cn_text_g_bytes.rawfile": {
+        "origin": "apk_zip",
+        "apk_entry": "assets/yoo/WwiseBnk/495eff606d09ccff377d3b54ba4c1bc4.rawfile",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "raw_size": 5556,
+        "raw_sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365",
+        "sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365"
+      },
+      "wwisebnk_assets_config_binary_language_zh_cn_text_g_bytes.rawfile": {
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/WwiseBnk/70b7320eb60b7ed662804cf712d4ea53.rawfile",
+        "manifest": "911_156995",
+        "size": 5862572,
+        "sha256": "2c702b912d9a7c18125af79c25a3aa9d28ffe120c1c12a44da80acf570f22e2f"
+      }
+    },
+    "missing_inactive_titles": [
+      "ui_daily_dungeon_item_title_44_Hell"
+    ],
+    "private_route_scope": "Retain the configured single-player private route selection and recover its terminal/battle identities from the current maps; no new private-route gameplay is enabled."
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/dungeons-runtime.json",
+      "sha256": "885b2e40f3bcb509ea26855f0024e7d3055c842a0280afdd0e5b9db18fdfd24a"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/World/OfflineDailyDungeonSession.cs",
+      "sha256": "e81fc2b034e28b4bbec6e804a19a14e4f14f502240bba92a8bb910ae8bd8bb3a"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/daily-dungeon-leaderboards.json",
+      "sha256": "3e4286246c8cc317892ddc96c0e91c09b47aef296ecde51ce5f63ddaa54bd725"
+    },
     {
       "path": "unity/Assets/Game/Resources/Dungeons/private-routes.json",
-      "bytes": 144,
-      "sha256": "038473263af6495101b30739ca78dc86d7ae567974f6395647f2841e6485b6ec",
-      "derivedFrom": "dungeons-runtime.json rooms 12107 and 12108",
-      "purpose": "Private-route classification and terminal-room adapter inputs"
+      "sha256": "aa1168c5bba8c5f4044a6a832341e31355c6acd91258507f1f79ccf77875173f"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/daily-dungeon-achievements.json",
+      "sha256": "ac30fcbffa8b2d4750a7ae9de1caa2b5ee8b462658c8794b724e7e858b402643"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/daily-dungeon-top-achievements.json",
+      "sha256": "be5e2eb5a1d7311f50976eb6d51c246818e7f01874bd5f7f0f996220c09782d2"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/World/OfflineDailyDungeonModule.cs",
+      "sha256": "884a554383d2ec0970b4517392ef797e9a1d2e473f37fd77373f0cac1ff6b18b"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/World/DailyDungeonAchievementRules.cs",
+      "sha256": "71d6e4cebfde22125bfb584e1830bdd95a62bf7e0afae96fa41869130910a20a"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/World/DailyDungeonModule.LeaderboardGifts.cs",
+      "sha256": "88e2e69062f05a7e94e2b6658280ecdcf538ca9f50d18bcf118510fca633f543"
     }
   ],
-  "rows": {
-    "dungeons": 76,
-    "maps": 136,
-    "rooms": 1804,
-    "conditions": 406,
-    "stages": 1667,
-    "battleScenes": 113,
-    "formations": 105,
-    "rewardRules": 982,
-    "randomEquipmentPools": 220
-  }
+  "scope": "Current tables, exact battle scenes, placed entrance identities and original language bindings. Existing single-player private-route scope is preserved. Dungeon layout/behaviour migration is tracked separately."
 }

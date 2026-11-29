@@ -78,15 +78,15 @@
   "configs": [
     {
       "path": "unity/Assets/Game/Resources/Dungeons/dungeons-runtime.json",
-      "sha256": "9c5f8e4554bc79313756c001fd8836b38abe0289445503902176b3f333fb01c2"
+      "sha256": "885b2e40f3bcb509ea26855f0024e7d3055c842a0280afdd0e5b9db18fdfd24a"
     },
     {
       "path": "unity/Assets/Game/Resources/Dungeons/daily-dungeon-achievements.json",
-      "sha256": "95fe60e6b18a97adf967b2a71086db50e2787e28d21f2020ca9a6b659308a841"
+      "sha256": "ac30fcbffa8b2d4750a7ae9de1caa2b5ee8b462658c8794b724e7e858b402643"
     },
     {
       "path": "unity/Assets/Game/Resources/Dungeons/daily-dungeon-top-achievements.json",
-      "sha256": "29d4b6d565c3a7cd14bb740082c55e926884f807bd8168dfd275c2a841cb8e3f"
+      "sha256": "be5e2eb5a1d7311f50976eb6d51c246818e7f01874bd5f7f0f996220c09782d2"
     }
   ],
   "operation": "Resolve original ItemInfo.RawIcon; decode original texture, atlas rotation and tight mesh; restore sprite rect padding, pivot, border and pixels per unit; apply the selected ItemDetailDialogFactory branch order using ItemInfo and GameSettings; bind each reward and its original detail-dialog type explicitly by item id.",
@@ -27179,5 +27179,10 @@
       "path": "unity/Assets/Game/Resources/Dungeons/DailyDungeonRewardAssetCatalog.asset.meta",
       "sha256": "d73250b36a7d6a5783dda3814347849da73d3cc591a38cdf53608de76f8492c1"
     }
-  ]
+  ],
+  "current_runtime_configuration": {
+    "path": "assets/reference/dungeons-runtime-source-manifest.json",
+    "manifest": "911_156995",
+    "scope": "Runtime configuration identity refresh only; existing layout, sprite selection and behavioural conversion retain their recorded source."
+  }
 }
