@@ -12,12 +12,12 @@ def build():
     source = OfficialSource()
     code = source.prepared_path / 'official-code/client-source'
     categories = ('HomeSkinFurnitureSubTabItem', 'HomeSkinThemeSubTabItem', 'HomeSkinEnvironmentSubTabItem')
-    names = ('HomeSkinItem', 'HomeSkinItemInfo', 'HomeSkinSubTabItem', *categories,
+    names = ('HomeSkinItem', 'HomeSkinItemInfo', 'HomeSkinSubTabItem', 'HomeSkinMainTabItem', *categories,
              'IItemNewMark', 'IItemNewMarkManager', 'HomeSkinUtils')
     paths = [code / (name + '.cs') for name in names]
     common = source.prepared_path / 'official-code/common-source/Common'
     paths += [common / (name + '.cs') for name in
-              ('LanguageUtils', 'ItemType', 'EFurniture', 'HomeThemeType', 'HomeEnvironmentType')]
+              ('LanguageUtils', 'ItemType', 'EFurniture', 'HomeThemeType', 'HomeEnvironmentType', 'FunctionType', 'HomeSkinType')]
     inputs = source.verify_code_files(paths)
     # Reuse the existing shared enums only while every original member matches.
     for name, folder in (('EFurniture', 'HomeUI'), ('HomeThemeType', 'HomeEntityCreation'),
@@ -32,6 +32,13 @@ def build():
         if declarations[0] != declarations[1]:
             raise ValueError('Shared decoration enum differs from current official source: ' + name)
         inputs[shared.relative_to(ROOT).as_posix()] = sha(shared)
+    function_type = ROOT / 'unity/Assets/Game/Runtime/Official/HomeHudUI/FunctionType.cs'
+    for name in ('HomeFurnitureSkin', 'HomeThemeSkin', 'HomeEnvironmentSkin'):
+        members = [re.findall(r'\b' + name + r'\s*=\s*(\d+)', path.read_text('utf-8-sig'))
+                   for path in (common / 'FunctionType.cs', function_type)]
+        if len(members[0]) != 1 or members[0] != members[1]:
+            raise ValueError('Shared decoration function type differs from current official source: ' + name)
+    inputs[function_type.relative_to(ROOT).as_posix()] = sha(function_type)
     template = ROOT / 'scripts/templates/home_decoration_items/IHomeDecorationItemServices.cs'
     subtab_template = template.with_name('IHomeDecorationSubTabServices.cs')
     for path in (Path(__file__), template, subtab_template, ROOT / 'scripts/prepare_home_auto_increase_runtime.py'):
@@ -46,10 +53,10 @@ def build():
               'using ItemInfo = Zjcs.Official.ProfessionUI.IProfessionItemInfo;\n'
               'using PlayerItemDataWrap = Zjcs.Official.ProfessionUI.IProfessionItemData;\n'
               'namespace Zjcs.Official.HomeDecorationUI\n{\n')
-    for name in ('HomeSkinItem', 'HomeSkinItemInfo', 'HomeSkinSubTabItem', *categories):
+    for name in ('HomeSkinItem', 'HomeSkinItemInfo', 'HomeSkinSubTabItem', 'HomeSkinMainTabItem', *categories):
         body = (code / (name + '.cs')).read_text('utf-8-sig').replace('\r\n', '\n')
         body = re.sub(r'^using [^\n]+;\n', '', body, flags=re.M)
-        if name in ('HomeSkinItem', 'HomeSkinSubTabItem'):
+        if name in ('HomeSkinItem', 'HomeSkinSubTabItem', 'HomeSkinMainTabItem'):
             body = body.replace('IItemNewMark', 'IHomeDecorationItemNewMark')
             body, count = re.subn(r'\t\[Inject\]\n\tprivate IHomeDecorationItemNewMarkManager ItemNewMarkManager \{ get; set; \}',
                 '\tpublic IHomeDecorationItemServices Services { private get; set; }', body)
@@ -58,6 +65,8 @@ def build():
             if name == 'HomeSkinSubTabItem':
                 body = body.replace('IHomeDecorationItemServices Services { private get;',
                                     'IHomeDecorationSubTabServices Services { protected get;')
+            elif name == 'HomeSkinMainTabItem':
+                body = body.replace('IHomeDecorationItemServices Services {', 'IHomeDecorationSubTabServices Services {')
             body = body.replace('StateSwitcher<bool>', 'WorldStateSwitcher<bool>')
             body = body.replace('ItemNewMarkManager.', 'Services.')
         if name == 'HomeSkinItem':
@@ -92,7 +101,18 @@ def build():
                                 'Services.GetThemeType(itemInfo.ClassId)')
             body = body.replace('Parsers.Instance.HomeEnvironmentSkinInfoParser.Get(itemInfo.ClassId).EnvironmentType',
                                 'Services.GetEnvironmentType(itemInfo.ClassId)')
+        elif name == 'HomeSkinMainTabItem':
+            file_header = header.replace('namespace Zjcs.',
+                'using ItemType = Zjcs.Official.HomeDecorationUI.HomeDecorationItemType;\n'
+                'using FunctionType = Zjcs.Official.HomeHudUI.FunctionType;\nnamespace Zjcs.', 1)
+            body = body.replace('itemData.Info.ItemType', 'Services.GetItemType(itemData.Info)')
+            body = body.replace('HomeSkinUtils.', 'Services.')
         payloads[destination / (name + '.cs')] = (file_header + body + '\n}\n').encode('utf8')
+    home_skin_type = (common / 'HomeSkinType.cs').read_text('utf-8-sig').replace('\r\n', '\n')
+    if not home_skin_type.startswith('namespace Common;\n'):
+        raise ValueError('Review original decoration main category declaration')
+    payloads[destination / 'HomeSkinType.cs'] = ('namespace Zjcs.Official.HomeDecorationUI\n{\n'
+        + home_skin_type.removeprefix('namespace Common;\n') + '\n}\n').encode('utf8')
     language = (common / 'LanguageUtils.cs').read_text('utf-8-sig').replace('\r\n', '\n')
     methods = []
     for name in ('GetFurnitureNameKey', 'GetHomeThemeNameKey', 'GetHomeEnvironmentNameKey'):
@@ -118,7 +138,8 @@ def build():
     payloads[destination / 'IHomeDecorationSubTabServices.cs'] = subtab_template.read_bytes()
     payloads[destination / 'Zjcs.Official.HomeDecorationUI.asmdef'] = (json.dumps(dict(
         name='Zjcs.Official.HomeDecorationUI', references=['Zjcs.Official.ProfessionUI', 'Zjcs.Official.WorldUI',
-            'UnityEngine.UI', 'Zjcs.Official.HomeUI', 'Zjcs.Official.HomeEntityCreation', 'Zjcs.Official.HomeCamera']), indent=2) + '\n').encode()
+            'UnityEngine.UI', 'Zjcs.Official.HomeUI', 'Zjcs.Official.HomeEntityCreation', 'Zjcs.Official.HomeCamera',
+            'Zjcs.Official.HomeHudUI']), indent=2) + '\n').encode()
     # Check all replacements before writing any runtime source.
     for path, raw in payloads.items():
         if path.exists() and path.read_bytes() != raw and previous.get('outputs', {}).get(path.relative_to(ROOT).as_posix()) != sha(path):
@@ -133,8 +154,8 @@ def build():
             outputs[item.relative_to(ROOT).as_posix()] = sha(item)
     receipt.write_text(json.dumps(dict(manifest=source.version, apk_sha256=source.apk_sha256,
         inputs=inputs, outputs=outputs,
-        adaptation='Original card methods, item identity, category filters, language keys and subtab toggle/mark lifecycle retained; player/parser/new-mark services explicit; unused card resource injection and empty disposable bag removed.',
-        scope='Cards and furniture/theme/environment subtabs only; host integration and original rendered panel pending.'),
+        adaptation='Original card methods, item identity, category filters, language keys, main-tab function parsing and tab mark lifecycle retained; player/parser/new-mark services explicit; unused card resource injection and empty disposable bag removed.',
+        scope='Cards and main/furniture/theme/environment tabs only; host integration and original rendered panel pending.'),
         ensure_ascii=False, indent=2) + '\n', encoding='utf8', newline='\n')
     print('HOME_DECORATION_CARDS_PORTED: original selection and mark lifecycle retained', flush=True)
 

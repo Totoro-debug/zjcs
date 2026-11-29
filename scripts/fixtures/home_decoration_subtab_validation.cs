@@ -8,7 +8,12 @@ using UnityEngine.UI;
 using Zjcs.Official.HomeUI;
 using Zjcs.Official.HomeEntityCreation;
 
-namespace UnityEngine { public class Object { } }
+namespace UnityEngine
+{
+    public class Object { }
+    public class MonoBehaviour : Object { }
+    public sealed class SerializeField : Attribute { }
+}
 namespace UnityEngine.Events
 {
     public delegate void UnityAction<T>(T value);
@@ -111,6 +116,38 @@ public static class HomeDecorationSubTabChecks
         Require(services.Registrations == 1 && services.Unregistrations == 1,
             "Concrete category disable follows the shared marker lifecycle");
     }
+    static void CheckMainTab()
+    {
+        var services = new Services { ItemType = HomeDecorationItemType.FurnitureSkin };
+        var tab = new HomeSkinMainTabItem { Services = services, ItemType = HomeDecorationItemType.FurnitureSkin,
+            TabType = HomeSkinType.Furniture, NewMarkStateSwitcher = new WorldStateSwitcher<bool>() };
+        var field = typeof(HomeSkinMainTabItem).GetField("mFunctionTypeStr", BindingFlags.Instance | BindingFlags.NonPublic);
+        foreach (var pair in new[] { ("HomeFurnitureSkin", 158), ("HomeThemeSkin", 159), ("HomeEnvironmentSkin", 165) }) {
+            field.SetValue(tab, pair.Item1);
+            Require((int)tab.FunctionType == pair.Item2, "Main tab parses its official function type: " + pair.Item1);
+        }
+        field.SetValue(tab, "UnknownDecorationFunction");
+        bool invalid = false;
+        try { var ignored = tab.FunctionType; } catch (ArgumentException) { invalid = true; }
+        Require(invalid, "An invalid original function string is rejected by Enum.Parse");
+        typeof(HomeSkinMainTabItem).GetMethod("OnEnable", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(tab, null);
+        Require(services.Registered == tab && services.Registrations == 1, "Main tab registers its own marker");
+        tab.BeforeNewItemUpdate(); tab.OnNewItemUpdate(new Item { Info = new Info { ClassId = 999 } }); tab.AfterNewItemUpdate();
+        Require(!tab.NewMarkStateSwitcher.State && services.WearabilityCalls == 0, "Main tab rejects another item type before eligibility");
+        tab.OnNewItemUpdate(new Item { Info = new Info { ClassId = 1 } }); tab.AfterNewItemUpdate();
+        Require(!tab.NewMarkStateSwitcher.State && services.WearabilityCalls == 1, "A matching main category preserves failed eligibility");
+        services.CanShow = true;
+        tab.OnNewItemUpdate(new Item { Info = new Info { ClassId = 1 } }); tab.AfterNewItemUpdate();
+        Require(tab.NewMarkStateSwitcher.State && services.WearabilityCalls == 2, "An eligible new decoration marks its main category");
+        tab.OnNewItemUpdate(new Item { Info = new Info { ClassId = 2 } });
+        Require(services.WearabilityCalls == 2, "An already marked main category does not repeat eligibility queries");
+        tab.BeforeNewItemUpdate(); tab.AfterNewItemUpdate();
+        Require(!tab.NewMarkStateSwitcher.State, "A new refresh pass clears the main category mark");
+        typeof(HomeSkinMainTabItem).GetMethod("OnDisable", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(tab, null);
+        Require(services.Unregistered == tab && services.Unregistrations == 1, "Main tab unregisters the same marker");
+        Require((int)HomeSkinType.None == 0 && (int)HomeSkinType.Theme == 1 && (int)HomeSkinType.Furniture == 2
+            && (int)HomeSkinType.Environment == 3, "Original main category enum values are retained");
+    }
     public static int Run()
     {
         checks = 0;
@@ -162,6 +199,7 @@ public static class HomeDecorationSubTabChecks
         CheckCategory(new HomeSkinFurnitureSubTabItem(), EFurniture.Bed, HomeDecorationItemType.FurnitureSkin, "Efurniture.Bed");
         CheckCategory(new HomeSkinThemeSubTabItem(), HomeThemeType.House, HomeDecorationItemType.HomeThemeSkin, "HomeThemeType.House");
         CheckCategory(new HomeSkinEnvironmentSubTabItem(), HomeEnvironmentType.Weather, HomeDecorationItemType.HomeEnvironmentSkin, "HomeEnvironmentType.Weather");
+        CheckMainTab();
         return checks;
     }
 }
