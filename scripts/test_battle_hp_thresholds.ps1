@@ -54,14 +54,55 @@ Assert-Hp ($invocations.Count -eq 1 -and $invocations[0].AllowDeadSource) `
     'IsInvokeOnDie did not preserve a dead-source skill invocation.'
 $owner.Hp = 1
 
-# 60050 is an HP-limit status that releases 60051 at the lower limit.
+# Target HP-limit listeners run on fatal hit settlement, rather than a generic
+# low-HP sweep. Preserve the real 60050 -> 60051 response and the nonfatal boundary.
 $limitStatus = $catalog.CreateStatus(60050, 1, 1, 3)
 $owner.Statuses.Clear(); $owner.Statuses.Add($limitStatus)
 $invocations.Clear()
 [void][Zjcs.Combat.Official.FightStatusTriggerRuntime]::Apply($owner, $catalog, $false,
     $null, [Zjcs.Combat.Official.FightRandomStream]::new(17), $null, $units, $invocations)
+Assert-Hp ($invocations.Count -eq 0 -and $limitStatus.HpLimitTriggeredCount -eq 0) `
+    'A low-HP sweep consumed a target fatal-hit listener.'
+$hpFormula = [Zjcs.Combat.Official.FightDamageFormula]::new(
+    [Zjcs.Combat.Official.FightDamagePropertySchema]::new(),
+    [Zjcs.Combat.Official.FightDamageFormulaConfig]::new())
+$hpHitExecutor = [Zjcs.Combat.Official.FightBattleHitExecutor]::new(
+    $hpFormula, [Zjcs.Combat.Official.FightDamageSettlement]::new())
+$hpAttacker = Unit 42 100
+$hpSkill = [Zjcs.Combat.Official.FightBattleSkillDefinition]@{ EntityId=999903; CanTriggerChild=$true }
+$hpHit = [Zjcs.Combat.Official.FightBattleHitDefinition]@{
+    EntityId=999904; DamageType=8; ActionType=1; HasCustomDamage=$true; CustomDamage=9 }
+$owner.Hp = 10
+$hpResult = $hpHitExecutor.Apply([Zjcs.Combat.Official.FightRandomStream]::new(17),
+    1, $hpAttacker, $owner, $hpSkill, $hpHit, 1, $false)
+[void][Zjcs.Combat.Official.FightStatusTriggerRuntime]::Apply($owner, $catalog, $false,
+    $null, [Zjcs.Combat.Official.FightRandomStream]::new(17), $null, $units, $invocations)
+Assert-Hp ($owner.Hp -eq 1 -and $null -eq $hpResult.FatalPrevention -and $invocations.Count -eq 0 `
+    -and $limitStatus.HpLimitTriggeredCount -eq 0) 'A nonfatal hit to the lower bound consumed fatal prevention.'
+$hpHit.CustomDamage = 1
+$hpResult = $hpHitExecutor.Apply([Zjcs.Combat.Official.FightRandomStream]::new(17),
+    2, $hpAttacker, $owner, $hpSkill, $hpHit, 1, $false)
+Assert-Hp ($owner.Hp -eq 1 -and $hpResult.FatalPrevention -eq $limitStatus `
+    -and $limitStatus.HpLimitTriggeredCount -eq 1 -and -not $hpResult.Settlement.KilledTarget) `
+    'A fatal hit did not preserve the configured lower HP bound.'
+$hpResponses = [Zjcs.Combat.Official.FightStatusTriggerRuntime].GetMethod('ApplyHpLimitResponses',
+    [Reflection.BindingFlags]'Static,NonPublic')
+$null = $hpResponses.Invoke($null, @($owner, $limitStatus, $catalog, $units,
+    [Zjcs.Combat.Official.FightRandomStream]::new(17), $invocations))
 Assert-Hp ($invocations.Count -eq 1 -and $invocations[0].Trigger.EntityId -eq 60051) `
     'HP-limit configured skill invocation was not collected.'
+
+function Invoke-FatalThreshold($status, $responses) {
+    $owner.Hp = [Math]::Max(1, $status.HpLimitLowerLimit + 1)
+    $fatalHit = [Zjcs.Combat.Official.FightBattleHitDefinition]@{
+        EntityId=999905; DamageType=8; ActionType=1; HasCustomDamage=$true; CustomDamage=$owner.Hp }
+    $fatalResult = $hpHitExecutor.Apply([Zjcs.Combat.Official.FightRandomStream]::new(17),
+        3, $hpAttacker, $owner, $hpSkill, $fatalHit, 1, $false)
+    Assert-Hp ($fatalResult.FatalPrevention -eq $status -and $status.HpLimitTriggeredCount -eq 1) `
+        'The configured target HP limit did not run through fatal hit settlement.'
+    $null = $hpResponses.Invoke($null, @($owner, $status, $catalog, $units,
+        [Zjcs.Combat.Official.FightRandomStream]::new(17), $responses))
+}
 
 # 25296 exercises ApplyByAroundUnitCount: its configured grid-item neighbour 3051
 # is discovered from the owner position and contributes one configured skill invocation.
@@ -71,27 +112,24 @@ $aroundTarget.MonsterId = 3051; $aroundTarget.X = 1; $aroundTarget.Y = 0
 $units.Clear(); $units.Add($owner); $units.Add($aroundTarget)
 $owner.Statuses.Clear(); $owner.Statuses.Add($around)
 $invocations.Clear()
-[void][Zjcs.Combat.Official.FightStatusTriggerRuntime]::Apply($owner, $catalog, $false,
-    $null, [Zjcs.Combat.Official.FightRandomStream]::new(17), $null, $units, $invocations)
+Invoke-FatalThreshold $around $invocations
 Assert-Hp ($invocations.Count -eq 2 -and ($invocations.Trigger.EntityId -contains 13548) `
     -and $invocations[0].SourceUnitId -eq $owner.Id) `
     'ApplyByAroundUnitCount did not execute its configured neighbour skill.'
 
-# 25030 releases 11330 at the end of an ActionType 60 skill.
+# 25030 requires the specialized all-end context exercised by the ripple-impact
+# battle suite; an ordinary actor skill-end sweep must not manufacture that event.
 $actionEnd = $catalog.CreateStatus(25030, 1, 1, 5)
 $owner.Statuses.Clear(); $owner.Statuses.Add($actionEnd)
 $actionSkill = [Zjcs.Combat.Official.FightBattleSkillDefinition]@{
-    EntityId = 999901; ActionType = 60; Rank = 1; Level = 1; SubRank = 0
+    EntityId = 999901; ActionType = 60; Rank = 1; Level = 1; SubRank = 0; CanTriggerChild = $true
 }
 $actionInvocations = [Collections.Generic.List[Zjcs.Combat.Official.FightBattleStatusSkillInvocation]]::new()
 $actionApplied = [Zjcs.Combat.Official.FightStatusTriggerRuntime]::ApplySkillEndStatuses(
     $owner, $actionSkill, $units, $catalog,
     [Zjcs.Combat.Official.FightRandomStream]::new(17), $actionInvocations)
-Assert-Hp ($actionApplied -eq 1 -and $actionInvocations.Count -eq 1 `
-    -and $actionInvocations[0].Trigger.EntityId -eq 11330 `
-    -and $actionInvocations[0].SourceUnitId -eq $owner.Id `
-    -and $actionInvocations[0].TargetUnitId -eq $owner.Id) `
-    'ActionEnd did not collect the configured 11330 skill invocation.'
+Assert-Hp ($actionApplied -eq 0 -and $actionInvocations.Count -eq 0) `
+    'A generic skill-end sweep duplicated the specialized 25030 all-end response.'
 $actionInvocations.Clear()
 $actionSkill.ActionType = 1
 [void][Zjcs.Combat.Official.FightStatusTriggerRuntime]::ApplySkillEndStatuses(
@@ -107,7 +145,7 @@ Assert-Hp (-not $unsupportedActionEnd.ActionEndRulesSupported) `
 $actionStart = $catalog.CreateStatus(24148, 1, 1, 6)
 $owner.Statuses.Clear(); $owner.Statuses.Add($actionStart)
 $actionStartSkill = [Zjcs.Combat.Official.FightBattleSkillDefinition]@{
-    EntityId = 999902; ActionType = 1; Rank = 1; Level = 1; SubRank = 0
+    EntityId = 999902; ActionType = 1; Rank = 1; Level = 1; SubRank = 0; CanTriggerChild = $true
 }
 $actionStartInvocations = [Zjcs.Combat.Official.FightStatusTriggerRuntime]::CollectActionStartSkills(
     $owner, $actionStartSkill, $units, [Zjcs.Combat.Official.FightRandomStream]::new(17))
@@ -178,7 +216,7 @@ Assert-Hp (($rangeTarget.Statuses | Where-Object ClassId -eq 24033).Count -eq 0)
 # 25104 tracks the owner's summoned-unit count and removes the aura when none remain.
 $summonOwner = Unit 40 100
 $summonOwner.Statuses.Add($catalog.CreateStatus(25104, $summonOwner.Id, $summonOwner.Id, 1, 25104, 10591))
-$summon = Unit 41 100
+$summon = Unit 41 100 3
 $summon.MasterId = $summonOwner.Id
 $summonUnits = [Collections.Generic.List[Zjcs.Combat.Official.FightBattleUnitState]]::new()
 $summonUnits.Add($summonOwner); $summonUnits.Add($summon)
@@ -197,6 +235,7 @@ Assert-Hp (($summonOwner.Statuses | Where-Object ClassId -eq 24133).Count -eq 0)
 $roleDieOwner = Unit 50 100
 $roleDieOwner.Statuses.Add($catalog.CreateStatus(25105, $roleDieOwner.Id, $roleDieOwner.Id, 1))
 $roleDie = Unit 51 0 3
+$roleDie.MasterId = $roleDieOwner.Id
 $roleDie.Side = $roleDieOwner.Side
 $roleDieUnits = [Collections.Generic.List[Zjcs.Combat.Official.FightBattleUnitState]]::new()
 $roleDieUnits.Add($roleDieOwner); $roleDieUnits.Add($roleDie)
@@ -225,6 +264,13 @@ $killSkillStatus = $catalog.CreateStatus(60590, 1, 1, 8)
 $defeated.MonsterId = 3051
 $owner.Statuses.Clear(); $owner.Statuses.Add($killSkillStatus)
 $killInvocations = [Collections.Generic.List[Zjcs.Combat.Official.FightBattleStatusSkillInvocation]]::new()
+$killApplied = [Zjcs.Combat.Official.FightStatusTriggerRuntime]::ApplyKillSkills(
+    $owner, $defeated, $null, $units, $catalog,
+    [Zjcs.Combat.Official.FightRandomStream]::new(17), $killInvocations)
+Assert-Hp ($killApplied -eq 0 -and $killInvocations.Count -eq 0 `
+    -and $killSkillStatus.KillSkillTriggeredCount -eq 0) `
+    'KillSkill consumed a trigger for an excluded class ID.'
+$defeated.MonsterId = 3052
 $killApplied = [Zjcs.Combat.Official.FightStatusTriggerRuntime]::ApplyKillSkills(
     $owner, $defeated, $null, $units, $catalog,
     [Zjcs.Combat.Official.FightRandomStream]::new(17), $killInvocations)
@@ -330,8 +376,7 @@ $owner.Statuses.Clear(); $owner.Statuses.Add($cooldown)
 $owner.SkillState.Slots.Add([Zjcs.Combat.Official.FightSkillSlotState]@{
     Slot = 0; Cooldown = 5; LastRound = 0
 })
-[void][Zjcs.Combat.Official.FightStatusTriggerRuntime]::Apply($owner, $catalog, $false,
-    $null, [Zjcs.Combat.Official.FightRandomStream]::new(17), $null, $units)
+Invoke-FatalThreshold $cooldown $invocations
 Assert-Hp ($owner.SkillState.Slots[0].LastRound -eq -2) `
     'HP-limit ChangeSkillCD invoke did not apply its configured delta.'
 

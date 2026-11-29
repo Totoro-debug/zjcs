@@ -8,7 +8,8 @@ param(
     [string]$PassiveSave,
     [string]$ActiveSave,
     [ValidateSet(0,39521,39523)][int]$SkillSkinId = 0,
-    [ValidateRange(0,2147483646)][int]$BattleSeed = 0
+    [ValidateRange(0,2147483646)][int]$BattleSeed = 0,
+    [ValidateRange(1,120)][int]$TimeoutMinutes = 25
 )
 function Assert-AcquiredAsuraHandEvidence([string]$Run) {
     foreach ($file in @('acquired-asura-hand-checkpoint.json','acquired-asura-hand-receipt.json',
@@ -513,7 +514,7 @@ try {
         if ($null -eq $resultSeenAt -and (Test-Path -LiteralPath (Join-Path $run 'result.json'))) {
             $resultSeenAt = $timer.Elapsed.TotalSeconds
         }
-        if ($timer.Elapsed.TotalMinutes -gt 25 * $requestedSkills.Count -or ($null -ne $resultSeenAt -and
+        if ($timer.Elapsed.TotalMinutes -gt $TimeoutMinutes * $requestedSkills.Count -or ($null -ne $resultSeenAt -and
             $timer.Elapsed.TotalSeconds - $resultSeenAt -gt $exitGraceSeconds) -or ((Test-Path -LiteralPath $log) -and
             (Select-String -LiteralPath $log -Pattern 'error CS\d+'))) {
             Stop-Process -Id $process.Id

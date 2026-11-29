@@ -43,8 +43,20 @@ namespace Zjcs.Presentation.Character
 
         private static Transform PiecePopup() => FindObjectsOfType<Transform>().Single(value => value.name == "skill_piece_detail");
 
-        private static void ClosePiecePopupThroughPointer()
+        private static IEnumerator ClosePiecePopupThroughPointer()
         {
+            // WindowBlurMask accepts mask clicks only after preparation and its
+            // original half-second scaled-time guard, not after the open request.
+            var popup = PiecePopup();
+            var mask = popup.GetComponent<OfficialSkillPopupMask>();
+            float deadline = Time.realtimeSinceStartup + 10f;
+            while (mask != null && !mask.IsReady && Time.realtimeSinceStartup < deadline)
+                yield return null;
+            Require(mask == null || mask.IsReady, "The original fragment popup mask did not finish preparing.");
+            float readyAt = Time.time;
+            while (Time.time - readyAt <= .5f && Time.realtimeSinceStartup < deadline)
+                yield return null;
+            Require(Time.time - readyAt > .5f, "The original fragment mask close guard did not elapse.");
             var close = PiecePopup().GetComponentsInChildren<Button>().SingleOrDefault(value => value.name == "CloseBtn");
             if (close == null)
                 close = FindObjectsOfType<Button>().Where(value => value.isActiveAndEnabled
@@ -64,7 +76,7 @@ namespace Zjcs.Presentation.Character
                 hits.Clear(); EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current) { position = point }, hits);
                 if (hits.Count == 0 || (hits[0].gameObject != close.gameObject
                     && !hits[0].gameObject.transform.IsChildOf(close.transform))) continue;
-                Click(close, point); return;
+                Click(close, point); yield break;
             }
             throw new InvalidOperationException("The original fragment close target has no unobstructed pointer position.");
         }
@@ -92,7 +104,7 @@ namespace Zjcs.Presentation.Character
                 && !insufficient.GetComponentsInChildren<Button>().Any(value => value.name == "CommonBtn_12_Merge"),
                 "Insufficient fragments must preserve the actual partial progress and hide the merge operation.");
             yield return new WaitForEndOfFrame(); Capture("passive-piece-insufficient");
-            ClosePiecePopupThroughPointer();
+            yield return ClosePiecePopupThroughPointer();
             yield return new WaitForSecondsRealtime(.3f);
             var definition = progression.SkillDefinition(itemId);
             long owned = progression.Player.Inventory.Where(value => value.ItemId == definition.PieceItemId).Sum(value => value.Count);
@@ -136,7 +148,7 @@ namespace Zjcs.Presentation.Character
                 && popup.GetComponentsInChildren<Button>().Any(value => value.name == "CommonBtn_12_RankUp"),
                 "A passive cultivation fragment must open its original rank-up detail, including its owned skill state.");
             yield return new WaitForEndOfFrame(); Capture("passive-piece-rank-detail");
-            ClosePiecePopupThroughPointer();
+            yield return ClosePiecePopupThroughPointer();
             yield return new WaitForSecondsRealtime(.3f);
             Click(FindPointerTarget(value => value.name == "UseItemBtn"
                 && value.GetComponentsInParent<Transform>().Any(parent => parent.name == "RankUpContent"),
