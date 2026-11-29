@@ -1,6 +1,6 @@
 # 装备索引
 
-[总索引](../README.md) · [装备公共规则](../character/equipment.md) · [属性与词条](affixes.md) · [套装加成](sets.md)
+[总索引](../README.md) · [装备公共规则](../character/equipment.md) · [属性与词条](affixes.md) · [套装加成](sets.md) · [获取来源与合成碎片](acquisition.md)
 
 目录覆盖固定来源中装备表的全部物品 ID。同名装备的各品质及套装归属分别记录。系列按同位阶、各部位装备图标在对应物品类型中的编号偏移归组，目录以该组长剑名作为检索入口。系列内各件装备仍使用官方物品名。
 

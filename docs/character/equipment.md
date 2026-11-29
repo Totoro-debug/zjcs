@@ -1,6 +1,6 @@
 # 装备、强化、继承与星石
 
-[总索引](../README.md) · [装备索引](../equipment/README.md) · [属性与词条](../equipment/affixes.md) · [套装加成](../equipment/sets.md)
+[总索引](../README.md) · [装备索引](../equipment/README.md) · [属性与词条](../equipment/affixes.md) · [套装加成](../equipment/sets.md) · [获取来源与合成碎片](../equipment/acquisition.md)
 
 状态：未完成
 
