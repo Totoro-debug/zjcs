@@ -84,6 +84,29 @@ class InitialMainlineSourceTests(unittest.TestCase):
                         self.assertIn(link['node'], graph['nodes'])
                         self.assertIn(link['port'], graph['nodes'][link['node']]['ports'])
 
+    def test_home_and_world_model_source_identity(self):
+        receipt = json.loads((ROOT / 'assets/reference/character-creation/home-actor-models-source-manifest.json').read_bytes())
+        self.assertEqual(receipt['manifest'], json.loads((ROOT / 'official-source.json').read_bytes())['active'])
+        for path, digest in {**receipt['sources'], **receipt['outputs']}.items():
+            with self.subTest(path=path):
+                self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
+        models = {name: json.loads((ROOT / 'unity/Assets/Official/Home/Source' / (name + '-source.json')).read_bytes())
+                  for name in receipt['models']}
+        player = models['PlayerModel_Home']['nodes'][0]
+        appearance, = [row for row in player['components'] if row['type'] == 'AppearanceSystem.PlayerAnimatorAppearance']
+        self.assertEqual(appearance['fields']['PlayerPhase'], 3)
+        self.assertEqual(appearance['fields']['AppendSkinType'], 2)
+        skeletons = []
+        for name in ('HomeNpcModel_8402', 'WorldNpc_8402'):
+            model, = [node for node in models[name]['nodes'] if node['name'] == 'NpcModel_8402']
+            skeleton, = [row for row in model['components'] if row['type'] == 'Spine.Unity.SkeletonMecanim']
+            self.assertEqual(skeleton['fields']['initialSkinName'], 'body_8402')
+            dependency, = [row for row in receipt['models'][name]['external_references'].values()
+                if any(binding['owner'] == skeleton['source']['path_id'] and binding['field'] == 'skeletonDataAsset'
+                       for binding in row['bindings'])]
+            skeletons.append((dependency['source']['bundle'], dependency['source']['path_id'], dependency['payload_sha256']))
+        self.assertEqual(*skeletons, 'Home and formal world NPC share the same verified original skeleton asset')
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -1,0 +1,4389 @@
+{
+  "manifest": "911_156995",
+  "sources": {
+    ".tools/source-packages/current/911_156995/code-manifest.json": "a47317188c8d1f947b56ff1af73b4cd811a079860799915cf9103603afc200e9",
+    ".tools/source-packages/current/911_156995/client-decompilation-manifest.json": "d18ccfe361df375cbea9f8e44a40f67e76bf0b0af3e49533376b21d6aa95e9d5",
+    ".tools/source-packages/current/911_156995/official-code/client-source/AnimationController.cs": "cd59a6e68288133c542c5b7a8f03049be528775a299ddc841f883f1a1fd15a47",
+    ".tools/source-packages/current/911_156995/official-code/client-source/AppearanceCombineSkin.cs": "424b0443d2cc9769b53068dbd751b36d6a0d162191835751892ed611272fe2d4",
+    ".tools/source-packages/current/911_156995/official-code/client-source/AppearanceRendererPartHandler.cs": "e9413286bd8706d332fec3865002bef6207a411dccf6c71fed527cbfa10813ae",
+    ".tools/source-packages/current/911_156995/official-code/client-source/AppearanceSystem/AppearanceRendererLite.cs": "e0441d3ba36839af8381c6955de47eabd9ca1e02d86d858bd33be2fe07fe8d44",
+    ".tools/source-packages/current/911_156995/official-code/client-source/AppearanceSystem/PlayerAnimatorAppearance.cs": "178f3f5496a25dc8bc552de29ce6233a940f334deab4e72ecb2ac0fdba76eb1d",
+    ".tools/source-packages/current/911_156995/official-code/client-source/AppearanceSystem.Runtime/AppearanceCharacter.cs": "599cbf36d797cad5329e9c5fd1b0e933e93e169a8802802458e1caf5ede5f30e",
+    ".tools/source-packages/current/911_156995/official-code/client-source/AppearanceSystem.Runtime/AppearanceMecanim.cs": "2fdb3d405507f02643fd3f03497c40c90c6e5cb2c23372046dcac83c9ba67e41",
+    ".tools/source-packages/current/911_156995/official-code/client-source/AppearanceSystem.Runtime/AppearanceSkinClip.cs": "5f1c541d5729c6d54358a77a3515e0a89f434e2afc62652dc0ba5eb987777ca7",
+    ".tools/source-packages/current/911_156995/official-code/client-source/AttachAgent.cs": "5cb97759a33d2a7f81736445c630f776826fa8684ad167dedf2216f1f8dda915",
+    ".tools/source-packages/current/911_156995/official-code/client-source/ECViewDriver.cs": "fe9941288d7f16455987008c1db0e4ab2099cf9e391903363ebf30a548b9bc01",
+    ".tools/source-packages/current/911_156995/official-code/client-source/HomeNpcModel.cs": "90d11c9776cbb4f9fae9d6a0531ede2cbdd410a678872c2ccd3a0736f103b996",
+    ".tools/source-packages/current/911_156995/official-code/client-source/HomePlayerSpineLightAtten.cs": "a31f16d98ab4714da262ef8cfaf071eea8c046170062bce992eaa24f2cbb1717",
+    ".tools/source-packages/current/911_156995/official-code/client-source/MaintainGlobalScale.cs": "6755e9666d8e48ffcabcf2335ec3b95901b8ea1867eacedb313c5c2c1f7aa9e8",
+    ".tools/source-packages/current/911_156995/official-code/client-source/SpineLazyAnimLoad.cs": "54040ad518a1c58f6a8828ce22f52d111d3c0f3c4aa66b0c911366f54cdeb495",
+    ".tools/source-packages/current/911_156995/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    "scripts/prepare_home_actor_models.py": "bcff28d2d29ebea5270891229d26e40ac29553c9a0988599e241d78e19f6944a",
+    "scripts/current_component_schemas.py": "fa7f09804083eb75bc329930daa5d6e43fc14784c6501a2b2dbba8ceacf705da",
+    "scripts/official_unity_schema.py": "5cafca361f53d5fd56ef6259967c7aae7ff3118675bebb9ec941d41389d93d64"
+  },
+  "models": {
+    "PlayerModel_Home": {
+      "asset": {
+        "address": "",
+        "path": "Assets/Prefabs/Appearance/Player/PlayerModel_Home.prefab",
+        "guid": "05ca33e161477a64587b2f6309d659a6",
+        "tags": [],
+        "bundle": "defaultpackage_assets_prefabs_appearance_player.bundle"
+      },
+      "root": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_appearance_player.bundle",
+          "bundle_hash": "2d44cddc61a34a446a1e8d5d1dfa7f00",
+          "path_id": "6488108883636315482",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/2d44cddc61a34a446a1e8d5d1dfa7f00.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 7812,
+          "bundle_sha256": "02997ce5e4d2f6a456458c3aca82fd766cfd6fe7f93f038f7e18630aa4323fc6"
+        },
+        "payload_sha256": "ae89f0197f58660ed5a41fe7b01fedbcadd9304be26234c2074e30149b458c85"
+      },
+      "external_references": {
+        "CAB-6bab98f29ff4e1af2b44cbc6175dfa57:-7160455940176606987": {
+          "type": "AnimatorOverrideController",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_character_model_anim_home.bundle",
+            "bundle_hash": "3cad4f97e1c4a0df2b2ee778c7c9e077",
+            "path_id": "-7160455940176606987",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/3cad4f97e1c4a0df2b2ee778c7c9e077.bundle",
+            "raw_size": 1944,
+            "raw_sha256": "ba48acd0b0a9ea321a9b87b1a54577a206b545c81839ab7db915fc7c810fdf31"
+          },
+          "payload_sha256": "547ef3d57b718503405746d56b7d4d00985126cd5c1ba6ccab63ba2c5cad24b9",
+          "bindings": [
+            {
+              "owner": "8090871697620067674",
+              "field": "m_Controller"
+            }
+          ]
+        }
+      }
+    },
+    "HomeNpcModel_8402": {
+      "asset": {
+        "address": "",
+        "path": "Assets/Prefabs/Appearance/Npc/8402/HomeNpcModel_8402.prefab",
+        "guid": "99969601aa444bc4591af46e9a6a423a",
+        "tags": [
+          "Payd_Base"
+        ],
+        "bundle": "defaultpackage_assets_prefabs_appearance_npc_8402.bundle"
+      },
+      "root": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_appearance_npc_8402.bundle",
+          "bundle_hash": "53b38b65f8ace31afa353f6239930334",
+          "path_id": "-2330349440263185237",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/53b38b65f8ace31afa353f6239930334.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 36805,
+          "bundle_sha256": "17b2f517317e362018247d60acf39a9169e582e4f8c5a3b2ad272678307bcdac"
+        },
+        "payload_sha256": "875afba2a5ae43c1086652e7a31f0711614c31996197f80c8614220e046479a0"
+      },
+      "external_references": {
+        "CAB-014000ed2538cb87d1aa4612be612002:-7504259843138580660": {
+          "type": "Material",
+          "source": {
+            "bundle": "defaultpackage_unityshaders.bundle",
+            "bundle_hash": "3b6a3003933ca56077e80f8d2dd1f456",
+            "path_id": "-7504259843138580660",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/3b6a3003933ca56077e80f8d2dd1f456.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2934299,
+            "bundle_sha256": "84cbf86ce11fb98716818e563fd01b4c3989e7b5f713a4621af20c7c2603fd2d"
+          },
+          "payload_sha256": "442b0fb54cfb17fa1a6b66f2d9609745a1b2b13e9dccc6d4b652b8c54a7bae03",
+          "bindings": [
+            {
+              "owner": "-9115211777389093717",
+              "field": "m_Materials/0"
+            },
+            {
+              "owner": "-7124281026063557461",
+              "field": "m_Materials/0"
+            }
+          ]
+        },
+        "CAB-b162472e6e43e3e3d8cef5582d2f004d:4383800175575554389": {
+          "type": "Sprite",
+          "source": {
+            "bundle": "defaultpackage_assets_image_ui_common.bundle",
+            "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+            "path_id": "4383800175575554389",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 1332283,
+            "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+          },
+          "payload_sha256": "710f1921e84d2aaee387b1b35fc4681b16363ba4c6fb7fb35bf65bae213622a1",
+          "bindings": [
+            {
+              "owner": "-9115211777389093717",
+              "field": "m_Sprite"
+            }
+          ]
+        },
+        "CAB-b162472e6e43e3e3d8cef5582d2f004d:1673019341292112014": {
+          "type": "Sprite",
+          "source": {
+            "bundle": "defaultpackage_assets_image_ui_common.bundle",
+            "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+            "path_id": "1673019341292112014",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 1332283,
+            "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+          },
+          "payload_sha256": "704f4f0907493ff0326392e0c97fc8214537230d355ed7dffb0b98c0aff4d707",
+          "bindings": [
+            {
+              "owner": "-7124281026063557461",
+              "field": "m_Sprite"
+            }
+          ]
+        },
+        "CAB-7c8ccdea323cb41f5ba43125d263fdc3:-4546448626970846037": {
+          "type": "Mesh",
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_appearance_npc_8402.bundle",
+            "bundle_hash": "53b38b65f8ace31afa353f6239930334",
+            "path_id": "-4546448626970846037",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/53b38b65f8ace31afa353f6239930334.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 36805,
+            "bundle_sha256": "17b2f517317e362018247d60acf39a9169e582e4f8c5a3b2ad272678307bcdac"
+          },
+          "payload_sha256": "cf3468d0da78c697262f0e4b7d88cb770a32573bd8e2a30a085f10553c38ef93",
+          "bindings": [
+            {
+              "owner": "-2739639997310755669",
+              "field": "m_Mesh"
+            }
+          ]
+        },
+        "CAB-b9b1514d5b015c219a6e35eb0745556e:1601366034732659983": {
+          "type": "Material",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_materials.bundle",
+            "bundle_hash": "b684b8bc4e09272393f74a85540b3c4c",
+            "path_id": "1601366034732659983",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b684b8bc4e09272393f74a85540b3c4c.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 16146,
+            "bundle_sha256": "0444b51ad0a000f9369a3652fc429968a44818b9e070f95d69c4c7c54d48ea25"
+          },
+          "payload_sha256": "99214478d31b86bd832b7b9c6aeb6ac41e97be8276bf1728930f5b0690125f7f",
+          "bindings": [
+            {
+              "owner": "5697173996060613803",
+              "field": "m_Materials/0"
+            }
+          ]
+        },
+        "CAB-687f40bc9ed5683cf050a86f01163652:3117686699841042657": {
+          "type": "AnimatorController",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_anim.bundle",
+            "bundle_hash": "ea83b4eba9dc01baa74e7dd271c8a539",
+            "path_id": "3117686699841042657",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/ea83b4eba9dc01baa74e7dd271c8a539.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 106940,
+            "bundle_sha256": "ec3468c3256d15fc0e8838b4b8bb82c6a6ff47aaa683a9aae1dd66a05fa232c7"
+          },
+          "payload_sha256": "09a414c9bbaa857b0256728d5eefca7bda30fbbe33cac5ab3581963ce0afade3",
+          "bindings": [
+            {
+              "owner": "-4176165069847389013",
+              "field": "m_Controller"
+            }
+          ]
+        },
+        "CAB-ab3d3c909fcb15167d8f81dcdf082f92:5517491646269376500": {
+          "type": "MonoBehaviour",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model.bundle",
+            "bundle_hash": "7732a416e9db304d4976d2a24895e6f4",
+            "path_id": "5517491646269376500",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7732a416e9db304d4976d2a24895e6f4.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2279577,
+            "bundle_sha256": "1ee166ab7d6d53a54109d51fd509d4377933a251b05d7955f3e68e3ed5d50a76"
+          },
+          "payload_sha256": "11097f81e8dd5eca94ec12197f5485cf16e58d5f124fbf2922e8c98b5873bc90",
+          "bindings": [
+            {
+              "owner": "-3400273506884445013",
+              "field": "skeletonDataAsset"
+            }
+          ]
+        },
+        "CAB-ab3d3c909fcb15167d8f81dcdf082f92:8859905527773330599": {
+          "type": "MonoBehaviour",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model.bundle",
+            "bundle_hash": "7732a416e9db304d4976d2a24895e6f4",
+            "path_id": "8859905527773330599",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7732a416e9db304d4976d2a24895e6f4.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2279577,
+            "bundle_sha256": "1ee166ab7d6d53a54109d51fd509d4377933a251b05d7955f3e68e3ed5d50a76"
+          },
+          "payload_sha256": "9cad5d6aa14701903255c68a64cd6c9e96e686b637c436e3e1133799442a15c7",
+          "bindings": [
+            {
+              "owner": "-8410373836602729301",
+              "field": "mSplitBinarySo"
+            }
+          ]
+        }
+      }
+    },
+    "WorldNpc_8402": {
+      "asset": {
+        "address": "",
+        "path": "Assets/Prefabs/Map/Common/EntityDisplaysWorldNPC/WorldNPC_Common/8402_view.prefab",
+        "guid": "87403f25d7db4064abfcf2fc22166c61",
+        "tags": [
+          "Payd_Priority"
+        ],
+        "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldnpc.bundle"
+      },
+      "root": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldnpc.bundle",
+          "bundle_hash": "248147ecc30b2bb63dd61e201b720063",
+          "path_id": "726958801758211655",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/248147ecc30b2bb63dd61e201b720063.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 1099535,
+          "bundle_sha256": "3df383e4dc38cd627fc4f098b4b309946fd80fa5376c59a35ee0ac59b1a73f6d"
+        },
+        "payload_sha256": "68c4ee6fdf2173c1efb5c6d6d559fbc3a8b81b9cd1dea46b97b35137f90622bb"
+      },
+      "external_references": {
+        "CAB-ab48bdd88eb136f171c478fa25632f50:-7625642973059264953": {
+          "type": "MonoBehaviour",
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldnpc.bundle",
+            "bundle_hash": "248147ecc30b2bb63dd61e201b720063",
+            "path_id": "-7625642973059264953",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/248147ecc30b2bb63dd61e201b720063.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 1099535,
+            "bundle_sha256": "3df383e4dc38cd627fc4f098b4b309946fd80fa5376c59a35ee0ac59b1a73f6d"
+          },
+          "payload_sha256": "a934ee1d616cd6997e4deb47809e2aba0c6147dd606f98695ea04d149369d850",
+          "bindings": [
+            {
+              "owner": "3524495994360778311",
+              "field": "references/RefIds/1/data/mTipdotLinker"
+            }
+          ]
+        },
+        "CAB-ab48bdd88eb136f171c478fa25632f50:-3376031512375964089": {
+          "type": "RectTransform",
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldnpc.bundle",
+            "bundle_hash": "248147ecc30b2bb63dd61e201b720063",
+            "path_id": "-3376031512375964089",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/248147ecc30b2bb63dd61e201b720063.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 1099535,
+            "bundle_sha256": "3df383e4dc38cd627fc4f098b4b309946fd80fa5376c59a35ee0ac59b1a73f6d"
+          },
+          "payload_sha256": "19d887dcb99a0d9dd898fb879f1c2261037f6cc6e2fd1be18dee30062d0fac48",
+          "bindings": [
+            {
+              "owner": "3524495994360778311",
+              "field": "references/RefIds/5/data/Configs/Values/6/Bone"
+            },
+            {
+              "owner": "1062538150986927687",
+              "field": "m_Children/1"
+            }
+          ]
+        },
+        "CAB-ab48bdd88eb136f171c478fa25632f50:-668309579944407481": {
+          "type": "Transform",
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldnpc.bundle",
+            "bundle_hash": "248147ecc30b2bb63dd61e201b720063",
+            "path_id": "-668309579944407481",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/248147ecc30b2bb63dd61e201b720063.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 1099535,
+            "bundle_sha256": "3df383e4dc38cd627fc4f098b4b309946fd80fa5376c59a35ee0ac59b1a73f6d"
+          },
+          "payload_sha256": "0e38a36463cc68bfef9c29bd220e7e679248c90def8db5577276502387fb1bfe",
+          "bindings": [
+            {
+              "owner": "3524495994360778311",
+              "field": "references/RefIds/5/data/Configs/Values/7/Bone"
+            }
+          ]
+        },
+        "CAB-ab48bdd88eb136f171c478fa25632f50:656446180400451143": {
+          "type": "Transform",
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldnpc.bundle",
+            "bundle_hash": "248147ecc30b2bb63dd61e201b720063",
+            "path_id": "656446180400451143",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/248147ecc30b2bb63dd61e201b720063.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 1099535,
+            "bundle_sha256": "3df383e4dc38cd627fc4f098b4b309946fd80fa5376c59a35ee0ac59b1a73f6d"
+          },
+          "payload_sha256": "5c2aa5676fe2161cef5d79ed4750dba116d7a0388748235664c97e32ec3f4579",
+          "bindings": [
+            {
+              "owner": "3524495994360778311",
+              "field": "references/RefIds/5/data/Configs/Values/8/Bone"
+            }
+          ]
+        },
+        "CAB-eb298b35b55b8395d9df9945c816ad0f:-4346117157306859563": {
+          "type": "GameObject",
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_playables_displaypackage_story_npcanimator_playable_npc_vomit.bundle",
+            "bundle_hash": "f27e844e03439af334733bc9c2bd81a8",
+            "path_id": "-4346117157306859563",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/f27e844e03439af334733bc9c2bd81a8.bundle",
+            "raw_size": 1050,
+            "raw_sha256": "1c6dfff8a2a5ab5f87a19cdbbb5631159f34df101a9a1c8a407b9a6ed561e6ad"
+          },
+          "payload_sha256": "8a040010f3fbde1adeac46b19d9b7b1e640cf91625d0270d61fafc1e2195e4d2",
+          "bindings": [
+            {
+              "owner": "3524495994360778311",
+              "field": "references/RefIds/13/data/mConditionStateCfgsList/0/Configs/0/StageStateCfg/myLoopPlayable"
+            }
+          ]
+        },
+        "CAB-014000ed2538cb87d1aa4612be612002:-7504259843138580660": {
+          "type": "Material",
+          "source": {
+            "bundle": "defaultpackage_unityshaders.bundle",
+            "bundle_hash": "3b6a3003933ca56077e80f8d2dd1f456",
+            "path_id": "-7504259843138580660",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/3b6a3003933ca56077e80f8d2dd1f456.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2934299,
+            "bundle_sha256": "84cbf86ce11fb98716818e563fd01b4c3989e7b5f713a4621af20c7c2603fd2d"
+          },
+          "payload_sha256": "442b0fb54cfb17fa1a6b66f2d9609745a1b2b13e9dccc6d4b652b8c54a7bae03",
+          "bindings": [
+            {
+              "owner": "475313018728173127",
+              "field": "m_Materials/0"
+            }
+          ]
+        },
+        "CAB-a27db8b955802d7d7390ccbcff32da8c:5212472164433198905": {
+          "type": "Sprite",
+          "source": {
+            "bundle": "defaultpackage_share_8133ca011e754cbd65529825da08ddc4.bundle",
+            "bundle_hash": "c9953fe436882fe25d61636a4f435b8d",
+            "path_id": "5212472164433198905",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/c9953fe436882fe25d61636a4f435b8d.bundle",
+            "raw_size": 25912,
+            "raw_sha256": "404f3f44313a49c7aa7494c9c0e9cda7aa8fc4e0af0baab5941f3e85f06483b9"
+          },
+          "payload_sha256": "f00a483a6a197e4f6f7de14ae712d465f2a30b3c49482b5b4dd3092db5c3beb1",
+          "bindings": [
+            {
+              "owner": "475313018728173127",
+              "field": "m_Sprite"
+            }
+          ]
+        },
+        "CAB-ab48bdd88eb136f171c478fa25632f50:-4447833882709963193": {
+          "type": "Mesh",
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldnpc.bundle",
+            "bundle_hash": "248147ecc30b2bb63dd61e201b720063",
+            "path_id": "-4447833882709963193",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/248147ecc30b2bb63dd61e201b720063.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 1099535,
+            "bundle_sha256": "3df383e4dc38cd627fc4f098b4b309946fd80fa5376c59a35ee0ac59b1a73f6d"
+          },
+          "payload_sha256": "13dc354f218a8a5407a787982fc668967de63ba253e0b19676b4d99fb9f34ef9",
+          "bindings": [
+            {
+              "owner": "1968332433733406279",
+              "field": "m_Mesh"
+            }
+          ]
+        },
+        "CAB-b9b1514d5b015c219a6e35eb0745556e:1601366034732659983": {
+          "type": "Material",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_materials.bundle",
+            "bundle_hash": "b684b8bc4e09272393f74a85540b3c4c",
+            "path_id": "1601366034732659983",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b684b8bc4e09272393f74a85540b3c4c.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 16146,
+            "bundle_sha256": "0444b51ad0a000f9369a3652fc429968a44818b9e070f95d69c4c7c54d48ea25"
+          },
+          "payload_sha256": "99214478d31b86bd832b7b9c6aeb6ac41e97be8276bf1728930f5b0690125f7f",
+          "bindings": [
+            {
+              "owner": "-1365395024182423993",
+              "field": "m_Materials/0"
+            }
+          ]
+        },
+        "CAB-687f40bc9ed5683cf050a86f01163652:3117686699841042657": {
+          "type": "AnimatorController",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_anim.bundle",
+            "bundle_hash": "ea83b4eba9dc01baa74e7dd271c8a539",
+            "path_id": "3117686699841042657",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/ea83b4eba9dc01baa74e7dd271c8a539.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 106940,
+            "bundle_sha256": "ec3468c3256d15fc0e8838b4b8bb82c6a6ff47aaa683a9aae1dd66a05fa232c7"
+          },
+          "payload_sha256": "09a414c9bbaa857b0256728d5eefca7bda30fbbe33cac5ab3581963ce0afade3",
+          "bindings": [
+            {
+              "owner": "-7048713567527088569",
+              "field": "m_Controller"
+            }
+          ]
+        },
+        "CAB-ab3d3c909fcb15167d8f81dcdf082f92:5517491646269376500": {
+          "type": "MonoBehaviour",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model.bundle",
+            "bundle_hash": "7732a416e9db304d4976d2a24895e6f4",
+            "path_id": "5517491646269376500",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7732a416e9db304d4976d2a24895e6f4.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2279577,
+            "bundle_sha256": "1ee166ab7d6d53a54109d51fd509d4377933a251b05d7955f3e68e3ed5d50a76"
+          },
+          "payload_sha256": "11097f81e8dd5eca94ec12197f5485cf16e58d5f124fbf2922e8c98b5873bc90",
+          "bindings": [
+            {
+              "owner": "-8576200652033339833",
+              "field": "skeletonDataAsset"
+            }
+          ]
+        },
+        "CAB-ab3d3c909fcb15167d8f81dcdf082f92:8859905527773330599": {
+          "type": "MonoBehaviour",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model.bundle",
+            "bundle_hash": "7732a416e9db304d4976d2a24895e6f4",
+            "path_id": "8859905527773330599",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7732a416e9db304d4976d2a24895e6f4.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2279577,
+            "bundle_sha256": "1ee166ab7d6d53a54109d51fd509d4377933a251b05d7955f3e68e3ed5d50a76"
+          },
+          "payload_sha256": "9cad5d6aa14701903255c68a64cd6c9e96e686b637c436e3e1133799442a15c7",
+          "bindings": [
+            {
+              "owner": "-427070280448520633",
+              "field": "mSplitBinarySo"
+            }
+          ]
+        },
+        "CAB-ab48bdd88eb136f171c478fa25632f50:-8859436622101721529": {
+          "type": "RectTransform",
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_map_common_entitydisplaysworldnpc.bundle",
+            "bundle_hash": "248147ecc30b2bb63dd61e201b720063",
+            "path_id": "-8859436622101721529",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/248147ecc30b2bb63dd61e201b720063.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 1099535,
+            "bundle_sha256": "3df383e4dc38cd627fc4f098b4b309946fd80fa5376c59a35ee0ac59b1a73f6d"
+          },
+          "payload_sha256": "3242cc080ca974b4cbff71f3ef1bb871386fdc389ca44576d3b0a8292d4c7e1c",
+          "bindings": [
+            {
+              "owner": "1062538150986927687",
+              "field": "m_Children/0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "schema_records": {
+    "spine-unity:Spine.Unity.SkeletonMecanim": [
+      {
+        "level": 0,
+        "type": "SkeletonMecanim",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$SkeletonDataAsset>",
+        "name": "skeletonDataAsset",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "initialSkinName",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "initialFlipX",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "initialFlipY",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "updateWhenInvisible",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "separatorSlotNames",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "string",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "zSpacing",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "useClipping",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "immutableTriangles",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "pmaVertexColors",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "clearStateOnDisable",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "tintBlack",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "singleSubmesh",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "fixDrawOrder",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "addNormals",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "calculateTangents",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "maskInteraction",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "SpriteMaskInteractionMaterials",
+        "name": "maskMaterials",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "materialsMaskDisabled",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "PPtr<$Material>",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "materialsInsideMask",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "PPtr<$Material>",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "materialsOutsideMask",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "PPtr<$Material>",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "disableRenderingOnOverride",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "Vector2",
+        "name": "physicsPositionInheritanceFactor",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "x",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "y",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "physicsRotationInheritanceFactor",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Transform>",
+        "name": "physicsMovementRelativeTo",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "MecanimTranslator",
+        "name": "translator",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "UInt8",
+        "name": "autoReset",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "UInt8",
+        "name": "useCustomMixMode",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "layerMixModes",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "layerBlendModes",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "updateTiming",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp:AppearanceSystem.Runtime.AppearanceMecanim": [
+      {
+        "level": 0,
+        "type": "AppearanceMecanim",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "AssetGuidProxy`1",
+        "name": "SkinTextureAssetGuid",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "string",
+        "name": "mAssetGuid",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$AppearancePartHandler>",
+        "name": "mPartHandler",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "AssetGuidProxy`1",
+        "name": "TextureLoaderGuid",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "string",
+        "name": "mAssetGuid",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$SkeletonRenderer>",
+        "name": "mSkeletonRenderer",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp:AppearanceSystem.Runtime.AppearanceCharacter": [
+      {
+        "level": 0,
+        "type": "AppearanceCharacter",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$AppearancePartHandler>",
+        "name": "mPartHandler",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp:AppearanceSystem.PlayerAnimatorAppearance": [
+      {
+        "level": 0,
+        "type": "PlayerAnimatorAppearance",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$AppearanceCharacter>",
+        "name": "AppearanceCharacter",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "AppendSkinType",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "mAppearanceInfoList",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "PPtr<$APlayerAppearanceInfo>",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$AnimationController>",
+        "name": "AnimController",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Animator>",
+        "name": "Animator",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "PlayerPhase",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp:AppearanceRendererPartHandler": [
+      {
+        "level": 0,
+        "type": "AppearanceRendererPartHandler",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "IgnoreSkinTypes",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$SkeletonRenderer>",
+        "name": "mSkeletonRenderer",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Transform>",
+        "name": "mSlot",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "mSortingLayer",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "mDefaultSortingOrder",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp:AppearanceSystem.Runtime.AppearanceSkinClip": [
+      {
+        "level": 0,
+        "type": "AppearanceSkinClip",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "mSkinType",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "mClipMeshProvideSlotName",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$AppearanceCharacter>",
+        "name": "mAppearanceCharacter",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$AppearanceSpine>",
+        "name": "mAppearanceSpine",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ],
+    "Framework:PreviewTool": [
+      {
+        "level": 0,
+        "type": "PreviewTool",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      }
+    ],
+    "Assembly-CSharp:HomePlayerSpineLightAtten": [
+      {
+        "level": 0,
+        "type": "HomePlayerSpineLightAtten",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$AppearanceRenderer>",
+        "name": "AppearanceRenderer",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "LightAtten",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp:AttachAgent": [
+      {
+        "level": 0,
+        "type": "AttachAgent",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "myBoneNameList",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "string",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "myBoneList",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "PPtr<$Transform>",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp:HomeNpcModel": [
+      {
+        "level": 0,
+        "type": "HomeNpcModel",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$GameObject>",
+        "name": "mRedDot",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$GameObject>",
+        "name": "mBlueDot",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp:AnimationController": [
+      {
+        "level": 0,
+        "type": "AnimationController",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "InitOnAwake",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Animator>",
+        "name": "myAnimator",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "CreateOverrideController",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "NotCreateGraph",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "mResetAnimatorInitedOnDisable",
+        "flags": 16384
+      }
+    ],
+    "Assembly-CSharp:MaintainGlobalScale": [
+      {
+        "level": 0,
+        "type": "MaintainGlobalScale",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "Vector3",
+        "name": "mFixedGlobalScale",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "x",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "y",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "z",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp:AppearanceCombineSkin": [
+      {
+        "level": 0,
+        "type": "AppearanceCombineSkin",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "WorkOnPlaying",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "IsUI",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "UseRandomSkin",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "CombineSkins",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "string",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp:AppearanceSystem.AppearanceRendererLite": [
+      {
+        "level": 0,
+        "type": "AppearanceRendererLite",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$SkeletonRenderer>",
+        "name": "SkeletonRenderer",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "LevelOfResolution",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "RenderExistingMeshes",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "PPtr<$CustomRenderExistingMesh>",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp:SpineLazyAnimLoad": [
+      {
+        "level": 0,
+        "type": "SpineLazyAnimLoad",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "mLazyLoadSpineType",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$SpineAnimationSplitBinarySO>",
+        "name": "mSplitBinarySo",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp:ECViewDriver": [
+      {
+        "level": 0,
+        "type": "ECViewDriver",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "mECViews",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "managedReference",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "SInt64",
+        "name": "rid",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "ManagedReferencesRegistry",
+        "name": "references",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "version",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "RefIds",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "ReferencedObject",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "SInt64",
+        "name": "rid",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "ReferencedManagedType",
+        "name": "type",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "string",
+        "name": "class",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 8,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "string",
+        "name": "ns",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 8,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "string",
+        "name": "asm",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 8,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "ReferencedObjectData",
+        "name": "data",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp.dll:ECTipdotLinkerView": [
+      {
+        "level": 0,
+        "type": "ECTipdotLinkerView",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$MapEntityTipDotNodeLinker>",
+        "name": "mTipdotLinker",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "AssetGuidProxy`1",
+        "name": "mTipdotLinkerPrefabGuidProxy",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "string",
+        "name": "mAssetGuid",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Transform>",
+        "name": "mLoadedPrefabSlot",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp.dll:ECTransformView": [
+      {
+        "level": 0,
+        "type": "ECTransformView",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "mSetZ",
+        "flags": 16384
+      }
+    ],
+    "Assembly-CSharp.dll:ECTransformLockerView": [
+      {
+        "level": 0,
+        "type": "ECTransformLockerView",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Transform>",
+        "name": "mLockTransform",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp.dll:ECSpineShallowEffectStaticView": [
+      {
+        "level": 0,
+        "type": "ECSpineShallowEffectStaticView",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Transform>",
+        "name": "mTargetTransform",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$MapMonsterLoader>",
+        "name": "mMonsterLoader",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$AppearanceRendererLite>",
+        "name": "mAppearanceRendererLite",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "mAutoTransform",
+        "flags": 16384
+      }
+    ],
+    "Assembly-CSharp.dll:ECAttachAgentView": [
+      {
+        "level": 0,
+        "type": "ECAttachAgentView",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "AttachAgentConfigs",
+        "name": "Configs",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "Values",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "AttachAgentConfig",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "string",
+        "name": "BoneName",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "PPtr<$Transform>",
+        "name": "Bone",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp.dll:ECWorldStageView": [
+      {
+        "level": 0,
+        "type": "ECWorldStageView",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$SpriteRenderer>",
+        "name": "EntityIcon",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "mCanInteractAfterMove",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "StateSwitcher`1",
+        "name": "StageSwitcher",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "mStateConfigs",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "managedReference",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "SInt64",
+        "name": "rid",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "PPtr<$GameObject>",
+        "name": "mOwner",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "ECWorldStageStateCfgBaseProviderItemData",
+        "name": "mWorldStageCfgProviderData",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "managedReference",
+        "name": "ECWorldStageCfgProvider",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "SInt64",
+        "name": "rid",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp.dll:ECGridTransformView": [
+      {
+        "level": 0,
+        "type": "ECGridTransformView",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "mUpdatePosImmediately",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "mSetZ",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "mOffsetZ",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "mOffsetZPerX",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Transform>",
+        "name": "mFlipTransform",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "mClientOverrideEntityDimensionBounds",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Pos2d",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "X",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "Y",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp.dll:ECAnimatorView": [
+      {
+        "level": 0,
+        "type": "ECAnimatorView",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Animator>",
+        "name": "mAnimator",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp.dll:ECClientVisibilityView": [
+      {
+        "level": 0,
+        "type": "ECClientVisibilityView",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      }
+    ],
+    "Assembly-CSharp.dll:ECPlayableSupporterView": [
+      {
+        "level": 0,
+        "type": "ECPlayableSupporterView",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "mIsIgnoreFadeOut",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$GameObject>",
+        "name": "mAppearPlayable",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$GameObject>",
+        "name": "mLoopPlayable",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "mECPlayableHandlers",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "ECPlayableBaseHandlerData",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "managedReference",
+        "name": "Handler",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "SInt64",
+        "name": "rid",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp.dll:ECPlayableWorldStageHandler": [
+      {
+        "level": 0,
+        "type": "ECPlayableWorldStageHandler",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "mIsNotCutOffInStartPlayable",
+        "flags": 16384
+      }
+    ],
+    "Assembly-CSharp.dll:ECEntityOverrideGroundTypeByVisibility": [
+      {
+        "level": 0,
+        "type": "ECEntityOverrideGroundTypeByVisibility",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "mIsShowComponentBodyPosInfos",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "GridTransformComponentBodyPosInfo",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "Pos2d",
+        "name": "Pos",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "X",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "Y",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "GroundType",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "UInt8",
+        "name": "IgnoreClick",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "UInt8",
+        "name": "OverrideGroundType",
+        "flags": 16384
+      }
+    ],
+    "Assembly-CSharp.dll:ECWorldStageCfgConditionProvider": [
+      {
+        "level": 0,
+        "type": "ECWorldStageCfgConditionProvider",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "mConditionStateCfgsList",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "ConditionStateCfgs",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "vector",
+        "name": "Configs",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "ConditionStateCfg",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "MapEntityBehMatchId",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "WorldStageStateCfg",
+        "name": "StageStateCfg",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "string",
+        "name": "myUIName",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 10,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "PPtr<$GameObject>",
+        "name": "myStartPlayable",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "PPtr<$GameObject>",
+        "name": "myLoopPlayable",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "ECWorldStageInteractionOperationItemData",
+        "name": "InteractionOperation",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "managedReference",
+        "name": "InteractionOperation",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "SInt64",
+        "name": "rid",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp.dll:ECWorldStageInteractionOperationOnlyStory": [
+      {
+        "level": 0,
+        "type": "ECWorldStageInteractionOperationOnlyStory",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "mNpcTalkScenario",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "ECWorldStageInteractionOperationItemData",
+        "name": "StoryEndOperation",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "managedReference",
+        "name": "InteractionOperation",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "SInt64",
+        "name": "rid",
+        "flags": 0
+      }
+    ],
+    "spine-unity:Spine.Unity.BoneFollower": [
+      {
+        "level": 0,
+        "type": "BoneFollower",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$SkeletonRenderer>",
+        "name": "skeletonRenderer",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "boneName",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "followXYPosition",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "followZPosition",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "followBoneRotation",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "followSkeletonFlip",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "followLocalScale",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "followParentWorldScale",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "maintainedAxisOrientation",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "initializeOnAwake",
+        "flags": 16384
+      }
+    ]
+  },
+  "outputs": {
+    "unity/Assets/Official/Home/Source/PlayerModel_Home-source.json": "031694d66bcefbf7ada4f693f124fc823cb3e5e830a488dcc82988ba941d54c2",
+    "unity/Assets/Official/Home/Source/HomeNpcModel_8402-source.json": "0188f1ea58433dcf094dd4e16e138dc9e1043ddede2d2a7022d1c2266f66d0ee",
+    "unity/Assets/Official/Home/Source/WorldNpc_8402-source.json": "16943e3fd0fe5c86bf6cb639ac544ea655541fbfda735d5b448ea9a1d2008430"
+  },
+  "scope": "Original complete model hierarchies and immediate external reference identities; resource conversion and runtime binding are separate."
+}
