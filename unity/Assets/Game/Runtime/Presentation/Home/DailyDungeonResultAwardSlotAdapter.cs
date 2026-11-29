@@ -7,12 +7,23 @@ namespace Zjcs.Presentation.Home
     // remain owned by the separately migrated shared item module.
     public sealed class DailyDungeonResultAwardSlotAdapter : MonoBehaviour
     {
+        [SerializeField] private GameObject mAwardGo;
+        [SerializeField] private GameObject mLoopEffectGo;
+        [SerializeField] private Transform mIconSlot;
+        [SerializeField] private Animation mAnimation;
+
+        public GameObject AwardGo => mAwardGo;
+        public GameObject LoopEffectGo => mLoopEffectGo;
+        public Transform IconSlot => mIconSlot;
+        public Animation Animation => mAnimation;
         public Action PlayOpenEffect;
         public void ShowAward()
         {
-            transform.Find("Content").gameObject.SetActive(true);
-            GetComponent<Animation>().Play();
+            AwardGo.SetActive(true);
+            Animation.Play();
         }
         public void OpenAward() => PlayOpenEffect?.Invoke();
+        public void OnGameObjectPoolReset() => PlayOpenEffect = null;
+        public void OnGameObjectPoolClear() => PlayOpenEffect = null;
     }
 }

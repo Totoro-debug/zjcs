@@ -87,7 +87,7 @@ namespace Zjcs.Presentation.Home
         {
             Transform root = DailyDungeonUiBindingModule.FindNode(transform, chestCatalog.row.awardRoot, null);
             var prefab = Resources.Load<GameObject>(
-                "Dungeons/UI/884_156692/Native/Prefabs/UI/DailyDungeon/DailyDungeonEndPaneAwardlItem");
+                "Dungeons/UI/DailyDungeonEndPaneAwardlItem");
             var iconPrefab = Resources.Load<GameObject>("Dungeons/UI/884_156692/Native/Prefabs/UI/Item/ItemIcon");
             var awards = new List<DailyDungeonResultAwardSlotAdapter>();
             for (int i = 0; i < (chestRewards?.Count ?? 0); i++)
@@ -97,21 +97,19 @@ namespace Zjcs.Presentation.Home
                 bindings.Apply(slot, "DailyDungeonEndPaneAwardlItem");
                 slot.name = "DailyDungeonChestAward_" + reward.ItemId;
                 slot.transform.localScale = Vector3.one * chestCatalog.row.defaultSlotScale;
-                Transform anchor = slot.transform.Find("Content/ItemGo");
-                GameObject icon = Instantiate(iconPrefab, anchor, false);
+                var award = slot.GetComponent<DailyDungeonResultAwardSlotAdapter>();
+                if (!award) throw new InvalidOperationException("Current native dungeon award binding is missing.");
+                GameObject icon = Instantiate(iconPrefab, award.IconSlot, false);
                 bindings.Apply(icon, "ItemIcon");
                 icon.AddComponent<DailyDungeonResultItemIconAdapter>().Configure(runtime, reward.ItemId, reward.Count);
-                var award = slot.AddComponent<DailyDungeonResultAwardSlotAdapter>();
-                slot.transform.Find("Content").gameObject.SetActive(false);
+                award.AwardGo.SetActive(false);
                 var info = DailyDungeonRewardAssetCatalog.LoadDefault().Find(reward.ItemId);
                 QualityEffect quality = playables.qualities.FirstOrDefault(value => value.quality == info.quality);
                 if (quality != null)
                 {
                     award.PlayOpenEffect = () => PlayEffect(quality.open, icon);
-                    Transform loop = slot.GetComponentsInChildren<Transform>(true)
-                        .Single(value => value.name == "QualityEffectGo");
                     PlayEffect(info.isEquipment ? quality.loopEquip
-                        : info.isCommonEquipmentPiece ? quality.loopPiece : null, loop.gameObject);
+                        : info.isCommonEquipmentPiece ? quality.loopPiece : null, award.LoopEffectGo);
                 }
                 awards.Add(award);
             }

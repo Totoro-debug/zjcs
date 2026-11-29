@@ -11,7 +11,8 @@ from UnityPy.classes.PPtr import PPtr
 
 
 def stage(work,name='DailyDungeonRoomItem'):
-    folders={'DailyDungeonRoomItem':'current-dungeon-fragments','DailyDungeonConfirmEnterPanel':'current-dungeon-leave','DailyDungeonBuyCountDialog':'current-dungeon-purchase'}
+    folders={'DailyDungeonRoomItem':'current-dungeon-fragments','DailyDungeonConfirmEnterPanel':'current-dungeon-leave','DailyDungeonBuyCountDialog':'current-dungeon-purchase',
+             'DailyDungeonEndPaneAwardlItem':'current-dungeon-reward-slot'}
     if name not in folders:raise ValueError('Select a reviewed current dungeon view')
     work=work_directory(work);folder=work/folders[name]
     folder.mkdir(exist_ok=True);recovery,_=open_current_recovery(work)
@@ -33,7 +34,8 @@ def stage(work,name='DailyDungeonRoomItem'):
                 border=[expected['border'][axis] for axis in 'xyzw'],source=dict(alias['source'],kind='Sprite',object_sha256=row['object_sha256']))
         data,original=prefab_bindings(recovery.apk,Fields(),None,name,'prefabs_ui_dailydungeon','/'+name+'.prefab',sprite_resolver=image)
         data['manifest']=recovery.apk.version
-        target=ROOT/'unity/Assets/StreamingAssets/Dungeons/UI/official-bindings.json';document=json.loads(target.read_bytes())
+        filename='result-bindings.json' if name=='DailyDungeonEndPaneAwardlItem' else 'official-bindings.json'
+        target=ROOT/'unity/Assets/StreamingAssets/Dungeons/UI'/filename;document=json.loads(target.read_bytes())
         index,=[i for i,r in enumerate(document['prefabs']) if r['name']==data['name']];document['prefabs'][index]=data
         staged=folder/'bindings.json';staged.write_bytes((json.dumps(document,ensure_ascii=False,sort_keys=True,indent=2)+'\n').encode())
         proof=dict(manifest=recovery.apk.version,source=original,generator=identity(Path(__file__).resolve()),mapper=identity(ROOT/'scripts/prepare_dungeon_ui_bindings.py'),
@@ -45,5 +47,5 @@ def stage(work,name='DailyDungeonRoomItem'):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--work',required=True,type=Path)
-    parser.add_argument('--prefab',choices=('DailyDungeonRoomItem','DailyDungeonConfirmEnterPanel','DailyDungeonBuyCountDialog'),default='DailyDungeonRoomItem')
+    parser.add_argument('--prefab',choices=('DailyDungeonRoomItem','DailyDungeonConfirmEnterPanel','DailyDungeonBuyCountDialog','DailyDungeonEndPaneAwardlItem'),default='DailyDungeonRoomItem')
     args=parser.parse_args();stage(args.work.resolve(),args.prefab)

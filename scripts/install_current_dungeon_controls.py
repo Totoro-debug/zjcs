@@ -14,7 +14,7 @@ RECEIPT=ROOT/'assets/reference/dungeon-ui/current-controls-source-manifest.json'
 
 
 def install(work,refresh=False,kind='controls'):
-    if kind not in ('controls','difficulty-tabs','arena-rating'):raise ValueError('Select a reviewed native control family')
+    if kind not in ('controls','difficulty-tabs','arena-rating','reward-slot'):raise ValueError('Select a reviewed native control family')
     receipt=ROOT/('assets/reference/dungeon-ui/current-'+kind+'-source-manifest.json')
     work=work_directory(work);folder=work/('current-dungeon-'+kind);source=OfficialSource()
     proof_path=folder/'source-manifest.json';proof=json.loads(proof_path.read_bytes())
@@ -23,6 +23,11 @@ def install(work,refresh=False,kind='controls'):
     if validation['source']!=identity(proof_path) or json.loads(result.read_bytes()).get('passed') is not True:raise ValueError('Validate these exact current native controls first')
     for row in (proof['generator'],validation['generator'],validation['editor'],validation['runner']):verify_recorded_source(row)
     if proof.get('binding_generator'):verify_recorded_source(proof['binding_generator'])
+    binding=None
+    if kind=='reward-slot':
+        binding_path=folder/'bindings-source-manifest.json';binding=json.loads(binding_path.read_bytes())
+        if validation.get('bindings')!=identity(binding_path):raise ValueError('Validate the current award-slot view bindings first')
+        for row in (binding['generator'],binding['mapper']):verify_recorded_source(row)
     if validation.get('native_host_context'):
         row=validation['native_host_context']['source']
         if identity(ROOT/row['path'])!=row:raise ValueError('Current native tab host layout changed')
@@ -43,6 +48,7 @@ def install(work,refresh=False,kind='controls'):
     if kind=='difficulty-tabs':
         original.extend(source.prepared_path/'official-code/client-source'/(name+'.cs') for name in
             ('TipDotDailyDungeonAchievementConditionNode','TipDotDailyDungeonCanUnlockDifficultyConditionNode','TipDotDailyDungeonFreeCountCondtionNode'))
+    if kind=='reward-slot':original.append(source.prepared_path/'official-code/client-source/DailyDungeonEquipAward.cs')
     if kind=='arena-rating':
         original.append(source.prepared_path/'official-code/client-source/ArenaOpponentCombatRatingInfo.cs')
         formatter=source.prepared_path/'official-code/framework-firstpass-source/Framework/CultureNumberArg.cs'
@@ -58,7 +64,7 @@ def install(work,refresh=False,kind='controls'):
     if not refresh:
         canonical={}
         families=['current-room','current-window','current-fragments','current-leave','current-purchase']
-        if kind in ('difficulty-tabs','arena-rating'):families.append('current-controls')
+        if kind in ('difficulty-tabs','arena-rating','reward-slot'):families.append('current-controls')
         for name in families:
             document=json.loads((receipt.parent/(name+'-source-manifest.json')).read_bytes())
             for row in document['installed_outputs']:
@@ -74,6 +80,7 @@ def install(work,refresh=False,kind='controls'):
                 if target.read_bytes()!=(ROOT/row['staged']['path']).read_bytes():raise ValueError('Shared current control dependency differs')
                 reused.append(dict(path=row['path'],canonical=identity(target),guid=token))
             else:selected.extend((row,meta))
+        if binding:selected.append(binding['output'])
         for row in selected:
             if identity(ROOT/row['staged']['path'])!=row['staged']:raise ValueError('Current staged control changed')
             target=ROOT/row['path']
@@ -81,6 +88,8 @@ def install(work,refresh=False,kind='controls'):
                 if target.exists():raise ValueError('Preserve existing control dependency: '+row['path'])
             elif identity(target)!=row['previous']:raise ValueError('Preserve another session change: '+row['path'])
         retire=[identity(ROOT/('unity/Assets/Game/Resources/Dungeons/UI/884_156692/'+p['name']+'.prefab'+suffix)) for p in proof['prefabs'] for suffix in ('','.meta')]
+        if kind=='reward-slot':
+            retire.extend(identity(ROOT/('unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Prefabs/UI/DailyDungeon/DailyDungeonEndPaneAwardlItem.prefab'+suffix)) for suffix in ('','.meta'))
         folders=set();base=ROOT/'unity/Assets/Official/Dungeons'
         for row in selected:
             parent=(ROOT/row['path']).parent
@@ -99,8 +108,12 @@ def install(work,refresh=False,kind='controls'):
                 code=ROOT/'unity/Assets/Game/Runtime/Official/ProfessionUI'/(name+'.cs');runtime.extend((identity(code),identity(Path(str(code)+'.meta'))))
         if kind=='arena-rating':
             code=ROOT/'unity/Assets/Game/Runtime/Official/ProfessionUI/ArenaOpponentCombatRatingInfo.cs';runtime.extend((identity(code),identity(Path(str(code)+'.meta'))))
+        if kind=='reward-slot':
+            for name in ('DailyDungeonResultAwardSlotAdapter','DailyDungeonResultPlayerRowAdapter'):
+                code=ROOT/'unity/Assets/Game/Runtime/Presentation/Home'/(name+'.cs');runtime.extend((identity(code),identity(Path(str(code)+'.meta'))))
         installed=dict(proof,original_code=[identity(p) for p in original],reused=reused,validation=identity(validation_path),validation_result=identity(result),
             installation_generator=identity(Path(__file__).resolve()),installed_outputs=[identity(ROOT/r['path']) for r in selected]+metadata+runtime,retire=retire,retired=False)
+        if binding:installed['bindings']=binding
         receipt.write_bytes((json.dumps(installed,ensure_ascii=False,indent=2)+'\n').replace('\n','\r\n').encode())
         print('Installed current native controls. Delete the superseded resource pairs before importing the main project.',flush=True)
         return
@@ -115,16 +128,26 @@ def install(work,refresh=False,kind='controls'):
         installed['scope']='Current native difficulty-tab templates, complete serialized graph dependencies and three original dungeon condition-node ports installed at generic paths. Native hierarchy/managed types, grouped selection animations and four renders passed. Predicates, query arguments/order, event filters, subscriptions, retained data and clone independence were compared with the verified unmodified current original client sources. Live entry-page graph ownership remains with its host migration.'
     if kind=='arena-rating':
         installed['scope']='Current native opponent combat-rating widget and original compact-number text update installed at a generic path. Full hierarchy/component import, source number formatting, repeated refresh, unused rank argument and rendering passed. Original prototype visibility is preserved; a separate isolated render explicitly enables the number slot for inspection. Arena host migration remains separate.'
+    if kind=='reward-slot':
+        installed['scope']='Current native settlement award-slot hierarchy, serialized local-host bindings and original show/open animation installed at a generic path. Native fields and current shared view fields, animation playback/event order and released icon callback were checked in an isolated process. The actual settlement consumer loads this generic prefab. Chest, shared item-icon and complete result-window migration remain separate.'
     receipt.write_bytes((json.dumps(installed,ensure_ascii=False,indent=2)+'\n').replace('\n','\r\n').encode())
     image_path=receipt.parent/'current-images-source-manifest.json';images=json.loads(image_path.read_bytes());existing={r['path'] for r in images['outputs']}
+    changed={r['path']:r for r in installed['installed_outputs']}
+    for row in images['outputs']:
+        if row['path'] in changed:row.update(changed[row['path']])
     for row in installed['installed_outputs']:
         if row['path'].endswith('.prefab') and row['path'] not in existing:images['outputs'].append(row)
     image_path.write_bytes((json.dumps(images,ensure_ascii=False,indent=2)+'\n').replace('\n','\r\n').encode())
+    if kind=='reward-slot':
+        for name in ('daily-dungeon-result-ui-source-manifest.json','daily-dungeon-result-bindings-source-manifest.json'):
+            path=receipt.parent/name;document=json.loads(path.read_bytes())
+            document.setdefault('current_resource_replacements',{})['DailyDungeonEndPaneAwardlItem']=receipt.relative_to(ROOT).as_posix()
+            path.write_bytes((json.dumps(document,ensure_ascii=False,indent=2)+'\n').replace('\n','\r\n').encode())
     from prepare_current_dungeon_images import refresh_consumers
     refresh_consumers();print('Finalized current native control resources.',flush=True)
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--work',required=True,type=Path)
-    parser.add_argument('--refresh-consumers',action='store_true');parser.add_argument('--kind',choices=('controls','difficulty-tabs','arena-rating'),default='controls')
+    parser.add_argument('--refresh-consumers',action='store_true');parser.add_argument('--kind',choices=('controls','difficulty-tabs','arena-rating','reward-slot'),default='controls')
     args=parser.parse_args();install(args.work.resolve(),args.refresh_consumers,args.kind)

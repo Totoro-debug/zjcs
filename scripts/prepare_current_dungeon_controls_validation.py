@@ -9,8 +9,8 @@ from prepare_current_battle_hud import identity,work_directory
 
 
 def prepare(work,kind='controls'):
-    if kind not in ('controls','difficulty-tabs','arena-rating'):raise ValueError('Select a reviewed native control family')
-    title={'controls':'Controls','difficulty-tabs':'DifficultyTabs','arena-rating':'ArenaRating'}[kind];slug=kind.replace('-','_')
+    if kind not in ('controls','difficulty-tabs','arena-rating','reward-slot'):raise ValueError('Select a reviewed native control family')
+    title={'controls':'Controls','difficulty-tabs':'DifficultyTabs','arena-rating':'ArenaRating','reward-slot':'RewardSlot'}[kind];slug=kind.replace('-','_')
     work=work_directory(work);folder=work/('current-dungeon-'+kind);project=work/'movement-effects-unity'
     (work/('dungeon-'+kind+'-result.json')).write_text(json.dumps(dict(passed=False,pending=True))+'\n',encoding='utf-8')
     receipt=folder/'source-manifest.json';proof=json.loads(receipt.read_bytes());rows={r['path']:r for r in proof['outputs']}
@@ -46,6 +46,15 @@ def prepare(work,kind='controls'):
         shutil.copyfile(source,target);shutil.copyfile(Path(str(source)+'.meta'),Path(str(target)+'.meta'))
         runtime.append(dict(source=identity(source),compiled=identity(target)))
     reference=None
+    binding_proof=None
+    if kind=='reward-slot':
+        source=ROOT/'unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonResultAwardSlotAdapter.cs';target=project/'Assets/CurrentDungeonImageConsumers'/source.name
+        shutil.copyfile(source,target);shutil.copyfile(Path(str(source)+'.meta'),Path(str(target)+'.meta'))
+        runtime.append(dict(source=identity(source),compiled=identity(target)))
+        binding_path=folder/'bindings-source-manifest.json';binding=json.loads(binding_path.read_bytes());binding_proof=identity(binding_path)
+        source=ROOT/binding['output']['staged']['path'];target=project/Path(binding['output']['path']).relative_to('unity')
+        if identity(source)!=binding['output']['staged']:raise ValueError('Current award-slot bindings changed')
+        shutil.copyfile(source,target);compiled.append(identity(target))
     if kind=='arena-rating':
         source=ROOT/'unity/Assets/Game/Runtime/Official/ProfessionUI/ArenaOpponentCombatRatingInfo.cs';target=project/source.relative_to(ROOT/'unity')
         shutil.copyfile(source,target);shutil.copyfile(Path(str(source)+'.meta'),Path(str(target)+'.meta'))
@@ -101,10 +110,10 @@ def prepare(work,kind='controls'):
     text=text.replace('CurrentDungeonWindowAssetsValidation','CurrentDungeon'+title+'AssetsValidation').replace('dungeon-window-flow','dungeon-'+kind)
     (project/('Assets/Editor/CurrentDungeon'+title+'Validation.cs')).write_text(text,encoding='utf-8')
     (folder/'validation-inputs.json').write_text(json.dumps(dict(source=identity(receipt),generator=identity(Path(__file__).resolve()),editor=identity(editor),runner=identity(runner),
-        compiled_runner=identity(target),runtime=runtime,outputs=compiled,aliases=aliases,reference=reference,native_host_context=host_context),indent=2)+'\n',encoding='utf-8')
+        compiled_runner=identity(target),runtime=runtime,outputs=compiled,aliases=aliases,reference=reference,native_host_context=host_context,bindings=binding_proof),indent=2)+'\n',encoding='utf-8')
     print('Prepared current native controls:',len(fixture['prefabs']),'prefabs;',len(compiled),'dependencies.',flush=True)
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--work',required=True,type=Path)
-    parser.add_argument('--kind',choices=('controls','difficulty-tabs','arena-rating'),default='controls');args=parser.parse_args();prepare(args.work.resolve(),args.kind)
+    parser.add_argument('--kind',choices=('controls','difficulty-tabs','arena-rating','reward-slot'),default='controls');args=parser.parse_args();prepare(args.work.resolve(),args.kind)
