@@ -13,26 +13,43 @@ from install_current_dungeon_leave import discard_isolated_font_cache
 RECEIPT=ROOT/'assets/reference/dungeon-ui/current-controls-source-manifest.json'
 
 
-def install(work,refresh=False):
-    work=work_directory(work);folder=work/'current-dungeon-controls';source=OfficialSource()
+def install(work,refresh=False,kind='controls'):
+    if kind not in ('controls','difficulty-tabs'):raise ValueError('Select a reviewed native control family')
+    receipt=ROOT/('assets/reference/dungeon-ui/current-'+kind+'-source-manifest.json')
+    work=work_directory(work);folder=work/('current-dungeon-'+kind);source=OfficialSource()
     proof_path=folder/'source-manifest.json';proof=json.loads(proof_path.read_bytes())
-    validation_path=folder/'validation-inputs.json';validation=json.loads(validation_path.read_bytes());result=work/'dungeon-controls-result.json'
+    validation_path=folder/'validation-inputs.json';validation=json.loads(validation_path.read_bytes());result=work/('dungeon-'+kind+'-result.json')
     if proof['manifest']!=source.version or proof['apk_sha256']!=source.apk_sha256:raise ValueError('Current control source differs')
     if validation['source']!=identity(proof_path) or json.loads(result.read_bytes()).get('passed') is not True:raise ValueError('Validate these exact current native controls first')
     for row in (proof['generator'],validation['generator'],validation['editor'],validation['runner']):verify_recorded_source(row)
+    if proof.get('binding_generator'):verify_recorded_source(proof['binding_generator'])
+    if validation.get('native_host_context'):
+        row=validation['native_host_context']['source']
+        if identity(ROOT/row['path'])!=row:raise ValueError('Current native tab host layout changed')
+    for row in validation.get('reference') or []:
+        if row['source']['path'].startswith('scripts/'):verify_recorded_source(row['source'])
+        else:source.verify_code_files([ROOT/row['source']['path']])
+        if identity(ROOT/row['compiled']['path'])!=row['compiled']:raise ValueError('Current original comparison input changed')
+        if row.get('operation','').startswith('Unmodified') and row['compiled']['sha256']!=row['source']['sha256']:
+            raise ValueError('Compile the unmodified current original node source')
     for row in validation['runtime']:
         if identity(ROOT/row['source']['path'])!=row['source'] or identity(ROOT/row['compiled']['path'])!=row['compiled'] or row['source']['sha256']!=row['compiled']['sha256']:
             raise ValueError('Actual compiled control port differs')
     for row in validation['outputs']:
         if row['path'].endswith('/Assets/Official/Dungeons/Confirmation/LanguageFont.asset') and identity(ROOT/row['path'])!=row:
-            discard_isolated_font_cache(work,json.loads((RECEIPT.parent/'current-leave-source-manifest.json').read_bytes()),row)
+            discard_isolated_font_cache(work,json.loads((receipt.parent/'current-leave-source-manifest.json').read_bytes()),row)
         if identity(ROOT/row['path'])!=row:raise ValueError('Validated control dependency changed: '+row['path'])
     original=[source.prepared_path/'official-code/client-source'/name for name in ('LayoutElementClamper.cs','UnityEngine.UI.Ext/TabItem.cs','UnityEngine.UI.Ext/TabAnimatorTransition.cs','UnityEngine.UI.Ext/TabGroup.cs')]
+    if kind=='difficulty-tabs':
+        original.extend(source.prepared_path/'official-code/client-source'/(name+'.cs') for name in
+            ('TipDotDailyDungeonAchievementConditionNode','TipDotDailyDungeonCanUnlockDifficultyConditionNode','TipDotDailyDungeonFreeCountCondtionNode'))
     source.verify_code_files(original)
     if not refresh:
         canonical={}
-        for name in ('current-room','current-window','current-fragments','current-leave','current-purchase'):
-            document=json.loads((RECEIPT.parent/(name+'-source-manifest.json')).read_bytes())
+        families=['current-room','current-window','current-fragments','current-leave','current-purchase']
+        if kind=='difficulty-tabs':families.append('current-controls')
+        for name in families:
+            document=json.loads((receipt.parent/(name+'-source-manifest.json')).read_bytes())
             for row in document['installed_outputs']:
                 if row['path'].endswith('.meta') and (ROOT/row['path'][:-5]).is_file():
                     tokens=re.findall(r'^guid: ([a-f0-9]{32})$',(ROOT/row['path']).read_text(),re.M)
@@ -65,19 +82,25 @@ def install(work,refresh=False):
         for target in sorted(folders):
             meta=Path(str(target)+'.meta');token=uuid.uuid5(uuid.NAMESPACE_URL,'zjcs:current-dungeon-folder:'+target.relative_to(ROOT).as_posix()).hex
             meta.write_bytes(('fileFormatVersion: 2\nguid: '+token+'\nfolderAsset: yes\nDefaultImporter:\n  externalObjects: {}\n').encode());metadata.append(identity(meta))
+        runtime=[]
+        if kind=='difficulty-tabs':
+            for name in ('TipDotDailyDungeonAchievementConditionNode','TipDotDailyDungeonCanUnlockDifficultyConditionNode','TipDotDailyDungeonFreeCountCondtionNode'):
+                code=ROOT/'unity/Assets/Game/Runtime/Official/ProfessionUI'/(name+'.cs');runtime.extend((identity(code),identity(Path(str(code)+'.meta'))))
         installed=dict(proof,original_code=[identity(p) for p in original],reused=reused,validation=identity(validation_path),validation_result=identity(result),
-            installation_generator=identity(Path(__file__).resolve()),installed_outputs=[identity(ROOT/r['path']) for r in selected]+metadata,retire=retire,retired=False)
-        RECEIPT.write_bytes((json.dumps(installed,ensure_ascii=False,indent=2)+'\n').replace('\n','\r\n').encode())
+            installation_generator=identity(Path(__file__).resolve()),installed_outputs=[identity(ROOT/r['path']) for r in selected]+metadata+runtime,retire=retire,retired=False)
+        receipt.write_bytes((json.dumps(installed,ensure_ascii=False,indent=2)+'\n').replace('\n','\r\n').encode())
         print('Installed current native controls. Delete the superseded resource pairs before importing the main project.',flush=True)
         return
-    installed=json.loads(RECEIPT.read_bytes())
+    installed=json.loads(receipt.read_bytes())
     if any((ROOT/r['path']).exists() for r in installed['retire']):raise ValueError('Retire the replaced control assets first')
     for row in installed['installed_outputs']:
         if identity(ROOT/row['path'])!=row:raise ValueError('Installed current control changed')
     installed['retired']=True;installed['installation_generator']=identity(Path(__file__).resolve())
     installed['scope']='Current native information button and team-invite tab installed at generic paths with their existing GUIDs. Full hierarchy/component import, layout limits, process-local pointer clicks, grouped selection/callbacks, original animator states and rendering passed. Difficulty-tab achievement graph migration remains separate.'
-    RECEIPT.write_bytes((json.dumps(installed,ensure_ascii=False,indent=2)+'\n').replace('\n','\r\n').encode())
-    image_path=RECEIPT.parent/'current-images-source-manifest.json';images=json.loads(image_path.read_bytes());existing={r['path'] for r in images['outputs']}
+    if kind=='difficulty-tabs':
+        installed['scope']='Current native difficulty-tab templates, complete serialized graph dependencies and three original dungeon condition-node ports installed at generic paths. Native hierarchy/managed types, grouped selection animations and four renders passed. Predicates, query arguments/order, event filters, subscriptions, retained data and clone independence were compared with the verified unmodified current original client sources. Live entry-page graph ownership remains with its host migration.'
+    receipt.write_bytes((json.dumps(installed,ensure_ascii=False,indent=2)+'\n').replace('\n','\r\n').encode())
+    image_path=receipt.parent/'current-images-source-manifest.json';images=json.loads(image_path.read_bytes());existing={r['path'] for r in images['outputs']}
     for row in installed['installed_outputs']:
         if row['path'].endswith('.prefab') and row['path'] not in existing:images['outputs'].append(row)
     image_path.write_bytes((json.dumps(images,ensure_ascii=False,indent=2)+'\n').replace('\n','\r\n').encode())
@@ -87,4 +110,5 @@ def install(work,refresh=False):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--work',required=True,type=Path)
-    parser.add_argument('--refresh-consumers',action='store_true');args=parser.parse_args();install(args.work.resolve(),args.refresh_consumers)
+    parser.add_argument('--refresh-consumers',action='store_true');parser.add_argument('--kind',choices=('controls','difficulty-tabs'),default='controls')
+    args=parser.parse_args();install(args.work.resolve(),args.refresh_consumers,args.kind)

@@ -32,11 +32,11 @@ class ControlResources(PurchaseResources):
         }.items():register_script(self,name,ROOT/'unity/Assets/Game/Runtime/Official/WorldUI'/path)
 
 
-def stage(work):
-    work=work_directory(work);folder=work/'current-dungeon-controls';folder.mkdir(exist_ok=True)
+def stage(work,*,names=NAMES,folder_name='current-dungeon-controls',resources=ControlResources):
+    work=work_directory(work);folder=work/folder_name;folder.mkdir(exist_ok=True)
     recovery,recovered=open_current_recovery(work)
     try:
-        binding=ControlResources(work,recovery=recovery,allow_checkpoint=True)
+        binding=resources(work,recovery=recovery,allow_checkpoint=True)
         images=json.loads((ROOT/'assets/reference/dungeon-ui/current-images-source-manifest.json').read_bytes())
         if images['manifest']!=recovery.apk.version:raise ValueError('Use current native control images')
         sprites={r['identity'].lower():r for r in images['sprites']};used={};prefabs=[];outputs=[]
@@ -48,7 +48,7 @@ def stage(work):
         def write(relative,raw):
             target=ROOT/relative;staged=folder/'staged'/relative;staged.parent.mkdir(parents=True,exist_ok=True);staged.write_bytes(raw)
             outputs.append(dict(path=relative,previous=identity(target) if target.is_file() else None,staged=identity(staged)))
-        for name in NAMES:
+        for name in names:
             selected,=[r for r in recovered['prefabs'] if r['name']==name];path=work/'current-dungeon-native'/selected['output']
             if identity(path)['sha256']!=selected['output_sha256']:raise ValueError('Current native control changed: '+name)
             data=json.loads(path.read_bytes());docs=copy.deepcopy(data['documents']);restored=[]
@@ -85,13 +85,20 @@ def stage(work):
             item=binding.queue[cursor][2];cursor+=1
             if isinstance(item,dict):binding.replace(item)
         for relative,token,item in binding.queue:
-            raw=native_bytes(binding.replace(item)) if isinstance(item,dict) else item;target='unity/Assets/Official/Dungeons/Controls/'+relative.as_posix();write(target,raw)
+            raw=native_bytes(binding.replace(item)) if isinstance(item,dict) else item
+            family='Controls' if folder_name=='current-dungeon-controls' else 'DifficultyTabs'
+            target='unity/Assets/Official/Dungeons/'+family+'/'+relative.as_posix();write(target,raw)
             kind,={r['type'] for r in binding.proof.values() if r.get('guid')==token}
-            file_id={'Material':2100000,'Shader':4800000,'AnimationClip':7400000,'MonoBehaviour':11400000,'Texture2D':2800000,'Sprite':21300000,'AnimatorController':9100000,'AnimatorOverrideController':22100000}.get(kind)
+            file_id={'Material':2100000,'Shader':4800000,'AnimationClip':7400000,'MonoBehaviour':11400000,'Texture2D':2800000,'Sprite':21300000,'AnimatorController':9100000,'AnimatorOverrideController':22100000,'TipDotGraphConditionNode':11400000}.get(kind)
+            if file_id is None and isinstance(item,dict) and len(item)==1:
+                root_id,root=next(iter(item.items()))
+                if int(root_id)==11400000 and set(root)=={'MonoBehaviour'} and root['MonoBehaviour'].get('m_GameObject')=={'fileID':0}:
+                    file_id=11400000
             if file_id is None:raise ValueError('Declare current control importer: '+kind)
             importer='ShaderImporter:\n  externalObjects: {}\n' if kind=='Shader' else 'NativeFormatImporter:\n  externalObjects: {}\n  mainObjectFileID: '+str(file_id)+'\n'
             write(target+'.meta',('fileFormatVersion: 2\nguid: '+token+'\n'+importer).encode())
         proof=dict(manifest=recovery.apk.version,apk_sha256=recovery.apk.source.apk_sha256,prefabs=prefabs,generator=identity(Path(__file__).resolve()),
+            binding_generator=identity(Path(__import__(resources.__module__).__file__).resolve()),
             images=list(used.values()),language_font=identity(font),outputs=outputs,runtime_scripts=binding.script_sources,dependencies=binding.proof,native_inputs=binding.inputs,
             scope='Complete current native tab and layout controls staged against existing official ports. Native import, selection/animation, layout bounds and rendering remain to be validated before installation.')
         (folder/'source-manifest.json').write_text(json.dumps(proof,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

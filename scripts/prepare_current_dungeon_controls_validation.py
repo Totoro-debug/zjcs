@@ -8,13 +8,15 @@ from official_apk import ROOT
 from prepare_current_battle_hud import identity,work_directory
 
 
-def prepare(work):
-    work=work_directory(work);folder=work/'current-dungeon-controls';project=work/'movement-effects-unity'
+def prepare(work,kind='controls'):
+    if kind not in ('controls','difficulty-tabs'):raise ValueError('Select a reviewed native control family')
+    title='Controls' if kind=='controls' else 'DifficultyTabs';slug=kind.replace('-','_')
+    work=work_directory(work);folder=work/('current-dungeon-'+kind);project=work/'movement-effects-unity'
     receipt=folder/'source-manifest.json';proof=json.loads(receipt.read_bytes());rows={r['path']:r for r in proof['outputs']}
     canonical={};aliases={};isolated={};compiled=[]
     for name in ('window-validation-inputs.json','room-validation-inputs.json'):
         isolated.update(json.loads((work/'current-dungeon-route'/name).read_bytes()).get('aliases',{}))
-    for name in ('current-room','current-window','current-fragments','current-leave','current-purchase'):
+    for name in ('current-room','current-window','current-fragments','current-leave','current-purchase','current-controls'):
         document=json.loads((ROOT/'assets/reference/dungeon-ui'/(name+'-source-manifest.json')).read_bytes())
         for row in document['installed_outputs']:
             if row['path'].endswith('.meta') and (ROOT/row['path'][:-5]).is_file():
@@ -42,18 +44,62 @@ def prepare(work):
         source=ROOT/'unity/Assets/Game/Runtime/Official/WorldUI'/(name+'.cs');target=project/source.relative_to(ROOT/'unity')
         shutil.copyfile(source,target);shutil.copyfile(Path(str(source)+'.meta'),Path(str(target)+'.meta'))
         runtime.append(dict(source=identity(source),compiled=identity(target)))
-    fixture=dict(prefabs=[dict(name=r['name'],transforms=r['transforms']) for r in proof['prefabs']])
-    (work/'dungeon-controls-fixture.json').write_text(json.dumps(fixture,indent=2)+'\n',encoding='utf-8')
-    editor=ROOT/'scripts/fixtures/current_dungeon_controls_assets_validation.cs';shutil.copyfile(editor,project/'Assets/Editor/CurrentDungeonControlsAssetsValidation.cs')
-    runner=ROOT/'scripts/fixtures/current_dungeon_controls_validation.cs';target=project/'Assets/CurrentDungeonImageConsumers/CurrentDungeonControlsRunner.cs';shutil.copyfile(runner,target)
+    reference=None
+    if kind=='difficulty-tabs':
+        for name in ('TipDotDailyDungeonAchievementConditionNode','TipDotDailyDungeonCanUnlockDifficultyConditionNode','TipDotDailyDungeonFreeCountCondtionNode'):
+            source=ROOT/'unity/Assets/Game/Runtime/Official/ProfessionUI'/(name+'.cs');target=project/source.relative_to(ROOT/'unity')
+            shutil.copyfile(source,target);shutil.copyfile(Path(str(source)+'.meta'),Path(str(target)+'.meta'))
+            runtime.append(dict(source=identity(source),compiled=identity(target)))
+        from official_source import OfficialSource
+        source_config=OfficialSource();original_code=source_config.prepared_path/'official-code';reference_directory=project/'Assets/CurrentDungeonTipReference';reference_directory.mkdir(exist_ok=True)
+        reference=[]
+        names=('TipDotDailyDungeonAchievementConditionNode','TipDotDailyDungeonCanUnlockDifficultyConditionNode','TipDotDailyDungeonFreeCountCondtionNode')
+        for name in names:
+            source=original_code/'client-source'/(name+'.cs');source_config.verify_code_files([source]);target=reference_directory/(name+'.cs');shutil.copyfile(source,target)
+            reference.append(dict(source=identity(source),compiled=identity(target),operation='Unmodified current original client source.'))
+        for name in ('DailyDungeonDifficulty','TopRangeType','BattleResultGradeType','MapRegionStatus','FunctionType'):
+            source=original_code/'common-source/Common'/(name+'.cs');source_config.verify_code_files([source]);target=reference_directory/(name+'.cs')
+            text=source.read_text('utf-8-sig').replace('\r\n','\n')
+            if not text.startswith('namespace Common;'):raise ValueError('Review current reference enum namespace')
+            target.write_bytes(('namespace Common\n{\n'+text[len('namespace Common;'):]+'\n}\n').encode())
+            reference.append(dict(source=identity(source),compiled=identity(target),operation='Block namespace syntax for the installed Unity C# compiler; enum members unchanged.'))
+        source=ROOT/'scripts/fixtures/current_dungeon_tip_reference_support.cs';target=reference_directory/'ReferenceSupport.cs';shutil.copyfile(source,target);reference.append(dict(source=identity(source),compiled=identity(target)))
+        assembly=reference_directory/'CurrentDungeonTipReference.asmdef';assembly.write_bytes((json.dumps(dict(name='CurrentDungeonTipReference',references=[],noEngineReferences=True,includePlatforms=['Editor'],autoReferenced=False),indent=2)+'\n').encode());compiled.append(identity(assembly))
+        differential=project/'Assets/CurrentDungeonTipDifferentialEditor';differential.mkdir(exist_ok=True)
+        source=ROOT/'scripts/fixtures/current_dungeon_tip_nodes_validation.cs';target=differential/'CurrentDungeonTipNodesValidation.cs';shutil.copyfile(source,target);reference.append(dict(source=identity(source),compiled=identity(target)))
+        assembly=differential/'CurrentDungeonTipDifferentialEditor.asmdef'
+        assembly.write_bytes((json.dumps(dict(name='CurrentDungeonTipDifferentialEditor',references=['CurrentDungeonTipReference','Zjcs.Official.ProfessionUI'],includePlatforms=['Editor'],autoReferenced=False),indent=2)+'\n').encode());compiled.append(identity(assembly))
+        for assembly in (project/'Assets/Editor').glob('*.asmdef'):
+            data=json.loads(assembly.read_bytes());data['references']=sorted((set(data['references'])-{'CurrentDungeonTipReference'})|{'CurrentDungeonTipDifferentialEditor'})
+            assembly.write_bytes((json.dumps(data,indent=2)+'\n').encode());compiled.append(identity(assembly))
+    fixture=dict(prefabs=[dict(name=r['name'],transforms=r['transforms']) for r in proof['prefabs']]);host_context=None
+    if kind=='difficulty-tabs':
+        parent_path,=(work/'current-dungeon-native').glob('**/DailyDungeonDialog.json');parent=json.loads(parent_path.read_bytes());docs=parent['documents']
+        transforms={int(k):r['RectTransform'] for k,r in docs.items() if 'RectTransform' in r}
+        go,=sorted(int(k) for k,r in docs.items() if 'GameObject' in r and r['GameObject']['m_Name']=='DailyDungeonDialogDifficultyTabGroupItem_15 (1)')
+        child,=[r for r in transforms.values() if r['m_GameObject']['fileID']==go];group=transforms[child['m_Father']['fileID']];container=transforms[group['m_Father']['fileID']]
+        def component(owner,name):
+            row,=[r for r in parent['scripts'] if r['type']==name and docs[str(r['nativeFileID'])]['MonoBehaviour']['m_GameObject']['fileID']==owner]
+            return docs[str(row['nativeFileID'])]['MonoBehaviour']
+        preferred=component(container['m_GameObject']['fileID'],'LayoutElement');layout=component(group['m_GameObject']['fileID'],'HorizontalLayoutGroup');padding=layout['m_Padding'];count=len(group['m_Children'])
+        size=[(group['m_AnchorMax'][a]-group['m_AnchorMin'][a])*preferred['m_Preferred'+label]+group['m_SizeDelta'][a] for a,label in [('x','Width'),('y','Height')]]
+        width=(size[0]-padding['m_Left']-padding['m_Right']-layout['m_Spacing']*(count-1))/count
+        height=size[1]-padding['m_Top']-padding['m_Bottom']
+        if not all(layout[k]==1 for k in ('m_ChildControlWidth','m_ChildControlHeight','m_ChildForceExpandWidth','m_ChildForceExpandHeight')) or min(width,height)<=0:raise ValueError('Review the current native difficulty-tab host layout')
+        fixture['hosts']=[dict(name='DailyDungeonDialogDifficultyTabGroupItem_15',width=width,height=height)]
+        host_context=dict(source=identity(parent_path),container_layout=preferred,group_layout=layout,children=count,child_size=[width,height])
+    (work/('dungeon-'+kind+'-fixture.json')).write_text(json.dumps(fixture,indent=2)+'\n',encoding='utf-8')
+    editor=ROOT/('scripts/fixtures/current_dungeon_'+slug+'_assets_validation.cs');shutil.copyfile(editor,project/('Assets/Editor/CurrentDungeon'+title+'AssetsValidation.cs'))
+    runner=ROOT/('scripts/fixtures/current_dungeon_'+slug+'_validation.cs');target=project/('Assets/CurrentDungeonImageConsumers/CurrentDungeon'+title+'Runner.cs');shutil.copyfile(runner,target)
     wrapper=project/'Assets/Editor/CurrentDungeonWindowFlowValidation.cs'
-    text=wrapper.read_text('utf-8-sig').replace('CurrentDungeonWindowFlowValidation','CurrentDungeonControlsValidation').replace('CurrentDungeonWindowFlowRunner','CurrentDungeonControlsRunner')
-    text=text.replace('CurrentDungeonWindowAssetsValidation','CurrentDungeonControlsAssetsValidation').replace('dungeon-window-flow','dungeon-controls')
-    (project/'Assets/Editor/CurrentDungeonControlsValidation.cs').write_text(text,encoding='utf-8')
+    text=wrapper.read_text('utf-8-sig').replace('CurrentDungeonWindowFlowValidation','CurrentDungeon'+title+'Validation').replace('CurrentDungeonWindowFlowRunner','CurrentDungeon'+title+'Runner')
+    text=text.replace('CurrentDungeonWindowAssetsValidation','CurrentDungeon'+title+'AssetsValidation').replace('dungeon-window-flow','dungeon-'+kind)
+    (project/('Assets/Editor/CurrentDungeon'+title+'Validation.cs')).write_text(text,encoding='utf-8')
     (folder/'validation-inputs.json').write_text(json.dumps(dict(source=identity(receipt),generator=identity(Path(__file__).resolve()),editor=identity(editor),runner=identity(runner),
-        compiled_runner=identity(target),runtime=runtime,outputs=compiled,aliases=aliases),indent=2)+'\n',encoding='utf-8')
+        compiled_runner=identity(target),runtime=runtime,outputs=compiled,aliases=aliases,reference=reference,native_host_context=host_context),indent=2)+'\n',encoding='utf-8')
     print('Prepared current native controls:',len(fixture['prefabs']),'prefabs;',len(compiled),'dependencies.',flush=True)
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--work',required=True,type=Path);prepare(parser.parse_args().work.resolve())
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--work',required=True,type=Path)
+    parser.add_argument('--kind',choices=('controls','difficulty-tabs'),default='controls');args=parser.parse_args();prepare(args.work.resolve(),args.kind)
