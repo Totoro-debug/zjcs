@@ -21,6 +21,9 @@ public class SetCountSlider : MonoBehaviour
 
 	public WorldMultiLanguageText CurrentCountText;
 
+	[SerializeField] private string mCountFormatKey = "ui_common_contrast_1";
+	[SerializeField] private string mZeroCountFormatKey;
+
 	private bool mInited;
 
 	private bool mCanSelect;
@@ -196,7 +199,11 @@ public class SetCountSlider : MonoBehaviour
 		string text = null;
 		if (mCanSelect)
 		{
-			text = LanguageManager.Instance.GetTextFormated("ui_common_contrast_1", CultureNumberArg.Compact(mCurrentCount * mAmountPerTrade), CultureNumberArg.Compact(mMaxValue * mAmountPerTrade));
+			text = LanguageManager.Instance.GetTextFormated(mCountFormatKey, CultureNumberArg.Compact(mCurrentCount * mAmountPerTrade), CultureNumberArg.Compact(mMaxValue * mAmountPerTrade));
+		}
+		else if (mMaxValue <= 0 && !string.IsNullOrEmpty(mZeroCountFormatKey))
+		{
+			text = LanguageManager.Instance.GetTextFormated(mZeroCountFormatKey, GlobalColors.WrapColor("0", GlobalColors.LightRed));
 		}
 		else
 		{

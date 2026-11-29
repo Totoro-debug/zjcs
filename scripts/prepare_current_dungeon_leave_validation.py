@@ -8,16 +8,18 @@ from official_apk import ROOT
 from prepare_current_battle_hud import identity,work_directory
 
 
-def prepare(work):
-    work=work_directory(work);folder=work/'current-dungeon-leave';project=work/'movement-effects-unity'
-    picture=work/'current-dungeon-leave.png'
+def prepare(work,kind='leave'):
+    if kind not in ('leave','purchase'):raise ValueError('Select a reviewed native dungeon validation')
+    title=kind.title();prefab='DailyDungeonConfirmEnterPanel' if kind=='leave' else 'DailyDungeonBuyCountDialog'
+    work=work_directory(work);folder=work/('current-dungeon-'+kind);project=work/'movement-effects-unity'
+    picture=work/('current-dungeon-'+kind+'.png')
     if picture.is_file():picture.unlink()
     receipt=folder/'source-manifest.json';proof=json.loads(receipt.read_bytes());outputs={r['path']:r for r in proof['outputs']}
     canonical={}
     isolated_aliases={}
     for relative in ('current-dungeon-route/window-validation-inputs.json','current-dungeon-route/room-validation-inputs.json'):
         isolated_aliases.update(json.loads((work/relative).read_bytes()).get('aliases',{}))
-    for name in ('current-room-source-manifest.json','current-window-source-manifest.json','current-fragments-source-manifest.json'):
+    for name in ('current-room-source-manifest.json','current-window-source-manifest.json','current-fragments-source-manifest.json','current-leave-source-manifest.json'):
         document=json.loads((ROOT/'assets/reference/dungeon-ui'/name).read_bytes())
         for row in document['installed_outputs']:
             if row['path'].endswith('.meta') and (ROOT/row['path'][:-5]).is_file():
@@ -39,26 +41,44 @@ def prepare(work):
             target=project/Path(row['path']).relative_to('unity');target.parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(source,target);shutil.copyfile(meta,Path(str(target)+'.meta'))
         compiled.append(identity(target))
-    source=ROOT/'unity/Assets/Game/Runtime/Presentation/World/OfficialDungeonLeaveView.cs'
-    target=project/'Assets/CurrentDungeonImageConsumers/OfficialDungeonLeaveView.cs'
+    area='World' if kind=='leave' else 'Home'
+    source=ROOT/('unity/Assets/Game/Runtime/Presentation/'+area+'/OfficialDungeon'+title+'View.cs')
+    target=project/('Assets/CurrentDungeonImageConsumers/OfficialDungeon'+title+'View.cs')
     shutil.copyfile(source,target);shutil.copyfile(Path(str(source)+'.meta'),Path(str(target)+'.meta'))
     runtime=[dict(source=identity(source),compiled=identity(target))]
+    if kind=='purchase':
+        for name in ('HomeCountControlsUI','HomeCurrencyWindowsUI'):
+            original=ROOT/'unity/Assets/Game/Runtime/Official'/name;destination=project/'Assets/CurrentDungeonPurchaseSources'/name
+            for item in original.rglob('*'):
+                if not item.is_file():continue
+                target=destination/item.relative_to(original);target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(item,target)
+                runtime.append(dict(source=identity(item),compiled=identity(target)))
+        assembly=project/'Assets/CurrentDungeonImageConsumers/CurrentDungeonImageConsumers.asmdef'
+        data=json.loads(assembly.read_bytes());data['references']=sorted(set(data['references'])|{'UniTask','Zjcs.Official.HomeCountControlsUI','Zjcs.Official.HomeCurrencyWindowsUI'})
+        assembly.write_text(json.dumps(data,indent=2)+'\n',encoding='utf-8');compiled.append(identity(assembly))
+        for assembly in (project/'Assets/Editor').glob('*.asmdef'):
+            data=json.loads(assembly.read_bytes());data['references']=sorted(set(data['references'])|{'Zjcs.Official.HomeCountControlsUI','Zjcs.Official.HomeCurrencyWindowsUI'})
+            assembly.write_text(json.dumps(data,indent=2)+'\n',encoding='utf-8');compiled.append(identity(assembly))
+        original=ROOT/proof['language_font']['path'];target=project/Path(proof['language_font']['path']).relative_to('unity')
+        if identity(original)!=proof['language_font']:raise ValueError('Current native language font changed')
+        shutil.copyfile(original,target);compiled.append(identity(target))
     binding_path=folder/'bindings-source-manifest.json';binding=json.loads(binding_path.read_bytes());row=binding['output']
     source=ROOT/row['staged']['path']
     if identity(source)!=row['staged']:raise ValueError('Current leave view fields changed')
     target=project/Path(row['path']).relative_to('unity');shutil.copyfile(source,target);compiled.append(identity(target))
     fixture=dict(transforms=sum(next(iter(r)) in ('Transform','RectTransform') for r in json.loads((ROOT/proof['source']['path']).read_bytes())['documents'].values()))
-    (work/'dungeon-leave-fixture.json').write_text(json.dumps(fixture),encoding='utf-8')
-    editor=ROOT/'scripts/fixtures/current_dungeon_leave_assets_validation.cs';shutil.copyfile(editor,project/'Assets/Editor/CurrentDungeonLeaveAssetsValidation.cs')
-    runner=ROOT/'scripts/fixtures/current_dungeon_leave_validation.cs';target=project/'Assets/CurrentDungeonImageConsumers/CurrentDungeonLeaveRunner.cs';shutil.copyfile(runner,target)
+    (work/('dungeon-'+kind+'-fixture.json')).write_text(json.dumps(fixture),encoding='utf-8')
+    editor=ROOT/('scripts/fixtures/current_dungeon_'+kind+'_assets_validation.cs');shutil.copyfile(editor,project/('Assets/Editor/CurrentDungeon'+title+'AssetsValidation.cs'))
+    runner=ROOT/('scripts/fixtures/current_dungeon_'+kind+'_validation.cs');target=project/('Assets/CurrentDungeonImageConsumers/CurrentDungeon'+title+'Runner.cs');shutil.copyfile(runner,target)
     wrapper=project/'Assets/Editor/CurrentDungeonWindowFlowValidation.cs'
-    text=wrapper.read_text('utf-8-sig').replace('CurrentDungeonWindowFlowValidation','CurrentDungeonLeaveValidation').replace('CurrentDungeonWindowFlowRunner','CurrentDungeonLeaveRunner')
-    text=text.replace('CurrentDungeonWindowAssetsValidation','CurrentDungeonLeaveAssetsValidation').replace('dungeon-window-flow','dungeon-leave')
-    (project/'Assets/Editor/CurrentDungeonLeaveValidation.cs').write_text(text,encoding='utf-8')
+    text=wrapper.read_text('utf-8-sig').replace('CurrentDungeonWindowFlowValidation','CurrentDungeon'+title+'Validation').replace('CurrentDungeonWindowFlowRunner','CurrentDungeon'+title+'Runner')
+    text=text.replace('CurrentDungeonWindowAssetsValidation','CurrentDungeon'+title+'AssetsValidation').replace('dungeon-window-flow','dungeon-'+kind)
+    (project/('Assets/Editor/CurrentDungeon'+title+'Validation.cs')).write_text(text,encoding='utf-8')
     (folder/'validation-inputs.json').write_text(json.dumps(dict(source=identity(receipt),bindings=identity(binding_path),generator=identity(Path(__file__).resolve()),
         editor=identity(editor),runner=identity(runner),compiled_runner=identity(target),runtime=runtime,outputs=compiled,aliases=aliases),indent=2)+'\n',encoding='utf-8')
-    print('Prepared current native leave view:',len(compiled),'assets and actual local callback/save/settlement verification.',flush=True)
+    print('Prepared current native',kind,'view:',len(compiled),'assets and actual local runtime verification.',flush=True)
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--work',required=True,type=Path);prepare(parser.parse_args().work.resolve())
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--work',required=True,type=Path)
+    parser.add_argument('--kind',choices=('leave','purchase'),default='leave');args=parser.parse_args();prepare(args.work.resolve(),args.kind)

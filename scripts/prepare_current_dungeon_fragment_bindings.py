@@ -11,8 +11,9 @@ from UnityPy.classes.PPtr import PPtr
 
 
 def stage(work,name='DailyDungeonRoomItem'):
-    if name not in ('DailyDungeonRoomItem','DailyDungeonConfirmEnterPanel'):raise ValueError('Select a reviewed current dungeon view')
-    work=work_directory(work);folder=work/('current-dungeon-leave' if name=='DailyDungeonConfirmEnterPanel' else 'current-dungeon-fragments')
+    folders={'DailyDungeonRoomItem':'current-dungeon-fragments','DailyDungeonConfirmEnterPanel':'current-dungeon-leave','DailyDungeonBuyCountDialog':'current-dungeon-purchase'}
+    if name not in folders:raise ValueError('Select a reviewed current dungeon view')
+    work=work_directory(work);folder=work/folders[name]
     folder.mkdir(exist_ok=True);recovery,_=open_current_recovery(work)
     try:
         images_path=ROOT/'assets/reference/dungeon-ui/current-images-source-manifest.json'
@@ -44,5 +45,5 @@ def stage(work,name='DailyDungeonRoomItem'):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--work',required=True,type=Path)
-    parser.add_argument('--prefab',choices=('DailyDungeonRoomItem','DailyDungeonConfirmEnterPanel'),default='DailyDungeonRoomItem')
+    parser.add_argument('--prefab',choices=('DailyDungeonRoomItem','DailyDungeonConfirmEnterPanel','DailyDungeonBuyCountDialog'),default='DailyDungeonRoomItem')
     args=parser.parse_args();stage(args.work.resolve(),args.prefab)

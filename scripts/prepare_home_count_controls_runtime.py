@@ -1,7 +1,7 @@
 """Migrate original quantity controls used by home currency windows."""
 import json,re
 from pathlib import Path
-from prepare_home_auto_increase_runtime import ROOT,CODE,metadata,sha,method
+from prepare_home_auto_increase_runtime import ROOT,CODE,SOURCE,metadata,sha,method
 DEST=ROOT/'unity/Assets/Game/Runtime/Official/HomeCountControlsUI'
 
 
@@ -9,6 +9,7 @@ def build():
     inputs,outputs={},{}
     def read(name,common=False):
         path=CODE/('common-source/Common' if common else 'client-source')/(name+'.cs')
+        SOURCE.verify_code_files([path])
         inputs[path.relative_to(ROOT).as_posix()]=sha(path)
         return path.read_text('utf-8-sig').replace('\r\n','\n')
     def emit(name,body):
@@ -44,7 +45,7 @@ public interface IHomeCountColors
     path=DEST/'Zjcs.Official.HomeCountControlsUI.asmdef'
     path.write_text(json.dumps(dict(name='Zjcs.Official.HomeCountControlsUI',references=['Unity.ugui','Zjcs.Official.WorldUI','Zjcs.Official.World.NativeLabelUI']),indent=2)+'\n','utf8',newline='\n')
     for item in (path,metadata(path),metadata(DEST,True)):outputs[item.relative_to(ROOT).as_posix()]=sha(item)
-    receipt=dict(manifest='884_156692',generator_sha256=sha(Path(__file__)),inputs=inputs,outputs=outputs,
+    receipt=dict(manifest=SOURCE.version,generator_sha256=sha(Path(__file__)),inputs=inputs,outputs=outputs,
         scope='Original SetCountSlider, SetCountButtonGroup and LongTouch. Diagnostics omitted; optional internal-test pointer position injected before original touch/mouse fallback. Native prefabs and production currency windows remain separate.')
     (ROOT/'assets/reference/home-count-controls-runtime-source-manifest.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n','utf8',newline='\n')
     print('Original quantity controls:',len(outputs),'outputs',flush=True)

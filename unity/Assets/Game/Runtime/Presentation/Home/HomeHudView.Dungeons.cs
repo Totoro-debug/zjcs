@@ -1613,50 +1613,46 @@ namespace Zjcs.Presentation.Home
         private void OpenDailyDungeonBuyCountDialog()
         {
             if (dailyDungeonBuyCountRoot != null) return;
-            GameObject prefab = Resources.Load<GameObject>("Dungeons/UI/884_156692/DailyDungeonBuyCountDialog");
+            GameObject prefab = Resources.Load<GameObject>("Dungeons/UI/DailyDungeonBuyCountDialog");
             if (prefab == null) throw new InvalidOperationException("Official daily dungeon count purchase dialog is missing.");
-            dailyDungeonBuyCountRoot = UnityEngine.Object.Instantiate(prefab, canvas.transform, false);
-            dailyDungeonBuyCountRoot.name = "DailyDungeonBuyCountDialog";
-            ApplyOfficialDungeonBindings(dailyDungeonBuyCountRoot, "DailyDungeonBuyCountDialog");
-            dailyDungeonBuyCountRoot.transform.SetAsLastSibling();
-            PlaceModalCanvasOnTop(dailyDungeonBuyCountRoot);
-            DailyDungeonEntryAllowanceState allowance = host.DailyDungeons.EntryAllowance();
-            dailyDungeonBuyCountLimit = Math.Min(allowance.PurchaseRemaining,
-                host.DailyDungeons.ClaimCapacity);
-            Transform sliderNode = Find(dailyDungeonBuyCountRoot.transform, "Slider");
-            dailyDungeonBuyCountSlider = sliderNode == null ? null : sliderNode.GetComponent<Slider>();
-            if (dailyDungeonBuyCountSlider == null)
-                throw new InvalidOperationException("Official daily dungeon purchase slider is missing.");
-            dailyDungeonBuyCountSlider.minValue = 1;
-            dailyDungeonBuyCountSlider.maxValue = Math.Max(1, dailyDungeonBuyCountLimit);
-            dailyDungeonBuyCountSlider.wholeNumbers = true;
-            dailyDungeonBuyCountSlider.value = Mathf.Clamp(
-                host.DailyDungeons.Catalog.settings.DailyDungeonDefaultBuyCount,
-                1, Math.Max(1, dailyDungeonBuyCountLimit));
-            dailyDungeonBuyCountSlider.onValueChanged.AddListener(RefreshDailyDungeonPurchaseCost);
-            BindPrefabButton(dailyDungeonBuyCountRoot, "CloseBtn", CloseDailyDungeonBuyCountDialog);
-            BindPrefabButton(dailyDungeonBuyCountRoot, "CloseBtn_dark", CloseDailyDungeonBuyCountDialog);
-            BindPrefabButton(dailyDungeonBuyCountRoot, "CommonBtn_11", CloseDailyDungeonBuyCountDialog);
-            BindPrefabButton(dailyDungeonBuyCountRoot, "CommonBtn_12", PurchaseDailyDungeonClaims);
-            BindPrefabButton(dailyDungeonBuyCountRoot, "CommonBtn_Reduce", () =>
-                dailyDungeonBuyCountSlider.value = Mathf.Max(1f, dailyDungeonBuyCountSlider.value - 1f));
-            BindPrefabButton(dailyDungeonBuyCountRoot, "CommonBtn_Add", () =>
-                dailyDungeonBuyCountSlider.value = Mathf.Min(dailyDungeonBuyCountLimit,
-                    dailyDungeonBuyCountSlider.value + 1f));
-            SetNamedText(dailyDungeonBuyCountRoot.transform, "TipText",
-                DungeonUiBindings.LocalizedText("ui_daily_dungeon_buy_count_dialog_tip",
-                    host.ItemName(host.DailyDungeons.Catalog.settings.DailyDungeonBuyCostItemId)));
-            int purchaseLimit = host.DailyDungeons.Catalog.settings.DailyDungeonBuyCostCountList?.Length ?? 0;
-            SetNamedText(dailyDungeonBuyCountRoot.transform, "LimitText",
-                DungeonUiBindings.LocalizedText("ui_daily_dungeon_buy_count_dialog_limit_text",
-                    allowance.PurchasedEntries, purchaseLimit));
-            RefreshDailyDungeonPurchaseCost(dailyDungeonBuyCountSlider.value);
+            var staging = new GameObject("InactiveDailyDungeonPurchaseStaging");
+            staging.SetActive(false);
+            try
+            {
+                dailyDungeonBuyCountRoot = UnityEngine.Object.Instantiate(prefab, staging.transform, false);
+                dailyDungeonBuyCountRoot.name = "DailyDungeonBuyCountDialog";
+                ApplyOfficialDungeonBindings(dailyDungeonBuyCountRoot, "DailyDungeonBuyCountDialog");
+                var view = dailyDungeonBuyCountRoot.GetComponent<OfficialDungeonPurchaseView>();
+                view.Bind(nativeCurrencyServices, nativeCurrencyBar.Manager, key => DungeonUiBindings.LocalizedText(key),
+                    PurchaseDailyDungeonClaims, CloseDailyDungeonBuyCountDialog);
+                DailyDungeonEntryAllowanceState allowance = host.DailyDungeons.EntryAllowance();
+                dailyDungeonBuyCountLimit = Math.Min(allowance.PurchaseRemaining, host.DailyDungeons.ClaimCapacity);
+                dailyDungeonBuyCountSlider = view.mSetCountSlider.Slider;
+                view.mSetCountSlider.OnCurrentCountUpdate += value => RefreshDailyDungeonPurchaseCost(value);
+                view.mSetCountSlider.Init(1, dailyDungeonBuyCountLimit,
+                    host.DailyDungeons.Catalog.settings.DailyDungeonDefaultBuyCount, 1);
+                view.mTipText.Format(host.ItemName(host.DailyDungeons.Catalog.settings.DailyDungeonBuyCostItemId));
+                view.mLimitText.Format(allowance.PurchasedEntries,
+                    host.DailyDungeons.Catalog.settings.DailyDungeonBuyCostCountList?.Length ?? 0);
+                dailyDungeonBuyCountRoot.transform.SetParent(canvas.transform, false);
+                dailyDungeonBuyCountRoot.transform.SetAsLastSibling();
+                PlaceModalCanvasOnTop(dailyDungeonBuyCountRoot);
+                dailyDungeonBuyCountRoot.GetComponent<Zjcs.Official.WorldUI.WorldPopupWindow>().Show();
+            }
+            catch
+            {
+                if (dailyDungeonBuyCountRoot != null) UnityEngine.Object.Destroy(dailyDungeonBuyCountRoot);
+                dailyDungeonBuyCountRoot = null; dailyDungeonBuyCountSlider = null; dailyDungeonBuyCountLimit = 0;
+                throw;
+            }
+            finally { UnityEngine.Object.Destroy(staging); }
         }
 
         private void RefreshDailyDungeonPurchaseCost(float value)
         {
             if (dailyDungeonBuyCountRoot == null || dailyDungeonBuyCountSlider == null) return;
-            int count = Mathf.Clamp(Mathf.RoundToInt(value), 1, Math.Max(1, dailyDungeonBuyCountLimit));
+            var view = dailyDungeonBuyCountRoot.GetComponent<OfficialDungeonPurchaseView>();
+            int count = (int)view.mSetCountSlider.CurrentCount;
             long[] prices = host.DailyDungeons.Catalog.settings.DailyDungeonBuyCostCountList
                 ?? Array.Empty<long>();
             int priceIndex = host.DailyDungeons.Save.purchasedEntries;
@@ -1672,17 +1668,15 @@ namespace Zjcs.Presentation.Home
                 }
             }
             catch (OverflowException) { validPrice = false; }
-            SetNamedText(dailyDungeonBuyCountRoot.transform, "BuyCountText", count.ToString());
-            SetNamedText(dailyDungeonBuyCountRoot.transform, "CostCountText",
-                validPrice ? cost.ToString() : "—");
-            SetNamedText(dailyDungeonBuyCountRoot.transform, "CostText",
-                host.ItemName(host.DailyDungeons.Catalog.settings.DailyDungeonBuyCostItemId));
+            view.mBuyBtn.interactable = validPrice && count > 0 && count <= dailyDungeonBuyCountLimit;
+            if (validPrice) view.mCostMoneyContent.Init(
+                host.DailyDungeons.Catalog.settings.DailyDungeonBuyCostItemId, cost);
         }
 
         private void PurchaseDailyDungeonClaims()
         {
             if (dailyDungeonBuyCountSlider == null) return;
-            int count = Mathf.RoundToInt(dailyDungeonBuyCountSlider.value);
+            int count = (int)dailyDungeonBuyCountRoot.GetComponent<OfficialDungeonPurchaseView>().mSetCountSlider.CurrentCount;
             string receipt = "daily-dungeon:claim-purchase:" + host.DailyDungeons.Save.localDate
                 + ":" + host.DailyDungeons.Save.purchasedEntries;
             if (!host.DailyDungeons.TryPurchaseEntries(receipt, count,
@@ -1701,10 +1695,11 @@ namespace Zjcs.Presentation.Home
 
         private void CloseDailyDungeonBuyCountDialog()
         {
-            if (dailyDungeonBuyCountRoot != null) UnityEngine.Object.Destroy(dailyDungeonBuyCountRoot);
+            GameObject window = dailyDungeonBuyCountRoot;
             dailyDungeonBuyCountRoot = null;
             dailyDungeonBuyCountSlider = null;
             dailyDungeonBuyCountLimit = 0;
+            if (window != null) window.GetComponent<Zjcs.Official.WorldUI.WorldPopupWindow>().Hide(() => UnityEngine.Object.Destroy(window));
         }
 
         private void CloseDailyDungeonClaimConfirm()
