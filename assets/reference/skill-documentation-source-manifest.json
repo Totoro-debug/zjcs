@@ -4884,5 +4884,374 @@
       "docs/character/skills-warlock.md": "9f93e726fe366dd5eccac2f87e4ab7cc239a0c79b538e7e7ebba8627f919a0c7",
       "docs/character/skills-sage.md": "b724357ea01506fb4dff37de30d8c23aa0d808f2dd2e350f9ea8f0bc038333c7"
     }
+  },
+  "skill_appearance": {
+    "manifest": "911_156995",
+    "inputs_from_detail_columns": [
+      "wwisebnk_assets_launch_config_binary_language_zh_cn_text_g_bytes.rawfile",
+      "wwisebnk_assets_config_binary_language_zh_cn_text_g_bytes.rawfile",
+      "skill_skin",
+      "item",
+      "skill",
+      "entity_prop",
+      "activity_special_gacha",
+      "special_gacha",
+      "special_gacha_award_group",
+      "reward_rule",
+      "shop",
+      "shop_goods",
+      "shop_goods_group"
+    ],
+    "additional_inputs": [
+      {
+        "name": "activity",
+        "source": {
+          "bundle": "defaultpackage_assets_config_luban.bundle",
+          "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+          "path_id": "-4725866928932379679",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 2634707,
+          "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+        },
+        "sha256": "8dd95aeff1974c1d06ee2f38178f528effc67625617e27d82799af4923e7b3f2"
+      },
+      {
+        "name": "activity_group",
+        "source": {
+          "bundle": "defaultpackage_assets_config_luban.bundle",
+          "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+          "path_id": "5379362505027970399",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 2634707,
+          "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+        },
+        "sha256": "00f42bdce82bce3eba8ae9c669592a7d7ceac89b5a3f550250fd37181d0c1f4d"
+      },
+      {
+        "name": "random_reward",
+        "source": {
+          "bundle": "defaultpackage_assets_config_luban.bundle",
+          "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+          "path_id": "3530266630744679519",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 2634707,
+          "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+        },
+        "sha256": "ae26d48fd831e704adccd0dc73704b00f90b7ecfcbfbf57a9d0f70795d629322"
+      }
+    ],
+    "additional_official_code": {
+      ".tools/source-packages/current/911_156995/official-code/common-source/Common/PropType.cs": "265a81dbeab87b90e3a1c1423884610ed43ea9b535e488e20de0e0c41f9831b0",
+      ".tools/source-packages/current/911_156995/official-code/common-source/Common/ActivityType.cs": "4ebdcc10fcef799c0347e9be0a3a92cd25d4a914738353f3b6be39cd6f849c87"
+    },
+    "activities": [
+      {
+        "activity_id": 299,
+        "name": "四圣威灵"
+      },
+      {
+        "activity_id": 300,
+        "name": "四圣威灵"
+      },
+      {
+        "activity_id": 301,
+        "name": "神魔争锋"
+      },
+      {
+        "activity_id": 302,
+        "name": "星虹幻梦"
+      },
+      {
+        "activity_id": 303,
+        "name": "符文战魂"
+      },
+      {
+        "activity_id": 2073,
+        "name": "幻化成猫"
+      }
+    ],
+    "shop_id": 8,
+    "skins": [
+      {
+        "item_id": 39501,
+        "base_skill_id": 10571,
+        "effect_skill_id": 10128,
+        "activity_pools": [
+          {
+            "activity_id": 299,
+            "pool_id": 1
+          },
+          {
+            "activity_id": 300,
+            "pool_id": 1
+          }
+        ],
+        "shop_goods_id": 7001
+      },
+      {
+        "item_id": 39503,
+        "base_skill_id": 10014,
+        "effect_skill_id": 10125,
+        "activity_pools": [
+          {
+            "activity_id": 299,
+            "pool_id": 2
+          },
+          {
+            "activity_id": 300,
+            "pool_id": 2
+          }
+        ],
+        "shop_goods_id": 7002
+      },
+      {
+        "item_id": 39505,
+        "base_skill_id": 10003,
+        "effect_skill_id": 10126,
+        "activity_pools": [
+          {
+            "activity_id": 299,
+            "pool_id": 3
+          },
+          {
+            "activity_id": 300,
+            "pool_id": 3
+          }
+        ],
+        "shop_goods_id": 7003
+      },
+      {
+        "item_id": 39507,
+        "base_skill_id": 10060,
+        "effect_skill_id": 10127,
+        "activity_pools": [
+          {
+            "activity_id": 299,
+            "pool_id": 4
+          },
+          {
+            "activity_id": 300,
+            "pool_id": 4
+          }
+        ],
+        "shop_goods_id": 7004
+      },
+      {
+        "item_id": 39509,
+        "base_skill_id": 10049,
+        "effect_skill_id": 10129,
+        "activity_pools": [
+          {
+            "activity_id": 2073,
+            "pool_id": 2043
+          }
+        ],
+        "shop_goods_id": null
+      },
+      {
+        "item_id": 39511,
+        "base_skill_id": 10053,
+        "effect_skill_id": 10130,
+        "activity_pools": [
+          {
+            "activity_id": 2073,
+            "pool_id": 2044
+          }
+        ],
+        "shop_goods_id": null
+      },
+      {
+        "item_id": 39513,
+        "base_skill_id": 10034,
+        "effect_skill_id": 10131,
+        "activity_pools": [
+          {
+            "activity_id": 2073,
+            "pool_id": 2045
+          }
+        ],
+        "shop_goods_id": null
+      },
+      {
+        "item_id": 39515,
+        "base_skill_id": 10021,
+        "effect_skill_id": 10132,
+        "activity_pools": [
+          {
+            "activity_id": 2073,
+            "pool_id": 2046
+          }
+        ],
+        "shop_goods_id": null
+      },
+      {
+        "item_id": 39517,
+        "base_skill_id": 10094,
+        "effect_skill_id": 10133,
+        "activity_pools": [],
+        "shop_goods_id": 7016
+      },
+      {
+        "item_id": 39519,
+        "base_skill_id": 10627,
+        "effect_skill_id": 10134,
+        "activity_pools": [],
+        "shop_goods_id": 7017
+      },
+      {
+        "item_id": 39521,
+        "base_skill_id": 10082,
+        "effect_skill_id": 10184,
+        "activity_pools": [
+          {
+            "activity_id": 301,
+            "pool_id": 5
+          }
+        ],
+        "shop_goods_id": 7024
+      },
+      {
+        "item_id": 39523,
+        "base_skill_id": 10100,
+        "effect_skill_id": 10185,
+        "activity_pools": [
+          {
+            "activity_id": 301,
+            "pool_id": 6
+          }
+        ],
+        "shop_goods_id": 7025
+      },
+      {
+        "item_id": 39525,
+        "base_skill_id": 10117,
+        "effect_skill_id": 10186,
+        "activity_pools": [
+          {
+            "activity_id": 301,
+            "pool_id": 7
+          }
+        ],
+        "shop_goods_id": 7026
+      },
+      {
+        "item_id": 39527,
+        "base_skill_id": 10121,
+        "effect_skill_id": 10187,
+        "activity_pools": [
+          {
+            "activity_id": 301,
+            "pool_id": 8
+          }
+        ],
+        "shop_goods_id": 7027
+      },
+      {
+        "item_id": 39529,
+        "base_skill_id": 10157,
+        "effect_skill_id": 10212,
+        "activity_pools": [
+          {
+            "activity_id": 302,
+            "pool_id": 10
+          }
+        ],
+        "shop_goods_id": 7031
+      },
+      {
+        "item_id": 39531,
+        "base_skill_id": 10152,
+        "effect_skill_id": 10213,
+        "activity_pools": [
+          {
+            "activity_id": 302,
+            "pool_id": 11
+          }
+        ],
+        "shop_goods_id": 7032
+      },
+      {
+        "item_id": 39533,
+        "base_skill_id": 10137,
+        "effect_skill_id": 10214,
+        "activity_pools": [
+          {
+            "activity_id": 302,
+            "pool_id": 9
+          }
+        ],
+        "shop_goods_id": 7033
+      },
+      {
+        "item_id": 39535,
+        "base_skill_id": 10144,
+        "effect_skill_id": 10215,
+        "activity_pools": [
+          {
+            "activity_id": 302,
+            "pool_id": 12
+          }
+        ],
+        "shop_goods_id": 7034
+      },
+      {
+        "item_id": 39537,
+        "base_skill_id": 10176,
+        "effect_skill_id": 10270,
+        "activity_pools": [
+          {
+            "activity_id": 303,
+            "pool_id": 14
+          }
+        ],
+        "shop_goods_id": 7035
+      },
+      {
+        "item_id": 39539,
+        "base_skill_id": 10183,
+        "effect_skill_id": 10271,
+        "activity_pools": [
+          {
+            "activity_id": 303,
+            "pool_id": 15
+          }
+        ],
+        "shop_goods_id": 7036
+      },
+      {
+        "item_id": 39541,
+        "base_skill_id": 10163,
+        "effect_skill_id": 10272,
+        "activity_pools": [
+          {
+            "activity_id": 303,
+            "pool_id": 13
+          }
+        ],
+        "shop_goods_id": 7037
+      },
+      {
+        "item_id": 39543,
+        "base_skill_id": 10169,
+        "effect_skill_id": 10273,
+        "activity_pools": [
+          {
+            "activity_id": 303,
+            "pool_id": 16
+          }
+        ],
+        "shop_goods_id": 7038
+      }
+    ],
+    "output": {
+      "path": "docs/character/skill-appearances.md",
+      "sha256_lf": "6b0e8f85d2533f638ab78ed3b35b13f22e6a196ca5382a42863c9b16ddee73f1"
+    }
   }
 }

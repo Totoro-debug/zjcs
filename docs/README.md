@@ -39,6 +39,7 @@
 | [装备、强化、继承与星石](character/equipment.md) | 未完成 |
 | [行囊、物品与宝箱](character/inventory.md) | 未完成 |
 | [技能目录（一至四阶）](character/skills.md) | 未完成 |
+| [技能幻彩](character/skill-appearances.md) | 部分完成 |
 | [战技、秘法与幻兽特殊词条](character/skills-glossary.md) | — |
 | [战士职业技能详情（一阶）](character/skills-warrior.md) | 已完成 |
 | [法师职业技能详情（一阶）](character/skills-mage.md) | 已完成 |

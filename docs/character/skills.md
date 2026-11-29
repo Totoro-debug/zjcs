@@ -1,6 +1,6 @@
 # 技能目录
 
-[总索引](../README.md) · [战技与秘法特殊词条](skills-glossary.md)
+[总索引](../README.md) · [战技与秘法特殊词条](skills-glossary.md) · [技能幻彩](skill-appearances.md)
 
 状态：三阶技能尚有专项验证未完成。
 
