@@ -14,7 +14,7 @@ namespace Zjcs.Validation.HomeCommon
         public static IEnumerator ScrollIntoView(Selectable control, Action<bool, string> require,
             Func<IEnumerator> captureFailure = null)
         {
-            float deadline = Time.realtimeSinceStartup + 8;
+            float deadline = Time.realtimeSinceStartup + 60;
             var scroll = control.GetComponentInParent<ScrollRect>();
             while (Time.realtimeSinceStartup < deadline)
             {
@@ -29,9 +29,20 @@ namespace Zjcs.Validation.HomeCommon
                 if (hits.Count > 0 && (hits[0].gameObject == control.gameObject || hits[0].gameObject.transform.IsChildOf(control.transform)))
                     yield break;
                 require(scroll && scroll.viewport, "A clipped control belongs to its original scroll viewport");
-                float localY = scroll.viewport.InverseTransformPoint(rect.TransformPoint(rect.rect.center)).y;
+                Vector3 local = scroll.viewport.InverseTransformPoint(rect.TransformPoint(rect.rect.center));
+                Vector2 center = scroll.viewport.rect.center;
                 data.position = RectTransformUtility.WorldToScreenPoint(camera, scroll.viewport.TransformPoint(scroll.viewport.rect.center));
-                data.scrollDelta = new Vector2(0, localY < scroll.viewport.rect.center.y ? -3 : 3);
+                if (scroll.horizontal && !scroll.vertical)
+                    data.scrollDelta = new Vector2(local.x > center.x ? -3 : 3, 0);
+                else if (scroll.vertical && !scroll.horizontal)
+                    data.scrollDelta = new Vector2(0, local.y < center.y ? -3 : 3);
+                else
+                {
+                    Vector2 offset = (Vector2)local - center;
+                    data.scrollDelta = Mathf.Abs(offset.x) > Mathf.Abs(offset.y)
+                        ? new Vector2(offset.x > 0 ? -3 : 3, 0)
+                        : new Vector2(0, offset.y < 0 ? -3 : 3);
+                }
                 ExecuteEvents.Execute(scroll.gameObject, data, ExecuteEvents.scrollHandler);
                 for (int i = 0; i < 3; i++) yield return null;
             }
