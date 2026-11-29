@@ -55,6 +55,35 @@ class InitialMainlineSourceTests(unittest.TestCase):
         self.assertEqual(order, ['FirstStory', 'RepaireFurniture2', 'InitialWeapon',
                                  'FirstWearEquip', 'FirstEquipSkill', 'FirstEnterMap', 'FirstBattle'])
 
+    def test_home_actor_binding_closure(self):
+        proof = json.loads((ROOT / 'assets/reference/character-creation/home-forced-story-actions-source-manifest.json').read_bytes())
+        actor_path = ROOT / proof['output']['path']
+        actors = json.loads(actor_path.read_bytes())
+        self.assertEqual(proof['manifest'], json.loads((ROOT / 'official-source.json').read_bytes())['active'])
+        self.assertEqual(hashlib.sha256(actor_path.read_bytes()).hexdigest(), proof['output']['sha256'])
+        for path, digest in proof['sources'].items():
+            with self.subTest(path=path):
+                self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
+        for story in ('FirstStory', 'RepaireFurniture2'):
+            for node in self.data['graphs'][story]['nodes'].values():
+                if node['_type'] in ('HomePlayerPlayActionNode', 'HomeNPCPlayActionNode'):
+                    kind = 'Player' if node['_type'] == 'HomePlayerPlayActionNode' else 'Npc'
+                    self.assertIn(node['BehaviourType'], actors['behaviours'][kind])
+        anchor = actors['anchors']['player_wake_point']
+        for name, clip in (('StoryStun', 'home/wakeUp_02'), ('StoryWakeUp', 'home/wakeUp_01')):
+            guid = actors['behaviours']['Player'][name]['graphGuid']
+            self.assertIn(guid, [row['ActionGraphProxy']['mAssetGuid'] for row in anchor['BehaviourActionBindings']
+                                if row['BehaviourId'] == name])
+            motions = [node['_clipName'] for node in actors['graphs'][guid]['nodes'].values()
+                       if node['_type'] == 'ActionPlayOverrideClipNode']
+            self.assertEqual(motions, [clip])
+        for graph in actors['graphs'].values():
+            for node in graph['nodes'].values():
+                for port in node['ports'].values():
+                    for link in port['connections']:
+                        self.assertIn(link['node'], graph['nodes'])
+                        self.assertIn(link['port'], graph['nodes'][link['node']]['ports'])
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -1,0 +1,2381 @@
+{
+  "behaviours": {
+    "Player": {
+      "StoryStun": {
+        "definition": {
+          "BehaviourId": "StoryStun",
+          "BehaviourType": 1,
+          "RequiredFurniture": 10000,
+          "DefaultDurationRange": {
+            "x": 99999998,
+            "y": 99999999
+          },
+          "DirectActionGraphProxy": {
+            "mAssetGuid": ""
+          }
+        },
+        "graphGuid": "9145962bb3870a248bb295842726caaf"
+      },
+      "StoryWakeUp": {
+        "definition": {
+          "BehaviourId": "StoryWakeUp",
+          "BehaviourType": 1,
+          "RequiredFurniture": 10000,
+          "DefaultDurationRange": {
+            "x": 99999998,
+            "y": 99999999
+          },
+          "DirectActionGraphProxy": {
+            "mAssetGuid": ""
+          }
+        },
+        "graphGuid": "9a522ab46248bab4c863048af36a403b"
+      }
+    },
+    "Npc": {
+      "IdleTreeRight": {
+        "definition": {
+          "BehaviourId": "IdleTreeRight",
+          "BehaviourType": 1,
+          "RequiredFurniture": 10000,
+          "DefaultDurationRange": {
+            "x": 9999998,
+            "y": 9999999
+          },
+          "DirectActionGraphProxy": {
+            "mAssetGuid": "be6005d42c871d74ebd12992cf962375"
+          }
+        },
+        "graphGuid": "be6005d42c871d74ebd12992cf962375"
+      },
+      "TurnLeft": {
+        "definition": {
+          "BehaviourId": "TurnLeft",
+          "BehaviourType": 1,
+          "RequiredFurniture": 10000,
+          "DefaultDurationRange": {
+            "x": 9999998,
+            "y": 9999999
+          },
+          "DirectActionGraphProxy": {
+            "mAssetGuid": "44b1aa34bb1c8c54cb7296744bd650de"
+          }
+        },
+        "graphGuid": "44b1aa34bb1c8c54cb7296744bd650de"
+      },
+      "PortalLeave": {
+        "definition": {
+          "BehaviourId": "PortalLeave",
+          "BehaviourType": 1,
+          "RequiredFurniture": 10000,
+          "DefaultDurationRange": {
+            "x": 9999998,
+            "y": 9999999
+          },
+          "DirectActionGraphProxy": {
+            "mAssetGuid": "4909cbd6b5cc70a448ba772beaabaff7"
+          }
+        },
+        "graphGuid": "4909cbd6b5cc70a448ba772beaabaff7"
+      },
+      "IdleFloorLeft": {
+        "definition": {
+          "BehaviourId": "IdleFloorLeft",
+          "BehaviourType": 1,
+          "RequiredFurniture": 10000,
+          "DefaultDurationRange": {
+            "x": 9999998,
+            "y": 9999999
+          },
+          "DirectActionGraphProxy": {
+            "mAssetGuid": "41e72289e466b3448b0cdf95c14ccce2"
+          }
+        },
+        "graphGuid": "41e72289e466b3448b0cdf95c14ccce2"
+      }
+    }
+  },
+  "graphs": {
+    "9145962bb3870a248bb295842726caaf": {
+      "name": "PlayerAction_StoryStun",
+      "nodes": {
+        "0": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 1,
+            "m_PathID": 1557831985377862734
+          },
+          "m_Name": "Action Root",
+          "graph": {
+            "m_FileID": 0,
+            "m_PathID": -5602774329992927467
+          },
+          "position": {
+            "x": -472.0,
+            "y": -392.0
+          },
+          "NodeId": 0,
+          "Mono": "",
+          "IsMonoShow": 0,
+          "Output": {
+            "_fieldName": "",
+            "_node": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "_typeQualifiedName": "",
+            "connections": [],
+            "_direction": 0,
+            "_connectionType": 0,
+            "_typeConstraint": 0,
+            "_flowConnectionType": 0,
+            "_dynamic": 0
+          },
+          "_type": "ActionRootNode",
+          "ports": {
+            "Output": {
+              "direction": 1,
+              "connections": [
+                {
+                  "node": "8",
+                  "port": "Input"
+                }
+              ]
+            }
+          }
+        },
+        "8": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 1,
+            "m_PathID": -573207313169451014
+          },
+          "m_Name": "Action Sequence",
+          "graph": {
+            "m_FileID": 0,
+            "m_PathID": -5602774329992927467
+          },
+          "position": {
+            "x": -264.0,
+            "y": -424.0
+          },
+          "NodeId": 8,
+          "Mono": "",
+          "IsMonoShow": 0,
+          "Input": {
+            "_fieldName": "",
+            "_node": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "_typeQualifiedName": "",
+            "connections": [],
+            "_direction": 0,
+            "_connectionType": 0,
+            "_typeConstraint": 0,
+            "_flowConnectionType": 0,
+            "_dynamic": 0
+          },
+          "Children": [
+            {
+              "_fieldName": "",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": 0
+              },
+              "_typeQualifiedName": "",
+              "connections": [],
+              "_direction": 0,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            },
+            {
+              "_fieldName": "",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": 0
+              },
+              "_typeQualifiedName": "",
+              "connections": [],
+              "_direction": 0,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            },
+            {
+              "_fieldName": "",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": 0
+              },
+              "_typeQualifiedName": "",
+              "connections": [],
+              "_direction": 0,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            },
+            {
+              "_fieldName": "",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": 0
+              },
+              "_typeQualifiedName": "",
+              "connections": [],
+              "_direction": 0,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            }
+          ],
+          "_type": "ActionSequenceNode",
+          "ports": {
+            "Input": {
+              "direction": 0,
+              "connections": [
+                {
+                  "node": "0",
+                  "port": "Output"
+                }
+              ]
+            },
+            "Children": {
+              "direction": 1,
+              "connections": []
+            },
+            "Children 0": {
+              "direction": 1,
+              "connections": [
+                {
+                  "node": "21",
+                  "port": "Input"
+                }
+              ]
+            },
+            "Children 1": {
+              "direction": 1,
+              "connections": [
+                {
+                  "node": "23",
+                  "port": "Input"
+                }
+              ]
+            },
+            "Children 2": {
+              "direction": 1,
+              "connections": [
+                {
+                  "node": "25",
+                  "port": "Input"
+                }
+              ]
+            },
+            "Children 3": {
+              "direction": 1,
+              "connections": [
+                {
+                  "node": "20",
+                  "port": "Input"
+                }
+              ]
+            }
+          }
+        },
+        "20": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 1,
+            "m_PathID": 3549967700147405013
+          },
+          "m_Name": "Action Wait And Keep",
+          "graph": {
+            "m_FileID": 0,
+            "m_PathID": -5602774329992927467
+          },
+          "position": {
+            "x": 152.0,
+            "y": -104.0
+          },
+          "NodeId": 20,
+          "Mono": "",
+          "IsMonoShow": 0,
+          "Input": {
+            "_fieldName": "",
+            "_node": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "_typeQualifiedName": "",
+            "connections": [],
+            "_direction": 0,
+            "_connectionType": 0,
+            "_typeConstraint": 0,
+            "_flowConnectionType": 0,
+            "_dynamic": 0
+          },
+          "ExitWhenPreviewFailed": 1,
+          "_type": "ActionWaitAndKeepNode",
+          "ports": {
+            "Input": {
+              "direction": 0,
+              "connections": [
+                {
+                  "node": "8",
+                  "port": "Children 3"
+                }
+              ]
+            }
+          }
+        },
+        "21": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 1,
+            "m_PathID": 2315768847995808845
+          },
+          "m_Name": "Action Snap To Anchor",
+          "graph": {
+            "m_FileID": 0,
+            "m_PathID": -5602774329992927467
+          },
+          "position": {
+            "x": 152.0,
+            "y": -440.0
+          },
+          "NodeId": 21,
+          "Mono": "",
+          "IsMonoShow": 0,
+          "Input": {
+            "_fieldName": "",
+            "_node": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "_typeQualifiedName": "",
+            "connections": [],
+            "_direction": 0,
+            "_connectionType": 0,
+            "_typeConstraint": 0,
+            "_flowConnectionType": 0,
+            "_dynamic": 0
+          },
+          "AnchorId": "player_wake_point",
+          "_type": "ActionSnapToAnchorNode",
+          "ports": {
+            "Input": {
+              "direction": 0,
+              "connections": [
+                {
+                  "node": "8",
+                  "port": "Children 0"
+                }
+              ]
+            }
+          }
+        },
+        "23": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 1,
+            "m_PathID": 7474939379834929649
+          },
+          "m_Name": "Action Apply Render Preset",
+          "graph": {
+            "m_FileID": 0,
+            "m_PathID": -5602774329992927467
+          },
+          "position": {
+            "x": 152.0,
+            "y": -344.0
+          },
+          "NodeId": 23,
+          "Mono": "",
+          "IsMonoShow": 0,
+          "Input": {
+            "_fieldName": "",
+            "_node": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "_typeQualifiedName": "",
+            "connections": [],
+            "_direction": 0,
+            "_connectionType": 0,
+            "_typeConstraint": 0,
+            "_flowConnectionType": 0,
+            "_dynamic": 0
+          },
+          "PresetId": "player_stun",
+          "_type": "ActionApplyRenderPresetNode",
+          "ports": {
+            "Input": {
+              "direction": 0,
+              "connections": [
+                {
+                  "node": "8",
+                  "port": "Children 1"
+                }
+              ]
+            }
+          }
+        },
+        "25": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 1,
+            "m_PathID": 809199448907491989
+          },
+          "m_Name": "Action Play Override Clip",
+          "graph": {
+            "m_FileID": 0,
+            "m_PathID": -5602774329992927467
+          },
+          "position": {
+            "x": 168.0,
+            "y": -216.0
+          },
+          "NodeId": 25,
+          "Mono": "",
+          "IsMonoShow": 0,
+          "Input": {
+            "_fieldName": "",
+            "_node": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "_typeQualifiedName": "",
+            "connections": [],
+            "_direction": 0,
+            "_connectionType": 0,
+            "_typeConstraint": 0,
+            "_flowConnectionType": 0,
+            "_dynamic": 0
+          },
+          "AnimationClip": {
+            "m_FileID": 2,
+            "m_PathID": 6572493034323146838
+          },
+          "_type": "ActionPlayOverrideClipNode",
+          "_clipName": "home/wakeUp_02",
+          "ports": {
+            "Input": {
+              "direction": 0,
+              "connections": [
+                {
+                  "node": "8",
+                  "port": "Children 2"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "9a522ab46248bab4c863048af36a403b": {
+      "name": "PlayerAction_StoryWakeUp",
+      "nodes": {
+        "0": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 1,
+            "m_PathID": 1557831985377862734
+          },
+          "m_Name": "Action Root",
+          "graph": {
+            "m_FileID": 0,
+            "m_PathID": -6141738097559264669
+          },
+          "position": {
+            "x": -472.0,
+            "y": -392.0
+          },
+          "NodeId": 0,
+          "Mono": "",
+          "IsMonoShow": 0,
+          "Output": {
+            "_fieldName": "",
+            "_node": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "_typeQualifiedName": "",
+            "connections": [],
+            "_direction": 0,
+            "_connectionType": 0,
+            "_typeConstraint": 0,
+            "_flowConnectionType": 0,
+            "_dynamic": 0
+          },
+          "_type": "ActionRootNode",
+          "ports": {
+            "Output": {
+              "direction": 1,
+              "connections": [
+                {
+                  "node": "8",
+                  "port": "Input"
+                }
+              ]
+            }
+          }
+        },
+        "8": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 1,
+            "m_PathID": -573207313169451014
+          },
+          "m_Name": "Action Sequence",
+          "graph": {
+            "m_FileID": 0,
+            "m_PathID": -6141738097559264669
+          },
+          "position": {
+            "x": -264.0,
+            "y": -424.0
+          },
+          "NodeId": 8,
+          "Mono": "",
+          "IsMonoShow": 0,
+          "Input": {
+            "_fieldName": "",
+            "_node": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "_typeQualifiedName": "",
+            "connections": [],
+            "_direction": 0,
+            "_connectionType": 0,
+            "_typeConstraint": 0,
+            "_flowConnectionType": 0,
+            "_dynamic": 0
+          },
+          "Children": [
+            {
+              "_fieldName": "",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": 0
+              },
+              "_typeQualifiedName": "",
+              "connections": [],
+              "_direction": 0,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            },
+            {
+              "_fieldName": "",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": 0
+              },
+              "_typeQualifiedName": "",
+              "connections": [],
+              "_direction": 0,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            },
+            {
+              "_fieldName": "",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": 0
+              },
+              "_typeQualifiedName": "",
+              "connections": [],
+              "_direction": 0,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            },
+            {
+              "_fieldName": "",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": 0
+              },
+              "_typeQualifiedName": "",
+              "connections": [],
+              "_direction": 0,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            }
+          ],
+          "_type": "ActionSequenceNode",
+          "ports": {
+            "Input": {
+              "direction": 0,
+              "connections": [
+                {
+                  "node": "0",
+                  "port": "Output"
+                }
+              ]
+            },
+            "Children": {
+              "direction": 1,
+              "connections": []
+            },
+            "Children 0": {
+              "direction": 1,
+              "connections": [
+                {
+                  "node": "21",
+                  "port": "Input"
+                }
+              ]
+            },
+            "Children 1": {
+              "direction": 1,
+              "connections": [
+                {
+                  "node": "23",
+                  "port": "Input"
+                }
+              ]
+            },
+            "Children 2": {
+              "direction": 1,
+              "connections": [
+                {
+                  "node": "24",
+                  "port": "Input"
+                }
+              ]
+            },
+            "Children 3": {
+              "direction": 1,
+              "connections": [
+                {
+                  "node": "20",
+                  "port": "Input"
+                }
+              ]
+            }
+          }
+        },
+        "20": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 1,
+            "m_PathID": 3549967700147405013
+          },
+          "m_Name": "Action Wait And Keep",
+          "graph": {
+            "m_FileID": 0,
+            "m_PathID": -6141738097559264669
+          },
+          "position": {
+            "x": 152.0,
+            "y": -104.0
+          },
+          "NodeId": 20,
+          "Mono": "",
+          "IsMonoShow": 0,
+          "Input": {
+            "_fieldName": "",
+            "_node": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "_typeQualifiedName": "",
+            "connections": [],
+            "_direction": 0,
+            "_connectionType": 0,
+            "_typeConstraint": 0,
+            "_flowConnectionType": 0,
+            "_dynamic": 0
+          },
+          "ExitWhenPreviewFailed": 1,
+          "_type": "ActionWaitAndKeepNode",
+          "ports": {
+            "Input": {
+              "direction": 0,
+              "connections": [
+                {
+                  "node": "8",
+                  "port": "Children 3"
+                }
+              ]
+            }
+          }
+        },
+        "21": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 1,
+            "m_PathID": 2315768847995808845
+          },
+          "m_Name": "Action Snap To Anchor",
+          "graph": {
+            "m_FileID": 0,
+            "m_PathID": -6141738097559264669
+          },
+          "position": {
+            "x": 152.0,
+            "y": -440.0
+          },
+          "NodeId": 21,
+          "Mono": "",
+          "IsMonoShow": 0,
+          "Input": {
+            "_fieldName": "",
+            "_node": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "_typeQualifiedName": "",
+            "connections": [],
+            "_direction": 0,
+            "_connectionType": 0,
+            "_typeConstraint": 0,
+            "_flowConnectionType": 0,
+            "_dynamic": 0
+          },
+          "AnchorId": "player_wake_point",
+          "_type": "ActionSnapToAnchorNode",
+          "ports": {
+            "Input": {
+              "direction": 0,
+              "connections": [
+                {
+                  "node": "8",
+                  "port": "Children 0"
+                }
+              ]
+            }
+          }
+        },
+        "23": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 1,
+            "m_PathID": 7474939379834929649
+          },
+          "m_Name": "Action Apply Render Preset",
+          "graph": {
+            "m_FileID": 0,
+            "m_PathID": -6141738097559264669
+          },
+          "position": {
+            "x": 152.0,
+            "y": -344.0
+          },
+          "NodeId": 23,
+          "Mono": "",
+          "IsMonoShow": 0,
+          "Input": {
+            "_fieldName": "",
+            "_node": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "_typeQualifiedName": "",
+            "connections": [],
+            "_direction": 0,
+            "_connectionType": 0,
+            "_typeConstraint": 0,
+            "_flowConnectionType": 0,
+            "_dynamic": 0
+          },
+          "PresetId": "player_stun",
+          "_type": "ActionApplyRenderPresetNode",
+          "ports": {
+            "Input": {
+              "direction": 0,
+              "connections": [
+                {
+                  "node": "8",
+                  "port": "Children 1"
+                }
+              ]
+            }
+          }
+        },
+        "24": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 1,
+            "m_PathID": 809199448907491989
+          },
+          "m_Name": "Action Play Override Clip",
+          "graph": {
+            "m_FileID": 0,
+            "m_PathID": -6141738097559264669
+          },
+          "position": {
+            "x": 168.0,
+            "y": -216.0
+          },
+          "NodeId": 24,
+          "Mono": "",
+          "IsMonoShow": 0,
+          "Input": {
+            "_fieldName": "",
+            "_node": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "_typeQualifiedName": "",
+            "connections": [],
+            "_direction": 0,
+            "_connectionType": 0,
+            "_typeConstraint": 0,
+            "_flowConnectionType": 0,
+            "_dynamic": 0
+          },
+          "AnimationClip": {
+            "m_FileID": 2,
+            "m_PathID": 6051886454542006358
+          },
+          "_type": "ActionPlayOverrideClipNode",
+          "_clipName": "home/wakeUp_01",
+          "ports": {
+            "Input": {
+              "direction": 0,
+              "connections": [
+                {
+                  "node": "8",
+                  "port": "Children 2"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "be6005d42c871d74ebd12992cf962375": {
+      "name": "IdleTreeRight",
+      "nodes": {
+        "0": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 1,
+            "m_PathID": 1557831985377862734
+          },
+          "m_Name": "Action Root",
+          "graph": {
+            "m_FileID": 0,
+            "m_PathID": 7116876323680170015
+          },
+          "position": {
+            "x": 100.0,
+            "y": 100.0
+          },
+          "NodeId": 0,
+          "Mono": "",
+          "IsMonoShow": 0,
+          "Output": {
+            "_fieldName": "",
+            "_node": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "_typeQualifiedName": "",
+            "connections": [],
+            "_direction": 0,
+            "_connectionType": 0,
+            "_typeConstraint": 0,
+            "_flowConnectionType": 0,
+            "_dynamic": 0
+          },
+          "_type": "ActionRootNode",
+          "ports": {
+            "Output": {
+              "direction": 1,
+              "connections": [
+                {
+                  "node": "8",
+                  "port": "Input"
+                }
+              ]
+            }
+          }
+        },
+        "5": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 1,
+            "m_PathID": 7474939379834929649
+          },
+          "m_Name": "Action Apply Render Preset",
+          "graph": {
+            "m_FileID": 0,
+            "m_PathID": 7116876323680170015
+          },
+          "position": {
+            "x": 760.0,
+            "y": 120.0
+          },
+          "NodeId": 5,
+          "Mono": "",
+          "IsMonoShow": 0,
+          "Input": {
+            "_fieldName": "",
+            "_node": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "_typeQualifiedName": "",
+            "connections": [],
+            "_direction": 0,
+            "_connectionType": 0,
+            "_typeConstraint": 0,
+            "_flowConnectionType": 0,
+            "_dynamic": 0
+          },
+          "PresetId": "player_pass_door",
+          "_type": "ActionApplyRenderPresetNode",
+          "ports": {
+            "Input": {
+              "direction": 0,
+              "connections": [
+                {
+                  "node": "8",
+                  "port": "Children 2"
+                }
+              ]
+            }
+          }
+        },
+        "6": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 1,
+            "m_PathID": 6727401663796946446
+          },
+          "m_Name": "Action Playable",
+          "graph": {
+            "m_FileID": 0,
+            "m_PathID": 7116876323680170015
+          },
+          "position": {
+            "x": 760.0,
+            "y": 248.0
+          },
+          "NodeId": 6,
+          "Mono": "",
+          "IsMonoShow": 0,
+          "Input": {
+            "_fieldName": "",
+            "_node": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "_typeQualifiedName": "",
+            "connections": [],
+            "_direction": 0,
+            "_connectionType": 0,
+            "_typeConstraint": 0,
+            "_flowConnectionType": 0,
+            "_dynamic": 0
+          },
+          "PlayablePrefab": {
+            "m_FileID": 2,
+            "m_PathID": 8292831264068721325
+          },
+          "_type": "ActionPlayableNode",
+          "_playableName": "playable_npc_appear",
+          "ports": {
+            "Input": {
+              "direction": 0,
+              "connections": [
+                {
+                  "node": "8",
+                  "port": "Children 3"
+                }
+              ]
+            }
+          }
+        },
+        "7": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 1,
+            "m_PathID": 2243770532912666603
+          },
+          "m_Name": "Action Play Animation",
+          "graph": {
+            "m_FileID": 0,
+            "m_PathID": 7116876323680170015
+          },
+          "position": {
+            "x": 760.0,
+            "y": 360.0
+          },
+          "NodeId": 7,
+          "Mono": "",
+          "IsMonoShow": 0,
+          "Input": {
+            "_fieldName": "",
+            "_node": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "_typeQualifiedName": "",
+            "connections": [],
+            "_direction": 0,
+            "_connectionType": 0,
+            "_typeConstraint": 0,
+            "_flowConnectionType": 0,
+            "_dynamic": 0
+          },
+          "Trigger": "idle",
+          "_type": "ActionPlayAnimationNode",
+          "ports": {
+            "Input": {
+              "direction": 0,
+              "connections": [
+                {
+                  "node": "8",
+                  "port": "Children 4"
+                }
+              ]
+            }
+          }
+        },
+        "8": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 1,
+            "m_PathID": -573207313169451014
+          },
+          "m_Name": "Action Sequence",
+          "graph": {
+            "m_FileID": 0,
+            "m_PathID": 7116876323680170015
+          },
+          "position": {
+            "x": 360.0,
+            "y": 72.0
+          },
+          "NodeId": 8,
+          "Mono": "",
+          "IsMonoShow": 0,
+          "Input": {
+            "_fieldName": "",
+            "_node": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "_typeQualifiedName": "",
+            "connections": [],
+            "_direction": 0,
+            "_connectionType": 0,
+            "_typeConstraint": 0,
+            "_flowConnectionType": 0,
+            "_dynamic": 0
+          },
+          "Children": [
+            {
+              "_fieldName": "",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": 0
+              },
+              "_typeQualifiedName": "",
+              "connections": [],
+              "_direction": 0,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            },
+            {
+              "_fieldName": "",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": 0
+              },
+              "_typeQualifiedName": "",
+              "connections": [],
+              "_direction": 0,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            },
+            {
+              "_fieldName": "",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": 0
+              },
+              "_typeQualifiedName": "",
+              "connections": [],
+              "_direction": 0,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            },
+            {
+              "_fieldName": "",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": 0
+              },
+              "_typeQualifiedName": "",
+              "connections": [],
+              "_direction": 0,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            },
+            {
+              "_fieldName": "",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": 0
+              },
+              "_typeQualifiedName": "",
+              "connections": [],
+              "_direction": 0,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            }
+          ],
+          "_type": "ActionSequenceNode",
+          "ports": {
+            "Input": {
+              "direction": 0,
+              "connections": [
+                {
+                  "node": "0",
+                  "port": "Output"
+                }
+              ]
+            },
+            "Children": {
+              "direction": 1,
+              "connections": []
+            },
+            "Children 0": {
+              "direction": 1,
+              "connections": [
+                {
+                  "node": "9",
+                  "port": "Input"
+                }
+              ]
+            },
+            "Children 1": {
+              "direction": 1,
+              "connections": [
+                {
+                  "node": "10",
+                  "port": "Input"
+                }
+              ]
+            },
+            "Children 2": {
+              "direction": 1,
+              "connections": [
+                {
+                  "node": "5",
+                  "port": "Input"
+                }
+              ]
+            },
+            "Children 3": {
+              "direction": 1,
+              "connections": [
+                {
+                  "node": "6",
+                  "port": "Input"
+                }
+              ]
+            },
+            "Children 4": {
+              "direction": 1,
+              "connections": [
+                {
+                  "node": "7",
+                  "port": "Input"
+                }
+              ]
+            }
+          }
+        },
+        "9": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 1,
+            "m_PathID": -6427787928899986774
+          },
+          "m_Name": "Action Snap To World Position",
+          "graph": {
+            "m_FileID": 0,
+            "m_PathID": 7116876323680170015
+          },
+          "position": {
+            "x": 744.0,
+            "y": -104.0
+          },
+          "NodeId": 9,
+          "Mono": "",
+          "IsMonoShow": 0,
+          "Input": {
+            "_fieldName": "",
+            "_node": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "_typeQualifiedName": "",
+            "connections": [],
+            "_direction": 0,
+            "_connectionType": 0,
+            "_typeConstraint": 0,
+            "_flowConnectionType": 0,
+            "_dynamic": 0
+          },
+          "WorldPosition": {
+            "x": -7.610000133514404,
+            "y": -5.090000152587891,
+            "z": 0.0
+          },
+          "_type": "ActionSnapToWorldPositionNode",
+          "ports": {
+            "Input": {
+              "direction": 0,
+              "connections": [
+                {
+                  "node": "8",
+                  "port": "Children 0"
+                }
+              ]
+            }
+          }
+        },
+        "10": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 1,
+            "m_PathID": -4904889312361377262
+          },
+          "m_Name": "Action Set Direction",
+          "graph": {
+            "m_FileID": 0,
+            "m_PathID": 7116876323680170015
+          },
+          "position": {
+            "x": 776.0,
+            "y": 24.0
+          },
+          "NodeId": 10,
+          "Mono": "",
+          "IsMonoShow": 0,
+          "Input": {
+            "_fieldName": "",
+            "_node": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "_typeQualifiedName": "",
+            "connections": [],
+            "_direction": 0,
+            "_connectionType": 0,
+            "_typeConstraint": 0,
+            "_flowConnectionType": 0,
+            "_dynamic": 0
+          },
+          "Direction": 1,
+          "_type": "ActionSetDirectionNode",
+          "ports": {
+            "Input": {
+              "direction": 0,
+              "connections": [
+                {
+                  "node": "8",
+                  "port": "Children 1"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "44b1aa34bb1c8c54cb7296744bd650de": {
+      "name": "TurnLeft",
+      "nodes": {
+        "0": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 1,
+            "m_PathID": 1557831985377862734
+          },
+          "m_Name": "Action Root",
+          "graph": {
+            "m_FileID": 0,
+            "m_PathID": 2370190844965617162
+          },
+          "position": {
+            "x": 100.0,
+            "y": 100.0
+          },
+          "NodeId": 0,
+          "Mono": "",
+          "IsMonoShow": 0,
+          "Output": {
+            "_fieldName": "",
+            "_node": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "_typeQualifiedName": "",
+            "connections": [],
+            "_direction": 0,
+            "_connectionType": 0,
+            "_typeConstraint": 0,
+            "_flowConnectionType": 0,
+            "_dynamic": 0
+          },
+          "_type": "ActionRootNode",
+          "ports": {
+            "Output": {
+              "direction": 1,
+              "connections": [
+                {
+                  "node": "4",
+                  "port": "Input"
+                }
+              ]
+            }
+          }
+        },
+        "4": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 1,
+            "m_PathID": -4904889312361377262
+          },
+          "m_Name": "Action Set Direction",
+          "graph": {
+            "m_FileID": 0,
+            "m_PathID": 2370190844965617162
+          },
+          "position": {
+            "x": 440.0,
+            "y": 120.0
+          },
+          "NodeId": 4,
+          "Mono": "",
+          "IsMonoShow": 0,
+          "Input": {
+            "_fieldName": "",
+            "_node": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "_typeQualifiedName": "",
+            "connections": [],
+            "_direction": 0,
+            "_connectionType": 0,
+            "_typeConstraint": 0,
+            "_flowConnectionType": 0,
+            "_dynamic": 0
+          },
+          "Direction": 0,
+          "_type": "ActionSetDirectionNode",
+          "ports": {
+            "Input": {
+              "direction": 0,
+              "connections": [
+                {
+                  "node": "0",
+                  "port": "Output"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "4909cbd6b5cc70a448ba772beaabaff7": {
+      "name": "PortalLeave",
+      "nodes": {
+        "0": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 1,
+            "m_PathID": 1557831985377862734
+          },
+          "m_Name": "Action Root",
+          "graph": {
+            "m_FileID": 0,
+            "m_PathID": 1304092398395291485
+          },
+          "position": {
+            "x": 100.0,
+            "y": 100.0
+          },
+          "NodeId": 0,
+          "Mono": "",
+          "IsMonoShow": 0,
+          "Output": {
+            "_fieldName": "",
+            "_node": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "_typeQualifiedName": "",
+            "connections": [],
+            "_direction": 0,
+            "_connectionType": 0,
+            "_typeConstraint": 0,
+            "_flowConnectionType": 0,
+            "_dynamic": 0
+          },
+          "_type": "ActionRootNode",
+          "ports": {
+            "Output": {
+              "direction": 1,
+              "connections": [
+                {
+                  "node": "2",
+                  "port": "Input"
+                }
+              ]
+            }
+          }
+        },
+        "2": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 1,
+            "m_PathID": -573207313169451014
+          },
+          "m_Name": "Action Sequence",
+          "graph": {
+            "m_FileID": 0,
+            "m_PathID": 1304092398395291485
+          },
+          "position": {
+            "x": 360.0,
+            "y": 56.0
+          },
+          "NodeId": 2,
+          "Mono": "",
+          "IsMonoShow": 0,
+          "Input": {
+            "_fieldName": "",
+            "_node": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "_typeQualifiedName": "",
+            "connections": [],
+            "_direction": 0,
+            "_connectionType": 0,
+            "_typeConstraint": 0,
+            "_flowConnectionType": 0,
+            "_dynamic": 0
+          },
+          "Children": [
+            {
+              "_fieldName": "",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": 0
+              },
+              "_typeQualifiedName": "",
+              "connections": [],
+              "_direction": 0,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            },
+            {
+              "_fieldName": "",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": 0
+              },
+              "_typeQualifiedName": "",
+              "connections": [],
+              "_direction": 0,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            },
+            {
+              "_fieldName": "",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": 0
+              },
+              "_typeQualifiedName": "",
+              "connections": [],
+              "_direction": 0,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            }
+          ],
+          "_type": "ActionSequenceNode",
+          "ports": {
+            "Input": {
+              "direction": 0,
+              "connections": [
+                {
+                  "node": "0",
+                  "port": "Output"
+                }
+              ]
+            },
+            "Children": {
+              "direction": 1,
+              "connections": []
+            },
+            "Children 0": {
+              "direction": 1,
+              "connections": [
+                {
+                  "node": "8",
+                  "port": "Input"
+                }
+              ]
+            },
+            "Children 1": {
+              "direction": 1,
+              "connections": [
+                {
+                  "node": "7",
+                  "port": "Input"
+                }
+              ]
+            },
+            "Children 2": {
+              "direction": 1,
+              "connections": [
+                {
+                  "node": "6",
+                  "port": "Input"
+                }
+              ]
+            }
+          }
+        },
+        "6": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 1,
+            "m_PathID": -6427787928899986774
+          },
+          "m_Name": "Action Snap To World Position",
+          "graph": {
+            "m_FileID": 0,
+            "m_PathID": 1304092398395291485
+          },
+          "position": {
+            "x": 776.0,
+            "y": 296.0
+          },
+          "NodeId": 6,
+          "Mono": "",
+          "IsMonoShow": 0,
+          "Input": {
+            "_fieldName": "",
+            "_node": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "_typeQualifiedName": "",
+            "connections": [],
+            "_direction": 0,
+            "_connectionType": 0,
+            "_typeConstraint": 0,
+            "_flowConnectionType": 0,
+            "_dynamic": 0
+          },
+          "WorldPosition": {
+            "x": -1000.0,
+            "y": 1000.0,
+            "z": 0.0
+          },
+          "_type": "ActionSnapToWorldPositionNode",
+          "ports": {
+            "Input": {
+              "direction": 0,
+              "connections": [
+                {
+                  "node": "2",
+                  "port": "Children 2"
+                }
+              ]
+            }
+          }
+        },
+        "7": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 1,
+            "m_PathID": -5021058918371484887
+          },
+          "m_Name": "Action Wait",
+          "graph": {
+            "m_FileID": 0,
+            "m_PathID": 1304092398395291485
+          },
+          "position": {
+            "x": 760.0,
+            "y": 200.0
+          },
+          "NodeId": 7,
+          "Mono": "",
+          "IsMonoShow": 0,
+          "Input": {
+            "_fieldName": "",
+            "_node": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "_typeQualifiedName": "",
+            "connections": [],
+            "_direction": 0,
+            "_connectionType": 0,
+            "_typeConstraint": 0,
+            "_flowConnectionType": 0,
+            "_dynamic": 0
+          },
+          "DurationSeconds": 0.20000000298023224,
+          "_type": "ActionWaitNode",
+          "ports": {
+            "Input": {
+              "direction": 0,
+              "connections": [
+                {
+                  "node": "2",
+                  "port": "Children 1"
+                }
+              ]
+            }
+          }
+        },
+        "8": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 1,
+            "m_PathID": 6727401663796946446
+          },
+          "m_Name": "Action Playable",
+          "graph": {
+            "m_FileID": 0,
+            "m_PathID": 1304092398395291485
+          },
+          "position": {
+            "x": 760.0,
+            "y": 88.0
+          },
+          "NodeId": 8,
+          "Mono": "",
+          "IsMonoShow": 0,
+          "Input": {
+            "_fieldName": "",
+            "_node": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "_typeQualifiedName": "",
+            "connections": [],
+            "_direction": 0,
+            "_connectionType": 0,
+            "_typeConstraint": 0,
+            "_flowConnectionType": 0,
+            "_dynamic": 0
+          },
+          "PlayablePrefab": {
+            "m_FileID": 2,
+            "m_PathID": -1469370370500042114
+          },
+          "_type": "ActionPlayableNode",
+          "_playableName": "playable_npc_disappear",
+          "ports": {
+            "Input": {
+              "direction": 0,
+              "connections": [
+                {
+                  "node": "2",
+                  "port": "Children 0"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "41e72289e466b3448b0cdf95c14ccce2": {
+      "name": "IdleFloorLeft",
+      "nodes": {
+        "0": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 1,
+            "m_PathID": 1557831985377862734
+          },
+          "m_Name": "Action Root",
+          "graph": {
+            "m_FileID": 0,
+            "m_PathID": 7748504302931988165
+          },
+          "position": {
+            "x": 100.0,
+            "y": 100.0
+          },
+          "NodeId": 0,
+          "Mono": "",
+          "IsMonoShow": 0,
+          "Output": {
+            "_fieldName": "",
+            "_node": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "_typeQualifiedName": "",
+            "connections": [],
+            "_direction": 0,
+            "_connectionType": 0,
+            "_typeConstraint": 0,
+            "_flowConnectionType": 0,
+            "_dynamic": 0
+          },
+          "_type": "ActionRootNode",
+          "ports": {
+            "Output": {
+              "direction": 1,
+              "connections": [
+                {
+                  "node": "8",
+                  "port": "Input"
+                }
+              ]
+            }
+          }
+        },
+        "5": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 1,
+            "m_PathID": 7474939379834929649
+          },
+          "m_Name": "Action Apply Render Preset",
+          "graph": {
+            "m_FileID": 0,
+            "m_PathID": 7748504302931988165
+          },
+          "position": {
+            "x": 808.0,
+            "y": 120.0
+          },
+          "NodeId": 5,
+          "Mono": "",
+          "IsMonoShow": 0,
+          "Input": {
+            "_fieldName": "",
+            "_node": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "_typeQualifiedName": "",
+            "connections": [],
+            "_direction": 0,
+            "_connectionType": 0,
+            "_typeConstraint": 0,
+            "_flowConnectionType": 0,
+            "_dynamic": 0
+          },
+          "PresetId": "player_pass_door",
+          "_type": "ActionApplyRenderPresetNode",
+          "ports": {
+            "Input": {
+              "direction": 0,
+              "connections": [
+                {
+                  "node": "8",
+                  "port": "Children 2"
+                }
+              ]
+            }
+          }
+        },
+        "6": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 1,
+            "m_PathID": 6727401663796946446
+          },
+          "m_Name": "Action Playable",
+          "graph": {
+            "m_FileID": 0,
+            "m_PathID": 7748504302931988165
+          },
+          "position": {
+            "x": 760.0,
+            "y": 248.0
+          },
+          "NodeId": 6,
+          "Mono": "",
+          "IsMonoShow": 0,
+          "Input": {
+            "_fieldName": "",
+            "_node": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "_typeQualifiedName": "",
+            "connections": [],
+            "_direction": 0,
+            "_connectionType": 0,
+            "_typeConstraint": 0,
+            "_flowConnectionType": 0,
+            "_dynamic": 0
+          },
+          "PlayablePrefab": {
+            "m_FileID": 2,
+            "m_PathID": 8292831264068721325
+          },
+          "_type": "ActionPlayableNode",
+          "_playableName": "playable_npc_appear",
+          "ports": {
+            "Input": {
+              "direction": 0,
+              "connections": [
+                {
+                  "node": "8",
+                  "port": "Children 3"
+                }
+              ]
+            }
+          }
+        },
+        "7": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 1,
+            "m_PathID": 2243770532912666603
+          },
+          "m_Name": "Action Play Animation",
+          "graph": {
+            "m_FileID": 0,
+            "m_PathID": 7748504302931988165
+          },
+          "position": {
+            "x": 760.0,
+            "y": 360.0
+          },
+          "NodeId": 7,
+          "Mono": "",
+          "IsMonoShow": 0,
+          "Input": {
+            "_fieldName": "",
+            "_node": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "_typeQualifiedName": "",
+            "connections": [],
+            "_direction": 0,
+            "_connectionType": 0,
+            "_typeConstraint": 0,
+            "_flowConnectionType": 0,
+            "_dynamic": 0
+          },
+          "Trigger": "idle",
+          "_type": "ActionPlayAnimationNode",
+          "ports": {
+            "Input": {
+              "direction": 0,
+              "connections": [
+                {
+                  "node": "8",
+                  "port": "Children 4"
+                }
+              ]
+            }
+          }
+        },
+        "8": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 1,
+            "m_PathID": -573207313169451014
+          },
+          "m_Name": "Action Sequence",
+          "graph": {
+            "m_FileID": 0,
+            "m_PathID": 7748504302931988165
+          },
+          "position": {
+            "x": 360.0,
+            "y": 72.0
+          },
+          "NodeId": 8,
+          "Mono": "",
+          "IsMonoShow": 0,
+          "Input": {
+            "_fieldName": "",
+            "_node": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "_typeQualifiedName": "",
+            "connections": [],
+            "_direction": 0,
+            "_connectionType": 0,
+            "_typeConstraint": 0,
+            "_flowConnectionType": 0,
+            "_dynamic": 0
+          },
+          "Children": [
+            {
+              "_fieldName": "",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": 0
+              },
+              "_typeQualifiedName": "",
+              "connections": [],
+              "_direction": 0,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            },
+            {
+              "_fieldName": "",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": 0
+              },
+              "_typeQualifiedName": "",
+              "connections": [],
+              "_direction": 0,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            },
+            {
+              "_fieldName": "",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": 0
+              },
+              "_typeQualifiedName": "",
+              "connections": [],
+              "_direction": 0,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            },
+            {
+              "_fieldName": "",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": 0
+              },
+              "_typeQualifiedName": "",
+              "connections": [],
+              "_direction": 0,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            },
+            {
+              "_fieldName": "",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": 0
+              },
+              "_typeQualifiedName": "",
+              "connections": [],
+              "_direction": 0,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            }
+          ],
+          "_type": "ActionSequenceNode",
+          "ports": {
+            "Input": {
+              "direction": 0,
+              "connections": [
+                {
+                  "node": "0",
+                  "port": "Output"
+                }
+              ]
+            },
+            "Children": {
+              "direction": 1,
+              "connections": []
+            },
+            "Children 0": {
+              "direction": 1,
+              "connections": [
+                {
+                  "node": "9",
+                  "port": "Input"
+                }
+              ]
+            },
+            "Children 1": {
+              "direction": 1,
+              "connections": [
+                {
+                  "node": "10",
+                  "port": "Input"
+                }
+              ]
+            },
+            "Children 2": {
+              "direction": 1,
+              "connections": [
+                {
+                  "node": "5",
+                  "port": "Input"
+                }
+              ]
+            },
+            "Children 3": {
+              "direction": 1,
+              "connections": [
+                {
+                  "node": "6",
+                  "port": "Input"
+                }
+              ]
+            },
+            "Children 4": {
+              "direction": 1,
+              "connections": [
+                {
+                  "node": "7",
+                  "port": "Input"
+                }
+              ]
+            }
+          }
+        },
+        "9": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 1,
+            "m_PathID": -6427787928899986774
+          },
+          "m_Name": "Action Snap To World Position",
+          "graph": {
+            "m_FileID": 0,
+            "m_PathID": 7748504302931988165
+          },
+          "position": {
+            "x": 760.0,
+            "y": -104.0
+          },
+          "NodeId": 9,
+          "Mono": "",
+          "IsMonoShow": 0,
+          "Input": {
+            "_fieldName": "",
+            "_node": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "_typeQualifiedName": "",
+            "connections": [],
+            "_direction": 0,
+            "_connectionType": 0,
+            "_typeConstraint": 0,
+            "_flowConnectionType": 0,
+            "_dynamic": 0
+          },
+          "WorldPosition": {
+            "x": 12.3100004196167,
+            "y": -5.110000133514404,
+            "z": 0.0
+          },
+          "_type": "ActionSnapToWorldPositionNode",
+          "ports": {
+            "Input": {
+              "direction": 0,
+              "connections": [
+                {
+                  "node": "8",
+                  "port": "Children 0"
+                }
+              ]
+            }
+          }
+        },
+        "10": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 1,
+            "m_PathID": -4904889312361377262
+          },
+          "m_Name": "Action Set Direction",
+          "graph": {
+            "m_FileID": 0,
+            "m_PathID": 7748504302931988165
+          },
+          "position": {
+            "x": 808.0,
+            "y": 24.0
+          },
+          "NodeId": 10,
+          "Mono": "",
+          "IsMonoShow": 0,
+          "Input": {
+            "_fieldName": "",
+            "_node": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "_typeQualifiedName": "",
+            "connections": [],
+            "_direction": 0,
+            "_connectionType": 0,
+            "_typeConstraint": 0,
+            "_flowConnectionType": 0,
+            "_dynamic": 0
+          },
+          "Direction": 0,
+          "_type": "ActionSetDirectionNode",
+          "ports": {
+            "Input": {
+              "direction": 0,
+              "connections": [
+                {
+                  "node": "8",
+                  "port": "Children 1"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "anchors": {
+    "player_wake_point": {
+      "PointId": "player_wake_point",
+      "BehaviourActionBindings": [
+        {
+          "BehaviourId": "StoryStun",
+          "ActionGraphProxy": {
+            "mAssetGuid": "9145962bb3870a248bb295842726caaf"
+          }
+        },
+        {
+          "BehaviourId": "StoryWakeUp",
+          "ActionGraphProxy": {
+            "mAssetGuid": "9a522ab46248bab4c863048af36a403b"
+          }
+        }
+      ],
+      "LocalPosition": {
+        "x": -4.666391849517822,
+        "y": -5.577800750732422,
+        "z": 0.0
+      },
+      "Sorting": {
+        "SortingLayerName": "Default",
+        "SortingOrder": 0
+      },
+      "IsRouteNode": 1
+    }
+  },
+  "renderPresets": {
+    "player_pass_door": {
+      "PresetId": "player_pass_door",
+      "SortingLayerName": "HomeMid02",
+      "SortingOrder": 10
+    },
+    "player_stun": {
+      "PresetId": "player_stun",
+      "SortingLayerName": "Mansion_Front01",
+      "SortingOrder": 11
+    }
+  },
+  "sortingLayers": {
+    "Default": 0,
+    "Mansion_BG": 1,
+    "Mansion_Sun": 2,
+    "Mansion_Cloud": 3,
+    "Mansion_Mountain": 4,
+    "Mansion_Tree": 5,
+    "HomeMedium": 6,
+    "HomeMid": 7,
+    "HomeMid01": 8,
+    "HomeMid02": 9,
+    "HomeFront": 10,
+    "HomeFront01": 11,
+    "Garden_Mid": 12,
+    "Garden_Front": 13,
+    "Mansion_Front01": 14,
+    "====Map||Game====": 15,
+    "Ground": 16,
+    "EffectBehind": 17,
+    "Object": 18,
+    "Light": 19,
+    "EffectFront": 20,
+    "Cloud": 21,
+    "UI": 22
+  },
+  "homeTimeScale": 30.0
+}

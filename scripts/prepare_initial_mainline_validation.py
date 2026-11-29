@@ -42,6 +42,10 @@ def prepare(work):
     runtime.mkdir(exist_ok=True)
     for source in ['Offline/Home/HomeTutorialCatalog.cs', 'Presentation/Home/HomeTutorialRunner.cs']:
         shutil.copyfile(ROOT / 'unity/Assets/Game/Runtime' / source, runtime / Path(source).name)
+    shutil.copyfile(ROOT / 'unity/Assets/Game/Runtime/Presentation/Home/HomeForcedStoryActionPlayer.cs', runtime / 'HomeForcedStoryActionPlayer.cs')
+    actor_data = project / 'Assets/Resources/Home/forced-story-actions.json'
+    shutil.copyfile(ROOT / 'unity/Assets/Game/Resources/Home/forced-story-actions.json', actor_data)
+    shutil.copyfile(ROOT / 'scripts/fixtures/home_forced_story_actions_validation.cs', editor / 'HomeForcedStoryActionsValidation.cs')
     resources = project / 'Assets/StreamingAssets/Home'
     resources.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(ROOT / 'unity/Assets/StreamingAssets/Home/initial-tutorials.json', resources / 'initial-tutorials.json')
@@ -50,7 +54,8 @@ def prepare(work):
         (project / directory).mkdir(exist_ok=True)
     shutil.copyfile(ROOT / 'unity/ProjectSettings/ProjectVersion.txt', project / 'ProjectSettings/ProjectVersion.txt')
     (project / 'Packages/manifest.json').write_text(json.dumps(dict(dependencies={
-        'com.unity.modules.audio': '1.0.0', 'com.unity.modules.jsonserialize': '1.0.0'})), 'utf8')
+        'com.unity.modules.audio': '1.0.0', 'com.unity.modules.jsonserialize': '1.0.0',
+        'com.unity.nuget.newtonsoft-json': '3.2.1'})), 'utf8')
     print(project)
 
 
