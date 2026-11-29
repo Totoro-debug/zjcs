@@ -508,6 +508,7 @@ namespace Zjcs.Presentation.Combat
             if (HoldFireSlashSound()) return;
             if (captured && !finisherScheduled)
             {
+                ReleaseHitPassiveFixtureProtection(controller.Checkpoint);
                 var player = controller.Checkpoint.Units.Single(value => value.Id == 1);
                 player.Skills.Add(finisher); player.SkillState.Slots.Add(catalog.CreateSkillSlot(finisher, 0));
                 foreach (var property in player.Properties.Concat(player.BaseProperties ?? player.Properties))

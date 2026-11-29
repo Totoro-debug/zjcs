@@ -12,6 +12,7 @@ namespace Zjcs.Presentation.Combat
         private string hitPassiveMode;
         private float hitPassiveNativeClock;
         private bool hitPassiveStepObserved, hitPassiveCaptured;
+        private FightBattleStatusState hitPassiveImmunity;
 
         private static OfficialBattleGraphCapabilityValidation ConfigureHitPassive(FightBattleCheckpoint checkpoint)
         {
@@ -48,7 +49,11 @@ namespace Zjcs.Presentation.Combat
                     else property.Value = 10000;
                 }
             }
-            if (mode == "immunity") target.Statuses.Add(probe.catalog.CreateStatus(24007, target.Id, target.Id, 9924007));
+            if (mode == "immunity")
+            {
+                probe.hitPassiveImmunity = probe.catalog.CreateStatus(24007, target.Id, target.Id, 9924007);
+                target.Statuses.Add(probe.hitPassiveImmunity);
+            }
             if (mode == "shield")
             {
                 var shield = probe.catalog.CreateStatus(24435, target.Id, target.Id, 9924435,
@@ -112,6 +117,27 @@ namespace Zjcs.Presentation.Combat
             if (!ValidateHitPassive || hitPassiveNativeCasts == 0 || hitPassiveCaptured
                 || Time.time - hitPassiveNativeClock < .35f) return false;
             hitPassiveCaptured = true; CaptureName = "hit-passive-native"; return true;
+        }
+
+        private void ReleaseHitPassiveFixtureProtection(FightBattleCheckpoint checkpoint)
+        {
+            if (!ValidateHitPassive) return;
+            Require(hitPassiveStepObserved, "The controlled incoming hit must be verified before the finisher.");
+            // The first cast and its native frames retain the controlled result.
+            // Release only this fixture's protection so the ordinary finisher can settle and leave.
+            var player = checkpoint.Units.Single(value => value.Id == 1);
+            var target = checkpoint.Units.First(value => value.Side != player.Side);
+            if (hitPassiveMode == "dodge" || hitPassiveMode == "blinding")
+            {
+                var unit = hitPassiveMode == "dodge" ? target : player;
+                int id = catalog.PropertyType(hitPassiveMode == "dodge" ? "DodgePercent" : "BlindingPercent");
+                foreach (var list in new[] { unit.Properties, unit.BaseProperties }.Where(value => value != null))
+                    foreach (var property in list.Where(value => value.Id == id)) property.Value = 0;
+            }
+            if (hitPassiveImmunity != null)
+                Require(target.Statuses.RemoveAll(value => value.ClassId == 24007
+                    && value.InstanceId == hitPassiveImmunity.InstanceId) == 1,
+                    "The fixture's immunity status was lost before release.");
         }
 
         private void VerifyHitPassive()
