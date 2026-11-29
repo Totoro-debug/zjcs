@@ -603,7 +603,9 @@ public static class HomeBedRuntimeValidation
         Require(repairEffect != null && repairEffect.activeInHierarchy, "Native mRepairEffect (Eff_Ui_Home_Open_Bed) plays upon Bed repair");
         yield return Capture("03b-bed-repair-effect.png");
 
-        yield return new WaitForSecondsRealtime(1.3f);
+        float repairDeadline = Time.realtimeSinceStartup + Field<float>(bed, "mRepairEffectFullTime") + 2f;
+        while (repairEffect.activeInHierarchy && Time.realtimeSinceStartup < repairDeadline)
+            yield return null;
         yield return WaitFrames(4);
         Require(!repairEffect.activeInHierarchy, "Native repair effect finishes after mRepairEffectFullTime");
         Require(home.Session.OwnsFurniture(0) && home.Session.Definitions.Any(d => d.HangUpId == 1 && d.Unlocked),
@@ -862,10 +864,26 @@ public static class HomeBedRuntimeValidation
 
         foreach (var (skinId, prefabName, hasMutex, frameName) in skins)
         {
-            Require(home.HomeProgression.EquipSkin(home.Session, 0, (int)EFurniture.Bed, skinId, _ => 1, "bed-test:skin:" + skinId),
-                "Equip Bed skin " + skinId);
-            home.Scene.ApplyHomeSkins(home.Catalog.HomeSkins, home.Session.Skins, home.Rules);
-            home.RefreshNativeFurnitureSkins();
+            if (skinId != 4201)
+                Require(home.Profile.ApplyInventoryTransaction("bed-test:owned-skin:" + skinId, save =>
+                {
+                    var grant = OfflineInventoryOperations.Grant(save.Player, skinId, 1, DateTimeOffset.UtcNow.ToUnixTimeSeconds());
+                    if (!grant.IsApplied) throw new InvalidOperationException("Cannot seed isolated owned bed skin: " + skinId);
+                }).IsApplied, "Own selected bed skin in the isolated inventory: " + skinId);
+            home.Hud.ShowHomeSkins();
+            yield return WaitFrames(4);
+            var skinPanel = GameObject.Find("HomeSkinPanel");
+            Require(skinPanel && GameObject.Find("HomeSkinSubTab_0").GetComponent<Toggle>().isOn,
+                "Original decoration page selects the bed furniture category");
+            var card = GameObject.Find("HomeSkinItem_" + skinId);
+            Require(card, "Owned bed decoration has its original selectable card: " + skinId);
+            var selectSkin = card.transform.Find("HomeSkinItemIcon").GetComponent<Button>();
+            yield return ScrollToControl(selectSkin);
+            ClickUiButton(selectSkin);
+            yield return WaitFrames(3);
+            Require(home.Session.SkinOf(0, (int)EFurniture.Bed)?.SkinItemId == skinId,
+                "Original decoration card commits the selected bed skin: " + skinId);
+            ClickUiButton(skinPanel.transform.Find("BgPanel1/Content/BottomGo/Bottom/CloseBtn").GetComponent<Button>());
             yield return WaitFrames(4);
             GameObject live = home.NativeFurnitureInstance(EFurniture.Bed);
             Require(live != null && live.activeInHierarchy && live.name == prefabName + "(Clone)"
@@ -885,10 +903,48 @@ public static class HomeBedRuntimeValidation
                     "Bed skin " + prefabName + " injects HomeRelationManager into HomeMutex");
             }
             yield return Capture(frameName);
+            home.Close();
+            home = null;
+            yield return WaitFrames(3);
+            home = OpenHome(slot, saveRoot, pointer);
+            yield return WaitFrames(6);
+            FocusBed(home);
+            yield return WaitFrames(3);
+            Require(home.NativeFurnitureInstance(EFurniture.Bed).name == prefabName + "(Clone)"
+                && home.Session.SkinOf(0, (int)EFurniture.Bed)?.SkinItemId == skinId,
+                "Cold reopen restores the bed skin selected through the decoration page: " + skinId);
+            yield return Capture("restored-" + frameName);
         }
 
         home.Close();
         home = null;
         yield return WaitFrames(3);
+    }
+
+    private static IEnumerator ScrollToControl(Selectable control)
+    {
+        float deadline = Time.realtimeSinceStartup + 8;
+        var scroll = control.GetComponentInParent<ScrollRect>();
+        while (Time.realtimeSinceStartup < deadline)
+        {
+            Canvas.ForceUpdateCanvases();
+            var rect = (RectTransform)control.transform;
+            var canvas = control.GetComponentInParent<Canvas>();
+            var camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+            var point = RectTransformUtility.WorldToScreenPoint(camera, rect.TransformPoint(rect.rect.center));
+            var data = new PointerEventData(EventSystem.current) { position = point };
+            var hits = new List<RaycastResult>();
+            EventSystem.current.RaycastAll(data, hits);
+            if (hits.Count > 0 && (hits[0].gameObject == control.gameObject || hits[0].gameObject.transform.IsChildOf(control.transform)))
+                yield break;
+            Require(scroll && scroll.viewport, "A clipped decoration card belongs to its original scroll viewport");
+            float localY = scroll.viewport.InverseTransformPoint(rect.TransformPoint(rect.rect.center)).y;
+            data.position = RectTransformUtility.WorldToScreenPoint(camera, scroll.viewport.TransformPoint(scroll.viewport.rect.center));
+            data.scrollDelta = new Vector2(0, localY < scroll.viewport.rect.center.y ? -3 : 3);
+            ExecuteEvents.Execute(scroll.gameObject, data, ExecuteEvents.scrollHandler);
+            yield return WaitFrames(3);
+        }
+        yield return Capture("unreachable-bed-decoration.png");
+        Require(false, "Simulated scrolling must expose the decoration card to the actual UI raycast");
     }
 }
