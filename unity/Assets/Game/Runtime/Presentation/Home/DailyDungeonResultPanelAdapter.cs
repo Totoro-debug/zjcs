@@ -214,7 +214,7 @@ namespace Zjcs.Presentation.Home
             rewardScroll.decelerationRate = fields.decelerationRate;
             rewardScroll.scrollSensitivity = fields.scrollSensitivity;
             rewardScroll.DefaultPrefabSource = new LoopScrollSinglePrefabSource { Prefab = Resources.Load<GameObject>(
-                "Dungeons/UI/884_156692/Native/Prefabs/UI/Award/AwardPanelItem") };
+                "Dungeons/UI/AwardPanelItem") };
             rewardScroll.dataSource = this;
         }
 
@@ -253,8 +253,7 @@ namespace Zjcs.Presentation.Home
                 yield return new WaitForSeconds(awardTiming.interval);
                 GameObject item = waitingRewards.Dequeue();
                 if (!item) continue;
-                item.transform.Find("DelayShow").gameObject.SetActive(true);
-                item.GetComponent<Animation>().Play();
+                item.GetComponent<Zjcs.Official.BattleResultUI.AwardPanelItem>().Show();
             }
             rewardRoutine = null;
         }
@@ -267,7 +266,9 @@ namespace Zjcs.Presentation.Home
             slot.name = "AwardPanelItem_" + row.ItemId;
             Transform delay = FindPath(slot.transform, "DelayShow");
             ClearChildren(delay);
-            delay.gameObject.SetActive(awardTiming.interval <= 0);
+            var rowView = slot.GetComponent<Zjcs.Official.BattleResultUI.AwardPanelItem>();
+            if (!rowView) throw new InvalidOperationException("The current native award-row view is missing.");
+            rowView.Hide();
             GameObject awardIconPrefab = Resources.Load<GameObject>(
                 "Dungeons/UI/884_156692/Native/Prefabs/UI/Item/ItemAwardIcon");
             GameObject itemIconPrefab = Resources.Load<GameObject>(
@@ -282,6 +283,7 @@ namespace Zjcs.Presentation.Home
             GameObject icon = UnityEngine.Object.Instantiate(itemIconPrefab, anchor, false);
             uiBindings.Apply(icon, "ItemIcon");
             SetItemIcon(icon.transform, row.ItemId, row.Count);
+            if (awardTiming.interval <= 0) rowView.Show();
             if (awardTiming.interval > 0) waitingRewards.Enqueue(slot);
         }
 

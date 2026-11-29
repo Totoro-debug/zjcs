@@ -350,7 +350,7 @@ namespace Zjcs.Presentation.Home
             foreach (Transform child in grid.Cast<Transform>().ToArray())
                 UnityEngine.Object.Destroy(child.gameObject);
             GameObject slotPrefab = Resources.Load<GameObject>(
-                "Dungeons/UI/884_156692/Native/Prefabs/UI/Award/AwardPanelItem");
+                "Dungeons/UI/AwardPanelItem");
             GameObject awardIconPrefab = Resources.Load<GameObject>(
                 "Dungeons/UI/884_156692/Native/Prefabs/UI/Item/ItemAwardIcon");
             GameObject itemIconPrefab = Resources.Load<GameObject>(
@@ -364,7 +364,9 @@ namespace Zjcs.Presentation.Home
                 slot.name = "AwardPanelItem_" + reward.ItemId;
                 DungeonUiBindings.Apply(slot, "AwardPanelItem");
                 Transform delay = Find(slot.transform, "DelayShow") ?? slot.transform;
-                delay.gameObject.SetActive(true);
+                var rowView = slot.GetComponent<Zjcs.Official.BattleResultUI.AwardPanelItem>();
+                if (!rowView) throw new InvalidOperationException("The current native adventure award-row view is missing.");
+                rowView.Hide();
                 GameObject awardIcon = UnityEngine.Object.Instantiate(awardIconPrefab, delay, false);
                 DungeonUiBindings.Apply(awardIcon, "ItemAwardIcon");
                 Transform anchor = Find(awardIcon.transform, "Anchor");
@@ -373,6 +375,7 @@ namespace Zjcs.Presentation.Home
                 GameObject itemIcon = UnityEngine.Object.Instantiate(itemIconPrefab, anchor, false);
                 DungeonUiBindings.Apply(itemIcon, "ItemIcon");
                 DungeonUiBindings.ApplyNpcAdventureRewardIcon(itemIcon, reward.ItemId, reward.Count);
+                rowView.Show();
             }
         }
 

@@ -32,10 +32,13 @@ class ControlResources(PurchaseResources):
         }.items():register_script(self,name,ROOT/'unity/Assets/Game/Runtime/Official/WorldUI'/path)
 
 
-def stage(work,*,names=NAMES,folder_name='current-dungeon-controls',resources=ControlResources):
+def stage(work,*,names=NAMES,folder_name='current-dungeon-controls',resources=ControlResources,recovered_folder='current-dungeon-native'):
     work=work_directory(work);folder=work/folder_name;folder.mkdir(exist_ok=True)
     recovery,recovered=open_current_recovery(work)
     try:
+        if recovered_folder!='current-dungeon-native':
+            recovered=json.loads((work/recovered_folder/'source-manifest.json').read_bytes())
+            if recovered['manifest']!=recovery.apk.version or recovered['apk_sha256']!=recovery.apk.source.apk_sha256:raise ValueError('Use the current recovered native roots')
         binding=resources(work,recovery=recovery,allow_checkpoint=True)
         images=json.loads((ROOT/'assets/reference/dungeon-ui/current-images-source-manifest.json').read_bytes())
         if images['manifest']!=recovery.apk.version:raise ValueError('Use current native control images')
@@ -49,7 +52,7 @@ def stage(work,*,names=NAMES,folder_name='current-dungeon-controls',resources=Co
             target=ROOT/relative;staged=folder/'staged'/relative;staged.parent.mkdir(parents=True,exist_ok=True);staged.write_bytes(raw)
             outputs.append(dict(path=relative,previous=identity(target) if target.is_file() else None,staged=identity(staged)))
         for name in names:
-            selected,=[r for r in recovered['prefabs'] if r['name']==name];path=work/'current-dungeon-native'/selected['output']
+            selected,=[r for r in recovered['prefabs'] if r['name']==name];path=work/recovered_folder/selected['output']
             if identity(path)['sha256']!=selected['output_sha256']:raise ValueError('Current native control changed: '+name)
             data=json.loads(path.read_bytes());docs=copy.deepcopy(data['documents']);restored=[]
             text_materials={docs[str(r['nativeFileID'])]['MonoBehaviour']['m_sharedMaterial'].get('guid') for r in data['scripts'] if r['type']=='TextMeshProUGUI'}
@@ -76,6 +79,7 @@ def stage(work,*,names=NAMES,folder_name='current-dungeon-controls',resources=Co
             prefab='unity/Assets/Game/Resources/Dungeons/UI/'+name+'.prefab'
             meta=ROOT/(prefab+'.meta')
             if not meta.is_file():meta=ROOT/('unity/Assets/Game/Resources/Dungeons/UI/884_156692/'+name+'.prefab.meta')
+            if not meta.is_file() and name=='AwardPanelItem':meta=ROOT/'unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Prefabs/UI/Award/AwardPanelItem.prefab.meta'
             write(prefab,native_bytes(converted));write(prefab+'.meta',meta.read_bytes())
             prefabs.append(dict(name=name,source=identity(path),selection=selected,documents=len(converted),
                 transforms=sum(next(iter(r)) in ('Transform','RectTransform') for r in converted.values()),restorations=restored))
@@ -89,7 +93,8 @@ def stage(work,*,names=NAMES,folder_name='current-dungeon-controls',resources=Co
             family={'current-dungeon-controls':'Controls',
                     'current-dungeon-difficulty-tabs':'DifficultyTabs',
                     'current-dungeon-arena-rating':'ArenaRating',
-                    'current-dungeon-reward-slot':'RewardSlot'}[folder_name]
+                    'current-dungeon-reward-slot':'RewardSlot',
+                    'current-dungeon-award-row':'AwardRow'}[folder_name]
             target='unity/Assets/Official/Dungeons/'+family+'/'+relative.as_posix();write(target,raw)
             kind,={r['type'] for r in binding.proof.values() if r.get('guid')==token}
             file_id={'Material':2100000,'Shader':4800000,'AnimationClip':7400000,'MonoBehaviour':11400000,'Texture2D':2800000,'Sprite':21300000,'AnimatorController':9100000,'AnimatorOverrideController':22100000,'TipDotGraphConditionNode':11400000}.get(kind)
