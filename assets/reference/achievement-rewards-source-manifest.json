@@ -1,0 +1,47 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/Player.cs": "e96ddc2bb91a1d310f847ff51c93966d119ac3045db9cd191455fbeda3f983f6",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/PlayerAchievement.cs": "66b3691c3ba83feac58ed106911d87a4500298cde1df27dd2fc333ce05276805",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/PlayerAchievementRecordDataWrap.cs": "43da17b07a73e326d31aa304e803283a6f421c46632eb97a84ff852ed3c4b1ae",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/AchievementRecordData.cs": "6436f73def116bddce8c5b07d85d9a73504a2d020a278cd557c8c2bb05f2aa3a",
+    ".tools/source-packages/current/911_156995/official-code/common-source/PlayerServiceProxyImpl.cs": "b3c7e39e7f8234d37c9d4d65963bd606191d55cdd43667484d80e0996d78ceec",
+    "scripts/prepare_achievement_rewards.py": "810a462994cbe38955a05a359127ea2e1dfa9b4e6c8d3c9518b0d90e37db746d",
+    "scripts/templates/achievement_rules/AchievementRewardPorts.cs": "e022f1f15ac7faaae19e89bf569aad9d869ca3fe6cc5906f6338b37d87567b7d",
+    "scripts/prepare_achievement_segments.py": "54bd56fa4c32a5483ec741955eee3071b2a20d3d548893b95c55cda7e12cd25c",
+    "scripts/fixtures/achievement_rewards_validation.cs": "9b5b1b5d5295f7dcf9e09e6aa0267b11661574a3f4f06e7e85374be83fb816a8",
+    "scripts/test_achievement_rewards.ps1": "ac09b03dc6a8325c69309b3205d645c21424538646554bb5c99fbccbe9c9de58"
+  },
+  "methods": {
+    "PlayerAchievementRecordDataWrap:public bool IsCanGetReward(": "fbc74253c8101339ec65eef7c002bfd94272d65382bc92399da8e59d6649dde6",
+    "PlayerAchievementRecordDataWrap:public bool IsAlreadyGotReward(": "bfa4eab930ef38f773b986da2ec2f40b1f6ea5156356a279b97344170a3e99ae",
+    "PlayerAchievementRecordDataWrap:public bool IsAnyCanGetReward(": "4a22dec37c11d5c4d62ee037ee4cb9637e43fbf142ac4ae90bd8729c49d767e3",
+    "PlayerAchievementRecordDataWrap:public bool TryAddGotRewardByIndex(": "a49811525427157e2b2d4fa52eb654a674cd1cb6d57cb84a935c815df0cdf559",
+    "PlayerAchievementRecordDataWrap:public bool TrySetCanRewardsMaxIndex(": "054ff29d39dd5fd77058e0bb3d529e6482d9a87cbbb1dd2f51262869d39d95f8",
+    "PlayerAchievement:public PlayerAchievementRecordDataWrap GetGroupRecord(": "6abcfdad99ebf964945601fa150464c952c6fc518d683222d536fe3ee0678ca8",
+    "Player:public bool IsCanGetAchievementReward(": "029434b1c1f2f9e3fdc3944023b41e075cfd53065572ddd8d8e1a22b39cb01ca",
+    "Player:public bool IsAlreadyGotAchievementReward(": "14a175bf700f19e04406dc5da567d8930b3e07c75c702e8a23039d490467fa9b",
+    "Player:public bool IsAnyCanGetAchievementReward(List<AchievementDataKey>": "b8a9a1b69ec7223799570299782c84ee57e6c50e9e6f73ae4c8d9527d687eb46",
+    "Player:public bool IsAnyCanGetAchievementReward(AchievementDataKey": "d06039c13a76b2773099a01aa8ff727522d885867d8ed9c2b113175db5f4734d",
+    "Player:public bool TryGetCanGetAchievementRewardMaxIndex(": "bc7f27088747e95caa63cbce1a73daa65ee42fc69998d3bbc3276e3b73768568",
+    "Player:public int TryRecordAlreadyGotAchievementReward(": "51815d5a40f06e51eb8aa30df74fca4724b86815101a2ea5968aec45c1c891d4",
+    "Player:public void FireOnRecordAlreadyGotAchievementRewardBatch(": "f1d1d6b76498e8e8a81b906cb39d7afcdff5e511627cf9ef821d416fc654494c",
+    "Player:public void FireOnUpdateAchievementData(": "3876aca0532594cf64add26bda221510442afb0e37a53f6c150978975b129085",
+    "Player:public void RecordAchievementRewardByMaxIndex(": "223198cdb1e506470b99df1da842dec03efd794970c971a960a167425e82ed8f",
+    "Player:public void RecordAchievementRewardByDict(": "8c4a6d5f0792c67f14f7c4980df9f443542300a47588eacb3d79cb884d37fe06",
+    "Player:public bool TryResetAchievementGroupRecord(": "9c75549925c873e70da3d6d2f6a4a34abb1c52818c570a03fab89132ddd21b13",
+    "PlayerServiceProxyImpl:private static void TryRecordAcheievement(": "dafe4e40d8171e736e3ee45b8561b09a44ab56d6740a9f6496ab66881422998b"
+  },
+  "dependencies": {
+    "assets/reference/achievement-segments-source-manifest.json": "aee423fdc62a2e0f222d09c5a938bafd12811c2c1dd428334e0ceefa8c3a2f72"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/AchievementRules/OfficialAchievementRewards.cs": "8f15e794ffeb7e2b1502b2229f0e3681b2c1c4413b60e217de064bbd18ccc93f",
+    "unity/Assets/Game/Runtime/Official/AchievementRules/OfficialAchievementRewards.cs.meta": "56fa8bfd5b1ae2b5dfd0062c9f6c1dce1b4ef090f80490cb6c7dfe283667c1d0"
+  },
+  "adaptations": [
+    "Original contiguous reward prefix, missing/not-ready errors, count semantics and notification order retained.",
+    "Explicit parser lookup replaces singleton key.GroupId and parser accesses; local host owns durable transaction and progress producers.",
+    "Successful same-type callback keeps original dictionary order and original count for each group; remaining count only controls the break."
+  ]
+}
