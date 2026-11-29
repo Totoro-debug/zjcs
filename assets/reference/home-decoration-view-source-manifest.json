@@ -1,0 +1,37 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    ".tools/source-packages/current/911_156995/code-manifest.json": "a47317188c8d1f947b56ff1af73b4cd811a079860799915cf9103603afc200e9",
+    ".tools/source-packages/current/911_156995/client-decompilation-manifest.json": "d18ccfe361df375cbea9f8e44a40f67e76bf0b0af3e49533376b21d6aa95e9d5",
+    ".tools/source-packages/current/911_156995/official-code/client-source/HomeViewController.cs": "bd0d540ecb514c8b740a609320a8316db1f317e693709447afa369aced7b8502",
+    ".tools/source-packages/current/911_156995/official-code/client-source/HomeViewControlData.cs": "cce55bbf7de393ec3df4498d3d7220cb3804c3ea544ca04c1214424283713686",
+    ".tools/source-packages/current/911_156995/official-code/client-source/HomeViewControlConfig.cs": "ecf802a326ac728befe74fc170f2dab7b3a9a7590f7dffd561a30390326ed3f1",
+    ".tools/source-packages/current/911_156995/official-code/client-source/ViewData.cs": "9f2fe7e3e3630223dd318409a54d5269e93c66113ed970e5b7abecae26367b14",
+    ".tools/source-packages/current/911_156995/official-code/client-source/ViewDataType.cs": "d28678aaf7d5f484be71b91ba8ba336073724879f75aabd2c60d57e1f774aba8",
+    ".tools/source-packages/current/911_156995/official-code/client-source/OnGlobalZoomResult.cs": "4ea88e101ac0a5bbd66c5d59d008e37dec0e15e37455d6baf3ec8106aa995272",
+    ".tools/source-packages/current/911_156995/official-code/common-source/Common/MathUtils.cs": "b4d5ece000054b6758671d22bc75473faa97067e0c0c076fcbb686a393bc49f1",
+    ".tools/source-packages/current/911_156995/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/911_156995/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "scripts/prepare_home_decoration_view.py": "a4a17a90c9b1bd205094eb52f434e94581c4b8ba8137a06449b5fc6b375d9bb3",
+    "scripts/prepare_home_auto_increase_runtime.py": "e4ed305e0493b8a6413faac72a54f2b20b579b3168d1824263e9917cb1e9d292"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/HomeDecorationUI/HomeViewController.cs": "ea9280feda6ecf9cb1e5c6f763a693592dccdc48976186d9c4309de7f0c0cb05",
+    "unity/Assets/Game/Runtime/Official/HomeDecorationUI/HomeViewController.cs.meta": "bb842719c36660843e4112fe3b5807513f4e1a05a6ca30a33a2322991b11393e",
+    "unity/Assets/Game/Runtime/Official/HomeDecorationUI/HomeViewControlData.cs": "4214cf104e84792ecfef57415a8cfa095b3cbab496776b01e079878ee9c10c6c",
+    "unity/Assets/Game/Runtime/Official/HomeDecorationUI/HomeViewControlData.cs.meta": "9cac71f4d5dfa4ed234ee84b366e3baa47095e8810695e1ea40527b93742d14c",
+    "unity/Assets/Game/Runtime/Official/HomeDecorationUI/HomeViewControlConfig.cs": "c806a39cfd96b262ce83a94482f6a35b9906e361c2b31dc929542840f4bcd334",
+    "unity/Assets/Game/Runtime/Official/HomeDecorationUI/HomeViewControlConfig.cs.meta": "3ed532ba37217cb6881acb2b17ccd3193bd50ff3f67d3a6765608241a39562ff",
+    "unity/Assets/Game/Runtime/Official/HomeDecorationUI/ViewData.cs": "2e87b22ca86f009276c8d04378c957ed1965bd218113a0e0c4b346d8af343929",
+    "unity/Assets/Game/Runtime/Official/HomeDecorationUI/ViewData.cs.meta": "bc367f6742c2548b82e99e8cfc15148551237abe1c2f06104b01a8f7839ade30",
+    "unity/Assets/Game/Runtime/Official/HomeDecorationUI/ViewDataType.cs": "4c4cec53a427db045972a42bbca720f2c2e25b4fdd10a925d9ee3d3786332641",
+    "unity/Assets/Game/Runtime/Official/HomeDecorationUI/ViewDataType.cs.meta": "c75aa6c6844bb06e03f77965bf821f77e8c9fa32174cf20a914b84356c8071c6",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/OnGlobalZoomResult.cs": "26cbe99358c715aef221a48dbf242107cb6669a76b4efe1b55c2d417045a3a30",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/OnGlobalZoomResult.cs.meta": "71412a5be1daecd0dc3863e539b06d681c4431156d00714bd00a6e5158216a6d",
+    "unity/Assets/Game/Runtime/Official/HomeDecorationUI/HomeDecorationViewMath.cs": "6e366c675853e6c63cdbebed099d18fc091b3691824f2af9040179ffe27b40af",
+    "unity/Assets/Game/Runtime/Official/HomeDecorationUI/HomeDecorationViewMath.cs.meta": "5b847355125728ec0a1241a871e0a2dc5807f06130a9be2de90dd6e039f39172"
+  },
+  "adaptation": "Original focus timing, slider formulas, input subscription, camera/border/axis restoration and config lookups retained; existing camera/input ports injected explicitly; diagnostic logging and compiler backing field syntax adapted.",
+  "scope": "Original view controller and config types; native config resource binding and host window integration pending."
+}

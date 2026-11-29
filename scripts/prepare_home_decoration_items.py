@@ -118,7 +118,7 @@ def build():
     payloads[destination / 'IHomeDecorationSubTabServices.cs'] = subtab_template.read_bytes()
     payloads[destination / 'Zjcs.Official.HomeDecorationUI.asmdef'] = (json.dumps(dict(
         name='Zjcs.Official.HomeDecorationUI', references=['Zjcs.Official.ProfessionUI', 'Zjcs.Official.WorldUI',
-            'UnityEngine.UI', 'Zjcs.Official.HomeUI', 'Zjcs.Official.HomeEntityCreation']), indent=2) + '\n').encode()
+            'UnityEngine.UI', 'Zjcs.Official.HomeUI', 'Zjcs.Official.HomeEntityCreation', 'Zjcs.Official.HomeCamera']), indent=2) + '\n').encode()
     # Check all replacements before writing any runtime source.
     for path, raw in payloads.items():
         if path.exists() and path.read_bytes() != raw and previous.get('outputs', {}).get(path.relative_to(ROOT).as_posix()) != sha(path):
