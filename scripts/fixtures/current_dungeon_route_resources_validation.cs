@@ -9,7 +9,8 @@ using Object=UnityEngine.Object;
 
 public static class CurrentDungeonRouteResourcesValidation
 {
-    [Serializable] sealed class Fixture { public Asset[] assets; public MaterialExpected[] materials; public Controller[] controllers; }
+    [Serializable] sealed class Fixture { public Asset[] assets; public MaterialExpected[] materials; public Controller[] controllers; public HighTexture[] highTextures; }
+    [Serializable] sealed class HighTexture { public string guid; public int width,height,mips; }
     [Serializable] sealed class Asset { public string path,type,guid; }
     [Serializable] sealed class Pointer { public string guid; public long fileID; }
     [Serializable] sealed class Scalar { public string name; public float value; }
@@ -22,7 +23,7 @@ public static class CurrentDungeonRouteResourcesValidation
         try { Check();EditorApplication.Exit(0); }
         catch(Exception error) { Debug.LogException(error);EditorApplication.Exit(1); }
     }
-    static void Check()
+    public static void Check()
     {
         var fixture=JsonUtility.FromJson<Fixture>(File.ReadAllText(Path.Combine(Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR"),"dungeon-route-resources-fixture.json")));
         int skeletons=0;
@@ -66,6 +67,11 @@ public static class CurrentDungeonRouteResourcesValidation
             Require(controller&&controller.layers.Length==1&&controller.parameters.Length==0&&controller.layers[0].name==row.layer,"original empty controller layer");
             var machine=controller.layers[0].stateMachine;
             Require(machine&&machine.states.Length==0&&machine.stateMachines.Length==0&&machine.anyStateTransitions.Length==0&&machine.entryTransitions.Length==0&&machine.defaultState==null,"original empty controller semantics");
+        }
+        foreach(var row in fixture.highTextures)
+        {
+            var texture=AssetDatabase.LoadAssetAtPath<Texture2D>(AssetDatabase.GUIDToAssetPath(row.guid));
+            Require(texture&&texture.width==row.width&&texture.height==row.height&&texture.mipmapCount==row.mips,"Exact High loader texture dimensions and mip count "+row.guid);
         }
         Require(skeletons>0,"actual native skeleton import exercised");
         Debug.Log("Current dungeon route native resources passed: "+fixture.assets.Length+" assets, "+fixture.materials.Length+" exact material property sets and original empty controller semantics.");

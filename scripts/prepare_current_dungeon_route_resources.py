@@ -7,6 +7,7 @@ import uuid
 
 from official_apk import Apk,ROOT
 from official_source import OfficialSource
+from official_manifest import read_asset_manifest
 from prepare_current_battle_hud import identity,work_directory
 from prepare_current_partner_native import PartnerNativeRecovery,documents
 from prepare_partner_card_native import PartnerCardBinding,Dumper,guid as asset_meta_guid,script_id
@@ -49,6 +50,56 @@ class DungeonResources(PartnerCardBinding):
 
     def asset_guid(self,source_guid):
         return hashlib.md5(('zjcs:dungeon-current:'+source_guid).encode()).hexdigest()
+
+    def bind_high_atlas_textures(self):
+        """Apply the original High loader's exact material assignments locally."""
+        apk=self.recovery.apk
+        assets=read_asset_manifest(apk.source.manifest_bytes('DefaultPackage',apk.archive))
+        def locate(path):
+            row,=[r for r in assets if r['path']==path]
+            return apk.asset(row['bundle'],row['path'])
+        config_row,=[r for r in assets if r['path'].endswith('/AppearanceConfig.asset')]
+        config_obj=locate(config_row['path']);config=self.recovery.fields(config_obj)
+        base,=[r['Path']for r in config['mAppearanceSkeletonPaths']if r['SkeletonName']=='npc_middle_model']
+        loader_path=base+'/npc_middle_model_TextureLoader_High.asset'
+        loader_obj=locate(loader_path);loader=self.recovery.fields(loader_obj)
+        if loader['LevelOfResolution']!=2:raise ValueError('Current route requires original High UI textures')
+        mappings={};by_guid={r['guid']:r for r in assets if r['guid']}
+        for row in loader['placeholderMap']:
+            obj=PPtr(**row['placeholderTexture'],assetsfile=loader_obj.assets_file).deref()
+            key=obj.assets_file.name.lower()+':'+str(obj.path_id)
+            if key in mappings:raise ValueError('Duplicate current atlas placeholder mapping')
+            mappings[key]=row
+        material_proof=[]
+        material_rows=[(key,row)for key,row in self.proof.items()if row['type']=='Material'and'npc_middle_model/Materials/'in row.get('output','')]
+        for key,record in material_rows:
+            obj=self.original(key);source=self.recovery.fields(obj)
+            environments=source['m_SavedProperties']['m_TexEnvs']
+            if isinstance(environments,list):environments=dict(environments)
+            main=environments['_MainTex']['m_Texture']
+            placeholder=PPtr(**main,assetsfile=obj.assets_file).deref()
+            placeholder_key=placeholder.assets_file.name.lower()+':'+str(placeholder.path_id)
+            mapping=mappings[placeholder_key]
+            _,_,docs=next(item for item in self.queue if item[0].as_posix()==record['output'])
+            material=next(iter(docs.values()))['Material'];properties=material['m_SavedProperties']['m_TexEnvs']
+            if isinstance(properties,list):properties={k:v for r in properties for k,v in r.items()}
+            assignments=[]
+            for field,property_name in (('targetTextureReference','_MainTex'),('dyeTextureReference','_DyeTex')):
+                guid=mapping[field]['AssetReference']['mAssetGuid']
+                if not guid:continue
+                row=by_guid[guid];target=locate(row['path'])
+                if target.type.name!='Texture2D':raise ValueError('Original High atlas target is not a texture')
+                self.objects[guid]=target;pointer=self.load(guid);self.script_guids.add(pointer['guid'])
+                environment=properties.setdefault(property_name,dict(m_Texture=dict(fileID=0),m_Scale=dict(x=1,y=1),m_Offset=dict(x=0,y=0)))
+                environment['m_Texture']=pointer
+                assignments.append(dict(property=property_name,asset_guid=guid,address=row['path'],source=apk.provenance(target),
+                    object_sha256=hashlib.sha256(target.get_raw_data()).hexdigest(),pointer=pointer))
+            material['m_SavedProperties']['m_TexEnvs']=properties
+            material_proof.append(dict(material=key,placeholder=placeholder_key,assignments=assignments))
+        if len(material_proof)!=len(mappings):raise ValueError('Complete current atlas High texture membership: '+str(len(material_proof))+' materials / '+str(len(mappings))+' mappings')
+        return dict(config=dict(source=apk.provenance(config_obj),fields=config),loader=dict(address=loader_path,
+            source=apk.provenance(loader_obj),object_sha256=hashlib.sha256(loader_obj.get_raw_data()).hexdigest(),fields=loader),materials=material_proof,
+            operation='Apply the original High loader CreateTextureRequest assignments eagerly for local UI atlas materials; preserve all original texture bytes, properties and source GUID mappings.')
 
     def load(self,source_guid):
         if source_guid in self.redirects:return self.redirects[source_guid]
@@ -186,6 +237,13 @@ def stage(work):
                     scope='Original Wwise event converted to PCM; native prefab audio-field adaptation is not installed.'))
                 (work/'partner-card-audio.json').write_text(json.dumps(binding.audio_proof,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
             else:binding.load(guid)
+        # Discover the complete original dependency graph before selecting its
+        # atlas materials; nested resources are learned by replace on demand.
+        cursor=0
+        while cursor<len(binding.queue):
+            data=binding.queue[cursor][2];cursor+=1
+            if isinstance(data,dict):binding.replace(data)
+        high_atlas=binding.bind_high_atlas_textures()
         outputs=[];index=0
         while index<len(binding.queue):
             relative,guid,data=binding.queue[index];index+=1
@@ -201,7 +259,7 @@ def stage(work):
         for relative,(guid,raw)in binding.audio_outputs.items():
             path=folder/'resources-staged'/relative;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(raw)
             outputs.append(dict(output=identity(path),guid=guid))
-        result=dict(manifest=source.version,apk_sha256=source.apk_sha256,dependencies=binding.proof,inputs=binding.inputs,
+        result=dict(manifest=source.version,apk_sha256=source.apk_sha256,dependencies=binding.proof,inputs=binding.inputs,high_atlas=high_atlas,
             scripts=binding.script_sources,outputs=outputs,audio=binding.audio_proof,pending_audio_bindings=pending_audio,
             runtime_sources=dict(original=identity(modifier_source),files=[identity(script),identity(Path(str(script)+'.meta')),identity(definition)]),
             converter=identity(ROOT/'scripts/prepare_partner_card_native.py'),

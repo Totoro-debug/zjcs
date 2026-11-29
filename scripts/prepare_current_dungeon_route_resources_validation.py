@@ -12,7 +12,13 @@ from prepare_current_partner_native import documents
 def prepare(work):
     work=work_directory(work);folder=work/'current-dungeon-route';project=work/'movement-effects-unity'
     proof=json.loads((folder/'resources-source-manifest.json').read_bytes());assets=project/'Assets/CurrentDungeonNativeAssets'
-    fixture=dict(assets=[],materials=[],controllers=[]);mapping=[]
+    fixture=dict(assets=[],materials=[],controllers=[],highTextures=[]);mapping=[]
+    outputs_by_guid={r['guid']:r for r in proof['outputs']}
+    for material in proof.get('high_atlas',{}).get('materials',[]):
+        for assignment in material['assignments']:
+            row=outputs_by_guid[assignment['pointer']['guid']]
+            body=next(iter(documents((ROOT/row['output']['path']).read_text('utf-8-sig')).values()))['Texture2D']
+            fixture['highTextures'].append(dict(guid=row['guid'],width=body['m_Width'],height=body['m_Height'],mips=body['m_MipCount']))
     by_output={r['output']:r for r in proof['dependencies'].values()if r.get('output')}
     for row in proof['outputs']:
         source=ROOT/row['output']['path'];relative=source.relative_to(folder/'resources-staged');target=assets/relative

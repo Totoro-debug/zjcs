@@ -4,6 +4,8 @@ import hashlib
 import json
 from pathlib import Path
 import uuid
+import re
+import yaml
 
 from official_apk import Apk,ROOT
 from official_source import OfficialSource
@@ -41,9 +43,19 @@ def stage(work):
                 source=apk.provenance(obj),original=obj.assets_file.name.lower()+':'+str(obj.path_id),
                 object_sha256=hashlib.sha256(obj.get_raw_data()).hexdigest(),payload=identity(path),meta=identity(Path(str(path)+'.meta')),guid=guid))
             if len(outputs)%100==0:print('Recovered current split animations',len(outputs),'/',len(clips),flush=True)
+    catalog_script=ROOT/'unity/Assets/Game/Runtime/Offline/ProfessionUI/OfflineProfessionImageCatalog.cs'
+    script_meta=Path(str(catalog_script)+'.meta');script_guid,=re.findall(r'^guid: ([a-f0-9]{32})$',script_meta.read_text(),re.M)
+    catalog=destination/'catalog.asset';catalog_guid=uuid.uuid5(uuid.NAMESPACE_URL,'zjcs:current-dungeon-route-animation-catalog').hex
+    catalog_body=dict(MonoBehaviour=dict(m_ObjectHideFlags=0,m_CorrespondingSourceObject=dict(fileID=0),m_PrefabInstance=dict(fileID=0),m_PrefabAsset=dict(fileID=0),
+        m_GameObject=dict(fileID=0),m_Enabled=1,m_EditorHideFlags=0,m_Script=dict(fileID=11500000,guid=script_guid,type=3),
+        m_Name='CurrentDungeonRouteAnimations',m_EditorClassIdentifier='',Entries=[dict(Path=r['address'],AssetGuid=r['asset_guid'],
+            Asset=dict(fileID=4900000,guid=r['guid'],type=3))for r in outputs]))
+    catalog.write_bytes(('%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\n'+yaml.safe_dump(catalog_body,sort_keys=False,allow_unicode=True)).replace('\n','\r\n').encode())
+    catalog_meta=Path(str(catalog)+'.meta');catalog_meta.write_text('fileFormatVersion: 2\nguid: '+catalog_guid+'\nNativeFormatImporter:\n  externalObjects: {}\n  mainObjectFileID: 11400000\n',encoding='utf-8')
     proof=dict(manifest=source.version,apk_sha256=source.apk_sha256,split_metadata=identity(split),outputs=outputs,
+        catalog=dict(payload=identity(catalog),meta=identity(catalog_meta),script=identity(catalog_script),script_meta=identity(script_meta)),
         string_pool=body['StringArray'],unsplit_names=body['ListNoSplitAnimationNames'],generator=identity(Path(__file__).resolve()),
-        scope='Exact original split animation payloads and source GUID/name membership recovered only; resource catalog, original split-binary decoding, pose/render validation and installation remain pending.')
+        scope='Exact original split animation payloads, source GUID/name membership and generic local catalog staged only; actual decoding, pose/render validation and installation remain separate requirements.')
     (folder/'animations-source-manifest.json').write_text(json.dumps(proof,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print('Recovered exact current route split animation payloads:',len(outputs),flush=True)
 

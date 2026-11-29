@@ -28,7 +28,13 @@ def prepare(work):
             if identity(source) != row[key]:
                 raise ValueError('Current animation input changed: ' + str(source))
             shutil.copyfile(source, destination / source.name)
-        rows.append(dict(name=row['name'], resource=row['resource'], guid=row['guid'], duration=durations[row['name']]))
+        rows.append(dict(name=row['name'], resource=row['resource'], guid=row['guid'], sourceGuid=row['asset_guid'], address=row['address'], duration=durations[row['name']]))
+    for key in ('payload', 'meta'):
+        row = proof['catalog'][key]
+        source = ROOT / row['path']
+        if identity(source) != row:
+            raise ValueError('Current animation catalog changed')
+        shutil.copyfile(source, destination / source.name)
     fixture = dict(clips=rows, strings=proof['string_pool'], baseAnimations=oracle['baseAnimations'],
         skeleton='Assets/CurrentDungeonNativeAssets/AppearanceAssets/Npc/npc_middle_model/npc_middle_model_SkeletonData.asset')
     (work / 'dungeon-route-animations-fixture.json').write_text(json.dumps(fixture, ensure_ascii=False), encoding='utf-8')
