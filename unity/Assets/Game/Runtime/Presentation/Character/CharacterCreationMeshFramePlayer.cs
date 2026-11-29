@@ -22,7 +22,7 @@ namespace Zjcs.Presentation.CharacterCreation
         }
         [Serializable] private sealed class Frame { public float[] vertices; public int order; public bool has_order; }
         [Serializable] private sealed class Textures { public TextureEntry[] textures; }
-        [Serializable] private sealed class TextureEntry { public string name, texture, mask; }
+        [Serializable] private sealed class TextureEntry { public string sex, name, texture, mask; }
         [Serializable] private sealed class PoseIndex { public float fps, duration; public SkinEntry[] skins; }
         [Serializable] private sealed class SkinEntry { public string name; public string[] entries; }
         [Serializable] private sealed class Manifest { public Entry[] entries; }
@@ -85,7 +85,7 @@ namespace Zjcs.Presentation.CharacterCreation
                     poses.Add(name, index.skins.ToDictionary(entry => entry.name, entry => entry, StringComparer.Ordinal));
                 }
                 foreach (TextureEntry entry in JsonUtility.FromJson<Textures>(Read("textures.json")).textures)
-                    textureEntries.Add(entry.name, entry);
+                    if (string.IsNullOrEmpty(entry.sex) || entry.sex == sex) textureEntries[entry.name] = entry;
             }
             catch
             {
