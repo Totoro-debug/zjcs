@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject:
+    fileID: 0
+  m_PrefabInstance:
+    fileID: 0
+  m_PrefabAsset:
+    fileID: 0
+  m_GameObject:
+    fileID: 0
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script:
+    fileID: 11500000
+    guid: 60e2b0f9b1ca99fbf378cde2ee70bcf5
+    type: 3
+  m_Name: Original Home Player Assets
+  m_EditorClassIdentifier: ''
+  Prefab:
+    fileID: 6488108883636315482
+    guid: f2aea59293226917ac4e8071f4fcfded
+    type: 3
+  Hierarchy:
+    fileID: 4900000
+    guid: efc203b600b32b18bfcf41627d90af7e
+    type: 3
+  Controllers:
+  - Address: Assets/AppearanceAssets/Character/Model/Anim/Home/Female_Home_Fashi_Controller.overrideController
+    Controller:
+      fileID: 22100000
+      guid: 90ccb1a9d6035d92431c0ed6aead51d4
+      type: 2
+  - Address: Assets/AppearanceAssets/Character/Model/Anim/Home/Female_Home_Zhanshi_Controller.overrideController
+    Controller:
+      fileID: 22100000
+      guid: 8e2bd21ba5d8354d176db6abeb54bd42
+      type: 2
+  - Address: Assets/AppearanceAssets/Character/Model/Anim/Home/Male_Home_Fashi_Controller.overrideController
+    Controller:
+      fileID: 22100000
+      guid: 27ac37e2791258b563cbd2b26d469be9
+      type: 2
+  - Address: Assets/AppearanceAssets/Character/Model/Anim/Home/Male_Home_Zhanshi_Controller.overrideController
+    Controller:
+      fileID: 22100000
+      guid: 42a51d600404f3a4e397057fbf943ad0
+      type: 2
+  Motions:
+  - Name: home/wakeUp_01
+    Clip:
+      fileID: 7400000
+      guid: 32abdbe7c2693ef108d3ef67880465d3
+      type: 2
+  - Name: home/wakeUp_02
+    Clip:
+      fileID: 7400000
+      guid: 77d82586e17bb0804690e8aa44e1ed0f
+      type: 2

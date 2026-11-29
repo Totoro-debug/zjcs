@@ -38,11 +38,11 @@ namespace Zjcs.Offline.ProfessionUI
         }
         public float PhysicsRotationInheritanceFactor => Convert.ToSingle(skeleton["physicsRotationInheritanceFactor"]);
 
-        public void ValidatePlayerPlayback()
+        public void ValidatePlayerPlayback(bool home = false)
         {
             var relative = Obj(skeleton["physicsMovementRelativeTo"]);
             var translator = Obj(skeleton["translator"]);
-            if (Int(skeleton, "updateTiming") != 1 || UpdateWhenInvisible != 0
+            if (Int(skeleton, "updateTiming") != 1 || UpdateWhenInvisible != (home ? 3 : 0)
                 || PhysicsPositionInheritanceFactor != Vector2.zero || PhysicsRotationInheritanceFactor != 0
                 || Convert.ToInt64(relative["m_PathID"]) != 0 || Int(relative, "m_FileID") != 0
                 || !Flag(translator, "autoReset") || !Flag(translator, "useCustomMixMode")
@@ -53,6 +53,9 @@ namespace Zjcs.Offline.ProfessionUI
 
         public static ProfessionNativeSceneRendererSettings Load(TextAsset source)
             => Load(source, null, "Spine.Unity.SkeletonMecanim", 0, false);
+
+        public static ProfessionNativeSceneRendererSettings LoadHome(TextAsset source)
+            => Load(source, "PlayerModel_Home", "Spine.Unity.SkeletonMecanim", 0, false, true);
 
         public static ProfessionNativeSceneRendererSettings LoadWeapon(TextAsset source)
         {

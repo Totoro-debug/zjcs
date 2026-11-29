@@ -28,7 +28,7 @@ namespace Zjcs.Offline.ProfessionUI
             Initialize(false, false);
             if (!animator || animator.gameObject != gameObject)
                 throw new ArgumentException("Bind the original player model's own Animator.", nameof(animator));
-            settings.ValidatePlayerPlayback();
+            settings.ValidatePlayerPlayback(homeHierarchy);
             playerPlayback = new ProfessionNativeScenePlayerPlayback(animator);
             animatorPose = playerPlayback.Pose;
             ClearAnimatorNotification();

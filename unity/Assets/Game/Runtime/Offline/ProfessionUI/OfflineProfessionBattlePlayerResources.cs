@@ -11,6 +11,7 @@ namespace Zjcs.Offline.ProfessionUI
     public sealed class OfflineProfessionBattlePlayerResources : IDisposable
     {
         private readonly HashSet<Player> players = new HashSet<Player>();
+        private readonly HashSet<HomePlayer> homePlayers = new HashSet<HomePlayer>();
         private readonly GameObject prefab;
         private readonly ProfessionNativeSceneAppearanceResources characters;
         private readonly ProfessionAppearanceTables tables;
@@ -60,6 +61,17 @@ namespace Zjcs.Offline.ProfessionUI
             return player;
         }
 
+        public HomePlayer CreateHome(Transform parent, long playerId, Func<OfflinePlayerProgress> readPlayer, Func<int, int?> itemType)
+        {
+            ThrowIfDisposed();
+            var appearance = new OfflineProfessionAppearanceBindings(playerId, readPlayer, itemType, tables, config, rules, defaults);
+            var bindings = new OfflineProfessionScenePlayerBindings(characters, manager, parts, pool, appearance);
+            var actor = new ProfessionNativeHomePlayerActor(ProfessionNativeHomePlayerAssets.Load(), parent, bindings, playerId);
+            var player = new HomePlayer(this, actor, appearance);
+            homePlayers.Add(player);
+            return player;
+        }
+
         public void BindCloneAppearance(Zjcs.Official.CombatAppearance.AppearanceRenderer appearance,
             Component originalRenderer, ProfessionNativeSceneRenderer native)
         {
@@ -82,6 +94,7 @@ namespace Zjcs.Offline.ProfessionUI
             if (disposed) return;
             disposed = true;
             foreach (var player in new List<Player>(players)) player.Dispose();
+            foreach (var player in new List<HomePlayer>(homePlayers)) player.Dispose();
             pool?.Dispose();
             manager?.Dispose();
             textureRoutes?.Dispose();
@@ -111,6 +124,28 @@ namespace Zjcs.Offline.ProfessionUI
                 if (owner == null) return;
                 var previous = owner; owner = null;
                 previous.players.Remove(this);
+                Actor.Dispose();
+            }
+        }
+
+        public sealed class HomePlayer : IDisposable
+        {
+            private OfflineProfessionBattlePlayerResources owner;
+            public ProfessionNativeHomePlayerActor Actor { get; }
+            public OfflineProfessionAppearanceBindings Appearance { get; }
+            internal HomePlayer(OfflineProfessionBattlePlayerResources owner, ProfessionNativeHomePlayerActor actor,
+                OfflineProfessionAppearanceBindings appearance)
+            { this.owner = owner; Actor = actor; Appearance = appearance; }
+            public void RefreshAppearance()
+            {
+                if (owner == null) throw new ObjectDisposedException(nameof(HomePlayer));
+                Appearance.Refresh(AppearanceOperateSource.Normal);
+            }
+            public void Dispose()
+            {
+                if (owner == null) return;
+                var previous = owner; owner = null;
+                previous.homePlayers.Remove(this);
                 Actor.Dispose();
             }
         }

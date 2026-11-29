@@ -24,6 +24,7 @@ namespace Zjcs.Offline.ProfessionUI
         private ProfessionNativeSceneRendererSettings settings;
         private TextAsset appliedHierarchy;
         private TextAsset portraitHierarchy;
+        private TextAsset homeHierarchy;
         private string independentAnimationNode;
         private readonly Dictionary<Material, Material> replacements = new Dictionary<Material, Material>();
         public ScriptableObject skeletonDataAsset { get; set; }
@@ -70,6 +71,15 @@ namespace Zjcs.Offline.ProfessionUI
             resources = catalog;
         }
 
+        public void ConfigureHome(ProfessionNativeSceneAppearanceResources catalog, TextAsset hierarchy)
+        {
+            if (!hierarchy) throw new ArgumentNullException(nameof(hierarchy));
+            if (State != null) throw new InvalidOperationException("Configure the original Home model before initializing its skeleton.");
+            Configure(catalog);
+            _ = ProfessionNativeSceneRendererSettings.LoadHome(hierarchy);
+            homeHierarchy = hierarchy;
+        }
+
         public void ConfigurePortrait(ProfessionNativeSceneAppearanceResources catalog, TextAsset hierarchy)
         {
             if (!hierarchy) throw new ArgumentNullException(nameof(hierarchy));
@@ -97,10 +107,11 @@ namespace Zjcs.Offline.ProfessionUI
             var asset = skeletonDataAsset as ProfessionNativeSceneCharacterAsset;
             if (!asset) throw new NotSupportedException("The native scene renderer requires a verified current scene character asset.");
             resources.FindModel(asset);
-            var hierarchy = portraitHierarchy ? portraitHierarchy : asset.Hierarchy;
+            var hierarchy = homeHierarchy ? homeHierarchy : portraitHierarchy ? portraitHierarchy : asset.Hierarchy;
             if (appliedHierarchy && appliedHierarchy != hierarchy)
                 throw new NotSupportedException("Rebuild the original scene hierarchy before switching to a different renderer prefab.");
-            var nextSettings = independentAnimationNode != null ? ProfessionNativeSceneRendererSettings.LoadAnimation(hierarchy, independentAnimationNode)
+            var nextSettings = homeHierarchy ? ProfessionNativeSceneRendererSettings.LoadHome(hierarchy)
+                : independentAnimationNode != null ? ProfessionNativeSceneRendererSettings.LoadAnimation(hierarchy, independentAnimationNode)
                 : portraitHierarchy ? ProfessionNativeSceneRendererSettings.LoadPortrait(hierarchy)
                 : ProfessionNativeSceneRendererSettings.Load(hierarchy);
             var next = new ProfessionNativeAppearanceSkeleton(asset.Data);

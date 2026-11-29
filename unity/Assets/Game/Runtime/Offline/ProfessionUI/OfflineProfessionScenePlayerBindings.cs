@@ -42,6 +42,16 @@ namespace Zjcs.Offline.ProfessionUI
         }
 
         public int BindTree(GameObject root)
+            => BindTree(root, Current.PlayerPhase.Game, AppendSkinType.Game, null, LoadAnimator);
+
+        public int BindHomeTree(GameObject root, TextAsset hierarchy, Func<string, RuntimeAnimatorController> loadAnimator)
+        {
+            if (!hierarchy || loadAnimator == null) throw new ArgumentNullException(nameof(hierarchy));
+            return BindTree(root, Current.PlayerPhase.Home, AppendSkinType.Home, hierarchy, loadAnimator);
+        }
+
+        private int BindTree(GameObject root, Current.PlayerPhase phase, AppendSkinType append,
+            TextAsset hierarchy, Func<string, RuntimeAnimatorController> loadAnimator)
         {
             if (!root) throw new ArgumentNullException(nameof(root));
             bound.RemoveWhere(value => !value);
@@ -50,7 +60,7 @@ namespace Zjcs.Offline.ProfessionUI
             {
                 if (bound.Contains(appearance)) continue;
                 if (appearance.gameObject.activeInHierarchy)
-                    throw new InvalidOperationException("Bind the original Game player before activation.");
+                    throw new InvalidOperationException("Bind the original player before activation.");
                 var native = appearance.GetComponent<ProfessionNativeSceneRenderer>();
                 var animation = appearance.GetComponent<ProfessionNativeSceneAppearance>();
                 var character = appearance.GetComponent<Current.AppearanceCharacter>();
@@ -58,9 +68,9 @@ namespace Zjcs.Offline.ProfessionUI
                 var animator = appearance.GetComponent<Animator>();
                 if (!native || !animation || !character || !handler || !animator
                     || appearance.Animator != animator || appearance.AnimController
-                    || appearance.AppearanceCharacter != character || appearance.PlayerPhase != Current.PlayerPhase.Game
-                    || appearance.AppendSkinType != AppendSkinType.Game)
-                    throw new InvalidOperationException("Bind the original Game model's serialized component graph.");
+                    || appearance.AppearanceCharacter != character || appearance.PlayerPhase != phase
+                    || appearance.AppendSkinType != append)
+                    throw new InvalidOperationException("Bind the original model's serialized component graph.");
                 if (native.State != null || native.skeletonDataAsset)
                     throw new InvalidOperationException("Bind the original player before initializing its skeleton.");
                 var references = JsonUtility.FromJson<AppearanceReferences>(JsonUtility.ToJson(animation));
@@ -70,7 +80,8 @@ namespace Zjcs.Offline.ProfessionUI
                     || partReferences.mSkeletonRenderer != native || !partReferences.mSlot
                     || partReferences.mSlot.parent != native.transform)
                     throw new InvalidOperationException("Original Game appearance resource or part references are incomplete.");
-                native.Configure(resources);
+                if (phase == Current.PlayerPhase.Home) native.ConfigureHome(resources, hierarchy);
+                else native.Configure(resources);
                 var bindings = new OfflineProfessionSceneAppearanceBindings(resources, native, manager, parts.Config);
                 handler.ConfigureParts(parts);
                 handler.ConfigureRenderer(native, partReferences.mSlot, pool,
@@ -83,7 +94,7 @@ namespace Zjcs.Offline.ProfessionUI
                     native.ApplyPlayerSkinPose(animator);
                 });
                 appearance.ConfigurePlayerAppearance(player);
-                appearance.ConfigureAnimatorResources(path => LoadAnimator(path), LoadAnimator);
+                appearance.ConfigureAnimatorResources(path => loadAnimator(path), loadAnimator);
                 bound.Add(appearance); added++;
             }
             return added;

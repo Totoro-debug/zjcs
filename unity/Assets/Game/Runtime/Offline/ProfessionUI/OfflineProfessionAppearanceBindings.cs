@@ -75,7 +75,12 @@ namespace Zjcs.Offline.ProfessionUI
             var sex = (Sex)player.Wardrobe.Sex;
             var profession = (Official.ProfessionUI.Profession)player.Wardrobe.Profession;
             if (profession == Official.ProfessionUI.Profession.None)
+            {
+                // The original setter runs when a weapon is selected. A new
+                // Home character has no weapon, so do not synthesize its wand branch.
+                if (player.InitialWeaponType == 0) return;
                 skinDefaults.SetInitialWeaponSkin(sex, profession, candidate, player.InitialWeaponType, _ => { });
+            }
             else
                 skinDefaults.SetProfessionDefaultSkin(sex, profession, candidate, profession,
                     AppearanceOperateSource.Normal, _ => { });

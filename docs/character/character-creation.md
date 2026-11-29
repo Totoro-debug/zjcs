@@ -10,6 +10,8 @@
 
 创角后的主线按官方剧情恢复家园修复、初始武器、首次穿装备、首次装技能及进入初始岛的引导；删除自定义职业选择页与创建完成菜单。剧情图、分支、对白及奖励见[初始主线来源](../../assets/reference/character-creation/initial-mainline-source-manifest.json)，对白语音见[运行资源来源](../../assets/reference/character-creation/initial-mainline-runtime-source-manifest.json)，家园角色动作及场景绑定见[动作来源](../../assets/reference/character-creation/home-forced-story-actions-source-manifest.json)，模型层级及 Animator 见[原生模型来源](../../assets/reference/character-creation/home-actor-models-source-manifest.json)、[控制器来源](../../assets/reference/character-creation/home-animators-source-manifest.json)；原始模型演出、运行接入与完整流程验证仍未完成。
 
+家园玩家模型复用正式角色的外观、骨骼、材质与部件服务，保留官方家园阶段、层间深度、离屏更新及倒地、起身动作覆盖；见[家园模型绑定](../../assets/reference/character-creation/home-native-player-source-manifest.json)。
+
 创角界面、试穿品质底框与遮罩、外观分组及细节选项图标从项目固定来源迁移，保留官方 Sprite 的完整矩形、网格、UV、完整图集和贴图采样设置。创角、外观编辑、确认框及试穿控件布局按固定来源恢复，保留安全区、网格及变换参数；动画与音频沿各自来源凭据继续迁移。
 
 职业展示、头像与战斗的外观配置及皮肤、染色数据统一使用固定来源，保留原始预设、数据顺序和客户端解析规则；见[外观配置](../../assets/reference/profession-ui/appearance-config-source-manifest.json)及[数据表来源](../../assets/reference/profession-ui/appearance-tables-source-manifest.json)。
@@ -46,4 +48,4 @@
 
 开场地面溶解的 Windows shader 适配方案仍待确认。
 
-开场剧情的 `StoryStun` 动作仍待按官方实现迁移，完整创角流程验证尚未通过。
+连续主线、家园引导与初始岛衔接仍待完整游玩验证。

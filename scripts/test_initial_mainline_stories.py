@@ -124,6 +124,20 @@ class InitialMainlineSourceTests(unittest.TestCase):
                     clip, = [row for row in receipt['objects'] if row['type'] == 'AnimationClip' and row['name'] == node['_clipName']]
                     self.assertEqual(clip['source']['path_id'], str(node['AnimationClip']['m_PathID']))
 
+    def test_native_home_model_binding_identity(self):
+        receipt = json.loads((ROOT / 'assets/reference/character-creation/home-native-player-source-manifest.json').read_bytes())
+        self.assertEqual(receipt['manifest'], json.loads((ROOT / 'official-source.json').read_bytes())['active'])
+        for path, digest in {**receipt['inputs'], **receipt['outputs']}.items():
+            with self.subTest(path=path):
+                self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
+        source = json.loads((ROOT / 'unity/Assets/Official/Home/Source/PlayerModel_Home-source.json').read_bytes())
+        root, part_slot = source['nodes']
+        self.assertEqual((root['name'], part_slot['name']), ('PlayerModel_Home', 'PartSlot'))
+        animator, = [row for row in root['components'] if row['type'] == 'Animator']
+        self.assertEqual(str(animator['fields']['m_Controller']['m_PathID']), receipt['root_source']['source']['path_id'])
+        self.assertEqual(receipt['root_source']['type'], 'AnimatorOverrideController')
+        self.assertEqual(receipt['tag_manager']['tags'][18], 'Character')
+
 
 if __name__ == '__main__':
     unittest.main()
