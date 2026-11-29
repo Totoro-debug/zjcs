@@ -93,6 +93,8 @@ public static class FirstPromotionGrowthHarness
         }
         return "First-promotion growth passed: "+values+" original entity comparisons; "+passives
             +" original passive comparisons; "+missing+" absent-row checks; "+independent
-            +" independent-result checks. 104 items, 383 entities, 34 ranks, 40 subranks. Scheduling and presentation remain outside this check.";
+            +" independent-result checks. "+root.GetProperty("skills").GetArrayLength()+" items, "
+            +root.GetProperty("configured_entity_ids").GetArrayLength()+" entities, "+ranks.Length
+            +" ranks. Scheduling and presentation remain outside this check.";
     }
 }

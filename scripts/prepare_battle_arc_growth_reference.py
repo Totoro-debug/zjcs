@@ -116,7 +116,21 @@ def generate():
                       'public Dictionary<PropType, long> ScaleProps(IReadOnlyDictionary',
                       'public void ScaleSrcProps(', 'public double Long2Double(long val)'):
         parts.append(original.method('BattleFormulaHandler', signature))
-    parts.extend(['} public static class Formula {', original.method('Formula', 'public static double Long2Double(long val)'), '}}'])
+    closing = '} public static class Formula {'
+    if 'private void CalcSkillProps(int rankPropId,' in original.original('BattleFormulaHandler'):
+        parts.append(original.method('BattleFormulaHandler', 'private readonly struct MergePropsVisitor('))
+        parts.append(original.method('BattleFormulaHandler', 'private void CalcSkillProps(int rankPropId,'))
+        parts.append(original.method('BattleFormulaHandler', 'public void MergePropsInPlace(Dictionary<PropType, long> dest, IReadOnlyDictionary<PropType, long>'))
+        # Pooling and dictionary storage are local boundaries; the visitors and
+        # arithmetic are the unmodified selected official implementations.
+        closing = ('}' + original.original('IPropVisitor').replace('namespace Common;', '')
+                   + 'public class PropDictionaryForCustom : Dictionary<PropType,long> {}'
+                   + 'public static class ListPool<T> { public static List<T> Rent()=>new List<T>();'
+                   + 'public static void Return(List<T> value){value.Clear();} }'
+                   + 'public static class PropEnumerationExtensions {'
+                   + original.method('PropEnumerationExtensions', 'public static void VisitProps<TVisitor>(')
+                   + '} public static class Formula {')
+    parts.extend([closing, original.method('Formula', 'public static double Long2Double(long val)'), '}}'])
     return '\n'.join(parts)
 
 

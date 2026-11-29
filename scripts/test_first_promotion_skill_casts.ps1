@@ -1,3 +1,4 @@
+param([int[]]$RulePackItems = @())
 . (Join-Path $PSScriptRoot 'combat_sources.ps1')
 $ErrorActionPreference='Stop'
 Add-Type -Path (Get-FightCombatSources)
@@ -8,6 +9,11 @@ $skillProof=Get-Content (Join-Path $root 'unity/Assets/Official/Combat/skill-rul
 $battleProof=Get-Content (Join-Path $root 'unity/Assets/Official/Combat/battle-rules-source-manifest.json') -Raw | ConvertFrom-Json
 $rulesProof=Get-Content (Join-Path $root 'unity/Assets/Official/Combat/rules-source-manifest.json') -Raw | ConvertFrom-Json
 $catalog=[Zjcs.Combat.Official.FightOfficialCombatCatalog]::Load((Read-Input 'skill-rules'),$skillProof.output_sha256,$skillProof.manifest,(Read-Input 'battle-rules'),$battleProof.output_sha256,$battleProof.manifest)
+foreach ($item in $RulePackItems) {
+    $pack=Join-Path $root "unity/Assets/Game/Resources/Combat/SkillRules/$item.json"
+    $proof=Get-Content ($pack -replace '\.json$','-source-manifest.json') -Raw|ConvertFrom-Json
+    $catalog.ApplySkillRulePack([IO.File]::ReadAllText($pack),$proof.output_sha256,$proof.manifest)
+}
 $items=[Zjcs.Combat.Official.FightOfficialSkillItemCatalog]::Load((Read-Input 'rules'),$rulesProof.output_sha256,$rulesProof.manifest)
 $formula=$catalog.CreateDamageFormula((Read-Input 'rules'),$rulesProof.output_sha256,$rulesProof.manifest)
 $rules=Read-Input 'rules' | ConvertFrom-Json
