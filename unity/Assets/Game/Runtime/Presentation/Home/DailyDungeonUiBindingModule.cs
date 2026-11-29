@@ -324,25 +324,11 @@ namespace Zjcs.Presentation.Home
             if (npcAdventureRewards == null) LoadBinding("GameEndPanelNpcAdventure");
             var item = npcAdventureRewards?.SingleOrDefault(value => value.itemId == itemId)
                 ?? throw new InvalidOperationException("Official NPC Adventure reward binding is missing: " + itemId);
-            Transform content = root.transform.Find("Content");
-            Image quality = content?.Find("QualityImg")?.GetComponent<Image>();
-            Image icon = content?.Find("mask/icon")?.GetComponent<Image>();
-            Transform countRoot = content?.Find("BgCountText");
-            TMP_Text countText = countRoot?.Find("CountText")?.GetComponent<TMP_Text>();
-            if (!quality || !icon || !countRoot || !countText)
-                throw new InvalidOperationException("Original NPC Adventure ItemIcon hierarchy is incomplete.");
-            quality.sprite = Zjcs.Offline.Progression.OfficialCharacterAssetCatalog.LoadDefault()
-                .FindQualityBackgroundSprite(item.quality);
-            quality.enabled = quality.sprite != null;
-            icon.sprite = LoadBoundDungeonUiSprite(item.sprite);
-            icon.enabled = true;
-            icon.preserveAspect = true;
-            bool showCount = count > 1 && item.itemType != 110;
-            countRoot.gameObject.SetActive(showCount);
-            countText.text = showCount ? count.ToString() : string.Empty;
-            Transform bottom = content.Find("BottomText");
-            if (bottom) bottom.gameObject.SetActive(false);
-            foreach (Button button in root.GetComponentsInChildren<Button>(true)) button.interactable = false;
+            var view = root.GetComponent<DailyDungeonResultItemIconAdapter>()
+                ?? root.AddComponent<DailyDungeonResultItemIconAdapter>();
+            view.ConfigureVisuals(LoadBoundDungeonUiSprite(item.sprite),
+                Zjcs.Offline.Progression.OfficialCharacterAssetCatalog.LoadDefault()
+                    .FindQualityBackgroundSprite(item.quality), item.itemType, count, true);
         }
 
         public void Dispose()

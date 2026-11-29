@@ -352,7 +352,7 @@ namespace Zjcs.Presentation.Home
             GameObject slotPrefab = Resources.Load<GameObject>(
                 "Dungeons/UI/AwardPanelItem");
             GameObject awardIconPrefab = Resources.Load<GameObject>(
-                "Dungeons/UI/884_156692/Native/Prefabs/UI/Item/ItemAwardIcon");
+                "Dungeons/UI/ItemAwardIcon");
             GameObject itemIconPrefab = Resources.Load<GameObject>(
                 DailyDungeonResultItemIconAdapter.ResourcePath);
             if (slotPrefab == null || awardIconPrefab == null || itemIconPrefab == null)
@@ -369,7 +369,7 @@ namespace Zjcs.Presentation.Home
                 rowView.Hide();
                 GameObject awardIcon = UnityEngine.Object.Instantiate(awardIconPrefab, delay, false);
                 DungeonUiBindings.Apply(awardIcon, "ItemAwardIcon");
-                Transform anchor = Find(awardIcon.transform, "Anchor");
+                Transform anchor = awardIcon.GetComponent<Zjcs.Official.HomeAwardUI.HomeAwardIcon>()?.Anchor;
                 if (anchor == null) throw new InvalidOperationException("官方奖励条目图标挂点缺失。");
                 anchor.gameObject.SetActive(true);
                 GameObject itemIcon = UnityEngine.Object.Instantiate(itemIconPrefab, anchor, false);

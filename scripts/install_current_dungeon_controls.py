@@ -14,7 +14,7 @@ RECEIPT=ROOT/'assets/reference/dungeon-ui/current-controls-source-manifest.json'
 
 
 def install(work,refresh=False,kind='controls'):
-    if kind not in ('controls','difficulty-tabs','arena-rating','reward-slot','award-row','item-icon'):raise ValueError('Select a reviewed native control family')
+    if kind not in ('controls','difficulty-tabs','arena-rating','reward-slot','award-row','item-icon','item-award'):raise ValueError('Select a reviewed native control family')
     receipt=ROOT/('assets/reference/dungeon-ui/current-'+kind+'-source-manifest.json')
     work=work_directory(work);folder=work/('current-dungeon-'+kind);source=OfficialSource()
     proof_path=folder/'source-manifest.json';proof=json.loads(proof_path.read_bytes())
@@ -25,8 +25,11 @@ def install(work,refresh=False,kind='controls'):
     if identity(ROOT/validation['compiled_runner']['path'])!=validation['compiled_runner'] or validation['compiled_runner']['sha256']!=validation['runner']['sha256']:
         raise ValueError('Compile the exact current native-control runner')
     if proof.get('binding_generator'):verify_recorded_source(proof['binding_generator'])
+    if kind=='item-award':
+        from prepare_current_dungeon_item_award import verify_current_port
+        if proof.get('controller_compatibility')!=verify_current_port():raise ValueError('Current original award controller changed')
     recovery_record=None
-    if kind in ('award-row','item-icon'):
+    if kind in ('award-row','item-icon','item-award'):
         recovered_path=work/'current-dungeon-result-window-native/source-manifest.json';recovered=json.loads(recovered_path.read_bytes())
         if recovered['manifest']!=source.version or recovered['apk_sha256']!=source.apk_sha256:raise ValueError('Use the current recovered result-window roots')
         verify_recorded_source(recovered['generator'])
@@ -34,7 +37,7 @@ def install(work,refresh=False,kind='controls'):
             if identity(recovered_path.parent/row['output'])['sha256']!=row['output_sha256']:raise ValueError('Recovered current result-window root changed')
         recovery_record=dict(source=identity(recovered_path),generator=recovered['generator'],prefabs=recovered['prefabs'])
     binding=None
-    if kind in ('reward-slot','award-row','item-icon'):
+    if kind in ('reward-slot','award-row','item-icon','item-award'):
         binding_path=folder/'bindings-source-manifest.json';binding=json.loads(binding_path.read_bytes())
         if validation.get('bindings')!=identity(binding_path):raise ValueError('Validate the current award-slot view bindings first')
         for row in (binding['generator'],binding['mapper']):verify_recorded_source(row)
@@ -61,6 +64,7 @@ def install(work,refresh=False,kind='controls'):
         original.extend(source.prepared_path/'official-code/client-source'/(name+'.cs') for name in
             ('TipDotDailyDungeonAchievementConditionNode','TipDotDailyDungeonCanUnlockDifficultyConditionNode','TipDotDailyDungeonFreeCountCondtionNode'))
     if kind=='reward-slot':original.append(source.prepared_path/'official-code/client-source/DailyDungeonEquipAward.cs')
+    if kind=='item-award':original.append(source.prepared_path/'official-code/client-source/ItemAwardIcon.cs')
     if kind=='item-icon':original.extend(source.prepared_path/'official-code/client-source'/(name+'.cs') for name in ('ItemProgress','ItemIconAttachment'))
     if kind=='award-row':original.append(source.prepared_path/'official-code/client-source/AwardPanelItem.cs')
     if kind=='arena-rating':
@@ -78,7 +82,7 @@ def install(work,refresh=False,kind='controls'):
     if not refresh:
         canonical={}
         families=['current-room','current-window','current-fragments','current-leave','current-purchase']
-        if kind in ('difficulty-tabs','arena-rating','reward-slot','award-row','item-icon'):families.append('current-controls')
+        if kind in ('difficulty-tabs','arena-rating','reward-slot','award-row','item-icon','item-award'):families.append('current-controls')
         for name in families:
             document=json.loads((receipt.parent/(name+'-source-manifest.json')).read_bytes())
             for row in document['installed_outputs']:
@@ -101,7 +105,9 @@ def install(work,refresh=False,kind='controls'):
             if row['previous'] is None:
                 if target.exists():raise ValueError('Preserve existing control dependency: '+row['path'])
             elif identity(target)!=row['previous']:raise ValueError('Preserve another session change: '+row['path'])
-        if kind=='item-icon':
+        if kind=='item-award':
+            retire=[identity(ROOT/('unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Prefabs/UI/Item/ItemAwardIcon.prefab'+suffix)) for suffix in ('','.meta')]
+        elif kind=='item-icon':
             retire=[identity(ROOT/('unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Prefabs/UI/Item/ItemIcon.prefab'+suffix)) for suffix in ('','.meta')]
         elif kind=='award-row':
             retire=[identity(ROOT/('unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Prefabs/UI/Award/AwardPanelItem.prefab'+suffix)) for suffix in ('','.meta')]
@@ -129,6 +135,9 @@ def install(work,refresh=False,kind='controls'):
         if kind=='reward-slot':
             for name in ('DailyDungeonResultAwardSlotAdapter','DailyDungeonResultPlayerRowAdapter'):
                 code=ROOT/'unity/Assets/Game/Runtime/Presentation/Home'/(name+'.cs');runtime.extend((identity(code),identity(Path(str(code)+'.meta'))))
+        if kind=='item-award':
+            runtime.extend(validation['consumers'])
+            code=ROOT/'unity/Assets/Game/Runtime/Official/HomeAwardUI/HomeAwardIcon.cs';runtime.extend((identity(code),identity(Path(str(code)+'.meta'))))
         if kind=='item-icon':
             runtime.extend(validation['consumers'])
             for name in ('DailyDungeonResultItemIconAdapter.cs','DailyDungeonResultItemIconAdapter.Visuals.cs'):
@@ -158,6 +167,8 @@ def install(work,refresh=False,kind='controls'):
         installed['scope']='Current native settlement award-slot hierarchy, serialized local-host bindings and original show/open animation installed at a generic path. Native fields and current shared view fields, animation playback/event order and released icon callback were checked in an isolated process. The actual settlement consumer loads this generic prefab. Chest, shared item-icon and complete result-window migration remain separate.'
     if kind=='award-row':
         installed['scope']='Complete current ordinary reward-row hierarchy, typed existing AwardPanelItem port, current shared presentation bindings and original show animation installed at a generic path. Native serialized fields, actual show/hide, repeated-show guard, pool reset and rendering passed. Daily-dungeon and NPC-adventure result consumers use this generic resource and its original Show method. Shared item-icon and complete result-window migration remain separate.'
+    if kind=='item-award':
+        installed['scope']='Complete current ItemAwardIcon hierarchy, full shared HomeAwardIcon controller and original managed state references installed at a generic path. Current original controller body compatibility, typed anchor/proxy/text fields, state visibility, actual shared item consumer, pooled show/hide composition and rendering passed. Existing local dungeon and NPC-adventure hosts continue supplying their own reward data; full result-window migration remains separate.'
     if kind=='item-icon':
         installed['scope']='Complete current shared ItemIcon hierarchy and existing original progress/attachment ports installed at a generic path. Native serialized state references, shared view bindings, actual local visual consumer, count/type/preview branches, repeated refresh and rendering passed. Host data lookup remains validated by main-project compilation; complete result-window migration remains separate.'
     receipt.write_bytes((json.dumps(installed,ensure_ascii=False,indent=2)+'\n').replace('\n','\r\n').encode())
@@ -168,10 +179,10 @@ def install(work,refresh=False,kind='controls'):
     for row in installed['installed_outputs']:
         if row['path'].endswith('.prefab') and row['path'] not in existing:images['outputs'].append(row)
     image_path.write_bytes((json.dumps(images,ensure_ascii=False,indent=2)+'\n').replace('\n','\r\n').encode())
-    if kind in ('reward-slot','award-row','item-icon'):
+    if kind in ('reward-slot','award-row','item-icon','item-award'):
         for name in ('daily-dungeon-result-ui-source-manifest.json','daily-dungeon-result-bindings-source-manifest.json'):
             path=receipt.parent/name;document=json.loads(path.read_bytes())
-            document.setdefault('current_resource_replacements',{})['ItemIcon' if kind=='item-icon' else 'AwardPanelItem' if kind=='award-row' else 'DailyDungeonEndPaneAwardlItem']=receipt.relative_to(ROOT).as_posix()
+            document.setdefault('current_resource_replacements',{})['ItemAwardIcon' if kind=='item-award' else 'ItemIcon' if kind=='item-icon' else 'AwardPanelItem' if kind=='award-row' else 'DailyDungeonEndPaneAwardlItem']=receipt.relative_to(ROOT).as_posix()
             path.write_bytes((json.dumps(document,ensure_ascii=False,indent=2)+'\n').replace('\n','\r\n').encode())
     from prepare_current_dungeon_images import refresh_consumers
     refresh_consumers();print('Finalized current native control resources.',flush=True)
@@ -179,5 +190,5 @@ def install(work,refresh=False,kind='controls'):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--work',required=True,type=Path)
-    parser.add_argument('--refresh-consumers',action='store_true');parser.add_argument('--kind',choices=('controls','difficulty-tabs','arena-rating','reward-slot','award-row','item-icon'),default='controls')
+    parser.add_argument('--refresh-consumers',action='store_true');parser.add_argument('--kind',choices=('controls','difficulty-tabs','arena-rating','reward-slot','award-row','item-icon','item-award'),default='controls')
     args=parser.parse_args();install(args.work.resolve(),args.refresh_consumers,args.kind)

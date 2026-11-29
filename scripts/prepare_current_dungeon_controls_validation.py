@@ -9,8 +9,8 @@ from prepare_current_battle_hud import identity,work_directory
 
 
 def prepare(work,kind='controls'):
-    if kind not in ('controls','difficulty-tabs','arena-rating','reward-slot','award-row','item-icon'):raise ValueError('Select a reviewed native control family')
-    title={'controls':'Controls','difficulty-tabs':'DifficultyTabs','arena-rating':'ArenaRating','reward-slot':'RewardSlot','award-row':'AwardRow','item-icon':'ItemIcon'}[kind];slug=kind.replace('-','_')
+    if kind not in ('controls','difficulty-tabs','arena-rating','reward-slot','award-row','item-icon','item-award'):raise ValueError('Select a reviewed native control family')
+    title={'controls':'Controls','difficulty-tabs':'DifficultyTabs','arena-rating':'ArenaRating','reward-slot':'RewardSlot','award-row':'AwardRow','item-icon':'ItemIcon','item-award':'ItemAward'}[kind];slug=kind.replace('-','_')
     work=work_directory(work);folder=work/('current-dungeon-'+kind);project=work/'movement-effects-unity'
     (work/('dungeon-'+kind+'-result.json')).write_text(json.dumps(dict(passed=False,pending=True))+'\n',encoding='utf-8')
     receipt=folder/'source-manifest.json';proof=json.loads(receipt.read_bytes());rows={r['path']:r for r in proof['outputs']}
@@ -57,6 +57,22 @@ def prepare(work,kind='controls'):
         for assembly in assemblies:
             data=json.loads(assembly.read_bytes());data['references']=sorted(set(data['references'])|{'Zjcs.Official.BattleResultUI'})
             assembly.write_bytes((json.dumps(data,indent=2)+'\n').encode());compiled.append(identity(assembly))
+    if kind=='item-award':
+        original=ROOT/'unity/Assets/Game/Runtime/Official/HomeAwardUI'
+        for source in original.rglob('*'):
+            if not source.is_file():continue
+            target=project/source.relative_to(ROOT/'unity');target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,target)
+            runtime.append(dict(source=identity(source),compiled=identity(target)))
+        assemblies=list((project/'Assets/CurrentDungeonImageConsumers').glob('*.asmdef'))+list((project/'Assets/Editor').glob('*.asmdef'))
+        for assembly in assemblies:
+            data=json.loads(assembly.read_bytes());data['references']=sorted(set(data['references'])|{'Zjcs.Official.HomeAwardUI'})
+            assembly.write_bytes((json.dumps(data,indent=2)+'\n').encode());compiled.append(identity(assembly))
+        for relative,target_relative in (
+            ('Presentation/Home/DailyDungeonResultItemIconAdapter.Visuals.cs','Assets/CurrentDungeonImageConsumers/DailyDungeonResultItemIconAdapter.cs'),
+            ('Presentation/Home/DailyDungeonUiBindingModule.cs','Assets/CurrentDungeonImageConsumers/DailyDungeonUiBindingModule.cs'),
+        ):
+            source=ROOT/'unity/Assets/Game/Runtime'/relative;target=project/target_relative;shutil.copyfile(source,target)
+            runtime.append(dict(source=identity(source),compiled=identity(target)))
     if kind=='item-icon':
         source=ROOT/'unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonResultItemIconAdapter.Visuals.cs'
         target=project/'Assets/CurrentDungeonImageConsumers/DailyDungeonResultItemIconAdapter.cs'
@@ -71,7 +87,7 @@ def prepare(work,kind='controls'):
         source=ROOT/'unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonResultAwardSlotAdapter.cs';target=project/'Assets/CurrentDungeonImageConsumers'/source.name
         shutil.copyfile(source,target);shutil.copyfile(Path(str(source)+'.meta'),Path(str(target)+'.meta'))
         runtime.append(dict(source=identity(source),compiled=identity(target)))
-    if kind in ('reward-slot','award-row','item-icon'):
+    if kind in ('reward-slot','award-row','item-icon','item-award'):
         binding_path=folder/'bindings-source-manifest.json';binding=json.loads(binding_path.read_bytes());binding_proof=identity(binding_path)
         source=ROOT/binding['output']['staged']['path'];target=project/Path(binding['output']['path']).relative_to('unity')
         if identity(source)!=binding['output']['staged']:raise ValueError('Current award-slot bindings changed')
@@ -132,10 +148,10 @@ def prepare(work,kind='controls'):
     (project/('Assets/Editor/CurrentDungeon'+title+'Validation.cs')).write_text(text,encoding='utf-8')
     (folder/'validation-inputs.json').write_text(json.dumps(dict(source=identity(receipt),generator=identity(Path(__file__).resolve()),editor=identity(editor),runner=identity(runner),
         compiled_runner=identity(target),runtime=runtime,outputs=compiled,aliases=aliases,reference=reference,native_host_context=host_context,bindings=binding_proof,
-        consumers=[identity(ROOT/'unity/Assets/Game/Runtime/Presentation/Home'/name) for name in (('DailyDungeonResultPanelAdapter.cs','HomeHudView.NpcAdventureBattle.cs') if kind=='award-row' else ('DailyDungeonResultItemIconAdapter.cs','DailyDungeonResultPlayerRowAdapter.cs','DailyDungeonResultPanelAdapter.cs','HomeHudView.NpcAdventureBattle.cs','HomeHudView.Dungeons.cs'))] if kind in ('award-row','item-icon') else []),indent=2)+'\n',encoding='utf-8')
+        consumers=[identity(ROOT/'unity/Assets/Game/Runtime/Presentation/Home'/name) for name in (('DailyDungeonResultPanelAdapter.cs','HomeHudView.NpcAdventureBattle.cs') if kind=='award-row' else ('DailyDungeonUiBindingModule.cs','DailyDungeonResultItemIconAdapter.cs','DailyDungeonResultPlayerRowAdapter.cs','DailyDungeonResultPanelAdapter.cs','HomeHudView.NpcAdventureBattle.cs','HomeHudView.Dungeons.cs'))] if kind in ('award-row','item-icon','item-award') else []),indent=2)+'\n',encoding='utf-8')
     print('Prepared current native controls:',len(fixture['prefabs']),'prefabs;',len(compiled),'dependencies.',flush=True)
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--work',required=True,type=Path)
-    parser.add_argument('--kind',choices=('controls','difficulty-tabs','arena-rating','reward-slot','award-row','item-icon'),default='controls');args=parser.parse_args();prepare(args.work.resolve(),args.kind)
+    parser.add_argument('--kind',choices=('controls','difficulty-tabs','arena-rating','reward-slot','award-row','item-icon','item-award'),default='controls');args=parser.parse_args();prepare(args.work.resolve(),args.kind)

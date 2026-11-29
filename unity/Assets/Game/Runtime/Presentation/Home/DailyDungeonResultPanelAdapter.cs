@@ -270,14 +270,14 @@ namespace Zjcs.Presentation.Home
             if (!rowView) throw new InvalidOperationException("The current native award-row view is missing.");
             rowView.Hide();
             GameObject awardIconPrefab = Resources.Load<GameObject>(
-                "Dungeons/UI/884_156692/Native/Prefabs/UI/Item/ItemAwardIcon");
+                "Dungeons/UI/ItemAwardIcon");
             GameObject itemIconPrefab = Resources.Load<GameObject>(
                 DailyDungeonResultItemIconAdapter.ResourcePath);
             if (awardIconPrefab == null || itemIconPrefab == null)
                 throw new InvalidOperationException("Original daily dungeon reward item prefabs are missing.");
             GameObject awardIcon = UnityEngine.Object.Instantiate(awardIconPrefab, delay, false);
             uiBindings.Apply(awardIcon, "ItemAwardIcon");
-            Transform anchor = FindPath(awardIcon.transform, "Anchor");
+            Transform anchor = awardIcon.GetComponent<Zjcs.Official.HomeAwardUI.HomeAwardIcon>()?.Anchor;
             if (anchor == null) throw new InvalidOperationException("Original item award anchor is missing.");
             anchor.gameObject.SetActive(true);
             GameObject icon = UnityEngine.Object.Instantiate(itemIconPrefab, anchor, false);
