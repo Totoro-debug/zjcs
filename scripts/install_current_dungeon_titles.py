@@ -12,6 +12,22 @@ from conversion_provenance import verify_recorded_source
 from prepare_current_battle_hud import identity,work_directory
 
 
+def refresh_language_receipt(proof,receipt):
+    updates={r['path']:r for r in proof['outputs']}
+    retired={r['path']for r in proof['retired_language_files']}
+    previous=ROOT/'assets/reference/official-map/map13-language-code-source-manifest.json';data=json.loads(previous.read_bytes())
+    data['rawfiles']=json.loads((ROOT/'unity/Assets/Official/World/Map/13/Source/native-label-language.json').read_bytes())['files']
+    def refresh(value):
+        if isinstance(value,dict):
+            if value.get('path')in updates and 'sha256'in value:value['sha256']=updates[value['path']]['sha256']
+            for child in value.values():refresh(child)
+        elif isinstance(value,list):
+            for child in value:refresh(child)
+    refresh(data);data['outputs']=[row for row in data['outputs']if row['path']not in retired]
+    data['current_shared_localization']=receipt.relative_to(ROOT).as_posix()
+    previous.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+
+
 def install(work):
     work=work_directory(work);folder=work/'current-dungeon-titles';source=OfficialSource()
     proof=json.loads((folder/'source-manifest.json').read_bytes());validation=json.loads((folder/'validation-inputs.json').read_bytes())
@@ -52,15 +68,18 @@ def install(work):
         if row['path']in updates:images['outputs'][i]=updates[row['path']]
     images['current_title_bindings']=receipt.relative_to(ROOT).as_posix()
     image_path.write_text(json.dumps(images,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    previous=ROOT/'assets/reference/official-map/map13-language-code-source-manifest.json';data=json.loads(previous.read_bytes())
-    for row in data['outputs']:
-        if row['path']in updates:row['sha256']=updates[row['path']]['sha256']
-    data['outputs']=[row for row in data['outputs']if row['path']not in {r['path']for r in retired}]
-    data['current_shared_localization']=receipt.relative_to(ROOT).as_posix()
-    previous.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    refresh_language_receipt(proof,receipt)
     print('Installed current titles/shared localization; superseded language rawfiles removed without copies.',flush=True)
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--work',required=True,type=Path)
-    install(parser.parse_args().work.resolve())
+    parser.add_argument('--refresh-language-receipt',action='store_true');args=parser.parse_args()
+    if args.refresh_language_receipt:
+        receipt=ROOT/'assets/reference/dungeon-ui/current-titles-source-manifest.json';proof=json.loads(receipt.read_bytes())
+        for row in proof['outputs']:
+            if identity(ROOT/row['path'])!=row:raise ValueError('Preserve independently changed current title/localization outputs')
+        refresh_language_receipt(proof,receipt)
+        proof['metadata_refresh']=dict(generator=identity(Path(__file__).resolve()),operation='Current rawfile/evidence provenance refresh; installed runtime payloads are unchanged.')
+        receipt.write_text(json.dumps(proof,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    else:install(args.work.resolve())
