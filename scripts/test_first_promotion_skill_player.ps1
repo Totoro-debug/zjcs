@@ -20,7 +20,8 @@ param(
     [switch]$PortableFlameReplacement,
     [switch]$PortableFlameAllyMovement,
     [switch]$PortableFlameEnemyEntry,
-    [switch]$FighterHpSecrets
+    [switch]$FighterHpSecrets,
+    [switch]$VoidBlessingCure
 )
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'unity_internal_display.ps1')
@@ -50,7 +51,7 @@ if ($ThirdProfession) {
 }
 if ((-not $ThirdProfession -and ($scope.Count -ne 104 -or $active.Count -ne 57)) -or
     ($ThirdProfession -and ($scope.Count -ne 40 -or $active.Count -ne 20))) { throw 'Review the original profession skill scope.' }
-if (@($AirCombo,$ActionInvisible,$SummonLife,$DarkStatus,$MoveScopeColdScene,$HitScopeColdScene,$PortableFlameLife,$SunsetSwordSound,$FighterHpSecrets | Where-Object { $_ }).Count -gt 1) { throw 'Select one isolated status diagnostic.' }
+if (@($AirCombo,$ActionInvisible,$SummonLife,$DarkStatus,$MoveScopeColdScene,$HitScopeColdScene,$PortableFlameLife,$SunsetSwordSound,$FighterHpSecrets,$VoidBlessingCure | Where-Object { $_ }).Count -gt 1) { throw 'Select one isolated status diagnostic.' }
 if ($AllStatusViews -and -not $DarkStatus) { throw 'All original status views require the isolated dark-status host.' }
 if ($ColdStatusScene -and (-not $DarkStatus -or $AllStatusViews)) { throw 'Cold status scene requires the isolated dark-status lifecycle without the all-view probe.' }
 if ($ColdSummonScene -and (-not $SummonLife -or $ColdStatusScene)) { throw 'Cold summon scene requires the original summon lifespan diagnostic.' }
@@ -59,7 +60,10 @@ if ($PortableFlameMovement -and (-not $PortableFlameLife -or $PortableFlameColdS
 if ($PortableFlameReplacement -and (-not $PortableFlameLife -or $PortableFlameColdScene -or $PortableFlameMovement)) { throw 'Replacing fire rings require their own two-caster lifecycle.' }
 if ($PortableFlameAllyMovement -and -not $PortableFlameReplacement) { throw 'Ally-held movement requires the original two-caster lifecycle.' }
 if ($PortableFlameEnemyEntry -and (-not $PortableFlameLife -or $PortableFlameMovement -or $PortableFlameReplacement -or $PortableFlameColdScene)) { throw 'Enemy entry requires its own original fire-ring lifecycle.' }
-if ($ItemIds.Count -eq 0) { $ItemIds = if ($FighterHpSecrets) { @(10008) } elseif ($SunsetSwordSound) { @(10053) } elseif ($PortableFlameLife) { @(10061) } elseif ($AirCombo) { @(10006,10009,10052) } elseif ($ActionInvisible) { @(10025,10058) } elseif ($SummonLife) { @(10019,10025,10058) } elseif ($MoveScopeColdScene) { @(10029,10055) } elseif ($HitScopeColdScene) { @(10072) } elseif ($DarkStatus) { @(10029) } else { $active } }
+if ($ItemIds.Count -eq 0) { $ItemIds = if ($VoidBlessingCure) { @(10060,10127) } elseif ($FighterHpSecrets) { @(10008) } elseif ($SunsetSwordSound) { @(10053) } elseif ($PortableFlameLife) { @(10061) } elseif ($AirCombo) { @(10006,10009,10052) } elseif ($ActionInvisible) { @(10025,10058) } elseif ($SummonLife) { @(10019,10025,10058) } elseif ($MoveScopeColdScene) { @(10029,10055) } elseif ($HitScopeColdScene) { @(10072) } elseif ($DarkStatus) { @(10029) } else { $active } }
+if ($VoidBlessingCure -and ($ThirdProfession -or @($ItemIds | Where-Object { $_ -notin @(10060,10127) }).Count -gt 0)) {
+    throw 'The wounded blessing diagnostic requires original 10060/10127.'
+}
 if ($FighterHpSecrets -and @($ItemIds | Where-Object { $_ -ne 10008 }).Count -gt 0) {
     throw 'The combined HP-secret fixture requires the original warrior profile 10008.'
 }
@@ -96,6 +100,7 @@ $settings = @{
     ZJCS_GRAPH_CAPABILITY_ACCEPTANCE = '10600'
     ZJCS_BATTLE_INPUT_AUTOMATION = '1'
     ZJCS_FIGHTER_HP_SECRETS = $(if ($FighterHpSecrets) { '1' } else { $null })
+    ZJCS_VOID_BLESSING_CURE_ACCEPTANCE = $(if ($VoidBlessingCure) { '1' } else { $null })
     ZJCS_FIRST_PROMOTION_SKILL = ''
     ZJCS_DIRECTIONAL_SKILL_FACING = ''
     ZJCS_VALIDATION_DIR = ''
@@ -160,6 +165,10 @@ try {
             }
         }
         if ((-not $nativeResultFallback) -and ($process.ExitCode -ne 0 -or -not $result.passed)) { throw "Player failed for $item $direction : $($result.error) ($run)" }
+        if ($VoidBlessingCure -and (-not (Test-Path -LiteralPath (Join-Path $run 'void-blessing-cure.json')) -or
+            -not (Select-String -LiteralPath (Join-Path $run 'player.log') -SimpleMatch '[Void blessing cure] Original wounded self-cure, authored timing, source and checkpoint passed.'))) {
+            throw "Original wounded blessing assertions did not complete: $run"
+        }
         if ($item -eq 10017 -and -not (Select-String -LiteralPath (Join-Path $run 'player.log') -SimpleMatch '[Water thread] Original 10690 -> 10970/10971/10972, water damage, 10973 pull and checkpoint passed.')) {
             throw "Original 10017 child damage/pull/checkpoint assertions did not complete: $run"
         }

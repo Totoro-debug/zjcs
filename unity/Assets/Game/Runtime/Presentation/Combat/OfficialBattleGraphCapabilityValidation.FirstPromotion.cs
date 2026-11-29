@@ -290,6 +290,12 @@ namespace Zjcs.Presentation.Combat
                 player.Statuses.Add(passive);
             }
             if (skill.SkillType == 3) player.Hp = player.Turn.Hp = player.MaxHp / 2;
+            if (Environment.GetEnvironmentVariable("ZJCS_VOID_BLESSING_CURE_ACCEPTANCE") == "1")
+            {
+                Require(itemId == 10060 || itemId == 10127,
+                    "The wounded blessing diagnostic requires original 10060/10127.");
+                player.Hp = player.Turn.Hp = player.MaxHp / 5;
+            }
             if (itemId == 10032)
             {
                 var ally = JsonUtility.FromJson<FightBattleUnitState>(JsonUtility.ToJson(enemy));
@@ -414,6 +420,28 @@ namespace Zjcs.Presentation.Combat
             ObserveHitPassiveStep(checkpoint, step);
             var player = checkpoint.Units.Single(unit => unit.Id == 1);
             var cast = step.SkillCasts.Single(value => value.ActorId == player.Id && value.Slot == 0);
+            if (Environment.GetEnvironmentVariable("ZJCS_VOID_BLESSING_CURE_ACCEPTANCE") == "1")
+            {
+                int childId = firstPromotionItemId == 10060 ? 11620 : 12733;
+                float cureDelay = firstPromotionItemId == 10060 ? .3f : .4933f;
+                var child = step.SkillCasts.Single(value => value.SkillEntityId == childId);
+                var cure = step.DamageEvents.Single(value => value.SkillEntityId == childId && value.IsCure);
+                var blessing = player.Statuses.Single(value => value.ClassId == 24190);
+                Require(child.ActorId == player.Id && child.Slot < 0
+                    && cure.SourceId == player.Id && cure.TargetId == player.Id
+                    && cure.Damage > 0 && cure.AfterHp - cure.BeforeHp == cure.Damage
+                    && Math.Abs(cure.Delay - cast.Delay - cureDelay) < .0001f
+                    && blessing.CreatorId == player.Id && blessing.ApplyingSkillItemId == firstPromotionItemId
+                    && blessing.SourceSkillRank == 2 && blessing.SourceSkillLevel == 20
+                    && player.MaxHp > 5000000,
+                    "Original wounded blessing lost its self-cure, authored timing or inherited source.");
+                string saved = FightBattleCheckpointSerializer.Save(checkpoint);
+                Require(FightBattleCheckpointSerializer.Save(FightBattleCheckpointSerializer.Load(saved)) == saved,
+                    "Wounded blessing checkpoint changed after reload.");
+                System.IO.File.WriteAllText(System.IO.Path.Combine(
+                    Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR"), "void-blessing-cure.json"), saved);
+                Debug.Log("[Void blessing cure] Original wounded self-cure, authored timing, source and checkpoint passed.");
+            }
             if (Environment.GetEnvironmentVariable("ZJCS_AUTO_START_ACTIVE") == "1")
             {
                 var slot = player.SkillState.Slots.Single(value => value.Slot == 0);
