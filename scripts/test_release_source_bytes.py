@@ -16,6 +16,7 @@ class ReleaseSourceBytesTests(unittest.TestCase):
         self.source = Path(self.temporary.name) / 'source'
         self.quality_path = 'unity/Assets/Game/Resources/Combat/battle-skill-qualities.json'
         self.quality_bytes = b'{"manifest":"911_156995","items":[{"itemId":10078,"quality":2}]}\r\n'
+        self.write(self.quality_path, self.quality_bytes)
         gradient = b'{}\n'
         self.write('unity/Assets/Official/Skills/skill-quality-gradient.json', gradient)
         self.write_json('unity/Assets/Official/Skills/source-manifest.json', {
@@ -32,6 +33,14 @@ class ReleaseSourceBytesTests(unittest.TestCase):
         self.write(self.graphic_path, self.graphic_bytes.replace(b'\r\n', b'\n'))
         self.write_json('unity/Assets/Game/Resources/Combat/battle-hud-graphic-bindings-source-manifest.json', {
             'manifest': '854_156383', 'output_sha256': self.digest(self.graphic_bytes)})
+        self.hud_path = 'unity/Assets/Official/Combat/HUD/panels-runtime.json'
+        self.hud_bytes = b'{"manifest":"854_156383","panels":[1,2]}\r\n'
+        original = b'{"panels":2}\n'
+        self.write('unity/Assets/Official/Combat/HUD/panels.json', original)
+        self.write(self.hud_path, self.hud_bytes.replace(b'\r\n', b'\n'))
+        self.write_json('unity/Assets/Official/Combat/HUD/panels-runtime-source-manifest.json', {
+            'source_path': 'Assets/Official/Combat/HUD/panels.json', 'source_sha256': self.digest(original),
+            'output_path': 'Assets/Official/Combat/HUD/panels-runtime.json', 'output_sha256': self.digest(self.hud_bytes)})
 
     @staticmethod
     def digest(raw):
@@ -45,11 +54,12 @@ class ReleaseSourceBytesTests(unittest.TestCase):
     def write_json(self, relative, value):
         self.write(relative, json.dumps(value).encode('utf8'))
 
-    def test_archived_quality_payload_recovers_exact_receipted_bytes(self):
+    def test_archived_combat_payloads_recover_exact_receipted_bytes(self):
         self.write(self.quality_path, self.quality_bytes.replace(b'\r\n', b'\n'))
         prepare(self.source)
         self.assertEqual((self.source / self.quality_path).read_bytes(), self.quality_bytes)
         self.assertEqual((self.source / self.graphic_path).read_bytes(), self.graphic_bytes)
+        self.assertEqual((self.source / self.hud_path).read_bytes(), self.hud_bytes)
         prepare(self.source)
         self.assertEqual((self.source / self.quality_path).read_bytes(), self.quality_bytes)
 
@@ -59,6 +69,13 @@ class ReleaseSourceBytesTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Source bytes cannot be recovered'):
             prepare(self.source)
         self.assertEqual((self.source / self.quality_path).read_bytes(), changed)
+
+    def test_changed_hud_content_is_rejected_without_rewriting_it(self):
+        changed = self.hud_bytes.replace(b'[1,2]', b'[1,3]')
+        self.write(self.hud_path, changed)
+        with self.assertRaisesRegex(ValueError, 'Source bytes cannot be recovered'):
+            prepare(self.source)
+        self.assertEqual((self.source / self.hud_path).read_bytes(), changed)
 
 
 if __name__ == '__main__':

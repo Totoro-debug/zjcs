@@ -44,6 +44,9 @@ def prepare(source):
         relative = 'Assets/Game/Resources/Combat/' + name
         data = json.loads((project / (relative + '-source-manifest.json')).read_bytes())
         add(relative + '.json', data['output_sha256'])
+    hud = json.loads((project / 'Assets/Official/Combat/HUD/panels-runtime-source-manifest.json').read_bytes())
+    for name in ('source', 'output'):
+        add(hud[name + '_path'], hud[name + '_sha256'])
     ui = json.loads((source / 'assets/reference/skill-ui-native-data-source-manifest.json').read_bytes())
     for row in ui['inputs']:
         add(row['path'], row['sha256'], row['bytes'])

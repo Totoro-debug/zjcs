@@ -185,6 +185,7 @@ namespace Zjcs.Editor
             try
             {
                 PlayerSettings.SetScriptingBackend(standalone, ScriptingImplementation.Mono2x);
+                Combat.OfficialBattleSourceValidation.Run();
                 OfficialSparseShaderVariants.ValidateProgramDomains();
                 Skills.OfficialSkillRuntimeShaderBuild.Prepare();
                 string workspace = Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR");
