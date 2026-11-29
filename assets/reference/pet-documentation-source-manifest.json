@@ -280,7 +280,7 @@
   ],
   "generator": {
     "path": "scripts/prepare_pet_documentation.py",
-    "sha256": "6912d645ac6ff481191ca728dbc217eb0c74785004d4804e1536e47142c6f50f"
+    "sha256": "2720de4e81d1a4918d4515fe3832c8be547691b730eb42ca65d13d06fe96edc3"
   },
   "official_code": [
     {
@@ -958,7 +958,7 @@
   "outputs": [
     {
       "path": "docs/character/pet-catalog.md",
-      "sha256": "40f6b8bad2db693b018cef71d5d1afa66c6a6774da32053e043ce6c9e4c3c242"
+      "sha256": "bbd12c0c05baec12fd738682ba137705f5ae1344f90325175608b9e8212abc8a"
     },
     {
       "path": "docs/skills/skills-glossary.md",
@@ -994,5 +994,5 @@
       "selected_rows_sha256": "3b91724217c6c5dd84e7402eff423820a19d0c4cb0a7ff22314d4953a190351e"
     }
   ],
-  "conversion": "Decode selected source tables and Chinese strings. Preserve official wording and phase-specific skills; resolve Entry, PetEntity and PetEnergyEntry hyperlinks. Keep shared migration rows in the catalogue introduction and preserve per-pet overrides on regeneration. Acquisition describes configured candidates, not current event availability."
+  "conversion": "Decode selected source tables and Chinese strings. Preserve official wording and phase-specific skills; resolve Entry, PetEntity and PetEnergyEntry hyperlinks. Preserve maintained migration detail tables on regeneration. Acquisition describes configured candidates, not current event availability."
 }
