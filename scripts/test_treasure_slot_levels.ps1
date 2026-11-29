@@ -1,5 +1,6 @@
 param(
     [Parameter(Mandatory)][string]$ProjectPath,
+    [ValidateRange(1,120)][int]$TimeoutMinutes = 20,
     [string]$Editor = 'D:/Tool/Unity/Editor/Unity.exe',
     [string]$Python = 'D:/miniconda3/envs/comm/python.exe'
 )
@@ -84,7 +85,7 @@ $timer = [Diagnostics.Stopwatch]::StartNew()
 while (-not $process.WaitForExit(10000)) {
     (Get-Item -LiteralPath $work).LastWriteTime = Get-Date
     (Get-Item -LiteralPath (Split-Path $project)).LastWriteTime = Get-Date
-    if ($timer.Elapsed.TotalMinutes -gt 20 -or ((Test-Path -LiteralPath $log) -and
+    if ($timer.Elapsed.TotalMinutes -gt $TimeoutMinutes -or ((Test-Path -LiteralPath $log) -and
         (Select-String -LiteralPath $log -Pattern 'error CS\d+|Scripts have compiler errors' -Quiet))) {
         Stop-Process -Id $process.Id
         throw ('Treasure slot checks stopped: ' + $log)

@@ -40,6 +40,7 @@ namespace Zjcs.Offline.Progression
         private sealed class MergeProduct { public int ItemId; public Condition Condition; }
         private sealed class Payload
         {
+            public int SandsOfTimeItemId;
             public S.SystemLevelLimitInfo[] Limits;
             public S.SystemLevelGapLimitInfo[] Gaps;
             public S.TreasureLevelInfo[] LevelCosts;
@@ -56,7 +57,7 @@ namespace Zjcs.Offline.Progression
         private OfflineTreasureSlotLevelCatalog(Payload data)
         {
             this.data = data ?? throw new FormatException("Missing treasure level data.");
-            if (data.Limits == null || data.Limits.Length == 0 || data.Gaps == null || data.LevelCosts == null
+            if (data.SandsOfTimeItemId <= 0 || data.Limits == null || data.Limits.Length == 0 || data.Gaps == null || data.LevelCosts == null
                 || data.BlessCosts == null || data.Seasons == null || data.MergeSourceBagualu == null || data.MergeSourceProducts == null
                 || data.Limits.Any(row => row == null || row.PlayerLevel < 0 || row.PlayerBlessLevel < 0 || row.TreasureLevel < 0 || row.TreasureBlessLevel < 0)
                 || data.Gaps.Any(row => row == null || row.Level < 0 || row.LimitLevel < 0)
@@ -97,6 +98,7 @@ namespace Zjcs.Offline.Progression
             return tables;
         }
         internal bool IsValidSeason(int season) => seasons.Contains(season);
+        internal int SandsOfTimeItemId => data.SandsOfTimeItemId;
         internal bool IsMergeSourceAvailable(S.Player player, int id)
         {
             if (!productConditions.TryGetValue(id, out var condition)) return false;
@@ -179,6 +181,13 @@ namespace Zjcs.Offline.Progression
                     player.TreasureSlotLevelUp((S.ElementType)element, index, 1);
                     if (slot.GetFinalLevel() != before + 1) throw new InvalidOperationException("Treasure seasonal record did not accept the upgrade.");
                     StorePlayer(next.Player, player);
+                    if (paid.TryGetValue(levelCatalog.SandsOfTimeItemId, out long sands) && sands > 0)
+                    {
+                        var properties = next.Player.CharacterProperties;
+                        if (properties.TreasureStrengtheningSandsSpent > long.MaxValue - sands)
+                            throw new FormatException("Treasure strengthening sands counter overflow.");
+                        properties.TreasureStrengtheningSandsSpent += sands;
+                    }
                 });
             }
             catch (IOException error) { return new TreasureCultivationResult(ProgressionResultStatus.InvalidState, message: error.Message); }

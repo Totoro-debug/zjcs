@@ -203,6 +203,8 @@ public static class TreasureSlotLevelsValidation
                 WorldRank=(int)state.PlanesRank,ServerRecordSeason=state.ServerRecordSeason,ActiveRecordSeason=state.CurrentRecordData?.Season};
         };
         var service=new OfflineTreasureSlotService(profile,slots,levels,environment);
+        int sandsId=(int)raw["SandsOfTimeItemId"];
+        Check(profile.Save.Player.CharacterProperties.TreasureStrengtheningSandsSpent==0,"new role starts with zero strengthening sands spending");
         Check(environment(profile.Save.Player).BaseLevel>0,"real common growth computes fresh base level from experience instead of cached zero");
         CheckSourceGates(service);
         int element=elements.First().Value,id=elements.First().Key;
@@ -229,18 +231,30 @@ public static class TreasureSlotLevelsValidation
         Check(service.UpgradeTreasureSlot(element,0,false,"treasure:paid",Now).IsApplied,"actual paid slot upgrade commits");
         Check(State(notifications)==State(new[]{"level","refresh","share"}),"ordinary official event sequence");
         foreach(var cost in inspect.Costs)Check(profile.InventoryCount(cost.Key)==amounts[cost.Key]-cost.Value,"real exact material debit");
+        inspect.Costs.TryGetValue(sandsId,out long expectedSands);
+        Check(profile.Save.Player.CharacterProperties.TreasureStrengtheningSandsSpent==expectedSands,"only the successful strengthening transaction adds its exact sands fee");
         Check(service.Snapshot().GetTreasureSlotData((S.ElementType)element,0).BaseLevel==2,"actual base-level transition");
         before=File.ReadAllBytes(file);int emitted=notifications.Count;
         Check(service.UpgradeTreasureSlot(element,0,false,"treasure:paid",Now).Status==ProgressionResultStatus.Unchanged&&notifications.Count==emitted&&File.ReadAllBytes(file).SequenceEqual(before),"replay never charges or notifies");
         var cold=OfflineMainlineProgressSession.OpenCharacter(catalog,slot);
+        Check(cold.Save.Player.CharacterProperties.TreasureStrengtheningSandsSpent==expectedSands,"strengthening sands survives cold reopen");
+        Check(profile.ApplyInventoryTransaction("other:sands-debit",next=>{
+            if(!OfflineInventoryOperations.Consume(next.Player,sandsId,1,Now).IsApplied)throw new Exception("Unrelated fixture debit failed.");
+        }).IsApplied,"same inventory accepts a separate non-strengthening sands debit");
+        Check(profile.Save.Player.CharacterProperties.TreasureStrengtheningSandsSpent==expectedSands,"unrelated inventory consumption cannot increase strengthening achievement progress");
         Check(State(cold.Save.Player.CharacterProperties.TreasureSlots)==State(profile.Save.Player.CharacterProperties.TreasureSlots),"cold restores canonical state and history format");
         // Ensure another ordinary level is available, then exercise the actual write failure path.
         Check(profile.ApplyCharacterMutation(p=>p.SubRank=4).IsApplied,"advance isolated fixture to official bronze subrank");
         cold.Reload();Check(cold.ApplyCharacterMutation(p=>p.CharacterProperties.TreasureSlots.AwakeAutoMergeEnable=true).IsApplied,"independent owner writes a newer slot preference");
+        var retryFees=service.InspectTreasureSlotLevelUp(element,0,false,Now).Costs;
+        retryFees.TryGetValue(sandsId,out long retrySands);
         before=File.ReadAllBytes(file);Directory.CreateDirectory(file+".tmp");
         try {Check(service.UpgradeTreasureSlot(element,0,false,"treasure:paid-retry",Now).Status==ProgressionResultStatus.InvalidState&&File.ReadAllBytes(file).SequenceEqual(before)&&notifications.Count==emitted,"write failure rolls back payment, slot, receipt and events");}
         finally {Directory.Delete(file+".tmp");}
+        Check(profile.Save.Player.CharacterProperties.TreasureStrengtheningSandsSpent==expectedSands,"failed file write rolls back the strengthening counter in memory and on disk");
         Check(service.UpgradeTreasureSlot(element,0,false,"treasure:paid-retry",Now).IsApplied,"same failed operation retries after storage recovery");
+        expectedSands+=retrySands;
+        Check(profile.Save.Player.CharacterProperties.TreasureStrengtheningSandsSpent==expectedSands,"recovered request counts its payment once");
         Check(profile.Save.Player.CharacterProperties.TreasureSlots.AwakeAutoMergeEnable,"upgrade reload preserves another owner's latest committed preference");
         // Search actual selected rows and actual common growth for a valid blessing environment.
         JToken chosen=null;
@@ -336,7 +350,11 @@ public static class TreasureSlotLevelsValidation
         Check(inspect.Status==ProgressionResultStatus.Ready&&inspect.Costs.ContainsKey(41400)&&!inspect.Costs.ContainsKey(41401),"owned item type opens exact recipe and original recursive fee expands");
         Check(service.InspectTreasureSlotLevelUp(element,0,false,Now).ErrorCode==1188,"disabled automatic merge requires direct material");
         var amounts=inspect.Costs.ToDictionary(row=>row.Key,row=>profile.InventoryCount(row.Key));
+        long beforeSands=profile.Save.Player.CharacterProperties.TreasureStrengtheningSandsSpent;
+        inspect.Costs.TryGetValue((int)raw["SandsOfTimeItemId"],out long expandedSands);
         Check(service.UpgradeTreasureSlot(element,0,true,"treasure:paid-merge",Now).IsApplied,"actual automatic merged payment commits");
+        Check(expandedSands>0&&profile.Save.Player.CharacterProperties.TreasureStrengtheningSandsSpent==beforeSands+expandedSands,"strengthening includes actual sands consumed by recursive material composition");
+        Check(service.UpgradeTreasureSlot(element,0,true,"treasure:paid-merge",Now).Status==ProgressionResultStatus.Unchanged&&profile.Save.Player.CharacterProperties.TreasureStrengtheningSandsSpent==beforeSands+expandedSands,"replaying automatic strengthening cannot count its sands twice");
         foreach(var cost in inspect.Costs)Check(profile.InventoryCount(cost.Key)==amounts[cost.Key]-cost.Value,"expanded fee exact inventory conservation");
         Check(profile.InventoryCount(41401)==0&&profile.InventoryCount(4015)==1&&profile.InventoryCount(id)==1,"automatic fees create no surplus product and preserve gate/equipment");
     }

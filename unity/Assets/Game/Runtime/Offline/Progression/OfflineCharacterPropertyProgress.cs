@@ -24,6 +24,7 @@ namespace Zjcs.Offline.Progression
         public OfflineTreasureSlotProgress TreasureSlots = new OfflineTreasureSlotProgress();
         public List<OfflineTreasurePlanName> TreasurePlanNames = new List<OfflineTreasurePlanName>();
         public bool TreasureAutoMergeWhenLevelUp = true;
+        public long TreasureStrengtheningSandsSpent;
         public List<OfflinePeriodicCard> PeriodicCards = new List<OfflinePeriodicCard>();
         public List<OfflineLegionMapSkill> LegionMapSkills = new List<OfflineLegionMapSkill>();
         public List<OfflineEquipCabinetSeasonScore> EquipCabinetScores = new List<OfflineEquipCabinetSeasonScore>();
@@ -102,6 +103,7 @@ namespace Zjcs.Offline.Progression
                 || !OfflinePartnerAchievementRecord.IsValid(progress.PartnerAchievements)
                 || progress.Treasures == null || progress.Treasures.Count > 5000
                 || progress.TreasureElementLevels == null || progress.TreasureElementLevels.Count > 100
+                || progress.TreasureStrengtheningSandsSpent < 0
                 || !OfflineTreasureSlotProgress.IsValid(progress.TreasureSlots)
                 || !OfflineTreasurePlanName.IsValid(progress.TreasurePlanNames)
                 || progress.PeriodicCards == null || progress.PeriodicCards.Count > 100

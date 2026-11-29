@@ -114,7 +114,8 @@ def prepare(check=False, oracle=None):
         for name, kind in (('system_level_limit','TbSystemLevelLimitInfo'), ('system_level_gap_limit','TbSystemLevelGapLimitInfo'),
             ('treasure_levelup_material','TbTreasureLevelInfo'), ('treasure_bless','TbTreasureBlessInfo'),
             ('astrological_season_config','TbAstrologicalSeasonConfig'),
-            ('function_limit','TbFunctionLimitInfo'), ('conditions','TbConditionInfo'), ('item','TbItemInfo'), ('item_merge','TbItemMergeInfo')):
+            ('function_limit','TbFunctionLimitInfo'), ('conditions','TbConditionInfo'), ('item','TbItemInfo'), ('item_merge','TbItemMergeInfo'),
+            ('game_settings','TbGameSettings')):
             bundle = 'defaultpackage_assets_config_luban_astrologicaldestiny.bundle' if name == 'astrological_season_config' else 'defaultpackage_assets_config_luban.bundle'
             obj = apk.asset(bundle, '/' + name + '.g.bytes'); raw = obj.read().m_Script.encode('utf8','surrogateescape')
             tables[name] = constructors.table(raw, kind); sources[name] = dict(source=apk.provenance(obj), decoded_sha256=sha(raw))
@@ -125,6 +126,9 @@ def prepare(check=False, oracle=None):
         'BlessCosts': ('treasure_bless', ('Rank','BlessLevel','LevelCostItems')),
         'Seasons': ('astrological_season_config', ('Rank','Season'))}
     payload = {key: [{field: row[field] for field in fields} for row in tables[name]] for key,(name,fields) in selected.items()}
+    payload['SandsOfTimeItemId'] = int(tables['game_settings']['SandsOfTimeItemId'])
+    if payload['SandsOfTimeItemId'] <= 0:
+        raise ValueError('Missing original sands-of-time item identity')
     nodes={row['ClassId']:row['Condition'] for row in tables['conditions']}
     def condition(node, seen=()):
         kind=node['_type']
