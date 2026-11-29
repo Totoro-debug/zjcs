@@ -1,7 +1,8 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$ProjectPath,
-    [ValidateSet('View','Content')][string]$Scenario = 'View',
+    [ValidateSet('View','Content','Native')][string]$Scenario = 'View',
+    [string]$NativeStagePath,
     [string]$Editor = 'D:/Tool/Unity/Editor/Unity.exe',
     [ValidateRange(1,180)][int]$TimeoutMinutes = 15
 )
@@ -25,8 +26,13 @@ if ($memory.FreePhysicalMemory -lt 4MB -or $memory.FreeVirtualMemory -lt 8MB) { 
 $work = New-ZjcsValidationWorkspace -Name ('home-decoration-' + $Scenario.ToLowerInvariant())
 $log = Join-Path $work 'runtime.log'
 $previous = $env:ZJCS_DECORATION_PROJECT
+$previousStage = $env:ZJCS_DECORATION_NATIVE_STAGE
 try {
     $env:ZJCS_DECORATION_PROJECT = $project
+    if ($Scenario -eq 'Native') {
+        if (-not $NativeStagePath) { throw 'Native validation requires its staged source manifest.' }
+        $env:ZJCS_DECORATION_NATIVE_STAGE = [IO.Path]::GetFullPath($NativeStagePath)
+    }
     $process = Start-UnityOnInternalDisplay -Editor $Editor -ArgumentList @(
         '-batchmode','-nographics','-muteAudio','-job-worker-count','2','-gc-helper-count','2',
         '-projectPath',('"'+$project+'"'),'-executeMethod',($validationClass + '.Run'),
@@ -46,4 +52,7 @@ try {
         throw "Decoration $Scenario validation failed: $log"
     }
     Write-Output ($passedMarker + ': ' + $work)
-} finally { $env:ZJCS_DECORATION_PROJECT = $previous }
+} finally {
+    $env:ZJCS_DECORATION_PROJECT = $previous
+    $env:ZJCS_DECORATION_NATIVE_STAGE = $previousStage
+}
