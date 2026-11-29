@@ -52,6 +52,12 @@ namespace Zjcs.Presentation.Combat
                     if (prop.Id == catalog.PropertyType("MaxHp")) prop.Value = playerHp;
                 player.Hp = player.Turn.Hp = player.MaxHp = player.LastMaxHp = playerHp;
                 player.Targetable = false;
+                // 24008's confirmed offline protection also rejects enemy area hits.
+                // Disable it only in this independent death-playable diagnostic;
+                // the dedicated invisible-status diagnostic verifies its protection.
+                foreach (var summon in checkpoint.Units.Where(value => firstPromotionSpawnedUnitIds.Contains(value.Id)))
+                    foreach (var protection in summon.Statuses.Where(value => value.ClassId == 24008))
+                        protection.ForbiddenType = FightStatusLifecycle.ForbiddenStatusTrigger;
                 int enemySpeed = firstPromotionItemId == 10058 ? 20000 : 1000;
                 foreach (var prop in enemy.Properties.Concat(enemy.BaseProperties ?? enemy.Properties))
                 {

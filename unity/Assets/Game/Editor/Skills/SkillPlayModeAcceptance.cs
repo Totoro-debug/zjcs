@@ -119,7 +119,7 @@ namespace Zjcs.Editor.Skills
         [MenuItem("Zjcs/Validate/Skills Play Mode")]
         public static void Run()
         {
-            try { BeginValidation(); }
+            try { BeginValidation(Environment.GetEnvironmentVariable("ZJCS_SUMMON_DEATH_ACCEPTANCE") == "1"); }
             catch (Exception error)
             {
                 RestoreShaderCompilation();
@@ -143,7 +143,7 @@ namespace Zjcs.Editor.Skills
             Run();
         }
 
-        private static void BeginValidation()
+        private static void BeginValidation(bool summonDeathDiagnostic = false)
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)
                 throw new InvalidOperationException("Exit Play Mode before running skill acceptance.");
@@ -152,7 +152,9 @@ namespace Zjcs.Editor.Skills
             // Restore its startup scene; isolated battle mode supplies its own profile.
             EditorSceneManager.OpenScene("Assets/Game/Scenes/Bootstrap.unity", OpenSceneMode.Single);
             bool prevalidated = HasCurrentOpeningPreflight();
-            if (!prevalidated && (Environment.GetEnvironmentVariable("ZJCS_PLAYER_COMBO_ACCEPTANCE") == "1"
+            if (summonDeathDiagnostic)
+                Debug.Log("[Skills] Scoped summon-death diagnostic: original skill assets and actual battle flow; global project smoke checks are separate.");
+            if (!prevalidated && !summonDeathDiagnostic && (Environment.GetEnvironmentVariable("ZJCS_PLAYER_COMBO_ACCEPTANCE") == "1"
                 || Environment.GetEnvironmentVariable("ZJCS_SKILL_STACK_ACCEPTANCE") == "1"
                 || !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("ZJCS_EXPLICIT_GRAPH_ACCEPTANCE"))
                 || !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("ZJCS_GRAPH_CAPABILITY_ACCEPTANCE"))
