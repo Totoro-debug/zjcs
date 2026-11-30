@@ -5,6 +5,10 @@ namespace Zjcs.Presentation.Character
 {
     public sealed partial class CharacterSkillPanel
     {
+        internal bool HasStoryPopup => promoteDialog || detailDialog || pieceDialog || mergeDialog
+            || resultDialog || confirmationDialog || recommendDialog || auxiliaryDialog || petSkillDetailDialog
+            || skillVideoDialog || resultReport != null && resultReport.IsOpen;
+
         private IProfessionStoryNodeRegister storyNodeRegister;
         public void BindStoryNodes(IProfessionStoryNodeRegister manager)
         {

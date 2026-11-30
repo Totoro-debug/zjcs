@@ -158,7 +158,7 @@ namespace Zjcs.Presentation.Home
                     case "WaitAllNoTipWindowClosedNode":
                     case "FinishStoryConditionNode":
                         StartRoutine(WaitUntilRoutine(
-                            () => (home.hud == null || !home.hud.AnyModalOpen) && !home.IsWishScreenOpen,
+                            () => (home.hud == null || !home.hud.AnyStoryPopupOpen) && !home.IsWishScreenOpen,
                             () => completed(null)));
                         break;
                     case "SetFreeCameraForcePosXNode":
@@ -366,7 +366,7 @@ namespace Zjcs.Presentation.Home
                 {
                     host.Manager.Reset();
                     host.Manager.SetInvisibleMask(true);
-                    while (!disposed && ((home.hud != null && home.hud.AnyModalOpen) || home.IsWishScreenOpen))
+                    while (!disposed && ((home.hud != null && home.hud.AnyStoryPopupOpen) || home.IsWishScreenOpen))
                         yield return null;
                     host.Manager.SetInvisibleMask(false);
 
@@ -412,7 +412,7 @@ namespace Zjcs.Presentation.Home
                             host.Manager.CloseRectMask();
                         }
 
-                        while (!disposed && ((home.hud != null && home.hud.AnyModalOpen) || home.IsWishScreenOpen))
+                        while (!disposed && ((home.hud != null && home.hud.AnyStoryPopupOpen) || home.IsWishScreenOpen))
                             yield return null;
                     }
                 }

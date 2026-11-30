@@ -131,7 +131,9 @@ namespace Zjcs.Presentation.Character
                 image.type = (Image.Type)Mathf.Clamp(source.image.type, 0, 3);
                 image.preserveAspect = source.image.preserve_aspect;
                 image.enabled = source.image.enabled;
-                image.raycastTarget = HasScript(source, "Button") || source.button || HasScript(source, "TabItem");
+                image.raycastTarget = source.image.graphic_flags ? source.image.raycast_target
+                    : HasScript(source, "Button") || source.button || HasScript(source, "TabItem");
+                if (source.image.graphic_flags) image.maskable = source.image.maskable;
             }
             if (source.text != null && source.text.native_tmp)
                 BuildNativeText(instance, source.text, source.original_bindings);
@@ -266,6 +268,9 @@ namespace Zjcs.Presentation.Character
                 node.image = new OfficialCharacterPanelImage
                 {
                     enabled = Boolean(image, "enabled", true),
+                    graphic_flags = Boolean(image, "graphic_flags", false),
+                    raycast_target = Boolean(image, "raycast_target", true),
+                    maskable = Boolean(image, "maskable", true),
                     color = Floats(image, "color"),
                     mirror_type = (int)Number(image, "mirror_type", -1),
                     reversed = Boolean(image, "reversed", false),

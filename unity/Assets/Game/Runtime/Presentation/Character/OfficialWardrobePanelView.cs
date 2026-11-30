@@ -75,6 +75,7 @@ namespace Zjcs.Presentation.Character
         private int lastInventorySignature = int.MinValue;
         private Text statusText;
         private GameObject activeDialog;
+        internal bool HasStoryPopup => previewDialog || activeDialog;
 
         public void Initialize(OfficialCharacterAssetCatalog assetCatalog,
             OfflineCharacterProgressionService characterProgression, CharacterModelPreview characterModel,

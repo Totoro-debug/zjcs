@@ -68,6 +68,9 @@ namespace Zjcs.Presentation.Character
     internal sealed class OfficialCharacterPanelImage
     {
         public bool enabled = true;
+        public bool graphic_flags;
+        public bool raycast_target = true;
+        public bool maskable = true;
         public int mirror_type = -1;
         public bool reversed;
         public OfficialCharacterPanelSprite sprite;
@@ -418,6 +421,11 @@ namespace Zjcs.Presentation.Character
             {
                 if (Array.IndexOf(node.scripts ?? Array.Empty<string>(), "SafeArea") >= 0)
                     CharacterPanelNodeFactory.ApplySafeAreaLayout(node, target);
+                // The native Click sibling sits above ItemIcon graphics and routes
+                // pointer input to the slot Button rather than the icon's sound handler.
+                if (Array.IndexOf(node.scripts ?? Array.Empty<string>(), "NoDrawingRayCast") >= 0
+                    && !target.GetComponent<Zjcs.Official.WorldUI.NoDrawingRayCast>())
+                    target.gameObject.AddComponent<Zjcs.Official.WorldUI.NoDrawingRayCast>();
                 if (node.image != null && target.GetComponent<Image>() is Image image)
                 {
                     Sprite sprite = null;
@@ -438,6 +446,11 @@ namespace Zjcs.Presentation.Character
                         CharacterPanelNodeFactory.ColorValue(node.image.color, Color.white));
                     image.type = (Image.Type)Mathf.Clamp(node.image.type, 0, 3);
                     image.preserveAspect = node.image.preserve_aspect;
+                    if (node.image.graphic_flags)
+                    {
+                        image.raycastTarget = node.image.raycast_target;
+                        image.maskable = node.image.maskable;
+                    }
                 }
                 if (node.text != null && !string.IsNullOrEmpty(node.text.value))
                     SetText(FindLabel(target), node.text.value);

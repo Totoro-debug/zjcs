@@ -155,7 +155,8 @@ def install(work):
             raise ValueError('Staged initial runtime output changed: ' + relative)
         path = ROOT / relative
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(raw)
+        if not path.exists() or path.read_bytes() != raw:
+            path.write_bytes(raw)
         if path.suffix == '.wav':
             audio_meta(path)
         elif path.suffix == '.asset':

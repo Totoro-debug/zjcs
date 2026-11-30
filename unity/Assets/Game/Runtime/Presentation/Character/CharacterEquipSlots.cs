@@ -21,6 +21,12 @@ namespace Zjcs.Presentation.Character
             (12, "ClothesEquipItem"), (13, "BootEquipItem")
         };
 
+        [Serializable] private sealed class EmptyEquipmentIconBinding
+        {
+            public string Manifest, Empty;
+        }
+
+        private GameObject emptyIconPrefab;
         private OfficialCharacterAssetCatalog assets;
         private OfflineCharacterProgressionService progression;
         private OfficialEquipmentCatalog equipment;
@@ -71,6 +77,8 @@ namespace Zjcs.Presentation.Character
         public string LastMessage { get; private set; } = string.Empty;
 
         public bool IsOpen => listDialog != null;
+        internal bool HasStoryPopup => listDialog || compareDialog || detailDialog || promoteDialog
+            || gemDialog || inheritDialog || purifyDialog || termInheritDialog || pieceDialog;
 
         public void Initialize(OfficialCharacterAssetCatalog assetCatalog,
             OfflineCharacterProgressionService characterProgression, OfficialEquipmentCatalog equipmentCatalog)
@@ -81,6 +89,13 @@ namespace Zjcs.Presentation.Character
             propSource = equipment == null ? null : new OfflineEquipmentPropSource(equipment,
                 progression.Catalog.RankOfSubRank);
             factory = new CharacterPanelNodeFactory(assets);
+            var emptyBinding = Resources.Load<TextAsset>("Character/initial-equipment-icons");
+            var empty = emptyBinding ? JsonUtility.FromJson<EmptyEquipmentIconBinding>(emptyBinding.text) : null;
+            if (empty == null || empty.Manifest != "911_156995" || string.IsNullOrEmpty(empty.Empty))
+                throw new InvalidOperationException("The original empty equipment icon binding is unavailable.");
+            emptyIconPrefab = Resources.Load<GameObject>(empty.Empty);
+            if (!emptyIconPrefab || !emptyIconPrefab.GetComponent<Zjcs.Official.ProfessionUI.ItemIcon>())
+                throw new InvalidOperationException("The original native empty equipment icon is unavailable.");
             Dictionary<string, object> panels = CharacterModelPackage.AsObject(
                 OfficialEquipmentJson.Parse(assets.CharacterPanels.text), "panels");
             Dictionary<string, object> screens = CharacterModelPackage.AsObject(panels["screens"], "screens");
@@ -128,7 +143,12 @@ namespace Zjcs.Presentation.Character
                 if (slot == null) continue;
                 RectTransform mount = FindDeep(slot, "Slot") as RectTransform;
                 if (mount == null) continue;
-                for (int i = mount.childCount - 1; i >= 0; i--) Destroy(mount.GetChild(i).gameObject);
+                for (int i = mount.childCount - 1; i >= 0; i--)
+                {
+                    var previous = mount.GetChild(i).gameObject;
+                    previous.SetActive(false);
+                    Destroy(previous);
+                }
                 OfflineEquippedSlot equipped = progression.Player.Equipment.Equipped
                     .FirstOrDefault(value => value.Position == position);
                 OfflineEquipmentInstance instance = equipped == null ? null
@@ -139,22 +159,14 @@ namespace Zjcs.Presentation.Character
                     GameObject icon = BuildItemIcon(instance, mount);
                     if (icon != null) icon.transform.SetParent(mount, false);
                 }
-                else if (CharacterPanelNodeFactory.UiFont != null)
+                else
                 {
-                    var empty = new GameObject("EmptySlot", typeof(RectTransform), typeof(Text));
-                    empty.transform.SetParent(mount, false);
-                    RectTransform emptyRect = (RectTransform)empty.transform;
-                    emptyRect.anchorMin = Vector2.zero;
-                    emptyRect.anchorMax = Vector2.one;
-                    emptyRect.offsetMin = Vector2.zero;
-                    emptyRect.offsetMax = Vector2.zero;
-                    Text emptyText = empty.GetComponent<Text>();
-                    emptyText.font = CharacterPanelNodeFactory.UiFont;
-                    emptyText.fontSize = 18;
-                    emptyText.alignment = TextAnchor.MiddleCenter;
-                    emptyText.color = new Color(0.7f, 0.7f, 0.7f);
-                    emptyText.text = "未装备";
-                    emptyText.raycastTarget = false;
+                    // CharacterPanelEquipItem.Refresh -> ItemIconManager.GetIcon(null):
+                    // keep the native empty icon, including its disabled Button and
+                    // raycastable quality image, so input reaches the slot's Button.
+                    var icon = Instantiate(emptyIconPrefab, mount, false);
+                    icon.GetComponent<Zjcs.Official.ProfessionUI.ItemIcon>()
+                        .Init((Zjcs.Official.ProfessionUI.IProfessionItemData)null);
                 }
                 GameObject locked = FindDeep(slot, "Lock")?.gameObject;
                 if (locked != null) locked.SetActive(!IsUnlocked(position));

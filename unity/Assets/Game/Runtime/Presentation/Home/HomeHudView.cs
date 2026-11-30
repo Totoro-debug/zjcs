@@ -93,22 +93,27 @@ namespace Zjcs.Presentation.Home
         internal Canvas Canvas => canvas;
         internal Transform HomeSceneUiParent => homePanel.transform.Find("Content");
 
-        internal WorldPopupWindow LastModalPopupWindowIgnoringTips()
+        internal WorldPopupWindow LastModalPopupWindowIgnoringTips(bool panelsAndDialogsOnly = false)
         {
             if (canvas == null) return null;
             WorldPopupWindow last = null;
-            foreach (WorldPopupWindow popup in canvas.GetComponentsInChildren<WorldPopupWindow>(false))
+            foreach (WorldPopupWindow popup in canvas.GetComponentsInChildren<WorldPopupWindow>(false)
+                .Concat(characterRoot ? characterRoot.GetComponentsInChildren<WorldPopupWindow>(false)
+                    : Array.Empty<WorldPopupWindow>()))
             {
                 if (popup.GetComponent<Zjcs.Official.HomeStoryDialog.OptionTalkDialogPanel>() != null) continue;
                 var metadata = popup.GetComponent<NativeStoryWindowMetadata>();
-                if (metadata != null && metadata.WindowType == 3) continue;
+                if (metadata != null && (metadata.WindowType == 3
+                    || panelsAndDialogsOnly && metadata.WindowType != 1 && metadata.WindowType != 2)) continue;
                 if (last == null || (popup.Canvas != null ? popup.Canvas.sortingOrder : 0) >= (last.Canvas != null ? last.Canvas.sortingOrder : 0))
                     last = popup;
             }
             return last;
         }
 
-        public bool AnyModalOpen => CharacterPageOpen || activeDialog != null || inventoryRoot != null || host.FeatureModalOpen || skillDamageTest != null
+        public bool AnyModalOpen => CharacterPageOpen || HomeModalOpen;
+
+        private bool HomeModalOpen => activeDialog != null || inventoryRoot != null || host.FeatureModalOpen || skillDamageTest != null
             || NativeCurrencyModalOpen || DungeonModalOpen || nativeFastProgress != null && nativeFastProgress.IsOpen
             || npcAdventureSelectRoot != null || npcAdventureResultRoot != null
             || (functionsPanel != null && functionsPanel.activeSelf) || homeSkin != null && homeSkin.IsOpen;

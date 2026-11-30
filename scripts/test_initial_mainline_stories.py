@@ -203,6 +203,17 @@ class InitialMainlineSourceTests(unittest.TestCase):
             row, = [row for row in prefabs[prefab]['Registrations'] if key in row['Keys']]
             self.assertTrue(row['Nodes'][row['Keys'].index(key)].startswith('/' + prefab))
 
+    def test_native_empty_equipment_icon(self):
+        proof = json.loads((ROOT / 'assets/reference/character-creation/initial-equipment-icons-source-manifest.json').read_bytes())
+        self.assertEqual(proof['manifest'], json.loads((ROOT / 'official-source.json').read_bytes())['active'])
+        for path, digest in {**proof['inputs'], **proof['outputs']}.items():
+            with self.subTest(path=path):
+                self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
+        self.assertEqual(proof['manager']['item_type'], 0)
+        self.assertEqual(proof['empty_icon']['identity'], proof['empty_icon']['shared_selection']['originalRoot'])
+        binding = json.loads((ROOT / 'unity/Assets/Game/Resources/Character/initial-equipment-icons.json').read_bytes())
+        self.assertEqual(binding['Empty'], proof['empty_icon']['resource'])
+
     def test_initial_camera_source_closure(self):
         receipt = json.loads((ROOT / 'assets/reference/character-creation/initial-mainline-runtime-source-manifest.json').read_bytes())
         for path, digest in {**receipt['inputs'], **receipt['outputs']}.items():

@@ -66,6 +66,9 @@ def build(work):
         dialogRoles=roles, storyOptions=options, localization=localization,
         fixedRewards=rewards, serverRecords=records))
     source_paths = {code / 'client-source' / (n['_type'] + '.cs') for g in graphs.values() for n in g['nodes'].values()}
+    source_paths.update(code / 'client-source' / name for name in (
+        'StoryUtils.cs', 'MainUIPanelBase.cs', 'CharacterPanel.cs', 'CharacterPanelSkillPanel.cs'))
+    source_paths.add(code / 'framework-firstpass-source/WindowType.cs')
     for name, text in constructors.sources.items():
         if not text:
             continue

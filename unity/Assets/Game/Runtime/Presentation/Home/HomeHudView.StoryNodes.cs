@@ -7,6 +7,11 @@ namespace Zjcs.Presentation.Home
     {
         private Zjcs.Presentation.World.NativeStoryUiBindings characterStoryWindows;
 
+        // StoryUtils.IsAllNoTipWinClosed checks popup Panels/Dialogs. CharacterPanel
+        // and its skill/appearance children belong to the main tab, not that stack.
+        internal bool AnyStoryPopupOpen => HomeModalOpen || LastModalPopupWindowIgnoringTips(panelsAndDialogsOnly: true)
+            || CharacterPageOpen && characterRoot.GetComponent<Zjcs.Presentation.Character.OfficialCharacterPanelView>().HasStoryPopup;
+
         internal GameObject FindCharacterStoryWindow(string path) => characterStoryWindows?.FindWindow(path);
 
         internal void BindStoryNodes()

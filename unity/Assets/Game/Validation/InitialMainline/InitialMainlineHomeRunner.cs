@@ -103,7 +103,7 @@ public static class InitialMainlineHomeValidation
             SessionState.SetBool(Key + ".refreshLocked", false);
             AssetDatabase.AllowAutoRefresh();
         }
-        if (error == null) Debug.Log("INITIAL_MAINLINE_HOME_PASSED: original FirstStory in the formal Home, native dialogue pointer input, continuous actor and durable completion.");
+        if (error == null) Debug.Log("INITIAL_MAINLINE_HOME_PASSED: actual Home UI and requested original mainline stage, isolated saves and process-local native input.");
         else Debug.LogException(error);
         EditorApplication.Exit(error == null ? 0 : 1);
     }
@@ -155,6 +155,8 @@ public sealed class InitialMainlineHomeRunner : MonoBehaviour
         var draft = creation.OpenDraft(slot);
         draft.name = "初始剧情测试";
         Require(creation.TryCreateCharacter(slot, draft, out string error), error);
+        bool popupProbe = Environment.GetEnvironmentVariable("ZJCS_INITIAL_MAINLINE_POPUP_FIXTURE") == "1";
+        if (popupProbe) Require(creation.TrySetInitialWeapon(slot, 200, out error), error);
         scenePointer = new NativePointer();
         home = HomeFeatureRuntime.BeginWithNativePointer(slot, saves, null, scenePointer);
         if (!Object.FindObjectOfType<AudioListener>()) home.Scene.Camera.gameObject.AddComponent<AudioListener>();
@@ -162,7 +164,15 @@ public sealed class InitialMainlineHomeRunner : MonoBehaviour
         Require(actor && actor.IsChildOf(home.Scene.Root.transform), "Formal Home owns its initial player.");
         var runner = (HomeTutorialRunner)typeof(HomeFeatureRuntime)
             .GetField("initialTutorialRunner", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(home);
-        Require(runner != null, "Unchosen character starts original initial mainline.");
+        Require(popupProbe || runner != null, "Unchosen character starts original initial mainline.");
+        if (popupProbe)
+        {
+            // Isolate the popup contract while keeping real profile creation,
+            // official icon selection, Home construction and pointer dispatch.
+            home.enabled = false;
+            yield return CheckStandaloneCharacterPopup(runner);
+            yield break;
+        }
         float deadline = Time.realtimeSinceStartup + 120;
         bool dialogueCaptured = false, transitionCaptured = false;
         float nextClick = 0;
@@ -459,7 +469,81 @@ public sealed class InitialMainlineHomeRunner : MonoBehaviour
         // Allow the original mask/transition to render before visual inspection.
         yield return new WaitForSeconds(.5f);
         yield return Capture("initial-mainline-character-weapon-guide.png");
+        if (Environment.GetEnvironmentVariable("ZJCS_INITIAL_MAINLINE_POPUP_GATE") == "1")
+            yield return CheckCharacterPopupGate(runner);
         Debug.Log("INITIAL_MAINLINE_CHARACTER_READY: source character-tab pointer input and original character/weapon/skill registrations.");
+    }
+
+    private IEnumerator CheckStandaloneCharacterPopup(HomeTutorialRunner runner)
+    {
+        var tab = home.NativeStorageStoryNodes.GetNode("PublicBottomBar.CharacterTabItem");
+        bool clicked = false;
+        float deadline = Time.realtimeSinceStartup + 30;
+        while (!clicked && Time.realtimeSinceStartup < deadline)
+        {
+            clicked = ClickObject(tab, waitForHit: true);
+            yield return null;
+        }
+        Require(clicked && home.Hud.CharacterPageOpen, "The real bottom tab opens the character panel.");
+        var slots = Object.FindObjectOfType<Zjcs.Presentation.Character.CharacterEquipSlots>();
+        yield return new WaitForEndOfFrame();
+        var character = home.NativeStorageStoryNodes.GetNode("CharacterPanel");
+        var empties = character.GetComponentsInChildren<ItemIcon>(true).Where(value => value.GetType().Name == "ItemIconEmpty").ToArray();
+        Require(empties.Length == 5 && empties.All(value => value.Button && !value.Button.enabled),
+            "All five empty equipment slots retain the official prefab and disabled icon-button state: "
+            + empties.Length + ":" + string.Join(",", empties.Select(value => value.transform.parent.name + "=" + (value.Button ? value.Button.enabled.ToString() : "no-button"))));
+        yield return new WaitForSeconds(.3f);
+        yield return Capture("initial-character-native-empty-slots.png");
+        yield return CheckCharacterPopupGate(runner);
+        Debug.Log("INITIAL_MAINLINE_POPUP_FIXTURE_PASSED: actual native empty slots and source popup contract.");
+    }
+
+    private bool OriginalNoTipCondition()
+    {
+        var guide = Zjcs.Offline.Home.HomeTutorialCatalog.LoadInitialMainline().Guide("FirstEquipSkill");
+        var node = guide.nodes.Single(value => value.type == "AllNoTipWinClosedConditionNode");
+        object[] arguments = { guide, node, false, null };
+        bool supported = (bool)typeof(HomeFeatureRuntime).GetMethod("TryEvaluateInitialTutorialCondition",
+            BindingFlags.NonPublic | BindingFlags.Instance).Invoke(home, arguments);
+        Require(supported, "The original no-tip condition has a runtime binding: " + arguments[3]);
+        return (bool)arguments[2];
+    }
+
+    private IEnumerator CheckCharacterPopupGate(HomeTutorialRunner runner)
+    {
+        Require(home.Hud.CharacterPageOpen && home.Hud.AnyModalOpen,
+            "The character tab continues to block scene movement input.");
+        Require(OriginalNoTipCondition(), "An ordinary character tab does not block the next original guide.");
+        // Freeze the unfinished guide and release its presentation before probing
+        // the real popup. This test does not complete or skip a story node.
+        home.enabled = false;
+        runner?.Suspend();
+        yield return null;
+        var weapon = home.NativeStorageStoryNodes.GetNode("CharacterPanel.WeaponBtn");
+        var weaponButton = weapon.GetComponent<Button>();
+        Require(weaponButton && weaponButton.isActiveAndEnabled && weaponButton.IsInteractable(),
+            "The original weapon button is interactive: button=" + (weaponButton ? weaponButton.enabled + ":" + weaponButton.interactable : "missing")
+            + "; groups=" + string.Join(",", weapon.GetComponentsInParent<CanvasGroup>(true)
+                .Select(value => value.name + ":" + value.interactable + ":" + value.blocksRaycasts)));
+        bool clicked = false;
+        float deadline = Time.realtimeSinceStartup + 30;
+        while (!clicked && Time.realtimeSinceStartup < deadline)
+        {
+            clicked = ClickObject(weapon, waitForHit: true);
+            yield return null;
+        }
+        Require(clicked, "The actual weapon slot accepts a native pointer click.");
+        yield return null;
+        var slots = Object.FindObjectOfType<Zjcs.Presentation.Character.CharacterEquipSlots>();
+        Require(slots && slots.IsOpen, "The equipment popup is open without wearing an item: " + slots?.LastMessage);
+        Require(!OriginalNoTipCondition(), "The real equipment-list popup blocks the no-tip condition.");
+        yield return new WaitForSeconds(.3f);
+        yield return Capture("initial-character-equipment-list.png");
+        slots.CloseList();
+        yield return null;
+        Require(OriginalNoTipCondition(), "Closing the popup releases the condition while the character tab stays open.");
+        Require(runner == null || !runner.IsGuideCompleted("FirstWearEquip"), "Popup probing does not complete the equipment guide.");
+        Debug.Log("INITIAL_MAINLINE_POPUP_GATE_PASSED: ordinary character tab, real equipment popup, close, unchanged pending story.");
     }
 
     private void Click(Button button)

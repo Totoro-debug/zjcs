@@ -86,7 +86,7 @@ namespace Zjcs.Presentation.Home
             switch (node.type)
             {
                 case "PlayerOnSceneConditionNode": result = (int?)fields["SceneType"] == 2 && scene != null; return true;
-                case "AllNoTipWinClosedConditionNode": result = !hud.AnyModalOpen && !IsWishScreenOpen; return true;
+                case "AllNoTipWinClosedConditionNode": result = !hud.AnyStoryPopupOpen && !IsWishScreenOpen; return true;
                 case "CanGetFixedRewardNode":
                     result = !profile.Save.Player.AppliedInventoryEventIds.Contains(InitialRewardReceipt((int)fields["FixedRewardId"]));
                     return true;

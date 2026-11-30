@@ -5,6 +5,10 @@ namespace Zjcs.Presentation.Character
 {
     public sealed partial class OfficialCharacterPanelView
     {
+        public bool HasStoryPopup => activeDialog || propPanels != null && propPanels.HasDialog
+            || rankPanel != null && rankPanel.IsOpen || equipSlots != null && equipSlots.HasStoryPopup
+            || skillPanel != null && skillPanel.HasStoryPopup || wardrobeView != null && wardrobeView.HasStoryPopup;
+
         public void BindStoryNodes(IProfessionStoryNodeRegister manager)
         {
             Zjcs.Offline.Story.StoryUiRegistrations.Bind(
