@@ -49,6 +49,7 @@ public static class HomeCartRuntimeValidation
         {
             if (state == PlayModeStateChange.EnteredPlayMode && SessionState.GetBool(Active, false))
             {
+                SessionState.SetFloat(Active + ".Deadline", (float)EditorApplication.timeSinceStartup + TimeoutSeconds);
                 AudioListener.volume = 0f;
                 Application.runInBackground = true;
                 Application.logMessageReceived += OnLog;
@@ -84,7 +85,7 @@ public static class HomeCartRuntimeValidation
             .Invoke(null, new object[] { 675, 1463 });
         EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         SessionState.SetBool(Active, true);
-        SessionState.SetFloat(Active + ".Deadline", (float)EditorApplication.timeSinceStartup + 900f);
+        SessionState.SetFloat(Active + ".Deadline", (float)EditorApplication.timeSinceStartup + TimeoutSeconds);
         EditorApplication.EnterPlaymode();
     }
 
@@ -102,9 +103,20 @@ public static class HomeCartRuntimeValidation
     #endif
 
     public const string Argument = "--zjcs-validate-home-cart";
+    private static int TimeoutSeconds
+    {
+        get
+        {
+            string value = Environment.GetEnvironmentVariable("ZJCS_HOME_CART_TIMEOUT_SECONDS");
+            if (string.IsNullOrEmpty(value)) return 1800;
+            if (!int.TryParse(value, out int seconds) || seconds < 60 || seconds > 10800)
+                throw new ArgumentException("Cart validation timeout must be between 60 and 10800 seconds.");
+            return seconds;
+        }
+    }
     private static string work;
     private static string Work => work ?? Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR");
-    [Serializable] private sealed class Result { public bool passed; public string error; public int checks; }
+    [Serializable] private sealed class Result { public bool passed; public string error; public int checks; public string scope; }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Boot()
@@ -146,14 +158,16 @@ public static class HomeCartRuntimeValidation
         Application.logMessageReceived -= OnLog;
         if (error == null)
         {
-            Debug.Log("HOME_CART_RUNTIME_PASSED: outdoor Cart slot & HomeDayNight, all 6 skin/weather prefabs + skin 4266 icon, TipDots (FurnitureCart/HangUpItem/HomeTab), Unlock + 3600s extra reward, ItemDetail + outside pointer dismiss, HangUpLevelUpPanel + 1x/10x upgrade + Map 12 Function 175 + OutputAddition + BlessingRule <link=1000>, CartRule + EquipPreview, AwardPanel + quick collect + QuickReceive Function 164 + persistence verified.");
+            Debug.Log(!string.IsNullOrEmpty(Environment.GetEnvironmentVariable("ZJCS_CART_PROBE_SAVE_ROOT"))
+                ? "HOME_CART_DETAILS_PASSED: native detail positioning and every Cart resource unlock/cold reload."
+                : "HOME_CART_RUNTIME_PASSED: outdoor Cart slot & HomeDayNight, all 6 skin/weather prefabs + skin 4266 icon, TipDots (FurnitureCart/HangUpItem/HomeTab), Unlock + 3600s extra reward, ItemDetail + outside pointer dismiss, HangUpLevelUpPanel + 1x/10x upgrade + Map 12 Function 175 + OutputAddition + BlessingRule <link=1000>, CartRule + EquipPreview, AwardPanel + quick collect + QuickReceive Function 164 + persistence verified.");
         }
         else
         {
             Debug.LogException(error);
         }
         File.WriteAllText(Path.Combine(Work, "cart-result.json"), JsonUtility.ToJson(new Result {
-            passed = error == null, error = error?.ToString(), checks = checksCount }, true));
+            passed = error == null, error = error?.ToString(), checks = checksCount, scope = string.IsNullOrEmpty(Environment.GetEnvironmentVariable("ZJCS_CART_PROBE_SAVE_ROOT")) ? "all" : "details" }, true));
 #if UNITY_EDITOR
         EditorApplication.Exit(error == null ? 0 : 1);
 #else
@@ -168,13 +182,15 @@ public static class HomeCartRuntimeValidation
         Debug.Log("CHECK(" + checksCount + "): " + message);
     }
 
-    private sealed class NativePointer : IHomeSceneClickPointer
+    private static NativePointer uiPointer;
+    private sealed class NativePointer : IHomeSceneClickPointer, Zjcs.Official.HomeMainUiControls.IHomePointerSnapshot
     {
         public bool LeftDown { get; private set; }
         public bool LeftUp { get; private set; }
         public Vector2 Position { get; private set; }
         public int Width => Screen.width;
         public int Height => Screen.height;
+        public void SetPosition(Vector2 position) => Position = position;
 
         public void ClickWorldPoint(HomeFeatureRuntime runtime, Vector3 worldPoint)
         {
@@ -238,6 +254,7 @@ public static class HomeCartRuntimeValidation
 
     private static HomeFeatureRuntime OpenHome(string slotId, string root, NativePointer pointer)
     {
+        uiPointer = pointer;
         HomeFeatureRuntime instance = HomeFeatureRuntime.BeginWithNativePointer(slotId, root, null, pointer);
         instance.TutorialAutoStartEnabled = false;
         return instance;
@@ -269,11 +286,22 @@ public static class HomeCartRuntimeValidation
         => root.GetComponentsInChildren<TipDotNodeLinker>(true)
             .Single(value => value.ConfiguredNodeKey.GraphName == graphName && value.ConfiguredNodeKey.NodeName == nodeName);
 
+    private static void BindUiPointer(Vector2 point)
+    {
+        uiPointer.SetPosition(point);
+        if (home.Hud.NativeCartWindows?.OutputDetails != null)
+            home.Hud.NativeCartWindows.OutputDetails.PointerSource = uiPointer;
+    }
+
     private static void ClickUiButton(Button button)
-        => Zjcs.Validation.HomeCommon.HomeValidationInput.Click(button, Require);
+    {
+        BindUiPointer(Zjcs.Validation.HomeCommon.HomeValidationInput.CenterPoint(button));
+        Zjcs.Validation.HomeCommon.HomeValidationInput.Click(button, Require);
+    }
 
     private static void ClickUiButtonAt(Button button, Vector2 screenPoint)
     {
+        BindUiPointer(screenPoint);
         Require(button != null && button.gameObject.activeInHierarchy && button.interactable,
             "Target UI button must be clickable: " + (button ? button.name : "null"));
         Canvas.ForceUpdateCanvases();
@@ -385,7 +413,7 @@ public static class HomeCartRuntimeValidation
         private IEnumerator Start()
         {
             var steps = new Stack<IEnumerator>();
-            steps.Push(RunChecks());
+            steps.Push(string.IsNullOrEmpty(Environment.GetEnvironmentVariable("ZJCS_CART_PROBE_SAVE_ROOT")) ? RunChecks() : ProbeDetails());
             Exception failure = null;
             while (steps.Count > 0)
             {
@@ -415,6 +443,64 @@ public static class HomeCartRuntimeValidation
             if (failure == null && errors > 0)
                 failure = new InvalidOperationException("Unexpected Unity errors observed: " + errors);
             Finish(failure);
+        }
+    }
+
+    private static IEnumerator ProbeDetails()
+    {
+        string root = Path.GetFullPath(Environment.GetEnvironmentVariable("ZJCS_CART_PROBE_SAVE_ROOT"));
+        string repository = Path.GetFullPath(Environment.GetEnvironmentVariable("ZJCS_REPOSITORY_ROOT"));
+        Require(root.StartsWith(Path.Combine(repository, "output", "validation") + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase),
+            "Detail probe uses only an isolated validation save");
+        var pointer = new NativePointer();
+        home = OpenHome("slot-1", root, pointer);
+        yield return WaitFrames(6); FocusCart(home);
+        home.SetHangUpQuickReceiveState(EFurniture.Cart, false);
+        yield return WaitFrames(3);
+        pointer.ClickWorldPoint(home, FindTouchCollider(CartController(home)).bounds.center);
+        FurnitureCartDialog dialog = null;
+        yield return WaitForDialogReady<FurnitureCartDialog>(value => dialog = value);
+        var row = dialog.GetComponentsInChildren<FurnitureCartHangUpItem>(true).First(item => Field<int>(item, "mHangUpId") == 3);
+        ClickUiButton(row.ClickBtn);
+        HangUpCartItemDetailDialog detail = null;
+        yield return WaitForDialogReady<HangUpCartItemDetailDialog>(value => detail = value);
+        RequireVisibleDetail(detail.gameObject);
+        yield return Capture("probe-cart-detail.png");
+        home.Hud.NativeCartWindows.Close(detail.gameObject);
+        yield return WaitForDialogClosed<HangUpCartItemDetailDialog>();
+        home.Hud.NativeCartWindows.ShowOutputAddition(Zjcs.Official.HomeOutputAddition.OutputGroupType.Bed);
+        PopTipOutputAddition addition = null;
+        yield return WaitForDialogReady<PopTipOutputAddition>(value => addition = value);
+        DumpPopup(addition.gameObject);
+        yield return Capture("probe-cart-addition.png");
+        yield return CloseAllModals(home);
+        yield return CheckAllResources(OfficialCharacterAssetCatalog.LoadDefault().Load().CumulativeLevelExperience, pointer, "slot-1", root);
+    }
+
+    private static void RequireVisibleDetail(GameObject root)
+    {
+        var image = root.GetComponentsInChildren<Image>(false).First(graphic => graphic.color.a > .1f);
+        var canvas = image.canvas.rootCanvas;
+        var camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+        var corners = new Vector3[4]; image.rectTransform.GetWorldCorners(corners);
+        Vector2 min = RectTransformUtility.WorldToScreenPoint(camera, corners[0]);
+        Vector2 max = RectTransformUtility.WorldToScreenPoint(camera, corners[2]);
+        Require(min.x >= 0 && min.y >= 0 && max.x <= Screen.width && max.y <= Screen.height && max.x > min.x && max.y > min.y,
+            "Native detail background is visible inside the rendered viewport: " + min + " to " + max);
+    }
+
+    private static void DumpPopup(GameObject root)
+    {
+        foreach (var canvas in root.GetComponentsInChildren<Canvas>(true))
+            Debug.Log("POPUP_CANVAS " + canvas.name + " enabled=" + canvas.enabled + " order=" + canvas.sortingOrder + " override=" + canvas.overrideSorting);
+        foreach (var group in root.GetComponentsInChildren<CanvasGroup>(true))
+            Debug.Log("POPUP_GROUP " + group.name + " alpha=" + group.alpha + " active=" + group.gameObject.activeInHierarchy);
+        foreach (var graphic in root.GetComponentsInChildren<Graphic>(true)) {
+            var canvas = graphic.canvas;
+            var camera = canvas && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
+            var corners = new Vector3[4]; graphic.rectTransform.GetWorldCorners(corners);
+            Debug.Log("POPUP_GRAPHIC " + graphic.name + " active=" + graphic.gameObject.activeInHierarchy + " alpha=" + graphic.canvasRenderer.GetAlpha()
+                + " min=" + RectTransformUtility.WorldToScreenPoint(camera, corners[0]) + " max=" + RectTransformUtility.WorldToScreenPoint(camera, corners[2]));
         }
     }
 
@@ -620,6 +706,7 @@ public static class HomeCartRuntimeValidation
             "Clicking CartHangUpItem opens HangUpCartItemDetailDialog");
         FurnitureOutputInfo detailOutput = detailDialog.GetComponentInChildren<FurnitureOutputInfo>(true);
         Require(detailOutput != null, "HangUpCartItemDetailDialog contains FurnitureOutputInfo");
+        RequireVisibleDetail(detailDialog.gameObject);
         yield return Capture("05-cart-item-detail.png");
 
         // Close HangUpCartItemDetailDialog via outside pointer click hook (SubscribeGlobalPointerDown)
@@ -826,6 +913,47 @@ public static class HomeCartRuntimeValidation
         Require(!(OfficialWwiseEvent.Host is OfflineHomeCartServices),
             "Closing scene AwardPanel detaches Cart OfficialWwiseEvent.Host");
 
+        yield return CheckAllResources(expCatalog.CumulativeLevelExperience, pointer, slot, saveRoot);
+    }
+    private static IEnumerator CheckAllResources(IReadOnlyList<long> experienceThresholds, NativePointer pointer, string slot, string saveRoot)
+    {
+        // Cover every configured resource, including the Lv15/Lv24/Lv45 gates.
+        var progressionCatalog = OfficialCharacterAssetCatalog.LoadDefault().Load();
+        int subRank = progressionCatalog.LevelLimits.Where(limit => limit.PlayerLevel >= 45)
+            .OrderBy(limit => limit.SubRank).First().SubRank;
+        Require(home.Profile.ApplyCharacterMutation(player => {
+            player.SubRank = subRank;
+            player.Rank = progressionCatalog.RankOfSubRank(subRank);
+            player.Level = 45;
+            player.Experience = experienceThresholds[45];
+        }, "cart-test:all-resource-gates:" + Guid.NewGuid().ToString("N")).Status != ProgressionResultStatus.InvalidState,
+            "Reach the last configured Cart resource unlock level in the isolated save");
+        Invoke(home, "RefreshPartnerDerivedState");
+        Require(home.SetHangUpQuickReceiveState(EFurniture.Cart, false), "Open Cart management after reward collection");
+        yield return WaitFrames(4);
+        pointer.ClickWorldPoint(home, FindTouchCollider(CartController(home)).bounds.center);
+        FurnitureCartDialog cartDialog = null;
+        yield return WaitForDialogReady<FurnitureCartDialog>(dialog => cartDialog = dialog);
+        foreach (var definition in home.Rules.HangUpsOf((int)EFurniture.Cart))
+        {
+            if (home.Session.IsHangUpUnlocked(definition.id)) continue;
+            var row = cartDialog.GetComponentsInChildren<FurnitureCartHangUpItem>(true)
+                .Single(item => Field<int>(item, "mHangUpId") == definition.id);
+            yield return Zjcs.Validation.HomeCommon.HomeValidationInput.ScrollIntoView(row.UnlockBtn, Require);
+            ClickUiButton(row.UnlockBtn);
+            yield return WaitFrames(4);
+            Require(home.Session.IsHangUpUnlocked(definition.id), "Native unlock button commits Cart output " + definition.id);
+            Require(home.Session.Save.Income.Single(entry => entry.HangUpId == definition.id).StoredSeconds >= definition.initialExtraRewardSeconds,
+                "Each newly unlocked Cart output receives its configured initial duration: " + definition.id);
+        }
+        yield return Capture("13-cart-all-resources-unlocked.png");
+        yield return CloseAllModals(home);
+        home.Close(); home = null;
+        yield return WaitFrames(3);
+        home = OpenHome(slot, saveRoot, pointer);
+        yield return WaitFrames(6);
+        Require(home.Rules.HangUpsOf((int)EFurniture.Cart).All(entry => home.Session.IsHangUpUnlocked(entry.id)),
+            "Every Cart output remains unlocked after cold save reload");
         home.Close();
         home = null;
         yield return WaitFrames(3);

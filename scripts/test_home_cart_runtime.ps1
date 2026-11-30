@@ -4,6 +4,7 @@ param(
     [Parameter(Mandatory,ParameterSetName='Player')][string]$Player,
     [string]$Editor = 'D:/Tool/Unity/Editor/Unity.exe',
     [ValidateRange(1,180)][int]$TimeoutMinutes = 30,
+    [string]$DetailsFromSave,
     [switch]$KeepOutput
 )
 $ErrorActionPreference = 'Stop'
@@ -30,7 +31,7 @@ $memory = Get-CimInstance Win32_OperatingSystem
 if ($memory.FreePhysicalMemory -lt 4MB -or $memory.FreeVirtualMemory -lt 8MB) {
     throw 'Not enough available memory to start Unity verification.'
 }
-$names = @('ZJCS_CART_PROJECT','ZJCS_VALIDATION_DIR','ZJCS_REPOSITORY_ROOT','ZJCS_BATTLE_INPUT_AUTOMATION')
+$names = @('ZJCS_CART_PROJECT','ZJCS_VALIDATION_DIR','ZJCS_REPOSITORY_ROOT','ZJCS_BATTLE_INPUT_AUTOMATION','ZJCS_CART_PROBE_SAVE_ROOT','ZJCS_HOME_CART_TIMEOUT_SECONDS')
 $previous = @{}
 foreach ($name in $names) { $previous[$name] = [Environment]::GetEnvironmentVariable($name) }
 function Wait-CartValidationProcess($Process, [string]$Log) {
@@ -49,6 +50,8 @@ try {
     $env:ZJCS_VALIDATION_DIR = $work
     $env:ZJCS_REPOSITORY_ROOT = $repository
     $env:ZJCS_BATTLE_INPUT_AUTOMATION = '1'
+    $env:ZJCS_CART_PROBE_SAVE_ROOT = $DetailsFromSave
+    $env:ZJCS_HOME_CART_TIMEOUT_SECONDS = [string]($TimeoutMinutes * 60)
     if ($PSCmdlet.ParameterSetName -eq 'Editor') {
         $importLog = Join-Path $work 'import.log'
         $process = Start-UnityOnInternalDisplay -Editor $executable -ArgumentList @(
@@ -90,7 +93,11 @@ try {
         '09-cart-levelup-10x.png',
         '10-cart-rule-dialog.png',
         '11-cart-award-panel.png',
-        '12-cart-scene-collect-award.png')
+        '12-cart-scene-collect-award.png',
+        '13-cart-all-resources-unlocked.png')
+    if ($DetailsFromSave) { $frames = @('probe-cart-detail.png','probe-cart-addition.png','13-cart-all-resources-unlocked.png') }
+    $expectedScope = if ($DetailsFromSave) { 'details' } else { 'all' }
+    if ($result.scope -ne $expectedScope) { throw "Unexpected Cart validation scope: $($result.scope)" }
     foreach ($frame in $frames) {
         if (-not (Test-Path -LiteralPath (Join-Path $work $frame))) { throw "Missing rendered cart frame: $frame" }
     }
