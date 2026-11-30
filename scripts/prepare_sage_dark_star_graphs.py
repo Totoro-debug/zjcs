@@ -2,14 +2,14 @@
 from pathlib import Path
 
 from current_battle_native_skill_graphs import verified_noise_mask_binding
-from official_apk import ROOT
 from official_source import OfficialSource
-from prepare_battle_status_orbit_assets import MAPPED, build
+from prepare_battle_status_orbit_assets import MAPPED
+from current_battle_native_status_graphs import build_current_status_graphs
 
 
 def main():
     source = OfficialSource()
-    cache = ROOT / '.tools/source-packages/current' / source.version / 'sage-dark-star'
+    cache = source.prepared_path / 'native-conversion'
     mapped = {
         **MAPPED,
         1200213464: ('EntityLifecycle', 'MyEntity'),
@@ -19,22 +19,11 @@ def main():
         -2102852653: ('BattleGridItemEntities', 'MyFightStatusRoundStart'),
         1640720687: ('StorySounds', 'MyPlayableSound'),
     }
-    build(
-        DEST=ROOT / 'unity/Assets/Official/Combat/SageDarkStarGraphs/Resources/Combat/SageDarkStarGraphs',
-        DATA=ROOT / 'unity/Assets/Game/Resources/Combat/sage-dark-star-current-status-graphs.json',
-        RECEIPT=ROOT / 'assets/reference/battle-animation/sage-dark-star-current-status-graphs-source-manifest.json',
-        ROOTS={},
-        graph_roots={key: f'Prefabs/EcEntity/Fight/FightSkill/{key}/{key}.prefab'
-                     for key in (24396, 24398, 24399, 25120)},
-        MAPPED=mapped, family='SageDarkStarGraphs', shader_prefix='SageDarkStarGraph_',
-        reference_scripts={-210918009: dict(name='WwiseEventReference',
-            native_asset='Wwise/ScriptableObjects/Event/75A8AF4D-DA05-48D9-B2EA-3C8C82A6EF1C.asset',
-            runtime='unity/Assets/Game/Runtime/Official/ProfessionUI/WwiseEventReference.cs',
-            receipt='assets/reference/profession-ui/audio-source-manifest.json')},
-        generator=Path(__file__), native_manifest=source.version, native_cache=cache,
-        native_export_name='native-export', external_assets=verified_noise_mask_binding(cache),
-        limits=['The owning secret separately verifies random gains, cultivation, personal-round lifetimes and rendered Windows gameplay.'],
-    )
+    build_current_status_graphs(family='SageDarkStarGraphs',catalog_name='sage-dark-star-current-status-graphs',
+        cache_name='native-conversion',entities=[24396,24398,24399,25120],generator=Path(__file__),
+        source_wrappers=[('BattleStatusPlayables','MyFightStatus',False)],script_bindings=mapped,
+        shader_prefix='SageDarkStarGraph_',external_assets=verified_noise_mask_binding(cache,
+            reference_receipt='assets/reference/battle-animation/conqueror-current-graphs-source-manifest.json'))
 
 
 if __name__ == '__main__':

@@ -1,0 +1,67 @@
+"""Run each actual current status graph through the shared PlayMode fixture."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+
+from prepare_current_conqueror_graph_validation import prepare, ROOT
+
+
+def prepare_batch(work, catalogs):
+    source = (ROOT / 'scripts/fixtures/current_conqueror_graph_validation.cs').read_text('utf-8-sig')
+    cases = []
+    project = None
+    for name in catalogs:
+        receipt = json.loads((ROOT / 'assets/reference/battle-animation' / (name + '-source-manifest.json')).read_bytes())
+        catalog = json.loads((ROOT / 'unity/Assets/Game/Resources/Combat' / (name + '.json')).read_bytes())
+        if receipt['manifest'] != '911_156995' or catalog['manifest'] != receipt['manifest']:
+            raise ValueError('Batch validation requires the selected current source')
+        visual_ids = {row['entity_id'] for row in receipt['current_managed_views']['pointers']}
+        first = catalog['graphs'][0]
+        project = prepare(work, name, first['id'] in visual_ids, first['id'])
+        for graph in catalog['graphs']:
+            entity = int(graph['id'])
+            label = name + '-' + str(entity)
+            class_name = 'CurrentStatusCase_' + str(len(cases))
+            fixture = source.replace('CurrentConquerorGraphValidation', class_name)
+            fixture = fixture.replace('Combat/ConquerorGraphs/Prefabs/EcEntity/Fight/FightSkill/24235/24235', graph['resource'])
+            fixture = fixture.replace('ClassId => 24235;', 'ClassId => ' + str(entity) + ';')
+            if entity not in visual_ids:
+                fixture = fixture.replace('private const bool ExpectVisuals=true;', 'private const bool ExpectVisuals=false;')
+            fixture = fixture.replace('conqueror-result.json', label + '-result.json')
+            fixture = fixture.replace('current-conqueror.png', label + '.png')
+            fixture = fixture.replace('EditorApplication.Exit(0);', 'CurrentStatusBatchValidation.Next();')
+            target = project / 'Assets/Editor' / (class_name + '.cs')
+            target.write_text(fixture, encoding='utf-8')
+            cases.append(dict(catalog=name, graph=graph, expect_visuals=entity in visual_ids,
+                              class_name=class_name, result=label + '-result.json',
+                              image=label + '.png', fixture_sha256=hashlib.sha256(target.read_bytes()).hexdigest()))
+    if project is None:
+        raise ValueError('At least one current catalog is required')
+    calls = ', '.join(row['class_name'] + '.Run' for row in cases)
+    (project / 'Assets/Editor/CurrentStatusBatchValidation.cs').write_text('''using System;
+using UnityEditor;
+public static class CurrentStatusBatchValidation
+{
+    private const string IndexKey="CurrentStatusBatchValidation.Index";
+    private static readonly Action[] Cases = new Action[] { ''' + calls + ''' };
+    public static void Run() { SessionState.SetInt(IndexKey,0); Next(); }
+    public static void Next()
+    {
+        int index=SessionState.GetInt(IndexKey,0);
+        if(index==Cases.Length) { EditorApplication.Exit(0); return; }
+        SessionState.SetInt(IndexKey,index+1);
+        Cases[index]();
+    }
+}
+''', encoding='utf-8')
+    (work / 'status-batch-cases.json').write_text(json.dumps(cases, indent=2) + '\n', encoding='utf-8')
+    return project
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--catalog', action='append', required=True)
+    args = parser.parse_args()
+    print(prepare_batch(Path(os.environ['ZJCS_VALIDATION_DIR']).resolve(), args.catalog))

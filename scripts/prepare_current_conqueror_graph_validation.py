@@ -1,5 +1,6 @@
 """Stage the current status graph with its production managed-view dependencies."""
 import json
+import hashlib
 import os
 from pathlib import Path
 import shutil
@@ -10,7 +11,7 @@ from validation_workspace import validation_root
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def prepare(work, catalog_name='conqueror-current-graphs', expect_visuals=True):
+def prepare(work, catalog_name='conqueror-current-graphs', expect_visuals=True, graph_id=None):
     work = work.resolve()
     if work.parent != validation_root() or not (work / '.zjcs-validation.json').is_file():
         raise ValueError('Use a workspace created by New-ZjcsValidationWorkspace')
@@ -30,17 +31,23 @@ def prepare(work, catalog_name='conqueror-current-graphs', expect_visuals=True):
         'Zjcs.Official.EntityViews', 'Zjcs.Offline.BattleNativePlayables'))
     receipt = json.loads((ROOT / 'assets/reference/battle-animation' /
                          (catalog_name + '-source-manifest.json')).read_bytes())
-    for row in receipt['outputs']:
+    payloads = list(receipt['outputs'])
+    for external in receipt.get('external_assets', []):
+        payloads.extend((external['target'], external['target_meta']))
+    for row in payloads:
         path = Path(row['path'])
         if path.parts[0] != 'unity':
             raise ValueError('Unexpected graph output outside Unity: ' + row['path'])
+        if hashlib.sha256((ROOT / path).read_bytes()).hexdigest() != row['sha256']:
+            raise ValueError('Current graph dependency changed: ' + row['path'])
         copy(ROOT / path, project / path.relative_to('unity'))
     editor = project / 'Assets/Editor'
     editor.mkdir(parents=True, exist_ok=True)
     catalog = json.loads((unity / 'Assets/Game/Resources/Combat' / (catalog_name + '.json')).read_bytes())
-    if len(catalog['graphs']) != 1:
-        raise ValueError('This fixture requires exactly one status graph')
-    graph = catalog['graphs'][0]
+    graphs = [row for row in catalog['graphs'] if graph_id is None or row['id'] == graph_id]
+    if len(graphs) != 1:
+        raise ValueError('Select exactly one original status graph')
+    graph = graphs[0]
     fixture = (ROOT / 'scripts/fixtures/current_conqueror_graph_validation.cs').read_text('utf-8-sig')
     resource = 'Combat/ConquerorGraphs/Prefabs/EcEntity/Fight/FightSkill/24235/24235'
     if fixture.count(resource) != 1 or fixture.count('ClassId => 24235;') != 1:
@@ -49,7 +56,8 @@ def prepare(work, catalog_name='conqueror-current-graphs', expect_visuals=True):
         'ClassId => ' + str(int(graph['id'])) + ';')
     if not expect_visuals:
         expected = 'private const bool ExpectVisuals=true;'
-        if fixture.count(expected) != 1 or receipt['current_managed_views']['pointers']:
+        if fixture.count(expected) != 1 or any(row['entity_id'] == graph['id']
+                for row in receipt['current_managed_views']['pointers']):
             raise ValueError('Nonvisual fixture requires original registry without playable PPtrs')
         fixture = fixture.replace(expected, 'private const bool ExpectVisuals=false;')
     (editor / 'CurrentConquerorGraphValidation.cs').write_text(fixture, encoding='utf-8')
@@ -111,5 +119,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--catalog', default='conqueror-current-graphs')
     parser.add_argument('--no-visuals', action='store_true')
+    parser.add_argument('--graph-id', type=int)
     args = parser.parse_args()
-    print(prepare(Path(os.environ['ZJCS_VALIDATION_DIR']), args.catalog, not args.no_visuals))
+    print(prepare(Path(os.environ['ZJCS_VALIDATION_DIR']), args.catalog, not args.no_visuals, args.graph_id))

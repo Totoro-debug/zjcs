@@ -17,15 +17,25 @@ def verified_noise_mask_binding(cache, *, reference_receipt=None):
     proof = ROOT / (reference_receipt or 'assets/reference/battle-animation/fire-core-current-skill-graphs-source-manifest.json')
     previous = json.loads(proof.read_bytes())
     inventory = json.loads((cache / 'all-assets/inventory.json').read_bytes())
-    current, = (row for row in inventory['shaders'] if row['name'] == 'Effect/Noise_Mask_Pro')
     converted, = previous['shaders']
-    assert current['object_sha256'] == converted['object_sha256']
+    current, = (row for row in inventory['shaders']
+                if row['name'] == 'Effect/Noise_Mask_Pro'
+                and row['object_sha256'] == converted['object_sha256']
+                and Path(row['input']).name == converted['source']['bundle'])
     target, = (row['path'] for row in previous['outputs']
-               if row['path'].endswith('_Noise_Mask_Pro.shader'))
+               if re.search(r'_Noise_Mask_Pro(?:_\d+)?\.shader$', row['path']))
     assert identity(ROOT / target) in previous['outputs']
     assert identity(ROOT / (target + '.meta')) in previous['outputs']
-    source = 'Shaders/Effect/Noise_Mask_Pro.asset'
-    source_meta = cache / 'native-export/ExportedProject/Assets' / (source + '.meta')
+    exported = cache / 'native-export/ExportedProject/Assets'
+    # A complete export retains both APK and online shaders under distinct
+    # filenames. Bind the metadata for the exact bundle selected above.
+    metadata = []
+    for path in (exported / 'Shaders/Effect').glob('Noise_Mask_Pro*.asset.meta'):
+        bundle = re.search(r'(?m)^  assetBundleName: ([^\s]+)', path.read_text('utf-8-sig'))
+        if bundle and bundle[1] == Path(current['input']).name.removesuffix('.bundle'):
+            metadata.append(path)
+    source_meta, = metadata
+    source = source_meta.with_suffix('').relative_to(exported).as_posix()
     guid = re.search(r'(?m)^guid: ([a-f0-9]{32})$', source_meta.read_text('utf-8-sig'))[1]
     return {guid: dict(source=source, target=target)}
 

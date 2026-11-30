@@ -2,14 +2,14 @@
 from pathlib import Path
 
 from current_battle_native_skill_graphs import verified_noise_mask_binding
-from official_apk import ROOT
 from official_source import OfficialSource
-from prepare_battle_status_orbit_assets import MAPPED, build
+from prepare_battle_status_orbit_assets import MAPPED
+from current_battle_native_status_graphs import build_current_status_graphs
 
 
 def main():
     source = OfficialSource()
-    cache = ROOT / '.tools/source-packages/current' / source.version / 'sage-blessing'
+    cache = source.prepared_path / 'native-conversion'
     mapped = {
         **MAPPED,
         1200213464: ('EntityLifecycle', 'MyEntity'),
@@ -19,22 +19,11 @@ def main():
         -2102852653: ('BattleGridItemEntities', 'MyFightStatusRoundStart'),
         1640720687: ('StorySounds', 'MyPlayableSound'),
     }
-    build(
-        DEST=ROOT / 'unity/Assets/Official/Combat/SageBlessingGraphs/Resources/Combat/SageBlessingGraphs',
-        DATA=ROOT / 'unity/Assets/Game/Resources/Combat/sage-blessing-current-status-graphs.json',
-        RECEIPT=ROOT / 'assets/reference/battle-animation/sage-blessing-current-status-graphs-source-manifest.json',
-        ROOTS={},
-        graph_roots={key: f'Prefabs/EcEntity/Fight/FightSkill/{key}/{key}.prefab'
-                     for key in (24395, 25119)},
-        MAPPED=mapped, family='SageBlessingGraphs', shader_prefix='SageBlessingGraph_',
-        reference_scripts={-210918009: dict(name='WwiseEventReference',
-            native_asset='Wwise/ScriptableObjects/Event/8471403F-A6B2-4BA9-8A2E-3FC090FC32F7.asset',
-            runtime='unity/Assets/Game/Runtime/Official/ProfessionUI/WwiseEventReference.cs',
-            receipt='assets/reference/profession-ui/audio-source-manifest.json')},
-        generator=Path(__file__), native_manifest=source.version, native_cache=cache,
-        native_export_name='native-export', external_assets=verified_noise_mask_binding(cache),
-        limits=['The owning secret separately verifies allied role selection, cultivated damage gain, personal-round lifetime and rendered Windows gameplay.'],
-    )
+    build_current_status_graphs(family='SageBlessingGraphs',catalog_name='sage-blessing-current-status-graphs',
+        cache_name='native-conversion',entities=[24395,25119],generator=Path(__file__),
+        source_wrappers=[('BattleStatusPlayables','MyFightStatus',False)],script_bindings=mapped,
+        shader_prefix='SageBlessingGraph_',external_assets=verified_noise_mask_binding(cache,
+            reference_receipt='assets/reference/battle-animation/conqueror-current-graphs-source-manifest.json'))
 
 
 if __name__ == '__main__':
