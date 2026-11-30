@@ -814,7 +814,7 @@ namespace Zjcs.Presentation.Home
         }
 
         public void OpenCartItemDetail(int hangUpId, Vector3 mousePosition)
-            => Windows.ShowCartDetail(hangUpId, mousePosition);
+            => Windows.ShowCartDetail(hangUpId, Windows.OutputDetails?.PointerPosition ?? (Vector2)mousePosition);
 
         public void OpenHangUpLevelUp(int hangUpId, EFurniture furniture)
             => Windows.ShowHangUpLevelUp(hangUpId, furniture);

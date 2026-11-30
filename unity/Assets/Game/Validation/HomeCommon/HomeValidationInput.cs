@@ -112,15 +112,20 @@ namespace Zjcs.Validation.HomeCommon
             require(false, "Simulated scrolling must expose the control to the actual UI raycast: " + control.name);
         }
 
+        public static Vector2 CenterPoint(Selectable control, Camera camera = null)
+        {
+            var rect = (RectTransform)control.transform;
+            var canvas = rect.GetComponentInParent<Canvas>();
+            if (!camera && canvas && canvas.renderMode != RenderMode.ScreenSpaceOverlay) camera = canvas.worldCamera;
+            return RectTransformUtility.WorldToScreenPoint(camera, rect.TransformPoint(rect.rect.center));
+        }
+
         public static void Click(Selectable control, Action<bool, string> require, Camera camera = null)
         {
             require(control && control.gameObject.activeInHierarchy && control.IsInteractable(),
                 "Target UI control must be clickable: " + (control ? control.name : "null"));
             Canvas.ForceUpdateCanvases();
-            var rect = (RectTransform)control.transform;
-            var canvas = rect.GetComponentInParent<Canvas>();
-            if (!camera && canvas && canvas.renderMode != RenderMode.ScreenSpaceOverlay) camera = canvas.worldCamera;
-            var point = RectTransformUtility.WorldToScreenPoint(camera, rect.TransformPoint(rect.rect.center));
+            var point = CenterPoint(control, camera);
             var pointer = new PointerEventData(EventSystem.current) { position = point, button = PointerEventData.InputButton.Left };
             var hits = new List<RaycastResult>();
             EventSystem.current.RaycastAll(pointer, hits);

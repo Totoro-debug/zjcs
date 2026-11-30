@@ -22,6 +22,8 @@
 
 ## 单机适配实现
 
+- **指针位置**：详情与加成提示复用同一输入快照；自动验证向独立测试宿主注入模拟点击位置，并检查详情背景位于实际渲染视口内。
+
 - **运行时扩展注册**：保持只读 `StreamingAssets/Home/rules.json` 与表格载荷不变，在 `HomeFeatureRuntime.Cart` 启动时通过 `OfficialHomeRules.Cart` 动态注册 `4266` 女仆咖啡皮肤及道具记录，并由 `HomeSceneView` 让户外 `EFurniture.Cart` 始终保持原生表现。
 - **共用挂机与红点底座**：扩展 `OfflineHomeProgression`（`initialExtraRewardSeconds` 解锁种子与最多 10 级批量升级）、`OfflineHomeBedServices`/`OfflineHomeBedAwards`（条件轮询、`HomeConditionNode` 求值、装备盒默认图标与统一领奖流）、`OfflineHomeHangUpTipSource`（支持默认解锁家具判定）及 `WorldMultiLanguageText`（`<midsize>` 富文本标签转换）。
 - **独立窗口栈与音频宿主**：`OfflineHomeCartServices`/`OfflineHomeCartWindows` 接入 `HomeHudView` 栈式弹窗与返回关闭，切换窗口时安全接管并还原 `OfficialWwiseEvent.Host`（含 `IProfessionSoundObjectHost`）；共用产出与装潢机制分别维护在[离线产出](../functions/offline-income.md)与[建筑管理](management.md)。
