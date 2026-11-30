@@ -12,6 +12,7 @@ namespace Zjcs.Editor
     {
         private const string Bootstrap = "Assets/Game/Scenes/Bootstrap.unity";
         private const string PendingKey = "Zjcs.ManualDebug.Pending";
+        private const string WindowKey = "Zjcs.ManualDebug.UtilityWindow";
         private static readonly string Request = Path.GetFullPath(Path.Combine(Application.dataPath,
             "../Library/ZjcsManualDebug.request"));
         private static double nextPoll;
@@ -24,7 +25,11 @@ namespace Zjcs.Editor
         [MenuItem("Zjcs/Debug/Start Manual Game")]
         public static void Start()
         {
-            if (EditorApplication.isPlayingOrWillChangePlaymode) return;
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                ShowManualWindow();
+                return;
+            }
             // Refresh first, then survive any assembly reload before entering Play Mode.
             SessionState.SetBool(PendingKey, true);
             AssetDatabase.Refresh();
@@ -49,6 +54,7 @@ namespace Zjcs.Editor
                     string action = File.ReadAllText(Request).Trim();
                     File.Delete(Request);
                     if (action == "stop") { Stop(); return; }
+                    if (action == "window") { ShowManualWindow(); return; }
                     if (action != "start") throw new InvalidOperationException("Unknown manual debug request.");
                     Start();
                     return;
@@ -60,9 +66,7 @@ namespace Zjcs.Editor
                 if (scene == null) throw new InvalidOperationException("Game bootstrap scene is missing.");
                 // Do not replace or save the user's currently open scenes.
                 EditorSceneManager.playModeStartScene = scene;
-                // Reuse the project's existing view creation without foreground activation.
-                Combat.BattleGameViewInput.Focus();
-                ConfigurePortrait();
+                ShowManualWindow();
                 Debug.Log("Manual debug: starting the current workspace game without a Player build.");
                 EditorApplication.EnterPlaymode();
             }
@@ -71,6 +75,45 @@ namespace Zjcs.Editor
                 SessionState.SetBool(PendingKey, false);
                 Debug.LogException(error);
             }
+        }
+
+        [MenuItem("Zjcs/Debug/Show Manual Game Window")]
+        public static void ShowManualWindow()
+        {
+            // Automated validation retains its existing background-only window creation.
+            if (!string.IsNullOrEmpty(Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR")))
+            {
+                Combat.BattleGameViewInput.Focus();
+                ConfigurePortrait();
+                return;
+            }
+            var viewType = typeof(EditorWindow).Assembly.GetType("UnityEditor.GameView", true);
+            EditorWindow window = null;
+            var previousBounds = new Rect(100, 100, 450, 821);
+            foreach (EditorWindow candidate in Resources.FindObjectsOfTypeAll(viewType))
+            {
+                if (candidate.titleContent.text != "Zjcs Manual Debug") continue;
+                if (SessionState.GetInt(WindowKey, 0) == candidate.GetInstanceID())
+                {
+                    window = candidate;
+                    break;
+                }
+                previousBounds = candidate.position;
+                candidate.Close();
+            }
+            if (window == null)
+            {
+                window = (EditorWindow)ScriptableObject.CreateInstance(viewType);
+                window.titleContent = new GUIContent("Zjcs Manual Debug");
+                window.minSize = new Vector2(270, 400);
+                window.maxSize = new Vector2(7680, 4320);
+                window.position = previousBounds;
+                // Let Unity create a supported floating utility window with a native caption.
+                window.ShowUtility();
+                SessionState.SetInt(WindowKey, window.GetInstanceID());
+            }
+            ConfigurePortrait();
+            window.Repaint();
         }
 
         private static void ConfigurePortrait()
