@@ -13,7 +13,7 @@ def sha(raw):
 
 
 def stage_furniture(work, *, cache_name, bundle, prefabs, destination, previous_receipt,
-                    guid_prefix, receipt_name, generator):
+                    guid_prefix, receipt_name, generator, binding_factory=HomeNativeFurnitureBinding):
     work = work.absolute()
     root = (ROOT / 'output/validation').resolve()
     if work.parent != root or work.is_symlink() or work.is_junction():
@@ -32,7 +32,7 @@ def stage_furniture(work, *, cache_name, bundle, prefabs, destination, previous_
     previous = json.loads(previous_raw)
     recovery = PartnerNativeRecovery(native_cache=cache, export_name='native-export', bundle=bundle)
     try:
-        binding = HomeNativeFurnitureBinding(work, recovery=recovery, guid_prefix=guid_prefix)
+        binding = binding_factory(work, recovery=recovery, guid_prefix=guid_prefix)
         outputs, folder, rows, selections = binding.build_furniture_prefabs(bundle, prefabs, destination)
         for relative, expected in outputs.items():
             if sha((folder / relative).read_bytes()) != expected:
