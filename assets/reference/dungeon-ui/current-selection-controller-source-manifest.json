@@ -1,0 +1,164 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "generator": {
+    "path": "scripts/record_current_npc_selection_controllers.py",
+    "sha256": "ab465410741c96b9c2474bd70cfe2ddcd52a09dcdd732912ee563666b64a6c02"
+  },
+  "code": {
+    "manifest": "911_156995",
+    "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+    "generator": {
+      "path": "scripts/verify_current_npc_selection_controllers.py",
+      "sha256": "863d354317e9fc6168a8d19c2f88bf31c0e1fa921fd2f9e44f8152a99fe6801e"
+    },
+    "controllers": [
+      {
+        "original": {
+          "path": ".tools/source-packages/current/911_156995/official-code/client-source/NpcAdventureSelectNpcDialog.cs",
+          "sha256": "36bd6a3eaa4ce6882371016a081086d665073612cb334b32de0280fbf3fd37ec"
+        },
+        "port": {
+          "path": "unity/Assets/Game/Runtime/Official/NpcAdventureUI/NpcAdventureSelectNpcDialog.cs",
+          "sha256": "1caf8a74ee78dccd34c8644355944bce42729735710e2f2f976603cf02b1bc87"
+        },
+        "methods": {
+          "Awake": "e64ff597e4955f25479dc785cd60bc4abca13187ad9e9c63b16d368fa19f4a0a",
+          "OnEnableAndInited": "d378548f837b59acf78f66d26fd3ad1f90b5c32cae7c148b321bb2a90dc65464",
+          "Init": "f836f399038bc045210b2de57365ca42f7c3dd624c3cdffc79d378a5ee2cfbaf",
+          "InitContent": "41e89ca807d1f4c52973218884fda421d0c73335f77325f530d40c38b4bd06a3",
+          "ProvideData": "b04cbfe889502dc9682604909e83187a728a985ea4a52e46660d95a95e6ab34e",
+          "SelectNpcCallBack": "2cf50743a7f600ebd2d124eb3eabea9286f2e7504c391349ae2077a3f31ae259",
+          "RemoveIndex": "9f9b213a59c27622ae3f2c6f9fb9322fa830ed866351295ce8d6c4a0bb0c1e4c",
+          "CloseWindow": "ee7efc5c96f85372a22fe9dc3572ec3c15a6cab8bb1808c868726b12382e05a4",
+          "OnClickCancelBtn": "69d95cfa088eed36bf9c3cfe18686996b6d6d1f3e26d12344d9dcf48b61da458",
+          "OnClickConfirmBtn": "9807d59fff0f58a7a2fded56e17d4a4a7d7b7e0df0d705afab2cc518a8d3026c"
+        },
+        "request_adapter_methods": [
+          "OnClickConfirmBtn"
+        ]
+      },
+      {
+        "original": {
+          "path": ".tools/source-packages/current/911_156995/official-code/client-source/NpcAdventureSelectNpcItem.cs",
+          "sha256": "30dc8d8a3cfa3e2feb8d0b1db015c6d97b1be45c51fbb23945143981af4a5c38"
+        },
+        "port": {
+          "path": "unity/Assets/Game/Runtime/Official/NpcAdventureUI/NpcAdventureSelectNpcItem.cs",
+          "sha256": "71558010eccee18208f5d1f766d547a1cc7c3673c286f0c191f2a55fa365bf61"
+        },
+        "methods": {
+          "Awake": "f68d1d9e7889250352f9065c0a347c6da22112fdd18453c958a32563bd2060e8",
+          "OnEnableAndInited": "e4c040fdfdf39ebf80e35920d4fa9a97521a235040f5eaca9054be5af533ab10",
+          "OnDisableAndInited": "684c4c9c7af085d305981bfd2ff9acb8199a17abc83c5bd8a905248fdcc15c01",
+          "Init": "8b4602cec7828aeec37df3f295851473a1ccf51737b60a114cdb1a909774f0ee",
+          "InitContent": "d20b541d6abe6574a831658df6427b629a7c18822a09e25cdb40b62df6a58ac8",
+          "OnClickSelectBtn": "946d0c1d9e94186955d99d956f399bb8335ce0f1d66df32c43ecd4f6eabdb223",
+          "RemoveIndex": "f7691cbe466f94cb601d9e9a2fadfbcfe681f3de1688fd6e6ad998eaa82742ba"
+        },
+        "request_adapter_methods": []
+      },
+      {
+        "original": {
+          "path": ".tools/source-packages/current/911_156995/official-code/client-source/SkillPanelMismatchRedDotItem.cs",
+          "sha256": "2315ccbaa477d33500d2d657cc18de956d4108490e517837cde00c72d79f242f"
+        },
+        "port": {
+          "path": "unity/Assets/Game/Runtime/Official/NpcAdventureUI/SkillPanelMismatchRedDotItem.cs",
+          "sha256": "b528cbe02804518ff0ab3e882a67c0f05c54f9f682003570b8d7b74a761c4144"
+        },
+        "methods": {
+          "OnEnableAndInited": "57d58aee37865984723e38f0dd520d93adc4bbbd190b12a94c40309f0324fe45",
+          "OnDisableAndInited": "3334d7c682fbd4d07c9de60aeba437bec405033207db0d1a4f48f88722e2c82f",
+          "Player_OnSkillUpdate": "5cc10060cb1ade253862555da1634e1e881fab3193e62d30451ce0eb86e93ed2",
+          "MainPlayer_OnProfessionChange": "2b2a4053c71f76d669a1d24162efd57fa760295d59dadf28a282b215ef533140",
+          "MainPlayer_OnProfessionPromote": "2b2a4053c71f76d669a1d24162efd57fa760295d59dadf28a282b215ef533140",
+          "MainPlayer_OnEquipUpdate": "03c49c288766bb8163c79b0634f38c6b8ab69ba407d6f772ba9c1a01d5d73db7",
+          "MainPlayer_OnSkillExchange": "1cc93724245970279bd1490ac8f8a0948ab5b650669eaa7a6876e40b6d0461d8",
+          "SetSkillSlot": "4e9a27724abefa0b4de9cc7fcf3e05fe5fc33bb2fdae64b8e282f113650e0d18",
+          "SetSkillId": "293e7e3ce10db8528eb987c9a5c02e13690fea33299de6f7e99b021aeb1586ab",
+          "ClearSkillId": "d04d02b8151e9d2a71ef8a37eebc453d7aa199e5066a76b3bf3228a5bb66e7b2",
+          "SetPlan": "9f37e4190f97f7f4aaf1da1e23efa4b9b78e30ad0d0342061a79b411442bb244",
+          "ShowRedDot": "793158b9ef0bc36b522c2a2a44acdcfb1a6c17e21e4ac7f33916efc61ef5220f",
+          "CheckAvailable": "6ea5f4c80c850f68cd672eeb1bd24b603de0fc47553093429d4cc1e925e492fa"
+        },
+        "request_adapter_methods": []
+      }
+    ],
+    "services": {
+      "path": "unity/Assets/Game/Runtime/Official/NpcAdventureUI/NpcSelectionServices.cs",
+      "sha256": "2d45f1fa9a40de2be0e226f779f4a96067e6e5943de7e4161623b91a47eee8e1"
+    }
+  },
+  "source_generator": {
+    "path": "scripts/prepare_current_npc_selection_controllers.py",
+    "sha256": "e50f553d598928cdb97566a168eded2f82dbb8a681dd0061216124cfd876e787"
+  },
+  "native_generator": {
+    "path": "scripts/prepare_current_npc_selection_native.py",
+    "sha256": "0b0a2627328a63cb8e98cf4adbd3c84c0e3851d034aa05e4700d2f58f9a1e302"
+  },
+  "validation_inputs": {
+    "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-npc-selection-rules-inputs.json",
+    "sha256": "65446571b49d193e0dafc2a35481ee65d26c2254f51cef29226d920eab66ec14"
+  },
+  "validation_result": {
+    "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-npc-selection-rules-result.json",
+    "sha256": "abf84ebcd6ee1798a9ccf82e8fc3783d4b75a40d360de852ac8a03e44aeb29fd"
+  },
+  "runtime_log": {
+    "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-npc-selection-rules-final.log",
+    "sha256": "28dce485823db0c476aebc187a7280074530d3eb4503a2b530c70bb0516e0cd0"
+  },
+  "installed_outputs": [
+    {
+      "path": "unity/Assets/Game/Runtime/Official/NpcAdventureUI/NpcAdventureSelectNpcDialog.cs",
+      "sha256": "1caf8a74ee78dccd34c8644355944bce42729735710e2f2f976603cf02b1bc87"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/NpcAdventureUI/NpcAdventureSelectNpcDialog.cs.meta",
+      "sha256": "92768681a3b433b0df44ec3a004c93cc4b6fc0531c0a072759b88a4cb4a4e384"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/NpcAdventureUI/NpcAdventureSelectNpcItem.cs",
+      "sha256": "71558010eccee18208f5d1f766d547a1cc7c3673c286f0c191f2a55fa365bf61"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/NpcAdventureUI/NpcAdventureSelectNpcItem.cs.meta",
+      "sha256": "6eb5c72963ae49a80ae2074f622936a7d6b07e6d4dab266a4d22b1dda3983501"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/NpcAdventureUI/SkillPanelMismatchRedDotItem.cs",
+      "sha256": "b528cbe02804518ff0ab3e882a67c0f05c54f9f682003570b8d7b74a761c4144"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/NpcAdventureUI/SkillPanelMismatchRedDotItem.cs.meta",
+      "sha256": "3a7e732c67dcdadae07034a0c06e6b7bdc87ea60a6bb75eaea1c66337a8b283a"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/NpcAdventureUI/NpcSelectionServices.cs",
+      "sha256": "2d45f1fa9a40de2be0e226f779f4a96067e6e5943de7e4161623b91a47eee8e1"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/NpcAdventureUI/NpcSelectionServices.cs.meta",
+      "sha256": "e5667f417b4088dd36c2b52b8b5e853add7b4ead37fc3a3d5ea3e8b2c4d1df74"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/NpcAdventureUI/Profession.cs",
+      "sha256": "73f9d8110236964ee4d6c56891e302e7dc32ee225a7ef2c8489b9b8378b4fc28"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/NpcAdventureUI/Profession.cs.meta",
+      "sha256": "324ba73b0b3f14422883f1b6b2bf16ee980d84e6518fcc9c66e9b5d0bb80e732"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/NpcAdventureUI/EquipPos.cs",
+      "sha256": "1f8b8341ca6c350297fab0a426d4e3c441ded9e6405ce6e277e491d74db25ff3"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/NpcAdventureUI/EquipPos.cs.meta",
+      "sha256": "a32deea5f4b46c8906a826cea35a8e88e4cfa8685660774fdae516b615afcbca"
+    }
+  ],
+  "scope": "All original current selector and item methods are retained through explicit local dependency interfaces. Only the online assist-update request is replaced by a save-success callback, followed by the original confirmation callback and close. Current Profession and EquipPos enums are retained. The isolated Unity check imports both full current native prefabs, verifies the scroll-to-item reference and all eight mismatch components, and checks selection maximum/order/count, failed/successful save, cancel, skill availability, plan filtering, tracked slots, five player events, global visibility and event release. Rule services use scoped test doubles. The production NPC selection host, skill item-icon manager, data and image providers and rendered full-window flow remain to be bound and validated. No selector prefab from this check is installed into production resources."
+}
