@@ -6,6 +6,7 @@ formats must go through the module's conversion and runtime validation tools.
 from __future__ import annotations
 
 import argparse
+import copy
 from collections import Counter
 import hashlib
 import json
@@ -17,6 +18,8 @@ from prepare_unity_profession_skill_icons import ProfessionSprites
 from prepare_current_partner_native import documents
 from validation_workspace import validation_root
 from current_conversion_state import verify_transition
+from convert_current_texture_mips import decode as decode_texture
+from prepare_unity_profession_reward_sprites import fields, source_header
 
 
 def sha(raw):
@@ -79,6 +82,29 @@ def stage(receipt_path, work):
         prefixes = Counter('/'.join(value[0].relative_to(ROOT).parts[:5]) for value in targets.values())
         module_root = ROOT/prefixes.most_common(1)[0][0]
         class Images(ProfessionSprites):
+            def texture(self, obj):
+                identity = obj.assets_file.name+':'+str(obj.path_id)
+                if identity in self.textures:
+                    return self.textures[identity]
+                texture = obj.read()
+                if texture.m_ImageCount != 1 or texture.m_TextureDimension != 2:
+                    raise ValueError('Resolve native UI texture topology')
+                pixels, mips, target_format, profile = decode_texture(texture, obj)
+                original = obj.read_typetree()
+                original.pop('image data')
+                native = source_header()
+                native.update(fields(copy.deepcopy(original)))
+                native.update(serializedVersion=2, m_TextureFormat=target_format,
+                              m_CompleteImageSize=len(pixels), m_PlatformBlob='',
+                              m_StreamData=dict(serializedVersion=2,offset=0,size=0,path=''))
+                native['m_TextureSettings']['serializedVersion'] = 2
+                native.update({'image data':len(pixels),'_typelessdata':pixels.hex()})
+                output = self.write('Texture2D',obj,native)
+                output.update(original_fields=original,encoded_sha256=sha(texture.get_image_data()),
+                              pixels_sha256=sha(pixels),mips=mips,profile=profile,format=target_format)
+                self.textures[identity] = output
+                return output
+
             def write(self, kind, obj, native):
                 source = apk.provenance(obj)
                 key = source['bundle'], str(obj.path_id)

@@ -7,37 +7,34 @@ Sprite:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: IconGo
-  m_Rect: {serializedVersion: 2, x: 1611, y: 220, width: 44, height: 40}
-  m_Offset: {x: 0, y: 0}
-  m_Border: {x: 0, y: 0, z: 0, w: 0}
-  m_PixelsToUnits: 100
+  m_Rect: {x: 0.0, y: 0.0, width: 44.0, height: 40.0, serializedVersion: 2}
+  m_Offset: {x: 0.0, y: 0.0}
+  m_Border: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_PixelsToUnits: 100.0
   m_Pivot: {x: 0.5, y: 0.5}
   m_Extrude: 1
   m_IsPolygon: 0
-  m_AtlasName: null
-  m_PackingTag: null
   m_RenderDataKey: {ececc7aefa77e2945aab4b1a4b0597a5: 21300000}
-  m_AtlasTags: []
+  m_AtlasTags:
+  - NPCFavor_Atlas
   m_SpriteAtlas: {fileID: 0}
   m_RD:
-    serializedVersion: 3
-    texture: {fileID: 2800000, guid: 585b4518b726ef850b2e638f4f8efe5e, type: 2}
+    texture: {fileID: 2800000, guid: fcfd19f0a3ce0acab66958bd5b49ef5e, type: 2}
     alphaTexture: {fileID: 0}
     secondaryTextures: []
     m_SubMeshes:
-    - serializedVersion: 2
-      firstByte: 0
+    - firstByte: 0
       indexCount: 45
       topology: 0
       baseVertex: 0
       firstVertex: 0
       vertexCount: 15
       localAABB:
-        m_Center: {x: 0, y: 0, z: 0}
-        m_Extent: {x: 0, y: 0, z: 0}
+        m_Center: {x: 0.0, y: 0.0, z: 0.0}
+        m_Extent: {x: 0.0, y: 0.0, z: 0.0}
+      serializedVersion: 2
     m_IndexBuffer: 010002000c000a000c0002000e0001000d000c000d00010009000d000c000a0009000c0002000b000a0006000a000b0009000a000600070009000600080007000600050004000300000003000400010003000000020001000000
     m_VertexData:
-      serializedVersion: 3
       m_VertexCount: 15
       m_Channels:
       - {stream: 0, offset: 0, format: 0, dimension: 3}
@@ -55,14 +52,21 @@ Sprite:
       - {stream: 0, offset: 0, format: 0, dimension: 0}
       - {stream: 0, offset: 0, format: 0, dimension: 0}
       m_DataSize: 312
-      _typelessdata: b81e05becdcc4c3e000000008fc2f5bc295c0fbe000000008fc2f5bc295c0f3e00000000b81e05becdcc4cbe00000000ae4761becdcc4c3e00000000ae4761becdcc4cbe000000000ad7a33dcdcc4c3e00000000ae47613ecdcc4cbd00000000ae47613ecdcc4c3d00000000295c8f3dcdcc4cbe000000008fc2f53ccdcccc3d000000008fc2f5bccdcc4c3e000000008fc2f53ccdccccbd000000000ad723bccdcc4cbe000000008fc2f5bcec5138be00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+      serializedVersion: 3
+      _typelessdata: b81e05becdcc4c3e000000008fc2f5bc295c0fbe000000008fc2f5bc295c0f3e00000000b81e05becdcc4cbe00000000ae4761becdcc4c3e00000000ae4761becdcc4cbe000000000ad7a33dcdcc4c3e00000000ae47613ecdcc4cbd00000000ae47613ecdcc4c3d00000000295c8f3dcdcc4cbe000000008fc2f53ccdcccc3d000000008fc2f5bccdcc4c3e000000008fc2f53ccdccccbd000000000ad723bccdcc4cbe000000008fc2f5bcec5138be000000000000000000000000000000000040423f00002b3e0080433f00001a3e0080433f0000283e0040423f0000173e0020413f00002b3e0020413f0000173e00e0443f00002b3e00a0463f00801e3e00a0463f0080233e00c0443f0000173e0040443f0000263e0080433f00002b3e0040443f00001c3e00c0433f0000173e0080433f0000183e
     m_Bindpose: []
-    textureRect: {serializedVersion: 2, x: 1611, y: 220, width: 44, height: 40}
-    textureRectOffset: {x: 0, y: 0}
-    atlasRectOffset: {x: 1611, y: 220}
+    textureRect: {x: 1545.0, y: 302.0, width: 44.0, height: 40.0, serializedVersion: 2}
+    textureRectOffset: {x: 0.0, y: 0.0}
+    atlasRectOffset: {x: 1545.0, y: 302.0}
     settingsRaw: 67
-    uvTransform: {x: 100, y: 1633, z: 100, w: 240}
-    downscaleMultiplier: 1
+    uvTransform: {x: 100.0, y: 1567.0, z: 100.0, w: 322.0}
+    downscaleMultiplier: 1.0
+    serializedVersion: 3
+  m_PhysicsShape: []
+  m_Bones: []
+  m_AtlasName: null
+  m_PackingTag: null
+  m_SpriteID: null
   m_AtlasRD:
     serializedVersion: 3
     texture: {fileID: 0}
@@ -83,6 +87,3 @@ Sprite:
     settingsRaw: 0
     uvTransform: {x: 0, y: 0, z: 0, w: 0}
     downscaleMultiplier: 0
-  m_PhysicsShape: []
-  m_Bones: []
-  m_SpriteID: null

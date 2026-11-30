@@ -7,37 +7,33 @@ Sprite:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Moon_2_Glow
-  m_Rect: {serializedVersion: 2, x: 88.07612, y: 22.012913, width: 181.84778, height: 264.97418}
-  m_Offset: {x: -23.500008, y: -1.499998}
-  m_Border: {x: 0, y: 0, z: 0, w: 0}
-  m_PixelsToUnits: 100
-  m_Pivot: {x: 0.370771, y: 0.49433908}
+  m_Rect: {x: 0.0, y: 0.0, width: 311.0, height: 306.0, serializedVersion: 2}
+  m_Offset: {x: 0.0, y: 0.0}
+  m_Border: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_PixelsToUnits: 100.0
+  m_Pivot: {x: 0.5, y: 0.5}
   m_Extrude: 1
   m_IsPolygon: 0
-  m_AtlasName: null
-  m_PackingTag: null
   m_RenderDataKey: {8bd7a5229432f9043b8c52fde4d92ef1: 21300000}
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
-    serializedVersion: 3
     texture: {fileID: 2800000, guid: 0d4863694ec1f06ced324b2a1cdaf3ec, type: 2}
     alphaTexture: {fileID: 0}
     secondaryTextures: []
     m_SubMeshes:
-    - serializedVersion: 2
-      firstByte: 0
+    - firstByte: 0
       indexCount: 51
       topology: 0
       baseVertex: 0
       firstVertex: 0
       vertexCount: 14
       localAABB:
-        m_Center: {x: 0, y: 0, z: 0}
-        m_Extent: {x: 0, y: 0, z: 0}
+        m_Center: {x: 0.0, y: 0.0, z: 0.0}
+        m_Extent: {x: 0.0, y: 0.0, z: 0.0}
+      serializedVersion: 2
     m_IndexBuffer: 030001000b000a000b00010002000a0001000d0004000c0003000c0004000b000c00030009000c000b000a0009000b00020009000a00000009000200050009000000080009000500060008000500070006000500040000000300010003000000020001000000
     m_VertexData:
-      serializedVersion: 3
       m_VertexCount: 14
       m_Channels:
       - {stream: 0, offset: 0, format: 0, dimension: 3}
@@ -55,14 +51,21 @@ Sprite:
       - {stream: 0, offset: 0, format: 0, dimension: 0}
       - {stream: 0, offset: 0, format: 0, dimension: 0}
       m_DataSize: 288
-      _typelessdata: 0ad7e33e1f85ab3f000000007b140ebfcdcc8cbf00000000666606bf7b148ebf00000000333313bf295c8fbf00000000cdcc2cbff628dcbe00000000cdcc6c3f1f85ab3f000000005c8f923f1f856bbe000000005c8f923f7b142e3f00000000a4705d3fae4761bf00000000c3f5e83e14aea7bf00000000666606bf85eb91bf000000007b140ebf333393bf00000000d7a310bf14aea7bf00000000cdcc2cbf0ad7a3bf00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+      serializedVersion: 3
+      _typelessdata: 0ad7e33e1f85ab3f000000007b140ebfcdcc8cbf00000000666606bf7b148ebf00000000333313bf295c8fbf00000000cdcc2cbff628dcbe00000000cdcc6c3f1f85ab3f000000005c8f923f1f856bbe000000005c8f923f7b142e3f00000000a4705d3fae4761bf00000000c3f5e83e14aea7bf00000000666606bf85eb91bf000000007b140ebf333393bf00000000d7a310bf14aea7bf00000000cdcc2cbf0ad7a3bf00000000000000000000000056a1243fc61a703f56a1a43e3ae50f3eb391a93e8c8c0c3e6e56a13ede33093ee6df903e630db83e38244c3fc61a703f35405e3f2f84d93e35405e3f8ee3383fdc33473f2f84593e1174253feb3d933db391a93e8382023e56a1a43eaa53fe3de2fba23eeb3d933de6df903efe51a73d
     m_Bindpose: []
-    textureRect: {serializedVersion: 2, x: 88.07612, y: 22.012913, width: 181.84778, height: 264.97418}
-    textureRectOffset: {x: 0, y: 0}
-    atlasRectOffset: {x: -1, y: -1}
+    textureRect: {x: 88.07611846923828, y: 22.01291275024414, width: 181.8477783203125, height: 264.97418212890625, serializedVersion: 2}
+    textureRectOffset: {x: 88.07611846923828, y: 22.01291275024414}
+    atlasRectOffset: {x: -1.0, y: -1.0}
     settingsRaw: 64
-    uvTransform: {x: 100, y: 155.5, z: 100, w: 153}
-    downscaleMultiplier: 1
+    uvTransform: {x: 100.0, y: 155.5, z: 100.0, w: 153.0}
+    downscaleMultiplier: 1.0
+    serializedVersion: 3
+  m_PhysicsShape: []
+  m_Bones: []
+  m_AtlasName: null
+  m_PackingTag: null
+  m_SpriteID: null
   m_AtlasRD:
     serializedVersion: 3
     texture: {fileID: 0}
@@ -83,6 +86,3 @@ Sprite:
     settingsRaw: 0
     uvTransform: {x: 0, y: 0, z: 0, w: 0}
     downscaleMultiplier: 0
-  m_PhysicsShape: []
-  m_Bones: []
-  m_SpriteID: null
