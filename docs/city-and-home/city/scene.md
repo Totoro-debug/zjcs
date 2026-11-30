@@ -20,4 +20,4 @@
 
 家园时间以角色创建时间为起点，使用官方时间倍率。角色动画见[Spine 迁移决策](../../character/character-creation.md#spine-迁移决策)。场景拾取的刷新与奖励见[动物与落叶](../functions/random-rewards.md)。
 
-原生模型灯光与时钟通过显式本地拥有者接口接收当前家园时段、功能限制和行为通知，保留官方配置及执行顺序；正式主城拥有者仍待接线。
+原生模型灯光与时钟的控制器和配置已核对到固定来源，通过显式本地拥有者接口接收当前家园时段、功能限制和行为通知，保留官方配置及执行顺序；正式主城拥有者仍待接线。[来源核验](../../../assets/reference/home-model-environment-source-manifest.json)

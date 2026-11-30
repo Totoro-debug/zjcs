@@ -22,15 +22,16 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def prepare():
+def prepare(*, native_cache=None, stage=None):
     source = OfficialSource()
     code = ROOT / '.tools/source-packages/current' / source.version / 'official-code'
-    identity_path = code.parent / 'code-manifest.json'
-    description = json.loads(identity_path.read_bytes())
-    assembly = code / 'managed/decoded/Assembly-CSharp.dll'
-    if description['manifest'] != source.version or sha(assembly.read_bytes()) != description['assemblies']['Assembly-CSharp.dll']['decoded_sha256']:
-        raise ValueError('Selected original model environment assembly differs')
-    inputs = {p.relative_to(ROOT).as_posix(): sha(p.read_bytes()) for p in (identity_path, assembly)}
+    consumed = ('HomeLight', 'HomeLightOverride', 'HomeLightBehaviourOverride', 'HomeLightTimeConfig',
+        'BehaviourActTiming', 'PlayerBehaviourNotifyData', 'HomeDayTime', 'HomeEnvironmentConfig',
+        'HomeLightController', 'HomeEnvironmentUtils', 'Home.EnvDrive/HomeTimeDriveClock')
+    inputs = source.verify_code_files([code / 'client-source' / (name + '.cs') for name in consumed])
+    stage = Path(stage).resolve() if stage else None
+    if stage and not stage.is_relative_to((ROOT / 'output/validation').resolve()):
+        raise ValueError('Stage home model inputs inside the repository validation workspace')
     previous = json.loads(RECEIPT.read_bytes())['outputs'] if RECEIPT.exists() else {}
     outputs = {}
 
@@ -38,9 +39,10 @@ def prepare():
         key = path.relative_to(ROOT).as_posix()
         if path.exists() and path.read_bytes() != raw and sha(path.read_bytes()) != previous.get(key):
             raise ValueError('Preserve another home model environment edit: ' + key)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        if not path.exists() or path.read_bytes() != raw:
-            path.write_bytes(raw)
+        destination = stage / key if stage else path
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        if not destination.exists() or destination.read_bytes() != raw:
+            destination.write_bytes(raw)
         outputs[key] = sha(raw)
 
     def metadata(path, folder=False):
@@ -121,7 +123,7 @@ def prepare():
     write(definition, (json.dumps(dict(name='Zjcs.Official.HomeModelEnvironment', references=[
         'Zjcs.Official.HomeEnvironmentTime', 'Zjcs.Official.HomeEntityRuntime', 'Zjcs.Official.HomeEntityBindings', 'Zjcs.Official.ProfessionUI',
         'Unity.RenderPipelines.Universal.Runtime', 'spine-unity', 'spine-csharp']), indent=2) + '\n').encode()); metadata(definition)
-    recovery = PartnerNativeRecovery(native_cache=ROOT / '.tools/source-packages/current' / source.version / 'home-storage-native',
+    recovery = PartnerNativeRecovery(native_cache=Path(native_cache) if native_cache else ROOT / '.tools/source-packages/current' / source.version / 'home-storage-native',
         export_name='native-export', bundle='defaultpackage_assets_prefabs_home_dynamic_furniture_storagebox.bundle')
     try:
         if recovery.apk.version != source.version:
@@ -157,9 +159,16 @@ def prepare():
             'Only consumed current configuration fields are projected; declared Boolean values use JSON Boolean literals.',
             'Editor-only dropdown metadata and dependency-injection attributes are omitted; decompiler ref/out syntax is repaired.'
         ], scope='Original model light/clock components and full consumed current configuration. Native house integration, actor behavior notifications and full main-scene/Player play verification remain separate.')
-    RECEIPT.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + '\n', 'utf8', newline='\n')
+    receipt_path = stage / RECEIPT.relative_to(ROOT) if stage else RECEIPT
+    receipt_path.parent.mkdir(parents=True, exist_ok=True)
+    receipt_path.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + '\n', 'utf8', newline='\n')
     print('Restored original home model environment:', len(outputs), 'outputs')
 
 
 if __name__ == '__main__':
-    prepare()
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--native-cache', type=Path)
+    parser.add_argument('--stage', type=Path)
+    arguments = parser.parse_args()
+    prepare(native_cache=arguments.native_cache, stage=arguments.stage)
