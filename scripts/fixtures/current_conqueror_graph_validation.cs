@@ -20,6 +20,7 @@ using Zjcs.Offline.BattleNativePlayables;
 public static class CurrentConquerorGraphValidation
 {
     private const string PendingKey="CurrentConquerorGraphValidation.Pending";
+    private const bool ExpectVisuals=true;
     private static IEnumerator running;
     private static double deadline;
     [InitializeOnLoadMethod]
@@ -114,7 +115,8 @@ public static class CurrentConquerorGraphValidation
             var view=driver ? driver.GetView<ECFightStatusPlayableView>() : null;
             if(view==null)throw new Exception("Current managed status view did not deserialize");
             var declared=new HashSet<GameObject>();view.TryGetPlayables(ref declared);
-            if(declared.Count==0)throw new Exception("Current status lost its playable references");
+            if(ExpectVisuals&&declared.Count==0)throw new Exception("Current status lost its playable references");
+            if(!ExpectVisuals&&declared.Count!=0)throw new Exception("Original nonvisual status gained a playable reference");
             var unit=new GameObject("Status owner");unit.transform.SetParent(host.transform);
             unit.AddComponent<MyEntity>();var agent=unit.AddComponent<MyFightStatusAgent>();
             var data=new Data();instance.GetComponent<MyEntity>().Entity=data;
@@ -130,6 +132,9 @@ public static class CurrentConquerorGraphValidation
                 int initialFrame=Time.frameCount;
                 while(Time.frameCount==initialFrame)yield return null;
                 for(int i=0;i<30;i++){scope.Tick(0.02f);scope.LateTick();yield return null;}
+                int visible=0;
+                if(ExpectVisuals)
+                {
                 if(started==0)throw new Exception("Current status did not start its original playable");
                 var particles=scope.PlayableSlot.GetComponentsInChildren<ParticleSystem>(true);
                 if(particles.Length==0)throw new Exception("Native particle hierarchy did not instantiate");
@@ -153,16 +158,19 @@ public static class CurrentConquerorGraphValidation
                 var rt=new RenderTexture(512,512,24);rt.Create();camera.targetTexture=rt;camera.Render();
                 RenderTexture.active=rt;var image=new Texture2D(512,512,TextureFormat.RGBA32,false);
                 image.ReadPixels(new Rect(0,0,512,512),0,0);image.Apply();
-                int visible=image.GetPixels32().Count(pixel=>pixel.r>8||pixel.g>8||pixel.b>8);
+                visible=image.GetPixels32().Count(pixel=>pixel.r>8||pixel.g>8||pixel.b>8);
                 File.WriteAllBytes(Path.Combine(work,"current-conqueror.png"),image.EncodeToPNG());
                 RenderTexture.active=null;camera.targetTexture=null;rt.Release();
                 UnityEngine.Object.Destroy(rt);UnityEngine.Object.Destroy(image);UnityEngine.Object.Destroy(cameraObject);
                 if(visible<10)throw new Exception("Current status particle render is empty; particles="+
                     particles.Sum(p=>p.particleCount)+", renderers="+renderers.Length+", bounds="+bounds);
+                }
                 data.State.SetForbidden(true);scope.Tick(0.1f);scope.LateTick();
                 int before=started;data.State.SetForbidden(false);scope.Tick(0.02f);scope.LateTick();
-                if(started<=before)throw new Exception("Unforbid did not restart the current view");
+                if(ExpectVisuals&&started<=before)throw new Exception("Unforbid did not restart the current view");
                 ((IECView)view).Unload();shell.OnEnd();scope.Tick(0.1f);scope.LateTick();
+                if(!ExpectVisuals&&(started!=0||scope.PlayableSlot.GetComponentsInChildren<Renderer>(true).Length!=0))
+                    throw new Exception("Original nonvisual status created unexpected presentation");
                 File.WriteAllText(Path.Combine(work,"conqueror-result.json"),"{\"passed\":true,\"visiblePixels\":"+visible+",\"startedPlayables\":"+started+"}");
             }
             UnityEngine.Object.DestroyImmediate(host);UnityEngine.Object.DestroyImmediate(unit);

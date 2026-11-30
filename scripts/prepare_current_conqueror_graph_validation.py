@@ -10,7 +10,7 @@ from validation_workspace import validation_root
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def prepare(work, catalog_name='conqueror-current-graphs'):
+def prepare(work, catalog_name='conqueror-current-graphs', expect_visuals=True):
     work = work.resolve()
     if work.parent != validation_root() or not (work / '.zjcs-validation.json').is_file():
         raise ValueError('Use a workspace created by New-ZjcsValidationWorkspace')
@@ -47,6 +47,11 @@ def prepare(work, catalog_name='conqueror-current-graphs'):
         raise ValueError('Review changed status fixture parameters')
     fixture = fixture.replace(resource, graph['resource']).replace('ClassId => 24235;',
         'ClassId => ' + str(int(graph['id'])) + ';')
+    if not expect_visuals:
+        expected = 'private const bool ExpectVisuals=true;'
+        if fixture.count(expected) != 1 or receipt['current_managed_views']['pointers']:
+            raise ValueError('Nonvisual fixture requires original registry without playable PPtrs')
+        fixture = fixture.replace(expected, 'private const bool ExpectVisuals=false;')
     (editor / 'CurrentConquerorGraphValidation.cs').write_text(fixture, encoding='utf-8')
     # The full-project menu command depends on ProjectTools; the fixture keeps
     # the actual shader filter and only disconnects that unrelated menu entry.
@@ -105,5 +110,6 @@ if __name__ == '__main__':
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--catalog', default='conqueror-current-graphs')
+    parser.add_argument('--no-visuals', action='store_true')
     args = parser.parse_args()
-    print(prepare(Path(os.environ['ZJCS_VALIDATION_DIR']), args.catalog))
+    print(prepare(Path(os.environ['ZJCS_VALIDATION_DIR']), args.catalog, not args.no_visuals))
