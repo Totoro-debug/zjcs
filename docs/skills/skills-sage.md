@@ -47,7 +47,7 @@
 
 [灵契共鸣](../../assets/reference/battle-animation/sage-summon-resonance-current-status-graphs-source-manifest.json)与[灵契疗愈](../../assets/reference/battle-animation/sage-summon-restoration-current-status-graphs-source-manifest.json)的状态实体也使用固定当前来源；灵契疗愈的[治疗子技能资源](../../assets/reference/battle-animation/sage-summon-restoration-current-skill-graphs-source-manifest.json)独立维护原生视图、动画片段和粒子依赖。
 
-[灵能印记状态资源](../../assets/reference/battle-animation/sage-psychic-ward-current-status-graphs-source-manifest.json)使用固定当前来源，保留其新版管理视图配置；施法和命中资源的来源范围单独维护。
+[灵能印记状态资源](../../assets/reference/battle-animation/sage-psychic-ward-current-status-graphs-source-manifest.json)及[施法与命中资源](../../assets/reference/battle-animation/sage-psychic-ward-current-skill-graphs-source-manifest.json)使用固定当前来源，保留新版管理视图、原生动画片段与粒子依赖；资源验证范围由各自来源清单维护。
 
 | 技能类型 | 技能 ID | 技能名 | 技能品质 | 冷却时间 | 技能描述 | 特殊词条 | 来源 | 是否完成 | 实现要点 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
