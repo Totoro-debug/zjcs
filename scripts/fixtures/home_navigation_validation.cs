@@ -272,7 +272,7 @@ public static class HomeNavigationValidation
         var temporaryRoots=new List<GameObject>();
         var main=new Source();
         var input=JsonUtility.FromJson<NativeInput>(File.ReadAllText(Environment.GetEnvironmentVariable("ZJCS_HOME_NAVIGATION_INPUT")));
-        foreach(var item in input.items.Where(value=>value.group=="Ground")) {
+        foreach(var item in input.items.Where(value=>value.group=="Ground" || value.group=="HouseOutside")) {
             Transform parent=null;
             for(int i=item.chain.Length-1;i>=0;i--) {
                 var root=new GameObject("OriginalMainBindingTransform"); temporaryRoots.Add(root);

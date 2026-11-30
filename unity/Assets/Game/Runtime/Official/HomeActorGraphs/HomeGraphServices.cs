@@ -47,6 +47,15 @@ public interface IHomeEnvironmentManager
     string CurrentPlayerBehaviour { get; set; }
 }
 public interface IHomeGraphActionEventPublisher { void Publish(ActionEventData value); }
+public interface IHomeActionGraphOperationHandle
+{
+    HomeActionGraph Result { get; }
+    void Release(bool tryUnloadAsset);
+}
+public interface IHomeActorGraphLoader
+{
+    IHomeActionGraphOperationHandle LoadActionGraph(string guid);
+}
 public interface IHomeGraphPlayableManager { UnityEngine.Object Play(GameObject prefab, GameObject target, object onEnd); }
 public interface IHomeBehaviourServiceCenter
 {

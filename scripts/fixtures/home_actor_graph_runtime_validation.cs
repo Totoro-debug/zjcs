@@ -27,10 +27,11 @@ public static class HomeActorGraphRuntimeValidation
     sealed class Clock : Zjcs.Official.HomeActorGraphs.IHomeEnvironmentManager
     {
         public float Seconds;
+        public float Delta=.1f;
         public HomeDayTime StageHomeDayTime { get; set; }=new HomeDayTime { Hour=0,Minute=0 };
         public HomeDateTime HomeDateTime=>null;
         public float HomeRuntimeSeconds=>Seconds;
-        public float PlayableDeltaTime=>.1f;
+        public float PlayableDeltaTime=>Delta;
         public float HomeTimeScaleRuntime { get; set; }=2;
         public string CurrentPlayerBehaviour { get; set; }="";
     }
@@ -70,32 +71,66 @@ public static class HomeActorGraphRuntimeValidation
             =>HomeServiceResult<HomeActorRenderState>.Success(new HomeActorRenderState { SortingLayerName="HomeMid",SortingOrder=5 });
         public Object Play(GameObject prefab,GameObject target,object onEnd)=>target;
     }
-    sealed class Host : IHomeActorExecutionHost,IHomeActorPlayClipExecutionHost,IHomeActorSleepExecutionHost,IDisposable
+    sealed class Host : IHomeActorExecutionHost,IHomeActorPlayClipExecutionHost,IHomeActorSleepExecutionHost,
+        IHomeActorExecutionRuntimeContext,IHomeActorGraphLoader,IDisposable
     {
         public readonly GameObject Root=new GameObject("IsolatedGraphHost");
         public readonly List<string> Commands=new List<string>();
         public float Alpha=1;
+        public readonly HomeActorMoveRuntime Move;
+        public readonly HomeActorChannelActionRuntime Channel;
+        public int LocalMoveBegins,ChannelBegins,ChannelSuccesses,GraphLoads,GraphReleases,LastMoveId,LastChannelId;
+        Services services;
+        HomeActorBlackboard board;
+        HomeActorGraphCatalog catalog;
+        public Host() { Move=new HomeActorMoveRuntime(this);Channel=new HomeActorChannelActionRuntime(this); }
+        public void Bind(Services services,HomeActorBlackboard board,HomeActorGraphCatalog catalog=null)
+        { this.services=services;this.board=board;this.catalog=catalog; }
+        public Transform ActorTransform=>Root.transform;
+        public float ActorPlayableDeltaTime=>services?.Clock.Delta ?? .1f;
+        public HomeActorBlackboard ActorBlackboard=>board;
+        public IHomeBehaviourServiceCenter ExecutionBehaviourServiceCenter=>services;
+        public IHomeActorGraphLoader ExecutionResourceLoader=>this;
+        public string ExecutionLogName=>"IsolatedOriginalGraphHost";
+        public float ResolveMoveSpeed(float value)=>HomePlayerMovementPolicy.ResolveMoveSpeed(value);
+        public void OnChannelActionSucceeded(HomeActorChannelActionRequest request) { ChannelSuccesses++; }
+        sealed class Lease : IHomeActionGraphOperationHandle
+        {
+            readonly Host host;
+            bool released;
+            public HomeActionGraph Result { get; }
+            public Lease(Host host,HomeActionGraph graph) { this.host=host;Result=graph; }
+            public void Release(bool tryUnloadAsset) {
+                if(released) throw new Exception("A graph lease was released more than once");
+                if(!tryUnloadAsset) throw new Exception("Original channel did not request resource unloading");
+                released=true;host.GraphReleases++;
+            }
+        }
+        public IHomeActionGraphOperationHandle LoadActionGraph(string guid)
+        { GraphLoads++;return new Lease(this,(HomeActionGraph)catalog.Load(guid)); }
         public long ActorId=>10001;
         public HomeCharacterType ActorType=>HomeCharacterType.Player;
         public EHomeActorBindingProfile BindingProfile=>EHomeActorBindingProfile.Ground;
         public GameObject GameObject=>Root;
         public string MoveAnim=>"fixture_walk";
-        public bool TrySnapToPos(Vector3 value) { Root.transform.position=value;Commands.Add("position");return true; }
+        public bool TrySnapToPos(Vector3 value) { Commands.Add("position");return Move.TrySnapToPos(value); }
         public bool TryPlayAnimation(string trigger) { Commands.Add("animation:"+trigger);return true; }
         public bool TryPlayClip(AnimationClip clip) { Commands.Add("clip:"+clip.name);return true; }
         public bool TryApplyRenderState(HomeActorRenderState value) { Commands.Add("sorting:"+value.SortingLayerName);return true; }
         public bool TrySetFadeAlpha(float value) { Alpha=value;Commands.Add("alpha");return true; }
-        public void SetDirection(HorizontalDir value) { Commands.Add("direction:"+value); }
-        public HomeAsyncRequestStartResult BeginMove(HomeActorMoveRequest request) { throw new Exception("This rule fixture must not substitute a movement implementation"); }
-        public HomeAsyncRequestStatus PollMove(int id) { throw new Exception("Unexpected local movement poll"); }
-        public void AbortMove(int id) { Commands.Add("abort-move"); }
-        public HomeAsyncRequestStartResult BeginChannelAction(HomeActorChannelActionRequest request) { throw new Exception("This rule fixture must not substitute a channel graph"); }
-        public HomeAsyncRequestStatus PollChannelAction(int id) { throw new Exception("Unexpected channel poll"); }
-        public void AbortChannelAction(int id) { Commands.Add("abort-channel"); }
+        public void SetDirection(HorizontalDir value) { Commands.Add("direction:"+value);Move.SetDirection(value); }
+        public HomeAsyncRequestStartResult BeginMove(HomeActorMoveRequest request)
+        { LocalMoveBegins++;var result=Move.BeginMove(request);if(result.IsAccepted) LastMoveId=result.RequestId;return result; }
+        public HomeAsyncRequestStatus PollMove(int id)=>Move.PollMove(id);
+        public void AbortMove(int id) { Commands.Add("abort-move");Move.AbortMove(id); }
+        public HomeAsyncRequestStartResult BeginChannelAction(HomeActorChannelActionRequest request)
+        { ChannelBegins++;var result=Channel.BeginChannelAction(request);if(result.IsAccepted) LastChannelId=result.RequestId;return result; }
+        public HomeAsyncRequestStatus PollChannelAction(int id)=>Channel.PollChannelAction(id);
+        public void AbortChannelAction(int id) { Commands.Add("abort-channel");Channel.AbortChannelAction(id); }
         public bool NeedWearSleepCloth()=>false;
         public bool IsWearingSleepCloth()=>false;
         public bool SetSleepClothAppearance(bool value) { throw new Exception("Unexpected sleep-cloth change in the rule fixture"); }
-        public void Dispose() { Object.DestroyImmediate(Root); }
+        public void Dispose() { Channel.Cleanup();Move.Cleanup();Object.DestroyImmediate(Root); }
     }
     [Serializable] sealed class NativeInput { public NativeBinding[] items; }
     [Serializable] sealed class NativeBinding { public string group,kind,fields; public Pose[] chain; }
@@ -126,6 +161,7 @@ public static class HomeActorGraphRuntimeValidation
                 }
                 Need(count==68 && nodes==740 && links==1334,"All original graph nodes and ordered connections are restored");
                 CheckControlRules();
+                CheckMovementRules();
                 CheckSleep(catalog);
                 Need(errors.Count==0,"Unexpected graph diagnostics: "+string.Join(";",errors));
                 Debug.Log("HOME_ACTOR_GRAPH_RUNTIME_PASSED: "+checks+" checks; 68 original graphs, 740 nodes and 1334 ordered connections; rule hosts/resource fixtures, not presentation acceptance");
@@ -175,6 +211,93 @@ public static class HomeActorGraphRuntimeValidation
             } finally { foreach(var node in graph.nodes) Object.DestroyImmediate(node);Object.DestroyImmediate(graph); }
         }
     }
+    static void CheckMovementRules()
+    {
+        var services=new Services();services.Clock.Delta=.25f;
+        var parent=new GameObject("OriginalMovementParentPose");parent.transform.position=new Vector3(10,20,30);
+        try {
+            using(var host=new Host()) {
+                host.Bind(services,new HomeActorBlackboard());host.Root.transform.SetParent(parent.transform,false);
+                host.Root.transform.localScale=new Vector3(-2,3,4);
+                Need(HomePlayerMovementPolicy.ResolveMoveSpeed(-2)==1 && HomePlayerMovementPolicy.ResolveMoveSpeed(float.NaN)==1
+                    && HomePlayerMovementPolicy.ResolveMoveSpeed(2)==2,"Original player speed policy preserves fallback and positive input");
+                Need(!host.Move.BeginMove(null).IsAccepted,"Original local movement rejects an absent waypoint request");
+                var request=new HomeActorMoveRequest { Waypoints=new List<Vector3> { new Vector3(1,0,8),new Vector3(1,1,9) },RouteMoveSpeed=2 };
+                var started=host.BeginMove(request);
+                Need(started.IsAccepted && started.RequestId>0,"Original local movement allocates a request");
+                var busy=host.Move.BeginMove(request);
+                Need(!busy.IsAccepted && busy.FailureReason==HomeFailureReason.ActorBusy,"Active movement rejects overlapping requests");
+                Need(host.PollMove(started.RequestId+100).FailureReason==HomeFailureReason.NavigationAborted,"Stale movement id is rejected without consuming the active request");
+                Need(host.PollMove(started.RequestId).State==HomeAsyncRequestState.Running
+                    && host.Root.transform.localPosition==new Vector3(.5f,0,8),"Movement advances XY using the playable delta and retains target Z");
+                Need(host.Root.transform.localScale==new Vector3(2,3,4),"Movement facing preserves the authored scale magnitude and other axes");
+                Need(host.PollMove(started.RequestId).State==HomeAsyncRequestState.Running
+                    && host.Root.transform.localPosition==new Vector3(1,.5f,9),"Original poll may start the next waypoint in the same call");
+                Need(host.PollMove(started.RequestId).State==HomeAsyncRequestState.Success
+                    && host.Root.transform.localPosition==new Vector3(1,1,9),"Local waypoint sequence completes at the exact target");
+                services.Clock.Delta=-1;
+                var next=host.BeginMove(new HomeActorMoveRequest { Waypoints=new List<Vector3> { new Vector3(2,1,3) },RouteMoveSpeed=2 });
+                Need(host.PollMove(next.RequestId).State==HomeAsyncRequestState.Running
+                    && host.Root.transform.localPosition==new Vector3(1,1,3),"Negative delta does not move XY and preserves original Z assignment");
+                host.AbortMove(next.RequestId+100);host.AbortMove(next.RequestId);
+                Need(host.PollMove(next.RequestId).FailureReason==HomeFailureReason.NavigationAborted,"Matching abort removes the active movement request");
+                var near=host.BeginMove(new HomeActorMoveRequest { Waypoints=new List<Vector3> { new Vector3(1.02f,1,7) },RouteMoveSpeed=1 });
+                Need(host.PollMove(near.RequestId).State==HomeAsyncRequestState.Success
+                    && host.Root.transform.localPosition==new Vector3(1.02f,1,7),"Original default stopping distance snaps a nearby target");
+                Need(host.TrySnapToPos(new Vector3(-1,2,3)) && host.Root.transform.localPosition==new Vector3(-1,2,3)
+                    && host.Root.transform.position!=new Vector3(-1,2,3),"Original actor snap uses its local coordinate contract");
+                Need(host.Root.transform.localScale.x==-2,"Snap updates horizontal facing by the local X delta");
+                host.SetDirection(HorizontalDir.Right);Need(host.Root.transform.localScale.x==2,"Explicit direction preserves scale magnitude");
+                var cleanup=host.BeginMove(request);host.Move.Cleanup();
+                Need(host.PollMove(cleanup.RequestId).FailureReason==HomeFailureReason.NavigationAborted,"Movement cleanup retires pending requests");
+            }
+        } finally { Object.DestroyImmediate(parent); }
+    }
+    static void CheckTravel(HomeActorGraphCatalog catalog,HomeRuntimeBindingSnapshot snapshot,HomeActionBehaviourCatalog behaviourCatalog)
+    {
+        Need(snapshot.TryGetSpaceRouteNode("outdoor_ground","player_init",out var start),"Actual initial outdoor route exists in the original ground");
+        var services=new Services();services.Cache.Snapshot=snapshot;
+        using(var host=new Host()) {
+            var board=new HomeActorBlackboard { ActorId=host.ActorId,ActorType=host.ActorType,BindingProfile=host.BindingProfile,
+                BehaviourCatalog=behaviourCatalog,CurrentSpaceId="outdoor_ground",CurrentRouteNodeId="player_init",IsFirstBehaviourPending=false };
+            host.Root.transform.localPosition=start.WorldPosition;host.Bind(services,board,catalog);services.Registry.RegisterHost(host);
+            var orchestrator=new HomeBehaviourGraphOrchestrator((HomeDecisionGraph)catalog.Load(catalog.PlayerDecisionGraphKey),board,services,
+                proxy=>(HomeActionGraph)catalog.Load(proxy.AssetGuid));
+            try {
+                Need(orchestrator.Start(),"Normal original decision starts from actual outdoor ground");
+                for(int i=0;i<3000 && !services.Events.Any(value=>value.EventName=="Quilt" && value.BoolParam);i++) {
+                    orchestrator.Tick();services.Clock.Seconds+=services.Clock.Delta;
+                }
+                Need(services.Events.Any(value=>value.EventName=="Quilt" && value.BoolParam),"Original normal-entry decision walks into the house and reaches Sleep; behaviour="+
+                    board.SelectedBehaviourId+", phase="+orchestrator.Phase+", channels="+host.ChannelBegins+"/"+host.ChannelSuccesses+
+                    ", lastFailure="+board.LastFailureInfo+", channelsInSnapshot="+string.Join(",",snapshot.Channels.Select(value=>value.ChannelId)));
+                Need(host.ChannelSuccesses>=2 && host.LocalMoveBegins>0,"Original entrance and ladder graphs execute their actual local movement runtime");
+                Need(host.ChannelBegins==host.ChannelSuccesses && host.GraphLoads==host.GraphReleases,"Completed original channel requests release their graph handles");
+                Need(snapshot.TryResolvePointWorldPosition(board.SelectedTargetSpaceId,"bed_sleep","Bed",out var bedPosition)
+                    && (host.Root.transform.localPosition-bedPosition).sqrMagnitude<.000001f,"Real normal-entry graph reaches the authored bed sleep pose");
+                orchestrator.Abort();
+                Need(!services.Navigation.IsRunning(host.ActorId,host.ActorType) && host.Alpha==1,"Normal-entry abort clears navigation and restores presentation");
+            } finally { orchestrator.Stop(); }
+        }
+        services=new Services();services.Cache.Snapshot=snapshot;
+        using(var host=new Host()) {
+            var board=new HomeActorBlackboard { ActorId=host.ActorId,ActorType=host.ActorType,BindingProfile=host.BindingProfile,
+                BehaviourCatalog=behaviourCatalog,CurrentSpaceId="outdoor_ground",CurrentRouteNodeId="player_init",IsFirstBehaviourPending=false };
+            host.Root.transform.localPosition=start.WorldPosition;host.Bind(services,board,catalog);services.Registry.RegisterHost(host);
+            var orchestrator=new HomeBehaviourGraphOrchestrator((HomeDecisionGraph)catalog.Load(catalog.PlayerDecisionGraphKey),board,services,
+                proxy=>(HomeActionGraph)catalog.Load(proxy.AssetGuid));
+            try {
+                orchestrator.Start();
+                for(int i=0;i<3000 && host.LastChannelId==0;i++) { orchestrator.Tick();services.Clock.Seconds+=services.Clock.Delta; }
+                Need(host.LastChannelId>0,"Original normal navigation starts a real entrance action request");
+                orchestrator.Tick();services.Clock.Seconds+=services.Clock.Delta;
+                orchestrator.Abort();
+                Need(host.PollChannelAction(host.LastChannelId).FailureReason==HomeFailureReason.NavigationAborted,"Parent graph abort cancels its nested original channel graph");
+                Need(host.GraphLoads==host.GraphReleases && host.GraphLoads>0,"Interrupted channel graph releases its original resource handle once");
+                Need(host.Alpha==1 && !services.Navigation.IsRunning(host.ActorId,host.ActorType),"Interrupted channel rolls back fades and leaves no active navigation");
+            } finally { orchestrator.Stop(); }
+        }
+    }
     static void CheckSleep(HomeActorGraphCatalog catalog)
     {
         var roots=new List<GameObject>();
@@ -184,7 +307,7 @@ public static class HomeActorGraphRuntimeValidation
             .Select(AssetDatabase.GUIDToAssetPath).Single(path=>path.EndsWith("/House.prefab",StringComparison.Ordinal)));
         source.Data.AddRange(prefab.GetComponentsInChildren<HomeEntityData>(true));
         var slot=prefab.GetComponentsInChildren<HomeSlotEntityData>(true).Single().FurnitureDict[EFurniture.Bed];
-        foreach(var item in input.items.Where(value=>value.group=="Ground" || value.group=="Bed")) {
+        foreach(var item in input.items.Where(value=>value.group=="Ground" || value.group=="HouseOutside" || value.group=="Bed")) {
             Transform parent=null;
             if(item.group=="Bed") {
                 var room=new GameObject("ActualOriginalBedSlotPose");roots.Add(room);
@@ -206,6 +329,7 @@ public static class HomeActorGraphRuntimeValidation
             services.Registry.RegisterHost(host);
             var board=new HomeActorBlackboard { ActorId=host.ActorId,ActorType=host.ActorType,BindingProfile=host.BindingProfile,
                 BehaviourCatalog=behaviourCatalog,CurrentSpaceId=sleep.SpaceId,CurrentUnitId=sleep.UnitId,CurrentPointId=sleep.PointId };
+            host.Bind(services,board,catalog);
             var notifications=new List<string>();
             var orchestrator=new HomeBehaviourGraphOrchestrator((HomeDecisionGraph)catalog.Load(catalog.PlayerDecisionGraphKey),board,services,
                 proxy=>(HomeActionGraph)catalog.Load(proxy.AssetGuid),(id,timing,immediate)=>notifications.Add(id+":"+timing+":"+immediate));
@@ -239,6 +363,7 @@ public static class HomeActorGraphRuntimeValidation
                 orchestrator.Abort();
                 Need(services.Events.Last(value=>value.EventName=="Quilt").BoolParam==false,"Abort rolls back the active original quilt event");
                 Need(!orchestrator.IsRunning && host.Alpha==1 && services.Clock.CurrentPlayerBehaviour=="","Abort clears behaviour and presentation without stale activity");
+                CheckTravel(catalog,services.Cache.Snapshot,behaviourCatalog);
             } finally { orchestrator.Stop();Object.DestroyImmediate(behaviourCatalog);foreach(var root in roots) if(root) Object.DestroyImmediate(root); }
         }
     }

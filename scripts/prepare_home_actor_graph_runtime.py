@@ -22,7 +22,8 @@ CORE = ('HomeActionGraph', 'HomeDecisionGraph', 'HomeBehaviourGraphBase', 'HomeG
     'IHomeActorSleepExecutionHost', 'IHomeActorHostRegistry', 'HomeActorHostRegistry', 'HomeActorHostKey',
     'HomeActorMoveRequest', 'HorizontalDir', 'IHomeActorRenderStateService', 'IHomeNavigatorService',
     'HomeNavigatorService', 'HomeNavigatorTickResult', 'HomeBehaviourGraphOrchestrator',
-    'HomeBehaviourGraphPhase', 'HomeForceSwitchMode')
+    'HomeBehaviourGraphPhase', 'HomeForceSwitchMode', 'HomeActorMoveRuntime',
+    'HomeActorChannelActionRuntime', 'IHomeActorExecutionRuntimeContext')
 NODE_NAMES = ('Node', 'NodeGraph', 'NodePort', 'NodeDataCache', 'SceneGraph',
     'IXNodeReflectionProvider', 'DefaultXNodeReflectionProvider', 'XNodeReflectionHelper')
 
@@ -73,7 +74,7 @@ def prepare():
     paths=[code/'Home.ActorBehaviour'/(name+'.cs') for name in sorted(names)]
     paths += [code/'XNode'/(name+'.cs') for name in NODE_NAMES]
     paths += [code/'XNode/XNodeReflectionProvider.cs',code/'Home.ActorBehaviour/IHomeBehaviourServiceCenter.cs',code/'NodeGraphWindowAttribute.cs']
-    paths += [code.parent/'common-source/Common/Sex.cs',code/'BehaviourActTiming.cs']
+    paths += [code.parent/'common-source/Common/Sex.cs',code/'BehaviourActTiming.cs',code/'Home/HomePlayerBehaviour.cs']
     inputs=source.verify_code_files(paths)
     sex=(code.parent/'common-source/Common/Sex.cs').read_text('utf-8-sig')
     shared_sex=(ROOT/'unity/Assets/Game/Runtime/Official/ProfessionUI/Sex.cs').read_text('utf8')
@@ -137,6 +138,9 @@ def prepare():
     for name in sorted(names):
         text=(code/'Home.ActorBehaviour'/(name+'.cs')).read_text('utf-8-sig')
         text=text.replace('AssetGuidProxy<HomeActionGraph>','AssetGuidProxy<ScriptableObject>')
+        text=text.replace('IResourceLoader','IHomeActorGraphLoader')
+        text=text.replace('AssetOperationHandle<HomeActionGraph>','IHomeActionGraphOperationHandle')
+        text=text.replace('executionResourceLoader.LoadAssetByGuid<HomeActionGraph>(', 'executionResourceLoader.LoadActionGraph(')
         text=text.replace('.Config.Value.HomeTimeScaleRuntime','.HomeTimeScaleRuntime')
         text=text.replace('HomeBehaviourFrequencyLimiter.ShouldEnableFrequencyLimit()',
             'HomeBehaviourFrequencyLimiter.ShouldEnableFrequencyLimit(context.ServiceCenter.IsPlaying, context.ServiceCenter.MainPlayerNaturalTimeLimited)')
@@ -179,6 +183,10 @@ def prepare():
     emit(GRAPH,'HomeGraphServices',template.read_text('utf-8-sig'))
     catalog_template=template.with_name('HomeActorGraphCatalog.cs')
     emit(GRAPH,'HomeActorGraphCatalog',catalog_template.read_text('utf-8-sig'))
+    player=(code/'Home/HomePlayerBehaviour.cs').read_text('utf-8-sig')
+    speed=method(player,'private float ResolveMoveSpeed(float requestMoveSpeed)')
+    speed=speed.replace('private float ResolveMoveSpeed','public static float ResolveMoveSpeed')
+    emit(GRAPH,'HomePlayerMovementPolicy','public static class HomePlayerMovementPolicy\n{\n'+speed+'\n}')
     for folder,name,refs in ((NODE,'Zjcs.Official.NodeGraph',['Unity.Newtonsoft.Json']),
         (GRAPH,'Zjcs.Official.HomeActorGraphs',['Zjcs.Official.NodeGraph','Zjcs.Official.HomeEntityBindings',
         'Zjcs.Official.HomeNavigation','Zjcs.Official.HomeActorSchedule','Zjcs.Official.HomeEnvironmentTime',
@@ -192,7 +200,7 @@ def prepare():
         ROOT/'scripts/fixtures/home_actor_graph_runtime_validation.cs',ROOT/'scripts/test_home_actor_graph_runtime.ps1',
         ROOT/'scripts/prepare_home_navigation_validation.py',ROOT/'assets/reference/home-actor-graphs-source-manifest.json')}
     proof=dict(manifest=source.version,inputs=inputs,outputs=outputs,validation_inputs=validation_inputs,
-        scope='Original complete node control flow, shared state, runners, orchestrator and navigation service; explicit host/resource bindings and formal scene integration remain pending.',
+        scope='Original complete node control flow, shared state, runners, orchestrator, navigation, local movement and channel-action runtime; explicit host/resource bindings and formal scene integration remain pending.',
         adaptations=['Shared binding, schedule and navigation types are reused; action graph descriptors retain the original GUID.',
             'Scene time, player data, random source, playables and events cross explicit mandatory host interfaces.',
             'Current official default reflection provider discovers migrated node types; the unrelated server-story editor validation helper is excluded after verifying no actor caller.',

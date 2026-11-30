@@ -1,4 +1,4 @@
-"""Extract actual ground/bed binding authoring for isolated navigation checks."""
+"""Extract actual ground, house-exterior and bed bindings for isolated checks."""
 import argparse
 import json
 from pathlib import Path
@@ -19,6 +19,7 @@ def prepare(stage):
             raise ValueError('Use the selected current home navigation assets')
         selected = []
         groups = [('Ground', 'defaultpackage_assets_prefabs_home_dynamic_theme_ground.bundle', '/ground.prefab')]
+        groups += [('HouseOutside','defaultpackage_assets_prefabs_home_dynamic_theme_houseoutside.bundle','/houseoutside.prefab')]
         groups += [(name, 'defaultpackage_assets_prefabs_home_dynamic_furniture_bed.bundle', '/' + name.lower() + '.prefab')
             for name in ('Bed', 'Bed1stAnniversary', 'BedChineseOdyssey', 'BedChineseStyle', 'BedChristmas', 'BedHalloween', 'BedNon_Human')]
         for group, bundle, suffix in groups:
@@ -64,7 +65,7 @@ def prepare(stage):
         raise ValueError('The actual default ground has no home binding authoring')
     target = stage / 'native-bindings.json'
     target.write_text(json.dumps(dict(items=values), ensure_ascii=False, indent=2) + '\n', 'utf8', newline='\n')
-    print('Current ground/bed binding components:', len(values))
+    print('Current ground/exterior/bed binding components:', len(values))
 
 
 if __name__ == '__main__':
