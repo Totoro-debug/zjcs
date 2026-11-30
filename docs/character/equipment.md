@@ -14,6 +14,8 @@ Unity 已接入装备实例、属性来源、本地存档事务和部分页面�
 
 装备实例、主副属性、随机词条、品质、套装、祝福、强化、继承与星石遵循官方 `EquipInfo`、`EquipAttributeInfoParser`、`PlayerEquipDataExt` 及对应配置。词条互斥、属性计算和战斗被动效果沿用官方规则。
 
+装备比较、详情及其属性、套装和星石行使用固定来源的原生层级、控件状态与外部模板；见[原生详情来源](../../assets/reference/character-ui/equipment-detail-native-source-manifest.json)。原生控制器通过正式装备服务读取实例、计算属性并执行穿戴；初始剧情仅等待实际窗口、按钮和穿戴事件，不另建详情页或在选中候选时自动穿戴。
+
 ## 完整还原部分
 
 - `OfflineEquipmentProfile` 保存装备实例、部位关系、词条、星石及强化状态；装备操作通过角色存档事务提交。
