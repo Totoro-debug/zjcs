@@ -133,7 +133,14 @@ namespace Zjcs.Editor
             ["Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Converted/59de19d261370c02.shader"] = 260,
             ["Assets/Official/World/Shared/NativeMiniMapMarkersCurrent/Converted/59de19d261370c02.shader"] = 260,
             ["Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Converted/59de19d261370c02.shader"] = 260,
-            ["Assets/Official/World/Map/16/NativeStoryPlayables/Shaders/Noise_Mask_Pro.shader"] = 260
+            ["Assets/Official/World/Map/16/NativeStoryPlayables/Shaders/Noise_Mask_Pro.shader"] = 260,
+            ["Assets/Official/Dungeons/Chests/Dependencies/Converted/5dfd400a7875c92f.shader"] = 6,
+            ["Assets/Official/Combat/StageActors/3281/OriginalSkeletonEffect.shader"] = 768,
+            ["Assets/Official/Combat/StageActors/3282/OriginalSkeletonEffect.shader"] = 768,
+            ["Assets/Official/Combat/StageActors/3283/OriginalSkeletonEffect.shader"] = 768,
+            ["Assets/Official/Dungeons/Effects/Converted/59de19d261370c02.shader"] = 272,
+            ["Assets/Official/Home/NpcModels/Converted/b29a473e62738eea.shader"] = 768,
+            ["Assets/Official/Home/NpcStoryPlayables/Converted/59de19d261370c02.shader"] = 272,
         };
         private static readonly Dictionary<string, Selection> selections = new Dictionary<string, Selection>();
         public int callbackOrder => -100;
@@ -166,12 +173,12 @@ namespace Zjcs.Editor
                 stages += selection.PassCount * selection.Programs.Count * 2;
             }
             ValidateCoverage();
-            if (stages != 115384) throw new BuildFailedException("Original shader stage domain changed: " + stages);
+            if (stages != 123716) throw new BuildFailedException("Original shader stage domain changed: " + stages);
             Debug.Log("Original sparse shader domains validated: " + originalPrograms.Count + " assets / " + stages + " GPU stages.");
         }
 
         [MenuItem("Zjcs/Assets/Validate Original Sparse Shader Programs")]
-        public static void Validate() => ValidatePrograms(originalPrograms, 115384);
+        public static void Validate() => ValidatePrograms(originalPrograms, 123716);
 
         public static void ValidateCurrentSkillShaders()
         {
