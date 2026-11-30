@@ -109,7 +109,7 @@ public static class InitialMainlineHomeValidation
     }
 }
 
-public sealed class InitialMainlineHomeRunner : MonoBehaviour
+public sealed partial class InitialMainlineHomeRunner : MonoBehaviour
 {
     private HomeFeatureRuntime home;
     private int errors;
@@ -160,6 +160,12 @@ public sealed class InitialMainlineHomeRunner : MonoBehaviour
         scenePointer = new NativePointer();
         home = HomeFeatureRuntime.BeginWithNativePointer(slot, saves, null, scenePointer);
         if (!Object.FindObjectOfType<AudioListener>()) home.Scene.Camera.gameObject.AddComponent<AudioListener>();
+        if (Environment.GetEnvironmentVariable("ZJCS_NATIVE_EQUIPMENT_LIST") == "1")
+        {
+            home.enabled = false;
+            yield return CheckNativeEquipmentList();
+            yield break;
+        }
         var actor = home.HomePlayerTransform;
         Require(actor && actor.IsChildOf(home.Scene.Root.transform), "Formal Home owns its initial player.");
         var runner = (HomeTutorialRunner)typeof(HomeFeatureRuntime)
