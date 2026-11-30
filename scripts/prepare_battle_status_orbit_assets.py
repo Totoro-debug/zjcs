@@ -206,6 +206,9 @@ def build(DEST=DEST, DATA=DATA, RECEIPT=RECEIPT, ROOTS=ROOTS, MAPPED=MAPPED,
                 return match[0]
             return 'm_Script: {fileID: 11500000, guid: '+script_guids[file_id]+', type: 3}'
         text = SCRIPT.sub(script, text)
+        # AssetRipper may retain its unresolved GUID sentinel on a null PPtr.
+        # Unity's fileID=0 is null regardless of that redundant export GUID.
+        text = re.sub(r'\{fileID: 0, guid: [0-9a-f]{32}, type: \d+\}', '{fileID: 0}', text)
         return native_transform(text, path) if native_transform else text
 
     graph_paths = {key: f'Prefabs/EcEntity/Fight/FightSkill/{key}/{name}.prefab' for key, name in ROOTS.items()}
@@ -225,14 +228,23 @@ def build(DEST=DEST, DATA=DATA, RECEIPT=RECEIPT, ROOTS=ROOTS, MAPPED=MAPPED,
         except UnicodeDecodeError as error:
             raise ValueError(('Non-text asset in skill graph closure', path, error.start)) from error
         original_script_guids = {match[2] for match in SCRIPT.finditer(text)}
-        pending += [resolve(guid) for guid in set(GUID.findall(text))-BUILTINS-local_scripts-original_script_guids-set(external_replacements)]
+        for guid in set(GUID.findall(text))-BUILTINS-local_scripts-original_script_guids-set(external_replacements):
+            try:
+                pending.append(resolve(guid))
+            except (AssertionError, KeyError) as error:
+                raise ValueError(('Unresolved native graph dependency', path, guid)) from error
     if unmapped_scripts:
         raise AssertionError(('Unmigrated skill graph scripts (occurrences, sample paths)',
             {file_id: dict(occurrences=count, paths=sorted(unmapped_script_samples[file_id])[:3])
              for file_id, count in sorted(unmapped_scripts.items())}))
 
     print(f"{family}: dependency closure {len(found)} assets", flush=True)
-    apk = Apk(native_manifest) if native_manifest else Apk.current()
+    input_union = cache / 'source-manifest.json'
+    if native_cache and native_manifest and 'catalogs' in json.loads(input_union.read_bytes()):
+        from current_native_apk import CurrentNativeApk
+        apk = CurrentNativeApk(cache, native_manifest)
+    else:
+        apk = Apk(native_manifest) if native_manifest else Apk.current()
     try:
         assert apk.version == export_manifest, 'Native export and selected conversion source differ'
         # Shared graph roots resolve through verified native metadata, so they
@@ -316,6 +328,34 @@ def build(DEST=DEST, DATA=DATA, RECEIPT=RECEIPT, ROOTS=ROOTS, MAPPED=MAPPED,
                 continue
             texture_records_by_name.setdefault(source_name, []).append(object_sha)
             texture_records_by_base.setdefault(re.sub(r'_\d+$', '', source_name), []).append(object_sha)
+        def verify_source_mips(value, record):
+            image_data = bytes(value.get_image_data())
+            for mip in record['mips']:
+                if 'source_offset' in mip:
+                    start, size, expected_mip = mip['source_offset'], mip['source_size'], mip['source_sha256']
+                else:
+                    start = mip['source_face_offset'] + mip['astc_offset']
+                    size, expected_mip = mip['astc_size'], mip['astc_sha256']
+                assert sha(image_data[start:start+size]) == expected_mip
+            return image_data
+
+        def equivalent_textures(candidates):
+            payload, evidence = None, []
+            for object_sha in sorted(candidates):
+                obj, value = candidates[object_sha]
+                record = texture_records[object_sha]
+                output, = (row for row in record['outputs'] if row['path'].endswith('.asset'))
+                converted = texture_cache/output['path']
+                raw = converted.read_bytes()
+                assert sha(raw) == output['sha256'], converted
+                verify_source_mips(value, record)
+                if payload is not None and raw != payload:
+                    return candidates, []
+                payload = raw
+                evidence.append(dict(source=apk.provenance(obj), object_sha256=object_sha,
+                                     converted=identity(converted)))
+            representative = sorted(candidates)[0]
+            return {representative: candidates[representative]}, evidence
         @lru_cache(maxsize=4)
         def converted_pixels(object_sha):
             record = texture_records[object_sha]
@@ -458,17 +498,13 @@ def build(DEST=DEST, DATA=DATA, RECEIPT=RECEIPT, ROOTS=ROOTS, MAPPED=MAPPED,
                     best = min(deltas.values(), default=256)
                     candidates = {object_sha: recovered[object_sha] for object_sha, delta in deltas.items()
                                   if delta == best and delta <= 1}
+                equivalents = []
+                if len(candidates) > 1:
+                    candidates, equivalents = equivalent_textures(candidates)
                 assert len(candidates) == 1, (path, len(candidates))
                 object_sha, (obj, value) = next(iter(candidates.items()))
                 record = texture_records[object_sha]
-                image_data = bytes(value.get_image_data())
-                for mip in record['mips']:
-                    if 'source_offset' in mip:
-                        start, size, expected_mip = mip['source_offset'], mip['source_size'], mip['source_sha256']
-                    else:
-                        start = mip['source_face_offset'] + mip['astc_offset']
-                        size, expected_mip = mip['astc_size'], mip['astc_sha256']
-                    assert sha(image_data[start:start+size]) == expected_mip
+                image_data = verify_source_mips(value, record)
                 converted = texture_cache/next(row['path'] for row in record['outputs'] if row['path'].endswith('.asset'))
                 expected = next(row['sha256'] for row in record['outputs'] if row['path'].endswith('.asset'))
                 raw = converted.read_bytes(); assert sha(raw) == expected
@@ -486,7 +522,10 @@ def build(DEST=DEST, DATA=DATA, RECEIPT=RECEIPT, ROOTS=ROOTS, MAPPED=MAPPED,
                 textures.append(dict(source=apk.provenance(obj), object_sha256=object_sha,
                     compressed_sha256=sha(image_data), native_format=record['native_format'],
                     pixel_bytes=record['pixel_bytes'], pixels_sha256=record['pixels_sha256'],
-                    mips=record['mips'], exported_png_channel_max_delta=min(comparison), converted=identity(converted)))
+                    mips=record['mips'], exported_png_channel_max_delta=min(comparison), converted=identity(converted),
+                    **(dict(equivalent_original_objects=equivalents,
+                            source_selection='Canonical representative; every candidate produces the byte-identical complete Windows Texture2D payload.')
+                       if equivalents else {})))
             elif path.suffix == '.bytes':
                 binary_assets.append(dict(source=identity(path), source_sha256=sha(raw)))
             else:
@@ -522,6 +561,9 @@ def build(DEST=DEST, DATA=DATA, RECEIPT=RECEIPT, ROOTS=ROOTS, MAPPED=MAPPED,
                 if parent.is_relative_to(DEST.parents[2]): outputs.append(Path(str(parent)+'.meta'))
                 parent = parent.parent
         write_changed(RECEIPT, json.dumps(dict(manifest=apk.version, originals=originals,
+            native_input_union=(dict(input_manifest=apk.native_union_identity,
+                reader=identity(ROOT/'scripts/current_native_apk.py'),
+                retained_latest_apk_bundles=apk.retained_inputs) if hasattr(apk, 'native_union_identity') else None),
             native_export_receipt=identity(export_receipt), native_inputs=[inputs[key] for key in sorted(inputs)],
             texture_conversion_receipt=identity(texture_receipt), converted_inputs=converted_inputs,
             textures=textures, shaders=shaders, binary_assets=binary_assets, application=script_records,

@@ -8,11 +8,11 @@ GameObject:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Component:
-  - component: {fileID: 4730242686860875}
-  - component: {fileID: 114724804207875695}
+  - component: {fileID: 4724804207875695}
   - component: {fileID: 114618682377417806}
   - component: {fileID: 114703437598541787}
   - component: {fileID: 114884547391421755}
+  - component: {fileID: 114099118695303065}
   m_Layer: 0
   m_Name: 18041
   m_TagString: Untagged
@@ -20,7 +20,24 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4730242686860875
+--- !u!1 &1730242686860875
+GameObject:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Component:
+  - component: {fileID: 4243736805655561}
+  - component: {fileID: 114061268324235159}
+  m_Layer: 0
+  m_Name: 18041_view
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4724804207875695
 Transform:
   serializedVersion: 2
   m_ObjectHideFlags: 0
@@ -32,10 +49,11 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 4243736805655561}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
---- !u!114 &114724804207875695
+--- !u!114 &114618682377417806
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -48,7 +66,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   myContainer: {fileID: 0}
---- !u!114 &114618682377417806
+--- !u!114 &114703437598541787
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -65,7 +83,7 @@ MonoBehaviour:
   mOffsetZ: 0
   mFlipTransform: {fileID: 0}
   ClientOverrideEntityDimensionBounds: []
---- !u!114 &114703437598541787
+--- !u!114 &114884547391421755
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -78,7 +96,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   mSetZ: 0
---- !u!114 &114884547391421755
+--- !u!114 &114099118695303065
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -98,4 +116,54 @@ MonoBehaviour:
   ShouldSetPlayableDirectinParamToSouceToMePlayable: 0
   SourceToMeAnchor: 0
   IsApplyOffsetToPlayable: 0
-  DelayOverrideInfoIndex: 0
+--- !u!4 &4243736805655561
+Transform:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1730242686860875}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4724804207875695}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &114061268324235159
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1730242686860875}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b6c8d9caa63a035e2484ff8197e78dc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  mECViews:
+  - rid: 7308968681047064729
+  references:
+    version: 2
+    RefIds:
+    - rid: 7308968681047064729
+      type:
+        class: ECFightHitView
+        ns: Zjcs.Official.BattleSkillPlayables
+        asm: Zjcs.Official.BattleSkillPlayables
+      data:
+        mPlayable:
+          fileID: 0
+        mScopePlayable:
+          fileID: 0
+        mScopePlayableFollowDelay: 1
+        mScopeZFollowHitZ: 0
+        mSourceToMePlayable:
+          fileID: 1709254077376921
+          guid: 3365b7b4ef4757ae8ac5a5885d5e597d
+          type: 3
+        mShouldSetPlayableDirectinParamToSouceToMePlayable: 0
+        mSourceToMeAnchor: 0
+        mIsApplyOffsetToPlayable: 0

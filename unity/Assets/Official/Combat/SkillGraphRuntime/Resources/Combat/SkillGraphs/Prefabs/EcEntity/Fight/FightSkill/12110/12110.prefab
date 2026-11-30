@@ -8,12 +8,12 @@ GameObject:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Component:
-  - component: {fileID: 4730242686860875}
-  - component: {fileID: 114724804207875695}
+  - component: {fileID: 4724804207875695}
   - component: {fileID: 114618682377417806}
   - component: {fileID: 114703437598541787}
   - component: {fileID: 114884547391421755}
   - component: {fileID: 114099118695303065}
+  - component: {fileID: 114243736805655561}
   m_Layer: 0
   m_Name: 12110
   m_TagString: Untagged
@@ -21,7 +21,24 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4730242686860875
+--- !u!1 &1730242686860875
+GameObject:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Component:
+  - component: {fileID: 4061268324235159}
+  - component: {fileID: 114587765826080250}
+  m_Layer: 0
+  m_Name: 12110_view
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4724804207875695
 Transform:
   serializedVersion: 2
   m_ObjectHideFlags: 0
@@ -33,10 +50,11 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 4061268324235159}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
---- !u!114 &114724804207875695
+--- !u!114 &114618682377417806
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -49,7 +67,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   myContainer: {fileID: 0}
---- !u!114 &114618682377417806
+--- !u!114 &114703437598541787
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -66,7 +84,7 @@ MonoBehaviour:
   mOffsetZ: 0
   mFlipTransform: {fileID: 0}
   ClientOverrideEntityDimensionBounds: []
---- !u!114 &114703437598541787
+--- !u!114 &114884547391421755
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -79,7 +97,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   mSetZ: 0
---- !u!114 &114884547391421755
+--- !u!114 &114099118695303065
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -98,7 +116,7 @@ MonoBehaviour:
   LeftPlayablePrefab: {fileID: 0}
   RightPlayablePrefab: {fileID: 0}
   ShowSkillReplay: 1
---- !u!114 &114099118695303065
+--- !u!114 &114243736805655561
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -110,3 +128,55 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efe48181036e550cbd7b2a6ba1ec5d56, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+--- !u!4 &4061268324235159
+Transform:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1730242686860875}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4724804207875695}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &114587765826080250
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1730242686860875}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b6c8d9caa63a035e2484ff8197e78dc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  mECViews:
+  - rid: 7308968681027404293
+  references:
+    version: 2
+    RefIds:
+    - rid: 7308968681027404293
+      type:
+        class: ECFightSkillView
+        ns: Zjcs.Official.BattleSkillPlayables
+        asm: Zjcs.Official.BattleSkillPlayables
+      data:
+        mPlayablePrefab:
+          fileID: 1709254077376921
+          guid: cb54bdbbc8155c5e9123973ed995f215
+          type: 3
+        mUpPlayablePrefab:
+          fileID: 0
+        mDownPlayablePrefab:
+          fileID: 0
+        mLeftPlayablePrefab:
+          fileID: 0
+        mRightPlayablePrefab:
+          fileID: 0
+        mShowSkillReplay: 1
+        mPreferredPosToPlayable: 0

@@ -144,6 +144,7 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   mECViews:
   - rid: 6865845644813664361
+  - rid: 7308968681075376433
   references:
     version: 2
     RefIds:
@@ -161,3 +162,21 @@ MonoBehaviour:
         mLoopPlayable:
           fileID: 0
         mECPlayableHandlers: []
+    - rid: 7308968681075376433
+      type:
+        class: ECFightSkillView
+        ns: Zjcs.Official.BattleSkillPlayables
+        asm: Zjcs.Official.BattleSkillPlayables
+      data:
+        mPlayablePrefab:
+          fileID: 0
+        mUpPlayablePrefab:
+          fileID: 0
+        mDownPlayablePrefab:
+          fileID: 0
+        mLeftPlayablePrefab:
+          fileID: 0
+        mRightPlayablePrefab:
+          fileID: 0
+        mShowSkillReplay: 1
+        mPreferredPosToPlayable: 0

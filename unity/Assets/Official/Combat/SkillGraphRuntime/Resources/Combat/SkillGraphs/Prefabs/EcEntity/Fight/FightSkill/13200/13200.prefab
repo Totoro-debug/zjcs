@@ -8,14 +8,12 @@ GameObject:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Component:
-  - component: {fileID: 4730242686860875}
-  - component: {fileID: 114724804207875695}
+  - component: {fileID: 4724804207875695}
   - component: {fileID: 114618682377417806}
   - component: {fileID: 114703437598541787}
   - component: {fileID: 114884547391421755}
   - component: {fileID: 114099118695303065}
   - component: {fileID: 114243736805655561}
-  - component: {fileID: 114061268324235159}
   m_Layer: 0
   m_Name: 13200
   m_TagString: Untagged
@@ -23,7 +21,24 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4730242686860875
+--- !u!1 &1730242686860875
+GameObject:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Component:
+  - component: {fileID: 4061268324235159}
+  - component: {fileID: 114587765826080250}
+  m_Layer: 0
+  m_Name: 13200_view
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4724804207875695
 Transform:
   serializedVersion: 2
   m_ObjectHideFlags: 0
@@ -35,10 +50,11 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 4061268324235159}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
---- !u!114 &114724804207875695
+--- !u!114 &114618682377417806
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -51,7 +67,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   myContainer: {fileID: 0}
---- !u!114 &114618682377417806
+--- !u!114 &114703437598541787
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -68,7 +84,7 @@ MonoBehaviour:
   mOffsetZ: 0
   mFlipTransform: {fileID: 0}
   ClientOverrideEntityDimensionBounds: []
---- !u!114 &114703437598541787
+--- !u!114 &114884547391421755
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -81,20 +97,6 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   mSetZ: 0
---- !u!114 &114884547391421755
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1709254077376921}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8a2bf30723c5540c93f9d2d1645d464c, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
-  mStatusId: 24183
-  mFightSkill: {fileID: 114099118695303065}
 --- !u!114 &114099118695303065
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -123,33 +125,111 @@ MonoBehaviour:
   m_GameObject: {fileID: 1709254077376921}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e729e7fef545f88b7c34aaa538346d2, type: 3}
+  m_Script: {fileID: 11500000, guid: 804bb833c7a553e194c463cee2f99fb2, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  mPlayableOverrideInfos:
-  - Tag: myPlayablePrefab
-    Playables:
-    - {fileID: 1709254077376921, guid: 359aa57ab3895b9c87adddd7e0f59dd7, type: 2}
-    - {fileID: 1709254077376921, guid: 359aa57ab3895b9c87adddd7e0f59dd7, type: 2}
-    - {fileID: 1709254077376921, guid: 359aa57ab3895b9c87adddd7e0f59dd7, type: 2}
-    - {fileID: 1709254077376921, guid: 359aa57ab3895b9c87adddd7e0f59dd7, type: 2}
-    - {fileID: 1709254077376921, guid: 359aa57ab3895b9c87adddd7e0f59dd7, type: 2}
-    - {fileID: 1709254077376921, guid: 295e83d4fee2545c9057bef12fc2b0f4, type: 2}
-    - {fileID: 1709254077376921, guid: 295e83d4fee2545c9057bef12fc2b0f4, type: 2}
-    - {fileID: 1709254077376921, guid: 295e83d4fee2545c9057bef12fc2b0f4, type: 2}
-    - {fileID: 1709254077376921, guid: 295e83d4fee2545c9057bef12fc2b0f4, type: 2}
-    - {fileID: 1709254077376921, guid: 295e83d4fee2545c9057bef12fc2b0f4, type: 2}
-    - {fileID: 1709254077376921, guid: 6a30ed7693ae59e0a3ae23b3da63449a, type: 2}
---- !u!114 &114061268324235159
+  Component: {}
+--- !u!4 &4061268324235159
+Transform:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1730242686860875}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4724804207875695}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &114587765826080250
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1709254077376921}
+  m_GameObject: {fileID: 1730242686860875}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 804bb833c7a553e194c463cee2f99fb2, type: 3}
+  m_Script: {fileID: 11500000, guid: 6b6c8d9caa63a035e2484ff8197e78dc, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  Component: {}
+  mECViews:
+  - rid: 7308968681027404684
+  - rid: 7308968817560387643
+  references:
+    version: 2
+    RefIds:
+    - rid: 7308968681027404684
+      type:
+        class: ECFightSkillView
+        ns: Zjcs.Official.BattleSkillPlayables
+        asm: Zjcs.Official.BattleSkillPlayables
+      data:
+        mPlayablePrefab:
+          fileID: 1709254077376921
+          guid: 359aa57ab3895b9c87adddd7e0f59dd7
+          type: 3
+        mUpPlayablePrefab:
+          fileID: 0
+        mDownPlayablePrefab:
+          fileID: 0
+        mLeftPlayablePrefab:
+          fileID: 0
+        mRightPlayablePrefab:
+          fileID: 0
+        mShowSkillReplay: 1
+        mPreferredPosToPlayable: 0
+    - rid: 7308968817560387643
+      type:
+        class: ECPlayableOverrideView
+        ns: Zjcs.Official.BattleSkillPlayables
+        asm: Zjcs.Official.BattleSkillPlayables
+      data:
+        mStatusId: 24183
+        mOverrideInfos:
+        - Tag: myPlayablePrefab
+          Playables:
+          - fileID: 1709254077376921
+            guid: 359aa57ab3895b9c87adddd7e0f59dd7
+            type: 3
+          - fileID: 1709254077376921
+            guid: 359aa57ab3895b9c87adddd7e0f59dd7
+            type: 3
+          - fileID: 1709254077376921
+            guid: 359aa57ab3895b9c87adddd7e0f59dd7
+            type: 3
+          - fileID: 1709254077376921
+            guid: 359aa57ab3895b9c87adddd7e0f59dd7
+            type: 3
+          - fileID: 1709254077376921
+            guid: 359aa57ab3895b9c87adddd7e0f59dd7
+            type: 3
+          - fileID: 1709254077376921
+            guid: 295e83d4fee2545c9057bef12fc2b0f4
+            type: 3
+          - fileID: 1709254077376921
+            guid: 295e83d4fee2545c9057bef12fc2b0f4
+            type: 3
+          - fileID: 1709254077376921
+            guid: 295e83d4fee2545c9057bef12fc2b0f4
+            type: 3
+          - fileID: 1709254077376921
+            guid: 295e83d4fee2545c9057bef12fc2b0f4
+            type: 3
+          - fileID: 1709254077376921
+            guid: 295e83d4fee2545c9057bef12fc2b0f4
+            type: 3
+          - fileID: 1709254077376921
+            guid: 6a30ed7693ae59e0a3ae23b3da63449a
+            type: 3
+        mHost:
+          rid: 7308968817560387644
+    - rid: 7308968817560387644
+      type:
+        class: SkillPlayableOverrideHost
+        ns: Zjcs.Official.BattleSkillPlayables
+        asm: Zjcs.Official.BattleSkillPlayables
+      data: {}

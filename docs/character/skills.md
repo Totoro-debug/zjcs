@@ -8,6 +8,8 @@
 
 原生技能演出沿用官方的方向、位置与状态层数变体选择；连锁命中的下一段特效保留起点、偏移和镜像规则。[视图来源](../../assets/reference/battle-animation/current-battle-ec-views-source-manifest.json)
 
+共用的施法、命中、位移与伤害资源，以及演出显示配置，使用 `911_156995` 对应的 APK 与在线资源。[资源来源](../../assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json) · [显示配置来源](../../assets/reference/battle-animation/current-native-view-fields-source-manifest.json)
+
 ## 职业详情
 
 - [战士（一阶）](../skills/skills-warrior.md)

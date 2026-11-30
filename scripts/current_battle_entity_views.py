@@ -55,6 +55,98 @@ class CurrentBattleEntityViews:
     EVENT_TYPES = {'ECStatusInvokedEventSourceView', 'PlayPlayableWithSourceAndTargetHandler',
                    'StatusInvokedArgsToPlayPlayableWithSourceAndTargetDataConverter'}
 
+    @staticmethod
+    def namespace_for(name):
+        if name in {'ECFightStatusPlayableView', 'ECStatusInvokedEventSourceView',
+                    'StatusInvokedArgsToPlayPlayableWithSourceAndTargetDataConverter'}:
+            return 'Zjcs.Official.BattleStatusPlayables'
+        if name == 'ECPlayableSupporterView':
+            return 'Zjcs.Official.EntityViewPlayables'
+        return 'Zjcs.Official.BattleSkillPlayables'
+
+    @classmethod
+    def load_reviewed(cls, exported, paths, review_path):
+        """Reuse a review only after re-reading its actual drivers and PPtrs."""
+        cached = json.loads(Path(review_path).read_bytes())
+        result = cls.__new__(cls)
+        result.exported = exported
+        result.paths = {int(Path(path).stem): exported / path for path in paths}
+        result.restored, result.fields, result.counts = {}, {}, {}
+        result.registrations, result.pointer_bindings = [], []
+        schemas, result.schema_inputs, result.schema_tools = current_battle_schemas()
+        assert result.schema_inputs == cached['schema_inputs'] and result.schema_tools == cached['schema_tools'], 'Reviewed schema inputs changed'
+        registrations = {row['entity_id']: row for row in cached['registrations']}
+        checked = set()
+
+        def check(item):
+            key = item['path'], item['sha256']
+            if key not in checked:
+                assert identity(ROOT / item['path']) == item, ('Reviewed native input changed', item['path'])
+                checked.add(key)
+
+        for entity, path in result.paths.items():
+            row = registrations[entity]
+            assert ROOT / row['native']['path'] == path
+            check(row['native']); check(row['native_meta'])
+        pointers = [row for row in cached['pointers'] if row['entity_id'] in result.paths]
+        for row in pointers:
+            check(row['native']); check(row['native_meta'])
+            metadata = (ROOT / row['native_meta']['path']).read_text('utf-8-sig')
+            assert re.search(r'(?m)^guid: ([a-f0-9]{32})$', metadata)[1] == row['guid']
+            native = (ROOT / row['native']['path']).read_text('utf-8-sig')
+            assert int(re.search(r'(?m)^--- !u!1 &(-?\d+)$', native)[1]) == row['file_id']
+            if row.get('unbundled_original'):
+                check(row['unbundled_original']['input_manifest'])
+        with Apk.current() as apk:
+            for ordinal, (entity, path) in enumerate(result.paths.items(), 1):
+                row = registrations[entity]
+                root = apk.asset(row['source']['bundle'], '/' + str(entity) + '.prefab')
+                component, = battle_view_drivers(root)
+                assert apk.provenance(component) == row['source']
+                assert hashlib.sha256(component.get_raw_data()).hexdigest() == row['object_sha256']
+                original = schemas.read(component)
+                assert original == row['fields'], ('Reviewed original fields changed', entity)
+                cls.validate_registry(original)
+                restored = yaml.safe_load(cached['restored'][str(entity)])
+                expected = dict(mECViews=copy.deepcopy(original['mECViews']), references=copy.deepcopy(original['references']))
+                for record in expected['references']['RefIds']:
+                    namespace = cls.namespace_for(record['type']['class'])
+                    record['type']['ns'] = record['type']['asm'] = namespace
+
+                def verify(before, after):
+                    if isinstance(before, dict) and set(before) == {'m_FileID', 'm_PathID'}:
+                        if not before['m_PathID']:
+                            assert after == dict(fileID=0)
+                            return
+                        target = PPtr(**before, assetsfile=component.assets_file).deref()
+                        assert target.type.name == 'GameObject'
+                        source = apk.provenance(target)
+                        digest = hashlib.sha256(target.get_raw_data()).hexdigest()
+                        matches = [pointer for pointer in pointers if pointer['entity_id'] == entity
+                                   and pointer['source'] == source and pointer['object_sha256'] == digest
+                                   and after == dict(fileID=pointer['file_id'], guid=pointer['guid'], type=3)]
+                        assert matches, ('Reviewed pointer changed', entity, before)
+                    elif isinstance(before, dict):
+                        assert isinstance(after, dict) and before.keys() == after.keys()
+                        for key in before:
+                            verify(before[key], after[key])
+                    elif isinstance(before, list):
+                        assert isinstance(after, list) and len(before) == len(after)
+                        for left, right in zip(before, after):
+                            verify(left, right)
+                    else:
+                        assert before == after
+
+                verify(expected, restored)
+                result.restored[entity] = cached['restored'][str(entity)]
+                result.fields[entity] = {cls.ALIASES[key]: value for key, value in cls.primary_record(restored['references']['RefIds'])['data'].items()}
+                result.counts[entity] = 0
+                result.registrations.append(row)
+                if ordinal % 512 == 0:
+                    print('Re-read reviewed current battle views:', ordinal, flush=True)
+        result.pointer_bindings = pointers
+        return result
+
     @classmethod
     def primary_record(cls, records):
         primary = [row for row in records if row['type']['class'] in cls.TYPES]
@@ -260,11 +352,7 @@ class CurrentBattleEntityViews:
 
                 registry = convert(copy.deepcopy(original['references']))
                 for row in registry['RefIds']:
-                    namespace = 'Zjcs.Official.BattleStatusPlayables' if row['type']['class'] in {
-                        'ECFightStatusPlayableView', 'ECStatusInvokedEventSourceView',
-                        'StatusInvokedArgsToPlayPlayableWithSourceAndTargetDataConverter'} else 'Zjcs.Official.BattleSkillPlayables'
-                    if row['type']['class'] == 'ECPlayableSupporterView':
-                        namespace = 'Zjcs.Official.EntityViewPlayables'
+                    namespace = self.namespace_for(row['type']['class'])
                     row['type']['ns'] = row['type']['asm'] = namespace
                 restored = dict(mECViews=original['mECViews'], references=registry)
                 self.restored[entity] = yaml.safe_dump(restored, sort_keys=False, allow_unicode=True, width=160)

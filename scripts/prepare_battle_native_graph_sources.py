@@ -64,8 +64,8 @@ def main():
     )
     receipts = {
         'skill-native-graphs': 'skill-native-graph-assets-source-manifest',
-        'hit-native-settings': 'hit-view-runtime-source-manifest',
-        'skill-entity-views': 'skill-entity-views-source-manifest',
+        'hit-native-settings': 'current-native-settings-source-manifest',
+        'skill-entity-views': 'current-native-view-fields-source-manifest',
         **{name: name + '-source-manifest' for name in migrated_skill_catalogs},
     }
     inputs, outputs = [], []

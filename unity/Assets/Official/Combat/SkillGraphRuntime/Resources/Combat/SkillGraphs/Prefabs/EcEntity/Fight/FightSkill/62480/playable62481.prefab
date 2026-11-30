@@ -29,6 +29,7 @@ GameObject:
   - component: {fileID: 114372920208702427}
   - component: {fileID: 114025901758691103}
   - component: {fileID: 114985305603660343}
+  - component: {fileID: 114705390221481576}
   m_Layer: 0
   m_Name: effect (1)
   m_TagString: Untagged
@@ -44,7 +45,7 @@ GameObject:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Component:
-  - component: {fileID: 4705390221481576}
+  - component: {fileID: 4977153420339851}
   m_Layer: 0
   m_Name: Eff_Monster_3520_Skill02_Fly
   m_TagString: Untagged
@@ -60,8 +61,8 @@ GameObject:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Component:
-  - component: {fileID: 4977153420339851}
-  - component: {fileID: 199336590748365959}
+  - component: {fileID: 4336590748365959}
+  - component: {fileID: 199256069497284392}
   m_Layer: 0
   m_Name: all
   m_TagString: Untagged
@@ -77,9 +78,9 @@ GameObject:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Component:
-  - component: {fileID: 4256069497284392}
-  - component: {fileID: 198161607090078389}
-  - component: {fileID: 199002669891404536}
+  - component: {fileID: 4161607090078389}
+  - component: {fileID: 198002669891404536}
+  - component: {fileID: 199470112387431263}
   m_Layer: 0
   m_Name: lizi_6
   m_TagString: Untagged
@@ -95,8 +96,8 @@ GameObject:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Component:
-  - component: {fileID: 4470112387431263}
-  - component: {fileID: 96313026266067498}
+  - component: {fileID: 4313026266067498}
+  - component: {fileID: 96621510681728303}
   m_Layer: 14
   m_Name: Trail_5
   m_TagString: Untagged
@@ -112,9 +113,9 @@ GameObject:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Component:
-  - component: {fileID: 4621510681728303}
-  - component: {fileID: 198632457200066912}
-  - component: {fileID: 199634108722742392}
+  - component: {fileID: 4632457200066912}
+  - component: {fileID: 198634108722742392}
+  - component: {fileID: 199302127217294661}
   m_Layer: 0
   m_Name: zhuti1_4
   m_TagString: Untagged
@@ -130,8 +131,8 @@ GameObject:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Component:
-  - component: {fileID: 4302127217294661}
-  - component: {fileID: 96969106005120503}
+  - component: {fileID: 4969106005120503}
+  - component: {fileID: 96642988549198181}
   m_Layer: 14
   m_Name: Trail_3
   m_TagString: Untagged
@@ -147,9 +148,9 @@ GameObject:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Component:
-  - component: {fileID: 4642988549198181}
-  - component: {fileID: 198946936116752871}
-  - component: {fileID: 199711914853252429}
+  - component: {fileID: 4946936116752871}
+  - component: {fileID: 198711914853252429}
+  - component: {fileID: 199918264173551851}
   m_Layer: 0
   m_Name: zhuti4_2
   m_TagString: Untagged
@@ -165,9 +166,9 @@ GameObject:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Component:
-  - component: {fileID: 4918264173551851}
-  - component: {fileID: 198587397909062814}
-  - component: {fileID: 199875609422105747}
+  - component: {fileID: 4587397909062814}
+  - component: {fileID: 198875609422105747}
+  - component: {fileID: 199371939378208658}
   m_Layer: 0
   m_Name: zhuti2_1
   m_TagString: Untagged
@@ -231,7 +232,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 4705390221481576}
+  - {fileID: 4977153420339851}
   m_Father: {fileID: 4709867586078768}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &114372920208702427
@@ -249,7 +250,7 @@ MonoBehaviour:
   Prefab: {fileID: 0}
   mySource: {fileID: 0}
   myTarget: {fileID: 0}
-  myApplyComponent: {fileID: 4705390221481576}
+  myApplyComponent: {fileID: 4977153420339851}
   myEndDestroy: 1
   DestroyOnRemove: 1
   mySpeed: 1
@@ -311,7 +312,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81ebc8e099c5a490f7340ec60178cc77, type: 3}
   m_Name:
   m_EditorClassIdentifier:
---- !u!4 &4705390221481576
+--- !u!114 &114705390221481576
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1730242686860875}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d28a44515d405d148429a3acada31c4a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+--- !u!4 &4977153420339851
 Transform:
   serializedVersion: 2
   m_ObjectHideFlags: 0
@@ -324,10 +337,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 4977153420339851}
+  - {fileID: 4336590748365959}
   m_Father: {fileID: 4589667821646929}
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
---- !u!4 &4977153420339851
+--- !u!4 &4336590748365959
 Transform:
   serializedVersion: 2
   m_ObjectHideFlags: 0
@@ -340,15 +353,15 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 4256069497284392}
-  - {fileID: 4470112387431263}
-  - {fileID: 4621510681728303}
-  - {fileID: 4302127217294661}
-  - {fileID: 4642988549198181}
-  - {fileID: 4918264173551851}
-  m_Father: {fileID: 4705390221481576}
+  - {fileID: 4161607090078389}
+  - {fileID: 4313026266067498}
+  - {fileID: 4632457200066912}
+  - {fileID: 4969106005120503}
+  - {fileID: 4946936116752871}
+  - {fileID: 4587397909062814}
+  m_Father: {fileID: 4977153420339851}
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -90}
---- !u!199 &199336590748365959
+--- !u!199 &199256069497284392
 ParticleSystemRenderer:
   serializedVersion: 6
   m_ObjectHideFlags: 0
@@ -422,7 +435,7 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
---- !u!4 &4256069497284392
+--- !u!4 &4161607090078389
 Transform:
   serializedVersion: 2
   m_ObjectHideFlags: 0
@@ -435,9 +448,9 @@ Transform:
   m_LocalScale: {x: 0.5461715, y: 0.5461714, z: 0.5461715}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4977153420339851}
+  m_Father: {fileID: 4336590748365959}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!198 &198161607090078389
+--- !u!198 &198002669891404536
 ParticleSystem:
   serializedVersion: 8
   m_ObjectHideFlags: 0
@@ -2865,7 +2878,7 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
     vectorLabel1_3:
---- !u!199 &199002669891404536
+--- !u!199 &199470112387431263
 ParticleSystemRenderer:
   serializedVersion: 6
   m_ObjectHideFlags: 0
@@ -2939,7 +2952,7 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
---- !u!4 &4470112387431263
+--- !u!4 &4313026266067498
 Transform:
   serializedVersion: 2
   m_ObjectHideFlags: 0
@@ -2952,9 +2965,9 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4977153420339851}
+  m_Father: {fileID: 4336590748365959}
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
---- !u!96 &96313026266067498
+--- !u!96 &96621510681728303
 TrailRenderer:
   serializedVersion: 3
   m_ObjectHideFlags: 0
@@ -3058,7 +3071,7 @@ TrailRenderer:
   m_Autodestruct: 0
   m_Emitting: 1
   m_ApplyActiveColorSpace: 1
---- !u!4 &4621510681728303
+--- !u!4 &4632457200066912
 Transform:
   serializedVersion: 2
   m_ObjectHideFlags: 0
@@ -3071,9 +3084,9 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4977153420339851}
+  m_Father: {fileID: 4336590748365959}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!198 &198632457200066912
+--- !u!198 &198634108722742392
 ParticleSystem:
   serializedVersion: 8
   m_ObjectHideFlags: 0
@@ -5258,7 +5271,7 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
     vectorLabel1_3:
---- !u!199 &199634108722742392
+--- !u!199 &199302127217294661
 ParticleSystemRenderer:
   serializedVersion: 6
   m_ObjectHideFlags: 0
@@ -5332,7 +5345,7 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
---- !u!4 &4302127217294661
+--- !u!4 &4969106005120503
 Transform:
   serializedVersion: 2
   m_ObjectHideFlags: 0
@@ -5345,9 +5358,9 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4977153420339851}
+  m_Father: {fileID: 4336590748365959}
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
---- !u!96 &96969106005120503
+--- !u!96 &96642988549198181
 TrailRenderer:
   serializedVersion: 3
   m_ObjectHideFlags: 0
@@ -5451,7 +5464,7 @@ TrailRenderer:
   m_Autodestruct: 0
   m_Emitting: 1
   m_ApplyActiveColorSpace: 1
---- !u!4 &4642988549198181
+--- !u!4 &4946936116752871
 Transform:
   serializedVersion: 2
   m_ObjectHideFlags: 0
@@ -5464,9 +5477,9 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4977153420339851}
+  m_Father: {fileID: 4336590748365959}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!198 &198946936116752871
+--- !u!198 &198711914853252429
 ParticleSystem:
   serializedVersion: 8
   m_ObjectHideFlags: 0
@@ -7651,7 +7664,7 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
     vectorLabel1_3:
---- !u!199 &199711914853252429
+--- !u!199 &199918264173551851
 ParticleSystemRenderer:
   serializedVersion: 6
   m_ObjectHideFlags: 0
@@ -7725,7 +7738,7 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
---- !u!4 &4918264173551851
+--- !u!4 &4587397909062814
 Transform:
   serializedVersion: 2
   m_ObjectHideFlags: 0
@@ -7738,9 +7751,9 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4977153420339851}
+  m_Father: {fileID: 4336590748365959}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!198 &198587397909062814
+--- !u!198 &198875609422105747
 ParticleSystem:
   serializedVersion: 8
   m_ObjectHideFlags: 0
@@ -9925,7 +9938,7 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
     vectorLabel1_3:
---- !u!199 &199875609422105747
+--- !u!199 &199371939378208658
 ParticleSystemRenderer:
   serializedVersion: 6
   m_ObjectHideFlags: 0

@@ -15,14 +15,18 @@ def expected_set(resources):
                                          for r in resources) + '}'
 
 
-def prepare_skills(work, catalogs=None):
+def prepare_skills(work, catalogs=None, skill_entities=None, casts_only=False, override_stacks=None):
+    prior_definition = work / 'unity-project/Assets/Editor/ConquerorCheck.asmdef'
+    prior_references = set(json.loads(prior_definition.read_bytes())['references']) if prior_definition.exists() else set()
     project = prepare_healing(work)
     shared = (ROOT / 'scripts/fixtures/current_healing_skill_graph_validation.cs').read_text('utf-8-sig')
     catalogs = catalogs or ['sage-rock-summon-current-skill-graphs',
                             'flowing-fire-skill-skin-current-skill-graphs']
-    cases, modules = [], set()
+    cases, modules = [], {'Zjcs.Official.BattleSkillPlayables', 'Zjcs.Official.EntityViewPlayables',
+                         'Zjcs.Offline.ProfessionUI'}
     for name in catalogs:
-        proof = json.loads((ROOT / 'assets/reference/battle-animation' / (name + '-source-manifest.json')).read_bytes())
+        proof_name = 'skill-native-graph-assets' if name == 'skill-native-graphs' else name
+        proof = json.loads((ROOT / 'assets/reference/battle-animation' / (proof_name + '-source-manifest.json')).read_bytes())
         if proof['manifest'] != '911_156995':
             raise ValueError('Select the fixed current source')
         payloads = list(proof['outputs'])
@@ -30,9 +34,12 @@ def prepare_skills(work, catalogs=None):
             payloads.extend((external['target'], external['target_meta']))
         for row in payloads:
             source = ROOT / row['path']
-            if hashlib.sha256(source.read_bytes()).hexdigest() != row['sha256']:
+            raw = source.read_bytes()
+            if hashlib.sha256(raw).hexdigest() != row['sha256']:
                 raise ValueError('Current entity payload changed: ' + row['path'])
             target = project / source.relative_to(ROOT / 'unity')
+            if target.is_file() and target.stat().st_size == len(raw) and target.read_bytes() == raw:
+                continue
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, target)
         for row in proof['application']:
@@ -53,12 +60,18 @@ def prepare_skills(work, catalogs=None):
                                      ('moves', 'action_entity_id', 'ECFightActionSkillMoveView')]:
             for row in catalog.get(group, []):
                 rows[row[key]] = dict(row, view_type=view_type)
+        managed_ids = {row['entity_id'] for row in proof['current_managed_views']['registrations']}
+        rows = {key: row for key, row in rows.items() if key in managed_ids}
         fields = {r['skillEntityId']: r for r in proof.get('verified_reused_view_fields', []) if 'skillEntityId' in r}
-        skills = [r['skill_entity_id'] for r in catalog['skills']]
-        for skill_index, skill_id in enumerate(skills):
+        skills = [r['skill_entity_id'] for r in catalog['skills']
+                  if skill_entities is None or r['skill_entity_id'] in skill_entities]
+        if skill_entities is not None and set(skills) != set(skill_entities):
+            raise ValueError('Select current managed skill entities from this catalog')
+        combinations = [(skill, stack) for skill in skills for stack in (override_stacks or [None])]
+        for skill_index, (skill_id, status_stack) in enumerate(combinations):
             row = rows[skill_id]
             class_name = 'CurrentSkillGraphCase_' + str(len(cases))
-            selected = rows if skill_index == 0 else {skill_id: row}
+            selected = rows if skill_index == 0 and not casts_only else {skill_id: row}
             resources = {key: value['entity_resource'] for key, value in selected.items()}
             resource_map = 'new Dictionary<int,string>{' + ','.join('{' + str(k) + ',' + json.dumps(v) + '}' for k, v in resources.items()) + '}'
             checks = ['var skillObject=Load(' + str(skill_id) + ');',
@@ -85,16 +98,19 @@ def prepare_skills(work, catalogs=None):
             source = shared[:begin] + '        ' + '\n        '.join(checks) + '\n' + shared[end:]
             source = source.replace('var prefab=Resources.Load<GameObject>(Prefix+id);',
                                     'var entityResources=' + resource_map + ';var prefab=Resources.Load<GameObject>(entityResources[id]);')
+            case_id = str(skill_id) + ('' if status_stack is None else '-stack' + str(status_stack))
             for old, new in [('CurrentHealingSkillGraphValidation', class_name),
                              ('CurrentHealingContainer', class_name + 'Container'),
                              ('ClassId=>12050;', 'ClassId=>' + str(skill_id) + ';'),
-                             ('healing-skill-result.json', 'skill-graph-' + str(skill_id) + '-result.json'),
-                             ('current-healing-skill.png', 'skill-graph-' + str(skill_id) + '.png'),
+                             ('healing-skill-result.json', 'skill-graph-' + case_id + '-result.json'),
+                             ('current-healing-skill.png', 'skill-graph-' + case_id + '.png'),
                              ('EditorApplication.Exit(0);', 'CurrentSkillGraphBatchValidation.Next();'),
                              ('\\"entities\\":3', '\\"entities\\":' + str(len(selected)))]:
                 if old not in source:
                     raise ValueError('Review changed shared cast fixture: ' + old)
                 source = source.replace(old, new)
+            if status_stack is not None:
+                source = configure_override_case(source, proof, skill_id, status_stack)
             visual = bool(row['playables'])
             start = source.index('            if(started<4)')
             stop = source.index('            skill.Interrupt();', start)
@@ -119,11 +135,11 @@ def prepare_skills(work, catalogs=None):
             fixture.write_text(source, encoding='utf-8')
             cases.append(dict(catalog=name, skill_entity=skill_id, imported_entities=sorted(selected),
                 class_name=class_name, expect_visuals=visual, fixture_sha256=hashlib.sha256(fixture.read_bytes()).hexdigest(),
-                result='skill-graph-' + str(skill_id) + '-result.json', image='skill-graph-' + str(skill_id) + '.png'))
+                status_stack=status_stack, result='skill-graph-' + case_id + '-result.json', image='skill-graph-' + case_id + '.png'))
     selected_modules = stage_runtime_modules(project, ROOT / 'unity/Assets/Game/Runtime', sorted(modules))
     definition = project / 'Assets/Editor/ConquerorCheck.asmdef'
     assembly = json.loads(definition.read_bytes())
-    assembly['references'] = sorted(set(assembly['references']) | selected_modules)
+    assembly['references'] = sorted(set(assembly['references']) | selected_modules | prior_references | {'Unity.Newtonsoft.Json'})
     definition.write_text(json.dumps(assembly, indent=2) + '\n', encoding='utf-8')
     calls = ','.join(row['class_name'] + '.Run' for row in cases)
     (project / 'Assets/Editor/CurrentSkillGraphBatchValidation.cs').write_text('''using System;
@@ -141,9 +157,66 @@ public static class CurrentSkillGraphBatchValidation
     return project
 
 
+def configure_override_case(source, proof, skill_id, stack):
+    registration, = (row for row in proof['current_managed_views']['registrations'] if row['entity_id'] == skill_id)
+    override, = (row['data'] for row in registration['fields']['references']['RefIds']
+                  if row['type']['class'] == 'ECPlayableOverrideView')
+    info, = (row for row in override['mOverrideInfos'] if row['Tag'] == 'myPlayablePrefab')
+    pointer = info['Playables'][min(stack, len(info['Playables']) - 1)]
+    targets = {row['native']['path'] for row in proof['current_managed_views']['pointers']
+               if row['entity_id'] == skill_id and int(row['source']['path_id']) == pointer['m_PathID']}
+    target, = targets
+    relative = target.split('/native-export/ExportedProject/Assets/', 1)[1]
+    resource = 'Combat/SkillGraphs/' + Path(relative).with_suffix('').as_posix()
+    if stack < 0 or override['mStatusId'] <= 0:
+        raise ValueError('Select an actual native stack variant')
+    source = source.replace('private sealed class Services : IFightSkillViewServices',
+                            'private sealed class Services : IFightSkillViewServices, IFightPlayableOverrideStatusServices')
+    source = source.replace('public MyEntity Actor;',
+        'public MyEntity Actor; public FightHitSourceStatusAgent GetSourceStatusAgent(MyEntity source)=>new OverrideAgent();')
+    definitions = '''    private sealed class OverrideData : ECViewEntityData
+    {
+        public override int ClassId=>''' + str(override['mStatusId']) + ''';
+        public override EcEntityIdentifier Id=>new EcEntityIdentifier(9,1);
+        public override T GetComponent<T>()=>default;
+    }
+    private sealed class OverrideStatus : FightHitSourceStatus
+    {
+        public override ECViewEntityData Entity {get;}=new OverrideData();
+        public override int StackedCount=>''' + str(stack) + ''';
+    }
+    private sealed class OverrideAgent : FightHitSourceStatusAgent
+    {
+        public override IDictionary<int,int> StatusToShareStack {get;}=new Dictionary<int,int>();
+        public override IDictionary<EcEntityIdentifier,FightHitSourceStatus> ApplyStatusDict {get;}=
+            new Dictionary<EcEntityIdentifier,FightHitSourceStatus>{{new EcEntityIdentifier(9,1),new OverrideStatus()}};
+    }
+'''
+    source = source.replace('    private static IEnumerator Steps()', definitions + '    private static IEnumerator Steps()')
+    source = source.replace('int started=0;scope.NativePlayableStarted+=(prefab,playable)=>started++;',
+        'int started=0;bool variantStarted=false;var expectedVariant=Resources.Load<GameObject>(' + json.dumps(resource) + ');'
+        'if(!expectedVariant)throw new Exception("Native stack variant is missing");'
+        'scope.NativePlayableStarted+=(prefab,playable)=>{started++;if(prefab==expectedVariant)variantStarted=true;};')
+    needle = 'view.MyPlayableManager=scope;view.ViewServices=new Services { Actor=owner };'
+    assert source.count(needle) == 1
+    source = source.replace(needle, needle + '''
+            var overrides=driver.GetView<ECPlayableOverrideView>();
+            if(overrides==null)throw new Exception("Current override view did not deserialize");
+            overrides.ViewServices=view.ViewServices;overrides.StatusServices=(Services)view.ViewServices;
+            ((IECView)overrides).Init(bridge);((IECView)overrides).Load(data,false);''')
+    source = source.replace('            if(started<4)',
+        '            if(!variantStarted)throw new Exception("The original stack-selected variant did not start");\n            if(started<4)')
+    source = source.replace('((IECView)view).Unload();', '((IECView)view).Unload();((IECView)overrides).Unload();')
+    return source
+
+
 if __name__ == '__main__':
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--catalog', action='append')
+    parser.add_argument('--skill-entity', action='append', type=int)
+    parser.add_argument('--casts-only', action='store_true')
+    parser.add_argument('--override-stack', action='append', type=int)
     args = parser.parse_args()
-    print(prepare_skills(Path(os.environ['ZJCS_VALIDATION_DIR']).resolve(), args.catalog))
+    print(prepare_skills(Path(os.environ['ZJCS_VALIDATION_DIR']).resolve(), args.catalog,
+                        args.skill_entity, args.casts_only, args.override_stack))
