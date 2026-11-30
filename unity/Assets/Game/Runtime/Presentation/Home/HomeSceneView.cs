@@ -32,6 +32,7 @@ namespace Zjcs.Presentation.Home
 
         private readonly HomeAssetCatalog catalog;
         private readonly HomeCameraData camera;
+        private readonly List<(Camera camera, bool enabled)> previousMainCameras = new List<(Camera, bool)>();
         private readonly Dictionary<int, GameObject> repaired = new Dictionary<int, GameObject>();
         private readonly Dictionary<int, GameObject> unrepaired = new Dictionary<int, GameObject>();
         private readonly Dictionary<int, HomeFurnitureState> pendingRepairStates = new Dictionary<int, HomeFurnitureState>();
@@ -93,19 +94,32 @@ namespace Zjcs.Presentation.Home
             camera = catalog.Scene.camera;
             Root = new GameObject("HomeScene");
             Root.transform.SetParent(parent, false);
-            BuildCamera();
-            BuildBackground();
-            BuildFurniture();
-            BuildFruitTree();
-            BuildClickRegions();
+            try
+            {
+                BuildCamera();
+                BuildBackground();
+                BuildFurniture();
+                BuildFruitTree();
+                BuildClickRegions();
+            }
+            catch { Dispose(); throw; }
         }
 
         private void BuildCamera()
         {
+            // The bootstrap scene can retain its camera after character creation.
+            // Transfer main-camera ownership before native Home components Awake.
+            foreach (Camera previous in UnityEngine.Object.FindObjectsOfType<Camera>())
+            {
+                if (!previous.CompareTag("MainCamera")) continue;
+                previousMainCameras.Add((previous, previous.enabled));
+                previous.tag = "Untagged";
+                if (previous.targetTexture == null) previous.enabled = false;
+            }
             var go = new GameObject("Home Camera", typeof(Camera));
             go.transform.SetParent(Root.transform, false);
             Camera = go.GetComponent<Camera>();
-            if (Camera.main == null) Camera.tag = "MainCamera";
+            Camera.tag = "MainCamera";
             Camera.orthographic = true;
             Camera.orthographicSize = OrthographicSize;
             Camera.clearFlags = CameraClearFlags.SolidColor;
@@ -1257,6 +1271,18 @@ namespace Zjcs.Presentation.Home
 
         public void Dispose()
         {
+            if (Camera)
+            {
+                Camera.enabled = false;
+                Camera.tag = "Untagged";
+            }
+            foreach (var previous in previousMainCameras)
+                if (previous.camera)
+                {
+                    previous.camera.tag = "MainCamera";
+                    previous.camera.enabled = previous.enabled;
+                }
+            previousMainCameras.Clear();
             foreach (Material material in materials.Values) if (material != null) UnityEngine.Object.Destroy(material);
             materials.Clear();
             foreach (Mesh mesh in createdMeshes) if (mesh != null) UnityEngine.Object.Destroy(mesh);

@@ -12,7 +12,6 @@ using Zjcs.Offline.CharacterCreation;
 using Zjcs.Offline.Home;
 using Zjcs.Offline.Progression;
 using Zjcs.Offline.State;
-using Zjcs.Presentation.Character;
 using Zjcs.Presentation.Home;
 using Zjcs.Presentation.Opening;
 using Zjcs.Presentation.World;
@@ -35,7 +34,6 @@ namespace Zjcs.Presentation.CharacterCreation
         private GameObject screen;
         private GameObject officialPanel;
         private GameObject activeConfirmation;
-        private RectTransform controlsRoot;
         private Component status;
         private Component nameCounter;
         private string pendingStorageError;
@@ -58,10 +56,7 @@ namespace Zjcs.Presentation.CharacterCreation
         private int dyeValue;
         private Coroutine pendingSave;
         private Task draftWrite;
-        private GameObject characterFeatureRoot;
-        private CharacterFeatureRuntime characterRuntime;
         private Zjcs.Presentation.Home.HomeFeatureRuntime homeRuntime;
-        private OfficialCharacterPanelView characterPanel;
         private CharacterCreationNativeModelPreview malePreview;
         private CharacterCreationNativeModelPreview femalePreview;
         private Transform maleModelNode;
@@ -747,38 +742,6 @@ namespace Zjcs.Presentation.CharacterCreation
             }
         }
 
-        private void AddBottomNavigation(Action back, Action next, string backText, string nextText)
-        {
-            Button backButton = AddButton(controlsRoot, backText, 22, back, new Color32(57, 66, 65, 255), 64,
-                "Main_Cursor_Back");
-            Button nextButton = AddButton(controlsRoot, nextText, 22, next, new Color32(142, 102, 53, 255), 64);
-            Place(backButton.GetComponent<RectTransform>(), new Vector2(0.08f, 0.015f), new Vector2(0.46f, 0.08f));
-            Place(nextButton.GetComponent<RectTransform>(), new Vector2(0.54f, 0.015f), new Vector2(0.92f, 0.08f));
-        }
-
-        private void AddButtonRow(string[] values, string[] labels, float minY, float maxY, Action<string> click,
-            Color color, string soundEvent = "Main_Cursor_Normal")
-        {
-            if (values.Length == 0) return;
-            float width = 0.86f / values.Length;
-            for (int i = 0; i < values.Length; i++)
-            {
-                string value = values[i];
-                Button button = AddButton(controlsRoot, labels[i], 17, () => click(value), color, 48, soundEvent);
-                float minX = 0.07f + i * width;
-                Place(button.GetComponent<RectTransform>(), new Vector2(minX, minY), new Vector2(minX + width - 0.008f, maxY));
-            }
-        }
-
-        private void CreateStepPanel(string title, float minX, float minY, float maxX, float maxY)
-        {
-            RectTransform panel = CreateRect(controlsRoot, "StepPanel", new Vector2(minX, minY), new Vector2(maxX, maxY));
-            Image image = panel.gameObject.AddComponent<Image>();
-            image.color = new Color32(20, 27, 31, 228);
-            AddText(panel, title, 25, new Color32(251, 223, 175, 255),
-                new Vector2(0.05f, 0.77f), new Vector2(0.95f, 0.98f), TextAlignmentOptions.Center);
-        }
-
         private void SelectBody(string body)
         {
             if (draft.page != "body" || body == draft.body_type
@@ -1366,47 +1329,6 @@ namespace Zjcs.Presentation.CharacterCreation
             }
         }
 
-        private void OpenCharacterProfile()
-        {
-            if (string.IsNullOrEmpty(slotId) || !service.HasCharacter(slotId)
-                || service.GetInitialWeaponType(slotId) == 0)
-            {
-                ShowSlots("请先完成主线的初始武器选择。");
-                return;
-            }
-            if (characterFeatureRoot == null)
-            {
-                characterFeatureRoot = new GameObject("CharacterFeatureRuntime", typeof(RectTransform));
-                characterFeatureRoot.transform.SetParent(canvas.transform, false);
-                characterPanel = characterFeatureRoot.AddComponent<OfficialCharacterPanelView>();
-                characterRuntime = characterFeatureRoot.AddComponent<CharacterFeatureRuntime>();
-                characterPanel.CloseRequested += CloseCharacterProfile;
-            }
-
-            try
-            {
-                canvas.GetComponent<CanvasScaler>().referenceResolution = new Vector2(1080, 1920);
-                characterFeatureRoot.SetActive(true);
-                characterRuntime.OpenProfile(slotId);
-                if (screen != null) screen.SetActive(false);
-            }
-            catch (Exception error)
-            {
-                Debug.LogException(error, this);
-                characterFeatureRoot.SetActive(false);
-                canvas.GetComponent<CanvasScaler>().referenceResolution = new Vector2(720, 1280);
-                if (screen != null) screen.SetActive(true);
-                ShowSlots("人物界面未能打开：" + error.Message);
-            }
-        }
-
-        private void CloseCharacterProfile()
-        {
-            if (characterFeatureRoot != null) characterFeatureRoot.SetActive(false);
-            canvas.GetComponent<CanvasScaler>().referenceResolution = new Vector2(720, 1280);
-            if (screen != null) screen.SetActive(true);
-        }
-
         private void ShowStatus(string message)
         {
             SetLabel(status != null ? status : nameCounter, message);
@@ -1508,7 +1430,6 @@ namespace Zjcs.Presentation.CharacterCreation
             if (screen != null) Destroy(screen);
             screen = null;
             officialPanel = null;
-            controlsRoot = null;
             status = null;
             nameCounter = null;
             selectSexContent = null;
@@ -1647,63 +1568,11 @@ namespace Zjcs.Presentation.CharacterCreation
             return root;
         }
 
-        private Button AddButton(Transform parent, string label, float size, Action action, Color color, float height,
-            string soundEvent = "Main_Cursor_Normal")
-        {
-            var go = new GameObject("Button_" + label, typeof(RectTransform), typeof(Image), typeof(Button));
-            go.transform.SetParent(parent, false);
-            RectTransform rect = go.GetComponent<RectTransform>();
-            rect.sizeDelta = new Vector2(0, height);
-            Image image = go.GetComponent<Image>();
-            image.color = color;
-            Button button = go.GetComponent<Button>();
-            button.targetGraphic = image;
-            ColorBlock colors = button.colors;
-            colors.highlightedColor = Color.Lerp(color, Color.white, 0.14f);
-            colors.pressedColor = Color.Lerp(color, Color.black, 0.18f);
-            button.colors = colors;
-            button.onClick.AddListener(() =>
-            {
-                PlayUiSound(soundEvent);
-                action?.Invoke();
-            });
-            TMP_Text text = AddText(go.transform, label, size, Color.white,
-                new Vector2(0.04f, 0.06f), new Vector2(0.96f, 0.94f), TextAlignmentOptions.Center);
-            text.raycastTarget = false;
-            text.enableWordWrapping = true;
-            return button;
-        }
-
         private void PlayUiSound(string eventName)
         {
             if (uiAudio == null || assets == null) return;
             AudioClip clip = assets.FindAudio(eventName);
             if (clip != null) uiAudio.PlayOneShot(clip);
-        }
-
-        private TMP_InputField CreateInput(Transform parent, string value, Vector2 anchorMin, Vector2 anchorMax)
-        {
-            var root = new GameObject("NameInput", typeof(RectTransform), typeof(Image), typeof(TMP_InputField));
-            root.transform.SetParent(parent, false);
-            Place(root.GetComponent<RectTransform>(), anchorMin, anchorMax);
-            Image image = root.GetComponent<Image>();
-            image.color = new Color32(235, 232, 221, 255);
-
-            RectTransform viewport = CreateRect(root.transform, "Viewport", new Vector2(0.03f, 0.08f), new Vector2(0.97f, 0.92f));
-            viewport.gameObject.AddComponent<RectMask2D>();
-            TMP_Text text = AddText(viewport, value, 24, new Color32(38, 43, 43, 255),
-                Vector2.zero, Vector2.one, TextAlignmentOptions.MidlineLeft);
-            TMP_Text placeholder = AddText(viewport, "请输入角色名字", 21, new Color32(120, 123, 118, 255),
-                Vector2.zero, Vector2.one, TextAlignmentOptions.MidlineLeft);
-            TMP_InputField input = root.GetComponent<TMP_InputField>();
-            input.textViewport = viewport;
-            input.textComponent = text;
-            input.placeholder = placeholder;
-            input.targetGraphic = image;
-            input.lineType = TMP_InputField.LineType.SingleLine;
-            input.contentType = TMP_InputField.ContentType.Standard;
-            input.text = value ?? string.Empty;
-            return input;
         }
 
         private TMP_Text AddText(Transform parent, string value, float size, Color color,
@@ -1830,13 +1699,6 @@ namespace Zjcs.Presentation.CharacterCreation
                 case "feature_id": return appearance.feature_id;
                 default: return string.Empty;
             }
-        }
-
-        private static string ShortOptionName(string name)
-        {
-            if (string.IsNullOrEmpty(name)) return "";
-            int separator = name.LastIndexOf(" - ", StringComparison.Ordinal);
-            return separator >= 0 ? name.Substring(separator + 3) : name;
         }
 
         private static Color ParseColor(string hex)

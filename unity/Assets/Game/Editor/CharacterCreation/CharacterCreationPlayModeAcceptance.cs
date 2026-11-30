@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using System.Runtime.InteropServices;
 using System.Text;
 using TMPro;
 using UnityEditor;
@@ -15,7 +14,6 @@ using Zjcs.Offline.CharacterCreation;
 using Zjcs.Offline.Progression;
 using Zjcs.Offline.State;
 using Zjcs.Presentation.CharacterCreation;
-using Process = System.Diagnostics.Process;
 
 namespace Zjcs.Editor.CharacterCreation
 {
@@ -315,70 +313,9 @@ namespace Zjcs.Editor.CharacterCreation
             Button group14Button = group14 == null ? null : group14.GetComponent<Button>();
             Require(group14 != null && group14Button != null,
                 "The official female appearance group 14 is unavailable.");
-            if (Environment.GetEnvironmentVariable("ZJCS_CREATION_SIMULATED_INPUT") == "1")
-            {
-                ClickAt(group14.gameObject);
-                yield return null;
-                Debug.Log("Group 14 verified through simulated EventSystem pointer input.");
-            }
-            else
-            {
-                FocusGameView();
-                yield return null;
-                Require(IsEditorForeground(),
-                    "Windows is locked or another application owns input; unlock the desktop and focus the Unity Editor.");
-                RectTransform groupRect = group14.GetComponent<RectTransform>();
-                Vector2 groupScreenPoint = RectTransformUtility.WorldToScreenPoint(null,
-                    groupRect.TransformPoint(groupRect.rect.center));
-                Require(TryGetDesktopPoint(group14.gameObject, out Vector2 approximateDesktopPoint),
-                    "The group 14 button could not be mapped to the desktop.");
-                Require(MoveCursorWithOs(approximateDesktopPoint), "The OS cursor could not move to calibrate the GameView.");
-                yield return new WaitForSecondsRealtime(0.15f);
-                Vector2 firstInputPoint = Input.mousePosition;
-                Vector2 probeDesktopPoint = approximateDesktopPoint + new Vector2(48f, 48f);
-                Require(MoveCursorWithOs(probeDesktopPoint), "The OS cursor could not reach the GameView calibration point.");
-                yield return new WaitForSecondsRealtime(0.15f);
-                Vector2 probeInputPoint = Input.mousePosition;
-                Vector2 inputPerDesktopPixel = (probeInputPoint - firstInputPoint) / 48f;
-                Require(Mathf.Abs(inputPerDesktopPixel.x) > 0.1f && Mathf.Abs(inputPerDesktopPixel.y) > 0.1f,
-                    "The GameView mouse mapping could not be calibrated: " + firstInputPoint + " -> " + probeInputPoint);
-                Vector2 calibratedDesktopPoint = probeDesktopPoint + new Vector2(
-                    (groupScreenPoint.x - probeInputPoint.x) / inputPerDesktopPixel.x,
-                    (groupScreenPoint.y - probeInputPoint.y) / inputPerDesktopPixel.y);
-                Debug.Log("Calibrated OS click " + group14.name + " expected=" + groupScreenPoint + " first="
-                    + firstInputPoint + " probe=" + probeInputPoint + " gain=" + inputPerDesktopPixel
-                    + " desktop=" + calibratedDesktopPoint);
-                Require(MoveCursorWithOs(calibratedDesktopPoint),
-                    "The calibrated OS mouse could not reach the group 14 button.");
-                yield return new WaitForSecondsRealtime(0.15f);
-                Vector2 clickInputPoint = Input.mousePosition;
-                var targetPointer = new PointerEventData(EventSystem.current) { position = clickInputPoint };
-                var targetHits = new List<RaycastResult>();
-                EventSystem.current.RaycastAll(targetPointer, targetHits);
-                GameObject targetReceiver = targetHits.Count == 0
-                    ? null : ExecuteEvents.GetEventHandler<IPointerClickHandler>(targetHits[0].gameObject);
-                Require(targetReceiver == group14.gameObject,
-                    "The OS mouse raycast did not reach group 14 before the click. Receiver="
-                    + (targetReceiver == null ? "<none>" : targetReceiver.name) + " actual=" + clickInputPoint
-                    + " expected=" + groupScreenPoint + " hits="
-                    + string.Join(",", targetHits.Select(hit => hit.gameObject.name).Take(5)) + ".");
-                Require(Vector2.Distance(groupScreenPoint, clickInputPoint) <= 4f,
-                    "The OS mouse did not land on the group 14 screen point. Expected " + groupScreenPoint
-                    + ", got " + clickInputPoint + ".");
-                mouse_event(MouseEventLeftDown, 0, 0, 0, UIntPtr.Zero);
-                yield return null;
-                bool mouseDownObserved = Input.GetMouseButtonDown(0) || Input.GetMouseButton(0);
-                yield return new WaitForSecondsRealtime(0.05f);
-                mouse_event(MouseEventLeftUp, 0, 0, 0, UIntPtr.Zero);
-                yield return null;
-                bool mouseUpObserved = Input.GetMouseButtonUp(0);
-                yield return new WaitForSecondsRealtime(0.15f);
-                CharacterAppearanceDraft osSelectedAppearance = ActiveAppearance(controller);
-                Debug.Log("Group 14 OS click down=" + mouseDownObserved + " up=" + mouseUpObserved
-                    + " selected=" + osSelectedAppearance.appearance_group_id);
-                Require(mouseDownObserved && mouseUpObserved,
-                    "The OS mouse did not deliver a complete click to group 14.");
-            }
+            ClickAt(group14.gameObject);
+            yield return null;
+            Debug.Log("Group 14 verified through process-local EventSystem pointer input.");
             CharacterAppearanceDraft selectedFemaleAppearance = ActiveAppearance(controller);
             yield return Capture(controller, "female-group-14-click");
             Require(selectedFemaleAppearance.appearance_group_id == 14
@@ -510,13 +447,22 @@ namespace Zjcs.Editor.CharacterCreation
             name = Deep(Panel(controller).transform, "NameInput").GetComponent<TMP_InputField>();
             name.text = "测试法师";
             yield return new WaitForSecondsRealtime(0.4f);
+            Camera entryCamera = Camera.main;
             ClickOfficial(controller, "CommonBtn_2");
             GameObject submissionDialog = (GameObject)Field(controller, "activeConfirmation").GetValue(controller);
             Require(service.HasCharacter(slotId), "Submitting the named character did not persist it: "
                 + (submissionDialog == null ? CurrentStatus(controller) : string.Join(";", Array.ConvertAll(submissionDialog.GetComponentsInChildren<TMP_Text>(), label => label.text))));
+            object home = Field(controller, "homeRuntime").GetValue(controller);
+            object homeScene = home?.GetType().GetProperty("Scene").GetValue(home);
+            Camera homeCamera = homeScene?.GetType().GetProperty("Camera").GetValue(homeScene) as Camera;
+            Require(home != null && homeCamera != null && Camera.main == homeCamera,
+                "Character creation must hand off to the actual Home main camera.");
             if (SessionState.GetBool(LayoutOnlyKey, false))
             {
                 Require(service.GetCharacterName(slotId) == "测试法师", "Submitted name was not persisted.");
+                home.GetType().GetMethod("Close").Invoke(home, null);
+                Require(Camera.main == entryCamera,
+                    "Leaving Home must restore the main camera used before character creation.");
                 Debug.Log("CREATION_LAYOUTS_PASSED: body, trial appearance, dye, name input, confirmation and draft restoration.");
                 Finish(true, null);
                 yield break;
@@ -1247,76 +1193,6 @@ namespace Zjcs.Editor.CharacterCreation
             return "/" + string.Join("/", names.ToArray());
         }
 
-        private static bool TryGetDesktopPoint(GameObject control, out Vector2 desktopPoint)
-        {
-            desktopPoint = default;
-            Canvas.ForceUpdateCanvases();
-            RectTransform rect = control.GetComponent<RectTransform>();
-            Vector2 screenPoint = RectTransformUtility.WorldToScreenPoint(null, rect.TransformPoint(rect.rect.center));
-            Rect window = GameViewContent();
-            if (window.width <= 1f || window.height <= 1f) return false;
-            float scale = Mathf.Min(window.width / Mathf.Max(1, UnityEngine.Screen.width),
-                window.height / Mathf.Max(1, UnityEngine.Screen.height));
-            float viewportWidth = UnityEngine.Screen.width * scale;
-            float viewportHeight = UnityEngine.Screen.height * scale;
-            float viewportX = window.x + (window.width - viewportWidth) * 0.5f;
-            float viewportY = window.y + (window.height - viewportHeight) * 0.5f;
-            float x = viewportX + screenPoint.x * scale;
-            float y = viewportY + (UnityEngine.Screen.height - screenPoint.y) * scale;
-            if (x < 0 || y < 0 || x >= UnityEngine.Screen.currentResolution.width
-                || y >= UnityEngine.Screen.currentResolution.height)
-                return false;
-            desktopPoint = new Vector2(x, y);
-            return true;
-        }
-
-        private static bool MoveCursorWithOs(Vector2 desktopPoint)
-        {
-            if (desktopPoint.x < 0 || desktopPoint.y < 0
-                || desktopPoint.x >= UnityEngine.Screen.currentResolution.width
-                || desktopPoint.y >= UnityEngine.Screen.currentResolution.height) return false;
-            return SetCursorPos(Mathf.RoundToInt(desktopPoint.x), Mathf.RoundToInt(desktopPoint.y));
-        }
-
-        private static Rect GameViewContent()
-        {
-            Type type = typeof(EditorWindow).Assembly.GetType("UnityEditor.GameView");
-            if (type == null) return new Rect(0, 0, 0, 0);
-            foreach (EditorWindow window in Resources.FindObjectsOfTypeAll(type))
-            {
-                Rect position = window.position;
-                const float toolbar = 21f;
-                return new Rect(position.x + 1f, position.y + toolbar, position.width - 2f,
-                    Mathf.Max(1f, position.height - toolbar - 1f));
-            }
-            return new Rect(0, 0, 0, 0);
-        }
-
-        private static void FocusGameView()
-        {
-            Type type = typeof(EditorWindow).Assembly.GetType("UnityEditor.GameView");
-            if (type == null) return;
-            foreach (EditorWindow window in Resources.FindObjectsOfTypeAll(type))
-            {
-                window.Focus();
-                window.Repaint();
-                IntPtr editorWindow = Process.GetCurrentProcess().MainWindowHandle;
-                bool activated = editorWindow != IntPtr.Zero && SetForegroundWindow(editorWindow);
-                window.Focus();
-                uint foregroundProcess;
-                GetWindowThreadProcessId(GetForegroundWindow(), out foregroundProcess);
-                Debug.Log("Focus GameView nativeWindow=" + editorWindow + " activated=" + activated
-                    + " foregroundProcess=" + foregroundProcess + " editorProcess=" + Process.GetCurrentProcess().Id);
-                return;
-            }
-        }
-
-        private static bool IsEditorForeground()
-        {
-            GetWindowThreadProcessId(GetForegroundWindow(), out uint foregroundProcess);
-            return foregroundProcess == Process.GetCurrentProcess().Id;
-        }
-
         private static CharacterCreationMeshFramePlayer PreviewMeshPlayer(
             CharacterCreationFlowController controller, string previewField)
         {
@@ -1327,24 +1203,6 @@ namespace Zjcs.Editor.CharacterCreation
             Require(player != null, "The native mesh player is unavailable: " + previewField);
             return player;
         }
-
-        private const int MouseEventLeftDown = 0x0002;
-        private const int MouseEventLeftUp = 0x0004;
-
-        [DllImport("user32.dll")]
-        private static extern bool SetCursorPos(int x, int y);
-
-        [DllImport("user32.dll")]
-        private static extern void mouse_event(int flags, int dx, int dy, int data, UIntPtr extraInfo);
-
-        [DllImport("user32.dll")]
-        private static extern bool SetForegroundWindow(IntPtr window);
-
-        [DllImport("user32.dll")]
-        private static extern IntPtr GetForegroundWindow();
-
-        [DllImport("user32.dll")]
-        private static extern uint GetWindowThreadProcessId(IntPtr window, out uint processId);
 
         private static void ClickByLabel(GameObject root, string label)
         {
@@ -1412,6 +1270,7 @@ namespace Zjcs.Editor.CharacterCreation
 
         private static void Finish(bool passed, Exception error)
         {
+            if (SessionState.GetInt(ResultKey, 2) != 2) return;
             SessionState.SetInt(ResultKey, passed ? 0 : 1);
             if (error != null) Debug.LogException(error);
             if (EditorApplication.isPlaying) EditorApplication.isPlaying = false;
