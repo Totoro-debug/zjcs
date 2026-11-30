@@ -23,7 +23,7 @@ namespace Zjcs.Editor
         [Serializable] private sealed class RoutingReceipt
         { public string manifest; public Output base_source; public RoutingOverride[] overrides; }
         [Serializable] private sealed class CurrentPackages
-        { public string manifest; public Output base_source; public Output[] outputs; }
+        { public string manifest; public bool complete; public Output base_source; public Output[] outputs; }
         [Serializable] private sealed class SourceConfiguration { public string active; }
         private const string Prefix = "unity/" + OfflineBattleWwisePackages.AssetDirectory + "/";
         public int callbackOrder => 10000;
@@ -89,7 +89,7 @@ namespace Zjcs.Editor
             if (asset == null) throw new BuildFailedException("Original sound package catalog is missing.");
             var catalog = JsonUtility.FromJson<Catalog>(asset.text);
             if (string.IsNullOrWhiteSpace(receipt.manifest) || receipt.outputs == null
-                || catalog.manifest != receipt.manifest || catalog.sdk_version != "2022.1.18.8567"
+                || string.IsNullOrWhiteSpace(catalog.manifest) || catalog.sdk_version != "2022.1.18.8567"
                 || catalog.packages == null || catalog.packages.Length == 0)
                 throw new BuildFailedException("Inspect changed original sound package source/version.");
             var expected = new Dictionary<string, Output>(StringComparer.OrdinalIgnoreCase);
@@ -97,7 +97,9 @@ namespace Zjcs.Editor
                 if (output.path.StartsWith(Prefix, StringComparison.Ordinal) && output.path.EndsWith(".pck", StringComparison.Ordinal))
                     expected.Add(output.path.Substring(Prefix.Length), output);
             ApplyRoutingOverrides(root, receiptPath, expected);
-            ApplyCurrentPackages(root, receiptPath, catalog.current_packages, expected);
+            bool currentComplete = ApplyCurrentPackages(root, receiptPath, catalog.current_packages, catalog.manifest, expected);
+            if (!currentComplete && catalog.manifest != receipt.manifest)
+                throw new BuildFailedException("Partial sound package updates require their original base manifest.");
             if (expected.Count != catalog.packages.Length)
                 throw new BuildFailedException("Original sound package catalog and source receipt disagree.");
             var result = new List<Output>();
@@ -118,10 +120,10 @@ namespace Zjcs.Editor
             return result;
         }
 
-        private static void ApplyCurrentPackages(string root, string receiptPath, string configured,
+        private static bool ApplyCurrentPackages(string root, string receiptPath, string configured, string catalogManifest,
             Dictionary<string, Output> expected)
         {
-            if (string.IsNullOrEmpty(configured)) return;
+            if (string.IsNullOrEmpty(configured)) return false;
             const string sourcePath = "assets/reference/battle-animation/current-sound-packages-source-manifest.json";
             if (configured != sourcePath)
                 throw new BuildFailedException("Current sound package registry is unbound.");
@@ -146,6 +148,15 @@ namespace Zjcs.Editor
                 expected[name] = output;
             }
             if (added.Count == 0) throw new BuildFailedException("Current sound package registry contains no packages.");
+            if (current.complete)
+            {
+                if (catalogManifest != current.manifest || added.Count != expected.Count)
+                    throw new BuildFailedException("Complete current sound package coverage differs from its catalog.");
+                foreach (string name in expected.Keys)
+                    if (!added.Contains(name))
+                        throw new BuildFailedException("Complete current sound package registry omits " + name);
+            }
+            return current.complete;
         }
 
         private static void ApplyRoutingOverrides(string root, string receiptPath,

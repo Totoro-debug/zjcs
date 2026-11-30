@@ -33,7 +33,7 @@
   },
   "packages": {
     "path": "assets/reference/battle-animation/current-sound-packages-source-manifest.json",
-    "sha256": "0cf95be2e84a012c7a807d1c31ab109d345711030647659ef671266410aefd3f"
+    "sha256": "6a812e7dbcff3c75563a71c2d78b587cecc8a72e97ee64bd62cf8466b64d5742"
   },
   "installed_outputs": [
     {
@@ -46,7 +46,7 @@
     },
     {
       "path": "unity/Assets/Official/Combat/NativeSound/Resources/Combat/Wwise/catalog.json",
-      "sha256": "71b93c2ba1c1fb85f90137fc808635e62680d335f6042b8d8574e2d27ef3621b"
+      "sha256": "334760da0b79f77291bf0bb672b764641365878368ee5985a785ac11d0a0b5d8"
     },
     {
       "path": "unity/Assets/Game/Runtime/Offline/BattleNativePlayables/OfflineBattleWwiseRuntime.Bgm.cs",
@@ -54,7 +54,7 @@
     },
     {
       "path": "unity/Assets/Game/Editor/BattleSounds/OfficialBattleWwisePackageBuild.cs",
-      "sha256": "f737817a91186c301a686202aa01b2ab7d33f8524c94fd7d99bc308de06dff24"
+      "sha256": "a3b82c1a6ea5f60c1aa0340635512f8e1fee993eb1d22688599588adb3b7d66a"
     }
   ],
   "scope": "Actual current settlement bank and original popup music config passed native Windows engine playback with one shared battle/window music manager and dedicated emitter/listener. Hide and visible destruction stop settlement music and restore the underlying battle; reuse and engine disposal passed. Full live settlement-window activation remains separate.",
@@ -65,5 +65,6 @@
   "package_build_fixture": {
     "path": "scripts/fixtures/battle_wwise_package_build_harness.cs",
     "sha256": "f9b043845ac0ff2ffbae3dfa3fa68ce6e56ac7be451e325237144ebd3306a743"
-  }
+  },
+  "shared_package_update": "assets/reference/battle-animation/current-all-sound-packages-source-manifest.json"
 }

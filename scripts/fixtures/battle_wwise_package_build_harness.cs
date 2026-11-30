@@ -129,6 +129,22 @@ public static class BattleWwisePackageBuildHarness
         File.WriteAllBytes(Path.Combine(root, addedRelative), new byte[addedBytes.Length]);
         Reject(Zjcs.Editor.OfficialBattleWwisePackageBuild.Validate, "corrupt added package");
         File.WriteAllBytes(Path.Combine(root, addedRelative), addedBytes);
+        UnityEngine.Resources.Catalog = JsonSerializer.Serialize(new {
+            manifest = "current-source", sdk_version = "2022.1.18.8567", current_packages = currentPath,
+            packages = new[] { new { file = "Minimum.pck", bank = "Minimum" }, new { file = "Battle_ME_00.pck", bank = "Battle_ME_00" } } });
+        Reject(Zjcs.Editor.OfficialBattleWwisePackageBuild.Validate, "partial current registry cannot relabel the complete catalog");
+        Write(Path.Combine(root, currentPath), new { manifest = "current-source", complete = true, base_source = source, outputs = new[] { added } });
+        Reject(Zjcs.Editor.OfficialBattleWwisePackageBuild.Validate, "complete current registry omits its base package");
+        Write(Path.Combine(root, currentPath), new { manifest = "current-source", complete = true, base_source = source,
+            outputs = new[] { Identity(relative, newBytes), added } });
+        Zjcs.Editor.OfficialBattleWwisePackageBuild.Validate();
+        UnityEngine.Resources.Catalog = JsonSerializer.Serialize(new {
+            manifest = "original-source", sdk_version = "2022.1.18.8567", current_packages = currentPath,
+            packages = new[] { new { file = "Minimum.pck", bank = "Minimum" }, new { file = "Battle_ME_00.pck", bank = "Battle_ME_00" } } });
+        Reject(Zjcs.Editor.OfficialBattleWwisePackageBuild.Validate, "complete current registry requires the selected catalog manifest");
+        UnityEngine.Resources.Catalog = JsonSerializer.Serialize(new {
+            manifest = "current-source", sdk_version = "2022.1.18.8567", current_packages = currentPath,
+            packages = new[] { new { file = "Minimum.pck", bank = "Minimum" }, new { file = "Battle_ME_00.pck", bank = "Battle_ME_00" } } });
         string executable = Path.Combine(root, "Player/Zjcs.exe");
         Directory.CreateDirectory(Path.GetDirectoryName(executable)); File.WriteAllBytes(executable, new byte[] { 0 });
         string previousEnvironment = Environment.GetEnvironmentVariable("ZJCS_WINDOWS_RELEASE_EXE");
