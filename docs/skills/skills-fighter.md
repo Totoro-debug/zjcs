@@ -43,6 +43,8 @@
 
 ### 四阶职业：征服者（Rank=4，Profession=8）
 
+[陷阵斗魂](../../assets/reference/battle-animation/standfast-soul-current-graphs-source-manifest.json)与[战术应变](../../assets/reference/battle-animation/tactical-adaptation-current-graphs-source-manifest.json)的监听实体及状态演出同样使用固定当前来源，并保留当前视图中的独立演出引用。
+
 共用状态的[原生演出来源](../../assets/reference/battle-animation/conqueror-current-graphs-source-manifest.json)与[恐惧状态来源](../../assets/reference/battle-animation/fear-current-graphs-source-manifest.json)使用固定当前版本，按新版管理引用绑定视图及其粒子、网格、材质和着色器依赖。各技能的规则与 Windows 交付范围仍以对应条目为准。
 
 [强袭破甲](../../assets/reference/battle-animation/assault-piercing-current-graphs-source-manifest.json)、[烈焰气势](../../assets/reference/battle-animation/flame-momentum-current-graphs-source-manifest.json)与[破魂绝刃](../../assets/reference/battle-animation/soul-breaker-current-graphs-source-manifest.json)的状态实体同样使用固定当前来源；其原生状态视图没有独立演出引用，子技能表现由所属资源维护。

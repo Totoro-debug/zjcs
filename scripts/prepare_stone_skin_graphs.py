@@ -1,35 +1,18 @@
-"""Convert the current original Stone Skin listener and stacked status graphs."""
+"""Convert current original entities and their complete native view dependencies."""
 from pathlib import Path
 
-from battle_native_script_bindings import shared_bindings
-from official_apk import ROOT
+from current_battle_native_skill_graphs import verified_noise_mask_binding
+from current_battle_native_status_graphs import build_current_status_graphs
 from official_source import OfficialSource
-from prepare_battle_status_orbit_assets import MAPPED, build
 
 
 def main():
-    source = OfficialSource()
-    cache = ROOT / '.tools/source-packages/current' / source.version / 'stone-skin-10542'
-    mapped = dict(MAPPED)
-    shared = shared_bindings()
-    mapped[1640720687] = shared['MAPPED'][1640720687]
-    event = dict(shared['reference_scripts'][-210918009])
-    event['native_asset'] = 'Wwise/ScriptableObjects/Event/6820B439-4E09-4683-9DE2-E9F6F6397FFF.asset'
-    mapped.update({1200213464: ('EntityLifecycle', 'MyEntity'),
-                   -109006141: ('EntityActions', 'MyAction'),
-                   -1481699058: ('BattleStatusPlayables', 'MyFightStatus'),
-                   1907728065: ('BattleGridItemEntities', 'MyFightStatusDamageSkill'),
-                   -550836577: ('BattleGridItemEntities', 'MyFightStatusProp')})
-    build(DEST=ROOT / 'unity/Assets/Official/Combat/StoneSkinGraphs/Resources/Combat/StoneSkinGraphs',
-          DATA=ROOT / 'unity/Assets/Game/Resources/Combat/stone-skin-current-graphs.json',
-          RECEIPT=ROOT / 'assets/reference/battle-animation/stone-skin-current-graphs-source-manifest.json',
-          ROOTS={}, graph_roots={
-              25033: 'Prefabs/EcEntity/Fight/FightSkill/25033/25033.prefab',
-              24229: 'Prefabs/EcEntity/Fight/FightSkill/24229/24229.prefab'},
-          MAPPED=mapped, family='StoneSkinGraphs', shader_prefix='StoneSkinGraph_',
-          generator=Path(__file__), native_manifest=source.version, native_cache=cache,
-          native_export_name='native-export', reference_scripts={-210918009: event},
-          limits=['The owning skill separately verifies stacking, damage reduction, persistence and rendered Windows gameplay.'])
+    cache_name = 'native-conversion'
+    shaders = verified_noise_mask_binding(OfficialSource().prepared_path / cache_name)
+    build_current_status_graphs(family='StoneSkinGraphs', catalog_name='stone-skin-current-graphs',
+        cache_name=cache_name, entities=[25033, 24229], generator=Path(__file__),
+        source_wrappers=[('BattleStatusPlayables', 'MyFightStatus', False), ('BattleGridItemEntities', 'MyFightStatusDamageSkill', True), ('BattleGridItemEntities', 'MyFightStatusProp', True)],
+        external_assets=shaders)
 
 
 if __name__ == '__main__':

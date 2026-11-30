@@ -1,4 +1,5 @@
-"""Stage current fire-core and fire-life EC casts with their native dependencies."""
+"""Stage selected current Destroyer EC casts with their native dependencies."""
+import argparse
 import hashlib
 import json
 import os
@@ -9,7 +10,13 @@ from prepare_current_healing_skill_graph_validation import prepare_healing, ROOT
 from validation_assemblies import stage_runtime_modules
 
 
-def prepare_casts(work):
+def prepare_casts(work, names=None):
+    specs = {'fire-core': ('FireCoreSkillGraphs', 10540),
+             'fire-life': ('FireLifeGraphs', 12040),
+             'hurricane-grief': ('HurricaneGriefSkillGraphs', 12660)}
+    names = list(names) if names is not None else ['fire-core', 'fire-life']
+    if not names or len(set(names)) != len(names) or any(name not in specs for name in names):
+        raise ValueError('Select distinct supported current casts')
     project = prepare_healing(work)
     modules = stage_runtime_modules(project, ROOT / 'unity/Assets/Game/Runtime',
                                    ('Zjcs.Official.StoryAttachment',))
@@ -19,8 +26,8 @@ def prepare_casts(work):
     definition.write_text(json.dumps(assembly, indent=2) + '\n', encoding='utf-8')
     shared = (ROOT / 'scripts/fixtures/current_healing_skill_graph_validation.cs').read_text('utf-8-sig')
     cases = []
-    for index, (name, family, entity) in enumerate((('fire-core', 'FireCoreSkillGraphs', 10540),
-                                                 ('fire-life', 'FireLifeGraphs', 12040))):
+    for index, name in enumerate(names):
+        family, entity = specs[name]
         receipt = json.loads((ROOT / 'assets/reference/battle-animation' /
             (name + '-current-skill-graphs-source-manifest.json')).read_bytes())
         if receipt['manifest'] != '911_156995':
@@ -50,9 +57,9 @@ def prepare_casts(work):
             if old not in source:
                 raise ValueError('Review changed shared cast fixture: ' + old)
             source = source.replace(old, new)
-        if name == 'fire-core':
+        if name != 'fire-life':
             replacements = {
-                ';var damageObject=Load(10542)': '',
+                ';var damageObject=Load(' + str(entity + 2) + ')': '',
                 '        var damage=damageObject.GetComponentInChildren<ECViewDriver>(true).GetView<ECFightDamageView>();\n': '',
                 'view==null||hit==null||damage==null': 'view==null||hit==null',
                 'refs.Clear();hit.TryGetPlayables(ref refs);damage.TryGetPlayables(ref refs);':
@@ -98,4 +105,7 @@ public static class CurrentFireCastBatchValidation
 
 
 if __name__ == '__main__':
-    print(prepare_casts(Path(os.environ['ZJCS_VALIDATION_DIR']).resolve()))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--catalog', action='append', choices=('fire-core', 'fire-life', 'hurricane-grief'))
+    args = parser.parse_args()
+    print(prepare_casts(Path(os.environ['ZJCS_VALIDATION_DIR']).resolve(), args.catalog))

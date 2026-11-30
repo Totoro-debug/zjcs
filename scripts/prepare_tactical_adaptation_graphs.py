@@ -1,35 +1,18 @@
-"""Convert the current original enemy-count passive and its two exclusive status graphs."""
+"""Convert current original entities and their complete native view dependencies."""
 from pathlib import Path
 
-from official_apk import ROOT
+from current_battle_native_skill_graphs import verified_noise_mask_binding
+from current_battle_native_status_graphs import build_current_status_graphs
 from official_source import OfficialSource
-from prepare_battle_status_orbit_assets import MAPPED, build
 
 
 def main():
-    source = OfficialSource()
-    mapped = dict(MAPPED)
-    mapped.update({1200213464: ('EntityLifecycle', 'MyEntity'),
-                   -109006141: ('EntityActions', 'MyAction'),
-                   -1481699058: ('BattleStatusPlayables', 'MyFightStatus'),
-                   1421486109: ('BattleGridItemEntities', 'MyFightStatusMoveRange'),
-                   -550836577: ('BattleGridItemEntities', 'MyFightStatusProp'),
-                   -194148604: ('StoryPlayables', 'MyPlayableApplyObj'),
-                   1640720687: ('StorySounds', 'MyPlayableSound')})
-    build(DEST=ROOT / 'unity/Assets/Official/Combat/TacticalAdaptationGraphs/Resources/Combat/TacticalAdaptationGraphs',
-          DATA=ROOT / 'unity/Assets/Game/Resources/Combat/tactical-adaptation-current-graphs.json',
-          RECEIPT=ROOT / 'assets/reference/battle-animation/tactical-adaptation-current-graphs-source-manifest.json',
-          ROOTS={}, graph_roots={key: f'Prefabs/EcEntity/Fight/FightSkill/{key}/{key}.prefab'
-                                 for key in (25118, 24393, 24394)},
-          MAPPED=mapped, family='TacticalAdaptationGraphs', shader_prefix='TacticalAdaptationGraph_',
-          reference_scripts={-210918009: dict(name='WwiseEventReference',
-              native_asset='Wwise/ScriptableObjects/Event/D6F01B79-6E79-4B12-B37B-EBBB12221E47.asset',
-              runtime='unity/Assets/Game/Runtime/Official/ProfessionUI/WwiseEventReference.cs',
-              receipt='assets/reference/profession-ui/audio-source-manifest.json')},
-          generator=Path(__file__), native_manifest=source.version,
-          native_cache=ROOT / '.tools/source-packages/current' / source.version / 'conqueror-passives',
-          native_export_name='native-export',
-          limits=['The owning skill verifies enemy counts, cultivation, persistence and rendered Windows gameplay separately.'])
+    cache_name = 'native-conversion'
+    shaders = verified_noise_mask_binding(OfficialSource().prepared_path / cache_name)
+    build_current_status_graphs(family='TacticalAdaptationGraphs', catalog_name='tactical-adaptation-current-graphs',
+        cache_name=cache_name, entities=[25118, 24393, 24394], generator=Path(__file__),
+        source_wrappers=[('BattleStatusPlayables', 'MyFightStatus', False), ('BattleGridItemEntities', 'MyFightStatusMoveRange', True), ('BattleGridItemEntities', 'MyFightStatusProp', True)],
+        external_assets=shaders)
 
 
 if __name__ == '__main__':

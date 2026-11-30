@@ -5,34 +5,13 @@ import os
 from pathlib import Path
 
 from prepare_current_status_graph_batch_validation import prepare_batch
-from validation_assemblies import stage_runtime_modules
 
 
 def prepare_destroyer(work):
     project = prepare_batch(work, ['flame-soul-current-graphs', 'battlecry-current-graphs',
                                    'protective-runes-current-graphs'])
-    root = Path(__file__).resolve().parents[1]
-    modules = stage_runtime_modules(project, root / 'unity/Assets/Game/Runtime',
-                                   ('Zjcs.Official.StorySounds', 'Zjcs.Official.StoryAttachment'))
-    definition = project / 'Assets/Editor/ConquerorCheck.asmdef'
-    assembly = json.loads(definition.read_bytes())
-    assembly['references'] = sorted(set(assembly['references']) | modules)
-    definition.write_text(json.dumps(assembly, indent=2) + '\n', encoding='utf-8')
     cases_path = work / 'status-batch-cases.json'
     cases = json.loads(cases_path.read_bytes())
-    for row in cases:
-        target = project / 'Assets/Editor' / (row['class_name'] + '.cs')
-        text = target.read_text('utf-8-sig')
-        old = 'var unit=new GameObject("Status owner");'
-        new = '''foreach(var playablePrefab in declared)
-                foreach(var node in playablePrefab.GetComponentsInChildren<Transform>(true))
-                    if(GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(node.gameObject)!=0)
-                        throw new Exception("Current native status playable has a missing component");
-            var unit=new GameObject("Status owner");'''
-        if old not in text:
-            raise ValueError('Review changed shared status dependency check')
-        target.write_text(text.replace(old, new), encoding='utf-8')
-        row['fixture_sha256'] = hashlib.sha256(target.read_bytes()).hexdigest()
     case = next(row for row in cases if row['graph']['id'] == 24386)
     fixture = project / 'Assets/Editor' / (case['class_name'] + '.cs')
     source = fixture.read_text('utf-8-sig')

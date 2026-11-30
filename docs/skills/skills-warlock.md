@@ -45,6 +45,8 @@
 
 ### 四阶职业：毁灭者（Rank=4，Profession=13）
 
+[飓风之殇状态](../../assets/reference/battle-animation/hurricane-grief-current-graphs-source-manifest.json)及其[风伤子技能](../../assets/reference/battle-animation/hurricane-grief-current-skill-graphs-source-manifest.json)、[螺旋风刃的撕裂](../../assets/reference/battle-animation/spiral-wind-blade-current-graphs-source-manifest.json)、[星辉爆发的炫目](../../assets/reference/battle-animation/star-burst-current-graphs-source-manifest.json)与[过载保护护盾](../../assets/reference/battle-animation/overload-protection-current-graphs-source-manifest.json)均使用固定当前来源的实体、管理引用及完整原生依赖。
+
 [爆炎烈魂](../../assets/reference/battle-animation/flame-soul-current-graphs-source-manifest.json)、[破阵之意](../../assets/reference/battle-animation/battlecry-current-graphs-source-manifest.json)与[护身魔纹](../../assets/reference/battle-animation/protective-runes-current-graphs-source-manifest.json)的状态实体及其原生依赖使用固定当前来源，按新版管理引用绑定演出；爆炎烈魂保留各层数对应的原生视图，行动提前状态没有独立演出引用。各技能的规则与 Windows 交付范围以对应条目为准。
 
 [火核爆裂](../../assets/reference/battle-animation/fire-core-current-skill-graphs-source-manifest.json)与[火炎生息](../../assets/reference/battle-animation/fire-life-current-skill-graphs-source-manifest.json)的子技能、命中及治疗显示实体同样使用固定当前来源，保持原生演出依赖和当前视图字段。
