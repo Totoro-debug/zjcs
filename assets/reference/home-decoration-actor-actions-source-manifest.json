@@ -38,9 +38,13 @@
     "scripts/prepare_home_forced_story_actions.py": "dd60e7a5358b7170c13a043e243dc4f3a4ae42ea6485f5ce3ba6edcbfce435f4",
     "scripts/official_unity_schema.py": "5cafca361f53d5fd56ef6259967c7aae7ff3118675bebb9ec941d41389d93d64",
     ".tools/source-packages/current/911_156995/official-code/global-metadata.dat": "63bd8bf025bd9be326653d33caddba72ccbd51efe00ce9014801058d877d2831",
-    "scripts/prepare_home_decoration_actor_actions.py": "3b266ec7fc65832d88e80d005fc6095bff96fc62a9b87307a0e699577b8ea772",
+    ".tools/source-packages/current/911_156995/official-code/client-source/Home.ActorBehaviour/HomeActorMoveRuntime.cs": "7c0a166bbb3da4d58126927b329b863405b057371abe1765d4f2534d51c816e9",
+    ".tools/source-packages/current/911_156995/official-code/client-source/Home.ActorBehaviour/IHomeActorExecutionRuntimeContext.cs": "ad7d4ca5bf71e215b0aab60bbd7198c04b3a0ee66a88001452cabf29a31e65dc",
+    ".tools/source-packages/current/911_156995/official-code/client-source/Home.ActorBehaviour/HorizontalDir.cs": "76a51c253c7a2d9b0eb599ae5a27d33ba5d8443d33785cc7238f0a1a1c88e3d9",
+    "scripts/prepare_home_decoration_actor_actions.py": "46fd0d7b9e4a6a5a35825ef869f0cfbc786d7c31c2c8c411bbabebcf5ef3c2a6",
     "scripts/prepare_current_home_decoration_native.py": "86986a8d40f04a5f0a037e820e1a11276a8f154a4046c25a50957355f9a73dc1",
-    "unity/Assets/Game/Runtime/Presentation/Home/HomeForcedStoryActionPlayer.cs": "2dc551104fba6af249b9467a990ff8241b78ec2fecfaa4c61804c13146960ad7"
+    "unity/Assets/Game/Runtime/Presentation/Home/HomeForcedStoryActionPlayer.cs": "e9da244abc9a9d4221367680b028396351b25f8888f61dfa546c83c21703d9be",
+    "unity/Assets/Game/Runtime/Presentation/Home/HomePlayerActorView.cs": "c4f2e16bec5d18dd862f1fe6e28873b3893facb110f53ec36c2ba7920a6b0f36"
   },
   "objects": [
     {
@@ -8087,5 +8091,5 @@
     "player": "PlayerReset",
     "pet": "EditHomeSkin"
   },
-  "scope": "Original decoration actor graphs/config/anchors and shared planned/sustain wait/finish rules; native actor host and full window execution pending."
+  "scope": "Original decoration actor graphs/config/anchors, shared planned/sustain wait/finish and conflict-checked catalog composition; player host binds original direction/clip/anchor operations. Native scene/window/actor rendered acceptance remains pending."
 }

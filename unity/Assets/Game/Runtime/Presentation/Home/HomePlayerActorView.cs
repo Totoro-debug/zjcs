@@ -86,10 +86,16 @@ namespace Zjcs.Presentation.Home
         public void PlayStoryBehaviour(string behaviour)
         {
             if (disposed) throw new ObjectDisposedException(nameof(HomePlayerActorView));
-            actionSource ??= HomeForcedStoryActionPlayer.LoadSource();
+            actionSource ??= HomeForcedStoryActionPlayer.LoadSources("Home/forced-story-actions", "Home/Decoration/actor-actions");
             storyActions ??= new HomeForcedStoryActionPlayer(actionSource, ExecuteStoryAction);
             storyActions.Force("Player", behaviour);
             nativePlayer.Actor.FlushTrigger();
+        }
+
+        public void FinishForcedBehaviour(string behaviour)
+        {
+            if (disposed) throw new ObjectDisposedException(nameof(HomePlayerActorView));
+            storyActions?.ForceFinish(behaviour);
         }
 
         public void Tick(float unscaledDeltaTime)
@@ -116,6 +122,13 @@ namespace Zjcs.Presentation.Home
                     break;
                 case "ActionPlayOverrideClipNode":
                     nativePlayer.Actor.PlayMotion((string)command["_clipName"]);
+                    break;
+                case "ActionSetDirectionNode":
+                    // HomeActorMoveRuntime.SetDirection operates on ActorTransform.
+                    Vector3 scale = actor.transform.localScale;
+                    float width = Mathf.Abs(scale.x);
+                    scale.x = (int)command["Direction"] == 0 ? -width : width;
+                    actor.transform.localScale = scale;
                     break;
                 default:
                     throw new NotSupportedException("Original Home player action is not bound: " + (string)command["_type"]);

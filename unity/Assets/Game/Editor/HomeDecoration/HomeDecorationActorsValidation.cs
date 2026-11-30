@@ -23,6 +23,19 @@ public static class HomeDecorationActorsValidation
                 Path.Combine(Path.GetFullPath(project), "Assets"), StringComparison.OrdinalIgnoreCase),
                 "Use the owning independent validation project");
             var source = HomeForcedStoryActionPlayer.LoadSource("Home/Decoration/actor-actions");
+            var combined = HomeForcedStoryActionPlayer.LoadSources("Home/forced-story-actions", "Home/Decoration/actor-actions");
+            Require(JToken.DeepEquals(combined["behaviours"]["Player"]["PlayerReset"], source["behaviours"]["Player"]["PlayerReset"])
+                && JToken.DeepEquals(combined["behaviours"]["Pet"], source["behaviours"]["Pet"]), "One actor catalog retains the original decoration records");
+            var original = HomeForcedStoryActionPlayer.LoadSource();
+            Require(((JObject)original["graphs"]).Properties().All(row => JToken.DeepEquals(combined["graphs"][row.Name], row.Value))
+                && JToken.DeepEquals(combined["behaviours"]["Npc"], original["behaviours"]["Npc"]), "Existing story graphs and NPC records survive catalog composition");
+            Require(JToken.DeepEquals(combined, HomeForcedStoryActionPlayer.LoadSources("Home/forced-story-actions", "Home/Decoration/actor-actions", "Home/Decoration/actor-actions")),
+                "Repeated identical source registration preserves record identity values");
+            var sharedEvents = new List<JObject>(); var shared = new HomeForcedStoryActionPlayer(combined, sharedEvents.Add);
+            shared.Force("Player", "StoryStun"); shared.Force("Player", "PlayerReset"); shared.ForceFinish("StoryStun"); shared.Tick(0);
+            Require(shared.IsRunning && shared.Failure == null, "Switching to decoration uses one running actor action and rejects a stale finishing request");
+            shared.ForceFinish("PlayerReset"); shared.Tick(0);
+            Require(!shared.IsRunning, "The shared player can finish its selected decoration action");
             Require(((JObject)source["anchors"]).Properties().Select(row => row.Name).OrderBy(value => value)
                 .SequenceEqual(new[] { "pet_reset_point", "player_reset_point" }), "Both original ground anchors are retained");
             var events = new List<JObject>();

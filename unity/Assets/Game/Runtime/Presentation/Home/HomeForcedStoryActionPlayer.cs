@@ -44,6 +44,40 @@ namespace Zjcs.Presentation.Home
             return JObject.Parse(asset.text);
         }
 
+        public static JObject LoadSources(params string[] resources)
+        {
+            if (resources == null || resources.Length == 0) throw new ArgumentException("Bind at least one original actor catalog.");
+            var result = LoadSource(resources[0]);
+            foreach (string resource in resources.Skip(1)) {
+                var additional = LoadSource(resource);
+                foreach (var section in additional.Properties()) {
+                    if (section.Name == "behaviours") {
+                        foreach (var actor in ((JObject)section.Value).Properties()) {
+                            var target = result["behaviours"][actor.Name] as JObject;
+                            if (target == null) result["behaviours"][actor.Name] = target = new JObject();
+                            AddUnique(target, (JObject)actor.Value, "behaviours/" + actor.Name);
+                        }
+                    } else if (section.Value is JObject dictionary) {
+                        var target = result[section.Name] as JObject;
+                        if (target == null) result[section.Name] = target = new JObject();
+                        AddUnique(target, dictionary, section.Name);
+                    } else if (result[section.Name] == null) result[section.Name] = section.Value.DeepClone();
+                    else if (!JToken.DeepEquals(result[section.Name], section.Value))
+                        throw new InvalidDataException("Conflicting original actor catalog value: " + section.Name);
+                }
+            }
+            return result;
+        }
+
+        private static void AddUnique(JObject target, JObject additional, string scope)
+        {
+            foreach (var entry in additional.Properties()) {
+                if (target[entry.Name] == null) target[entry.Name] = entry.Value.DeepClone();
+                else if (!JToken.DeepEquals(target[entry.Name], entry.Value))
+                    throw new InvalidDataException("Conflicting original actor record: " + scope + "/" + entry.Name);
+            }
+        }
+
         public void Force(string actorKind, string behaviourId)
         {
             JObject binding = source["behaviours"]?[actorKind]?[behaviourId] as JObject;

@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from official_apk import ROOT
+from official_source import OfficialSource
 from prepare_home_forced_story_actions import build, install
 from prepare_current_home_decoration_native import open_recovery
 from prepare_unity_map13_sources import encode, sha
@@ -38,11 +39,16 @@ def prepare(work):
     build(work, requests=REQUESTS, output=OUTPUT, receipt_path=RECEIPT)
     receipt_path = work / RECEIPT.name
     receipt = json.loads(receipt_path.read_bytes())
+    code = OfficialSource().prepared_path / 'official-code/client-source'
+    receipt['sources'].update(OfficialSource().verify_code_files([code / path for path in (
+        'Home/HomePlayerBehaviour.cs', 'Home.ActorBehaviour/HomeActorMoveRuntime.cs',
+        'Home.ActorBehaviour/IHomeActorExecutionRuntimeContext.cs', 'Home.ActorBehaviour/HorizontalDir.cs')]))
     for path in (Path(__file__), ROOT / 'scripts/prepare_current_home_decoration_native.py',
-                 ROOT / 'unity/Assets/Game/Runtime/Presentation/Home/HomeForcedStoryActionPlayer.cs'):
+                 ROOT / 'unity/Assets/Game/Runtime/Presentation/Home/HomeForcedStoryActionPlayer.cs',
+                 ROOT / 'unity/Assets/Game/Runtime/Presentation/Home/HomePlayerActorView.cs'):
         receipt['sources'][path.relative_to(ROOT).as_posix()] = sha(path.read_bytes())
     receipt['panel_behaviours'] = panel
-    receipt['scope'] = 'Original decoration actor graphs/config/anchors and shared planned/sustain wait/finish rules; native actor host and full window execution pending.'
+    receipt['scope'] = 'Original decoration actor graphs/config/anchors, shared planned/sustain wait/finish and conflict-checked catalog composition; player host binds original direction/clip/anchor operations. Native scene/window/actor rendered acceptance remains pending.'
     receipt_path.write_bytes(encode(receipt))
 
 
