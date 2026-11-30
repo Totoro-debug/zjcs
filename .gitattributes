@@ -598,3 +598,11 @@ unity/Assets/Game/Resources/Dungeons/UI/ProbabilityGo.prefab* -text whitespace=c
 
 # Current native adventure node reward label.
 unity/Assets/Game/Resources/Dungeons/UI/NpcAdventureNodeRewardItem.prefab* -text whitespace=cr-at-eol,-blank-at-eol
+
+# Current native NPC selector art and typed configuration.
+unity/Assets/Official/NpcAdventure/** -text whitespace=cr-at-eol,-blank-at-eol
+unity/Assets/Official/NpcAdventure.meta -text whitespace=cr-at-eol,-blank-at-eol
+unity/Assets/Official/NpcAdventure/Images/*.texture2d.asset filter=lfs diff=lfs merge=lfs -text
+unity/Assets/Official/NpcAdventure/SkillIcons/Converted/*.asset filter=lfs diff=lfs merge=lfs -text
+unity/Assets/Game/Resources/NpcAdventure/** -text whitespace=cr-at-eol,-blank-at-eol
+unity/Assets/Game/Resources/NpcAdventure.meta -text whitespace=cr-at-eol,-blank-at-eol
