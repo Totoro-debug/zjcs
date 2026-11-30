@@ -1,0 +1,60 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": [
+    {
+      "table": "cooking",
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "-8444196477551710108",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "sha256": "9194b40c24c9f2ce25ae4eb9eb0ccfddb6a58698fa794c9f99094dfd248f85f1",
+      "object_sha256": "e95bf1e103e4cf22599c2997bace1ea43a9d972d880be8408c3814673373c8e3"
+    },
+    {
+      "table": "item",
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "3644532119292667704",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "sha256": "0f777902783fc584a8043fc14a2df8fe0f07bbb3fcd3887e564657c2f17e285d",
+      "object_sha256": "e2af079f692787fe422024ce53e26bf3766a4d9f07a77c828561c7841a91d3f2"
+    },
+    {
+      "table": "game_settings",
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "-3869022733471997335",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "sha256": "2e1a3181062eb5a0ebe6bef3adb06ed08b45fac82dbc953a0993d6a8ce9958d8",
+      "object_sha256": "a0be7e48c09a2ecf63d07393a688768eabe4bdfbdc3d05213bfb0e64a3efc96f"
+    }
+  ],
+  "generator_sha256": "2786da37bbdc9f18093f997f554b4b748102c2c2f134a9e254061c0dcec9d5f8",
+  "operation": "Replace current official cooking, related item and limits projections in the unchanged runtime JSON schema; UI and effects have separate provenance.",
+  "outputs": [
+    {
+      "path": "unity/Assets/StreamingAssets/Cooking/cooking.json",
+      "previous_sha256": "c45ca4cb716caf5089eef74e2a61cf8584a1a77a433aa77be2e102f71ec1919c",
+      "sha256": "f1e5a98c79131844e9073fe6ef4f2370ea799b417c5a7b4e8f1ec221a4028069"
+    }
+  ]
+}

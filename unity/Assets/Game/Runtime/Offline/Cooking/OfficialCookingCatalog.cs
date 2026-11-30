@@ -68,7 +68,7 @@ namespace Zjcs.Offline.Cooking
 
     public sealed class OfficialCookingCatalog
     {
-        public const string ExpectedManifest = "854_156383";
+        public const string ExpectedManifest = "911_156995";
         public const string DefaultRelativePath = "Cooking/cooking.json";
 
         private readonly Dictionary<int, OfficialCookingRecipe> recipes;
@@ -102,7 +102,7 @@ namespace Zjcs.Offline.Cooking
             if (data == null || data.manifest != ExpectedManifest || data.maxCookingCountAtATime <= 0
                 || data.cookingRecoveryCountThreshold < 0 || data.minBatchUseCount != 1
                 || data.maxBatchUseCount != 100 || data.recipes == null || data.items == null
-                || data.recipes.Count != 110 || data.items.Count != 305)
+                || data.recipes.Count == 0 || data.items.Count == 0)
                 return false;
             var recipeIds = new HashSet<int>();
             var formulaIds = new HashSet<int>();

@@ -1,9 +1,9 @@
 {
-  "manifest": "854_156383",
+  "manifest": "911_156995",
   "sourceHashes": {
-    "cookingTable": "99cfe4b96d2b46897f0ceb3125029732e14b16a5d97b0c164540616f8e64275f",
-    "itemTable": "a317a104405d25b63d1ec8c6f63397001f8cc6f2329a04034c2a49be4a18934d",
-    "settingsTable": "8832aa02061ada1c2dad9cc190fbe6fe54a25be1e30596513b9f8c1a1ef22b27"
+    "cookingTable": "9194b40c24c9f2ce25ae4eb9eb0ccfddb6a58698fa794c9f99094dfd248f85f1",
+    "itemTable": "0f777902783fc584a8043fc14a2df8fe0f07bbb3fcd3887e564657c2f17e285d",
+    "settingsTable": "2e1a3181062eb5a0ebe6bef3adb06ed08b45fac82dbc953a0993d6a8ce9958d8"
   },
   "maxCookingCountAtATime": 9999,
   "cookingRecoveryCountThreshold": 10,
@@ -258,6 +258,38 @@
           "kind": "CookingExtraInfoRecovery",
           "curePercent": 0.07999999821186066,
           "cureValue": 3600000.0,
+          "statusEffectId": 0,
+          "propId": 0,
+          "propTypes": []
+        }
+      ],
+      "effectIcon": "ItemIcon/Props/Buff_Recovery",
+      "effectIconColor": "#69E483"
+    },
+    {
+      "id": 7508,
+      "count": 50,
+      "type": 0,
+      "materials": [
+        {
+          "itemId": 8058,
+          "count": 2
+        },
+        {
+          "itemId": 8109,
+          "count": 4
+        }
+      ],
+      "conditionType": "MapUnlockCondition",
+      "mapClassId": 25,
+      "formulaItemId": 0,
+      "useSourceOperate": 0,
+      "effects": [
+        {
+          "type": 0,
+          "kind": "CookingExtraInfoRecovery",
+          "curePercent": 0.07999999821186066,
+          "cureValue": 10800000.0,
           "statusEffectId": 0,
           "propId": 0,
           "propTypes": []
@@ -4588,6 +4620,522 @@
       ],
       "effectIcon": "ItemIcon/Props/P_Defence",
       "effectIconColor": "#FFDA47"
+    },
+    {
+      "id": 7950,
+      "count": 1,
+      "type": 1,
+      "materials": [
+        {
+          "itemId": 8120,
+          "count": 5
+        },
+        {
+          "itemId": 8282,
+          "count": 5
+        }
+      ],
+      "conditionType": "UsedItemCondition",
+      "mapClassId": 0,
+      "formulaItemId": 7450,
+      "useSourceOperate": 89,
+      "effects": [
+        {
+          "type": 1,
+          "kind": "CookingExtraInfoBuff",
+          "curePercent": 0.0,
+          "cureValue": 0.0,
+          "statusEffectId": 7950,
+          "propId": 0,
+          "propTypes": []
+        }
+      ],
+      "effectIcon": "ItemIcon/Props/P_Defence",
+      "effectIconColor": "#FFDA47"
+    },
+    {
+      "id": 7951,
+      "count": 1,
+      "type": 1,
+      "materials": [
+        {
+          "itemId": 8055,
+          "count": 1
+        },
+        {
+          "itemId": 8057,
+          "count": 1
+        },
+        {
+          "itemId": 8282,
+          "count": 10
+        }
+      ],
+      "conditionType": "UsedItemCondition",
+      "mapClassId": 0,
+      "formulaItemId": 7451,
+      "useSourceOperate": 89,
+      "effects": [
+        {
+          "type": 1,
+          "kind": "CookingExtraInfoBuff",
+          "curePercent": 0.0,
+          "cureValue": 0.0,
+          "statusEffectId": 7951,
+          "propId": 0,
+          "propTypes": []
+        }
+      ],
+      "effectIcon": "ItemIcon/Props/P_Defence",
+      "effectIconColor": "#FFDA47"
+    },
+    {
+      "id": 7952,
+      "count": 1,
+      "type": 1,
+      "materials": [
+        {
+          "itemId": 8058,
+          "count": 1
+        },
+        {
+          "itemId": 8182,
+          "count": 10
+        }
+      ],
+      "conditionType": "UsedItemCondition",
+      "mapClassId": 0,
+      "formulaItemId": 7452,
+      "useSourceOperate": 89,
+      "effects": [
+        {
+          "type": 1,
+          "kind": "CookingExtraInfoBuff",
+          "curePercent": 0.0,
+          "cureValue": 0.0,
+          "statusEffectId": 7952,
+          "propId": 0,
+          "propTypes": []
+        }
+      ],
+      "effectIcon": "ItemIcon/Props/P_MaxHp",
+      "effectIconColor": "#C4E46F"
+    },
+    {
+      "id": 7953,
+      "count": 1,
+      "type": 1,
+      "materials": [
+        {
+          "itemId": 8104,
+          "count": 2
+        },
+        {
+          "itemId": 8109,
+          "count": 2
+        },
+        {
+          "itemId": 8282,
+          "count": 10
+        }
+      ],
+      "conditionType": "UsedItemCondition",
+      "mapClassId": 0,
+      "formulaItemId": 7453,
+      "useSourceOperate": 89,
+      "effects": [
+        {
+          "type": 1,
+          "kind": "CookingExtraInfoBuff",
+          "curePercent": 0.0,
+          "cureValue": 0.0,
+          "statusEffectId": 7953,
+          "propId": 0,
+          "propTypes": []
+        }
+      ],
+      "effectIcon": "ItemIcon/Props/P_Defence",
+      "effectIconColor": "#FFDA47"
+    },
+    {
+      "id": 7954,
+      "count": 1,
+      "type": 1,
+      "materials": [
+        {
+          "itemId": 8243,
+          "count": 5
+        },
+        {
+          "itemId": 8280,
+          "count": 5
+        }
+      ],
+      "conditionType": "UsedItemCondition",
+      "mapClassId": 0,
+      "formulaItemId": 7454,
+      "useSourceOperate": 89,
+      "effects": [
+        {
+          "type": 1,
+          "kind": "CookingExtraInfoBuff",
+          "curePercent": 0.0,
+          "cureValue": 0.0,
+          "statusEffectId": 7954,
+          "propId": 0,
+          "propTypes": []
+        },
+        {
+          "type": 2,
+          "kind": "CookingExtraInfoProp",
+          "curePercent": 0.0,
+          "cureValue": 0.0,
+          "statusEffectId": 0,
+          "propId": 7954,
+          "propTypes": [
+            55
+          ]
+        }
+      ],
+      "effectIcon": "ItemIcon/Props/P_DmgAdd",
+      "effectIconColor": "#FFC73F"
+    },
+    {
+      "id": 7955,
+      "count": 1,
+      "type": 1,
+      "materials": [
+        {
+          "itemId": 8140,
+          "count": 5
+        },
+        {
+          "itemId": 8283,
+          "count": 5
+        }
+      ],
+      "conditionType": "UsedItemCondition",
+      "mapClassId": 0,
+      "formulaItemId": 7455,
+      "useSourceOperate": 89,
+      "effects": [
+        {
+          "type": 1,
+          "kind": "CookingExtraInfoBuff",
+          "curePercent": 0.0,
+          "cureValue": 0.0,
+          "statusEffectId": 7955,
+          "propId": 0,
+          "propTypes": []
+        },
+        {
+          "type": 2,
+          "kind": "CookingExtraInfoProp",
+          "curePercent": 0.0,
+          "cureValue": 0.0,
+          "statusEffectId": 0,
+          "propId": 7955,
+          "propTypes": [
+            56
+          ]
+        }
+      ],
+      "effectIcon": "ItemIcon/Props/P_BlockRate",
+      "effectIconColor": "#7495FF"
+    },
+    {
+      "id": 7956,
+      "count": 1,
+      "type": 1,
+      "materials": [
+        {
+          "itemId": 8102,
+          "count": 2
+        },
+        {
+          "itemId": 8183,
+          "count": 5
+        },
+        {
+          "itemId": 8284,
+          "count": 5
+        }
+      ],
+      "conditionType": "UsedItemCondition",
+      "mapClassId": 0,
+      "formulaItemId": 7456,
+      "useSourceOperate": 89,
+      "effects": [
+        {
+          "type": 1,
+          "kind": "CookingExtraInfoBuff",
+          "curePercent": 0.0,
+          "cureValue": 0.0,
+          "statusEffectId": 7956,
+          "propId": 0,
+          "propTypes": []
+        },
+        {
+          "type": 2,
+          "kind": "CookingExtraInfoProp",
+          "curePercent": 0.0,
+          "cureValue": 0.0,
+          "statusEffectId": 0,
+          "propId": 7956,
+          "propTypes": [
+            54
+          ]
+        }
+      ],
+      "effectIcon": "ItemIcon/Props/P_MaxHp",
+      "effectIconColor": "#C4E46F"
+    },
+    {
+      "id": 7957,
+      "count": 1,
+      "type": 1,
+      "materials": [
+        {
+          "itemId": 8121,
+          "count": 3
+        },
+        {
+          "itemId": 8126,
+          "count": 3
+        },
+        {
+          "itemId": 8280,
+          "count": 4
+        }
+      ],
+      "conditionType": "UsedItemCondition",
+      "mapClassId": 0,
+      "formulaItemId": 7457,
+      "useSourceOperate": 89,
+      "effects": [
+        {
+          "type": 1,
+          "kind": "CookingExtraInfoBuff",
+          "curePercent": 0.0,
+          "cureValue": 0.0,
+          "statusEffectId": 7957,
+          "propId": 0,
+          "propTypes": []
+        },
+        {
+          "type": 2,
+          "kind": "CookingExtraInfoProp",
+          "curePercent": 0.0,
+          "cureValue": 0.0,
+          "statusEffectId": 0,
+          "propId": 7957,
+          "propTypes": [
+            57
+          ]
+        }
+      ],
+      "effectIcon": "ItemIcon/Props/P_CritPower",
+      "effectIconColor": "#FF9656"
+    },
+    {
+      "id": 7958,
+      "count": 1,
+      "type": 1,
+      "materials": [
+        {
+          "itemId": 8122,
+          "count": 4
+        },
+        {
+          "itemId": 8220,
+          "count": 3
+        },
+        {
+          "itemId": 8281,
+          "count": 5
+        }
+      ],
+      "conditionType": "UsedItemCondition",
+      "mapClassId": 0,
+      "formulaItemId": 7458,
+      "useSourceOperate": 89,
+      "effects": [
+        {
+          "type": 1,
+          "kind": "CookingExtraInfoBuff",
+          "curePercent": 0.0,
+          "cureValue": 0.0,
+          "statusEffectId": 7958,
+          "propId": 0,
+          "propTypes": []
+        },
+        {
+          "type": 2,
+          "kind": "CookingExtraInfoProp",
+          "curePercent": 0.0,
+          "cureValue": 0.0,
+          "statusEffectId": 0,
+          "propId": 7958,
+          "propTypes": [
+            55
+          ]
+        }
+      ],
+      "effectIcon": "ItemIcon/Props/P_DmgAdd",
+      "effectIconColor": "#FFC73F"
+    },
+    {
+      "id": 7959,
+      "count": 1,
+      "type": 1,
+      "materials": [
+        {
+          "itemId": 8141,
+          "count": 1
+        },
+        {
+          "itemId": 8245,
+          "count": 1
+        },
+        {
+          "itemId": 8285,
+          "count": 4
+        },
+        {
+          "itemId": 8286,
+          "count": 4
+        }
+      ],
+      "conditionType": "UsedItemCondition",
+      "mapClassId": 0,
+      "formulaItemId": 7459,
+      "useSourceOperate": 89,
+      "effects": [
+        {
+          "type": 1,
+          "kind": "CookingExtraInfoBuff",
+          "curePercent": 0.0,
+          "cureValue": 0.0,
+          "statusEffectId": 7959,
+          "propId": 0,
+          "propTypes": []
+        },
+        {
+          "type": 2,
+          "kind": "CookingExtraInfoProp",
+          "curePercent": 0.0,
+          "cureValue": 0.0,
+          "statusEffectId": 0,
+          "propId": 7959,
+          "propTypes": [
+            55
+          ]
+        }
+      ],
+      "effectIcon": "ItemIcon/Props/P_Attack",
+      "effectIconColor": "#FF5252"
+    },
+    {
+      "id": 7960,
+      "count": 1,
+      "type": 1,
+      "materials": [
+        {
+          "itemId": 8003,
+          "count": 2
+        },
+        {
+          "itemId": 8141,
+          "count": 3
+        },
+        {
+          "itemId": 8181,
+          "count": 3
+        },
+        {
+          "itemId": 8288,
+          "count": 5
+        }
+      ],
+      "conditionType": "UsedItemCondition",
+      "mapClassId": 0,
+      "formulaItemId": 7460,
+      "useSourceOperate": 89,
+      "effects": [
+        {
+          "type": 1,
+          "kind": "CookingExtraInfoBuff",
+          "curePercent": 0.0,
+          "cureValue": 0.0,
+          "statusEffectId": 7960,
+          "propId": 0,
+          "propTypes": []
+        },
+        {
+          "type": 2,
+          "kind": "CookingExtraInfoProp",
+          "curePercent": 0.0,
+          "cureValue": 0.0,
+          "statusEffectId": 0,
+          "propId": 7960,
+          "propTypes": [
+            54
+          ]
+        }
+      ],
+      "effectIcon": "ItemIcon/Props/P_Attack",
+      "effectIconColor": "#FF5252"
+    },
+    {
+      "id": 7961,
+      "count": 1,
+      "type": 1,
+      "materials": [
+        {
+          "itemId": 8142,
+          "count": 5
+        },
+        {
+          "itemId": 8227,
+          "count": 5
+        },
+        {
+          "itemId": 8287,
+          "count": 5
+        },
+        {
+          "itemId": 8288,
+          "count": 5
+        }
+      ],
+      "conditionType": "UsedItemCondition",
+      "mapClassId": 0,
+      "formulaItemId": 7461,
+      "useSourceOperate": 89,
+      "effects": [
+        {
+          "type": 1,
+          "kind": "CookingExtraInfoBuff",
+          "curePercent": 0.0,
+          "cureValue": 0.0,
+          "statusEffectId": 7961,
+          "propId": 0,
+          "propTypes": []
+        },
+        {
+          "type": 2,
+          "kind": "CookingExtraInfoProp",
+          "curePercent": 0.0,
+          "cureValue": 0.0,
+          "statusEffectId": 0,
+          "propId": 7961,
+          "propTypes": [
+            54
+          ]
+        }
+      ],
+      "effectIcon": "ItemIcon/Props/P_MaxHp",
+      "effectIconColor": "#C4E46F"
     }
   ],
   "items": [
@@ -5552,6 +6100,126 @@
       "itemUseEffectType": 7
     },
     {
+      "id": 7450,
+      "name": "干硬黑面包食谱",
+      "icon": "ItemIcon/Food/item_7000",
+      "itemType": 322,
+      "quality": 2,
+      "canUse": true,
+      "canUseInBatches": false,
+      "itemUseEffectType": 7
+    },
+    {
+      "id": 7451,
+      "name": "压缩餐饼食谱",
+      "icon": "ItemIcon/Food/item_7000",
+      "itemType": 322,
+      "quality": 2,
+      "canUse": true,
+      "canUseInBatches": false,
+      "itemUseEffectType": 7
+    },
+    {
+      "id": 7452,
+      "name": "苔味营养膏食谱",
+      "icon": "ItemIcon/Food/item_7000",
+      "itemType": 322,
+      "quality": 2,
+      "canUse": true,
+      "canUseInBatches": false,
+      "itemUseEffectType": 7
+    },
+    {
+      "id": 7453,
+      "name": "芥菜面饼食谱",
+      "icon": "ItemIcon/Food/item_7000",
+      "itemType": 322,
+      "quality": 2,
+      "canUse": true,
+      "canUseInBatches": false,
+      "itemUseEffectType": 7
+    },
+    {
+      "id": 7454,
+      "name": "双果特饮食谱",
+      "icon": "ItemIcon/Food/item_7000",
+      "itemType": 322,
+      "quality": 3,
+      "canUse": true,
+      "canUseInBatches": false,
+      "itemUseEffectType": 7
+    },
+    {
+      "id": 7455,
+      "name": "膨化薯味棒食谱",
+      "icon": "ItemIcon/Food/item_7000",
+      "itemType": 322,
+      "quality": 3,
+      "canUse": true,
+      "canUseInBatches": false,
+      "itemUseEffectType": 7
+    },
+    {
+      "id": 7456,
+      "name": "肉丁什锦炒饭食谱",
+      "icon": "ItemIcon/Food/item_7000",
+      "itemType": 322,
+      "quality": 3,
+      "canUse": true,
+      "canUseInBatches": false,
+      "itemUseEffectType": 7
+    },
+    {
+      "id": 7457,
+      "name": "莓果软糖食谱",
+      "icon": "ItemIcon/Food/item_7000",
+      "itemType": 322,
+      "quality": 3,
+      "canUse": true,
+      "canUseInBatches": false,
+      "itemUseEffectType": 7
+    },
+    {
+      "id": 7458,
+      "name": "果芯巧克力食谱",
+      "icon": "ItemIcon/Food/item_7000",
+      "itemType": 322,
+      "quality": 4,
+      "canUse": true,
+      "canUseInBatches": false,
+      "itemUseEffectType": 7
+    },
+    {
+      "id": 7459,
+      "name": "全料三明治食谱",
+      "icon": "ItemIcon/Food/item_7000",
+      "itemType": 322,
+      "quality": 4,
+      "canUse": true,
+      "canUseInBatches": false,
+      "itemUseEffectType": 7
+    },
+    {
+      "id": 7460,
+      "name": "辣味风干肉条食谱",
+      "icon": "ItemIcon/Food/item_7000",
+      "itemType": 322,
+      "quality": 5,
+      "canUse": true,
+      "canUseInBatches": false,
+      "itemUseEffectType": 7
+    },
+    {
+      "id": 7461,
+      "name": "战斧肉排套餐食谱",
+      "icon": "ItemIcon/Food/item_7000",
+      "itemType": 322,
+      "quality": 5,
+      "canUse": true,
+      "canUseInBatches": false,
+      "itemUseEffectType": 7
+    },
+    {
       "id": 7500,
       "name": "青草团子",
       "icon": "ItemIcon/Food/item_7500",
@@ -5625,6 +6293,16 @@
       "id": 7507,
       "name": "果片飞饼",
       "icon": "ItemIcon/Food/item_7507",
+      "itemType": 323,
+      "quality": 1,
+      "canUse": false,
+      "canUseInBatches": false,
+      "itemUseEffectType": 8
+    },
+    {
+      "id": 7508,
+      "name": "苔汁蛋白糊",
+      "icon": "ItemIcon/Food/item_7508",
       "itemType": 323,
       "quality": 1,
       "canUse": false,
@@ -6652,6 +7330,126 @@
       "itemUseEffectType": 8
     },
     {
+      "id": 7950,
+      "name": "干硬黑面包",
+      "icon": "ItemIcon/Food/item_7950",
+      "itemType": 323,
+      "quality": 2,
+      "canUse": true,
+      "canUseInBatches": false,
+      "itemUseEffectType": 8
+    },
+    {
+      "id": 7951,
+      "name": "压缩餐饼",
+      "icon": "ItemIcon/Food/item_7951",
+      "itemType": 323,
+      "quality": 2,
+      "canUse": true,
+      "canUseInBatches": false,
+      "itemUseEffectType": 8
+    },
+    {
+      "id": 7952,
+      "name": "苔味营养膏",
+      "icon": "ItemIcon/Food/item_7952",
+      "itemType": 323,
+      "quality": 2,
+      "canUse": true,
+      "canUseInBatches": false,
+      "itemUseEffectType": 8
+    },
+    {
+      "id": 7953,
+      "name": "芥菜面饼",
+      "icon": "ItemIcon/Food/item_7953",
+      "itemType": 323,
+      "quality": 2,
+      "canUse": true,
+      "canUseInBatches": false,
+      "itemUseEffectType": 8
+    },
+    {
+      "id": 7954,
+      "name": "双果特饮",
+      "icon": "ItemIcon/Food/item_7954",
+      "itemType": 323,
+      "quality": 3,
+      "canUse": true,
+      "canUseInBatches": false,
+      "itemUseEffectType": 8
+    },
+    {
+      "id": 7955,
+      "name": "膨化薯味棒",
+      "icon": "ItemIcon/Food/item_7955",
+      "itemType": 323,
+      "quality": 3,
+      "canUse": true,
+      "canUseInBatches": false,
+      "itemUseEffectType": 8
+    },
+    {
+      "id": 7956,
+      "name": "肉丁什锦炒饭",
+      "icon": "ItemIcon/Food/item_7956",
+      "itemType": 323,
+      "quality": 3,
+      "canUse": true,
+      "canUseInBatches": false,
+      "itemUseEffectType": 8
+    },
+    {
+      "id": 7957,
+      "name": "莓果软糖",
+      "icon": "ItemIcon/Food/item_7957",
+      "itemType": 323,
+      "quality": 3,
+      "canUse": true,
+      "canUseInBatches": false,
+      "itemUseEffectType": 8
+    },
+    {
+      "id": 7958,
+      "name": "果芯巧克力",
+      "icon": "ItemIcon/Food/item_7958",
+      "itemType": 323,
+      "quality": 4,
+      "canUse": true,
+      "canUseInBatches": false,
+      "itemUseEffectType": 8
+    },
+    {
+      "id": 7959,
+      "name": "全料三明治",
+      "icon": "ItemIcon/Food/item_7959",
+      "itemType": 323,
+      "quality": 4,
+      "canUse": true,
+      "canUseInBatches": false,
+      "itemUseEffectType": 8
+    },
+    {
+      "id": 7960,
+      "name": "辣味风干肉条",
+      "icon": "ItemIcon/Food/item_7960",
+      "itemType": 323,
+      "quality": 5,
+      "canUse": true,
+      "canUseInBatches": false,
+      "itemUseEffectType": 8
+    },
+    {
+      "id": 7961,
+      "name": "战斧肉排套餐",
+      "icon": "ItemIcon/Food/item_7961",
+      "itemType": 323,
+      "quality": 5,
+      "canUse": true,
+      "canUseInBatches": false,
+      "itemUseEffectType": 8
+    },
+    {
       "id": 8000,
       "name": "生肉",
       "icon": "ItemIcon/Materials/item_8000",
@@ -6792,6 +7590,16 @@
       "itemUseEffectType": 0
     },
     {
+      "id": 8058,
+      "name": "压缩蛋白块",
+      "icon": "ItemIcon/Materials/item_8058",
+      "itemType": 324,
+      "quality": 1,
+      "canUse": false,
+      "canUseInBatches": false,
+      "itemUseEffectType": 0
+    },
+    {
       "id": 8101,
       "name": "青禾",
       "icon": "ItemIcon/Materials/item_8101",
@@ -6855,6 +7663,16 @@
       "id": 8108,
       "name": "琉璃苹果",
       "icon": "ItemIcon/Materials/item_8108",
+      "itemType": 324,
+      "quality": 1,
+      "canUse": false,
+      "canUseInBatches": false,
+      "itemUseEffectType": 0
+    },
+    {
+      "id": 8109,
+      "name": "蔓生苔藓",
+      "icon": "ItemIcon/Materials/item_8109",
       "itemType": 324,
       "quality": 1,
       "canUse": false,
@@ -7625,6 +8443,96 @@
       "id": 8268,
       "name": "月石果",
       "icon": "ItemIcon/Materials/item_8268",
+      "itemType": 324,
+      "quality": 4,
+      "canUse": false,
+      "canUseInBatches": false,
+      "itemUseEffectType": 0
+    },
+    {
+      "id": 8280,
+      "name": "仙人掌果",
+      "icon": "ItemIcon/Materials/item_8280",
+      "itemType": 324,
+      "quality": 2,
+      "canUse": false,
+      "canUseInBatches": false,
+      "itemUseEffectType": 0
+    },
+    {
+      "id": 8281,
+      "name": "蜜芯仙人掌果",
+      "icon": "ItemIcon/Materials/item_8280",
+      "itemType": 324,
+      "quality": 3,
+      "canUse": false,
+      "canUseInBatches": false,
+      "itemUseEffectType": 0
+    },
+    {
+      "id": 8282,
+      "name": "节茎薯",
+      "icon": "ItemIcon/Materials/item_8282",
+      "itemType": 324,
+      "quality": 1,
+      "canUse": false,
+      "canUseInBatches": false,
+      "itemUseEffectType": 0
+    },
+    {
+      "id": 8283,
+      "name": "增殖节茎薯",
+      "icon": "ItemIcon/Materials/item_8282",
+      "itemType": 324,
+      "quality": 2,
+      "canUse": false,
+      "canUseInBatches": false,
+      "itemUseEffectType": 0
+    },
+    {
+      "id": 8284,
+      "name": "午餐肉",
+      "icon": "ItemIcon/Materials/item_8284",
+      "itemType": 324,
+      "quality": 2,
+      "canUse": false,
+      "canUseInBatches": false,
+      "itemUseEffectType": 0
+    },
+    {
+      "id": 8285,
+      "name": "精致午餐肉",
+      "icon": "ItemIcon/Materials/item_8284",
+      "itemType": 324,
+      "quality": 3,
+      "canUse": false,
+      "canUseInBatches": false,
+      "itemUseEffectType": 0
+    },
+    {
+      "id": 8286,
+      "name": "酱囊番茄",
+      "icon": "ItemIcon/Materials/item_8286",
+      "itemType": 324,
+      "quality": 3,
+      "canUse": false,
+      "canUseInBatches": false,
+      "itemUseEffectType": 0
+    },
+    {
+      "id": 8287,
+      "name": "特浓酱囊番茄",
+      "icon": "ItemIcon/Materials/item_8286",
+      "itemType": 324,
+      "quality": 4,
+      "canUse": false,
+      "canUseInBatches": false,
+      "itemUseEffectType": 0
+    },
+    {
+      "id": 8288,
+      "name": "雪纹肉排",
+      "icon": "ItemIcon/Materials/item_8288",
       "itemType": 324,
       "quality": 4,
       "canUse": false,
