@@ -1,7 +1,8 @@
 """Convert current conqueror passive child skill, hit and damage prefab graphs."""
 from pathlib import Path
 from official_apk import ROOT
-from current_battle_native_skill_graphs import build_current_skill_graphs
+from current_battle_native_skill_graphs import build_current_skill_graphs, verified_noise_mask_binding
+from official_source import OfficialSource
 
 
 DEST = ROOT / 'unity/Assets/Official/Combat/ConquerorPassiveSkillGraphs/Resources/Combat/ConquerorPassiveSkillGraphs'
@@ -17,8 +18,11 @@ GROUPS = {
 
 
 def main():
+    cache_name = 'native-conversion'
+    shaders = verified_noise_mask_binding(OfficialSource().prepared_path / cache_name)
     build_current_skill_graphs(DEST=DEST, DATA=DATA, RECEIPT=RECEIPT, GROUPS=GROUPS,
-        family='ConquerorPassiveSkillGraphs', cache_name='conqueror-passive-children', generator=Path(__file__))
+        family='ConquerorPassiveSkillGraphs', cache_name=cache_name, generator=Path(__file__),
+        external_assets=shaders, restore_current_views=True)
 
 
 if __name__ == '__main__':
