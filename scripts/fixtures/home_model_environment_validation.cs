@@ -310,10 +310,10 @@ public static class HomeModelEnvironmentValidation
         try {
             camera.Render(); RenderTexture.active = target; image.ReadPixels(new Rect(0, 0, 720, 1280), 0, 0); image.Apply();
             var pixels = image.GetPixels32();
-            Require(pixels.Count(pixel => pixel.r > 220 && pixel.b > 220 && pixel.g < 30) < pixels.Length / 1000 &&
-                pixels.Count(pixel => pixel.r > 60 || pixel.g > 60 || pixel.b > 70) > 10000, "Actual native house frame contains visible original art without shader error pixels");
             byte[] png = image.EncodeToPNG();
             File.WriteAllBytes(Path.Combine(Environment.GetEnvironmentVariable("ZJCS_HOME_MODEL_ENVIRONMENT_OUTPUT"), file), png);
+            Require(pixels.Count(pixel => pixel.r > 220 && pixel.b > 220 && pixel.g < 30) < pixels.Length / 1000 &&
+                pixels.Count(pixel => pixel.r > 60 || pixel.g > 60 || pixel.b > 70) > 10000, "Actual native house frame contains visible original art without shader error pixels");
             return png;
         } finally {
             camera.targetTexture = null; RenderTexture.active = prior; Object.DestroyImmediate(image); target.Release(); Object.DestroyImmediate(target); Object.Destroy(root);
