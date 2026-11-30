@@ -12,6 +12,22 @@ OPENING = ROOT / "unity/Assets/StreamingAssets/Opening"
 
 
 class OpeningPayloadIntegrityTests(unittest.TestCase):
+    def test_ground_dissolve_retains_original_programs_and_binding_graph(self):
+        receipt = json.loads((ROOT / 'assets/reference/character-creation/opening-ground-dissolve-source-manifest.json').read_bytes())
+        self.assertEqual(json.loads((ROOT / 'official-source.json').read_bytes())['active'], receipt['manifest'])
+        self.assertEqual(2, len(receipt['programs']))
+        self.assertEqual(148, len(receipt['renderer_bindings']))
+        self.assertEqual([], receipt['ground_material_renderer_references'])
+        source = ROOT / '.tools/source-packages/current' / receipt['manifest'] / 'official-code/client-source'
+        for row in receipt['code']:
+            self.assertEqual(row['sha256'], hashlib.sha256((source / row['name']).read_bytes()).hexdigest())
+        for row in receipt['outputs'] + receipt['generators']:
+            self.assertEqual(row['sha256'], hashlib.sha256((ROOT / row['path']).read_bytes()).hexdigest(), row['path'])
+        shader = (ROOT / receipt['outputs'][0]['path']).read_text(encoding='utf-8')
+        self.assertIn('"RenderPipeline"="UniversalPipeline"', shader)
+        self.assertIn('"LIGHTMODE"="Universal2D"', shader)
+        self.assertIn('#pragma multi_compile __ USE_SHAPE_LIGHT_TYPE_0', shader)
+
     def test_runtime_ui_shaders_are_explicitly_packaged_for_windows(self):
         folder = ROOT / "unity/Assets/Game/Runtime/Presentation/Opening"
         runtime = (folder / "OpeningUiMeshGraphic.cs").read_text(encoding="utf-8")

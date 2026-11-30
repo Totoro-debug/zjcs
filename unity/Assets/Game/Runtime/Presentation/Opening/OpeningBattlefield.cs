@@ -4,6 +4,7 @@ using System.IO;
 using UnityEngine;
 using UnityEngine.Rendering;
 using Zjcs.Presentation.Combat;
+using Zjcs.Official.Opening;
 
 namespace Zjcs.Presentation.Opening
 {
@@ -44,6 +45,7 @@ namespace Zjcs.Presentation.Opening
         public int BatchCount { get; private set; }
         public int ParticleCount => particles.Count;
         public GameObject Root => root;
+        public GroundDissolve GroundDissolve { get; private set; }
 
         /// <summary>Acceptance-only payload override; null keeps the shipped StreamingAssets path.</summary>
         public static string PayloadOverride;
@@ -84,6 +86,7 @@ namespace Zjcs.Presentation.Opening
 
             var instance = new OpeningBattlefield(rootObject, null, unitObject.transform, rootOffset,
                 Vector2Int.zero, Vector2Int.zero, new List<Vector2Int>());
+            instance.CreateGroundDissolve(OpeningJson.Object(data["ground_dissolve"], "ground dissolve"), textures);
             var batches = new List<OfficialBattleEnvironmentView.GeometryBatch>();
             foreach (object entry in OpeningJson.Array(data["batches"], "batches"))
                 batches.Add(ReadBatch(OpeningJson.Object(entry, "batch"), textures));
@@ -98,11 +101,55 @@ namespace Zjcs.Presentation.Opening
                 instance.ReadSize(data), instance.ReadEntry(data), instance.ReadBlocked(data))
             {
                 BatchCount = instance.BatchCount,
+                GroundDissolve = instance.GroundDissolve,
             };
             foreach (GameObject particle in instance.particles) result.particles.Add(particle);
             result.environment = instance.environment;
             foreach (Material material in instance.materials) result.materials.Add(material);
             return result;
+        }
+
+        private void CreateGroundDissolve(Dictionary<string, object> data, Dictionary<string, Texture2D> textures)
+        {
+            Shader shader = Resources.Load<Shader>("OpeningBattlefield/GroundDissolve");
+            if (!shader || !shader.isSupported)
+                throw new InvalidOperationException("The original opening ground dissolve shader is unavailable.");
+            var source = OpeningJson.Object(data["material"], "ground dissolve material");
+            var material = new Material(shader) { name = OpeningJson.String(source, "name") };
+            materials.Add(material);
+            foreach (var pair in OpeningJson.Object(source["floats"], "material floats"))
+                material.SetFloat(pair.Key, (float)OpeningJson.ToNumber(pair.Value));
+            foreach (var pair in OpeningJson.Object(source["colors"], "material vectors"))
+            {
+                var values = OpeningJson.Array(pair.Value, pair.Key);
+                material.SetVector(pair.Key, new Vector4((float)OpeningJson.ToNumber(values[0]),
+                    (float)OpeningJson.ToNumber(values[1]), (float)OpeningJson.ToNumber(values[2]),
+                    (float)OpeningJson.ToNumber(values[3])));
+            }
+            foreach (var pair in OpeningJson.Object(source["textures"], "material textures"))
+            {
+                var binding = OpeningJson.Object(pair.Value, pair.Key);
+                string name = OpeningJson.String(binding, "name");
+                if (!textures.TryGetValue(name, out var texture))
+                    throw new InvalidOperationException("The original ground dissolve texture is unbound: " + name);
+                material.SetTexture(pair.Key, texture);
+                var scale = OpeningJson.Array(binding["scale"], "texture scale");
+                var offset = OpeningJson.Array(binding["offset"], "texture offset");
+                material.SetTextureScale(pair.Key, new Vector2((float)OpeningJson.ToNumber(scale[0]), (float)OpeningJson.ToNumber(scale[1])));
+                material.SetTextureOffset(pair.Key, new Vector2((float)OpeningJson.ToNumber(offset[0]), (float)OpeningJson.ToNumber(offset[1])));
+            }
+            var host = new GameObject("GroundDissolve");
+            host.SetActive(false);
+            host.transform.SetParent(root.transform, false);
+            GroundDissolve = host.AddComponent<GroundDissolve>();
+            GroundDissolve.Material = material;
+            GroundDissolve.Dissolve = (float)OpeningJson.Number(data, "value");
+            GroundDissolve.ProgressCurve = OpeningParticleSystemFactory.AnimationCurveValue(data, "progressCurve");
+            GroundDissolve.AlphaCurve = OpeningParticleSystemFactory.AnimationCurveValue(data, "alphaCurve");
+            // The pinned prefab has no renderer slot referencing this material.
+            // Retain that graph; MyPlayableGroundEffect still finds the original
+            // scene controller and restores its value when the playable stops.
+            host.SetActive(true);
         }
 
         private Vector2Int ReadSize(Dictionary<string, object> data)

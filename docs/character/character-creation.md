@@ -172,6 +172,6 @@
 
 不以购买 runtime 为前置条件，不复制或反编译旧 npm runtime 构造替代实现；未恢复的动画分支继续迁移并实际验证，不能以近似动作当作完成。
 
-开场地面溶解仍须迁移官方 shader 的 Windows 实现。
+开场保留官方 `GroundDissolve` 控制器、曲线、材质及贴图，Windows shader 由原始 GPU 程序转换并保留 URP 2D 分支。固定来源的场景渲染器未引用此材质，沿用原始绑定关系，不额外给地面添加溶解效果；见[来源凭据](../../assets/reference/character-creation/opening-ground-dissolve-source-manifest.json)。
 
 连续主线、家园引导与初始岛衔接仍待完整游玩验证。

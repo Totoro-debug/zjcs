@@ -1,0 +1,2928 @@
+{
+  "manifest": "911_156995",
+  "material": {
+    "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+    "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+    "path_id": "4459584434245256559",
+    "kind": "Material",
+    "raw_sha256": "d182bd722e8dfc4b48351a75b7b669d5f2c29929d122193f76f438ca362cfe47"
+  },
+  "controller": {
+    "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+    "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+    "path_id": "5287196434365810910",
+    "kind": "MonoBehaviour",
+    "raw_sha256": "81242197fc1a562aac9b9578480c599a3e1d61b50d8899cc66e7821b79cb2a81"
+  },
+  "shader": {
+    "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+    "cab": "CAB-014000ed2538cb87d1aa4612be612002",
+    "path_id": "-4703642480310741570",
+    "kind": "Shader",
+    "raw_sha256": "2913f69fd7a2808ce3446b4f5203c40408b28ca7b230dcf69b83a119dfa0f3a1",
+    "container": "Assets/Shaders/GameGround-Dissolve.shader"
+  },
+  "programs": [
+    {
+      "subshader": 0,
+      "pass_index": 0,
+      "index": 2,
+      "keywords": [
+        "USE_SHAPE_LIGHT_TYPE_0"
+      ],
+      "gpu_type": "kShaderGpuProgramGLES3",
+      "geometry": false,
+      "sha256": "e9fa1c79460ea9f60c74007fdf862d52be16f86883c7f0ea7e972cee82e8d80e"
+    },
+    {
+      "subshader": 0,
+      "pass_index": 0,
+      "index": 3,
+      "keywords": [],
+      "gpu_type": "kShaderGpuProgramGLES3",
+      "geometry": false,
+      "sha256": "6bdd19f7d3d3380724d4be631be0d62ef0fd11aef3792040f821a1f3a368d434"
+    }
+  ],
+  "renderer_bindings": [
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-9028681780221179682",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "19793d5986a589e037e285968943bacf8cf20b1e55bfb7150b76b98a01ba2b7f"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-9027359586519349026",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "aec47dadb4ff1238fc85112cee9a519cc5325a9bbd488cc92ec86ff80ef16160"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-8890418945349908258",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "f5dee9e73ad0bc007eab945429b602db2d6c78c97c0fe3dedb6662a505995f0b"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-8803073387450464034",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "82d8ed74515245f6f44ca1d29249aca65eabdb192907054455e94c54ca295b8e"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-8787532278070441762",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "df7b1e71a40b906baf76447ade745be8ba29a470d857b5b8663c9e8fc60c0b93"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-8711709533821925154",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "96a168bcdcee4b4f0de78265a48b8572466945cbecfa166b65f4ecf638964df2"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-8703115656706455330",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "741e5cd2a0112a283edb2239a5de4af7571d9576ac026e7b350258d33ee1632a"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-8591541866105337634",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "c9bd594513203d8f879292de414070ddd13ec15d8e90684323b1c4ee442a39d3"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-8491074197649946402",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "6fd88878f0daaab6e0b0684082504d01afa276099dce3d06386a8b59aec30f88"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-8484593208522241826",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "14485d39835de5e8f3d114d641207b847587a4d1e7a7595c168656c61d35fe3b"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-8418805701689407266",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "e54c722048f184335ebde3288ab482b8ffdef144377e5bf983d57058ad83197b"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-8354506377242146594",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "1d731695cda1a7701972d0fe0b364a343b9f5224b1846264c5f0a98582acc681"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-8262767338176050978",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "fb86a5f1d490d586c5c0578dd845242317860e031352ff8520aab3e76c482059"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-8231820985273480994",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "945343b89ad971adc9a049c34fc01b4ab5fd1a109fb7a4ea1b4715760f2e6224"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-8187431295407814434",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "c5291cab3cd71306f41386982454babaeb9e18bb194e194f48867a67d26e9dd6"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-8075870640559028002",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "36ff2eb3da20a7b8c809f16808a0d12c1a6b602185c180ce70178cd9054760ee"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-7883946284371801890",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "70eba4d83ea41c4e97d73b66e8a470d26e0d1f476a943f20122a79b5c514760b"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-7761986874084816674",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "d1d8d43175ae793971f0b19952f6a3533e3056cf0f723cefe0699f287026b2bf"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-7684736760274482978",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "ed5ad8c931579cbd46b8d65b937e3fbe794006a9f210daadc1f74f56c62667f2"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-7625711515672508194",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "aa6997afefc96864d33cd99d26c930db5853ae5950eb4c02dd3daadd4f27ac1d"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-7035226953679828770",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "459571de14d811fe3ab2163bcf5c550b0688a472321f943b02729c65037680d8"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-7018178275225171746",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "76cf2ddc398fbf36aa452cd9bd9fed000118dcbb9978e68ffe24b8ca3e9de999"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-6836923639025235746",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "5105e2d68bb6c9e7142e1de11d339ba36f4a5e4f2474b34c417e3e4b55064de0"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-6507707117319092002",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "0885497f06371be6a3db16be6a78f0e7bbf630e01c2d100ad8bb7ca7841b25c2"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-6414506417723209506",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "c455b975142c53e89e0f7036daa58bf4a0959aa1d8bcc54f4d1da57e7879b92c"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-6369557422044346146",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "d6e1c62f0182afd792aa29830e799689b30a59799115a9f9fc24a4613761be22"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-6361260363661965090",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "354d62fe1434829bf93d0815a3d04368766348bc78254fb73828d108308f4c52"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-6321229983459833634",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "5f61f8dfe221c6f9bee47b726d4d9a32138bd79e311f844ef848582f701ae39b"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-6155132698562066210",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "5550c67a51a3ac6b0b8f92ef35d9290ace7afe36905fff65dd9b73fc5bcfd961"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-6039057043051444002",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "93d5599834b770dcf48be6c606b6392440116d70bcc67440f5e43e3a53482d2a"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-6007456694801004322",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "d636c5a69b51afaf42a5276fce47331bff75211ce85b138b9c9a6578a0fd4247"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-5654857002430166818",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "27283f4d6c5b13fd4696123a70cbbf3c4feb109ad4854b178bc6a0eee6cf3635"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-5629230225813337890",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "46e67501cdabc6d6489349de8990445ef71904cdf4a831bdbe5accd2f0a594e9"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-5509121903906453282",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "1999f774134139764c3b80867ebb4ae9b194fcc9afc7990aca78178e25122ab3"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-5493913122593503010",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "50b79dab0478686e5ada019b974935de4f6e7c5c8775663ce4a0ae3a5d9019b9"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-5473407936950957858",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "9fc5df2967aa42c5c0829a121e8826fb99a148f935f128acf7b52c59e2edc8e4"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-5467323453410440994",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "0edc914283624807d978ed063fe683197105c291781025bc894993a23f6f1f79"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-5441678054139623202",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "85ed84cbfcc777520c2ef6e83697a4419281fc6d0b552a9ad127a3712d0e2b2b"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-5430502962594838306",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "a72441e4dac4499d892e3749c37e8e8df9860d72da67c9b8ceb9bd23f56fd7fd"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-5349312522404099874",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "8f4d30992e0583142cd54c89c7071c60bbd2d425b5a19175d1dc75d1942e8872"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-5332585702391740194",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "f5f87049e426a188a9b7678b11d1ca2be95ce18ea468626b93aeb29cb28d22eb"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-08fbd017ee450fabe1800b4b3387b0c1",
+          "path_id": "1301384609109932859",
+          "kind": "Material",
+          "raw_sha256": "1d1fd773b5bbdbcb4658f358dd37d9ec3a6d36518198579dfd7edb62eabe8f83",
+          "container": "Assets/Materials/SpriteZWrite.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-5300678854701479714",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "aef9b76ab2d1d17e3b7e6fc688aa2031e34229b2abc08ff5cd7adb8684d627af"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-5173565489235752738",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "2ddd5812c096813cc957824552cf4afd3daf5ecf092d88828a159aba63824e30"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-5107146019515201314",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "c46256f8cd6f5a9877d2750bf03aa4823813fce89d2c57332b2d83ca1be185d0"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-5069034240533395234",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "55fb7443b6ba721f893c78c437a9e38cde393fec14cb46d556bc8f4393f338dc"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-5045417940392015650",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "df5413dfb37dd9a4d06a34a4b43224b30831cae18f9772b5a09ab7f656c57ace"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-4953318582009394978",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "e266315981b26ed35b10a19751b572dc868c740b4450ce3830ea6f83f8db0756"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-4925742617687684898",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "3d1ccb90567c5e3543aa246e1521a4de741833817712e2f2757d599961cc310f"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-4861251950561130274",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "b27be94f057632a311a12a0e71a8289893cc9ae00919df39be458f10e2eb3714"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-4569063518507038498",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "e2bb591aa23896038e2b90e28aae6ba406143cf079ab0eb43d1aff4b435bf20e"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-4454709152634500898",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "507221fe527a8c36e2d2aa33e00a73390113b65f9ca80cba89763ce739c381ec"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-4375006617757415202",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "b81683081c55f1ace65189da703ded4bb5c791acd08f926b09306a950f0669f4"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-4351678326379444002",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "808a66d915facaa6eea63ca07dc4518f1aa7298bc872d241d88efea7da1ddcc8"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-4227347528494675746",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "4379b5a24d1e1301de1cc483d5b3c25079e775ef0dcd44ac448170f8d5723be6"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-3520756579457300258",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "94ea0773318044c545d8eeec8502462318d62a7be668f6c1c082896685341a0a"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-3388807869516216098",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "f79852584848e972b2a87d01fe133ab27d7a84d2afcede9e916de547600b0e12"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-3224376343751161634",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "f5ef528b53f9a21b3e0036665a6d7e657161396b7ff0af9996f878b12fdc2c75"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-2913021097482712866",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "64d106a412bf89620199d8db48b7f2ffa4fcaf1359fa1a99f084a5ace1926c7b"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-2910930033071355682",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "d4a445c735b47ae30d9cb2012d6a4fe1768e095fdfd26cb72cfaee17e7b595df"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-2771648703685064482",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "1bef8807942049102accf56cf24a4ffe896a9da67d17c35e479187dd5938db9c"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-2498742727719122722",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "96388de41e6bab73e8d2752b4e04ed31751a808a34db93a626d0aeef7a537552"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-2394620548120311586",
+        "kind": "TilemapRenderer",
+        "raw_sha256": "adf1ed60bfbb4bb3b214dc2397a2ce603878f48c83313ac18d73febfbf77798c"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-2303393070733457186",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "01203085a863be5c96b7142d902aecbd55c73da0df8196ac615cffcf46048cad"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-2001402365999052578",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "5f9c19e8cc47ef65759ad517d712927d9d488be07ae3c5d52e98859e9e66b0ea"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-1985658074708309794",
+        "kind": "TilemapRenderer",
+        "raw_sha256": "ebe579427516485068083c4a1a0782834c2dcadf641da4931a72c5889ef00e2a"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-1845390036663007010",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "8efd8652dab929edd970471dc306ad0358890238fde68281acda0df9136c7067"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-1727736953329547042",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "6c28f7f727ee383d849d4b8ad784fc4a08d703305476816dbf80c1e89d1da2ce"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-1720599634985875234",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "4ca62f85c43c4ea8e94c1688df0e48a7f7282baeea2fc80d1695af5e866b8c4c"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-1642766204854597410",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "f407898ca7cf0ca80ba05a385456c673066f0834e4f8e78263e5c65e125ed368"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-1552173737523083042",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "e02b82326c2994caf6f383a616f15c68a5e370f0ad3a8b1fa4e39958d449355a"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-1432004657793791778",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "ef44388c4ce73d298c50c8b9106947cd26370e8b402b0dbc295c80e51dff1ebf"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-1326245761835464482",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "e90c36bd05b49bae8feb28f49d844dcaa749a42c8fe406a2c0146585091e41a7"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-1124504664491751202",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "a1e4822c41e1060f689d4db729338f002a98c683822b0269aff3a1222aa0e904"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-946905443940693794",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "6e9b9d3376d2e8995cf1d7e4e23e2de08da3d0acbc7ff96690df36bf60e4b989"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-899246100678178594",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "e81954bfa371fc35a418627270b846d06b86a2ccdfd1cbf7c6092371db19021d"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-390281359771432738",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "b13c50c2994a24000d5abbeb64f5bdd555bc41beec0e7bd8b66eb8dba6f12f2d"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-179624229715179298",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "163ea35ffd15e039e470ef24318acacdb307eb2a951ac77bf3d34a869e57a374"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "-33191767592138530",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "dfba698e7288ab274d655de268285040dbc0c59dad9c7c6368b7e045bf3f5d12"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "43523684891691230",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "6719273725cadb49fffb71aeeae9ce92a34f9cd4ddb3bd11592252e2e078844a"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "92312524380899550",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "c0197490fb619244c9e65b9431ac43f9877d05c4678f3ae1049761676740a56b"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "269119664157690078",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "c8eff1ecd895cd89b3843e8b3661bb04308ec03d616b99d55c08e1cf9d03990f"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "679128438604237022",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "ac8cd00a6816f6766647941b7b5d50f9b918c611bb7ffadd441bd0d9d52d0da3"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "1337874634712877278",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "35fad16c3cce256a82299c42a5d5fa0cfe28df81ee121bdcedbb8f14963586e5"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "1376317234061117662",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "24ef2d03494fe0d75018246d57c1a415e9b10193faafb1fc882c5920143344de"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "1553700200574355678",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "95a36aee22bd089b0379a9fa3b661c1644bf7a3254e210eb0f150d2a5ed1c3f9"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "1633481442995996894",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "6e81c49cf3a0e9c379ef2b30e78fde352553076fb5fdec96ec827a6bec0a2870"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "1692704629710981342",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "6efcab246ca85844eacd91ad991e4081ef5fd84ee77a1e388df97600971510e0"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "1813694083543468254",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "3476b406f9a3f7d9beffd1ad7d77aed1e4da7cf898e7320d60906439de212486"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "1819284270289389790",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "31c76e916b0a4fb6c756202915aa0e037db15df6e26a182686dbf22c4388e995"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "1830795940425894110",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "565ce0a6192d2e66719ac432a2f8f7335cf2da902a638b47cb9e73c39340d705"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "1840219934262626526",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "016d1b10515626247c2130ed3ca2efe3f2727d1b979d51451606c384646bcae5"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "2294480706272233694",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "e84ca9d5f781d07dfc7e9c71dc1a00f4b4d001c3c438d61f6acd1e500944858b"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "2519847354094782686",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "565f9aedf2b585b7526a78342aa87a5c7f2307454946d598fbcafc3c3d290268"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "2546461136430172382",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "fa100e0da9c99a44ba772bff985140f74c89a1f540aef55a964afeea57e6b93d"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "2622755640176806110",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "21e507f369f1b1f27b9b8407cc3d117c63daa9c49c34be2a1b78ae5b7597edf6"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "2654008461132171486",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "582750d4f7592ec3a9368c1fc5e6934d630b324741db2e756c640e9cebf79211"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "2730203441433872606",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "67551c17cd7c7e6c4d6ac17b5d946bf45ac08c7a5c3d24476ea398a3f7f25364"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "2982878387023513822",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "aec7f387443936d0d09c80b3833d4639e34dd4ae69b04e2f228b2122bcbe2eae"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "3329050655029725406",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "f655b13a31085fada8e2a92ed8f294ff13ba9ab86d8c89934cfe725a1bedfe37"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "3466168569600739550",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "5bf01eb4506f8d98d4b9853bb1f0e79e0baf1e143f8e6c915044030dba160b00"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "3549857786851363038",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "b33f8b161f227bb2039f140a249dff9a19f97139e4628c9099a6bf92a1c48f1a"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "3567413648651651294",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "d9eaed0a762d77704e71c5204d31cc6788c3903257f5e6747c8b8bc120d25170"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "3665703233742506206",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "9604808772edc22a0db490a1948491a02bd1fc9d4f04f01636e6fea7886fd0e0"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "3699373140050512094",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "a0e297019f2799199b6cbd02276c90e1448ad4a101985e161ba985ee3f385de8"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "3711781436089370846",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "dd34f9c423c962700128346b4b34a13f068b9189f8dd53d93b8897c1082921d2"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "3751176528303163614",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "6843433fd882cac4d2531edfb8ba5c9b89015953e2657aa760445a63ede85107"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "3876937151662393566",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "5d947850f26b7591b0de2a71335aed1e72eb3bd453df411e42f9518d8f515162"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "4082916643738028254",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "20c2853ffbd07a9f3f884de9ecff1fac5e16f92b457f1f9f04620b7f26bc8323"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "4151374287427733726",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "a8767bae067772770536448054175f8203fb54aec73e92d7e0f334c8c96dda33"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "4208951895961045214",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "663c153b5092571b5e2c482197cd1d94303e92e04f3b749ec86b7f86d661d2dd"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "4217592398574717150",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "86011cfbf05a02c5bdc8c369958d3088836f85ba71f6d93f5c3315067e7a2022"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "4223298426322356446",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "16d0f5aa073e156abf9ba3949ede2a0c86d12e0e758281b3eefd81bd1ed408d4"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "4225080342915844318",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "2b7ca9c812455e2ef359fa86dfcf66c07ca75f80c2177fd016f320b45f594285"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "4265698571347298526",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "54e7475c7b77e4ab44c86f2ed218c44bd5d8ae0e97db115b2ec98d485faa76b8"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "4692170521125718238",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "f354371d33f339598210fa6b5810225b51ace3fd3ee4370f0a6e4abb97dcbcc2"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "4742224372317161694",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "aabeee4b3bd2e4fb27f0421d1592b4618ccae936cc72e6cb9fe262ce36465680"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "5049517926567381214",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "06c37e4c9318e28dec0d7dcea16ab79c2a93223675fc56b8157cd9748da92125"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "5267656079138359518",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "ef0f29cf6dca4b3245f89adea1c78c38c3f852010bb8e38cc75b263d22f42ddd"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "5408225404337653982",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "2b6a7c2a1ddf263c40a863577be5965c0688233b7b2287e7ea07ed070c6d7c62"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "5411288998058658014",
+        "kind": "TilemapRenderer",
+        "raw_sha256": "f03334e08aa31d9daa4ff55f37b8d3c9a173ce39827afa017027fc1e405376e1"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-014000ed2538cb87d1aa4612be612002",
+          "path_id": "-7504259843138580660",
+          "kind": "Material",
+          "raw_sha256": "442b0fb54cfb17fa1a6b66f2d9609745a1b2b13e9dccc6d4b652b8c54a7bae03"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "5867692113908009182",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "916769ac4cd3eb794584675e31e390d808c1b42901acf88880654cc2ab5c0f98"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "5947362790285445342",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "5f838ea5e93cc6924e1f9d7d7c2919b44444a70439e7acc92881667243a5006c"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "6475089393995483358",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "850f40453fbd662148a4f0dcf74963f5b65dae127701d853556a00633355fa8a"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "6506460728511695070",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "0df0f1d18d1437fb55cba968b788a4ab91c19021627a99e2fef19bdad5b43fc2"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "6562447310790985950",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "4ff339141a2d09c09e386e588ad532b7fd986eb96676d4105d17c3ab5f7d67fd"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "6657767818191636702",
+        "kind": "TilemapRenderer",
+        "raw_sha256": "89c1d482ff9638cecb7f9137863704944ea038e20becae942c8c5569bb4c6e3b"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "6703284893585705182",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "cee4ab66dca60765f013b66de81bb3bf387323b0d1c3501540fd34bfca5ea13a"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "6758646974455154910",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "de0f3d8fbdc8c9793b96db765704a91c90109c99e47214de4c94487d0f784fe2"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "6816576907379149022",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "e424618f63a58bd6f5133280fc036459831ef2f6aaa712580c6240754fd9e0f8"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "6935377892996155614",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "c4a3b3a840f18938d35035c625b733c66aa863b0cccaa3e28441bc3d5c983fb1"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "7015343046163892446",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "cc338cc53599998e83e4bf6998fd29cd097bd887a4520445f560872c652bc2ae"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "7161848393613969630",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "f7baa8af7bd9a9c91fe77db3c3105a71fd0e428c335f85025a7231a5ef55cff9"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "7372738252656281822",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "587628ba2412c31c16f1b74c8ce97d45fffe8fddb1c8a4e1345a6d1d8cb3d002"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "7412037475938666718",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "b3f77c9119e0ae37810c1c356565f1a8f354558498283f2b27a6b291e5231536"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-feb818b15a0090e9bf4cd9726c4cb553",
+          "path_id": "5193523396914936573",
+          "kind": "Material",
+          "raw_sha256": "f919b394d79d888b542002c68110ba4793847210161cb1c1be8a282c7cfbe55a",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Unlit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "7565488183717398750",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "f128f6644a2110de3163e00b7ea954c27c5da6cd39fde3cd85768d3ece982efe"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "7627353572318316766",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "8bc2702836a2381668344f08ea4c6ce86b0ab40db843a57428eafdb030d41e64"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "7759268891376683230",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "4eaf2f072934e8ef4f022abaa7321d55428746396ec8ea5e628b1725e2dc217a"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "7932492784565029086",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "2e5bde49284919e17888bc7a055deeeeb9d11e5a748bf2b9efb7ebce746f9bb2"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "8007149011003705566",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "2c7716899d684fd827d6336813b7a54781f732397a6e57b879ef8fe216fc22a1"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "8345766872388077790",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "c3ff2921ee565d59a262d1a2f10547fee6b1aa4baec0c5dbe4959ed8b7d3b9b1"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "8686920449578436830",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "fa792d1d653201f7f71bbb467ab4eb02efda35084e71c69fa1e551f5315befc2"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "8704692080579250398",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "8ce084a4fe642c40ce4ce797523e249bfd228044d0d84886312a65a28258348f"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "8711066587057359070",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "68c41bcd201a27fe2d02fbe6b1765e76303032c105cf4ec214085f932c68a66b"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "8834976205054347486",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "6379d21fb65dd9718bf8c14577f4d11de0bccf744cc624e331a22255de0ccb2d"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "8935579531537549534",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "b68b4a9b3204cc9d7f9ec121b68ee2b05dfe2f2e49e19949184f67c04e74b1f1"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "9089473632980240606",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "229bca12adcf2ca94bc4081d08dd74de914afcb116d2f3ef7dc27616982d684b"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "9145049284927752414",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "957e8be2d2d1c8243ffe6e50f1b8b571f13d071013c4f3e70af762f4af3926df"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    },
+    {
+      "renderer": {
+        "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+        "cab": "CAB-1b92145d10d5b6f6460de985d80792c7",
+        "path_id": "9174164542068492510",
+        "kind": "SpriteRenderer",
+        "raw_sha256": "f1ffc02d30d4052b4d9f246d724d1ad92e84b599b46485e5ba58f0dc1c6d94a0"
+      },
+      "materials": [
+        {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightstage_902.bundle",
+          "cab": "CAB-a4948dbbfef837f4a78843af204c8064",
+          "path_id": "1419505037369228759",
+          "kind": "Material",
+          "raw_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+          "container": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat"
+        }
+      ]
+    }
+  ],
+  "ground_material_renderer_references": [],
+  "platform_adaptation": "Original GLES executable translated to Windows HLSL; native URP 2D tags and render state retained",
+  "code": [
+    {
+      "name": "GroundDissolve.cs",
+      "sha256": "d467d5ee05f94766972e0cffec0e6d08429a8e301092199dd9670e9b041427d8"
+    },
+    {
+      "name": "MyPlayableGroundEffect.cs",
+      "sha256": "33f38cba1e86b81377a3ea67d0265dac2bea0b8c209b57e5cc80646fc7e466b8"
+    }
+  ],
+  "generators": [
+    {
+      "path": "scripts/prepare_opening_ground_dissolve.py",
+      "sha256": "b686f3d152f4ac438014da12673df3ce5c21f5f5172091ed3bfe31145b2f0cb3"
+    },
+    {
+      "path": "scripts/prepare_opening_battlefield.py",
+      "sha256": "5d1c532d5664174475282064c48b4c39f8cb9c0dfe32a4c75f96d3c24d37a56f"
+    },
+    {
+      "path": "scripts/convert_current_windows_shaders.py",
+      "sha256": "41f58ab1e79513ebf1da0544e32a36e13883799e0086c01ce1d1cda84dc8c151"
+    },
+    {
+      "path": "scripts/current_shader_programs.py",
+      "sha256": "4264643d82e44c9bac6ca8f7269db3c3e86b3e9ae15448ffd9ff9265ce3f85f4"
+    },
+    {
+      "path": "scripts/current_vulkan_shader.py",
+      "sha256": "bab80aaf9124df0d393af50e6d578b8522c7ea6617cbd5e477cbb4caf8c04034"
+    },
+    {
+      "path": "scripts/official_platform_shader_programs.py",
+      "sha256": "5305a0404312dab87317dba6e48ccbc6b1f6704ead3be45e124ca1b0d741ae0e"
+    },
+    {
+      "path": "scripts/prepare_unity_map13_entity_shaders.py",
+      "sha256": "41f8bad92bbc91147556477e0691c8dee7aff5de08d38138b591194a4dcf5791"
+    },
+    {
+      "path": "scripts/prepare_unity_map13_environment_shader.py",
+      "sha256": "02bf4c75a554d7bffd5505d425c8629e12fd30bbd42d844be49d3f2f94186ff8"
+    },
+    {
+      "path": "scripts/prepare_unity_map13_pipeline_shaders.py",
+      "sha256": "ae848af49b21380a627e9f1080ad436c9ec4c78cbe7938b4549752a74f75ccdc"
+    },
+    {
+      "path": "scripts/prepare_unity_map13_water_shaders.py",
+      "sha256": "da5022fd9f2fb6502e3e629c1c5acf5c5ce158bfc6ceba52f809b5bd5b1052a8"
+    },
+    {
+      "path": "scripts/prepare_battle_hud_materials.py",
+      "sha256": "10f0b09a274ea14ffd090b80d0395c633e32e8be18d8a224eb749009163c8f1b"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Opening/Battlefield/Resources/OpeningBattlefield/GroundDissolve.shader",
+      "sha256": "6e0175478ea03376c4ae309c244df4539fb2766039e984c29d27862e00019a35"
+    },
+    {
+      "path": "unity/Assets/Official/Opening/Battlefield/Resources/OpeningBattlefield/GroundDissolve.shader.meta",
+      "sha256": "4c82d319cb8671278d87f6bc0f433b5bd73ffdf9cfa16061a5d07142a0a8d09b"
+    }
+  ]
+}

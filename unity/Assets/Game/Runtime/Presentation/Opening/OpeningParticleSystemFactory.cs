@@ -166,7 +166,7 @@ namespace Zjcs.Presentation.Opening
             }
         }
 
-        private static AnimationCurve AnimationCurveValue(Dictionary<string, object> owner, string key)
+        internal static AnimationCurve AnimationCurveValue(Dictionary<string, object> owner, string key)
         {
             Dictionary<string, object> source = Object(owner, key);
             var keys = new List<Keyframe>();

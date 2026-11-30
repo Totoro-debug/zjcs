@@ -28,6 +28,17 @@ namespace Zjcs.Editor.CharacterCreation
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)
                 throw new InvalidOperationException("Exit Play Mode before running the visual acceptance.");
+            if (Environment.GetEnvironmentVariable("ZJCS_BATTLE_INPUT_AUTOMATION") != "1")
+                throw new InvalidOperationException("Opening visual validation requires the isolated battle automation startup guard.");
+            // This fixture mounts the opening directly. A startup scene left
+            // open in the project otherwise overlays the save-selection UI.
+            // Refuse to discard an interactive editor's unsaved scene changes.
+            for (int index = 0; index < UnityEngine.SceneManagement.SceneManager.sceneCount; index++)
+                if (UnityEngine.SceneManagement.SceneManager.GetSceneAt(index).isDirty)
+                    throw new InvalidOperationException("Opening visual validation requires clean editor scenes.");
+            UnityEditor.SceneManagement.EditorSceneManager.NewScene(
+                UnityEditor.SceneManagement.NewSceneSetup.EmptyScene,
+                UnityEditor.SceneManagement.NewSceneMode.Single);
             CharacterOpeningPlayModeAcceptance.ConfigurePortraitGameView();
             var gameView=EditorWindow.GetWindow(typeof(UnityEditor.Editor).Assembly.GetType("UnityEditor.GameView"));
             gameView.GetType().GetProperty("drawGizmos",System.Reflection.BindingFlags.Instance
@@ -158,6 +169,26 @@ namespace Zjcs.Editor.CharacterCreation
                 session.Battlefield = OpeningBattlefield.Load(transform, Log);
                 Require(session.Battlefield.BatchCount == 142, "Official opening geometry is incomplete.");
                 Require(session.Battlefield.ParticleCount == 23, "Official environment particles are incomplete.");
+                var dissolve = session.Battlefield.Root.transform.Find("GroundDissolve").GetComponent<MonoBehaviour>();
+                var dissolveType = dissolve.GetType();
+                var material = (Material)dissolveType.GetField("Material").GetValue(dissolve);
+                var valueField = dissolveType.GetField("Dissolve");
+                Require(dissolve && (UnityEngine.Object)dissolveType.GetProperty("Instance").GetValue(null) == dissolve
+                    && material && material.GetTexture("_DissolveTex"),
+                    "Original opening ground controller/material/texture are unbound.");
+                foreach (var renderer in session.Battlefield.Root.GetComponentsInChildren<Renderer>(true))
+                    Require(renderer.sharedMaterial != material,
+                        "A ground dissolve renderer assignment was added beyond the pinned native prefab.");
+                foreach (var message in ShaderUtil.GetShaderMessages(material.shader))
+                    Require(message.severity != UnityEditor.Rendering.ShaderCompilerMessageSeverity.Error,
+                        "Original ground shader did not compile: " + message.message);
+                valueField.SetValue(dissolve, .5f);
+                yield return null;
+                Require(Mathf.Abs(material.GetFloat("_DissolveProgress") - .5f) < .0001f
+                    && Mathf.Abs(material.GetFloat("_DissolveAlpha") - .75f) < .0001f,
+                    "Original ground dissolve curves were not applied by the scene controller.");
+                valueField.SetValue(dissolve, 0f);
+                yield return null;
                 var models = OfficialBattleModelCatalog.LoadDefault();
                 session.Playback = new OpeningFightPlayback(assets, session.Ui, models,
                     session.Battlefield.UnitRoot, session.Battlefield, () => true, Log);
