@@ -48,18 +48,27 @@ def build(work):
                     raise ValueError('Converted Home controller dependency GUID collision')
                 by_guid[match[1]] = path.with_suffix('')
         pending = [source / 'Anim/Home' / name for name in NAMES]
-        action_path = ROOT / 'unity/Assets/Game/Resources/Home/forced-story-actions.json'
-        action_receipt = ROOT / 'assets/reference/character-creation/home-forced-story-actions-source-manifest.json'
-        action_proof = json.loads(action_receipt.read_bytes())
-        if action_proof['manifest'] != apk.version or sha(action_path.read_bytes()) != action_proof['output']['sha256']:
-            raise ValueError('Current forced Home action input changed')
-        actions = json.loads(action_path.read_bytes())
         action_clips = {}
-        for binding in actions['behaviours']['Player'].values():
-            for node in actions['graphs'][binding['graphGuid']]['nodes'].values():
-                if node['_type'] == 'ActionPlayOverrideClipNode':
-                    action_clips[node['_clipName']] = node['AnimationClip']['m_PathID']
-                    pending.append(source / 'Male_1/Anim' / (node['_clipName'].replace('/', '_') + '.anim'))
+        action_inputs = []
+        for asset, proof in (
+            ('unity/Assets/Game/Resources/Home/forced-story-actions.json',
+             'assets/reference/character-creation/home-forced-story-actions-source-manifest.json'),
+            ('unity/Assets/Game/Resources/Home/Decoration/actor-actions.json',
+             'assets/reference/home-decoration-actor-actions-source-manifest.json')):
+            action_path, action_receipt = ROOT / asset, ROOT / proof
+            action_proof = json.loads(action_receipt.read_bytes())
+            if action_proof['manifest'] != apk.version or sha(action_path.read_bytes()) != action_proof['output']['sha256']:
+                raise ValueError('Current forced Home action input changed: ' + asset)
+            action_inputs.extend((action_path, action_receipt))
+            actions = json.loads(action_path.read_bytes())
+            for binding in actions['behaviours']['Player'].values():
+                for node in actions['graphs'][binding['graphGuid']]['nodes'].values():
+                    if node['_type'] == 'ActionPlayOverrideClipNode':
+                        name, path_id = node['_clipName'], node['AnimationClip']['m_PathID']
+                        if name in action_clips and action_clips[name] != path_id:
+                            raise ValueError('Conflicting original forced Home motion: ' + name)
+                        action_clips[name] = path_id
+                        pending.append(source / 'Male_1/Anim' / (name.replace('/', '_') + '.anim'))
         closure = set()
         while pending:
             path = pending.pop()
@@ -199,7 +208,7 @@ def build(work):
         sources = apk.source.verify_code_files([code / relative for relative in (
             'AppearanceSystem.Runtime/AppearanceAddressUtils.cs', 'AppearanceSystem.Runtime/AppearanceUtils.cs',
             'AppearanceSystem/PlayerAnimatorAppearance.cs', 'Home/HomePlayerBehaviour.cs')])
-        for path in (Path(__file__), ROOT / 'scripts/prepare_battle_game_animators.py', action_path, action_receipt):
+        for path in (Path(__file__), ROOT / 'scripts/prepare_battle_game_animators.py', *action_inputs):
             sources[path.relative_to(ROOT).as_posix()] = sha(path.read_bytes())
         if any(sha(path.read_bytes()) != digest for path, digest in tool_hashes.items()) \
                 or receipt_path.read_bytes() != conversion_raw:

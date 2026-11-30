@@ -8,10 +8,12 @@
     ".tools/source-packages/current/911_156995/official-code/client-source/AppearanceSystem/PlayerAnimatorAppearance.cs": "178f3f5496a25dc8bc552de29ce6233a940f334deab4e72ecb2ac0fdba76eb1d",
     ".tools/source-packages/current/911_156995/official-code/client-source/Home/HomePlayerBehaviour.cs": "bbe5af5f70f8ca56a52e07a5fd75b3b5fc8e2db871b536aa46efa4f4193e63f4",
     ".tools/source-packages/current/911_156995/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
-    "scripts/prepare_home_animators.py": "96862e65ed557cf6e653f58f37aea4eb484c11f0a0366a8b99a578edce901b00",
+    "scripts/prepare_home_animators.py": "52738f4e732714f5c92efe48d17748ba12e1cea47c5c1e84895a46964f0b9e69",
     "scripts/prepare_battle_game_animators.py": "68ffa1f9bfcec17d4293588b66cec1d085edb903f103ad5a3d884e0f3cc16d53",
     "unity/Assets/Game/Resources/Home/forced-story-actions.json": "33be3a1f34e1bc141b44d81bf3f703e2df15d0925a70aa6bfc6f4f80202358c6",
-    "assets/reference/character-creation/home-forced-story-actions-source-manifest.json": "95378e7b7cffe6d09de14846ed6ec81eb6d34895ef8a01b9ebec4fe68e1afb68"
+    "assets/reference/character-creation/home-forced-story-actions-source-manifest.json": "95378e7b7cffe6d09de14846ed6ec81eb6d34895ef8a01b9ebec4fe68e1afb68",
+    "unity/Assets/Game/Resources/Home/Decoration/actor-actions.json": "cd29ba15448ab1b5cb5095475e3e55e917aba30098fe3295def06b8d5dd9d8b5",
+    "assets/reference/home-decoration-actor-actions-source-manifest.json": "1a2d43a189d215cf3c852e166f9eb203931bfa7ec5d83dc14ce86080731fde25"
   },
   "native_receipt": {
     "path": ".tools/source-packages/current/911_156995/native-conversion/native-export-source-manifest.json",
@@ -345,6 +347,13 @@
     }
   },
   "forced_motions": {
+    "home/idle_01": {
+      "resource": "Home/NativeAnimators/Male_1/Anim/home_idle_01",
+      "path": "unity/Assets/Official/Home/NativeAnimators/Resources/Home/NativeAnimators/Male_1/Anim/home_idle_01.anim",
+      "guid": "90662ca57a53e12ba8369b6fd873019a",
+      "duration": 2.6666667461395264,
+      "loop": true
+    },
     "home/wakeUp_01": {
       "resource": "Home/NativeAnimators/Male_1/Anim/home_wakeUp_01",
       "path": "unity/Assets/Official/Home/NativeAnimators/Resources/Home/NativeAnimators/Male_1/Anim/home_wakeUp_01.anim",
