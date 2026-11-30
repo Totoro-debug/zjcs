@@ -181,6 +181,7 @@ namespace Zjcs.Editor
             var standalone = UnityEditor.Build.NamedBuildTarget.Standalone;
             var previousBackend = PlayerSettings.GetScriptingBackend(standalone);
             BuildReport report;
+            NativeResourcePacks.NativeResourcePackBuild resourcePacks = null;
             Application.logMessageReceived += observe;
             try
             {
@@ -191,11 +192,16 @@ namespace Zjcs.Editor
                 string workspace = Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR");
                 byte[] uiPack = string.IsNullOrEmpty(workspace) ? null : Skills.OfficialSkillUiPackBuild.PrepareForDelivery(workspace);
                 OfficialBattleWwisePackageBuild.Validate();
+                if (Environment.GetEnvironmentVariable("ZJCS_NATIVE_RESOURCE_PACKS") == "1") {
+                    resourcePacks = NativeResourcePacks.NativeResourcePackBuild.Prepare(workspace);
+                    resourcePacks.ExcludeFromPlayer();
+                }
                 report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
                 {
                     scenes = scenes,
                     locationPathName = destination,
                     target = BuildTarget.StandaloneWindows64,
+                    assetBundleManifestPath = resourcePacks?.BundleManifestPath,
                     options = Environment.GetEnvironmentVariable("ZJCS_CLEAN_BUILD_CACHE") == "1"
                         ? BuildOptions.CleanBuildCache : BuildOptions.None
                 });
@@ -203,12 +209,17 @@ namespace Zjcs.Editor
                     Skills.OfficialSkillUiPackBuild.Deliver(uiPack, destination);
                 if (report != null && report.summary.result == BuildResult.Succeeded)
                     OfficialBattleWwisePackageBuild.Deliver(destination);
+                if (report != null && report.summary.result == BuildResult.Succeeded)
+                    resourcePacks?.Deliver(destination);
             }
             finally
             {
-                Application.logMessageReceived -= observe;
-                Skills.OfficialSkillRuntimeShaderBuild.Restore();
-                PlayerSettings.SetScriptingBackend(standalone, previousBackend);
+                try { resourcePacks?.Dispose(); }
+                finally {
+                    Application.logMessageReceived -= observe;
+                    Skills.OfficialSkillRuntimeShaderBuild.Restore();
+                    PlayerSettings.SetScriptingBackend(standalone, previousBackend);
+                }
             }
             if (report == null || report.summary.result != BuildResult.Succeeded || report.summary.totalErrors != 0 || errors != 0)
                 throw new BuildFailedException("Unity Windows game build failed; inspect the Editor log. " + firstError);
