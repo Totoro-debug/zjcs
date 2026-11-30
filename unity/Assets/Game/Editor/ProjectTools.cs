@@ -186,6 +186,8 @@ namespace Zjcs.Editor
             try
             {
                 PlayerSettings.SetScriptingBackend(standalone, ScriptingImplementation.Mono2x);
+                // Recover before source validation reads temporarily staged assets.
+                NativeResourcePacks.NativeResourcePackBuild.RecoverInterruptedBuild();
                 Combat.OfficialBattleSourceValidation.Run();
                 OfficialSparseShaderVariants.ValidateProgramDomains();
                 Skills.OfficialSkillRuntimeShaderBuild.Prepare();

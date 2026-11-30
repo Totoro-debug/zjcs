@@ -49,6 +49,13 @@ namespace Zjcs.Editor.NativeResourcePacks
             owner.Build(); return owner;
         }
 
+        public static void RecoverInterruptedBuild()
+        {
+            string workspace = Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR");
+            if (!string.IsNullOrEmpty(workspace) && File.Exists(Path.Combine(workspace, StateName)))
+                using (new NativeResourcePackBuild(workspace)) { }
+        }
+
         private void Build()
         {
             var files = AssetDatabase.GetAllAssetPaths().Where(path => (path.StartsWith("Assets/", StringComparison.Ordinal)
