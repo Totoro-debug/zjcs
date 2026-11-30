@@ -1,6 +1,7 @@
 param(
     [Parameter(Mandatory)][string]$ProjectPath,
-    [string]$Editor = 'D:/Tool/Unity/Editor/Unity.exe'
+    [string]$Editor = 'D:/Tool/Unity/Editor/Unity.exe',
+    [string]$CurrentHouseStage
 )
 $ErrorActionPreference = 'Stop'
 $repository = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
@@ -15,6 +16,30 @@ if (@(Get-CimInstance Win32_Process -Filter "Name='Unity.exe'" | Where-Object {
 }).Count -ne 0) { throw 'Do not stage into a running Unity project.' }
 $work = Join-Path $validationBase ('home-model-environment-' + [Guid]::NewGuid().ToString('N'))
 [void](New-Item -ItemType Directory -Path $work)
+if ($CurrentHouseStage) {
+    $stagePath = [IO.Path]::GetFullPath($CurrentHouseStage)
+    if (-not $stagePath.StartsWith($validationBase + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) {
+        throw 'Select a staged current-house receipt below output/validation.'
+    }
+    $stage = Get-Content -LiteralPath $stagePath -Raw | ConvertFrom-Json
+    if ($stage.manifest -ne '911_156995' -or @($stage.prefabs).Count -ne 6) { throw 'Expected all six selected official house themes.' }
+    $stagedFolder = [IO.Path]::GetFullPath((Join-Path $repository $stage.staged_folder))
+    if (-not $stagedFolder.StartsWith((Split-Path $stagePath) + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) {
+        throw 'Staged house resources must belong to the selected validation workspace.'
+    }
+    $houseRoot = Join-Path $project 'Assets/Official/Home/House/Current'
+    foreach ($entry in $stage.outputs.PSObject.Properties) {
+        $source = [IO.Path]::GetFullPath((Join-Path $stagedFolder $entry.Name))
+        $target = [IO.Path]::GetFullPath((Join-Path $houseRoot $entry.Name))
+        if (-not $source.StartsWith($stagedFolder + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase) -or
+            -not $target.StartsWith($houseRoot + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase) -or
+            (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash.ToLowerInvariant() -ne $entry.Value) {
+            throw ('Current house output differs: ' + $entry.Name)
+        }
+        [void](New-Item -ItemType Directory -Path (Split-Path $target) -Force)
+        Copy-Item -LiteralPath $source -Destination $target -Force
+    }
+} else {
 foreach ($name in @('home-model-environment', 'home-house-native', 'home-relations', 'home-entity-runtime', 'home-entity-creation', 'home-entity-bindings')) {
     $receipt = Get-Content -LiteralPath (Join-Path $repository ('assets/reference/' + $name + '-source-manifest.json')) -Raw | ConvertFrom-Json
     foreach ($entry in $receipt.outputs.PSObject.Properties) {
@@ -28,9 +53,12 @@ foreach ($name in @('home-model-environment', 'home-house-native', 'home-relatio
         Copy-Item -LiteralPath $source -Destination $target -Force
     }
 }
+}
 $fixture = Join-Path $project 'Assets/Editor/HomeModelEnvironmentValidation'
 [void](New-Item -ItemType Directory -Path $fixture -Force)
-Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_model_environment_validation.cs') -Destination (Join-Path $fixture 'HomeModelEnvironmentValidation.cs') -Force
+$fixtureText = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'fixtures/home_model_environment_validation.cs'))
+if ($CurrentHouseStage) { $fixtureText = $fixtureText.Replace('Assets/Official/Home/House/Native/House.prefab', 'Assets/Official/Home/House/Current/House.prefab') }
+[IO.File]::WriteAllText((Join-Path $fixture 'HomeModelEnvironmentValidation.cs'), $fixtureText, [Text.UTF8Encoding]::new($false))
 @{ name = 'HomeModelEnvironmentValidation'; includePlatforms = @('Editor'); references = @(
     'Zjcs.Official.HomeModelEnvironment', 'Zjcs.Official.HomeEnvironmentTime', 'Zjcs.Official.HomeRelations',
     'Zjcs.Official.HomeEntityRuntime', 'Zjcs.Official.HomeEntityBindings', 'Zjcs.Official.HomeEntityCreation',
@@ -38,6 +66,7 @@ Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_model_environment
 ) } | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $fixture 'HomeModelEnvironmentValidation.asmdef') -Encoding utf8
 $env:ZJCS_HOME_MODEL_ENVIRONMENT_PROJECT = $project
 $env:ZJCS_HOME_MODEL_ENVIRONMENT_OUTPUT = $work
+$env:ZJCS_HOME_CURRENT_HOUSE_VARIANTS = if ($CurrentHouseStage) { '1' } else { $null }
 . (Join-Path $PSScriptRoot 'unity_internal_display.ps1')
 $log = Join-Path $work 'unity.log'
 $process = Start-UnityOnInternalDisplay -Editor $Editor -ArgumentList @(

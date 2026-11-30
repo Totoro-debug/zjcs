@@ -128,8 +128,10 @@ public static class HomeModelEnvironmentValidation
         Require(prefab, "Complete original default-house prefab is installed");
         var stage = Root("NativeDefaultHouseStage"); var house = Object.Instantiate(prefab, stage.transform, false);
         var components = house.GetComponentsInChildren<Component>(true);
+        int expectedScripts = Environment.GetEnvironmentVariable("ZJCS_HOME_CURRENT_HOUSE_VARIANTS") == "1" ? 38 : 32;
         Require(components.All(value => value) && house.GetComponentsInChildren<Transform>(true).Length == 98 &&
-            house.GetComponentsInChildren<MonoBehaviour>(true).Length == 32, "All original 98 transforms and 32 script components retain native bindings");
+            house.GetComponentsInChildren<MonoBehaviour>(true).Length == expectedScripts,
+            "All original 98 transforms and native script components retain bindings, including current Spine bridges when selected");
         var lights = house.GetComponentInChildren<HomeLightController>(true); var clock = house.GetComponentInChildren<HomeTimeDriveClock>(true);
         var relations = new HomeRelationManager();
         foreach (var relation in house.GetComponentsInChildren<HomeMutex>(true)) relation.InjectRelationManager = relations;
@@ -213,6 +215,60 @@ public static class HomeModelEnvironmentValidation
             "Original re-enable immediately applies current behavior after Start");
         Object.Destroy(stage); yield return null; yield return null;
         Require(services.Subscribers == 0 && !house, "Native house destruction disposes its original notification lifetime");
+        if (Environment.GetEnvironmentVariable("ZJCS_HOME_CURRENT_HOUSE_VARIANTS") == "1") {
+            var variants = CheckHouseVariants(payload);
+            while (variants.MoveNext()) yield return variants.Current;
+        }
+    }
+
+    static IEnumerator CheckHouseVariants(HomeModelEnvironmentCatalog.Payload payload)
+    {
+        foreach (string name in new[] { "House", "HouseChristmas", "HouseChineseStyle", "House1stAnniversary", "HouseChineseOdyssey", "HouseHalloween" }) {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Official/Home/House/Current/" + name + ".prefab");
+            Require(prefab && prefab.GetComponentsInChildren<Component>(true).All(value => value), name + ": complete native prefab has no missing component bindings");
+            var stage = Root("CurrentHouseTheme_" + name);
+            var house = Object.Instantiate(prefab, stage.transform, false);
+            var relations = new HomeRelationManager();
+            foreach (var relation in house.GetComponentsInChildren<HomeMutex>(true)) relation.InjectRelationManager = relations;
+            var services = new Services(payload) { Time = Moment(0), Behaviour = "Idle", Delta = 0 };
+            var facade = new FurnitureFacade();
+            foreach (var type in new[] { EFurniture.Desk, EFurniture.DiningTable })
+                facade.Lights[type] = Root(name + "_ExplicitFurnitureLightFixture_" + type);
+            var lights = house.GetComponentsInChildren<HomeLightController>(true).Single();
+            lights.Services = services; lights.HomeEntityManager = facade;
+            var clocks = house.GetComponentsInChildren<HomeTimeDriveClock>(true);
+            foreach (var clock in clocks) clock.Services = services;
+            var slots = house.GetComponent<HomeSlotEntityData>();
+            Require(slots && slots.FurnitureDict.Count == 5 && slots.FurnitureDict.Values.All(value => value),
+                name + ": all five original interior furniture slots remain bound");
+            Require(house.GetComponent<HomeEntityDataProvider>() && house.GetComponentInChildren<HomeEntityNodeRegister>(true),
+                name + ": original actor data and keyed furniture binding registry remain present");
+            stage.SetActive(true); yield return null; yield return null;
+            Require(services.Subscribers == 1 && facade.Queries.Count == 2, name + ": owner subscribes once and resolves both original furniture light keys");
+            var skeletons = house.GetComponentsInChildren<SkeletonAnimation>(true);
+            Require(skeletons.All(value => value.valid && value.state != null), name + ": original Spine resources initialize");
+            Capture(house, "current-" + name + "-night.png");
+            services.Time = Moment(6); services.Publish(BehaviourActTiming.EnterEnd, true);
+            AssertStates(lights, Array.Empty<string>(), name + ": original daytime schedule disables the authored lights");
+            Capture(house, "current-" + name + "-day.png");
+            services.Time = Moment(23); services.Behaviour = "Sleep"; services.Publish(BehaviourActTiming.EnterEnd, true);
+            AssertStates(lights, Array.Empty<string>(), name + ": original sleep override disables room and furniture lights");
+            services.Time = Moment(18); services.Behaviour = "Eat"; services.Publish(BehaviourActTiming.EnterEnd, true);
+            Require(LightStates(lights)["DiningTableLight"] && facade.Lights[EFurniture.DiningTable].activeSelf,
+                name + ": eating behavior enables the resolved dining-table light");
+            foreach (var clock in clocks) {
+                clock.gameObject.SendMessage("Update", SendMessageOptions.RequireReceiver);
+                var models = Field<List<SkeletonAnimation>>(clock, "mSkeletonAnimationList");
+                float progress = services.Time.GetDayProgress(services.TimeConfiguration);
+                Require(models.Count > 0 && models.All(value => value.valid && value.state.GetCurrent(0) != null &&
+                    Near(value.state.GetCurrent(0).TrackTime, progress * value.state.GetCurrent(0).Animation.Duration)),
+                    name + ": authored clocks sample the actual home time");
+            }
+            Object.Destroy(stage); yield return null; yield return null;
+            Require(services.Subscribers == 0 && !house, name + ": theme destruction releases the owner subscription");
+            foreach (var light in facade.Lights.Values) if (light) Object.Destroy(light);
+            yield return null;
+        }
     }
 
     sealed class Lease : IDisposable { Action action; public Lease(Action value) { action = value; } public void Dispose() { var value = action; action = null; value?.Invoke(); } }
