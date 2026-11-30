@@ -29,7 +29,9 @@ namespace Zjcs.Offline.ProfessionUI
             if (!animator || animator.gameObject != gameObject)
                 throw new ArgumentException("Bind the original player model's own Animator.", nameof(animator));
             settings.ValidatePlayerPlayback(homeHierarchy);
-            playerPlayback = new ProfessionNativeScenePlayerPlayback(animator);
+            // Home action graphs can bind one original carrier to either sex.
+            // Preserve its Animator clock and the target skeleton's own duration.
+            playerPlayback = new ProfessionNativeScenePlayerPlayback(animator, allowOriginalCarrierDuration: homeHierarchy);
             animatorPose = playerPlayback.Pose;
             ClearAnimatorNotification();
         }

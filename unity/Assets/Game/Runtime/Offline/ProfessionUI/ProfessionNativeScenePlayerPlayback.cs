@@ -12,10 +12,11 @@ namespace Zjcs.Offline.ProfessionUI
         internal float DeltaTime;
         internal float PhysicsTime => physics?.PhysicsTime ?? 0;
 
-        internal ProfessionNativeScenePlayerPlayback(Animator animator)
+        internal ProfessionNativeScenePlayerPlayback(Animator animator, bool allowOriginalCarrierDuration = false)
         {
             Pose = new ProfessionNativeAnimatorPose(animator,
-                Solve, SolveMix, originalBezierSegments: true);
+                Solve, SolveMix, originalBezierSegments: true,
+                allowOriginalCarrierDuration: allowOriginalCarrierDuration);
         }
 
         internal void ApplySetup(ProfessionNativeAppearanceSkeleton state)

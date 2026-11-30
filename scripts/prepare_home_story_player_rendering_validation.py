@@ -188,6 +188,7 @@ def prepare(work, additional_roots=()):
             name = relative.split('/Resources/', 1)[1].rsplit('.', 1)[0]
             resources[name] = None if name in resources and resources[name] != path else path
     names = ['Home/NativePlayer/assets', 'Combat/SceneAppearance/PlayerModel_Game',
+        'Home/ActorGraphs/animation-clips',
         'Combat/SceneCharacters/appearance-resources', 'ProfessionUI/scene-weapon-sources',
         'Combat/Weapons/texture-resources', 'Combat/SceneAppearance/AppearanceConfig',
         'Combat/SceneAppearance/AppearanceAnimNameCombineRule', 'Combat/SceneAppearance/appearance-tables',
@@ -197,6 +198,14 @@ def prepare(work, additional_roots=()):
     if any(not resources[name] for name in names):
         raise ValueError('Ambiguous required native player resource')
     pending = [resources[name] for name in names]
+    clip_path = ROOT / 'unity/Assets/Game/Resources/Home/ActorGraphs/animation-clips.json'
+    clip_proof = json.loads((ROOT / 'assets/reference/home-actor-animation-clips-source-manifest.json').read_bytes())
+    if clip_proof['manifest'] != '911_156995':
+        raise ValueError('Original actor animation clip source changed')
+    for relative, digest in clip_proof['outputs'].items():
+        if sha(ROOT / relative) != digest:
+            raise ValueError('Original actor animation clip output changed: ' + relative)
+    pending.extend(ROOT / binding['path'] for binding in json.loads(clip_path.read_bytes())['clips'].values())
     visited, copied = set(), {}
     while pending:
         source = pending.pop()

@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Newtonsoft.Json.Linq;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -45,7 +46,7 @@ public static class HomeStoryPlayerRenderingValidation
     {
         SessionState.SetBool(Key, false);
         if (error != null) Debug.LogException(error);
-        else Debug.Log("HOME_STORY_PLAYER_RENDERING_PASSED: both saved unpromoted bodies use the original Home hierarchy and shared native renderer; prone/wake rendering, controller refresh and formal Game actor coexistence.");
+        else Debug.Log("HOME_STORY_PLAYER_RENDERING_PASSED: both saved unpromoted bodies use the original Home hierarchy and shared native renderer; prone/wake and original graph sleep/stair rendering, controller refresh and formal Game actor coexistence.");
         EditorApplication.Exit(error == null ? 0 : 1);
     }
 }
@@ -159,6 +160,36 @@ public sealed class HomeStoryPlayerRenderingRunner : MonoBehaviour
             Require(actor.Animator.runtimeAnimatorController.animationClips.Any(clip => clip && clip.name == "home/wakeUp_02")
                 && actor.Animator.runtimeAnimatorController.animationClips.Any(clip => clip && clip.name == "home/wakeUp_01"),
                 "Original forced-motion overrides survive appearance refresh");
+            var graphBindings=JObject.Parse(Resources.Load<TextAsset>("Home/ActorGraphs/animation-clips").text);
+            var wanted=new[]{"home/sleep_01","home/sleep_02","home/sleep_03","home/sleep_04","home/sleep_05","home/climbStairs_02"};
+            foreach(string name in wanted) {
+                var motion=((JObject)graphBindings["clips"]).Properties().Select(value=>value.Value)
+                    .Single(value=>(string)value["name"]==name && ((string)value["resource"]).Contains("/Male_1/"));
+                var clip=Resources.Load<AnimationClip>((string)motion["resource"]);
+                Require(clip && actor.TryPlayClip(clip),"Actual original graph clip binds directly to the shared actor: "+name);
+                actor.FlushTrigger();
+                actor.Animator.Update(Mathf.Min(.25f,clip.length*.5f));actor.Renderer.UpdateAnimationAndMesh();
+                yield return null;
+                Bounds bounds=VisibleBounds(actor.Root);
+                camera.orthographicSize=Mathf.Max(bounds.extents.y*1.25f,bounds.extents.x/camera.aspect*1.25f);
+                camera.transform.position=new Vector3(bounds.center.x,bounds.center.y,-10);
+                Require(actor.Animator.GetCurrentAnimatorClipInfo(0).Concat(actor.Animator.GetNextAnimatorClipInfo(0))
+                    .Any(value=>value.clip==clip),"Actual actor controller plays the exact graph clip object: "+name);
+                var applied = actor.Renderer.ApplyAnimatorPose();
+                var motionFrame = applied.Current.Clip == clip ? applied.Current : applied.Incoming.Value;
+                var motionState = applied.Current.Clip == clip ? actor.Animator.GetCurrentAnimatorStateInfo(0)
+                    : actor.Animator.GetNextAnimatorStateInfo(0);
+                Require(Mathf.Abs(motionFrame.MotionTime - motionState.normalizedTime * clip.length) < .00001f,
+                    "Original graph carrier keeps its actual Animator clock without stretching the skeleton");
+                if (sex == 1 && name == "home/climbStairs_02")
+                    Require(Mathf.Abs(motionFrame.Animation.Duration - clip.length) > .9f,
+                        "The female skeleton retains its own longer motion under the exact original graph carrier");
+                Capture(camera,target,Path.Combine(work,"home-"+sex+"-"+name.Replace('/','_')+".png"));
+                player.RefreshAppearance();
+                Require(actor.Animator.runtimeAnimatorController.animationClips.Contains(clip),"Graph clip survives native appearance refresh");
+            }
+            Require(actor.TryPlayAnimation("idle"),"Actual graph animation trigger reaches the shared actor");
+            actor.FlushTrigger();
             // Original onboarding reaches a map only after choosing its weapon.
             var mapPlayer = JsonUtility.FromJson<OfflinePlayerProgress>(JsonUtility.ToJson(profile.Save.Player));
             mapPlayer.InitialWeaponType = sex == 0 ? 200 : 201;

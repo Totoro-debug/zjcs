@@ -62,6 +62,7 @@ def build(work):
          OFFLINE / 'OfflineProfessionBattlePlayerResources.cs', OFFLINE / 'OfflineProfessionScenePlayerBindings.cs',
          OFFLINE / 'OfflineProfessionAppearanceBindings.cs',
          OFFLINE / 'ProfessionNativeSceneRenderer.cs', OFFLINE / 'ProfessionNativeSceneRenderer.Animator.cs',
+         OFFLINE / 'ProfessionNativeScenePlayerPlayback.cs', OFFLINE / 'ProfessionNativeAnimatorPose.cs',
          OFFLINE / 'ProfessionNativeSceneRendererSettings.cs', mesh_script)}
     for path in {*scripts.values(), mesh_script, *own}:
         inputs[path.relative_to(ROOT).as_posix()] = sha(path.read_bytes())

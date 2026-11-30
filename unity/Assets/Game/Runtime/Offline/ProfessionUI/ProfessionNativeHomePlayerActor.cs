@@ -74,10 +74,26 @@ namespace Zjcs.Offline.ProfessionUI
         {
             if (disposed) throw new ObjectDisposedException(nameof(ProfessionNativeHomePlayerActor));
             AnimationClip clip = assets.Motion(name);
+            if (!TryPlayClip(clip)) throw new InvalidOperationException("The original Home animator is unavailable.");
+        }
+
+        public bool TryPlayClip(AnimationClip clip)
+        {
+            if (disposed) throw new ObjectDisposedException(nameof(ProfessionNativeHomePlayerActor));
+            if (!Animator) return false;
             string key = clip.isLooping ? "HomeLoop" : "HomeOnce";
             overrides[key] = clip;
             ((AnimatorOverrideController)Animator.runtimeAnimatorController)[key] = clip;
             pendingTrigger = key;
+            return true;
+        }
+
+        public bool TryPlayAnimation(string trigger)
+        {
+            if (disposed) throw new ObjectDisposedException(nameof(ProfessionNativeHomePlayerActor));
+            if (!Animator) return false;
+            pendingTrigger = trigger;
+            return true;
         }
 
         public void FlushTrigger()
