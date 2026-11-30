@@ -164,6 +164,8 @@ public sealed partial class InitialMainlineHomeRunner : MonoBehaviour
         {
             home.enabled = false;
             yield return CheckNativeEquipmentList();
+            if (Environment.GetEnvironmentVariable("ZJCS_EQUIPMENT_ICON_SERVICES") == "1")
+                yield return CheckEquipmentIconServices();
             yield break;
         }
         var actor = home.HomePlayerTransform;
