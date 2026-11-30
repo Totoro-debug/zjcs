@@ -58,6 +58,8 @@ namespace Zjcs.Editor.CharacterCreation
 
         public static void RunLayouts()
         {
+            Type.GetType("HomeNativePlayerValidation, Zjcs.HomeNativePlayerValidation", true)
+                .GetMethod("ConfigureNativeFrame", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, null);
             Run(false);
             SessionState.SetBool(LayoutOnlyKey, true);
         }
@@ -400,6 +402,11 @@ namespace Zjcs.Editor.CharacterCreation
                 "Character creation has no active UI input module.");
             Require(EventSystem.current.currentSelectedGameObject == name.gameObject && name.isFocused,
                 "Opening the name page did not focus the character name input.");
+            Transform randomName = Deep(Panel(controller).transform, "RandomNameBtn");
+            Require(randomName != null && !randomName.gameObject.activeSelf,
+                "The selected original prefab keeps its random-name button disabled.");
+            Require(string.IsNullOrEmpty(name.text),
+                "The official enabled-custom-name branch does not auto-generate a name.");
             name.ProcessEvent(new Event { type = EventType.KeyDown, character = '测' });
             Require(name.text == "测", "A simulated keyboard character was not accepted by the name input.");
             object nameDraft = Field(controller, "draft").GetValue(controller);

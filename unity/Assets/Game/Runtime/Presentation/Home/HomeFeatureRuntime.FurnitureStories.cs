@@ -448,7 +448,7 @@ namespace Zjcs.Presentation.Home
                 {
                     if (home.hud?.CanvasTransform == null)
                         throw new InvalidOperationException("Home canvas is unavailable for story mask.");
-                    maskHost = NativeStoryMaskHost.Create(home.hud.CanvasTransform);
+                    maskHost = NativeStoryMaskHost.Create(home.hud.CanvasTransform, LocalizeStoryMask);
                     home.hud.SetStoryUiPreserved(maskHost.gameObject, true);
                 }
                 return maskHost;

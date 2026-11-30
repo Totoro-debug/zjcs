@@ -10,7 +10,7 @@ import prepare_story_ui_registrations as extraction
 
 OUTPUT = ROOT / 'unity/Assets/Game/Resources/StoryUI/initial-character-registrations.json'
 RECEIPT = ROOT / 'assets/reference/character-creation/initial-character-story-nodes-source-manifest.json'
-NAMES = ('PublicBottomBar', 'CharacterPanel', 'CharacterPanelSkillPanel')
+NAMES = ('PublicBottomBar', 'CharacterPanel', 'CharacterPanelSkillPanel', 'SkillPanelSkillDetailDialog')
 
 
 def prepare():

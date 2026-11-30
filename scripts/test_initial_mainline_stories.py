@@ -195,13 +195,36 @@ class InitialMainlineSourceTests(unittest.TestCase):
                 self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
         source = json.loads((ROOT / 'unity/Assets/Game/Resources/StoryUI/initial-character-registrations.json').read_bytes())
         prefabs = {row['Name']: row for row in source['Prefabs']}
-        self.assertEqual(set(prefabs), {'PublicBottomBar', 'CharacterPanel', 'CharacterPanelSkillPanel'})
+        self.assertEqual(set(prefabs), {'PublicBottomBar', 'CharacterPanel', 'CharacterPanelSkillPanel',
+                                       'SkillPanelSkillDetailDialog'})
         for prefab, key in [('PublicBottomBar', 'PublicBottomBar.CharacterTabItem'),
                             ('PublicBottomBar', 'PublicBottomBar.MapTabItem'),
                             ('CharacterPanel', 'CharacterPanel.WeaponBtn'),
-                            ('CharacterPanelSkillPanel', 'CharacterPanelSkillPanel.CloseBtn_dark')]:
+                            ('CharacterPanelSkillPanel', 'CharacterPanelSkillPanel.CloseBtn_dark'),
+                            ('SkillPanelSkillDetailDialog', 'SkillDetailDialogPanel.EquipBtn')]:
             row, = [row for row in prefabs[prefab]['Registrations'] if key in row['Keys']]
             self.assertTrue(row['Nodes'][row['Keys'].index(key)].startswith('/' + prefab))
+
+    def test_original_mask_hint_localization(self):
+        receipt = json.loads((ROOT / 'assets/reference/character-creation/initial-mask-hints-source-manifest.json').read_bytes())
+        self.assertEqual(receipt['manifest'], json.loads((ROOT / 'official-source.json').read_bytes())['active'])
+        for path, digest in {**receipt['inputs'], **receipt['official_sources'], **receipt['outputs']}.items():
+            with self.subTest(path=path):
+                self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
+        keys = set()
+        def visit(value):
+            if isinstance(value, dict):
+                if value.get('TipUIKeyId', 0):
+                    keys.add('story_tip_' + str(value['TipUIKeyId']))
+                for child in value.values():
+                    visit(child)
+            elif isinstance(value, list):
+                for child in value:
+                    visit(child)
+        visit(self.data['graphs'])
+        hints = json.loads((ROOT / 'unity/Assets/Game/Resources/StoryUI/initial-mask-hints.json').read_bytes())
+        self.assertEqual({row['Key'] for row in hints['Entries']}, keys)
+        self.assertTrue(all(row['Text'] and row['Text'] != row['Key'] for row in hints['Entries']))
 
     def test_native_empty_equipment_icon(self):
         proof = json.loads((ROOT / 'assets/reference/character-creation/initial-equipment-icons-source-manifest.json').read_bytes())

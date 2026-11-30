@@ -36,7 +36,9 @@ def record(work):
     sources += [code / 'common-source/Common' / (name + '.cs') for name in (
         'SubRank', 'EFurniture', 'PlayerGetRandomNameRequest', 'RandomNameInfoParser',
         'RandomNameDataOfUseType', 'RandomNameInfoResult', 'RandomNameGroupAndWeight',
-        'RandomNameUseType', 'RandomNamePosType', 'WeightRandomSelector')]
+        'RandomNameUseType', 'RandomNamePosType', 'WeightRandomSelector',
+        'PlayerHangUpFurnitureExt', 'NoneCondition', 'PlayerData', 'PlayerItemData',
+        'PlayerItemManagerExt', 'ItemEffectAutoIncrease', 'ItemParamAutoIncrease')]
     for name in constructors.sources:
         candidate = code / 'common-source/Common' / (name + '.cs')
         if not candidate.is_file():

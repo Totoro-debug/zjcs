@@ -325,20 +325,10 @@ namespace Zjcs.Offline.Home
             hasSelectedFurniture = hasFurniture;
         }
 
-        public bool IsDefaultFurniture(int type)
-        {
-            HomeFurnitureRecord record = FurnitureOf(type);
-            return record != null
-                && IsOpenCondition(record.unlock)
-                && IsOpenCondition(record.repairNotice)
-                && (record.repairCost == null || record.repairCost.Length == 0);
-        }
-
-        public bool HasFurniture(int type, bool savedOwnership) => (hasSelectedFurniture != null
-            ? hasSelectedFurniture(type) : savedOwnership) || IsDefaultFurniture(type);
-
-        private static bool IsOpenCondition(HomeConditionNode node) => node == null
-            || node._type == "NoneCondition" || node._type == "AlwaysCondition";
+        // PlayerHangUpFurnitureExt.HasFurniture checks the furniture item;
+        // open repair conditions and an empty price do not grant ownership.
+        public bool HasFurniture(int type, bool savedOwnership) => hasSelectedFurniture != null
+            ? hasSelectedFurniture(type) : FurnitureClassId(type) <= 0 || savedOwnership;
 
         public HomeRulesData Data { get; }
         public HomeRewardTypesData Rewards { get; }

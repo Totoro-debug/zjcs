@@ -54,7 +54,7 @@ public static class InitialMainlineHomeValidation
         // restriction and non-focusing Game View creation.
         Type.GetType("HomeNativePlayerValidation, Zjcs.HomeNativePlayerValidation", true)
             .GetMethod("ConfigureNativeFrame", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, null);
-        SessionState.SetFloat(Key + ".deadline", (float)EditorApplication.timeSinceStartup + 600);
+        SessionState.SetFloat(Key + ".deadline", (float)EditorApplication.timeSinceStartup + 900);
         SessionState.SetBool(Key, true);
         EditorApplication.EnterPlaymode();
     }
@@ -156,10 +156,21 @@ public sealed partial class InitialMainlineHomeRunner : MonoBehaviour
         draft.name = "初始剧情测试";
         Require(creation.TryCreateCharacter(slot, draft, out string error), error);
         bool popupProbe = Environment.GetEnvironmentVariable("ZJCS_INITIAL_MAINLINE_POPUP_FIXTURE") == "1";
-        if (popupProbe) Require(creation.TrySetInitialWeapon(slot, 200, out error), error);
+        bool skillProbe = Environment.GetEnvironmentVariable("ZJCS_INITIAL_SKILL_GUIDE") == "1";
+        if (popupProbe || skillProbe) Require(creation.TrySetInitialWeapon(slot, 200, out error), error);
         scenePointer = new NativePointer();
         home = HomeFeatureRuntime.BeginWithNativePointer(slot, saves, null, scenePointer);
+        Require(home.Profile.Save.Player.Level == 1 && home.Profile.Save.Player.SubRank == 1,
+            "New characters retain the original PlayerData level and subrank defaults.");
+        Require(home.Profile.Save.Player.Inventory.Single(value => value.ItemId == 57).Count == 0,
+            "A new character has no invented stamina grant.");
         if (!Object.FindObjectOfType<AudioListener>()) home.Scene.Camera.gameObject.AddComponent<AudioListener>();
+        if (skillProbe)
+        {
+            home.enabled = false;
+            yield return CheckStandaloneSkillGuide();
+            yield break;
+        }
         if (Environment.GetEnvironmentVariable("ZJCS_NATIVE_EQUIPMENT_LIST") == "1")
         {
             home.enabled = false;
@@ -269,11 +280,12 @@ public sealed partial class InitialMainlineHomeRunner : MonoBehaviour
     {
         var catalog = Zjcs.Offline.Home.HomeTutorialCatalog.LoadInitialMainline();
         var guide = catalog.Guides.Single(value => value.name == "RepaireFurniture2");
-        float deadline = Time.realtimeSinceStartup + 180;
+        float deadline = Time.realtimeSinceStartup + 360;
         float nextInput = 0;
         string lastNode = null;
         bool npcCaptured = false, insideNpcCaptured = false;
         var clickedGuidedButtons = new HashSet<string>();
+        var capturedWindows = new HashSet<int>();
         while (!runner.IsGuideCompleted(guide.name) && Time.realtimeSinceStartup < deadline)
         {
             Require(!runner.IsBlocked, runner.LastError);
@@ -307,8 +319,16 @@ public sealed partial class InitialMainlineHomeRunner : MonoBehaviour
                 var next = controls.FirstOrDefault(value => value.name == "NextBtn" && value.isActiveAndEnabled && value.interactable);
                 var option = home.Hud.CanvasTransform.GetComponentsInChildren<MonoBehaviour>()
                     .FirstOrDefault(value => value && value.isActiveAndEnabled && value.GetType().Name == "OptionTalkDialogItem");
+                var repaired = Object.FindObjectOfType<Zjcs.Official.HomeUI.FurnitureRepairedNotifyDialog>();
                 if (option) ClickObject(option.gameObject);
                 else if (next) Click(next);
+                else if (repaired && repaired.gameObject.activeInHierarchy)
+                {
+                    if (capturedWindows.Add(-node.id))
+                        yield return Capture("initial-repair-notify-" + node.id + ".png");
+                    var close = repaired.GetComponentInChildren<CloseWindowBtn>();
+                    if (close) ClickObject(close.gameObject, true, waitForHit: true);
+                }
                 else if (node?.type == "WaitAllNoTipWindowClosedNode" && home.Hud.AnyModalOpen)
                 {
                     yield return Capture("initial-repair-close-window-" + runner.ActiveNodeId + ".png");
@@ -339,11 +359,22 @@ public sealed partial class InitialMainlineHomeRunner : MonoBehaviour
                 }
                 else if (node?.type == "RepairFurnitureNode" || node?.type == "WaitWindowOpenedNode")
                 {
+                    if (node.type == "WaitWindowOpenedNode" && capturedWindows.Add(node.id))
+                    {
+                        yield return Capture("initial-repair-window-" + node.id + ".png");
+                        Debug.Log("INITIAL_REPAIR_WINDOW_STATE " + node.id + ":modal=" + home.Hud.AnyModalOpen
+                            + ":windows=" + string.Join(",", home.Hud.CanvasTransform.GetComponentsInChildren<Transform>(true)
+                                .Where(value => value.name.Contains("Bag") || value.name.Contains("Storage"))
+                                .Select(value => value.name + "=" + value.gameObject.activeInHierarchy)));
+                    }
                     var repair = Object.FindObjectOfType<Zjcs.Official.HomeUI.FurnitureRepairDialog>()?.RepairBtn;
                     if (repair && repair.gameObject.activeInHierarchy)
                     {
                         yield return Capture("initial-repair-home-button-" + runner.ActiveNodeId + ".png");
-                        ClickObject(repair.gameObject);
+                        Require(!home.Hud.CanvasTransform.GetComponentsInChildren<TMPro.TMP_Text>()
+                            .Any(label => label.text.Contains("story_tip_")),
+                            "Original furniture repair hints render their official localized text.");
+                        ClickObject(repair.gameObject, waitForHit: true);
                     }
                     else if (!home.Hud.AnyModalOpen)
                     {
@@ -363,10 +394,17 @@ public sealed partial class InitialMainlineHomeRunner : MonoBehaviour
             }
             yield return null;
         }
+        if (!runner.IsGuideCompleted(guide.name))
+        {
+            yield return Capture("initial-repair-pending.png");
+            Debug.Log("INITIAL_REPAIR_PENDING modal=" + home.Hud.AnyModalOpen + ":windows="
+                + string.Join(",", home.Hud.CanvasTransform.GetComponentsInChildren<Zjcs.Official.WorldUI.WorldPopupWindow>()
+                    .Select(value => value.name)));
+        }
         Require(runner.IsGuideCompleted(guide.name), "Original repair story completes through native input: " + lastNode + ":" + runner.LastError);
         Require(npcCaptured, "The actual Home NPC and repair dialogue render in the formal Home.");
         Require(insideNpcCaptured, "Original NPC indoor reappearance actually renders.");
-        Require(home.HasFurnitureForSkin(10) && home.HasFurnitureForSkin(7), "The source guide retains the confirmed initially available cart and storage.");
+        Require(home.HasFurnitureForSkin(10) && home.HasFurnitureForSkin(7), "The source guide completes with the actual cart and storage ownership.");
         yield return Capture("initial-repair-home-complete.png");
     }
 

@@ -27,7 +27,7 @@ namespace Zjcs.Offline.CharacterCreation
         public const int WandInitialWeaponType = 201;
         public const int DefaultProfession = 1;
         public const int InitialProfession = 0; // Common.Profession.None, before the original promotion dialogue.
-        // Approved offline starting state: Common.SubRank.Norank (初心者).
+        // Common.PlayerData.SubRank initializes to Common.SubRank.Norank.
         public const int InitialSubRank = 1;
         private const int ChineseRegion = 0;
         private static readonly string[] AppearanceFields =
@@ -39,6 +39,13 @@ namespace Zjcs.Offline.CharacterCreation
         private readonly CharacterCreationDraftStore drafts;
         private readonly CharacterCreationAssetCatalog creationAssets;
         private readonly OfficialCharacterCatalog characterCatalog;
+        private CharacterCreationRandomNames randomNames;
+
+        public string GenerateRandomName(string bodyType)
+        {
+            if (bodyType != "male" && bodyType != "female") throw new ArgumentOutOfRangeException(nameof(bodyType));
+            return (randomNames ??= new CharacterCreationRandomNames()).Generate(bodyType == "female" ? 1 : 0);
+        }
 
         public CharacterCreationOfflineService(ProfileSlotCatalog slots,
             CharacterCreationAssetCatalog creationAssets, OfficialCharacterAssetCatalog characterAssets)

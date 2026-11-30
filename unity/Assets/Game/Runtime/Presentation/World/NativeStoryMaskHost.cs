@@ -18,7 +18,7 @@ namespace Zjcs.Presentation.World
         public event Action<GameObject> OnWindowClosed;
         public event Action<bool> OnOpeningWindowStateChanged;
 
-        public static NativeStoryMaskHost Create(Transform root)
+        public static NativeStoryMaskHost Create(Transform root, Func<string, string> localize = null)
         {
             GameObject prefab = Resources.Load<GameObject>("StoryUI/Mask/StoryMask");
             if (!prefab) throw new InvalidOperationException("Original native StoryMask is not packaged.");
@@ -35,7 +35,19 @@ namespace Zjcs.Presentation.World
             Canvas rootCanvas = root.GetComponentInParent<Canvas>();
             foreach (Canvas canvas in instance.GetComponentsInChildren<Canvas>(true))
                 canvas.worldCamera = rootCanvas ? rootCanvas.worldCamera : null;
-            host.Manager = new StoryMaskManager(instance.GetComponent<StoryMask>(), host);
+            var view = instance.GetComponent<StoryMask>();
+            host.Manager = new StoryMaskManager(view, host);
+            if (localize != null)
+            {
+                void BindLanguage(GameObject target)
+                {
+                    foreach (var label in target.GetComponentsInChildren<WorldMultiLanguageText>(true))
+                        label.Localizer = localize;
+                }
+                BindLanguage(instance);
+                var initialize = view.MaskAssetProxy.Initialize;
+                view.MaskAssetProxy.Initialize = target => { initialize(target); BindLanguage(target); };
+            }
             host.Manager.Enable();
             instance.transform.SetParent(root, false);
             Destroy(staging);

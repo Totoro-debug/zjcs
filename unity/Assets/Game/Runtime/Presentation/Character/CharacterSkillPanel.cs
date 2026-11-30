@@ -1832,6 +1832,7 @@ namespace Zjcs.Presentation.Character
             if (definition == null) return;
             CloseSkillDetail();
             detailDialog = BuildOfficialDialog("skill_panel_detail", out var dialogNodes, out var dialogButtons);
+            BindSkillDetailStoryNodes(dialogNodes);
             TMP_Text name = DialogNode(dialogNodes, "NameText")?.GetComponent<TMP_Text>();
             TMP_Text rank = DialogNode(dialogNodes, "Count")?.GetComponent<TMP_Text>();
             int ownedRank = OfflineSkillProgression.OwnedRank(progression.Player.Skills, skillId);
@@ -2140,6 +2141,7 @@ namespace Zjcs.Presentation.Character
             selectedSlot = slot;
             selectedType = listType;
             Refresh();
+            StorySkillEquipped?.Invoke();
             Changed?.Invoke();
         }
 

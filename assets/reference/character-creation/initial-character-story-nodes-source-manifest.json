@@ -2,7 +2,7 @@
   "manifest": "911_156995",
   "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
   "inputs": {
-    "scripts/prepare_initial_character_story_nodes.py": "a934b68e1c97eb78b35e312de67af16413a3365ac137e199d1307907811ba190",
+    "scripts/prepare_initial_character_story_nodes.py": "44172eff44c5d32cb8654a8e252a2582d0bfe6cb0f3310303c609b5370a03293",
     "scripts/prepare_story_ui_registrations.py": "ebcae1d1027a4a4bdac51e790d09db43d9226d037a7ed62715b7dbb51f23c383",
     "scripts/official_manifest.py": "1aae5bd86af587511466e17308719c2e6b356be4117942809c7e6ba89e2d7399",
     "scripts/official_unity_schema.py": "5cafca361f53d5fd56ef6259967c7aae7ff3118675bebb9ec941d41389d93d64",
@@ -369,10 +369,221 @@
           }
         ]
       }
+    },
+    {
+      "manifest_asset": {
+        "address": "UI/Skill/SkillPanelSkillDetailDialog.prefab",
+        "path": "Assets/Prefabs/UI/Skill/SkillPanelSkillDetailDialog.prefab",
+        "guid": "856787b688e5e784caff714ccbbdb9d1",
+        "tags": [
+          "Payd_Base"
+        ],
+        "bundle": "defaultpackage_assets_prefabs_ui_skill.bundle"
+      },
+      "native": {
+        "name": "SkillPanelSkillDetailDialog",
+        "prefab": {
+          "bundle": "defaultpackage_assets_prefabs_ui_skill.bundle",
+          "bundle_hash": "745f586e4c0692abf1e3d86f69e817b8",
+          "path_id": "-8615406401179344253",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/745f586e4c0692abf1e3d86f69e817b8.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 783160,
+          "bundle_sha256": "3abad81a2ec999f36e9bcf35a687fdfac308817ad2bc7c0fd93b50a36cb12ea5"
+        },
+        "components": [
+          {
+            "source": {
+              "bundle": "defaultpackage_assets_prefabs_ui_skill.bundle",
+              "bundle_hash": "745f586e4c0692abf1e3d86f69e817b8",
+              "path_id": "-2073392434177498493",
+              "origin": "official_cdn",
+              "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/745f586e4c0692abf1e3d86f69e817b8.bundle",
+              "manifest": "911_156995",
+              "bundle_size": 783160,
+              "bundle_sha256": "3abad81a2ec999f36e9bcf35a687fdfac308817ad2bc7c0fd93b50a36cb12ea5"
+            },
+            "raw_sha256": "dd11ee3814dccaf4f9f3347d1ffc59d0e1a5a4caa0b84087e0dc03aac0ffc99b",
+            "fields": {
+              "m_GameObject": {
+                "m_FileID": 0,
+                "m_PathID": -8615406401179344253
+              },
+              "m_Enabled": 1,
+              "m_Script": {
+                "m_FileID": 0,
+                "m_PathID": -313811669401408955
+              },
+              "m_Name": "",
+              "m_IgnoreReversedGraphics": true,
+              "m_BlockingObjects": 0,
+              "m_BlockingMask": {
+                "m_Bits": 4294967295
+              }
+            }
+          },
+          {
+            "source": {
+              "bundle": "defaultpackage_assets_prefabs_ui_skill.bundle",
+              "bundle_hash": "745f586e4c0692abf1e3d86f69e817b8",
+              "path_id": "5585633080729739907",
+              "origin": "official_cdn",
+              "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/745f586e4c0692abf1e3d86f69e817b8.bundle",
+              "manifest": "911_156995",
+              "bundle_size": 783160,
+              "bundle_sha256": "3abad81a2ec999f36e9bcf35a687fdfac308817ad2bc7c0fd93b50a36cb12ea5"
+            },
+            "raw_sha256": "0c489a891ad0191676819c6b684eb97c6434f4c0ce85327a4183065d92cbf651",
+            "fields": {
+              "m_GameObject": {
+                "m_FileID": 0,
+                "m_PathID": -8615406401179344253
+              },
+              "m_Enabled": 1,
+              "m_Script": {
+                "m_FileID": 0,
+                "m_PathID": -1020441917908962761
+              },
+              "m_Name": "",
+              "mShowClip": {
+                "m_FileID": 11,
+                "m_PathID": -1795106007289147885
+              },
+              "mHideClip": {
+                "m_FileID": 11,
+                "m_PathID": -4017949286549292378
+              },
+              "mLoopClip": {
+                "m_FileID": 0,
+                "m_PathID": 0
+              },
+              "mMaskType": 3,
+              "mWindowType": 2,
+              "mFullScreen": 0,
+              "mCloseByClickMask": 1,
+              "mAutoCloseWhenContainerDisable": 0,
+              "mIsDuplicate": 1
+            }
+          },
+          {
+            "source": {
+              "bundle": "defaultpackage_assets_prefabs_ui_skill.bundle",
+              "bundle_hash": "745f586e4c0692abf1e3d86f69e817b8",
+              "path_id": "-4150737918041316733",
+              "origin": "official_cdn",
+              "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/745f586e4c0692abf1e3d86f69e817b8.bundle",
+              "manifest": "911_156995",
+              "bundle_size": 783160,
+              "bundle_sha256": "3abad81a2ec999f36e9bcf35a687fdfac308817ad2bc7c0fd93b50a36cb12ea5"
+            },
+            "raw_sha256": "52506d1230df7ee21e987676467125cc6a0150bb49e09fb89a60cc99bff76304",
+            "fields": {
+              "m_GameObject": {
+                "m_FileID": 0,
+                "m_PathID": 6164597945565454979
+              },
+              "m_Enabled": 1,
+              "m_Script": {
+                "m_FileID": 0,
+                "m_PathID": -313811669401408955
+              },
+              "m_Name": "",
+              "m_IgnoreReversedGraphics": true,
+              "m_BlockingObjects": 0,
+              "m_BlockingMask": {
+                "m_Bits": 4294967295
+              }
+            }
+          },
+          {
+            "source": {
+              "bundle": "defaultpackage_assets_prefabs_ui_skill.bundle",
+              "bundle_hash": "745f586e4c0692abf1e3d86f69e817b8",
+              "path_id": "-4090427347311713661",
+              "origin": "official_cdn",
+              "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/745f586e4c0692abf1e3d86f69e817b8.bundle",
+              "manifest": "911_156995",
+              "bundle_size": 783160,
+              "bundle_sha256": "3abad81a2ec999f36e9bcf35a687fdfac308817ad2bc7c0fd93b50a36cb12ea5"
+            },
+            "raw_sha256": "1a8297e0266a90ec54149a2920beddc3771806b36a199a85b807dbe2e4507a13",
+            "fields": {
+              "m_GameObject": {
+                "m_FileID": 0,
+                "m_PathID": 6164597945565454979
+              },
+              "m_Enabled": 1,
+              "m_Script": {
+                "m_FileID": 0,
+                "m_PathID": -1020441917908962761
+              },
+              "m_Name": "",
+              "mShowClip": {
+                "m_FileID": 11,
+                "m_PathID": -1795106007289147885
+              },
+              "mHideClip": {
+                "m_FileID": 11,
+                "m_PathID": -4017949286549292378
+              },
+              "mLoopClip": {
+                "m_FileID": 0,
+                "m_PathID": 0
+              },
+              "mMaskType": 3,
+              "mWindowType": 2,
+              "mFullScreen": 0,
+              "mCloseByClickMask": 1,
+              "mAutoCloseWhenContainerDisable": 0,
+              "mIsDuplicate": 1
+            }
+          },
+          {
+            "source": {
+              "bundle": "defaultpackage_assets_prefabs_ui_skill.bundle",
+              "bundle_hash": "745f586e4c0692abf1e3d86f69e817b8",
+              "path_id": "-9069142057301826941",
+              "origin": "official_cdn",
+              "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/745f586e4c0692abf1e3d86f69e817b8.bundle",
+              "manifest": "911_156995",
+              "bundle_size": 783160,
+              "bundle_sha256": "3abad81a2ec999f36e9bcf35a687fdfac308817ad2bc7c0fd93b50a36cb12ea5"
+            },
+            "raw_sha256": "d0ea067496ecd75b6cd8cbc624042a1f1877e4d25a05ace600e43f51b1aec6ef",
+            "fields": {
+              "m_GameObject": {
+                "m_FileID": 0,
+                "m_PathID": 6164597945565454979
+              },
+              "m_Enabled": 1,
+              "m_Script": {
+                "m_FileID": 0,
+                "m_PathID": -711665045149503606
+              },
+              "m_Name": "",
+              "StoryNodeKeys": [
+                "SkillDetailDialogPanel.EquipBtn",
+                "SkillDetailDialogPanel.UpgradeBtn"
+              ],
+              "StoryNodes": [
+                {
+                  "m_FileID": 0,
+                  "m_PathID": -6467645653228641661
+                },
+                {
+                  "m_FileID": 0,
+                  "m_PathID": -2821060027584863613
+                }
+              ]
+            }
+          }
+        ]
+      }
     }
   ],
   "outputs": {
-    "unity/Assets/Game/Resources/StoryUI/initial-character-registrations.json": "fb669785aa268b8e722d4e946adcb9d84ab87e41c3165004705cd67ecb17163c",
+    "unity/Assets/Game/Resources/StoryUI/initial-character-registrations.json": "cf5cbca652e8ecfda854ec7aa40b3dc79d591bd28298b60451753e343dbaceee",
     "unity/Assets/Game/Resources/StoryUI/initial-character-registrations.json.meta": "3118fdcfdf48df026a1f8a4ee44d01c28a96be224bf1fe2b93b79d907142f056"
   }
 }

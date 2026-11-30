@@ -289,9 +289,12 @@ namespace Zjcs.Presentation.Home
                     target = component.gameObject;
                     return true;
                 }
-                Collider activeCollider = instance.GetComponentsInChildren<Collider>(true)
-                    .FirstOrDefault(collider => collider != null && collider.enabled && collider.gameObject.activeInHierarchy);
-                target = activeCollider != null ? activeCollider.gameObject : instance;
+                // RepairFurnitureNode attaches to FurnitureBase itself. Its
+                // authored world-space offset is relative to that component,
+                // not to a child collider's independent transform origin.
+                var furniture = instance.GetComponentInChildren<FurnitureBase>(true);
+                if (!furniture) throw new InvalidOperationException("Original furniture controller is unavailable: " + furnitureType);
+                target = furniture.gameObject;
                 return true;
             }
 

@@ -42,7 +42,7 @@ namespace Zjcs.Offline.HomeUI
         {
             if (rules == null) throw new ArgumentNullException(nameof(rules));
             rules.BindFurniture(Records, node => conditions.IsMet(nodes[node], player()),
-                type => rules.FurnitureOf(type) != null && player().GetItemAmount(rules.FurnitureClassId(type)) >= 1);
+                type => rules.FurnitureClassId(type) <= 0 || player().GetItemAmount(rules.FurnitureClassId(type)) >= 1);
         }
 
         private HomeConditionNode Condition(object value)

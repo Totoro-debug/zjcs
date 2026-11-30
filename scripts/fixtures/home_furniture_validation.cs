@@ -36,6 +36,15 @@ public static class HomeFurnitureValidation
         Require(rules.HasFurnitureConfiguration && rules.Furniture.Count == 13, "Selected furniture binding");
         Require(progression.FurnitureState(home, 0, context) == HomeFurnitureState.Locked, "Saved level overrides legacy context");
         saved.Player.Level = 1;
+        foreach (int type in new[] { 7, 10 })
+        {
+            Require(progression.FurnitureState(home, type, context) == HomeFurnitureState.CanRepair,
+                "No-cost furniture requires its owned item: " + type);
+            Require(progression.RepairFurniture(home, type, context, player.GetItemAmount, null, null, "free-repair:" + type),
+                "The original free repair grants ownership: " + type);
+            Require(progression.FurnitureState(home, type, context) == HomeFurnitureState.Functional,
+                "Repaired free furniture becomes functional: " + type);
+        }
         Require(progression.FurnitureState(home, 0, context) == HomeFurnitureState.RepairNotice, "Original repair notice");
         saved.Player.Level = 3;
         Require(progression.FurnitureState(home, 0, context) == HomeFurnitureState.CanRepair, "Original repair threshold");

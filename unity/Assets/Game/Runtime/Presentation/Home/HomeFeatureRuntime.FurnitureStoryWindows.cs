@@ -46,6 +46,9 @@ namespace Zjcs.Presentation.Home
                     case "MaskHeapCartItemUnlockButtonNode":
                         StartWindowWait(WaitCartUnlocks(data), () => completed(null));
                         return true;
+                    case "WearSkillNode":
+                        StartWindowWait(WaitWearSkills(data), () => completed(null));
+                        return true;
                     default: return false;
                 }
             }

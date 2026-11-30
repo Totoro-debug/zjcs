@@ -13,6 +13,8 @@ namespace Zjcs.Presentation.Home
             || CharacterPageOpen && characterRoot.GetComponent<Zjcs.Presentation.Character.OfficialCharacterPanelView>().HasStoryPopup;
 
         internal GameObject FindCharacterStoryWindow(string path) => characterStoryWindows?.FindWindow(path);
+        internal Zjcs.Presentation.Character.CharacterSkillPanel StorySkillPanel => characterRoot
+            ? characterRoot.GetComponentInChildren<Zjcs.Presentation.Character.CharacterSkillPanel>(true) : null;
 
         internal void BindStoryNodes()
         {

@@ -70,8 +70,8 @@ namespace Zjcs.Offline.Progression
                     LastUpdateTimeTicks = now.Ticks
                 }
             };
-            // Confirmed single-player initial grant, not an inferred server rule.
-            SetCount(stack, 300, now);
+            // PlayerItemData.Count defaults to zero. A recovery limit is not an
+            // award; only an actual inventory award may increase the quantity.
             player.Inventory.Add(stack);
         }
 

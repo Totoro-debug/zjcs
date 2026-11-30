@@ -90,14 +90,13 @@ public sealed class HomeCurrencyProfileRunner:MonoBehaviour,IPlayerItemUIHost
         DateTime beforeCreation=DateTime.UtcNow;
         Require(creation.TryCreateCharacter(slot,draft,out string error),error);
         slots=new ProfileSlotCatalog(saveRoot);profile=OfflineMainlineProgressSession.OpenCharacter(slots,slot);
-        var stamina=Stamina();Require(stamina.Count==300 && stamina.AutoIncrease!=null,"new game initializes the confirmed 300-point grant");
+        var stamina=Stamina();Require(stamina.Count==0 && stamina.AutoIncrease!=null,"new game retains the official item count default without an invented grant");
         Require(stamina.AutoIncrease.LastUpdateTimeTicks>=beforeCreation.Ticks && stamina.AutoIncrease.LastUpdateTimeTicks<=DateTime.UtcNow.Ticks,"original OnAddParam records creation time");
         Require(stamina.AutoIncrease.IncreaseSpeed==5 && stamina.AutoIncrease.MaxCount==300 && stamina.AutoIncrease.ItemCountLimit==1200,"selected original natural/hard limits are distinct");
-        Require(!creation.TryCreateCharacter(slot,draft,out error),"creation cannot issue the initial grant twice");
+        Require(!creation.TryCreateCharacter(slot,draft,out error),"creation cannot initialize the recovery record twice");
         now=DateTimeOffset.FromUnixTimeSeconds(DateTimeOffset.UtcNow.ToUnixTimeSeconds()).UtcDateTime;
         Require(profile.ApplyCharacterMutation(p=>p.Inventory.Single(x=>x.ItemId==57).AutoIncrease.LastUpdateTimeTicks=now.Ticks,"fixture-clock").IsApplied,"isolate deterministic clock");
         player=new OfflineHomeCurrencyPlayer(profile,()=>now);
-        Transact(p=>Require(OfflineInventoryOperations.Consume(p,57,300,Seconds()).IsApplied,"consume initial grant"));
         Require(Stamina().Count==0 && profile.Save.Player.Inventory.Count(x=>x.ItemId==57)==1,"zero stamina retains its original auto-increase record");
         Reopen();now=now.AddMinutes(11).AddSeconds(59);Require(player.GetItemAmount(57)==0,"no early recovery");
         // Mono TimeSpan.TotalHours * 5 can be just below 1 at exactly 720s.
