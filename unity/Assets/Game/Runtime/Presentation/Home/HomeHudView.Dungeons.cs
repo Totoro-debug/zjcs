@@ -1352,7 +1352,7 @@ namespace Zjcs.Presentation.Home
                 UnityEngine.Object.Destroy(grid.GetChild(index).gameObject);
 
             const string itemIconPath = DailyDungeonResultItemIconAdapter.ResourcePath;
-            const string probabilityPath = "Dungeons/UI/884_156692/ProbabilityGo";
+            const string probabilityPath = "Dungeons/UI/ProbabilityGo";
             GameObject itemIconPrefab = Resources.Load<GameObject>(itemIconPath);
             GameObject probabilityPrefab = Resources.Load<GameObject>(probabilityPath);
             if (itemIconPrefab == null || probabilityPrefab == null)
@@ -1379,10 +1379,18 @@ namespace Zjcs.Presentation.Home
                     Transform attachment = Find(icon.transform, "ItemIconAttachment");
                     if (attachment == null)
                         throw new InvalidOperationException("Official ItemIcon attachment anchor is missing.");
-                    GameObject probabilityTip = UnityEngine.Object.Instantiate(probabilityPrefab,
-                        attachment, false);
-                    probabilityTip.name = "ProbabilityGo";
-                    ApplyOfficialDungeonBindings(probabilityTip, "ProbabilityGo");
+                    var staging = new GameObject("InactiveProbabilityBindings", typeof(RectTransform));
+                    staging.SetActive(false);
+                    staging.transform.SetParent(attachment, false);
+                    try
+                    {
+                        GameObject probabilityTip = UnityEngine.Object.Instantiate(probabilityPrefab,
+                            staging.transform, false);
+                        probabilityTip.name = "ProbabilityGo";
+                        ApplyOfficialDungeonBindings(probabilityTip, "ProbabilityGo");
+                        probabilityTip.transform.SetParent(attachment, false);
+                    }
+                    finally { UnityEngine.Object.Destroy(staging); }
                 }
             }
             Canvas.ForceUpdateCanvases();

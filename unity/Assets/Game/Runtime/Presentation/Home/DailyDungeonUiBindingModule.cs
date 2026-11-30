@@ -145,6 +145,12 @@ namespace Zjcs.Presentation.Home
                 text.Localizer = key => key.StartsWith("{") ? key : LocalizedText(key);
                 text.FontProvider = () => font;
             }
+            foreach (var layout in root.GetComponentsInChildren<Zjcs.Official.HomeTaskUI.MultiLanguageTransformControler>(true))
+            {
+                layout.LanguageTypeService = languageType;
+                layout.GetLanguageGroup = type => type == LanguageType.zh_CN ? 0
+                    : throw new NotSupportedException("Dungeon attachments use the selected zh_CN language closure.");
+            }
             Action<AudioClip, GameObject> post = (clip, emitter) => World.OfficialDungeonUiAudio.Post(clip, emitter,
                 (source, active) => {
                     if (active) HomeAudioSettings.Register(source, HomeAudioChannel.Sound);
@@ -176,6 +182,11 @@ namespace Zjcs.Presentation.Home
         {
             if (disposed) throw new ObjectDisposedException(nameof(DailyDungeonUiBindingModule));
             if (root == null) throw new ArgumentNullException(nameof(root));
+            if (prefabName == "ProbabilityGo")
+            {
+                BindNativeServices(root);
+                return;
+            }
             if (prefabName == "GameEndPanelDailyDungeon")
             {
                 var native = root.GetComponent<DailyDungeonResultPanelAdapter>();
