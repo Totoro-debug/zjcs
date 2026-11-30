@@ -1,0 +1,641 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "previous_receipt": {
+    "path": "assets/reference/partner-gift-native-source-manifest.json",
+    "sha256": "ea90eff374d6c85d7e93fd6a575085d27b2a4251ce0621279e9beb4c163c4b9e"
+  },
+  "generator_sha256": "23d2790c0a32f11aa0cbf7d2508f0c57e1e47780368ce31d4c481a75829e9f3b",
+  "replacement_policy": "Matching native Unity field layout, class, local fileID and texture format; direct replacement without runtime validation.",
+  "sprites": [
+    {
+      "path": "unity/Assets/Official/Partners/UI/Card/Image/UI/Common/Common_Atlas/C_none_0.asset",
+      "sha256": "c878de3fe7f240ac785f9bf081f8a8a5adc7ddb95f930fc4548375848c2fcedc",
+      "guid": "f3b0b2fcddb51274e6595ff1cdcb4ab5",
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:-6201727972171027686",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "-6201727972171027686",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "73f8e0b4f17d8d9838fad0f678437b3e0ed26585c7e2525ce6ac4bd90ab90699",
+      "previous_sha256": "c878de3fe7f240ac785f9bf081f8a8a5adc7ddb95f930fc4548375848c2fcedc",
+      "meta_sha256": "b473d70e4460bae02a3ff40de523fa13eec603864c52f39c2b75e73c92b7db6f",
+      "texture": "CAB-b162472e6e43e3e3d8cef5582d2f004d:8373551068376853463",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_common.bundle",
+          "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+          "path_id": "7027170908951735255",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 1332283,
+          "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+        },
+        "object_sha256": "cfa51853f6c5aaa48b2f77865200d09b4baaa63806b1179881266654b18487eb",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": 8373551068376853463
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 978.0,
+            "y": 136.0,
+            "width": 16.0,
+            "height": 16.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 978.0,
+            "y": 136.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 986.0,
+            "z": 100.0,
+            "w": 144.0
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 67,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "C_none",
+        "path": "Assets/Official/Partners/UI/Card/Image/UI/Common/Common_Atlas/C_none_0.asset",
+        "guid": "f3b0b2fcddb51274e6595ff1cdcb4ab5",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 16.0,
+          "height": 16.0
+        },
+        "pivot": {
+          "x": 8.0,
+          "y": 8.0
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": -0.07999999821186066,
+            "y": 0.07999999821186066
+          },
+          {
+            "x": 0.07999999821186066,
+            "y": 0.07999999821186066
+          },
+          {
+            "x": -0.07999999821186066,
+            "y": -0.07999999821186066
+          },
+          {
+            "x": 0.07999999821186066,
+            "y": -0.07999999821186066
+          }
+        ],
+        "triangles": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uv": [
+          {
+            "x": 0.4775390625873115,
+            "y": 0.07421874991268851
+          },
+          {
+            "x": 0.4853515624126885,
+            "y": 0.07421874991268851
+          },
+          {
+            "x": 0.4775390625873115,
+            "y": 0.06640625008731149
+          },
+          {
+            "x": 0.4853515624126885,
+            "y": 0.06640625008731149
+          }
+        ],
+        "physics_shapes": []
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/Friendship/Image/UI/Common/Repeat/ImgLine_MapSmall.asset",
+      "sha256": "5577f30be6bca98bdd287bd0e7a5c70f08621f0e583f9f4393ac1da1666d1ce9",
+      "guid": "d808db08afe8a5f2befbf7cd9cec4c37",
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:-1235626707185202928",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "-1235626707185202928",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "d04d427e0820d0c3f93cc50ff25857678db666fa769bd5afb4b389d161ab7a6e",
+      "previous_sha256": "ce0ae7cf835ec3ca9a19a943d203c03f81f570861229f0fcf4c74b9110a07d87",
+      "meta_sha256": "865451e3d54c8fd89dd249cf73ad5007f3ecb3bdf951fb9e33356f89d3fef6c7",
+      "texture": "CAB-b162472e6e43e3e3d8cef5582d2f004d:8121551158945220880",
+      "atlas": null,
+      "expected": {
+        "name": "ImgLine_MapSmall",
+        "path": "Assets/Official/Partners/UI/Friendship/Image/UI/Common/Repeat/ImgLine_MapSmall.asset",
+        "guid": "d808db08afe8a5f2befbf7cd9cec4c37",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 177.0,
+          "height": 3.0
+        },
+        "pivot": {
+          "x": 88.5,
+          "y": 1.5
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": -0.8849999904632568,
+            "y": 0.014999999664723873
+          },
+          {
+            "x": 0.8849999904632568,
+            "y": 0.014999999664723873
+          },
+          {
+            "x": -0.8849999904632568,
+            "y": -0.014999999664723873
+          },
+          {
+            "x": 0.8849999904632568,
+            "y": -0.014999999664723873
+          }
+        ],
+        "triangles": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uv": [
+          {
+            "x": 5.387990488170904e-09,
+            "y": 0.9999999888241291
+          },
+          {
+            "x": 0.9999999946120095,
+            "y": 0.9999999888241291
+          },
+          {
+            "x": 5.387990488170904e-09,
+            "y": 1.1175870895385742e-08
+          },
+          {
+            "x": 0.9999999946120095,
+            "y": 1.1175870895385742e-08
+          }
+        ],
+        "physics_shapes": []
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/Friendship/Image/UI/Task/Task_Atlas/ImgBg_Countdown.asset",
+      "sha256": "fce6dc543527473d2b1c36fcc4a014e3479c435cfd35d5bf9c2e7e3b809f0137",
+      "guid": "e14bb435fd4c0dbb9a6e7876796409d1",
+      "identity": "CAB-45f844f4165f708c712f8593529db77f:-4961813565538125528",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_task.bundle",
+        "bundle_hash": "63d5ce3b03de9c5fbfbdb324aa41c059",
+        "path_id": "-4961813565538125528",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/63d5ce3b03de9c5fbfbdb324aa41c059.bundle",
+        "raw_size": 165389,
+        "raw_sha256": "37785e455e16f5b02bd20b7ecce49a8e70794af4be63985813e51aff0f8cda9e"
+      },
+      "object_sha256": "4ee5646434f145bbb058fc2e773ec56691ffab7d5397a4d1c975fdd514028549",
+      "previous_sha256": "fce6dc543527473d2b1c36fcc4a014e3479c435cfd35d5bf9c2e7e3b809f0137",
+      "meta_sha256": "4c67dccdb5e5b6abe8e725db5af9003ee924f0b0736b16909e96cb47ef8b224b",
+      "texture": "CAB-45f844f4165f708c712f8593529db77f:-2557311671816888268",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_task.bundle",
+          "bundle_hash": "63d5ce3b03de9c5fbfbdb324aa41c059",
+          "path_id": "-1199136462385782732",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/63d5ce3b03de9c5fbfbdb324aa41c059.bundle",
+          "raw_size": 165389,
+          "raw_sha256": "37785e455e16f5b02bd20b7ecce49a8e70794af4be63985813e51aff0f8cda9e"
+        },
+        "object_sha256": "4529d355e86c82d9a4de1bd35fc19e2af7dad95e5ae82e531f54c697481bb4da",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": -2557311671816888268
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 558.0,
+            "y": 178.0,
+            "width": 44.0,
+            "height": 44.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 558.0,
+            "y": 178.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 580.0,
+            "z": 100.0,
+            "w": 200.0
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 3,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgBg_Countdown",
+        "path": "Assets/Official/Partners/UI/Friendship/Image/UI/Task/Task_Atlas/ImgBg_Countdown.asset",
+        "guid": "e14bb435fd4c0dbb9a6e7876796409d1",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 44.0,
+          "height": 44.0
+        },
+        "pivot": {
+          "x": 22.0,
+          "y": 22.0
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 21.0,
+          "y": 21.0,
+          "z": 21.0,
+          "w": 20.0
+        },
+        "vertices": [
+          {
+            "x": -0.2199999988079071,
+            "y": 0.2199999988079071
+          },
+          {
+            "x": 0.2199999988079071,
+            "y": 0.2199999988079071
+          },
+          {
+            "x": -0.2199999988079071,
+            "y": -0.2199999988079071
+          },
+          {
+            "x": 0.2199999988079071,
+            "y": -0.2199999988079071
+          }
+        ],
+        "triangles": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uv": [
+          {
+            "x": 0.5449218751164153,
+            "y": 0.21679687488358468
+          },
+          {
+            "x": 0.5878906248835847,
+            "y": 0.21679687488358468
+          },
+          {
+            "x": 0.5449218751164153,
+            "y": 0.17382812511641532
+          },
+          {
+            "x": 0.5878906248835847,
+            "y": 0.17382812511641532
+          }
+        ],
+        "physics_shapes": []
+      }
+    }
+  ],
+  "textures": [
+    {
+      "path": "unity/Assets/Official/Partners/UI/CurrentImages/sactx-0-2048x2048-ASTC 6x6-Common_Atlas-a05f9d6f-78ac756e57.texture2d.asset",
+      "sha256": "1406cefa788b98f9adaba935485d067084b718be62d3b527fb26487e9fafde1a",
+      "guid": "15e7ce21fbb39dbd05ad4c50c208340a",
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:8373551068376853463",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "8373551068376853463",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "474a39d0cd480e17a20181ca0a87b2030b1416a52da97cc9bb9ef42d5bda5759",
+      "original_fields": {
+        "m_Name": "sactx-0-2048x2048-ASTC 6x6-Common_Atlas-a05f9d6f",
+        "m_ForcedFallbackFormat": 4,
+        "m_DownscaleFallback": false,
+        "m_IsAlphaChannelOptional": false,
+        "m_Width": 2048,
+        "m_Height": 2048,
+        "m_CompleteImageSize": 1871424,
+        "m_MipsStripped": 0,
+        "m_TextureFormat": 50,
+        "m_MipCount": 1,
+        "m_IsReadable": false,
+        "m_IsPreProcessed": false,
+        "m_IgnoreMipmapLimit": false,
+        "m_MipmapLimitGroupName": "",
+        "m_StreamingMipmaps": false,
+        "m_StreamingMipmapsPriority": 0,
+        "m_ImageCount": 1,
+        "m_TextureDimension": 2,
+        "m_TextureSettings": {
+          "m_FilterMode": 1,
+          "m_Aniso": 1,
+          "m_MipBias": 0.0,
+          "m_WrapU": 1,
+          "m_WrapV": 1,
+          "m_WrapW": 1
+        },
+        "m_LightmapFormat": 0,
+        "m_ColorSpace": 1,
+        "m_PlatformBlob": [],
+        "m_StreamData": {
+          "offset": 3371168,
+          "size": 1871424,
+          "path": "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d.resS"
+        }
+      },
+      "encoded_sha256": "0c3b8591165ccbbea136624f1a51c6b14c623f6c8f66c016fb7570bd63476887",
+      "pixels_sha256": "7bd95fab0f346b1f36231d21ed22e69b1ddb7316144e5674c98d54b71c8ebb1f",
+      "mips": [
+        {
+          "level": 0,
+          "width": 2048,
+          "height": 2048,
+          "astc_offset": 0,
+          "astc_size": 1871424,
+          "astc_sha256": "0c3b8591165ccbbea136624f1a51c6b14c623f6c8f66c016fb7570bd63476887",
+          "rgba_offset": 0,
+          "rgba_size": 16777216,
+          "rgba_sha256": "7bd95fab0f346b1f36231d21ed22e69b1ddb7316144e5674c98d54b71c8ebb1f",
+          "face": 0,
+          "source_face_offset": 0,
+          "native_offset": 0
+        }
+      ],
+      "profile": "LDR_SRGB",
+      "format": 4
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/Friendship/Converted/150573f41cfa3466.asset",
+      "sha256": "1d94e736a3fd9e3fead7e2bc5544649faa8f5f4e27624bf9590303644dac61e3",
+      "guid": "3f51aa9fc9c66cbe3d90902e0f1b959c",
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:8121551158945220880",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "8121551158945220880",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "038754a6e8bc39d03e3c6d9dbd66d383493507ab323d9225e3f53b02259feed2",
+      "previous_sha256": "1d94e736a3fd9e3fead7e2bc5544649faa8f5f4e27624bf9590303644dac61e3",
+      "meta_sha256": "a20c5f7aaa0d3999c3687cf2c41041986701a6b61931100517f22fcd90564279",
+      "original_fields": {
+        "m_Name": "ImgLine_MapSmall",
+        "m_ForcedFallbackFormat": 4,
+        "m_DownscaleFallback": false,
+        "m_IsAlphaChannelOptional": false,
+        "m_Width": 177,
+        "m_Height": 3,
+        "m_CompleteImageSize": 480,
+        "m_MipsStripped": 0,
+        "m_TextureFormat": 50,
+        "m_MipCount": 1,
+        "m_IsReadable": false,
+        "m_IsPreProcessed": false,
+        "m_IgnoreMipmapLimit": false,
+        "m_MipmapLimitGroupName": "",
+        "m_StreamingMipmaps": false,
+        "m_StreamingMipmapsPriority": 0,
+        "m_ImageCount": 1,
+        "m_TextureDimension": 2,
+        "m_TextureSettings": {
+          "m_FilterMode": 1,
+          "m_Aniso": 1,
+          "m_MipBias": 0.0,
+          "m_WrapU": 1,
+          "m_WrapV": 1,
+          "m_WrapW": 1
+        },
+        "m_LightmapFormat": 6,
+        "m_ColorSpace": 1,
+        "m_PlatformBlob": [],
+        "m_StreamData": {
+          "offset": 3370688,
+          "size": 480,
+          "path": "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d.resS"
+        }
+      },
+      "encoded_sha256": "fa92805da7e505b14d20488e5dbf70feab3e04630054c817479b0e9659375e41",
+      "pixels_sha256": "44394e0e4db732dc0e65f5dd6428d88d3e967b94bcb21ce7343795a41b654c2b",
+      "mips": [
+        {
+          "level": 0,
+          "width": 177,
+          "height": 3,
+          "astc_offset": 0,
+          "astc_size": 480,
+          "astc_sha256": "fa92805da7e505b14d20488e5dbf70feab3e04630054c817479b0e9659375e41",
+          "rgba_offset": 0,
+          "rgba_size": 2124,
+          "rgba_sha256": "44394e0e4db732dc0e65f5dd6428d88d3e967b94bcb21ce7343795a41b654c2b",
+          "face": 0,
+          "source_face_offset": 0,
+          "native_offset": 0
+        }
+      ],
+      "profile": "LDR_SRGB",
+      "format": 4
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DemonResult/Converted/40db85210728a290.asset",
+      "sha256": "af777130ba0e8686da99a2a3fa6001ef261d010493b98ba31fbde20e09b97918",
+      "guid": "54a365b6fe4ab2c9799882e0a8bf355f",
+      "identity": "CAB-45f844f4165f708c712f8593529db77f:-2557311671816888268",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_task.bundle",
+        "bundle_hash": "63d5ce3b03de9c5fbfbdb324aa41c059",
+        "path_id": "-2557311671816888268",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/63d5ce3b03de9c5fbfbdb324aa41c059.bundle",
+        "raw_size": 165389,
+        "raw_sha256": "37785e455e16f5b02bd20b7ecce49a8e70794af4be63985813e51aff0f8cda9e"
+      },
+      "object_sha256": "6ce88cf12ec9524e62cfcbaf97cffc045e5159b3855cb027c67a604a80af81e1",
+      "previous_sha256": "af777130ba0e8686da99a2a3fa6001ef261d010493b98ba31fbde20e09b97918",
+      "meta_sha256": "a1856f4a3adf1a69db02e984240309c33a1a3744999cdf4c2c3324984a67a023",
+      "original_fields": {
+        "m_Name": "sactx-0-1024x1024-ASTC 6x6-Task_Atlas-ee0eb949",
+        "m_ForcedFallbackFormat": 4,
+        "m_DownscaleFallback": false,
+        "m_IsAlphaChannelOptional": false,
+        "m_Width": 1024,
+        "m_Height": 1024,
+        "m_CompleteImageSize": 467856,
+        "m_MipsStripped": 0,
+        "m_TextureFormat": 50,
+        "m_MipCount": 1,
+        "m_IsReadable": false,
+        "m_IsPreProcessed": false,
+        "m_IgnoreMipmapLimit": false,
+        "m_MipmapLimitGroupName": "",
+        "m_StreamingMipmaps": false,
+        "m_StreamingMipmapsPriority": 0,
+        "m_ImageCount": 1,
+        "m_TextureDimension": 2,
+        "m_TextureSettings": {
+          "m_FilterMode": 1,
+          "m_Aniso": 1,
+          "m_MipBias": 0.0,
+          "m_WrapU": 1,
+          "m_WrapV": 1,
+          "m_WrapW": 1
+        },
+        "m_LightmapFormat": 0,
+        "m_ColorSpace": 1,
+        "m_PlatformBlob": [],
+        "m_StreamData": {
+          "offset": 31104,
+          "size": 467856,
+          "path": "archive:/CAB-45f844f4165f708c712f8593529db77f/CAB-45f844f4165f708c712f8593529db77f.resS"
+        }
+      },
+      "encoded_sha256": "e55cb91dfbd9fa55deac8ff07a1d8150d1b667675ac5261fc72da8166b8592b0",
+      "pixels_sha256": "253b82529e29e8477e917f15cd7eeca04d3093f2569906cf0ec0b2744d5024c5",
+      "mips": [
+        {
+          "level": 0,
+          "width": 1024,
+          "height": 1024,
+          "astc_offset": 0,
+          "astc_size": 467856,
+          "astc_sha256": "e55cb91dfbd9fa55deac8ff07a1d8150d1b667675ac5261fc72da8166b8592b0",
+          "rgba_offset": 0,
+          "rgba_size": 4194304,
+          "rgba_sha256": "253b82529e29e8477e917f15cd7eeca04d3093f2569906cf0ec0b2744d5024c5",
+          "face": 0,
+          "source_face_offset": 0,
+          "native_offset": 0
+        }
+      ],
+      "profile": "LDR_SRGB",
+      "format": 4
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Partners/UI/CurrentImages/sactx-0-2048x2048-ASTC 6x6-Common_Atlas-a05f9d6f-78ac756e57.texture2d.asset",
+      "previous_sha256": "1406cefa788b98f9adaba935485d067084b718be62d3b527fb26487e9fafde1a",
+      "sha256": "1406cefa788b98f9adaba935485d067084b718be62d3b527fb26487e9fafde1a",
+      "meta_sha256": "ccfc31634c2056b5c4e6f4da272917fbbdb0ca1684e3c223242c8e5b68256ee2"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/CurrentImages/sactx-0-2048x2048-ASTC 6x6-Common_Atlas-a05f9d6f-78ac756e57.texture2d.asset.meta",
+      "previous_sha256": "ccfc31634c2056b5c4e6f4da272917fbbdb0ca1684e3c223242c8e5b68256ee2",
+      "sha256": "ccfc31634c2056b5c4e6f4da272917fbbdb0ca1684e3c223242c8e5b68256ee2",
+      "meta_sha256": null
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/Card/Image/UI/Common/Common_Atlas/C_none_0.asset",
+      "previous_sha256": "c878de3fe7f240ac785f9bf081f8a8a5adc7ddb95f930fc4548375848c2fcedc",
+      "sha256": "c878de3fe7f240ac785f9bf081f8a8a5adc7ddb95f930fc4548375848c2fcedc",
+      "meta_sha256": "b473d70e4460bae02a3ff40de523fa13eec603864c52f39c2b75e73c92b7db6f"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/Friendship/Converted/150573f41cfa3466.asset",
+      "previous_sha256": "1d94e736a3fd9e3fead7e2bc5544649faa8f5f4e27624bf9590303644dac61e3",
+      "sha256": "1d94e736a3fd9e3fead7e2bc5544649faa8f5f4e27624bf9590303644dac61e3",
+      "meta_sha256": "a20c5f7aaa0d3999c3687cf2c41041986701a6b61931100517f22fcd90564279"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/Friendship/Image/UI/Common/Repeat/ImgLine_MapSmall.asset",
+      "previous_sha256": "ce0ae7cf835ec3ca9a19a943d203c03f81f570861229f0fcf4c74b9110a07d87",
+      "sha256": "5577f30be6bca98bdd287bd0e7a5c70f08621f0e583f9f4393ac1da1666d1ce9",
+      "meta_sha256": "865451e3d54c8fd89dd249cf73ad5007f3ecb3bdf951fb9e33356f89d3fef6c7"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DemonResult/Converted/40db85210728a290.asset",
+      "previous_sha256": "af777130ba0e8686da99a2a3fa6001ef261d010493b98ba31fbde20e09b97918",
+      "sha256": "af777130ba0e8686da99a2a3fa6001ef261d010493b98ba31fbde20e09b97918",
+      "meta_sha256": "a1856f4a3adf1a69db02e984240309c33a1a3744999cdf4c2c3324984a67a023"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/Friendship/Image/UI/Task/Task_Atlas/ImgBg_Countdown.asset",
+      "previous_sha256": "fce6dc543527473d2b1c36fcc4a014e3479c435cfd35d5bf9c2e7e3b809f0137",
+      "sha256": "fce6dc543527473d2b1c36fcc4a014e3479c435cfd35d5bf9c2e7e3b809f0137",
+      "meta_sha256": "4c67dccdb5e5b6abe8e725db5af9003ee924f0b0736b16909e96cb47ef8b224b"
+    }
+  ]
+}
