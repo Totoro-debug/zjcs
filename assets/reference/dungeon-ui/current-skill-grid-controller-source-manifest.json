@@ -1,0 +1,149 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "generator": {
+    "path": "scripts/record_current_npc_skill_grid.py",
+    "sha256": "f392519edd1f3d5aaeb3d95b3e0ebc6b06880ac300def5d99cff9d2738759422"
+  },
+  "code": {
+    "manifest": "911_156995",
+    "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+    "generator": {
+      "path": "scripts/verify_current_npc_skill_grid.py",
+      "sha256": "97c09981485c63e66a845d459db4fdd8246763950d11f392dcea78ca0f5b6053"
+    },
+    "classes": [
+      {
+        "original": {
+          "path": ".tools/source-packages/current/911_156995/official-code/client-source/SkillGridBase.cs",
+          "sha256": "4301f4ccc3fbfa35dbfdcb85866fb92963eb68224ffd9446f1d3bdb74799737f"
+        },
+        "port": {
+          "path": "unity/Assets/Game/Runtime/Official/NpcAdventureUI/SkillGridBase.cs",
+          "sha256": "7362ad795bcf93865a62e28148294c35c93720792ada25f9b829aafeb116c429"
+        },
+        "operation": "Whole native declaration retained. Namespace/type aliases map existing native item icons and item data; the injected icon manager is supplied explicitly. No original methods or enum values omitted."
+      },
+      {
+        "original": {
+          "path": ".tools/source-packages/current/911_156995/official-code/client-source/SkillGrid.cs",
+          "sha256": "8e4be0c86b32cb03f129aba811669df5d580fc51bad2a262d0a6f82c3913bd7b"
+        },
+        "port": {
+          "path": "unity/Assets/Game/Runtime/Official/NpcAdventureUI/SkillGrid.cs",
+          "sha256": "ab3cfcdc701c5dee1eb8be451a706365c25ebcf3386cadfd54163c52fd835a3b"
+        },
+        "operation": "Whole native declaration retained. Namespace/type aliases map existing native item icons and item data; the injected icon manager is supplied explicitly. No original methods or enum values omitted."
+      },
+      {
+        "original": {
+          "path": ".tools/source-packages/current/911_156995/official-code/client-source/StoryTarget.cs",
+          "sha256": "401d7a8c3616d50a1b0097514643120ca09699d5ad41408d4d80f100c0cd186d"
+        },
+        "port": {
+          "path": "unity/Assets/Game/Runtime/Official/NpcAdventureUI/StoryTarget.cs",
+          "sha256": "99c1076277ca03a2ac94c53a7496cb44ee6fc6dccb842a835da504e3bdf53286"
+        },
+        "operation": "Whole native declaration retained. Namespace/type aliases map existing native item icons and item data; the injected icon manager is supplied explicitly. No original methods or enum values omitted."
+      },
+      {
+        "original": {
+          "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ItemType.cs",
+          "sha256": "8a1a33483ed28de00b9bc37dd60899ae0cb2fa7d7bd821b42f6e43cdcb3dbcaf"
+        },
+        "port": {
+          "path": "unity/Assets/Game/Runtime/Official/NpcAdventureUI/ItemType.cs",
+          "sha256": "ccbdd83c12ebaecb5f263519e7b059b37e85a98b9adc4d938888a393b74f3ea4"
+        },
+        "operation": "Whole native declaration retained. Namespace/type aliases map existing native item icons and item data; the injected icon manager is supplied explicitly. No original methods or enum values omitted."
+      }
+    ],
+    "boundary": {
+      "path": "unity/Assets/Game/Runtime/Official/NpcAdventureUI/IItemIconManager.cs",
+      "sha256": "9e9b50a0b0da5f9aceafd6aad210a4973813d846a556d14ecb079b002c4213d4"
+    }
+  },
+  "native_context": {
+    "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-npc-skill-grid-native/source-manifest.json",
+    "sha256": "425cfae5ff585c5f07e94487f01f1e7024449c1842d35fefcebdbf237239b0f1"
+  },
+  "staged_source": {
+    "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-npc-skill-grid/source-manifest.json",
+    "sha256": "7b0edede5829514d62716969d1cef0ab6a8f445d6f87c08001e3c22e320c3e3f"
+  },
+  "validation": {
+    "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-npc-skill-grid/validation-inputs.json",
+    "sha256": "e427faf5da1ff0770c69e5414fee2d30e3dff30985ec73ebd214bc52cfc57d44"
+  },
+  "validation_result": {
+    "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/dungeon-npc-skill-grid-flow-result.json",
+    "sha256": "abf84ebcd6ee1798a9ccf82e8fc3783d4b75a40d360de852ac8a03e44aeb29fd"
+  },
+  "runtime_log": {
+    "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-npc-skill-grid-flow.log",
+    "sha256": "6edcc626e79a0f05bdaacfdf1774331f1dae1919b7a63f9197e129195835a63e"
+  },
+  "rendered": {
+    "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-npc-skill-grid.png",
+    "sha256": "8e89ef74a1876bfb594e83e7bef7cf64d37973fbbe55bd924618c57cec5a1f31"
+  },
+  "installed_outputs": [
+    {
+      "path": "unity/Assets/Game/Runtime/Official/NpcAdventureUI.meta",
+      "sha256": "af18e03d6f73b9bc69ea93d810282c21af6b0cfcad6dd6fc1bc2e9aaaa9ebb4b"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/NpcAdventureUI/IItemIconManager.cs",
+      "sha256": "9e9b50a0b0da5f9aceafd6aad210a4973813d846a556d14ecb079b002c4213d4"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/NpcAdventureUI/IItemIconManager.cs.meta",
+      "sha256": "726922b4ecc5b0c274c75229a075b8ae99522c65a472f2c6cea74093e0f8def8"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/NpcAdventureUI/ItemType.cs",
+      "sha256": "ccbdd83c12ebaecb5f263519e7b059b37e85a98b9adc4d938888a393b74f3ea4"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/NpcAdventureUI/ItemType.cs.meta",
+      "sha256": "1a8849e25fdebc7ad800c11d4a22c49d3473109bd2498b429b82f76efa992207"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/NpcAdventureUI/SkillGrid.cs",
+      "sha256": "ab3cfcdc701c5dee1eb8be451a706365c25ebcf3386cadfd54163c52fd835a3b"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/NpcAdventureUI/SkillGrid.cs.meta",
+      "sha256": "c9b8d836a245635867e7f16a27f828e30e050d6fb68e9c41a266001c4ad16331"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/NpcAdventureUI/SkillGridBase.cs",
+      "sha256": "7362ad795bcf93865a62e28148294c35c93720792ada25f9b829aafeb116c429"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/NpcAdventureUI/SkillGridBase.cs.meta",
+      "sha256": "2bacb0a55f2d2b823968ee1ef1be8c4f5dd20d12f704d4dd35a11649d9120fb9"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/NpcAdventureUI/StoryTarget.cs",
+      "sha256": "99c1076277ca03a2ac94c53a7496cb44ee6fc6dccb842a835da504e3bdf53286"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/NpcAdventureUI/StoryTarget.cs.meta",
+      "sha256": "92a3593ddbd672ed52ef62a883feddf515cfea76fa039b6d01255b717960dc90"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/NpcAdventureUI/Zjcs.Official.NpcAdventureUI.asmdef",
+      "sha256": "4b4c94edb9cdc2d6f90e65e119237544595d924eeb098f07e34c0d1ba557bf0d"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/NpcAdventureUI/Zjcs.Official.NpcAdventureUI.asmdef.meta",
+      "sha256": "02b059b4863492c9950dc32783f96e3e18fb30849223209dcb5081b543ced7a3"
+    }
+  ],
+  "scope": "Complete current SkillGridBase, SkillGrid, StoryTarget and item-type declarations retained. Only namespace/type aliases and the injected icon-manager boundary changed. Actual current native four active/four passive slot arrays, explicit icon-manager contract with scoped test doubles, replacement/exchange, invalid indices, empty click, count scale, disable/re-enable and destruction validated in an isolated Unity scene. The test uses the original native item hierarchy with unrelated sibling controllers explicitly omitted for component isolation. The test doubles do not validate the production icon manager or NPC skill-data provider. No validation-only prefab is installed in production. The NPC selection window and item still require their own binding and validation.",
+  "metadata_check": {
+    "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/npc-skill-grid-metadata-check.json",
+    "sha256": "1230842a0d0f1f93c8b8270334f22858e036bf04c2115cda5ec5ccf9b03e73b8"
+  }
+}

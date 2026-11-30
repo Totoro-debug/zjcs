@@ -17,3 +17,5 @@
 探索首领、节庆首领和联合行动三个助战入口按用户决定保留未完成，未经确认不扩大范围。
 
 节点奖励说明使用固定来源的原生控件、图像和文字绑定，属性名称从官方语言资源解析，再填入本地奖励数值。[节点奖励控件来源](../../assets/reference/dungeon-ui/current-node-reward-source-manifest.json)
+
+原生技能槽保留序列化挂点及图标借用、换位和回收顺序；所属窗口须在启用前绑定图标服务。[技能槽控制器来源](../../assets/reference/dungeon-ui/current-skill-grid-controller-source-manifest.json)
