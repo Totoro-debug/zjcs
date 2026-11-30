@@ -214,6 +214,11 @@ namespace Spine.Unity {
 
 			readonly Dictionary<int, Spine.Animation> animationTable = new Dictionary<int, Spine.Animation>(IntEqualityComparer.Instance);
 			readonly Dictionary<AnimationClip, int> clipNameHashCodeTable = new Dictionary<AnimationClip, int>(AnimationClipEqualityComparer.Instance);
+			// Application compatibility: the original split-animation loader resolves
+			// cache misses using the clip identities collected by this translator.
+			public Dictionary<int, Spine.Animation> AnimationTable { get { return animationTable; } }
+			public Dictionary<AnimationClip, int> ClipNameHashCodeTable { get { return clipNameHashCodeTable; } }
+			public System.Func<int, Spine.Animation> GetAnimationDelegate;
 			readonly List<Animation> previousAnimations = new List<Animation>();
 
 			protected class ClipInfos {
@@ -761,7 +766,8 @@ namespace Spine.Unity {
 					clipNameHashCodeTable.Add(clip, clipNameHashCode);
 				}
 				Spine.Animation animation;
-				animationTable.TryGetValue(clipNameHashCode, out animation);
+				if (!animationTable.TryGetValue(clipNameHashCode, out animation) && GetAnimationDelegate != null)
+					animation = GetAnimationDelegate(clipNameHashCode);
 				return animation;
 			}
 

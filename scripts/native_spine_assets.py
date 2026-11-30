@@ -25,7 +25,19 @@ class NativeSpineBinding(PartnerCardBinding):
         self.extra_textures.update({row['source']['cab'].lower() + ':' + row['source']['path_id']: (cache, row) for row in receipt['textures']})
 
     def native_path(self, source_guid, obj):
+        # The receipt's filename index narrows the search without making names
+        # establish identity: the exported GUID still has to match exactly.
+        name = getattr(obj.read(check_read=False), 'm_Name', '')
+        key = self.name_key(name) if name else ''
+        candidates = [path for candidate in [key] + [key + str(index) for index in range(100)]
+                      for path in self.by_name.get(candidate, [])] if key else []
+        matches = [path for path in candidates if guid(Path(str(path) + '.meta')) == source_guid]
+        if len(matches) == 1:
+            return matches[0]
+        if len(matches) > 1:
+            raise ValueError('Native Spine GUID has multiple exported payloads: ' + source_guid)
         if not hasattr(self, 'native_guids'):
+            print('Indexing exported native Spine GUIDs for:', name, source_guid, flush=True)
             self.native_guids = {}
             for relative in self.checked:
                 if relative.startswith('ExportedProject/Assets/') and relative.endswith('.meta'):
@@ -42,6 +54,7 @@ class NativeSpineBinding(PartnerCardBinding):
         sdk = ROOT / 'unity/Assets/Spine/Runtime/spine-unity'
         paths = {
             'Spine.Unity.SkeletonAnimation': sdk / 'Components/SkeletonAnimation.cs',
+            'Spine.Unity.SkeletonMecanim': sdk / 'Components/SkeletonMecanim.cs',
             'Spine.Unity.SkeletonDataAsset': sdk / 'Asset Types/SkeletonDataAsset.cs',
             'Spine.Unity.SpineAtlasAsset': sdk / 'Asset Types/SpineAtlasAsset.cs',
             'AppearanceSystem.AppearanceRendererLite': runtime / 'Official/ProfessionUI/AppearanceRendererLite.cs',
@@ -52,6 +65,9 @@ class NativeSpineBinding(PartnerCardBinding):
             'AppearanceSystem.SkeletonBoneRotOverride': runtime / 'Official/ProfessionUI/SkeletonBoneRotOverride.cs',
             'TransformEulerZLocker': runtime / 'Official/ProfessionUI/TransformEulerZLocker.cs',
             'SkeletonRendererHighTexturePreview': runtime / 'Official/ProfessionUI/SkeletonRendererHighTexturePreview.cs',
+            'SpineLazyAnimLoad': runtime / 'Official/BattleSkillPlayables/SpineLazyAnimLoad.cs',
+            'AppearanceCombineSkin': runtime / 'Official/BattleSkillPlayables/AppearanceCombineSkin.cs',
+            'AppearanceSystem.SpineExt.LoadAllAnimationsSkeletonDataModifier': runtime / 'Official/BattleSkillPlayables/LoadAllAnimationsSkeletonDataModifier.cs',
         }
         for name in ('HomeWeapon', 'AppearancePartSideSwitcher', 'AppearancePartSideSwitchListener'):
             paths[name] = runtime / 'Official/HomeFurniture' / (name + '.cs')
@@ -206,7 +222,7 @@ class NativeSpineBinding(PartnerCardBinding):
                 raise ValueError('Migrate original native Spine controller: ' + name)
             fields = docs[script['nativeFileID']]['MonoBehaviour']
             fields['m_Script'] = self.scripts[name]
-            if name == 'Spine.Unity.SkeletonAnimation':
+            if name in ('Spine.Unity.SkeletonAnimation', 'Spine.Unity.SkeletonMecanim'):
                 bridge_id = max(map(int, docs)) + 1
                 bridge = {key: fields[key] for key in ('m_ObjectHideFlags', 'm_CorrespondingSourceObject', 'm_PrefabInstance', 'm_PrefabAsset', 'm_GameObject', 'm_Enabled', 'm_EditorHideFlags', 'm_Name', 'm_EditorClassIdentifier')}
                 bridge.update(m_Script=self.scripts['Zjcs.Offline.NativeSpine.NativeSpineAppearanceAdapter'], source=dict(fileID=script['nativeFileID']))
