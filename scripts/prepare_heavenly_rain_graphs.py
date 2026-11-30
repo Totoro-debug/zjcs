@@ -7,7 +7,7 @@ from official_source import OfficialSource
 
 
 def main():
-    cache_name = 'sage-heavenly-rain'
+    cache_name = 'native-conversion'
     cache = ROOT / '.tools/source-packages/current' / OfficialSource().version / cache_name
     build_current_skill_graphs(
         DEST=ROOT / 'unity/Assets/Official/Combat/HeavenlyRainGraphs/Resources/Combat/HeavenlyRainGraphs',
@@ -20,7 +20,9 @@ def main():
             'damages': ('damage_entity_id', 'MyFightDamage', [12022]),
         },
         family='HeavenlyRainGraphs', cache_name=cache_name, generator=Path(__file__),
-        external_assets=verified_noise_mask_binding(cache),
+        external_assets=verified_noise_mask_binding(cache,
+            reference_receipt='assets/reference/battle-animation/conqueror-current-graphs-source-manifest.json'),
+        restore_current_views=True,
     )
 
 

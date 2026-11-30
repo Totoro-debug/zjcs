@@ -6,12 +6,13 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using TMPro;
+#if UNITY_EDITOR
 using UnityEditor;
 using UnityEditor.SceneManagement;
+#endif
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
-using Zjcs.Editor;
 using Zjcs.Offline.CharacterCreation;
 using Zjcs.Offline.Home;
 using Zjcs.Offline.HomeTipDots;
@@ -31,7 +32,9 @@ using Zjcs.Official.WorldUI;
 using Zjcs.Presentation.Home;
 using Object = UnityEngine.Object;
 
+#if UNITY_EDITOR
 [InitializeOnLoad]
+#endif
 public static class HomeCartRuntimeValidation
 {
     private const string Active = "Zjcs.HomeCartRuntimeValidation.Active";
@@ -39,6 +42,7 @@ public static class HomeCartRuntimeValidation
     private static int checksCount;
     private static HomeFeatureRuntime home;
 
+    #if UNITY_EDITOR
     static HomeCartRuntimeValidation()
     {
         EditorApplication.playModeStateChanged += state =>
@@ -75,14 +79,15 @@ public static class HomeCartRuntimeValidation
     {
         ValidateOwnedProject();
         Environment.SetEnvironmentVariable("ZJCS_BATTLE_INPUT_AUTOMATION", "1");
-        ValidationGameView.Portrait(675, 1463);
+        Type.GetType("Zjcs.Editor.Home.HomeAcceptanceLauncher, Zjcs.Editor", true)
+            .GetMethod("ConfigurePortraitGameView", BindingFlags.Static | BindingFlags.NonPublic)
+            .Invoke(null, new object[] { 675, 1463 });
         EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         SessionState.SetBool(Active, true);
         SessionState.SetFloat(Active + ".Deadline", (float)EditorApplication.timeSinceStartup + 900f);
         EditorApplication.EnterPlaymode();
     }
 
-    private static string Work => Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR");
 
     private static void ValidateOwnedProject()
     {
@@ -92,6 +97,34 @@ public static class HomeCartRuntimeValidation
         {
             throw new InvalidOperationException("Select the independent validation project explicitly.");
         }
+    }
+
+    #endif
+
+    public const string Argument = "--zjcs-validate-home-cart";
+    private static string work;
+    private static string Work => work ?? Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR");
+    [Serializable] private sealed class Result { public bool passed; public string error; public int checks; }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    private static void Boot()
+    {
+        var args = Environment.GetCommandLineArgs();
+        int index = Array.IndexOf(args, Argument);
+        if (index < 0) return;
+        if (index + 1 >= args.Length) throw new ArgumentException("Cart verification requires its output directory.");
+        work = Path.GetFullPath(args[index + 1]);
+        var marker = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(Path.Combine(work, ".zjcs-validation.json")));
+        string repository = Path.GetFullPath((string)marker["repository"]);
+        string validation = Path.Combine(repository, "output", "validation") + Path.DirectorySeparatorChar;
+        if ((int)marker["format"] != 1 || !work.StartsWith(validation, StringComparison.OrdinalIgnoreCase))
+            throw new InvalidOperationException("Cart verification requires an owned validation workspace.");
+        errors = checksCount = 0;
+        Application.runInBackground = true;
+        Application.logMessageReceived += OnLog;
+        var runner = new GameObject("HomeCartValidationRunner");
+        Object.DontDestroyOnLoad(runner);
+        runner.AddComponent<Runner>();
     }
 
     private static void OnLog(string text, string stack, LogType type)
@@ -105,8 +138,10 @@ public static class HomeCartRuntimeValidation
 
     private static void Finish(Exception error)
     {
+#if UNITY_EDITOR
         SessionState.SetBool(Active, false);
-        try { home?.Close(); } catch { }
+#endif
+        try { home?.Close(); } catch (Exception closeError) { error ??= closeError; }
         home = null;
         Application.logMessageReceived -= OnLog;
         if (error == null)
@@ -117,7 +152,13 @@ public static class HomeCartRuntimeValidation
         {
             Debug.LogException(error);
         }
+        File.WriteAllText(Path.Combine(Work, "cart-result.json"), JsonUtility.ToJson(new Result {
+            passed = error == null, error = error?.ToString(), checks = checksCount }, true));
+#if UNITY_EDITOR
         EditorApplication.Exit(error == null ? 0 : 1);
+#else
+        Application.Quit(error == null ? 0 : 1);
+#endif
     }
 
     private static void Require(bool condition, string message)
@@ -229,16 +270,7 @@ public static class HomeCartRuntimeValidation
             .Single(value => value.ConfiguredNodeKey.GraphName == graphName && value.ConfiguredNodeKey.NodeName == nodeName);
 
     private static void ClickUiButton(Button button)
-    {
-        Require(button != null && button.gameObject.activeInHierarchy && button.interactable,
-            "Target UI button must be clickable: " + (button ? button.name : "null"));
-        Canvas.ForceUpdateCanvases();
-        RectTransform rect = (RectTransform)button.transform;
-        Canvas canvas = rect.GetComponentInParent<Canvas>();
-        Camera cam = canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
-        Vector2 screenPoint = RectTransformUtility.WorldToScreenPoint(cam, rect.TransformPoint(rect.rect.center));
-        ClickUiButtonAt(button, screenPoint);
-    }
+        => Zjcs.Validation.HomeCommon.HomeValidationInput.Click(button, Require);
 
     private static void ClickUiButtonAt(Button button, Vector2 screenPoint)
     {
@@ -260,27 +292,7 @@ public static class HomeCartRuntimeValidation
     }
 
     private static void ClickUiToggle(Toggle toggle)
-    {
-        Require(toggle != null && toggle.gameObject.activeInHierarchy && toggle.interactable,
-            "Target Toggle must be clickable: " + (toggle ? toggle.name : "null"));
-        Canvas.ForceUpdateCanvases();
-        RectTransform rect = (RectTransform)toggle.transform;
-        Canvas canvas = rect.GetComponentInParent<Canvas>();
-        Camera cam = canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
-        Vector2 screenPoint = RectTransformUtility.WorldToScreenPoint(cam, rect.TransformPoint(rect.rect.center));
-        PointerEventData pointer = new PointerEventData(EventSystem.current)
-        {
-            position = screenPoint,
-            button = PointerEventData.InputButton.Left
-        };
-        List<RaycastResult> hits = new List<RaycastResult>();
-        EventSystem.current.RaycastAll(pointer, hits);
-        Require(hits.Count > 0 && (hits[0].gameObject == toggle.gameObject || hits[0].gameObject.transform.IsChildOf(toggle.transform)),
-            "Simulated pointer must hit toggle " + toggle.name + " at " + screenPoint + ", instead hit: " + string.Join(",", hits.Select(h => h.gameObject.name)));
-        ExecuteEvents.ExecuteHierarchy(hits[0].gameObject, pointer, ExecuteEvents.pointerDownHandler);
-        ExecuteEvents.ExecuteHierarchy(hits[0].gameObject, pointer, ExecuteEvents.pointerUpHandler);
-        ExecuteEvents.ExecuteHierarchy(hits[0].gameObject, pointer, ExecuteEvents.pointerClickHandler);
-    }
+        => Zjcs.Validation.HomeCommon.HomeValidationInput.Click(toggle, Require);
 
     private static IEnumerator WaitForDialogReady<T>(Action<T> onReady) where T : MonoBehaviour
     {
@@ -527,34 +539,30 @@ public static class HomeCartRuntimeValidation
         // Verify HomeSkinScreenController displays skin 4266 & can select it via UI
         home.Hud.ShowHomeSkins();
         yield return WaitFrames(4);
-        HomeSkinScreenController skinUi = Field<HomeSkinScreenController>(home.Hud, "homeSkin");
-        Require(skinUi != null && skinUi.IsOpen, "HomeSkinPanel opens");
-        Toggle[] subToggles = GameObject.FindObjectsOfType<Toggle>(true);
-        foreach (var tg in subToggles)
-        {
-            var txt = tg.GetComponentInChildren<TMP_Text>(true);
-            if (txt != null && (txt.text.Contains("推车") || txt.text.Contains("Cart")))
-            {
-                ScrollRect subScroll = tg.GetComponentInParent<ScrollRect>();
-                if (subScroll != null)
-                {
-                    Canvas.ForceUpdateCanvases();
-                    subScroll.horizontalNormalizedPosition = 1f;
-                    Canvas.ForceUpdateCanvases();
-                }
-                ClickUiToggle(tg);
-                yield return WaitFrames(3);
-                break;
-            }
-        }
-        GameObject card4266 = GameObject.Find("HomeSkinItem_4266");
-        Require(card4266 != null && card4266.activeInHierarchy, "HomeSkinPanel shows Cart skin 4266 card");
-        Button btn4266 = card4266.transform.Find("HomeSkinItemIcon")?.GetComponent<Button>();
-        ClickUiButton(btn4266);
+        var skinPanel = Object.FindObjectOfType<Zjcs.Official.HomeDecorationUI.HomeSkinPanel>();
+        Require(skinPanel, "Production entry opens the original decoration panel");
+        float deadline = Time.realtimeSinceStartup + 30;
+        while (skinPanel.GetComponent<WorldPopupWindow>().State != WorldPopupWindow.EState.Show && Time.realtimeSinceStartup < deadline)
+            yield return null;
+        var cartTab = skinPanel.GetComponentsInChildren<Zjcs.Official.HomeDecorationUI.HomeSkinFurnitureSubTabItem>(false)
+            .Single(tab => tab.NameText.myKey == "Efurniture.Cart").ItemToggle;
+        yield return Zjcs.Validation.HomeCommon.HomeValidationInput.ScrollIntoView(cartTab, Require);
+        Zjcs.Validation.HomeCommon.HomeValidationInput.ClickVisible(cartTab, Require);
         yield return WaitFrames(3);
+        Button FindSkinButton() => skinPanel.GetComponentsInChildren<Zjcs.Official.HomeDecorationUI.HomeSkinItem>(false)
+            .FirstOrDefault(item => item.ItemInfo != null && item.ItemInfo.ItemInfo.ClassId == 4266)?.ItemIcon.Button;
+        var skinList = skinPanel.GetComponentInChildren<Zjcs.Official.HomeDecorationUI.HomeSkinFurnitureContent>().HomeSkinItemScrollRect;
+        yield return Zjcs.Validation.HomeCommon.HomeValidationInput.ScrollLoopIntoView(skinList, FindSkinButton, Require);
+        Zjcs.Validation.HomeCommon.HomeValidationInput.ClickVisible(FindSkinButton(), Require);
+        yield return WaitFrames(3);
+        Require(home.Session.SkinOf(0, (int)EFurniture.Cart)?.SkinItemId == 4266,
+            "Original decoration card commits Cart skin 4266");
+        Zjcs.Validation.HomeCommon.HomeValidationInput.ClickVisible(skinPanel.CloseBtn, Require);
+        deadline = Time.realtimeSinceStartup + 120;
+        while (skinPanel && Time.realtimeSinceStartup < deadline) yield return null;
+        Require(!skinPanel, "Original decoration camera return and close animation complete");
         Require(home.NativeFurnitureInstance(EFurniture.Cart)?.name == "CartMaidCafe(Clone)",
-            "Clicking 4266 skin card switches scene Cart to CartMaidCafe");
-        skinUi.Close();
+            "Selecting 4266 skin card switches scene Cart to CartMaidCafe");
         yield return WaitFrames(3);
 
         // Phase 2: TipDots + FurnitureCartDialog + Unlock (3600s initial extra reward) + HangUpItemDetail

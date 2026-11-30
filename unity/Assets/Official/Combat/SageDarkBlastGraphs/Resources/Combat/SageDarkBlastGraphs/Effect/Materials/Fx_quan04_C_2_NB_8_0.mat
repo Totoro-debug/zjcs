@@ -7,14 +7,14 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Fx_GuangXian_17_C_3_1_NB_8
-  m_Shader: {fileID: 4800000, guid: 27a9e789a9ba5b0bb974fdac7d116fbd, type: 3}
+  m_Name: Fx_quan04_C_2_NB_8
+  m_Shader: {fileID: 4800000, guid: e4a76d48a24454a68edcca16c22183cf, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
   - USE_DISTORT
   - USE_MAINTEX
-  - USE_MASK
+  - USE_NOISE
   m_InvalidKeywords:
   - _BLENDMODE_ADDITIVE
   - _DISSOLVEALPHACONTROL_ON
@@ -39,16 +39,16 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _MainTex:
-        m_Texture: {fileID: 2800000, guid: 178fe5ecd0985db68dbcf16d1ac26ac0, type: 2}
+        m_Texture: {fileID: 2800000, guid: 8b6b0bf3d1095a8aadfc94484c8d143b, type: 2}
         m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0.23, y: 0}
+        m_Offset: {x: 0, y: 0}
       _MaskTex:
-        m_Texture: {fileID: 2800000, guid: 1c88fad046c25bcb9b171bf4b77d575c, type: 2}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0.12, y: 0}
-      _NoiseTex:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _NoiseTex:
+        m_Texture: {fileID: 2800000, guid: 70f93d9cd3795e3b92b39152d921195d, type: 2}
+        m_Scale: {x: 0.5, y: 0.5}
         m_Offset: {x: 0, y: 0}
     m_Ints: {}
     m_Floats:
@@ -64,12 +64,12 @@ Material:
       _DissolveControl: 0.5
       _DissolveFlip: 1
       _DissolveMoveSmooth: 1
-      _DissolveProgress: 1
+      _DissolveProgress: 0
       _DissolveRange: 0.5
       _DissolveSoftness: 0.05
       _DissolveTex_Rota: 0
       _DissolveTex_Rotator: 0
-      _Distortion: 0.036
+      _Distortion: 0.005
       _DistortionTex_Rota: 0
       _DistortionTex_Rotator: 0
       _DstBlend: 1
@@ -81,7 +81,7 @@ Material:
       _Maintex_Rotator: 0
       _MaksPower: 1
       _MaskRA: 0
-      _Mask_Rota: 0.25
+      _Mask_Rota: 0
       _Mask_Rotator: 0
       _Noise_Rota: 0
       _Noise_Rotator: 0
@@ -110,13 +110,13 @@ Material:
       _DissolveAxisDir: {r: 0, g: 0, b: 0, a: 0}
       _DissolveColor: {r: 0.5, g: 0.5, b: 0.5, a: 0.5}
       _DissolveTex_MoveCenter: {r: 0, g: 0, b: 0.5, a: 0.5}
-      _DistortionTex_MoveCenter: {r: -0.7, g: 0.72, b: 0.5, a: 0.5}
+      _DistortionTex_MoveCenter: {r: 0.61, g: -0.29, b: 0.5, a: 0.5}
       _Flip: {r: 1, g: 1, b: 1, a: 1}
       _GlowColor: {r: 1, g: 1, b: 1, a: 1}
       _MainColor: {r: 1, g: 1, b: 1, a: 1}
       _MainTex_MoveCenter: {r: 0, g: 0, b: 0, a: 0}
       _MaskTex_MoveCenter: {r: 0, g: 0, b: 0.5, a: 0.5}
-      _NoiseTex_MoveCenter: {r: 0, g: 0, b: 0.5, a: 0.5}
+      _NoiseTex_MoveCenter: {r: 0, g: 0.36, b: 0.5, a: 0.5}
       _RendererColor: {r: 1, g: 1, b: 1, a: 1}
       _WindDirection: {r: -1, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
