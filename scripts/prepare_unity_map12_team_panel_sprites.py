@@ -100,8 +100,9 @@ class NativeTeamSprites:
         if (runtime_rd.alphaTexture.path_id or runtime_rd.secondaryTextures or sprite.m_Bones
                 or sprite.m_RD.m_Bindpose):
             raise ValueError('Resolve additional original team Sprite dependencies')
-        if (runtime_rd.settingsRaw >> 2) & 15:
-            raise ValueError('Resolve original team Sprite packed rotation before baking atlas UV')
+        rotation = (runtime_rd.settingsRaw >> 2) & 15
+        if rotation not in (0, 1, 2, 3):
+            raise ValueError('Resolve original team Sprite packed quarter-turn before baking atlas UV')
         texture_obj = runtime_rd.texture.deref()
         texture = texture_obj.read()
         texture_output = self.texture(texture_obj)
@@ -122,6 +123,20 @@ class NativeTeamSprites:
         uv_transform = runtime_rd.uvTransform
         uvs = [(vertex[0] * uv_transform.x + uv_transform.y,
                 vertex[1] * uv_transform.z + uv_transform.w) for vertex in vertices]
+        rect = runtime_rd.textureRect
+        if rotation:
+            # Apply the official packed flip in atlas pixel coordinates. The
+            # serialized vertex stream then contains the final UVs, so remove
+            # the packing rotation from the standalone render descriptor.
+            uvs = [(2*rect.x+rect.width-u if rotation in (1,3) else u,
+                    2*rect.y+rect.height-v if rotation in (2,3) else v) for u,v in uvs]
+            if rotation in (1,3):
+                rd['uvTransform']['x'] = -uv_transform.x
+                rd['uvTransform']['y'] = 2*rect.x+rect.width-uv_transform.y
+            if rotation in (2,3):
+                rd['uvTransform']['z'] = -uv_transform.z
+                rd['uvTransform']['w'] = 2*rect.y+rect.height-uv_transform.w
+            rd['settingsRaw'] &= ~(15 << 2)
         uvs = [(u / texture.m_Width, v / texture.m_Height) for u, v in uvs]
         vd = rd['m_VertexData']
         active = [(c['stream'], c['offset'], c['format'], c['dimension'])

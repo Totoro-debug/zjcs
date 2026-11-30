@@ -194,6 +194,8 @@ def stage(receipt_path, work):
         proof = dict(manifest=apk.version, apk_sha256=apk.source.apk_sha256,
                      previous_receipt=dict(path=receipt_path.relative_to(ROOT).as_posix(), sha256=sha(receipt_path.read_bytes())),
                      generator_sha256=sha(Path(__file__).read_bytes()),
+                     converters=[dict(path='scripts/'+name,sha256=sha((ROOT/'scripts'/name).read_bytes()))for name in
+                                 ('prepare_unity_map12_team_panel_sprites.py','convert_current_texture_mips.py','prepare_unity_profession_skill_icons.py')],
                      replacement_policy='Matching native Unity field layout, class, local fileID and texture format; direct replacement without runtime validation.',
                      sprites=list(native.sprites.values()), textures=list(native.textures.values()), outputs=outputs)
     destination = work / 'native-images-source-manifest.json'
