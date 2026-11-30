@@ -1,0 +1,1399 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "scripts/prepare_initial_mainline_reward_images.py": "705e6beaa887500cdd0e685c7ec9ce4d72b59b1b181c047f0222652d1163a7f3",
+    "unity/Assets/Official/Home/Source/initial-mainline-stories.json": "0f85d4e06e9bc30e5718bba475b901113b0705f45b3ab1833dd0fc7b627a8b4d",
+    ".tools/source-packages/current/911_156995/official-data/tables.json": "570e9ad783c50535e2a8bcfc8843e55fef6785ba980e21a1bf6d4bc182da542e",
+    "unity/Assets/Game/Runtime/Offline/ProfessionUI/OfflineProfessionImageCatalog.cs": "96b0f859ff834b5bdf6e8ff8312e7ed9332550571a09eb5c52228ebf3ccfe915",
+    "unity/Assets/Game/Runtime/Offline/ProfessionUI/OfflineProfessionImageCatalog.cs.meta": "ca99072f583f870732573cb8397c064291deafdc86a1674f2f947ccb24797447",
+    "scripts/official_manifest.py": "1aae5bd86af587511466e17308719c2e6b356be4117942809c7e6ba89e2d7399",
+    "scripts/prepare_current_creation_ui_sprites.py": "965201e4062a5cb19ccde89377d25a595d521f6dcd47fb1b207f7151de7c14e4",
+    "scripts/prepare_current_creation_skin_icons.py": "d08905b7c0e565fa25e36eb2700dcb96393c5a2d17ff95ecd8e82a8fea1ad1bb",
+    "scripts/prepare_unity_map12_team_panel_sprites.py": "00ebfb4f98a436ff93a581f6b3c70797f16af405a7f4c637937b8c9ef98a20d8",
+    "scripts/prepare_unity_profession_reward_sprites.py": "a8acb5dced661effb281da83c8318af5aa5a944f2f32c2df616b8b84ed857f5a"
+  },
+  "bindings": [
+    {
+      "item": {
+        "ClassId": 10000,
+        "Name": "水弹",
+        "RawIcon": "ItemIcon/Skill/skill_10000",
+        "ShowPieceIcon": false,
+        "IconEffect": "",
+        "ItemType": 100,
+        "Rank": 1,
+        "Quality": 2,
+        "ElementType": 0,
+        "Price": {
+          "2": 150.0
+        },
+        "CanRepeat": false,
+        "AgioItemId": 12000,
+        "AgioAmount": 10,
+        "AgioRuleIdList": null,
+        "CanDrop": true,
+        "CanDropWhenExist": true,
+        "ShowInBag": false,
+        "CanOverlap": false,
+        "CanUse": false,
+        "CanUseInBatches": false,
+        "ItemUseEffectType": 0,
+        "Effects": null,
+        "ShowUseDetail": false,
+        "ShowPlayerItemCount": true,
+        "LimitRank": 1,
+        "RedDotType": 0,
+        "RecycleReward": null,
+        "IsShowGained": false,
+        "RecycleGroupCount": 1
+      },
+      "manifest_asset": {
+        "address": "Assets/Image/ItemIcon/Skill/skill_10000",
+        "path": "Assets/Image/ItemIcon/Skill/Fashi_Atlas/skill_10000.png",
+        "guid": "f936047d1553af447b6caa181a04f0dd",
+        "tags": [
+          "Payd_Base"
+        ],
+        "bundle": "defaultpackage_assets_image_itemicon_skill_fashi_atlas.bundle"
+      },
+      "sprite": {
+        "path": "unity/Assets/Official/Home/InitialMainlineRewardImages/sprite-77a8156d50b380370aaa037153a1dbae.asset",
+        "native_relative_path": "ProfessionDynamic/skill_10000-dd803ac1f163.sprite.asset",
+        "guid": "77a8156d50b380370aaa037153a1dbae",
+        "sha256": "06411a6cda0a961d8b65fad18f2d1fafb9ae8760f755da19ebdbeaf7a34960fa",
+        "meta_sha256": "4e062e3d5a3b73e59b46dabc1298e1ea6fd9d27b0391c6fef4aac30a7b4367b3",
+        "file_id": 21300000,
+        "identity": "CAB-07b61b53c53b9fd25d54e31d293735d1:-5315544206747635199",
+        "source": {
+          "bundle": "defaultpackage_assets_image_itemicon_skill_fashi_atlas.bundle",
+          "bundle_hash": "a36d1aacfa57e8057f105b81c8b4d405",
+          "path_id": "-5315544206747635199",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/a36d1aacfa57e8057f105b81c8b4d405.bundle",
+          "raw_size": 907533,
+          "raw_sha256": "02c84fb83d5b76a0160ad7b5f9e211541f1086121e4df7d50bf4f8c338df5184"
+        },
+        "object_sha256": "f75935ac8721e28dc174a7d558848aa945c44af45704bd64ce4220b6f3b34e1c",
+        "texture": "CAB-07b61b53c53b9fd25d54e31d293735d1:-3271506641812657872",
+        "atlas": {
+          "source": {
+            "bundle": "defaultpackage_assets_image_itemicon_skill_fashi_atlas.bundle",
+            "bundle_hash": "a36d1aacfa57e8057f105b81c8b4d405",
+            "path_id": "-3385041332166006480",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/a36d1aacfa57e8057f105b81c8b4d405.bundle",
+            "raw_size": 907533,
+            "raw_sha256": "02c84fb83d5b76a0160ad7b5f9e211541f1086121e4df7d50bf4f8c338df5184"
+          },
+          "object_sha256": "20f949df84f977e2bb8c453b6ac2c81287815ad99732d592ea100c77c15b824e",
+          "render_data": {
+            "texture": {
+              "m_FileID": 0,
+              "m_PathID": -3271506641812657872
+            },
+            "alphaTexture": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "textureRect": {
+              "x": 232.0761260986328,
+              "y": 232.0761260986328,
+              "width": 227.89712524414062,
+              "height": 227.84774780273438
+            },
+            "textureRectOffset": {
+              "x": 15.076120376586914,
+              "y": 15.076120376586914
+            },
+            "atlasRectOffset": {
+              "x": 217.0,
+              "y": 217.0
+            },
+            "uvTransform": {
+              "x": 100.0,
+              "y": 345.0,
+              "z": 100.0,
+              "w": 345.0
+            },
+            "downscaleMultiplier": 1.0,
+            "settingsRaw": 67,
+            "secondaryTextures": []
+          }
+        },
+        "expected": {
+          "name": "skill_10000",
+          "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/initial-reward-images/typed/dynamic/ProfessionDynamic/skill_10000-dd803ac1f163.sprite.asset",
+          "guid": "77a8156d50b380370aaa037153a1dbae",
+          "rect": {
+            "x": 0.0,
+            "y": 0.0,
+            "width": 256.0,
+            "height": 256.0
+          },
+          "pivot": {
+            "x": 128.0,
+            "y": 128.0
+          },
+          "ppu": 100.0,
+          "border": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "vertices": [
+            {
+              "x": 1.149999976158142,
+              "y": 0.3100000023841858
+            },
+            {
+              "x": 1.1399999856948853,
+              "y": -0.33000001311302185
+            },
+            {
+              "x": 1.149999976158142,
+              "y": -0.25
+            },
+            {
+              "x": 1.0299999713897705,
+              "y": 0.6200000047683716
+            },
+            {
+              "x": 0.9399999976158142,
+              "y": -0.7200000286102295
+            },
+            {
+              "x": 0.7099999785423279,
+              "y": 0.9599999785423279
+            },
+            {
+              "x": 0.6000000238418579,
+              "y": -1.0199999809265137
+            },
+            {
+              "x": 0.4399999976158142,
+              "y": 1.1399999856948853
+            },
+            {
+              "x": 0.41999998688697815,
+              "y": -1.1299999952316284
+            },
+            {
+              "x": 0.3199999928474426,
+              "y": 1.149999976158142
+            },
+            {
+              "x": -0.3400000035762787,
+              "y": -1.1299999952316284
+            },
+            {
+              "x": -0.47999998927116394,
+              "y": 1.149999976158142
+            },
+            {
+              "x": -0.550000011920929,
+              "y": 1.1299999952316284
+            },
+            {
+              "x": -0.6700000166893005,
+              "y": -1.0700000524520874
+            },
+            {
+              "x": -1.0,
+              "y": -0.6600000262260437
+            },
+            {
+              "x": -1.059999942779541,
+              "y": 0.6200000047683716
+            },
+            {
+              "x": -1.1299999952316284,
+              "y": 0.33000001311302185
+            },
+            {
+              "x": -1.1299999952316284,
+              "y": -0.3100000023841858
+            }
+          ],
+          "triangles": [
+            17,
+            16,
+            14,
+            15,
+            14,
+            16,
+            12,
+            14,
+            15,
+            13,
+            14,
+            12,
+            10,
+            13,
+            12,
+            11,
+            10,
+            12,
+            9,
+            10,
+            11,
+            8,
+            10,
+            9,
+            7,
+            8,
+            9,
+            6,
+            8,
+            7,
+            5,
+            6,
+            7,
+            4,
+            6,
+            5,
+            3,
+            4,
+            5,
+            1,
+            4,
+            3,
+            0,
+            1,
+            3,
+            2,
+            1,
+            0
+          ],
+          "uv": [
+            {
+              "x": 0.22460937383584678,
+              "y": 0.36718750023283064
+            },
+            {
+              "x": 0.22412109305150807,
+              "y": 0.30468749871943146
+            },
+            {
+              "x": 0.22460937383584678,
+              "y": 0.3125
+            },
+            {
+              "x": 0.21874999860301614,
+              "y": 0.3974609379656613
+            },
+            {
+              "x": 0.21435546863358468,
+              "y": 0.2666015597060323
+            },
+            {
+              "x": 0.2031249989522621,
+              "y": 0.4306640604045242
+            },
+            {
+              "x": 0.19775390741415322,
+              "y": 0.23730468936264515
+            },
+            {
+              "x": 0.18994140613358468,
+              "y": 0.44824218610301614
+            },
+            {
+              "x": 0.18896484310971573,
+              "y": 0.2265625004656613
+            },
+            {
+              "x": 0.18408203090075403,
+              "y": 0.44921874767169356
+            },
+            {
+              "x": 0.15185546857537702,
+              "y": 0.2265625004656613
+            },
+            {
+              "x": 0.14501953177386895,
+              "y": 0.44921874767169356
+            },
+            {
+              "x": 0.1416015619179234,
+              "y": 0.4472656245343387
+            },
+            {
+              "x": 0.13574218668509275,
+              "y": 0.23242186987772584
+            },
+            {
+              "x": 0.11962890625,
+              "y": 0.2724609349388629
+            },
+            {
+              "x": 0.11669922154396772,
+              "y": 0.3974609379656613
+            },
+            {
+              "x": 0.11328125023283064,
+              "y": 0.36914062628056854
+            },
+            {
+              "x": 0.11328125023283064,
+              "y": 0.30664062476716936
+            }
+          ],
+          "physics_shapes": []
+        }
+      }
+    },
+    {
+      "item": {
+        "ClassId": 10008,
+        "Name": "斩击",
+        "RawIcon": "ItemIcon/Skill/skill_10008",
+        "ShowPieceIcon": false,
+        "IconEffect": "",
+        "ItemType": 100,
+        "Rank": 1,
+        "Quality": 2,
+        "ElementType": 0,
+        "Price": {
+          "2": 150.0
+        },
+        "CanRepeat": false,
+        "AgioItemId": 12008,
+        "AgioAmount": 10,
+        "AgioRuleIdList": null,
+        "CanDrop": true,
+        "CanDropWhenExist": true,
+        "ShowInBag": false,
+        "CanOverlap": false,
+        "CanUse": false,
+        "CanUseInBatches": false,
+        "ItemUseEffectType": 0,
+        "Effects": null,
+        "ShowUseDetail": false,
+        "ShowPlayerItemCount": true,
+        "LimitRank": 1,
+        "RedDotType": 0,
+        "RecycleReward": null,
+        "IsShowGained": false,
+        "RecycleGroupCount": 1
+      },
+      "manifest_asset": {
+        "address": "Assets/Image/ItemIcon/Skill/skill_10008",
+        "path": "Assets/Image/ItemIcon/Skill/Zhanshi_Atlas/skill_10008.png",
+        "guid": "7572430bb1088054e9634eb5dd2a6fea",
+        "tags": [
+          "Payd_Base"
+        ],
+        "bundle": "defaultpackage_assets_image_itemicon_skill_zhanshi_atlas.bundle"
+      },
+      "sprite": {
+        "path": "unity/Assets/Official/Home/InitialMainlineRewardImages/sprite-91ff73757bae8615897aa92f7ce33e92.asset",
+        "native_relative_path": "ProfessionDynamic/skill_10008-73462775e162.sprite.asset",
+        "guid": "91ff73757bae8615897aa92f7ce33e92",
+        "sha256": "66c4e69548dacf664c905059120dd8be4941ffe1961397da7f38cd0a36bc4737",
+        "meta_sha256": "7d142ee3ebae87c19f8b348dece39d0c48daa9466cbcec730dbfdf90b1af5937",
+        "file_id": 21300000,
+        "identity": "CAB-9a5dadcdecabfef9062dd532170359dc:-9064228377272065307",
+        "source": {
+          "bundle": "defaultpackage_assets_image_itemicon_skill_zhanshi_atlas.bundle",
+          "bundle_hash": "2f80e5f96fc1bb6476cee8b03daf0333",
+          "path_id": "-9064228377272065307",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/2f80e5f96fc1bb6476cee8b03daf0333.bundle",
+          "raw_size": 871577,
+          "raw_sha256": "db40057a6f3241724f43b39f2ff5b9963efb091677f6eefb8000c2d45ce6fa0b"
+        },
+        "object_sha256": "f5db1b11fb601f09cbdf817626b0c5fe049a0168ddd65576670560e39e8ee93b",
+        "texture": "CAB-9a5dadcdecabfef9062dd532170359dc:-468075774757883229",
+        "atlas": {
+          "source": {
+            "bundle": "defaultpackage_assets_image_itemicon_skill_zhanshi_atlas.bundle",
+            "bundle_hash": "2f80e5f96fc1bb6476cee8b03daf0333",
+            "path_id": "-2358903281825533277",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/2f80e5f96fc1bb6476cee8b03daf0333.bundle",
+            "raw_size": 871577,
+            "raw_sha256": "db40057a6f3241724f43b39f2ff5b9963efb091677f6eefb8000c2d45ce6fa0b"
+          },
+          "object_sha256": "c30526a4fe66ed793401ffbab3d1fc8ffa62a7ddd978f1d68d3077e059f5c625",
+          "render_data": {
+            "texture": {
+              "m_FileID": 0,
+              "m_PathID": -468075774757883229
+            },
+            "alphaTexture": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "textureRect": {
+              "x": 0.04290771484375,
+              "y": 260.07611083984375,
+              "width": 227.88096618652344,
+              "height": 227.84774780273438
+            },
+            "textureRectOffset": {
+              "x": 14.04290771484375,
+              "y": 15.076120376586914
+            },
+            "atlasRectOffset": {
+              "x": -14.0,
+              "y": 245.0
+            },
+            "uvTransform": {
+              "x": 100.0,
+              "y": 114.0,
+              "z": 100.0,
+              "w": 373.0
+            },
+            "downscaleMultiplier": 1.0,
+            "settingsRaw": 67,
+            "secondaryTextures": []
+          }
+        },
+        "expected": {
+          "name": "skill_10008",
+          "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/initial-reward-images/typed/dynamic/ProfessionDynamic/skill_10008-73462775e162.sprite.asset",
+          "guid": "91ff73757bae8615897aa92f7ce33e92",
+          "rect": {
+            "x": 0.0,
+            "y": 0.0,
+            "width": 256.0,
+            "height": 256.0
+          },
+          "pivot": {
+            "x": 128.0,
+            "y": 128.0
+          },
+          "ppu": 100.0,
+          "border": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "vertices": [
+            {
+              "x": 1.1399999856948853,
+              "y": 0.3700000047683716
+            },
+            {
+              "x": 0.9200000166893005,
+              "y": -0.800000011920929
+            },
+            {
+              "x": 1.1399999856948853,
+              "y": -0.3100000023841858
+            },
+            {
+              "x": 0.8999999761581421,
+              "y": 0.8100000023841858
+            },
+            {
+              "x": 0.5899999737739563,
+              "y": 1.0499999523162842
+            },
+            {
+              "x": 0.44999998807907104,
+              "y": -1.1200000047683716
+            },
+            {
+              "x": 0.28999999165534973,
+              "y": 1.149999976158142
+            },
+            {
+              "x": 0.27000001072883606,
+              "y": -1.1299999952316284
+            },
+            {
+              "x": -0.2800000011920929,
+              "y": 1.149999976158142
+            },
+            {
+              "x": -0.3100000023841858,
+              "y": -1.1299999952316284
+            },
+            {
+              "x": -0.5899999737739563,
+              "y": 1.0399999618530273
+            },
+            {
+              "x": -0.5899999737739563,
+              "y": -1.0199999809265137
+            },
+            {
+              "x": -0.7400000095367432,
+              "y": -0.949999988079071
+            },
+            {
+              "x": -0.8999999761581421,
+              "y": 0.8399999737739563
+            },
+            {
+              "x": -1.1399999856948853,
+              "y": 0.3700000047683716
+            },
+            {
+              "x": -1.1399999856948853,
+              "y": -0.46000000834465027
+            }
+          ],
+          "triangles": [
+            15,
+            14,
+            12,
+            13,
+            12,
+            14,
+            10,
+            12,
+            13,
+            11,
+            12,
+            10,
+            9,
+            11,
+            10,
+            8,
+            9,
+            10,
+            7,
+            9,
+            8,
+            6,
+            7,
+            8,
+            5,
+            7,
+            6,
+            4,
+            5,
+            6,
+            1,
+            5,
+            4,
+            3,
+            1,
+            4,
+            0,
+            1,
+            3,
+            2,
+            1,
+            0
+          ],
+          "uv": [
+            {
+              "x": 0.11132812430150807,
+              "y": 0.4003906254656613
+            },
+            {
+              "x": 0.10058593831490725,
+              "y": 0.2861328113358468
+            },
+            {
+              "x": 0.11132812430150807,
+              "y": 0.33398437476716936
+            },
+            {
+              "x": 0.09960937383584678,
+              "y": 0.44335937523283064
+            },
+            {
+              "x": 0.08447265496943146,
+              "y": 0.4667968703433871
+            },
+            {
+              "x": 0.07763671816792339,
+              "y": 0.2548828120343387
+            },
+            {
+              "x": 0.06982421834254637,
+              "y": 0.47656249767169356
+            },
+            {
+              "x": 0.06884765677386895,
+              "y": 0.2539062504656613
+            },
+            {
+              "x": 0.04199218744179234,
+              "y": 0.47656249767169356
+            },
+            {
+              "x": 0.04052734363358468,
+              "y": 0.2539062504656613
+            },
+            {
+              "x": 0.02685547003056854,
+              "y": 0.4658203087747097
+            },
+            {
+              "x": 0.02685547003056854,
+              "y": 0.26464843936264515
+            },
+            {
+              "x": 0.019531249534338713,
+              "y": 0.2714843761641532
+            },
+            {
+              "x": 0.011718751164153218,
+              "y": 0.4462890599388629
+            },
+            {
+              "x": 6.984919309616089e-10,
+              "y": 0.4003906254656613
+            },
+            {
+              "x": 6.984919309616089e-10,
+              "y": 0.31933593668509275
+            }
+          ],
+          "physics_shapes": []
+        }
+      }
+    },
+    {
+      "item": {
+        "ClassId": 20000,
+        "Name": "初试长剑",
+        "RawIcon": "ItemIcon/Equip/equip_20000",
+        "ShowPieceIcon": false,
+        "IconEffect": "",
+        "ItemType": 200,
+        "Rank": 0,
+        "Quality": 1,
+        "ElementType": 0,
+        "Price": {
+          "2": 2.0
+        },
+        "CanRepeat": true,
+        "AgioItemId": 0,
+        "AgioAmount": 0,
+        "AgioRuleIdList": null,
+        "CanDrop": true,
+        "CanDropWhenExist": true,
+        "ShowInBag": true,
+        "CanOverlap": false,
+        "CanUse": false,
+        "CanUseInBatches": false,
+        "ItemUseEffectType": 0,
+        "Effects": null,
+        "ShowUseDetail": false,
+        "ShowPlayerItemCount": true,
+        "LimitRank": 1,
+        "RedDotType": 0,
+        "RecycleReward": {
+          "41300": 3
+        },
+        "IsShowGained": false,
+        "RecycleGroupCount": 1
+      },
+      "manifest_asset": {
+        "address": "Assets/Image/ItemIcon/Equip/equip_20000",
+        "path": "Assets/Image/ItemIcon/Equip/Map10_Wild_NoAtlas/equip_20000.png",
+        "guid": "0b214e441001ac04eac7a5d2695dcf34",
+        "tags": [
+          "Payd_Base"
+        ],
+        "bundle": "defaultpackage_assets_image_itemicon_equip_map10_wild_noatlas.bundle"
+      },
+      "sprite": {
+        "path": "unity/Assets/Official/Inventory/NativeSprites/sprite_6e94555bbe736cf8.asset",
+        "native_relative_path": "ProfessionDynamic/equip_20000-6e94555bbe73.sprite.asset",
+        "guid": "f6fcccf6c0f14b07b0f9ae6c9c2c4a7e",
+        "sha256": "397dad03084e814818f2792d5636cfc504f36657b147feca092d5776b93f4d06",
+        "meta_sha256": "f92e7812810636e6cc9c7045398e846e3d1f2d6799029234eb7d4998d9d52bb4",
+        "file_id": 21300000,
+        "identity": "CAB-23573b2dde8a31518ae9c05d881a2ae3:-8749631184341112249",
+        "source": {
+          "bundle": "defaultpackage_assets_image_itemicon_equip_map10_wild_noatlas.bundle",
+          "bundle_hash": "c763d6a4b95aea2468c130259ef9bdf2",
+          "path_id": "-8749631184341112249",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/c763d6a4b95aea2468c130259ef9bdf2.bundle",
+          "raw_size": 84519,
+          "raw_sha256": "5ae04d7eed08eee0dc958a77953affe2c2b2b1ccfa17ea41aa0bbe7e6d216674"
+        },
+        "object_sha256": "8866c5afb909f1b8d26e6c1f6356729b096eb45c324ca1f5affe9316bcd86044",
+        "texture": "CAB-23573b2dde8a31518ae9c05d881a2ae3:7274793504623159879",
+        "atlas": null,
+        "expected": {
+          "name": "equip_20000",
+          "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/initial-reward-images/typed/dynamic/ProfessionDynamic/equip_20000-6e94555bbe73.sprite.asset",
+          "guid": "f6fcccf6c0f14b07b0f9ae6c9c2c4a7e",
+          "rect": {
+            "x": 0.0,
+            "y": 0.0,
+            "width": 256.0,
+            "height": 256.0
+          },
+          "pivot": {
+            "x": 128.0,
+            "y": 128.0
+          },
+          "ppu": 100.0,
+          "border": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "vertices": [
+            {
+              "x": 0.6100000143051147,
+              "y": 0.9700000286102295
+            },
+            {
+              "x": 0.6899999976158142,
+              "y": 0.6299999952316284
+            },
+            {
+              "x": 0.6899999976158142,
+              "y": 0.9300000071525574
+            },
+            {
+              "x": 0.5899999737739563,
+              "y": -0.019999999552965164
+            },
+            {
+              "x": 0.28999999165534973,
+              "y": 0.9700000286102295
+            },
+            {
+              "x": -0.019999999552965164,
+              "y": -0.9100000262260437
+            },
+            {
+              "x": -0.23999999463558197,
+              "y": -1.2799999713897705
+            },
+            {
+              "x": -0.25999999046325684,
+              "y": 0.4699999988079071
+            },
+            {
+              "x": -1.0199999809265137,
+              "y": -1.0499999523162842
+            },
+            {
+              "x": -1.1299999952316284,
+              "y": -1.2799999713897705
+            }
+          ],
+          "triangles": [
+            9,
+            8,
+            6,
+            7,
+            6,
+            8,
+            4,
+            6,
+            7,
+            5,
+            6,
+            4,
+            3,
+            5,
+            4,
+            0,
+            3,
+            4,
+            1,
+            3,
+            0,
+            2,
+            1,
+            0
+          ],
+          "uv": [
+            {
+              "x": 0.7382812555879354,
+              "y": 0.8789062611758709
+            },
+            {
+              "x": 0.7695312490686774,
+              "y": 0.7460937481373549
+            },
+            {
+              "x": 0.7695312490686774,
+              "y": 0.8632812527939677
+            },
+            {
+              "x": 0.7304687397554517,
+              "y": 0.492187500174623
+            },
+            {
+              "x": 0.613281246740371,
+              "y": 0.8789062611758709
+            },
+            {
+              "x": 0.492187500174623,
+              "y": 0.14453123975545168
+            },
+            {
+              "x": 0.4062500020954758,
+              "y": 1.1175870895385742e-08
+            },
+            {
+              "x": 0.3984375037252903,
+              "y": 0.6835937495343387
+            },
+            {
+              "x": 0.1015625074505806,
+              "y": 0.08984376862645149
+            },
+            {
+              "x": 0.05859375186264515,
+              "y": 1.1175870895385742e-08
+            }
+          ],
+          "physics_shapes": []
+        }
+      }
+    },
+    {
+      "item": {
+        "ClassId": 20500,
+        "Name": "初始法杖",
+        "RawIcon": "ItemIcon/Equip/equip_20500",
+        "ShowPieceIcon": false,
+        "IconEffect": "",
+        "ItemType": 201,
+        "Rank": 0,
+        "Quality": 1,
+        "ElementType": 0,
+        "Price": {
+          "2": 2.0
+        },
+        "CanRepeat": true,
+        "AgioItemId": 0,
+        "AgioAmount": 0,
+        "AgioRuleIdList": null,
+        "CanDrop": true,
+        "CanDropWhenExist": true,
+        "ShowInBag": true,
+        "CanOverlap": false,
+        "CanUse": false,
+        "CanUseInBatches": false,
+        "ItemUseEffectType": 0,
+        "Effects": null,
+        "ShowUseDetail": false,
+        "ShowPlayerItemCount": true,
+        "LimitRank": 1,
+        "RedDotType": 0,
+        "RecycleReward": {
+          "41300": 3
+        },
+        "IsShowGained": false,
+        "RecycleGroupCount": 1
+      },
+      "manifest_asset": {
+        "address": "Assets/Image/ItemIcon/Equip/equip_20500",
+        "path": "Assets/Image/ItemIcon/Equip/Map10_Wild_NoAtlas/equip_20500.png",
+        "guid": "923a9a60894d43c49906d0f7653d879d",
+        "tags": [
+          "Payd_Base"
+        ],
+        "bundle": "defaultpackage_assets_image_itemicon_equip_map10_wild_noatlas.bundle"
+      },
+      "sprite": {
+        "path": "unity/Assets/Official/Inventory/NativeSprites/sprite_a83471245bd6b63b.asset",
+        "native_relative_path": "ProfessionDynamic/equip_20500-a83471245bd6.sprite.asset",
+        "guid": "82666949e61d1332828b681af6869c5f",
+        "sha256": "42d84a2dd5e6c869b5646cb15fa47e70b14398a46c1db2e8ac1407c9f15e18ad",
+        "meta_sha256": "ec8e329a503ab8d18a5538cf537ad5b80d655062f37c2b73df8f35a24298a27d",
+        "file_id": 21300000,
+        "identity": "CAB-23573b2dde8a31518ae9c05d881a2ae3:4507085440211969968",
+        "source": {
+          "bundle": "defaultpackage_assets_image_itemicon_equip_map10_wild_noatlas.bundle",
+          "bundle_hash": "c763d6a4b95aea2468c130259ef9bdf2",
+          "path_id": "4507085440211969968",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/c763d6a4b95aea2468c130259ef9bdf2.bundle",
+          "raw_size": 84519,
+          "raw_sha256": "5ae04d7eed08eee0dc958a77953affe2c2b2b1ccfa17ea41aa0bbe7e6d216674"
+        },
+        "object_sha256": "ee99beab602a888e3818fbe15c5df00a5c337d2a80e49f7ba1ec387801000b51",
+        "texture": "CAB-23573b2dde8a31518ae9c05d881a2ae3:-4816360762306173008",
+        "atlas": null,
+        "expected": {
+          "name": "equip_20500",
+          "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/initial-reward-images/typed/dynamic/ProfessionDynamic/equip_20500-a83471245bd6.sprite.asset",
+          "guid": "82666949e61d1332828b681af6869c5f",
+          "rect": {
+            "x": 0.0,
+            "y": 0.0,
+            "width": 256.0,
+            "height": 256.0
+          },
+          "pivot": {
+            "x": 128.0,
+            "y": 128.0
+          },
+          "ppu": 100.0,
+          "border": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "vertices": [
+            {
+              "x": 0.6399999856948853,
+              "y": 0.8399999737739563
+            },
+            {
+              "x": 0.8500000238418579,
+              "y": 0.009999999776482582
+            },
+            {
+              "x": 0.8500000238418579,
+              "y": 0.6000000238418579
+            },
+            {
+              "x": 0.20999999344348907,
+              "y": -0.14000000059604645
+            },
+            {
+              "x": -0.49000000953674316,
+              "y": 0.8399999737739563
+            },
+            {
+              "x": 0.20999999344348907,
+              "y": -0.3400000035762787
+            },
+            {
+              "x": -0.550000011920929,
+              "y": -1.2799999713897705
+            },
+            {
+              "x": -0.8399999737739563,
+              "y": 0.47999998927116394
+            },
+            {
+              "x": -0.8500000238418579,
+              "y": 0.3499999940395355
+            },
+            {
+              "x": -0.8500000238418579,
+              "y": -1.2799999713897705
+            }
+          ],
+          "triangles": [
+            9,
+            8,
+            6,
+            7,
+            6,
+            8,
+            4,
+            6,
+            7,
+            5,
+            6,
+            4,
+            3,
+            5,
+            4,
+            0,
+            3,
+            4,
+            1,
+            3,
+            0,
+            2,
+            1,
+            0
+          ],
+          "uv": [
+            {
+              "x": 0.7499999944120646,
+              "y": 0.8281249897554517
+            },
+            {
+              "x": 0.8320312593132257,
+              "y": 0.5039062499126885
+            },
+            {
+              "x": 0.8320312593132257,
+              "y": 0.7343750093132257
+            },
+            {
+              "x": 0.5820312474388629,
+              "y": 0.44531249976716936
+            },
+            {
+              "x": 0.3085937462747097,
+              "y": 0.8281249897554517
+            },
+            {
+              "x": 0.5820312474388629,
+              "y": 0.36718749860301614
+            },
+            {
+              "x": 0.2851562453433871,
+              "y": 1.1175870895385742e-08
+            },
+            {
+              "x": 0.17187501024454832,
+              "y": 0.6874999958090484
+            },
+            {
+              "x": 0.16796874068677425,
+              "y": 0.6367187476716936
+            },
+            {
+              "x": 0.16796874068677425,
+              "y": 1.1175870895385742e-08
+            }
+          ],
+          "physics_shapes": []
+        }
+      }
+    }
+  ],
+  "textures": [
+    {
+      "path": "unity/Assets/Official/Home/InitialMainlineRewardImages/texture-373af174c624169e2f8dfcbc4aec3786.asset",
+      "native_relative_path": "ProfessionDynamic/sactx-0-2048x1024-ASTC 4x4-Fashi_Atlas-a29dc13a-e45e9aeda383.texture2d.asset",
+      "guid": "373af174c624169e2f8dfcbc4aec3786",
+      "sha256": "20810e9787ecc48010248ec17830188b7b32dd35b681b9614a4f90fdc5ea305e",
+      "meta_sha256": "74bfe31eb1a08cb2e116930072e1d2ad125d332ad57da48e5900c6ed6e02aaf0",
+      "file_id": 2800000,
+      "identity": "CAB-07b61b53c53b9fd25d54e31d293735d1:-3271506641812657872",
+      "source": {
+        "bundle": "defaultpackage_assets_image_itemicon_skill_fashi_atlas.bundle",
+        "bundle_hash": "a36d1aacfa57e8057f105b81c8b4d405",
+        "path_id": "-3271506641812657872",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/a36d1aacfa57e8057f105b81c8b4d405.bundle",
+        "raw_size": 907533,
+        "raw_sha256": "02c84fb83d5b76a0160ad7b5f9e211541f1086121e4df7d50bf4f8c338df5184"
+      },
+      "object_sha256": "7cc2d1f4d3b7780300c20c33c51ccdf6ca403f46c38a5864a2536006609d47d1",
+      "original_fields": {
+        "m_Name": "sactx-0-2048x1024-ASTC 4x4-Fashi_Atlas-a29dc13a",
+        "m_ForcedFallbackFormat": 4,
+        "m_DownscaleFallback": false,
+        "m_IsAlphaChannelOptional": false,
+        "m_Width": 2048,
+        "m_Height": 1024,
+        "m_CompleteImageSize": 2097152,
+        "m_MipsStripped": 0,
+        "m_TextureFormat": 48,
+        "m_MipCount": 1,
+        "m_IsReadable": false,
+        "m_IsPreProcessed": false,
+        "m_IgnoreMipmapLimit": false,
+        "m_MipmapLimitGroupName": "",
+        "m_StreamingMipmaps": false,
+        "m_StreamingMipmapsPriority": 0,
+        "m_ImageCount": 1,
+        "m_TextureDimension": 2,
+        "m_TextureSettings": {
+          "m_FilterMode": 1,
+          "m_Aniso": 1,
+          "m_MipBias": 0.0,
+          "m_WrapU": 1,
+          "m_WrapV": 1,
+          "m_WrapW": 1
+        },
+        "m_LightmapFormat": 0,
+        "m_ColorSpace": 1,
+        "m_PlatformBlob": [],
+        "m_StreamData": {
+          "offset": 0,
+          "size": 2097152,
+          "path": "archive:/CAB-07b61b53c53b9fd25d54e31d293735d1/CAB-07b61b53c53b9fd25d54e31d293735d1.resS"
+        }
+      },
+      "encoded_sha256": "0c8b7052286c7fb4ac02e5df7200616c6dbedb14ff5b7dab7e63a66dda835dad",
+      "pixels_sha256": "a6bd367fad683d88a9ae2fac0b3be84b00f704348f7349a93dadd008aba3573e",
+      "mips": [
+        {
+          "level": 0,
+          "width": 2048,
+          "height": 1024,
+          "astc_offset": 0,
+          "astc_size": 2097152,
+          "astc_sha256": "0c8b7052286c7fb4ac02e5df7200616c6dbedb14ff5b7dab7e63a66dda835dad",
+          "rgba_offset": 0,
+          "rgba_size": 8388608,
+          "rgba_sha256": "a6bd367fad683d88a9ae2fac0b3be84b00f704348f7349a93dadd008aba3573e"
+        }
+      ],
+      "profile": "LDR_SRGB",
+      "format": 4
+    },
+    {
+      "path": "unity/Assets/Official/Home/InitialMainlineRewardImages/texture-584b83cddfa8335038646787a25084ae.asset",
+      "native_relative_path": "ProfessionDynamic/sactx-0-2048x1024-ASTC 4x4-Zhanshi_Atlas-a8ce51be-61d69794137e.texture2d.asset",
+      "guid": "584b83cddfa8335038646787a25084ae",
+      "sha256": "8aab140c8df01dc70d339e9360e79f8d3996a31fe14cd40cb5916e26161e8256",
+      "meta_sha256": "2261c853745b47c62e1e9236a03874b1ed7c8aad69238f431fac01f85438bc54",
+      "file_id": 2800000,
+      "identity": "CAB-9a5dadcdecabfef9062dd532170359dc:-468075774757883229",
+      "source": {
+        "bundle": "defaultpackage_assets_image_itemicon_skill_zhanshi_atlas.bundle",
+        "bundle_hash": "2f80e5f96fc1bb6476cee8b03daf0333",
+        "path_id": "-468075774757883229",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/2f80e5f96fc1bb6476cee8b03daf0333.bundle",
+        "raw_size": 871577,
+        "raw_sha256": "db40057a6f3241724f43b39f2ff5b9963efb091677f6eefb8000c2d45ce6fa0b"
+      },
+      "object_sha256": "786542ef7ab49cbca78d6e4f7e494d1058743271ab32935dc6c17405d3fe03a0",
+      "original_fields": {
+        "m_Name": "sactx-0-2048x1024-ASTC 4x4-Zhanshi_Atlas-a8ce51be",
+        "m_ForcedFallbackFormat": 4,
+        "m_DownscaleFallback": false,
+        "m_IsAlphaChannelOptional": false,
+        "m_Width": 2048,
+        "m_Height": 1024,
+        "m_CompleteImageSize": 2097152,
+        "m_MipsStripped": 0,
+        "m_TextureFormat": 48,
+        "m_MipCount": 1,
+        "m_IsReadable": false,
+        "m_IsPreProcessed": false,
+        "m_IgnoreMipmapLimit": false,
+        "m_MipmapLimitGroupName": "",
+        "m_StreamingMipmaps": false,
+        "m_StreamingMipmapsPriority": 0,
+        "m_ImageCount": 1,
+        "m_TextureDimension": 2,
+        "m_TextureSettings": {
+          "m_FilterMode": 1,
+          "m_Aniso": 1,
+          "m_MipBias": 0.0,
+          "m_WrapU": 1,
+          "m_WrapV": 1,
+          "m_WrapW": 1
+        },
+        "m_LightmapFormat": 0,
+        "m_ColorSpace": 1,
+        "m_PlatformBlob": [],
+        "m_StreamData": {
+          "offset": 0,
+          "size": 2097152,
+          "path": "archive:/CAB-9a5dadcdecabfef9062dd532170359dc/CAB-9a5dadcdecabfef9062dd532170359dc.resS"
+        }
+      },
+      "encoded_sha256": "694930f606ebac203a7e00973f1afb8f4d696e7d7dadaede089ce97075412555",
+      "pixels_sha256": "816219f1d5eb59e5d8a1edd36ec18143ca0ae0b5c243336cc32dc7b7e778ea98",
+      "mips": [
+        {
+          "level": 0,
+          "width": 2048,
+          "height": 1024,
+          "astc_offset": 0,
+          "astc_size": 2097152,
+          "astc_sha256": "694930f606ebac203a7e00973f1afb8f4d696e7d7dadaede089ce97075412555",
+          "rgba_offset": 0,
+          "rgba_size": 8388608,
+          "rgba_sha256": "816219f1d5eb59e5d8a1edd36ec18143ca0ae0b5c243336cc32dc7b7e778ea98"
+        }
+      ],
+      "profile": "LDR_SRGB",
+      "format": 4
+    },
+    {
+      "path": "unity/Assets/Official/Inventory/NativeSprites/Textures/texture_52d7b629deb20d1c.asset",
+      "native_relative_path": "ProfessionDynamic/equip_20000-52d7b629deb2.texture2d.asset",
+      "guid": "c798fc3ec3939155325591ab46f58510",
+      "sha256": "26979509cc5b0072f9814d762239d396fbd9f55e70b67164672f2a08c8df4556",
+      "meta_sha256": "8a4b2654df30a5775a55f2d02f4d9e9585559c5b1d5eea781c26f18bb52c4145",
+      "file_id": 2800000,
+      "identity": "CAB-23573b2dde8a31518ae9c05d881a2ae3:7274793504623159879",
+      "source": {
+        "bundle": "defaultpackage_assets_image_itemicon_equip_map10_wild_noatlas.bundle",
+        "bundle_hash": "c763d6a4b95aea2468c130259ef9bdf2",
+        "path_id": "7274793504623159879",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/c763d6a4b95aea2468c130259ef9bdf2.bundle",
+        "raw_size": 84519,
+        "raw_sha256": "5ae04d7eed08eee0dc958a77953affe2c2b2b1ccfa17ea41aa0bbe7e6d216674"
+      },
+      "object_sha256": "c3b0dd59cbd64ed10ee45a6511da9bf72d6cff4600d730f6dc743cbeeab68dda",
+      "original_fields": {
+        "m_Name": "equip_20000",
+        "m_ForcedFallbackFormat": 4,
+        "m_DownscaleFallback": false,
+        "m_IsAlphaChannelOptional": false,
+        "m_Width": 256,
+        "m_Height": 256,
+        "m_CompleteImageSize": 65536,
+        "m_MipsStripped": 0,
+        "m_TextureFormat": 48,
+        "m_MipCount": 1,
+        "m_IsReadable": false,
+        "m_IsPreProcessed": false,
+        "m_IgnoreMipmapLimit": false,
+        "m_MipmapLimitGroupName": "",
+        "m_StreamingMipmaps": false,
+        "m_StreamingMipmapsPriority": 0,
+        "m_ImageCount": 1,
+        "m_TextureDimension": 2,
+        "m_TextureSettings": {
+          "m_FilterMode": 1,
+          "m_Aniso": 1,
+          "m_MipBias": 0.0,
+          "m_WrapU": 1,
+          "m_WrapV": 1,
+          "m_WrapW": 1
+        },
+        "m_LightmapFormat": 6,
+        "m_ColorSpace": 1,
+        "m_PlatformBlob": [],
+        "m_StreamData": {
+          "offset": 196608,
+          "size": 65536,
+          "path": "archive:/CAB-23573b2dde8a31518ae9c05d881a2ae3/CAB-23573b2dde8a31518ae9c05d881a2ae3.resS"
+        }
+      },
+      "encoded_sha256": "bbe3dc87fb6237bc1242f6ab4024524ad5867e1fbaad2f211570c86d0c812283",
+      "pixels_sha256": "3dfda129d08a5e8c5894298bf9c91de83d489bc8081f07ddc965417eae934c25",
+      "mips": [
+        {
+          "level": 0,
+          "width": 256,
+          "height": 256,
+          "astc_offset": 0,
+          "astc_size": 65536,
+          "astc_sha256": "bbe3dc87fb6237bc1242f6ab4024524ad5867e1fbaad2f211570c86d0c812283",
+          "rgba_offset": 0,
+          "rgba_size": 262144,
+          "rgba_sha256": "3dfda129d08a5e8c5894298bf9c91de83d489bc8081f07ddc965417eae934c25"
+        }
+      ],
+      "profile": "LDR_SRGB",
+      "format": 4
+    },
+    {
+      "path": "unity/Assets/Official/Inventory/NativeSprites/Textures/texture_fbbc8ffdeed72375.asset",
+      "native_relative_path": "ProfessionDynamic/equip_20500-fbbc8ffdeed7.texture2d.asset",
+      "guid": "99821674d90322f291d471b8e47d6c9c",
+      "sha256": "a2cae1104bb9e099023c371392fe2c5b84785bda3c55417052fc8819ca0e95e6",
+      "meta_sha256": "7932399321e1ce52510a2a4a13a49571844e36f212dc5b255123055faea13460",
+      "file_id": 2800000,
+      "identity": "CAB-23573b2dde8a31518ae9c05d881a2ae3:-4816360762306173008",
+      "source": {
+        "bundle": "defaultpackage_assets_image_itemicon_equip_map10_wild_noatlas.bundle",
+        "bundle_hash": "c763d6a4b95aea2468c130259ef9bdf2",
+        "path_id": "-4816360762306173008",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/c763d6a4b95aea2468c130259ef9bdf2.bundle",
+        "raw_size": 84519,
+        "raw_sha256": "5ae04d7eed08eee0dc958a77953affe2c2b2b1ccfa17ea41aa0bbe7e6d216674"
+      },
+      "object_sha256": "b20fab9c561658b7bed050bca9c1c7afef79a8b49c77daf0c672c66b90979075",
+      "original_fields": {
+        "m_Name": "equip_20500",
+        "m_ForcedFallbackFormat": 4,
+        "m_DownscaleFallback": false,
+        "m_IsAlphaChannelOptional": false,
+        "m_Width": 256,
+        "m_Height": 256,
+        "m_CompleteImageSize": 65536,
+        "m_MipsStripped": 0,
+        "m_TextureFormat": 48,
+        "m_MipCount": 1,
+        "m_IsReadable": false,
+        "m_IsPreProcessed": false,
+        "m_IgnoreMipmapLimit": false,
+        "m_MipmapLimitGroupName": "",
+        "m_StreamingMipmaps": false,
+        "m_StreamingMipmapsPriority": 0,
+        "m_ImageCount": 1,
+        "m_TextureDimension": 2,
+        "m_TextureSettings": {
+          "m_FilterMode": 1,
+          "m_Aniso": 1,
+          "m_MipBias": 0.0,
+          "m_WrapU": 1,
+          "m_WrapV": 1,
+          "m_WrapW": 1
+        },
+        "m_LightmapFormat": 6,
+        "m_ColorSpace": 1,
+        "m_PlatformBlob": [],
+        "m_StreamData": {
+          "offset": 0,
+          "size": 65536,
+          "path": "archive:/CAB-23573b2dde8a31518ae9c05d881a2ae3/CAB-23573b2dde8a31518ae9c05d881a2ae3.resS"
+        }
+      },
+      "encoded_sha256": "a19ee85ef051913b5553ec0bf5989f63cf0c808a423ee83bb99ae98128ffd330",
+      "pixels_sha256": "4f3a174a50aaa751dc86b3be9e7b4034d8bf8ea2d7845f73b36c50b44939cca0",
+      "mips": [
+        {
+          "level": 0,
+          "width": 256,
+          "height": 256,
+          "astc_offset": 0,
+          "astc_size": 65536,
+          "astc_sha256": "a19ee85ef051913b5553ec0bf5989f63cf0c808a423ee83bb99ae98128ffd330",
+          "rgba_offset": 0,
+          "rgba_size": 262144,
+          "rgba_sha256": "4f3a174a50aaa751dc86b3be9e7b4034d8bf8ea2d7845f73b36c50b44939cca0"
+        }
+      ],
+      "profile": "LDR_SRGB",
+      "format": 4
+    }
+  ],
+  "outputs": {
+    "unity/Assets/Official/Home/InitialMainlineRewardImages/sprite-77a8156d50b380370aaa037153a1dbae.asset": "06411a6cda0a961d8b65fad18f2d1fafb9ae8760f755da19ebdbeaf7a34960fa",
+    "unity/Assets/Official/Home/InitialMainlineRewardImages/sprite-77a8156d50b380370aaa037153a1dbae.asset.meta": "4e062e3d5a3b73e59b46dabc1298e1ea6fd9d27b0391c6fef4aac30a7b4367b3",
+    "unity/Assets/Official/Home/InitialMainlineRewardImages/sprite-91ff73757bae8615897aa92f7ce33e92.asset": "66c4e69548dacf664c905059120dd8be4941ffe1961397da7f38cd0a36bc4737",
+    "unity/Assets/Official/Home/InitialMainlineRewardImages/sprite-91ff73757bae8615897aa92f7ce33e92.asset.meta": "7d142ee3ebae87c19f8b348dece39d0c48daa9466cbcec730dbfdf90b1af5937",
+    "unity/Assets/Official/Home/InitialMainlineRewardImages/texture-373af174c624169e2f8dfcbc4aec3786.asset": "20810e9787ecc48010248ec17830188b7b32dd35b681b9614a4f90fdc5ea305e",
+    "unity/Assets/Official/Home/InitialMainlineRewardImages/texture-373af174c624169e2f8dfcbc4aec3786.asset.meta": "74bfe31eb1a08cb2e116930072e1d2ad125d332ad57da48e5900c6ed6e02aaf0",
+    "unity/Assets/Official/Home/InitialMainlineRewardImages/texture-584b83cddfa8335038646787a25084ae.asset": "8aab140c8df01dc70d339e9360e79f8d3996a31fe14cd40cb5916e26161e8256",
+    "unity/Assets/Official/Home/InitialMainlineRewardImages/texture-584b83cddfa8335038646787a25084ae.asset.meta": "2261c853745b47c62e1e9236a03874b1ed7c8aad69238f431fac01f85438bc54",
+    "unity/Assets/Official/Home/InitialMainlineRewardImages.meta": "e82d035edae8741678ba360a68cb644ce5a7c4a051b813ece6e738ac612819de",
+    "unity/Assets/Game/Resources/Home/InitialMainlineRewardImages.asset": "891f9f97aee1e362404bccf87f316b9feecdd98f3d4c7f71f05b6dcfd36c2732",
+    "unity/Assets/Game/Resources/Home/InitialMainlineRewardImages.asset.meta": "a0618ca965704c171cf35a6af027add11b692f4c5d8186bdf670f4738c64267f"
+  },
+  "dependencies": {
+    "unity/Assets/Official/Inventory/NativeSprites/sprite_6e94555bbe736cf8.asset": "397dad03084e814818f2792d5636cfc504f36657b147feca092d5776b93f4d06",
+    "unity/Assets/Official/Inventory/NativeSprites/sprite_6e94555bbe736cf8.asset.meta": "f92e7812810636e6cc9c7045398e846e3d1f2d6799029234eb7d4998d9d52bb4",
+    "unity/Assets/Official/Inventory/NativeSprites/sprite_a83471245bd6b63b.asset": "42d84a2dd5e6c869b5646cb15fa47e70b14398a46c1db2e8ac1407c9f15e18ad",
+    "unity/Assets/Official/Inventory/NativeSprites/sprite_a83471245bd6b63b.asset.meta": "ec8e329a503ab8d18a5538cf537ad5b80d655062f37c2b73df8f35a24298a27d",
+    "unity/Assets/Official/Inventory/NativeSprites/Textures/texture_52d7b629deb20d1c.asset": "26979509cc5b0072f9814d762239d396fbd9f55e70b67164672f2a08c8df4556",
+    "unity/Assets/Official/Inventory/NativeSprites/Textures/texture_52d7b629deb20d1c.asset.meta": "8a4b2654df30a5775a55f2d02f4d9e9585559c5b1d5eea781c26f18bb52c4145",
+    "unity/Assets/Official/Inventory/NativeSprites/Textures/texture_fbbc8ffdeed72375.asset": "a2cae1104bb9e099023c371392fe2c5b84785bda3c55417052fc8819ca0e95e6",
+    "unity/Assets/Official/Inventory/NativeSprites/Textures/texture_fbbc8ffdeed72375.asset.meta": "7932399321e1ce52510a2a4a13a49571844e36f212dc5b255123055faea13460"
+  }
+}

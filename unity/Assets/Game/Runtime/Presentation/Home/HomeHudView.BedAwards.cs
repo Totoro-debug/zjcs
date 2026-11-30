@@ -8,7 +8,9 @@ namespace Zjcs.Presentation.Home
         OfflineHomeBedAwards bedAwards;
         OfflineHomeBedAwards GetBedAwards()
             => bedAwards ?? (bedAwards = new OfflineHomeBedAwards(host, canvas, PostPartnerPromptSound,
-                new[] { OfflineFruitTreeService.RewardItemId }));
+                new[] { OfflineFruitTreeService.RewardItemId },
+                UnityEngine.Resources.Load<Zjcs.Offline.ProfessionUI.OfflineProfessionImageCatalog>("Home/InitialMainlineRewardImages")
+                    ?? throw new System.InvalidOperationException("Original initial reward images are unavailable.")));
         internal void ShowHomeAward(int itemId, long count)
             => GetBedAwards().Show(itemId, count);
         internal void ShowBedAward(OfflineHomeCollectedReward reward)

@@ -13,6 +13,7 @@ using UnityEngine.UI;
 using Zjcs.Offline.CharacterCreation;
 using Zjcs.Offline.State;
 using Zjcs.Presentation.Home;
+using Zjcs.Official.ProfessionUI;
 using Object = UnityEngine.Object;
 
 // Runs the actual Home entry against a newly created, isolated character.
@@ -397,7 +398,17 @@ public sealed class InitialMainlineHomeRunner : MonoBehaviour
                     var close = controls.FirstOrDefault(value => value.name == "CloseObj" && value.isActiveAndEnabled && value.interactable);
                     if (close)
                     {
+                        var icons = home.Hud.CanvasTransform.GetComponentsInChildren<ItemIcon>()
+                            .Where(value => value.myInfo != null && (value.myInfo.ClassId == (weapon == 201 ? 20500 : 20000)
+                                || value.myInfo.ClassId == (weapon == 201 ? 10000 : 10008))).ToArray();
+                        Require(icons.Length == 1, "The actual original award panel presents its selected reward icon.");
+                        var icon = icons[0];
+                        var images = Resources.Load<Zjcs.Offline.ProfessionUI.OfflineProfessionImageCatalog>("Home/InitialMainlineRewardImages");
+                        var expected = images.Entries.Single(value => value.Path == "Assets/Image/" + icon.myInfo.Icon);
                         yield return Capture("initial-weapon-award-" + weapon + "-" + runner.ActiveNodeId + ".png");
+                        Require(icon.IconSprite && icon.IconGameObject.activeInHierarchy && icon.IconSprite == expected.Asset,
+                            "The reward icon resolves the original item-table Sprite: " + icon.myInfo.ClassId
+                            + ":" + icon.IconSprite + ":expected=" + expected.Asset);
                         ClickObject(close.gameObject, true);
                     }
                     else ClickWindowBackdrop();
@@ -418,7 +429,7 @@ public sealed class InitialMainlineHomeRunner : MonoBehaviour
     }
 
     private void Click(Button button)
-        => ClickObject(button.gameObject);
+        => ClickObject(button.gameObject, waitForHit: true);
 
     private void ClickWindowBackdrop()
     {
@@ -432,7 +443,7 @@ public sealed class InitialMainlineHomeRunner : MonoBehaviour
         ExecuteEvents.ExecuteHierarchy(hits[0].gameObject, pointer, ExecuteEvents.pointerClickHandler);
     }
 
-    private void ClickObject(GameObject target, bool findExposedPoint = false)
+    private bool ClickObject(GameObject target, bool findExposedPoint = false, bool waitForHit = false)
     {
         Canvas.ForceUpdateCanvases();
         var rect = (RectTransform)target.transform;
@@ -455,6 +466,10 @@ public sealed class InitialMainlineHomeRunner : MonoBehaviour
                 if (HitsTarget()) break;
             }
         }
+        // Original show/typewriter transitions can expose an active NextBtn
+        // before its graphics receive hits. Retry on a later frame without
+        // dispatching through the covering window.
+        if (waitForHit && !HitsTarget()) return false;
         Require(HitsTarget(),
             "Original guided control is the top simulated UI hit: " + target.name + ":" + string.Join(",", hits.Select(hit => hit.gameObject.name))
             + "; canvases=" + string.Join(";", home.Hud.CanvasTransform.GetComponentsInChildren<Canvas>(true)
@@ -463,6 +478,7 @@ public sealed class InitialMainlineHomeRunner : MonoBehaviour
         ExecuteEvents.ExecuteHierarchy(hits[0].gameObject, pointer, ExecuteEvents.pointerDownHandler);
         ExecuteEvents.ExecuteHierarchy(hits[0].gameObject, pointer, ExecuteEvents.pointerUpHandler);
         ExecuteEvents.ExecuteHierarchy(hits[0].gameObject, pointer, ExecuteEvents.pointerClickHandler);
+        return true;
     }
 
     private IEnumerator Capture(string name)

@@ -117,7 +117,7 @@ namespace Zjcs.Presentation.Home
         public Action<IProfessionItemInfo, IWindowOperator, long, Action<GameObject>> OpenItemDetail { get; set; }
 
         public OfflineHomeBedAwards(HomeFeatureRuntime home, Canvas canvas, Action<AudioClip, GameObject> postSound,
-            IEnumerable<int> additionalRewardItemIds = null)
+            IEnumerable<int> additionalRewardItemIds = null, OfflineProfessionImageCatalog additionalImages = null)
         {
             this.home = home ?? throw new ArgumentNullException(nameof(home));
             this.canvas = canvas ? canvas : throw new ArgumentNullException(nameof(canvas));
@@ -158,21 +158,9 @@ namespace Zjcs.Presentation.Home
                     throw new InvalidOperationException("Selected bed reward sprite differs from its item data.");
                 imageCatalog = ScriptableObject.CreateInstance<OfflineProfessionImageCatalog>();
                 imageCatalog.Entries = incomeAssets.images.Select(image => new OfflineProfessionImageCatalog.Entry {
-                    Path = "Assets/Image/" + image.path, AssetGuid = image.assetGuid, Asset = image.sprite }).ToArray();
-                foreach (int itemId in additionalRewardItemIds ?? Array.Empty<int>())
-                {
-                    var source = Zjcs.Offline.HomeUI.OfficialCurrentHomeRuleAssetCatalog.LoadDefault()
-                        .Rows("item").Single(row => Convert.ToInt32(row["ClassId"]) == itemId);
-                    var info = new IncomeItem { Source = new Info {
-                        ClassId = itemId, RawIcon = (string)source["RawIcon"], IconEffect = (string)source["IconEffect"],
-                        Quality = Convert.ToInt32(source["Quality"]), ItemType = Convert.ToInt32(source["ItemType"]),
-                        Rank = Convert.ToInt32(source["Rank"]), CanOverlap = Convert.ToBoolean(source["CanOverlap"]) } };
-                    string path = "Assets/Image/" + info.Icon;
-                    if (!string.IsNullOrEmpty(info.IconEffect) || !imageCatalog.Entries.Any(image => image.Path == path && image.Asset))
-                        throw new InvalidOperationException("Bind the original home reward image/effect before presenting item " + itemId);
-                    incomeItems[itemId] = info;
-                    texts[GetItemNameKey(itemId)] = home.ItemName(itemId);
-                }
+                    Path = "Assets/Image/" + image.path, AssetGuid = image.assetGuid, Asset = image.sprite })
+                    .Concat(additionalImages?.Entries ?? Array.Empty<OfflineProfessionImageCatalog.Entry>()).ToArray();
+                BindRewardItems(additionalRewardItemIds);
                 foreach (var item in incomeItems.Values)
                     if (string.IsNullOrEmpty(item.IconEffect) && !imageCatalog.Entries.Any(image =>
                         image.Path == "Assets/Image/" + item.Icon && image.Asset))
@@ -245,6 +233,28 @@ namespace Zjcs.Presentation.Home
             popup.Resume(); popup.Show();
             return new Done();
         }
+        // Project the selected current item rows before presenting an award.
+        // This updates presentation metadata only; inventory remains committed
+        // by the caller's transaction.
+        public void BindRewardItems(IEnumerable<int> itemIds)
+        {
+            if (disposed) throw new ObjectDisposedException(nameof(OfflineHomeBedAwards));
+            var catalog = Zjcs.Offline.HomeUI.OfficialCurrentHomeRuleAssetCatalog.LoadDefault();
+            foreach (int itemId in (itemIds ?? Array.Empty<int>()).Distinct())
+            {
+                var source = catalog.Rows("item").Single(row => Convert.ToInt32(row["ClassId"]) == itemId);
+                var info = new IncomeItem { Source = new Info {
+                    ClassId = itemId, RawIcon = (string)source["RawIcon"], IconEffect = (string)source["IconEffect"],
+                    Quality = Convert.ToInt32(source["Quality"]), ItemType = Convert.ToInt32(source["ItemType"]),
+                    Rank = Convert.ToInt32(source["Rank"]), CanOverlap = Convert.ToBoolean(source["CanOverlap"]) } };
+                if (!string.IsNullOrEmpty(info.IconEffect) || !imageCatalog.Entries.Any(image =>
+                    image.Path == "Assets/Image/" + info.Icon && image.Asset))
+                    throw new InvalidOperationException("Bind the original home reward image/effect before presenting item " + itemId);
+                incomeItems[itemId] = info;
+                texts[GetItemNameKey(itemId)] = home.ItemName(itemId);
+            }
+        }
+
         public ItemInfo GetItemInfo(int id)
         {
             if (incomeItems.TryGetValue(id, out var item)) return item;

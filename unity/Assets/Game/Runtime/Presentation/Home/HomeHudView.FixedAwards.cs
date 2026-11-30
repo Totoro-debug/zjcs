@@ -10,10 +10,12 @@ namespace Zjcs.Presentation.Home
         internal void ShowFixedAwards(IReadOnlyList<WishAmount> rewards)
         {
             if (rewards == null || rewards.Count == 0) return;
+            var catalog = GetBedAwards();
+            catalog.BindRewardItems(rewards.Where(item => item != null && item.Count > 0).Select(item => item.ItemId));
             EnsureNativeCartOwner();
             var items = rewards.Where(item => item != null && item.Count > 0).Select(item => new AwardData
             {
-                Catalog = GetBedAwards(),
+                Catalog = catalog,
                 AwardId = item.ItemId,
                 Amount = item.Count
             }).ToList();

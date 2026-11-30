@@ -122,6 +122,8 @@
 
 选项保留原始箭头 Sprite 与 Profession 字库的内嵌图标，不显示不存在的副标题；见[选项资源来源](../../assets/reference/character-creation/initial-story-option-icons-source-manifest.json)。
 
+武器与战技奖励图片按固定来源的物品表地址和资源清单绑定，共用原始奖励窗口及图片加载器，保留完整 Sprite 网格、图集 UV 和纹理；见[奖励图片来源](../../assets/reference/character-creation/initial-mainline-reward-images-source-manifest.json)。
+
 ### 首次装备、装备战技与出发
 
 首次穿装备段无新增对白。按原始遮罩与窗口顺序引导选择底栏“角色”、武器槽、装备列表第一件可用装备，再点击装备详情中的穿戴按钮；检查武器槽实际装备成功后结束本段。已穿戴时沿原始条件跳过不适用步骤。

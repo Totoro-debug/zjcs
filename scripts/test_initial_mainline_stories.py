@@ -176,6 +176,17 @@ class InitialMainlineSourceTests(unittest.TestCase):
             self.assertNotEqual(glyph['sprite']['m_PathID'], 0)
         self.assertEqual(receipt['binding']['path'], 'UI/Dialogue/Iconarrow')
 
+    def test_initial_weapon_reward_image_closure(self):
+        receipt = json.loads((ROOT / 'assets/reference/character-creation/initial-mainline-reward-images-source-manifest.json').read_bytes())
+        self.assertEqual(receipt['manifest'], json.loads((ROOT / 'official-source.json').read_bytes())['active'])
+        for path, digest in {**receipt['inputs'], **receipt['outputs'], **receipt['dependencies']}.items():
+            with self.subTest(path=path):
+                self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
+        self.assertEqual({row['item']['ClassId'] for row in receipt['bindings']}, {20000, 20500, 10000, 10008})
+        for row in receipt['bindings']:
+            self.assertEqual(row['manifest_asset']['address'], 'Assets/Image/' + row['item']['RawIcon'])
+            self.assertEqual(row['sprite']['source']['manifest'], receipt['manifest'])
+
     def test_initial_camera_source_closure(self):
         receipt = json.loads((ROOT / 'assets/reference/character-creation/initial-mainline-runtime-source-manifest.json').read_bytes())
         for path, digest in {**receipt['inputs'], **receipt['outputs']}.items():
