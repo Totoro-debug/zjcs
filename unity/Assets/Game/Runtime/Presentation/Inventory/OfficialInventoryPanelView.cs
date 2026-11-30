@@ -11,7 +11,7 @@ using Zjcs.Offline.Progression;
 
 namespace Zjcs.Presentation.Inventory
 {
-    public sealed class OfficialInventoryPanelView : MonoBehaviour
+    public sealed partial class OfficialInventoryPanelView : MonoBehaviour
     {
         private const string PanelPath = "/PlayerBagPanel";
         private const string ScrollPath = "/PlayerBagPanel/BgPanel1/Content/MiddleGo/ScrollRect ";

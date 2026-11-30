@@ -69,6 +69,12 @@ namespace Zjcs.Presentation.Inventory
             if (panelView != null) panelView.Close();
         }
 
+        public void BindStoryNodes(Zjcs.Official.ProfessionUI.IProfessionStoryNodeRegister manager)
+        {
+            if (panelView == null) throw new InvalidOperationException("Open the original inventory before binding story nodes.");
+            panelView.BindStoryNodes(manager);
+        }
+
         private void ForwardItemSelection(OfflineInventoryItemView item) => ItemSelected?.Invoke(item);
         private void ForwardClosed() => Closed?.Invoke();
 

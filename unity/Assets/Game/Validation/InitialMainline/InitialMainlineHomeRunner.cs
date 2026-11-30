@@ -84,6 +84,7 @@ public sealed class InitialMainlineHomeRunner : MonoBehaviour
     private HomeFeatureRuntime home;
     private int errors;
     private string work;
+    private NativePointer scenePointer;
     private IEnumerator Start()
     {
         Application.runInBackground = true;
@@ -124,7 +125,8 @@ public sealed class InitialMainlineHomeRunner : MonoBehaviour
         var draft = creation.OpenDraft(slot);
         draft.name = "初始剧情测试";
         Require(creation.TryCreateCharacter(slot, draft, out string error), error);
-        home = HomeFeatureRuntime.Begin(slot, saves, null);
+        scenePointer = new NativePointer();
+        home = HomeFeatureRuntime.BeginWithNativePointer(slot, saves, null, scenePointer);
         if (!Object.FindObjectOfType<AudioListener>()) home.Scene.Camera.gameObject.AddComponent<AudioListener>();
         var actor = home.HomePlayerTransform;
         Require(actor && actor.IsChildOf(home.Scene.Root.transform), "Formal Home owns its initial player.");
@@ -177,6 +179,8 @@ public sealed class InitialMainlineHomeRunner : MonoBehaviour
         Vector3 viewport = home.Scene.Camera.WorldToViewportPoint(actor.position);
         Require(viewport.x > 0 && viewport.x < 1 && viewport.y > 0 && viewport.y < 1,
             "Original initial camera actually reveals the prone player: " + viewport);
+        if (Environment.GetEnvironmentVariable("ZJCS_INITIAL_MAINLINE_REPAIR") == "1")
+            yield return CheckRepair(runner, actor);
         // Suspend before the next story starts; no later unsupported node is skipped.
         home.enabled = false;
         yield return Capture("first-story-home-revealed.png");
@@ -189,19 +193,158 @@ public sealed class InitialMainlineHomeRunner : MonoBehaviour
             new CompletedHost(), Path.Combine(new ProfileSlotCatalog(saves).GetSlotDirectory(slot), "initial-mainline.json"));
         Require(reloaded.IsGuideCompleted("FirstStory") && reloaded.LocalStoryCount("FirstStory") == 1,
             "FirstStory completion survives an actual disk reopen.");
+        if (Environment.GetEnvironmentVariable("ZJCS_INITIAL_MAINLINE_REPAIR") == "1")
+            Require(reloaded.IsGuideCompleted("RepaireFurniture2") && reloaded.LocalStoryCount("RepaireFurniture2") == 1,
+                "Original Home repair story completion survives an actual disk reopen.");
+    }
+
+    [Serializable] private sealed class RepairFields { public int Furniture; public string StoryUIKey; public WindowFields WindowPrefab; }
+    [Serializable] private sealed class WindowFields { public string mWindowPath; }
+    private IEnumerator CheckRepair(HomeTutorialRunner runner, Transform player)
+    {
+        var catalog = Zjcs.Offline.Home.HomeTutorialCatalog.LoadInitialMainline();
+        var guide = catalog.Guides.Single(value => value.name == "RepaireFurniture2");
+        float deadline = Time.realtimeSinceStartup + 180;
+        float nextInput = 0;
+        string lastNode = null;
+        bool npcCaptured = false, insideNpcCaptured = false;
+        var clickedGuidedButtons = new HashSet<string>();
+        while (!runner.IsGuideCompleted(guide.name) && Time.realtimeSinceStartup < deadline)
+        {
+            Require(!runner.IsBlocked, runner.LastError);
+            Require(home.HomePlayerTransform == player, "The original repair story keeps the same player.");
+            string current = runner.ActiveGuideName + ":" + runner.ActiveNodeId;
+            var node = guide.nodes.FirstOrDefault(value => value.id == runner.ActiveNodeId);
+            if (current != lastNode)
+            {
+                lastNode = current;
+                Debug.Log("INITIAL_REPAIR_HOME_NODE " + current + ":" + node?.type);
+            }
+            if (!npcCaptured && home.HomeNpcTransform && node?.type == "DialogNode")
+            {
+                yield return new WaitForSeconds(.6f);
+                yield return Capture("initial-repair-home-npc.png");
+                Require(Mathf.Abs(Mathf.Abs(home.HomeNpcTransform.localScale.x) - .4f) < .0001f,
+                    "The actual original Home NPC scale is retained in the formal scene.");
+                npcCaptured = true;
+            }
+            if (!insideNpcCaptured && runner.ActiveNodeId == 93 && node?.type == "DialogNode")
+            {
+                yield return new WaitForSeconds(.6f);
+                Require(home.HomeNpcTransform && Vector3.Distance(home.HomeNpcTransform.localPosition,
+                    new Vector3(12.31f, -5.11f, 0)) < .001f, "The original NPC leaves and reappears at the authored indoor point.");
+                yield return Capture("initial-repair-home-npc-inside.png");
+                insideNpcCaptured = true;
+            }
+            if (Time.realtimeSinceStartup >= nextInput)
+            {
+                var controls = home.Hud.CanvasTransform.GetComponentsInChildren<Button>();
+                var next = controls.FirstOrDefault(value => value.name == "NextBtn" && value.isActiveAndEnabled && value.interactable);
+                var option = home.Hud.CanvasTransform.GetComponentsInChildren<MonoBehaviour>()
+                    .FirstOrDefault(value => value && value.isActiveAndEnabled && value.GetType().Name == "OptionTalkDialogItem");
+                if (option) ClickObject(option.gameObject);
+                else if (next) Click(next);
+                else if (node?.type == "WaitAllNoTipWindowClosedNode" && home.Hud.AnyModalOpen)
+                {
+                    yield return Capture("initial-repair-close-window-" + runner.ActiveNodeId + ".png");
+                    var close = controls.FirstOrDefault(value => value.name == "CloseObj" && value.isActiveAndEnabled && value.interactable);
+                    if (close) ClickObject(close.gameObject, true);
+                    else ClickWindowBackdrop();
+                }
+                else if (node?.type == "MaskHeapCartItemUnlockButtonNode")
+                {
+                    var unlock = home.Hud.FindTutorialUnlockButton();
+                    if (unlock && unlock.isActiveAndEnabled && unlock.interactable)
+                    {
+                        yield return Capture("initial-repair-cart-unlock.png");
+                        Click(unlock);
+                    }
+                }
+                else if (node?.type == "ClickBtnNode")
+                {
+                    string key = JsonUtility.FromJson<RepairFields>(node.payload).StoryUIKey;
+                    var target = home.NativeStorageStoryNodes.GetNode(key);
+                    var button = target ? target.GetComponent<Button>() : null;
+                    if (button && button.isActiveAndEnabled && button.interactable && !clickedGuidedButtons.Contains(current))
+                    {
+                        yield return Capture("initial-repair-guided-button-" + runner.ActiveNodeId + ".png");
+                        Click(button);
+                        clickedGuidedButtons.Add(current);
+                    }
+                }
+                else if (node?.type == "RepairFurnitureNode" || node?.type == "WaitWindowOpenedNode")
+                {
+                    var repair = Object.FindObjectOfType<Zjcs.Official.HomeUI.FurnitureRepairDialog>()?.RepairBtn;
+                    if (repair && repair.gameObject.activeInHierarchy)
+                    {
+                        yield return Capture("initial-repair-home-button-" + runner.ActiveNodeId + ".png");
+                        ClickObject(repair.gameObject);
+                    }
+                    else if (!home.Hud.AnyModalOpen)
+                    {
+                        var fields = JsonUtility.FromJson<RepairFields>(node.payload);
+                        int furniture = node.type == "RepairFurnitureNode" ? fields.Furniture
+                            : fields.WindowPrefab?.mWindowPath == "Furniture/FurnitureCartDialog" ? 10
+                            : fields.WindowPrefab?.mWindowPath == "PlayerBagPanel/PlayerBagPanel" ? 7
+                            : throw new InvalidOperationException("Bind the original scene window target: " + fields.WindowPrefab?.mWindowPath);
+                        Require(home.Scene.TryGetFurnitureClickBounds(furniture, out Rect bounds), "Original furniture has native click bounds: " + furniture);
+                        Vector2 point = home.Scene.Camera.WorldToScreenPoint(bounds.center);
+                        scenePointer.Press(point); yield return null;
+                        scenePointer.Release(point); yield return null;
+                        scenePointer.Clear();
+                    }
+                }
+                nextInput = Time.realtimeSinceStartup + .35f;
+            }
+            yield return null;
+        }
+        Require(runner.IsGuideCompleted(guide.name), "Original repair story completes through native input: " + lastNode + ":" + runner.LastError);
+        Require(npcCaptured, "The actual Home NPC and repair dialogue render in the formal Home.");
+        Require(insideNpcCaptured, "Original NPC indoor reappearance actually renders.");
+        Require(home.HasFurnitureForSkin(10) && home.HasFurnitureForSkin(7), "The source guide repairs the cart and storage.");
+        yield return Capture("initial-repair-home-complete.png");
     }
 
     private void Click(Button button)
+        => ClickObject(button.gameObject);
+
+    private void ClickWindowBackdrop()
+    {
+        var pointer = new PointerEventData(EventSystem.current) {
+            position = new Vector2(Screen.width * .5f, 20), button = PointerEventData.InputButton.Left };
+        var hits = new List<RaycastResult>(); EventSystem.current.RaycastAll(pointer, hits);
+        Require(hits.Count > 0 && hits[0].gameObject.name.Contains("BlurMask"),
+            "The original window backdrop receives the simulated close click: " + string.Join(",", hits.Select(hit => hit.gameObject.name)));
+        ExecuteEvents.ExecuteHierarchy(hits[0].gameObject, pointer, ExecuteEvents.pointerDownHandler);
+        ExecuteEvents.ExecuteHierarchy(hits[0].gameObject, pointer, ExecuteEvents.pointerUpHandler);
+        ExecuteEvents.ExecuteHierarchy(hits[0].gameObject, pointer, ExecuteEvents.pointerClickHandler);
+    }
+
+    private void ClickObject(GameObject target, bool findExposedPoint = false)
     {
         Canvas.ForceUpdateCanvases();
-        var rect = (RectTransform)button.transform;
-        var canvas = button.GetComponentInParent<Canvas>().rootCanvas;
+        var rect = (RectTransform)target.transform;
+        var canvas = target.GetComponentInParent<Canvas>().rootCanvas;
         Vector2 point = RectTransformUtility.WorldToScreenPoint(canvas.renderMode == RenderMode.ScreenSpaceOverlay
             ? null : canvas.worldCamera, rect.TransformPoint(rect.rect.center));
         var pointer = new PointerEventData(EventSystem.current) { position = point, button = PointerEventData.InputButton.Left };
         var hits = new List<RaycastResult>(); EventSystem.current.RaycastAll(pointer, hits);
-        Require(hits.Count > 0 && (hits[0].gameObject == button.gameObject || hits[0].gameObject.transform.IsChildOf(button.transform)),
-            "Original NextBtn is the top simulated UI hit: " + string.Join(",", hits.Select(hit => hit.gameObject.name))
+        bool HitsTarget() => hits.Count > 0 && (hits[0].gameObject == target || hits[0].gameObject.transform.IsChildOf(target.transform));
+        if (!HitsTarget() && findExposedPoint)
+        {
+            // The original full-screen CloseObj is behind its reward viewport.
+            // Click an exposed part of that same button, as a player would.
+            foreach (var sample in new[] { new Vector2(.5f, .05f), new Vector2(.5f, .95f), new Vector2(.05f, .5f), new Vector2(.95f, .5f) })
+            {
+                Vector2 local = rect.rect.min + Vector2.Scale(rect.rect.size, sample);
+                pointer.position = RectTransformUtility.WorldToScreenPoint(canvas.renderMode == RenderMode.ScreenSpaceOverlay
+                    ? null : canvas.worldCamera, rect.TransformPoint(local));
+                hits.Clear(); EventSystem.current.RaycastAll(pointer, hits);
+                if (HitsTarget()) break;
+            }
+        }
+        Require(HitsTarget(),
+            "Original guided control is the top simulated UI hit: " + target.name + ":" + string.Join(",", hits.Select(hit => hit.gameObject.name))
             + "; canvases=" + string.Join(";", home.Hud.CanvasTransform.GetComponentsInChildren<Canvas>(true)
                 .Select(value => value.name + ":active=" + value.gameObject.activeInHierarchy + ":override="
                     + value.overrideSorting + ":layer=" + value.sortingLayerID + ":order=" + value.sortingOrder)));
@@ -221,6 +364,18 @@ public sealed class InitialMainlineHomeRunner : MonoBehaviour
 
     private static void Require(bool condition, string message)
     { if (!condition) throw new InvalidOperationException(message); }
+
+    private sealed class NativePointer : Zjcs.Official.HomeSceneInput.IHomeSceneClickPointer
+    {
+        public bool LeftDown { get; private set; }
+        public bool LeftUp { get; private set; }
+        public Vector2 Position { get; private set; }
+        public int Width => Screen.width;
+        public int Height => Screen.height;
+        public void Press(Vector2 point) { Position = point; LeftDown = true; LeftUp = false; }
+        public void Release(Vector2 point) { Position = point; LeftDown = false; LeftUp = true; }
+        public void Clear() { LeftDown = false; LeftUp = false; }
+    }
 
     private sealed class CompletedHost : IHomeTutorialHost
     {

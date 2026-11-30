@@ -66,7 +66,7 @@ namespace Zjcs.Presentation.Home
                     case "WaitGotFruitTreeRewardNode":
                         StartRoutine(WaitFruitReward(node.Data, () => completed(null)));
                         return true;
-                    default: return false;
+                    default: return TryExecuteWindowWaitNode(node, completed);
                 }
             }
 
@@ -142,6 +142,7 @@ namespace Zjcs.Presentation.Home
 
             private void ClearStoryWaitSubscriptions()
             {
+                ClearWindowWaitSubscriptions();
                 if (waitingTab && waitingTabChanged != null) waitingTab.OnValueChanged.RemoveListener(waitingTabChanged);
                 if (waitingToggle && waitingTabChanged != null) waitingToggle.onValueChanged.RemoveListener(waitingTabChanged);
                 waitingTab = null;

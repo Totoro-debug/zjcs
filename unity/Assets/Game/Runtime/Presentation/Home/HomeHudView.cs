@@ -471,7 +471,7 @@ namespace Zjcs.Presentation.Home
 
             GameObject root = new GameObject("HomeStorageInventory", typeof(RectTransform), typeof(Canvas),
                 typeof(CanvasScaler), typeof(GraphicRaycaster));
-            root.transform.SetParent(nativePublicSlot, false);
+            root.transform.SetParent(canvas.transform, false);
             inventoryRoot = root;
             Canvas overlay = root.GetComponent<Canvas>();
             overlay.renderMode = RenderMode.ScreenSpaceOverlay;
@@ -492,6 +492,8 @@ namespace Zjcs.Presentation.Home
             try
             {
                 runtime.OpenProfile(host.ActiveProfileSlotId, host.SavesRoot);
+                if (host.NativeStorageStoryNodes is Zjcs.Official.ProfessionUI.IProfessionStoryNodeRegister storyNodes)
+                    runtime.BindStoryNodes(storyNodes);
             }
             catch (System.Exception error)
             {
