@@ -101,7 +101,8 @@ try {
     foreach ($frame in $frames) {
         if (-not (Test-Path -LiteralPath (Join-Path $work $frame))) { throw "Missing rendered cart frame: $frame" }
     }
-    Write-Output "HOME_CART_RUNTIME_PASSED: $($result.checks) checks; $work"
+    $label = if ($DetailsFromSave) { "HOME_CART_DETAILS_PASSED" } else { "HOME_CART_RUNTIME_PASSED" }
+    Write-Output "${label}: $($result.checks) checks; $work"
 } finally {
     foreach ($name in $names) { [Environment]::SetEnvironmentVariable($name, $previous[$name]) }
     # Retain rendered frames for inspection; cleanup is restricted to the owning session.

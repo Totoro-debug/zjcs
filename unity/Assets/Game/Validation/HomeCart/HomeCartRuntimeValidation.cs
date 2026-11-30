@@ -40,6 +40,7 @@ public static class HomeCartRuntimeValidation
     private const string Active = "Zjcs.HomeCartRuntimeValidation.Active";
     private static int errors;
     private static int checksCount;
+    private static int soundChecks;
     private static HomeFeatureRuntime home;
 
     #if UNITY_EDITOR
@@ -191,6 +192,7 @@ public static class HomeCartRuntimeValidation
         public int Width => Screen.width;
         public int Height => Screen.height;
         public void SetPosition(Vector2 position) => Position = position;
+        public void SetLeftDown(bool down) => LeftDown = down;
 
         public void ClickWorldPoint(HomeFeatureRuntime runtime, Vector3 worldPoint)
         {
@@ -296,7 +298,9 @@ public static class HomeCartRuntimeValidation
     private static void ClickUiButton(Button button)
     {
         BindUiPointer(Zjcs.Validation.HomeCommon.HomeValidationInput.CenterPoint(button));
-        Zjcs.Validation.HomeCommon.HomeValidationInput.Click(button, Require);
+        soundChecks += Zjcs.Validation.HomeCommon.HomeValidationAudio.Click(button,
+            () => Zjcs.Validation.HomeCommon.HomeValidationInput.Click(button, Require),
+            () => Field<AudioSource>(home.Hud, "partnerUiAudioSource"), Require);
     }
 
     private static void ClickUiButtonAt(Button button, Vector2 screenPoint)
@@ -412,6 +416,9 @@ public static class HomeCartRuntimeValidation
     {
         private IEnumerator Start()
         {
+            soundChecks = 0;
+            if (!Object.FindObjectOfType<AudioListener>()) gameObject.AddComponent<AudioListener>();
+            AudioListener.volume = 0f;
             var steps = new Stack<IEnumerator>();
             steps.Push(string.IsNullOrEmpty(Environment.GetEnvironmentVariable("ZJCS_CART_PROBE_SAVE_ROOT")) ? RunChecks() : ProbeDetails());
             Exception failure = null;
@@ -440,6 +447,8 @@ public static class HomeCartRuntimeValidation
                 yield return current;
             }
 
+            if (failure == null && soundChecks == 0)
+                failure = new InvalidOperationException("No actual native UI sound callback was verified.");
             if (failure == null && errors > 0)
                 failure = new InvalidOperationException("Unexpected Unity errors observed: " + errors);
             Finish(failure);
@@ -468,11 +477,7 @@ public static class HomeCartRuntimeValidation
         yield return Capture("probe-cart-detail.png");
         home.Hud.NativeCartWindows.Close(detail.gameObject);
         yield return WaitForDialogClosed<HangUpCartItemDetailDialog>();
-        home.Hud.NativeCartWindows.ShowOutputAddition(Zjcs.Official.HomeOutputAddition.OutputGroupType.Bed);
-        PopTipOutputAddition addition = null;
-        yield return WaitForDialogReady<PopTipOutputAddition>(value => addition = value);
-        DumpPopup(addition.gameObject);
-        yield return Capture("probe-cart-addition.png");
+        yield return CheckCartActivityDetails(dialog, "probe-cart-addition.png");
         yield return CloseAllModals(home);
         yield return CheckAllResources(OfficialCharacterAssetCatalog.LoadDefault().Load().CumulativeLevelExperience, pointer, "slot-1", root);
     }
@@ -489,19 +494,64 @@ public static class HomeCartRuntimeValidation
             "Native detail background is visible inside the rendered viewport: " + min + " to " + max);
     }
 
-    private static void DumpPopup(GameObject root)
+    private static string expectedActivityJson;
+    private static int expectedActivityGroup;
+
+    private static IEnumerator CheckCartActivityDetails(FurnitureCartDialog dialog, string screenshot)
     {
-        foreach (var canvas in root.GetComponentsInChildren<Canvas>(true))
-            Debug.Log("POPUP_CANVAS " + canvas.name + " enabled=" + canvas.enabled + " order=" + canvas.sortingOrder + " override=" + canvas.overrideSorting);
-        foreach (var group in root.GetComponentsInChildren<CanvasGroup>(true))
-            Debug.Log("POPUP_GROUP " + group.name + " alpha=" + group.alpha + " active=" + group.gameObject.activeInHierarchy);
-        foreach (var graphic in root.GetComponentsInChildren<Graphic>(true)) {
-            var canvas = graphic.canvas;
-            var camera = canvas && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
-            var corners = new Vector3[4]; graphic.rectTransform.GetWorldCorners(corners);
-            Debug.Log("POPUP_GRAPHIC " + graphic.name + " active=" + graphic.gameObject.activeInHierarchy + " alpha=" + graphic.canvasRenderer.GetAlpha()
-                + " min=" + RectTransformUtility.WorldToScreenPoint(camera, corners[0]) + " max=" + RectTransformUtility.WorldToScreenPoint(camera, corners[2]));
+        Zjcs.Validation.HomeCommon.HomeValidationFonts.CheckDuplicateNativeFonts(
+            dialog.GetComponentsInChildren<TMP_Text>(true).Select(text => text.font).First(font => font && font.sourceFontFile), Require);
+        var button = dialog.GetComponentInChildren<OutputAdditionDetailButton>(true);
+        Require(button, "Cart binds the original activity-details button");
+        int group = Convert.ToInt32(Field<object>(button, "mOutputGroupType"), CultureInfo.InvariantCulture);
+        var type = (Zjcs.Official.HomeOutputAddition.OutputGroupType)group;
+        var source = new Zjcs.Offline.HomeUI.OfflineHomeOutputAddition(home.Session, () => DateTime.UtcNow, _ => false);
+        foreach (var record in source.ReadState().Records) {
+            record.EndTime = DateTime.UtcNow.AddMinutes(-1);
+            Require(source.ApplyRecord(record, "cart-test:expire-activity:" + Guid.NewGuid().ToString("N")), "Expire only the isolated activity fixture");
         }
+        yield return WaitFrames(3);
+        Require(source.Groups(type).Count == 0 && !Field<GameObject>(button, "mContext").activeSelf,
+            "Without saved activity records the original Cart bonus entry is hidden");
+        var row = Newtonsoft.Json.Linq.JObject.Parse(Resources.Load<TextAsset>("Home/output-addition-rules").text)["rows"]
+            .First(value => (int)value["OutputGroupType"] == group && (int)value["OutputAdditionPropVal"] > 0);
+        for (int id = 1; id <= 2; id++) {
+            var property = (Zjcs.Official.HomeOutputAddition.OutputAdditionPropType)(int)row["OutputAdditionPropType"];
+            var start = DateTime.UtcNow.AddMinutes(-1); var end = DateTime.UtcNow.AddHours(id);
+            var record = new Zjcs.Official.HomeOutputAddition.PlayerOutputAdditionDataWrap {
+                Id = id, StartTime = start, EndTime = end,
+                OutputActionType = (Zjcs.Official.HomeOutputAddition.OutputActionType)(int)row["OutputActionType"],
+                OutputAdditionPropDict = new Dictionary<Zjcs.Official.HomeOutputAddition.OutputAdditionPropType,
+                    Zjcs.Official.HomeOutputAddition.PlayerOutputAdditionPropTypeDataWrap> {
+                    { property, new Zjcs.Official.HomeOutputAddition.PlayerOutputAdditionPropTypeDataWrap {
+                        ClassId = (int)row["ClassId"], StartTime = start, EndTime = end } } } };
+            Require(source.ApplyRecord(record, "cart-test:activity:" + Guid.NewGuid().ToString("N")),
+                "Use selected official activity properties only in the isolated save");
+        }
+        yield return WaitFrames(4);
+        Require(Field<GameObject>(button, "mContext").activeInHierarchy && source.Groups(type).Count == 2,
+            "Committed activity records reveal the original Cart details entry");
+        expectedActivityJson = home.Session.Save.OutputAdditionStateJson;
+        expectedActivityGroup = group;
+        ClickUiButton(Field<Button>(button, "mBtn"));
+        PopTipOutputAddition popup = null;
+        yield return WaitForDialogReady<PopTipOutputAddition>(value => popup = value);
+        Require(popup && popup.GetComponentsInChildren<OutputAdditionItem>(false).Length > 0,
+            "The original Cart button creates visible activity rows");
+        Require(Field<Image>(popup, "mBgImage").enabled, "Multiple saved activity groups show the original background");
+        Require(popup.GetComponentsInChildren<TMP_Text>(false).Any(text => text.text.Contains("%") && !text.text.Contains("{1}")),
+            "Activity rows render their configured percentages");
+        Require(popup.GetComponentsInChildren<TMP_Text>(false).Any(text => text.text.Contains("小时") || text.text.Contains("分钟")),
+            "Activity countdown uses localized time units");
+        RequireVisibleDetail(popup.gameObject);
+        yield return Capture(screenshot);
+        BindUiPointer(new Vector2(1, 1)); uiPointer.SetLeftDown(true);
+        home.Hud.NativeCartWindows.OutputDetails.Tick(); uiPointer.SetLeftDown(false);
+        yield return WaitForDialogClosed<PopTipOutputAddition>();
+        Require(!Object.FindObjectOfType<PopTipOutputAddition>() && dialog && dialog.gameObject.activeInHierarchy,
+            "The injected outside pointer closes only the activity popup");
+        Require(home.Session.Save.OutputAdditionStateJson == expectedActivityJson,
+            "Opening and closing activity details does not rewrite the activity ledger");
     }
 
     private static IEnumerator RunChecks()
@@ -721,22 +771,7 @@ public static class HomeCartRuntimeValidation
         Require(Object.FindObjectOfType<HangUpCartItemDetailDialog>() == null,
             "Outside click closes HangUpCartItemDetailDialog");
 
-        // Test OutputAdditionDetailButton -> PopTipOutputAddition (button lives on FurnitureCartDialog; hides when no OutputAddition buff is active)
-        OutputAdditionDetailButton addBtn = cartDialog.GetComponentInChildren<OutputAdditionDetailButton>(true);
-        Require(addBtn != null, "FurnitureCartDialog has OutputAdditionDetailButton");
-        GameObject addContext = Field<GameObject>(addBtn, "mContext");
-        Button addClick = addBtn.GetComponentInChildren<Button>(true);
-        if (addContext != null && addContext.activeInHierarchy && addClick != null && addClick.gameObject.activeInHierarchy)
-            ClickUiButton(addClick);
-        else
-            home.Hud.NativeCartWindows.ShowOutputAddition(Zjcs.Official.HomeOutputAddition.OutputGroupType.Bed);
-        PopTipOutputAddition addPopup = null;
-        yield return WaitForDialogReady<PopTipOutputAddition>(dlg => addPopup = dlg);
-        Require(addPopup != null && addPopup.gameObject.activeInHierarchy,
-            "Clicking OutputAdditionDetailButton opens PopTipOutputAddition");
-        yield return Capture("07-cart-output-addition.png");
-        home.Hud.NativeCartWindows.Close(addPopup.gameObject);
-        yield return WaitForDialogClosed<PopTipOutputAddition>();
+        yield return CheckCartActivityDetails(cartDialog, "07-cart-output-addition.png");
 
         // Phase 3: Upgrade Panel (HangUpLevelUpPanel), Map 12 Function 175 10x upgrade & <link=1000> BlessingRule
         Require(home.BlessingLevel >= 15, "BlessingLevel >= 15 for multi-level Cart upgrade (actual=" + home.BlessingLevel + ")");
@@ -954,6 +989,12 @@ public static class HomeCartRuntimeValidation
         yield return WaitFrames(6);
         Require(home.Rules.HangUpsOf((int)EFurniture.Cart).All(entry => home.Session.IsHangUpUnlocked(entry.id)),
             "Every Cart output remains unlocked after cold save reload");
+        if (!string.IsNullOrEmpty(expectedActivityJson)) {
+            var activity = new Zjcs.Offline.HomeUI.OfflineHomeOutputAddition(home.Session, () => DateTime.UtcNow, _ => false);
+            Require(home.Session.Save.OutputAdditionStateJson == expectedActivityJson
+                && activity.Groups((Zjcs.Official.HomeOutputAddition.OutputGroupType)expectedActivityGroup).Count == 2,
+                "Cold reopen restores the same Cart activity records");
+        }
         home.Close();
         home = null;
         yield return WaitFrames(3);
