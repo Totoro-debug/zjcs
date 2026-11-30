@@ -28,6 +28,8 @@
 
 模块文档链接对应清单。历史版本、对象身份、原始配置、脚本和生成结果由各清单维护。
 
+原生图片的当前来源清单独立登记 Sprite、完整图集和既有加载身份；历史原生模块清单保留原输入凭据。只有图片依赖完成替换时，不能将整个原生界面或其控制逻辑标为已迁移。
+
 - [风魔之影](battle-rules/wind-shadow-source-manifest.json) · [技能碎片类型](skill-piece-types-source-manifest.json)
 - [召唤模型](battle-animation/live-monsters-source-manifest.json) · [动画绑定](battle-animation/monster-animator-bindings-source-manifest.json) · [控制器](battle-animation/monster-animation-controllers-source-manifest.json) · [附件](battle-animation/monster-attachments-source-manifest.json) · [阴影](battle-animation/monster-additional-shadows-source-manifest.json)
 - [公共状态与模型生命周期](battle-animation/status-model-lifecycle-source-manifest.json)

@@ -1,0 +1,2645 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "previous_receipt": {
+    "path": "assets/reference/home-award-queue-native-source-manifest.json",
+    "sha256": "1b559bec9d69e413fc5cf2dc55d3f63ae3826827882bd475e933b7029f2db43b"
+  },
+  "generator_sha256": "1ad3f6fa1242ef36cb22b45a0fb7ba4f9280c41c33030a462991290ca10da6e9",
+  "replacement_policy": "Matching native Unity field layout, class, local fileID and texture format; direct replacement without runtime validation.",
+  "sprites": [
+    {
+      "path": "unity/Assets/Official/Home/UI/AwardQueue/Image/UI/Common/ImgBg_Banner.asset",
+      "sha256": "fd6570556cc895ab98bb2258e4530fa08284d1d1de45f36537b5cc257b45a212",
+      "guid": "9f6f991ca7b52a18bb7512de947ba6c9",
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:-8139410990785881981",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "-8139410990785881981",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "2e87470953a2ba9dabf960c0d5c0a3be854eae89a1d5c9455ce06c63869ca487",
+      "previous_sha256": "25335eea9c51f6d23c3e7368e40d4c355f93dbec071d2c1b3fd6b7cb2ca66f44",
+      "meta_sha256": "8a5b43e329ddbd808d06ab695f5bbfaac5d139d3a5ad7add6a4ca151ba39a2cc",
+      "texture": "CAB-b162472e6e43e3e3d8cef5582d2f004d:4141816456688375939",
+      "atlas": null,
+      "expected": {
+        "name": "ImgBg_Banner",
+        "path": "Assets/Official/Home/UI/AwardQueue/Image/UI/Common/ImgBg_Banner.asset",
+        "guid": "9f6f991ca7b52a18bb7512de947ba6c9",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 427.0,
+          "height": 95.0
+        },
+        "pivot": {
+          "x": 213.5,
+          "y": 47.5
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": -2.125,
+            "y": 0.4749999940395355
+          },
+          {
+            "x": 2.134999990463257,
+            "y": -0.4749999940395355
+          },
+          {
+            "x": 2.134999990463257,
+            "y": 0.4749999940395355
+          },
+          {
+            "x": -2.125,
+            "y": -0.4749999940395355
+          },
+          {
+            "x": -2.134999990463257,
+            "y": 0.4650000035762787
+          },
+          {
+            "x": -2.134999990463257,
+            "y": -0.4650000035762787
+          }
+        ],
+        "triangles": [
+          5,
+          4,
+          3,
+          0,
+          3,
+          4,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uv": [
+          {
+            "x": 0.00234192037470726,
+            "y": 0.9999999937258268
+          },
+          {
+            "x": 0.9999999977665707,
+            "y": 6.274173134251644e-09
+          },
+          {
+            "x": 0.9999999977665707,
+            "y": 0.9999999937258268
+          },
+          {
+            "x": 0.00234192037470726,
+            "y": 6.274173134251644e-09
+          },
+          {
+            "x": 2.233429312426815e-09,
+            "y": 0.9894736879750302
+          },
+          {
+            "x": 2.233429312426815e-09,
+            "y": 0.010526312024969803
+          }
+        ],
+        "physics_shapes": []
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/AwardQueue/Image/UI/Reward/Reward_Atlas/ImgLight_Gold.asset",
+      "sha256": "88c77bacb7730605ccd3c5f1a99473e18c073572523dc062c98dbf5358f7622f",
+      "guid": "cc172b55253c0f681d51c57efa84c0ee",
+      "identity": "CAB-9806202f310a581dd3f224b597febb4d:7940647925040184020",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_reward.bundle",
+        "bundle_hash": "b489cea73274bc30b8b7256443cc4cd2",
+        "path_id": "7940647925040184020",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/b489cea73274bc30b8b7256443cc4cd2.bundle",
+        "raw_size": 286261,
+        "raw_sha256": "5b9f3c8e592e28aebbd0bacfd469c4cccd2f252c0156fed291c89fcfdf2aa524"
+      },
+      "object_sha256": "fe58fffdcbb065f73bd85607e782b063b17e64306f89a7b948d676de340e64d1",
+      "previous_sha256": "9a0353cc92210d3d3d1e236b2d7bc3a96cd1016655fa3a4c06fa78cbcddd6ffd",
+      "meta_sha256": "869ae1d92f858dc90003ed35b76acaeb29355c3ae140ffe9e080f40e833deeba",
+      "texture": "CAB-9806202f310a581dd3f224b597febb4d:-6631191175015854065",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_reward.bundle",
+          "bundle_hash": "b489cea73274bc30b8b7256443cc4cd2",
+          "path_id": "7914352232592281615",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/b489cea73274bc30b8b7256443cc4cd2.bundle",
+          "raw_size": 286261,
+          "raw_sha256": "5b9f3c8e592e28aebbd0bacfd469c4cccd2f252c0156fed291c89fcfdf2aa524"
+        },
+        "object_sha256": "a426e44f74aba6fe54e753495ae0e4504d7c175f268360241e39b897b0824ef6",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": -6631191175015854065
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 758.0761108398438,
+            "y": 794.0653076171875,
+            "width": 137.84774780273438,
+            "height": 138.8585968017578
+          },
+          "textureRectOffset": {
+            "x": 8.076120376586914,
+            "y": 7.06527853012085
+          },
+          "atlasRectOffset": {
+            "x": 750.0,
+            "y": 787.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 826.5,
+            "z": 100.0,
+            "w": 863.5
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 67,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgLight_Gold",
+        "path": "Assets/Official/Home/UI/AwardQueue/Image/UI/Reward/Reward_Atlas/ImgLight_Gold.asset",
+        "guid": "cc172b55253c0f681d51c57efa84c0ee",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 153.0,
+          "height": 153.0
+        },
+        "pivot": {
+          "x": 76.5,
+          "y": 76.5
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": 0.6949999928474426,
+            "y": 0.6949999928474426
+          },
+          {
+            "x": 0.625,
+            "y": -0.6949999928474426
+          },
+          {
+            "x": 0.6949999928474426,
+            "y": -0.6650000214576721
+          },
+          {
+            "x": -0.38499999046325684,
+            "y": -0.6949999928474426
+          },
+          {
+            "x": -0.39500001072883606,
+            "y": 0.6949999928474426
+          },
+          {
+            "x": -0.6449999809265137,
+            "y": 0.48500001430511475
+          },
+          {
+            "x": -0.6850000023841858,
+            "y": 0.38499999046325684
+          },
+          {
+            "x": -0.6850000023841858,
+            "y": -0.4449999928474426
+          }
+        ],
+        "triangles": [
+          7,
+          6,
+          3,
+          5,
+          3,
+          6,
+          4,
+          3,
+          5,
+          0,
+          3,
+          4,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uv": [
+          {
+            "x": 0.43749999965075403,
+            "y": 0.9111328118015081
+          },
+          {
+            "x": 0.43408203125,
+            "y": 0.7753906256984919
+          },
+          {
+            "x": 0.43749999965075403,
+            "y": 0.7783203104045242
+          },
+          {
+            "x": 0.3847656254656613,
+            "y": 0.7753906256984919
+          },
+          {
+            "x": 0.38427734322613105,
+            "y": 0.9111328118015081
+          },
+          {
+            "x": 0.3720703134313226,
+            "y": 0.8906250013969839
+          },
+          {
+            "x": 0.3701171873835847,
+            "y": 0.8808593740686774
+          },
+          {
+            "x": 0.3701171873835847,
+            "y": 0.7998046881984919
+          }
+        ],
+        "physics_shapes": []
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/AwardQueue/Image/UI/OutputAddition/OutputAddition_Atlas/Img_OutputAddition_Frame02_Split02.asset",
+      "sha256": "0dc0f2710e3c7ff3978f71963ec324b762797ca348a6729e71484ffb417394bf",
+      "guid": "598d3dcbc02d38614ca5c9d0b4cb400b",
+      "identity": "CAB-e68cb7ebdee8f28d1b622e6c24a687db:-5547622995419443233",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_outputaddition.bundle",
+        "bundle_hash": "99de3da5cccb27be927ccfb5c87bbc66",
+        "path_id": "-5547622995419443233",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/99de3da5cccb27be927ccfb5c87bbc66.bundle",
+        "raw_size": 438476,
+        "raw_sha256": "789bf8cf9224f31d1c50eed938c20f5f7e51a17bc490ca14d2e9fbbbd421bd96"
+      },
+      "object_sha256": "dbaf820220925a7da20d3250265b395fa650d72806033972256b6baa08c7f2e6",
+      "previous_sha256": "61a5cb2abaa26a853d889ce5e8f958f7e61826ac903084654456bbf67096e7a5",
+      "meta_sha256": "fd5c5037ed3a200ca4bbf381e1706e96b297939ca8e7d488ae28f018adb37125",
+      "texture": "CAB-e68cb7ebdee8f28d1b622e6c24a687db:-5441432817468598208",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_outputaddition.bundle",
+          "bundle_hash": "99de3da5cccb27be927ccfb5c87bbc66",
+          "path_id": "7007956055419099200",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/99de3da5cccb27be927ccfb5c87bbc66.bundle",
+          "raw_size": 438476,
+          "raw_sha256": "789bf8cf9224f31d1c50eed938c20f5f7e51a17bc490ca14d2e9fbbbd421bd96"
+        },
+        "object_sha256": "bb76c59745f8fb6eea26f094de3895fa4eacc13d215fdfeb19321ad04c7cafaa",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": -5441432817468598208
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 33.0,
+            "y": 87.0,
+            "width": 29.0,
+            "height": 19.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 33.0,
+            "y": 87.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 47.5,
+            "z": 100.0,
+            "w": 96.5
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 67,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "Img_OutputAddition_Frame02_Split02",
+        "path": "Assets/Official/Home/UI/AwardQueue/Image/UI/OutputAddition/OutputAddition_Atlas/Img_OutputAddition_Frame02_Split02.asset",
+        "guid": "598d3dcbc02d38614ca5c9d0b4cb400b",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 29.0,
+          "height": 19.0
+        },
+        "pivot": {
+          "x": 14.5,
+          "y": 9.5
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": -0.14499999582767487,
+            "y": 0.0949999988079071
+          },
+          {
+            "x": 0.14499999582767487,
+            "y": 0.0949999988079071
+          },
+          {
+            "x": -0.14499999582767487,
+            "y": -0.0949999988079071
+          },
+          {
+            "x": 0.14499999582767487,
+            "y": -0.0949999988079071
+          }
+        ],
+        "triangles": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uv": [
+          {
+            "x": 0.1289062516298145,
+            "y": 0.8281249990686774
+          },
+          {
+            "x": 0.2421874983701855,
+            "y": 0.8281249990686774
+          },
+          {
+            "x": 0.1289062516298145,
+            "y": 0.6796875009313226
+          },
+          {
+            "x": 0.2421874983701855,
+            "y": 0.6796875009313226
+          }
+        ],
+        "physics_shapes": []
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/AwardQueue/Image/UI/Reward/Reward_Atlas/ImgBg_Glow.asset",
+      "sha256": "3c2fe116a8b335925ae55dc7f949c9385f6540f7914f884dee5887be83f3bb92",
+      "guid": "70e90f2d7ad8dff1f19562bcfb437b96",
+      "identity": "CAB-9806202f310a581dd3f224b597febb4d:-1553855646765660986",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_reward.bundle",
+        "bundle_hash": "b489cea73274bc30b8b7256443cc4cd2",
+        "path_id": "-1553855646765660986",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/b489cea73274bc30b8b7256443cc4cd2.bundle",
+        "raw_size": 286261,
+        "raw_sha256": "5b9f3c8e592e28aebbd0bacfd469c4cccd2f252c0156fed291c89fcfdf2aa524"
+      },
+      "object_sha256": "33963c10288efd26600ef66a437eabd0478a4ce9843be056e2621748289c50a4",
+      "previous_sha256": "c14be13013d0786b550db5e860299326bb47cfc54ab1e7a02739617a4b9ce535",
+      "meta_sha256": "6310df019f155fe90b619782c3358763bb3f7c8b0e80b5e9bbd4335f5dc6fa8a",
+      "texture": "CAB-9806202f310a581dd3f224b597febb4d:-6631191175015854065",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_reward.bundle",
+          "bundle_hash": "b489cea73274bc30b8b7256443cc4cd2",
+          "path_id": "7914352232592281615",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/b489cea73274bc30b8b7256443cc4cd2.bundle",
+          "raw_size": 286261,
+          "raw_sha256": "5b9f3c8e592e28aebbd0bacfd469c4cccd2f252c0156fed291c89fcfdf2aa524"
+        },
+        "object_sha256": "a426e44f74aba6fe54e753495ae0e4504d7c175f268360241e39b897b0824ef6",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": -6631191175015854065
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 604.0,
+            "y": 727.0,
+            "width": 521.0,
+            "height": 63.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 604.0,
+            "y": 727.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 864.5,
+            "z": 100.0,
+            "w": 758.5
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 3,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgBg_Glow",
+        "path": "Assets/Official/Home/UI/AwardQueue/Image/UI/Reward/Reward_Atlas/ImgBg_Glow.asset",
+        "guid": "70e90f2d7ad8dff1f19562bcfb437b96",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 521.0,
+          "height": 63.0
+        },
+        "pivot": {
+          "x": 260.5,
+          "y": 31.5
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 30.0,
+          "z": 0.0,
+          "w": 31.0
+        },
+        "vertices": [
+          {
+            "x": -2.6050000190734863,
+            "y": 0.3149999976158142
+          },
+          {
+            "x": 2.6050000190734863,
+            "y": 0.3149999976158142
+          },
+          {
+            "x": -2.6050000190734863,
+            "y": -0.3149999976158142
+          },
+          {
+            "x": 2.6050000190734863,
+            "y": -0.3149999976158142
+          }
+        ],
+        "triangles": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uv": [
+          {
+            "x": 0.2949218740686774,
+            "y": 0.7714843747671694
+          },
+          {
+            "x": 0.5493164071813226,
+            "y": 0.7714843747671694
+          },
+          {
+            "x": 0.2949218740686774,
+            "y": 0.7099609377328306
+          },
+          {
+            "x": 0.5493164071813226,
+            "y": 0.7099609377328306
+          }
+        ],
+        "physics_shapes": []
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/AwardQueue/Image/UI/SpringFestival/RedEnvelopeRain/RedEnvelopeRain_Atlas/ImgBg2.asset",
+      "sha256": "f0dab4b066821ad7fc7ac0626793c2387f3a9737370c943cc43e832d82df7782",
+      "guid": "03815eacc7dab7ace0d12d6ec45794ed",
+      "identity": "CAB-8d79df38ee4937726b7f28867161ad88:-7644244057442282380",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_springfestival_redenveloperain.bundle",
+        "bundle_hash": "03406045e3b34dde5979de4cd648f21d",
+        "path_id": "-7644244057442282380",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/03406045e3b34dde5979de4cd648f21d.bundle",
+        "raw_size": 40724,
+        "raw_sha256": "afb4405aa9ac5246abac0785055ef3c4a67ef30c6ad00f0c190c5c14e927874c"
+      },
+      "object_sha256": "05319f1e17d1f4f6f831198e3c9aa9eec0726647f2dfab38e1c0a81b6a25b93a",
+      "previous_sha256": "ca25d540d9b656a870ac8f07acb858d2e0c7eedee5147da3acac3bb39d8026fd",
+      "meta_sha256": "b4c8e3861e17ed2f47bbbc7d2677eb64c29c9772c086029661a4a6577c4be2ae",
+      "texture": "CAB-8d79df38ee4937726b7f28867161ad88:2773665529767738145",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_springfestival_redenveloperain.bundle",
+          "bundle_hash": "03406045e3b34dde5979de4cd648f21d",
+          "path_id": "-4891831373944505567",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/03406045e3b34dde5979de4cd648f21d.bundle",
+          "raw_size": 40724,
+          "raw_sha256": "afb4405aa9ac5246abac0785055ef3c4a67ef30c6ad00f0c190c5c14e927874c"
+        },
+        "object_sha256": "3366a618251b1cbc0ec7476c3dc945e1c9a969cdec2ecf5cbbab7ece84b885a7",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": 2773665529767738145
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 636.0,
+            "y": 0.0,
+            "width": 328.0,
+            "height": 104.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 636.0,
+            "y": 0.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 800.0,
+            "z": 100.0,
+            "w": 52.0
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 3,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgBg2",
+        "path": "Assets/Official/Home/UI/AwardQueue/Image/UI/SpringFestival/RedEnvelopeRain/RedEnvelopeRain_Atlas/ImgBg2.asset",
+        "guid": "03815eacc7dab7ace0d12d6ec45794ed",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 328.0,
+          "height": 104.0
+        },
+        "pivot": {
+          "x": 164.0,
+          "y": 52.0
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 157.0,
+          "y": 0.0,
+          "z": 171.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": -1.6399999856948853,
+            "y": 0.5199999809265137
+          },
+          {
+            "x": 1.6399999856948853,
+            "y": 0.5199999809265137
+          },
+          {
+            "x": -1.6399999856948853,
+            "y": -0.5199999809265137
+          },
+          {
+            "x": 1.6399999856948853,
+            "y": -0.5199999809265137
+          }
+        ],
+        "triangles": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uv": [
+          {
+            "x": 0.6210937513969839,
+            "y": 0.2031249962747097
+          },
+          {
+            "x": 0.9414062486030161,
+            "y": 0.2031249962747097
+          },
+          {
+            "x": 0.6210937513969839,
+            "y": 3.725290298461914e-09
+          },
+          {
+            "x": 0.9414062486030161,
+            "y": 3.725290298461914e-09
+          }
+        ],
+        "physics_shapes": []
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/AwardQueue/Image/UI/SpringFestival/RedEnvelopeRain/RedEnvelopeRain_Atlas/ImgIcon_Cloud1.asset",
+      "sha256": "696c410dacb7fe9bd745c4f9a8349d58ca8977857994a11a51c90b72381e8e52",
+      "guid": "acc34d31fc477f2ec043f8c29667bed2",
+      "identity": "CAB-8d79df38ee4937726b7f28867161ad88:3488274151707538139",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_springfestival_redenveloperain.bundle",
+        "bundle_hash": "03406045e3b34dde5979de4cd648f21d",
+        "path_id": "3488274151707538139",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/03406045e3b34dde5979de4cd648f21d.bundle",
+        "raw_size": 40724,
+        "raw_sha256": "afb4405aa9ac5246abac0785055ef3c4a67ef30c6ad00f0c190c5c14e927874c"
+      },
+      "object_sha256": "739aa4e4faa94c017b17eb992a02fef0bbdad17192625a8f48a4825dfaa879b8",
+      "previous_sha256": "5811424d68a860a3884d2ab1bd52e3f2357b5d706a8c627dfd1b2523323698b3",
+      "meta_sha256": "64321235a96624eef42d87d68986838f7d2b65233775f7cdacc02ffabd44459f",
+      "texture": "CAB-8d79df38ee4937726b7f28867161ad88:2773665529767738145",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_springfestival_redenveloperain.bundle",
+          "bundle_hash": "03406045e3b34dde5979de4cd648f21d",
+          "path_id": "-4891831373944505567",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/03406045e3b34dde5979de4cd648f21d.bundle",
+          "raw_size": 40724,
+          "raw_sha256": "afb4405aa9ac5246abac0785055ef3c4a67ef30c6ad00f0c190c5c14e927874c"
+        },
+        "object_sha256": "3366a618251b1cbc0ec7476c3dc945e1c9a969cdec2ecf5cbbab7ece84b885a7",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": 2773665529767738145
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 0.0,
+            "y": 196.0,
+            "width": 140.0,
+            "height": 56.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 0.0,
+            "y": 196.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 70.0,
+            "z": 100.0,
+            "w": 224.0
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 67,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgIcon_Cloud1",
+        "path": "Assets/Official/Home/UI/AwardQueue/Image/UI/SpringFestival/RedEnvelopeRain/RedEnvelopeRain_Atlas/ImgIcon_Cloud1.asset",
+        "guid": "acc34d31fc477f2ec043f8c29667bed2",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 140.0,
+          "height": 56.0
+        },
+        "pivot": {
+          "x": 70.0,
+          "y": 28.0
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": 0.699999988079071,
+            "y": 0.2199999988079071
+          },
+          {
+            "x": 0.6800000071525574,
+            "y": -0.2800000011920929
+          },
+          {
+            "x": 0.699999988079071,
+            "y": -0.2199999988079071
+          },
+          {
+            "x": 0.4300000071525574,
+            "y": 0.2800000011920929
+          },
+          {
+            "x": -0.5199999809265137,
+            "y": -0.2800000011920929
+          },
+          {
+            "x": -0.6800000071525574,
+            "y": 0.2800000011920929
+          },
+          {
+            "x": -0.699999988079071,
+            "y": 0.25999999046325684
+          },
+          {
+            "x": -0.699999988079071,
+            "y": -0.25
+          }
+        ],
+        "triangles": [
+          7,
+          6,
+          4,
+          5,
+          4,
+          6,
+          3,
+          4,
+          5,
+          1,
+          4,
+          3,
+          0,
+          1,
+          3,
+          2,
+          1,
+          0
+        ],
+        "uv": [
+          {
+            "x": 0.13671874883584678,
+            "y": 0.48046874976716936
+          },
+          {
+            "x": 0.13476562569849193,
+            "y": 0.38281249976716936
+          },
+          {
+            "x": 0.13671874883584678,
+            "y": 0.39453125023283064
+          },
+          {
+            "x": 0.11035156319849193,
+            "y": 0.49218750023283064
+          },
+          {
+            "x": 0.01757812686264515,
+            "y": 0.38281249976716936
+          },
+          {
+            "x": 0.001953124301508069,
+            "y": 0.49218750023283064
+          },
+          {
+            "x": 1.1641532182693481e-09,
+            "y": 0.48828124813735485
+          },
+          {
+            "x": 1.1641532182693481e-09,
+            "y": 0.388671875
+          }
+        ],
+        "physics_shapes": []
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/AwardQueue/Image/UI/SpringFestival/RedEnvelopeRain/RedEnvelopeRain_Atlas/ImgIcon_Cloud2.asset",
+      "sha256": "bd51a7e869d5b98bee4aaf55ce227e2d45d85b48454f7b07b9ba4a5f33e98766",
+      "guid": "a8ea0939c7b3bd862475356ed0089483",
+      "identity": "CAB-8d79df38ee4937726b7f28867161ad88:-7660642001262606557",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_springfestival_redenveloperain.bundle",
+        "bundle_hash": "03406045e3b34dde5979de4cd648f21d",
+        "path_id": "-7660642001262606557",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/03406045e3b34dde5979de4cd648f21d.bundle",
+        "raw_size": 40724,
+        "raw_sha256": "afb4405aa9ac5246abac0785055ef3c4a67ef30c6ad00f0c190c5c14e927874c"
+      },
+      "object_sha256": "e812f7fb7999a198df85b98f550dec323f39479323c1c91cecdd8ddaa1d3f5b2",
+      "previous_sha256": "db6544f3bb648e327b61ba58a9c5d6b2cf69cf8a47387a365a5b03fa1ca1a36b",
+      "meta_sha256": "852faa1eb9bbe5a0647702e9ee038ec6928ddcd473586333b6d0c4b3ab3731a1",
+      "texture": "CAB-8d79df38ee4937726b7f28867161ad88:2773665529767738145",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_springfestival_redenveloperain.bundle",
+          "bundle_hash": "03406045e3b34dde5979de4cd648f21d",
+          "path_id": "-4891831373944505567",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/03406045e3b34dde5979de4cd648f21d.bundle",
+          "raw_size": 40724,
+          "raw_sha256": "afb4405aa9ac5246abac0785055ef3c4a67ef30c6ad00f0c190c5c14e927874c"
+        },
+        "object_sha256": "3366a618251b1cbc0ec7476c3dc945e1c9a969cdec2ecf5cbbab7ece84b885a7",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": 2773665529767738145
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 144.0,
+            "y": 196.0,
+            "width": 148.0,
+            "height": 52.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 144.0,
+            "y": 196.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 218.0,
+            "z": 100.0,
+            "w": 222.0
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 67,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgIcon_Cloud2",
+        "path": "Assets/Official/Home/UI/AwardQueue/Image/UI/SpringFestival/RedEnvelopeRain/RedEnvelopeRain_Atlas/ImgIcon_Cloud2.asset",
+        "guid": "a8ea0939c7b3bd862475356ed0089483",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 148.0,
+          "height": 52.0
+        },
+        "pivot": {
+          "x": 74.0,
+          "y": 26.0
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": 0.05000000074505806,
+            "y": 0.25999999046325684
+          },
+          {
+            "x": 0.7400000095367432,
+            "y": -0.25999999046325684
+          },
+          {
+            "x": 0.7400000095367432,
+            "y": -0.029999999329447746
+          },
+          {
+            "x": -0.46000000834465027,
+            "y": -0.25999999046325684
+          },
+          {
+            "x": -0.6899999976158142,
+            "y": 0.25999999046325684
+          },
+          {
+            "x": -0.7400000095367432,
+            "y": 0.20000000298023224
+          },
+          {
+            "x": -0.7400000095367432,
+            "y": -0.07000000029802322
+          }
+        ],
+        "triangles": [
+          6,
+          5,
+          3,
+          4,
+          3,
+          5,
+          0,
+          3,
+          4,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uv": [
+          {
+            "x": 0.21777343757275958,
+            "y": 0.48437499813735485
+          },
+          {
+            "x": 0.2851562509313226,
+            "y": 0.38281250186264515
+          },
+          {
+            "x": 0.2851562509313226,
+            "y": 0.42773437513096724
+          },
+          {
+            "x": 0.16796874918509275,
+            "y": 0.38281250186264515
+          },
+          {
+            "x": 0.14550781273283064,
+            "y": 0.48437499813735485
+          },
+          {
+            "x": 0.14062499906867743,
+            "y": 0.4726562505820766
+          },
+          {
+            "x": 0.14062499906867743,
+            "y": 0.41992187494179234
+          }
+        ],
+        "physics_shapes": []
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/AwardQueue/Image/UI/SpringFestival/RedEnvelopeRain/RedEnvelopeRain_Atlas/ImgIcon_Firework1.asset",
+      "sha256": "dca495f9120a6bb1f17bf43b23c70a72031f9abdd3a6cac2d1daefb7a5b7e7f1",
+      "guid": "a240efeeb101c7af72d7d90df2e1be86",
+      "identity": "CAB-8d79df38ee4937726b7f28867161ad88:7327253654221216709",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_springfestival_redenveloperain.bundle",
+        "bundle_hash": "03406045e3b34dde5979de4cd648f21d",
+        "path_id": "7327253654221216709",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/03406045e3b34dde5979de4cd648f21d.bundle",
+        "raw_size": 40724,
+        "raw_sha256": "afb4405aa9ac5246abac0785055ef3c4a67ef30c6ad00f0c190c5c14e927874c"
+      },
+      "object_sha256": "b2edc6d63c14ada5852be319bf5e507315157a18cf9592d16153a2ff76d21f79",
+      "previous_sha256": "57359c2cf876803d8afbd3352aebb56a8122e62cb1a5ae6ff7afd22eee6461ac",
+      "meta_sha256": "1f53c58c14a4855bc4ec8dd234dd3f12d44afe865d610e4f2d3519dd6bc369ab",
+      "texture": "CAB-8d79df38ee4937726b7f28867161ad88:2773665529767738145",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_springfestival_redenveloperain.bundle",
+          "bundle_hash": "03406045e3b34dde5979de4cd648f21d",
+          "path_id": "-4891831373944505567",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/03406045e3b34dde5979de4cd648f21d.bundle",
+          "raw_size": 40724,
+          "raw_sha256": "afb4405aa9ac5246abac0785055ef3c4a67ef30c6ad00f0c190c5c14e927874c"
+        },
+        "object_sha256": "3366a618251b1cbc0ec7476c3dc945e1c9a969cdec2ecf5cbbab7ece84b885a7",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": 2773665529767738145
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 296.0,
+            "y": 196.0,
+            "width": 79.97706604003906,
+            "height": 84.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 296.0,
+            "y": 196.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 336.0,
+            "z": 100.0,
+            "w": 238.0
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 67,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgIcon_Firework1",
+        "path": "Assets/Official/Home/UI/AwardQueue/Image/UI/SpringFestival/RedEnvelopeRain/RedEnvelopeRain_Atlas/ImgIcon_Firework1.asset",
+        "guid": "a240efeeb101c7af72d7d90df2e1be86",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 80.0,
+          "height": 84.0
+        },
+        "pivot": {
+          "x": 40.0,
+          "y": 42.0
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": 0.2199999988079071,
+            "y": 0.41999998688697815
+          },
+          {
+            "x": 0.4000000059604645,
+            "y": -0.33000001311302185
+          },
+          {
+            "x": 0.4000000059604645,
+            "y": 0.27000001072883606
+          },
+          {
+            "x": 0.14000000059604645,
+            "y": -0.41999998688697815
+          },
+          {
+            "x": -0.15000000596046448,
+            "y": 0.41999998688697815
+          },
+          {
+            "x": -0.25,
+            "y": -0.41999998688697815
+          },
+          {
+            "x": -0.4000000059604645,
+            "y": 0.33000001311302185
+          },
+          {
+            "x": -0.4000000059604645,
+            "y": -0.2800000011920929
+          }
+        ],
+        "triangles": [
+          7,
+          6,
+          5,
+          4,
+          5,
+          6,
+          3,
+          5,
+          4,
+          0,
+          3,
+          4,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uv": [
+          {
+            "x": 0.3496093748835847,
+            "y": 0.5468749974388629
+          },
+          {
+            "x": 0.3671875005820766,
+            "y": 0.4003906224388629
+          },
+          {
+            "x": 0.3671875005820766,
+            "y": 0.5175781270954758
+          },
+          {
+            "x": 0.34179687505820766,
+            "y": 0.3828125025611371
+          },
+          {
+            "x": 0.3134765619179234,
+            "y": 0.5468749974388629
+          },
+          {
+            "x": 0.3037109375,
+            "y": 0.3828125025611371
+          },
+          {
+            "x": 0.2890624994179234,
+            "y": 0.5292968775611371
+          },
+          {
+            "x": 0.2890624994179234,
+            "y": 0.41015624976716936
+          }
+        ],
+        "physics_shapes": []
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/AwardQueue/Image/UI/SpringFestival/RedEnvelopeRain/RedEnvelopeRain_Atlas/ImgIcon_Lantern1.asset",
+      "sha256": "0efbf0c5a24cecb8a6c99fc1ede93ff5a4c4ccf8c464dc8b4ebc712625b6496b",
+      "guid": "188dc0741ad10ab9e0ec8f2a2e6a9753",
+      "identity": "CAB-8d79df38ee4937726b7f28867161ad88:-2736967312181471033",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_springfestival_redenveloperain.bundle",
+        "bundle_hash": "03406045e3b34dde5979de4cd648f21d",
+        "path_id": "-2736967312181471033",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/03406045e3b34dde5979de4cd648f21d.bundle",
+        "raw_size": 40724,
+        "raw_sha256": "afb4405aa9ac5246abac0785055ef3c4a67ef30c6ad00f0c190c5c14e927874c"
+      },
+      "object_sha256": "7099ebf81c35eab6eba793948e11898b9e48e01ea3abfadd9cfba5103978854d",
+      "previous_sha256": "71f8c7aaf94ccaac4009469390e0df31c38d49f4d9488d6deb0c5c40d360d382",
+      "meta_sha256": "0d269ab485f6d0ed80c354863a0a6de9699202ef5a88dc1de19242ff434d3415",
+      "texture": "CAB-8d79df38ee4937726b7f28867161ad88:2773665529767738145",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_springfestival_redenveloperain.bundle",
+          "bundle_hash": "03406045e3b34dde5979de4cd648f21d",
+          "path_id": "-4891831373944505567",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/03406045e3b34dde5979de4cd648f21d.bundle",
+          "raw_size": 40724,
+          "raw_sha256": "afb4405aa9ac5246abac0785055ef3c4a67ef30c6ad00f0c190c5c14e927874c"
+        },
+        "object_sha256": "3366a618251b1cbc0ec7476c3dc945e1c9a969cdec2ecf5cbbab7ece84b885a7",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": 2773665529767738145
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 380.0,
+            "y": 196.0,
+            "width": 68.0,
+            "height": 92.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 380.0,
+            "y": 196.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 414.0,
+            "z": 100.0,
+            "w": 242.0
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 67,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgIcon_Lantern1",
+        "path": "Assets/Official/Home/UI/AwardQueue/Image/UI/SpringFestival/RedEnvelopeRain/RedEnvelopeRain_Atlas/ImgIcon_Lantern1.asset",
+        "guid": "188dc0741ad10ab9e0ec8f2a2e6a9753",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 68.0,
+          "height": 92.0
+        },
+        "pivot": {
+          "x": 34.0,
+          "y": 46.0
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": 0.3400000035762787,
+            "y": 0.46000000834465027
+          },
+          {
+            "x": 0.07999999821186066,
+            "y": -0.46000000834465027
+          },
+          {
+            "x": 0.3400000035762787,
+            "y": -0.33000001311302185
+          },
+          {
+            "x": -0.27000001072883606,
+            "y": -0.46000000834465027
+          },
+          {
+            "x": -0.3100000023841858,
+            "y": 0.46000000834465027
+          },
+          {
+            "x": -0.3400000035762787,
+            "y": 0.4000000059604645
+          },
+          {
+            "x": -0.3400000035762787,
+            "y": -0.3700000047683716
+          }
+        ],
+        "triangles": [
+          6,
+          5,
+          3,
+          4,
+          3,
+          5,
+          0,
+          3,
+          4,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uv": [
+          {
+            "x": 0.43750000034924597,
+            "y": 0.5625000016298145
+          },
+          {
+            "x": 0.412109374825377,
+            "y": 0.3828124983701855
+          },
+          {
+            "x": 0.43750000034924597,
+            "y": 0.4082031224388629
+          },
+          {
+            "x": 0.3779296864522621,
+            "y": 0.3828124983701855
+          },
+          {
+            "x": 0.37402343726716936,
+            "y": 0.5625000016298145
+          },
+          {
+            "x": 0.37109374965075403,
+            "y": 0.5507812511641532
+          },
+          {
+            "x": 0.37109374965075403,
+            "y": 0.4003906240686774
+          }
+        ],
+        "physics_shapes": []
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/AwardQueue/Image/UI/SpringFestival/RedEnvelopeRain/RedEnvelopeRain_Atlas/ImgIcon_Lantern2.asset",
+      "sha256": "2aa48ed0c53c42ba7cb71279dff4f26095305dbab648dec55db9eb7bbc703a7e",
+      "guid": "1d84c6abe0f25cd3780d93757e4effd6",
+      "identity": "CAB-8d79df38ee4937726b7f28867161ad88:8936468148456570325",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_springfestival_redenveloperain.bundle",
+        "bundle_hash": "03406045e3b34dde5979de4cd648f21d",
+        "path_id": "8936468148456570325",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/03406045e3b34dde5979de4cd648f21d.bundle",
+        "raw_size": 40724,
+        "raw_sha256": "afb4405aa9ac5246abac0785055ef3c4a67ef30c6ad00f0c190c5c14e927874c"
+      },
+      "object_sha256": "ae1d32011af189a2911fc80d604c80c8cdbb9d5bd53e3e5b26407613b463c0e6",
+      "previous_sha256": "8f994dd7631295679b426e75fb7841e8db911213d833a6f6ae54bae0a568b9e4",
+      "meta_sha256": "03f21e70f0e2c843b7298f88997a5d1ee96a4f1b49a9d2b9118c46120b023171",
+      "texture": "CAB-8d79df38ee4937726b7f28867161ad88:2773665529767738145",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_springfestival_redenveloperain.bundle",
+          "bundle_hash": "03406045e3b34dde5979de4cd648f21d",
+          "path_id": "-4891831373944505567",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/03406045e3b34dde5979de4cd648f21d.bundle",
+          "raw_size": 40724,
+          "raw_sha256": "afb4405aa9ac5246abac0785055ef3c4a67ef30c6ad00f0c190c5c14e927874c"
+        },
+        "object_sha256": "3366a618251b1cbc0ec7476c3dc945e1c9a969cdec2ecf5cbbab7ece84b885a7",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": 2773665529767738145
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 0.0,
+            "y": 256.0,
+            "width": 53.0,
+            "height": 65.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 0.0,
+            "y": 256.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 26.5,
+            "z": 100.0,
+            "w": 288.5
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 67,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgIcon_Lantern2",
+        "path": "Assets/Official/Home/UI/AwardQueue/Image/UI/SpringFestival/RedEnvelopeRain/RedEnvelopeRain_Atlas/ImgIcon_Lantern2.asset",
+        "guid": "1d84c6abe0f25cd3780d93757e4effd6",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 53.0,
+          "height": 65.0
+        },
+        "pivot": {
+          "x": 26.5,
+          "y": 32.5
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": 0.22499999403953552,
+            "y": 0.32499998807907104
+          },
+          {
+            "x": 0.26499998569488525,
+            "y": -0.17499999701976776
+          },
+          {
+            "x": 0.26499998569488525,
+            "y": 0.2849999964237213
+          },
+          {
+            "x": 0.0949999988079071,
+            "y": -0.32499998807907104
+          },
+          {
+            "x": -0.23499999940395355,
+            "y": 0.32499998807907104
+          },
+          {
+            "x": -0.24500000476837158,
+            "y": -0.32499998807907104
+          },
+          {
+            "x": -0.26499998569488525,
+            "y": 0.3149999976158142
+          },
+          {
+            "x": -0.26499998569488525,
+            "y": -0.26499998569488525
+          }
+        ],
+        "triangles": [
+          7,
+          6,
+          5,
+          4,
+          5,
+          6,
+          3,
+          5,
+          4,
+          0,
+          3,
+          4,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uv": [
+          {
+            "x": 0.04785156191792339,
+            "y": 0.6269531226716936
+          },
+          {
+            "x": 0.05175781110301614,
+            "y": 0.5292968755820766
+          },
+          {
+            "x": 0.05175781110301614,
+            "y": 0.6191406243015081
+          },
+          {
+            "x": 0.03515624988358468,
+            "y": 0.5000000023283064
+          },
+          {
+            "x": 0.002929687558207661,
+            "y": 0.6269531226716936
+          },
+          {
+            "x": 0.0019531245343387127,
+            "y": 0.5000000023283064
+          },
+          {
+            "x": 1.3969838619232178e-09,
+            "y": 0.6249999995343387
+          },
+          {
+            "x": 1.3969838619232178e-09,
+            "y": 0.5117187527939677
+          }
+        ],
+        "physics_shapes": []
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/AwardQueue/Image/UI/Common/Mask/ImgMask_PieceTop.asset",
+      "sha256": "958cce8b34f89eeb7370bcc701c5deb2ca189d53b78d2f707c173be1e80d6070",
+      "guid": "2dec3d35d81f240b8ba57e74255aaab5",
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:7848891359711380598",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "7848891359711380598",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "8bd28fe0e801c0fb4a1469daa317cbdb76797d439e6fab546d63582291d9da03",
+      "previous_sha256": "8326bdee90e3c23aba46f508107fcfafb0691fe0f41a877ac35df0cbda2e534a",
+      "meta_sha256": "5e3904726a3a6d8df7ff4f40ca8242c91a3c284b2407525d3544196c0ee53aec",
+      "texture": "CAB-b162472e6e43e3e3d8cef5582d2f004d:1757899995715847286",
+      "atlas": null,
+      "expected": {
+        "name": "ImgMask_PieceTop",
+        "path": "Assets/Official/Home/UI/AwardQueue/Image/UI/Common/Mask/ImgMask_PieceTop.asset",
+        "guid": "2dec3d35d81f240b8ba57e74255aaab5",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 130.0,
+          "height": 127.0
+        },
+        "pivot": {
+          "x": 65.0,
+          "y": 63.5
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": 0.3700000047683716,
+            "y": 0.6349999904632568
+          },
+          {
+            "x": 0.6499999761581421,
+            "y": -0.41499999165534973
+          },
+          {
+            "x": 0.6499999761581421,
+            "y": 0.0949999988079071
+          },
+          {
+            "x": 0.23000000417232513,
+            "y": -0.6349999904632568
+          },
+          {
+            "x": -0.4399999976158142,
+            "y": 0.6349999904632568
+          },
+          {
+            "x": -0.6399999856948853,
+            "y": -0.6349999904632568
+          },
+          {
+            "x": -0.6499999761581421,
+            "y": 0.22499999403953552
+          },
+          {
+            "x": -0.6499999761581421,
+            "y": -0.6050000190734863
+          }
+        ],
+        "triangles": [
+          7,
+          6,
+          5,
+          4,
+          5,
+          6,
+          3,
+          5,
+          4,
+          0,
+          3,
+          4,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uv": [
+          {
+            "x": 0.7846153882833627,
+            "y": 0.9999999924907534
+          },
+          {
+            "x": 0.9999999816601093,
+            "y": 0.17322835302728368
+          },
+          {
+            "x": 0.9999999816601093,
+            "y": 0.5748031486676434
+          },
+          {
+            "x": 0.6769230801325578,
+            "y": 7.509246585875984e-09
+          },
+          {
+            "x": 0.16153846337245062,
+            "y": 0.9999999924907534
+          },
+          {
+            "x": 0.007692318696242113,
+            "y": 7.509246585875984e-09
+          },
+          {
+            "x": 1.8339890700120193e-08,
+            "y": 0.6771653496374296
+          },
+          {
+            "x": 1.8339890700120193e-08,
+            "y": 0.023622032225601317
+          }
+        ],
+        "physics_shapes": []
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/AwardQueue/Image/UI/Common/Mask/ImgMask_Piece.asset",
+      "sha256": "98c227594f3ac7bbbd086d7989b8ae266e0adadee091e95e58b07ce4aaa6e7d7",
+      "guid": "03da8315b1270a119be0d1f03e0b2510",
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:-7898121967593573604",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "-7898121967593573604",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "960c63f9379fc1ea153ecc21ce6029ac0beeb724ff10836cdb88bcfbbf1f789e",
+      "previous_sha256": "34851157cd61f907cc4366d6f696a669fbba4319302ef412f0aa554d9bb7ebe1",
+      "meta_sha256": "7037e1d9cdc4a0e748a46746881aae5012b073649029b169e97be6bbc14c5c9b",
+      "texture": "CAB-b162472e6e43e3e3d8cef5582d2f004d:-6419569469242133732",
+      "atlas": null,
+      "expected": {
+        "name": "ImgMask_Piece",
+        "path": "Assets/Official/Home/UI/AwardQueue/Image/UI/Common/Mask/ImgMask_Piece.asset",
+        "guid": "03da8315b1270a119be0d1f03e0b2510",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 124.0,
+          "height": 121.0
+        },
+        "pivot": {
+          "x": 62.0,
+          "y": 60.5
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": 0.44999998807907104,
+            "y": 0.6050000190734863
+          },
+          {
+            "x": 0.6200000047683716,
+            "y": -0.4050000011920929
+          },
+          {
+            "x": 0.6200000047683716,
+            "y": 0.04500000178813934
+          },
+          {
+            "x": 0.2199999988079071,
+            "y": -0.6050000190734863
+          },
+          {
+            "x": -0.3499999940395355,
+            "y": -0.6050000190734863
+          },
+          {
+            "x": -0.3799999952316284,
+            "y": 0.6050000190734863
+          },
+          {
+            "x": -0.550000011920929,
+            "y": 0.4950000047683716
+          },
+          {
+            "x": -0.6200000047683716,
+            "y": 0.2150000035762787
+          },
+          {
+            "x": -0.6200000047683716,
+            "y": -0.5450000166893005
+          }
+        ],
+        "triangles": [
+          8,
+          7,
+          4,
+          6,
+          4,
+          7,
+          5,
+          4,
+          6,
+          0,
+          4,
+          5,
+          3,
+          4,
+          0,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uv": [
+          {
+            "x": 0.8629032161927992,
+            "y": 1.0000000157632118
+          },
+          {
+            "x": 1.000000003845461,
+            "y": 0.16528925521314636
+          },
+          {
+            "x": 1.000000003845461,
+            "y": 0.5371900841224292
+          },
+          {
+            "x": 0.6774193538773444,
+            "y": -1.576321184142562e-08
+          },
+          {
+            "x": 0.21774194029069716,
+            "y": -1.576321184142562e-08
+          },
+          {
+            "x": 0.19354839094223514,
+            "y": 1.0000000157632118
+          },
+          {
+            "x": 0.056451603289573424,
+            "y": 0.9090909130317121
+          },
+          {
+            "x": -3.845460953251008e-09,
+            "y": 0.6776859533688253
+          },
+          {
+            "x": -3.845460953251008e-09,
+            "y": 0.04958676306669377
+          }
+        ],
+        "physics_shapes": []
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/AwardQueue/Image/UI/Common/Common_Atlas/ImgLine_Career.asset",
+      "sha256": "7087a840676ed59c41724d9df5dc38067a894ff4c24a9c610ce19d51b010834e",
+      "guid": "90e9584f4abe3c40095a53f65a3750d7",
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:-5265366547518763888",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "-5265366547518763888",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "e572a3b06e60d07daba930752470f162f5acd0dbcd13f5b3746454e35cef3cd0",
+      "previous_sha256": "b58c1810fd0e36ce3592121aa5db0194abaaf78596123ad83eef0595af8cc6be",
+      "meta_sha256": "733f9c6c3ffec4a42cf895e1eb97df19a6424a8d4e8168e3c5de0f501606624a",
+      "texture": "CAB-b162472e6e43e3e3d8cef5582d2f004d:8373551068376853463",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_common.bundle",
+          "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+          "path_id": "7027170908951735255",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 1332283,
+          "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+        },
+        "object_sha256": "cfa51853f6c5aaa48b2f77865200d09b4baaa63806b1179881266654b18487eb",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": 8373551068376853463
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 1172.0,
+            "y": 0.0,
+            "width": 27.0,
+            "height": 15.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 1172.0,
+            "y": 0.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 1185.5,
+            "z": 100.0,
+            "w": 7.5
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 3,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgLine_Career",
+        "path": "Assets/Official/Home/UI/AwardQueue/Image/UI/Common/Common_Atlas/ImgLine_Career.asset",
+        "guid": "90e9584f4abe3c40095a53f65a3750d7",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 27.0,
+          "height": 15.0
+        },
+        "pivot": {
+          "x": 13.5,
+          "y": 7.5
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 13.0,
+          "y": 7.0,
+          "z": 13.0,
+          "w": 7.0
+        },
+        "vertices": [
+          {
+            "x": -0.13500000536441803,
+            "y": 0.07500000298023224
+          },
+          {
+            "x": 0.13500000536441803,
+            "y": 0.07500000298023224
+          },
+          {
+            "x": -0.13500000536441803,
+            "y": -0.07500000298023224
+          },
+          {
+            "x": 0.13500000536441803,
+            "y": -0.07500000298023224
+          }
+        ],
+        "triangles": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uv": [
+          {
+            "x": 0.5722656247380655,
+            "y": 0.007324218895519152
+          },
+          {
+            "x": 0.5854492190119345,
+            "y": 0.007324218895519152
+          },
+          {
+            "x": 0.5722656247380655,
+            "y": -1.4551915228366852e-10
+          },
+          {
+            "x": 0.5854492190119345,
+            "y": -1.4551915228366852e-10
+          }
+        ],
+        "physics_shapes": []
+      }
+    }
+  ],
+  "textures": [
+    {
+      "path": "unity/Assets/Official/Home/UI/AwardQueue/Converted/c1e69c55bf5a3fda.asset",
+      "sha256": "f3403f78a2d9c5587d1ebd9f3d42a183d0dd7d6cf62c742a6cf42a12c24423ed",
+      "guid": "31daa422530438d50794484b849b400b",
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:4141816456688375939",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "4141816456688375939",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "a9e222385188691a73d1efefaf798cfaf87c6b7e68f1ef35bf3985aaacc4205f",
+      "previous_sha256": "f3403f78a2d9c5587d1ebd9f3d42a183d0dd7d6cf62c742a6cf42a12c24423ed",
+      "meta_sha256": "643ede55952092ba77acf43a0465fd5e63000ac17f68f529dfa94764c0241b85",
+      "original_fields": {
+        "m_Name": "ImgBg_Banner",
+        "m_ForcedFallbackFormat": 4,
+        "m_DownscaleFallback": false,
+        "m_IsAlphaChannelOptional": false,
+        "m_Width": 427,
+        "m_Height": 95,
+        "m_CompleteImageSize": 18432,
+        "m_MipsStripped": 0,
+        "m_TextureFormat": 50,
+        "m_MipCount": 1,
+        "m_IsReadable": false,
+        "m_IsPreProcessed": false,
+        "m_IgnoreMipmapLimit": false,
+        "m_MipmapLimitGroupName": "",
+        "m_StreamingMipmaps": false,
+        "m_StreamingMipmapsPriority": 0,
+        "m_ImageCount": 1,
+        "m_TextureDimension": 2,
+        "m_TextureSettings": {
+          "m_FilterMode": 1,
+          "m_Aniso": 1,
+          "m_MipBias": 0.0,
+          "m_WrapU": 1,
+          "m_WrapV": 1,
+          "m_WrapW": 1
+        },
+        "m_LightmapFormat": 6,
+        "m_ColorSpace": 1,
+        "m_PlatformBlob": [],
+        "m_StreamData": {
+          "offset": 2276464,
+          "size": 18432,
+          "path": "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d.resS"
+        }
+      },
+      "encoded_sha256": "f92bfaa00395929b2971b5481ab8d9bc7f49be3d3320d1e9d0650e18c699ad47",
+      "pixels_sha256": "e30374f3a5ecc2d20afaee66b9bf86a8ca808b26f760aa8a7bc586178937ed09",
+      "mips": [
+        {
+          "level": 0,
+          "width": 427,
+          "height": 95,
+          "astc_offset": 0,
+          "astc_size": 18432,
+          "astc_sha256": "f92bfaa00395929b2971b5481ab8d9bc7f49be3d3320d1e9d0650e18c699ad47",
+          "rgba_offset": 0,
+          "rgba_size": 162260,
+          "rgba_sha256": "e30374f3a5ecc2d20afaee66b9bf86a8ca808b26f760aa8a7bc586178937ed09"
+        }
+      ],
+      "profile": "LDR_SRGB",
+      "format": 4
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/CurrentImages/sactx-0-2048x1024-ASTC 6x6-Reward_Atlas-bff1de4f-01cd72aeda.texture2d.asset",
+      "sha256": "bb93b7fa4d25b3325c0c10e8bb394acdbd281b4eadecd3c7cd2de06498e3dd76",
+      "guid": "500b64799b8849811a6199f141e9b1b3",
+      "identity": "CAB-9806202f310a581dd3f224b597febb4d:-6631191175015854065",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_reward.bundle",
+        "bundle_hash": "b489cea73274bc30b8b7256443cc4cd2",
+        "path_id": "-6631191175015854065",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/b489cea73274bc30b8b7256443cc4cd2.bundle",
+        "raw_size": 286261,
+        "raw_sha256": "5b9f3c8e592e28aebbd0bacfd469c4cccd2f252c0156fed291c89fcfdf2aa524"
+      },
+      "object_sha256": "7bf89c72c2d884d536bf528e22bdbb8585b2bc2cf52df7573336683300c93a73",
+      "original_fields": {
+        "m_Name": "sactx-0-2048x1024-ASTC 6x6-Reward_Atlas-bff1de4f",
+        "m_ForcedFallbackFormat": 4,
+        "m_DownscaleFallback": false,
+        "m_IsAlphaChannelOptional": false,
+        "m_Width": 2048,
+        "m_Height": 1024,
+        "m_CompleteImageSize": 935712,
+        "m_MipsStripped": 0,
+        "m_TextureFormat": 50,
+        "m_MipCount": 1,
+        "m_IsReadable": false,
+        "m_IsPreProcessed": false,
+        "m_IgnoreMipmapLimit": false,
+        "m_MipmapLimitGroupName": "",
+        "m_StreamingMipmaps": false,
+        "m_StreamingMipmapsPriority": 0,
+        "m_ImageCount": 1,
+        "m_TextureDimension": 2,
+        "m_TextureSettings": {
+          "m_FilterMode": 1,
+          "m_Aniso": 1,
+          "m_MipBias": 0.0,
+          "m_WrapU": 1,
+          "m_WrapV": 1,
+          "m_WrapW": 1
+        },
+        "m_LightmapFormat": 0,
+        "m_ColorSpace": 1,
+        "m_PlatformBlob": [],
+        "m_StreamData": {
+          "offset": 0,
+          "size": 935712,
+          "path": "archive:/CAB-9806202f310a581dd3f224b597febb4d/CAB-9806202f310a581dd3f224b597febb4d.resS"
+        }
+      },
+      "encoded_sha256": "084f4dd0ff8d6d94a6b2ac53d2ba1779ca6402171bba010c3d52b0205200a384",
+      "pixels_sha256": "93a64879a9e7ec62bbd1cf43082f73e4a76b276974055cf9751373fb3d51a717",
+      "mips": [
+        {
+          "level": 0,
+          "width": 2048,
+          "height": 1024,
+          "astc_offset": 0,
+          "astc_size": 935712,
+          "astc_sha256": "084f4dd0ff8d6d94a6b2ac53d2ba1779ca6402171bba010c3d52b0205200a384",
+          "rgba_offset": 0,
+          "rgba_size": 8388608,
+          "rgba_sha256": "93a64879a9e7ec62bbd1cf43082f73e4a76b276974055cf9751373fb3d51a717"
+        }
+      ],
+      "profile": "LDR_SRGB",
+      "format": 4
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/CurrentImages/sactx-0-256x128-ASTC 6x6-OutputAddition_Atlas-19648e82-76969fbbe3.texture2d.asset",
+      "sha256": "0d655192283611c00a2f92a3ec93a6687d816f0309f6ea815b12917979e6b973",
+      "guid": "16fdda6cc86ddf41a121faf166e8fe81",
+      "identity": "CAB-e68cb7ebdee8f28d1b622e6c24a687db:-5441432817468598208",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_outputaddition.bundle",
+        "bundle_hash": "99de3da5cccb27be927ccfb5c87bbc66",
+        "path_id": "-5441432817468598208",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/99de3da5cccb27be927ccfb5c87bbc66.bundle",
+        "raw_size": 438476,
+        "raw_sha256": "789bf8cf9224f31d1c50eed938c20f5f7e51a17bc490ca14d2e9fbbbd421bd96"
+      },
+      "object_sha256": "e91d88f5260478572e72e53b502d19105b701cefa6b512a415c1084472cbdaa2",
+      "original_fields": {
+        "m_Name": "sactx-0-256x128-ASTC 6x6-OutputAddition_Atlas-19648e82",
+        "m_ForcedFallbackFormat": 4,
+        "m_DownscaleFallback": false,
+        "m_IsAlphaChannelOptional": false,
+        "m_Width": 256,
+        "m_Height": 128,
+        "m_CompleteImageSize": 15136,
+        "m_MipsStripped": 0,
+        "m_TextureFormat": 50,
+        "m_MipCount": 1,
+        "m_IsReadable": false,
+        "m_IsPreProcessed": false,
+        "m_IgnoreMipmapLimit": false,
+        "m_MipmapLimitGroupName": "",
+        "m_StreamingMipmaps": false,
+        "m_StreamingMipmapsPriority": 0,
+        "m_ImageCount": 1,
+        "m_TextureDimension": 2,
+        "m_TextureSettings": {
+          "m_FilterMode": 1,
+          "m_Aniso": 1,
+          "m_MipBias": 0.0,
+          "m_WrapU": 1,
+          "m_WrapV": 1,
+          "m_WrapW": 1
+        },
+        "m_LightmapFormat": 0,
+        "m_ColorSpace": 1,
+        "m_PlatformBlob": [],
+        "m_StreamData": {
+          "offset": 174080,
+          "size": 15136,
+          "path": "archive:/CAB-e68cb7ebdee8f28d1b622e6c24a687db/CAB-e68cb7ebdee8f28d1b622e6c24a687db.resS"
+        }
+      },
+      "encoded_sha256": "eeb1c3a8693901de5b9cd8779d3376c8b6fdbdd4077fa0b0b48383beb060d2d9",
+      "pixels_sha256": "0f7002a6b7b505c9480f5dc74ba99f265dfc88b0862102481e5aef905fc01609",
+      "mips": [
+        {
+          "level": 0,
+          "width": 256,
+          "height": 128,
+          "astc_offset": 0,
+          "astc_size": 15136,
+          "astc_sha256": "eeb1c3a8693901de5b9cd8779d3376c8b6fdbdd4077fa0b0b48383beb060d2d9",
+          "rgba_offset": 0,
+          "rgba_size": 131072,
+          "rgba_sha256": "0f7002a6b7b505c9480f5dc74ba99f265dfc88b0862102481e5aef905fc01609"
+        }
+      ],
+      "profile": "LDR_SRGB",
+      "format": 4
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/AwardQueue/Converted/9483272bb08d0b36.asset",
+      "sha256": "e9d3ea74fdc04ad9295bc47f927e9ba1377541c5a75523a4f8161f1b4a4eec53",
+      "guid": "20c697d10d9fc47b899319ff9093cb93",
+      "identity": "CAB-8d79df38ee4937726b7f28867161ad88:2773665529767738145",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_springfestival_redenveloperain.bundle",
+        "bundle_hash": "03406045e3b34dde5979de4cd648f21d",
+        "path_id": "2773665529767738145",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/03406045e3b34dde5979de4cd648f21d.bundle",
+        "raw_size": 40724,
+        "raw_sha256": "afb4405aa9ac5246abac0785055ef3c4a67ef30c6ad00f0c190c5c14e927874c"
+      },
+      "object_sha256": "1232adebac417284462e495af63a787ff241f0bd605a6225a747ce14f582e766",
+      "previous_sha256": "e9d3ea74fdc04ad9295bc47f927e9ba1377541c5a75523a4f8161f1b4a4eec53",
+      "meta_sha256": "394d4d8f13e90a20b631b75436bb12895aa3aedf52b68e462bbc674b5f3e83cd",
+      "original_fields": {
+        "m_Name": "sactx-0-1024x512-ASTC 6x6-RedEnvelopeRain_Atlas-db6d9b4b",
+        "m_ForcedFallbackFormat": 4,
+        "m_DownscaleFallback": false,
+        "m_IsAlphaChannelOptional": false,
+        "m_Width": 1024,
+        "m_Height": 512,
+        "m_CompleteImageSize": 235296,
+        "m_MipsStripped": 0,
+        "m_TextureFormat": 50,
+        "m_MipCount": 1,
+        "m_IsReadable": false,
+        "m_IsPreProcessed": false,
+        "m_IgnoreMipmapLimit": false,
+        "m_MipmapLimitGroupName": "",
+        "m_StreamingMipmaps": false,
+        "m_StreamingMipmapsPriority": 0,
+        "m_ImageCount": 1,
+        "m_TextureDimension": 2,
+        "m_TextureSettings": {
+          "m_FilterMode": 1,
+          "m_Aniso": 1,
+          "m_MipBias": 0.0,
+          "m_WrapU": 1,
+          "m_WrapV": 1,
+          "m_WrapW": 1
+        },
+        "m_LightmapFormat": 0,
+        "m_ColorSpace": 1,
+        "m_PlatformBlob": [],
+        "m_StreamData": {
+          "offset": 0,
+          "size": 235296,
+          "path": "archive:/CAB-8d79df38ee4937726b7f28867161ad88/CAB-8d79df38ee4937726b7f28867161ad88.resS"
+        }
+      },
+      "encoded_sha256": "4c4f9ffd04b4a5f97ff0ac743c83622d164b110380a7bc1cb0adc803f827ae30",
+      "pixels_sha256": "c628f72b88ec9ce9fb02f13e361c58326af1425cc3221c75f8bc8e5c4153fc08",
+      "mips": [
+        {
+          "level": 0,
+          "width": 1024,
+          "height": 512,
+          "astc_offset": 0,
+          "astc_size": 235296,
+          "astc_sha256": "4c4f9ffd04b4a5f97ff0ac743c83622d164b110380a7bc1cb0adc803f827ae30",
+          "rgba_offset": 0,
+          "rgba_size": 2097152,
+          "rgba_sha256": "c628f72b88ec9ce9fb02f13e361c58326af1425cc3221c75f8bc8e5c4153fc08"
+        }
+      ],
+      "profile": "LDR_SRGB",
+      "format": 4
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/AwardQueue/Converted/5d18ac98f0e81843.asset",
+      "sha256": "5d9bd7b53bb7577413129dceb30b14c968cc1ed8747dade93d94c74910807576",
+      "guid": "d7825011090c805a62cf3f1cc7b9f82a",
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:1757899995715847286",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "1757899995715847286",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "04df95937c91d4f2e10412182ab9c35dc1211c684969718725706f488c8ccde1",
+      "previous_sha256": "5d9bd7b53bb7577413129dceb30b14c968cc1ed8747dade93d94c74910807576",
+      "meta_sha256": "82bd8cc1c8a11f37c49a4ce57d87957e267d189ac252f3a3d5886d03fc42e825",
+      "original_fields": {
+        "m_Name": "ImgMask_PieceTop",
+        "m_ForcedFallbackFormat": 4,
+        "m_DownscaleFallback": false,
+        "m_IsAlphaChannelOptional": false,
+        "m_Width": 130,
+        "m_Height": 127,
+        "m_CompleteImageSize": 66040,
+        "m_MipsStripped": 0,
+        "m_TextureFormat": 4,
+        "m_MipCount": 1,
+        "m_IsReadable": false,
+        "m_IsPreProcessed": false,
+        "m_IgnoreMipmapLimit": false,
+        "m_MipmapLimitGroupName": "",
+        "m_StreamingMipmaps": false,
+        "m_StreamingMipmapsPriority": 0,
+        "m_ImageCount": 1,
+        "m_TextureDimension": 2,
+        "m_TextureSettings": {
+          "m_FilterMode": 1,
+          "m_Aniso": 1,
+          "m_MipBias": 0.0,
+          "m_WrapU": 1,
+          "m_WrapV": 1,
+          "m_WrapW": 1
+        },
+        "m_LightmapFormat": 6,
+        "m_ColorSpace": 1,
+        "m_PlatformBlob": [],
+        "m_StreamData": {
+          "offset": 1809520,
+          "size": 66040,
+          "path": "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d.resS"
+        }
+      },
+      "encoded_sha256": "eb62531fc5aacbd04f8d7e0f78ecc66c0d0ca86e624cd68bfea529cce5ce210f",
+      "pixels_sha256": "eb62531fc5aacbd04f8d7e0f78ecc66c0d0ca86e624cd68bfea529cce5ce210f",
+      "mips": [
+        {
+          "level": 0,
+          "width": 130,
+          "height": 127,
+          "rgba_offset": 0,
+          "rgba_size": 66040,
+          "rgba_sha256": "eb62531fc5aacbd04f8d7e0f78ecc66c0d0ca86e624cd68bfea529cce5ce210f"
+        }
+      ],
+      "profile": "original-uncompressed",
+      "format": 4
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/AwardQueue/Converted/b6cf1bdba2ab32c3.asset",
+      "sha256": "01a1c3a86bfcc5a5c144882df98c46e0d99ce0f16208faf65ade9952c0a10db0",
+      "guid": "1f78137ce370919afca3557f69ecfb61",
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:-6419569469242133732",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "-6419569469242133732",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "149b8fe04d16c2d41774a19cfb88423c3f2f911f6f11986e9c5ccae9b86fefd5",
+      "previous_sha256": "01a1c3a86bfcc5a5c144882df98c46e0d99ce0f16208faf65ade9952c0a10db0",
+      "meta_sha256": "32cd248fa8424e8bcf18575a490aeb8af1490e352b07c1e66a2824fdd997692f",
+      "original_fields": {
+        "m_Name": "ImgMask_Piece",
+        "m_ForcedFallbackFormat": 4,
+        "m_DownscaleFallback": false,
+        "m_IsAlphaChannelOptional": false,
+        "m_Width": 124,
+        "m_Height": 121,
+        "m_CompleteImageSize": 60016,
+        "m_MipsStripped": 0,
+        "m_TextureFormat": 4,
+        "m_MipCount": 1,
+        "m_IsReadable": false,
+        "m_IsPreProcessed": false,
+        "m_IgnoreMipmapLimit": false,
+        "m_MipmapLimitGroupName": "",
+        "m_StreamingMipmaps": false,
+        "m_StreamingMipmapsPriority": 0,
+        "m_ImageCount": 1,
+        "m_TextureDimension": 2,
+        "m_TextureSettings": {
+          "m_FilterMode": 1,
+          "m_Aniso": 1,
+          "m_MipBias": 0.0,
+          "m_WrapU": 1,
+          "m_WrapV": 1,
+          "m_WrapW": 1
+        },
+        "m_LightmapFormat": 6,
+        "m_ColorSpace": 1,
+        "m_PlatformBlob": [],
+        "m_StreamData": {
+          "offset": 227936,
+          "size": 60016,
+          "path": "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d.resS"
+        }
+      },
+      "encoded_sha256": "9455677bccbb3524c1798ac4b9efcebf2a1253c8ef0938d9878fae5c5d231376",
+      "pixels_sha256": "9455677bccbb3524c1798ac4b9efcebf2a1253c8ef0938d9878fae5c5d231376",
+      "mips": [
+        {
+          "level": 0,
+          "width": 124,
+          "height": 121,
+          "rgba_offset": 0,
+          "rgba_size": 60016,
+          "rgba_sha256": "9455677bccbb3524c1798ac4b9efcebf2a1253c8ef0938d9878fae5c5d231376"
+        }
+      ],
+      "profile": "original-uncompressed",
+      "format": 4
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/CurrentImages/sactx-0-2048x2048-ASTC 6x6-Common_Atlas-a05f9d6f-78ac756e57.texture2d.asset",
+      "sha256": "1406cefa788b98f9adaba935485d067084b718be62d3b527fb26487e9fafde1a",
+      "guid": "50568b8f04445bf7e76a90367345ada5",
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:8373551068376853463",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "8373551068376853463",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "474a39d0cd480e17a20181ca0a87b2030b1416a52da97cc9bb9ef42d5bda5759",
+      "original_fields": {
+        "m_Name": "sactx-0-2048x2048-ASTC 6x6-Common_Atlas-a05f9d6f",
+        "m_ForcedFallbackFormat": 4,
+        "m_DownscaleFallback": false,
+        "m_IsAlphaChannelOptional": false,
+        "m_Width": 2048,
+        "m_Height": 2048,
+        "m_CompleteImageSize": 1871424,
+        "m_MipsStripped": 0,
+        "m_TextureFormat": 50,
+        "m_MipCount": 1,
+        "m_IsReadable": false,
+        "m_IsPreProcessed": false,
+        "m_IgnoreMipmapLimit": false,
+        "m_MipmapLimitGroupName": "",
+        "m_StreamingMipmaps": false,
+        "m_StreamingMipmapsPriority": 0,
+        "m_ImageCount": 1,
+        "m_TextureDimension": 2,
+        "m_TextureSettings": {
+          "m_FilterMode": 1,
+          "m_Aniso": 1,
+          "m_MipBias": 0.0,
+          "m_WrapU": 1,
+          "m_WrapV": 1,
+          "m_WrapW": 1
+        },
+        "m_LightmapFormat": 0,
+        "m_ColorSpace": 1,
+        "m_PlatformBlob": [],
+        "m_StreamData": {
+          "offset": 3371168,
+          "size": 1871424,
+          "path": "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d.resS"
+        }
+      },
+      "encoded_sha256": "0c3b8591165ccbbea136624f1a51c6b14c623f6c8f66c016fb7570bd63476887",
+      "pixels_sha256": "7bd95fab0f346b1f36231d21ed22e69b1ddb7316144e5674c98d54b71c8ebb1f",
+      "mips": [
+        {
+          "level": 0,
+          "width": 2048,
+          "height": 2048,
+          "astc_offset": 0,
+          "astc_size": 1871424,
+          "astc_sha256": "0c3b8591165ccbbea136624f1a51c6b14c623f6c8f66c016fb7570bd63476887",
+          "rgba_offset": 0,
+          "rgba_size": 16777216,
+          "rgba_sha256": "7bd95fab0f346b1f36231d21ed22e69b1ddb7316144e5674c98d54b71c8ebb1f"
+        }
+      ],
+      "profile": "LDR_SRGB",
+      "format": 4
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Home/UI/AwardQueue/Converted/c1e69c55bf5a3fda.asset",
+      "previous_sha256": "f3403f78a2d9c5587d1ebd9f3d42a183d0dd7d6cf62c742a6cf42a12c24423ed",
+      "sha256": "f3403f78a2d9c5587d1ebd9f3d42a183d0dd7d6cf62c742a6cf42a12c24423ed",
+      "meta_sha256": "643ede55952092ba77acf43a0465fd5e63000ac17f68f529dfa94764c0241b85"
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/AwardQueue/Image/UI/Common/ImgBg_Banner.asset",
+      "previous_sha256": "25335eea9c51f6d23c3e7368e40d4c355f93dbec071d2c1b3fd6b7cb2ca66f44",
+      "sha256": "fd6570556cc895ab98bb2258e4530fa08284d1d1de45f36537b5cc257b45a212",
+      "meta_sha256": "8a5b43e329ddbd808d06ab695f5bbfaac5d139d3a5ad7add6a4ca151ba39a2cc"
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/CurrentImages/sactx-0-2048x1024-ASTC 6x6-Reward_Atlas-bff1de4f-01cd72aeda.texture2d.asset",
+      "previous_sha256": null,
+      "sha256": "bb93b7fa4d25b3325c0c10e8bb394acdbd281b4eadecd3c7cd2de06498e3dd76",
+      "meta_sha256": null
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/CurrentImages/sactx-0-2048x1024-ASTC 6x6-Reward_Atlas-bff1de4f-01cd72aeda.texture2d.asset.meta",
+      "previous_sha256": null,
+      "sha256": "35aa869eece93f11a2c5772e95c1928afe003951347f8774bf8eca6436b8cb8c",
+      "meta_sha256": null
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/AwardQueue/Image/UI/Reward/Reward_Atlas/ImgLight_Gold.asset",
+      "previous_sha256": "9a0353cc92210d3d3d1e236b2d7bc3a96cd1016655fa3a4c06fa78cbcddd6ffd",
+      "sha256": "88c77bacb7730605ccd3c5f1a99473e18c073572523dc062c98dbf5358f7622f",
+      "meta_sha256": "869ae1d92f858dc90003ed35b76acaeb29355c3ae140ffe9e080f40e833deeba"
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/CurrentImages/sactx-0-256x128-ASTC 6x6-OutputAddition_Atlas-19648e82-76969fbbe3.texture2d.asset",
+      "previous_sha256": null,
+      "sha256": "0d655192283611c00a2f92a3ec93a6687d816f0309f6ea815b12917979e6b973",
+      "meta_sha256": null
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/CurrentImages/sactx-0-256x128-ASTC 6x6-OutputAddition_Atlas-19648e82-76969fbbe3.texture2d.asset.meta",
+      "previous_sha256": null,
+      "sha256": "a74a8f4e86e880b281f81cb7c89ddb9ecc4f5b32d670d4330cad052a84f2139b",
+      "meta_sha256": null
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/AwardQueue/Image/UI/OutputAddition/OutputAddition_Atlas/Img_OutputAddition_Frame02_Split02.asset",
+      "previous_sha256": "61a5cb2abaa26a853d889ce5e8f958f7e61826ac903084654456bbf67096e7a5",
+      "sha256": "0dc0f2710e3c7ff3978f71963ec324b762797ca348a6729e71484ffb417394bf",
+      "meta_sha256": "fd5c5037ed3a200ca4bbf381e1706e96b297939ca8e7d488ae28f018adb37125"
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/AwardQueue/Image/UI/Reward/Reward_Atlas/ImgBg_Glow.asset",
+      "previous_sha256": "c14be13013d0786b550db5e860299326bb47cfc54ab1e7a02739617a4b9ce535",
+      "sha256": "3c2fe116a8b335925ae55dc7f949c9385f6540f7914f884dee5887be83f3bb92",
+      "meta_sha256": "6310df019f155fe90b619782c3358763bb3f7c8b0e80b5e9bbd4335f5dc6fa8a"
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/AwardQueue/Converted/9483272bb08d0b36.asset",
+      "previous_sha256": "e9d3ea74fdc04ad9295bc47f927e9ba1377541c5a75523a4f8161f1b4a4eec53",
+      "sha256": "e9d3ea74fdc04ad9295bc47f927e9ba1377541c5a75523a4f8161f1b4a4eec53",
+      "meta_sha256": "394d4d8f13e90a20b631b75436bb12895aa3aedf52b68e462bbc674b5f3e83cd"
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/AwardQueue/Image/UI/SpringFestival/RedEnvelopeRain/RedEnvelopeRain_Atlas/ImgBg2.asset",
+      "previous_sha256": "ca25d540d9b656a870ac8f07acb858d2e0c7eedee5147da3acac3bb39d8026fd",
+      "sha256": "f0dab4b066821ad7fc7ac0626793c2387f3a9737370c943cc43e832d82df7782",
+      "meta_sha256": "b4c8e3861e17ed2f47bbbc7d2677eb64c29c9772c086029661a4a6577c4be2ae"
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/AwardQueue/Image/UI/SpringFestival/RedEnvelopeRain/RedEnvelopeRain_Atlas/ImgIcon_Cloud1.asset",
+      "previous_sha256": "5811424d68a860a3884d2ab1bd52e3f2357b5d706a8c627dfd1b2523323698b3",
+      "sha256": "696c410dacb7fe9bd745c4f9a8349d58ca8977857994a11a51c90b72381e8e52",
+      "meta_sha256": "64321235a96624eef42d87d68986838f7d2b65233775f7cdacc02ffabd44459f"
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/AwardQueue/Image/UI/SpringFestival/RedEnvelopeRain/RedEnvelopeRain_Atlas/ImgIcon_Cloud2.asset",
+      "previous_sha256": "db6544f3bb648e327b61ba58a9c5d6b2cf69cf8a47387a365a5b03fa1ca1a36b",
+      "sha256": "bd51a7e869d5b98bee4aaf55ce227e2d45d85b48454f7b07b9ba4a5f33e98766",
+      "meta_sha256": "852faa1eb9bbe5a0647702e9ee038ec6928ddcd473586333b6d0c4b3ab3731a1"
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/AwardQueue/Image/UI/SpringFestival/RedEnvelopeRain/RedEnvelopeRain_Atlas/ImgIcon_Firework1.asset",
+      "previous_sha256": "57359c2cf876803d8afbd3352aebb56a8122e62cb1a5ae6ff7afd22eee6461ac",
+      "sha256": "dca495f9120a6bb1f17bf43b23c70a72031f9abdd3a6cac2d1daefb7a5b7e7f1",
+      "meta_sha256": "1f53c58c14a4855bc4ec8dd234dd3f12d44afe865d610e4f2d3519dd6bc369ab"
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/AwardQueue/Image/UI/SpringFestival/RedEnvelopeRain/RedEnvelopeRain_Atlas/ImgIcon_Lantern1.asset",
+      "previous_sha256": "71f8c7aaf94ccaac4009469390e0df31c38d49f4d9488d6deb0c5c40d360d382",
+      "sha256": "0efbf0c5a24cecb8a6c99fc1ede93ff5a4c4ccf8c464dc8b4ebc712625b6496b",
+      "meta_sha256": "0d269ab485f6d0ed80c354863a0a6de9699202ef5a88dc1de19242ff434d3415"
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/AwardQueue/Image/UI/SpringFestival/RedEnvelopeRain/RedEnvelopeRain_Atlas/ImgIcon_Lantern2.asset",
+      "previous_sha256": "8f994dd7631295679b426e75fb7841e8db911213d833a6f6ae54bae0a568b9e4",
+      "sha256": "2aa48ed0c53c42ba7cb71279dff4f26095305dbab648dec55db9eb7bbc703a7e",
+      "meta_sha256": "03f21e70f0e2c843b7298f88997a5d1ee96a4f1b49a9d2b9118c46120b023171"
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/AwardQueue/Converted/5d18ac98f0e81843.asset",
+      "previous_sha256": "5d9bd7b53bb7577413129dceb30b14c968cc1ed8747dade93d94c74910807576",
+      "sha256": "5d9bd7b53bb7577413129dceb30b14c968cc1ed8747dade93d94c74910807576",
+      "meta_sha256": "82bd8cc1c8a11f37c49a4ce57d87957e267d189ac252f3a3d5886d03fc42e825"
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/AwardQueue/Image/UI/Common/Mask/ImgMask_PieceTop.asset",
+      "previous_sha256": "8326bdee90e3c23aba46f508107fcfafb0691fe0f41a877ac35df0cbda2e534a",
+      "sha256": "958cce8b34f89eeb7370bcc701c5deb2ca189d53b78d2f707c173be1e80d6070",
+      "meta_sha256": "5e3904726a3a6d8df7ff4f40ca8242c91a3c284b2407525d3544196c0ee53aec"
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/AwardQueue/Converted/b6cf1bdba2ab32c3.asset",
+      "previous_sha256": "01a1c3a86bfcc5a5c144882df98c46e0d99ce0f16208faf65ade9952c0a10db0",
+      "sha256": "01a1c3a86bfcc5a5c144882df98c46e0d99ce0f16208faf65ade9952c0a10db0",
+      "meta_sha256": "32cd248fa8424e8bcf18575a490aeb8af1490e352b07c1e66a2824fdd997692f"
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/AwardQueue/Image/UI/Common/Mask/ImgMask_Piece.asset",
+      "previous_sha256": "34851157cd61f907cc4366d6f696a669fbba4319302ef412f0aa554d9bb7ebe1",
+      "sha256": "98c227594f3ac7bbbd086d7989b8ae266e0adadee091e95e58b07ce4aaa6e7d7",
+      "meta_sha256": "7037e1d9cdc4a0e748a46746881aae5012b073649029b169e97be6bbc14c5c9b"
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/CurrentImages/sactx-0-2048x2048-ASTC 6x6-Common_Atlas-a05f9d6f-78ac756e57.texture2d.asset",
+      "previous_sha256": "1406cefa788b98f9adaba935485d067084b718be62d3b527fb26487e9fafde1a",
+      "sha256": "1406cefa788b98f9adaba935485d067084b718be62d3b527fb26487e9fafde1a",
+      "meta_sha256": "3472275cbf92b6c0762f6307e5a03346f8ffe6d7e5f8fcb62b0a5536aafabd67"
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/CurrentImages/sactx-0-2048x2048-ASTC 6x6-Common_Atlas-a05f9d6f-78ac756e57.texture2d.asset.meta",
+      "previous_sha256": "3472275cbf92b6c0762f6307e5a03346f8ffe6d7e5f8fcb62b0a5536aafabd67",
+      "sha256": "3472275cbf92b6c0762f6307e5a03346f8ffe6d7e5f8fcb62b0a5536aafabd67",
+      "meta_sha256": null
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/AwardQueue/Image/UI/Common/Common_Atlas/ImgLine_Career.asset",
+      "previous_sha256": "b58c1810fd0e36ce3592121aa5db0194abaaf78596123ad83eef0595af8cc6be",
+      "sha256": "7087a840676ed59c41724d9df5dc38067a894ff4c24a9c610ce19d51b010834e",
+      "meta_sha256": "733f9c6c3ffec4a42cf895e1eb97df19a6424a8d4e8168e3c5de0f501606624a"
+    }
+  ]
+}
