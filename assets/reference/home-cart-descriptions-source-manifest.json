@@ -1,0 +1,47 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "language": {
+    "wwisebnk_assets_launch_config_binary_language_zh_cn_text_g_bytes.rawfile": {
+      "source": {
+        "origin": "apk_zip",
+        "apk_entry": "assets/yoo/WwiseBnk/495eff606d09ccff377d3b54ba4c1bc4.rawfile",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "raw_size": 5556,
+        "raw_sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365"
+      },
+      "payload_sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365"
+    },
+    "wwisebnk_assets_config_binary_language_zh_cn_text_g_bytes.rawfile": {
+      "source": {
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/WwiseBnk/70b7320eb60b7ed662804cf712d4ea53.rawfile",
+        "manifest": "911_156995",
+        "size": 5862572,
+        "sha256": "2c702b912d9a7c18125af79c25a3aa9d28ffe120c1c12a44da80acf570f22e2f"
+      },
+      "payload_sha256": "2c702b912d9a7c18125af79c25a3aa9d28ffe120c1c12a44da80acf570f22e2f"
+    }
+  },
+  "inputs": {
+    "scripts/record_home_cart_descriptions.py": "182834b729bfc5acd5a8f5406331b95d9871fa975e6377b3e24470d5eef9fefc",
+    "official-source.json": "f1d57f5091a9e45ceb7ce4f388ee08818e5c916137902aa5bea74e789c154179",
+    "scripts/official_apk.py": "4525f07b1ff359fc52d7c33005833985e4210877bb41219ef03314fcf39571fb",
+    "scripts/official_bundle_reader.py": "29e0015bcef7317e220159e0be13aeed990f94d09397b1ac7814131dc343e477",
+    "scripts/official_source.py": "1556e742c1c620e6fa8fbef55561e2b0b3c31c8112134ed7e5b41eafee4da6a3",
+    "scripts/prepare_home_mainline_task_data.py": "483fc2bb51e9f3d15510ba2199e1b6335be380ac1020cdf510bf65c85e38173d"
+  },
+  "texts": {
+    "rule_tip_CartRule_0": "详情预览",
+    "rule_tip_CartRule_1": "家园中的小推车，能够挂机产出各种资源。 ",
+    "rule_tip_CartRule_2": "每种挂机资源的产出可以分别进行升级。 ",
+    "rule_tip_CartRule_3": "升级挂机资源，可以提升产出效率和储量上限。 ",
+    "rule_tip_CartRule_4": "支线探索、月卡等途径可提供挂机资源产出加成。 ",
+    "rule_tip_CartRule_5": "小推车的挂机收益时长上限为36小时。 "
+  },
+  "absent_keys": [
+    "item_4011_desc"
+  ]
+}

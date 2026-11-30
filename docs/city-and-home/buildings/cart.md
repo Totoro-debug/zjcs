@@ -8,6 +8,14 @@
 
 官方小推车（`EFurniture.Cart = 10`、`4011`）为无解锁条件、无修复成本的户外默认挂机建筑，位于主城户外挂机位 `(-8.92, -4.51, 0)`，随昼夜与天气皮肤联动切换外观。所选官方中文表未提供该家具的物品描述，不补写替代文案。
 
+官方规则窗口原文（[固定来源核验](../../../assets/reference/home-cart-descriptions-source-manifest.json)）：
+
+- “家园中的小推车，能够挂机产出各种资源。”
+- “每种挂机资源的产出可以分别进行升级。”
+- “升级挂机资源，可以提升产出效率和储量上限。”
+- “支线探索、月卡等途径可提供挂机资源产出加成。”
+- “小推车的挂机收益时长上限为36小时。”
+
 小推车管理 8 项挂机资源产出（`HangUpId` `2~9`）：`3/4/5`（Lv1 解锁）、`6/8`（Lv3 解锁）、`2`（Lv15 解锁）、`7`（Lv24 解锁）、`9`（Lv45 解锁），解锁即赠送 `initialExtraRewardSeconds` 初始挂机时长。窗口提供各产出项解锁、单次升级与 `Map 12` 解锁后的多级提升（`Function 175` 一次最多 10 级，上限受赐福等级 `FurnitureLevelUpLimit` 限制）、产量与加成详情（`HangUpCartItemDetailDialog`、`PopTipOutputAddition`）、赐福等级超链接规则（`<link=1000>`）、小推车规则与装备掉率预览（`CartRule`、`rewardRules 11100`）、批量一键领取（`AwardPanel`）及 30 级开启的场景一键收取开关（`Function 164`）。
 
 ## 完成概要
