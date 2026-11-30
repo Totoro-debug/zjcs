@@ -7,13 +7,15 @@ from pathlib import Path
 
 from official_apk import Apk, ROOT
 from official_tables import Constructors
+from official_source import OfficialSource
 
 
-VERSION = "884_156692"
-CURRENT = ROOT / ".tools" / "source-packages" / "current" / VERSION
+SOURCE = OfficialSource()
+VERSION = SOURCE.version
+CURRENT = SOURCE.prepared_path
 CODE_ROOT = CURRENT / "official-code"
 OUTPUT = ROOT / "unity" / "Assets" / "StreamingAssets" / "Home" / "travel-catalog.json"
-RECEIPT = ROOT / "assets" / "reference" / "partner-travel" / "travel-catalog-source-manifest.json"
+RECEIPT = ROOT / "assets" / "reference" / "partner-travel" / "current-travel-catalog-source-manifest.json"
 TABLES = ("game_settings", "npc_adventure", "npc_adventure_travel", "npc", "reward_rule")
 
 
@@ -160,17 +162,12 @@ def build():
         "reward_rules": reward_rules,
         "source_sha256": {row["table"]: row["sha256"] for row in inputs},
     }
-    expected_qualities = {2: (7000, 0), 3: (2600, 5), 4: (350, 30), 5: (50, 100)}
-    actual_qualities = {row["quality"]: (row["refresh_weight"], row["pity_threshold"]) for row in qualities}
-    if len(travels) != 1728 or len(nodes) != 880 or len(npcs) != 148 or len(reward_rules) != 4:
-        raise ValueError("Selected official partner travel/adventure table counts changed")
-    if actual_qualities != expected_qualities or sum(row["refresh_weight"] for row in qualities) != 10000:
-        raise ValueError("Selected official travel quality probabilities or pity thresholds changed")
-    if (result["daily_battle_limit"] != 10 or result["daily_reset_hour"] != 8
-            or result["daily_reset_minute"] != 0 or result["daily_start_limit"] != 4
-            or result["npc_daily_limit"] != 1 or result["positions"] != [1, 2, 3, 4]
-            or result["refresh_cost_item_id"] != 2 or result["refresh_costs"] != [100] * 6):
-        raise ValueError("Selected official partner adventure/travel settings changed")
+    if not all((travels,nodes,npcs,reward_rules,qualities)):
+        raise ValueError("Selected official partner travel/adventure tables are empty")
+    if any(row['refresh_weight']<0 or row['pity_threshold']<0 for row in qualities):
+        raise ValueError("Invalid official travel quality probabilities or pity thresholds")
+    if result['positions'] != [1,2,3,4]:
+        raise ValueError('Adapt the four-slot travel UI before changing position format')
 
     output = compact_json(result)
     source_manifest = json.loads((CURRENT / "client-decompilation-manifest.json").read_text(encoding="utf-8"))
@@ -179,7 +176,7 @@ def build():
         "format": 1,
         "manifest": VERSION,
         "apk": {
-            "path": ".tools/source-packages/zjcs_M509085.apk",
+            "path": SOURCE.profile['apk']['path'],
             "sha256": source_manifest.get("apk_sha256"),
             "apk_manifest": source_manifest.get("apk_manifest"),
         },
@@ -197,7 +194,7 @@ def build():
         ],
         "operation": "Resolve each table through the APK-first selected OfficialSource, verify the original "
                      "config_luban TextAsset identity and manifest, decode the complete bytes with the selected "
-                     "884_156692 Luban constructors, then project only the official travel, node, NPC and reward "
+                     "active-version Luban constructors, then project only the official travel, node, NPC and reward "
                      "fields consumed by the Unity runtime.",
         "counts": {"travel_rows": len(travels), "adventure_nodes": len(nodes),
                    "npcs": len(npcs), "reward_rules": len(reward_rules)},
