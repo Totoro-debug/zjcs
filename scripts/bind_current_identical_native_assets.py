@@ -5,7 +5,8 @@ import hashlib
 import json
 from pathlib import Path
 
-from official_apk import Apk, ROOT
+from official_apk import ROOT
+from current_native_apk import CurrentNativeApk
 from official_source import OfficialSource
 
 
@@ -13,7 +14,7 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def build():
+def build(*, additional=False):
     source=OfficialSource()
     input_path=source.prepared_path/'native-conversion/source-manifest.json'
     inventory=json.loads(input_path.read_bytes())
@@ -21,14 +22,21 @@ def build():
         raise ValueError('Current native input inventory differs from the selected source')
     bundles={row['name']:row for row in inventory['inputs']if row.get('package')=='DefaultPackage'}
     receipts={};outputs={};wanted={}
+    previous_path=ROOT/'assets/reference/current-identical-native-assets-source-manifest.json'
+    previous_raw=previous_path.read_bytes() if additional else None
+    previous=json.loads(previous_raw) if additional else {}
+    if additional and previous['manifest']!=source.version:
+        raise ValueError('Additional identical bindings must extend the selected current source')
+    retained={row['path'] for row in previous.get('outputs',[])}
     for path in sorted((ROOT/'assets/reference').rglob('*source-manifest.json')):
         raw=path.read_bytes();document=json.loads(raw)
         if document.get('manifest')in(None,source.version):continue
-        installed=document.get('installed_output_sha256',document.get('installed',{}))
+        installed=document.get('installed_output_sha256',document.get('installed',document.get('outputs',{}) if additional else {}))
         objects=document.get('objects',document.get('resources',{}))
         if not isinstance(installed,dict)or not isinstance(objects,dict):continue
         suffixes={}
-        for name in installed:
+        for name,digest in installed.items():
+            if not isinstance(digest,str) or not name.startswith('unity/Assets/'):continue
             # Output paths in these conversion receipts are relative to the
             # module root, while installed paths are repository-relative.
             for index in range(1,len(Path(name).parts)):
@@ -41,6 +49,7 @@ def build():
             matches=suffixes.get(row['output'].replace('\\','/'),[])
             if len(matches)!=1:continue
             name=matches[0];target=ROOT/name
+            if name in retained:continue
             if not target.is_file():continue
             payload=target.read_bytes()
             if sha(payload)!=installed[name]:continue  # Retain concurrent/current conversions separately.
@@ -54,12 +63,19 @@ def build():
                               type=row.get('type'),original_path_id=str(previous['path_id']),
                               bundle=previous['bundle'],previous_receipt=receipt_name)
     current_sources={}
-    with Apk.current()as apk:
+    with CurrentNativeApk(source.prepared_path/'native-conversion',source.version)as apk:
         for index,(name,row)in enumerate(sorted(wanted.items()),1):
-            verified=apk.reader.read('DefaultPackage',name)
-            if sha(verified.data)!=row['raw_sha256']:
+            if name in apk.retained:
+                apk.load(name)  # Verifies the real latest APK entry and its decoded cache.
+                provenance=apk.retained_inputs[name]
+                digest=provenance['raw_sha256']
+            else:
+                verified=apk.reader.read('DefaultPackage',name)
+                provenance=verified.provenance
+                digest=sha(verified.data)
+            if digest!=row['raw_sha256']:
                 raise ValueError('Current bundle differs from its conversion input: '+name)
-            current_sources[name]=dict(verified.provenance,sha256=sha(verified.data),bundle_hash=row['hash'])
+            current_sources[name]=dict(provenance,sha256=digest,bundle_hash=row['hash'])
             if index%32==0:print('Bound byte-identical current bundles:',index,'/',len(wanted),flush=True)
     for name,digest in receipts.items():
         if sha((ROOT/name).read_bytes())!=digest:raise ValueError('Legacy receipt changed during binding: '+name)
@@ -71,10 +87,17 @@ def build():
                 operation='Current official complete-bundle MD5 and SHA256 equal the retained source; native output and metadata still equal the original conversion receipt. Identical bytes require no replacement or runtime validation. Changed or concurrently edited outputs are excluded.',
                 legacy_receipts=[dict(path=name,sha256=digest)for name,digest in sorted(receipts.items())],
                 bundles=current_sources,outputs=list(outputs.values()))
-    path=ROOT/'assets/reference/current-identical-native-assets-source-manifest.json'
+    if additional:
+        if previous_path.read_bytes()!=previous_raw:raise ValueError('Base identical native binding changed during extension')
+        result['previous_binding']=dict(path=previous_path.relative_to(ROOT).as_posix(),sha256=sha(previous_raw))
+    path=ROOT/('assets/reference/current-identical-native-assets-additional-source-manifest.json' if additional else 'assets/reference/current-identical-native-assets-source-manifest.json')
     if path.exists():raise FileExistsError('Retain the existing identical native asset binding receipt')
     path.write_bytes((json.dumps(result,ensure_ascii=False,indent=2)+'\n').encode('utf-8'))
     print('Bound retained native payloads to current byte-identical inputs:',len(outputs),'in',len(wanted),'bundles',flush=True)
 
 
-if __name__=='__main__':build()
+if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--additional',action='store_true',help='Also bind dictionary outputs while retaining the existing current receipt')
+    build(additional=parser.parse_args().additional)

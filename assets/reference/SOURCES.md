@@ -30,7 +30,7 @@
 
 原生图片的当前来源清单独立登记 Sprite、完整图集和既有加载身份；历史原生模块清单保留原输入凭据。只有图片依赖完成替换时，不能将整个原生界面或其控制逻辑标为已迁移。
 
-[相同载荷的当前来源绑定](current-identical-native-assets-source-manifest.json)仅覆盖完整官方 bundle 的 MD5、SHA-256 以及现有转换输出、元数据均保持一致的资源；这些载荷无需重复复制。变化的输入和已修改输出另行迁移，不能据此认定整个模块完成。
+[相同载荷的当前来源绑定](current-identical-native-assets-source-manifest.json)及其[补充绑定](current-identical-native-assets-additional-source-manifest.json)仅覆盖完整官方 bundle 的 MD5、SHA-256 以及现有转换输出、元数据均保持一致的资源；这些载荷无需重复复制。变化的输入和已修改输出另行迁移，不能据此认定整个模块完成。
 
 - [风魔之影](battle-rules/wind-shadow-source-manifest.json) · [技能碎片类型](skill-piece-types-source-manifest.json)
 - [召唤模型](battle-animation/live-monsters-source-manifest.json) · [动画绑定](battle-animation/monster-animator-bindings-source-manifest.json) · [控制器](battle-animation/monster-animation-controllers-source-manifest.json) · [附件](battle-animation/monster-attachments-source-manifest.json) · [阴影](battle-animation/monster-additional-shadows-source-manifest.json)
