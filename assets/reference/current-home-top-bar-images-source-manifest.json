@@ -1,0 +1,918 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "previous_receipt": {
+    "path": "assets/reference/home-top-bar-native-source-manifest.json",
+    "sha256": "b27b620926690ca82bda16c41bf7004f86ed3686d0ecfa556df68d822639fbc1"
+  },
+  "generator_sha256": "1ad3f6fa1242ef36cb22b45a0fb7ba4f9280c41c33030a462991290ca10da6e9",
+  "replacement_policy": "Matching native Unity field layout, class, local fileID and texture format; direct replacement without runtime validation.",
+  "sprites": [
+    {
+      "path": "unity/Assets/Official/Home/UI/TopBar/Image/ItemIcon/Money/Money_1.asset",
+      "sha256": "51ec3a4d2c4586ce610013f54749b14c460167974fa617e9816515664686a53b",
+      "guid": "2a02f9075b01e0df1fd0c89ff3c233e1",
+      "identity": "CAB-b5a2329109d335362da2fa10810f72cc:5761828038581910475",
+      "source": {
+        "bundle": "defaultpackage_assets_image_itemicon_money.bundle",
+        "bundle_hash": "617ac72a4e51a11a05037b49b48f86d9",
+        "path_id": "5761828038581910475",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/617ac72a4e51a11a05037b49b48f86d9.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1090444,
+        "bundle_sha256": "b2dbe2fbc652aeb61d5abfa2674a9c5f919a6f5df1d5e87a4b68f5fe5dbaecfd"
+      },
+      "object_sha256": "3c92b32c3a066e11d39c90cce33918eac4ea8b2c3cf9974f02ebd6ca66dc1eab",
+      "previous_sha256": "47ffd0eef3e734b2c1bb8dcfc7b7fbe349bf48bc1a877939065ed27c7113117f",
+      "meta_sha256": "aa2db925ee004d8e742704ece369b68fb1240c1ff43070bff5cb526db9109a39",
+      "texture": "CAB-b5a2329109d335362da2fa10810f72cc:9043218567503510475",
+      "atlas": null,
+      "expected": {
+        "name": "Money_1",
+        "path": "Assets/Official/Home/UI/TopBar/Image/ItemIcon/Money/Money_1.asset",
+        "guid": "2a02f9075b01e0df1fd0c89ff3c233e1",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 256.0,
+          "height": 256.0
+        },
+        "pivot": {
+          "x": 128.0,
+          "y": 128.0
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": -1.2799999713897705,
+            "y": 1.2799999713897705
+          },
+          {
+            "x": 1.2799999713897705,
+            "y": 1.2799999713897705
+          },
+          {
+            "x": -1.2799999713897705,
+            "y": -1.2799999713897705
+          },
+          {
+            "x": 1.2799999713897705,
+            "y": -1.2799999713897705
+          }
+        ],
+        "triangles": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uv": [
+          {
+            "x": 1.1175870895385742e-08,
+            "y": 0.9999999888241291
+          },
+          {
+            "x": 0.9999999888241291,
+            "y": 0.9999999888241291
+          },
+          {
+            "x": 1.1175870895385742e-08,
+            "y": 1.1175870895385742e-08
+          },
+          {
+            "x": 0.9999999888241291,
+            "y": 1.1175870895385742e-08
+          }
+        ],
+        "physics_shapes": []
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/TopBar/Image/ItemIcon/Money/Money_2.asset",
+      "sha256": "f9510909609545397e58d263d76dc3a486e437d33fc5d8fbb9e003dd95531bca",
+      "guid": "0acd9fceb8fb098e1e2e0eba2bd6b89c",
+      "identity": "CAB-b5a2329109d335362da2fa10810f72cc:-3862688298953974756",
+      "source": {
+        "bundle": "defaultpackage_assets_image_itemicon_money.bundle",
+        "bundle_hash": "617ac72a4e51a11a05037b49b48f86d9",
+        "path_id": "-3862688298953974756",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/617ac72a4e51a11a05037b49b48f86d9.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1090444,
+        "bundle_sha256": "b2dbe2fbc652aeb61d5abfa2674a9c5f919a6f5df1d5e87a4b68f5fe5dbaecfd"
+      },
+      "object_sha256": "10ec9769e6de8639515671035ad84e9ba949477ac8c0ec33ed9bd1ec9da8f313",
+      "previous_sha256": "bc150f57bac4f6b671e5df5cd30ebe5a8d4d74465fefe17da27974b001403c18",
+      "meta_sha256": "6dab8a469d447226a3fe8a0ec61351d16216363b84b2ccd6a7ca936f61cbda48",
+      "texture": "CAB-b5a2329109d335362da2fa10810f72cc:1281160577105812508",
+      "atlas": null,
+      "expected": {
+        "name": "Money_2",
+        "path": "Assets/Official/Home/UI/TopBar/Image/ItemIcon/Money/Money_2.asset",
+        "guid": "0acd9fceb8fb098e1e2e0eba2bd6b89c",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 256.0,
+          "height": 256.0
+        },
+        "pivot": {
+          "x": 128.0,
+          "y": 128.0
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": 0.5299999713897705,
+            "y": 1.0
+          },
+          {
+            "x": 0.9800000190734863,
+            "y": -0.550000011920929
+          },
+          {
+            "x": 0.9800000190734863,
+            "y": 0.2199999988079071
+          },
+          {
+            "x": 0.23000000417232513,
+            "y": -1.0199999809265137
+          },
+          {
+            "x": -0.1899999976158142,
+            "y": 1.0
+          },
+          {
+            "x": -0.49000000953674316,
+            "y": -1.0199999809265137
+          },
+          {
+            "x": -0.9200000166893005,
+            "y": 0.3400000035762787
+          },
+          {
+            "x": -0.9200000166893005,
+            "y": -0.25
+          }
+        ],
+        "triangles": [
+          7,
+          6,
+          5,
+          4,
+          5,
+          6,
+          3,
+          5,
+          4,
+          0,
+          3,
+          4,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uv": [
+          {
+            "x": 0.7070312388241291,
+            "y": 0.890625
+          },
+          {
+            "x": 0.8828125074505806,
+            "y": 0.2851562453433871
+          },
+          {
+            "x": 0.8828125074505806,
+            "y": 0.5859374995343387
+          },
+          {
+            "x": 0.5898437516298145,
+            "y": 0.1015625074505806
+          },
+          {
+            "x": 0.4257812509313226,
+            "y": 0.890625
+          },
+          {
+            "x": 0.3085937462747097,
+            "y": 0.1015625074505806
+          },
+          {
+            "x": 0.14062499348074198,
+            "y": 0.6328125013969839
+          },
+          {
+            "x": 0.14062499348074198,
+            "y": 0.40234375
+          }
+        ],
+        "physics_shapes": []
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/TopBar/Image/ItemIcon/Money/Money_57_Tili.asset",
+      "sha256": "a121be395fac29db4be5ec5d1c6d460fd9c17bad5ae76a3e5a826a821f67afdf",
+      "guid": "d455ae9083223ef84695fe1629e95336",
+      "identity": "CAB-b5a2329109d335362da2fa10810f72cc:876156764568262703",
+      "source": {
+        "bundle": "defaultpackage_assets_image_itemicon_money.bundle",
+        "bundle_hash": "617ac72a4e51a11a05037b49b48f86d9",
+        "path_id": "876156764568262703",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/617ac72a4e51a11a05037b49b48f86d9.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1090444,
+        "bundle_sha256": "b2dbe2fbc652aeb61d5abfa2674a9c5f919a6f5df1d5e87a4b68f5fe5dbaecfd"
+      },
+      "object_sha256": "b376b610644ae17d8b43ca312e5d81f1b4bd7ac4d84ec22085f8cb2727959d42",
+      "previous_sha256": "01948e8d9691aae1b5132ac29b1af34a709124eceedfa2fa14d1a716b8f2112f",
+      "meta_sha256": "874ef924a18805f76cd3bb553903b8395ffb5c2708b58fb087fac97cca6f723a",
+      "texture": "CAB-b5a2329109d335362da2fa10810f72cc:6022320090235181103",
+      "atlas": null,
+      "expected": {
+        "name": "Money_57_Tili",
+        "path": "Assets/Official/Home/UI/TopBar/Image/ItemIcon/Money/Money_57_Tili.asset",
+        "guid": "d455ae9083223ef84695fe1629e95336",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 252.0,
+          "height": 252.0
+        },
+        "pivot": {
+          "x": 126.0,
+          "y": 126.0
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": 0.5799999833106995,
+            "y": 1.059999942779541
+          },
+          {
+            "x": 0.7200000286102295,
+            "y": -0.009999999776482582
+          },
+          {
+            "x": 0.7200000286102295,
+            "y": 0.6600000262260437
+          },
+          {
+            "x": 0.3700000047683716,
+            "y": -0.6499999761581421
+          },
+          {
+            "x": 0.12999999523162842,
+            "y": 1.059999942779541
+          },
+          {
+            "x": -0.009999999776482582,
+            "y": -1.0700000524520874
+          },
+          {
+            "x": -0.4300000071525574,
+            "y": -1.0700000524520874
+          },
+          {
+            "x": -0.7099999785423279,
+            "y": 0.20999999344348907
+          },
+          {
+            "x": -0.7200000286102295,
+            "y": 0.1899999976158142
+          },
+          {
+            "x": -0.7200000286102295,
+            "y": -0.7400000095367432
+          }
+        ],
+        "triangles": [
+          9,
+          8,
+          6,
+          7,
+          6,
+          8,
+          4,
+          6,
+          7,
+          5,
+          6,
+          4,
+          3,
+          5,
+          4,
+          0,
+          3,
+          4,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uv": [
+          {
+            "x": 0.7301587235359919,
+            "y": 0.9206348979283893
+          },
+          {
+            "x": 0.7857142970675514,
+            "y": 0.49603174612044343
+          },
+          {
+            "x": 0.7857142970675514,
+            "y": 0.7619047723119221
+          },
+          {
+            "x": 0.6468253987176078,
+            "y": 0.24206350152454678
+          },
+          {
+            "x": 0.5515872996950907,
+            "y": 0.9206348979283893
+          },
+          {
+            "x": 0.49603174612044343,
+            "y": 0.075396804582505
+          },
+          {
+            "x": 0.32936507652676295,
+            "y": 0.075396804582505
+          },
+          {
+            "x": 0.2182539767689175,
+            "y": 0.5833333307315433
+          },
+          {
+            "x": 0.2142857029324486,
+            "y": 0.5753968244507199
+          },
+          {
+            "x": 0.2142857029324486,
+            "y": 0.20634920256478445
+          }
+        ],
+        "physics_shapes": []
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/TopBar/Image/UI/Common/Common_Atlas/ImgBg_CountTextadd.asset",
+      "sha256": "0c672cfe94805536e51476d450d7aa87cd66901e7a1c6868408520973e91d3d4",
+      "guid": "adc3c29b3e629ac64fa77d3a2b50c344",
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:-2189166704941123886",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "-2189166704941123886",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "c083b4b44df0ffd81f48cc8388c8f08e159012adb2cc7dc8f4eef521c4b635ee",
+      "previous_sha256": "c044757790ade541c279a781426511bd42798dc827fa99029bc85c3ac41bf15a",
+      "meta_sha256": "1c8af64590690d647abf811204d29bf497343274c8ccbbea86bb9b2c7182a181",
+      "texture": "CAB-b162472e6e43e3e3d8cef5582d2f004d:8373551068376853463",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_common.bundle",
+          "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+          "path_id": "7027170908951735255",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 1332283,
+          "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+        },
+        "object_sha256": "cfa51853f6c5aaa48b2f77865200d09b4baaa63806b1179881266654b18487eb",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": 8373551068376853463
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 758.0761108398438,
+            "y": 1605.076171875,
+            "width": 79.86286926269531,
+            "height": 79.84776306152344
+          },
+          "textureRectOffset": {
+            "x": 12.076120376586914,
+            "y": 12.076120376586914
+          },
+          "atlasRectOffset": {
+            "x": 746.0,
+            "y": 1593.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 798.0,
+            "z": 100.0,
+            "w": 1645.0
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 67,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgBg_CountTextadd",
+        "path": "Assets/Official/Home/UI/TopBar/Image/UI/Common/Common_Atlas/ImgBg_CountTextadd.asset",
+        "guid": "adc3c29b3e629ac64fa77d3a2b50c344",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 104.0,
+          "height": 104.0
+        },
+        "pivot": {
+          "x": 52.0,
+          "y": 52.0
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": 0.4000000059604645,
+            "y": 0.25999999046325684
+          },
+          {
+            "x": 0.3199999928474426,
+            "y": -0.4000000059604645
+          },
+          {
+            "x": 0.4000000059604645,
+            "y": -0.1899999976158142
+          },
+          {
+            "x": 0.2199999988079071,
+            "y": 0.4000000059604645
+          },
+          {
+            "x": -0.17000000178813934,
+            "y": -0.4000000059604645
+          },
+          {
+            "x": -0.20000000298023224,
+            "y": 0.4000000059604645
+          },
+          {
+            "x": -0.3799999952316284,
+            "y": -0.25999999046325684
+          },
+          {
+            "x": -0.4000000059604645,
+            "y": 0.2199999988079071
+          },
+          {
+            "x": -0.4000000059604645,
+            "y": -0.20000000298023224
+          }
+        ],
+        "triangles": [
+          8,
+          7,
+          6,
+          5,
+          6,
+          7,
+          4,
+          6,
+          5,
+          3,
+          4,
+          5,
+          1,
+          4,
+          3,
+          0,
+          1,
+          3,
+          2,
+          1,
+          0
+        ],
+        "uv": [
+          {
+            "x": 0.4091796877910383,
+            "y": 0.8159179682843387
+          },
+          {
+            "x": 0.40527343715075403,
+            "y": 0.7836914059589617
+          },
+          {
+            "x": 0.4091796877910383,
+            "y": 0.7939453126164153
+          },
+          {
+            "x": 0.40039062494179234,
+            "y": 0.8227539065410383
+          },
+          {
+            "x": 0.3813476561626885,
+            "y": 0.7836914059589617
+          },
+          {
+            "x": 0.37988281235448085,
+            "y": 0.8227539065410383
+          },
+          {
+            "x": 0.37109375023283064,
+            "y": 0.7905273442156613
+          },
+          {
+            "x": 0.3701171872089617,
+            "y": 0.8139648436917923
+          },
+          {
+            "x": 0.3701171872089617,
+            "y": 0.7934570311044808
+          }
+        ],
+        "physics_shapes": []
+      }
+    }
+  ],
+  "textures": [
+    {
+      "path": "unity/Assets/Official/Combat/DemonResult/Converted/7d459a01380ba650.asset",
+      "sha256": "12e3272990f2778bf47ca78fedbe58040a7d111fc53970ea7bef4abb97ead802",
+      "guid": "a9ea941c8ee4489b1be9b1c6107e3ff1",
+      "identity": "CAB-b5a2329109d335362da2fa10810f72cc:9043218567503510475",
+      "source": {
+        "bundle": "defaultpackage_assets_image_itemicon_money.bundle",
+        "bundle_hash": "617ac72a4e51a11a05037b49b48f86d9",
+        "path_id": "9043218567503510475",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/617ac72a4e51a11a05037b49b48f86d9.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1090444,
+        "bundle_sha256": "b2dbe2fbc652aeb61d5abfa2674a9c5f919a6f5df1d5e87a4b68f5fe5dbaecfd"
+      },
+      "object_sha256": "d7fd252ea38db1bb1a3579502b26c56e60a547872e3aff0e3365c4ec29fb11a3",
+      "previous_sha256": "12e3272990f2778bf47ca78fedbe58040a7d111fc53970ea7bef4abb97ead802",
+      "meta_sha256": "4aef866481ce7737ba7596f4b6dcd29b750955ce5363f46f680074114323fec7",
+      "original_fields": {
+        "m_Name": "Money_1",
+        "m_ForcedFallbackFormat": 4,
+        "m_DownscaleFallback": false,
+        "m_IsAlphaChannelOptional": false,
+        "m_Width": 256,
+        "m_Height": 256,
+        "m_CompleteImageSize": 65536,
+        "m_MipsStripped": 0,
+        "m_TextureFormat": 48,
+        "m_MipCount": 1,
+        "m_IsReadable": false,
+        "m_IsPreProcessed": false,
+        "m_IgnoreMipmapLimit": false,
+        "m_MipmapLimitGroupName": "",
+        "m_StreamingMipmaps": false,
+        "m_StreamingMipmapsPriority": 0,
+        "m_ImageCount": 1,
+        "m_TextureDimension": 2,
+        "m_TextureSettings": {
+          "m_FilterMode": 1,
+          "m_Aniso": 1,
+          "m_MipBias": 0.0,
+          "m_WrapU": 1,
+          "m_WrapV": 1,
+          "m_WrapW": 0
+        },
+        "m_LightmapFormat": 6,
+        "m_ColorSpace": 1,
+        "m_PlatformBlob": [],
+        "m_StreamData": {
+          "offset": 2940320,
+          "size": 65536,
+          "path": "archive:/CAB-b5a2329109d335362da2fa10810f72cc/CAB-b5a2329109d335362da2fa10810f72cc.resS"
+        }
+      },
+      "encoded_sha256": "c81ba4ce99bb3acbb122c78ec5338b02b4f940a66815453f912c8cd6693af1f7",
+      "pixels_sha256": "d1401d5eb4180fdb404c98fa8d335f3115bd79dcc9ac1a9033b135dcdfd652df",
+      "mips": [
+        {
+          "level": 0,
+          "width": 256,
+          "height": 256,
+          "astc_offset": 0,
+          "astc_size": 65536,
+          "astc_sha256": "c81ba4ce99bb3acbb122c78ec5338b02b4f940a66815453f912c8cd6693af1f7",
+          "rgba_offset": 0,
+          "rgba_size": 262144,
+          "rgba_sha256": "d1401d5eb4180fdb404c98fa8d335f3115bd79dcc9ac1a9033b135dcdfd652df"
+        }
+      ],
+      "profile": "LDR_SRGB",
+      "format": 4
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/TopBar/Converted/e595fdd18d5f4005.asset",
+      "sha256": "6ef818cc60fd264c09afb7a06c402040b7bb714c067e31c4f6d143dabd3b08ca",
+      "guid": "dcde4914386ad35d5e3b3437e3d6972f",
+      "identity": "CAB-b5a2329109d335362da2fa10810f72cc:1281160577105812508",
+      "source": {
+        "bundle": "defaultpackage_assets_image_itemicon_money.bundle",
+        "bundle_hash": "617ac72a4e51a11a05037b49b48f86d9",
+        "path_id": "1281160577105812508",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/617ac72a4e51a11a05037b49b48f86d9.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1090444,
+        "bundle_sha256": "b2dbe2fbc652aeb61d5abfa2674a9c5f919a6f5df1d5e87a4b68f5fe5dbaecfd"
+      },
+      "object_sha256": "2605eaae18b3a026da331a040ad8a25cd4ee7ce1f564bf69d597a612d1e07faa",
+      "previous_sha256": "6ef818cc60fd264c09afb7a06c402040b7bb714c067e31c4f6d143dabd3b08ca",
+      "meta_sha256": "5e3eb090a18612565ebdfdc4969d8dcf6640c2c2d8204a2d8a2767d6d4e29f00",
+      "original_fields": {
+        "m_Name": "Money_2",
+        "m_ForcedFallbackFormat": 4,
+        "m_DownscaleFallback": false,
+        "m_IsAlphaChannelOptional": false,
+        "m_Width": 256,
+        "m_Height": 256,
+        "m_CompleteImageSize": 65536,
+        "m_MipsStripped": 0,
+        "m_TextureFormat": 48,
+        "m_MipCount": 1,
+        "m_IsReadable": false,
+        "m_IsPreProcessed": false,
+        "m_IgnoreMipmapLimit": false,
+        "m_MipmapLimitGroupName": "",
+        "m_StreamingMipmaps": false,
+        "m_StreamingMipmapsPriority": 0,
+        "m_ImageCount": 1,
+        "m_TextureDimension": 2,
+        "m_TextureSettings": {
+          "m_FilterMode": 1,
+          "m_Aniso": 1,
+          "m_MipBias": 0.0,
+          "m_WrapU": 1,
+          "m_WrapV": 1,
+          "m_WrapW": 0
+        },
+        "m_LightmapFormat": 6,
+        "m_ColorSpace": 1,
+        "m_PlatformBlob": [],
+        "m_StreamData": {
+          "offset": 1931984,
+          "size": 65536,
+          "path": "archive:/CAB-b5a2329109d335362da2fa10810f72cc/CAB-b5a2329109d335362da2fa10810f72cc.resS"
+        }
+      },
+      "encoded_sha256": "30d7345319681c67e61d1ff29d77e89033a1a34a51fdef66bbcf9d4239ca090f",
+      "pixels_sha256": "f8b4324d25eca0f02803e604f581ab18bcd8dbabc3d020e58c2e6606b339a91d",
+      "mips": [
+        {
+          "level": 0,
+          "width": 256,
+          "height": 256,
+          "astc_offset": 0,
+          "astc_size": 65536,
+          "astc_sha256": "30d7345319681c67e61d1ff29d77e89033a1a34a51fdef66bbcf9d4239ca090f",
+          "rgba_offset": 0,
+          "rgba_size": 262144,
+          "rgba_sha256": "f8b4324d25eca0f02803e604f581ab18bcd8dbabc3d020e58c2e6606b339a91d"
+        }
+      ],
+      "profile": "LDR_SRGB",
+      "format": 4
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/TopBar/Converted/d71cfc8eca0c0e22.asset",
+      "sha256": "9660917af2ca55f881a39f0ba95951135599af0bd82cc9de8efc5e935deaa76d",
+      "guid": "2069e26bd72fe8d803bfa83ef3421bc6",
+      "identity": "CAB-b5a2329109d335362da2fa10810f72cc:6022320090235181103",
+      "source": {
+        "bundle": "defaultpackage_assets_image_itemicon_money.bundle",
+        "bundle_hash": "617ac72a4e51a11a05037b49b48f86d9",
+        "path_id": "6022320090235181103",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/617ac72a4e51a11a05037b49b48f86d9.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1090444,
+        "bundle_sha256": "b2dbe2fbc652aeb61d5abfa2674a9c5f919a6f5df1d5e87a4b68f5fe5dbaecfd"
+      },
+      "object_sha256": "08b99c2d8836b05046869e838aada43c9c41e1895216345193134e4ac8433558",
+      "previous_sha256": "9660917af2ca55f881a39f0ba95951135599af0bd82cc9de8efc5e935deaa76d",
+      "meta_sha256": "5a4d034bd9cae0c344f606e26b6dadc6307bc17439f16fc20c369f32df6b1fb8",
+      "original_fields": {
+        "m_Name": "Money_57_Tili",
+        "m_ForcedFallbackFormat": 4,
+        "m_DownscaleFallback": false,
+        "m_IsAlphaChannelOptional": false,
+        "m_Width": 252,
+        "m_Height": 252,
+        "m_CompleteImageSize": 63504,
+        "m_MipsStripped": 0,
+        "m_TextureFormat": 48,
+        "m_MipCount": 1,
+        "m_IsReadable": false,
+        "m_IsPreProcessed": false,
+        "m_IgnoreMipmapLimit": false,
+        "m_MipmapLimitGroupName": "",
+        "m_StreamingMipmaps": false,
+        "m_StreamingMipmapsPriority": 0,
+        "m_ImageCount": 1,
+        "m_TextureDimension": 2,
+        "m_TextureSettings": {
+          "m_FilterMode": 1,
+          "m_Aniso": 1,
+          "m_MipBias": 0.0,
+          "m_WrapU": 1,
+          "m_WrapV": 1,
+          "m_WrapW": 0
+        },
+        "m_LightmapFormat": 6,
+        "m_ColorSpace": 1,
+        "m_PlatformBlob": [],
+        "m_StreamData": {
+          "offset": 2561872,
+          "size": 63504,
+          "path": "archive:/CAB-b5a2329109d335362da2fa10810f72cc/CAB-b5a2329109d335362da2fa10810f72cc.resS"
+        }
+      },
+      "encoded_sha256": "b8f72ff4bb8e67c1df38f23f625f73dc2f7a756b93eb14029b92c59a903a0192",
+      "pixels_sha256": "e34d7491f5084a3aec10d5add8adc8abecbb25fb8fe1146086c60234c520590b",
+      "mips": [
+        {
+          "level": 0,
+          "width": 252,
+          "height": 252,
+          "astc_offset": 0,
+          "astc_size": 63504,
+          "astc_sha256": "b8f72ff4bb8e67c1df38f23f625f73dc2f7a756b93eb14029b92c59a903a0192",
+          "rgba_offset": 0,
+          "rgba_size": 254016,
+          "rgba_sha256": "e34d7491f5084a3aec10d5add8adc8abecbb25fb8fe1146086c60234c520590b"
+        }
+      ],
+      "profile": "LDR_SRGB",
+      "format": 4
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/CurrentImages/sactx-0-2048x2048-ASTC 6x6-Common_Atlas-a05f9d6f-78ac756e57.texture2d.asset",
+      "sha256": "1406cefa788b98f9adaba935485d067084b718be62d3b527fb26487e9fafde1a",
+      "guid": "50568b8f04445bf7e76a90367345ada5",
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:8373551068376853463",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "8373551068376853463",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "474a39d0cd480e17a20181ca0a87b2030b1416a52da97cc9bb9ef42d5bda5759",
+      "original_fields": {
+        "m_Name": "sactx-0-2048x2048-ASTC 6x6-Common_Atlas-a05f9d6f",
+        "m_ForcedFallbackFormat": 4,
+        "m_DownscaleFallback": false,
+        "m_IsAlphaChannelOptional": false,
+        "m_Width": 2048,
+        "m_Height": 2048,
+        "m_CompleteImageSize": 1871424,
+        "m_MipsStripped": 0,
+        "m_TextureFormat": 50,
+        "m_MipCount": 1,
+        "m_IsReadable": false,
+        "m_IsPreProcessed": false,
+        "m_IgnoreMipmapLimit": false,
+        "m_MipmapLimitGroupName": "",
+        "m_StreamingMipmaps": false,
+        "m_StreamingMipmapsPriority": 0,
+        "m_ImageCount": 1,
+        "m_TextureDimension": 2,
+        "m_TextureSettings": {
+          "m_FilterMode": 1,
+          "m_Aniso": 1,
+          "m_MipBias": 0.0,
+          "m_WrapU": 1,
+          "m_WrapV": 1,
+          "m_WrapW": 1
+        },
+        "m_LightmapFormat": 0,
+        "m_ColorSpace": 1,
+        "m_PlatformBlob": [],
+        "m_StreamData": {
+          "offset": 3371168,
+          "size": 1871424,
+          "path": "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d.resS"
+        }
+      },
+      "encoded_sha256": "0c3b8591165ccbbea136624f1a51c6b14c623f6c8f66c016fb7570bd63476887",
+      "pixels_sha256": "7bd95fab0f346b1f36231d21ed22e69b1ddb7316144e5674c98d54b71c8ebb1f",
+      "mips": [
+        {
+          "level": 0,
+          "width": 2048,
+          "height": 2048,
+          "astc_offset": 0,
+          "astc_size": 1871424,
+          "astc_sha256": "0c3b8591165ccbbea136624f1a51c6b14c623f6c8f66c016fb7570bd63476887",
+          "rgba_offset": 0,
+          "rgba_size": 16777216,
+          "rgba_sha256": "7bd95fab0f346b1f36231d21ed22e69b1ddb7316144e5674c98d54b71c8ebb1f"
+        }
+      ],
+      "profile": "LDR_SRGB",
+      "format": 4
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Combat/DemonResult/Converted/7d459a01380ba650.asset",
+      "previous_sha256": "12e3272990f2778bf47ca78fedbe58040a7d111fc53970ea7bef4abb97ead802",
+      "sha256": "12e3272990f2778bf47ca78fedbe58040a7d111fc53970ea7bef4abb97ead802",
+      "meta_sha256": "4aef866481ce7737ba7596f4b6dcd29b750955ce5363f46f680074114323fec7"
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/TopBar/Image/ItemIcon/Money/Money_1.asset",
+      "previous_sha256": "47ffd0eef3e734b2c1bb8dcfc7b7fbe349bf48bc1a877939065ed27c7113117f",
+      "sha256": "51ec3a4d2c4586ce610013f54749b14c460167974fa617e9816515664686a53b",
+      "meta_sha256": "aa2db925ee004d8e742704ece369b68fb1240c1ff43070bff5cb526db9109a39"
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/TopBar/Converted/e595fdd18d5f4005.asset",
+      "previous_sha256": "6ef818cc60fd264c09afb7a06c402040b7bb714c067e31c4f6d143dabd3b08ca",
+      "sha256": "6ef818cc60fd264c09afb7a06c402040b7bb714c067e31c4f6d143dabd3b08ca",
+      "meta_sha256": "5e3eb090a18612565ebdfdc4969d8dcf6640c2c2d8204a2d8a2767d6d4e29f00"
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/TopBar/Image/ItemIcon/Money/Money_2.asset",
+      "previous_sha256": "bc150f57bac4f6b671e5df5cd30ebe5a8d4d74465fefe17da27974b001403c18",
+      "sha256": "f9510909609545397e58d263d76dc3a486e437d33fc5d8fbb9e003dd95531bca",
+      "meta_sha256": "6dab8a469d447226a3fe8a0ec61351d16216363b84b2ccd6a7ca936f61cbda48"
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/TopBar/Converted/d71cfc8eca0c0e22.asset",
+      "previous_sha256": "9660917af2ca55f881a39f0ba95951135599af0bd82cc9de8efc5e935deaa76d",
+      "sha256": "9660917af2ca55f881a39f0ba95951135599af0bd82cc9de8efc5e935deaa76d",
+      "meta_sha256": "5a4d034bd9cae0c344f606e26b6dadc6307bc17439f16fc20c369f32df6b1fb8"
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/TopBar/Image/ItemIcon/Money/Money_57_Tili.asset",
+      "previous_sha256": "01948e8d9691aae1b5132ac29b1af34a709124eceedfa2fa14d1a716b8f2112f",
+      "sha256": "a121be395fac29db4be5ec5d1c6d460fd9c17bad5ae76a3e5a826a821f67afdf",
+      "meta_sha256": "874ef924a18805f76cd3bb553903b8395ffb5c2708b58fb087fac97cca6f723a"
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/CurrentImages/sactx-0-2048x2048-ASTC 6x6-Common_Atlas-a05f9d6f-78ac756e57.texture2d.asset",
+      "previous_sha256": "1406cefa788b98f9adaba935485d067084b718be62d3b527fb26487e9fafde1a",
+      "sha256": "1406cefa788b98f9adaba935485d067084b718be62d3b527fb26487e9fafde1a",
+      "meta_sha256": "3472275cbf92b6c0762f6307e5a03346f8ffe6d7e5f8fcb62b0a5536aafabd67"
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/CurrentImages/sactx-0-2048x2048-ASTC 6x6-Common_Atlas-a05f9d6f-78ac756e57.texture2d.asset.meta",
+      "previous_sha256": "3472275cbf92b6c0762f6307e5a03346f8ffe6d7e5f8fcb62b0a5536aafabd67",
+      "sha256": "3472275cbf92b6c0762f6307e5a03346f8ffe6d7e5f8fcb62b0a5536aafabd67",
+      "meta_sha256": null
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/TopBar/Image/UI/Common/Common_Atlas/ImgBg_CountTextadd.asset",
+      "previous_sha256": "c044757790ade541c279a781426511bd42798dc827fa99029bc85c3ac41bf15a",
+      "sha256": "0c672cfe94805536e51476d450d7aa87cd66901e7a1c6868408520973e91d3d4",
+      "meta_sha256": "1c8af64590690d647abf811204d29bf497343274c8ccbbea86bb9b2c7182a181"
+    }
+  ]
+}

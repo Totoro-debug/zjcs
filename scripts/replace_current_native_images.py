@@ -16,6 +16,7 @@ from official_apk import Apk, ROOT
 from prepare_unity_profession_skill_icons import ProfessionSprites
 from prepare_current_partner_native import documents
 from validation_workspace import validation_root
+from current_conversion_state import verify_transition
 
 
 def sha(raw):
@@ -62,8 +63,10 @@ def stage(receipt_path, work):
         if not path.is_file():
             continue  # Already retired by a module conversion.
         raw = path.read_bytes()
-        if sha(raw) != installed[matches[0]]:
-            raise ValueError('Preserve modified image: ' + str(path))
+        if row['type'] == 'Sprite' and sha(raw) != installed[matches[0]]:
+            # Another completed module may own the same native Sprite. Accept
+            # only an explicit recorded conversion, never an unexplained edit.
+            verify_transition(matches[0], installed[matches[0]], sha(raw))
         source = row['source']
         key = source['bundle'], source['path_id']
         if key in targets:
@@ -96,6 +99,9 @@ def stage(receipt_path, work):
                     result.update(path=path.relative_to(ROOT).as_posix(),guid=new_guid)
                     return result
                 path, previous, original = targets[key]
+                original_digest = installed[path.relative_to(ROOT).as_posix()]
+                if sha(previous) != original_digest:
+                    verify_transition(path.relative_to(ROOT).as_posix(), original_digest, sha(previous))
                 name = re.search(r'^  m_Name: (.+)$', previous.decode('utf-8-sig'), re.M)
                 # Repacking changes generated atlas names. Sprite identity is
                 # still checked, and its current PPtr chooses the atlas object.
