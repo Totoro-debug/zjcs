@@ -8,14 +8,16 @@ namespace Zjcs.Presentation.Home
         private HomeSkinScreenController homeSkin;
         private bool returnToCharacterAfterHomeSkin;
 
-        public void ShowHomeSkins(bool returnToCharacter = false)
+        public void ShowHomeSkins(bool returnToCharacter = false, int previewItemId = -1)
         {
             if (homeSkin != null && homeSkin.IsOpen) return;
             returnToCharacterAfterHomeSkin = returnToCharacter;
             if (returnToCharacter && characterRoot != null) characterRoot.SetActive(false);
             try
             {
-                homeSkin = new HomeSkinScreenController(host, this, CanvasTransform);
+                var canonical = GetBedAwards();
+                homeSkin = new HomeSkinScreenController(host, this, CanvasTransform, canonical, canonical,
+                    nativeFrameScreen, PostPartnerPromptSound, previewItemId);
             }
             catch (Exception error)
             {
@@ -26,6 +28,17 @@ namespace Zjcs.Presentation.Home
                 Debug.LogWarning("Home skin page unavailable: " + error.Message);
                 Notify("装潢页面打开失败：" + error.Message);
             }
+        }
+
+        internal bool DecorationFunctionLimited(Zjcs.Official.HomeHudUI.FunctionType type)
+            => nativeMenuPlayer.IsFunctionLimit(type);
+
+        internal void SetDecorationUIVisible(Zjcs.Official.ProfessionUI.UIBase owner, bool visible)
+        {
+            SetStandardHomeHudVisible(visible);
+            if (nativePlayerPanel == null) return;
+            if (visible) nativePlayerPanel.Visibility.TryShow(owner);
+            else nativePlayerPanel.Visibility.Hide(owner);
         }
 
         internal void SetStandardHomeHudVisible(bool visible)

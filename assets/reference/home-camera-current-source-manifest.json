@@ -82,7 +82,7 @@
     ".tools/source-packages/current/911_156995/official-code/client-source/CameraControlManager.cs": "712c5ca2309d0cd3faf1073213997921ccf1ba26e810f42ade67c15395c17ed2",
     ".tools/source-packages/current/911_156995/official-code/client-source/ActiveCameraControlManagerInfo.cs": "f870391807adc055c1b419eee03fcd36f675d66d8181800895acf72056fc741c",
     ".tools/source-packages/current/911_156995/official-code/client-source/InactiveCameraControlManagerInfo.cs": "db18fdf8ddc693292f587128c93780ffb601fb845441e23ffb5b75486e471e32",
-    "scripts/prepare_current_home_camera.py": "c32c1822f66ff144614ed67e3c3ed31b09f9521e1cd55b52483c09fdf19672d7",
+    "scripts/prepare_current_home_camera.py": "2def1ac9f64f3567bb6cc8861018b3cacb227be38ebdc3eb556cff0ba6db8c79",
     "scripts/prepare_home_camera_native.py": "56ff4109ccec376a1f467a6a877f7fe5ed44f53b3a4af8e8f0f89acf702ef162",
     "scripts/prepare_unity_map13_camera_controllers.py": "147907977bbd388cb5a4a9cf1151b22076534c177463ac37905a43b0c050161a",
     "assets/reference/home-camera-native-source-manifest.json": "5ae3a7a0ed85969c774ecd0933b7e0748097bcf5750d2ad12b07fe05ad344191",
@@ -93,8 +93,8 @@
     "unity/Assets/Game/Runtime/Offline/HomeCamera/Zjcs.Offline.HomeCamera.asmdef": "fbf5d4297a2a8221d01c3c7139662cd09d2841a62afec7233dced0ddaf0c2d2c",
     "unity/Assets/Game/Runtime/Offline/HomeCamera/Zjcs.Offline.HomeCamera.asmdef.meta": "d537a8ea10595abac16596470d43aa25cbe678de09a1c7aca2f92eeffac3a2e0",
     "unity/Assets/Game/Editor/HomeDecoration/HomeDecorationWindowValidation.cs": "454e3666a34623bc827e2e46ccca1cb7af12dc93a5a00789051d74e730222a1b",
-    "unity/Assets/Game/Editor/HomeDecoration/Zjcs.Editor.HomeDecoration.asmdef": "95060460ed69819b620a61d41746b04ad6f0a65b579e9a584109195a31ead6fa",
-    "scripts/test_home_decoration_view.ps1": "667e5aee245d5bac9b7b98a6fd23c13f1db6c219b8c64c148670a7815ac4f3b5"
+    "unity/Assets/Game/Editor/HomeDecoration/Zjcs.Editor.HomeDecoration.asmdef": "47dc19265ce0e14c4c401a99dd7329c2b96d2babf7d542df41e644e28ca78ce7",
+    "scripts/test_home_decoration_view.ps1": "9a4e0e26845cef2a2b8061b3cc133b74d0e38454673c177f2e50cd87a054d782"
   },
   "free_camera": {
     "manifest": "911_156995",
@@ -674,5 +674,5 @@
   },
   "root_id": 612,
   "catalog_stage": "current-home-camera-catalog.asset",
-  "scope": "Current original HomeFreeCamera hierarchy, settings and Bloom profiles; reused controller, configuration, Bloom and event-dispatch bodies match verified current C# through mechanical ports. Original camera manager events and an owned native hierarchy bind the isolated decoration window to actual input, drag, render and Bloom services. Main/UI camera assets retain their historical source; formal city binding remains pending."
+  "scope": "Current original HomeFreeCamera hierarchy, settings and Bloom profiles; reused controller, configuration, Bloom and event-dispatch bodies match verified current C# through mechanical ports. Original camera manager events and an owned native hierarchy bind decoration to actual input, drag, render and Bloom services. The production editing scope borrows and restores the retained city render camera; full native main/UI camera and city scene migration remain pending."
 }

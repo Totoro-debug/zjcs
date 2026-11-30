@@ -25,14 +25,18 @@ namespace Zjcs.Offline.HomeSceneInput
         bool disposed;
         public IInputOperationModule InputModule => module;
         public IHomeSceneInputWorld World => world;
+        public IHomeSceneClickPointer Pointer { get; }
+        public bool UsesDesktopPointer { get; }
 
         public OfflineHomeSceneInput(Func<Camera> camera, Func<EventSystem> events,
             IHomeSceneClickContext context, IHomeSceneClickPointer pointer = null,
             Action<Exception> reportException = null)
         {
             this.context = context ?? throw new ArgumentNullException(nameof(context));
+            UsesDesktopPointer = pointer == null;
+            Pointer = pointer ?? new DesktopPointer();
             world = new WorldOwner(camera, events);
-            var operation = new GameObjectClickOperation(pointer ?? new DesktopPointer(),
+            var operation = new GameObjectClickOperation(Pointer,
                 reportException ?? Debug.LogException, world);
             module = new InputOperationModule(new[] { operation }, Debug.LogError) { Enable = true };
         }

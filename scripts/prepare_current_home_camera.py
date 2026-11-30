@@ -211,7 +211,7 @@ def prepare(work):
     proof = dict(manifest=source.version, apk_sha256=source.apk_sha256, inputs=inputs,
         free_camera=recovered, previous_outputs=replacements, outputs=outputs,
         root_id=root_id, catalog_stage=payload.name,
-        scope='Current original HomeFreeCamera hierarchy, settings and Bloom profiles; reused controller, configuration, Bloom and event-dispatch bodies match verified current C# through mechanical ports. Original camera manager events and an owned native hierarchy bind the isolated decoration window to actual input, drag, render and Bloom services. Main/UI camera assets retain their historical source; formal city binding remains pending.')
+        scope='Current original HomeFreeCamera hierarchy, settings and Bloom profiles; reused controller, configuration, Bloom and event-dispatch bodies match verified current C# through mechanical ports. Original camera manager events and an owned native hierarchy bind decoration to actual input, drag, render and Bloom services. The production editing scope borrows and restores the retained city render camera; full native main/UI camera and city scene migration remain pending.')
     (work / RECEIPT.name).write_text(json.dumps(proof, ensure_ascii=False, indent=2) + '\n', 'utf8', newline='\n')
     print('CURRENT_HOME_CAMERA_PREPARED:', len(CLIENT), 'controller sources;', len(docs), 'native objects', flush=True)
 

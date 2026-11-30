@@ -11,6 +11,68 @@ namespace Zjcs.Validation.HomeCommon
     // Dispatch through the actual raycast and event hierarchy inside the test process.
     public static class HomeValidationInput
     {
+        private static bool TryVisiblePointer(Selectable control, out PointerEventData pointer, out GameObject hit)
+        {
+            pointer = null; hit = null;
+            if (!control || !control.gameObject.activeInHierarchy || !control.IsInteractable()) return false;
+            Canvas.ForceUpdateCanvases();
+            var rect = (RectTransform)control.transform; var canvas = control.GetComponentInParent<Canvas>();
+            var camera = canvas && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
+            var hits = new List<RaycastResult>();
+            foreach (float x in new[] { .5f, .75f, .25f, .95f, .05f })
+            foreach (float y in new[] { .5f, .75f, .25f, .95f, .05f }) {
+                var local = rect.rect.min + Vector2.Scale(rect.rect.size, new Vector2(x, y));
+                var data = new PointerEventData(EventSystem.current) {
+                    position = RectTransformUtility.WorldToScreenPoint(camera, rect.TransformPoint(local)),
+                    button = PointerEventData.InputButton.Left };
+                hits.Clear(); EventSystem.current.RaycastAll(data, hits);
+                if (hits.Count == 0 || ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject) != control.gameObject) continue;
+                pointer = data; hit = hits[0].gameObject; return true;
+            }
+            return false;
+        }
+
+        public static void ClickVisible(Selectable control, Action<bool, string> require)
+        {
+            require(TryVisiblePointer(control, out var pointer, out var hit),
+                "A visible point on the original control receives the actual UI raycast: " + (control ? control.name : "null"));
+            ExecuteEvents.ExecuteHierarchy(hit, pointer, ExecuteEvents.pointerDownHandler);
+            ExecuteEvents.ExecuteHierarchy(hit, pointer, ExecuteEvents.pointerUpHandler);
+            ExecuteEvents.ExecuteHierarchy(hit, pointer, ExecuteEvents.pointerClickHandler);
+        }
+
+        // Resolve again after each real scroll event: virtualized cells are reused.
+        public static IEnumerator ScrollLoopIntoView(LoopScrollRect scroll, Func<Selectable> find, Action<bool, string> require)
+        {
+            require(scroll && scroll.viewport, "Target item belongs to an original loop-scroll viewport");
+            float direction = (scroll.horizontal ? scroll.horizontalNormalizedPosition : scroll.verticalNormalizedPosition) > .5f ? 1 : -1;
+            Vector2 previous = scroll.content.anchoredPosition;
+            int stationary = 0;
+            for (int step = 0; step < 120; step++) {
+                if (TryVisiblePointer(find(), out _, out _)) yield break;
+                var canvas = scroll.GetComponentInParent<Canvas>();
+                var camera = canvas && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
+                var target = find();
+                if (target) {
+                    var targetRect = (RectTransform)target.transform;
+                    Vector3 local = scroll.viewport.InverseTransformPoint(targetRect.TransformPoint(targetRect.rect.center));
+                    direction = scroll.horizontal ? (local.x > scroll.viewport.rect.center.x ? -1 : 1)
+                        : (local.y < scroll.viewport.rect.center.y ? -1 : 1);
+                }
+                float amount = (scroll.horizontal ? scroll.viewport.rect.width : scroll.viewport.rect.height) * .8f;
+                var data = new PointerEventData(EventSystem.current) {
+                    position = RectTransformUtility.WorldToScreenPoint(camera, scroll.viewport.TransformPoint(scroll.viewport.rect.center)),
+                    scrollDelta = scroll.horizontal ? new Vector2(amount * direction, 0) : new Vector2(0, amount * direction) };
+                ExecuteEvents.Execute(scroll.gameObject, data, ExecuteEvents.scrollHandler);
+                yield return null;
+                Vector2 position = scroll.content.anchoredPosition;
+                stationary = (position - previous).sqrMagnitude < .01f ? stationary + 1 : 0;
+                if (stationary >= 2 || step % 12 == 11) { direction = -direction; stationary = 0; }
+                previous = position;
+            }
+            require(false, "Simulated loop-scroll exposes the requested native item");
+        }
+
         public static IEnumerator ScrollIntoView(Selectable control, Action<bool, string> require,
             Func<IEnumerator> captureFailure = null)
         {

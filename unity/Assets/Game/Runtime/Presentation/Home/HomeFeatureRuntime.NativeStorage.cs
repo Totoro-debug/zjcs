@@ -88,7 +88,7 @@ namespace Zjcs.Presentation.Home
         /// managing House slots, Spine weapon/furniture bindings, timelines, time-driven
         /// animations, TipDot linkers, NPC dialogue bubbles, conditions, and stories.
         /// </summary>
-        internal sealed class NativeFurniture : IHomeFurnitureServices, IHomeFurniturePlayer,
+        internal sealed partial class NativeFurniture : IHomeFurnitureServices, IHomeFurniturePlayer,
             IHomeFurnitureViewModes, IHomeFurnitureActionEvents, IHomeWeaponAnimationBindings,
             IHomeEntityManagerContext, IHomeEntitySkinData, IHomeFurnitureChangePublisher,
             IHomeNpcBubbleTipServices, IHomePlayerUiServices, IHomeSceneUiServices,
@@ -406,7 +406,11 @@ namespace Zjcs.Presentation.Home
             private void RefreshNativeFruitTree()
             {
                 if (disposed || !anchor) return;
-                string location = GetFruitTreePrefabPath();
+                ReplaceNativeFruitTree(GetFruitTreePrefabPath());
+            }
+
+            private void ReplaceNativeFruitTree(string location)
+            {
                 using var handle = loader.LoadPrefab(location);
                 if (!handle.Result)
                     throw new InvalidOperationException("The original native fruit-tree prefab is missing: " + location);
@@ -420,7 +424,7 @@ namespace Zjcs.Presentation.Home
             {
                 int skinId = GetFurnitureSkinId(EFurniture.FruitTree);
                 HomeSkinWeatherOverridePrefabInfo weather = tables.GetWeatherOverride(skinId,
-                    GetEnvironmentSkinId(HomeEnvironmentType.Weather));
+                    PreviewWeatherId != 0 ? PreviewWeatherId : GetEnvironmentSkinId(HomeEnvironmentType.Weather));
                 return weather == null ? paths.GetFurniturePrefabPath(skinId)
                     : paths.GetFurniturePrefabPath(skinId, weather.PrefabName);
             }
@@ -757,7 +761,7 @@ namespace Zjcs.Presentation.Home
             IHomeEntitySkinData IHomeEntityManagerContext.PlayerData => this;
             public IHomeEntityPrefabTables Tables => tables;
             public HomeEntityPrefabPaths PrefabPaths => paths;
-            public int PreviewWeatherId => 0;
+            public int PreviewWeatherId => decorationPreviewWeatherId;
             public GameObject Instantiate(GameObject prefab, Transform parent, bool worldPositionStays)
                 => factory.Instantiate(prefab, parent, worldPositionStays);
 

@@ -67,6 +67,10 @@ namespace Zjcs.Presentation.Home
             if (disposed) return;
             creator.OnSkinChanged(HomeThemeType.Ground, PlayerData.GetThemeSkinId(HomeThemeType.Ground), this, out _);
         }
+        internal void Preview(int skinId)
+        {
+            if (!disposed) creator.OnSkinChanged(HomeThemeType.Ground, skinId, this, out _);
+        }
         public IHomeEntityPrefabHandle LoadPrefab(string path)
         {
             if (!resources.TryGetValue(path, out var resource))

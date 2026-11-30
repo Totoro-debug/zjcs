@@ -1227,6 +1227,8 @@ namespace Zjcs.Presentation.Home
 
         public void Dispose()
         {
+            homeSkin?.Dispose();
+            homeSkin = null;
             ReleaseNativeStatusEntries();
             ReleaseNativePlayerPanel();
             ReleaseNativeCurrencyBar();
@@ -1240,8 +1242,6 @@ namespace Zjcs.Presentation.Home
             if (demonResult) demonResult.Release();
             host.EndAstrologicalCharge();
             ClearAstrologicalRows();
-            homeSkin?.Close();
-            homeSkin = null;
             if (inventoryRoot != null) UnityEngine.Object.Destroy(inventoryRoot);
             inventoryRoot = null;
             inventoryRuntime = null;

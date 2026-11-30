@@ -893,18 +893,38 @@ public static class HomeBedRuntimeValidation
                 }).IsApplied, "Own selected bed skin in the isolated inventory: " + skinId);
             home.Hud.ShowHomeSkins();
             yield return WaitFrames(4);
-            var skinPanel = GameObject.Find("HomeSkinPanel");
-            Require(skinPanel && GameObject.Find("HomeSkinSubTab_0").GetComponent<Toggle>().isOn,
+            var skinPanel = Object.FindObjectOfType<Zjcs.Official.HomeDecorationUI.HomeSkinPanel>();
+            Require(skinPanel, "Production entry opens the original decoration panel");
+            float skinDeadline = Time.realtimeSinceStartup + 8;
+            while (skinPanel.GetComponent<WorldPopupWindow>().State != WorldPopupWindow.EState.Show && Time.realtimeSinceStartup < skinDeadline)
+                yield return null;
+            Require(skinPanel.GetComponentsInChildren<Zjcs.Official.HomeDecorationUI.HomeSkinFurnitureSubTabItem>(false)
+                .Single(tab => tab.NameText.myKey == "Efurniture.Bed").ItemToggle.isOn,
                 "Original decoration page selects the bed furniture category");
-            var card = GameObject.Find("HomeSkinItem_" + skinId);
-            Require(card, "Owned bed decoration has its original selectable card: " + skinId);
-            var selectSkin = card.transform.Find("HomeSkinItemIcon").GetComponent<Button>();
-            yield return ScrollToControl(selectSkin);
-            ClickUiButton(selectSkin);
+            Button FindSkinButton() => skinPanel.GetComponentsInChildren<Zjcs.Official.HomeDecorationUI.HomeSkinItem>(false)
+                .FirstOrDefault(item => item.ItemInfo != null && item.ItemInfo.ItemInfo.ClassId == skinId)?.ItemIcon.Button;
+            var skinList = skinPanel.GetComponentInChildren<Zjcs.Official.HomeDecorationUI.HomeSkinFurnitureContent>().HomeSkinItemScrollRect;
+            yield return Zjcs.Validation.HomeCommon.HomeValidationInput.ScrollLoopIntoView(skinList, FindSkinButton, Require);
+            Zjcs.Validation.HomeCommon.HomeValidationInput.ClickVisible(FindSkinButton(), Require);
             yield return WaitFrames(3);
             Require(home.Session.SkinOf(0, (int)EFurniture.Bed)?.SkinItemId == skinId,
                 "Original decoration card commits the selected bed skin: " + skinId);
-            ClickUiButton(skinPanel.transform.Find("BgPanel1/Content/BottomGo/Bottom/CloseBtn").GetComponent<Button>());
+            Zjcs.Validation.HomeCommon.HomeValidationInput.ClickVisible(skinPanel.CloseBtn, Require);
+            float closeStarted = Time.realtimeSinceStartup, closeGameTime = Time.time;
+            skinDeadline = Time.realtimeSinceStartup + 120;
+            float skinGameDeadline = Time.time + 5;
+            while (skinPanel && Time.realtimeSinceStartup < skinDeadline && Time.time < skinGameDeadline) yield return null;
+            if (skinPanel) {
+                var view = skinPanel.ViewController;
+                Debug.Log("DECORATION_CLOSE_STATE: popup=" + skinPanel.GetComponent<WorldPopupWindow>().State
+                    + " active=" + skinPanel.gameObject.activeInHierarchy + " view=" + view.isActiveAndEnabled
+                    + " focus=" + Field<bool>(view, "mInFocusing") + " timer=" + Field<float>(view, "mTimer")
+                    + " duration=" + Field<float>(view, "mDuration") + " scale=" + Time.timeScale);
+                yield return Capture("bed-decoration-close-timeout.png");
+            }
+            Require(!skinPanel, "Original camera return and popup close animation complete");
+            Debug.Log("DECORATION_CLOSE_TIMING: skin=" + skinId + " realtime=" + (Time.realtimeSinceStartup - closeStarted)
+                + " gameTime=" + (Time.time - closeGameTime));
             yield return WaitFrames(4);
             GameObject live = home.NativeFurnitureInstance(EFurniture.Bed);
             Require(live != null && live.activeInHierarchy && live.name == prefabName + "(Clone)"
