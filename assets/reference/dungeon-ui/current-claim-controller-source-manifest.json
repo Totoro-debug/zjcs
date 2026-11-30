@@ -101,7 +101,7 @@
     },
     {
       "path": "unity/Assets/Game/Runtime/Official/DungeonSettlementUI/Zjcs.Official.DungeonSettlementUI.asmdef",
-      "sha256": "3c3c1a33ed8eaa8a0fcc2af7ea149ace756b6f004e3e88cd4afc7698de1d0ecc"
+      "sha256": "365e21bc76538a6888d6eb0b9904808be7fd776e5ca6c30f0bb644a95ecefd33"
     },
     {
       "path": "unity/Assets/Game/Runtime/Official/DungeonSettlementUI/Zjcs.Official.DungeonSettlementUI.asmdef.meta",
@@ -112,5 +112,8 @@
       "sha256": "46e7dec077f5347ad42c564f756f0f35645d7f41496d2f5b875f6ae71a43aa34"
     }
   ],
-  "scope": "Complete current claim controller source adapted through explicit player/event/clock/dialog/request services. Exact native subtree import, original serialized fields and managed states, confirmation arguments and count recomputation, concurrent-request guard, failure/retry/success, purchase entry, day-decision delegation, benefit/day/count subscriptions, private route and native rendered states passed. Standalone subtree remains validation input; complete result-window and local inventory host integration remain pending."
+  "scope": "Complete current claim controller source adapted through explicit player/event/clock/dialog/request services. Exact native subtree import, original serialized fields and managed states, confirmation arguments and count recomputation, concurrent-request guard, failure/retry/success, purchase entry, day-decision delegation, benefit/day/count subscriptions, private route and native rendered states passed. Standalone subtree remains validation input; complete result-window and local inventory host integration remain pending.",
+  "shared_runtime_consumers": {
+    "unity/Assets/Game/Runtime/Official/DungeonSettlementUI/Zjcs.Official.DungeonSettlementUI.asmdef": "assets/reference/dungeon-ui/current-node-reward-source-manifest.json"
+  }
 }

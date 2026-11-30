@@ -182,7 +182,7 @@ namespace Zjcs.Presentation.Home
         {
             if (disposed) throw new ObjectDisposedException(nameof(DailyDungeonUiBindingModule));
             if (root == null) throw new ArgumentNullException(nameof(root));
-            if (prefabName == "ProbabilityGo")
+            if (prefabName == "ProbabilityGo" || prefabName == "NpcAdventureNodeRewardItem")
             {
                 BindNativeServices(root);
                 return;

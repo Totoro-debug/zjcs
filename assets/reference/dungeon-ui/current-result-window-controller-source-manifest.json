@@ -135,7 +135,7 @@
     },
     {
       "path": "unity/Assets/Game/Runtime/Official/DungeonSettlementUI/Zjcs.Official.DungeonSettlementUI.asmdef",
-      "sha256": "3c3c1a33ed8eaa8a0fcc2af7ea149ace756b6f004e3e88cd4afc7698de1d0ecc"
+      "sha256": "365e21bc76538a6888d6eb0b9904808be7fd776e5ca6c30f0bb644a95ecefd33"
     },
     {
       "path": "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonResultPanelAdapter.cs",
@@ -149,10 +149,11 @@
   "scope": "Complete current AwardContent source and native main-window serialized-field provider. Original award-container lifecycle checks remain recorded; the installed native window uses explicit local claim, player, reward-presentation and audio adapters. Native payload installation and actual full-window flow are recorded by native_window.",
   "shared_runtime_consumers": {
     "unity/Assets/Game/Runtime/Presentation/Home/Zjcs.Presentation.Home.asmdef": "assets/reference/dungeon-ui/current-result-window-source-manifest.json",
-    "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonResultPanelAdapter.cs": "assets/reference/dungeon-ui/current-result-window-source-manifest.json"
+    "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonResultPanelAdapter.cs": "assets/reference/dungeon-ui/current-result-window-source-manifest.json",
+    "unity/Assets/Game/Runtime/Official/DungeonSettlementUI/Zjcs.Official.DungeonSettlementUI.asmdef": "assets/reference/dungeon-ui/current-node-reward-source-manifest.json"
   },
   "native_window": {
     "path": "assets/reference/dungeon-ui/current-result-window-source-manifest.json",
-    "sha256": "0a7b2a668e52838d510efba32e0dc72f318e9bcefd659990ad270fa451cea983"
+    "sha256": "52ca85f7439c42a155ba0b3829a80c6c6cfacbac6d9ea4595e3174a16f200e65"
   }
 }

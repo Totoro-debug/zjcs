@@ -388,7 +388,7 @@ namespace Zjcs.Presentation.Home
                 UnityEngine.Object.Destroy(child.gameObject);
             if (!won || node == null) return;
             GameObject prefab = Resources.Load<GameObject>(
-                "Dungeons/UI/884_156692/NpcAdventureNodeRewardItem");
+                "Dungeons/UI/NpcAdventureNodeRewardItem");
             if (prefab == null) throw new InvalidOperationException("官方羁绊冒险节点奖励说明资源缺失。");
             AddNpcAdventureNodeReward(slot, prefab, PropType.TravelNodeBaseRewardAddCount,
                 node.base_add_count, false);
@@ -403,15 +403,27 @@ namespace Zjcs.Presentation.Home
         {
             if (value <= 0) return;
             string key = "PropType." + propertyType;
-            string label = catalog.LocalizedText(key, key);
+            string label = DungeonUiBindings.LocalizedText(key);
             string formatted = percentage
                 ? (value / 100f).ToString("0.##", System.Globalization.CultureInfo.CurrentCulture) + "%"
                 : value.ToString(System.Globalization.CultureInfo.CurrentCulture);
-            GameObject item = UnityEngine.Object.Instantiate(prefab, parent, false);
-            DungeonUiBindings.Apply(item, "NpcAdventureNodeRewardItem");
-            item.name = "NpcAdventureNodeRewardItem_" + (int)propertyType;
-            BindNpcAdventureFont(item);
-            SetNamedText(item.transform, "RewardText", label + " +" + formatted);
+            var staging = new GameObject("InactiveNodeRewardBindings", typeof(RectTransform));
+            staging.SetActive(false);
+            staging.transform.SetParent(parent, false);
+            try
+            {
+                GameObject item = UnityEngine.Object.Instantiate(prefab, staging.transform, false);
+                DungeonUiBindings.Apply(item, "NpcAdventureNodeRewardItem");
+                item.name = "NpcAdventureNodeRewardItem_" + (int)propertyType;
+                var view = item.GetComponent<Zjcs.Official.DungeonSettlementUI.NpcAdventureNodeRewardItem>();
+                if (!view || !view.Label)
+                    throw new InvalidOperationException("Current native adventure node reward label is unbound.");
+                // The original caller resolves the property template before passing its value.
+                view.Label.Localizer = text => text;
+                view.Label.SetKey(label, formatted);
+                item.transform.SetParent(parent, false);
+            }
+            finally { UnityEngine.Object.Destroy(staging); }
         }
 
         private void ContinueNpcAdventureBattle()

@@ -2810,7 +2810,7 @@
     },
     {
       "path": "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonUiBindingModule.cs",
-      "sha256": "3d22467dbc9137d798b6f4e24e18fe9890acf63ac859b3261ae4866c3ff88d77"
+      "sha256": "2eee8c1b74fb12cc19d8b26f24e874a7a265cb1ca794cfd117e325871d5ef465"
     },
     {
       "path": "unity/Assets/Game/Runtime/Presentation/Home/HomeHudView.Dungeons.cs",
@@ -2828,5 +2828,8 @@
     }
   ],
   "scope": "Complete current native probability attachment installed at a generic resource address. Original layer, language transform, localized text and Sprite bindings retained. Actual Home detail reward preview, activation, pool callbacks, close and reopen passed with isolated character saves. Superseded prefab and metadata deleted without backups.",
-  "required_assembly_reference": "Zjcs.Official.HomeTaskUI"
+  "required_assembly_reference": "Zjcs.Official.HomeTaskUI",
+  "shared_runtime_consumers": {
+    "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonUiBindingModule.cs": "assets/reference/dungeon-ui/current-node-reward-source-manifest.json"
+  }
 }
