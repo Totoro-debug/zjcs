@@ -1,0 +1,4005 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "previous_receipt": {
+    "path": "assets/reference/home-hangup-windows-native-source-manifest.json",
+    "sha256": "aeaa97b7b7b2314b6042e0cbbd40587dcaade2bca5c2b83c99a978171a8e5276"
+  },
+  "generator_sha256": "1ad3f6fa1242ef36cb22b45a0fb7ba4f9280c41c33030a462991290ca10da6e9",
+  "replacement_policy": "Matching native Unity field layout, class, local fileID and texture format; direct replacement without runtime validation.",
+  "sprites": [
+    {
+      "path": "unity/Assets/Official/Home/UI/HangUpWindows/Image/UI/OutputAddition/OutputAddition_Atlas/Img_OutputAddition_Frame01_Split05.asset",
+      "sha256": "7339400b66da92d3c5054cac1b31933bfc13828bdbcafd03ca75425e4d655904",
+      "guid": "c6d4485dd9cf11e9832b4af5e8fcc56d",
+      "identity": "CAB-e68cb7ebdee8f28d1b622e6c24a687db:1913471524573798428",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_outputaddition.bundle",
+        "bundle_hash": "99de3da5cccb27be927ccfb5c87bbc66",
+        "path_id": "1913471524573798428",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/99de3da5cccb27be927ccfb5c87bbc66.bundle",
+        "raw_size": 438476,
+        "raw_sha256": "789bf8cf9224f31d1c50eed938c20f5f7e51a17bc490ca14d2e9fbbbd421bd96"
+      },
+      "object_sha256": "38a36426291de278117eceb9972811b3b3f9ec108604c9ec59ff1185e6f952fa",
+      "previous_sha256": "b9727d747cf411a00ec9eaafc81edba4c2fa937ce6d68f1595c86510a91e7d95",
+      "meta_sha256": "8cc3b4fbb0d0edd3d4fe1394a2871d4917dd34e89b5441144bac8c1132cf4e80",
+      "texture": "CAB-e68cb7ebdee8f28d1b622e6c24a687db:-5441432817468598208",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_outputaddition.bundle",
+          "bundle_hash": "99de3da5cccb27be927ccfb5c87bbc66",
+          "path_id": "7007956055419099200",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/99de3da5cccb27be927ccfb5c87bbc66.bundle",
+          "raw_size": 438476,
+          "raw_sha256": "789bf8cf9224f31d1c50eed938c20f5f7e51a17bc490ca14d2e9fbbbd421bd96"
+        },
+        "object_sha256": "bb76c59745f8fb6eea26f094de3895fa4eacc13d215fdfeb19321ad04c7cafaa",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": -5441432817468598208
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 0.0,
+            "y": 0.0,
+            "width": 134.0,
+            "height": 54.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 67.0,
+            "z": 100.0,
+            "w": 27.0
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 3,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "Img_OutputAddition_Frame01_Split05",
+        "path": "Assets/Official/Home/UI/HangUpWindows/Image/UI/OutputAddition/OutputAddition_Atlas/Img_OutputAddition_Frame01_Split05.asset",
+        "guid": "c6d4485dd9cf11e9832b4af5e8fcc56d",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 134.0,
+          "height": 54.0
+        },
+        "pivot": {
+          "x": 67.0,
+          "y": 27.0
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 114.0,
+          "y": 0.0,
+          "z": 20.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": -0.6700000166893005,
+            "y": 0.27000001072883606
+          },
+          {
+            "x": 0.6700000166893005,
+            "y": 0.27000001072883606
+          },
+          {
+            "x": -0.6700000166893005,
+            "y": -0.27000001072883606
+          },
+          {
+            "x": 0.6700000166893005,
+            "y": -0.27000001072883606
+          }
+        ],
+        "triangles": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uv": [
+          {
+            "x": -6.51925802230835e-09,
+            "y": 0.42187500838190317
+          },
+          {
+            "x": 0.523437506519258,
+            "y": 0.42187500838190317
+          },
+          {
+            "x": -6.51925802230835e-09,
+            "y": -8.381903171539307e-09
+          },
+          {
+            "x": 0.523437506519258,
+            "y": -8.381903171539307e-09
+          }
+        ],
+        "physics_shapes": []
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/HangUpWindows/Image/UI/Common/Common_Atlas/ImgLightElement_0.asset",
+      "sha256": "5f2719f854bede26fe7da745891746f1a24926b96e647f2c4d0d806728ef25f5",
+      "guid": "d3d459eb9eefa218f2d28aaf9416fd6c",
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:-810242666989020195",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "-810242666989020195",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "4586749adbfc6b930872e1309008597a0051f334a5fb79888d179368a9f3fb73",
+      "previous_sha256": "bd32834d7d1384c0f815e5c38b86f33b12e98ebc5edbaa504b4311ed54b9299a",
+      "meta_sha256": "f9ee9ebe619f7bec802ec878e8b1205a4412e1ee83e23759c299aca029cfd0ed",
+      "texture": "CAB-b162472e6e43e3e3d8cef5582d2f004d:7156034100685763919",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_common.bundle",
+          "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+          "path_id": "-7279391711368186545",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 1332283,
+          "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+        },
+        "object_sha256": "b9119cdf18e7daf5fae13f2484dac21fea332f706111652201061e2975ecaebb",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": 7156034100685763919
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 1419.0,
+            "y": 267.07611083984375,
+            "width": 147.9238739013672,
+            "height": 147.9238739013672
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.07612049579620361
+          },
+          "atlasRectOffset": {
+            "x": 1419.0,
+            "y": 267.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 1493.0,
+            "z": 100.0,
+            "w": 341.0
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 67,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgLightElement",
+        "path": "Assets/Official/Home/UI/HangUpWindows/Image/UI/Common/Common_Atlas/ImgLightElement_0.asset",
+        "guid": "d3d459eb9eefa218f2d28aaf9416fd6c",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 148.0,
+          "height": 148.0
+        },
+        "pivot": {
+          "x": 74.0,
+          "y": 74.0
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": 0.4099999964237213,
+            "y": 0.7400000095367432
+          },
+          {
+            "x": 0.7400000095367432,
+            "y": -0.7400000095367432
+          },
+          {
+            "x": 0.7400000095367432,
+            "y": 0.49000000953674316
+          },
+          {
+            "x": -0.4300000071525574,
+            "y": 0.7400000095367432
+          },
+          {
+            "x": -0.5400000214576721,
+            "y": 0.699999988079071
+          },
+          {
+            "x": -0.6399999856948853,
+            "y": -0.7400000095367432
+          },
+          {
+            "x": -0.7400000095367432,
+            "y": 0.33000001311302185
+          },
+          {
+            "x": -0.7400000095367432,
+            "y": -0.7200000286102295
+          }
+        ],
+        "triangles": [
+          7,
+          6,
+          5,
+          4,
+          5,
+          6,
+          1,
+          5,
+          4,
+          3,
+          1,
+          4,
+          0,
+          1,
+          3,
+          2,
+          1,
+          0
+        ],
+        "uv": [
+          {
+            "x": 0.749023437325377,
+            "y": 0.4052734384313226
+          },
+          {
+            "x": 0.7651367192156613,
+            "y": 0.2607421865686774
+          },
+          {
+            "x": 0.7651367192156613,
+            "y": 0.3808593759313226
+          },
+          {
+            "x": 0.708007812150754,
+            "y": 0.4052734384313226
+          },
+          {
+            "x": 0.7026367177022621,
+            "y": 0.4013671863358468
+          },
+          {
+            "x": 0.6977539069484919,
+            "y": 0.2607421865686774
+          },
+          {
+            "x": 0.6928710932843387,
+            "y": 0.36523437628056854
+          },
+          {
+            "x": 0.6928710932843387,
+            "y": 0.2626953097060323
+          }
+        ],
+        "physics_shapes": []
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/HangUpWindows/Image/UI/OutputAddition/OutputAddition_Atlas/Img_OutputAddition_Frame01_Split01.asset",
+      "sha256": "4aa78677ed56a956b633f440f385c19c55fb9c5943d8ac81697e4f4e6190cd3f",
+      "guid": "d1016a070d2514fff3a5bbc51f5c6193",
+      "identity": "CAB-e68cb7ebdee8f28d1b622e6c24a687db:-3190521869304306280",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_outputaddition.bundle",
+        "bundle_hash": "99de3da5cccb27be927ccfb5c87bbc66",
+        "path_id": "-3190521869304306280",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/99de3da5cccb27be927ccfb5c87bbc66.bundle",
+        "raw_size": 438476,
+        "raw_sha256": "789bf8cf9224f31d1c50eed938c20f5f7e51a17bc490ca14d2e9fbbbd421bd96"
+      },
+      "object_sha256": "8e81545f6cb3d0a85bd67f0e217dbe684ceef1295a3262e5b6b0e0117aa79b21",
+      "previous_sha256": "bc90707bd410241300fa26663351e89a48bbb3cbea7fcffc7d7915dccf51d679",
+      "meta_sha256": "337c6d850e9bb2f2966eea3eaeb96fb82d0b0ad7092923dae51466154dd9be6a",
+      "texture": "CAB-e68cb7ebdee8f28d1b622e6c24a687db:-5441432817468598208",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_outputaddition.bundle",
+          "bundle_hash": "99de3da5cccb27be927ccfb5c87bbc66",
+          "path_id": "7007956055419099200",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/99de3da5cccb27be927ccfb5c87bbc66.bundle",
+          "raw_size": 438476,
+          "raw_sha256": "789bf8cf9224f31d1c50eed938c20f5f7e51a17bc490ca14d2e9fbbbd421bd96"
+        },
+        "object_sha256": "bb76c59745f8fb6eea26f094de3895fa4eacc13d215fdfeb19321ad04c7cafaa",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": -5441432817468598208
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 142.0,
+            "y": 58.0,
+            "width": 32.0,
+            "height": 37.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 142.0,
+            "y": 58.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 158.0,
+            "z": 100.0,
+            "w": 76.5
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 67,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "Img_OutputAddition_Frame01_Split01",
+        "path": "Assets/Official/Home/UI/HangUpWindows/Image/UI/OutputAddition/OutputAddition_Atlas/Img_OutputAddition_Frame01_Split01.asset",
+        "guid": "d1016a070d2514fff3a5bbc51f5c6193",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 32.0,
+          "height": 37.0
+        },
+        "pivot": {
+          "x": 16.0,
+          "y": 18.5
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": -0.1599999964237213,
+            "y": 0.1850000023841858
+          },
+          {
+            "x": 0.1599999964237213,
+            "y": -0.1850000023841858
+          },
+          {
+            "x": 0.1599999964237213,
+            "y": 0.1850000023841858
+          },
+          {
+            "x": -0.1599999964237213,
+            "y": -0.1850000023841858
+          }
+        ],
+        "triangles": [
+          3,
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "uv": [
+          {
+            "x": 0.5546875013969839,
+            "y": 0.7421875018626451
+          },
+          {
+            "x": 0.6796874986030161,
+            "y": 0.45312499813735485
+          },
+          {
+            "x": 0.6796874986030161,
+            "y": 0.7421875018626451
+          },
+          {
+            "x": 0.5546875013969839,
+            "y": 0.45312499813735485
+          }
+        ],
+        "physics_shapes": []
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/HangUpWindows/Image/UI/OutputAddition/OutputAddition_Atlas/Img_OutputAddition_Frame01_Split03.asset",
+      "sha256": "a452c12b07729bfeb1ecc7bcab2cde653eecba4f7b27da2580d72b580367fc70",
+      "guid": "845375e9d7d99553adf39e9de043fcf5",
+      "identity": "CAB-e68cb7ebdee8f28d1b622e6c24a687db:6450878554643928305",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_outputaddition.bundle",
+        "bundle_hash": "99de3da5cccb27be927ccfb5c87bbc66",
+        "path_id": "6450878554643928305",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/99de3da5cccb27be927ccfb5c87bbc66.bundle",
+        "raw_size": 438476,
+        "raw_sha256": "789bf8cf9224f31d1c50eed938c20f5f7e51a17bc490ca14d2e9fbbbd421bd96"
+      },
+      "object_sha256": "611066dcf94e795f1ac4fa6aa4f41ea21b67ec0b319ae214028d408b800817f7",
+      "previous_sha256": "a85f772055a4d1d1575cf5a047eb84dd0e80c35ada9cf0cdcb94767f689225ba",
+      "meta_sha256": "50bf1c3171563be51275bc51690e997b5381d31c6f41c30650caa86c77cf4860",
+      "texture": "CAB-e68cb7ebdee8f28d1b622e6c24a687db:-5441432817468598208",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_outputaddition.bundle",
+          "bundle_hash": "99de3da5cccb27be927ccfb5c87bbc66",
+          "path_id": "7007956055419099200",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/99de3da5cccb27be927ccfb5c87bbc66.bundle",
+          "raw_size": 438476,
+          "raw_sha256": "789bf8cf9224f31d1c50eed938c20f5f7e51a17bc490ca14d2e9fbbbd421bd96"
+        },
+        "object_sha256": "bb76c59745f8fb6eea26f094de3895fa4eacc13d215fdfeb19321ad04c7cafaa",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": -5441432817468598208
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 142.0,
+            "y": 99.0,
+            "width": 17.0,
+            "height": 17.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 142.0,
+            "y": 99.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 150.5,
+            "z": 100.0,
+            "w": 107.5
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 67,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "Img_OutputAddition_Frame01_Split03",
+        "path": "Assets/Official/Home/UI/HangUpWindows/Image/UI/OutputAddition/OutputAddition_Atlas/Img_OutputAddition_Frame01_Split03.asset",
+        "guid": "845375e9d7d99553adf39e9de043fcf5",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 17.0,
+          "height": 17.0
+        },
+        "pivot": {
+          "x": 8.5,
+          "y": 8.5
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": -0.08500000089406967,
+            "y": 0.08500000089406967
+          },
+          {
+            "x": 0.08500000089406967,
+            "y": 0.08500000089406967
+          },
+          {
+            "x": -0.08500000089406967,
+            "y": -0.08500000089406967
+          },
+          {
+            "x": 0.08500000089406967,
+            "y": -0.08500000089406967
+          }
+        ],
+        "triangles": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uv": [
+          {
+            "x": 0.554687499650754,
+            "y": 0.9062500006984919
+          },
+          {
+            "x": 0.621093750349246,
+            "y": 0.9062500006984919
+          },
+          {
+            "x": 0.554687499650754,
+            "y": 0.7734374993015081
+          },
+          {
+            "x": 0.621093750349246,
+            "y": 0.7734374993015081
+          }
+        ],
+        "physics_shapes": []
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/HangUpWindows/Image/UI/OutputAddition/OutputAddition_Atlas/Img_OutputAddition_Frame01_Split02_Single.asset",
+      "sha256": "5b4baa66e6d93590d4d09ac287ca4c8a409469c284e56591f2e4c741319080e5",
+      "guid": "4534cfa5faa18a1f9270e1f21d50857a",
+      "identity": "CAB-e68cb7ebdee8f28d1b622e6c24a687db:301958559000807321",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_outputaddition.bundle",
+        "bundle_hash": "99de3da5cccb27be927ccfb5c87bbc66",
+        "path_id": "301958559000807321",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/99de3da5cccb27be927ccfb5c87bbc66.bundle",
+        "raw_size": 438476,
+        "raw_sha256": "789bf8cf9224f31d1c50eed938c20f5f7e51a17bc490ca14d2e9fbbbd421bd96"
+      },
+      "object_sha256": "a835f449a04b86f52f481c76e1f87f6aa28f94ec1c0599242040220bb3588ff5",
+      "previous_sha256": "233f18b4c738d72244233e227f73b0cf540ce89bff8173a5f37f1ccc36bc60e1",
+      "meta_sha256": "bcda2301865caba444bbcf1b8f9573fb18be2cf1064f3c63e2305b2cdba6913e",
+      "texture": "CAB-e68cb7ebdee8f28d1b622e6c24a687db:-5441432817468598208",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_outputaddition.bundle",
+          "bundle_hash": "99de3da5cccb27be927ccfb5c87bbc66",
+          "path_id": "7007956055419099200",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/99de3da5cccb27be927ccfb5c87bbc66.bundle",
+          "raw_size": 438476,
+          "raw_sha256": "789bf8cf9224f31d1c50eed938c20f5f7e51a17bc490ca14d2e9fbbbd421bd96"
+        },
+        "object_sha256": "bb76c59745f8fb6eea26f094de3895fa4eacc13d215fdfeb19321ad04c7cafaa",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": -5441432817468598208
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 0.0,
+            "y": 110.0,
+            "width": 20.0,
+            "height": 11.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 0.0,
+            "y": 110.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 10.0,
+            "z": 100.0,
+            "w": 115.5
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 67,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "Img_OutputAddition_Frame01_Split02_Single",
+        "path": "Assets/Official/Home/UI/HangUpWindows/Image/UI/OutputAddition/OutputAddition_Atlas/Img_OutputAddition_Frame01_Split02_Single.asset",
+        "guid": "4534cfa5faa18a1f9270e1f21d50857a",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 20.0,
+          "height": 11.0
+        },
+        "pivot": {
+          "x": 10.0,
+          "y": 5.5
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": -0.10000000149011612,
+            "y": 0.054999999701976776
+          },
+          {
+            "x": 0.10000000149011612,
+            "y": 0.054999999701976776
+          },
+          {
+            "x": -0.10000000149011612,
+            "y": -0.054999999701976776
+          },
+          {
+            "x": 0.10000000149011612,
+            "y": -0.054999999701976776
+          }
+        ],
+        "triangles": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uv": [
+          {
+            "x": -5.820766091346741e-10,
+            "y": 0.9453124997671694
+          },
+          {
+            "x": 0.07812500058207661,
+            "y": 0.9453124997671694
+          },
+          {
+            "x": -5.820766091346741e-10,
+            "y": 0.8593750002328306
+          },
+          {
+            "x": 0.07812500058207661,
+            "y": 0.8593750002328306
+          }
+        ],
+        "physics_shapes": []
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/HangUpWindows/Image/UI/OutputAddition/OutputAddition_Atlas/Img_OutputAddition_Frame01_Split04.asset",
+      "sha256": "34a607413b2ec7e68d9a542762d14a2b949be7065f1bdc85cf19fd32158ecb85",
+      "guid": "0ad372001aea549be27da3c7616d2e62",
+      "identity": "CAB-e68cb7ebdee8f28d1b622e6c24a687db:-7130338586369651833",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_outputaddition.bundle",
+        "bundle_hash": "99de3da5cccb27be927ccfb5c87bbc66",
+        "path_id": "-7130338586369651833",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/99de3da5cccb27be927ccfb5c87bbc66.bundle",
+        "raw_size": 438476,
+        "raw_sha256": "789bf8cf9224f31d1c50eed938c20f5f7e51a17bc490ca14d2e9fbbbd421bd96"
+      },
+      "object_sha256": "45853910130a4bd4455398428683213786da46aedfa624b6431924b18a815732",
+      "previous_sha256": "397272792cd7efdcd304b41ef06edb295527e3c92df4472a3bf06b8b49bbe818",
+      "meta_sha256": "cf5b36959dae1f386d1bdca85c4714ee6cb9de5267b81ad56d17fcc9b9ba70ee",
+      "texture": "CAB-e68cb7ebdee8f28d1b622e6c24a687db:-5441432817468598208",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_outputaddition.bundle",
+          "bundle_hash": "99de3da5cccb27be927ccfb5c87bbc66",
+          "path_id": "7007956055419099200",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/99de3da5cccb27be927ccfb5c87bbc66.bundle",
+          "raw_size": 438476,
+          "raw_sha256": "789bf8cf9224f31d1c50eed938c20f5f7e51a17bc490ca14d2e9fbbbd421bd96"
+        },
+        "object_sha256": "bb76c59745f8fb6eea26f094de3895fa4eacc13d215fdfeb19321ad04c7cafaa",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": -5441432817468598208
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 0.0,
+            "y": 87.0,
+            "width": 29.0,
+            "height": 19.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 0.0,
+            "y": 87.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 14.5,
+            "z": 100.0,
+            "w": 96.5
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 67,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "Img_OutputAddition_Frame01_Split04",
+        "path": "Assets/Official/Home/UI/HangUpWindows/Image/UI/OutputAddition/OutputAddition_Atlas/Img_OutputAddition_Frame01_Split04.asset",
+        "guid": "0ad372001aea549be27da3c7616d2e62",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 29.0,
+          "height": 19.0
+        },
+        "pivot": {
+          "x": 14.5,
+          "y": 9.5
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": -0.14499999582767487,
+            "y": 0.0949999988079071
+          },
+          {
+            "x": 0.14499999582767487,
+            "y": 0.0949999988079071
+          },
+          {
+            "x": -0.14499999582767487,
+            "y": -0.0949999988079071
+          },
+          {
+            "x": 0.14499999582767487,
+            "y": -0.0949999988079071
+          }
+        ],
+        "triangles": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uv": [
+          {
+            "x": 1.6298145055770874e-09,
+            "y": 0.8281249990686774
+          },
+          {
+            "x": 0.1132812483701855,
+            "y": 0.8281249990686774
+          },
+          {
+            "x": 1.6298145055770874e-09,
+            "y": 0.6796875009313226
+          },
+          {
+            "x": 0.1132812483701855,
+            "y": 0.6796875009313226
+          }
+        ],
+        "physics_shapes": []
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/HangUpWindows/Image/UI/Furniture/Furniture_Atlas/ImgArrow.asset",
+      "sha256": "33b1584a65f1bb1a09039b4db9bc4c49df56b0fd41f31ff8b16e14aae5d020d3",
+      "guid": "e85b0ac09f082cd3b40f11fa2373efe6",
+      "identity": "CAB-c3302b62e74a830ef3dd1c4fceb8cf9b:422159368227130441",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_furniture.bundle",
+        "bundle_hash": "1b73c570f715869a0af668116a4cdbf4",
+        "path_id": "422159368227130441",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/1b73c570f715869a0af668116a4cdbf4.bundle",
+        "raw_size": 560738,
+        "raw_sha256": "95e0e618424350ca081b9d8a0bc9485ae5eef247a50749b6732bc251abe4ea33"
+      },
+      "object_sha256": "0f9dd1c02c926eb40c96784d7ce841714820401bd3a09c67ca9fe5fc94909960",
+      "previous_sha256": "03438e893d851426f1b9a1c06637bbd4092b5ee69e317ebe8114ec99dd8a5fd6",
+      "meta_sha256": "cf4a428d5c443d34b97a0c74a4a44f074be34bff199deebeea2017e42f72ea07",
+      "texture": "CAB-c3302b62e74a830ef3dd1c4fceb8cf9b:-402780250662748235",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_furniture.bundle",
+          "bundle_hash": "1b73c570f715869a0af668116a4cdbf4",
+          "path_id": "1693359832924307381",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/1b73c570f715869a0af668116a4cdbf4.bundle",
+          "raw_size": 560738,
+          "raw_sha256": "95e0e618424350ca081b9d8a0bc9485ae5eef247a50749b6732bc251abe4ea33"
+        },
+        "object_sha256": "6115b09832508cd7cea4eb683d401d4e8231944647a5b35bbb9631604cbda9d9",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": -402780250662748235
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 239.0,
+            "y": 206.0,
+            "width": 26.0,
+            "height": 18.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 239.0,
+            "y": 206.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 252.0,
+            "z": 100.0,
+            "w": 215.0
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 67,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgArrow",
+        "path": "Assets/Official/Home/UI/HangUpWindows/Image/UI/Furniture/Furniture_Atlas/ImgArrow.asset",
+        "guid": "e85b0ac09f082cd3b40f11fa2373efe6",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 26.0,
+          "height": 18.0
+        },
+        "pivot": {
+          "x": 13.0,
+          "y": 9.0
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": -0.12999999523162842,
+            "y": 0.09000000357627869
+          },
+          {
+            "x": 0.12999999523162842,
+            "y": 0.09000000357627869
+          },
+          {
+            "x": -0.12999999523162842,
+            "y": -0.09000000357627869
+          },
+          {
+            "x": 0.12999999523162842,
+            "y": -0.09000000357627869
+          }
+        ],
+        "triangles": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uv": [
+          {
+            "x": 0.4667968759313226,
+            "y": 0.43750000069849193
+          },
+          {
+            "x": 0.5175781240686774,
+            "y": 0.43750000069849193
+          },
+          {
+            "x": 0.4667968759313226,
+            "y": 0.40234374930150807
+          },
+          {
+            "x": 0.5175781240686774,
+            "y": 0.40234374930150807
+          }
+        ],
+        "physics_shapes": []
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/HangUpWindows/Image/UI/Furniture/Furniture_Atlas/ImgSchedule_Figure.asset",
+      "sha256": "f116ff0ae64d0067fd5b63f36a1d6509d4858f24b26b444ac2d8b921f48b0870",
+      "guid": "38c1ecd739b138f6969249645f1ad0eb",
+      "identity": "CAB-c3302b62e74a830ef3dd1c4fceb8cf9b:-1983062663093074180",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_furniture.bundle",
+        "bundle_hash": "1b73c570f715869a0af668116a4cdbf4",
+        "path_id": "-1983062663093074180",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/1b73c570f715869a0af668116a4cdbf4.bundle",
+        "raw_size": 560738,
+        "raw_sha256": "95e0e618424350ca081b9d8a0bc9485ae5eef247a50749b6732bc251abe4ea33"
+      },
+      "object_sha256": "a72b4115924fa5138a9b308d3756f026f93b166519286dc96d9369273532f751",
+      "previous_sha256": "aed747bfa7f5c11d54a6190a0e4ce32e0f8d70a5ab1ba35bda7ab35cb5b654a4",
+      "meta_sha256": "11e76cb61c1b8dae8b3ae8fd7e49c80b31ee219c2ceca75d35698e5a172baac6",
+      "texture": "CAB-c3302b62e74a830ef3dd1c4fceb8cf9b:-402780250662748235",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_furniture.bundle",
+          "bundle_hash": "1b73c570f715869a0af668116a4cdbf4",
+          "path_id": "1693359832924307381",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/1b73c570f715869a0af668116a4cdbf4.bundle",
+          "raw_size": 560738,
+          "raw_sha256": "95e0e618424350ca081b9d8a0bc9485ae5eef247a50749b6732bc251abe4ea33"
+        },
+        "object_sha256": "6115b09832508cd7cea4eb683d401d4e8231944647a5b35bbb9631604cbda9d9",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": -402780250662748235
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 0.0,
+            "y": 0.0,
+            "width": 200.0,
+            "height": 283.9732360839844
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 100.0,
+            "z": 100.0,
+            "w": 142.0
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 67,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgSchedule_Figure",
+        "path": "Assets/Official/Home/UI/HangUpWindows/Image/UI/Furniture/Furniture_Atlas/ImgSchedule_Figure.asset",
+        "guid": "38c1ecd739b138f6969249645f1ad0eb",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 200.0,
+          "height": 284.0
+        },
+        "pivot": {
+          "x": 100.0,
+          "y": 142.0
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": -0.25,
+            "y": 0.75
+          },
+          {
+            "x": -0.5099999904632568,
+            "y": 0.28999999165534973
+          },
+          {
+            "x": -0.23999999463558197,
+            "y": 0.6700000166893005
+          },
+          {
+            "x": -0.5299999713897705,
+            "y": 0.5600000023841858
+          },
+          {
+            "x": -0.30000001192092896,
+            "y": 0.49000000953674316
+          },
+          {
+            "x": -0.27000001072883606,
+            "y": 0.44999998807907104
+          },
+          {
+            "x": -0.27000001072883606,
+            "y": 0.47999998927116394
+          },
+          {
+            "x": -0.36000001430511475,
+            "y": 0.27000001072883606
+          },
+          {
+            "x": -0.44999998807907104,
+            "y": -0.09000000357627869
+          },
+          {
+            "x": -0.5400000214576721,
+            "y": -0.009999999776482582
+          },
+          {
+            "x": -0.5899999737739563,
+            "y": 0.03999999910593033
+          },
+          {
+            "x": -0.6100000143051147,
+            "y": 0.03999999910593033
+          },
+          {
+            "x": -1.0,
+            "y": 0.2199999988079071
+          },
+          {
+            "x": -0.7400000095367432,
+            "y": -0.8600000143051147
+          },
+          {
+            "x": -1.0,
+            "y": 0.029999999329447746
+          },
+          {
+            "x": -0.25999999046325684,
+            "y": -0.18000000715255737
+          },
+          {
+            "x": -0.30000001192092896,
+            "y": -0.23999999463558197
+          },
+          {
+            "x": -0.2800000011920929,
+            "y": -0.25
+          },
+          {
+            "x": -0.3400000035762787,
+            "y": -0.019999999552965164
+          },
+          {
+            "x": -0.30000001192092896,
+            "y": 0.5400000214576721
+          },
+          {
+            "x": -0.27000001072883606,
+            "y": 0.5
+          },
+          {
+            "x": -0.27000001072883606,
+            "y": 0.5799999833106995
+          },
+          {
+            "x": -0.30000001192092896,
+            "y": 0.5099999904632568
+          },
+          {
+            "x": -0.2199999988079071,
+            "y": -0.1899999976158142
+          },
+          {
+            "x": -0.2199999988079071,
+            "y": 0.6100000143051147
+          },
+          {
+            "x": -0.27000001072883606,
+            "y": 0.4399999976158142
+          },
+          {
+            "x": -0.2800000011920929,
+            "y": -0.03999999910593033
+          },
+          {
+            "x": -0.28999999165534973,
+            "y": 0.3700000047683716
+          },
+          {
+            "x": 0.8799999952316284,
+            "y": 1.2599999904632568
+          },
+          {
+            "x": 1.0,
+            "y": -1.4199999570846558
+          },
+          {
+            "x": 1.0,
+            "y": 1.2599999904632568
+          },
+          {
+            "x": 0.7599999904632568,
+            "y": 1.2400000095367432
+          },
+          {
+            "x": 0.25,
+            "y": 1.4199999570846558
+          },
+          {
+            "x": 0.14000000059604645,
+            "y": -1.4199999570846558
+          },
+          {
+            "x": -0.25999999046325684,
+            "y": 1.2699999809265137
+          },
+          {
+            "x": -0.28999999165534973,
+            "y": 1.1299999952316284
+          },
+          {
+            "x": 0.8299999833106995,
+            "y": 1.4199999570846558
+          },
+          {
+            "x": 0.800000011920929,
+            "y": 1.340000033378601
+          },
+          {
+            "x": 0.8299999833106995,
+            "y": 1.409999966621399
+          },
+          {
+            "x": -0.23999999463558197,
+            "y": -0.23000000417232513
+          },
+          {
+            "x": -0.33000001311302185,
+            "y": -0.28999999165534973
+          },
+          {
+            "x": -0.5099999904632568,
+            "y": -0.05000000074505806
+          }
+        ],
+        "triangles": [
+          13,
+          11,
+          33,
+          10,
+          33,
+          11,
+          41,
+          33,
+          10,
+          40,
+          33,
+          41,
+          39,
+          33,
+          40,
+          23,
+          33,
+          39,
+          24,
+          33,
+          23,
+          32,
+          36,
+          31,
+          37,
+          31,
+          36,
+          38,
+          37,
+          36,
+          35,
+          34,
+          24,
+          32,
+          24,
+          34,
+          33,
+          24,
+          32,
+          29,
+          33,
+          32,
+          31,
+          29,
+          32,
+          28,
+          29,
+          31,
+          30,
+          29,
+          28,
+          27,
+          25,
+          26,
+          23,
+          26,
+          25,
+          5,
+          23,
+          25,
+          6,
+          23,
+          5,
+          20,
+          23,
+          6,
+          21,
+          23,
+          20,
+          24,
+          23,
+          21,
+          22,
+          19,
+          20,
+          21,
+          20,
+          19,
+          7,
+          18,
+          8,
+          16,
+          8,
+          18,
+          15,
+          16,
+          18,
+          17,
+          16,
+          15,
+          14,
+          12,
+          13,
+          11,
+          13,
+          12,
+          3,
+          11,
+          12,
+          10,
+          11,
+          3,
+          9,
+          10,
+          3,
+          1,
+          9,
+          3,
+          8,
+          9,
+          1,
+          7,
+          8,
+          1,
+          4,
+          7,
+          1,
+          5,
+          7,
+          4,
+          6,
+          5,
+          4,
+          3,
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "uv": [
+          {
+            "x": 0.146484375,
+            "y": 0.423828125
+          },
+          {
+            "x": 0.09570312686264515,
+            "y": 0.3339843733701855
+          },
+          {
+            "x": 0.1484375010477379,
+            "y": 0.408203128259629
+          },
+          {
+            "x": 0.09179688058793545,
+            "y": 0.3867187504656613
+          },
+          {
+            "x": 0.13671874767169356,
+            "y": 0.37304687686264515
+          },
+          {
+            "x": 0.1425781229045242,
+            "y": 0.36523437267169356
+          },
+          {
+            "x": 0.1425781229045242,
+            "y": 0.3710937479045242
+          },
+          {
+            "x": 0.12499999720603228,
+            "y": 0.3300781270954758
+          },
+          {
+            "x": 0.10742187732830644,
+            "y": 0.25976562430150807
+          },
+          {
+            "x": 0.08984374580904841,
+            "y": 0.27539062504365575
+          },
+          {
+            "x": 0.08007813012227416,
+            "y": 0.285156249825377
+          },
+          {
+            "x": 0.07617187220603228,
+            "y": 0.285156249825377
+          },
+          {
+            "x": 0.0,
+            "y": 0.32031249976716936
+          },
+          {
+            "x": 0.05078124813735485,
+            "y": 0.10937499720603228
+          },
+          {
+            "x": 0.0,
+            "y": 0.28320312486903276
+          },
+          {
+            "x": 0.14453125186264515,
+            "y": 0.24218749860301614
+          },
+          {
+            "x": 0.13671874767169356,
+            "y": 0.2304687510477379
+          },
+          {
+            "x": 0.14062499976716936,
+            "y": 0.228515625
+          },
+          {
+            "x": 0.12890624930150807,
+            "y": 0.2734375000873115
+          },
+          {
+            "x": 0.13671874767169356,
+            "y": 0.3828125041909516
+          },
+          {
+            "x": 0.1425781229045242,
+            "y": 0.375
+          },
+          {
+            "x": 0.1425781229045242,
+            "y": 0.390624996740371
+          },
+          {
+            "x": 0.13671874767169356,
+            "y": 0.37695312313735485
+          },
+          {
+            "x": 0.15234375023283064,
+            "y": 0.2402343754656613
+          },
+          {
+            "x": 0.15234375023283064,
+            "y": 0.3964843777939677
+          },
+          {
+            "x": 0.1425781229045242,
+            "y": 0.3632812495343387
+          },
+          {
+            "x": 0.14062499976716936,
+            "y": 0.269531250174623
+          },
+          {
+            "x": 0.1386718766298145,
+            "y": 0.3496093759313226
+          },
+          {
+            "x": 0.3671874990686774,
+            "y": 0.5234374981373549
+          },
+          {
+            "x": 0.390625,
+            "y": 8.381903171539307e-09
+          },
+          {
+            "x": 0.390625,
+            "y": 0.5234374981373549
+          },
+          {
+            "x": 0.34374999813735485,
+            "y": 0.5195312518626451
+          },
+          {
+            "x": 0.244140625,
+            "y": 0.5546874916180968
+          },
+          {
+            "x": 0.22265625011641532,
+            "y": 8.381903171539307e-09
+          },
+          {
+            "x": 0.14453125186264515,
+            "y": 0.5253906212747097
+          },
+          {
+            "x": 0.1386718766298145,
+            "y": 0.4980468740686774
+          },
+          {
+            "x": 0.357421871740371,
+            "y": 0.5546874916180968
+          },
+          {
+            "x": 0.35156250232830644,
+            "y": 0.539062506519258
+          },
+          {
+            "x": 0.357421871740371,
+            "y": 0.552734368480742
+          },
+          {
+            "x": 0.1484375010477379,
+            "y": 0.23242187418509275
+          },
+          {
+            "x": 0.13085937243886292,
+            "y": 0.2207031266298145
+          },
+          {
+            "x": 0.09570312686264515,
+            "y": 0.26757812485448085
+          }
+        ],
+        "physics_shapes": []
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/HangUpWindows/Image/UI/Common/Common_Atlas/ImgBg_Schedule.asset",
+      "sha256": "55983bbfbc460e123dfa0c183072c14d280b23c637a074d9cf7ffacfbd5eb528",
+      "guid": "de615633e3d698aaa7232831551a9ef7",
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:6473111252610289511",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "6473111252610289511",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "0e9e6b49d2ec7a9923e0b677c3ef4d96a39efc274069f3cb6c0b3ee63bde7db6",
+      "previous_sha256": "7afe32531d286b32a97d07e53b7ffa93fb51e1bd2def8d1dd2bbc3068a9e470b",
+      "meta_sha256": "4411b9aa019c71330aa07c18281200a3cca2e67869a017d3d472005d3d599571",
+      "texture": "CAB-b162472e6e43e3e3d8cef5582d2f004d:8373551068376853463",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_common.bundle",
+          "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+          "path_id": "7027170908951735255",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 1332283,
+          "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+        },
+        "object_sha256": "cfa51853f6c5aaa48b2f77865200d09b4baaa63806b1179881266654b18487eb",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": 8373551068376853463
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 0.0,
+            "y": 0.0,
+            "width": 340.0,
+            "height": 340.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 170.0,
+            "z": 100.0,
+            "w": 170.0
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 67,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgBg_Schedule",
+        "path": "Assets/Official/Home/UI/HangUpWindows/Image/UI/Common/Common_Atlas/ImgBg_Schedule.asset",
+        "guid": "de615633e3d698aaa7232831551a9ef7",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 340.0,
+          "height": 340.0
+        },
+        "pivot": {
+          "x": 170.0,
+          "y": 170.0
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": -1.2999999523162842,
+            "y": -0.029999999329447746
+          },
+          {
+            "x": -1.309999942779541,
+            "y": 0.029999999329447746
+          },
+          {
+            "x": -1.2999999523162842,
+            "y": -0.15000000596046448
+          },
+          {
+            "x": -0.9900000095367432,
+            "y": -0.8500000238418579
+          },
+          {
+            "x": -1.0299999713897705,
+            "y": -0.800000011920929
+          },
+          {
+            "x": -0.9900000095367432,
+            "y": -0.8600000143051147
+          },
+          {
+            "x": 1.3700000047683716,
+            "y": 1.159999966621399
+          },
+          {
+            "x": 1.2899999618530273,
+            "y": 0.2199999988079071
+          },
+          {
+            "x": 1.309999942779541,
+            "y": -0.019999999552965164
+          },
+          {
+            "x": 1.2799999713897705,
+            "y": 0.23000000417232513
+          },
+          {
+            "x": 1.2699999809265137,
+            "y": 0.3199999928474426
+          },
+          {
+            "x": 1.25,
+            "y": 0.36000001430511475
+          },
+          {
+            "x": 1.2300000190734863,
+            "y": 0.4300000071525574
+          },
+          {
+            "x": 1.2100000381469727,
+            "y": 0.5
+          },
+          {
+            "x": 1.1299999952316284,
+            "y": 0.6499999761581421
+          },
+          {
+            "x": 1.1100000143051147,
+            "y": 0.6700000166893005
+          },
+          {
+            "x": 1.059999942779541,
+            "y": 0.7599999904632568
+          },
+          {
+            "x": 0.9900000095367432,
+            "y": 0.8600000143051147
+          },
+          {
+            "x": 0.8600000143051147,
+            "y": 0.9900000095367432
+          },
+          {
+            "x": 0.8500000238418579,
+            "y": 0.9900000095367432
+          },
+          {
+            "x": 0.7599999904632568,
+            "y": 1.7000000476837158
+          },
+          {
+            "x": 0.7599999904632568,
+            "y": 1.059999942779541
+          },
+          {
+            "x": 0.6700000166893005,
+            "y": 1.1100000143051147
+          },
+          {
+            "x": 0.6499999761581421,
+            "y": 1.1299999952316284
+          },
+          {
+            "x": 0.5,
+            "y": 1.2100000381469727
+          },
+          {
+            "x": 0.47999998927116394,
+            "y": 1.2100000381469727
+          },
+          {
+            "x": 0.4000000059604645,
+            "y": 1.2400000095367432
+          },
+          {
+            "x": 0.2800000011920929,
+            "y": 1.2699999809265137
+          },
+          {
+            "x": 0.17000000178813934,
+            "y": 1.2899999618530273
+          },
+          {
+            "x": 0.1599999964237213,
+            "y": 1.2999999523162842
+          },
+          {
+            "x": 0.03999999910593033,
+            "y": 1.2999999523162842
+          },
+          {
+            "x": 0.029999999329447746,
+            "y": 1.309999942779541
+          },
+          {
+            "x": -0.03999999910593033,
+            "y": 1.2999999523162842
+          },
+          {
+            "x": -0.1599999964237213,
+            "y": 1.2999999523162842
+          },
+          {
+            "x": -0.23000000417232513,
+            "y": 1.2799999713897705
+          },
+          {
+            "x": -0.17000000178813934,
+            "y": 1.2899999618530273
+          },
+          {
+            "x": -0.2800000011920929,
+            "y": 1.2699999809265137
+          },
+          {
+            "x": -0.4300000071525574,
+            "y": 1.2300000190734863
+          },
+          {
+            "x": -0.5,
+            "y": 1.2100000381469727
+          },
+          {
+            "x": -0.47999998927116394,
+            "y": 1.2100000381469727
+          },
+          {
+            "x": -0.6200000047683716,
+            "y": 1.7000000476837158
+          },
+          {
+            "x": -0.6499999761581421,
+            "y": 1.1299999952316284
+          },
+          {
+            "x": -0.6700000166893005,
+            "y": 1.1100000143051147
+          },
+          {
+            "x": -0.7599999904632568,
+            "y": 1.059999942779541
+          },
+          {
+            "x": -0.8500000238418579,
+            "y": 0.9900000095367432
+          },
+          {
+            "x": -0.8600000143051147,
+            "y": 0.9900000095367432
+          },
+          {
+            "x": -0.9700000286102295,
+            "y": 1.4700000286102295
+          },
+          {
+            "x": -0.9900000095367432,
+            "y": 0.8600000143051147
+          },
+          {
+            "x": -1.059999942779541,
+            "y": 0.7599999904632568
+          },
+          {
+            "x": -0.9900000095367432,
+            "y": 0.8500000238418579
+          },
+          {
+            "x": -1.1200000047683716,
+            "y": 0.6700000166893005
+          },
+          {
+            "x": -1.2100000381469727,
+            "y": 0.5
+          },
+          {
+            "x": -1.25,
+            "y": 0.38999998569488525
+          },
+          {
+            "x": -1.2200000286102295,
+            "y": 0.44999998807907104
+          },
+          {
+            "x": -1.2799999713897705,
+            "y": 0.23000000417232513
+          },
+          {
+            "x": -1.2599999904632568,
+            "y": 0.33000001311302185
+          },
+          {
+            "x": -1.2999999523162842,
+            "y": 0.15000000596046448
+          },
+          {
+            "x": -1.2899999618530273,
+            "y": 0.1599999964237213
+          },
+          {
+            "x": -1.2999999523162842,
+            "y": 0.03999999910593033
+          },
+          {
+            "x": -1.4500000476837158,
+            "y": 1.1200000047683716
+          },
+          {
+            "x": 1.7000000476837158,
+            "y": 0.5600000023841858
+          },
+          {
+            "x": 1.4600000381469727,
+            "y": -1.059999942779541
+          },
+          {
+            "x": 1.7000000476837158,
+            "y": -0.46000000834465027
+          },
+          {
+            "x": 1.2999999523162842,
+            "y": -0.029999999329447746
+          },
+          {
+            "x": 1.2999999523162842,
+            "y": -0.15000000596046448
+          },
+          {
+            "x": 1.2899999618530273,
+            "y": -0.1599999964237213
+          },
+          {
+            "x": 1.2799999713897705,
+            "y": -0.23000000417232513
+          },
+          {
+            "x": 1.2599999904632568,
+            "y": -0.33000001311302185
+          },
+          {
+            "x": 1.2400000095367432,
+            "y": -0.4000000059604645
+          },
+          {
+            "x": 1.2100000381469727,
+            "y": -0.47999998927116394
+          },
+          {
+            "x": 1.2100000381469727,
+            "y": -0.5
+          },
+          {
+            "x": 1.1200000047683716,
+            "y": -0.6700000166893005
+          },
+          {
+            "x": 1.059999942779541,
+            "y": -0.7599999904632568
+          },
+          {
+            "x": 0.9900000095367432,
+            "y": -0.8500000238418579
+          },
+          {
+            "x": 0.9900000095367432,
+            "y": -0.8600000143051147
+          },
+          {
+            "x": 0.9700000286102295,
+            "y": -1.600000023841858
+          },
+          {
+            "x": 0.8600000143051147,
+            "y": -0.9900000095367432
+          },
+          {
+            "x": 0.8500000238418579,
+            "y": -0.9900000095367432
+          },
+          {
+            "x": 0.800000011920929,
+            "y": -1.0299999713897705
+          },
+          {
+            "x": 0.6700000166893005,
+            "y": -1.1200000047683716
+          },
+          {
+            "x": 0.6399999856948853,
+            "y": -1.7000000476837158
+          },
+          {
+            "x": 0.5,
+            "y": -1.2100000381469727
+          },
+          {
+            "x": 0.47999998927116394,
+            "y": -1.2100000381469727
+          },
+          {
+            "x": 0.4300000071525574,
+            "y": -1.2300000190734863
+          },
+          {
+            "x": 0.36000001430511475,
+            "y": -1.25
+          },
+          {
+            "x": 0.3199999928474426,
+            "y": -1.2699999809265137
+          },
+          {
+            "x": 0.23000000417232513,
+            "y": -1.2799999713897705
+          },
+          {
+            "x": 0.17000000178813934,
+            "y": -1.2899999618530273
+          },
+          {
+            "x": 0.1599999964237213,
+            "y": -1.2999999523162842
+          },
+          {
+            "x": 0.03999999910593033,
+            "y": -1.2999999523162842
+          },
+          {
+            "x": -0.029999999329447746,
+            "y": -1.309999942779541
+          },
+          {
+            "x": -0.1599999964237213,
+            "y": -1.2999999523162842
+          },
+          {
+            "x": -0.03999999910593033,
+            "y": -1.2999999523162842
+          },
+          {
+            "x": -0.23000000417232513,
+            "y": -1.2799999713897705
+          },
+          {
+            "x": -0.17000000178813934,
+            "y": -1.2899999618530273
+          },
+          {
+            "x": -0.33000001311302185,
+            "y": -1.2599999904632568
+          },
+          {
+            "x": -0.4000000059604645,
+            "y": -1.2400000095367432
+          },
+          {
+            "x": -0.47999998927116394,
+            "y": -1.2100000381469727
+          },
+          {
+            "x": -0.5,
+            "y": -1.2100000381469727
+          },
+          {
+            "x": -0.75,
+            "y": -1.7000000476837158
+          },
+          {
+            "x": -0.6700000166893005,
+            "y": -1.1200000047683716
+          },
+          {
+            "x": -0.7599999904632568,
+            "y": -1.059999942779541
+          },
+          {
+            "x": -0.8500000238418579,
+            "y": -0.9900000095367432
+          },
+          {
+            "x": -0.8600000143051147,
+            "y": -0.9900000095367432
+          },
+          {
+            "x": -1.1200000047683716,
+            "y": -0.6700000166893005
+          },
+          {
+            "x": -1.2100000381469727,
+            "y": -0.5
+          },
+          {
+            "x": -1.25,
+            "y": -0.36000001430511475
+          },
+          {
+            "x": -1.2200000286102295,
+            "y": -0.44999998807907104
+          },
+          {
+            "x": -1.2699999809265137,
+            "y": -0.3199999928474426
+          },
+          {
+            "x": -1.2899999618530273,
+            "y": -0.1599999964237213
+          },
+          {
+            "x": -1.2799999713897705,
+            "y": -0.23000000417232513
+          },
+          {
+            "x": -1.4800000190734863,
+            "y": -1.1299999952316284
+          },
+          {
+            "x": -1.4900000095367432,
+            "y": -0.8999999761581421
+          },
+          {
+            "x": -1.690000057220459,
+            "y": -0.5299999713897705
+          },
+          {
+            "x": -1.7000000476837158,
+            "y": 0.5
+          },
+          {
+            "x": -1.7000000476837158,
+            "y": -0.49000000953674316
+          },
+          {
+            "x": 1.2100000381469727,
+            "y": 0.47999998927116394
+          },
+          {
+            "x": 0.9900000095367432,
+            "y": 0.8500000238418579
+          }
+        ],
+        "triangles": [
+          117,
+          17,
+          16,
+          116,
+          13,
+          12,
+          115,
+          114,
+          113,
+          59,
+          113,
+          114,
+          112,
+          113,
+          59,
+          111,
+          112,
+          59,
+          2,
+          111,
+          59,
+          108,
+          111,
+          2,
+          105,
+          111,
+          108,
+          99,
+          111,
+          105,
+          1,
+          2,
+          59,
+          109,
+          108,
+          2,
+          110,
+          108,
+          109,
+          106,
+          105,
+          108,
+          107,
+          105,
+          106,
+          104,
+          99,
+          105,
+          4,
+          99,
+          104,
+          5,
+          99,
+          4,
+          103,
+          99,
+          5,
+          102,
+          99,
+          103,
+          101,
+          99,
+          102,
+          100,
+          99,
+          101,
+          98,
+          99,
+          100,
+          80,
+          99,
+          98,
+          97,
+          80,
+          98,
+          96,
+          80,
+          97,
+          95,
+          80,
+          96,
+          93,
+          80,
+          95,
+          91,
+          80,
+          93,
+          94,
+          91,
+          93,
+          90,
+          80,
+          91,
+          92,
+          90,
+          91,
+          89,
+          80,
+          90,
+          88,
+          80,
+          89,
+          87,
+          80,
+          88,
+          86,
+          80,
+          87,
+          85,
+          80,
+          86,
+          84,
+          80,
+          85,
+          83,
+          80,
+          84,
+          82,
+          80,
+          83,
+          81,
+          80,
+          82,
+          79,
+          80,
+          81,
+          75,
+          80,
+          79,
+          78,
+          75,
+          79,
+          77,
+          75,
+          78,
+          76,
+          75,
+          77,
+          74,
+          75,
+          76,
+          61,
+          75,
+          74,
+          73,
+          61,
+          74,
+          72,
+          61,
+          73,
+          71,
+          61,
+          72,
+          70,
+          61,
+          71,
+          69,
+          61,
+          70,
+          68,
+          61,
+          69,
+          67,
+          61,
+          68,
+          66,
+          61,
+          67,
+          65,
+          61,
+          66,
+          64,
+          61,
+          65,
+          63,
+          61,
+          64,
+          8,
+          61,
+          63,
+          6,
+          61,
+          8,
+          60,
+          61,
+          6,
+          62,
+          61,
+          60,
+          46,
+          52,
+          59,
+          56,
+          59,
+          52,
+          1,
+          59,
+          56,
+          58,
+          1,
+          56,
+          54,
+          56,
+          52,
+          57,
+          56,
+          54,
+          55,
+          54,
+          52,
+          51,
+          52,
+          46,
+          53,
+          52,
+          51,
+          50,
+          51,
+          46,
+          48,
+          50,
+          46,
+          47,
+          48,
+          46,
+          49,
+          48,
+          47,
+          45,
+          47,
+          46,
+          40,
+          45,
+          46,
+          44,
+          45,
+          40,
+          43,
+          44,
+          40,
+          42,
+          43,
+          40,
+          41,
+          42,
+          40,
+          38,
+          41,
+          40,
+          20,
+          38,
+          40,
+          37,
+          38,
+          20,
+          39,
+          38,
+          37,
+          36,
+          37,
+          20,
+          34,
+          36,
+          20,
+          33,
+          34,
+          20,
+          35,
+          34,
+          33,
+          32,
+          33,
+          20,
+          31,
+          32,
+          20,
+          30,
+          31,
+          20,
+          29,
+          30,
+          20,
+          28,
+          29,
+          20,
+          27,
+          28,
+          20,
+          26,
+          27,
+          20,
+          25,
+          26,
+          20,
+          24,
+          25,
+          20,
+          23,
+          24,
+          20,
+          22,
+          23,
+          20,
+          21,
+          22,
+          20,
+          19,
+          21,
+          20,
+          6,
+          19,
+          20,
+          18,
+          19,
+          6,
+          17,
+          18,
+          6,
+          16,
+          17,
+          6,
+          15,
+          16,
+          6,
+          14,
+          15,
+          6,
+          13,
+          14,
+          6,
+          12,
+          13,
+          6,
+          11,
+          12,
+          6,
+          10,
+          11,
+          6,
+          9,
+          10,
+          6,
+          7,
+          9,
+          6,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "uv": [
+          {
+            "x": 0.019531252328306437,
+            "y": 0.08154296878274181
+          },
+          {
+            "x": 0.019042971543967724,
+            "y": 0.08447265621725819
+          },
+          {
+            "x": 0.019531252328306437,
+            "y": 0.0756835934589617
+          },
+          {
+            "x": 0.03466796828433871,
+            "y": 0.04150390508584678
+          },
+          {
+            "x": 0.03271484514698386,
+            "y": 0.04394531191792339
+          },
+          {
+            "x": 0.03466796828433871,
+            "y": 0.04101562430150807
+          },
+          {
+            "x": 0.14990234398283064,
+            "y": 0.1396484358701855
+          },
+          {
+            "x": 0.14599609188735485,
+            "y": 0.09374999994179234
+          },
+          {
+            "x": 0.14697265345603228,
+            "y": 0.08203125002182787
+          },
+          {
+            "x": 0.14550781110301614,
+            "y": 0.09423828145372681
+          },
+          {
+            "x": 0.14501953031867743,
+            "y": 0.09863281215075403
+          },
+          {
+            "x": 0.14404296875,
+            "y": 0.10058593819849193
+          },
+          {
+            "x": 0.14306640718132257,
+            "y": 0.10400390659924597
+          },
+          {
+            "x": 0.14208984561264515,
+            "y": 0.107421875
+          },
+          {
+            "x": 0.13818359351716936,
+            "y": 0.11474609258584678
+          },
+          {
+            "x": 0.13720703194849193,
+            "y": 0.11572265706490725
+          },
+          {
+            "x": 0.13476562220603228,
+            "y": 0.12011718703433871
+          },
+          {
+            "x": 0.1313476567156613,
+            "y": 0.12500000069849193
+          },
+          {
+            "x": 0.12500000069849193,
+            "y": 0.1313476567156613
+          },
+          {
+            "x": 0.12451171991415322,
+            "y": 0.1313476567156613
+          },
+          {
+            "x": 0.12011718703433871,
+            "y": 0.16601562732830644
+          },
+          {
+            "x": 0.12011718703433871,
+            "y": 0.13476562220603228
+          },
+          {
+            "x": 0.11572265706490725,
+            "y": 0.13720703194849193
+          },
+          {
+            "x": 0.11474609258584678,
+            "y": 0.13818359351716936
+          },
+          {
+            "x": 0.107421875,
+            "y": 0.14208984561264515
+          },
+          {
+            "x": 0.10644531197613105,
+            "y": 0.14208984561264515
+          },
+          {
+            "x": 0.1025390627910383,
+            "y": 0.1435546879656613
+          },
+          {
+            "x": 0.09667968755820766,
+            "y": 0.14501953031867743
+          },
+          {
+            "x": 0.09130859383731149,
+            "y": 0.14599609188735485
+          },
+          {
+            "x": 0.09082031232537702,
+            "y": 0.14648437267169356
+          },
+          {
+            "x": 0.08496093745634425,
+            "y": 0.14648437267169356
+          },
+          {
+            "x": 0.08447265621725819,
+            "y": 0.14697265345603228
+          },
+          {
+            "x": 0.08105468754365575,
+            "y": 0.14648437267169356
+          },
+          {
+            "x": 0.07519531267462298,
+            "y": 0.14648437267169356
+          },
+          {
+            "x": 0.07177734354627319,
+            "y": 0.14550781110301614
+          },
+          {
+            "x": 0.07470703116268851,
+            "y": 0.14599609188735485
+          },
+          {
+            "x": 0.06933593744179234,
+            "y": 0.14501953031867743
+          },
+          {
+            "x": 0.062011718400754035,
+            "y": 0.14306640718132257
+          },
+          {
+            "x": 0.05859375,
+            "y": 0.14208984561264515
+          },
+          {
+            "x": 0.05957031302386895,
+            "y": 0.14208984561264515
+          },
+          {
+            "x": 0.052734374767169356,
+            "y": 0.16601562732830644
+          },
+          {
+            "x": 0.05126953241415322,
+            "y": 0.13818359351716936
+          },
+          {
+            "x": 0.05029296793509275,
+            "y": 0.13720703194849193
+          },
+          {
+            "x": 0.04589843796566129,
+            "y": 0.13476562220603228
+          },
+          {
+            "x": 0.04150390508584678,
+            "y": 0.1313476567156613
+          },
+          {
+            "x": 0.04101562430150807,
+            "y": 0.1313476567156613
+          },
+          {
+            "x": 0.03564452985301614,
+            "y": 0.15478515764698386
+          },
+          {
+            "x": 0.03466796828433871,
+            "y": 0.12500000069849193
+          },
+          {
+            "x": 0.031250002793967724,
+            "y": 0.12011718703433871
+          },
+          {
+            "x": 0.03466796828433871,
+            "y": 0.12451171991415322
+          },
+          {
+            "x": 0.028320312267169356,
+            "y": 0.11572265706490725
+          },
+          {
+            "x": 0.02392577938735485,
+            "y": 0.107421875
+          },
+          {
+            "x": 0.02197265625,
+            "y": 0.10205078055150807
+          },
+          {
+            "x": 0.023437498603016138,
+            "y": 0.10498046816792339
+          },
+          {
+            "x": 0.020507813896983862,
+            "y": 0.09423828145372681
+          },
+          {
+            "x": 0.021484375465661287,
+            "y": 0.09912109439028427
+          },
+          {
+            "x": 0.019531252328306437,
+            "y": 0.0903320315410383
+          },
+          {
+            "x": 0.02001953311264515,
+            "y": 0.09082031232537702
+          },
+          {
+            "x": 0.019531252328306437,
+            "y": 0.08496093745634425
+          },
+          {
+            "x": 0.012207028921693563,
+            "y": 0.13769531273283064
+          },
+          {
+            "x": 0.16601562732830644,
+            "y": 0.11035156261641532
+          },
+          {
+            "x": 0.15429687686264515,
+            "y": 0.031250002793967724
+          },
+          {
+            "x": 0.16601562732830644,
+            "y": 0.060546874592546374
+          },
+          {
+            "x": 0.14648437267169356,
+            "y": 0.08154296878274181
+          },
+          {
+            "x": 0.14648437267169356,
+            "y": 0.0756835934589617
+          },
+          {
+            "x": 0.14599609188735485,
+            "y": 0.07519531267462298
+          },
+          {
+            "x": 0.14550781110301614,
+            "y": 0.07177734354627319
+          },
+          {
+            "x": 0.1445312495343387,
+            "y": 0.06689453060971573
+          },
+          {
+            "x": 0.1435546879656613,
+            "y": 0.0634765622089617
+          },
+          {
+            "x": 0.14208984561264515,
+            "y": 0.05957031302386895
+          },
+          {
+            "x": 0.14208984561264515,
+            "y": 0.05859375
+          },
+          {
+            "x": 0.13769531273283064,
+            "y": 0.05029296793509275
+          },
+          {
+            "x": 0.13476562220603228,
+            "y": 0.04589843796566129
+          },
+          {
+            "x": 0.1313476567156613,
+            "y": 0.04150390508584678
+          },
+          {
+            "x": 0.1313476567156613,
+            "y": 0.04101562430150807
+          },
+          {
+            "x": 0.13037109514698386,
+            "y": 0.004882811335846782
+          },
+          {
+            "x": 0.12500000069849193,
+            "y": 0.03466796828433871
+          },
+          {
+            "x": 0.12451171991415322,
+            "y": 0.03466796828433871
+          },
+          {
+            "x": 0.12207031308207661,
+            "y": 0.03271484514698386
+          },
+          {
+            "x": 0.11572265706490725,
+            "y": 0.028320312267169356
+          },
+          {
+            "x": 0.11425781180150807,
+            "y": -2.3283064365386963e-09
+          },
+          {
+            "x": 0.107421875,
+            "y": 0.02392577938735485
+          },
+          {
+            "x": 0.10644531197613105,
+            "y": 0.02392577938735485
+          },
+          {
+            "x": 0.10400390659924597,
+            "y": 0.022949217818677425
+          },
+          {
+            "x": 0.10058593819849193,
+            "y": 0.02197265625
+          },
+          {
+            "x": 0.09863281215075403,
+            "y": 0.020996094681322575
+          },
+          {
+            "x": 0.09423828145372681,
+            "y": 0.020507813896983862
+          },
+          {
+            "x": 0.09130859383731149,
+            "y": 0.02001953311264515
+          },
+          {
+            "x": 0.09082031232537702,
+            "y": 0.019531252328306437
+          },
+          {
+            "x": 0.08496093745634425,
+            "y": 0.019531252328306437
+          },
+          {
+            "x": 0.08154296878274181,
+            "y": 0.019042971543967724
+          },
+          {
+            "x": 0.07519531267462298,
+            "y": 0.019531252328306437
+          },
+          {
+            "x": 0.08105468754365575,
+            "y": 0.019531252328306437
+          },
+          {
+            "x": 0.07177734354627319,
+            "y": 0.020507813896983862
+          },
+          {
+            "x": 0.07470703116268851,
+            "y": 0.02001953311264515
+          },
+          {
+            "x": 0.06689453060971573,
+            "y": 0.021484375465661287
+          },
+          {
+            "x": 0.0634765622089617,
+            "y": 0.022460937034338713
+          },
+          {
+            "x": 0.05957031302386895,
+            "y": 0.02392577938735485
+          },
+          {
+            "x": 0.05859375,
+            "y": 0.02392577938735485
+          },
+          {
+            "x": 0.04638671875,
+            "y": -2.3283064365386963e-09
+          },
+          {
+            "x": 0.05029296793509275,
+            "y": 0.028320312267169356
+          },
+          {
+            "x": 0.04589843796566129,
+            "y": 0.031250002793967724
+          },
+          {
+            "x": 0.04150390508584678,
+            "y": 0.03466796828433871
+          },
+          {
+            "x": 0.04101562430150807,
+            "y": 0.03466796828433871
+          },
+          {
+            "x": 0.028320312267169356,
+            "y": 0.05029296793509275
+          },
+          {
+            "x": 0.02392577938735485,
+            "y": 0.05859375
+          },
+          {
+            "x": 0.02197265625,
+            "y": 0.06542968680150807
+          },
+          {
+            "x": 0.023437498603016138,
+            "y": 0.06103515683207661
+          },
+          {
+            "x": 0.020996094681322575,
+            "y": 0.06738281284924597
+          },
+          {
+            "x": 0.02001953311264515,
+            "y": 0.07519531267462298
+          },
+          {
+            "x": 0.020507813896983862,
+            "y": 0.07177734354627319
+          },
+          {
+            "x": 0.010742186568677425,
+            "y": 0.027832031482830644
+          },
+          {
+            "x": 0.010253905784338713,
+            "y": 0.03906250116415322
+          },
+          {
+            "x": 0.00048827845603227615,
+            "y": 0.05712890764698386
+          },
+          {
+            "x": -2.3283064365386963e-09,
+            "y": 0.107421875
+          },
+          {
+            "x": -2.3283064365386963e-09,
+            "y": 0.05908203078433871
+          },
+          {
+            "x": 0.14208984561264515,
+            "y": 0.10644531197613105
+          },
+          {
+            "x": 0.1313476567156613,
+            "y": 0.12451171991415322
+          }
+        ],
+        "physics_shapes": []
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/HangUpWindows/Image/UI/Common/Common_Atlas/ImgLoad_Schedule.asset",
+      "sha256": "30bacc54e95abcad7058e9c6c62d2c5807d8c55f68f9b73427d076e0b35cccc5",
+      "guid": "572e42731ce6f57c382e1aff3ac628f6",
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:-5149162152889231668",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "-5149162152889231668",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "66ce68f0102d68d5afbb97970de8ca503a52f2b033351ef26fc3cdc60db4711e",
+      "previous_sha256": "2e6e5c47bcfe52989baaf89a02425cd83d2790b488aeeea56de228b1dcaa850a",
+      "meta_sha256": "1578e347a639399c9a52a5781cc32f2d2e1f3a62857aab0474f1277453a50e6e",
+      "texture": "CAB-b162472e6e43e3e3d8cef5582d2f004d:8373551068376853463",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_common.bundle",
+          "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+          "path_id": "7027170908951735255",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 1332283,
+          "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+        },
+        "object_sha256": "cfa51853f6c5aaa48b2f77865200d09b4baaa63806b1179881266654b18487eb",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": 8373551068376853463
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 344.07611083984375,
+            "y": 0.07612049579620361,
+            "width": 337.8477783203125,
+            "height": 337.8477783203125
+          },
+          "textureRectOffset": {
+            "x": 1.0761204957962036,
+            "y": 1.0761204957962036
+          },
+          "atlasRectOffset": {
+            "x": 343.0,
+            "y": -1.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 513.0,
+            "z": 100.0,
+            "w": 169.0
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 67,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgLoad_Schedule",
+        "path": "Assets/Official/Home/UI/HangUpWindows/Image/UI/Common/Common_Atlas/ImgLoad_Schedule.asset",
+        "guid": "572e42731ce6f57c382e1aff3ac628f6",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 340.0,
+          "height": 340.0
+        },
+        "pivot": {
+          "x": 170.0,
+          "y": 170.0
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": 1.690000057220459,
+            "y": 0.5600000023841858
+          },
+          {
+            "x": 1.6699999570846558,
+            "y": -0.7200000286102295
+          },
+          {
+            "x": 1.690000057220459,
+            "y": -0.5299999713897705
+          },
+          {
+            "x": 1.3300000429153442,
+            "y": -0.15000000596046448
+          },
+          {
+            "x": 1.3200000524520874,
+            "y": 0.1599999964237213
+          },
+          {
+            "x": 1.2599999904632568,
+            "y": 0.4300000071525574
+          },
+          {
+            "x": 1.2300000190734863,
+            "y": 0.4699999988079071
+          },
+          {
+            "x": 1.2100000381469727,
+            "y": 1.3799999952316284
+          },
+          {
+            "x": 1.149999976158142,
+            "y": 0.6600000262260437
+          },
+          {
+            "x": 1.0099999904632568,
+            "y": 0.8700000047683716
+          },
+          {
+            "x": 0.9700000286102295,
+            "y": 1.6399999856948853
+          },
+          {
+            "x": 0.8700000047683716,
+            "y": 1.0099999904632568
+          },
+          {
+            "x": 0.6600000262260437,
+            "y": 1.149999976158142
+          },
+          {
+            "x": 0.6200000047683716,
+            "y": 1.690000057220459
+          },
+          {
+            "x": 0.550000011920929,
+            "y": 1.2100000381469727
+          },
+          {
+            "x": 0.1599999964237213,
+            "y": 1.3200000524520874
+          },
+          {
+            "x": 0.15000000596046448,
+            "y": 1.3300000429153442
+          },
+          {
+            "x": -0.1599999964237213,
+            "y": 1.3200000524520874
+          },
+          {
+            "x": -0.4300000071525574,
+            "y": 1.2599999904632568
+          },
+          {
+            "x": -0.7799999713897705,
+            "y": 1.690000057220459
+          },
+          {
+            "x": -0.6600000262260437,
+            "y": 1.149999976158142
+          },
+          {
+            "x": -0.8700000047683716,
+            "y": 1.0099999904632568
+          },
+          {
+            "x": -1.0099999904632568,
+            "y": 0.8700000047683716
+          },
+          {
+            "x": -1.1399999856948853,
+            "y": 0.6600000262260437
+          },
+          {
+            "x": -1.149999976158142,
+            "y": 1.5499999523162842
+          },
+          {
+            "x": -1.2699999809265137,
+            "y": 0.38999998569488525
+          },
+          {
+            "x": -1.3200000524520874,
+            "y": 0.1599999964237213
+          },
+          {
+            "x": -1.3300000429153442,
+            "y": 0.15000000596046448
+          },
+          {
+            "x": -1.690000057220459,
+            "y": 0.5799999833106995
+          },
+          {
+            "x": 1.3200000524520874,
+            "y": -0.1599999964237213
+          },
+          {
+            "x": 1.2699999809265137,
+            "y": -0.38999998569488525
+          },
+          {
+            "x": 1.1399999856948853,
+            "y": -0.6600000262260437
+          },
+          {
+            "x": 1.0099999904632568,
+            "y": -0.8700000047683716
+          },
+          {
+            "x": 0.949999988079071,
+            "y": -1.5399999618530273
+          },
+          {
+            "x": 0.8700000047683716,
+            "y": -1.0099999904632568
+          },
+          {
+            "x": 0.6700000166893005,
+            "y": -1.690000057220459
+          },
+          {
+            "x": 0.6600000262260437,
+            "y": -1.149999976158142
+          },
+          {
+            "x": 0.4300000071525574,
+            "y": -1.2599999904632568
+          },
+          {
+            "x": 0.1599999964237213,
+            "y": -1.3200000524520874
+          },
+          {
+            "x": -0.15000000596046448,
+            "y": -1.3300000429153442
+          },
+          {
+            "x": -0.550000011920929,
+            "y": -1.2100000381469727
+          },
+          {
+            "x": -0.1599999964237213,
+            "y": -1.3200000524520874
+          },
+          {
+            "x": -1.0199999809265137,
+            "y": -1.690000057220459
+          },
+          {
+            "x": -0.7400000095367432,
+            "y": -1.100000023841858
+          },
+          {
+            "x": -1.0099999904632568,
+            "y": -0.8600000143051147
+          },
+          {
+            "x": -1.149999976158142,
+            "y": -0.6600000262260437
+          },
+          {
+            "x": -1.2300000190734863,
+            "y": -0.4699999988079071
+          },
+          {
+            "x": -1.2599999904632568,
+            "y": -0.4300000071525574
+          },
+          {
+            "x": -1.3200000524520874,
+            "y": -0.1599999964237213
+          },
+          {
+            "x": -1.690000057220459,
+            "y": -0.6800000071525574
+          }
+        ],
+        "triangles": [
+          49,
+          28,
+          42,
+          48,
+          42,
+          28,
+          27,
+          48,
+          28,
+          47,
+          42,
+          48,
+          46,
+          42,
+          47,
+          45,
+          42,
+          46,
+          44,
+          42,
+          45,
+          43,
+          42,
+          44,
+          40,
+          42,
+          43,
+          35,
+          42,
+          40,
+          39,
+          35,
+          40,
+          41,
+          39,
+          40,
+          38,
+          35,
+          39,
+          37,
+          35,
+          38,
+          36,
+          35,
+          37,
+          34,
+          35,
+          36,
+          33,
+          35,
+          34,
+          32,
+          33,
+          34,
+          1,
+          33,
+          32,
+          31,
+          1,
+          32,
+          30,
+          1,
+          31,
+          29,
+          1,
+          30,
+          3,
+          1,
+          29,
+          28,
+          24,
+          27,
+          26,
+          27,
+          24,
+          25,
+          26,
+          24,
+          23,
+          25,
+          24,
+          19,
+          23,
+          24,
+          22,
+          23,
+          19,
+          21,
+          22,
+          19,
+          20,
+          21,
+          19,
+          18,
+          20,
+          19,
+          13,
+          18,
+          19,
+          17,
+          18,
+          13,
+          16,
+          17,
+          13,
+          15,
+          16,
+          13,
+          14,
+          15,
+          13,
+          12,
+          14,
+          13,
+          10,
+          12,
+          13,
+          11,
+          12,
+          10,
+          9,
+          11,
+          10,
+          7,
+          9,
+          10,
+          8,
+          9,
+          7,
+          6,
+          8,
+          7,
+          0,
+          6,
+          7,
+          5,
+          6,
+          0,
+          4,
+          5,
+          0,
+          3,
+          4,
+          0,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uv": [
+          {
+            "x": 0.3330078152939677,
+            "y": 0.10986328136641532
+          },
+          {
+            "x": 0.3320312479045242,
+            "y": 0.04736327985301614
+          },
+          {
+            "x": 0.3330078152939677,
+            "y": 0.05664062639698386
+          },
+          {
+            "x": 0.3154296895954758,
+            "y": 0.0751953122089617
+          },
+          {
+            "x": 0.3149414088111371,
+            "y": 0.09033203107537702
+          },
+          {
+            "x": 0.3120117182843387,
+            "y": 0.10351562534924597
+          },
+          {
+            "x": 0.3105468759313226,
+            "y": 0.10546874994179234
+          },
+          {
+            "x": 0.30957031436264515,
+            "y": 0.14990234351716936
+          },
+          {
+            "x": 0.3066406238358468,
+            "y": 0.11474609503056854
+          },
+          {
+            "x": 0.2998046870343387,
+            "y": 0.12500000023283064
+          },
+          {
+            "x": 0.29785156389698386,
+            "y": 0.16259765555150807
+          },
+          {
+            "x": 0.29296875023283064,
+            "y": 0.1318359370343387
+          },
+          {
+            "x": 0.28271484503056854,
+            "y": 0.13867187383584678
+          },
+          {
+            "x": 0.28076171898283064,
+            "y": 0.16503906529396772
+          },
+          {
+            "x": 0.2773437505820766,
+            "y": 0.14160156436264515
+          },
+          {
+            "x": 0.258300781075377,
+            "y": 0.14697265881113708
+          },
+          {
+            "x": 0.2578125002910383,
+            "y": 0.1474609395954758
+          },
+          {
+            "x": 0.24267578142462298,
+            "y": 0.14697265881113708
+          },
+          {
+            "x": 0.22949218715075403,
+            "y": 0.1440429682843387
+          },
+          {
+            "x": 0.21240234514698386,
+            "y": 0.16503906529396772
+          },
+          {
+            "x": 0.21826171746943146,
+            "y": 0.13867187383584678
+          },
+          {
+            "x": 0.20800781226716936,
+            "y": 0.1318359370343387
+          },
+          {
+            "x": 0.2011718754656613,
+            "y": 0.12500000023283064
+          },
+          {
+            "x": 0.19482421944849193,
+            "y": 0.11474609503056854
+          },
+          {
+            "x": 0.19433593866415322,
+            "y": 0.15820312267169356
+          },
+          {
+            "x": 0.18847656343132257,
+            "y": 0.10156249930150807
+          },
+          {
+            "x": 0.18603515368886292,
+            "y": 0.09033203107537702
+          },
+          {
+            "x": 0.1855468729045242,
+            "y": 0.0898437502910383
+          },
+          {
+            "x": 0.16796874720603228,
+            "y": 0.11083984293509275
+          },
+          {
+            "x": 0.3149414088111371,
+            "y": 0.07470703142462298
+          },
+          {
+            "x": 0.3124999990686774,
+            "y": 0.06347656319849193
+          },
+          {
+            "x": 0.30615234305150807,
+            "y": 0.05029296746943146
+          },
+          {
+            "x": 0.2998046870343387,
+            "y": 0.040039062267169356
+          },
+          {
+            "x": 0.2968749994179234,
+            "y": 0.007324220612645149
+          },
+          {
+            "x": 0.29296875023283064,
+            "y": 0.03320312546566129
+          },
+          {
+            "x": 0.28320312581490725,
+            "y": -2.7939677238464355e-09
+          },
+          {
+            "x": 0.28271484503056854,
+            "y": 0.02636718866415322
+          },
+          {
+            "x": 0.27148437534924597,
+            "y": 0.020996094215661287
+          },
+          {
+            "x": 0.258300781075377,
+            "y": 0.01806640368886292
+          },
+          {
+            "x": 0.2431640622089617,
+            "y": 0.017578122904524207
+          },
+          {
+            "x": 0.2236328119179234,
+            "y": 0.02343749813735485
+          },
+          {
+            "x": 0.24267578142462298,
+            "y": 0.01806640368886292
+          },
+          {
+            "x": 0.20068359468132257,
+            "y": -2.7939677238464355e-09
+          },
+          {
+            "x": 0.2143554682843387,
+            "y": 0.02880859258584678
+          },
+          {
+            "x": 0.2011718754656613,
+            "y": 0.04052734305150807
+          },
+          {
+            "x": 0.19433593866415322,
+            "y": 0.05029296746943146
+          },
+          {
+            "x": 0.19042968656867743,
+            "y": 0.05957031255820766
+          },
+          {
+            "x": 0.1889648442156613,
+            "y": 0.061523437150754035
+          },
+          {
+            "x": 0.18603515368886292,
+            "y": 0.07470703142462298
+          },
+          {
+            "x": 0.16796874720603228,
+            "y": 0.049316405900754035
+          }
+        ],
+        "physics_shapes": []
+      }
+    }
+  ],
+  "textures": [
+    {
+      "path": "unity/Assets/Official/Home/UI/CurrentImages/sactx-0-256x128-ASTC 6x6-OutputAddition_Atlas-19648e82-76969fbbe3.texture2d.asset",
+      "sha256": "0d655192283611c00a2f92a3ec93a6687d816f0309f6ea815b12917979e6b973",
+      "guid": "16fdda6cc86ddf41a121faf166e8fe81",
+      "identity": "CAB-e68cb7ebdee8f28d1b622e6c24a687db:-5441432817468598208",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_outputaddition.bundle",
+        "bundle_hash": "99de3da5cccb27be927ccfb5c87bbc66",
+        "path_id": "-5441432817468598208",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/99de3da5cccb27be927ccfb5c87bbc66.bundle",
+        "raw_size": 438476,
+        "raw_sha256": "789bf8cf9224f31d1c50eed938c20f5f7e51a17bc490ca14d2e9fbbbd421bd96"
+      },
+      "object_sha256": "e91d88f5260478572e72e53b502d19105b701cefa6b512a415c1084472cbdaa2",
+      "original_fields": {
+        "m_Name": "sactx-0-256x128-ASTC 6x6-OutputAddition_Atlas-19648e82",
+        "m_ForcedFallbackFormat": 4,
+        "m_DownscaleFallback": false,
+        "m_IsAlphaChannelOptional": false,
+        "m_Width": 256,
+        "m_Height": 128,
+        "m_CompleteImageSize": 15136,
+        "m_MipsStripped": 0,
+        "m_TextureFormat": 50,
+        "m_MipCount": 1,
+        "m_IsReadable": false,
+        "m_IsPreProcessed": false,
+        "m_IgnoreMipmapLimit": false,
+        "m_MipmapLimitGroupName": "",
+        "m_StreamingMipmaps": false,
+        "m_StreamingMipmapsPriority": 0,
+        "m_ImageCount": 1,
+        "m_TextureDimension": 2,
+        "m_TextureSettings": {
+          "m_FilterMode": 1,
+          "m_Aniso": 1,
+          "m_MipBias": 0.0,
+          "m_WrapU": 1,
+          "m_WrapV": 1,
+          "m_WrapW": 1
+        },
+        "m_LightmapFormat": 0,
+        "m_ColorSpace": 1,
+        "m_PlatformBlob": [],
+        "m_StreamData": {
+          "offset": 174080,
+          "size": 15136,
+          "path": "archive:/CAB-e68cb7ebdee8f28d1b622e6c24a687db/CAB-e68cb7ebdee8f28d1b622e6c24a687db.resS"
+        }
+      },
+      "encoded_sha256": "eeb1c3a8693901de5b9cd8779d3376c8b6fdbdd4077fa0b0b48383beb060d2d9",
+      "pixels_sha256": "0f7002a6b7b505c9480f5dc74ba99f265dfc88b0862102481e5aef905fc01609",
+      "mips": [
+        {
+          "level": 0,
+          "width": 256,
+          "height": 128,
+          "astc_offset": 0,
+          "astc_size": 15136,
+          "astc_sha256": "eeb1c3a8693901de5b9cd8779d3376c8b6fdbdd4077fa0b0b48383beb060d2d9",
+          "rgba_offset": 0,
+          "rgba_size": 131072,
+          "rgba_sha256": "0f7002a6b7b505c9480f5dc74ba99f265dfc88b0862102481e5aef905fc01609"
+        }
+      ],
+      "profile": "LDR_SRGB",
+      "format": 4
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/CurrentImages/sactx-0-2048x1024-ASTC 6x6-Common2_Atlas-ff2f2c50-d64e7abbd8.texture2d.asset",
+      "sha256": "8b78be1858b8133fc3c2b04778ac652757edf61ed712638ea517c5956275f070",
+      "guid": "98289100ac08661f7433ce025f1a62c9",
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:7156034100685763919",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "7156034100685763919",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "ecdc8da21e962878097a69b502d440ad17b661dc7d1e6c3b5d4d2dbf1c825219",
+      "original_fields": {
+        "m_Name": "sactx-0-2048x1024-ASTC 6x6-Common2_Atlas-ff2f2c50",
+        "m_ForcedFallbackFormat": 4,
+        "m_DownscaleFallback": false,
+        "m_IsAlphaChannelOptional": false,
+        "m_Width": 2048,
+        "m_Height": 1024,
+        "m_CompleteImageSize": 935712,
+        "m_MipsStripped": 0,
+        "m_TextureFormat": 50,
+        "m_MipCount": 1,
+        "m_IsReadable": false,
+        "m_IsPreProcessed": false,
+        "m_IgnoreMipmapLimit": false,
+        "m_MipmapLimitGroupName": "",
+        "m_StreamingMipmaps": false,
+        "m_StreamingMipmapsPriority": 0,
+        "m_ImageCount": 1,
+        "m_TextureDimension": 2,
+        "m_TextureSettings": {
+          "m_FilterMode": 1,
+          "m_Aniso": 1,
+          "m_MipBias": 0.0,
+          "m_WrapU": 1,
+          "m_WrapV": 1,
+          "m_WrapW": 1
+        },
+        "m_LightmapFormat": 0,
+        "m_ColorSpace": 1,
+        "m_PlatformBlob": [],
+        "m_StreamData": {
+          "offset": 2434976,
+          "size": 935712,
+          "path": "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d.resS"
+        }
+      },
+      "encoded_sha256": "a2e808f6a819541c9900892d7abdeb295b2e78493d7fce2d8923d131435b32e1",
+      "pixels_sha256": "f42d53a4e79aa2cf660e805978ac0c82f3bf4668084b1a42224968cb688df2d8",
+      "mips": [
+        {
+          "level": 0,
+          "width": 2048,
+          "height": 1024,
+          "astc_offset": 0,
+          "astc_size": 935712,
+          "astc_sha256": "a2e808f6a819541c9900892d7abdeb295b2e78493d7fce2d8923d131435b32e1",
+          "rgba_offset": 0,
+          "rgba_size": 8388608,
+          "rgba_sha256": "f42d53a4e79aa2cf660e805978ac0c82f3bf4668084b1a42224968cb688df2d8"
+        }
+      ],
+      "profile": "LDR_SRGB",
+      "format": 4
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/HangUpWindows/Converted/5ecba92b8aeda9eb.asset",
+      "sha256": "7d5490282122276c7acf4f7325316179a5c354e67933ccdaac1f508127c830e4",
+      "guid": "57baeb370159ddc8814306d6bd44a6f9",
+      "identity": "CAB-c3302b62e74a830ef3dd1c4fceb8cf9b:-402780250662748235",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_furniture.bundle",
+        "bundle_hash": "1b73c570f715869a0af668116a4cdbf4",
+        "path_id": "-402780250662748235",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/1b73c570f715869a0af668116a4cdbf4.bundle",
+        "raw_size": 560738,
+        "raw_sha256": "95e0e618424350ca081b9d8a0bc9485ae5eef247a50749b6732bc251abe4ea33"
+      },
+      "object_sha256": "682f477c83a57a02cbafe0483842ee7d020b6f2599e08e700e5f69fd58378a4a",
+      "previous_sha256": "7d5490282122276c7acf4f7325316179a5c354e67933ccdaac1f508127c830e4",
+      "meta_sha256": "98be1255239224e711b75574b0d625ca381508cdac6d11bc804c5fb9688c48e9",
+      "original_fields": {
+        "m_Name": "sactx-0-512x512-ASTC 6x6-Furniture_Atlas-0f7373e6",
+        "m_ForcedFallbackFormat": 4,
+        "m_DownscaleFallback": false,
+        "m_IsAlphaChannelOptional": false,
+        "m_Width": 512,
+        "m_Height": 512,
+        "m_CompleteImageSize": 118336,
+        "m_MipsStripped": 0,
+        "m_TextureFormat": 50,
+        "m_MipCount": 1,
+        "m_IsReadable": false,
+        "m_IsPreProcessed": false,
+        "m_IgnoreMipmapLimit": false,
+        "m_MipmapLimitGroupName": "",
+        "m_StreamingMipmaps": false,
+        "m_StreamingMipmapsPriority": 0,
+        "m_ImageCount": 1,
+        "m_TextureDimension": 2,
+        "m_TextureSettings": {
+          "m_FilterMode": 1,
+          "m_Aniso": 1,
+          "m_MipBias": 0.0,
+          "m_WrapU": 1,
+          "m_WrapV": 1,
+          "m_WrapW": 1
+        },
+        "m_LightmapFormat": 0,
+        "m_ColorSpace": 1,
+        "m_PlatformBlob": [],
+        "m_StreamData": {
+          "offset": 174720,
+          "size": 118336,
+          "path": "archive:/CAB-c3302b62e74a830ef3dd1c4fceb8cf9b/CAB-c3302b62e74a830ef3dd1c4fceb8cf9b.resS"
+        }
+      },
+      "encoded_sha256": "7e7f2509e04a87b501dc39f253d2eb176d66bbdfe2c1cd92be2d76ce2b1d134d",
+      "pixels_sha256": "82f5b290dfb77b8f71b05435186d6ad5dcf02d05771f525ff4bdef7b8a280441",
+      "mips": [
+        {
+          "level": 0,
+          "width": 512,
+          "height": 512,
+          "astc_offset": 0,
+          "astc_size": 118336,
+          "astc_sha256": "7e7f2509e04a87b501dc39f253d2eb176d66bbdfe2c1cd92be2d76ce2b1d134d",
+          "rgba_offset": 0,
+          "rgba_size": 1048576,
+          "rgba_sha256": "82f5b290dfb77b8f71b05435186d6ad5dcf02d05771f525ff4bdef7b8a280441"
+        }
+      ],
+      "profile": "LDR_SRGB",
+      "format": 4
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/CurrentImages/sactx-0-2048x2048-ASTC 6x6-Common_Atlas-a05f9d6f-78ac756e57.texture2d.asset",
+      "sha256": "1406cefa788b98f9adaba935485d067084b718be62d3b527fb26487e9fafde1a",
+      "guid": "50568b8f04445bf7e76a90367345ada5",
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:8373551068376853463",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "8373551068376853463",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "474a39d0cd480e17a20181ca0a87b2030b1416a52da97cc9bb9ef42d5bda5759",
+      "original_fields": {
+        "m_Name": "sactx-0-2048x2048-ASTC 6x6-Common_Atlas-a05f9d6f",
+        "m_ForcedFallbackFormat": 4,
+        "m_DownscaleFallback": false,
+        "m_IsAlphaChannelOptional": false,
+        "m_Width": 2048,
+        "m_Height": 2048,
+        "m_CompleteImageSize": 1871424,
+        "m_MipsStripped": 0,
+        "m_TextureFormat": 50,
+        "m_MipCount": 1,
+        "m_IsReadable": false,
+        "m_IsPreProcessed": false,
+        "m_IgnoreMipmapLimit": false,
+        "m_MipmapLimitGroupName": "",
+        "m_StreamingMipmaps": false,
+        "m_StreamingMipmapsPriority": 0,
+        "m_ImageCount": 1,
+        "m_TextureDimension": 2,
+        "m_TextureSettings": {
+          "m_FilterMode": 1,
+          "m_Aniso": 1,
+          "m_MipBias": 0.0,
+          "m_WrapU": 1,
+          "m_WrapV": 1,
+          "m_WrapW": 1
+        },
+        "m_LightmapFormat": 0,
+        "m_ColorSpace": 1,
+        "m_PlatformBlob": [],
+        "m_StreamData": {
+          "offset": 3371168,
+          "size": 1871424,
+          "path": "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d.resS"
+        }
+      },
+      "encoded_sha256": "0c3b8591165ccbbea136624f1a51c6b14c623f6c8f66c016fb7570bd63476887",
+      "pixels_sha256": "7bd95fab0f346b1f36231d21ed22e69b1ddb7316144e5674c98d54b71c8ebb1f",
+      "mips": [
+        {
+          "level": 0,
+          "width": 2048,
+          "height": 2048,
+          "astc_offset": 0,
+          "astc_size": 1871424,
+          "astc_sha256": "0c3b8591165ccbbea136624f1a51c6b14c623f6c8f66c016fb7570bd63476887",
+          "rgba_offset": 0,
+          "rgba_size": 16777216,
+          "rgba_sha256": "7bd95fab0f346b1f36231d21ed22e69b1ddb7316144e5674c98d54b71c8ebb1f"
+        }
+      ],
+      "profile": "LDR_SRGB",
+      "format": 4
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Home/UI/CurrentImages/sactx-0-256x128-ASTC 6x6-OutputAddition_Atlas-19648e82-76969fbbe3.texture2d.asset",
+      "previous_sha256": "0d655192283611c00a2f92a3ec93a6687d816f0309f6ea815b12917979e6b973",
+      "sha256": "0d655192283611c00a2f92a3ec93a6687d816f0309f6ea815b12917979e6b973",
+      "meta_sha256": "a74a8f4e86e880b281f81cb7c89ddb9ecc4f5b32d670d4330cad052a84f2139b"
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/CurrentImages/sactx-0-256x128-ASTC 6x6-OutputAddition_Atlas-19648e82-76969fbbe3.texture2d.asset.meta",
+      "previous_sha256": "a74a8f4e86e880b281f81cb7c89ddb9ecc4f5b32d670d4330cad052a84f2139b",
+      "sha256": "a74a8f4e86e880b281f81cb7c89ddb9ecc4f5b32d670d4330cad052a84f2139b",
+      "meta_sha256": null
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/HangUpWindows/Image/UI/OutputAddition/OutputAddition_Atlas/Img_OutputAddition_Frame01_Split05.asset",
+      "previous_sha256": "b9727d747cf411a00ec9eaafc81edba4c2fa937ce6d68f1595c86510a91e7d95",
+      "sha256": "7339400b66da92d3c5054cac1b31933bfc13828bdbcafd03ca75425e4d655904",
+      "meta_sha256": "8cc3b4fbb0d0edd3d4fe1394a2871d4917dd34e89b5441144bac8c1132cf4e80"
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/CurrentImages/sactx-0-2048x1024-ASTC 6x6-Common2_Atlas-ff2f2c50-d64e7abbd8.texture2d.asset",
+      "previous_sha256": "8b78be1858b8133fc3c2b04778ac652757edf61ed712638ea517c5956275f070",
+      "sha256": "8b78be1858b8133fc3c2b04778ac652757edf61ed712638ea517c5956275f070",
+      "meta_sha256": "f1396a27736948355dd25cdd2e687bcae52811817f36ef700f0554968357f9a2"
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/CurrentImages/sactx-0-2048x1024-ASTC 6x6-Common2_Atlas-ff2f2c50-d64e7abbd8.texture2d.asset.meta",
+      "previous_sha256": "f1396a27736948355dd25cdd2e687bcae52811817f36ef700f0554968357f9a2",
+      "sha256": "f1396a27736948355dd25cdd2e687bcae52811817f36ef700f0554968357f9a2",
+      "meta_sha256": null
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/HangUpWindows/Image/UI/Common/Common_Atlas/ImgLightElement_0.asset",
+      "previous_sha256": "bd32834d7d1384c0f815e5c38b86f33b12e98ebc5edbaa504b4311ed54b9299a",
+      "sha256": "5f2719f854bede26fe7da745891746f1a24926b96e647f2c4d0d806728ef25f5",
+      "meta_sha256": "f9ee9ebe619f7bec802ec878e8b1205a4412e1ee83e23759c299aca029cfd0ed"
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/HangUpWindows/Image/UI/OutputAddition/OutputAddition_Atlas/Img_OutputAddition_Frame01_Split01.asset",
+      "previous_sha256": "bc90707bd410241300fa26663351e89a48bbb3cbea7fcffc7d7915dccf51d679",
+      "sha256": "4aa78677ed56a956b633f440f385c19c55fb9c5943d8ac81697e4f4e6190cd3f",
+      "meta_sha256": "337c6d850e9bb2f2966eea3eaeb96fb82d0b0ad7092923dae51466154dd9be6a"
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/HangUpWindows/Image/UI/OutputAddition/OutputAddition_Atlas/Img_OutputAddition_Frame01_Split03.asset",
+      "previous_sha256": "a85f772055a4d1d1575cf5a047eb84dd0e80c35ada9cf0cdcb94767f689225ba",
+      "sha256": "a452c12b07729bfeb1ecc7bcab2cde653eecba4f7b27da2580d72b580367fc70",
+      "meta_sha256": "50bf1c3171563be51275bc51690e997b5381d31c6f41c30650caa86c77cf4860"
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/HangUpWindows/Image/UI/OutputAddition/OutputAddition_Atlas/Img_OutputAddition_Frame01_Split02_Single.asset",
+      "previous_sha256": "233f18b4c738d72244233e227f73b0cf540ce89bff8173a5f37f1ccc36bc60e1",
+      "sha256": "5b4baa66e6d93590d4d09ac287ca4c8a409469c284e56591f2e4c741319080e5",
+      "meta_sha256": "bcda2301865caba444bbcf1b8f9573fb18be2cf1064f3c63e2305b2cdba6913e"
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/HangUpWindows/Image/UI/OutputAddition/OutputAddition_Atlas/Img_OutputAddition_Frame01_Split04.asset",
+      "previous_sha256": "397272792cd7efdcd304b41ef06edb295527e3c92df4472a3bf06b8b49bbe818",
+      "sha256": "34a607413b2ec7e68d9a542762d14a2b949be7065f1bdc85cf19fd32158ecb85",
+      "meta_sha256": "cf5b36959dae1f386d1bdca85c4714ee6cb9de5267b81ad56d17fcc9b9ba70ee"
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/HangUpWindows/Converted/5ecba92b8aeda9eb.asset",
+      "previous_sha256": "7d5490282122276c7acf4f7325316179a5c354e67933ccdaac1f508127c830e4",
+      "sha256": "7d5490282122276c7acf4f7325316179a5c354e67933ccdaac1f508127c830e4",
+      "meta_sha256": "98be1255239224e711b75574b0d625ca381508cdac6d11bc804c5fb9688c48e9"
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/HangUpWindows/Image/UI/Furniture/Furniture_Atlas/ImgArrow.asset",
+      "previous_sha256": "03438e893d851426f1b9a1c06637bbd4092b5ee69e317ebe8114ec99dd8a5fd6",
+      "sha256": "33b1584a65f1bb1a09039b4db9bc4c49df56b0fd41f31ff8b16e14aae5d020d3",
+      "meta_sha256": "cf4a428d5c443d34b97a0c74a4a44f074be34bff199deebeea2017e42f72ea07"
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/HangUpWindows/Image/UI/Furniture/Furniture_Atlas/ImgSchedule_Figure.asset",
+      "previous_sha256": "aed747bfa7f5c11d54a6190a0e4ce32e0f8d70a5ab1ba35bda7ab35cb5b654a4",
+      "sha256": "f116ff0ae64d0067fd5b63f36a1d6509d4858f24b26b444ac2d8b921f48b0870",
+      "meta_sha256": "11e76cb61c1b8dae8b3ae8fd7e49c80b31ee219c2ceca75d35698e5a172baac6"
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/CurrentImages/sactx-0-2048x2048-ASTC 6x6-Common_Atlas-a05f9d6f-78ac756e57.texture2d.asset",
+      "previous_sha256": "1406cefa788b98f9adaba935485d067084b718be62d3b527fb26487e9fafde1a",
+      "sha256": "1406cefa788b98f9adaba935485d067084b718be62d3b527fb26487e9fafde1a",
+      "meta_sha256": "3472275cbf92b6c0762f6307e5a03346f8ffe6d7e5f8fcb62b0a5536aafabd67"
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/CurrentImages/sactx-0-2048x2048-ASTC 6x6-Common_Atlas-a05f9d6f-78ac756e57.texture2d.asset.meta",
+      "previous_sha256": "3472275cbf92b6c0762f6307e5a03346f8ffe6d7e5f8fcb62b0a5536aafabd67",
+      "sha256": "3472275cbf92b6c0762f6307e5a03346f8ffe6d7e5f8fcb62b0a5536aafabd67",
+      "meta_sha256": null
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/HangUpWindows/Image/UI/Common/Common_Atlas/ImgBg_Schedule.asset",
+      "previous_sha256": "7afe32531d286b32a97d07e53b7ffa93fb51e1bd2def8d1dd2bbc3068a9e470b",
+      "sha256": "55983bbfbc460e123dfa0c183072c14d280b23c637a074d9cf7ffacfbd5eb528",
+      "meta_sha256": "4411b9aa019c71330aa07c18281200a3cca2e67869a017d3d472005d3d599571"
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/HangUpWindows/Image/UI/Common/Common_Atlas/ImgLoad_Schedule.asset",
+      "previous_sha256": "2e6e5c47bcfe52989baaf89a02425cd83d2790b488aeeea56de228b1dcaa850a",
+      "sha256": "30bacc54e95abcad7058e9c6c62d2c5807d8c55f68f9b73427d076e0b35cccc5",
+      "meta_sha256": "1578e347a639399c9a52a5781cc32f2d2e1f3a62857aab0474f1277453a50e6e"
+    }
+  ]
+}
