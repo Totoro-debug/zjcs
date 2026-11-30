@@ -40,7 +40,6 @@ namespace Zjcs.Offline.HomeCurrencyUI
             public Coroutine Preparation;
             public Action<GameObject> InitializeAfterActivation;
             public FontAssetFontService Fonts;
-            public Canvas StackingOwner;
             public bool Closing;
         }
 
@@ -141,12 +140,12 @@ namespace Zjcs.Offline.HomeCurrencyUI
             =>Popup(prefab,localize,null,initialize);
 
         public GameObject Popup(GameObject prefab, Func<string, string> localize, Action<GameObject> bindBeforeActivation,
-            Action<GameObject> initialize, Canvas stackingOwner = null)
+            Action<GameObject> initialize)
             => Create(prefab, root => {
                 if (localize != null)
                     foreach (var text in root.GetComponentsInChildren<WorldMultiLanguageText>(true)) text.Localizer = localize;
                 bindBeforeActivation?.Invoke(root);
-            }, initialize ?? throw new ArgumentNullException(nameof(initialize)), true, stackingOwner);
+            }, initialize ?? throw new ArgumentNullException(nameof(initialize)), true);
 
         private IDisposable Register(GameObject root) => OfflineUiBindingModule.Register(root.transform,
             new OfflineUiBindings {
@@ -190,10 +189,10 @@ namespace Zjcs.Offline.HomeCurrencyUI
             foreach (var pay in root.GetComponentsInChildren<PayMoneyChangeDialog>(true)) pay.Services = services;
         }
 
-        private GameObject Create(GameObject prefab, Action<GameObject> initialize, Action<GameObject> afterActivation = null, bool isolatedFonts = false, Canvas stackingOwner = null)
+        private GameObject Create(GameObject prefab, Action<GameObject> initialize, Action<GameObject> afterActivation = null, bool isolatedFonts = false)
         {
             if (disposed) throw new ObjectDisposedException(nameof(OfflineHomeCurrencyWindows));
-            var window = new Window { InitializeAfterActivation = afterActivation, StackingOwner = stackingOwner };
+            var window = new Window { InitializeAfterActivation = afterActivation };
             windows.Add(window);
             try
             {
@@ -233,11 +232,6 @@ namespace Zjcs.Offline.HomeCurrencyUI
             {
                 shown.OnShowing -= showing;
                 HomeNativeWindowOrder.Show(bindings.Canvas, shown);
-                // A formal main panel may own a separate root Canvas (the
-                // character scaler does). Its child dialog still stacks above
-                // that operator before the original mask is attached.
-                if (window.StackingOwner && shown.Canvas.sortingOrder <= window.StackingOwner.sortingOrder)
-                    shown.SetCanvasSortingOrder(window.StackingOwner.sortingOrder + 10);
                 currentSortingOrder = shown.Canvas.sortingOrder;
                 mask.AttachToWindow(shown);
             };
