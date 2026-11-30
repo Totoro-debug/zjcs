@@ -43,7 +43,7 @@
 
 ### 四阶职业：掌控者（Rank=4，Profession=17）
 
-[真言祝福](../../assets/reference/battle-animation/sage-blessing-current-status-graphs-source-manifest.json)与[暗星降临](../../assets/reference/battle-animation/sage-dark-star-current-status-graphs-source-manifest.json)的状态资源使用固定当前来源，通过原生管理引用加载视图，演出依赖以当前官方配置为准。各技能的规则与 Windows 交付范围见对应条目。
+[真言祝福](../../assets/reference/battle-animation/sage-blessing-current-status-graphs-source-manifest.json)、[暗星降临](../../assets/reference/battle-animation/sage-dark-star-current-status-graphs-source-manifest.json)与[幻光秘策](../../assets/reference/battle-animation/sage-overflow-shield-current-graphs-source-manifest.json)的状态资源使用固定当前来源，通过原生管理引用加载视图，演出依赖以当前官方配置为准。各技能的规则与 Windows 交付范围见对应条目。
 
 | 技能类型 | 技能 ID | 技能名 | 技能品质 | 冷却时间 | 技能描述 | 特殊词条 | 来源 | 是否完成 | 实现要点 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
