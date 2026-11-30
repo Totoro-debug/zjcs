@@ -3545,25 +3545,38 @@
   "format_validation": {
     "fixture": {
       "path": "scripts/fixtures/current_conqueror_graph_validation.cs",
-      "sha256": "37392cf50d3e6e468c1a046d7d0cc22cac0dab59fa3fa4a25d7b6cd976afb06f"
+      "sha256": "10fe4a3cf51ff50c51698a8a4205c3a3a990e8c27f83caa622faa8369d295d58"
     },
     "preparation": {
       "path": "scripts/prepare_current_conqueror_graph_validation.py",
-      "sha256": "0c074354937c9bd5e31b3f65abc14bd83bf1c3f4a84afa9accb88935304b6536"
+      "sha256": "2ec78bd6462e78da0a3899e72d7d7180098e9a6e83c5ff0fe6eb25f9db09a82b"
     },
-    "mode": "Unity Editor PlayMode, production managed status views and native playable dependencies, D3D11 offscreen render",
+    "prepared_fixture_sha256": "676458e5b7275da7473b8eea8dec5ac5fe5565424dac78a62f50b357b27507a4",
+    "parameters": {
+      "id": 24235,
+      "resource": "Combat/ConquerorGraphs/Prefabs/EcEntity/Fight/FightSkill/24235/24235"
+    },
+    "mode": "Unity Editor PlayMode across real frame boundaries, production managed status views and native playable dependencies, D3D11 offscreen render",
     "checks": [
       "typed managed registry deserialization",
-      "native particle playback",
+      "delayed native sequence and particle playback",
       "forbid and resume",
       "unload and end"
     ],
+    "shader_program_validation": {
+      "compiled_shader": {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/ConquerorGraph_Noise_Mask_Pro_0.shader",
+        "sha256": "99e7578b7c355f2d1d87f8af00d014ea001b8b56dc3d65633cdf1d05cf16acca"
+      },
+      "windows_gpu_stages": 1088,
+      "result": "passed; all original keyword combinations and both GPU stages, validated separately from the PlayMode fixture"
+    },
     "result": {
       "passed": true,
       "visiblePixels": 12001,
       "startedPlayables": 4
     },
-    "render_sha256": "f84017f3ee91e591abfc0db65f559aae67fa8bcbdf2c797baeb3f4404c26934e",
+    "render_sha256": "f24038b46bce0a74ca26118c770c21f6a41e69a9a1d3fef61d3932ac7f521773",
     "limits": [
       "This fixture does not validate skill cultivation, battle settlement or Windows Player save replay."
     ]

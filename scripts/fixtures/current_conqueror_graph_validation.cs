@@ -20,6 +20,8 @@ using Zjcs.Offline.BattleNativePlayables;
 public static class CurrentConquerorGraphValidation
 {
     private const string PendingKey="CurrentConquerorGraphValidation.Pending";
+    private static IEnumerator running;
+    private static double deadline;
     [InitializeOnLoadMethod]
     private static void ResumeAfterDomainReload()
     {
@@ -80,8 +82,27 @@ public static class CurrentConquerorGraphValidation
         SessionState.SetBool(PendingKey,false);
         string work=Path.GetFullPath(Path.Combine(Application.dataPath,"../.."));
         File.Delete(Path.Combine(work,"conqueror-result.json"));
+        running=Steps(work);
+        deadline=EditorApplication.timeSinceStartup+120;
+        EditorApplication.update+=Advance;
+    }
+    private static void Advance()
+    {
         try
         {
+            if(EditorApplication.timeSinceStartup>deadline)throw new TimeoutException("Status graph fixture did not finish");
+            if(running.MoveNext())return;
+            EditorApplication.update-=Advance;running=null;EditorApplication.Exit(0);
+        }
+        catch(Exception exception)
+        {
+            EditorApplication.update-=Advance;
+            (running as IDisposable)?.Dispose();running=null;
+            Debug.LogException(exception);EditorApplication.Exit(1);
+        }
+    }
+    private static IEnumerator Steps(string work)
+    {
             var prefab=Resources.Load<GameObject>("Combat/ConquerorGraphs/Prefabs/EcEntity/Fight/FightSkill/24235/24235");
             if (!prefab) throw new Exception("Current status resource is missing");
             var host=new GameObject("Conqueror validation"); host.SetActive(false);
@@ -104,7 +125,11 @@ public static class CurrentConquerorGraphValidation
                 var shell=instance.GetComponent<MyFightStatus>();shell.Bind(context,scope);
                 view.MyPlayableManager=scope;((IECView)view).Init(new Bridge { GameObject=driver.gameObject,Driver=driver });
                 shell.OnStart(true);((IECView)view).Load(data,false);
-                for(int i=0;i<5;i++){scope.Tick(0.02f);scope.LateTick();}
+                // The original playable skips time advancement on its initial
+                // Unity frame. Delayed children must cross real frame boundaries.
+                int initialFrame=Time.frameCount;
+                while(Time.frameCount==initialFrame)yield return null;
+                for(int i=0;i<30;i++){scope.Tick(0.02f);scope.LateTick();yield return null;}
                 if(started==0)throw new Exception("Current status did not start its original playable");
                 var particles=scope.PlayableSlot.GetComponentsInChildren<ParticleSystem>(true);
                 if(particles.Length==0)throw new Exception("Native particle hierarchy did not instantiate");
@@ -141,8 +166,6 @@ public static class CurrentConquerorGraphValidation
                 File.WriteAllText(Path.Combine(work,"conqueror-result.json"),"{\"passed\":true,\"visiblePixels\":"+visible+",\"startedPlayables\":"+started+"}");
             }
             UnityEngine.Object.DestroyImmediate(host);UnityEngine.Object.DestroyImmediate(unit);
-            EditorApplication.Exit(0);
-        }
-        catch(Exception exception){Debug.LogException(exception);EditorApplication.Exit(1);}
+            yield return null;
     }
 }

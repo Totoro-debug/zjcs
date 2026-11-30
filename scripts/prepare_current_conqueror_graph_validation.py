@@ -10,7 +10,7 @@ from validation_workspace import validation_root
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def prepare(work):
+def prepare(work, catalog_name='conqueror-current-graphs'):
     work = work.resolve()
     if work.parent != validation_root() or not (work / '.zjcs-validation.json').is_file():
         raise ValueError('Use a workspace created by New-ZjcsValidationWorkspace')
@@ -28,16 +28,26 @@ def prepare(work):
     selected = stage_runtime_modules(project, unity / 'Assets/Game/Runtime', (
         'Zjcs.Official.BattleStatusPlayables', 'Zjcs.Official.BattleGridItemEntities',
         'Zjcs.Official.EntityViews', 'Zjcs.Offline.BattleNativePlayables'))
-    receipt = json.loads((ROOT / 'assets/reference/battle-animation/'
-                         'conqueror-current-graphs-source-manifest.json').read_bytes())
+    receipt = json.loads((ROOT / 'assets/reference/battle-animation' /
+                         (catalog_name + '-source-manifest.json')).read_bytes())
     for row in receipt['outputs']:
         path = Path(row['path'])
         if path.parts[0] != 'unity':
             raise ValueError('Unexpected graph output outside Unity: ' + row['path'])
         copy(ROOT / path, project / path.relative_to('unity'))
     editor = project / 'Assets/Editor'
-    copy(ROOT / 'scripts/fixtures/current_conqueror_graph_validation.cs',
-         editor / 'CurrentConquerorGraphValidation.cs')
+    editor.mkdir(parents=True, exist_ok=True)
+    catalog = json.loads((unity / 'Assets/Game/Resources/Combat' / (catalog_name + '.json')).read_bytes())
+    if len(catalog['graphs']) != 1:
+        raise ValueError('This fixture requires exactly one status graph')
+    graph = catalog['graphs'][0]
+    fixture = (ROOT / 'scripts/fixtures/current_conqueror_graph_validation.cs').read_text('utf-8-sig')
+    resource = 'Combat/ConquerorGraphs/Prefabs/EcEntity/Fight/FightSkill/24235/24235'
+    if fixture.count(resource) != 1 or fixture.count('ClassId => 24235;') != 1:
+        raise ValueError('Review changed status fixture parameters')
+    fixture = fixture.replace(resource, graph['resource']).replace('ClassId => 24235;',
+        'ClassId => ' + str(int(graph['id'])) + ';')
+    (editor / 'CurrentConquerorGraphValidation.cs').write_text(fixture, encoding='utf-8')
     # The full-project menu command depends on ProjectTools; the fixture keeps
     # the actual shader filter and only disconnects that unrelated menu entry.
     source = (unity / 'Assets/Game/Editor/OfficialSparseShaderVariants.cs').read_text('utf-8-sig')
@@ -47,6 +57,42 @@ def prepare(work):
     source = source.replace(old, 'throw new InvalidOperationException('
                             '"Full-project validation is outside this isolated fixture");')
     (editor / 'OfficialSparseShaderVariants.cs').write_text(source, encoding='utf-8')
+    shader_paths = [row['path'] for row in receipt['outputs'] if row['path'].endswith('.shader')]
+    if len(shader_paths) != len(receipt['shaders']) or len(shader_paths) > 1:
+        raise ValueError('Review shader mapping for this status fixture')
+    entries, stages = [], 0
+    for path, shader in zip(shader_paths, receipt['shaders']):
+        conversion = json.loads((ROOT / shader['conversion']['path']).read_bytes())
+        passes = {}
+        for program in conversion['programs']:
+            passes.setdefault(program['pass_index'], set()).add(tuple(sorted(program['keywords'])))
+        domains = list(passes.values())
+        if not domains or any(domain != domains[0] for domain in domains):
+            raise ValueError('Review status shader programs with different pass domains')
+        entries.append('[' + json.dumps(Path(path).relative_to('unity').as_posix()) + '] = '
+                       + str(len(domains[0])))
+        stages += len(domains) * len(domains[0]) * 2
+    (editor / 'CurrentStatusGraphValidation.cs').write_text('''using System;
+using System.Collections.Generic;
+using System.Reflection;
+using UnityEditor;
+using UnityEngine;
+public static class CurrentStatusGraphValidation
+{
+    public static void Run()
+    {
+        try
+        {
+            var programs = new Dictionary<string, int> { ''' + ', '.join(entries) + ''' };
+            typeof(Zjcs.Editor.OfficialSparseShaderVariants).GetMethod("ValidatePrograms",
+                BindingFlags.Static | BindingFlags.NonPublic).Invoke(null,
+                new object[] { programs, ''' + str(stages) + ''', false });
+            CurrentConquerorGraphValidation.Run();
+        }
+        catch(Exception exception) { Debug.LogException(exception); EditorApplication.Exit(1); }
+    }
+}
+''', encoding='utf-8')
     references = sorted(selected) + ['Unity.RenderPipelines.Universal.Runtime',
                                       'Unity.RenderPipelines.Core.Runtime']
     (editor / 'ConquerorCheck.asmdef').write_text(json.dumps(dict(name='ConquerorCheck',
@@ -56,4 +102,8 @@ def prepare(work):
 
 
 if __name__ == '__main__':
-    print(prepare(Path(os.environ['ZJCS_VALIDATION_DIR'])))
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--catalog', default='conqueror-current-graphs')
+    args = parser.parse_args()
+    print(prepare(Path(os.environ['ZJCS_VALIDATION_DIR']), args.catalog))

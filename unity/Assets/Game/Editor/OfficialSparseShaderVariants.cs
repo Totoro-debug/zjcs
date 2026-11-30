@@ -48,7 +48,7 @@ namespace Zjcs.Editor
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/ConquerorSkillGraph_Noise_Mask_Pro.shader"] = 260,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/ConquerorPassiveSkillGraph_Noise_Mask_Pro.shader"] = 260,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/DarkStatus_Noise_Mask_Pro_0.shader"] = 260,
-            ["Assets/Game/Runtime/Presentation/Combat/Shaders/FearGraph_Noise_Mask_Pro.shader"] = 260,
+            ["Assets/Game/Runtime/Presentation/Combat/Shaders/FearGraph_Noise_Mask_Pro_0.shader"] = 272,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/FirstPromotionStatus_Noise_Mask_Pro_0.shader"] = 260,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/FirstPromotionStatus_SpriteSequence.shader"] = 4,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/GroundEffectNoiseMaskPro.shader"] = 260,
@@ -173,12 +173,12 @@ namespace Zjcs.Editor
                 stages += selection.PassCount * selection.Programs.Count * 2;
             }
             ValidateCoverage();
-            if (stages != 123812) throw new BuildFailedException("Original shader stage domain changed: " + stages);
+            if (stages != 123860) throw new BuildFailedException("Original shader stage domain changed: " + stages);
             Debug.Log("Original sparse shader domains validated: " + originalPrograms.Count + " assets / " + stages + " GPU stages.");
         }
 
         [MenuItem("Zjcs/Assets/Validate Original Sparse Shader Programs")]
-        public static void Validate() => ValidatePrograms(originalPrograms, 123812);
+        public static void Validate() => ValidatePrograms(originalPrograms, 123860);
 
         public static void ValidateCurrentSkillShaders()
         {
@@ -241,11 +241,11 @@ namespace Zjcs.Editor
 
         public static void ValidateFearStatus() => ValidatePrograms(originalPrograms.Where(row =>
             row.Key.StartsWith("Assets/Game/Runtime/Presentation/Combat/Shaders/FearGraph_", StringComparison.Ordinal))
-            .ToDictionary(row => row.Key, row => row.Value), 1040);
+            .ToDictionary(row => row.Key, row => row.Value), 1088);
 
         public static void ValidateConquerorStatus() => ValidatePrograms(originalPrograms.Where(row =>
             row.Key.StartsWith("Assets/Game/Runtime/Presentation/Combat/Shaders/Conqueror", StringComparison.Ordinal))
-            .ToDictionary(row => row.Key, row => row.Value), 2080);
+            .ToDictionary(row => row.Key, row => row.Value), 3168);
 
         public static void ValidateProfessionStatus() => ValidatePrograms(originalPrograms.Where(row =>
             row.Key.StartsWith("Assets/Game/Runtime/Presentation/Combat/Shaders/Profession", StringComparison.Ordinal))
