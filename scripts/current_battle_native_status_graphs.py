@@ -40,7 +40,16 @@ def build_current_status_graphs(*, family, catalog_name, cache_name, entities, s
             runtime=f'unity/Assets/Game/Runtime/Official/{folder}/{name}.cs')
     bindings['reference_scripts'] = {key: row for key, row in bindings['reference_scripts'].items()
         if (exported / row['native_asset']).is_file()}
-    target = ROOT / f'unity/Assets/Official/Combat/{family}/Resources/Combat/{family}'
+    family_root = ROOT / f'unity/Assets/Official/Combat/{family}'
+    # Unity-created folder metadata can use CRLF. Canonicalize only line
+    # endings before recording outputs so Git archives retain the same hashes.
+    for sidecar in [family_root.with_suffix('.meta'), *family_root.rglob('*.meta')]:
+        if sidecar.is_file() and sidecar.with_suffix('').is_dir():
+            raw = sidecar.read_bytes()
+            normalized = raw.replace(b'\r\n', b'\n')
+            if normalized != raw:
+                sidecar.write_bytes(normalized)
+    target = family_root / 'Resources/Combat' / family
     data = ROOT / f'unity/Assets/Game/Resources/Combat/{catalog_name}.json'
     receipt = ROOT / f'assets/reference/battle-animation/{catalog_name}-source-manifest.json'
     build(DEST=target, DATA=data, RECEIPT=receipt, ROOTS={}, graph_roots=roots, **bindings,
