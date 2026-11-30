@@ -139,15 +139,20 @@
     },
     {
       "path": "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonResultPanelAdapter.cs",
-      "sha256": "56d11464d95fb5256bf7ebda6cdeb1c89f4b4499bd56ad8c923dee91aa38ea8b"
+      "sha256": "224ed63a67f70c850f61125fcb80d77458e92b6e1c593c9881869496df87b49a"
     },
     {
       "path": "unity/Assets/Game/Runtime/Presentation/Home/Zjcs.Presentation.Home.asmdef",
-      "sha256": "b6650a7b7d613632d6315d171d71b727402773427b3fd107228decf0270b3600"
+      "sha256": "cce867461d9d1ea221337b32bbaca346a78e3127ba821c437065d5897b8c6a49"
     }
   ],
-  "scope": "Complete current native main-window graph staged in generic paths; imported hierarchy, typed native fields, current shared prefab references, exact BGM event identities and inactive instantiation passed. Full current AwardContent source port passed actual native scroll merge/filter/order/delay/state and clear/reuse checks through explicit item services. Only source provider and serialized fields installed; native main-window payload, local claim/close bindings, music-bank playback and complete rendered result flow remain pending. No legacy main-window asset retired by this step.",
+  "scope": "Complete current AwardContent source and native main-window serialized-field provider. Original award-container lifecycle checks remain recorded; the installed native window uses explicit local claim, player, reward-presentation and audio adapters. Native payload installation and actual full-window flow are recorded by native_window.",
   "shared_runtime_consumers": {
-    "unity/Assets/Game/Runtime/Presentation/Home/Zjcs.Presentation.Home.asmdef": "assets/reference/dungeon-ui/current-local-claim-source-manifest.json"
+    "unity/Assets/Game/Runtime/Presentation/Home/Zjcs.Presentation.Home.asmdef": "assets/reference/dungeon-ui/current-result-window-source-manifest.json",
+    "unity/Assets/Game/Runtime/Presentation/Home/DailyDungeonResultPanelAdapter.cs": "assets/reference/dungeon-ui/current-result-window-source-manifest.json"
+  },
+  "native_window": {
+    "path": "assets/reference/dungeon-ui/current-result-window-source-manifest.json",
+    "sha256": "1c3b6f059af485488ebfedce07da5af77c8931ffa0ef237a66505b8086168c48"
   }
 }

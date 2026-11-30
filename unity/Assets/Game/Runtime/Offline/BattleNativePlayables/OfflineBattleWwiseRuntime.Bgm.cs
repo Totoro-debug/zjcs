@@ -32,6 +32,13 @@ namespace Zjcs.Offline.BattleNativePlayables
             return owner.bgmManager;
         }
 
+        public static Zjcs.Official.ProfessionUI.IProfessionSoundHost WindowSoundHost()
+        {
+            if (!Application.isPlaying)
+                throw new InvalidOperationException("Window sound requires Play Mode.");
+            return GetOrCreate().host;
+        }
+
         private void EnsureMusic()
         {
             if (bgmManager != null) return;

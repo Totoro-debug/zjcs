@@ -1571,7 +1571,7 @@ namespace Zjcs.Presentation.Home
             int awardTimes)
         {
             GameObject prefab = Resources.Load<GameObject>(
-                "Dungeons/UI/884_156692/Native/Prefabs/UI/Fight/GameEndPanelDailyDungeon");
+                DailyDungeonResultPanelAdapter.ResourcePath);
             if (prefab == null)
                 throw new InvalidOperationException("Official daily dungeon result panel is missing.");
             DailyDungeonSettlementHudModel settlement = host.DailyDungeons.BuildSettlementHudModel(
@@ -1587,22 +1587,8 @@ namespace Zjcs.Presentation.Home
             dailyDungeonClaimConfirmRoot = dailyDungeonResultPanelAdapter.gameObject;
             dailyDungeonClaimConfirmRoot.name = "GameEndPanelDailyDungeon";
             dailyDungeonClaimConfirmRoot.transform.SetAsLastSibling();
-            dailyDungeonResultPanelAdapter.Configure(settlement, host, settlement.CanClaim,
-                settlement.CanPurchaseEntries, () =>
-            {
-                IReadOnlyList<DailyDungeonClaimRewardDisplayItem> receivedRewards =
-                    Array.Empty<DailyDungeonClaimRewardDisplayItem>();
-                bool claimed = host.ClaimDailyDungeonRewards(pending.id, awardTimes, out receivedRewards,
-                    out bool hasRewardDetails);
-                if (!claimed)
-                {
-                    Notify("副本奖励领取失败，请重试");
-                    return;
-                }
-                dailyDungeonResultPanelAdapter?.ShowClaimedRewards(receivedRewards);
-                RefreshDailyDungeonEntryPage();
-                Notify(hasRewardDetails ? "副本奖励领取成功" : "历史奖励已入库，明细不可恢复");
-            }, OpenDailyDungeonBuyCountDialog, () =>
+            dailyDungeonResultPanelAdapter.Configure(settlement, host, pending,
+                new NativeDailyDungeonClaimWindows(this), () =>
             {
                 CloseDailyDungeonClaimConfirm();
                 RefreshDailyDungeonEntryPage();
@@ -1887,12 +1873,15 @@ namespace Zjcs.Presentation.Home
             int sortingOrder = canvas.sortingOrder;
             foreach (Canvas existing in canvas.GetComponentsInChildren<Canvas>(true))
             {
-                if (existing != modalCanvas && existing.overrideSorting)
+                // The portrait border reserves the maximum signed canvas order;
+                // it does not participate in the window stack.
+                if (existing != modalCanvas && existing.overrideSorting
+                    && existing.sortingOrder < short.MaxValue)
                     sortingOrder = Math.Max(sortingOrder, existing.sortingOrder);
             }
             modalCanvas.overrideSorting = true;
             modalCanvas.sortingLayerID = canvas.sortingLayerID;
-            modalCanvas.sortingOrder = sortingOrder + 1;
+            modalCanvas.sortingOrder = sortingOrder + 10;
         }
 
         private DailyDungeonUiBindingModule DungeonUiBindings => dungeonUiBindingModule

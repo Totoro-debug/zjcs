@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Zjcs.Offline.World;
@@ -21,11 +20,7 @@ namespace Zjcs.Presentation.Home
         private Action<GameObject> bindPlayerUi;
         private DailyDungeonUiBindingModule uiBindings;
         private DailyDungeonSettlementHudModel model;
-        private Action claim;
-        private Action purchase;
         private Action close;
-        private bool canClaim;
-        private bool canPurchase;
         private Transform rewardGrid;
         private Zjcs.Official.BattleResultUI.AwardLoopScrollRect rewardScroll;
         private readonly List<RewardDisplayRow> rewardRows = new List<RewardDisplayRow>();
@@ -52,9 +47,14 @@ namespace Zjcs.Presentation.Home
             {
                 if (component == null) continue;
                 string typeName = component.GetType().Name;
-                if (typeName == "GameEndPanelBase" || typeName == "StoryNodeRegister")
+                if (typeName == "GameEndPanelBase")
                     component.enabled = false;
             }
+            var storyNodes = new Zjcs.Official.StoryNodes.StoryNodeRegisterMgr();
+            foreach (var registry in instance.GetComponentsInChildren<Zjcs.Official.StoryNodes.StoryNodeRegister>(true))
+                registry.NodeRegisterManager = storyNodes;
+            foreach (var music in instance.GetComponentsInChildren<Zjcs.Official.WorldWindowBgm.PopupWindowBgmController>(true))
+                music.BgmManager = Zjcs.Offline.BattleNativePlayables.OfflineBattleWwiseRuntime.WindowMusicManager();
             DailyDungeonResultPanelAdapter adapter = instance.GetComponent<DailyDungeonResultPanelAdapter>();
             if (adapter == null)
             {
@@ -65,21 +65,20 @@ namespace Zjcs.Presentation.Home
             instance.transform.SetParent(parent, false);
             adapter.uiBindings = bindings;
             adapter.bindPlayerUi = bindPlayer;
+            instance.GetComponent<Zjcs.Official.WorldUI.WorldPopupWindow>().WindowName = "Fight/GameEndPanelDailyDungeon";
             bindings.Apply(instance, "GameEndPanelDailyDungeon");
             UnityEngine.Object.Destroy(staging);
             return adapter;
         }
 
         public void Configure(DailyDungeonSettlementHudModel settlement, HomeFeatureRuntime runtime,
-            bool allowClaim, bool allowPurchase, Action claimAction, Action purchaseAction, Action closeAction)
+            Zjcs.Offline.World.DailyDungeonPendingClaimSave pending,
+            Zjcs.Offline.DungeonSettlementUI.IDailyDungeonClaimWindows windows, Action closeAction)
         {
             model = settlement ?? throw new ArgumentNullException(nameof(settlement));
             host = runtime ?? throw new ArgumentNullException(nameof(runtime));
-            canClaim = allowClaim && settlement.CanClaim;
-            canPurchase = allowPurchase && settlement.CanPurchaseEntries;
-            claim = claimAction;
-            purchase = purchaseAction;
             close = closeAction;
+            host.BindDailyDungeonClaimControl(CostMoneyContent, pending, windows);
 
             BindOfficialView();
             ShowPreviewRewards();
@@ -133,25 +132,14 @@ namespace Zjcs.Presentation.Home
                 .Select(value => new RewardDisplayRow { ItemId = value.ItemId, Count = value.Count }));
             playerRow.OpenRewards((rewards ?? Array.Empty<DailyDungeonClaimRewardDisplayItem>())
                 .Where(value => value != null && value.IsGradeReward && value.ItemId > 0 && value.Count > 0).ToArray());
-            canClaim = false;
-            canPurchase = false;
-            uiBindings.ApplyResultClaimState(gameObject, 0, false);
-            RefreshClaimCount();
-            SetNamedText(transform,
-                "Content/WinObj/Content/DailyDungeonCostMoneyContent/CommonBtn_CostItem", "已领取");
-            SetButtonInteractable("Content/WinObj/Content/DailyDungeonCostMoneyContent/CommonBtn_CostItem", false);
-            SetButtonInteractable("Content/WinObj/Content/DailyDungeonCostMoneyContent/ShowCountTipGo/ShowCountTip/CommonBtn_Add", false);
-            SetNamedText(transform, "ReturnText", "奖励已发放至背包");
         }
 
         private void BindOfficialView()
         {
-            RefreshClaimCount();
-            SetNamedText(transform, "Content/WinObj/DifficultyTitleGo/TitleText",
-                uiBindings.DifficultyTitle(model.Run.dungeonId, model.Run.difficulty));
+            mDifficultyText.SetKey("{0}", uiBindings.DifficultyTitle(model.Run.dungeonId, model.Run.difficulty));
 
-            Transform gradeNode = FindPath(transform, "Content/WinObj/GoTitleBg/GradeImg");
-            Image gradeImage = gradeNode == null ? null : gradeNode.GetComponent<Image>();
+            Transform gradeNode = mGradeImage.transform;
+            Image gradeImage = mGradeImage;
             if (gradeImage != null)
             {
                 gradeImage.sprite = LoadGradeSprite(model.Run.grade);
@@ -160,14 +148,14 @@ namespace Zjcs.Presentation.Home
                 if (additiveGrade != null) additiveGrade.sprite = gradeImage.sprite;
             }
 
-            Transform playerSlot = FindPath(transform, "Content/WinObj/Content/PlayerTeam");
-            GameObject playerPrefab = Resources.Load<GameObject>(
-                DailyDungeonResultPlayerRowAdapter.ResourcePath);
+            Transform playerSlot = PlayerSlot;
+            GameObject playerPrefab = PlayerPrefab;
             if (playerSlot != null && playerPrefab != null)
             {
                 ClearChildren(playerSlot);
                 GameObject player = UnityEngine.Object.Instantiate(playerPrefab, playerSlot, false);
                 uiBindings.Apply(player, "DailyDungeonEndPanelItem");
+                uiBindings.BindNativeSounds(player);
                 bindPlayerUi(player);
                 player.name = "DailyDungeonLocalPlayer";
                 DailyDungeonResultPlayerRowAdapter playerAdapter =
@@ -179,23 +167,12 @@ namespace Zjcs.Presentation.Home
                 playerRow = playerAdapter;
             }
 
-            rewardGrid = FindPath(transform,
-                "Content/WinObj/Content/GameEndRewardContent/ScrollRect/ViewPort/Grid");
-            if (rewardGrid == null)
-                throw new InvalidOperationException("Official daily dungeon result reward grid is missing.");
             ConfigureRewardScroll();
 
             SetPrefabActive(gameObject, "Content/BtnGroup/BtnBattleData", false);
             SetPrefabActive(gameObject, "Content/BtnGroup/ShareBtn", false);
             SetPrefabActive(gameObject, "Content/BtnGroup/SaveRecordBtn", false);
             SetPrefabActive(gameObject, "Content/BtnGroup/ThumbUpReportSwitchBtn", false);
-        }
-
-        private void RefreshClaimCount()
-        {
-            uiBindings.ApplyLocalizedText(gameObject, "GameEndPanelDailyDungeon",
-                "ui_daily_dungeon_dialog_remain_free_count_tip", host.DailyDungeons.RemainEntries,
-                host.DailyDungeons.Catalog.settings.DailyDungeonDailyFreeCount);
         }
 
         private void ConfigureRewardScroll()
@@ -205,18 +182,11 @@ namespace Zjcs.Presentation.Home
                 ?? throw new InvalidOperationException("Original award scroll fields are missing.");
             awardTiming = binding.awardContent
                 ?? throw new InvalidOperationException("Original award show timing is missing.");
-            Transform node = DailyDungeonUiBindingModule.FindNode(transform, fields.path, null);
-            rewardScroll = node.GetComponent<Zjcs.Official.BattleResultUI.AwardLoopScrollRect>()
-                ?? node.gameObject.AddComponent<Zjcs.Official.BattleResultUI.AwardLoopScrollRect>();
-            rewardScroll.content = rewardGrid as RectTransform;
-            rewardScroll.viewport = DailyDungeonUiBindingModule.FindNode(transform, fields.viewport, null) as RectTransform;
-            rewardScroll.reverseDirection = fields.reverseDirection;
-            rewardScroll.reverseIndex = fields.reverseIndex;
-            rewardScroll.horizontal = fields.horizontal; rewardScroll.vertical = fields.vertical;
-            rewardScroll.movementType = (LoopScrollRectBase.MovementType)fields.movementType;
-            rewardScroll.elasticity = fields.elasticity; rewardScroll.inertia = fields.inertia;
-            rewardScroll.decelerationRate = fields.decelerationRate;
-            rewardScroll.scrollSensitivity = fields.scrollSensitivity;
+            rewardScroll = mAwardContent.GetComponentInChildren<Zjcs.Official.BattleResultUI.AwardLoopScrollRect>(true);
+            if (!rewardScroll || !rewardScroll.content
+                || DailyDungeonUiBindingModule.FindNode(transform, fields.path, null) != rewardScroll.transform)
+                throw new InvalidOperationException("Current native reward-scroll fields are unbound.");
+            rewardGrid = rewardScroll.content;
             rewardScroll.DefaultPrefabSource = new LoopScrollSinglePrefabSource { Prefab = Resources.Load<GameObject>(
                 "Dungeons/UI/AwardPanelItem") };
             rewardScroll.dataSource = this;
@@ -281,11 +251,13 @@ namespace Zjcs.Presentation.Home
                 throw new InvalidOperationException("Original daily dungeon reward item prefabs are missing.");
             GameObject awardIcon = UnityEngine.Object.Instantiate(awardIconPrefab, delay, false);
             uiBindings.Apply(awardIcon, "ItemAwardIcon");
+            uiBindings.BindNativeSounds(awardIcon);
             Transform anchor = awardIcon.GetComponent<Zjcs.Official.HomeAwardUI.HomeAwardIcon>()?.Anchor;
             if (anchor == null) throw new InvalidOperationException("Original item award anchor is missing.");
             anchor.gameObject.SetActive(true);
             GameObject icon = UnityEngine.Object.Instantiate(itemIconPrefab, anchor, false);
             uiBindings.Apply(icon, "ItemIcon");
+            uiBindings.BindNativeSounds(icon);
             SetItemIcon(icon.transform, row.ItemId, row.Count);
             if (awardTiming.interval <= 0) rowView.Show();
             if (awardTiming.interval > 0) waitingRewards.Enqueue(slot);
@@ -301,37 +273,7 @@ namespace Zjcs.Presentation.Home
 
         private void BindButtons()
         {
-            uiBindings.ApplyResultClaimState(gameObject, model.IsPrivateRoute ? 3
-                : canClaim || canPurchase ? 1 : 2, model.AwardTimes > 1);
-            BindButton("Content/WinObj/Content/DailyDungeonCostMoneyContent/CommonBtn_CostItem",
-                canClaim ? claim : canPurchase ? purchase : null);
-            BindButton("Content/WinObj/Content/DailyDungeonCostMoneyContent/ShowCountTipGo/ShowCountTip/CommonBtn_Add",
-                canPurchase ? purchase : null);
-            BindButton("Content/WinObj/Content/CloseBtn", close);
-
-            SetNamedText(transform, "Content/WinObj/Content/DailyDungeonCostMoneyContent/CommonBtn_CostItem",
-                canClaim ? "领取奖励" : canPurchase ? "购买次数" : "次数不足");
-            SetButtonInteractable("Content/WinObj/Content/DailyDungeonCostMoneyContent/CommonBtn_CostItem",
-                canClaim || canPurchase);
-            SetButtonInteractable("Content/WinObj/Content/DailyDungeonCostMoneyContent/ShowCountTipGo/ShowCountTip/CommonBtn_Add", canPurchase);
-        }
-
-        private void BindButton(string path, Action action)
-        {
-            Transform node = FindPath(transform, path);
-            Button button = node == null ? null : node.GetComponent<Button>();
-            if (button == null && node != null) button = node.GetComponentInChildren<Button>(true);
-            if (button == null) return;
-            button.onClick.RemoveAllListeners();
-            if (action != null) button.onClick.AddListener(() => action());
-        }
-
-        private void SetButtonInteractable(string path, bool value)
-        {
-            Transform node = FindPath(transform, path);
-            Button button = node == null ? null : node.GetComponent<Button>();
-            if (button == null && node != null) button = node.GetComponentInChildren<Button>(true);
-            if (button != null) button.interactable = value;
+            LeaveEndUIBtn.onClick.AddListener(() => close?.Invoke());
         }
 
         private static Sprite LoadGradeSprite(int gradeType)
@@ -343,14 +285,6 @@ namespace Zjcs.Presentation.Home
         {
             Transform node = FindPath(root.transform, path);
             if (node != null) node.gameObject.SetActive(active);
-        }
-
-        private static void SetNamedText(Transform root, string name, string value)
-        {
-            Transform node = FindPath(root, name);
-            TMP_Text text = node == null ? null : node.GetComponent<TMP_Text>();
-            if (text == null && node != null) text = node.GetComponentInChildren<TMP_Text>(true);
-            if (text != null) text.text = value ?? string.Empty;
         }
 
         private static Transform FindPath(Transform root, string path)

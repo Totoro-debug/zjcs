@@ -50,7 +50,7 @@
     },
     {
       "path": "unity/Assets/Game/Runtime/Offline/BattleNativePlayables/OfflineBattleWwiseRuntime.Bgm.cs",
-      "sha256": "2c47b7ad65607d8c931735bf74f453f48fd3f5e2da3e744c864a5998e3b94e4f"
+      "sha256": "ad234a16bd04c7573225e66801322e25597592e48c1c372bf2bc467e37e98702"
     },
     {
       "path": "unity/Assets/Game/Editor/BattleSounds/OfficialBattleWwisePackageBuild.cs",
@@ -66,5 +66,8 @@
     "path": "scripts/fixtures/battle_wwise_package_build_harness.cs",
     "sha256": "f9b043845ac0ff2ffbae3dfa3fa68ce6e56ac7be451e325237144ebd3306a743"
   },
-  "shared_package_update": "assets/reference/battle-animation/current-all-sound-packages-source-manifest.json"
+  "shared_package_update": "assets/reference/battle-animation/current-all-sound-packages-source-manifest.json",
+  "shared_runtime_consumers": {
+    "unity/Assets/Game/Runtime/Offline/BattleNativePlayables/OfflineBattleWwiseRuntime.Bgm.cs": "assets/reference/dungeon-ui/current-result-window-source-manifest.json"
+  }
 }

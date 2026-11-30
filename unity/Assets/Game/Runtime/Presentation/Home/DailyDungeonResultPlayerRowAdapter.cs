@@ -73,6 +73,7 @@ namespace Zjcs.Presentation.Home
                 slot.name = "DailyDungeonChestAward_" + reward.ItemId;
                 GameObject icon = Instantiate(iconPrefab, award.IconSlot, false);
                 bindings.Apply(icon, "ItemIcon");
+                bindings.BindNativeSounds(icon);
                 icon.AddComponent<DailyDungeonResultItemIconAdapter>().Configure(runtime, reward.ItemId, reward.Count);
                 award.AwardGo.SetActive(false);
                 var info = DailyDungeonRewardAssetCatalog.LoadDefault().Find(reward.ItemId);

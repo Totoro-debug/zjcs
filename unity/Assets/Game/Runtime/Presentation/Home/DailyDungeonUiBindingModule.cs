@@ -137,15 +137,54 @@ namespace Zjcs.Presentation.Home
             }
         }
 
+        public void BindNativeServices(GameObject root)
+        {
+            if (disposed) throw new ObjectDisposedException(nameof(DailyDungeonUiBindingModule));
+            foreach (var text in root.GetComponentsInChildren<Zjcs.Official.WorldUI.WorldMultiLanguageText>(true))
+            {
+                text.Localizer = key => key.StartsWith("{") ? key : LocalizedText(key);
+                text.FontProvider = () => font;
+            }
+            Action<AudioClip, GameObject> post = (clip, emitter) => World.OfficialDungeonUiAudio.Post(clip, emitter,
+                (source, active) => {
+                    if (active) HomeAudioSettings.Register(source, HomeAudioChannel.Sound);
+                    else HomeAudioSettings.Unregister(source);
+                });
+            foreach (var sound in root.GetComponentsInChildren<Zjcs.Official.WorldUI.WorldButtonSound>(true)) sound.Post = post;
+            foreach (var sound in root.GetComponentsInChildren<Zjcs.Official.WorldUI.WorldPopupWindowSound>(true)) sound.Post = post;
+            BindNativeSounds(root);
+        }
+
+        internal void BindNativeSounds(GameObject root)
+        {
+            if (Application.isPlaying)
+            {
+                var native = Zjcs.Offline.BattleNativePlayables.OfflineBattleWwiseRuntime.WindowSoundHost();
+                foreach (var sound in root.GetComponentsInChildren<Zjcs.Official.ProfessionUI.ButtonSound>(true))
+                    if (sound.ClickEvent != null) sound.ClickEvent.InstanceHost = native;
+                foreach (var sound in root.GetComponentsInChildren<Zjcs.Official.ProfessionUI.UIClickSound>(true))
+                    if (sound.AkEvent != null) sound.AkEvent.InstanceHost = native;
+                foreach (var sound in root.GetComponentsInChildren<Zjcs.Official.ProfessionUI.PopupWindowSound>(true))
+                {
+                    if (sound.ShowSound != null) sound.ShowSound.InstanceHost = native;
+                    if (sound.HideSound != null) sound.HideSound.InstanceHost = native;
+                }
+            }
+        }
+
         public void Apply(GameObject root, string prefabName)
         {
             if (disposed) throw new ObjectDisposedException(nameof(DailyDungeonUiBindingModule));
             if (root == null) throw new ArgumentNullException(nameof(root));
-            DungeonOfficialPrefabBinding binding = LoadBinding(prefabName);
-            if (prefabName == "GameEndPanelDailyDungeon" && string.IsNullOrEmpty(binding.resultPopup?.showClipResource))
+            if (prefabName == "GameEndPanelDailyDungeon")
             {
-                throw new InvalidOperationException("Original dungeon result popup binding is missing.");
+                var native = root.GetComponent<DailyDungeonResultPanelAdapter>();
+                if (!native || !native.CostMoneyContent || !native.PlayerSlot)
+                    throw new InvalidOperationException("Use the complete current native result window.");
+                BindNativeServices(root);
+                return;
             }
+            DungeonOfficialPrefabBinding binding = LoadBinding(prefabName);
             if (binding.resultPopup != null && !string.IsNullOrEmpty(binding.resultPopup.showClipResource))
             {
                 if (string.IsNullOrEmpty(binding.resultPopup.showClipResource)

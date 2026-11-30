@@ -76,12 +76,15 @@
     },
     {
       "path": "unity/Assets/Game/Runtime/Presentation/Home/Zjcs.Presentation.Home.asmdef",
-      "sha256": "b6650a7b7d613632d6315d171d71b727402773427b3fd107228decf0270b3600"
+      "sha256": "cce867461d9d1ea221337b32bbaca346a78e3127ba821c437065d5897b8c6a49"
     },
     {
       "path": "unity/Assets/Game/Editor/DailyDungeonModuleRuleAcceptance.cs",
       "sha256": "71138b44fb8e7f9378b1b152c1f4f482bddd6d6f4c672f49e917cf2683113ced"
     }
   ],
-  "scope": "Local public-result claim session and activation binding use the original current claim controller and shared confirmation with the existing persistent settlement transaction. Actual configured route, inventory/count commit, live confirm-time benefit cap, durable duplicate receipt, failed inventory write, cold reopen/retry, reserved quantity, common 06:00 day boundary and rollback protection passed. Main project compiled with the existing and new claim APIs sharing one commit method. Complete native result-window activation, report/music services and full result presentation remain pending; no private-route settlement rule is changed."
+  "scope": "Local public-result claim session and activation binding use the original current claim controller and shared confirmation with the existing persistent settlement transaction. Actual configured route, inventory/count commit, live confirm-time benefit cap, durable duplicate receipt, failed inventory write, cold reopen/retry, reserved quantity, common 06:00 day boundary and rollback protection passed. Main project compiled with the existing and new claim APIs sharing one commit method. Complete native result-window activation, report/music services and full result presentation remain pending; no private-route settlement rule is changed.",
+  "shared_runtime_consumers": {
+    "unity/Assets/Game/Runtime/Presentation/Home/Zjcs.Presentation.Home.asmdef": "assets/reference/dungeon-ui/current-result-window-source-manifest.json"
+  }
 }

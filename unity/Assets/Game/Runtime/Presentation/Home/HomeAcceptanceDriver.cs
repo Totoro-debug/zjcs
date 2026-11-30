@@ -2940,10 +2940,24 @@ namespace Zjcs.Presentation.Home
             Button claimButton = resultPanel.GetComponentsInChildren<Button>(true)
                 .FirstOrDefault(value => value.name == "CommonBtn_CostItem");
             int pendingBeforeClaim = runtime.DailyDungeons.PendingClaims.Count;
+            var nativeClaim = resultPanel.GetComponent<DailyDungeonResultPanelAdapter>().CostMoneyContent;
+            ClickPartnerUi(nativeClaim.ClickBtn);
+            Zjcs.Official.WorldUI.WorldConfirmDialog claimConfirmation = null;
+            float claimConfirmDeadline = Time.realtimeSinceStartup + 8f;
+            while (Time.realtimeSinceStartup < claimConfirmDeadline)
+            {
+                claimConfirmation = UnityEngine.Object.FindObjectsOfType<Zjcs.Official.WorldUI.WorldConfirmDialog>()
+                    .FirstOrDefault(value => value.gameObject.activeInHierarchy
+                        && value.PopupWindow.State == Zjcs.Official.WorldUI.WorldPopupWindow.EState.Show);
+                if (claimConfirmation != null) break;
+                yield return null;
+            }
+            Assert(claimConfirmation != null, "native result claim confirmation did not open");
+            ClickPartnerUi(claimConfirmation.ConfirmBtn);
+            yield return null;
             ok = Check("dungeons-successful-claim", () =>
             {
                 int awardTimes = settlement.AwardTimes;
-                ClickPartnerUi(claimButton);
                 Assert(runtime.DailyDungeons.PendingClaims.Count == pendingBeforeClaim - 1
                     && runtime.DailyDungeons.PendingClaims.All(value => value == null || value.id != pending.id)
                     && runtime.DailyDungeons.Save.usedEntries == usedBeforeClaim + awardTimes
@@ -2951,9 +2965,12 @@ namespace Zjcs.Presentation.Home
                     && runtime.DailyDungeons.DailyDungeonGetRewardCount == claimedBefore + awardTimes,
                     "successful result claim did not atomically charge and persist its award times");
                 TMP_Text claimText = claimButton == null ? null : claimButton.GetComponentInChildren<TMP_Text>(true);
-                Assert(claimButton != null && !claimButton.interactable && claimText != null
-                    && claimText.text == "已领取",
+                Assert(nativeClaim.IsAlreadyGetReward && claimButton != null && claimText != null
+                    && !string.IsNullOrEmpty(claimText.text),
                     "successful result claim did not update the official button state and label");
+                ClickPartnerUi(nativeClaim.ClickBtn);
+                Assert(runtime.DailyDungeons.Save.usedEntries == usedBeforeClaim + awardTimes,
+                    "received native claim control allowed duplicate entry deductions");
                 DailyDungeonModule reload = DailyDungeonModule.Open(
                     new ProfileSlotCatalog(Root), runtime.ActiveProfileSlotId);
                 Assert(reload.Save.usedEntries == usedBeforeClaim + awardTimes

@@ -17,7 +17,9 @@ from UnityPy.classes.PPtr import PPtr
 class ResultWindowResources(ClaimResources):
     def new_prefab_metadata(self,name,data):
         if name!='GameEndPanelDailyDungeon':return super().new_prefab_metadata(name,data)
-        return (ROOT/'unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Prefabs/UI/Fight/GameEndPanelDailyDungeon.prefab.meta').read_bytes()
+        previous=ROOT/'unity/Assets/Game/Resources/Dungeons/UI/884_156692/Native/Prefabs/UI/Fight/GameEndPanelDailyDungeon.prefab.meta'
+        current=ROOT/'unity/Assets/Game/Resources/Dungeons/UI/GameEndPanelDailyDungeon.prefab.meta'
+        return (previous if previous.is_file() else current).read_bytes()
 
     def register_scripts(self):
         super().register_scripts();base=ROOT/'unity/Assets/Game/Runtime'
