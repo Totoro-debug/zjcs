@@ -30,12 +30,24 @@ foreach ($entry in $proof.outputs.PSObject.Properties) {
     [void](New-Item -ItemType Directory -Path (Split-Path $target) -Force)
     Copy-Item -LiteralPath $source -Destination $target -Force
 }
+$graphs=Get-Content -LiteralPath (Join-Path $repository 'assets/reference/home-actor-graphs-source-manifest.json') -Raw | ConvertFrom-Json
+if ($graphs.manifest -ne '911_156995') { throw 'Use the selected current actor graphs.' }
+foreach ($entry in $graphs.outputs.PSObject.Properties) {
+    $source=Join-Path $repository $entry.Name
+    if (-not $entry.Name.StartsWith('unity/Assets/Game/Resources/Home/ActorGraphs') -or
+        (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash.ToLowerInvariant() -ne $entry.Value) {
+        throw ('Changed current actor graph output: '+$entry.Name)
+    }
+    $target=Join-Path $project $entry.Name.Substring('unity/'.Length)
+    [void](New-Item -ItemType Directory -Path (Split-Path $target) -Force)
+    Copy-Item -LiteralPath $source -Destination $target -Force
+}
 $fixture=Join-Path $project 'Assets/Editor/HomeNavigationValidation'
 [void](New-Item -ItemType Directory -Path $fixture -Force)
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_navigation_validation.cs') -Destination (Join-Path $fixture 'HomeNavigationValidation.cs') -Force
 @{ name='HomeNavigationValidation'; includePlatforms=@('Editor'); references=@(
     'Zjcs.Official.HomeNavigation','Zjcs.Official.HomeEntityBindings','Zjcs.Official.HomeActorSchedule',
-    'Zjcs.Official.HomeEntityRuntime','Zjcs.Official.HomeUI','Zjcs.Official.ProfessionUI'
+    'Zjcs.Official.HomeEntityRuntime','Zjcs.Official.HomeUI','Zjcs.Official.ProfessionUI','Unity.Newtonsoft.Json'
 ) } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $fixture 'HomeNavigationValidation.asmdef') -Encoding utf8
 $work=Join-Path $validation ('home-navigation-'+[Guid]::NewGuid().ToString('N'))
 [void](New-Item -ItemType Directory -Path $work)

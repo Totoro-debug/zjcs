@@ -86,7 +86,8 @@ def prepare():
         inputs[path.relative_to(ROOT).as_posix()] = sha(path.read_bytes())
     validation_inputs = {path.relative_to(ROOT).as_posix(): sha(path.read_bytes()) for path in (
         ROOT/'scripts/fixtures/home_navigation_validation.cs', ROOT/'scripts/test_home_navigation.ps1',
-        ROOT/'scripts/prepare_home_navigation_validation.py') if path.exists()}
+        ROOT/'scripts/prepare_home_navigation_validation.py',
+        ROOT/'assets/reference/home-actor-graphs-source-manifest.json') if path.exists()}
     receipt = dict(manifest=source.version, inputs=inputs, outputs=outputs, validation_inputs=validation_inputs,
         scope='Complete original route planning, ordered point/reachable-point queries and navigation runner. Channel action graphs and formal actor integration remain pending.',
         adaptations=['Existing official binding snapshot and navigation graph types are shared without duplicate caches.',

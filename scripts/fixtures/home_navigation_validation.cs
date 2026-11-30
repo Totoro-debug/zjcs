@@ -4,6 +4,7 @@ using System.Linq;
 using System.IO;
 using UnityEditor;
 using UnityEngine;
+using Newtonsoft.Json.Linq;
 using Zjcs.Official.HomeEntityBindings;
 using Zjcs.Official.HomeNavigation;
 using HomeSlotEntityData = Zjcs.Official.HomeEntityRuntime.HomeSlotEntityData;
@@ -257,6 +258,17 @@ public static class HomeNavigationValidation
     }
     static void CheckNativeBindings()
     {
+        var graphAsset=Resources.Load<TextAsset>("Home/ActorGraphs/catalog");
+        Need(graphAsset,"Current original actor graph data is loaded through actual Unity Resources");
+        var graphData=JObject.Parse(graphAsset.text);
+        var graphMap=(JObject)graphData["graphs"];
+        Need(graphMap.Properties().Count()==68 && graphMap.Properties().Sum(value=>((JArray)value.Value["nodes"]).Count)==740,
+            "Complete current actor graph catalog retains its action and player decision nodes");
+        var sleepNodes=(JArray)graphMap["644e73801dfadc744926ef38a82cb1ce"]["nodes"];
+        var quilt=sleepNodes.OfType<JObject>().Where(node=>(string)node["node_type"]=="ActionEventNode"
+            && (string)node["fields"]["EventName"]=="Quilt").ToArray();
+        Need(sleepNodes.Count==25 && quilt.Length==2 && (int)quilt[0]["fields"]["BoolParam"]==1
+            && (int)quilt[1]["fields"]["BoolParam"]==0,"Actual Sleep graph retains both quilt transitions and full node topology");
         var temporaryRoots=new List<GameObject>();
         var main=new Source();
         var input=JsonUtility.FromJson<NativeInput>(File.ReadAllText(Environment.GetEnvironmentVariable("ZJCS_HOME_NAVIGATION_INPUT")));
@@ -282,6 +294,12 @@ public static class HomeNavigationValidation
             new HomeBindingCacheBuilder().BuildSnapshots(source,profiles);
             var snapshot=profiles[EHomeActorBindingProfile.Ground];
             Need(snapshot.Spaces.Count>0 && snapshot.UnitBindings.Count>0,"Original house authoring creates actual route and point caches: "+path);
+            foreach(var channel in snapshot.Channels) foreach(var link in new[]{channel.RuntimeAToB,channel.RuntimeBToA}) {
+                if(link==null) continue;
+                var channelGraph=link.ResolveTraversalActionGraphProxy(HomeCharacterType.Player);
+                Need(channelGraph!=null && channelGraph.IsValid && graphMap[channelGraph.AssetGuid]!=null,
+                    "Original house channel resolves its actual player action graph: "+channel.ChannelId);
+            }
             int supported=0;
             foreach(var unit in snapshot.UnitBindings) foreach(var point in unit.UnitDefinition.PointDefinitions)
                 foreach(var binding in point.BehaviourActionBindings) if(point.TryGetActionGraphProxy(binding.BehaviourId,out var proxy)) {
@@ -317,6 +335,10 @@ public static class HomeNavigationValidation
                 var result=bedSnapshot.SelectUnitPoint("Sleep");
                 Need(result.IsSuccess && result.Value.UnitId=="Bed" && result.Value.ActionGraphProxy.IsValid,
                     "Actual bed Sleep graph resolves in actual house: "+path+" / "+bedGroup.Key);
+                var sleepGraph=graphMap[result.Value.ActionGraphProxy.AssetGuid];
+                Need(sleepGraph!=null && (string)sleepGraph["graph_type"]=="HomeActionGraph"
+                    && ((JArray)sleepGraph["nodes"]).OfType<JObject>().Any(node=>(string)node["node_type"]=="ActionWaitAndKeepNode"),
+                    "Actual bed GUID resolves a complete original sustain graph: "+bedGroup.Key);
                 var entry=bedSnapshot.Spaces.Single(value=>value.SpaceId=="indoor_1f").RuntimeRoute.NavigationGraph.RouteNodeIndexMap.Keys.First();
                 var actor=new Actor { CurrentSpaceId="indoor_1f",CurrentRouteNodeId=entry };
                 Need(bedSnapshot.SelectReachableUnitPoint("Sleep",actor).IsSuccess,"Original floor routes and channels reach actual bed: "+path+" / "+bedGroup.Key);
