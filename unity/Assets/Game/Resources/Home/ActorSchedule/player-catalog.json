@@ -1,0 +1,1318 @@
+{
+  "Definitions": [
+    {
+      "BehaviourId": "Eat",
+      "BehaviourType": 0,
+      "RequiredFurniture": 2,
+      "DefaultDurationRange": {
+        "x": 3000,
+        "y": 3600
+      },
+      "DirectActionGraphProxy": {
+        "mAssetGuid": ""
+      }
+    },
+    {
+      "BehaviourId": "Read",
+      "BehaviourType": 0,
+      "RequiredFurniture": 1,
+      "DefaultDurationRange": {
+        "x": 3000,
+        "y": 3600
+      },
+      "DirectActionGraphProxy": {
+        "mAssetGuid": ""
+      }
+    },
+    {
+      "BehaviourId": "Sleep",
+      "BehaviourType": 0,
+      "RequiredFurniture": 0,
+      "DefaultDurationRange": {
+        "x": 3000,
+        "y": 3600
+      },
+      "DirectActionGraphProxy": {
+        "mAssetGuid": ""
+      }
+    },
+    {
+      "BehaviourId": "ChangeSleepCloth",
+      "BehaviourType": 1,
+      "RequiredFurniture": 0,
+      "DefaultDurationRange": {
+        "x": 1,
+        "y": 2
+      },
+      "DirectActionGraphProxy": {
+        "mAssetGuid": ""
+      }
+    },
+    {
+      "BehaviourId": "Cook",
+      "BehaviourType": 0,
+      "RequiredFurniture": 3,
+      "DefaultDurationRange": {
+        "x": 3000,
+        "y": 3600
+      },
+      "DirectActionGraphProxy": {
+        "mAssetGuid": ""
+      }
+    },
+    {
+      "BehaviourId": "PlayerReset",
+      "BehaviourType": 1,
+      "RequiredFurniture": 10000,
+      "DefaultDurationRange": {
+        "x": 99999998,
+        "y": 99999999
+      },
+      "DirectActionGraphProxy": {
+        "mAssetGuid": ""
+      }
+    },
+    {
+      "BehaviourId": "IdleB",
+      "BehaviourType": 1,
+      "RequiredFurniture": 10000,
+      "DefaultDurationRange": {
+        "x": 1800,
+        "y": 2700
+      },
+      "DirectActionGraphProxy": {
+        "mAssetGuid": ""
+      }
+    },
+    {
+      "BehaviourId": "TreeLie",
+      "BehaviourType": 0,
+      "RequiredFurniture": 4,
+      "DefaultDurationRange": {
+        "x": 1800,
+        "y": 2700
+      },
+      "DirectActionGraphProxy": {
+        "mAssetGuid": ""
+      }
+    },
+    {
+      "BehaviourId": "TreeSit",
+      "BehaviourType": 0,
+      "RequiredFurniture": 4,
+      "DefaultDurationRange": {
+        "x": 1800,
+        "y": 2700
+      },
+      "DirectActionGraphProxy": {
+        "mAssetGuid": ""
+      }
+    },
+    {
+      "BehaviourId": "Idle",
+      "BehaviourType": 1,
+      "RequiredFurniture": 10000,
+      "DefaultDurationRange": {
+        "x": 1800,
+        "y": 2700
+      },
+      "DirectActionGraphProxy": {
+        "mAssetGuid": ""
+      }
+    },
+    {
+      "BehaviourId": "BedSit",
+      "BehaviourType": 0,
+      "RequiredFurniture": 0,
+      "DefaultDurationRange": {
+        "x": 1800,
+        "y": 2700
+      },
+      "DirectActionGraphProxy": {
+        "mAssetGuid": ""
+      }
+    },
+    {
+      "BehaviourId": "Training",
+      "BehaviourType": 0,
+      "RequiredFurniture": 7,
+      "DefaultDurationRange": {
+        "x": 1800,
+        "y": 2700
+      },
+      "DirectActionGraphProxy": {
+        "mAssetGuid": ""
+      }
+    },
+    {
+      "BehaviourId": "WatchWeapon",
+      "BehaviourType": 0,
+      "RequiredFurniture": 7,
+      "DefaultDurationRange": {
+        "x": 1800,
+        "y": 2700
+      },
+      "DirectActionGraphProxy": {
+        "mAssetGuid": ""
+      }
+    },
+    {
+      "BehaviourId": "Exercise",
+      "BehaviourType": 0,
+      "RequiredFurniture": 10000,
+      "DefaultDurationRange": {
+        "x": 1800,
+        "y": 2700
+      },
+      "DirectActionGraphProxy": {
+        "mAssetGuid": ""
+      }
+    },
+    {
+      "BehaviourId": "Sweep",
+      "BehaviourType": 0,
+      "RequiredFurniture": 10000,
+      "DefaultDurationRange": {
+        "x": 1800,
+        "y": 2700
+      },
+      "DirectActionGraphProxy": {
+        "mAssetGuid": ""
+      }
+    },
+    {
+      "BehaviourId": "Sweep2",
+      "BehaviourType": 0,
+      "RequiredFurniture": 10000,
+      "DefaultDurationRange": {
+        "x": 1800,
+        "y": 2700
+      },
+      "DirectActionGraphProxy": {
+        "mAssetGuid": ""
+      }
+    },
+    {
+      "BehaviourId": "StoryStun",
+      "BehaviourType": 1,
+      "RequiredFurniture": 10000,
+      "DefaultDurationRange": {
+        "x": 99999998,
+        "y": 99999999
+      },
+      "DirectActionGraphProxy": {
+        "mAssetGuid": ""
+      }
+    },
+    {
+      "BehaviourId": "StoryWakeUp",
+      "BehaviourType": 1,
+      "RequiredFurniture": 10000,
+      "DefaultDurationRange": {
+        "x": 99999998,
+        "y": 99999999
+      },
+      "DirectActionGraphProxy": {
+        "mAssetGuid": ""
+      }
+    },
+    {
+      "BehaviourId": "ObserverStar",
+      "BehaviourType": 0,
+      "RequiredFurniture": 12,
+      "DefaultDurationRange": {
+        "x": 1800,
+        "y": 2700
+      },
+      "DirectActionGraphProxy": {
+        "mAssetGuid": ""
+      }
+    },
+    {
+      "BehaviourId": "EditHomeSkin",
+      "BehaviourType": 1,
+      "RequiredFurniture": 10000,
+      "DefaultDurationRange": {
+        "x": 99999998,
+        "y": 99999999
+      },
+      "DirectActionGraphProxy": {
+        "mAssetGuid": ""
+      }
+    },
+    {
+      "BehaviourId": "TreeObserver",
+      "BehaviourType": 0,
+      "RequiredFurniture": 4,
+      "DefaultDurationRange": {
+        "x": 1800,
+        "y": 2700
+      },
+      "DirectActionGraphProxy": {
+        "mAssetGuid": ""
+      }
+    },
+    {
+      "BehaviourId": "TreeGift",
+      "BehaviourType": 0,
+      "RequiredFurniture": 4,
+      "DefaultDurationRange": {
+        "x": 1800,
+        "y": 2700
+      },
+      "DirectActionGraphProxy": {
+        "mAssetGuid": ""
+      }
+    }
+  ],
+  "TimedSegments": [
+    {
+      "SegmentId": "",
+      "BeginTime": {
+        "Hour": 0,
+        "Minute": 0,
+        "Second": 0
+      },
+      "EndTime": {
+        "Hour": 7,
+        "Minute": 0,
+        "Second": 0
+      },
+      "WeightedBehaviours": [
+        {
+          "BehaviourId": "Sleep",
+          "Weight": 8
+        },
+        {
+          "BehaviourId": "Read",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Cook",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Eat",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "TreeLie",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "TreeSit",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Idle",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "IdleB",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "BedSit",
+          "Weight": 95
+        },
+        {
+          "BehaviourId": "Training",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "WatchWeapon",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Exercise",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Sweep2",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Sweep",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "TreeObserver",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "TreeGift",
+          "Weight": 1
+        }
+      ],
+      "FrequencyLimits": [
+        {
+          "BehaviourId": "Sleep",
+          "IsOpposite": true,
+          "Count": 1
+        }
+      ]
+    },
+    {
+      "SegmentId": "",
+      "BeginTime": {
+        "Hour": 7,
+        "Minute": 0,
+        "Second": 0
+      },
+      "EndTime": {
+        "Hour": 8,
+        "Minute": 0,
+        "Second": 0
+      },
+      "WeightedBehaviours": [
+        {
+          "BehaviourId": "Sleep",
+          "Weight": 345
+        },
+        {
+          "BehaviourId": "Read",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Cook",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Eat",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "TreeLie",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "TreeSit",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Idle",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "IdleB",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "BedSit",
+          "Weight": 595
+        },
+        {
+          "BehaviourId": "Training",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "WatchWeapon",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Exercise",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Sweep2",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Sweep",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "TreeObserver",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "TreeGift",
+          "Weight": 1
+        }
+      ],
+      "FrequencyLimits": []
+    },
+    {
+      "SegmentId": "",
+      "BeginTime": {
+        "Hour": 8,
+        "Minute": 0,
+        "Second": 0
+      },
+      "EndTime": {
+        "Hour": 9,
+        "Minute": 0,
+        "Second": 0
+      },
+      "WeightedBehaviours": [
+        {
+          "BehaviourId": "Read",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Cook",
+          "Weight": 500
+        },
+        {
+          "BehaviourId": "Eat",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "TreeLie",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "TreeSit",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Idle",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "IdleB",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Training",
+          "Weight": 200
+        },
+        {
+          "BehaviourId": "WatchWeapon",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Exercise",
+          "Weight": 255
+        },
+        {
+          "BehaviourId": "Sweep2",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Sweep",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "TreeObserver",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "TreeGift",
+          "Weight": 1
+        }
+      ],
+      "FrequencyLimits": []
+    },
+    {
+      "SegmentId": "",
+      "BeginTime": {
+        "Hour": 9,
+        "Minute": 0,
+        "Second": 0
+      },
+      "EndTime": {
+        "Hour": 10,
+        "Minute": 0,
+        "Second": 0
+      },
+      "WeightedBehaviours": [
+        {
+          "BehaviourId": "Read",
+          "Weight": 115
+        },
+        {
+          "BehaviourId": "Cook",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Eat",
+          "Weight": 400
+        },
+        {
+          "BehaviourId": "TreeLie",
+          "Weight": 55
+        },
+        {
+          "BehaviourId": "TreeSit",
+          "Weight": 55
+        },
+        {
+          "BehaviourId": "Idle",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "IdleB",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Training",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "WatchWeapon",
+          "Weight": 150
+        },
+        {
+          "BehaviourId": "Exercise",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Sweep2",
+          "Weight": 100
+        },
+        {
+          "BehaviourId": "Sweep",
+          "Weight": 100
+        },
+        {
+          "BehaviourId": "TreeObserver",
+          "Weight": 55
+        },
+        {
+          "BehaviourId": "TreeGift",
+          "Weight": 10
+        }
+      ],
+      "FrequencyLimits": []
+    },
+    {
+      "SegmentId": "",
+      "BeginTime": {
+        "Hour": 10,
+        "Minute": 0,
+        "Second": 0
+      },
+      "EndTime": {
+        "Hour": 11,
+        "Minute": 0,
+        "Second": 0
+      },
+      "WeightedBehaviours": [
+        {
+          "BehaviourId": "Read",
+          "Weight": 235
+        },
+        {
+          "BehaviourId": "Cook",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Eat",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "TreeLie",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "TreeSit",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Idle",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "IdleB",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Training",
+          "Weight": 235
+        },
+        {
+          "BehaviourId": "WatchWeapon",
+          "Weight": 100
+        },
+        {
+          "BehaviourId": "Exercise",
+          "Weight": 300
+        },
+        {
+          "BehaviourId": "Sweep2",
+          "Weight": 50
+        },
+        {
+          "BehaviourId": "Sweep",
+          "Weight": 50
+        },
+        {
+          "BehaviourId": "TreeObserver",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "TreeGift",
+          "Weight": 1
+        }
+      ],
+      "FrequencyLimits": []
+    },
+    {
+      "SegmentId": "",
+      "BeginTime": {
+        "Hour": 11,
+        "Minute": 0,
+        "Second": 0
+      },
+      "EndTime": {
+        "Hour": 12,
+        "Minute": 0,
+        "Second": 0
+      },
+      "WeightedBehaviours": [
+        {
+          "BehaviourId": "Read",
+          "Weight": 155
+        },
+        {
+          "BehaviourId": "Cook",
+          "Weight": 500
+        },
+        {
+          "BehaviourId": "Eat",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "TreeLie",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "TreeSit",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Idle",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "IdleB",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Training",
+          "Weight": 85
+        },
+        {
+          "BehaviourId": "WatchWeapon",
+          "Weight": 85
+        },
+        {
+          "BehaviourId": "Exercise",
+          "Weight": 85
+        },
+        {
+          "BehaviourId": "Sweep2",
+          "Weight": 45
+        },
+        {
+          "BehaviourId": "Sweep",
+          "Weight": 20
+        },
+        {
+          "BehaviourId": "TreeObserver",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "TreeGift",
+          "Weight": 1
+        }
+      ],
+      "FrequencyLimits": []
+    },
+    {
+      "SegmentId": "",
+      "BeginTime": {
+        "Hour": 12,
+        "Minute": 0,
+        "Second": 0
+      },
+      "EndTime": {
+        "Hour": 13,
+        "Minute": 0,
+        "Second": 0
+      },
+      "WeightedBehaviours": [
+        {
+          "BehaviourId": "Read",
+          "Weight": 155
+        },
+        {
+          "BehaviourId": "Cook",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Eat",
+          "Weight": 500
+        },
+        {
+          "BehaviourId": "TreeLie",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "TreeSit",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Idle",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "IdleB",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Training",
+          "Weight": 65
+        },
+        {
+          "BehaviourId": "WatchWeapon",
+          "Weight": 85
+        },
+        {
+          "BehaviourId": "Exercise",
+          "Weight": 85
+        },
+        {
+          "BehaviourId": "Sweep2",
+          "Weight": 45
+        },
+        {
+          "BehaviourId": "Sweep",
+          "Weight": 40
+        },
+        {
+          "BehaviourId": "TreeObserver",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "TreeGift",
+          "Weight": 1
+        }
+      ],
+      "FrequencyLimits": []
+    },
+    {
+      "SegmentId": "",
+      "BeginTime": {
+        "Hour": 13,
+        "Minute": 0,
+        "Second": 0
+      },
+      "EndTime": {
+        "Hour": 14,
+        "Minute": 0,
+        "Second": 0
+      },
+      "WeightedBehaviours": [
+        {
+          "BehaviourId": "Read",
+          "Weight": 200
+        },
+        {
+          "BehaviourId": "Cook",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Eat",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "TreeLie",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "TreeSit",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Idle",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "IdleB",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Training",
+          "Weight": 220
+        },
+        {
+          "BehaviourId": "WatchWeapon",
+          "Weight": 200
+        },
+        {
+          "BehaviourId": "Exercise",
+          "Weight": 200
+        },
+        {
+          "BehaviourId": "Sweep2",
+          "Weight": 100
+        },
+        {
+          "BehaviourId": "Sweep",
+          "Weight": 50
+        },
+        {
+          "BehaviourId": "TreeObserver",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "TreeGift",
+          "Weight": 1
+        }
+      ],
+      "FrequencyLimits": []
+    },
+    {
+      "SegmentId": "",
+      "BeginTime": {
+        "Hour": 14,
+        "Minute": 0,
+        "Second": 0
+      },
+      "EndTime": {
+        "Hour": 15,
+        "Minute": 0,
+        "Second": 0
+      },
+      "WeightedBehaviours": [
+        {
+          "BehaviourId": "Read",
+          "Weight": 200
+        },
+        {
+          "BehaviourId": "Cook",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Eat",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "TreeLie",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "TreeSit",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Idle",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "IdleB",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Training",
+          "Weight": 200
+        },
+        {
+          "BehaviourId": "WatchWeapon",
+          "Weight": 220
+        },
+        {
+          "BehaviourId": "Exercise",
+          "Weight": 200
+        },
+        {
+          "BehaviourId": "Sweep2",
+          "Weight": 50
+        },
+        {
+          "BehaviourId": "Sweep",
+          "Weight": 100
+        },
+        {
+          "BehaviourId": "TreeObserver",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "TreeGift",
+          "Weight": 1
+        }
+      ],
+      "FrequencyLimits": []
+    },
+    {
+      "SegmentId": "",
+      "BeginTime": {
+        "Hour": 15,
+        "Minute": 0,
+        "Second": 0
+      },
+      "EndTime": {
+        "Hour": 16,
+        "Minute": 0,
+        "Second": 0
+      },
+      "WeightedBehaviours": [
+        {
+          "BehaviourId": "Read",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Cook",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Eat",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "TreeLie",
+          "Weight": 300
+        },
+        {
+          "BehaviourId": "TreeSit",
+          "Weight": 275
+        },
+        {
+          "BehaviourId": "Idle",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "IdleB",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Training",
+          "Weight": 100
+        },
+        {
+          "BehaviourId": "WatchWeapon",
+          "Weight": 100
+        },
+        {
+          "BehaviourId": "Exercise",
+          "Weight": 100
+        },
+        {
+          "BehaviourId": "Sweep2",
+          "Weight": 50
+        },
+        {
+          "BehaviourId": "Sweep",
+          "Weight": 50
+        },
+        {
+          "BehaviourId": "TreeObserver",
+          "Weight": 200
+        },
+        {
+          "BehaviourId": "TreeGift",
+          "Weight": 30
+        }
+      ],
+      "FrequencyLimits": []
+    },
+    {
+      "SegmentId": "",
+      "BeginTime": {
+        "Hour": 16,
+        "Minute": 0,
+        "Second": 0
+      },
+      "EndTime": {
+        "Hour": 17,
+        "Minute": 0,
+        "Second": 0
+      },
+      "WeightedBehaviours": [
+        {
+          "BehaviourId": "Read",
+          "Weight": 100
+        },
+        {
+          "BehaviourId": "Cook",
+          "Weight": 500
+        },
+        {
+          "BehaviourId": "Eat",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "TreeLie",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "TreeSit",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Idle",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "IdleB",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Training",
+          "Weight": 100
+        },
+        {
+          "BehaviourId": "WatchWeapon",
+          "Weight": 100
+        },
+        {
+          "BehaviourId": "Exercise",
+          "Weight": 100
+        },
+        {
+          "BehaviourId": "Sweep2",
+          "Weight": 25
+        },
+        {
+          "BehaviourId": "Sweep",
+          "Weight": 50
+        },
+        {
+          "BehaviourId": "TreeObserver",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "TreeGift",
+          "Weight": 1
+        }
+      ],
+      "FrequencyLimits": []
+    },
+    {
+      "SegmentId": "",
+      "BeginTime": {
+        "Hour": 17,
+        "Minute": 0,
+        "Second": 0
+      },
+      "EndTime": {
+        "Hour": 18,
+        "Minute": 0,
+        "Second": 0
+      },
+      "WeightedBehaviours": [
+        {
+          "BehaviourId": "Read",
+          "Weight": 100
+        },
+        {
+          "BehaviourId": "Cook",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Eat",
+          "Weight": 500
+        },
+        {
+          "BehaviourId": "TreeLie",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "TreeSit",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Idle",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "IdleB",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Training",
+          "Weight": 75
+        },
+        {
+          "BehaviourId": "WatchWeapon",
+          "Weight": 100
+        },
+        {
+          "BehaviourId": "Exercise",
+          "Weight": 100
+        },
+        {
+          "BehaviourId": "Sweep2",
+          "Weight": 50
+        },
+        {
+          "BehaviourId": "Sweep",
+          "Weight": 50
+        },
+        {
+          "BehaviourId": "TreeObserver",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "TreeGift",
+          "Weight": 1
+        }
+      ],
+      "FrequencyLimits": []
+    },
+    {
+      "SegmentId": "",
+      "BeginTime": {
+        "Hour": 18,
+        "Minute": 0,
+        "Second": 0
+      },
+      "EndTime": {
+        "Hour": 22,
+        "Minute": 0,
+        "Second": 0
+      },
+      "WeightedBehaviours": [
+        {
+          "BehaviourId": "Read",
+          "Weight": 200
+        },
+        {
+          "BehaviourId": "Cook",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Eat",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "TreeLie",
+          "Weight": 200
+        },
+        {
+          "BehaviourId": "TreeSit",
+          "Weight": 200
+        },
+        {
+          "BehaviourId": "Idle",
+          "Weight": 100
+        },
+        {
+          "BehaviourId": "IdleB",
+          "Weight": 100
+        },
+        {
+          "BehaviourId": "Training",
+          "Weight": 50
+        },
+        {
+          "BehaviourId": "WatchWeapon",
+          "Weight": 50
+        },
+        {
+          "BehaviourId": "Exercise",
+          "Weight": 40
+        },
+        {
+          "BehaviourId": "Sweep2",
+          "Weight": 25
+        },
+        {
+          "BehaviourId": "Sweep",
+          "Weight": 25
+        },
+        {
+          "BehaviourId": "TreeObserver",
+          "Weight": 200
+        },
+        {
+          "BehaviourId": "TreeGift",
+          "Weight": 50
+        }
+      ],
+      "FrequencyLimits": []
+    },
+    {
+      "SegmentId": "",
+      "BeginTime": {
+        "Hour": 22,
+        "Minute": 0,
+        "Second": 0
+      },
+      "EndTime": {
+        "Hour": 24,
+        "Minute": 0,
+        "Second": 0
+      },
+      "WeightedBehaviours": [
+        {
+          "BehaviourId": "Sleep",
+          "Weight": 90
+        },
+        {
+          "BehaviourId": "Read",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Cook",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Eat",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "TreeLie",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "TreeSit",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Idle",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "IdleB",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "BedSit",
+          "Weight": 40
+        },
+        {
+          "BehaviourId": "Training",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "WatchWeapon",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Exercise",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Sweep2",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "Sweep",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "ObserverStar",
+          "Weight": 40
+        },
+        {
+          "BehaviourId": "TreeObserver",
+          "Weight": 5
+        },
+        {
+          "BehaviourId": "TreeGift",
+          "Weight": 5
+        }
+      ],
+      "FrequencyLimits": [
+        {
+          "BehaviourId": "Sleep",
+          "IsOpposite": true,
+          "Count": 1
+        }
+      ]
+    }
+  ]
+}
