@@ -90,6 +90,7 @@ namespace Zjcs.Editor
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/WeaponPrefab_Noise_Mask_Pro_0.shader"] = 260,
             ["Assets/Official/Combat/NativeMonsters/OriginalSkeletonEffect.shader"] = 768,
             ["Assets/Official/Combat/SageRockSummonActor/OriginalSkeletonEffect.shader"] = 768,
+            ["Assets/Official/Combat/SageVoodooDollActor/OriginalSkeletonEffect.shader"] = 768,
             ["Assets/Official/Combat/SoulSplashGroupActor3205/OriginalSkeletonEffect.shader"] = 768,
             ["Assets/Official/Combat/SoulSplashGroupActor3401/OriginalSkeletonEffect.shader"] = 768,
             ["Assets/Official/Combat/WaterSummonActor/OriginalSkeletonEffect.shader"] = 768,
@@ -158,12 +159,12 @@ namespace Zjcs.Editor
                 stages += selection.PassCount * selection.Programs.Count * 2;
             }
             ValidateCoverage();
-            if (stages != 108756) throw new BuildFailedException("Original shader stage domain changed: " + stages);
+            if (stages != 110292) throw new BuildFailedException("Original shader stage domain changed: " + stages);
             Debug.Log("Original sparse shader domains validated: " + originalPrograms.Count + " assets / " + stages + " GPU stages.");
         }
 
         [MenuItem("Zjcs/Assets/Validate Original Sparse Shader Programs")]
-        public static void Validate() => ValidatePrograms(originalPrograms, 108756);
+        public static void Validate() => ValidatePrograms(originalPrograms, 110292);
 
         public static void ValidateCurrentSkillShaders()
         {

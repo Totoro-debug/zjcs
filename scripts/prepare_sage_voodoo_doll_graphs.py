@@ -3,6 +3,7 @@ import hashlib
 from pathlib import Path
 
 from current_battle_native_skill_graphs import build_current_skill_graphs, verified_noise_mask_binding
+from current_battle_native_status_graphs import build_current_status_graphs
 from current_component_schemas import CurrentSchemas
 from official_apk import Apk, ROOT
 from official_source import OfficialSource
@@ -12,7 +13,7 @@ from UnityPy.classes import PPtr
 
 def main():
     source = OfficialSource()
-    cache = ROOT / '.tools/source-packages/current' / source.version / 'sage-voodoo-doll'
+    cache = ROOT / '.tools/source-packages/current' / source.version / 'native-conversion'
     shader = verified_noise_mask_binding(cache)
     family = 'SageVoodooDollSkillGraphs'
     build_current_skill_graphs(
@@ -25,22 +26,17 @@ def main():
             'moves': ('action_entity_id', 'MyFightActionSkillMove', []),
             'damages': ('damage_entity_id', 'MyFightDamage', []),
         },
-        family=family, cache_name='sage-voodoo-doll', generator=Path(__file__), external_assets=shader,
+        family=family, cache_name='native-conversion', generator=Path(__file__), external_assets=shader, restore_current_views=True,
     )
-    status_family = 'SageVoodooDollStatusGraphs'
-    build(
-        DEST=ROOT / 'unity/Assets/Official/Combat' / status_family / 'Resources/Combat' / status_family,
-        DATA=ROOT / 'unity/Assets/Game/Resources/Combat/sage-voodoo-doll-current-status-graphs.json',
-        RECEIPT=ROOT / 'assets/reference/battle-animation/sage-voodoo-doll-current-status-graphs-source-manifest.json',
-        ROOTS={}, graph_roots={entity: f'Prefabs/EcEntity/Fight/FightSkill/12200/{entity}.prefab'
-            for entity in (12202, 12204)},
-        MAPPED={**MAPPED, -1481699058: ('BattleStatusPlayables', 'MyFightStatus'),
-            -550836577: ('BattleGridItemEntities', 'MyFightStatusProp'),
-            -109006141: ('EntityActions', 'MyAction'), 932710152: ('BattleGridItemEntities', 'MyStatusEnd'),
-            1200213464: ('EntityLifecycle', 'MyEntity')},
-        family=status_family, shader_prefix=status_family + '_', generator=Path(__file__),
-        native_manifest=source.version, native_cache=cache, native_export_name='native-export', external_assets=shader,
-    )
+    build_current_status_graphs(
+        family='SageVoodooDollStatusGraphs', catalog_name='sage-voodoo-doll-current-status-graphs',
+        cache_name='native-conversion', entities=[12202, 12204],
+        entity_paths={entity: f'Prefabs/EcEntity/Fight/FightSkill/12200/{entity}.prefab'
+                      for entity in (12202, 12204)},
+        source_wrappers=[('BattleStatusPlayables', 'MyFightStatus', False),
+                         ('BattleGridItemEntities', 'MyFightStatusProp', True),
+                         ('BattleGridItemEntities', 'MyStatusEnd', True)],
+        generator=Path(__file__), external_assets=shader, shader_prefix='SageVoodooDollStatusGraphs_')
     schemas = CurrentSchemas(cache / 'inputs/Managed')
     with Apk.current() as apk:
         component, = [obj for obj in apk.objects('defaultpackage_assets_prefabs_ecentity_fight_fightother_4600.bundle')

@@ -70,6 +70,8 @@
 
 唤灵:岩帝的模型、动画、外观、阴影及战斗图资源使用 `911_156995`。来源分别见[角色资源清单](../../assets/reference/battle-animation/sage-rock-summon-current-role-views-source-manifest.json)、[技能资源清单](../../assets/reference/battle-animation/sage-rock-summon-current-skill-graphs-source-manifest.json)和[状态资源清单](../../assets/reference/battle-animation/sage-rock-summon-current-status-graphs-source-manifest.json)；培养与继承规则由所属规则包维护。
 
+映射替身的模型与战斗资源使用 `911_156995`，来源见[角色资源清单](../../assets/reference/battle-animation/sage-voodoo-doll-current-role-views-source-manifest.json)、[技能与命中图](../../assets/reference/battle-animation/sage-voodoo-doll-current-skill-graphs-source-manifest.json)、[状态图](../../assets/reference/battle-animation/sage-voodoo-doll-current-status-graphs-source-manifest.json)和[连线图](../../assets/reference/battle-animation/sage-voodoo-doll-current-link-graphs-source-manifest.json)。
+
 映射替身的单机生命同步：命中传导结算后的扣血输入（包括致命溢出）；非命中扣血与最大生命下降引起的当前生命减少，按实际减少值立即传导。同次扣血只传导一次；仅改变最大生命而未扣血、护盾吸收、初始化和读档重建不额外传导。
 
 <a id="rank-5"></a>

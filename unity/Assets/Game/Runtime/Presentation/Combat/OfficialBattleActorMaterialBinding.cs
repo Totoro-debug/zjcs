@@ -39,20 +39,20 @@ namespace Zjcs.Presentation.Combat
                     ?? throw new InvalidOperationException("Original scoped actor material binding is missing: " + entityId);
             }
             if (actor == null) return null;
-            var rendererNode = root.Find(actor.renderer);
+            var rendererNode = string.IsNullOrEmpty(actor.renderer) ? null : root.Find(actor.renderer);
             // A controlled/non-native actor may not contain this original model.
-            if (!rendererNode) return null;
-            var renderer = rendererNode.GetComponent<MeshRenderer>();
-            if (!renderer) throw new InvalidOperationException("Original actor MeshRenderer binding is missing: " + entityId);
+            if (!rendererNode && !string.IsNullOrEmpty(actor.renderer)) return null;
+            var renderer = rendererNode ? rendererNode.GetComponent<MeshRenderer>() : null;
+            if (rendererNode && !renderer)
+                throw new InvalidOperationException("Original actor MeshRenderer binding is missing: " + entityId);
+            string appearancePath = string.IsNullOrEmpty(actor.appearance) ? actor.appearanceLite : actor.appearance;
+            var appearance = string.IsNullOrEmpty(appearancePath) ? null : root.Find(appearancePath);
+            if (!rendererNode && !appearance) return null;
+            if (!string.IsNullOrEmpty(appearancePath) && !appearance)
+                throw new InvalidOperationException("Original actor appearance binding is missing: " + entityId);
             var property = root.gameObject.AddComponent<MeshMaterialProperty>();
             property.MeshRenderer = renderer;
-            string appearancePath = actor.appearance ?? actor.appearanceLite;
-            if (!string.IsNullOrEmpty(appearancePath))
-            {
-                var appearance = root.Find(appearancePath);
-                if (!appearance) throw new InvalidOperationException("Original actor appearance binding is missing: " + entityId);
-                property.SetAppearanceTarget(appearance.gameObject);
-            }
+            if (appearance) property.SetAppearanceTarget(appearance.gameObject);
             property.enabled = actor.enabled;
             return property;
         }

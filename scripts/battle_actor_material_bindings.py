@@ -39,8 +39,10 @@ def recover(apk, schemas, entities):
                 path = location(target)
                 assert path.startswith(str(entity) + '/')
                 row[name] = path.split('/', 1)[1]
-        if row['renderer'] is None:
-            raise ValueError('Bind the original appearance-only material collection: ' + str(entity))
+        # MeshMaterialProperty can collect materials from either original
+        # appearance component without a direct MeshRenderer reference.
+        if row['renderer'] is None and row['appearance'] is None and row['appearanceLite'] is None:
+            raise ValueError('Original actor material collection is unbound: ' + str(entity))
         actors.append(row)
     return dict(manifest=apk.version, actors=actors), dict(manifest=apk.version, sources=sources,
         schemas=schemas.records, omitted=omitted)

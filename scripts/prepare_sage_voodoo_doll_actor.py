@@ -12,11 +12,12 @@ from prepare_battle_scene_appearance_runtime import identity, write_changed
 
 def main():
     source = OfficialSource()
-    cache = ROOT / '.tools/source-packages/current' / source.version / 'sage-voodoo-doll'
+    cache = ROOT / '.tools/source-packages/current' / source.version / 'native-conversion'
     receipt = build(4600, cache=cache,
         destination=ROOT / 'unity/Assets/Official/Combat/SageVoodooDollActor',
         resource_root='Combat/NativeMonsters/SkillActors/VoodooDoll', receipt_prefix='sage-voodoo-doll',
-        generator=Path(__file__), lifecycle_names={4600: dict(
+        generator=Path(__file__), verify_inherited_properties=False, reuse_verified_shader=False,
+        isolate_animator_guids=True, replace_verified_outputs=True, lifecycle_names={4600: dict(
             mDiePlayable='playable_die', mGeneratePlayable='playable_3193_generate')})
     with Apk.current() as apk:
         component, = [obj for obj in apk.objects('defaultpackage_assets_prefabs_ecentity_fight_fightother_4600.bundle')
