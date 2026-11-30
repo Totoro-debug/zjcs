@@ -272,7 +272,8 @@ if ($WatchProjectRoot) {
                 if ([DateTime]::UtcNow -ge $nextDiscovery) {
                     $display = Get-UnityInternalDisplay
                     $editors = @(Get-CimInstance Win32_Process -Filter "Name = 'Unity.exe'" |
-                        Where-Object { $_.CommandLine -and $_.CommandLine.Replace('\', '/') -match $projectPattern })
+                        Where-Object { $_.CommandLine -and $_.CommandLine.Replace('\', '/') -match $projectPattern -and
+                            $_.CommandLine -notmatch '(?i)(^|\s)--zjcs-manual-debug(\s|$)' })
                     $nextDiscovery = [DateTime]::UtcNow.AddSeconds(1)
                 }
                 $placedWindows = 0

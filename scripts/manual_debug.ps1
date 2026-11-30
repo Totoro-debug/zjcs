@@ -44,8 +44,10 @@ try {
     if (-not (Get-Item -LiteralPath $editor).VersionInfo.ProductVersion.StartsWith($config.editorVersion + '_')) {
         throw 'Unity Editor version does not match unity-tools.json.'
     }
-    . (Join-Path $PSScriptRoot 'unity_internal_display.ps1')
-    $null = Get-UnityInternalDisplay
+    if ($env:ZJCS_VALIDATION_DIR) {
+        . (Join-Path $PSScriptRoot 'unity_internal_display.ps1')
+        $null = Get-UnityInternalDisplay
+    }
     $request = Join-Path $project 'Library/ZjcsManualDebug.request'
     New-Item -ItemType Directory -Path (Split-Path $request) -Force | Out-Null
     # Atomic replacement avoids exposing a partially written command to the editor.
@@ -57,8 +59,14 @@ try {
         '-projectPath', ('"' + $project + '"'),
         '-logFile', ('"' + (Join-Path $logDirectory 'Editor.log') + '"')
     )
-    if ($env:ZJCS_VALIDATION_DIR) { $arguments += '-muteAudio' }
-    $null = Start-UnityOnInternalDisplay -Editor $editor -ArgumentList $arguments
+    if ($env:ZJCS_VALIDATION_DIR) {
+        $arguments += '-muteAudio'
+        $null = Start-UnityOnInternalDisplay -Editor $editor -ArgumentList $arguments
+    } else {
+        # User-operated sessions use Unity's saved window layout on any monitor.
+        $arguments += '--zjcs-manual-debug'
+        Start-Process -FilePath $editor -ArgumentList $arguments -WindowStyle Normal | Out-Null
+    }
 } catch {
     $_ | Out-String | Set-Content -LiteralPath (Join-Path $logDirectory 'launcher-error.log') -Encoding utf8
     throw
