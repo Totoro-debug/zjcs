@@ -37,7 +37,7 @@
       },
       "runtime": {
         "path": "unity/Assets/Game/Runtime/Official/ProfessionUI/FontAssetFontService.cs",
-        "sha256": "85f384ae7999710eadb47cc78491409254a922a0e5bfe04b174ae6e727bc8067"
+        "sha256": "d5e7a642533dda1d2f59132379ab69f8dc9d4b868a44575821dd430f0cc1377b"
       },
       "meta": {
         "path": "unity/Assets/Game/Runtime/Official/ProfessionUI/FontAssetFontService.cs.meta",
@@ -176,10 +176,18 @@
   ],
   "generator": {
     "path": "scripts/prepare_unity_profession_font_service.py",
-    "sha256": "b6292804850331faaeeec89624c11dd3fd86218cef807f9875ccddf215115d97"
+    "sha256": "13e29804a954a3f7e39046d1657fb4b51bacd557bca8131b46fa1f56f0255285"
   },
   "operation": "Port original FontAssetFontService initialization, lazy config load, source-font check, per-font retained handles, reflection assignment and release order. Replace logging and resource handle boundary; inject config deserialization (original JSON dictionary predecoded at packaging). Package exact verified official raw TTF bytes as Windows dynamic Font objects. Keep original TMP glyph/atlas/material/rendering parameters.",
   "limitations": [
     "This is the original in-memory FontAssetFontService path. Android streaming-file loading and the complete multi-language service are not claimed here."
-  ]
+  ],
+  "duplicate_native_font_adaptation": {
+    "verified_source": {
+      "manifest": "911_156995",
+      "path": ".tools/source-packages/current/911_156995/official-code/framework-firstpass-source/FontAssetFontService.cs",
+      "sha256": "4c13f0a4aab388c02a9d17d516da4ad845673a407d73749b7e6f8132151b040f"
+    },
+    "operation": "Converted native prefabs can carry distinct TMP assets with the same configured name. Reuse the retained raw-font lease for those assets; preserve original glyph, atlas, material, default-font and name-based release semantics."
+  }
 }

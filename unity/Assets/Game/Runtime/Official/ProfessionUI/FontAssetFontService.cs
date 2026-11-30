@@ -74,6 +74,13 @@ public class FontAssetFontService : IFontAssetFontService
 
 	public void SetupFont(TMP_FontAsset fontAsset)
 	{
+		// Converted native prefabs can contain distinct TMP assets with the same
+		// configured name. Retain one raw-font lease and bind every native asset.
+		if (fontAsset.sourceFontFile == null && mFontHandles.TryGetValue(fontAsset.name, out var retained))
+		{
+			typeof(TMP_FontAsset).GetField("m_SourceFontFile", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(fontAsset, retained.Result);
+			return;
+		}
 		SetupFont(fontAsset, (IProfessionAssetOperation<Font> handle) =>
 		{
 			mFontHandles.Add(((Object)fontAsset).name, handle);

@@ -14,6 +14,8 @@
 
 稀疏着色器按[素材迁移约定](../asset-management.md#android-资源迁移到-windows)编译和核对。
 
+原生界面中的同名 TMP 字体实例共用字体服务已持有的原始字体句柄，保持各实例自己的字形、图集和材质；按名称释放或服务销毁时仅释放一次。[来源与适配](../../assets/reference/profession-ui/font-service-source-manifest.json)
+
 ## 手动调试
 
 桌面手动调试入口直接在 Unity 编辑器中运行当前工作区的完整游戏，复用编辑器及导入缓存；无需构建或发布 Player。首次启动、代码编译和变更资源导入仍需等待，编译错误须修复后才能运行。入口的安装、启动与停止由[手动调试工具](../../scripts/manual_debug.ps1)提供。

@@ -20,6 +20,31 @@ def meta(path, seed, importer=""):
     return target
 
 
+def adapt_duplicate_font_instances(text):
+    anchor = "\tpublic void SetupFont(TMP_FontAsset fontAsset)\n\t{\n"
+    addition = '''\t\t// Converted native prefabs can contain distinct TMP assets with the same
+\t\t// configured name. Retain one raw-font lease and bind every native asset.
+\t\tif (fontAsset.sourceFontFile == null && mFontHandles.TryGetValue(fontAsset.name, out var retained))
+\t\t{
+\t\t\ttypeof(TMP_FontAsset).GetField("m_SourceFontFile", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(fontAsset, retained.Result);
+\t\t\treturn;
+\t\t}
+'''
+    if text.count(anchor) != 1:
+        raise ValueError("Original font service SetupFont boundary changed")
+    return text.replace(anchor, anchor + addition)
+
+
+def duplicate_font_adaptation():
+    source = ROOT / ".tools/source-packages/current/911_156995/official-code/framework-firstpass-source/FontAssetFontService.cs"
+    manifest = json.loads((ROOT / "assets/reference/profession-ui/font-service-source-manifest.json").read_bytes())
+    original = next(port["source"] for port in manifest["ports"] if port["source"]["path"].endswith("/FontAssetFontService.cs"))
+    if record(source)["sha256"] != original["sha256"]:
+        raise ValueError("Fixed-source font service differs from the retained original")
+    return dict(verified_source=dict(manifest="911_156995", **record(source)),
+        operation="Converted native prefabs can carry distinct TMP assets with the same configured name. Reuse the retained raw-font lease for those assets; preserve original glyph, atlas, material, default-font and name-based release semantics.")
+
+
 def build():
     code = ROOT / ".tools/source-packages/current/871_156598/official-code/framework-firstpass-source"
     runtime = ROOT / "unity/Assets/Game/Runtime/Official/ProfessionUI"
@@ -43,6 +68,7 @@ def build():
             start = text.index("\t\tval = (ILogger)")
             end = text.index("\n\t}\n", start)
             text = text[:start] + '\t\tDebug.Log(name + "使用加载进内存的字体: " + assetOperationHandle.Result);' + text[end:]
+            text = adapt_duplicate_font_instances(text)
         text = "namespace Zjcs.Official.ProfessionUI\n{\nusing Object = UnityEngine.Object;\n" + text + "\n}\n"
         path = runtime / (name + ".cs")
         path.write_text(text, encoding="utf-8", newline="\n")
@@ -101,6 +127,7 @@ def build():
         original_config=config, outputs=outputs, bindings=entries, offline_config=[record(offline), record(offline_meta)], generator=record(Path(__file__)),
         operation="Port original FontAssetFontService initialization, lazy config load, source-font check, per-font retained handles, reflection assignment and release order. Replace logging and resource handle boundary; inject config deserialization (original JSON dictionary predecoded at packaging). Package exact verified official raw TTF bytes as Windows dynamic Font objects. Keep original TMP glyph/atlas/material/rendering parameters.",
         limitations=["This is the original in-memory FontAssetFontService path. Android streaming-file loading and the complete multi-language service are not claimed here."])
+    result["duplicate_native_font_adaptation"] = duplicate_font_adaptation()
     (ROOT / "assets/reference/profession-ui/font-service-source-manifest.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("Ported original font service and packaged two source TTF files")
 
