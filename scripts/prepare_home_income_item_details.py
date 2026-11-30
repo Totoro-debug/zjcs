@@ -13,7 +13,8 @@ from prepare_pet_item_detail_native import enum_names
 PAYLOAD = ROOT / 'unity/Assets/Game/Resources/Home/income-item-details.json'
 RECEIPT = ROOT / 'assets/reference/home-income-item-details-source-manifest.json'
 TABLES = ('hang_up', 'hang_up_reward', 'reward_rule', 'item', 'game_settings',
-          'item_source', 'item_map_location', 'item_count_limit')
+          'item_source', 'item_map_location', 'item_count_limit',
+          'trading_post_item', 'arena_season_limited_treasure', 'treasure')
 
 
 def digest(data):
@@ -31,7 +32,8 @@ def build():
         mapping = {name.rsplit('/', 1)[-1]: kind for kind, name in
                    re.findall(r'new (Tb\w+)\(loader\("([^"]+)"\)\)', constructors.source('Tables'))}
         tables, proofs = {}, {}
-        for bundle in ('defaultpackage_assets_config_luban.bundle', 'defaultpackage_assets_config_luban_map.bundle'):
+        for bundle in ('defaultpackage_assets_config_luban.bundle', 'defaultpackage_assets_config_luban_map.bundle',
+                       'defaultpackage_assets_config_luban_arena.bundle'):
             for obj in apk.objects(bundle):
                 if obj.type.name != 'TextAsset':
                     continue
@@ -45,7 +47,7 @@ def build():
                 tables[name] = constructors.table(raw, mapping[name])
                 proofs[name] = dict(source=apk.provenance(obj), payload_sha256=digest(raw), constructor=mapping[name])
         if set(tables) != set(TABLES):
-            raise ValueError('Original income detail tables are incomplete')
+            raise ValueError('Original income detail tables are incomplete: ' + ', '.join(sorted(set(TABLES) - tables.keys())))
         # HomeSettings.BedHangUpId is 1; Cart uses EFurniture.Cart (10).
         income = [row for row in tables['hang_up'] if row['Id'] == 1 or row['BindFurniture'] == 10]
         reward_ids = {row['RewardId'] for row in income}
@@ -85,9 +87,26 @@ def build():
             verified = apk.reader.read('WwiseBnk', name)
             texts.update(read_texts(verified.data, keys))
             language[name] = dict(source=dict(verified.provenance), payload_sha256=digest(verified.data))
+        # Register removes ignored items before the final six source agents.
+        # Conservatively exclude every treasure even if its region has no drop;
+        # only the remaining ignored IDs are proven to have an empty final list.
+        ignored = set(settings['IgnoreSourceItemIdList']) & item_ids
+        post_ignore_ids = {row['ItemId'] for row in tables['item_map_location']}
+        post_ignore_ids |= {row['ClassId'] for row in tables['treasure']}
+        post_ignore_ids |= {row['ClassId'] for row in tables['trading_post_item'] if row['ShowItemSource']}
+        treasure_by_piece = {row['TreasurePieceId']: row['ClassId'] for row in tables['treasure']}
+        for row in tables['arena_season_limited_treasure']:
+            piece = row['SlotItemIds'].get(0, 0)
+            if piece > 0:
+                post_ignore_ids.add(piece)
+                post_ignore_ids.add(treasure_by_piece.get(piece, 0))
+        source_free = sorted(ignored - post_ignore_ids)
+        if 50 not in source_free:
+            raise ValueError('Bind the original XP item sources before opening bed reward details')
         payload = dict(manifest=apk.version, Items=definitions,
             SourceRows=[row for row in tables['item_source'] if row['Id'] in item_ids],
             IgnoreSourceItems=[item for item in settings['IgnoreSourceItemIdList'] if item in item_ids],
+            VerifiedSourceFreeItems=source_free,
             MapLocations=[row for row in tables['item_map_location'] if row['ItemId'] in item_ids],
             CountLimits=[row for row in tables['item_count_limit'] if row['ClassId'] in item_ids],
             Texts=[dict(Key=key, Value=texts[key]) for key in sorted(texts)])
@@ -96,6 +115,11 @@ def build():
             code / 'global-metadata.dat', code / 'common-source/Common/LanguageUtils.cs',
             code / 'common-source/Common/ItemSourceDataManager.cs', code / 'client-source/ItemDetailDialogFactory.cs',
             code / 'client-source/ItemDetailDialog.cs']
+        inputs += [code / 'common-source' / name for name in (
+            'Common/ItemSourceMapResourceAgent.cs', 'Common/ItemSourceWorldExploreTreasureAgent.cs',
+            'Common/ItemSourcePetGachaAgent.cs', 'Common/ItemSourceLegionAgent.cs',
+            'ItemSourceTradingPostAgent.cs', 'ItemSourceArenaSeasonLimitedTreasureAgent.cs',
+            'Common/TreasureInfoParser.cs', 'Common/ArenaSeasonAwardSlot.cs')]
         for name, source in constructors.sources.items():
             if source:
                 path = constructors.source_root / (name + '.cs')
@@ -107,7 +131,7 @@ def build():
             inputs={path.relative_to(ROOT).as_posix(): digest(path.read_bytes()) for path in inputs},
             output=dict(path=PAYLOAD.relative_to(ROOT).as_posix(), sha256=digest(raw)),
             absent_text_keys=sorted(keys - texts.keys()),
-            scope='Original ordinary detail definitions and raw source configuration for bed/Cart rewards. ItemSourceDataManager agent generation, conditions, navigation and production popup integration remain separate runtime work.')
+            scope='Original ordinary detail definitions and raw source configuration for bed/Cart rewards; VerifiedSourceFreeItems are ignored IDs with no final source after the post-ignore agents. Other item-source generation, conditions, navigation and production popup integration remain separate runtime work.')
         return raw, encode(receipt)
 
 
