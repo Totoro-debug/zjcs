@@ -17,15 +17,23 @@ def prepare(work, project):
     records = json.loads(manifest_path.read_bytes())
     runtime = ROOT / 'unity/Assets/Game/Runtime'
     roots = MODULE_ROOTS + ['Zjcs.Offline.NativeSpine', 'Zjcs.Official.HomeFurniture',
-        'Zjcs.Official.StoryAttachment', 'Zjcs.Official.StoryAnimation', 'Zjcs.Official.StoryTransitions']
+        'Zjcs.Official.StoryAttachment', 'Zjcs.Official.StoryAnimation', 'Zjcs.Official.StoryTransitions',
+        'Zjcs.Official.StoryFollowBone', 'Zjcs.Offline.World.MainlineStoryPlayables']
     modules, selected, _ = resolve_runtime_modules(runtime, roots)
     before = code_inputs(runtime, modules, selected)
     stage_runtime_modules(project, runtime, roots)
     records = {key: value for key, value in records.items() if not (key.startswith('unity/Assets/Game/Runtime/') and is_code(key))}
     records.update(verify_code(project, runtime, modules, selected, before))
     proof = json.loads((ROOT / 'assets/reference/home-npc-models-source-manifest.json').read_bytes())
+    portal_proof = ROOT / 'assets/reference/home-npc-story-playables-source-manifest.json'
     assets = {**proof['outputs'], **{key: value for key, value in proof['inputs'].items()
         if key.startswith('unity/Assets/') and not is_code(key)}}
+    if portal_proof.is_file():
+        portals = json.loads(portal_proof.read_bytes())
+        assets.update(portals['outputs'])
+        for key, expected in portals['inputs'].items():
+            if sha(ROOT / key) != expected:
+                raise ValueError('Original NPC portal source changed: ' + key)
     retired = [key for key in records if key.startswith('unity/Assets/Official/Home/NpcModels/') and key not in assets]
     for key in retired:
         target = project / (ROOT / key).relative_to(ROOT / 'unity')

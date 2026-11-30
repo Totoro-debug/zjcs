@@ -11,7 +11,9 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using Zjcs.Offline.NativeSpine;
+using Zjcs.Offline.World.MainlineStoryPlayables;
 using Zjcs.Official.ProfessionUI;
+using Zjcs.Official.StoryPlayables;
 using Object = UnityEngine.Object;
 
 [InitializeOnLoad]
@@ -43,7 +45,7 @@ public static class HomeNpcNativeValidation
     {
         SessionState.SetBool(Key, false);
         if (error != null) Debug.LogException(error);
-        else Debug.Log("HOME_NPC_NATIVE_PASSED: original hierarchy, full native timelines, Home controller, native appearance and texture ownership, real animation/rendering and lazy callback cache/lifetime.");
+        else Debug.Log("HOME_NPC_NATIVE_PASSED: original hierarchy, full native timelines, Home controller, native appearance and texture ownership, real animation/rendering, source portal particles/visibility timing/pool reuse and lazy callback cache/lifetime.");
         EditorApplication.Exit(error == null ? 0 : 1);
     }
 }
@@ -60,12 +62,13 @@ public sealed class HomeNpcNativeRunner : MonoBehaviour
     }
     IEnumerator Start()
     {
-        var checks = Check();
+        var checks = new System.Collections.Generic.Stack<IEnumerator>(); checks.Push(Check());
         while (true)
         {
             object next;
-            try { if (!checks.MoveNext()) break; next = checks.Current; }
+            try { if (!checks.Peek().MoveNext()) { checks.Pop(); if (checks.Count == 0) break; continue; } next = checks.Peek().Current; }
             catch (Exception error) { HomeNpcNativeValidation.Finish(error); yield break; }
+            if (next is IEnumerator nested) { checks.Push(nested); continue; }
             yield return next;
         }
         HomeNpcNativeValidation.Finish(loggedError);
@@ -134,10 +137,56 @@ public sealed class HomeNpcNativeRunner : MonoBehaviour
         }
         Require(bindings.OpenTextureHandles > 0 && renderer.GetComponent<AppearanceRendererLite>().GetIndependentMaterials().Length > 0,
             "The native appearance loader owns the authored resolution textures and independent materials");
+        yield return CheckPortals(instance, renderer, camera, stage.transform);
         Destroy(stage); yield return null; yield return null;
         Require(translator.GetAnimationDelegate == null && bindings.OpenAssetHandles == 0 && bindings.OpenTextureHandles == 0,
             "Destroy unregisters animation callback and releases all appearance resource handles");
         Destroy(managerConfig);
+    }
+    [Serializable] sealed class PortalProof { public EnvironmentRecord environment; }
+    [Serializable] sealed class EnvironmentRecord { public NpcRecord npc; }
+    [Serializable] sealed class NpcRecord { public float NpcScale; }
+    IEnumerator CheckPortals(GameObject actor, SkeletonMecanim renderer, Camera camera, Transform parent)
+    {
+        string work = Path.GetFullPath(Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR"));
+        string repository = Directory.GetParent(Directory.GetParent(Directory.GetParent(work).FullName).FullName).FullName;
+        var proof = JsonUtility.FromJson<PortalProof>(File.ReadAllText(Path.Combine(repository, "assets/reference/home-npc-story-playables-source-manifest.json")));
+        float scale = proof.environment.npc.NpcScale;
+        Require(scale > 0, "The actual Home NPC scale is recovered");
+        actor.transform.localScale = new Vector3(scale, scale, 0);
+        renderer.GetComponent<Animator>().keepAnimatorStateOnDisable = true;
+        renderer.GetComponent<Animator>().Play("Idle_01", 0, 0); renderer.GetComponent<Animator>().Update(0);
+        renderer.GetComponent<NativeSpineAppearanceAdapter>().UpdateAnimationAndMesh();
+        Bounds frame = renderer.GetComponent<MeshRenderer>().bounds;
+        frame.Expand(1f);
+        var root = new GameObject("Original Home NPC portal scope"); root.transform.SetParent(parent, false);
+        var scope = root.AddComponent<MainlineStoryPlayableScope>(); scope.Initialize(); scope.enabled = false;
+        var center = (MyPlayableCenter)typeof(MainlineStoryPlayableScope).GetField("center", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(scope);
+        actor.SetActive(false);
+        foreach (string name in new[] { "appear", "disappear", "appear" })
+        {
+            bool visible = name == "appear";
+            var prefab = Resources.Load<GameObject>("Home/NpcStoryPlayables/playable_npc_" + name);
+            Require(prefab && prefab.GetComponentsInChildren<MonoBehaviour>(true).All(value => value), "Every original portal sequence component is migrated");
+            var sequence = scope.Play(prefab, actor, null);
+            Require(sequence is MyPlayableSequence original && sequence.GetDuration() < 0
+                && Mathf.Abs(original.myPlayables[0].myPlayable.GetDuration() - 5f) < .0001f,
+                "The original sequence follows child completion and retains its five-second particle follow operation");
+            center.Update(0); center.LateUpdate(); yield return null;
+            center.Update(.05f); center.LateUpdate();
+            foreach (var particle in root.GetComponentsInChildren<ParticleSystem>().Where(value => value.gameObject.activeInHierarchy))
+                particle.Simulate(.05f, false, false, false);
+            Require(actor.activeSelf != visible, "The delayed root visibility operation has not fired before 0.1 seconds");
+            Require(root.GetComponentsInChildren<ParticleSystem>().Any(value => value.particleCount > 0), "The source particle systems emit actual geometry");
+            Capture(camera, frame, "home-npc-portal-" + name + "-before.png");
+            center.Update(.06f); center.LateUpdate(); yield return null;
+            Require(actor.activeSelf == visible, "The original 0.1-second show/hide operation affects the source actor");
+            Capture(camera, frame, "home-npc-portal-" + name + "-after.png");
+            center.Update(5.1f); center.LateUpdate(); yield return null;
+            center.Update(0); center.LateUpdate();
+            Require(actor.activeSelf == visible, "The source non-reverting visibility setting survives completion and pool return");
+        }
+        scope.Dispose(); Destroy(root); actor.SetActive(true); yield return null;
     }
     static void Capture(Camera camera, Bounds bounds, string filename)
     {
