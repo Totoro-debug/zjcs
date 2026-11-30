@@ -31,4 +31,5 @@
 - [风魔之影](battle-rules/wind-shadow-source-manifest.json) · [技能碎片类型](skill-piece-types-source-manifest.json)
 - [召唤模型](battle-animation/live-monsters-source-manifest.json) · [动画绑定](battle-animation/monster-animator-bindings-source-manifest.json) · [控制器](battle-animation/monster-animation-controllers-source-manifest.json) · [附件](battle-animation/monster-attachments-source-manifest.json) · [阴影](battle-animation/monster-additional-shadows-source-manifest.json)
 - [公共状态与模型生命周期](battle-animation/status-model-lifecycle-source-manifest.json)
+- [竞技场结算图片与图集](current-arena-result-images-source-manifest.json)：覆盖历史结算来源中的图片载荷身份，保留原生资源的 GUID 和加载入口；其他结算资源仍沿用各自来源凭据。
 - [反射装甲规则](battle-rules/reflection-armor-source-manifest.json) · [补充状态实体](battle-animation/additional-status-assets-source-manifest.json) · [原生技能图](battle-animation/skill-native-graph-assets-source-manifest.json)
