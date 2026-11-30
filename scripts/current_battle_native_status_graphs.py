@@ -12,7 +12,7 @@ from prepare_battle_scene_appearance_runtime import identity, write_changed
 
 
 def build_current_status_graphs(*, family, catalog_name, cache_name, entities, source_wrappers, generator,
-                                entity_paths=None, script_bindings=None, external_assets=None):
+                                entity_paths=None, script_bindings=None, external_assets=None, shader_prefix=None):
     source = OfficialSource()
     cache = source.prepared_path / cache_name
     exported = cache / 'native-export/ExportedProject/Assets'
@@ -44,7 +44,7 @@ def build_current_status_graphs(*, family, catalog_name, cache_name, entities, s
     data = ROOT / f'unity/Assets/Game/Resources/Combat/{catalog_name}.json'
     receipt = ROOT / f'assets/reference/battle-animation/{catalog_name}-source-manifest.json'
     build(DEST=target, DATA=data, RECEIPT=receipt, ROOTS={}, graph_roots=roots, **bindings,
-        family=family, shader_prefix=family.removesuffix('Graphs') + '_', generator=generator,
+        family=family, shader_prefix=shader_prefix or family.removesuffix('Graphs') + '_', generator=generator,
         native_manifest=source.version, native_cache=cache, native_export_name='native-export',
         native_preprocess=views.preprocess, external_assets=external_assets,
         limits=['Owning skill separately verifies current cultivation, complete rules, rendered Windows gameplay and checkpoint replay.'])

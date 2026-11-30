@@ -44,7 +44,7 @@ namespace Zjcs.Editor
             ["Assets/Game/Runtime/Offline/World/Map12/BuildingPreview.shader"] = 6,
             ["Assets/Official/Partners/UI/Card/Converted/59de19d261370c02.shader"] = 260,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/Cast_Noise_Mask_Pro_0.shader"] = 260,
-            ["Assets/Game/Runtime/Presentation/Combat/Shaders/ConquerorGraph_Noise_Mask_Pro.shader"] = 260,
+            ["Assets/Game/Runtime/Presentation/Combat/Shaders/ConquerorGraph_Noise_Mask_Pro_0.shader"] = 272,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/ConquerorSkillGraph_Noise_Mask_Pro.shader"] = 260,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/ConquerorPassiveSkillGraph_Noise_Mask_Pro.shader"] = 260,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/DarkStatus_Noise_Mask_Pro_0.shader"] = 260,
@@ -173,12 +173,12 @@ namespace Zjcs.Editor
                 stages += selection.PassCount * selection.Programs.Count * 2;
             }
             ValidateCoverage();
-            if (stages != 123764) throw new BuildFailedException("Original shader stage domain changed: " + stages);
+            if (stages != 123812) throw new BuildFailedException("Original shader stage domain changed: " + stages);
             Debug.Log("Original sparse shader domains validated: " + originalPrograms.Count + " assets / " + stages + " GPU stages.");
         }
 
         [MenuItem("Zjcs/Assets/Validate Original Sparse Shader Programs")]
-        public static void Validate() => ValidatePrograms(originalPrograms, 123764);
+        public static void Validate() => ValidatePrograms(originalPrograms, 123812);
 
         public static void ValidateCurrentSkillShaders()
         {

@@ -126,19 +126,46 @@ class CurrentBattleEntityViews:
         schemas, self.schema_inputs, self.schema_tools = current_battle_schemas()
         native, unbundled, original_roots = {}, {}, {}
         cache = exported.parents[2]
-        for sidecar in exported.rglob('*.prefab.meta'):
+        # Full current exports contain every prefab. Resolve the names reached
+        # by these view PPtrs before reading unrelated sidecars and hierarchies.
+        sidecars = list(exported.rglob('*.prefab.meta'))
+        by_name = {}
+        for sidecar in sidecars:
+            by_name.setdefault(sidecar.name.removesuffix('.prefab.meta'), []).append(sidecar)
+        indexed_names, indexed_sidecars = set(), set()
+        unbundled_indexed = False
+
+        def index_sidecar(sidecar):
+            if sidecar in indexed_sidecars:
+                return
+            indexed_sidecars.add(sidecar)
             text = sidecar.read_text('utf-8-sig')
             bundle = re.search(r'(?m)^  assetBundleName: (.+)$', text)
             if bundle:
                 key = (bundle[1] + '.bundle', sidecar.name.removesuffix('.prefab.meta'))
                 native.setdefault(key, []).append(sidecar.with_suffix(''))
-            else:
-                prefab = sidecar.with_suffix('')
-                block = re.search(r'(?ms)^--- !u!1 &-?\d+\nGameObject:\n(.*?)(?=^--- !u!|\Z)',
-                                  prefab.read_text('utf-8-sig'))
-                if block:
-                    name = str(yaml.safe_load('GameObject:\n' + block[1])['GameObject']['m_Name'])
-                    unbundled.setdefault(name, []).append(prefab)
+                return
+            prefab = sidecar.with_suffix('')
+            block = re.search(r'(?ms)^--- !u!1 &-?\d+\nGameObject:\n(.*?)(?=^--- !u!|\Z)',
+                              prefab.read_text('utf-8-sig'))
+            if block:
+                name = str(yaml.safe_load('GameObject:\n' + block[1])['GameObject']['m_Name'])
+                unbundled.setdefault(name, []).append(prefab)
+
+        def matching_prefabs(bundle, name):
+            nonlocal unbundled_indexed
+            if name not in indexed_names:
+                for sidecar in by_name.get(name, []):
+                    index_sidecar(sidecar)
+                indexed_names.add(name)
+            matches = native.get((bundle, name), [])
+            if not matches and not unbundled_indexed:
+                # Preserve the complete ambiguity check for exporter-created
+                # unbundled prefabs; this slower fallback is needed only then.
+                for sidecar in sidecars:
+                    index_sidecar(sidecar)
+                unbundled_indexed = True
+            return matches
 
         def file_key(file):
             return str(file.name).replace('\\', '/').rsplit('/', 1)[-1].casefold()
@@ -196,7 +223,7 @@ class CurrentBattleEntityViews:
                         if target.type.name != 'GameObject':
                             raise ValueError('Review the actual current view object type')
                         provenance = apk.provenance(target)
-                        matches = native.get((provenance['bundle'], target.read().m_Name), [])
+                        matches = matching_prefabs(provenance['bundle'], target.read().m_Name)
                         orphan = None
                         if not matches and len(unbundled.get(target.read().m_Name, [])) == 1:
                             orphan = unique_original_root(target)
