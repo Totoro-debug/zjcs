@@ -48,8 +48,10 @@ def battle_view_drivers(root):
 
 
 class CurrentBattleEntityViews:
-    TYPES = {'ECFightSkillView', 'ECFightHitView', 'ECFightDamageView', 'ECFightStatusPlayableView',
+    TYPES = {'ECFightSkillView', 'ECFightHitView', 'ECFightHitChainedView', 'ECFightDamageView', 'ECFightStatusPlayableView',
              'ECFightActionSkillMoveView'}
+    AUXILIARY_VIEWS = {'ECPlayableOverrideView', 'ECPlayableSupporterView'}
+    HOST_TYPES = {'SkillPlayableOverrideHost'}
     EVENT_TYPES = {'ECStatusInvokedEventSourceView', 'PlayPlayableWithSourceAndTargetHandler',
                    'StatusInvokedArgsToPlayPlayableWithSourceAndTargetDataConverter'}
 
@@ -73,7 +75,7 @@ class CurrentBattleEntityViews:
             raise ValueError('Duplicate current view registration')
         for row in records:
             name = row['type']['class']
-            if row['type'] != dict(asm='Assembly-CSharp', ns='', **{'class': name}) or name not in cls.TYPES | cls.EVENT_TYPES:
+            if row['type'] != dict(asm='Assembly-CSharp', ns='', **{'class': name}) or name not in cls.TYPES | cls.EVENT_TYPES | cls.AUXILIARY_VIEWS | cls.HOST_TYPES:
                 raise ValueError(('Unmigrated current battle view registry', row['type']))
         reached = set()
 
@@ -93,7 +95,7 @@ class CurrentBattleEntityViews:
                     visit(child)
 
         for reference in original['mECViews']:
-            if reference.get('rid') not in by_id or by_id[reference['rid']]['type']['class'] not in cls.TYPES | {'ECStatusInvokedEventSourceView'}:
+            if reference.get('rid') not in by_id or by_id[reference['rid']]['type']['class'] not in cls.TYPES | cls.AUXILIARY_VIEWS | {'ECStatusInvokedEventSourceView'}:
                 raise ValueError('A current view driver references a non-view record')
             visit(reference)
         if reached != by_id.keys():
@@ -116,6 +118,7 @@ class CurrentBattleEntityViews:
         'mHideDamage': 'myHideDamage',
         'mStackedPlayable': 'StackedPlayablePrefab', 'mStackPlayableMap': 'StackPlayableMap',
         'mStackPlayable': 'StackPlayable', 'mMasterCastPlayable': 'MasterCastPlayable',
+        'mHitToNextHitPlayable': 'myHitToNextHitPlayable',
     }
 
     def __init__(self, exported, paths):
@@ -125,6 +128,7 @@ class CurrentBattleEntityViews:
         self.registrations, self.pointer_bindings = [], []
         schemas, self.schema_inputs, self.schema_tools = current_battle_schemas()
         native, unbundled, original_roots = {}, {}, {}
+        original_roots_indexed = False
         cache = exported.parents[2]
         # Full current exports contain every prefab. Resolve the names reached
         # by these view PPtrs before reading unrelated sidecars and hierarchies.
@@ -171,9 +175,9 @@ class CurrentBattleEntityViews:
             return str(file.name).replace('\\', '/').rsplit('/', 1)[-1].casefold()
 
         def unique_original_root(target):
+            nonlocal original_roots_indexed
             name = target.read().m_Name
-            if name not in original_roots:
-                matches = {}
+            if not original_roots_indexed:
                 input_path = cache / 'source-manifest.json'
                 for row in json.loads(input_path.read_bytes())['inputs']:
                     if row['format'] not in ('UnityFS', 'builtin'):
@@ -185,19 +189,25 @@ class CurrentBattleEntityViews:
                     for bundle in env.files.values():
                         for file in serialized_files(bundle):
                             for obj in file.objects.values():
-                                if obj.type.name != 'GameObject' or obj.read().m_Name != name:
+                                if obj.type.name != 'GameObject':
                                     continue
                                 transforms = [ref.component.deref() for ref in obj.read().m_Component
                                               if ref.component.deref().type.name in ('Transform', 'RectTransform')]
                                 if len(transforms) != 1 or transforms[0].read().m_Father.m_PathID:
                                     continue
+                                # Bundled prefabs already have an unambiguous
+                                # exporter path. A same-name bundled root is
+                                # not a candidate for this unbundled export.
+                                if native.get((Path(row['output']).name, obj.read().m_Name)):
+                                    continue
                                 key = file_key(file), obj.path_id
                                 digest = hashlib.sha256(obj.get_raw_data()).hexdigest()
+                                matches = original_roots.setdefault(obj.read().m_Name, {})
                                 if key in matches and matches[key]['object_sha256'] != digest:
                                     raise ValueError('Conflicting unbundled original prefab identity')
                                 matches[key] = dict(input=row['output'], object_sha256=digest)
-                original_roots[name] = matches
-            matches = original_roots[name]
+                original_roots_indexed = True
+            matches = original_roots.get(name, {})
             key = file_key(target.assets_file), target.path_id
             if len(matches) != 1 or key not in matches or matches[key]['object_sha256'] != hashlib.sha256(target.get_raw_data()).hexdigest():
                 raise ValueError(('Unbundled prefab is not unique in the verified native inputs', name))
@@ -253,6 +263,8 @@ class CurrentBattleEntityViews:
                     namespace = 'Zjcs.Official.BattleStatusPlayables' if row['type']['class'] in {
                         'ECFightStatusPlayableView', 'ECStatusInvokedEventSourceView',
                         'StatusInvokedArgsToPlayPlayableWithSourceAndTargetDataConverter'} else 'Zjcs.Official.BattleSkillPlayables'
+                    if row['type']['class'] == 'ECPlayableSupporterView':
+                        namespace = 'Zjcs.Official.EntityViewPlayables'
                     row['type']['ns'] = row['type']['asm'] = namespace
                 restored = dict(mECViews=original['mECViews'], references=registry)
                 self.restored[entity] = yaml.safe_dump(restored, sort_keys=False, allow_unicode=True, width=160)

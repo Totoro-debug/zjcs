@@ -6,6 +6,8 @@
 
 一、二阶范围校验按表头读取各职业页与幻彩页的完成状态和实现要点；同一技能属于多个职业时，分别检查所属职业记录。配置与绑定校验通过不替代原生演出及实际游玩验证。
 
+原生技能演出沿用官方的方向、位置与状态层数变体选择；连锁命中的下一段特效保留起点、偏移和镜像规则。[视图来源](../../assets/reference/battle-animation/current-battle-ec-views-source-manifest.json)
+
 ## 职业详情
 
 - [战士（一阶）](../skills/skills-warrior.md)

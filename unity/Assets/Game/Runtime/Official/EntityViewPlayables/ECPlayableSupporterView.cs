@@ -1,4 +1,4 @@
-// Migrated official application source; see entity playable view receipt.
+// Current official entity playable support; see current-battle-ec-views receipt.
 using Object = UnityEngine.Object;
 using Zjcs.Official.EntityViews;
 using Zjcs.Official.StoryPlayables;
@@ -10,6 +10,7 @@ using UnityEngine;
 
 namespace Zjcs.Official.EntityViewPlayables
 {
+[System.Serializable]
 public class ECPlayableSupporterView : ECViewBase, IECPlayableSupporter
 {
 	[SerializeField]

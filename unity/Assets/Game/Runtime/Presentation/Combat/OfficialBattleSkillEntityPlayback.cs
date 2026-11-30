@@ -436,6 +436,11 @@ namespace Zjcs.Presentation.Combat
             var data = (EntityData)entity.Entity;
             var context = new OfficialBattleSkillSourceStatusSnapshot(data.Skill.Cast.Presentation,
                 data.Skill.SrcEntityId, combatCatalog);
+            foreach (var driver in entity.GetComponentsInChildren<ECViewDriver>(true))
+            {
+                var view = driver.GetView<ECPlayableOverrideView>();
+                if (view != null) view.StatusServices = context;
+            }
             foreach (var view in entity.GetComponents<PlayableOverrideByStatusStack>()) view.StatusServices = context;
             foreach (var view in entity.GetComponents<MyFightHitExtDelayInfoOverriderByStatusStack>()) view.StatusServices = context;
         }
@@ -451,6 +456,8 @@ namespace Zjcs.Presentation.Combat
             { damage.MyPlayableManager = scope; damage.ViewServices = this; }
             else if (value is ECFightHitView hit)
             { hit.MyPlayableManager = scope; hit.ViewServices = this; }
+            else if (value is ECPlayableOverrideView overrides)
+            { overrides.ViewServices = this; }
             else throw new InvalidOperationException("Unbound original skill entity view: " + value?.GetType().FullName);
         }
 
