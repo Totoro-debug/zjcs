@@ -15,12 +15,21 @@
     ".tools/source-packages/current/911_156995/official-code/client-source/Home.ActorBehaviour/HomeFailureReason.cs": "e93990baa571a0d65a835aa52f736906a8016f71faf408121fdbf8ca410447f0",
     ".tools/source-packages/current/911_156995/official-code/client-source/Home.ActorBehaviour/HomeServiceResult.cs": "7681ef0d6c00ed324cf2b4c072ffac07d230aa846b99d2a472609b8352739f0a",
     ".tools/source-packages/current/911_156995/official-code/client-source/Home.ActorBehaviour/HomeTargetQueryResult.cs": "880e885ed405ee63bdf18365cc4232d744355ca5b88dff8facf8f03a67365ab6",
+    ".tools/source-packages/current/911_156995/official-code/client-source/Home.ActorBehaviour/HomeNavigatorRunner.cs": "78d85ce77cdc58e57c356fc8b449da8ffec432d1c6ac55dae3b3ac7332cd26a8",
+    ".tools/source-packages/current/911_156995/official-code/client-source/Home.ActorBehaviour/EHomeNavigatorState.cs": "a974094ae20d5d34d7ba60512562202fad773b6a47c058693a168fbfd646ebb4",
+    ".tools/source-packages/current/911_156995/official-code/client-source/Home.ActorBehaviour/IHomeActorHost.cs": "74a0d981f94e71ff508c2b92bfa85e3006b12649cb20ecc0efa6bff71f051693",
+    ".tools/source-packages/current/911_156995/official-code/client-source/Home.ActorBehaviour/IHomeActorNavigationExecutionHost.cs": "665bdbd6226415f44f36a3c96e3884fdba6ee5335adf3dfcdc565a4585d0991d",
+    ".tools/source-packages/current/911_156995/official-code/client-source/Home.ActorBehaviour/HomeActorChannelActionRequest.cs": "ed1f7e4195f76b5b9a592fb21d4a756675164a04b4cba318f4a3a2a273e921b3",
+    ".tools/source-packages/current/911_156995/official-code/client-source/Home.ActorBehaviour/HomeAsyncRequestStartResult.cs": "d04fcad0dae440e0bae27d968c7c5100c0eaf2792718595d826717eb59a68ea2",
+    ".tools/source-packages/current/911_156995/official-code/client-source/Home.ActorBehaviour/HomeAsyncRequestStatus.cs": "dda50aee0c85ef6aeca93d3d4f1258cb3e5b5f2a27be7ec4dd802ea3970d93b0",
+    ".tools/source-packages/current/911_156995/official-code/client-source/Home.ActorBehaviour/HomeAsyncRequestState.cs": "a5bbd39eb993bf7122186b97b9284223d7998fa034ca103f1b7159657933bfb4",
     ".tools/source-packages/current/911_156995/official-code/client-source/Home.ActorBehaviour/HomeRuntimeBindingSnapshotUtils.cs": "81f8e5f1a04d1d493bbbad64f461003792ab493a41e54f7b136b0d979fd83976",
     ".tools/source-packages/current/911_156995/official-code/client-source/Home.ActorBehaviour/HomeActorBlackboard.cs": "a9bb66fe9d3f4ce9343d18ff0d77f8ee95c87163f2e5976a29ca25b612863322",
     ".tools/source-packages/current/911_156995/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
-    "scripts/prepare_home_navigation.py": "e87c5b25d34477f65d9ce4d3e9917ee5786b3bad742cf40badb2eba86813eb66",
+    "scripts/prepare_home_navigation.py": "c5a006347066d30f304ca2eda09086de0960e8e302ebdd6da59779b6598c1d15",
     "scripts/fixtures/home_navigation_ports.cs": "a4a764a9160f2f67cfd79c22e21eff73c0dab3cd0c35a68e805479e03c568e0d",
-    "scripts/prepare_unity_profession_appearance_resolver.py": "b7d2cb04e0a5b1564cd9f782183e01c14b51da14018adab1ac8f6885b1a345c7"
+    "scripts/prepare_unity_profession_appearance_resolver.py": "b7d2cb04e0a5b1564cd9f782183e01c14b51da14018adab1ac8f6885b1a345c7",
+    "scripts/prepare_home_entity_bindings.py": "8cf6ace0460596bb91fd78648238ddc942fde3e5b12e220738c4c207b4021ba0"
   },
   "outputs": {
     "unity/Assets/Game/Runtime/Official/HomeNavigation.meta": "958670d0512dd0abb8a373e7e946eea5e0e3daad36c2baa39aa5e4eabb17414a",
@@ -48,6 +57,22 @@
     "unity/Assets/Game/Runtime/Official/HomeNavigation/HomeServiceResult.cs.meta": "8d21e06ead0630e29e7a018461a73821a5aa27d3a6cfe70ca14a82e2c8e3f99f",
     "unity/Assets/Game/Runtime/Official/HomeNavigation/HomeTargetQueryResult.cs": "d16cda5eb61aa6e81a63edec53eb0bae73e32f510da3dab9ea1262d51ef56c2d",
     "unity/Assets/Game/Runtime/Official/HomeNavigation/HomeTargetQueryResult.cs.meta": "c7bd0160f5b5d214c66688e903d07cd7f387479c1dbdb3cf7a16dd118d577750",
+    "unity/Assets/Game/Runtime/Official/HomeNavigation/HomeNavigatorRunner.cs": "77233237426733a322d3414fa1151d9df203d04161705c36882f2dd031811eaf",
+    "unity/Assets/Game/Runtime/Official/HomeNavigation/HomeNavigatorRunner.cs.meta": "1717e6d0ac978dbd29ad1c9cc7b74af647ef37861ef19a562edcb932e51d6d60",
+    "unity/Assets/Game/Runtime/Official/HomeNavigation/EHomeNavigatorState.cs": "e450582ab1d54658e6dc0644f0fabbb406d5643e254c18a06500d8707780c837",
+    "unity/Assets/Game/Runtime/Official/HomeNavigation/EHomeNavigatorState.cs.meta": "74b9dbe921131dd392c99c7b450da344f2c5605215db5e9851d092516e1055ae",
+    "unity/Assets/Game/Runtime/Official/HomeNavigation/IHomeActorHost.cs": "8591c40622bb3a07db8b96fb3a0fc3db67ec8ae7fce70cf0f82de53937ef6273",
+    "unity/Assets/Game/Runtime/Official/HomeNavigation/IHomeActorHost.cs.meta": "a3405420a47cdf557d5912ac98717d1b48e4c09b64e96fc939b1ce069c6d1415",
+    "unity/Assets/Game/Runtime/Official/HomeNavigation/IHomeActorNavigationExecutionHost.cs": "7f49189387e04233b968ccdf905cce0faf7a5639a7d2bbf3164358186039b6b0",
+    "unity/Assets/Game/Runtime/Official/HomeNavigation/IHomeActorNavigationExecutionHost.cs.meta": "e05b0775a7878417b13c0f0148e1f52d30e10b66a238c159a746a6bbb7574dce",
+    "unity/Assets/Game/Runtime/Official/HomeNavigation/HomeActorChannelActionRequest.cs": "32ec2c271686dac503265945640a9068549b60ca1bc52bf556ecf6227f96d6f9",
+    "unity/Assets/Game/Runtime/Official/HomeNavigation/HomeActorChannelActionRequest.cs.meta": "b55430d610ad0ce6a6c68a81fb744294e8f81d73f5423c13894267c985fb54c1",
+    "unity/Assets/Game/Runtime/Official/HomeNavigation/HomeAsyncRequestStartResult.cs": "27856e0e99d2d81630212b5d146812808099532642c064d9a64f539ca906142e",
+    "unity/Assets/Game/Runtime/Official/HomeNavigation/HomeAsyncRequestStartResult.cs.meta": "5844fd4dc9ba725675071c8efadd8962273d682b4fb37f9f76f25545959cc04d",
+    "unity/Assets/Game/Runtime/Official/HomeNavigation/HomeAsyncRequestStatus.cs": "4566938a0ccdb600170a3def02a18e741c233a55d628d51d2a4125dbb0ff391a",
+    "unity/Assets/Game/Runtime/Official/HomeNavigation/HomeAsyncRequestStatus.cs.meta": "527b50dd8dd856da91e554a19be2598c0be7d4c503498708ddff82940ed658d8",
+    "unity/Assets/Game/Runtime/Official/HomeNavigation/HomeAsyncRequestState.cs": "bc2ef9d32057adef618291eed7b722a3ec8fcb37a0b8c046677b66a6c7355336",
+    "unity/Assets/Game/Runtime/Official/HomeNavigation/HomeAsyncRequestState.cs.meta": "c590735cf2a3278adc3c2502ce374d764122c377fb98a7ba56588930bd2b4d1d",
     "unity/Assets/Game/Runtime/Official/HomeNavigation/HomeNavigationPointSelection.cs": "769ad74707a7c9be1a643ed64b57e28cb64f94b502ea9f7112bb4adecf5e720f",
     "unity/Assets/Game/Runtime/Official/HomeNavigation/HomeNavigationPointSelection.cs.meta": "114e240cc814b7aed8d1952f7a7673bba92782bf3f1900cce0eb2aa1c4141b25",
     "unity/Assets/Game/Runtime/Official/HomeNavigation/HomeNavigationPorts.cs": "1870077b010a3e6b891fe16b6fcdefcb82586f097c576193fc2045d67e68b91b",
@@ -56,14 +81,15 @@
     "unity/Assets/Game/Runtime/Official/HomeNavigation/Zjcs.Official.HomeNavigation.asmdef.meta": "d418a16bbd81231fd55430540b36a765745a29d0e4ecfa11210b487f1f196704"
   },
   "validation_inputs": {
-    "scripts/fixtures/home_navigation_validation.cs": "d265001fb2b42ca0136c0ad5ef82613023da3343b6c29542e1ebdb80a09f102c",
+    "scripts/fixtures/home_navigation_validation.cs": "97a10e088381a146154bda6a25451b504912e7c4cba956069186494b5853ddcb",
     "scripts/test_home_navigation.ps1": "a9418a885a25a3fb5fbad500d5a426e8871c117e59df32b70edce12a04187ac7",
     "scripts/prepare_home_navigation_validation.py": "b710013b185bd4829d4368087d3c814807af6dbe7f4ff9759967edc23fdc9ead"
   },
-  "scope": "Complete original route planning and ordered point/reachable-point queries. Movement execution, graph runners and formal actor integration remain pending.",
+  "scope": "Complete original route planning, ordered point/reachable-point queries and navigation runner. Channel action graphs and formal actor integration remain pending.",
   "adaptations": [
     "Existing official binding snapshot and navigation graph types are shared without duplicate caches.",
     "The original blackboard fields consumed by the query are exposed through a typed read-only interface.",
-    "The schedule point-query port executes these complete queries; graph descriptors retain their original GUIDs."
+    "The schedule point-query port executes these complete queries; graph descriptors retain their original GUIDs.",
+    "Original conditional logging is mapped to Unity diagnostics without changing navigation branches or callback order."
   ]
 }

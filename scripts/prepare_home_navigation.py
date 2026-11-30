@@ -7,13 +7,16 @@ import re
 from official_apk import ROOT
 from official_source import OfficialSource
 from prepare_unity_profession_appearance_resolver import method
+from prepare_home_entity_bindings import remove_logging
 
 DEST = ROOT / 'unity/Assets/Game/Runtime/Official/HomeNavigation'
 RECEIPT = ROOT / 'assets/reference/home-navigation-source-manifest.json'
 NAMES = ('HomeNavigatorPlanner', 'HomeNavigatorStartArgs', 'HomeNavigatorPlan',
     'HomeNavigatorPlanStep', 'HomeNavigatorMoveStep', 'HomeNavigatorTraverseStep',
     'HomeNavigatorGraphPath', 'EHomeNavigatorStepKind', 'HomeTemporaryRouteEdgePosition',
-    'HomeFailureReason', 'HomeServiceResult', 'HomeTargetQueryResult')
+    'HomeFailureReason', 'HomeServiceResult', 'HomeTargetQueryResult',
+    'HomeNavigatorRunner', 'EHomeNavigatorState', 'IHomeActorHost', 'IHomeActorNavigationExecutionHost',
+    'HomeActorChannelActionRequest', 'HomeAsyncRequestStartResult', 'HomeAsyncRequestStatus', 'HomeAsyncRequestState')
 
 
 def sha(raw):
@@ -47,6 +50,7 @@ def prepare():
 
     def emit(name, body):
         body = re.sub(r'(?m)^using [^\n]+;\n|^namespace [^\n]+;\n|^\s*//IL_[^\n]*\n', '', body)
+        body = remove_logging(body, name)
         body = body.replace('AssetGuidProxy<HomeActionGraph>', 'AssetGuidProxy<ScriptableObject>')
         body = '\n'.join(line.rstrip() for line in body.splitlines())
         header = '// Current official navigation implementation; see the source manifest.\n'
@@ -77,16 +81,18 @@ def prepare():
     definition = DEST / 'Zjcs.Official.HomeNavigation.asmdef'
     write(definition, (json.dumps(dict(name='Zjcs.Official.HomeNavigation', references=[
         'Zjcs.Official.HomeEntityBindings', 'Zjcs.Official.HomeActorSchedule']), indent=2) + '\n').encode()); meta(definition)
-    for path in (Path(__file__), template, ROOT/'scripts/prepare_unity_profession_appearance_resolver.py'):
+    for path in (Path(__file__), template, ROOT/'scripts/prepare_unity_profession_appearance_resolver.py',
+        ROOT/'scripts/prepare_home_entity_bindings.py'):
         inputs[path.relative_to(ROOT).as_posix()] = sha(path.read_bytes())
     validation_inputs = {path.relative_to(ROOT).as_posix(): sha(path.read_bytes()) for path in (
         ROOT/'scripts/fixtures/home_navigation_validation.cs', ROOT/'scripts/test_home_navigation.ps1',
         ROOT/'scripts/prepare_home_navigation_validation.py') if path.exists()}
     receipt = dict(manifest=source.version, inputs=inputs, outputs=outputs, validation_inputs=validation_inputs,
-        scope='Complete original route planning and ordered point/reachable-point queries. Movement execution, graph runners and formal actor integration remain pending.',
+        scope='Complete original route planning, ordered point/reachable-point queries and navigation runner. Channel action graphs and formal actor integration remain pending.',
         adaptations=['Existing official binding snapshot and navigation graph types are shared without duplicate caches.',
             'The original blackboard fields consumed by the query are exposed through a typed read-only interface.',
-            'The schedule point-query port executes these complete queries; graph descriptors retain their original GUIDs.'])
+            'The schedule point-query port executes these complete queries; graph descriptors retain their original GUIDs.',
+            'Original conditional logging is mapped to Unity diagnostics without changing navigation branches or callback order.'])
     RECEIPT.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + '\n', 'utf8', newline='\n')
     print('Prepared current home navigation:', len(outputs), 'outputs')
 

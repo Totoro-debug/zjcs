@@ -30,6 +30,31 @@ public static class HomeNavigationValidation
         public void GetDatas<T>(List<T> target) where T : HomeEntityData
         { foreach (var value in Data) if (value is T typed) target.Add(typed); }
     }
+    sealed class NavigationHost : IHomeActorNavigationExecutionHost, IDisposable
+    {
+        public readonly GameObject Root=new GameObject("IsolatedNavigationHost");
+        public readonly List<string> Events=new List<string>();
+        public readonly List<int> Sorting=new List<int>();
+        public HomeActorChannelActionRequest Request;
+        public HomeAsyncRequestStatus Status=new HomeAsyncRequestStatus(HomeAsyncRequestState.Running);
+        public bool RejectChannel;
+        public int RequestId=7, Polls, Aborts, Snaps;
+        public long ActorId=>10001;
+        public HomeCharacterType ActorType=>HomeCharacterType.Player;
+        public EHomeActorBindingProfile BindingProfile=>EHomeActorBindingProfile.Ground;
+        public string MoveAnim=>"fixture_walk";
+        public bool TrySnapToPos(Vector3 position) { Root.transform.position=position; Snaps++; Events.Add("position"); return true; }
+        public bool TryPlayAnimation(string trigger) { Events.Add("animation:"+trigger); return true; }
+        public bool TryApplyRenderState(HomeActorRenderState state) { Sorting.Add(state.SortingOrder); Events.Add("sorting:"+state.SortingOrder); return true; }
+        public HomeAsyncRequestStartResult BeginChannelAction(HomeActorChannelActionRequest request)
+        {
+            Request=request; Events.Add("begin");
+            return RejectChannel ? HomeAsyncRequestStartResult.Rejected(HomeFailureReason.ActorBusy) : HomeAsyncRequestStartResult.Accepted(RequestId);
+        }
+        public HomeAsyncRequestStatus PollChannelAction(int requestId) { if(requestId!=RequestId) throw new Exception("Incorrect channel request id"); Polls++; return Status; }
+        public void AbortChannelAction(int requestId) { if(requestId!=RequestId) throw new Exception("Incorrect abort request id"); Aborts++; }
+        public void Dispose() { Object.DestroyImmediate(Root); }
+    }
     static int checks;
     [Serializable] sealed class NativeInput { public NativeBinding[] items; }
     [Serializable] sealed class NativeBinding { public string group, kind, fields; public Pose[] chain; }
@@ -44,7 +69,7 @@ public static class HomeNavigationValidation
         int exit = 0;
         Application.logMessageReceived += OnLog;
         try {
-            CheckPaths(); CheckSelection(); CheckNativeBindings();
+            CheckPaths(); CheckSelection(); CheckRunner(); CheckNativeBindings();
             Need(errors.Count == 0, "Unexpected diagnostics: " + string.Join("; ", errors));
             Debug.Log("HOME_NAVIGATION_PASSED: " + checks);
         } catch (Exception error) { Debug.LogException(error); exit = 1; }
@@ -156,6 +181,76 @@ public static class HomeNavigationValidation
         Need(port.SelectReachableUnitPoint("Sleep",actor),"Schedule adapter follows live actor position");
         bool rejected=false; try { port.SelectReachableUnitPoint("Sleep",new object()); } catch(ArgumentException) { rejected=true; }
         Need(rejected,"Missing actor navigation binding is rejected");
+    }
+    static void CheckRunner()
+    {
+        var graph=Graph("A"); var snapshot=Snapshot(graph);
+        foreach(var node in graph.Nodes) node.Sorting=new HomeSortingDefinition { SortingLayerName="fixture_layer",SortingOrder=node.NodeIndex };
+        using(var host=new NavigationHost()) {
+            var runner=new HomeNavigatorRunner(host,snapshot,1);
+            Need(runner.GetState()==EHomeNavigatorState.Idle && runner.StartUnitPoint(Args(),out var failure),"Original runner starts idle and accepts a route");
+            Need(host.Events.SequenceEqual(new[]{"sorting:0"}),"Entry route sorting is applied before first movement tick");
+            Need(!runner.StartUnitPoint(Args(),out failure) && failure==HomeFailureReason.ActorBusy,"Running actor rejects a second navigation request");
+            Need(runner.Tick(0,out failure)==EHomeNavigatorState.MovingOnRoute && host.Snaps==0
+                && host.Events.Last()=="animation:fixture_walk","Zero delta triggers walk once without moving");
+            runner.Tick(.5f,out failure);
+            Need(host.Root.transform.position==new Vector3(.5f,0,0) && host.Sorting.SequenceEqual(new[]{0}),"Movement interpolates actual transform by speed and elapsed time");
+            runner.Tick(1.75f,out failure);
+            Need(host.Root.transform.position==new Vector3(2.25f,0,0) && host.Sorting.SequenceEqual(new[]{0,1,2}),"One tick crosses multiple waypoints and applies sorting in order");
+            Need(host.Events.Count(value=>value.StartsWith("animation:"))==1,"Walking is triggered once per move step");
+            Need(runner.Tick(1,out failure)==EHomeNavigatorState.Success && host.Root.transform.position==new Vector3(3,0,0)
+                && host.Sorting.SequenceEqual(new[]{0,1,2,3}),"Navigation finishes at the actual final world position");
+            int count=host.Events.Count;
+            Need(runner.Tick(1,out failure)==EHomeNavigatorState.Success && host.Events.Count==count,"Terminal runner performs no extra movement or animation");
+            runner.Abort(); Need(runner.GetState()==EHomeNavigatorState.Idle && host.Aborts==0,"Route abort resets state without inventing a channel request");
+            Need(new HomeNavigatorRunner(host,snapshot,0).StartUnitPoint(Args(),out failure)==false
+                && failure==HomeFailureReason.RequestError,"Nonpositive speed is rejected");
+            count=host.Events.Count;
+            Need(runner.StartUnitPoint(Args(route:"r3"),out failure) && runner.GetState()==EHomeNavigatorState.Success
+                && host.Events.Count==count,"Already reached target produces no extra animation");
+        }
+        var a=Graph("A"); var b=Graph("B"); snapshot=Snapshot(a,b);
+        var proxy=JsonUtility.FromJson<AssetGuidProxy<ScriptableObject>>("{\"mAssetGuid\":\"abcdef0123456789abcdef0123456789\"}");
+        var link=new HomeRuntimeChannelLink { ChannelId="fixture_ladder",FromSpaceId="A",ToSpaceId="B",FromGraphNodeIndex=0,ToGraphNodeIndex=3,
+            ExitRouteNodeWorldPosition=new Vector3(3,8,0),TraversalActionGraphProxy=proxy,
+            EntrySorting=new HomeSortingDefinition { SortingLayerName="fixture_layer",SortingOrder=10 },
+            ExitSorting=new HomeSortingDefinition { SortingLayerName="fixture_layer",SortingOrder=20 } };
+        snapshot.Channels.Add(new HomeChannelBindingData { RuntimeAToB=link });
+        using(var host=new NavigationHost()) {
+            var runner=new HomeNavigatorRunner(host,snapshot,1);
+            Need(runner.StartUnitPoint(Args(target:"B"),out var failure) && runner.GetState()==EHomeNavigatorState.TraversingChannel,"Channel step starts the original async action request");
+            Need(host.Request.ActorId==host.ActorId && host.Request.ActorType==host.ActorType
+                && ReferenceEquals(host.Request.ActionGraphProxy,proxy) && host.Request.ExitRouteNodeWorldPosition==link.ExitRouteNodeWorldPosition,"Channel request retains actor identity, action graph and exit position");
+            Need(host.Events.SequenceEqual(new[]{"begin","sorting:10"}),"Channel action starts before entry sorting callback");
+            Need(runner.Tick(1,out failure)==EHomeNavigatorState.TraversingChannel && host.Polls==1 && host.Snaps==0,"Running channel waits for its action graph without moving the actor itself");
+            host.Status=new HomeAsyncRequestStatus(HomeAsyncRequestState.Success);
+            Need(runner.Tick(1,out failure)==EHomeNavigatorState.Success && host.Sorting.SequenceEqual(new[]{10,20}) && host.Snaps==0,"Channel completion applies exit sorting; action graph owns the pose");
+            Need(runner.StartUnitPoint(Args(target:"B"),out failure),"Finished runner accepts another request");
+            runner.Abort(); runner.Abort();
+            Need(host.Aborts==1 && runner.GetState()==EHomeNavigatorState.Idle,"Channel abort cancels the pending request exactly once");
+            int polls=host.Polls; runner.Tick(1,out failure);
+            Need(host.Polls==polls,"Aborted runner stops polling the old request");
+        }
+        using(var host=new NavigationHost { RejectChannel=true }) {
+            var runner=new HomeNavigatorRunner(host,snapshot,1);
+            Need(runner.StartUnitPoint(Args(target:"B"),out var failure)
+                && runner.Tick(1,out failure)==EHomeNavigatorState.Failure && failure==HomeFailureReason.PlanFailed,"Channel rejection preserves the original deferred plan-failure result");
+            Need(host.Sorting.Count==0 && host.Polls==0,"Rejected channel applies no entry sorting and is never polled");
+        }
+        using(var host=new NavigationHost()) {
+            var runner=new HomeNavigatorRunner(host,snapshot,1);
+            runner.StartUnitPoint(Args(target:"B"),out var failure);
+            host.Status=new HomeAsyncRequestStatus(HomeAsyncRequestState.Failure,HomeFailureReason.LostTargetPoint);
+            Need(runner.Tick(1,out failure)==EHomeNavigatorState.Failure && failure==HomeFailureReason.LostTargetPoint,"Channel action propagates an explicit failure reason");
+            runner.StartUnitPoint(Args(target:"B"),out failure);
+            host.Status=new HomeAsyncRequestStatus(HomeAsyncRequestState.Failure);
+            Need(runner.Tick(1,out failure)==EHomeNavigatorState.Failure && failure==HomeFailureReason.PlanFailed,"Unspecified channel failure uses the original fallback");
+        }
+        using(var host=new NavigationHost { RequestId=0 }) {
+            var runner=new HomeNavigatorRunner(host,snapshot,1);
+            runner.StartUnitPoint(Args(target:"B"),out var failure);
+            Need(runner.Tick(1,out failure)==EHomeNavigatorState.Failure && failure==HomeFailureReason.PlanFailed && host.Polls==0,"Invalid accepted request id fails without polling");
+        }
     }
     static void CheckNativeBindings()
     {
