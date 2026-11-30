@@ -153,7 +153,7 @@ def prepare():
             'Original point-selection calls retain order and side effects through explicit host queries; callers must execute the full original query, not an existence shortcut.',
             'Random range and natural-time function-limit inputs are explicit; selection branches, candidate order, cache and frequency semantics remain original.',
             'Primary constructor and decompiled ref/out syntax are lowered for Unity.'])
-    RECEIPT.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + '\n', 'utf8')
+    RECEIPT.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + '\n', 'utf8', newline='\n')
     print('Prepared current actor schedule:', len(outputs), 'outputs;', len(payload['Definitions']), 'behaviours;', len(payload['TimedSegments']), 'time segments')
 
 
