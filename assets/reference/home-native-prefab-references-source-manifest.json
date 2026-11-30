@@ -4,6 +4,7 @@
     "unity/Assets/Game/Runtime/Offline/HomeNativeAssets/HomeNativePrefabLoader.cs": "95337fba219b02830d8f79709f1fa12f9d51df718759ef0145d8aadb9fdb62fc",
     "unity/Assets/Game/Runtime/Offline/HomeNativeAssets/HomeNativePrefabFactory.cs": "18118b96424a0ed84ecbf8ff212dabb3c6ba72b466a2d59d1add635bbc32bb3d",
     "unity/Assets/Game/Runtime/Offline/HomeNativeAssets/HomeNativeWeaponRackServices.cs": "1902ce109520048ff16912ced8044437fbf7ec3c34f262867c056a3601478f00",
+    "unity/Assets/Game/Runtime/Offline/HomeNativeAssets/HomeNativeRoomBinding.cs": "d53b49cdd1bf2962dfc8a1c80549673709001488a6fc55ad53307ca700fef838",
     "assets/reference/home-house-native-source-manifest.json": "a365b64ad24b981f7c18242a43e03dbee62ad85ec1350e900ce263ac385b3899",
     "unity/Assets/Official/Home/House/Native/House.prefab": "1f652ab22592805e8d566741419549e3420a47ed3fca6735c723cf306f6bb8b6",
     "unity/Assets/Official/Home/House/Native/House.prefab.meta": "3c6ebd32e65137860b4e10bdbb1ade5c2719f77e4d4d2515971ee11d361f01e6",
@@ -2143,10 +2144,17 @@
     "unity/Assets/Official/Home/WeaponParts/Prefabs/Appearance/PlayerPart/sWeapon_21_10306/sWeapon_21_10306_Home.prefab.meta": "28553e2076af8eed274e3049fa3a22a1dd45b17bbad7f63f32c90700b1614934",
     "unity/Assets/Official/Home/WeaponParts/Prefabs/Appearance/PlayerPart/sWeapon_21_10708/sWeapon_21_10708_Home.prefab": "4fc2a1e99163d76fa4b778eda1f13b9db5e635052055a9304b6efb577213ef1d",
     "unity/Assets/Official/Home/WeaponParts/Prefabs/Appearance/PlayerPart/sWeapon_21_10708/sWeapon_21_10708_Home.prefab.meta": "3dd03a2576d305c90b4a79f46eaca5ed21738d112b5f2715b9b77d5317269756",
-    "scripts/prepare_home_native_prefab_references.py": "90a03afd7b89abbb641d3459a95fe7462fb66dac4e5c59f5ab8e224c91d0fd6e",
+    "scripts/prepare_home_native_prefab_references.py": "b8bfd820fd387ef697654f887525efbf4f27c5985340109336a78a5d47c5d781",
     "scripts/prepare_partner_card_native.py": "89f2205c2ee3ac0b21c54bc8705e6f78ddb889add05081e0e9a1d1494ebab7c6",
     "unity/Assets/Game/Runtime/Official/ProfessionUI/ProfessionAppearancePartPaths.cs": "d874e4e911bc387a025ebd03bb6440e131925d5d63525fafa9c00b7b34f72124",
-    "unity/Assets/Game/Runtime/Official/HomeEntityCreation/HomeEntityPrefabPaths.cs": "c619304f05fad91eb414914fb7c129ad9b54f8646117ef77700514de8e20e37b"
+    "unity/Assets/Game/Runtime/Official/HomeEntityCreation/HomeEntityPrefabPaths.cs": "c619304f05fad91eb414914fb7c129ad9b54f8646117ef77700514de8e20e37b",
+    ".tools/source-packages/current/911_156995/code-manifest.json": "a47317188c8d1f947b56ff1af73b4cd811a079860799915cf9103603afc200e9",
+    ".tools/source-packages/current/911_156995/client-decompilation-manifest.json": "d18ccfe361df375cbea9f8e44a40f67e76bf0b0af3e49533376b21d6aa95e9d5",
+    ".tools/source-packages/current/911_156995/official-code/client-source/HomeEntityManagerMono.cs": "5aab0033b9eb8d5c66b531861095468a0017688da648870c62e85dc0c57f8fe0",
+    ".tools/source-packages/current/911_156995/official-code/client-source/BaseHomeEntityCreator.cs": "0ccea6ab933a7fdf0205116d7dbf44b060054ed00564e041252501bbb0045608",
+    ".tools/source-packages/current/911_156995/official-code/client-source/ThemeEntityCreator.cs": "5dd38d9fb6b23e8c119c295a9532ac904b541982addcca044404306a797a6d7f",
+    ".tools/source-packages/current/911_156995/official-code/client-source/FurnitureEntityCreator.cs": "089c77547d31eb55eebdf2eeb52a9060a84a40fa92188f50ea55de1d4d200edd",
+    ".tools/source-packages/current/911_156995/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe"
   },
   "sources": {
     "home-house-native": {
@@ -14990,7 +14998,9 @@
     "unity/Assets/Game/Runtime/Offline/HomeNativeAssets/HomeNativePrefabFactory.cs": "18118b96424a0ed84ecbf8ff212dabb3c6ba72b466a2d59d1add635bbc32bb3d",
     "unity/Assets/Game/Runtime/Offline/HomeNativeAssets/HomeNativeWeaponRackServices.cs.meta": "3f2da1ceb087b93bbe96f12b7a79daea3a8aeae2e161a5b0735e98d15e6d3a8a",
     "unity/Assets/Game/Runtime/Offline/HomeNativeAssets/HomeNativeWeaponRackServices.cs": "1902ce109520048ff16912ced8044437fbf7ec3c34f262867c056a3601478f00",
-    "unity/Assets/Game/Runtime/Offline/HomeNativeAssets/Zjcs.Offline.HomeNativeAssets.asmdef": "6dcbcc390a986ffc317be8799a0364a592268d965da9afd2c4cbb9e18fa4c61f",
+    "unity/Assets/Game/Runtime/Offline/HomeNativeAssets/HomeNativeRoomBinding.cs.meta": "92b89849be10319995442d5d4b3b8ecd1f910472b4c60c83bdaeb6f62a4fd093",
+    "unity/Assets/Game/Runtime/Offline/HomeNativeAssets/HomeNativeRoomBinding.cs": "d53b49cdd1bf2962dfc8a1c80549673709001488a6fc55ad53307ca700fef838",
+    "unity/Assets/Game/Runtime/Offline/HomeNativeAssets/Zjcs.Offline.HomeNativeAssets.asmdef": "05e148a89416a167584f50cf4b9bb1422911e51519184401fc8958598375d0a1",
     "unity/Assets/Game/Runtime/Offline/HomeNativeAssets/Zjcs.Offline.HomeNativeAssets.asmdef.meta": "151cbf3fbc55b2e2beb12efefb9cd8ae4e2f99db2dac025dffd29f3bdae64d3a",
     "unity/Assets/Game/Resources/Home/NativePrefabs/9c85c01f04b61315e9902e4fb4979a07cd9201a098eae1751928f3dbd80b5712.asset": "ec56d8351c05d7ec47bd55a61960f42785049905553a253d271ba09a03a8162f",
     "unity/Assets/Game/Resources/Home/NativePrefabs/9c85c01f04b61315e9902e4fb4979a07cd9201a098eae1751928f3dbd80b5712.asset.meta": "97aba6583a147e6e7c486917e0fa07655cf67042463e8060bdc9f2cbc0c818ea",
@@ -17130,7 +17140,9 @@
     "scripts/test_home_native_prefab_resources.ps1": "fb7546ad13708c6e0e5cc20d6afb4862a10b14c2740a9ff9732dc9cb0b370efd",
     "scripts/fixtures/home_native_factory_probe.cs": "7917c06451df1c317622f7ef876f966e4fb95dd9804b886845c8b40e3499ecda",
     "scripts/fixtures/home_native_rack_owner_validation.cs": "3eb9cb20ef340da39a872087a0f8723e760684a322ae70d1c8620951f55db634",
-    "scripts/test_home_native_rack_owner.ps1": "4cc386ce380eb6dfbd36f8ef1cdb7cd48b91bc6b61f01c9f5334afd970e2a047"
+    "scripts/test_home_native_rack_owner.ps1": "4cc386ce380eb6dfbd36f8ef1cdb7cd48b91bc6b61f01c9f5334afd970e2a047",
+    "scripts/fixtures/home_room_binding_validation.cs": "549ed7c119dc3743d7e92b8e7fd034c63eeaad5d9d35ad10aebf180edf7053f8",
+    "scripts/test_home_room_binding.ps1": "485bf6b4963e8d2b40c4e5791392c53c329bae9f0b54824d9d3f9c0c446fa8c6"
   },
   "adaptation": "Each unchanged original prefab address resolves to one independent local Unity resource reference. Native prefab GUIDs, hierarchy and payload remain owned by their existing verified modules. Local factories install dependencies before activation while original creators/controllers own returned models. The native rack resource owner supplies those factories and local leases without replacing official skin selection or lifetime rules. No global asset unload or user-data mutation is performed.",
   "scope": "Local runtime resource routes, shared prefab leases, inactive dependency installation and native weapon-rack resource/instantiation ownership. Full building/main-scene gameplay and Player verification remain separate."
