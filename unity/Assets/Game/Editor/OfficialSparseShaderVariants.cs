@@ -30,7 +30,7 @@ namespace Zjcs.Editor
             ["Assets/Official/Home/Airship/Native/Converted/59de19d261370c02.shader"] = 260,
             ["Assets/Official/Home/Cart/Native/Converted/59de19d261370c02.shader"] = 260,
             ["Assets/Official/Home/UI/CartWindows/Converted/59de19d261370c02.shader"] = 260,
-            ["Assets/Official/Home/House/Native/Converted/59de19d261370c02.shader"] = 260,
+            ["Assets/Official/Home/House/Native/Converted/59de19d261370c02.shader"] = 272,
             ["Assets/Official/Home/StorageBox/Native/Converted/59de19d261370c02.shader"] = 260,
             ["Assets/Official/Home/WeaponParts/Converted/59de19d261370c02.shader"] = 260,
             ["Assets/Official/Home/WeatherNative/Converted/59de19d261370c02.shader"] = 272,
@@ -173,12 +173,12 @@ namespace Zjcs.Editor
                 stages += selection.PassCount * selection.Programs.Count * 2;
             }
             ValidateCoverage();
-            if (stages != 123716) throw new BuildFailedException("Original shader stage domain changed: " + stages);
+            if (stages != 123764) throw new BuildFailedException("Original shader stage domain changed: " + stages);
             Debug.Log("Original sparse shader domains validated: " + originalPrograms.Count + " assets / " + stages + " GPU stages.");
         }
 
         [MenuItem("Zjcs/Assets/Validate Original Sparse Shader Programs")]
-        public static void Validate() => ValidatePrograms(originalPrograms, 123716);
+        public static void Validate() => ValidatePrograms(originalPrograms, 123764);
 
         public static void ValidateCurrentSkillShaders()
         {

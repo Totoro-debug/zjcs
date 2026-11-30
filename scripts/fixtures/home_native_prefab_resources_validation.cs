@@ -67,7 +67,7 @@ public static class HomeNativePrefabResourcesValidation
     static IEnumerator Check()
     {
         var input = JsonUtility.FromJson<Inputs>(File.ReadAllText(Environment.GetEnvironmentVariable("ZJCS_HOME_NATIVE_RESOURCE_INPUT")));
-        Require(input.routes.Length == 1049 && input.routes.Select(row => row.location).Distinct().Count() == input.routes.Length,
+        Require(input.routes.Length == 1066 && input.routes.Select(row => row.location).Distinct().Count() == input.routes.Length,
             "Every previously verified house, storage, bed, dining table and Home weapon prefab has one original-address local route");
         loader = new HomeNativePrefabLoader(); other = new HomeNativePrefabLoader();
         const string housePath = "Home/Dynamic/Theme/House/House";
@@ -76,6 +76,19 @@ public static class HomeNativePrefabResourcesValidation
         const string bedAnniversaryPath = "Home/Dynamic/Furniture/Bed/Bed1stAnniversary";
         const string diningTablePath = "Home/Dynamic/Furniture/DiningTable/DiningTable";
         var paths = new HomeEntityPrefabPaths(HomeEntityCreationCatalog.Load());
+        var houseNames = new[] { "House", "HouseChristmas", "HouseChineseStyle", "House1stAnniversary", "HouseChineseOdyssey", "HouseHalloween" };
+        for (int index = 0; index < houseNames.Length; index++) {
+            string location = "Home/Dynamic/Theme/House/" + houseNames[index];
+            Require(paths.GetThemePrefabPath(4700 + index) == location && input.routes.Count(row => row.location == location) == 1,
+                "Current original house theme has exactly one verified local route: " + location);
+            using (var lease = loader.LoadPrefab(location)) {
+                Require(lease.Result && lease.Result.name == houseNames[index], "Shared runtime loader resolves house theme: " + location);
+                var themedHouse = InstantiateInactive(lease.Result);
+                Require(themedHouse.GetComponentsInChildren<Component>(true).All(value => value)
+                    && themedHouse.GetComponentsInChildren<HomeLightController>(true).Length == 1,
+                    "House theme retains its complete original native hierarchy and light controller: " + location);
+            }
+        }
         var storageSkins = new Dictionary<int, string> {
             { 4210, "Home/Dynamic/Furniture/StorageBox/StorageBox" },
             { 4220, "Home/Dynamic/Furniture/StorageBox/StorageBoxChristmas" },
