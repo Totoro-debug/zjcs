@@ -1,0 +1,178 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "generator": {
+    "path": "scripts/install_current_skill_property_panel.py",
+    "sha256": "ec295956b761ae31a688a3d9fd831911a66f2f9c9f554d9af2d54a0b2a58f3b3"
+  },
+  "controller_generator": {
+    "path": "scripts/prepare_current_skill_detail_property_panel.py",
+    "sha256": "a426652a0d40f724afc91b5d5321e68d0ee5ad2a251d42be6371c587917c992b"
+  },
+  "controller_inputs": [
+    {
+      "path": ".tools/source-packages/current/911_156995/official-code/client-source/SkillPanelPropPanel.cs",
+      "sha256": "c1a0c1455e25f1264cd58f287bc6b256caaf846c58446db15588d3707e7cdfb5"
+    },
+    {
+      "path": ".tools/source-packages/current/911_156995/official-code/common-source/PropConfigUtils.cs",
+      "sha256": "b2b68423f607f83833e0cd2b1fa5ecb6c6527466bdecffb7acbee5df408cd690"
+    },
+    {
+      "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/SubRank.cs",
+      "sha256": "a4ed6930d7473456d13f7f102a708aa88510e52cda6521a034dc625cda40406e"
+    },
+    {
+      "path": ".tools/source-packages/current/911_156995/official-code/client-source/PlayerPropItem.cs",
+      "sha256": "04564d758ff3e8115b7083d9f86a00d32cd5389a4202653987bce5da02298544"
+    },
+    {
+      "path": ".tools/source-packages/current/911_156995/official-code/client-source/PropUpgradeEffectAgent.cs",
+      "sha256": "e836e7f48d979284479cc7282615e3f98b614979b1b98f18709165071291294f"
+    }
+  ],
+  "shared_property_rows": [
+    {
+      "path": "unity/Assets/Game/Runtime/Official/ProfessionUI/ProfessionPlayerPropItem.cs",
+      "sha256": "284cf7ab4da20fc07dddcada2ad5da309303ab56598961c35302a7286f445fbd"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/ProfessionUI/ProfessionPropertyConfig.cs",
+      "sha256": "83f8cd1107906eb3b700d7e89f3b606787d237434b28d583ca30a066aec45cae"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/ProfessionUI/ProfessionPropertyLanguage.cs",
+      "sha256": "3d8a38b623677799b573dfc548242fa9472a98d06bdb202bd05d07224d4a064d"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/ProfessionUI/PropUpgradeEffectAgent.cs",
+      "sha256": "1330fefc5becf03f8f30e1bf016e1dde593687d563920f5619cf1859d0a6aa63"
+    }
+  ],
+  "native_prefabs": [
+    {
+      "name": "SkillPanelPropPanel",
+      "source": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-skill-property-panel-native/SkillPanelPropPanel.json",
+        "sha256": "9de81a63798f94481a6e53ae57725a1955e1338fbc4a1c07bbb13db2c895a986"
+      },
+      "selection": {
+        "name": "SkillPanelPropPanel",
+        "originalRoot": "cab-ea71280a8ec786bc637670f3ef11faf2:2761189218614365727",
+        "originalSource": {
+          "bundle": "defaultpackage_assets_prefabs_ui_itemdetail.bundle",
+          "bundle_hash": "81c360ad9257e451dfe5bf5a10785028",
+          "path_id": "2761189218614365727",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/81c360ad9257e451dfe5bf5a10785028.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 1765406,
+          "bundle_sha256": "b0a24c7c2e39e90953a8610ac4196a7c935d2efe2414969cc84412b38b0a726b"
+        },
+        "nativeSource": ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/ItemDetail/SkillDetailDialog.prefab",
+        "native_sha256": "d48fb94d791edac6cc0e2f57044c8b78013d75c992ac7deea004aa02c2aa28d3",
+        "mapped_objects": 1158,
+        "recovered_components": 469,
+        "unresolved": 0,
+        "pendingBindings": {},
+        "output": "SkillPanelPropPanel.json",
+        "subtree": {
+          "original_parent": {
+            "fileID": 0
+          },
+          "detached_parent": {
+            "fileID": 0
+          }
+        },
+        "nativeMeta_sha256": "2fd05c2e06cfdf41edd32157765cf0188f4ce605848c8619a5cfeeee18fde83d",
+        "output_sha256": "9de81a63798f94481a6e53ae57725a1955e1338fbc4a1c07bbb13db2c895a986",
+        "source_subtree": {
+          "source": {
+            "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-npc-skill-detail-native/SkillDetailDialog.json",
+            "sha256": "273dda4c2a50db3f29fe516f9ffc9c9f7f2fa2df17da907a8f4d9866548eb553"
+          },
+          "original_parent": {
+            "fileID": 224102740480427115
+          },
+          "root_transform": 224871677951225513,
+          "operation": "Complete original property-panel subtree; only the outside parent is detached for native validation."
+        }
+      },
+      "documents": 150,
+      "transforms": 31,
+      "restorations": []
+    }
+  ],
+  "native_dependencies": {},
+  "native_adaptations": [
+    {
+      "operation": "Original native subtree context",
+      "context": {
+        "source": {
+          "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-npc-skill-detail-native/SkillDetailDialog.json",
+          "sha256": "273dda4c2a50db3f29fe516f9ffc9c9f7f2fa2df17da907a8f4d9866548eb553"
+        },
+        "original_parent": {
+          "fileID": 224102740480427115
+        },
+        "root_transform": 224871677951225513,
+        "operation": "Complete original property-panel subtree; only the outside parent is detached for native validation."
+      }
+    }
+  ],
+  "validation_inputs": {
+    "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-skill-property-panel-validation-inputs.json",
+    "sha256": "ae730009675d69ccd08173bfa334dcd6bc5f55ad050ada545b3523a1134de0aa"
+  },
+  "validation_result": {
+    "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-skill-property-panel-result.json",
+    "sha256": "abf84ebcd6ee1798a9ccf82e8fc3783d4b75a40d360de852ac8a03e44aeb29fd"
+  },
+  "installed_outputs": [
+    {
+      "path": "unity/Assets/Game/Runtime/Official/ItemDetailUI/SkillPanelPropPanel.cs",
+      "sha256": "dae41c3a7a8a7c950c4855e958c85dff9de084fc8e864feea7bf10d974eb2b9e"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/ItemDetailUI/SkillPanelPropPanel.cs.meta",
+      "sha256": "fcffddad0f1fe7559a84668a92e52fd0bccbe9d2d6e4dcec00b3a883d8d52e9a"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/ItemDetailUI/SkillDetailViewPropItem.cs",
+      "sha256": "e3195fd51c1c199c6cb2f8058faf9284a2e6830b28b1a55a99f2da4fb354b12b"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/ItemDetailUI/SkillDetailViewPropItem.cs.meta",
+      "sha256": "c94bfddae733c466a9a5b5b55a9b4437a64f1b4c6509e5ac56e1edad361ebc9c"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/ItemDetailUI/SkillDetailPropertyBindings.cs",
+      "sha256": "19b07536a24e6291e3510527cf4cb5d2bcad1826726e4e66ae130fed923c87c3"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/ItemDetailUI/SkillDetailPropertyBindings.cs.meta",
+      "sha256": "48e20e1003b8fba7ae42ce0448c580056095128bcfa3787aa834b133572897b1"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/SkillDetail/UI/SkillPanelPropPanel.prefab",
+      "sha256": "066977fbd3b86729ffaab4a0118d9c30f9ab2eb82106d6e4e1f0ee6022c6e694"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/SkillDetail/UI/SkillPanelPropPanel.prefab.meta",
+      "sha256": "f3e2a78c961524ff3109ba7c421b8f105c2ed4306f87a16f1ed7e3962b219100"
+    }
+  ],
+  "scope": "Complete current native property-panel subtree and controller, original view-property subtraction and the existing shared property rows, blessing button and effect agent. Current/rank/level preview parameters, owner fallback, sort/hide order, custom blessing comparisons and popup/effect callbacks are checked with explicit calculation probes. The detached rendering viewport uses the original active layout preferred dimensions. Actual current numeric tables/formulas, pet calculations and full skill-detail popup integration remain required; no production selector or popup switches to these dependencies at installation.",
+  "project_static_check": {
+    "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-skill-property-panel-main-static.log",
+    "sha256": "7d777885cb3c1df556f9d470849e137b0057515cb2461845328f11c65701dc40"
+  },
+  "validation_log": {
+    "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-skill-property-panel-flow-final.log",
+    "sha256": "8f6cabb037ac52948b14b257d3874b8f181d9637bc3ef236b28a39b02c8ed2e9"
+  },
+  "rendered_check": {
+    "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-skill-property-panel.png",
+    "sha256": "58dcdb216d3e33c14d6d1ca8787d142a06e176f08f9ad0e6960c03907ddb66c8"
+  }
+}

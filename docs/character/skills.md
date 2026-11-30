@@ -21,6 +21,8 @@
 
 新版技能详情组件保留官方标签配色、职业标记与范围格子的顺序及布局，由共享物品详情模块统一提供。调用方须在启用前绑定配置、语言、图像与实例服务；原生子层级不替代完整详情窗口。[组件来源](../../assets/reference/dungeon-ui/current-skill-detail-widgets-source-manifest.json)
 
+属性面板复用公共属性行、赐福按钮和效果组件，保留官方排序、行数限制及等级／阶级预览参数；计算服务须提供同来源数值，控件验证不能替代公式和数据核验。[属性面板来源](../../assets/reference/dungeon-ui/current-skill-property-panel-source-manifest.json)
+
 装配仅使用已持有且职业可用的技能；空战技方案允许进入战斗，正常结算回合与被动，不自动补战技。
 
 冷却以回合计，无法主动施放的秘法在冷却栏使用「—」。各技能列出官方描述、获取方式和适用词条。共用规则见[战斗执行](../combat/battle-execution.md)。
