@@ -89,6 +89,7 @@ namespace Zjcs.Editor
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/Track_Noise_Mask_Pro_0.shader"] = 260,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/WeaponPrefab_Noise_Mask_Pro_0.shader"] = 260,
             ["Assets/Official/Combat/NativeMonsters/OriginalSkeletonEffect.shader"] = 768,
+            ["Assets/Official/Combat/SageRockSummonActor/OriginalSkeletonEffect.shader"] = 768,
             ["Assets/Official/Combat/SoulSplashGroupActor3205/OriginalSkeletonEffect.shader"] = 768,
             ["Assets/Official/Combat/SoulSplashGroupActor3401/OriginalSkeletonEffect.shader"] = 768,
             ["Assets/Official/Combat/WaterSummonActor/OriginalSkeletonEffect.shader"] = 768,
@@ -157,12 +158,12 @@ namespace Zjcs.Editor
                 stages += selection.PassCount * selection.Programs.Count * 2;
             }
             ValidateCoverage();
-            if (stages != 107220) throw new BuildFailedException("Original shader stage domain changed: " + stages);
+            if (stages != 108756) throw new BuildFailedException("Original shader stage domain changed: " + stages);
             Debug.Log("Original sparse shader domains validated: " + originalPrograms.Count + " assets / " + stages + " GPU stages.");
         }
 
         [MenuItem("Zjcs/Assets/Validate Original Sparse Shader Programs")]
-        public static void Validate() => ValidatePrograms(originalPrograms, 107220);
+        public static void Validate() => ValidatePrograms(originalPrograms, 108756);
 
         public static void ValidateCurrentSkillShaders()
         {
@@ -216,6 +217,11 @@ namespace Zjcs.Editor
         public static void ValidateStoneSkin() => ValidatePrograms(originalPrograms.Where(row =>
             row.Key.StartsWith("Assets/Game/Runtime/Presentation/Combat/Shaders/ConquerorGraph_", StringComparison.Ordinal))
             .ToDictionary(row => row.Key, row => row.Value), 1088);
+
+        public static void ValidateRockSummonAssets() => ValidatePrograms(originalPrograms.Where(row =>
+            row.Key == "Assets/Official/Combat/SageRockSummonActor/OriginalSkeletonEffect.shader"
+            || row.Key.StartsWith("Assets/Game/Runtime/Presentation/Combat/Shaders/ConquerorGraph_", StringComparison.Ordinal))
+            .ToDictionary(row => row.Key, row => row.Value), 2624, validateProject: false);
 
         public static void ValidateConquerorSkills() => ValidatePrograms(originalPrograms.Where(row =>
             row.Key.StartsWith("Assets/Game/Runtime/Presentation/Combat/Shaders/ConquerorGraph_", StringComparison.Ordinal))

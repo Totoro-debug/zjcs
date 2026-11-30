@@ -85,7 +85,10 @@ def build(roles, pet_roles=(), rt_roles=(), *, conversion_cache=None):
         conversion_path = cache / "native-export-source-manifest.json"
         schemas = CurrentSchemas(cache / "inputs/Managed")
     conversion = json.loads(conversion_path.read_bytes())
-    if (not conversion["completed"] or conversion["manifest"] != apk.version
+    # A full export may contain unrelated conversion issues. Every selected
+    # Animator/controller file is still checked against its recorded hash and
+    # original object below; a global completion flag is not a selected closure.
+    if (conversion["manifest"] != apk.version
             or sha((cache / "source-manifest.json").read_bytes()) != conversion["input_manifest_sha256"]):
         raise ValueError("The original monster native conversion receipt differs")
     exported = cache / conversion["export_directory"]

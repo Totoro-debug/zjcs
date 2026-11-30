@@ -10,6 +10,8 @@
 
 表中的完成状态对应幻彩技能的单机迁移进度。获取来源依据官方配置，单机开放条件见[离线开放条件](../common/offline-access.md)。
 
+流刃火舞·焚狱魔君的原生主技能和两段追加技能资源使用 `911_156995`，来源见[幻彩资源清单](../../assets/reference/battle-animation/flowing-fire-skill-skin-current-skill-graphs-source-manifest.json)。
+
 ## 幻彩目录
 
 | 战斗技能 ID | 幻彩战斗技能 | 原技能 | 技能品质 | 基础冷却 | 技能描述 | 特殊词条 | 官方获取来源 | 是否完成 | 实现要点 |

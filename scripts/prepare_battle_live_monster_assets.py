@@ -16,7 +16,7 @@ from prepare_battle_live_monsters import sha, encoded
 
 def build(*, destination=None, resource_path="Combat/NativeMonsters/catalog", receipt_path=None,
           reuse_verified_shader=False, presentation_resource_root=None, shader_cache=None,
-          isolate_animator_guids=False, replace_common_entities=()):
+          isolate_animator_guids=False, replace_common_entities=(), replace_verified_outputs=False):
     work = validation_directory()
     source = work / "live-monsters"
     proof_path = work / "live-monsters-source-manifest.json"
@@ -33,10 +33,19 @@ def build(*, destination=None, resource_path="Combat/NativeMonsters/catalog", re
     destination = Path(destination) if destination is not None else ROOT / "unity/Assets/Official/Combat/NativeMonsters"
     receipt_path = Path(receipt_path) if receipt_path is not None else ROOT / "assets/reference/battle-animation/live-monsters-source-manifest.json"
     files, outputs, textures = {}, {}, {}
+    previous_outputs = (json.loads(receipt_path.read_bytes())["outputs"]
+                        if replace_verified_outputs else {})
+
+    def can_replace(target):
+        expected = previous_outputs.get(target.relative_to(ROOT).as_posix())
+        raw = target.read_bytes()
+        return expected is not None and (sha(raw) == expected or
+            target.suffix == ".meta" and sha(raw.replace(b"\r\n", b"\n")) == expected)
+
     def write(relative, raw, file_id=None):
         target = destination / relative
         target.parent.mkdir(parents=True, exist_ok=True)
-        if target.exists() and target.read_bytes() != raw:
+        if target.exists() and target.read_bytes() != raw and not can_replace(target):
             if relative != "inventory.json":
                 raise ValueError("Preserve changed original monster asset: " + str(target))
             previous = json.loads(receipt_path.read_bytes())
@@ -95,7 +104,8 @@ def build(*, destination=None, resource_path="Combat/NativeMonsters/catalog", re
                         return "guid: " + animator_guids[match[1]]
                     raw = re.sub(r"guid: ([0-9a-f]{32})", relocate, raw.decode("utf-8")).encode("utf-8")
                 installed = destination / item
-                if installed.exists() and installed.read_bytes() != raw: raise ValueError("Preserve changed original monster Animator")
+                if installed.exists() and installed.read_bytes() != raw and not can_replace(installed):
+                    raise ValueError("Preserve changed original monster Animator")
                 installed.write_bytes(raw)
                 outputs[installed.relative_to(ROOT).as_posix()] = sha(raw)
             files[file] = 9100000 if file.endswith(".controller") else 7400000

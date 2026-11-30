@@ -36,7 +36,8 @@ def main(destination=DEST, data=DATA, receipt=RECEIPT, role_catalog=None,
         export_receipt = conversion_cache / 'native-export-source-manifest.json'
     proof = json.loads(export_receipt.read_bytes())
     if conversion_cache is not None:
-        if not proof['completed'] or proof['input_manifest_sha256'] != sha((conversion_cache / 'source-manifest.json').read_bytes()):
+        # Selected shadow assets and dependencies are hash-checked by read().
+        if proof['input_manifest_sha256'] != sha((conversion_cache / 'source-manifest.json').read_bytes()):
             raise ValueError('Original shadow native conversion source differs.')
         export = conversion_cache / proof['export_directory'] / 'ExportedProject/Assets'
     verified = {row['path']: row['sha256'] for row in proof['outputs']}

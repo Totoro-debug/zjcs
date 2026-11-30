@@ -18,10 +18,10 @@ GROUPS = {
 
 
 def main():
-    cache = ROOT / '.tools/source-packages/current' / OfficialSource().version / 'conqueror-actives'
+    cache = ROOT / '.tools/source-packages/current' / OfficialSource().version / 'native-conversion'
     build_current_skill_graphs(DEST=DEST, DATA=DATA, RECEIPT=RECEIPT, GROUPS=GROUPS,
-        family='FlowingFireSkillSkinGraphs', cache_name='conqueror-actives', generator=Path(__file__),
-        external_assets=verified_noise_mask_binding(cache))
+        family='FlowingFireSkillSkinGraphs', cache_name='native-conversion', generator=Path(__file__),
+        external_assets=verified_noise_mask_binding(cache), restore_current_views=True)
 
 
 if __name__ == '__main__':

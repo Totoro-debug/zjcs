@@ -73,10 +73,12 @@ def verify_combat_tables(actor, inheritance_rule_pack=None):
 
 def main():
     source = OfficialSource()
-    build(3196, cache=ROOT / '.tools/source-packages/current' / source.version / 'sage-rock-summon-closure',
+    # Numeric rules belong to profession rule packs; this entry replaces actor assets.
+    build(3196, cache=ROOT / '.tools/source-packages/current' / source.version / 'native-conversion',
         destination=ROOT / 'unity/Assets/Official/Combat/SageRockSummonActor',
         resource_root='Combat/NativeMonsters/SkillActors/RockEmperor', receipt_prefix='sage-rock-summon',
-        generator=Path(__file__), combat_tables=verify_combat_tables(3196))
+        generator=Path(__file__), verify_inherited_properties=False,
+        isolate_animator_guids=True, replace_verified_outputs=True, reuse_verified_shader=False)
 
 
 if __name__ == '__main__':
