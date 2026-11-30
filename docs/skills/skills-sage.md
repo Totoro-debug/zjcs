@@ -43,6 +43,8 @@
 
 ### 四阶职业：掌控者（Rank=4，Profession=17）
 
+[混沌秘文技能图](../../assets/reference/battle-animation/chaos-rune-current-skill-graphs-source-manifest.json)与[狂乱状态图](../../assets/reference/battle-animation/confusion-current-graphs-source-manifest.json)使用固定当前来源，保留新版管理视图与原生演出依赖；资源验证范围及测试边界见对应来源清单。
+
 [回天雨滴](../../assets/reference/battle-animation/heavenly-rain-current-skill-graphs-source-manifest.json)与[黯星爆裂](../../assets/reference/battle-animation/sage-dark-blast-current-skill-graphs-source-manifest.json)的原生技能图使用固定当前来源，保留新版管理视图、动画片段和粒子依赖；资源验证的测试边界见对应来源清单，各技能的玩法和 Windows 交付范围见下表。
 
 [真言祝福](../../assets/reference/battle-animation/sage-blessing-current-status-graphs-source-manifest.json)、[暗星降临](../../assets/reference/battle-animation/sage-dark-star-current-status-graphs-source-manifest.json)与[幻光秘策](../../assets/reference/battle-animation/sage-overflow-shield-current-graphs-source-manifest.json)的状态资源使用固定当前来源，通过原生管理引用加载视图，演出依赖以当前官方配置为准。各技能的规则与 Windows 交付范围见对应条目。

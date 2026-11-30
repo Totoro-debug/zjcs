@@ -5,14 +5,15 @@ from battle_native_script_bindings import shared_bindings
 from current_battle_native_skill_graphs import build_current_skill_graphs, verified_noise_mask_binding
 from official_apk import ROOT
 from official_source import OfficialSource
-from prepare_battle_status_orbit_assets import build
+from current_battle_native_status_graphs import build_current_status_graphs
 
 
 def main():
     manifest = OfficialSource().version
-    cache_name = 'sage-chaos-rune-current'
+    cache_name = 'native-conversion'
     cache = ROOT / '.tools/source-packages/current' / manifest / cache_name
-    shaders = verified_noise_mask_binding(cache)
+    shaders = verified_noise_mask_binding(cache,
+        reference_receipt='assets/reference/battle-animation/conqueror-current-graphs-source-manifest.json')
     build_current_skill_graphs(
         DEST=ROOT / 'unity/Assets/Official/Combat/ChaosRuneSkillGraphs/Resources/Combat/ChaosRuneSkillGraphs',
         DATA=ROOT / 'unity/Assets/Game/Resources/Combat/chaos-rune-current-skill-graphs.json',
@@ -24,21 +25,16 @@ def main():
             'damages': ('damage_entity_id', 'MyFightDamage', [11382]),
         },
         family='ChaosRuneSkillGraphs', cache_name=cache_name, generator=Path(__file__),
-        external_assets=shaders,
+        external_assets=shaders,restore_current_views=True,
     )
 
     bindings = shared_bindings()
     mapped = {key: bindings['MAPPED'][key] for key in (-253978515, -1107144664, -1247969075, 768753278)}
     mapped[-1481699058] = ('BattleStatusPlayables', 'MyFightStatus')
-    build(
-        DEST=ROOT / 'unity/Assets/Official/Combat/ConfusionGraphs/Resources/Combat/ConfusionGraphs',
-        DATA=ROOT / 'unity/Assets/Game/Resources/Combat/confusion-current-graphs.json',
-        RECEIPT=ROOT / 'assets/reference/battle-animation/confusion-current-graphs-source-manifest.json',
-        ROOTS={}, graph_roots={24217: 'Prefabs/EcEntity/Fight/FightSkill/24217/24217.prefab'}, MAPPED=mapped,
-        source_scripts={key: bindings['source_scripts'][key] for key in (1200213464, -109006141)},
-        family='ConfusionGraphs', generator=Path(__file__), native_manifest=manifest, native_cache=cache,
-        native_export_name='native-export', external_assets=shaders,
-    )
+    build_current_status_graphs(family='ConfusionGraphs',catalog_name='confusion-current-graphs',
+        cache_name=cache_name,entities=[24217],generator=Path(__file__),
+        source_wrappers=[('BattleStatusPlayables','MyFightStatus',False)],script_bindings=mapped,
+        external_assets=shaders)
 
 
 if __name__ == '__main__':
