@@ -6,9 +6,9 @@ formats must go through the module's conversion and runtime validation tools.
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import hashlib
 import json
-import os
 from pathlib import Path
 import re
 
@@ -73,12 +73,17 @@ def stage(receipt_path, work):
         raise ValueError('No retained native image closure in this receipt')
 
     with Apk.current() as apk:
-        module_root = Path(os.path.commonpath([str(value[0].parent) for value in targets.values()]))
+        prefixes = Counter('/'.join(value[0].relative_to(ROOT).parts[:5]) for value in targets.values())
+        module_root = ROOT/prefixes.most_common(1)[0][0]
         class Images(ProfessionSprites):
             def write(self, kind, obj, native):
                 source = apk.provenance(obj)
                 key = source['bundle'], str(obj.path_id)
-                if key not in targets:
+                changed_atlas = False
+                if kind == 'Texture2D' and key in targets:
+                    old_name = re.search(rb'^  m_Name: (.+)$', targets[key][1], re.M)[1].decode().strip().strip("'\"")
+                    changed_atlas = old_name != obj.read().m_Name
+                if key not in targets or changed_atlas:
                     if kind != 'Texture2D':
                         raise ValueError('Resolve a changed image dependency: ' + str(key))
                     result = super().write(kind, obj, native)
@@ -92,7 +97,9 @@ def stage(receipt_path, work):
                     return result
                 path, previous, original = targets[key]
                 name = re.search(r'^  m_Name: (.+)$', previous.decode('utf-8-sig'), re.M)
-                if name is None or name[1].strip().strip("'\"") != obj.read().m_Name:
+                # Repacking changes generated atlas names. Sprite identity is
+                # still checked, and its current PPtr chooses the atlas object.
+                if name is None or (kind == 'Sprite' and name[1].strip().strip("'\"") != obj.read().m_Name):
                     raise ValueError('Source image name changed: ' + str(path))
                 if kind == 'Sprite':
                     old = next(iter(documents(previous.decode('utf-8-sig').replace('\r\n', '\n')).values()))['Sprite']
@@ -126,6 +133,8 @@ def stage(receipt_path, work):
         native = Images(apk)
         bundles = {}
         for (bundle, number), (path, previous, row) in targets.items():
+            if row['type'] != 'Sprite':
+                continue  # Only textures reached by the current Sprite closure.
             if bundle not in bundles:
                 bundles[bundle] = {str(obj.path_id): obj for obj in apk.objects(bundle)}
             obj = bundles[bundle].get(number)
