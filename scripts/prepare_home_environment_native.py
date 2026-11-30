@@ -72,7 +72,7 @@ class HomeEnvironmentBinding(PartnerCardBinding):
         def native_fields(obj, ref, local=None):
             if ref.get('guid'):
                 path = self.native_path(ref['guid'],obj)
-                key = path.relative_to(self.cache/'native-export-all').as_posix()
+                key = path.relative_to(self.cache/self.recovery.export_name).as_posix()
                 if sha(path.read_bytes()) != self.checked[key] or sha(Path(str(path)+'.meta').read_bytes()) != self.checked[key+'.meta']:
                     raise ValueError('Native timeline dependency changed: '+key)
                 self.inputs[path.relative_to(ROOT).as_posix()] = sha(path.read_bytes())
@@ -189,6 +189,8 @@ class HomeEnvironmentBinding(PartnerCardBinding):
         cache = self.recovery.proof['component_cache']
         self.inputs[cache['path']] = cache['sha256']
         source = ROOT/'.tools/source-packages/current'/self.recovery.apk.version/'official-code/client-source'
+        self.inputs.update(self.recovery.apk.source.verify_code_files([source/relative for relative in
+            ('CameraFollower.cs','HomeMoon.cs','HomeTimeDriver.cs','HomePlayable/TimelinePlayable.cs')]))
         for relative in ('CameraFollower.cs','HomeMoon.cs','HomeTimeDriver.cs','HomePlayable/TimelinePlayable.cs'):
             path = source/relative
             self.inputs[path.relative_to(ROOT).as_posix()] = sha(path.read_bytes())
@@ -262,8 +264,26 @@ def install(work):
 if __name__ == '__main__':
     import argparse
     parser = argparse.ArgumentParser(description=__doc__);parser.add_argument('--install',action='store_true')
+    parser.add_argument('--stage', type=Path, help='Existing owned validation workspace; stage the selected current environment without installing it')
+    parser.add_argument('--native-cache', type=Path, help='Completed current native conversion cache')
+    parser.add_argument('--allow-native-checkpoint', action='store_true',
+        help='For staging only: verify each selected native payload against an existing conversion checkpoint')
     args = parser.parse_args()
-    metadata(ROOT/'unity/Assets/Game/Runtime/Official/HomeSceneUiControls/HomeCameraFollower.cs','MonoImporter')
-    metadata(ROOT/'unity/Assets/Game/Runtime/Presentation/Home/HomeNativeEnvironmentAssets.cs','MonoImporter')
-    if args.install: install(validation_directory())
-    else: HomeEnvironmentBinding(validation_directory()).build()
+    if not args.stage and (args.native_cache or args.allow_native_checkpoint):
+        parser.error('Native cache/checkpoint options require --stage')
+    if args.stage:
+        if args.install: parser.error('Choose staging or installation')
+        from prepare_current_partner_native import PartnerNativeRecovery
+        recovery = PartnerNativeRecovery(native_cache=args.native_cache,
+            bundle='defaultpackage_assets_scenes_main.bundle')
+        try:
+            if recovery.apk.version != '911_156995': raise ValueError('Use the selected 911_156995 environment')
+            HomeEnvironmentBinding(args.stage.absolute(), recovery=recovery,
+                allow_checkpoint=args.allow_native_checkpoint).build()
+        finally:
+            recovery.apk.reader.close()
+    else:
+        metadata(ROOT/'unity/Assets/Game/Runtime/Official/HomeSceneUiControls/HomeCameraFollower.cs','MonoImporter')
+        metadata(ROOT/'unity/Assets/Game/Runtime/Presentation/Home/HomeNativeEnvironmentAssets.cs','MonoImporter')
+        if args.install: install(validation_directory())
+        else: HomeEnvironmentBinding(validation_directory()).build()
