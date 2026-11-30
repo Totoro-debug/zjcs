@@ -5,9 +5,11 @@ param(
     [string]$Editor = 'D:/Tool/Unity/Editor/Unity.exe',
     [ValidateRange(1,180)][int]$TimeoutMinutes = 30,
     [string]$DetailsFromSave,
+    [switch]$IncomeDetails,
     [switch]$KeepOutput
 )
 $ErrorActionPreference = 'Stop'
+if ($IncomeDetails -and -not $DetailsFromSave) { throw 'Income details require an existing isolated validation save.' }
 $repository = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 . (Join-Path $PSScriptRoot 'validation_workspace.ps1')
 . (Join-Path $PSScriptRoot 'unity_internal_display.ps1')
@@ -31,7 +33,7 @@ $memory = Get-CimInstance Win32_OperatingSystem
 if ($memory.FreePhysicalMemory -lt 4MB -or $memory.FreeVirtualMemory -lt 8MB) {
     throw 'Not enough available memory to start Unity verification.'
 }
-$names = @('ZJCS_CART_PROJECT','ZJCS_VALIDATION_DIR','ZJCS_REPOSITORY_ROOT','ZJCS_BATTLE_INPUT_AUTOMATION','ZJCS_CART_PROBE_SAVE_ROOT','ZJCS_HOME_CART_TIMEOUT_SECONDS')
+$names = @('ZJCS_CART_PROJECT','ZJCS_VALIDATION_DIR','ZJCS_REPOSITORY_ROOT','ZJCS_BATTLE_INPUT_AUTOMATION','ZJCS_CART_PROBE_SAVE_ROOT','ZJCS_HOME_CART_TIMEOUT_SECONDS','ZJCS_HOME_INCOME_DETAIL_ONLY')
 $previous = @{}
 foreach ($name in $names) { $previous[$name] = [Environment]::GetEnvironmentVariable($name) }
 function Wait-CartValidationProcess($Process, [string]$Log) {
@@ -51,6 +53,7 @@ try {
     $env:ZJCS_REPOSITORY_ROOT = $repository
     $env:ZJCS_BATTLE_INPUT_AUTOMATION = '1'
     $env:ZJCS_CART_PROBE_SAVE_ROOT = $DetailsFromSave
+    $env:ZJCS_HOME_INCOME_DETAIL_ONLY = if ($IncomeDetails) { '1' } else { '' }
     $env:ZJCS_HOME_CART_TIMEOUT_SECONDS = [string]($TimeoutMinutes * 60)
     if ($PSCmdlet.ParameterSetName -eq 'Editor') {
         $importLog = Join-Path $work 'import.log'
@@ -96,12 +99,13 @@ try {
         '12-cart-scene-collect-award.png',
         '13-cart-all-resources-unlocked.png')
     if ($DetailsFromSave) { $frames = @('probe-cart-detail.png','probe-cart-addition.png','13-cart-all-resources-unlocked.png') }
-    $expectedScope = if ($DetailsFromSave) { 'details' } else { 'all' }
+    if ($IncomeDetails) { $frames = @('income-xp-award.png','income-cart-award.png','income-cart-detail.png') }
+    $expectedScope = if ($IncomeDetails) { 'income-details' } elseif ($DetailsFromSave) { 'details' } else { 'all' }
     if ($result.scope -ne $expectedScope) { throw "Unexpected Cart validation scope: $($result.scope)" }
     foreach ($frame in $frames) {
         if (-not (Test-Path -LiteralPath (Join-Path $work $frame))) { throw "Missing rendered cart frame: $frame" }
     }
-    $label = if ($DetailsFromSave) { "HOME_CART_DETAILS_PASSED" } else { "HOME_CART_RUNTIME_PASSED" }
+    $label = if ($IncomeDetails) { "HOME_INCOME_ITEM_DETAILS_PASSED" } elseif ($DetailsFromSave) { "HOME_CART_DETAILS_PASSED" } else { "HOME_CART_RUNTIME_PASSED" }
     Write-Output "${label}: $($result.checks) checks; $work"
 } finally {
     foreach ($name in $names) { [Environment]::SetEnvironmentVariable($name, $previous[$name]) }

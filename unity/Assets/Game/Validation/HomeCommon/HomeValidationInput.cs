@@ -41,6 +41,16 @@ namespace Zjcs.Validation.HomeCommon
             ExecuteEvents.ExecuteHierarchy(hit, pointer, ExecuteEvents.pointerClickHandler);
         }
 
+        public static IEnumerator WaitUntilClickable(Selectable control, Action<bool, string> require, float timeout = 20)
+        {
+            float deadline = Time.realtimeSinceStartup + timeout;
+            while (Time.realtimeSinceStartup < deadline) {
+                if (TryVisiblePointer(control, out _, out _)) yield break;
+                yield return null;
+            }
+            require(false, "The original control becomes visible to the actual UI raycast after its animation: " + (control ? control.name : "null"));
+        }
+
         // Resolve again after each real scroll event: virtualized cells are reused.
         public static IEnumerator ScrollLoopIntoView(LoopScrollRect scroll, Func<Selectable> find, Action<bool, string> require)
         {

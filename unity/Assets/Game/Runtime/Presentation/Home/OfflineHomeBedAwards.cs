@@ -115,6 +115,7 @@ namespace Zjcs.Presentation.Home
         public Func<uint, AudioClip> ExtraAudioClip { get; set; }
         public Func<string, string> TryExtraText { get; set; }
         public Action<IProfessionItemInfo, IWindowOperator, long, Action<GameObject>> OpenItemDetail { get; set; }
+        internal OfflineHomeIncomeItemDetails IncomeDetails { get; set; }
 
         public OfflineHomeBedAwards(HomeFeatureRuntime home, Canvas canvas, Action<AudioClip, GameObject> postSound,
             IEnumerable<int> additionalRewardItemIds = null, OfflineProfessionImageCatalog additionalImages = null)
@@ -386,6 +387,7 @@ namespace Zjcs.Presentation.Home
                 OpenItemDetail(item, owner, required, callback);
                 return;
             }
+            if (home.Hud?.TryShowIncomeItemDetail(this, item, owner, required, callback) == true) return;
             home.Hud?.ShowNotice(home.ItemName(item.ClassId));
         }
         public long GetItemAmount(int id)
@@ -407,6 +409,7 @@ namespace Zjcs.Presentation.Home
             if (panel) { panel.gameObject.SetActive(false); Object.Destroy(panel.gameObject); }
             foreach (var icon in iconScopes.Keys.ToArray()) RecycleIcon(icon);
             panel = null; OnWindowOpened = null; OnItemCountUpdate = null;
+            IncomeDetails = null;
             scope?.Dispose(); scope = null; fonts?.Dispose();
             if (staging) Object.Destroy(staging.gameObject);
             Object.Destroy(imageCatalog);

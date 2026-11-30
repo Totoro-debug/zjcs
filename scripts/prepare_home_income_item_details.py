@@ -103,6 +103,11 @@ def build():
         source_free = sorted(ignored - post_ignore_ids)
         if 50 not in source_free:
             raise ValueError('Bind the original XP item sources before opening bed reward details')
+        output_items = set(settings['OutputAdditionSetting']['ItemOutputGroupTypeDict'] or {})
+        limited_items = {row['ClassId'] for row in tables['item_count_limit']}
+        if set(source_free) & (output_items | limited_items) or any(
+                row['ShowUseDetail'] for row in items if row['ClassId'] in source_free):
+            raise ValueError('Bind the selected original use, count-limit or output-addition detail branch')
         payload = dict(manifest=apk.version, Items=definitions,
             SourceRows=[row for row in tables['item_source'] if row['Id'] in item_ids],
             IgnoreSourceItems=[item for item in settings['IgnoreSourceItemIdList'] if item in item_ids],
@@ -114,7 +119,8 @@ def build():
             ROOT / 'scripts/prepare_home_mainline_task_data.py', ROOT / 'scripts/prepare_pet_item_detail_native.py',
             code / 'global-metadata.dat', code / 'common-source/Common/LanguageUtils.cs',
             code / 'common-source/Common/ItemSourceDataManager.cs', code / 'client-source/ItemDetailDialogFactory.cs',
-            code / 'client-source/ItemDetailDialog.cs']
+            code / 'client-source/ItemDetailDialog.cs', code / 'client-source/ItemDetailDialogAddition.cs',
+            code / 'client-source/GMFunction/ItemDetailGmTools.cs']
         inputs += [code / 'common-source' / name for name in (
             'Common/ItemSourceMapResourceAgent.cs', 'Common/ItemSourceWorldExploreTreasureAgent.cs',
             'Common/ItemSourcePetGachaAgent.cs', 'Common/ItemSourceLegionAgent.cs',
@@ -127,11 +133,23 @@ def build():
                     path = constructors.source_root.parent / 'Common.LubanGen' / (name + '.cs')
                 inputs.append(path)
         raw = encode(payload)
+        runtime_inputs = [ROOT / path for path in (
+            'unity/Assets/Game/Runtime/Presentation/Home/OfflineHomeIncomeItemDetails.cs',
+            'unity/Assets/Game/Runtime/Presentation/Home/HomeHudView.IncomeItemDetails.cs',
+            'unity/Assets/Game/Runtime/Presentation/Home/OfflineHomeBedAwards.cs',
+            'unity/Assets/Game/Runtime/Presentation/Home/OfflineHomeCartServices.cs',
+            'unity/Assets/Game/Runtime/Presentation/Home/OfflineHomeWindowOrder.cs',
+            'unity/Assets/Game/Runtime/Offline/HomeCurrencyUI/HomeNativeWindowOrder.cs',
+            'unity/Assets/Game/Runtime/Offline/HomeCurrencyUI/OfflineHomeCurrencyWindows.cs',
+            'unity/Assets/Game/Resources/PetGacha/OfficialPetItemDetailAssetCatalog.asset',
+            'assets/reference/pet-item-detail-native-source-manifest.json',
+            'assets/reference/pet-item-detail-runtime-source-manifest.json')]
         receipt = dict(manifest=apk.version, tables=proofs, language=language,
             inputs={path.relative_to(ROOT).as_posix(): digest(path.read_bytes()) for path in inputs},
+            runtime_bindings={path.relative_to(ROOT).as_posix(): digest(path.read_bytes()) for path in runtime_inputs},
             output=dict(path=PAYLOAD.relative_to(ROOT).as_posix(), sha256=digest(raw)),
             absent_text_keys=sorted(keys - texts.keys()),
-            scope='Original ordinary detail definitions and raw source configuration for bed/Cart rewards; VerifiedSourceFreeItems are ignored IDs with no final source after the post-ignore agents. Other item-source generation, conditions, navigation and production popup integration remain separate runtime work.')
+            scope='Original ordinary detail definitions and raw source configuration for bed/Cart rewards; VerifiedSourceFreeItems are ignored IDs with no final source after the post-ignore agents. Their production popup uses the shared original native detail catalog. Other item-source generation, conditions and navigation remain separate runtime work.')
         return raw, encode(receipt)
 
 

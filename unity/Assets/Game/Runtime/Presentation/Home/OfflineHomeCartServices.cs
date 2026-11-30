@@ -340,6 +340,7 @@ namespace Zjcs.Presentation.Home
             this.bedAwards.ExtraAudioClip = ResolveClip;
             this.bedAwards.OpenItemDetail = (info, owner, required, callback) =>
             {
+                if (home.Hud?.TryShowIncomeItemDetail(this.bedAwards, info, owner, required, callback) == true) return;
                 string itemName = TryExtraText(GetItemNameKey(info.ClassId)) ?? home.ItemName(info.ClassId);
                 string descKey = GetItemDescKey(info.ClassId);
                 string itemDesc = TryExtraText(descKey);

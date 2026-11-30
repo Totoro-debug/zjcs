@@ -42,6 +42,7 @@ public static class HomeCartRuntimeValidation
     private static int checksCount;
     private static int soundChecks;
     private static HomeFeatureRuntime home;
+    private static bool IncomeDetailProbe => Environment.GetEnvironmentVariable("ZJCS_HOME_INCOME_DETAIL_ONLY") == "1";
 
     #if UNITY_EDITOR
     static HomeCartRuntimeValidation()
@@ -159,7 +160,7 @@ public static class HomeCartRuntimeValidation
         Application.logMessageReceived -= OnLog;
         if (error == null)
         {
-            Debug.Log(!string.IsNullOrEmpty(Environment.GetEnvironmentVariable("ZJCS_CART_PROBE_SAVE_ROOT"))
+            Debug.Log(IncomeDetailProbe ? "HOME_INCOME_ITEM_DETAILS_PASSED" : !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("ZJCS_CART_PROBE_SAVE_ROOT"))
                 ? "HOME_CART_DETAILS_PASSED: native detail positioning and every Cart resource unlock/cold reload."
                 : "HOME_CART_RUNTIME_PASSED: outdoor Cart slot & HomeDayNight, all 6 skin/weather prefabs + skin 4266 icon, TipDots (FurnitureCart/HangUpItem/HomeTab), Unlock + 3600s extra reward, ItemDetail + outside pointer dismiss, HangUpLevelUpPanel + 1x/10x upgrade + Map 12 Function 175 + OutputAddition + BlessingRule <link=1000>, CartRule + EquipPreview, AwardPanel + quick collect + QuickReceive Function 164 + persistence verified.");
         }
@@ -168,7 +169,7 @@ public static class HomeCartRuntimeValidation
             Debug.LogException(error);
         }
         File.WriteAllText(Path.Combine(Work, "cart-result.json"), JsonUtility.ToJson(new Result {
-            passed = error == null, error = error?.ToString(), checks = checksCount, scope = string.IsNullOrEmpty(Environment.GetEnvironmentVariable("ZJCS_CART_PROBE_SAVE_ROOT")) ? "all" : "details" }, true));
+            passed = error == null, error = error?.ToString(), checks = checksCount, scope = IncomeDetailProbe ? "income-details" : string.IsNullOrEmpty(Environment.GetEnvironmentVariable("ZJCS_CART_PROBE_SAVE_ROOT")) ? "all" : "details" }, true));
 #if UNITY_EDITOR
         EditorApplication.Exit(error == null ? 0 : 1);
 #else
@@ -461,8 +462,18 @@ public static class HomeCartRuntimeValidation
         string repository = Path.GetFullPath(Environment.GetEnvironmentVariable("ZJCS_REPOSITORY_ROOT"));
         Require(root.StartsWith(Path.Combine(repository, "output", "validation") + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase),
             "Detail probe uses only an isolated validation save");
+        if (IncomeDetailProbe) {
+            var fixture = OfflineMainlineProgressSession.OpenCharacter(new ProfileSlotCatalog(root), "slot-1");
+            var progression = OfficialCharacterAssetCatalog.LoadDefault().Load();
+                int level = Math.Max(3, Math.Min(44, fixture.Save.Player.Level));
+            Require(fixture.ApplyCharacterMutation(player => {
+                player.Level = level; player.Experience = progression.CumulativeLevelExperience[level];
+            }, "income-detail-test:below-cap:" + Guid.NewGuid().ToString("N")).IsApplied,
+                "Prepare an official level below the rank cap before opening the isolated runtime");
+        }
         var pointer = new NativePointer();
         home = OpenHome("slot-1", root, pointer);
+        if (IncomeDetailProbe) { yield return CheckBedIncomeItemDetails(); yield break; }
         yield return WaitFrames(6); FocusCart(home);
         home.SetHangUpQuickReceiveState(EFurniture.Cart, false);
         yield return WaitFrames(3);
@@ -492,6 +503,85 @@ public static class HomeCartRuntimeValidation
         Vector2 max = RectTransformUtility.WorldToScreenPoint(camera, corners[2]);
         Require(min.x >= 0 && min.y >= 0 && max.x <= Screen.width && max.y <= Screen.height && max.x > min.x && max.y > min.y,
             "Native detail background is visible inside the rendered viewport: " + min + " to " + max);
+    }
+
+    private static IEnumerator CheckBedIncomeItemDetails()
+    {
+        yield return WaitFrames(6);
+        if (!home.HasFurnitureForSkin((int)EFurniture.Bed))
+            Require(home.TryRepair((int)EFurniture.Bed), "Repair the bed through its production transaction before testing income details");
+        yield return WaitFrames(6);
+        Require(home.Session.Definitions.Any(value => value.HangUpId == 1 && value.Unlocked),
+            "The repaired bed exposes its actual unlocked income definition");
+        SeedCartIncome(home, 1, 3);
+        home.Hud.ShowBed();
+        FurnitureBedDialog bed = null;
+        yield return WaitForDialogReady<FurnitureBedDialog>(value => bed = value);
+        Require(bed, "Original bed window opens before claiming its income");
+        Require(Field<OfflineHomeBedServices>(home.Hud, "nativeBedServices").CanGetExp(),
+            "The actual bed experience gate accepts the isolated fixture");
+        long beforeClaim = home.Profile.Save.Player.Experience;
+        ClickUiButton(bed.GetHangUpRewardBtn);
+        AwardListPanel awards = null;
+        yield return WaitForDialogReady<AwardListPanel>(value => awards = value);
+        Require(awards, "Native bed claim opens the original award window");
+        Require(home.Profile.Save.Player.Experience > beforeClaim, "Native bed claim commits experience");
+        long experience = home.Profile.Save.Player.Experience;
+        string inventory = Newtonsoft.Json.Linq.JArray.FromObject(home.Profile.Save.Player.Inventory).ToString();
+        var toastIcon = awards.GetComponentsInChildren<ItemIcon>(false).First(value => value.Button);
+        Require(toastIcon.GetComponentsInParent<CanvasGroup>().Any(group => !group.blocksRaycasts),
+            "The official floating XP award retains its authored click-through content");
+        yield return Capture("income-xp-award.png");
+        yield return CloseAllModals(home);
+        AddInventoryItem(home.Profile, 50500, 1, "income-detail-test:owned-equipment:" + Guid.NewGuid().ToString("N"));
+        Require(home.Profile.InventoryCount(50500) > 0, "Use an actually committed ordinary equipment reward for the detail presentation fixture");
+        inventory = Newtonsoft.Json.Linq.JArray.FromObject(home.Profile.Save.Player.Inventory).ToString();
+        home.SetHangUpQuickReceiveState(EFurniture.Cart, false);
+        FocusCart(home);
+        uiPointer.ClickWorldPoint(home, FindTouchCollider(CartController(home)).bounds.center);
+        FurnitureCartDialog cart = null;
+        yield return WaitForDialogReady<FurnitureCartDialog>(value => cart = value);
+        Require(cart, "Open the actual Cart window before checking its reward details");
+        var services = Field<OfflineHomeCartServices>(home.Hud.NativeCartWindows, "cartServices");
+        var rewardCatalog = Field<OfflineHomeBedAwards>(services, "bedAwards");
+        home.Hud.NativeCartWindows.ShowAwardPanel(new List<AwardData> {
+            new AwardData { Catalog = rewardCatalog, AwardId = 50500, Amount = 1 } });
+        AwardPanel cartAwards = null;
+        yield return WaitForDialogReady<AwardPanel>(value => cartAwards = value);
+        Require(cartAwards, "The original Cart award panel presents the committed item without granting it");
+        yield return Capture("income-cart-award.png");
+        var icon = cartAwards.GetComponentsInChildren<ItemIcon>(false).First(value => value.Button && value.Button.isActiveAndEnabled && value.Button.IsInteractable());
+        yield return Zjcs.Validation.HomeCommon.HomeValidationInput.WaitUntilClickable(icon.Button, Require);
+        Zjcs.Validation.HomeCommon.HomeValidationInput.ClickVisible(icon.Button, Require);
+        Zjcs.Official.ItemDetailUI.ItemDetailDialog detail = null;
+        yield return WaitForDialogReady<Zjcs.Official.ItemDetailUI.ItemDetailDialog>(value => detail = value);
+        Require(detail && detail.ItemInfo.ClassId == 50500, "Clicking the actual Cart award icon opens the original ordinary item-detail dialog");
+        Require(detail.NameText.Text != "item_50500_name" && detail.TypeText.Text != "ItemType.RandomReward", "Income detail name and type use original localized text");
+        Require(detail.ItemImage.sprite && detail.QualityBg.sprite && !detail.QualityText.Text.StartsWith("Quality.", StringComparison.Ordinal), "Income detail binds the native reward icon, quality background and quality text");
+        Require(detail.ItemCountGo.activeSelf == detail.ItemInfo.CanOverlap && !detail.ItemSourceObj.activeSelf,
+            "Original reward detail preserves its stack-count branch and verified empty source list");
+        Require(detail.GetComponent<WorldPopupWindow>().Canvas.sortingOrder > cartAwards.GetComponent<WorldPopupWindow>().Canvas.sortingOrder,
+            "Shared popup ordering places item details above the award window");
+        RequireVisibleDetail(detail.gameObject);
+        yield return Capture("income-cart-detail.png");
+        Require(home.Profile.Save.Player.Experience == experience
+            && Newtonsoft.Json.Linq.JArray.FromObject(home.Profile.Save.Player.Inventory).ToString() == inventory,
+            "Opening income details does not grant the award again or change inventory");
+        var mask = Object.FindObjectsOfType<WorldWindowMask>().Single(value => value.AttachWindow == detail.GetComponent<WorldPopupWindow>());
+        yield return Zjcs.Validation.HomeCommon.HomeValidationInput.WaitUntilClickable(mask.Button, Require);
+        Zjcs.Validation.HomeCommon.HomeValidationInput.ClickVisible(mask.Button, Require);
+        yield return WaitForDialogClosed<Zjcs.Official.ItemDetailUI.ItemDetailDialog>();
+        Require(!Object.FindObjectOfType<Zjcs.Official.ItemDetailUI.ItemDetailDialog>() && cartAwards && cartAwards.gameObject.activeInHierarchy,
+            "Native detail close animation completes and leaves the Cart award window open");
+        Require(home.Profile.Save.Player.Experience == experience, "Closing native income details preserves the committed experience count");
+        yield return CloseAllModals(home);
+        home.Close(); home = null;
+        yield return WaitFrames(3);
+        home = OpenHome("slot-1", Path.GetFullPath(Environment.GetEnvironmentVariable("ZJCS_CART_PROBE_SAVE_ROOT")), new NativePointer());
+        yield return WaitFrames(5);
+        Require(home.Profile.Save.Player.Experience == experience, "Cold reopening preserves the same experience after inspecting its award");
+        Require(Newtonsoft.Json.Linq.JArray.FromObject(home.Profile.Save.Player.Inventory).ToString() == inventory,
+            "Cold reopening preserves the same owned inventory after inspecting its award");
     }
 
     private static string expectedActivityJson;

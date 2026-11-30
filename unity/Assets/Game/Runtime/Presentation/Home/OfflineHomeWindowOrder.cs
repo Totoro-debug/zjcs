@@ -11,11 +11,7 @@ namespace Zjcs.Presentation.Home
         // popup roots together; the frame's border canvas is not a window.
         internal static void Show(Canvas container, WorldPopupWindow popup)
         {
-            int order = container.sortingOrder;
-            foreach (var current in container.GetComponentsInChildren<WorldPopupWindow>())
-                if (current != popup)
-                    order = Math.Max(order, current.Canvas.sortingOrder);
-            popup.SetCanvasSortingOrder(order + 10);
+            Zjcs.Offline.HomeCurrencyUI.HomeNativeWindowOrder.Show(container, popup);
         }
     }
 }
