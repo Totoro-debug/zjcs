@@ -33,7 +33,9 @@ def prepare():
     paths = [code / 'client-source' / (name + '.cs') for name in SOURCES]
     paths += [code / 'framework-firstpass-source/AssetGuidProxy.cs', code / 'common-source/Common/RandomUtils.cs']
     inputs = source.verify_code_files(paths)
-    previous = json.loads(RECEIPT.read_bytes())['outputs'] if RECEIPT.exists() else {}
+    prior = json.loads(RECEIPT.read_bytes()) if RECEIPT.exists() else {}
+    previous = prior.get('outputs', {})
+    retired = prior.get('retired_outputs', {})
     outputs = {}
 
     def write(path, raw):
@@ -56,6 +58,7 @@ def prepare():
         header = '// Current official timed-behaviour rules; see the source manifest.\n'
         header += 'using System;\nusing System.Collections.Generic;\nusing UnityEngine;\n'
         header += 'using Zjcs.Official.HomeUI;\nusing Zjcs.Official.HomeEnvironmentTime;\n'
+        header += 'using Zjcs.Official.HomeEntityBindings;\n'
         header += 'using Object = UnityEngine.Object;\nnamespace Zjcs.Official.HomeActorSchedule\n{\n'
         path = DEST / (name + '.cs')
         write(path, (header + body.strip() + '\n}\n').encode()); meta(path)
@@ -118,13 +121,27 @@ def prepare():
     }
 }'''
         emit(leaf, text)
-    emit('AssetGuidProxy', paths[-2].read_text('utf-8-sig'))
+    for path in (DEST/'AssetGuidProxy.cs', DEST/'AssetGuidProxy.cs.meta'):
+        key = path.relative_to(ROOT).as_posix()
+        if key in previous:
+            retired[key] = previous[key]
+        if path.exists():
+            if sha(path.read_bytes()) != retired.get(key):
+                raise ValueError('Preserve another action graph proxy edit: ' + key)
+            retired[key] = sha(path.read_bytes())
+            path.unlink()
+    shared = ROOT/'unity/Assets/Game/Runtime/Official/HomeEntityBindings/AssetGuidProxy.cs'
+    expected = paths[-2].read_text('utf-8-sig').strip()
+    body = shared.read_text('utf8')
+    if re.sub(r'\s+', '', expected[expected.index('[Serializable]'):]) not in re.sub(r'\s+', '', body):
+        raise ValueError('The shared graph descriptor differs from its current official definition')
+    inputs[shared.relative_to(ROOT).as_posix()] = sha(shared.read_bytes())
     template = ROOT / 'scripts/templates/home_actor_schedule/HomeSchedulePorts.cs'
     emit('HomeSchedulePorts', template.read_text('utf-8-sig'))
     inputs[template.relative_to(ROOT).as_posix()] = sha(template.read_bytes())
     definition = DEST / 'Zjcs.Official.HomeActorSchedule.asmdef'
     write(definition, (json.dumps(dict(name='Zjcs.Official.HomeActorSchedule', references=[
-        'Zjcs.Official.HomeUI', 'Zjcs.Official.HomeEnvironmentTime']), indent=2) + '\n').encode()); meta(definition)
+        'Zjcs.Official.HomeUI', 'Zjcs.Official.HomeEnvironmentTime', 'Zjcs.Official.HomeEntityBindings']), indent=2) + '\n').encode()); meta(definition)
     with Apk.current() as apk:
         schemas = CurrentSchemas()
         manager, = [obj for obj in apk.objects('defaultpackage_assets_scenes_main.bundle')
@@ -147,9 +164,9 @@ def prepare():
         inputs[path.relative_to(ROOT).as_posix()] = sha(path.read_bytes())
     validation_inputs = {path.relative_to(ROOT).as_posix(): sha(path.read_bytes()) for path in (
         ROOT/'scripts/fixtures/home_actor_schedule_validation.cs', ROOT/'scripts/test_home_actor_schedule.ps1') if path.exists()}
-    receipt = dict(manifest=source.version, inputs=inputs, configuration=config, outputs=outputs, validation_inputs=validation_inputs,
-        scope='Exact current timed schedule, weighted selection, duration and frequency rules; point/reachability queries and random source are mandatory host inputs. Graph runners, navigation and formal actor/house integration remain pending.',
-        adaptations=['Serialized action graph proxies preserve the original GUID using the ScriptableObject resource boundary.',
+    receipt = dict(manifest=source.version, inputs=inputs, configuration=config, outputs=outputs, retired_outputs=retired, validation_inputs=validation_inputs,
+        scope='Exact current timed schedule, weighted selection, duration and frequency rules; point/reachability queries and random source are mandatory host inputs. Graph runners and formal actor/house integration remain pending.',
+        adaptations=['Serialized action graph proxies share the official binding descriptor and preserve the original GUID using the ScriptableObject resource boundary.',
             'Original point-selection calls retain order and side effects through explicit host queries; callers must execute the full original query, not an existence shortcut.',
             'Random range and natural-time function-limit inputs are explicit; selection branches, candidate order, cache and frequency semantics remain original.',
             'Primary constructor and decompiled ref/out syntax are lowered for Unity.'])

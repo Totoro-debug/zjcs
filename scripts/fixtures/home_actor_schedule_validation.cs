@@ -6,6 +6,7 @@ using UnityEngine;
 using Zjcs.Official.HomeActorSchedule;
 using Zjcs.Official.HomeEnvironmentTime;
 using Zjcs.Official.HomeUI;
+using Zjcs.Official.HomeEntityBindings;
 
 public static class HomeActorScheduleValidation
 {

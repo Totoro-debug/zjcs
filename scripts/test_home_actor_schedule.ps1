@@ -15,6 +15,19 @@ if (@(Get-CimInstance Win32_Process -Filter "Name='Unity.exe'" | Where-Object {
 }).Count) { throw 'Do not stage into a running Unity project.' }
 $proof=Get-Content -LiteralPath (Join-Path $repository 'assets/reference/home-actor-schedule-source-manifest.json') -Raw | ConvertFrom-Json
 if ($proof.manifest -ne '911_156995') { throw 'Use the current official actor schedule.' }
+foreach ($entry in $proof.retired_outputs.PSObject.Properties) {
+    if ($entry.Name -notin @('unity/Assets/Game/Runtime/Official/HomeActorSchedule/AssetGuidProxy.cs',
+        'unity/Assets/Game/Runtime/Official/HomeActorSchedule/AssetGuidProxy.cs.meta')) {
+        throw ('Unexpected retired schedule output: '+$entry.Name)
+    }
+    $target=Join-Path $project $entry.Name.Substring('unity/'.Length)
+    if (Test-Path -LiteralPath $target) {
+        if ((Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash.ToLowerInvariant() -ne $entry.Value) {
+            throw ('Preserve modified isolated graph descriptor: '+$entry.Name)
+        }
+        Remove-Item -LiteralPath $target
+    }
+}
 foreach ($entry in $proof.outputs.PSObject.Properties) {
     $source=Join-Path $repository $entry.Name
     if (-not $entry.Name.StartsWith('unity/') -or (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash.ToLowerInvariant() -ne $entry.Value) {
@@ -28,7 +41,7 @@ $fixture=Join-Path $project 'Assets/Editor/HomeActorScheduleValidation'
 [void](New-Item -ItemType Directory -Path $fixture -Force)
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_actor_schedule_validation.cs') -Destination (Join-Path $fixture 'HomeActorScheduleValidation.cs') -Force
 @{ name='HomeActorScheduleValidation'; includePlatforms=@('Editor'); references=@(
-    'Zjcs.Official.HomeActorSchedule','Zjcs.Official.HomeEnvironmentTime','Zjcs.Official.HomeUI'
+    'Zjcs.Official.HomeActorSchedule','Zjcs.Official.HomeEnvironmentTime','Zjcs.Official.HomeUI','Zjcs.Official.HomeEntityBindings'
 ) } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $fixture 'HomeActorScheduleValidation.asmdef') -Encoding utf8
 $work=Join-Path $validation ('home-actor-schedule-'+[Guid]::NewGuid().ToString('N'))
 [void](New-Item -ItemType Directory -Path $work)

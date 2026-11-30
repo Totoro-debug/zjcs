@@ -176,6 +176,9 @@ public static class HomeNavigationValidation
         Need(snapshot.SelectReachableUnitPoint("Sleep",actor).FailureReason==HomeFailureReason.PlanFailed,"Existing but unreachable behavior reports plan failure");
         Need(snapshot.SelectReachableUnitPoint("absent",actor).FailureReason==HomeFailureReason.NoCandidateUnit,"Absent behavior reports no candidate");
         var port=new HomeSchedulePointSelection(snapshot);
+        var direct=new Zjcs.Official.HomeActorSchedule.HomeActionBehaviourDefinition { DirectActionGraphProxy=proxy };
+        Need(direct.TryGetDirectActionGraphProxy(out var shared) && ReferenceEquals(shared,selected.Value.ActionGraphProxy),
+            "Catalog and furniture point share the same original action graph descriptor without copying");
         Need(port.SelectUnitPoint("Sleep") && !port.SelectReachableUnitPoint("Sleep",actor),"Schedule adapter uses complete queries");
         actor.CurrentRouteNodeId="r0";
         Need(port.SelectReachableUnitPoint("Sleep",actor),"Schedule adapter follows live actor position");
