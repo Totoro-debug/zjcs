@@ -1996,6 +1996,7 @@ namespace Zjcs.Presentation.Home
             wishes = null;
             if (activeWishes != null) activeWishes.Close();
             if (rewards != null) rewards.Dispose();
+            DisposeHomeNpc();
             homePlayer?.Dispose();
             homePlayer = null;
             if (environment != null && meteorView != null)
@@ -2042,6 +2043,7 @@ namespace Zjcs.Presentation.Home
             naturalTimeLimit?.RefreshCommittedProfile();
             environment?.Tick(Time.unscaledDeltaTime);
             homePlayer?.Tick(Time.unscaledDeltaTime);
+            homeNpc?.Tick(Time.unscaledDeltaTime);
             storage?.Tick(environment != null ? environment.DayPhase : 0f);
             scene?.Tick(Time.unscaledDeltaTime);
             hangUpHud?.Tick();
@@ -2111,6 +2113,7 @@ namespace Zjcs.Presentation.Home
             environment?.Dispose();
             environment = null;
             naturalTimeLimit?.Dispose(); naturalTimeLimit = null;
+            DisposeHomeNpc();
             homePlayer?.Dispose();
             homePlayer = null;
             StopFruitTreeTutorialVoice();

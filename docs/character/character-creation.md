@@ -12,7 +12,7 @@
 
 家园玩家模型复用正式角色的外观、骨骼、材质与部件服务，保留官方家园阶段、层间深度、离屏更新及倒地、起身动作覆盖；见[家园模型绑定](../../assets/reference/character-creation/home-native-player-source-manifest.json)。
 
-家园 NPC 模型保留固定来源的完整原生层级、家园状态机和原配置指定的纹理加载器，复用正式 NPC 的完整动画载荷与共用 Spine 外观、材质和资源生命周期；见[NPC 模型来源](../../assets/reference/home-npc-models-source-manifest.json)。传送沿用原始粒子、挂点、显隐序列和共用播放及对象池服务，家园缩放与父节点变换以[传送及场景来源](../../assets/reference/home-npc-story-playables-source-manifest.json)为准。剧情行为与后续引导衔接仍待完成。
+家园 NPC 模型保留固定来源的完整原生层级、家园状态机和原配置指定的纹理加载器，复用正式 NPC 的完整动画载荷与共用 Spine 外观、材质和资源生命周期；见[NPC 模型来源](../../assets/reference/home-npc-models-source-manifest.json)。传送沿用原始粒子、挂点、显隐序列和共用播放及对象池服务，家园缩放与父节点变换以[传送及场景来源](../../assets/reference/home-npc-story-playables-source-manifest.json)为准。剧情行为已接入正式家园，与家具共用动画时钟；本地资源定位见[运行绑定来源](../../assets/reference/home-npc-runtime-source-manifest.json)。后续引导衔接仍待完成。
 
 家园剧情转场使用官方层级、图片及显示动画，复用共用窗口生命周期；见[转场来源](../../assets/reference/character-creation/initial-mainline-transition-source-manifest.json)。
 

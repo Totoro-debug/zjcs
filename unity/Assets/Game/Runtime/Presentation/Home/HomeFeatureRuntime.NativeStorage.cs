@@ -685,6 +685,17 @@ namespace Zjcs.Presentation.Home
                 }
             }
 
+            internal IDisposable RegisterAnimator(Animator animator)
+            {
+                if (disposed || nativeTime == null || !animator)
+                    throw new InvalidOperationException("The shared native Home animator clock is unavailable.");
+                nativeTime.Events.Publish(new HomeTimeDriveAnimatorData { Animator = animator, IsRegister = true });
+                return new ActionDisposable(() => {
+                    if (animator && nativeTime != null)
+                        nativeTime.Events.Publish(new HomeTimeDriveAnimatorData { Animator = animator, IsRegister = false });
+                });
+            }
+
             public void Dispose()
             {
                 if (disposed) return;

@@ -160,6 +160,13 @@ namespace Zjcs.Presentation.Home
                 completed(null);
                 return;
             }
+            if (node.type == "HomeNPCPlayActionNode")
+            {
+                JObject fields = JObject.Parse(node.payload);
+                PlayHomeNpcStoryBehaviour((int)fields["ClassId"], (string)fields["BehaviourType"]);
+                completed(null);
+                return;
+            }
             if (node.type == "ChooseInitialWeaponNode")
             {
                 int weapon = (int)JObject.Parse(node.payload)["WeaponType"];
