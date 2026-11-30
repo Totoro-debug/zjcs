@@ -55,6 +55,16 @@ class NoiseMaskBindingTests(unittest.TestCase):
         self.assertEqual({'b' * 32: dict(source='Shaders/Effect/Noise_Mask_Pro_0.asset',
                                       target=self.target)}, self.bind())
 
+    def test_default_uses_current_shared_shader_receipt_after_fire_core_reuses_it(self):
+        expected = self.bind()
+        folder = self.root / 'assets/reference/battle-animation'
+        folder.mkdir(parents=True)
+        (folder / 'conqueror-current-graphs-source-manifest.json').write_text(
+            json.dumps(self.proof), encoding='utf-8')
+        (folder / 'fire-core-current-skill-graphs-source-manifest.json').write_text(
+            json.dumps(dict(shaders=[], outputs=[])), encoding='utf-8')
+        self.assertEqual(expected, converter.verified_noise_mask_binding(self.cache))
+
     def test_refuses_a_receipt_for_other_official_bytes(self):
         self.proof['shaders'][0]['object_sha256'] = 'retired'
         with self.assertRaises(ValueError):

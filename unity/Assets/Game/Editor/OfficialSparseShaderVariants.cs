@@ -71,8 +71,6 @@ namespace Zjcs.Editor
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/MeteorFireSkillGraph_Noise_Mask_Pro.shader"] = 272,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/PotentialRebirthSkillGraph_Noise_Mask_Pro.shader"] = 272,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/RepellingWindSkillGraph_Noise_Mask_Pro.shader"] = 272,
-            ["Assets/Game/Runtime/Presentation/Combat/Shaders/FireLifeGraph_Noise_Mask_Pro.shader"] = 260,
-            ["Assets/Game/Runtime/Presentation/Combat/Shaders/FlameSoulGraph_Noise_Mask_Pro.shader"] = 260,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/HurricaneGriefGraph_Noise_Mask_Pro.shader"] = 260,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/HurricaneGriefSkillGraph_Noise_Mask_Pro.shader"] = 260,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/OverloadProtectionGraph_Noise_Mask_Pro.shader"] = 260,
@@ -95,8 +93,6 @@ namespace Zjcs.Editor
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/StandfastSoulGraph_Noise_Mask_Pro.shader"] = 260,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/StoneSkinGraph_Noise_Mask_Pro.shader"] = 260,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/StarBurstGraph_Noise_Mask_Pro.shader"] = 260,
-            ["Assets/Game/Runtime/Presentation/Combat/Shaders/BattlecryGraph_Noise_Mask_Pro.shader"] = 260,
-            ["Assets/Game/Runtime/Presentation/Combat/Shaders/ProtectiveRunesGraph_Noise_Mask_Pro.shader"] = 260,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/SpiralWindBladeGraph_Noise_Mask_Pro.shader"] = 260,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/TacticalAdaptationGraph_Noise_Mask_Pro.shader"] = 260,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/WindOrbGraph_Noise_Mask_Pro.shader"] = 260,
@@ -173,21 +169,21 @@ namespace Zjcs.Editor
                 stages += selection.PassCount * selection.Programs.Count * 2;
             }
             ValidateCoverage();
-            if (stages != 123860) throw new BuildFailedException("Original shader stage domain changed: " + stages);
+            if (stages != 119700) throw new BuildFailedException("Original shader stage domain changed: " + stages);
             Debug.Log("Original sparse shader domains validated: " + originalPrograms.Count + " assets / " + stages + " GPU stages.");
         }
 
         [MenuItem("Zjcs/Assets/Validate Original Sparse Shader Programs")]
-        public static void Validate() => ValidatePrograms(originalPrograms, 123860);
+        public static void Validate() => ValidatePrograms(originalPrograms, 119700);
 
         public static void ValidateCurrentSkillShaders()
         {
-            string[] prefixes = { "FireCoreSkillGraph_", "FireLifeGraph_", "FlameSoulGraph_",
+            string[] prefixes = { "FireCoreSkillGraph_", "ConquerorGraph_",
                 "HurricaneGriefGraph_", "HurricaneGriefSkillGraph_", "OverloadProtectionGraph_" };
             ValidateCoverage();
             ValidatePrograms(originalPrograms.Where(row => prefixes.Any(prefix =>
                 Path.GetFileName(row.Key).StartsWith(prefix, StringComparison.Ordinal)))
-                .ToDictionary(row => row.Key, row => row.Value), 6240, validateProject: false);
+                .ToDictionary(row => row.Key, row => row.Value), 5248, validateProject: false);
         }
 
         public static void ValidateHomeFurnitureShaders() => ValidatePrograms(originalPrograms.Where(row =>
@@ -203,12 +199,12 @@ namespace Zjcs.Editor
         }
 
         public static void ValidateProtectiveRunes() => ValidatePrograms(originalPrograms.Where(row =>
-            row.Key.StartsWith("Assets/Game/Runtime/Presentation/Combat/Shaders/ProtectiveRunesGraph_", StringComparison.Ordinal))
-            .ToDictionary(row => row.Key, row => row.Value), 1040);
+            row.Key.StartsWith("Assets/Game/Runtime/Presentation/Combat/Shaders/ConquerorGraph_", StringComparison.Ordinal))
+            .ToDictionary(row => row.Key, row => row.Value), 1088);
 
         public static void ValidateBattlecry() => ValidatePrograms(originalPrograms.Where(row =>
-            row.Key.StartsWith("Assets/Game/Runtime/Presentation/Combat/Shaders/BattlecryGraph_", StringComparison.Ordinal))
-            .ToDictionary(row => row.Key, row => row.Value), 1040);
+            row.Key.StartsWith("Assets/Game/Runtime/Presentation/Combat/Shaders/ConquerorGraph_", StringComparison.Ordinal))
+            .ToDictionary(row => row.Key, row => row.Value), 1088);
 
         public static void ValidateSpiralWindBlade() => ValidatePrograms(originalPrograms.Where(row =>
             row.Key.StartsWith("Assets/Game/Runtime/Presentation/Combat/Shaders/SpiralWindBladeGraph_", StringComparison.Ordinal))

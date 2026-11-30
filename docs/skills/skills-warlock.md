@@ -45,6 +45,10 @@
 
 ### 四阶职业：毁灭者（Rank=4，Profession=13）
 
+[爆炎烈魂](../../assets/reference/battle-animation/flame-soul-current-graphs-source-manifest.json)、[破阵之意](../../assets/reference/battle-animation/battlecry-current-graphs-source-manifest.json)与[护身魔纹](../../assets/reference/battle-animation/protective-runes-current-graphs-source-manifest.json)的状态实体及其原生依赖使用固定当前来源，按新版管理引用绑定演出；爆炎烈魂保留各层数对应的原生视图，行动提前状态没有独立演出引用。各技能的规则与 Windows 交付范围以对应条目为准。
+
+[火核爆裂](../../assets/reference/battle-animation/fire-core-current-skill-graphs-source-manifest.json)与[火炎生息](../../assets/reference/battle-animation/fire-life-current-skill-graphs-source-manifest.json)的子技能、命中及治疗显示实体同样使用固定当前来源，保持原生演出依赖和当前视图字段。
+
 | 技能类型 | 技能 ID | 技能名 | 技能品质 | 冷却时间 | 技能描述 | 特殊词条 | 来源 | 是否完成 | 实现要点 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 主动战技 | 10002 | 星辉爆发 | 史诗 | 1回合 | 在自身5格范围内选取1个地块，对其2格范围内的所有敌方目标造成1次光元素伤害，并有30%基准概率附加炫目。 | [炫目](skills-glossary.md#term-0-24234)、[基准概率](skills-glossary.md#term-0-58) | 技能祈愿获取碎片后合成 | 完成 | 当前官方点选、光元素伤害及炫目已迁移；临时失明属性在命中判定前生效，保留培养数值、后续技能消耗及读档恢复；合成培养、原生特效及 Editor、Windows 实战已验证并发布。 |

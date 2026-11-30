@@ -3,7 +3,8 @@ import json
 from pathlib import Path
 
 from official_apk import ROOT
-from current_battle_native_skill_graphs import build_current_skill_graphs
+from current_battle_native_skill_graphs import build_current_skill_graphs, verified_noise_mask_binding
+from official_source import OfficialSource
 from prepare_battle_scene_appearance_runtime import identity, write_changed
 
 
@@ -18,8 +19,12 @@ GROUPS = {
 
 
 def main():
+    cache_name = 'native-conversion'
+    shaders = verified_noise_mask_binding(OfficialSource().prepared_path / cache_name,
+        reference_receipt='assets/reference/battle-animation/conqueror-current-graphs-source-manifest.json')
     build_current_skill_graphs(DEST=DEST, DATA=DATA, RECEIPT=RECEIPT, GROUPS=GROUPS,
-        family='FireLifeGraphs', cache_name='destroyer-fire-life', generator=Path(__file__))
+        family='FireLifeGraphs', cache_name=cache_name, generator=Path(__file__),
+        external_assets=shaders, restore_current_views=True)
     data = json.loads(DATA.read_bytes())
     if data.get('moves') != []:
         data['moves'] = []

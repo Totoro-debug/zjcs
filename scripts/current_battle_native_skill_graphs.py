@@ -14,7 +14,7 @@ from prepare_battle_scene_appearance_runtime import identity, meta, write_change
 
 def verified_noise_mask_binding(cache, *, reference_receipt=None):
     """Share the migrated Noise_Mask_Pro shader when the official object bytes match."""
-    proof = ROOT / (reference_receipt or 'assets/reference/battle-animation/fire-core-current-skill-graphs-source-manifest.json')
+    proof = ROOT / (reference_receipt or 'assets/reference/battle-animation/conqueror-current-graphs-source-manifest.json')
     previous = json.loads(proof.read_bytes())
     inventory = json.loads((cache / 'all-assets/inventory.json').read_bytes())
     converted, = previous['shaders']
