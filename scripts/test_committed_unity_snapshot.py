@@ -72,6 +72,29 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(self.git('worktree', 'list', '--porcelain').replace(commit, 'COMMIT'),
                          before.replace(before.split('HEAD ')[1].splitlines()[0], 'COMMIT'))
 
+    def test_repository_source_configuration_first_export_and_update(self):
+        configuration = self.repository / 'official-source.json'
+        original = b'{"format":1,"active":"911_156995"}\n'
+        configuration.write_bytes(original)
+        first = self.commit('source configuration')
+        configuration.write_bytes(b'{"active":"uncommitted"}\n')
+        root = snapshot(self.repository, self.workspace, first)
+        copied = root / 'official-source.json'
+        self.assertEqual(copied.read_bytes(), original)
+        receipt = json.loads((self.workspace / 'committed-source-snapshot.json').read_bytes())
+        self.assertEqual(receipt['files']['official-source.json']['oid'],
+                         self.git('rev-parse', first + ':official-source.json'))
+
+        updated = b'{"format":2,"active":"911_156995"}\n'
+        configuration.write_bytes(updated)
+        second = self.commit('update source configuration')
+        configuration.write_bytes(b'{"active":"another-uncommitted-source"}\n')
+        snapshot(self.repository, self.workspace, second)
+        self.assertEqual(copied.read_bytes(), updated)
+        copied.write_bytes(b'build-mutated configuration')
+        snapshot(self.repository, self.workspace, second)
+        self.assertEqual(copied.read_bytes(), updated)
+
     def test_paths_and_workspace_ownership(self):
         for name in ('../outside', '/absolute', 'C:/outside', 'unity\\outside'):
             with self.assertRaises(ValueError):

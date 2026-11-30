@@ -9,7 +9,7 @@ import tarfile
 import shutil
 
 
-INPUTS = ('unity/Assets', 'unity/Packages', 'unity/ProjectSettings', 'assets/reference')
+INPUTS = ('unity/Assets', 'unity/Packages', 'unity/ProjectSettings', 'assets/reference', 'official-source.json')
 
 
 def git(repository, *arguments):
@@ -150,7 +150,7 @@ def snapshot(repository, workspace, commit='HEAD'):
         receipt.write_text(json.dumps(dict(format=1, repository=str(repository), commit=target_commit,
             files={name: dict(oid=oid, size=-1, mtime_ns=-1) for name, oid in files.items()})), 'utf8')
         # git archive emits exact repository bytes and never consults dirty files.
-        roots = [prefix for prefix in INPUTS if any(name.startswith(prefix + '/') for name in files)]
+        roots = [prefix for prefix in INPUTS if prefix in files or any(name.startswith(prefix + '/') for name in files)]
         process = subprocess.Popen(['git', '-c', 'core.autocrlf=false', '-c', 'core.eol=lf',
                                     '-C', str(repository), 'archive', '--format=tar', target_commit,
                                     '--', *roots], stdout=subprocess.PIPE)
