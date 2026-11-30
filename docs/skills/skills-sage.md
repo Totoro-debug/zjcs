@@ -45,7 +45,7 @@
 
 [真言祝福](../../assets/reference/battle-animation/sage-blessing-current-status-graphs-source-manifest.json)、[暗星降临](../../assets/reference/battle-animation/sage-dark-star-current-status-graphs-source-manifest.json)与[幻光秘策](../../assets/reference/battle-animation/sage-overflow-shield-current-graphs-source-manifest.json)的状态资源使用固定当前来源，通过原生管理引用加载视图，演出依赖以当前官方配置为准。各技能的规则与 Windows 交付范围见对应条目。
 
-[灵契共鸣](../../assets/reference/battle-animation/sage-summon-resonance-current-status-graphs-source-manifest.json)与[灵契疗愈](../../assets/reference/battle-animation/sage-summon-restoration-current-status-graphs-source-manifest.json)的状态实体也使用固定当前来源；治疗子技能的资源与验证范围单独维护。
+[灵契共鸣](../../assets/reference/battle-animation/sage-summon-resonance-current-status-graphs-source-manifest.json)与[灵契疗愈](../../assets/reference/battle-animation/sage-summon-restoration-current-status-graphs-source-manifest.json)的状态实体也使用固定当前来源；灵契疗愈的[治疗子技能资源](../../assets/reference/battle-animation/sage-summon-restoration-current-skill-graphs-source-manifest.json)独立维护原生视图、动画片段和粒子依赖。
 
 | 技能类型 | 技能 ID | 技能名 | 技能品质 | 冷却时间 | 技能描述 | 特殊词条 | 来源 | 是否完成 | 实现要点 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

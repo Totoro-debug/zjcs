@@ -12,9 +12,13 @@ from prepare_battle_status_orbit_assets import MAPPED
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('item', type=int, choices=(10591, 10600))
-    parser.add_argument('--statuses-only', action='store_true')
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument('--statuses-only', action='store_true')
+    selection.add_argument('--skills-only', action='store_true')
     args = parser.parse_args()
     item = args.item
+    if args.skills_only and item != 10600:
+        parser.error('Only summon restoration has a child skill graph')
     source = OfficialSource()
     cache_name = 'native-conversion'
     cache = ROOT / '.tools/source-packages/current' / source.version / cache_name
@@ -40,18 +44,20 @@ def main():
         skill_graphs = family + 'SkillGraphs'
         if not args.statuses_only:
             build_current_skill_graphs(
-            DEST=assets / skill_graphs / 'Resources/Combat' / skill_graphs,
-            DATA=data / (stem + '-current-skill-graphs.json'),
-            RECEIPT=receipts / (stem + '-current-skill-graphs-source-manifest.json'),
-            GROUPS={
-                'skills': ('skill_entity_id', 'MyFightSkill', [12050]),
-                'hits': ('hit_entity_id', 'MyFightHitFixed', [12051]),
-                'moves': ('action_entity_id', 'MyFightActionSkillMove', []),
-                'damages': ('damage_entity_id', 'MyFightDamage', [12052]),
-            },
-            family=skill_graphs, cache_name=cache_name, generator=Path(__file__), external_assets=shader,
-            restore_current_views=True,
-        )
+                DEST=assets / skill_graphs / 'Resources/Combat' / skill_graphs,
+                DATA=data / (stem + '-current-skill-graphs.json'),
+                RECEIPT=receipts / (stem + '-current-skill-graphs-source-manifest.json'),
+                GROUPS={
+                    'skills': ('skill_entity_id', 'MyFightSkill', [12050]),
+                    'hits': ('hit_entity_id', 'MyFightHitFixed', [12051]),
+                    'moves': ('action_entity_id', 'MyFightActionSkillMove', []),
+                    'damages': ('damage_entity_id', 'MyFightDamage', [12052]),
+                },
+                family=skill_graphs, cache_name=cache_name, generator=Path(__file__), external_assets=shader,
+                restore_current_views=True,
+            )
+    if args.skills_only:
+        return
     status_graphs = family + 'StatusGraphs'
     build_current_status_graphs(family=status_graphs,catalog_name=stem+'-current-status-graphs',
         cache_name=cache_name,entities=list(status_ids),generator=Path(__file__),
