@@ -1,0 +1,666 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "generator": {
+    "path": "scripts/install_current_skill_detail_widgets.py",
+    "sha256": "cc782f3641e2250deafe27bcd8ba442f68dc6a3a95c64747a7aa039d437370d3"
+  },
+  "controller_sources": [
+    {
+      "path": ".tools/source-packages/current/911_156995/official-code/client-source/SkillTagGo.cs",
+      "sha256": "4fc2570feb45fd7a8f207b0024c82873dbf4aaec7e7a1bf300c37567480995b5"
+    },
+    {
+      "path": ".tools/source-packages/current/911_156995/official-code/client-source/SkillTagItem.cs",
+      "sha256": "02fac11a9c5e62d943788964209a3d681d34d77034059421a322ad33ddeefcc1"
+    },
+    {
+      "path": ".tools/source-packages/current/911_156995/official-code/client-source/SkillDetailDialogSkillTagGridLayout.cs",
+      "sha256": "a940a2b9c54cdbbea6cd80c160495ffae45f60def8c70db9efff5d33d08289b4"
+    },
+    {
+      "path": ".tools/source-packages/current/911_156995/official-code/client-source/SkillDetailDialogRangeUI.cs",
+      "sha256": "a0fe2b8084671010c8ecd7961b433c614c9de8c7feaf4fb0c42a13695c2c1507"
+    },
+    {
+      "path": ".tools/source-packages/current/911_156995/official-code/client-source/SkillDetailDialogRangeUIItem.cs",
+      "sha256": "6a796fcd68692d2dcd29157a9944c78c774d0999959fefab04f4d529c7a77cff"
+    },
+    {
+      "path": ".tools/source-packages/current/911_156995/official-code/client-source/ItemDetailDialogProfessionIcon.cs",
+      "sha256": "624a152e4397f3a4196c01d473d543d9e642ea77998ea0f5d67e8e62a714a9aa"
+    },
+    {
+      "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ESkillTag.cs",
+      "sha256": "35315b32fc76726da7064b6179b77c64f2769839061c8c7e34017fdcef27dcce"
+    },
+    {
+      "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/ESkillItemRangeType.cs",
+      "sha256": "09e1653b412c98a08a36ba1335581c65d459a439e0a533d512df3e5d09f8c9f1"
+    },
+    {
+      "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/Pos2d.cs",
+      "sha256": "758ca83bbeb038896bb0307d65f81caabbb772338d322a54b82423303d7b6716"
+    },
+    {
+      "path": ".tools/source-packages/current/911_156995/official-code/common-source/Common/LanguageUtils.cs",
+      "sha256": "9247a48d4b6bc6616ca676576ffdc7898e4c74b44aace89fb36f000a910d24b3"
+    },
+    {
+      "path": ".tools/source-packages/current/911_156995/official-code/framework-source/Framework/TransformExtensions.cs",
+      "sha256": "79fa1bf15205d678778cc6274b45722eef60e686f0070a3a66f2fc8de21b02c1"
+    }
+  ],
+  "controller_generator": {
+    "path": "scripts/prepare_current_skill_detail_widgets.py",
+    "sha256": "696bd8efe8f826b46056b86be93affaf835a10d2b370e8476fb0ffc9e1c380f3"
+  },
+  "native_prefabs": [
+    {
+      "name": "SkillTagItem",
+      "source": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-skill-detail-widget-native/SkillTagItem.json",
+        "sha256": "402b0b7ee7f6abe5f0e7c9332f49c9c8160c84baf786f49d32ee4976aad4cea9"
+      },
+      "selection": {
+        "name": "SkillTagItem",
+        "originalRoot": "cab-c5e80d199da48c1fffca3b51cf8ae05a:-5719588036190066306",
+        "originalSource": {
+          "bundle": "defaultpackage_assets_prefabs_ui_skill.bundle",
+          "bundle_hash": "745f586e4c0692abf1e3d86f69e817b8",
+          "path_id": "-5719588036190066306",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/745f586e4c0692abf1e3d86f69e817b8.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 783160,
+          "bundle_sha256": "3abad81a2ec999f36e9bcf35a687fdfac308817ad2bc7c0fd93b50a36cb12ea5"
+        },
+        "nativeSource": ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/Skill/SkillTagItem.prefab",
+        "native_sha256": "c2359cbebb61f77474ced7ee98069ee7716153a547dd6e1aa0fb8a330553fe92",
+        "mapped_objects": 16,
+        "recovered_components": 8,
+        "unresolved": 0,
+        "pendingBindings": {},
+        "output": "SkillTagItem.json",
+        "subtree": {
+          "original_parent": {
+            "fileID": 0
+          },
+          "detached_parent": {
+            "fileID": 0
+          }
+        },
+        "nativeMeta_sha256": "a0d9146b412c9822f8ddd05c00d4c8c7fc930bc4a9abe36942c14ca1f4e38275",
+        "output_sha256": "402b0b7ee7f6abe5f0e7c9332f49c9c8160c84baf786f49d32ee4976aad4cea9"
+      },
+      "documents": 16,
+      "transforms": 3,
+      "restorations": []
+    },
+    {
+      "name": "SkillDetailDialogRangeUIItem",
+      "source": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-skill-detail-widget-native/SkillDetailDialogRangeUIItem.json",
+        "sha256": "5a6d1ac866bba01c4a3bc9cb8ab04ebb09da86e7583eca8d4db0ed74a638923a"
+      },
+      "selection": {
+        "name": "SkillDetailDialogRangeUIItem",
+        "originalRoot": "cab-ea71280a8ec786bc637670f3ef11faf2:-8171018512586997112",
+        "originalSource": {
+          "bundle": "defaultpackage_assets_prefabs_ui_itemdetail.bundle",
+          "bundle_hash": "81c360ad9257e451dfe5bf5a10785028",
+          "path_id": "-8171018512586997112",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/81c360ad9257e451dfe5bf5a10785028.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 1765406,
+          "bundle_sha256": "b0a24c7c2e39e90953a8610ac4196a7c935d2efe2414969cc84412b38b0a726b"
+        },
+        "nativeSource": ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/ItemDetail/SkillDetailItem/SkillDetailDialogRangeUIItem.prefab",
+        "native_sha256": "b0eba73bf6800bfe264f055113a74f300e8d560c38107a3532aa773399d5a180",
+        "mapped_objects": 9,
+        "recovered_components": 3,
+        "unresolved": 0,
+        "pendingBindings": {},
+        "output": "SkillDetailDialogRangeUIItem.json",
+        "subtree": {
+          "original_parent": {
+            "fileID": 0
+          },
+          "detached_parent": {
+            "fileID": 0
+          }
+        },
+        "nativeMeta_sha256": "b97e0d37e505a7f9cff81f58b8ff9a76cba7ee040d031c95dbf14f1f9cbd6521",
+        "output_sha256": "5a6d1ac866bba01c4a3bc9cb8ab04ebb09da86e7583eca8d4db0ed74a638923a"
+      },
+      "documents": 9,
+      "transforms": 2,
+      "restorations": []
+    },
+    {
+      "name": "SkillDetailDialogSkillTagGridLayout",
+      "source": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-skill-detail-widget-native/SkillDetailDialogSkillTagGridLayout.json",
+        "sha256": "7cb674ce7134c3463c06887a9797a13605d2f4ceaefbcb2735e224e4779c7d81"
+      },
+      "selection": {
+        "name": "SkillDetailDialogSkillTagGridLayout",
+        "originalRoot": "cab-ea71280a8ec786bc637670f3ef11faf2:2761189218614365727",
+        "originalSource": {
+          "bundle": "defaultpackage_assets_prefabs_ui_itemdetail.bundle",
+          "bundle_hash": "81c360ad9257e451dfe5bf5a10785028",
+          "path_id": "2761189218614365727",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/81c360ad9257e451dfe5bf5a10785028.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 1765406,
+          "bundle_sha256": "b0a24c7c2e39e90953a8610ac4196a7c935d2efe2414969cc84412b38b0a726b"
+        },
+        "nativeSource": ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/ItemDetail/SkillDetailDialog.prefab",
+        "native_sha256": "d48fb94d791edac6cc0e2f57044c8b78013d75c992ac7deea004aa02c2aa28d3",
+        "mapped_objects": 1158,
+        "recovered_components": 469,
+        "unresolved": 0,
+        "pendingBindings": {},
+        "output": "SkillDetailDialogSkillTagGridLayout.json",
+        "subtree": {
+          "original_parent": {
+            "fileID": 0
+          },
+          "detached_parent": {
+            "fileID": 0
+          }
+        },
+        "nativeMeta_sha256": "2fd05c2e06cfdf41edd32157765cf0188f4ce605848c8619a5cfeeee18fde83d",
+        "output_sha256": "7cb674ce7134c3463c06887a9797a13605d2f4ceaefbcb2735e224e4779c7d81",
+        "source_subtree": {
+          "source": {
+            "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-npc-skill-detail-native/SkillDetailDialog.json",
+            "sha256": "273dda4c2a50db3f29fe516f9ffc9c9f7f2fa2df17da907a8f4d9866548eb553"
+          },
+          "original_parent": {
+            "fileID": 224231676679060417
+          },
+          "root_transform": 224182963961976222,
+          "operation": "Exact current native subtree; detach only the outside parent for isolated widget validation."
+        }
+      },
+      "documents": 11,
+      "transforms": 2,
+      "restorations": []
+    },
+    {
+      "name": "SkillDetailDialogRangeUI",
+      "source": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-skill-detail-widget-native/SkillDetailDialogRangeUI.json",
+        "sha256": "98b3f318e3ad47c8623de6fc0c6e02629412ab331c325b92571ef76bb36987be"
+      },
+      "selection": {
+        "name": "SkillDetailDialogRangeUI",
+        "originalRoot": "cab-ea71280a8ec786bc637670f3ef11faf2:2761189218614365727",
+        "originalSource": {
+          "bundle": "defaultpackage_assets_prefabs_ui_itemdetail.bundle",
+          "bundle_hash": "81c360ad9257e451dfe5bf5a10785028",
+          "path_id": "2761189218614365727",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/81c360ad9257e451dfe5bf5a10785028.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 1765406,
+          "bundle_sha256": "b0a24c7c2e39e90953a8610ac4196a7c935d2efe2414969cc84412b38b0a726b"
+        },
+        "nativeSource": ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/ItemDetail/SkillDetailDialog.prefab",
+        "native_sha256": "d48fb94d791edac6cc0e2f57044c8b78013d75c992ac7deea004aa02c2aa28d3",
+        "mapped_objects": 1158,
+        "recovered_components": 469,
+        "unresolved": 0,
+        "pendingBindings": {},
+        "output": "SkillDetailDialogRangeUI.json",
+        "subtree": {
+          "original_parent": {
+            "fileID": 0
+          },
+          "detached_parent": {
+            "fileID": 0
+          }
+        },
+        "nativeMeta_sha256": "2fd05c2e06cfdf41edd32157765cf0188f4ce605848c8619a5cfeeee18fde83d",
+        "output_sha256": "98b3f318e3ad47c8623de6fc0c6e02629412ab331c325b92571ef76bb36987be",
+        "source_subtree": {
+          "source": {
+            "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-npc-skill-detail-native/SkillDetailDialog.json",
+            "sha256": "273dda4c2a50db3f29fe516f9ffc9c9f7f2fa2df17da907a8f4d9866548eb553"
+          },
+          "original_parent": {
+            "fileID": 224102740480427115
+          },
+          "root_transform": 224835092874668729,
+          "operation": "Exact current native subtree; detach only the outside parent for isolated widget validation."
+        }
+      },
+      "documents": 7,
+      "transforms": 2,
+      "restorations": []
+    },
+    {
+      "name": "ItemDetailDialogProfessionIcon",
+      "source": {
+        "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-skill-detail-widget-native/ItemDetailDialogProfessionIcon.json",
+        "sha256": "0d88efc64a7e8d3a41433e3a2d7b293bdac3a66b8fa6bd09fc935c31da035782"
+      },
+      "selection": {
+        "name": "ItemDetailDialogProfessionIcon",
+        "originalRoot": "cab-ea71280a8ec786bc637670f3ef11faf2:2761189218614365727",
+        "originalSource": {
+          "bundle": "defaultpackage_assets_prefabs_ui_itemdetail.bundle",
+          "bundle_hash": "81c360ad9257e451dfe5bf5a10785028",
+          "path_id": "2761189218614365727",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/81c360ad9257e451dfe5bf5a10785028.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 1765406,
+          "bundle_sha256": "b0a24c7c2e39e90953a8610ac4196a7c935d2efe2414969cc84412b38b0a726b"
+        },
+        "nativeSource": ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/ItemDetail/SkillDetailDialog.prefab",
+        "native_sha256": "d48fb94d791edac6cc0e2f57044c8b78013d75c992ac7deea004aa02c2aa28d3",
+        "mapped_objects": 1158,
+        "recovered_components": 469,
+        "unresolved": 0,
+        "pendingBindings": {},
+        "output": "ItemDetailDialogProfessionIcon.json",
+        "subtree": {
+          "original_parent": {
+            "fileID": 0
+          },
+          "detached_parent": {
+            "fileID": 0
+          }
+        },
+        "nativeMeta_sha256": "2fd05c2e06cfdf41edd32157765cf0188f4ce605848c8619a5cfeeee18fde83d",
+        "output_sha256": "0d88efc64a7e8d3a41433e3a2d7b293bdac3a66b8fa6bd09fc935c31da035782",
+        "source_subtree": {
+          "source": {
+            "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-npc-skill-detail-native/SkillDetailDialog.json",
+            "sha256": "273dda4c2a50db3f29fe516f9ffc9c9f7f2fa2df17da907a8f4d9866548eb553"
+          },
+          "original_parent": {
+            "fileID": 224704877758540679
+          },
+          "root_transform": 224036828218548272,
+          "operation": "Exact current native subtree; detach only the outside parent for isolated widget validation."
+        }
+      },
+      "documents": 16,
+      "transforms": 4,
+      "restorations": []
+    }
+  ],
+  "native_dependencies": {
+    "cab-e7f9beabec2f42c12744d3d750a28005:-998719416609474834": {
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_itemquality.bundle",
+        "bundle_hash": "74e6afc6b39b88d0e8977d8f12267b52",
+        "path_id": "-998719416609474834",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/74e6afc6b39b88d0e8977d8f12267b52.bundle",
+        "raw_size": 94196,
+        "raw_sha256": "e344cbfdaf728c15ff6eba090e1810e3a73644ed2738ee7f7004a01c64fdec6c"
+      },
+      "type": "SpriteAtlas",
+      "original_sha256": "400233c018f4b55a0d3980ed5c2180fea0973d7c6063dc864a424aae1c526681",
+      "usage": "Packed sprite render data"
+    },
+    "cab-e7f9beabec2f42c12744d3d750a28005:-9020862499865574848": {
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_itemquality.bundle",
+        "bundle_hash": "74e6afc6b39b88d0e8977d8f12267b52",
+        "path_id": "-9020862499865574848",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/74e6afc6b39b88d0e8977d8f12267b52.bundle",
+        "raw_size": 94196,
+        "raw_sha256": "e344cbfdaf728c15ff6eba090e1810e3a73644ed2738ee7f7004a01c64fdec6c"
+      },
+      "type": "Sprite",
+      "original_sha256": "f062b6127beca0503f825a463eb1f7820e876bd2c79cafff11bb675cb200a732",
+      "native_path": ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/Image/UI/ItemQuality/ItemQuality_Atlas/ImgQuality_Mask.asset",
+      "output": "Image/UI/ItemQuality/ItemQuality_Atlas/ImgQuality_Mask.asset",
+      "guid": "365817bf3bf25b788a0e5f7312aba1eb",
+      "geometry": {
+        "vertices": 9,
+        "index_bytes": 42,
+        "index_sha256": "d7210aafd0a30150af65a385af8d7c750dfa63b483522bde22c2a7d01533abc9"
+      }
+    },
+    "cab-10a52a4dd53e38464b5da8cb2d533ea3:8196114895162853020": {
+      "source": {
+        "bundle": "defaultpackage_assets_image_itemicon_professionsmall.bundle",
+        "bundle_hash": "f02ae14d071d93c7271c22ce80fca374",
+        "path_id": "8196114895162853020",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/f02ae14d071d93c7271c22ce80fca374.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1222293,
+        "bundle_sha256": "9f99e428e852469ad085fc0acafab9d81b778de5382bd9c8759f358d7da32014"
+      },
+      "type": "Sprite",
+      "original_sha256": "e54194f3cd357936d0054aa6eb7a0e81c4cb39263afe3102f2ff82238e554e85",
+      "native_path": ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/Image/ItemIcon/ProfessionSmall/351.asset",
+      "output": "Image/ItemIcon/ProfessionSmall/351.asset",
+      "guid": "526831ffd7c5556097e3fa4bf9bb4581",
+      "geometry": {
+        "vertices": 13,
+        "index_bytes": 66,
+        "index_sha256": "1f5f6c927fb26655c35f38a1006b49e98c74f4e33d61113ed7c5dc7413d545d7"
+      }
+    },
+    "cab-e7f9beabec2f42c12744d3d750a28005:-2272721207766944018": {
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_itemquality.bundle",
+        "bundle_hash": "74e6afc6b39b88d0e8977d8f12267b52",
+        "path_id": "-2272721207766944018",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/74e6afc6b39b88d0e8977d8f12267b52.bundle",
+        "raw_size": 94196,
+        "raw_sha256": "e344cbfdaf728c15ff6eba090e1810e3a73644ed2738ee7f7004a01c64fdec6c"
+      },
+      "type": "Texture2D",
+      "original_sha256": "11c398bcd2d78036adf1a13e81956e0a5e824955b4508439f3411bb283525701",
+      "native_path": null,
+      "output": "Converted/8cfce01f900d0ca8.asset",
+      "guid": "39248e27a94a54508b0cf2f8f6dd8cf9",
+      "geometry": null
+    },
+    "cab-10a52a4dd53e38464b5da8cb2d533ea3:4279377778301552284": {
+      "source": {
+        "bundle": "defaultpackage_assets_image_itemicon_professionsmall.bundle",
+        "bundle_hash": "f02ae14d071d93c7271c22ce80fca374",
+        "path_id": "4279377778301552284",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/f02ae14d071d93c7271c22ce80fca374.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1222293,
+        "bundle_sha256": "9f99e428e852469ad085fc0acafab9d81b778de5382bd9c8759f358d7da32014"
+      },
+      "type": "Texture2D",
+      "original_sha256": "941339fa5ad2bf9fed4b114dfa91dfaa1918451338079677c9b183ba997a85d0",
+      "native_path": null,
+      "output": "Converted/0a1545167cdee708.asset",
+      "guid": "1fb51ae60c9e59a9be7ad399b0fa6e01",
+      "geometry": null
+    }
+  },
+  "native_adaptations": [
+    {
+      "operation": "Original native subtree context",
+      "context": {
+        "source": {
+          "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-npc-skill-detail-native/SkillDetailDialog.json",
+          "sha256": "273dda4c2a50db3f29fe516f9ffc9c9f7f2fa2df17da907a8f4d9866548eb553"
+        },
+        "original_parent": {
+          "fileID": 224231676679060417
+        },
+        "root_transform": 224182963961976222,
+        "operation": "Exact current native subtree; detach only the outside parent for isolated widget validation."
+      }
+    },
+    {
+      "operation": "Original native subtree context",
+      "context": {
+        "source": {
+          "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-npc-skill-detail-native/SkillDetailDialog.json",
+          "sha256": "273dda4c2a50db3f29fe516f9ffc9c9f7f2fa2df17da907a8f4d9866548eb553"
+        },
+        "original_parent": {
+          "fileID": 224102740480427115
+        },
+        "root_transform": 224835092874668729,
+        "operation": "Exact current native subtree; detach only the outside parent for isolated widget validation."
+      }
+    },
+    {
+      "operation": "Original native subtree context",
+      "context": {
+        "source": {
+          "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-npc-skill-detail-native/SkillDetailDialog.json",
+          "sha256": "273dda4c2a50db3f29fe516f9ffc9c9f7f2fa2df17da907a8f4d9866548eb553"
+        },
+        "original_parent": {
+          "fileID": 224704877758540679
+        },
+        "root_transform": 224036828218548272,
+        "operation": "Exact current native subtree; detach only the outside parent for isolated widget validation."
+      }
+    }
+  ],
+  "validation_inputs": {
+    "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-skill-detail-widgets-validation-inputs.json",
+    "sha256": "c6150f4eec979d446ce88ab6e3ae71f8b91f23a045ddfe0ff81a0f4682c55626"
+  },
+  "validation_result": {
+    "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-skill-detail-widgets-result.json",
+    "sha256": "abf84ebcd6ee1798a9ccf82e8fc3783d4b75a40d360de852ac8a03e44aeb29fd"
+  },
+  "installed_outputs": [
+    {
+      "path": "unity/Assets/Game/Runtime/Official/ItemDetailUI/SkillDetailWidgetBindings.cs",
+      "sha256": "f59c31172dca2911cc926dda9e5a17d03cccc1403d2f2fd86087ce12cb805a49"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/ItemDetailUI/SkillDetailWidgetBindings.cs.meta",
+      "sha256": "15b020d0bbcd469abfd5bde3aaf1e07964a2550148391d65d1c7a894554fe817"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/ItemDetailUI/SkillTagGo.cs",
+      "sha256": "e3ee673420e017db952506993a64ce34e94795e96d00f4c406fb2b2a53844d2a"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/ItemDetailUI/SkillTagGo.cs.meta",
+      "sha256": "6c66cc3d6fd896f3c14dca0be36f17e4ae957d519cac559e86540a6bcde5702b"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/ItemDetailUI/SkillTagItem.cs",
+      "sha256": "ddd6d339129bca6e7152046c001770fb7dac073aa1eac48938a232c22906fe81"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/ItemDetailUI/SkillTagItem.cs.meta",
+      "sha256": "7204b77554e7505b48f6381fd5c8f1f607643a79f8b1a05427e61b4e1e7339b9"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/ItemDetailUI/SkillDetailDialogSkillTagGridLayout.cs",
+      "sha256": "9048afa467535c47e4a19f7a7cd3973bb535f731a18d37576583f6bad37fb91c"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/ItemDetailUI/SkillDetailDialogSkillTagGridLayout.cs.meta",
+      "sha256": "2f00726989e28a2c8c737a4c1b7c7780d4de058964f01e75cf1fa5046fe2cacc"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/ItemDetailUI/SkillDetailDialogRangeUI.cs",
+      "sha256": "06b6451e3018a5ebeb1fd6820939638b0ff386e9eae4841d9ee47fadfa09ebe4"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/ItemDetailUI/SkillDetailDialogRangeUI.cs.meta",
+      "sha256": "7cd8cacf8666abb0c60a4265bac23bcd8f2ebc0ee1d9cac00fd8dff9bceb5fc3"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/ItemDetailUI/SkillDetailDialogRangeUIItem.cs",
+      "sha256": "8c77bc2125ab29152e868680d5f002ff1c534e35660ddd09c3cc377247bb36b2"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/ItemDetailUI/SkillDetailDialogRangeUIItem.cs.meta",
+      "sha256": "b19fa3f33d35ff45e9e3443fdd31432f3a992bbac7fa12d995500b1921e5999c"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/ItemDetailUI/ItemDetailDialogProfessionIcon.cs",
+      "sha256": "de8626322f1eee40f44d7fd8737c079d020bc2055839d052f79287f821783456"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/ItemDetailUI/ItemDetailDialogProfessionIcon.cs.meta",
+      "sha256": "95d3ff5c74453bb8c6365e025a89f3cff6c142291d62be5fbea133909d7e0ecb"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/ItemDetailUI/ESkillTag.cs",
+      "sha256": "451c8d1211a648a25c6908e381b5e856bb37a43b071e15cdaf5e13b970b89f8b"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/ItemDetailUI/ESkillTag.cs.meta",
+      "sha256": "889c9c5dc8b446183473d4dd3db66d803cfe047cb17fe47fdd268bf6c1dca067"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/ItemDetailUI/ESkillItemRangeType.cs",
+      "sha256": "c64de7eb5cda510796a4c2deebc1d2b8ff673238f2967fcef448366469ac40d7"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/ItemDetailUI/ESkillItemRangeType.cs.meta",
+      "sha256": "06b638a9f03c4ba802e81f13c54bac82722a7f952acd7738475b9d0871452b00"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/ItemDetailUI/Zjcs.Official.ItemDetailUI.asmdef",
+      "sha256": "7fb7e2d855101cb1d5948cc821368fc6efeb85937439ea69178ce2f2cbb60e93"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/SkillDetail/UI/SkillTagItem.prefab",
+      "sha256": "f1eb0b03c9a286968bcc602116cc41f69504fe90fe8222ad68eff6adb466b0bb"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/SkillDetail/UI/SkillTagItem.prefab.meta",
+      "sha256": "ccf3b8a2fabdd2e37f9c1a182225fa221074b7fb1157cc445638e377795985c1"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/SkillDetail/UI/SkillDetailDialogRangeUIItem.prefab",
+      "sha256": "0390161af92ef944c8963d83f083f2fbf173a2d7aa4cca28609bf75d4e6f49f8"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/SkillDetail/UI/SkillDetailDialogRangeUIItem.prefab.meta",
+      "sha256": "562eec68b60b3831ed7596a43ed2901905477c9c805f9aa49841a7d0aaf5ae8c"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/SkillDetail/UI/SkillDetailDialogSkillTagGridLayout.prefab",
+      "sha256": "3de52c3062fbc79d75db5c83a805ce0857dd6be8f47051db7e2296e09205cb3a"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/SkillDetail/UI/SkillDetailDialogSkillTagGridLayout.prefab.meta",
+      "sha256": "863f7eff4e1506d42862696f1ed2aae174522c050a5b8664e1c8efb2a0a19c66"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/SkillDetail/UI/SkillDetailDialogRangeUI.prefab",
+      "sha256": "9e4569210f706f2c5a01943ccb507be2a41293565b627a3c024eb47d398917b2"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/SkillDetail/UI/SkillDetailDialogRangeUI.prefab.meta",
+      "sha256": "3cf3e9ff6bbff2920e4098d5d5e66572b481e6f9d6b7e43729b6572d9f0193df"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/SkillDetail/UI/ItemDetailDialogProfessionIcon.prefab",
+      "sha256": "c126733e49a48fa9ff0e28b555b79fc81756d031ba4c031320be227b50773c9c"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/SkillDetail/UI/ItemDetailDialogProfessionIcon.prefab.meta",
+      "sha256": "b6d0c8622f2884518a79dda98da5c78f1092d07b7cf553ee23fbf6d0bfb7ee07"
+    },
+    {
+      "path": "unity/Assets/Official/Skills/DetailWidgets/Image/UI/ItemQuality/ItemQuality_Atlas/ImgQuality_Mask.asset",
+      "sha256": "c67f979262f8d036e156c6907f385df190cd0f2c45cdaa889ea60aa63b6acc19"
+    },
+    {
+      "path": "unity/Assets/Official/Skills/DetailWidgets/Image/UI/ItemQuality/ItemQuality_Atlas/ImgQuality_Mask.asset.meta",
+      "sha256": "1a38e24aed3263941b05fc6f622c83851ee04db19c90c043bd980f192b9f89e5"
+    },
+    {
+      "path": "unity/Assets/Official/Skills/DetailWidgets/Image/ItemIcon/ProfessionSmall/351.asset",
+      "sha256": "2ed5292ad701ef3b78d7c32a0107a3c0ef2b9f29ec2fbf81fff9b58cbbd154b2"
+    },
+    {
+      "path": "unity/Assets/Official/Skills/DetailWidgets/Image/ItemIcon/ProfessionSmall/351.asset.meta",
+      "sha256": "25b1d9cb11c46c52671fe27ac14f794164b80ea6fec6413556f64d6eb2929d0c"
+    },
+    {
+      "path": "unity/Assets/Official/Skills/DetailWidgets/Converted/8cfce01f900d0ca8.asset",
+      "sha256": "db9c9f489e7be2529dcb328b7f0af12b6198bf467375547495eb415cc92928b4"
+    },
+    {
+      "path": "unity/Assets/Official/Skills/DetailWidgets/Converted/8cfce01f900d0ca8.asset.meta",
+      "sha256": "ff267c0a700e4eeb8f01cb3d94d146bbb02663817cc6e8803ce3bbcb27eb592d"
+    },
+    {
+      "path": "unity/Assets/Official/Skills/DetailWidgets/Converted/0a1545167cdee708.asset",
+      "sha256": "f79d721804aecd29b4f067d727bca400ed9f4dfc4e4fd86e96f31fa86edcd592"
+    },
+    {
+      "path": "unity/Assets/Official/Skills/DetailWidgets/Converted/0a1545167cdee708.asset.meta",
+      "sha256": "6b789e83757537b8986a2625fcb1cff77e8c6f9035e82e2d3438496355658367"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/SkillDetail/UI.meta",
+      "sha256": "78640d43490d97999283e64e85baf2bf1847e37b720991aa37483cc9c0bcc98f"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/SkillDetail.meta",
+      "sha256": "bc7966b76500b9374ca2de17ad5606ac5c681897533d645fb444338382853bb0"
+    },
+    {
+      "path": "unity/Assets/Official/Skills/DetailWidgets/Image/UI/ItemQuality/ItemQuality_Atlas.meta",
+      "sha256": "ca7763e66bcb9ba32233b0f3b51819002f0eb5415894c61f6228f97015b62303"
+    },
+    {
+      "path": "unity/Assets/Official/Skills/DetailWidgets/Image/UI/ItemQuality.meta",
+      "sha256": "54723f5e0a8349a601f5a328b7205681242789eebeb96ba3138c556023167a5e"
+    },
+    {
+      "path": "unity/Assets/Official/Skills/DetailWidgets/Image/UI.meta",
+      "sha256": "76706b6395f0ee603b4b932bad7797698c9a9dd65d430266e97bf2bbbe4d9608"
+    },
+    {
+      "path": "unity/Assets/Official/Skills/DetailWidgets/Image.meta",
+      "sha256": "21222a1b7fc3754234a16dc8881e4ee1691b6d9891e0aec9f8473e9a1f1afc0c"
+    },
+    {
+      "path": "unity/Assets/Official/Skills/DetailWidgets.meta",
+      "sha256": "f13625c0f7072aa2be13cc528dbc841a1a054a72b99e2e5da5a9647a4dd2d024"
+    },
+    {
+      "path": "unity/Assets/Official/Skills/DetailWidgets/Image/ItemIcon/ProfessionSmall.meta",
+      "sha256": "d45a7098d3e377875cfea58e3f8f2913d4afbc29a371988009b43506e965fcbb"
+    },
+    {
+      "path": "unity/Assets/Official/Skills/DetailWidgets/Image/ItemIcon.meta",
+      "sha256": "900ab779206a4c7ace561adbb4e924b650d9649273ee54787652c43829a648dd"
+    },
+    {
+      "path": "unity/Assets/Official/Skills/DetailWidgets/Converted.meta",
+      "sha256": "2b01f1fb0b831bd067782ee669da599843e5770ca6074bde731c4080b14e0532"
+    }
+  ],
+  "byte_policy": {
+    "path": ".gitattributes",
+    "sha256": "889e65d18ed7b9d7cbdb55bebf934b144af47a86faa418005e93e40b94b64115"
+  },
+  "scope": "Current complete shared skill tag, profession-mark and range controllers plus exact original native subtrees/templates. Range/tag checks use the configured NPC skill cases and current native colors/layout fields; profession image leases use scoped probes. The detached range viewport applies the original LayoutElement minimum sizes only in validation. No production NPC selector or skill popup has been switched by installing these shared dependencies; full skill descriptions, numeric properties, hyperlinks and production profession-art resolution remain required.",
+  "project_static_check": {
+    "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-skill-detail-widgets-main-static.log",
+    "sha256": "e418e248ec1d65e24012b1b9be77b4e6c33c75a12ab5f3387594e7b10623213d"
+  },
+  "validation_log": {
+    "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-skill-detail-widgets-flow-visible.log",
+    "sha256": "7c064da35f748bc46441832079b6bd43e594a530a2f58ffe86b2837447a25340"
+  },
+  "rendered_checks": [
+    {
+      "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-skill-detail-widget-range.png",
+      "sha256": "f97fe9a412ee89dad362359ac3ba34a6bcd862a0573c378500d8fe870fb65316"
+    },
+    {
+      "path": "output/validation/world-tip-images-current-8a6767271dd849c6855f03267d26ff57/current-skill-detail-widget-tags.png",
+      "sha256": "83cac46797801a0656f60a2fbfaa95b8ace2f480782841a9dd0864ee663fe5d3"
+    }
+  ]
+}
