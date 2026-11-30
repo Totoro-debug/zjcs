@@ -1,13 +1,11 @@
 """Stage selected camera input operations and process-local input checks."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import shutil
 import subprocess
 
 from official_apk import ROOT
-import prepare_unity_map13_camera_controllers as camera
 from prepare_partner_card_native import guid, sha
 from validation_workspace import require_temporary_unity_project, validation_directory
 
@@ -28,24 +26,13 @@ def main():
     found = subprocess.run(['rg', '-l', '-F', '-f', str(wanted), str(project / 'Assets'), '-g', '*.meta'],
                            capture_output=True, text=True)
     if found.returncode not in (0, 1): raise ValueError(found.stderr)
-    target = project / 'Assets/Game/Runtime/Official/HomeCameraInputValidation'
-    retired = target / 'InputOperationLayer.cs'
-    retired_meta = Path(str(retired) + '.meta')
-    if retired.exists() or retired_meta.exists():
-        if not retired.is_file() or not retired_meta.is_file(): raise ValueError('Incomplete previous isolated input-layer staging.')
-        camera.NAMESPACE = 'Zjcs.Official.HomeCamera'
-        original = ROOT / '.tools/source-packages/current/884_156692/official-code/client-source/InputOperationLayer.cs'
-        expected = camera.port(original.read_text('utf8'), 'InputOperationLayer').replace(
-            'CameraVectorCast.Convert(', 'CameraInputVectorCast.Convert(').encode('utf8')
-        key = hashlib.md5(b'zjcs:home-camera-input:884:InputOperationLayer.cs').hexdigest()
-        expected_meta = ('fileFormatVersion: 2\nguid: ' + key + '\nMonoImporter:\n  externalObjects: {}\n').encode()
-        if retired.read_bytes() != expected or retired_meta.read_bytes() != expected_meta:
-            raise ValueError('Preserve changed isolated input-layer files.')
-        retired.unlink(); retired_meta.unlink()
+    target = project / 'Assets/Game/Runtime/Official/HomeCameraInput'
     for existing in found.stdout.splitlines():
         if not Path(existing).is_relative_to(target): raise ValueError('Preserve existing camera input GUID: ' + existing)
     target.mkdir(parents=True, exist_ok=True)
     for name in proof['outputs']:
+        if (target / name).exists() and (target / name).read_bytes() != (stage / name).read_bytes():
+            raise ValueError('Preserve changed isolated camera input: ' + name)
         shutil.copy2(stage / name, target / name)
     fixture = project / 'Assets/Editor/HomeCameraInputValidation'
     fixture.mkdir(parents=True, exist_ok=True)

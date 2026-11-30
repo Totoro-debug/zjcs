@@ -5,18 +5,20 @@ import re
 from pathlib import Path
 
 from official_apk import ROOT
+from official_source import OfficialSource
 import prepare_unity_map13_camera_controllers as camera
 from prepare_partner_card_native import sha
 from validation_workspace import validation_directory
 
-CODE = ROOT / '.tools/source-packages/current/884_156692/official-code'
+SOURCE = OfficialSource()
+CODE = SOURCE.prepared_path / 'official-code'
 NAMESPACE = 'Zjcs.Official.HomeCamera'
 NAMES = ('IInputOperation', 'InputOperationBase', 'IgnoreUIInputOperationBase',
          'GlobalPointerDownOperation', 'GlobalPointerHoldOperation', 'GlobalDragBeginOperation',
          'GlobalDragOperation', 'GlobalDragEndOperation', 'IgnoreUIDragBeginOperation',
          'GlobalZoomOperation', 'GlobalZoomBeginOperation', 'IgnoreUIZoomBeginOperation',
          'OnGlobalPointerDownResult', 'OnGlobalPointerHoldResult', 'OnGlobalDragBeginResult',
-         'OnGlobalZoomResult', 'OnGlobalZoomBeginResult', 'InputOperationCallbackInfo')
+         'OnGlobalZoomBeginResult', 'InputOperationCallbackInfo', 'InputOperationLayer')
 
 
 def main():
@@ -24,31 +26,31 @@ def main():
     folder = work / 'home-camera-input'
     folder.mkdir(parents=True, exist_ok=True)
     camera.NAMESPACE = NAMESPACE
-    source_receipt = ROOT / 'assets/reference/official-client-code/source-manifest.json'
-    receipt = json.loads(source_receipt.read_bytes())
-    if receipt['manifest'] != '884_156692': raise ValueError('Wrong original input source version.')
-    archive_path = ROOT / receipt['archive_manifest']['path']
-    if sha(archive_path.read_bytes()) != receipt['archive_manifest']['sha256']:
-        raise ValueError('Original decompilation archive changed.')
-    archive = json.loads(archive_path.read_bytes())
-    files = {row['path']: row['sha256'] for project in archive['projects'] for row in project['files']}
-    assembly = CODE / 'managed/decoded/Assembly-CSharp.dll'
-    if sha(assembly.read_bytes()) != archive['assemblies']['Assembly-CSharp.dll']['decoded_sha256']:
-        raise ValueError('Original client assembly changed.')
-    inputs = {path.relative_to(ROOT).as_posix(): sha(path.read_bytes()) for path in
-              (Path(__file__), ROOT / 'scripts/prepare_unity_map13_camera_controllers.py',
-               source_receipt, archive_path, assembly)}
-    layer = CODE / 'client-source/InputOperationLayer.cs'
-    inputs[layer.relative_to(ROOT).as_posix()] = sha(layer.read_bytes())
-    if files.get(layer.relative_to(ROOT).as_posix()) != sha(layer.read_bytes()):
-        raise ValueError('Original input-layer source changed.')
+    names = (*NAMES, 'InputOperationModule', 'IInputOperationModule',
+             'OnGlobalZoomResult', 'OnGlobalDragResult', 'OnGlobalDragEndResult',
+             'OnIgnoreUIDragBeginResult', 'OnIgnoreUIZoomBeginResult', 'IInputOperationResult')
+    inputs = SOURCE.verify_code_files([CODE / 'client-source' / (name + '.cs') for name in names])
+    for path in (Path(__file__), ROOT / 'scripts/prepare_unity_map13_camera_controllers.py',
+                 ROOT / 'scripts/official_source.py', ROOT / 'official-source.json'):
+        inputs[path.relative_to(ROOT).as_posix()] = sha(path.read_bytes())
+    # Result types are already shared with the native camera controllers. Check
+    # their exact current-source declarations instead of creating a second type.
+    for name in ('OnGlobalZoomResult', 'OnGlobalDragResult', 'OnGlobalDragEndResult',
+                 'OnIgnoreUIDragBeginResult', 'OnIgnoreUIZoomBeginResult', 'IInputOperationResult'):
+        path = ROOT / 'unity/Assets/Game/Runtime/Official/HomeCamera' / (name + '.cs')
+        original = camera.port((CODE / 'client-source' / (name + '.cs')).read_text('utf8'), name)
+        def declaration(text):
+            return re.sub(r'\s+', '', re.sub(r'(?m)^using [^\n]+\n', '', text))
+        if declaration(path.read_text('utf8')) != declaration(original):
+            raise ValueError('Shared camera result differs from the selected source: ' + name)
+        inputs[path.relative_to(ROOT).as_posix()] = sha(path.read_bytes())
     outputs = {}
 
     def write(name, content, importer='MonoImporter'):
         path = folder / name
         raw = content.encode('utf8')
         path.write_bytes(raw)
-        key = hashlib.md5(('zjcs:home-camera-input:884:' + name).encode()).hexdigest()
+        key = hashlib.md5(('zjcs:home-camera-input:' + SOURCE.version + ':' + name).encode()).hexdigest()
         meta = ('fileFormatVersion: 2\nguid: ' + key + '\n' + importer + ':\n  externalObjects: {}\n').encode()
         Path(str(path) + '.meta').write_bytes(meta)
         outputs[name] = sha(raw)
@@ -59,7 +61,6 @@ def main():
         raw = path.read_text('utf8')
         relative = path.relative_to(ROOT).as_posix()
         inputs[relative] = sha(path.read_bytes())
-        if files.get(relative) != inputs[relative]: raise ValueError('Original input source changed: ' + name)
         if name == 'InputOperationBase':
             start = raw.index('\t\t\tGLoggerErrorInterpolatedStringHandler message')
             end = raw.index('\n', raw.index('\t\t\tLog.Error(', start))
@@ -108,7 +109,6 @@ namespace Zjcs.Official.HomeCamera
     raw = camera.clean(path.read_text('utf8'))
     relative = path.relative_to(ROOT).as_posix()
     inputs[relative] = sha(path.read_bytes())
-    if files.get(relative) != inputs[relative]: raise ValueError('Original input module source changed.')
     raw = raw.replace(': BackgroundServiceBase, IInputOperationModule, IUpdatable', ': IInputOperationModule')
     raw = raw.replace('\tprivate IServiceProvider mServiceProvider;\n', '')
     constructor = '''\tpublic InputOperationModule(IEnumerable<IInputOperation> inputOperations)
@@ -157,8 +157,8 @@ namespace Zjcs.Official.HomeCamera
     write('Zjcs.Official.HomeCameraInput.asmdef', json.dumps(dict(name='Zjcs.Official.HomeCameraInput',
         references=['Zjcs.Official.HomeCamera', 'UnityEngine.UI'], autoReferenced=True), indent=2) + '\n',
         'AssemblyDefinitionImporter')
-    proof = dict(manifest='884_156692', inputs=inputs, outputs=outputs,
-        scope='Selected original pointer/drag/zoom operations; complete input-module and home host binding remain pending.')
+    proof = dict(manifest=SOURCE.version, inputs=inputs, outputs=outputs,
+        scope='Current original pointer/drag/zoom operations and dispatcher with shared native camera results; formal home host binding remains pending.')
     (work / 'home-camera-input-source-manifest.json').write_text(
         json.dumps(proof, ensure_ascii=False, indent=2) + '\n', 'utf8', newline='\n')
     print('Staged original camera input operations:', len(outputs) // 2, flush=True)

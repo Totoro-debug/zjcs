@@ -26,8 +26,9 @@ public static class HomeCameraInputValidation
     }
     public static void Run()
     {
-        string work = Path.GetFullPath(Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR"));
-        if (!Path.GetFullPath(Application.dataPath).StartsWith(work + Path.DirectorySeparatorChar))
+        string project = Environment.GetEnvironmentVariable("ZJCS_CAMERA_INPUT_PROJECT");
+        if (string.IsNullOrEmpty(project) || !Path.GetFullPath(Application.dataPath).Equals(
+                Path.Combine(Path.GetFullPath(project), "Assets"), StringComparison.OrdinalIgnoreCase))
             throw new InvalidOperationException("Owned validation project required.");
         EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         SessionState.SetBool(Active, true);
@@ -45,31 +46,50 @@ public static class HomeCameraInputValidation
 
 public sealed class HomeCameraInputRunner : MonoBehaviour
 {
+    private Func<int, bool> previousDown, previousHeld;
+    private Func<Vector3> previousPosition;
+    private Func<int> previousTouches;
+    private Func<int, Touch> previousTouch;
     private bool down, held;
     private Vector3 position;
     private Touch[] touches = Array.Empty<Touch>();
     private int errors;
+    private static int checks;
+
+    private void OnLog(string message, string stack, LogType type)
+    { if (type == LogType.Error || type == LogType.Exception || type == LogType.Assert) errors++; }
+
+    private void OnDestroy()
+    {
+        Application.logMessageReceived -= OnLog;
+        if (previousDown == null) return;
+        CameraPointerInput.MouseButtonDown = previousDown; CameraPointerInput.MouseButton = previousHeld;
+        CameraPointerInput.Position = previousPosition; CameraPointerInput.Touches = previousTouches;
+        CameraPointerInput.Touch = previousTouch;
+    }
 
     private IEnumerator Start()
     {
         AudioListener.volume = 0;
         Application.runInBackground = true;
-        Application.logMessageReceived += (message, stack, type) => {
-            if (type == LogType.Error || type == LogType.Exception || type == LogType.Assert) errors++;
-        };
+        Application.logMessageReceived += OnLog;
+        previousDown = CameraPointerInput.MouseButtonDown; previousHeld = CameraPointerInput.MouseButton;
+        previousPosition = CameraPointerInput.Position; previousTouches = CameraPointerInput.Touches;
+        previousTouch = CameraPointerInput.Touch;
         CameraPointerInput.MouseButtonDown = button => button == 0 && down;
         CameraPointerInput.MouseButton = button => button == 0 && held;
         CameraPointerInput.Position = () => position;
         CameraPointerInput.Touches = () => touches.Length;
         CameraPointerInput.Touch = index => touches[index];
-        var checks = Check();
+        var routine = Check();
         while (true)
         {
             object current;
-            try { if (!checks.MoveNext()) break; current = checks.Current; }
+            try { if (!routine.MoveNext()) break; current = routine.Current; }
             catch (Exception error) { HomeCameraInputValidation.Finish(error); yield break; }
             yield return current;
         }
+        Debug.Log("HOME_CAMERA_INPUT_CHECKS=" + checks);
         HomeCameraInputValidation.Finish(errors == 0 ? null : new Exception("Unexpected camera input errors: " + errors));
     }
 
@@ -139,6 +159,13 @@ public sealed class HomeCameraInputRunner : MonoBehaviour
         Require(callbacks.Count == 4 && callbacks[2] == "second" && callbacks[3] == "first", "Original input unblocks and dispatches");
         dispatch.UnhookOnInput(second); position.x += 1; dispatch.Update();
         Require(callbacks.Count == 5 && callbacks[4] == "first", "Original removed callback is skipped during dispatch");
+        Action<OnGlobalDragResult> removing = value => { callbacks.Add("removing"); dispatch.UnhookOnInput(first); };
+        dispatch.HookOnInput(removing); position.x += 1; dispatch.Update();
+        Require(callbacks.Count == 6 && callbacks[5] == "removing", "Removing a pending callback during dispatch prevents its execution in that frame");
+        position.x += 1; dispatch.Update();
+        Require(callbacks.Count == 7 && callbacks[6] == "removing", "Expired callback signatures are removed without affecting the remaining subscription");
+        dispatch.HookOnInput(first); position.x += 1; dispatch.Update();
+        Require(callbacks.Count == 9 && callbacks[7] == "first" && callbacks[8] == "removing", "A removed callback can be registered again in the original reverse order");
         var zoom = new GlobalZoomOperation();
         touches = new[] {
             new Touch { position = new Vector2(100, 100), deltaPosition = new Vector2(-10, 0), phase = TouchPhase.Moved },
@@ -150,7 +177,7 @@ public sealed class HomeCameraInputRunner : MonoBehaviour
         Require(!zoom.UpdateResult(), "Original zoom ignores the second touch begin frame");
         Destroy(system); Destroy(canvas);
     }
-    private static void Require(bool value, string message) { if (!value) throw new InvalidOperationException(message); }
+    private static void Require(bool value, string message) { if (!value) throw new InvalidOperationException(message); checks++; }
 }
 
 public sealed class CameraEventSystemProbe : IEventSystemManager

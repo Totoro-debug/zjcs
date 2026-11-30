@@ -5,6 +5,7 @@ import subprocess
 
 from install_home_story_options import metadata
 from official_apk import ROOT
+from official_source import OfficialSource
 from prepare_partner_card_native import guid, sha
 from validation_workspace import validation_directory
 
@@ -12,7 +13,7 @@ from validation_workspace import validation_directory
 def main():
     work = validation_directory()
     proof = json.loads((work / 'home-camera-input-source-manifest.json').read_bytes())
-    if proof['manifest'] != '884_156692': raise ValueError('Wrong original camera input version.')
+    if proof['manifest'] != OfficialSource().version: raise ValueError('Wrong original camera input version.')
     for path, expected in proof['inputs'].items():
         if sha((ROOT / path).read_bytes()) != expected: raise ValueError('Original camera input changed: ' + path)
     stage = work / 'home-camera-input'
@@ -43,7 +44,8 @@ def main():
     proof['installed_output_sha256'] = installed
     proof['validation_inputs'] = {path.relative_to(ROOT).as_posix(): sha(path.read_bytes()) for path in
         (Path(__file__), ROOT / 'scripts/prepare_home_camera_input_validation.py',
-         ROOT / 'scripts/fixtures/home_camera_input_validation.cs')}
+         ROOT / 'scripts/fixtures/home_camera_input_validation.cs',
+         ROOT / 'scripts/test_home_camera_input.ps1')}
     proof['scope'] = ('Original pointer, drag and zoom operations and input dispatcher with explicit operation injection; '
                       'complete operation discovery and formal home host binding remain pending.')
     previous_path.write_text(json.dumps(proof, ensure_ascii=False, indent=2) + '\n', 'utf8', newline='\n')
