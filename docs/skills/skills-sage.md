@@ -47,6 +47,8 @@
 
 [灵契共鸣](../../assets/reference/battle-animation/sage-summon-resonance-current-status-graphs-source-manifest.json)与[灵契疗愈](../../assets/reference/battle-animation/sage-summon-restoration-current-status-graphs-source-manifest.json)的状态实体也使用固定当前来源；灵契疗愈的[治疗子技能资源](../../assets/reference/battle-animation/sage-summon-restoration-current-skill-graphs-source-manifest.json)独立维护原生视图、动画片段和粒子依赖。
 
+[灵能印记状态资源](../../assets/reference/battle-animation/sage-psychic-ward-current-status-graphs-source-manifest.json)使用固定当前来源，保留其新版管理视图配置；施法和命中资源的来源范围单独维护。
+
 | 技能类型 | 技能 ID | 技能名 | 技能品质 | 冷却时间 | 技能描述 | 特殊词条 | 来源 | 是否完成 | 实现要点 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 主动战技 | 10059 | 混沌秘文 | 稀有 | 2回合 | 对自身3格范围内的1个敌方目标造成1次暗元素伤害，并有40%基准概率附加狂乱，持续1回合。 | [狂乱【异常状态】](skills-glossary.md#term-0-24217)、[基准概率](skills-glossary.md#term-0-58) | 技能祈愿获取碎片后合成 | 已完成 | 官方 11380／11381／11382 暗元素伤害链路复用狂乱施加、解除和原生状态演出。当前来源、基准概率、三格射程、单目标、状态归属及恢复已验证；Unity 及 Windows Player 已验证碎片合成、装备、培养、重载、原生暗伤与狂乱状态、结算和返回，技能与背包存档保持一致。 |
