@@ -12,7 +12,7 @@ if (-not $project.StartsWith($validation+[IO.Path]::DirectorySeparatorChar,[Stri
 if (@(Get-CimInstance Win32_Process -Filter "Name='Unity.exe'" | Where-Object {
     $_.CommandLine -and $_.CommandLine.Replace('\','/').Contains($project.Replace('\','/'))
 }).Count) { throw 'Do not stage into a running Unity project.' }
-foreach ($name in @('home-actor-graph-runtime','home-actor-graphs')) {
+foreach ($name in @('home-actor-graph-runtime','home-actor-graphs','home-actor-animation-clips','character-creation/home-animators')) {
     $proof=Get-Content -LiteralPath (Join-Path $repository ('assets/reference/'+$name+'-source-manifest.json')) -Raw | ConvertFrom-Json
     if ($proof.manifest -ne '911_156995') { throw 'Use selected current actor graph sources.' }
     foreach ($entry in $proof.validation_inputs.PSObject.Properties) {

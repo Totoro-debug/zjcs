@@ -93,9 +93,10 @@
     ".tools/source-packages/current/911_156995/official-code/client-source/Home/HomePlayerBehaviour.cs": "bbe5af5f70f8ca56a52e07a5fd75b3b5fc8e2db871b536aa46efa4f4193e63f4",
     ".tools/source-packages/current/911_156995/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
     ".tools/source-packages/current/911_156995/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
-    "scripts/prepare_home_actor_graph_runtime.py": "f03296e83bd17239c12fd3c3a4f80847bd177da6b287d450239e34e23f29798d",
+    "scripts/prepare_home_actor_graph_runtime.py": "d6fa70f869abd87d9ff47c0614ab3b7618f3a81b83f6d913188a4fb0b256651d",
     "scripts/templates/home_actor_graphs/HomeGraphServices.cs": "8f5f35a451d34c6b4ac7517b998efb4e76455828389aac31463fde3fa49b10f4",
     "scripts/templates/home_actor_graphs/HomeActorGraphCatalog.cs": "a5e112f43abbbf049bff3498a68dfbb58d2f3b4e3885950158480fb0fe5ef135",
+    "scripts/templates/home_actor_graphs/HomeActorAnimationClipCatalog.cs": "d5125071cfc4202d951b2ebf1cdec5348ed1f5eb6be5f6b2744175ac4c81a899",
     "scripts/prepare_home_entity_bindings.py": "8cf6ace0460596bb91fd78648238ddc942fde3e5b12e220738c4c207b4021ba0",
     "scripts/prepare_unity_profession_appearance_resolver.py": "b7d2cb04e0a5b1564cd9f782183e01c14b51da14018adab1ac8f6885b1a345c7"
   },
@@ -272,6 +273,8 @@
     "unity/Assets/Game/Runtime/Official/HomeActorGraphs/HomeGraphServices.cs.meta": "ce1d780097c3960dcefb86ca0a7658a883b4c4acdcd8d7ab6b65796d7501a9c1",
     "unity/Assets/Game/Runtime/Official/HomeActorGraphs/HomeActorGraphCatalog.cs": "4c7d489e2a5984c106adff7da61701638c2266538ed2d3a80cbecdaa2f3a1cf1",
     "unity/Assets/Game/Runtime/Official/HomeActorGraphs/HomeActorGraphCatalog.cs.meta": "dfe1d8afadcea584bb77d849ae6e3b79eecde9d670664b9680b21f3a574ec688",
+    "unity/Assets/Game/Runtime/Official/HomeActorGraphs/HomeActorAnimationClipCatalog.cs": "0d6ba1bd455cc642731f409695b0ca4a64c1fb74f7252e0a978337e3c7c98f88",
+    "unity/Assets/Game/Runtime/Official/HomeActorGraphs/HomeActorAnimationClipCatalog.cs.meta": "0fab33d87eaba393c9208fe02da4a758a299828a3b538526d17c749b2c94e486",
     "unity/Assets/Game/Runtime/Official/HomeActorGraphs/HomePlayerMovementPolicy.cs": "849f68a60bd0f72f4a05d047c92251568d628654bd35760fdbaddec7f6ae8504",
     "unity/Assets/Game/Runtime/Official/HomeActorGraphs/HomePlayerMovementPolicy.cs.meta": "22cce1abb387b8cc0391a3cdc3092ff34c3a4f138620ffd5b1b6b21109e5c1b7",
     "unity/Assets/Game/Runtime/Official/NodeGraph/Zjcs.Official.NodeGraph.asmdef": "cd2ede7c2131530bb2aa067ade349d5d7e4188f600aba633e83e7f47090bfbe5",
@@ -282,10 +285,11 @@
     "unity/Assets/Game/Runtime/Official/HomeActorGraphs/link.xml.meta": "6d65c591e11219f6ac892ada6cdab3cd897babd5aff3ab219d98ea35bcd676e3"
   },
   "validation_inputs": {
-    "scripts/fixtures/home_actor_graph_runtime_validation.cs": "49b770eb85b02f5e1666d5c15500d4c70686f0b34f8eb734a12063ca6f84a568",
-    "scripts/test_home_actor_graph_runtime.ps1": "d1dacb19d3d07c676de7f26c7935232114507cc63b5a45fbd5fd527c5d05377c",
+    "scripts/fixtures/home_actor_graph_runtime_validation.cs": "3b01285faa9fe8c0e610c4d6e74f09ef133e7f268a7c4a894787e0029751262e",
+    "scripts/test_home_actor_graph_runtime.ps1": "9d193940f01a21f4ddcf591b3bc27fd6b83458a0f1c0627f7a1343eace66843a",
     "scripts/prepare_home_navigation_validation.py": "ef8f063914855e314443baac3ccccb1243c121a43aa8d506398a4d66edcf71b9",
-    "assets/reference/home-actor-graphs-source-manifest.json": "2b9e65503d67779be22dab2463ad63611f727a80904f14dbee31c7dcf6581cda"
+    "assets/reference/home-actor-graphs-source-manifest.json": "2b9e65503d67779be22dab2463ad63611f727a80904f14dbee31c7dcf6581cda",
+    "assets/reference/home-actor-animation-clips-source-manifest.json": "3396a8adfda4926843215d7a96cc48de2bfa658fae6692a8197426132653128a"
   },
   "scope": "Original complete node control flow, shared state, runners, orchestrator, navigation, local movement and channel-action runtime; explicit host/resource bindings and formal scene integration remain pending.",
   "adaptations": [

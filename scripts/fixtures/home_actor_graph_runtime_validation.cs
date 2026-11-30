@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.IO;
+using Newtonsoft.Json.Linq;
 using UnityEditor;
 using UnityEngine;
 using Zjcs.Official.HomeActorGraphs;
@@ -147,10 +148,12 @@ public static class HomeActorGraphRuntimeValidation
         var value=HomeNodeRuntimeState.Default;
         Need(!value.IsRunning && value.RunningStartTickIndex==-1,"Original runtime defaults");
         var resources=new Dictionary<string,Object>();
+        var clipCatalog=HomeActorAnimationClipCatalog.Load();
         try {
             using(var catalog=new HomeActorGraphCatalog(Resources.Load<TextAsset>("Home/ActorGraphs/catalog").text,(key,entry)=>{
                 if(resources.TryGetValue(key,out var existing)) return existing;
-                Object result=(string)entry["kind"]=="AnimationClip" ? (Object)new AnimationClip() : new GameObject("GraphResourceFixture");
+                if((string)entry["kind"]=="AnimationClip") return clipCatalog.Resolve(key,entry);
+                Object result=new GameObject("GraphResourceFixture");
                 result.name=(string)entry["name"];resources.Add(key,result);return result;
             })) {
                 int count=0,nodes=0,links=0;
@@ -160,13 +163,41 @@ public static class HomeActorGraphRuntimeValidation
                     Need(ReferenceEquals(graph,catalog.Load(key)),"Original graph identity cache");
                 }
                 Need(count==68 && nodes==740 && links==1334,"All original graph nodes and ordered connections are restored");
+                CheckNativeClips(clipCatalog);
                 CheckControlRules();
                 CheckMovementRules();
                 CheckSleep(catalog);
                 Need(errors.Count==0,"Unexpected graph diagnostics: "+string.Join(";",errors));
-                Debug.Log("HOME_ACTOR_GRAPH_RUNTIME_PASSED: "+checks+" checks; 68 original graphs, 740 nodes and 1334 ordered connections; rule hosts/resource fixtures, not presentation acceptance");
+                Debug.Log("HOME_ACTOR_GRAPH_RUNTIME_PASSED: "+checks+" checks; 68 original graphs, 740 nodes, 1334 ordered connections and actual original animation clips; rule hosts/Playable fixtures, not presentation acceptance");
             }
         } finally { foreach(var resource in resources.Values) if(resource) Object.DestroyImmediate(resource);Application.logMessageReceived-=OnLog; }
+    }
+    static void CheckNativeClips(HomeActorAnimationClipCatalog clips)
+    {
+        var source=JObject.Parse(Resources.Load<TextAsset>("Home/ActorGraphs/catalog").text);
+        var bindings=((JObject)source["resources"]).Properties().Where(value=>(string)value.Value["kind"]=="AnimationClip").ToArray();
+        Need(bindings.Length==33,"All actual original graph clip identities are present");
+        var ladder=bindings.Where(value=>(string)value.Value["name"]=="home/climbStairs_02").ToArray();
+        Need(ladder.Length==2 && clips.Resolve(ladder[0].Name,(JObject)ladder[0].Value)!=clips.Resolve(ladder[1].Name,(JObject)ladder[1].Value),
+            "Male and female ladder clips keep distinct original Unity objects");
+        foreach(string sex in new[]{"Male","Female"}) foreach(string profession in new[]{"Zhanshi","Fashi"}) {
+            var original=Resources.Load<RuntimeAnimatorController>("Home/NativeAnimators/Anim/Home/"+sex+"_Home_"+profession+"_Controller");
+            Need(original,"Original controller is available: "+sex+"/"+profession);
+            var root=new GameObject("OriginalGraphAnimationControllerCheck");
+            var animator=root.AddComponent<Animator>();var controller=new AnimatorOverrideController(original);
+            animator.runtimeAnimatorController=controller;animator.cullingMode=AnimatorCullingMode.AlwaysAnimate;animator.Update(0);
+            try {
+                foreach(var binding in bindings) {
+                    var clip=clips.Resolve(binding.Name,(JObject)binding.Value);
+                    Need(ReferenceEquals(clip,clips.Resolve(binding.Name,(JObject)binding.Value)),"Original clip binding preserves object identity");
+                    string trigger=clip.isLooping ? "HomeLoop" : "HomeOnce";
+                    controller[trigger]=clip;animator.ResetTrigger("HomeLoop");animator.ResetTrigger("HomeOnce");
+                    animator.SetTrigger(trigger);animator.Update(0);animator.Update(.05f);
+                    Need(animator.GetCurrentAnimatorClipInfo(0).Concat(animator.GetNextAnimatorClipInfo(0)).Any(value=>value.clip==clip),
+                        "Original controller plays actual graph clip: "+sex+"/"+profession+"/"+clip.name);
+                }
+            } finally { Object.DestroyImmediate(root);Object.DestroyImmediate(controller); }
+        }
     }
     static void CheckControlRules()
     {

@@ -183,6 +183,8 @@ def prepare():
     emit(GRAPH,'HomeGraphServices',template.read_text('utf-8-sig'))
     catalog_template=template.with_name('HomeActorGraphCatalog.cs')
     emit(GRAPH,'HomeActorGraphCatalog',catalog_template.read_text('utf-8-sig'))
+    clip_template=template.with_name('HomeActorAnimationClipCatalog.cs')
+    emit(GRAPH,'HomeActorAnimationClipCatalog',clip_template.read_text('utf-8-sig'))
     player=(code/'Home/HomePlayerBehaviour.cs').read_text('utf-8-sig')
     speed=method(player,'private float ResolveMoveSpeed(float requestMoveSpeed)')
     speed=speed.replace('private float ResolveMoveSpeed','public static float ResolveMoveSpeed')
@@ -194,11 +196,12 @@ def prepare():
         path=folder/(name+'.asmdef');write(path,(json.dumps(dict(name=name,references=refs),indent=2)+'\n').encode());meta(path)
     linker=GRAPH/'link.xml'
     write(linker,b'<linker>\n  <assembly fullname="Zjcs.Official.HomeActorGraphs" preserve="all" />\n  <assembly fullname="Zjcs.Official.NodeGraph" preserve="all" />\n</linker>\n');meta(linker)
-    for path in (Path(__file__),template,catalog_template,ROOT/'scripts/prepare_home_entity_bindings.py',ROOT/'scripts/prepare_unity_profession_appearance_resolver.py'):
+    for path in (Path(__file__),template,catalog_template,clip_template,ROOT/'scripts/prepare_home_entity_bindings.py',ROOT/'scripts/prepare_unity_profession_appearance_resolver.py'):
         inputs[path.relative_to(ROOT).as_posix()]=sha(path.read_bytes())
     validation_inputs={path.relative_to(ROOT).as_posix():sha(path.read_bytes()) for path in (
         ROOT/'scripts/fixtures/home_actor_graph_runtime_validation.cs',ROOT/'scripts/test_home_actor_graph_runtime.ps1',
-        ROOT/'scripts/prepare_home_navigation_validation.py',ROOT/'assets/reference/home-actor-graphs-source-manifest.json')}
+        ROOT/'scripts/prepare_home_navigation_validation.py',ROOT/'assets/reference/home-actor-graphs-source-manifest.json',
+        ROOT/'assets/reference/home-actor-animation-clips-source-manifest.json')}
     proof=dict(manifest=source.version,inputs=inputs,outputs=outputs,validation_inputs=validation_inputs,
         scope='Original complete node control flow, shared state, runners, orchestrator, navigation, local movement and channel-action runtime; explicit host/resource bindings and formal scene integration remain pending.',
         adaptations=['Shared binding, schedule and navigation types are reused; action graph descriptors retain the original GUID.',
