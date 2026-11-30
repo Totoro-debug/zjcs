@@ -187,6 +187,22 @@ class InitialMainlineSourceTests(unittest.TestCase):
             self.assertEqual(row['manifest_asset']['address'], 'Assets/Image/' + row['item']['RawIcon'])
             self.assertEqual(row['sprite']['source']['manifest'], receipt['manifest'])
 
+    def test_initial_character_story_registration_closure(self):
+        receipt = json.loads((ROOT / 'assets/reference/character-creation/initial-character-story-nodes-source-manifest.json').read_bytes())
+        self.assertEqual(receipt['manifest'], json.loads((ROOT / 'official-source.json').read_bytes())['active'])
+        for path, digest in {**receipt['inputs'], **receipt['outputs']}.items():
+            with self.subTest(path=path):
+                self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
+        source = json.loads((ROOT / 'unity/Assets/Game/Resources/StoryUI/initial-character-registrations.json').read_bytes())
+        prefabs = {row['Name']: row for row in source['Prefabs']}
+        self.assertEqual(set(prefabs), {'PublicBottomBar', 'CharacterPanel', 'CharacterPanelSkillPanel'})
+        for prefab, key in [('PublicBottomBar', 'PublicBottomBar.CharacterTabItem'),
+                            ('PublicBottomBar', 'PublicBottomBar.MapTabItem'),
+                            ('CharacterPanel', 'CharacterPanel.WeaponBtn'),
+                            ('CharacterPanelSkillPanel', 'CharacterPanelSkillPanel.CloseBtn_dark')]:
+            row, = [row for row in prefabs[prefab]['Registrations'] if key in row['Keys']]
+            self.assertTrue(row['Nodes'][row['Keys'].index(key)].startswith('/' + prefab))
+
     def test_initial_camera_source_closure(self):
         receipt = json.loads((ROOT / 'assets/reference/character-creation/initial-mainline-runtime-source-manifest.json').read_bytes())
         for path, digest in {**receipt['inputs'], **receipt['outputs']}.items():

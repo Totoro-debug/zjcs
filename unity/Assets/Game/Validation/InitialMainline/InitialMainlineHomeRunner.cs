@@ -219,6 +219,8 @@ public sealed class InitialMainlineHomeRunner : MonoBehaviour
             expectedWeapon = selectedWeapon;
             yield return CheckInitialWeapon(runner, actor, expectedWeapon);
         }
+        if (Environment.GetEnvironmentVariable("ZJCS_INITIAL_MAINLINE_CHARACTER") == "1")
+            yield return CheckCharacterEntry(runner);
         // Suspend before the next story starts; no later unsupported node is skipped.
         home.enabled = false;
         yield return Capture("first-story-home-revealed.png");
@@ -426,6 +428,38 @@ public sealed class InitialMainlineHomeRunner : MonoBehaviour
         Require(home.Profile.Save.Player.Skills.Skills.Count(value => value.ClassId == skill && value.Rank == 1) == 1,
             "The original fixed award grants the selected branch's rank-one skill exactly once.");
         yield return Capture("initial-weapon-complete-" + weapon + ".png");
+    }
+
+    private IEnumerator CheckCharacterEntry(HomeTutorialRunner runner)
+    {
+        float deadline = Time.realtimeSinceStartup + 120, nextInput = 0;
+        bool clicked = false;
+        while (Time.realtimeSinceStartup < deadline)
+        {
+            Require(!runner.IsBlocked, runner.LastError);
+            if (runner.ActiveGuideName == "FirstWearEquip" && runner.ActiveNodeId == 8) break;
+            if (runner.ActiveGuideName == "FirstWearEquip" && runner.ActiveNodeId == 7
+                && Time.realtimeSinceStartup >= nextInput)
+            {
+                var tab = home.NativeStorageStoryNodes.GetNode("PublicBottomBar.CharacterTabItem");
+                Require(tab && tab.activeInHierarchy, "The original serialized character-tab registration is active.");
+                clicked |= ClickObject(tab, waitForHit: true);
+                nextInput = Time.realtimeSinceStartup + .35f;
+            }
+            yield return null;
+        }
+        Require(clicked && runner.ActiveGuideName == "FirstWearEquip" && runner.ActiveNodeId == 8,
+            "The original guide opens the actual character page through the registered tab: " + runner.ActiveGuideName + ":" + runner.ActiveNodeId);
+        foreach (string key in new[] { "CharacterPanel", "CharacterPanel.WeaponBtn", "CharacterPanel.SkillBtn" })
+        {
+            var target = home.NativeStorageStoryNodes.GetNode(key);
+            Require(target && target.activeInHierarchy, "The current original character story target is registered: " + key);
+        }
+        // The saved node changes before its host is entered on the next tick.
+        // Allow the original mask/transition to render before visual inspection.
+        yield return new WaitForSeconds(.5f);
+        yield return Capture("initial-mainline-character-weapon-guide.png");
+        Debug.Log("INITIAL_MAINLINE_CHARACTER_READY: source character-tab pointer input and original character/weapon/skill registrations.");
     }
 
     private void Click(Button button)

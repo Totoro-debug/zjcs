@@ -433,6 +433,7 @@ namespace Zjcs.Presentation.Home
             try
             {
                 characterRuntime.OpenProfile(host.ActiveProfileSlotId, host.SavesRoot);
+                BindCharacterStoryNodes();
             }
             catch (Exception error)
             {

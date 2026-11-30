@@ -1,0 +1,76 @@
+{
+  "Manifest": "911_156995",
+  "Prefabs": [
+    {
+      "Name": "PublicBottomBar",
+      "Registrations": [
+        {
+          "Owner": "/PublicBottomBar",
+          "Enabled": true,
+          "Keys": [
+            "PublicBottomBar.CharacterTabItem",
+            "PublicBottomBar.HomeTabItem",
+            "PublicBottomBar.TravelNoteTabItem",
+            "PublicBottomBar.LegionTabItem",
+            "PublicBottomBar.MapTabItem"
+          ],
+          "Nodes": [
+            "/PublicBottomBar/Content/Group/Character/UnlockObj",
+            "/PublicBottomBar/Content/Group/Home/UnlockObj",
+            "/PublicBottomBar/Content/Group/TravelNote/UnlockObj",
+            "/PublicBottomBar/Content/Group/Legion/UnlockObj",
+            "/PublicBottomBar/Content/Group/Mainland/UnlockObj"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "CharacterPanel",
+      "Registrations": [
+        {
+          "Owner": "/CharacterPanel",
+          "Enabled": true,
+          "Keys": [
+            "CharacterPanel",
+            "CharacterPanel.UpgrateBtn",
+            "CharacterPanel.CharacterPanelPropPanel",
+            "CharacterPanel.SkillBtn",
+            "CharacterPanel.WeaponBtn",
+            "CharacterPanel.CharacterPanelPetBtn",
+            "CharacterPanel.ProfessionBtn"
+          ],
+          "Nodes": [
+            "/CharacterPanel",
+            "/CharacterPanel/BgPanel1/Content/TopGo/CharacterPanelPropPanel/Content/Slot/SlotRank",
+            "/CharacterPanel/BgPanel1/Content/TopGo/CharacterPanelPropPanel",
+            "/CharacterPanel/BgPanel1/Content/TopGo/CharacterPanelPropPanel/Content/Slot/SlotOther/CharacterPanelSkillBtn",
+            "/CharacterPanel/BgPanel1/Content/TopGo/CharacterPanelPropPanel/Content/Slot/SlotEquip/CharacterPanelEquipPanel/Left/WeaponEquipItem/Unlock",
+            "/CharacterPanel/BgPanel1/Content/TopGo/CharacterPanelPropPanel/Content/Slot/SlotOther/CharacterPanelPetBtn",
+            "/CharacterPanel/BgPanel1/Content/TopGo/CharacterPanelPropPanel/Content/Slot/SlotOther/CharacterPanelProfessionBtn"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "CharacterPanelSkillPanel",
+      "Registrations": [
+        {
+          "Owner": "/CharacterPanelSkillPanel",
+          "Enabled": true,
+          "Keys": [
+            "CharacterPanelSkillPanel.StoryItembtn",
+            "CharacterPanelSkillPanel.CloseBtn_dark",
+            "CharacterPanel.SkillPanel",
+            "CharacterPanel.SkillCloseBtn"
+          ],
+          "Nodes": [
+            "/CharacterPanelSkillPanel/Content/SkillContentPanel/SkillPlanContent/StoryItem",
+            "/CharacterPanelSkillPanel/Content/Buttom/CloseBtn_dark",
+            "/CharacterPanelSkillPanel",
+            "/CharacterPanelSkillPanel/Content/Buttom/CloseBtn_dark"
+          ]
+        }
+      ]
+    }
+  ]
+}

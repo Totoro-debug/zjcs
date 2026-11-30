@@ -133,7 +133,7 @@ namespace Zjcs.Presentation.Character
         public float[] cell, spacing;
     }
 
-    public sealed class OfficialCharacterPanelView : MonoBehaviour
+    public sealed partial class OfficialCharacterPanelView : MonoBehaviour
     {
         private const string CharacterScreenPath = "/CharacterPanel";
         private const string CharacterPetModelRootPath = "/CharacterPanel/BgPanel1/Content/TopGo/MyPlayerModelContent/PlayerModelLayout/PetSelectContent/EquipPetContent/PetModelSpawnerForUI/PetModelRoot";
@@ -264,7 +264,11 @@ namespace Zjcs.Presentation.Character
             dialogNodes.Clear();
             dialogButtons.Clear();
             for (int i = transform.childCount - 1; i >= 0; i--)
-                Destroy(transform.GetChild(i).gameObject);
+            {
+                var child = transform.GetChild(i).gameObject;
+                child.SetActive(false);
+                Destroy(child);
+            }
 
             assets = assetCatalog != null ? assetCatalog : throw new ArgumentNullException(nameof(assetCatalog));
             progression = characterProgression != null ? characterProgression

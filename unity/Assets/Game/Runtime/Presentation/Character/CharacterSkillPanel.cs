@@ -155,6 +155,7 @@ namespace Zjcs.Presentation.Character
             plan = progression.Player.Skills.SelectedPlan;
             Bind();
             Refresh();
+            BindStoryNodes(storyNodeRegister);
         }
 
         public void Close()
@@ -185,7 +186,7 @@ namespace Zjcs.Presentation.Character
             installMask = null;
             pendingSkillId = 0;
             pendingType = 0;
-            if (panel != null) Destroy(panel);
+            if (panel != null) { panel.SetActive(false); Destroy(panel); }
             panel = null;
             skillContentRoot = null;
             achievementContentRoot = null;

@@ -55,7 +55,8 @@ namespace Zjcs.Presentation.Home
                 if (home.hud?.CanvasTransform == null || home.NativeStorageStoryNodes == null)
                     throw new InvalidOperationException("Original Home story window context is unavailable.");
                 var windows = new NativeStoryUiBindings(home.hud.CanvasTransform);
-                return new StoryUiModule(windows.FindWindow, home.NativeStorageStoryNodes, EnsureMaskHost().Manager);
+                return new StoryUiModule(path => home.hud.FindCharacterStoryWindow(path) ?? windows.FindWindow(path),
+                    home.NativeStorageStoryNodes, EnsureMaskHost().Manager);
             }
 
             private void StartWindowWait(IEnumerator wait, Action completed)

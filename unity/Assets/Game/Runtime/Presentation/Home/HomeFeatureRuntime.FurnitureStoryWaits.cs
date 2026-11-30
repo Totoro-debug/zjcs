@@ -27,10 +27,12 @@ namespace Zjcs.Presentation.Home
 
             private GameObject FindStoryNode(string key)
             {
+                GameObject registered = home.storage?.StoryNodes.GetNode(key);
+                if (registered) return registered;
                 if (key == "PublicBottomBar.HomeTabItem")
                     return PublicBottomBar.Instance?.TabDatas.FirstOrDefault(row => row.TabType == PublicBottomBar.TabType.Home)?.Toggle?.gameObject
                         ?? home.hud?.FindStoryUiNode(key);
-                return home.storage?.StoryNodes.GetNode(key);
+                return null;
             }
 
             private bool TryExecuteWaitNode(HomeFurnitureStoryGraph.Node node, Action<int?> completed)

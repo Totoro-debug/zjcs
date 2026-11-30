@@ -850,6 +850,7 @@ namespace Zjcs.Presentation.Home
             RecoverPendingFastForward();
             DrainHomeInventory();
             OpenNativeStorage();
+            hud.BindStoryNodes();
             hud.RefreshAll();
             tutorialHost = new HomeTutorialHost(this, hud);
             hangUpHud = new HomeHangUpHudRuntime(this, hud.HomeSceneUiParent);
