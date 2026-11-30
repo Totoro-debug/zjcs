@@ -63,6 +63,7 @@ namespace Zjcs.Editor.NativeResourcePacks
             var candidates = files.Where(path => path.StartsWith(Scope, StringComparison.Ordinal)).OrderBy(path => path, StringComparer.Ordinal).ToArray();
             var roots = files.Where(path => path.Contains("/Resources/") && !path.Contains("/Editor/")
                     && !path.StartsWith(Scope, StringComparison.Ordinal))
+                .Concat(AmbiguousResourceRoots(files))
                 .Concat(EditorBuildSettings.scenes.Where(scene => scene.enabled).Select(scene => scene.path))
                 .Concat((PlayerSettings.GetPreloadedAssets() ?? Array.Empty<UnityEngine.Object>()).Where(asset => asset).Select(AssetDatabase.GetAssetPath))
                 .Distinct().OrderBy(path => path, StringComparer.Ordinal).ToArray();
@@ -91,6 +92,8 @@ namespace Zjcs.Editor.NativeResourcePacks
             }
             assets = plan.assets;
             if (assets.Length == 0) throw new BuildFailedException("The native resource scope has no independent assets.");
+            if (assets.Select(ResourceName).Distinct(StringComparer.OrdinalIgnoreCase).Count() != assets.Length)
+                throw new BuildFailedException("Keep ambiguous resource names and their dependencies built in before native packing.");
             var build = new AssetBundleBuild { assetBundleName = BundleName, assetNames = assets };
             var manifest = BuildPipeline.BuildAssetBundles(output, new[] { build },
                 BuildAssetBundleOptions.ChunkBasedCompression,
@@ -146,6 +149,11 @@ namespace Zjcs.Editor.NativeResourcePacks
             string extension = Path.GetExtension(relative);
             return relative.Substring(0, relative.Length - extension.Length);
         }
+
+        internal static string[] AmbiguousResourceRoots(IEnumerable<string> files)
+            => files.Where(path => path.Contains("/Resources/") && !path.Contains("/Editor/"))
+                .GroupBy(ResourceName, StringComparer.OrdinalIgnoreCase).Where(group => group.Count() > 1)
+                .SelectMany(group => group).ToArray();
 
         public void ExcludeFromPlayer()
         {

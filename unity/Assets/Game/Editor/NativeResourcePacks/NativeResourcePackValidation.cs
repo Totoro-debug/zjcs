@@ -15,6 +15,8 @@ namespace Zjcs.Editor.NativeResourcePacks
         private const string Prefab = "Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/GameObject/playable_damage_zhendong_only.prefab";
         private const string Text = "Assets/Game/Resources/Home/income-item-details.json";
         private const string SpriteAsset = "Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/Sprite/Fx_DaoGuang_151_F.asset";
+        private const string SharedAnimation = "Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs/Effect/Animation/Eff_Monster3357_Skill02_1";
+        private const string SharedAnimationAddress = "Combat/SkillGraphs/Effect/Animation/Eff_Monster3357_Skill02_1";
         [Serializable] private sealed class Result { public bool passed; public string error; public List<string> checks = new List<string>(); }
         private sealed class PriorProvider : ResourcesAPI
         {
@@ -42,6 +44,12 @@ namespace Zjcs.Editor.NativeResourcePacks
                 directory = Path.Combine(workspace, "native-pack-validation-" + Guid.NewGuid().ToString("N"));
                 Directory.CreateDirectory(directory);
                 previous = ResourcesAPI.overrideAPI;
+                var ambiguous = NativeResourcePackBuild.AmbiguousResourceRoots(new[] { SharedAnimation + ".anim", SharedAnimation + ".controller", Prefab });
+                Check(ambiguous.Length == 2 && ambiguous.Contains(SharedAnimation + ".anim") && ambiguous.Contains(SharedAnimation + ".controller"),
+                    "same-name official animation and controller are both retained as built-in dependency roots");
+                var originalClip = Resources.Load<AnimationClip>(SharedAnimationAddress);
+                var originalController = Resources.Load<RuntimeAnimatorController>(SharedAnimationAddress);
+                Check(originalClip && originalController, "original typed Resources lookups resolve both assets at the same address");
                 Check(!Resources.Load(Address + "/Prefab"), "validation addresses have no built-in counterpart");
                 var original = AssetDatabase.LoadAssetAtPath<GameObject>(Prefab);
                 Check(original && original.GetComponentsInChildren<Component>(true).All(component => component), "official prefab has no missing component bindings");
@@ -64,6 +72,9 @@ namespace Zjcs.Editor.NativeResourcePacks
                 priorProvider = prior;
                 ResourcesAPI.overrideAPI = prior;
                 scope = new NativeResourcePackScope(indexPath, NativeResourcePackScope.DigestFile(indexPath));
+                Check(Resources.Load<AnimationClip>(SharedAnimationAddress) == originalClip
+                    && Resources.Load<RuntimeAnimatorController>(SharedAnimationAddress) == originalController,
+                    "native pack fallback preserves both original typed lookups at an ambiguous address");
                 loaded = Resources.Load<GameObject>(Address + "/Prefab");
                 Check(loaded && Signature(loaded) == Signature(original), "native prefab names, transforms, component types and hierarchy survive packing");
                 Check(Resources.Load<GameObject>((Address + "/Prefab").ToUpperInvariant()) == loaded, "native resource addresses retain case-insensitive lookup");

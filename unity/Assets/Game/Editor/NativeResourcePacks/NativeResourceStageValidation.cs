@@ -40,7 +40,7 @@ namespace Zjcs.Editor.NativeResourcePacks
                 passed("staging excludes the declared native input and its metadata from built-in Resources");
                 string receipt = Path.Combine(workspace, "native-resource-build-state.json");
                 if (!File.Exists(receipt)) throw new InvalidOperationException("The interrupted-build recovery receipt is absent.");
-                using var recovered = (NativeResourcePackBuild)constructor.Invoke(new object[] { workspace });
+                NativeResourcePackBuild.RecoverInterruptedBuild();
                 if (NativeResourcePackScope.DigestFile(original) != before || NativeResourcePackScope.DigestFile(original + ".meta") != beforeMeta)
                     throw new InvalidOperationException("Interrupted-build recovery changed the official prefab or GUID metadata.");
                 if (File.Exists(receipt)) throw new InvalidOperationException("The completed recovery left a pending receipt.");
