@@ -114,7 +114,7 @@ namespace Zjcs.Offline.Progression
                 Integer(equip, "MainPropType"));
             MergeMain(result, equip, level, upgradeLevel, instance.BlessLevel, rank, Integer(item, "LimitRank"), false,
                 instance.SecondaryProperty);
-            MergeOther(result, equip, instance, level, includeSpecialTerms ? rank : 0);
+            MergeOther(result, equip, instance, level, rank, includeSpecialTerms);
             return result;
         }
 
@@ -143,38 +143,25 @@ namespace Zjcs.Offline.Progression
         private void MergeMain(Dictionary<int, long> result, Dictionary<string, object> equip, int level,
             int upgradeLevel, int blessLevel, int rank, int equipRank, bool main, int propType)
         {
-            string prefix = main ? "Main" : "Sec";
             if (propType == 0) return;
-            long baseValue = catalog.PropertyValue(Integer(equip, prefix + "PropId"), level, propType);
-            double upgrade = catalog.PropertyValue(Integer(equip, prefix + "UpgradePropId"), upgradeLevel, propType)
-                / 10000.0;
-            double rankScale = catalog.PropertyValue(Integer(equip, prefix + "RankPropId"), level, propType)
-                / 10000.0;
-            long value = (long)(baseValue * (1.0 + upgrade) * (1.0 + rankScale));
-            if (blessLevel > 0)
-            {
-                double bless = catalog.PropertyValue(Integer(equip, "Bless" + prefix + "PropId"), blessLevel,
-                    propType) / 10000.0;
-                long rawBless = (long)(value * bless);
-                if (equipRank == rank) value += rawBless;
-            }
-            CharacterPropFormula.Merge(result, new Dictionary<int, long> { { propType, value } });
+            var value = MainPropertyValue(equip, level, upgradeLevel, blessLevel, rank, equipRank, main, propType);
+            CharacterPropFormula.Merge(result, new Dictionary<int, long> { { propType, value.Value } });
         }
 
         private void MergeOther(Dictionary<int, long> result, Dictionary<string, object> equip,
-            OfflineEquipmentInstance instance, int level, int playerRank)
+            OfflineEquipmentInstance instance, int level, int playerRank, bool includeSpecialTerms)
         {
-            int otherPropId = Integer(equip, "OtherPropId");
             foreach (OfflineEquipmentTerm term in instance.Terms ?? new List<OfflineEquipmentTerm>())
             {
                 if (term.Type == 1)
                 {
-                    long value = (long)(catalog.PropertyValue(otherPropId, level, term.PropertyType) * term.Factor);
-                    Add(result, term.PropertyType, value);
+                    var value = NormalPropertyValue(equip, term.PropertyType, term.Factor, level,
+                        instance.BlessLevel, playerRank, ItemLimitRank(instance));
+                    Add(result, term.PropertyType, value.Value);
                 }
                 else if (term.Type == 2 || term.Type == 3)
                 {
-                    if (playerRank == 0) continue;
+                    if (!includeSpecialTerms) continue;
                     CharacterPropFormula.Merge(result, TermProperties(null, term, instance, playerRank));
                 }
             }

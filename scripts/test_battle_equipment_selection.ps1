@@ -16,11 +16,14 @@ Invoke-ZjcsValidation -Name 'skills-equipment-selection-rules' -ScriptBlock {
         (Join-Path $runtime 'Official/HomeNoBlessRules/EquipResonanceInfo.cs'),
         (Join-Path $runtime 'Official/HomeNoBlessRules/EquipResonanceInfoParser.cs'),
         (Join-Path $runtime 'Offline/Progression/OfflineEquipmentPropSource.cs'),
+        (Join-Path $runtime 'Offline/Progression/OfflineEquipmentPropSource.Values.cs'),
         (Join-Path $runtime 'Offline/Progression/OfflineEquipmentPropSource.BattleTerms.cs'),
-        $reference, (Join-Path $PSScriptRoot 'fixtures/battle_equipment_selection.cs'))
+        $reference, (Join-Path $PSScriptRoot 'fixtures/battle_equipment_selection.cs'),
+        (Join-Path $PSScriptRoot 'fixtures/equipment_property_values.cs'))
     $payload = [IO.File]::ReadAllText(
         (Join-Path $root 'unity/Assets/Official/Equipment/Runtime/equipment-runtime-rules.json'))
     [EquipmentSelectionChecks]::Run($payload)
+    [EquipmentPropertyValuesChecks]::Run($payload)
     $unversioned = $payload -replace '"manifest"\s*:\s*"[^"]*"\s*,', ''
     [EquipmentSelectionChecks]::Run($unversioned)
 }

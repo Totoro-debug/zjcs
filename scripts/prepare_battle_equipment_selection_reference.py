@@ -68,6 +68,7 @@ public sealed class EquipAttributeBlessScaleInfoParser {
 }
 public sealed class Parsers {
     public static Parsers Instance = new Parsers();
+    public LevelPropParser LevelPropParser = new LevelPropParser();
     public EquipAttributeInfoParser EquipAttributeInfoParser = new EquipAttributeInfoParser();
     public Parser<EquipAttributesPropsInfo> EquipAttributesPropsInfoParser = new Parser<EquipAttributesPropsInfo>();
     public Parser<EquipAttributesPassiveSkillInfo> EquipAttributesPassiveSkillInfoParser = new Parser<EquipAttributesPassiveSkillInfo>();
@@ -75,6 +76,16 @@ public sealed class Parsers {
     public EquipAttributeBlessScaleInfoParser EquipAttributeBlessScaleInfoParser = new EquipAttributeBlessScaleInfoParser();
 }
 public sealed class ItemInfo { public Rank LimitRank; }
+public sealed class EquipInfo {
+    public Rank Rank; public PropType MainPropType;
+    public int MainPropId, MainUpgradePropId, MainRankPropId, BlessMainPropId;
+    public int SecPropId, SecUpgradePropId, SecRankPropId, BlessSecPropId;
+    public int OtherPropId, BlessOtherPropId;
+}
+public sealed class LevelPropParser {
+    public Func<int, int, PropType, long> Resolve;
+    public long GetProp(int id, int level, PropType type) { return Resolve(id, level, type); }
+}
 public sealed class ItemData { public ItemInfo Info; }
 public sealed class PlayerItemEquipPropBaseWrap { public int PropId => Data.PropId; public EquipPropBase Data; }
 public sealed class ItemParamEquip {
@@ -96,6 +107,7 @@ public static class DictionaryPool<TKey, TValue> {
 }
 public static class BattleFormula { public static BattleFormulaHandler Instance = new BattleFormulaHandler(); }
 public partial class BattleFormulaHandler {
+    private static double Long2Double(long value) { return Formula.Long2Double(value); }
     public long CalcCombatRatingCommon(int level, SubRank rank, Dictionary<PropType, long> values,
         CombatRatingRefDataBase reference) { return reference.Common(values); }
     public void MergePropsInPlace(Dictionary<PropType, long> result, Dictionary<PropType, long> values) {
@@ -128,7 +140,10 @@ def main():
     args = parser.parse_args()
     parts = ['using System; using System.Collections.Generic;\nnamespace EquipmentSelectionReference {', ADAPTERS]
     parts += ['public partial class BattleFormulaHandler {']
-    for signature in ('public void CheckEquipsAllEffectTerm(',
+    for signature in ('public (PropType type, long propVal) CalcEquipMainProps(',
+                      'public (PropType type, long PropVal) CalcEquipSecProps(',
+                      'public long CalcEquipOtherPropValue(',
+                      'public void CheckEquipsAllEffectTerm(',
                       'private void CheckTermJoinEffective(', 'private long GetEquipTermCombatRating('):
         parts.append(method('BattleFormulaHandler', signature))
     parts += ['}', 'public partial class EquipAttributeInfoParser {',
