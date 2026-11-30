@@ -489,7 +489,7 @@ namespace Zjcs.Presentation.Home
             RegionCodeEnum IHomeStoryDialogEnvironment.Region() => RegionCodeEnum.CN;
             DateTime IHomeStoryDialogEnvironment.Now() => DateTime.Now;
             bool IHomeStoryDialogEnvironment.IsConditionMet(int conditionType, string conditionParams) => false;
-            bool IHomeStoryDialogEnvironment.ContainsText(string key) => !string.IsNullOrEmpty(home.catalog?.LocalizedText(key, null));
+            bool IHomeStoryDialogEnvironment.ContainsText(string key) => home.catalog?.ContainsText(key) == true;
             string IHomeStoryDialogEnvironment.Localize(string key) => home.catalog?.LocalizedText(key, key) ?? key;
             WorldPopupWindow IHomeStoryDialogEnvironment.LastWindowIgnoringTips() => home.hud?.LastModalPopupWindowIgnoringTips();
             bool IHomeStoryDialogEnvironment.ActivePanelHasSceneGraphic() => false;

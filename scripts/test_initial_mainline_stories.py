@@ -114,7 +114,9 @@ class InitialMainlineSourceTests(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
         self.assertEqual(receipt['selected_files_verified'], len(receipt['outputs']))
-        self.assertEqual(set(receipt['forced_motions']), {'home/wakeUp_01', 'home/wakeUp_02'})
+        # The shared Home animation catalog also serves furniture and idle
+        # actions; onboarding requires these two motions, not an exclusive set.
+        self.assertTrue({'home/wakeUp_01', 'home/wakeUp_02'} <= set(receipt['forced_motions']))
         self.assertFalse(receipt['forced_motions']['home/wakeUp_01']['loop'])
         self.assertTrue(receipt['forced_motions']['home/wakeUp_02']['loop'])
         actions = json.loads((ROOT / 'unity/Assets/Game/Resources/Home/forced-story-actions.json').read_bytes())
@@ -157,6 +159,22 @@ class InitialMainlineSourceTests(unittest.TestCase):
         self.assertEqual(set(receipt['roots']), {'Npc_Portrait_8401'})
         self.assertEqual(len(receipt['sprite_proxy_bindings']), 4)
         self.assertEqual({row['source']['manifest'] for row in receipt['objects'].values()}, {receipt['manifest']})
+
+    def test_initial_weapon_option_resource_closure(self):
+        receipt = json.loads((ROOT / 'assets/reference/character-creation/initial-story-option-icons-source-manifest.json').read_bytes())
+        self.assertEqual(receipt['manifest'], json.loads((ROOT / 'official-source.json').read_bytes())['active'])
+        for path, digest in {**receipt['inputs'], **receipt['outputs'], **receipt['dependencies'], **receipt['runtime']}.items():
+            with self.subTest(path=path):
+                self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
+        source = receipt['profession']['fields']
+        self.assertEqual(source['m_Name'], 'Profession')
+        self.assertEqual(len(source['m_SpriteGlyphTable']), len(source['m_SpriteCharacterTable']))
+        for index in (1, 10):
+            character = source['m_SpriteCharacterTable'][index]
+            glyph, = [row for row in source['m_SpriteGlyphTable'] if row['m_Index'] == character['m_GlyphIndex']]
+            self.assertGreater(glyph['m_GlyphRect']['m_Width'], 0)
+            self.assertNotEqual(glyph['sprite']['m_PathID'], 0)
+        self.assertEqual(receipt['binding']['path'], 'UI/Dialogue/Iconarrow')
 
     def test_initial_camera_source_closure(self):
         receipt = json.loads((ROOT / 'assets/reference/character-creation/initial-mainline-runtime-source-manifest.json').read_bytes())

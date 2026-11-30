@@ -743,6 +743,8 @@ namespace Zjcs.Presentation.Home
         private static bool ValidScaleCurve(HomeScaleCurveConfig curve) =>
             curve != null && curve.keys != null && curve.keys.Length >= 2;
 
+        public bool ContainsText(string key) => key != null && texts.ContainsKey(key);
+
         public string LocalizedText(string key, string fallback = null)
         {
             if (string.IsNullOrEmpty(key)) return fallback ?? string.Empty;

@@ -58,6 +58,35 @@ public static class InitialMainlineHomeValidation
         EditorApplication.EnterPlaymode();
     }
 
+    public static void InspectWeaponSprites()
+    {
+        try
+        {
+            var type = Type.GetType("Zjcs.Offline.HomeUI.HomeStoryOptionAssets, Zjcs.Offline.HomeUI", true);
+            var assets = type.GetMethod("LoadDefault").Invoke(null, null);
+            var sprites = (TMPro.TMP_SpriteAsset)type.GetField("Profession").GetValue(assets);
+            if (!sprites || !sprites.material || !sprites.spriteSheet)
+                throw new InvalidOperationException("The original Profession sprite asset closure did not import.");
+            Debug.Log("INITIAL_WEAPON_SPRITE_ASSET " + sprites.name + ":" + sprites.hashCode
+                + ":" + TMPro.TMP_TextUtilities.GetSimpleHashCode(sprites.name)
+                + ":" + sprites.spriteCharacterTable.Count + ":" + sprites.spriteGlyphTable.Count);
+            var canvas = new GameObject("Original option sprite inspection", typeof(Canvas));
+            var text = new GameObject("Original option label", typeof(RectTransform), typeof(TMPro.TextMeshProUGUI))
+                .GetComponent<TMPro.TextMeshProUGUI>();
+            text.transform.SetParent(canvas.transform, false);
+            text.font = TMPro.TMP_Settings.defaultFontAsset;
+            text.text = "<sprite=\"Profession\" index=10>";
+            text.ForceMeshUpdate(true, true);
+            int count = text.textInfo.characterInfo.Take(text.textInfo.characterCount)
+                .Count(character => character.elementType == TMPro.TMP_TextElementType.Sprite);
+            Debug.Log("INITIAL_WEAPON_SPRITE_MESH " + count + ":" + text.GetParsedText());
+            if (count != 1) throw new InvalidOperationException("Original Profession sprite tag did not resolve.");
+            Object.DestroyImmediate(canvas);
+            EditorApplication.Exit(0);
+        }
+        catch (Exception error) { Debug.LogException(error); EditorApplication.Exit(1); }
+    }
+
     private static void LockRefresh()
     {
         if (SessionState.GetBool(Key + ".refreshLocked", false)) return;
@@ -181,13 +210,21 @@ public sealed class InitialMainlineHomeRunner : MonoBehaviour
             "Original initial camera actually reveals the prone player: " + viewport);
         if (Environment.GetEnvironmentVariable("ZJCS_INITIAL_MAINLINE_REPAIR") == "1")
             yield return CheckRepair(runner, actor);
+        int expectedWeapon = 0;
+        if (int.TryParse(Environment.GetEnvironmentVariable("ZJCS_INITIAL_MAINLINE_WEAPON"), out int selectedWeapon))
+        {
+            Require(selectedWeapon == 200 || selectedWeapon == 201, "Select one of the two original weapon branches.");
+            Require(runner.IsGuideCompleted("RepaireFurniture2"), "The weapon test follows the actual original repair guide.");
+            expectedWeapon = selectedWeapon;
+            yield return CheckInitialWeapon(runner, actor, expectedWeapon);
+        }
         // Suspend before the next story starts; no later unsupported node is skipped.
         home.enabled = false;
         yield return Capture("first-story-home-revealed.png");
         Require(runner.LocalStoryCount("FirstStory") == 1 && runner.LocalStoryState("FirstStory") == 2,
             "Original FirstStory count/state complete once.");
-        Require(home.Profile.Save.Player.Wardrobe.Profession == 0 && home.Profile.Save.Player.InitialWeaponType == 0,
-            "FirstStory does not choose a profession or weapon.");
+        Require(home.Profile.Save.Player.Wardrobe.Profession == 0 && home.Profile.Save.Player.InitialWeaponType == expectedWeapon,
+            "The source dialogue selects only its weapon and retains the original unpromoted profession.");
         home.Close(); home = null;
         var reloaded = new HomeTutorialRunner(Zjcs.Offline.Home.HomeTutorialCatalog.LoadInitialMainline(),
             new CompletedHost(), Path.Combine(new ProfileSlotCatalog(saves).GetSlotDirectory(slot), "initial-mainline.json"));
@@ -196,6 +233,13 @@ public sealed class InitialMainlineHomeRunner : MonoBehaviour
         if (Environment.GetEnvironmentVariable("ZJCS_INITIAL_MAINLINE_REPAIR") == "1")
             Require(reloaded.IsGuideCompleted("RepaireFurniture2") && reloaded.LocalStoryCount("RepaireFurniture2") == 1,
                 "Original Home repair story completion survives an actual disk reopen.");
+        if (expectedWeapon != 0)
+        {
+            Require(reloaded.IsGuideCompleted("InitialWeapon") && reloaded.LocalStoryCount("InitialWeapon") == 1,
+                "Original weapon story completes once and survives an actual disk reopen.");
+            var reopened = Zjcs.Offline.Progression.OfflineMainlineProgressSession.OpenCharacter(new ProfileSlotCatalog(saves), slot);
+            Require(reopened.Save.Player.InitialWeaponType == expectedWeapon, "The selected original weapon survives an actual profile reopen.");
+        }
     }
 
     [Serializable] private sealed class RepairFields { public int Furniture; public string StoryUIKey; public WindowFields WindowPrefab; }
@@ -301,8 +345,76 @@ public sealed class InitialMainlineHomeRunner : MonoBehaviour
         Require(runner.IsGuideCompleted(guide.name), "Original repair story completes through native input: " + lastNode + ":" + runner.LastError);
         Require(npcCaptured, "The actual Home NPC and repair dialogue render in the formal Home.");
         Require(insideNpcCaptured, "Original NPC indoor reappearance actually renders.");
-        Require(home.HasFurnitureForSkin(10) && home.HasFurnitureForSkin(7), "The source guide repairs the cart and storage.");
+        Require(home.HasFurnitureForSkin(10) && home.HasFurnitureForSkin(7), "The source guide retains the confirmed initially available cart and storage.");
         yield return Capture("initial-repair-home-complete.png");
+    }
+
+    private IEnumerator CheckInitialWeapon(HomeTutorialRunner runner, Transform player, int weapon)
+    {
+        var guide = Zjcs.Offline.Home.HomeTutorialCatalog.LoadInitialMainline().Guides.Single(value => value.name == "InitialWeapon");
+        float deadline = Time.realtimeSinceStartup + 180, nextInput = 0;
+        string lastNode = null;
+        bool optionsCaptured = false;
+        while (!runner.IsGuideCompleted(guide.name) && Time.realtimeSinceStartup < deadline)
+        {
+            Require(!runner.IsBlocked, runner.LastError);
+            Require(home.HomePlayerTransform == player, "The original weapon story keeps the same formal Home actor.");
+            string current = runner.ActiveGuideName + ":" + runner.ActiveNodeId;
+            var node = guide.nodes.FirstOrDefault(value => value.id == runner.ActiveNodeId);
+            if (lastNode != current) { lastNode = current; Debug.Log("INITIAL_WEAPON_HOME_NODE " + current + ":" + node?.type); }
+            if (Time.realtimeSinceStartup >= nextInput)
+            {
+                var controls = home.Hud.CanvasTransform.GetComponentsInChildren<Button>();
+                var options = home.Hud.CanvasTransform.GetComponentsInChildren<MonoBehaviour>()
+                    .Where(value => value && value.isActiveAndEnabled && value.GetType().Name == "OptionTalkDialogItem").ToArray();
+                var next = controls.FirstOrDefault(value => value.name == "NextBtn" && value.isActiveAndEnabled && value.interactable);
+                if (options.Length > 0)
+                {
+                    Require(options.Length == 2, "Original initial weapon dialogue exposes its two authored choices.");
+                    yield return Capture("initial-weapon-options-" + weapon + ".png");
+                    foreach (var choice in options)
+                    {
+                        var labels = choice.GetComponentsInChildren<TMPro.TMP_Text>();
+                        foreach (var label in labels)
+                        {
+                            label.ForceMeshUpdate();
+                            Require(!label.GetParsedText().Contains("_option_minir"), "Missing source option subtitles stay hidden.");
+                        }
+                        Require(labels.Any(label => label.textInfo.characterInfo.Take(label.textInfo.characterCount)
+                            .Count(character => character.elementType == TMPro.TMP_TextElementType.Sprite) == 1),
+                            "Each original weapon choice renders its authored inline Profession sprite: "
+                            + string.Join("; ", labels.Select(label => label.name + ":" + label.text + ":" + label.textInfo.spriteCount)));
+                    }
+                    var option = options.Single(value => (int)value.GetType().GetField("mIndex", BindingFlags.NonPublic | BindingFlags.Instance)
+                        .GetValue(value) == (weapon == 201 ? 0 : 1));
+                    yield return Capture("initial-weapon-options-" + weapon + ".png");
+                    ClickObject(option.gameObject);
+                    optionsCaptured = true;
+                }
+                else if (next) Click(next);
+                else if (node?.type == "WaitAllNoTipWindowClosedNode" && home.Hud.AnyModalOpen)
+                {
+                    var close = controls.FirstOrDefault(value => value.name == "CloseObj" && value.isActiveAndEnabled && value.interactable);
+                    if (close)
+                    {
+                        yield return Capture("initial-weapon-award-" + weapon + "-" + runner.ActiveNodeId + ".png");
+                        ClickObject(close.gameObject, true);
+                    }
+                    else ClickWindowBackdrop();
+                }
+                nextInput = Time.realtimeSinceStartup + .35f;
+            }
+            yield return null;
+        }
+        Require(runner.IsGuideCompleted(guide.name), "The original weapon story completes through native input: " + lastNode + ":" + runner.LastError);
+        Require(optionsCaptured, "The actual original weapon options rendered and received simulated pointer input.");
+        int equipment = weapon == 201 ? 20500 : 20000, skill = weapon == 201 ? 10000 : 10008;
+        Require(home.Profile.Save.Player.InitialWeaponType == weapon, "The source option selects its authored weapon type.");
+        Require(home.Profile.Save.Player.Equipment.Instances.Count(value => value.ItemId == equipment) == 1,
+            "The original fixed award grants exactly one correct initial weapon instance.");
+        Require(home.Profile.Save.Player.Skills.Skills.Count(value => value.ClassId == skill && value.Rank == 1) == 1,
+            "The original fixed award grants the selected branch's rank-one skill exactly once.");
+        yield return Capture("initial-weapon-complete-" + weapon + ".png");
     }
 
     private void Click(Button button)

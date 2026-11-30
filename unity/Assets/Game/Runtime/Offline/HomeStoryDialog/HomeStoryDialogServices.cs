@@ -98,9 +98,11 @@ namespace Zjcs.Offline.HomeStoryDialog
         public string Localize(string key) => texts.TryGetValue(key, out string value) ? value : environment.Localize(key);
         public IStoryOptionSpriteLease LoadSprite(string path)
         {
-            if (path != "UI/Dialogue/Iconarrow_1" || !optionAssets.IconArrow1)
+            Sprite sprite = path == "UI/Dialogue/Iconarrow_1" ? optionAssets.IconArrow1
+                : path == "UI/Dialogue/Iconarrow" ? optionAssets.IconArrow : null;
+            if (!sprite)
                 throw new InvalidOperationException("Unbound original story option Sprite: " + path);
-            return new SpriteLease(optionAssets.IconArrow1);
+            return new SpriteLease(sprite);
         }
         public WorldPopupWindow LastWindowIgnoringTips() => environment.LastWindowIgnoringTips();
         public bool ActivePanelHasSceneGraphic() => environment.ActivePanelHasSceneGraphic();
