@@ -1,0 +1,678 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    ".tools/source-packages/current/911_156995/code-manifest.json": "a47317188c8d1f947b56ff1af73b4cd811a079860799915cf9103603afc200e9",
+    ".tools/source-packages/current/911_156995/client-decompilation-manifest.json": "d18ccfe361df375cbea9f8e44a40f67e76bf0b0af3e49533376b21d6aa95e9d5",
+    ".tools/source-packages/current/911_156995/official-code/client-source/CameraBaseController.cs": "76b799f50da8a693236bec934873800f84be7ed6980040177dce0eb94db9ac5b",
+    ".tools/source-packages/current/911_156995/official-code/client-source/CameraMonoProxy.cs": "b4542194adc5be8af1cf6fe7966076963ca07dec73ac4b16786a34793339e416",
+    ".tools/source-packages/current/911_156995/official-code/client-source/ICameraController.cs": "a2468700b81661ab908ded6da2164b3868d80f9db90997e61b9750d58f48837f",
+    ".tools/source-packages/current/911_156995/official-code/client-source/ICameraControllerDriven.cs": "24b7d0b1185070f3005f7bb2b619313c2be4c579ea7097454759a20db4f0d75e",
+    ".tools/source-packages/current/911_156995/official-code/client-source/CameraControlBrain.cs": "0b3bd6bc10a941347ce88f97a4ccb13c3d5b9620b646f86f6493bc52dedf577f",
+    ".tools/source-packages/current/911_156995/official-code/client-source/OrthographicCameraResolutionAdaptor.cs": "cc6df2565f22b19ae2f3564614db4236d2e40d53c7ef0744fea466f01afac01c",
+    ".tools/source-packages/current/911_156995/official-code/client-source/CameraControlUtils.cs": "3997e170e5737563cf1a3a241188a817989d776cbf63dd7a5ebe43582215617c",
+    ".tools/source-packages/current/911_156995/official-code/client-source/IgnoreUIDragController.cs": "51a4bb927440d5cb7a98eeb81b604d21e9c6dd56930a7a2fc293f2f726aefe1b",
+    ".tools/source-packages/current/911_156995/official-code/client-source/DragControllerBase.cs": "9c16c681b6edbadb1e08580d49083e11d9e17b955f5ffb509d11504898753fde",
+    ".tools/source-packages/current/911_156995/official-code/client-source/DragControllerData.cs": "e61cad81b4c80be04b4b7017217efd111e936f20931936c4331462d80650e007",
+    ".tools/source-packages/current/911_156995/official-code/client-source/DragControlUtils.cs": "e4e465132d34aaff71f1071ce46d332135242078738ea5639bcb57bdab7ff0b3",
+    ".tools/source-packages/current/911_156995/official-code/client-source/MovementType.cs": "346cc9d2c14207a757b8cd92ddd344abbf870fadf17d6dabba5c78d5df50fa90",
+    ".tools/source-packages/current/911_156995/official-code/client-source/DragControllerManager.cs": "ac8cd4a5316e988bda8aa9a0e7b4fef0b122dd956d3411fc3278175af1bc670a",
+    ".tools/source-packages/current/911_156995/official-code/client-source/GmCameraControlData.cs": "229ce22f0acfd195a533a3eb66964ebf3ffb89f390f4cf799d85d257f1b0f78c",
+    ".tools/source-packages/current/911_156995/official-code/client-source/ICameraControlManager.cs": "656b77d90d31b1f01a52273e73c47661aa5824d928c3557b0b8502ae27f765ef",
+    ".tools/source-packages/current/911_156995/official-code/client-source/IDragControllerManager.cs": "628b0869de31f2947b0da2d6fb2f03bb97652e07391f5f1c55f58bea61a813e8",
+    ".tools/source-packages/current/911_156995/official-code/client-source/HomeCameraController.cs": "a36e27a8492c1afb08b16ef91f88087d32cbb95b42f5dc0e741f5acec17c7aac",
+    ".tools/source-packages/current/911_156995/official-code/client-source/HomeCameraIniter.cs": "c568656f548d2f9512ba553e6619dc058c014c06af5d3f4019faa5dfe519c1ed",
+    ".tools/source-packages/current/911_156995/official-code/client-source/OrthographicCameraExtendAdaptor.cs": "30cd2ccb9bf412231e66bb18529c782364e8a61697aaeab77e87bb5c64f1a222",
+    ".tools/source-packages/current/911_156995/official-code/client-source/CameraStoryController.cs": "cee715463f119d23760ce39ae7c4f006de136e66e2619977b60a4f0abf380b59",
+    ".tools/source-packages/current/911_156995/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/911_156995/official-code/common-source/CameraControlEnv.cs": "c4266565e2a24b7d2d26da369857e74eae8487e027b686c3c28819a8be3ac56b",
+    ".tools/source-packages/current/911_156995/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/CameraControlEnv.cs": "2986d114bd0a487e44bbd23cb622ce15f0af46a9e441995cd23f66abc6c5f94d",
+    ".tools/source-packages/current/911_156995/official-code/common-source/CameraBaseSetting.cs": "64efaf98a05fcae9808ff5db5ed54eb026e24734efe3f8a3786b2fa279b05ccc",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/CameraBaseSetting.cs": "06d6ed4524d60decc5f636891777d08d6a5064647f51ab1a9a1803dd50ec9bf6",
+    ".tools/source-packages/current/911_156995/official-code/common-source/WorldCameraBaseSetting.cs": "3492d0ddbba7600fb02dc41dcbb7ad094e803bfea9799609eee093be7ba47ae6",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/WorldCameraBaseSetting.cs": "2678bb4141de510db89bed2e0fa305e87dcb8ae0553742219324f5eb1b3a2951",
+    ".tools/source-packages/current/911_156995/official-code/common-source/WorldCameraControlSetting.cs": "6be1b4d47a5a36253eb588c5c23cddf30b5475e8df480f590744c29b124763bc",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/WorldCameraControlSetting.cs": "d36a9821f9195725a4a517b99860d701a2d28c2e175a0ddcaa4dcffdef2105b8",
+    ".tools/source-packages/current/911_156995/official-code/common-source/WorldCameraComplexSetting.cs": "1c665dd32c22e6d4145f3ecf159c3d4d95a1435163e608d91580103da227d8d4",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/WorldCameraComplexSetting.cs": "df69a739fd8ff470dce7fd859b2ed8912285ac4efc651db3ad4e224caa2f90fd",
+    ".tools/source-packages/current/911_156995/official-code/common-source/WorldCameraLookAheadSettings.cs": "609ebd5e6a7446892b9a57533fe8aeb383d24957968d88bc8af9607674c77122",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/WorldCameraLookAheadSettings.cs": "9db1cc466160f5e3c5d8b95c087f4109cc778f764703a5d48fa67ea3f42b01a7",
+    ".tools/source-packages/current/911_156995/official-code/common-source/CameraControlSettings.cs": "d999e573d6fd2e0653800b63db1075c1002edca17f88dad3fbc14825298a15fb",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/CameraControlSettings.cs": "a4d5d91aad94e3e865a733d7582fb06858f45f742c7865d42f68ecbd4d77ebec",
+    ".tools/source-packages/current/911_156995/official-code/common-source/CameraStorySettings.cs": "024c9f18dfd95634aab98bf50873bf2afe14d2421357fd1426f999a8486fc918",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/CameraStorySettings.cs": "bf4e54b98f3dff8120e13f7cbaecd8c03ac83201e847f39cdb32639232ccf992",
+    ".tools/source-packages/current/911_156995/official-code/common-source/CameraDanceSettings.cs": "483d41b02002cce1691a29c1bd18b6d641a435eb5ab537dab61a9d8174b2c127",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/CameraDanceSettings.cs": "ae6df20fc8bf0017a62864bb474881a64fbc6d2ef768faabca4edb21e8ca6003",
+    ".tools/source-packages/current/911_156995/official-code/common-source/HomeCameraControlSetting.cs": "d3a6fd6bba902c425f54f4a352d61038cc12fc2b72ad7635fbbc51f32d06d507",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/HomeCameraControlSetting.cs": "b0ddf468ef4eeae120a8e1400229884a303b829c62261cd66a96b76bda05f5af",
+    ".tools/source-packages/current/911_156995/official-code/common-source/GameCameraControlSetting1.cs": "58d3b3d7a0d44a4d255d8a8b51579eb03c09f4037eca8021df7dd7c86df93496",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/GameCameraControlSetting1.cs": "2f346a897326728df00080dc302601bf353d4629b3861cfd0adab3e64d0c3449",
+    ".tools/source-packages/current/911_156995/official-code/framework-firstpass-source/Framework.Device/PerformanceLevel.cs": "3104b9f544a0495c45edd2c76085fb4aa10600fc2efea84d9583a2519b81dce6",
+    ".tools/source-packages/current/911_156995/official-code/managed/decoded/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/PerformanceLevel.cs": "58f053b4770423fde9daf311e7363822c7077f1be3cb8973aec467c3b7f40dce",
+    ".tools/source-packages/current/911_156995/official-code/launch-source/BloomIntensityService.cs": "483c93ca20bd9d1de5774236be23bf9b5616a725b61978379916f8614d075edc",
+    ".tools/source-packages/current/911_156995/official-code/managed/decoded/Launch.dll": "8c826fe16e65171c236a7ae9bf64680ca0ad703f5d592b5e9a471367e6caf854",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/BloomIntensityService.cs": "9cfe8f7887d8c8bfc2aa6e7f4ba313eadf997926188f3190538d25e4c30ce1b3",
+    ".tools/source-packages/current/911_156995/official-code/launch-source/BloomIntensityVolumeRefreshTrigger.cs": "6925d5be071511d2838f0c2a0f0b8849736b84c1b91d1c05d58d29ea73b10242",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/BloomIntensityVolumeRefreshTrigger.cs": "3996f7f43cd41454bc62b31d2cacadf64ea606a88019bbe96805bb97c97c3488",
+    ".tools/source-packages/current/911_156995/official-code/framework-firstpass-source/Framework/SafeAction.cs": "110f3236e09ab4301fb4997987f3ffc28d408dc4e77a647dc8418fee00b1b0fb",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/SafeAction.cs": "df31685aa91c821d6be9c3c9b86d41e795932de2c7d4c70aa3e6648aa5d0d45e",
+    "assets/reference/home-camera-runtime-source-manifest.json": "8f33e317d8ae9bcc36359e61b9da9b9a0d8e12467a5c7bcaa0693df5d9920a03",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/CameraBaseController.cs": "42e499c7d9392191b7695ca39b9feb6d8c312bd263688004ce186b8fa11175f5",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/CameraMonoProxy.cs": "cd4f89be6977c1b60035b5d6b39e114b7f2c7efa59bf78d4d21e236625092f9a",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/ICameraController.cs": "bc343823f2e29446effdb31973c1e12b0d9ab418a2cd8f3b07c1be07c0abd388",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/ICameraControllerDriven.cs": "82c0ab4c9af22ff802cf585bc63fa7af43361e3903cd2e3fcb846b2141fb98fb",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/CameraControlBrain.cs": "7526aa6d9472255f6a006f8ee8cfe551ed1387230bfb78d3706d521062bcd0b2",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/OrthographicCameraResolutionAdaptor.cs": "3d4718d055fdb0d3af03e3f7471442f5eef14f11b1a9dd79cf9891f3839e2ee2",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/CameraControlUtils.cs": "a8e8f629125b701c9311339d3229d1f8b3bbdd535e2bbdefc6b9cc04e1160f83",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/IgnoreUIDragController.cs": "10e9a484f1610aaa2c56a9947632816b65b52863c4d73809ca80f658a3b94bea",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/DragControllerBase.cs": "2088c777387061b22bc133ecc6804fa182362972624c7ef7f6906f400985fff2",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/DragControllerData.cs": "27bfc906b9c7894fd40f5d87348fa60a491231f718031bc62c1a3997c5c510ed",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/DragControlUtils.cs": "31e83ea86b9837491fdf7187127324b808f6879536a358c5c2d4f72c3be212b2",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/MovementType.cs": "ebab7baf56d850156b8ce0df8138f8bd598700b9364eb7d276af53d6e83830ab",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/DragControllerManager.cs": "d4056b33adddc5838bf3757fff07122d824233425e9b039aaf861d591eee048d",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/GmCameraControlData.cs": "0e33aec46bb49aea52abc71339bff5f85532caa7c9382589028b7b3083c6eeea",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/ICameraControlManager.cs": "f5dc9f9162996e4cf30eaaa24d01ae2441b9381fc6245e888725b79560e8121e",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/IDragControllerManager.cs": "79a1605ce13c6e6e8c2b678aa8c1a7d3f5d6fd37ce7d8b9137e5b864742955b8",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/HomeCameraController.cs": "72ec178e4bfd27b8e7d0f6a92e1bb18df0892d048552c37dfac08f0df4690335",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/HomeCameraIniter.cs": "afd88ea526fe9ea7d0fc8947adad9961e8bf9ea66f2b50e17fa31b1143e64c5d",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/OrthographicCameraExtendAdaptor.cs": "5a216727051a0ad16e1beca81a0aa1f50d9390a7f368fcf9200c1dbe738396aa",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/CameraStoryController.cs": "7c10f6594d3793f8fefb23c8e9d6f0c8d6d926d069afc9608095a7ba2ebb82e7",
+    ".tools/source-packages/current/911_156995/official-code/client-source/CameraControlManager.cs": "712c5ca2309d0cd3faf1073213997921ccf1ba26e810f42ade67c15395c17ed2",
+    ".tools/source-packages/current/911_156995/official-code/client-source/ActiveCameraControlManagerInfo.cs": "f870391807adc055c1b419eee03fcd36f675d66d8181800895acf72056fc741c",
+    ".tools/source-packages/current/911_156995/official-code/client-source/InactiveCameraControlManagerInfo.cs": "db18fdf8ddc693292f587128c93780ffb601fb845441e23ffb5b75486e471e32",
+    "scripts/prepare_current_home_camera.py": "c32c1822f66ff144614ed67e3c3ed31b09f9521e1cd55b52483c09fdf19672d7",
+    "scripts/prepare_home_camera_native.py": "56ff4109ccec376a1f467a6a877f7fe5ed44f53b3a4af8e8f0f89acf702ef162",
+    "scripts/prepare_unity_map13_camera_controllers.py": "147907977bbd388cb5a4a9cf1151b22076534c177463ac37905a43b0c050161a",
+    "assets/reference/home-camera-native-source-manifest.json": "5ae3a7a0ed85969c774ecd0933b7e0748097bcf5750d2ad12b07fe05ad344191",
+    "unity/Assets/Game/Runtime/Offline/HomeCamera/OfflineHomeCameraRig.cs": "1b72cba1a363775a3bba90e8cd44a0ceb8530ace24e18669146376869f6a775f",
+    "unity/Assets/Game/Runtime/Offline/HomeCamera/OfflineHomeCameraRig.cs.meta": "a88039d0d743917cfea2632172177e7e57f93d312613657ce93d61b1a1f3dd72",
+    "unity/Assets/Game/Runtime/Offline/HomeCamera/OfflineHomeCameraRigLifetime.cs": "e2b3dec7060ec60f701a8ce2f3c0f510588eca8fd55e0a63f16857cf17088c54",
+    "unity/Assets/Game/Runtime/Offline/HomeCamera/OfflineHomeCameraRigLifetime.cs.meta": "e1ce140649371a6e2cf253f2e6e12d5da7b97e8eb1e9df78b21095a4bbb0c878",
+    "unity/Assets/Game/Runtime/Offline/HomeCamera/Zjcs.Offline.HomeCamera.asmdef": "fbf5d4297a2a8221d01c3c7139662cd09d2841a62afec7233dced0ddaf0c2d2c",
+    "unity/Assets/Game/Runtime/Offline/HomeCamera/Zjcs.Offline.HomeCamera.asmdef.meta": "d537a8ea10595abac16596470d43aa25cbe678de09a1c7aca2f92eeffac3a2e0",
+    "unity/Assets/Game/Editor/HomeDecoration/HomeDecorationWindowValidation.cs": "454e3666a34623bc827e2e46ccca1cb7af12dc93a5a00789051d74e730222a1b",
+    "unity/Assets/Game/Editor/HomeDecoration/Zjcs.Editor.HomeDecoration.asmdef": "95060460ed69819b620a61d41746b04ad6f0a65b579e9a584109195a31ead6fa",
+    "scripts/test_home_decoration_view.ps1": "667e5aee245d5bac9b7b98a6fd23c13f1db6c219b8c64c148670a7815ac4f3b5"
+  },
+  "free_camera": {
+    "manifest": "911_156995",
+    "bundle": "defaultpackage_assets_scenes_main.bundle",
+    "original": "cab-751fab858e3d97e99b41c72f3fe69e13:612",
+    "recovery": {
+      "name": "HomeFreeCamera",
+      "originalRoot": "cab-751fab858e3d97e99b41c72f3fe69e13:612",
+      "originalSource": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "612",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      },
+      "nativeSource": ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/Scenes/Main.unity",
+      "native_sha256": "18e96de40068dff6e0f89525076dfc2796b849c252d225f93e38ee5ea06c3234",
+      "mapped_objects": 19,
+      "recovered_components": 8,
+      "unresolved": 0,
+      "pendingBindings": {},
+      "output": "HomeFreeCamera.json",
+      "subtree": {
+        "original_parent": {
+          "fileID": 1360
+        },
+        "detached_parent": {
+          "fileID": 0
+        }
+      },
+      "nativeMeta_sha256": "a77441702d3d0652142726a6c22bae967090796902ca5c75ab80f2365c3ec177",
+      "output_sha256": "47ef3efa70b6b49542b69de00a76a23731eb1ee96688818e44cb5ad1b75f62f6"
+    },
+    "ancestor_transforms": [
+      {
+        "original": "cab-751fab858e3d97e99b41c72f3fe69e13:1360",
+        "name": "Home",
+        "fields": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 1122
+          },
+          "m_LocalRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_LocalScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_Children": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 1328
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 1320
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 1349
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 1330
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 1311
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 1338
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 1318
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 1310
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 1351
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 1312
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 1329
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 1354
+            }
+          ],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 1302
+          }
+        },
+        "sha256": "820941f6b5d8fddd04c7a5008c2fd3544ec9e78d8cc976afe78840fd56b493ba",
+        "provenance": {
+          "bundle": "defaultpackage_assets_scenes_main.bundle",
+          "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+          "path_id": "1360",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 248313,
+          "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+        }
+      },
+      {
+        "original": "cab-751fab858e3d97e99b41c72f3fe69e13:1302",
+        "name": "HomeRoot",
+        "fields": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 5
+          },
+          "m_LocalRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "m_LocalPosition": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "m_LocalScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "m_Children": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 1300
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 1360
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 1342
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 1301
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 1299
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 1336
+            }
+          ],
+          "m_Father": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          }
+        },
+        "sha256": "65396fa39229b2316d898ad19561fc0714e22d168dd9fc5f11baefc6ba58657a",
+        "provenance": {
+          "bundle": "defaultpackage_assets_scenes_main.bundle",
+          "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+          "path_id": "1302",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 248313,
+          "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+        }
+      }
+    ],
+    "input_sha256": {
+      "scripts/prepare_home_camera_native.py": "56ff4109ccec376a1f467a6a877f7fe5ed44f53b3a4af8e8f0f89acf702ef162",
+      "scripts/prepare_current_partner_native.py": "8e7b7f8aa20d1560fada4147ec290308f1a52522e0cdf77bcdf8f0c262561aa0",
+      "scripts/prepare_home_main_camera_native.py": "0d2faa662411bfbac60e0dc18b51c93601c783e4dc4fccd4dc5ee1919aaca8e1",
+      ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/Scenes/Main.unity": "18e96de40068dff6e0f89525076dfc2796b849c252d225f93e38ee5ea06c3234",
+      ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/Scenes/Main.unity.meta": "a77441702d3d0652142726a6c22bae967090796902ca5c75ab80f2365c3ec177",
+      ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/Settings/Volume/Global Volume Profile.asset": "eec02c0de7320ef2f5fd2b3f57f15844b63eee1fabfb26967642b79ae889b1cc",
+      ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/MonoBehaviour/Bloom_0.asset": "a2f039d74027668a4e40d46d1b5cc34319f33dbd029f45e5492730274490d5c0",
+      ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/ScriptableConfig/Modules/Camera/CameraControlSettings.asset": "ce7faa0ae266320d4db62aec95dafc9ec1e136de9dd23b848b23fcd8dcc388b6",
+      ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/Settings/Volume/Global Volume Profile.asset.meta": "f656e5f9a0d03fd41878866871c8125db48e79fa2bb997f5de2bb8918bed0648",
+      ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/MonoBehaviour/Bloom_0.asset.meta": "d4d2cdc7d7875de2b69eab6bd87b9dc45864e00e619f8ef830503be942828618",
+      ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/ScriptableConfig/Modules/Camera/CameraControlSettings.asset.meta": "fe94c7a4e428b1dd3793f218e3078637523246a44af957dcb846fcc54694084d",
+      "unity/Packages/com.unity.cinemachine/Runtime/Behaviours/CinemachineVirtualCamera.cs.meta": "17d4496a7fbf9c28fc00ee3941605d2c14ed9c1d1438b5cbed6036574a8a79b2",
+      "unity/Packages/com.unity.cinemachine/Runtime/Behaviours/CinemachinePipeline.cs.meta": "0a3c84d0a2f2aa0ea28f2644b929729193efca68329a25ebf7e6025fc4cf95dc",
+      "unity/Packages/com.unity.cinemachine/Runtime/Components/CinemachineTransposer.cs.meta": "d01b06863df1bac57d300a79dd98b9085b6470b0f3c8a845206afae588f4999b",
+      "unity/Library/PackageCache/com.unity.render-pipelines.core@14.0.11/Runtime/Volume/Volume.cs.meta": "9d98a21c0c4b57cda2cb87f7e64b09bf1a96b92faa09e12b1166f3320e527d09",
+      "unity/Assets/Game/Runtime/Official/HomeCamera/IgnoreUIDragController.cs.meta": "3786731a1fedbe42ae1b1404453185b55642f3a9087225f07c5ecfa179f4bd58",
+      "unity/Assets/Game/Runtime/Official/HomeCamera/CameraControlBrain.cs.meta": "9db0bff4c1a5052dc7a5be2b50f19299a33b0542d7577af0ff231681bf2027e4",
+      "unity/Assets/Game/Runtime/Official/HomeCamera/HomeCameraIniter.cs.meta": "5c5fee9db04379460bc887bfbf9f1522a2696309398d33611e2ec7c05c8a3a60",
+      "unity/Assets/Game/Runtime/Official/HomeCamera/BloomIntensityVolumeRefreshTrigger.cs.meta": "4da9a8b34505422a9fa2c85c4c2baa30c31190e275769c0b6f4e45f2c378bc12",
+      "unity/Library/PackageCache/com.unity.render-pipelines.core@14.0.11/Runtime/Volume/VolumeProfile.cs.meta": "8ea952c44a6935cb1be95955f2acd60edff0a3273672a0791fee4c43aece2e19",
+      "unity/Packages/com.unity.render-pipelines.universal/Runtime/Overrides/Bloom.cs.meta": "e7c39e90eba4c59b1392ce9f52218ec5443740d290457e052de0be053bf02758",
+      "unity/Assets/Game/Runtime/Official/HomeCamera/CameraControlSettings.cs.meta": "6e0f43c275c9ca75de0385a297bee03df5fc1edca53a1d95c2e2c65923440f2a"
+    },
+    "intermediate": {
+      "path": "home-camera-native-recovery/HomeFreeCamera.json",
+      "sha256": "47ef3efa70b6b49542b69de00a76a23731eb1ee96688818e44cb5ad1b75f62f6"
+    },
+    "source_scripts": [
+      {
+        "nativeFileID": 5169,
+        "original": "cab-751fab858e3d97e99b41c72f3fe69e13:5169",
+        "namespace": "Cinemachine",
+        "type": "CinemachineVirtualCamera",
+        "assembly": "Cinemachine",
+        "scriptFileID": -1223560802
+      },
+      {
+        "nativeFileID": 5920,
+        "original": "cab-751fab858e3d97e99b41c72f3fe69e13:5920",
+        "namespace": "",
+        "type": "IgnoreUIDragController",
+        "assembly": "Assembly-CSharp",
+        "scriptFileID": 2144299635
+      },
+      {
+        "nativeFileID": 3795,
+        "original": "cab-751fab858e3d97e99b41c72f3fe69e13:3795",
+        "namespace": "",
+        "type": "CameraControlBrain",
+        "assembly": "Assembly-CSharp",
+        "scriptFileID": -1531903098
+      },
+      {
+        "nativeFileID": 4836,
+        "original": "cab-751fab858e3d97e99b41c72f3fe69e13:4836",
+        "namespace": "",
+        "type": "HomeCameraIniter",
+        "assembly": "Assembly-CSharp",
+        "scriptFileID": -517153586
+      },
+      {
+        "nativeFileID": 4045,
+        "original": "cab-751fab858e3d97e99b41c72f3fe69e13:4045",
+        "namespace": "Cinemachine",
+        "type": "CinemachinePipeline",
+        "assembly": "Cinemachine",
+        "scriptFileID": 246809616
+      },
+      {
+        "nativeFileID": 5649,
+        "original": "cab-751fab858e3d97e99b41c72f3fe69e13:5649",
+        "namespace": "Cinemachine",
+        "type": "CinemachineTransposer",
+        "assembly": "Cinemachine",
+        "scriptFileID": -1777913960
+      },
+      {
+        "nativeFileID": 4225,
+        "original": "cab-751fab858e3d97e99b41c72f3fe69e13:4225",
+        "namespace": "UnityEngine.Rendering",
+        "type": "Volume",
+        "assembly": "Unity.RenderPipelines.Core.Runtime",
+        "scriptFileID": 1520420858
+      },
+      {
+        "nativeFileID": 4221,
+        "original": "cab-751fab858e3d97e99b41c72f3fe69e13:4221",
+        "namespace": "",
+        "type": "BloomIntensityVolumeRefreshTrigger",
+        "assembly": "Launch",
+        "scriptFileID": -1437131161
+      }
+    ],
+    "external": {
+      "cab-38be27e86f58151753c8cdc1fc93215b:3114153764899500196": {
+        "fileID": 11400000,
+        "guid": "8aa95991149284e49917cc94d904fcca",
+        "type": 2
+      }
+    },
+    "unresolved": {},
+    "source_assets": {
+      "profile": {
+        "original": "cab-38be27e86f58151753c8cdc1fc93215b:3114153764899500196",
+        "sha256": "bc4c2f1b5faa40b33b124b5ea9afdb3bc145255f223d94ea9d20995f4ade2534",
+        "provenance": {
+          "bundle": "defaultpackage_share_bf44384c8a57eac724f9698ecf24f03f.bundle",
+          "bundle_hash": "7d86783b2c01ec1ff2d915b31a8be465",
+          "path_id": "3114153764899500196",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/7d86783b2c01ec1ff2d915b31a8be465.bundle",
+          "raw_size": 750,
+          "raw_sha256": "7d51b0bf7e83f89f53f60a04b6fba0dcd97d4088d82c853fb4730a1e45fc152b"
+        },
+        "fields": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 0,
+            "m_PathID": -4690247257066454038
+          },
+          "m_Name": "Global Volume Profile",
+          "components": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 9181479157273178276
+            }
+          ]
+        }
+      },
+      "bloom": {
+        "original": "cab-38be27e86f58151753c8cdc1fc93215b:9181479157273178276",
+        "sha256": "a0896e1bdc7b0c861ba239467f4530cceac7fa270a6022663d8bb52fa55622ac",
+        "provenance": {
+          "bundle": "defaultpackage_share_bf44384c8a57eac724f9698ecf24f03f.bundle",
+          "bundle_hash": "7d86783b2c01ec1ff2d915b31a8be465",
+          "path_id": "9181479157273178276",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/7d86783b2c01ec1ff2d915b31a8be465.bundle",
+          "raw_size": 750,
+          "raw_sha256": "7d51b0bf7e83f89f53f60a04b6fba0dcd97d4088d82c853fb4730a1e45fc152b"
+        },
+        "fields": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 0,
+            "m_PathID": 8237308489571569010
+          },
+          "m_Name": "Bloom",
+          "active": 1,
+          "skipIterations": {
+            "m_OverrideState": 1,
+            "m_Value": 5
+          },
+          "threshold": {
+            "m_OverrideState": 1,
+            "m_Value": 1.2999999523162842
+          },
+          "intensity": {
+            "m_OverrideState": 1,
+            "m_Value": 1.0
+          },
+          "scatter": {
+            "m_OverrideState": 0,
+            "m_Value": 0.699999988079071
+          },
+          "clamp": {
+            "m_OverrideState": 0,
+            "m_Value": 10.0
+          },
+          "tint": {
+            "m_OverrideState": 0,
+            "m_Value": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          },
+          "highQualityFiltering": {
+            "m_OverrideState": 0,
+            "m_Value": 0
+          },
+          "downscale": {
+            "m_OverrideState": 0,
+            "m_Value": 0
+          },
+          "maxIterations": {
+            "m_OverrideState": 1,
+            "m_Value": 5
+          },
+          "dirtTexture": {
+            "m_OverrideState": 0,
+            "m_Value": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "dimension": 1
+          },
+          "dirtIntensity": {
+            "m_OverrideState": 0,
+            "m_Value": 0.0
+          }
+        }
+      },
+      "settings": {
+        "original": "cab-04666b317f35155c1b56962892a1004e:7111545618142754997",
+        "sha256": "e23d6d364b82e6e4cb9adb01cd0ea7397349fe68369c0b6b9ae4c3f9bbf3dddf",
+        "provenance": {
+          "bundle": "defaultpackage_assets_scriptableconfig_modules_camera.bundle",
+          "bundle_hash": "9977e7d963ba3df24fba0afe51c2a2a5",
+          "path_id": "7111545618142754997",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/9977e7d963ba3df24fba0afe51c2a2a5.bundle",
+          "raw_size": 613,
+          "raw_sha256": "d1c9120f982dc703256c3d782b3b2bfa3cfe69bd90c50447b87a2a09e38b94b2"
+        },
+        "fields": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 0,
+            "m_PathID": 8817135041382869419
+          },
+          "m_Name": "CameraControlSettings",
+          "StorySettings": {
+            "StorySoftViewSizeMax": 30.0,
+            "StoryZoomViewSizeMax": 30.0
+          },
+          "DanceSettings": {
+            "DanceSoftViewSizeMax": 10.0,
+            "DanceZoomViewSizeMax": 10.0
+          },
+          "WorldCameraControlSetting": {
+            "BaseSetting": {
+              "DefaultFollowDamping": {
+                "x": 0.20000000298023224,
+                "y": 0.20000000298023224
+              },
+              "ZoomFactor": 1.0,
+              "EditorZoomFactor": 0.5,
+              "ViewCloseLimitFactor": 2.0,
+              "ViewLeaveLimitFactor": 1.0,
+              "ViewZoomCloseLimitFactor": 3.0,
+              "ViewZoomLeaveLimitFactor": 0.699999988079071,
+              "GmViewCloseLimitFactor": 10.0,
+              "GmViewLeaveLimitFactor": 0.10000000149011612,
+              "ViewOverCloseLimitResetSpeed": 1.0,
+              "ViewOverLeaveLimitResetSpeed": 2.0,
+              "DefaultGridViewSize": 7.0
+            },
+            "ComplexSetting": {
+              "FollowDamping": {
+                "x": 0.20000000298023224,
+                "y": 0.20000000298023224
+              },
+              "ViewMoveRangePadding": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "ElasticitySpace": {
+                "x": 2.0,
+                "y": 2.0
+              },
+              "ViewSafeAreaPaddingY": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "AllowViewMissTarget": 0,
+              "ViewChaseSpeed": {
+                "x": 2.0,
+                "y": 2.0
+              }
+            },
+            "LookAheadSettings": {
+              "Distance": 1.5
+            }
+          },
+          "HomeCameraControlSetting": {
+            "BaseSetting": {
+              "DefaultFollowDamping": {
+                "x": 0.20000000298023224,
+                "y": 0.20000000298023224
+              },
+              "ZoomFactor": 0.0,
+              "EditorZoomFactor": 0.5,
+              "ViewCloseLimitFactor": 5.0,
+              "ViewLeaveLimitFactor": 0.10000000149011612,
+              "ViewZoomCloseLimitFactor": 3.0,
+              "ViewZoomLeaveLimitFactor": 0.699999988079071,
+              "GmViewCloseLimitFactor": 10.0,
+              "GmViewLeaveLimitFactor": 0.10000000149011612,
+              "ViewOverCloseLimitResetSpeed": 1.0,
+              "ViewOverLeaveLimitResetSpeed": 2.0
+            }
+          },
+          "GameCameraControlSetting": {
+            "BaseSetting": {
+              "DefaultFollowDamping": {
+                "x": 0.20000000298023224,
+                "y": 0.20000000298023224
+              },
+              "ZoomFactor": 1.0,
+              "EditorZoomFactor": 0.5,
+              "ViewCloseLimitFactor": 0.699999988079071,
+              "ViewLeaveLimitFactor": 2.0,
+              "ViewZoomCloseLimitFactor": 2.0,
+              "ViewZoomLeaveLimitFactor": 0.699999988079071,
+              "GmViewCloseLimitFactor": 10.0,
+              "GmViewLeaveLimitFactor": 0.10000000149011612,
+              "ViewOverCloseLimitResetSpeed": 0.0,
+              "ViewOverLeaveLimitResetSpeed": 0.0
+            }
+          }
+        }
+      }
+    },
+    "outputs": {
+      "HomeFreeCamera.prefab": "e5594057257a78de64072e567a069ce9726c857898d75b1f931cb315d7740a62",
+      "HomeFreeCamera.prefab.meta": "683f576e27c36d0af4801d2213b4c4df55ebcc00b7d0a56bf439fe8031c0537a",
+      "profile.asset": "5a896b55f505a85d0d6abb1082d49198988698c6cdb6de6f711b95fbcc8b28a3",
+      "profile.asset.meta": "439e6eb9e8b11de578263375e51651048aa61c18962a26ea7e5e6f8ea169248a",
+      "bloom.asset": "19e2d4bb60d5ef1b79adbfed0cac6527ec7e87c873a7e542e9bc673a3e83469b",
+      "bloom.asset.meta": "72d65bbb334a313c71a6a2aca51aacfb6df787eb238eaac5fbfc6351bbf1d24f",
+      "settings.asset": "28e0033f6ebc18c217b690b5fac26f067b30cd58b65c048cf34cfb8d33307514",
+      "settings.asset.meta": "c4ba04c21b174f728d5c8badacb35d14f4d1a91bf7b5e7c842067edf3799048b"
+    },
+    "staged_guids": {
+      "prefab": "6dca4cb16f08593d07ef14ec5c46a4ae",
+      "profile": "18288780ce2daa12865c6ee51cf588c7",
+      "bloom": "36a8bb32382aceb3f766a1977a76ee4b",
+      "settings": "ff699318b42238eaeca0077ee8fe0a5d"
+    },
+    "scope": "Original HomeFreeCamera hierarchy, camera settings and bloom profile staged for isolated validation; runtime host binding pending."
+  },
+  "previous_outputs": {
+    "unity/Assets/Official/Home/CameraNative/Free/HomeFreeCamera.prefab": "e5594057257a78de64072e567a069ce9726c857898d75b1f931cb315d7740a62",
+    "unity/Assets/Official/Home/CameraNative/Free/HomeFreeCamera.prefab.meta": "683f576e27c36d0af4801d2213b4c4df55ebcc00b7d0a56bf439fe8031c0537a",
+    "unity/Assets/Official/Home/CameraNative/Free/profile.asset": "5a896b55f505a85d0d6abb1082d49198988698c6cdb6de6f711b95fbcc8b28a3",
+    "unity/Assets/Official/Home/CameraNative/Free/profile.asset.meta": "439e6eb9e8b11de578263375e51651048aa61c18962a26ea7e5e6f8ea169248a",
+    "unity/Assets/Official/Home/CameraNative/Free/bloom.asset": "19e2d4bb60d5ef1b79adbfed0cac6527ec7e87c873a7e542e9bc673a3e83469b",
+    "unity/Assets/Official/Home/CameraNative/Free/bloom.asset.meta": "72d65bbb334a313c71a6a2aca51aacfb6df787eb238eaac5fbfc6351bbf1d24f",
+    "unity/Assets/Official/Home/CameraNative/Free/settings.asset": "28e0033f6ebc18c217b690b5fac26f067b30cd58b65c048cf34cfb8d33307514",
+    "unity/Assets/Official/Home/CameraNative/Free/settings.asset.meta": "c4ba04c21b174f728d5c8badacb35d14f4d1a91bf7b5e7c842067edf3799048b",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/CameraControlManager.cs": "40dca5cd34e4e70eec88944b449ecca9dd2b81c5709c8592cc2d0118deae3c37",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/CameraControlManager.cs.meta": "21210ee924234450ce093aeef1159c48a29c3cfdf4bd3fc28e06aa16d508e8dc",
+    "unity/Assets/Game/Resources/Home/HomeCameraAssets.asset": "f45c29850d33a50855bda3a035d94de35c483c1b8b99fe39e6c20ba10b175637"
+  },
+  "outputs": {
+    "unity/Assets/Official/Home/CameraNative/Free/HomeFreeCamera.prefab": "e5594057257a78de64072e567a069ce9726c857898d75b1f931cb315d7740a62",
+    "unity/Assets/Official/Home/CameraNative/Free/HomeFreeCamera.prefab.meta": "683f576e27c36d0af4801d2213b4c4df55ebcc00b7d0a56bf439fe8031c0537a",
+    "unity/Assets/Official/Home/CameraNative/Free/profile.asset": "5a896b55f505a85d0d6abb1082d49198988698c6cdb6de6f711b95fbcc8b28a3",
+    "unity/Assets/Official/Home/CameraNative/Free/profile.asset.meta": "439e6eb9e8b11de578263375e51651048aa61c18962a26ea7e5e6f8ea169248a",
+    "unity/Assets/Official/Home/CameraNative/Free/bloom.asset": "19e2d4bb60d5ef1b79adbfed0cac6527ec7e87c873a7e542e9bc673a3e83469b",
+    "unity/Assets/Official/Home/CameraNative/Free/bloom.asset.meta": "72d65bbb334a313c71a6a2aca51aacfb6df787eb238eaac5fbfc6351bbf1d24f",
+    "unity/Assets/Official/Home/CameraNative/Free/settings.asset": "28e0033f6ebc18c217b690b5fac26f067b30cd58b65c048cf34cfb8d33307514",
+    "unity/Assets/Official/Home/CameraNative/Free/settings.asset.meta": "c4ba04c21b174f728d5c8badacb35d14f4d1a91bf7b5e7c842067edf3799048b",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/CameraControlManager.cs": "40dca5cd34e4e70eec88944b449ecca9dd2b81c5709c8592cc2d0118deae3c37",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/CameraControlManager.cs.meta": "21210ee924234450ce093aeef1159c48a29c3cfdf4bd3fc28e06aa16d508e8dc",
+    "unity/Assets/Game/Resources/Home/HomeCameraAssets.asset": "f45c29850d33a50855bda3a035d94de35c483c1b8b99fe39e6c20ba10b175637"
+  },
+  "root_id": 612,
+  "catalog_stage": "current-home-camera-catalog.asset",
+  "scope": "Current original HomeFreeCamera hierarchy, settings and Bloom profiles; reused controller, configuration, Bloom and event-dispatch bodies match verified current C# through mechanical ports. Original camera manager events and an owned native hierarchy bind the isolated decoration window to actual input, drag, render and Bloom services. Main/UI camera assets retain their historical source; formal city binding remains pending."
+}

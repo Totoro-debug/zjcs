@@ -11,14 +11,17 @@ from validation_workspace import validation_directory
 from prepare_home_main_camera_native import ancestors
 
 
-def main():
-    work = validation_directory()
+def main(work=None):
+    work = work or validation_directory()
     recovery = PartnerNativeRecovery()
     bundle = 'defaultpackage_assets_scenes_main.bundle'
     objects = recovery.apk.objects(bundle)
     root, = [obj for obj in objects if obj.type.name == 'GameObject' and obj.read().m_Name == 'HomeFreeCamera']
+    scene = recovery.native / 'Scenes/Main.unity'
+    native_root, = [key for key, doc in documents(scene.read_text('utf8')).items()
+                   if doc.get('GameObject', {}).get('m_Name') == 'HomeFreeCamera']
     recovery.recover('HomeFreeCamera', work / 'home-camera-native-recovery', bundle=bundle,
-        native_relative='Scenes/Main.unity', source_root=root, native_root_id=605)
+        native_relative='Scenes/Main.unity', source_root=root, native_root_id=native_root)
     recovery.finalize()
     native, output, panel, record = recovery.outputs[0]
     if panel['unresolved'] or len(panel['objectMap']) != 19:
@@ -37,7 +40,8 @@ def main():
     for row in panel['scripts']:
         panel['documents'][row['nativeFileID']]['MonoBehaviour']['m_Script'] = dict(
             fileID=11500000, guid=guid(bindings[row['type']]), type=3)
-    volume, = [obj for obj in objects if obj.path_id == 4186]
+    volume_record, = [row for row in panel['scripts'] if row['type'] == 'Volume']
+    volume, = [obj for obj in objects if identity(obj) == volume_record['original']]
     profile = pointer(recovery.fields(volume)['sharedProfile'], volume)
     profile_fields = recovery.fields(profile)
     bloom, = [pointer(entry, profile) for entry in profile_fields['components']]
@@ -73,7 +77,7 @@ def main():
     source_profile = identity(profile)
     if set(panel['external']) != {source_profile}:
         raise ValueError('Camera has unexpected external dependencies.')
-    panel['documents'][4186]['MonoBehaviour']['sharedProfile'] = dict(
+    panel['documents'][volume_record['nativeFileID']]['MonoBehaviour']['sharedProfile'] = dict(
         fileID=11400000, guid=new_guids['profile'], type=2)
     queue = [(Path('HomeFreeCamera.prefab'), new_guids['prefab'], panel['documents'])]
     for name in ('profile', 'bloom', 'settings'):

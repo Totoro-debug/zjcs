@@ -3,12 +3,16 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
+using System.Threading.Tasks;
+using Cinemachine;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using Zjcs.Offline.Home;
+using Zjcs.Offline.HomeCamera;
 using Zjcs.Offline.HomeUI;
 using Zjcs.Offline.HomeCurrencyUI;
 using Zjcs.Offline.HomeDecorationUI;
@@ -66,7 +70,8 @@ public static class HomeDecorationWindowValidation
 }
 
 // Actual recovered UI, fonts, icons, pools, controllers and durable saves.
-// Scene/actor/camera operations are observed boundaries, not production-scene acceptance.
+// Uses the current native camera hierarchy, manager, input operations and Bloom
+// service. Scene/actor operations remain observed boundaries, not city acceptance.
 public sealed class HomeDecorationWindowChecks : MonoBehaviour
 {
     sealed class Info : IProfessionItemInfo
@@ -80,27 +85,20 @@ public sealed class HomeDecorationWindowChecks : MonoBehaviour
         public bool CanOverlap => (bool)row["CanOverlap"];
         public object GetFakeIcon() => throw new InvalidOperationException("A recovered decoration icon failed to load: " + ClassId);
     }
-    sealed class Scene : IOfflineHomeDecorationScene, ICameraControlManager, IInputOperationModule
+    sealed class Scene : IOfflineHomeDecorationScene
     {
         public OfflineHomeDecorationWindow Window;
         public Func<FunctionType, bool> Limit;
-        public HomeDecorationDragProbe Drag;
+        public OfflineHomeCameraRig Rig;
+        public InputOperationModule Input;
+        public IBloomIntensityService Bloom;
+        public int BaselineListeners;
         public readonly List<string> Calls = new List<string>();
         public readonly List<HomeSkinPreviewData> Previews = new List<HomeSkinPreviewData>();
-        readonly Dictionary<Type, Delegate> listeners = new Dictionary<Type, Delegate>();
-        public CameraControlBrain ControlBrain { get; private set; }
-        public Zjcs.Official.HomeCamera.SafeAction<Vector3> ViewPosUpdated { get; } = new Zjcs.Official.HomeCamera.SafeAction<Vector3>();
-        public Zjcs.Official.HomeCamera.SafeAction<float> ViewSizeUpdated { get; } = new Zjcs.Official.HomeCamera.SafeAction<float>();
-        public void Init(CameraControlBrain brain) { ControlBrain = brain; }
-        public void HookOnInput<T>(Action<T> callback) where T : IInputOperationResult => listeners.Add(typeof(T), callback);
-        public void UnhookOnInput<T>(Action<T> callback) where T : IInputOperationResult {
-            if (!listeners[typeof(T)].Equals(callback)) throw new InvalidOperationException("Remove the exact view input callback");
-            listeners.Remove(typeof(T));
-        }
-        public int Listeners => listeners.Count;
-        public DragControllerBase CurrentDragController => Drag;
+        public int Listeners => InputListeners(Input) - BaselineListeners;
+        public DragControllerBase CurrentDragController => Rig.CurrentDragController;
         public HomeViewControlConfig ViewControlConfig => Resources.Load<HomeViewControlConfig>("Home/Decoration/HomeViewControlConfig");
-        public bool BloomEnabled => false;
+        public bool BloomEnabled => Bloom.BloomEnabled;
         public bool HasFurniture(EFurniture type) => type == EFurniture.Bed;
         public void Preview(HomeSkinPreviewData preview) => Previews.Add(preview);
         public void SelectionSaved() => Calls.Add("saved");
@@ -113,6 +111,23 @@ public sealed class HomeDecorationWindowChecks : MonoBehaviour
         public void UnblockInput(long token) => Calls.Add("unblock:" + token);
         public bool IsFunctionLimit(FunctionType type) => Limit(type);
         public void CloseWindow(GameObject root) => Window.Close(root);
+    }
+    sealed class MapBoundary : IMapRootManagerProxy
+    {
+        public GameObject MapRoot => null;
+        public CameraGridGround GridGround => null;
+        public Task PrepareInstantly(Vector3 position) => throw new InvalidOperationException("The isolated Home is not a streamed map");
+    }
+    sealed class InputWorld : IEventSystemManager
+    {
+        public bool EventSystemValid => EventSystem.current;
+        public bool TryGetFirstRaycastResult(Vector2 position, out RaycastResult result)
+        {
+            var hits = new List<RaycastResult>();
+            EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current) { position = position }, hits);
+            result = hits.Count > 0 ? hits[0] : default;
+            return hits.Count > 0;
+        }
     }
     sealed class Icons : IProfessionItemIconContext, IProfessionItemColors
     {
@@ -156,6 +171,33 @@ public sealed class HomeDecorationWindowChecks : MonoBehaviour
     ItemIconAttachmentManager attachments;
     FontAssetFontService fonts;
     SoundProbe sounds = new SoundProbe();
+    bool pointerDown, pointerHeld;
+    Vector3 pointer;
+    Action restorePointer;
+    InputOperationModule activeInput;
+    static int InputListeners(InputOperationModule input) => ((System.Collections.IDictionary)typeof(InputOperationModule)
+        .GetField("mSignaturesMatcher", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(input)).Count;
+    void Update() => activeInput?.Update();
+    void OnDestroy() { activeInput = null; restorePointer?.Invoke(); restorePointer = null; }
+    void BindPointer()
+    {
+        var down = CameraPointerInput.MouseButtonDown; var held = CameraPointerInput.MouseButton;
+        var position = CameraPointerInput.Position; var touches = CameraPointerInput.Touches; var touch = CameraPointerInput.Touch;
+        restorePointer = () => { CameraPointerInput.MouseButtonDown = down; CameraPointerInput.MouseButton = held;
+            CameraPointerInput.Position = position; CameraPointerInput.Touches = touches; CameraPointerInput.Touch = touch; };
+        CameraPointerInput.MouseButtonDown = button => button == 0 && pointerDown;
+        CameraPointerInput.MouseButton = button => button == 0 && pointerHeld;
+        CameraPointerInput.Position = () => pointer; CameraPointerInput.Touches = () => 0;
+        CameraPointerInput.Touch = _ => throw new InvalidOperationException("No touches in this injected drag");
+    }
+    IEnumerator Drag(Vector2 start)
+    {
+        pointer = start; pointerDown = pointerHeld = true; yield return null;
+        pointerDown = false; yield return null;
+        pointer.x += 20; yield return null;
+        pointer.x += 90; yield return null;
+        pointerHeld = false; yield return null; yield return null;
+    }
     void Require(bool result, string message) { if (!result) throw new InvalidDataException(message); Debug.Log("WINDOW_CHECK(" + (++checks) + "): " + message); }
     void Observe(string message, string stack, LogType type) { if (type == LogType.Error || type == LogType.Exception || type == LogType.Assert) errors++; }
     IEnumerator Start()
@@ -183,10 +225,21 @@ public sealed class HomeDecorationWindowChecks : MonoBehaviour
     void Click(GameObject root)
     {
         var rect = root.GetComponent<RectTransform>();
-        var data = new PointerEventData(EventSystem.current) { button = PointerEventData.InputButton.Left,
-            position = RectTransformUtility.WorldToScreenPoint(renderCamera, rect.TransformPoint(rect.rect.center)) };
-        var hits = new List<RaycastResult>(); EventSystem.current.RaycastAll(data, hits);
-        Require(hits.Count > 0 && ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject) == root,
+        var data = new PointerEventData(EventSystem.current) { button = PointerEventData.InputButton.Left };
+        var hits = new List<RaycastResult>(); bool visible = false;
+        // Loop-scroll focusing can leave the first card partly clipped. Pick a
+        // genuinely visible point on its original button through actual raycasts.
+        foreach (float x in new[] { .5f, .75f, .25f, .95f, .05f }) {
+            foreach (float y in new[] { .5f, .75f, .25f, .95f, .05f }) {
+                Vector2 local = rect.rect.min + Vector2.Scale(rect.rect.size, new Vector2(x, y));
+                data.position = RectTransformUtility.WorldToScreenPoint(renderCamera, rect.TransformPoint(local));
+                hits.Clear(); EventSystem.current.RaycastAll(data, hits);
+                visible = hits.Count > 0 && ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject) == root;
+                if (visible) break;
+            }
+            if (visible) break;
+        }
+        Require(visible,
             "Native graphic raycast reaches the visible control before injecting its click");
         var expected = root.GetComponents<UIClickSound>().Where(sound => sound.enabled).Select(sound => sound.AkEvent)
             .Concat(root.GetComponents<ButtonSound>().Where(sound => sound.enabled).Select(sound => sound.ClickEvent))
@@ -232,21 +285,41 @@ public sealed class HomeDecorationWindowChecks : MonoBehaviour
         var home = OpenHome(slots, slot);
         var scene = new Scene();
         scene.Limit = type => !catalogItemType(type).HasValue || !profile.Save.Player.Inventory.Any(row => row.Count > 0 && catalog.GetItemType(catalog.GetItemInfo(row.ItemId)) == catalogItemType(type).Value);
-        var cameraScope = new GameObject("Decoration camera boundary"); cameraScope.SetActive(false);
-        var brain = cameraScope.AddComponent<CameraControlBrain>(); brain.CameraControlManager = scene; brain.InjectDependencies = _ => { };
-        var follow = new GameObject("View bounds"); follow.transform.SetParent(cameraScope.transform);
-        brain.MonoProxy = new CameraMonoProxy { CameraFollow = follow.transform };
-        scene.Drag = cameraScope.AddComponent<HomeDecorationDragProbe>();
-        scene.Drag.enabled = false; scene.Drag.Data = new DragControllerData();
-        scene.Drag.Data.Target = follow.transform;
-        scene.Drag.Data.BorderBounds = new Bounds(Vector3.zero, new Vector3(100, 100, 100));
-        scene.Drag.Data.TargetBounds = new Bounds(Vector3.zero, new Vector3(12, 16, 1));
-        cameraScope.SetActive(true); brain.SetController<HomeDecorationCameraProbe>(true);
+        var cameraScope = new GameObject("Native decoration camera owner");
         var services = new OfflineHomeDecorationPanelServices(catalog, slots, slot, profile, home, OfficialHomeRules.LoadDefault(), scene);
         renderCamera = new GameObject("Native window render camera", typeof(Camera)).GetComponent<Camera>(); renderCamera.tag = "MainCamera";
         renderCamera.orthographic = true; renderCamera.transform.position = new Vector3(0, 0, -10);
         renderCamera.clearFlags = CameraClearFlags.SolidColor; renderCamera.backgroundColor = new Color(.03f, .04f, .06f);
         target = new RenderTexture(720, 1280, 24); target.Create(); renderCamera.targetTexture = target;
+        BindPointer();
+        var inputWorld = new InputWorld();
+        var input = new InputOperationModule(new IInputOperation[] { new GlobalZoomOperation(),
+            new GlobalDragEndOperation(), new GlobalDragOperation(),
+            new IgnoreUIDragBeginOperation { EventSystemManager = inputWorld },
+            new IgnoreUIZoomBeginOperation { EventSystemManager = inputWorld } }) { Enable = true };
+        activeInput = input;
+        var dragManager = new DragControllerManager();
+        var settings = new HomeCameraSettingsStore(Path.Combine(output, "camera-settings.json"));
+        var bloom = new BloomIntensityService(settings.Current, settings.Legacy, new HomeCameraDesktopDevice());
+        bloom.Initialize();
+        int activated = 0, deactivated = 0;
+        var rig = new OfflineHomeCameraRig(new OfflineHomeCameraRigBindings {
+            Parent = cameraScope.transform, Output = renderCamera.gameObject.AddComponent<CinemachineBrain>(), Input = input,
+            DragControllers = dragManager, Map = new MapBoundary(), Bloom = bloom, PointerPosition = () => pointer, TouchCount = () => 0,
+            Activated = data => { Require(data.CameraControlManager.ControlBrain != null, "Activation publishes the initialized native camera manager"); activated++; },
+            Deactivated = data => { Require(data.CameraControlManager != null, "Deactivation publishes the same native manager scope"); deactivated++; }
+        });
+        scene.Rig = rig; scene.Input = input; scene.Bloom = bloom; scene.BaselineListeners = InputListeners(input);
+        var brain = rig.Brain;
+        yield return null;
+        Require(brain.CameraController is HomeCameraController && rig.Manager.ControlBrain == brain
+            && rig.CurrentDragController is IgnoreUIDragController && activated == 1, "The original hierarchy initializes its real camera and drag controllers");
+        Require(scene.BaselineListeners == 4, "The original drag controller subscribes to the four actual operation results");
+        Require(rig.Root.GetComponentsInChildren<MonoBehaviour>(true).All(value => value), "Current native camera has no missing component scripts");
+        Vector3 originalViewPos = brain.GetViewPos(); float originalViewSize = brain.GetViewSize();
+        int viewPositions = 0, viewSizes = 0;
+        rig.Manager.ViewPosUpdated.AddListener(_ => viewPositions++);
+        rig.Manager.ViewSizeUpdated.AddListener(_ => viewSizes++);
         var assets = OfflineHomeCurrencyAssets.LoadDefault(); var hud = OfflineHomeHudAssets.LoadDefault();
         var screen = new ScreenAdaptService(); screen.Initialize();
         var frameStaging = new GameObject("Inactive native frame binding"); frameStaging.SetActive(false);
@@ -268,7 +341,7 @@ public sealed class HomeDecorationWindowChecks : MonoBehaviour
         var texts = OfflineHomeDecorationTexts.LoadDefault();
         var bindings = new OfflineHomeDecorationWindowBindings {
             Canvas = canvas, Fonts = fonts, LanguageFont = hud.defaultFont, Localize = texts.Text,
-            Screen = screen, Images = loader, Attachments = attachments, Camera = scene, Input = scene,
+            Screen = screen, Images = loader, Attachments = attachments, Camera = rig.Manager, Input = input,
             Icons = new Icons { Assets = assets, Catalog = catalog, Services = services, Texts = texts }, SoundBanks = sounds, PostSound = (_, __) => { }
         };
         window = new OfflineHomeDecorationWindow(bindings, services);
@@ -276,6 +349,12 @@ public sealed class HomeDecorationWindowChecks : MonoBehaviour
         yield return Wait(() => Items().Any(item => item.ItemInfo.ItemInfo.ClassId == bed));
         Require(scene.Calls.Contains("Player:PlayerReset:False") && scene.Calls.Contains("Pet:EditHomeSkin:False") && scene.Calls.Contains("block"),
             "Original panel enters actor behaviours and blocks scene input");
+        yield return Wait(() => window.Root.GetComponentInChildren<HomeViewController>().Slider.interactable);
+        Require(scene.Listeners == 1, "The native window subscribes its zoom listener to the real input module");
+        Vector3 focusedPosition = brain.GetViewPos();
+        var closeRect = window.Panel.CloseBtn.GetComponent<RectTransform>();
+        yield return Drag(RectTransformUtility.WorldToScreenPoint(renderCamera, closeRect.TransformPoint(closeRect.rect.center)));
+        Require((brain.GetViewPos() - focusedPosition).sqrMagnitude < .0001f, "Actual native UI raycasts prevent camera dragging through the decoration controls");
         Capture("furniture");
         Click(Items().Single(item => item.ItemInfo.ItemInfo.ClassId == bed).ItemIcon.Button.gameObject);
         yield return Wait(() => home.SkinOf(0, 0)?.SkinItemId == bed);
@@ -298,7 +377,12 @@ public sealed class HomeDecorationWindowChecks : MonoBehaviour
         yield return Wait(() => !window.IsOpen);
         Require(scene.Listeners == 0 && scene.Calls.Contains("unblock:941") && scene.Calls.Contains("Player:PlayerReset:True") && scene.Calls.Contains("Pet:EditHomeSkin:True"),
             "Native close completes camera return, releases input and finishes actor behaviours");
-        Require(brain.GetViewPos() == new Vector3(2, 5, -10) && Mathf.Approximately(brain.GetViewSize(), 7), "Closing restores captured view state");
+        Require((brain.GetViewPos() - originalViewPos).sqrMagnitude < .0001f && Mathf.Approximately(brain.GetViewSize(), originalViewSize), "Closing restores the actual native camera's captured position and size");
+        Require(viewPositions > 0 && viewSizes > 0, "The original camera manager forwards focus and return view events");
+        yield return Drag(new Vector2(Screen.width * .5f, Screen.height * .5f));
+        Require(Mathf.Abs(brain.GetViewPos().x - originalViewPos.x) > .01f
+            && Mathf.Abs(brain.GetViewPos().y - originalViewPos.y) < .001f, "After native close, original input operations pan the native camera horizontally");
+        ((HomeCameraController)brain.CameraController).SetClampViewPosition(originalViewPos, true);
         var savedFiles = Directory.GetFiles(Path.Combine(output, "saves"), "*", SearchOption.AllDirectories).ToDictionary(path => path, File.ReadAllBytes);
         var previewServices = new OfflineHomeDecorationPanelServices(catalog, slots, slot, profile, home, OfficialHomeRules.LoadDefault(), scene);
         ((Icons)bindings.Icons).Services = previewServices;
@@ -316,6 +400,10 @@ public sealed class HomeDecorationWindowChecks : MonoBehaviour
             "Native preview teardown restores the current saved selection after a selection change");
         Require(scene.Listeners == 0 && scene.Calls.Count(value => value == "block") == 2 && scene.Calls.Count(value => value == "unblock:941") == 2,
             "Repeated native window entry releases each view listener and scene input token");
+        rig.Dispose(); rig.Dispose();
+        Require(InputListeners(input) == 0 && rig.Manager.ControlBrain == null && deactivated == 1
+            && ((IDragControllerManager)dragManager).CurrentController == null, "Native camera disposal releases input subscriptions, drag registration and manager listeners once");
+        yield return null;
         attachments.Dispose(); fonts.Dispose();
         screen.Dispose();
         Destroy(images); Destroy(cameraScope); Destroy(canvas.gameObject); Destroy(renderCamera.gameObject); target.Release(); Destroy(target);
