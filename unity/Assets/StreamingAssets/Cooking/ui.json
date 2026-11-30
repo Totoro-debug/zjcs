@@ -1,16 +1,16 @@
 {
-  "manifest": "854_156383",
+  "manifest": "911_156995",
   "panel": {
     "source_path": "Assets/Prefabs/UI/Cooking/CookingPanel.prefab",
     "source": {
       "bundle": "defaultpackage_assets_prefabs_ui_cooking.bundle",
-      "bundle_hash": "5b2b455726b8c4f6c699ce328f9bdfc1",
+      "bundle_hash": "5e4953a8ce3205bc1304c17a3b14f8e7",
       "path_id": "6989734908194755216",
       "origin": "official_cdn",
-      "url": "https://zhangjcsdl.leiting.com/patch/202609271456857/Android/DefaultPackage/5b2b455726b8c4f6c699ce328f9bdfc1.bundle",
-      "manifest": "854_156383",
-      "bundle_size": 158361,
-      "bundle_sha256": "3a4b0c6790370ad29f026b954172b32f6cbe3ba894b555a5b434e04c8faf7802"
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/5e4953a8ce3205bc1304c17a3b14f8e7.bundle",
+      "manifest": "911_156995",
+      "bundle_size": 158058,
+      "bundle_sha256": "434ebaa238c35b67ee8495561d307464a0ee701c184910f7641b9452c115e287"
     },
     "nodes": [
       {
@@ -85,9 +85,7 @@
           1.0
         ],
         "rotation": -0.0,
-        "scripts": [
-          "UIBloomGroup"
-        ]
+        "scripts": []
       },
       {
         "parentIndex": 1,
@@ -189,7 +187,8 @@
           "type": 0,
           "preserve_aspect": false,
           "raycast_target": false
-        }
+        },
+        "mask": true
       },
       {
         "parentIndex": 3,
@@ -2733,7 +2732,23 @@
           "CanvasRenderer",
           "LayoutElement",
           "MirrorImage"
-        ]
+        ],
+        "has_layout_element": true,
+        "layout_element": {
+          "ignore": true,
+          "min": [
+            -1.0,
+            -1.0
+          ],
+          "preferred": [
+            -1.0,
+            -1.0
+          ],
+          "flexible": [
+            -1.0,
+            -1.0
+          ]
+        }
       },
       {
         "parentIndex": 48,
@@ -3086,7 +3101,8 @@
           "type": 0,
           "preserve_aspect": false,
           "raycast_target": false
-        }
+        },
+        "mask": true
       },
       {
         "parentIndex": 67,
@@ -3179,7 +3195,7 @@
         "has_text": true,
         "text": {
           "value": "六个字的名字",
-          "font_asset_name": "",
+          "font_asset_name": "FZY4K SDF - dynamic",
           "color": [
             1.0,
             1.0,
@@ -3335,7 +3351,37 @@
           "type": 1,
           "preserve_aspect": false,
           "raycast_target": false
-        }
+        },
+        "has_layout": true,
+        "layout": {
+          "axis": 0,
+          "padding": [
+            10,
+            10,
+            0,
+            0
+          ],
+          "alignment": 2,
+          "spacing": 0.0,
+          "expand": [
+            false,
+            false
+          ],
+          "control": [
+            true,
+            true
+          ],
+          "child_scale": [
+            true,
+            true
+          ],
+          "reverse": false
+        },
+        "has_size_fitter": true,
+        "size_fitter": [
+          2,
+          2
+        ]
       },
       {
         "parentIndex": 72,
@@ -3378,7 +3424,7 @@
         "has_text": true,
         "text": {
           "value": "{0}",
-          "font_asset_name": "",
+          "font_asset_name": "MPLUSRounded1c-Medium SDF",
           "color": [
             0.8862745761871338,
             0.8862745761871338,
@@ -3439,7 +3485,7 @@
         "has_text": true,
         "text": {
           "value": "{0}",
-          "font_asset_name": "",
+          "font_asset_name": "MPLUSRounded1c-Medium SDF",
           "color": [
             0.13333334028720856,
             0.13333334028720856,
@@ -3547,6 +3593,52 @@
           "type": 1,
           "preserve_aspect": false,
           "raycast_target": false
+        },
+        "has_layout": true,
+        "layout": {
+          "axis": 0,
+          "padding": [
+            10,
+            10,
+            0,
+            0
+          ],
+          "alignment": 4,
+          "spacing": 0.0,
+          "expand": [
+            false,
+            false
+          ],
+          "control": [
+            true,
+            false
+          ],
+          "child_scale": [
+            false,
+            false
+          ],
+          "reverse": false
+        },
+        "has_size_fitter": true,
+        "size_fitter": [
+          2,
+          0
+        ],
+        "has_layout_element": true,
+        "layout_element": {
+          "ignore": false,
+          "min": [
+            130.0,
+            -1.0
+          ],
+          "preferred": [
+            -1.0,
+            -1.0
+          ],
+          "flexible": [
+            -1.0,
+            -1.0
+          ]
         }
       },
       {
@@ -3583,7 +3675,23 @@
         "rotation": 0.0,
         "scripts": [
           "LayoutElement"
-        ]
+        ],
+        "has_layout_element": true,
+        "layout_element": {
+          "ignore": false,
+          "min": [
+            35.0,
+            -1.0
+          ],
+          "preferred": [
+            -1.0,
+            -1.0
+          ],
+          "flexible": [
+            -1.0,
+            -1.0
+          ]
+        }
       },
       {
         "parentIndex": 77,
@@ -3675,7 +3783,7 @@
         "has_text": true,
         "text": {
           "value": "12",
-          "font_asset_name": "",
+          "font_asset_name": "FZY4K SDF - dynamic",
           "color": [
             0.7960785031318665,
             0.8117647767066956,
@@ -3735,7 +3843,7 @@
         "has_text": true,
         "text": {
           "value": "/",
-          "font_asset_name": "",
+          "font_asset_name": "FZY4K SDF - dynamic",
           "color": [
             0.8862745761871338,
             0.8862745761871338,
@@ -3795,7 +3903,7 @@
         "has_text": true,
         "text": {
           "value": "365",
-          "font_asset_name": "",
+          "font_asset_name": "FZY4K SDF - dynamic",
           "color": [
             0.8862745761871338,
             0.8862745761871338,
@@ -4056,7 +4164,8 @@
           "type": 0,
           "preserve_aspect": false,
           "raycast_target": false
-        }
+        },
+        "mask": true
       },
       {
         "parentIndex": 87,
@@ -4149,7 +4258,7 @@
         "has_text": true,
         "text": {
           "value": "六个字的名字",
-          "font_asset_name": "",
+          "font_asset_name": "FZY4K SDF - dynamic",
           "color": [
             1.0,
             1.0,
@@ -4305,7 +4414,37 @@
           "type": 1,
           "preserve_aspect": false,
           "raycast_target": false
-        }
+        },
+        "has_layout": true,
+        "layout": {
+          "axis": 0,
+          "padding": [
+            10,
+            10,
+            0,
+            0
+          ],
+          "alignment": 2,
+          "spacing": 0.0,
+          "expand": [
+            false,
+            false
+          ],
+          "control": [
+            true,
+            true
+          ],
+          "child_scale": [
+            true,
+            true
+          ],
+          "reverse": false
+        },
+        "has_size_fitter": true,
+        "size_fitter": [
+          2,
+          2
+        ]
       },
       {
         "parentIndex": 92,
@@ -4348,7 +4487,7 @@
         "has_text": true,
         "text": {
           "value": "{0}",
-          "font_asset_name": "",
+          "font_asset_name": "FZY4K SDF - dynamic",
           "color": [
             0.8862745761871338,
             0.8862745761871338,
@@ -4409,7 +4548,7 @@
         "has_text": true,
         "text": {
           "value": "{0}",
-          "font_asset_name": "",
+          "font_asset_name": "MPLUSRounded1c-Medium SDF",
           "color": [
             0.13333334028720856,
             0.13333334028720856,
@@ -4517,6 +4656,52 @@
           "type": 1,
           "preserve_aspect": false,
           "raycast_target": false
+        },
+        "has_layout": true,
+        "layout": {
+          "axis": 0,
+          "padding": [
+            10,
+            10,
+            0,
+            0
+          ],
+          "alignment": 4,
+          "spacing": 0.0,
+          "expand": [
+            false,
+            false
+          ],
+          "control": [
+            true,
+            false
+          ],
+          "child_scale": [
+            false,
+            false
+          ],
+          "reverse": false
+        },
+        "has_size_fitter": true,
+        "size_fitter": [
+          2,
+          0
+        ],
+        "has_layout_element": true,
+        "layout_element": {
+          "ignore": false,
+          "min": [
+            130.0,
+            -1.0
+          ],
+          "preferred": [
+            -1.0,
+            -1.0
+          ],
+          "flexible": [
+            -1.0,
+            -1.0
+          ]
         }
       },
       {
@@ -4553,7 +4738,23 @@
         "rotation": 0.0,
         "scripts": [
           "LayoutElement"
-        ]
+        ],
+        "has_layout_element": true,
+        "layout_element": {
+          "ignore": false,
+          "min": [
+            35.0,
+            -1.0
+          ],
+          "preferred": [
+            -1.0,
+            -1.0
+          ],
+          "flexible": [
+            -1.0,
+            -1.0
+          ]
+        }
       },
       {
         "parentIndex": 97,
@@ -4645,7 +4846,7 @@
         "has_text": true,
         "text": {
           "value": "12",
-          "font_asset_name": "",
+          "font_asset_name": "FZY4K SDF - dynamic",
           "color": [
             0.7960785031318665,
             0.8117647767066956,
@@ -4705,7 +4906,7 @@
         "has_text": true,
         "text": {
           "value": "/",
-          "font_asset_name": "",
+          "font_asset_name": "FZY4K SDF - dynamic",
           "color": [
             0.8862745761871338,
             0.8862745761871338,
@@ -4765,7 +4966,7 @@
         "has_text": true,
         "text": {
           "value": "365",
-          "font_asset_name": "",
+          "font_asset_name": "FZY4K SDF - dynamic",
           "color": [
             0.8862745761871338,
             0.8862745761871338,
@@ -4992,7 +5193,8 @@
           "type": 0,
           "preserve_aspect": false,
           "raycast_target": false
-        }
+        },
+        "mask": true
       },
       {
         "parentIndex": 106,
@@ -5085,7 +5287,7 @@
         "has_text": true,
         "text": {
           "value": "六个字的名字",
-          "font_asset_name": "",
+          "font_asset_name": "FZY4K SDF - dynamic",
           "color": [
             1.0,
             1.0,
@@ -5241,7 +5443,37 @@
           "type": 1,
           "preserve_aspect": false,
           "raycast_target": false
-        }
+        },
+        "has_layout": true,
+        "layout": {
+          "axis": 0,
+          "padding": [
+            10,
+            10,
+            0,
+            0
+          ],
+          "alignment": 2,
+          "spacing": 0.0,
+          "expand": [
+            false,
+            false
+          ],
+          "control": [
+            true,
+            true
+          ],
+          "child_scale": [
+            true,
+            true
+          ],
+          "reverse": false
+        },
+        "has_size_fitter": true,
+        "size_fitter": [
+          2,
+          2
+        ]
       },
       {
         "parentIndex": 111,
@@ -5284,7 +5516,7 @@
         "has_text": true,
         "text": {
           "value": "{0}",
-          "font_asset_name": "",
+          "font_asset_name": "FZY4K SDF - dynamic",
           "color": [
             0.8862745761871338,
             0.8862745761871338,
@@ -5345,7 +5577,7 @@
         "has_text": true,
         "text": {
           "value": "{0}",
-          "font_asset_name": "",
+          "font_asset_name": "MPLUSRounded1c-Medium SDF",
           "color": [
             0.13333334028720856,
             0.13333334028720856,
@@ -5453,6 +5685,52 @@
           "type": 1,
           "preserve_aspect": false,
           "raycast_target": false
+        },
+        "has_layout": true,
+        "layout": {
+          "axis": 0,
+          "padding": [
+            10,
+            10,
+            0,
+            0
+          ],
+          "alignment": 4,
+          "spacing": 0.0,
+          "expand": [
+            false,
+            false
+          ],
+          "control": [
+            true,
+            false
+          ],
+          "child_scale": [
+            false,
+            false
+          ],
+          "reverse": false
+        },
+        "has_size_fitter": true,
+        "size_fitter": [
+          2,
+          0
+        ],
+        "has_layout_element": true,
+        "layout_element": {
+          "ignore": false,
+          "min": [
+            130.0,
+            -1.0
+          ],
+          "preferred": [
+            -1.0,
+            -1.0
+          ],
+          "flexible": [
+            -1.0,
+            -1.0
+          ]
         }
       },
       {
@@ -5489,7 +5767,23 @@
         "rotation": 0.0,
         "scripts": [
           "LayoutElement"
-        ]
+        ],
+        "has_layout_element": true,
+        "layout_element": {
+          "ignore": false,
+          "min": [
+            35.0,
+            -1.0
+          ],
+          "preferred": [
+            -1.0,
+            -1.0
+          ],
+          "flexible": [
+            -1.0,
+            -1.0
+          ]
+        }
       },
       {
         "parentIndex": 116,
@@ -5581,7 +5875,7 @@
         "has_text": true,
         "text": {
           "value": "12",
-          "font_asset_name": "",
+          "font_asset_name": "FZY4K SDF - dynamic",
           "color": [
             0.7960785031318665,
             0.8117647767066956,
@@ -5641,7 +5935,7 @@
         "has_text": true,
         "text": {
           "value": "/",
-          "font_asset_name": "",
+          "font_asset_name": "FZY4K SDF - dynamic",
           "color": [
             0.8862745761871338,
             0.8862745761871338,
@@ -5701,7 +5995,7 @@
         "has_text": true,
         "text": {
           "value": "365",
-          "font_asset_name": "",
+          "font_asset_name": "FZY4K SDF - dynamic",
           "color": [
             0.8862745761871338,
             0.8862745761871338,
@@ -5928,7 +6222,8 @@
           "type": 0,
           "preserve_aspect": false,
           "raycast_target": false
-        }
+        },
+        "mask": true
       },
       {
         "parentIndex": 125,
@@ -6021,7 +6316,7 @@
         "has_text": true,
         "text": {
           "value": "六个字的名字",
-          "font_asset_name": "",
+          "font_asset_name": "FZY4K SDF - dynamic",
           "color": [
             1.0,
             1.0,
@@ -6177,7 +6472,37 @@
           "type": 1,
           "preserve_aspect": false,
           "raycast_target": false
-        }
+        },
+        "has_layout": true,
+        "layout": {
+          "axis": 0,
+          "padding": [
+            10,
+            10,
+            0,
+            0
+          ],
+          "alignment": 2,
+          "spacing": 0.0,
+          "expand": [
+            false,
+            false
+          ],
+          "control": [
+            true,
+            true
+          ],
+          "child_scale": [
+            true,
+            true
+          ],
+          "reverse": false
+        },
+        "has_size_fitter": true,
+        "size_fitter": [
+          2,
+          2
+        ]
       },
       {
         "parentIndex": 130,
@@ -6220,7 +6545,7 @@
         "has_text": true,
         "text": {
           "value": "{0}",
-          "font_asset_name": "",
+          "font_asset_name": "FZY4K SDF - dynamic",
           "color": [
             0.8862745761871338,
             0.8862745761871338,
@@ -6281,7 +6606,7 @@
         "has_text": true,
         "text": {
           "value": "{0}",
-          "font_asset_name": "",
+          "font_asset_name": "MPLUSRounded1c-Medium SDF",
           "color": [
             0.13333334028720856,
             0.13333334028720856,
@@ -6389,6 +6714,52 @@
           "type": 1,
           "preserve_aspect": false,
           "raycast_target": false
+        },
+        "has_layout": true,
+        "layout": {
+          "axis": 0,
+          "padding": [
+            10,
+            10,
+            0,
+            0
+          ],
+          "alignment": 4,
+          "spacing": 0.0,
+          "expand": [
+            false,
+            false
+          ],
+          "control": [
+            true,
+            false
+          ],
+          "child_scale": [
+            false,
+            false
+          ],
+          "reverse": false
+        },
+        "has_size_fitter": true,
+        "size_fitter": [
+          2,
+          0
+        ],
+        "has_layout_element": true,
+        "layout_element": {
+          "ignore": false,
+          "min": [
+            130.0,
+            -1.0
+          ],
+          "preferred": [
+            -1.0,
+            -1.0
+          ],
+          "flexible": [
+            -1.0,
+            -1.0
+          ]
         }
       },
       {
@@ -6425,7 +6796,23 @@
         "rotation": 0.0,
         "scripts": [
           "LayoutElement"
-        ]
+        ],
+        "has_layout_element": true,
+        "layout_element": {
+          "ignore": false,
+          "min": [
+            35.0,
+            -1.0
+          ],
+          "preferred": [
+            -1.0,
+            -1.0
+          ],
+          "flexible": [
+            -1.0,
+            -1.0
+          ]
+        }
       },
       {
         "parentIndex": 135,
@@ -6517,7 +6904,7 @@
         "has_text": true,
         "text": {
           "value": "12",
-          "font_asset_name": "",
+          "font_asset_name": "FZY4K SDF - dynamic",
           "color": [
             0.7960785031318665,
             0.8117647767066956,
@@ -6577,7 +6964,7 @@
         "has_text": true,
         "text": {
           "value": "/",
-          "font_asset_name": "",
+          "font_asset_name": "FZY4K SDF - dynamic",
           "color": [
             0.8862745761871338,
             0.8862745761871338,
@@ -6637,7 +7024,7 @@
         "has_text": true,
         "text": {
           "value": "365",
-          "font_asset_name": "",
+          "font_asset_name": "FZY4K SDF - dynamic",
           "color": [
             0.8862745761871338,
             0.8862745761871338,
@@ -6864,7 +7251,8 @@
           "type": 0,
           "preserve_aspect": false,
           "raycast_target": false
-        }
+        },
+        "mask": true
       },
       {
         "parentIndex": 144,
@@ -6957,7 +7345,7 @@
         "has_text": true,
         "text": {
           "value": "六个字的名字",
-          "font_asset_name": "",
+          "font_asset_name": "FZY4K SDF - dynamic",
           "color": [
             1.0,
             1.0,
@@ -7113,7 +7501,37 @@
           "type": 1,
           "preserve_aspect": false,
           "raycast_target": false
-        }
+        },
+        "has_layout": true,
+        "layout": {
+          "axis": 0,
+          "padding": [
+            10,
+            10,
+            0,
+            0
+          ],
+          "alignment": 2,
+          "spacing": 0.0,
+          "expand": [
+            false,
+            false
+          ],
+          "control": [
+            true,
+            true
+          ],
+          "child_scale": [
+            true,
+            true
+          ],
+          "reverse": false
+        },
+        "has_size_fitter": true,
+        "size_fitter": [
+          2,
+          2
+        ]
       },
       {
         "parentIndex": 149,
@@ -7156,7 +7574,7 @@
         "has_text": true,
         "text": {
           "value": "{0}",
-          "font_asset_name": "",
+          "font_asset_name": "FZY4K SDF - dynamic",
           "color": [
             0.8862745761871338,
             0.8862745761871338,
@@ -7217,7 +7635,7 @@
         "has_text": true,
         "text": {
           "value": "{0}",
-          "font_asset_name": "",
+          "font_asset_name": "MPLUSRounded1c-Medium SDF",
           "color": [
             0.13333334028720856,
             0.13333334028720856,
@@ -7325,6 +7743,52 @@
           "type": 1,
           "preserve_aspect": false,
           "raycast_target": false
+        },
+        "has_layout": true,
+        "layout": {
+          "axis": 0,
+          "padding": [
+            10,
+            10,
+            0,
+            0
+          ],
+          "alignment": 4,
+          "spacing": 0.0,
+          "expand": [
+            false,
+            false
+          ],
+          "control": [
+            true,
+            false
+          ],
+          "child_scale": [
+            false,
+            false
+          ],
+          "reverse": false
+        },
+        "has_size_fitter": true,
+        "size_fitter": [
+          2,
+          0
+        ],
+        "has_layout_element": true,
+        "layout_element": {
+          "ignore": false,
+          "min": [
+            130.0,
+            -1.0
+          ],
+          "preferred": [
+            -1.0,
+            -1.0
+          ],
+          "flexible": [
+            -1.0,
+            -1.0
+          ]
         }
       },
       {
@@ -7361,7 +7825,23 @@
         "rotation": 0.0,
         "scripts": [
           "LayoutElement"
-        ]
+        ],
+        "has_layout_element": true,
+        "layout_element": {
+          "ignore": false,
+          "min": [
+            35.0,
+            -1.0
+          ],
+          "preferred": [
+            -1.0,
+            -1.0
+          ],
+          "flexible": [
+            -1.0,
+            -1.0
+          ]
+        }
       },
       {
         "parentIndex": 154,
@@ -7453,7 +7933,7 @@
         "has_text": true,
         "text": {
           "value": "12",
-          "font_asset_name": "",
+          "font_asset_name": "FZY4K SDF - dynamic",
           "color": [
             0.7960785031318665,
             0.8117647767066956,
@@ -7513,7 +7993,7 @@
         "has_text": true,
         "text": {
           "value": "/",
-          "font_asset_name": "",
+          "font_asset_name": "FZY4K SDF - dynamic",
           "color": [
             0.8862745761871338,
             0.8862745761871338,
@@ -7573,7 +8053,7 @@
         "has_text": true,
         "text": {
           "value": "365",
-          "font_asset_name": "",
+          "font_asset_name": "FZY4K SDF - dynamic",
           "color": [
             0.8862745761871338,
             0.8862745761871338,
@@ -7800,7 +8280,8 @@
           "type": 0,
           "preserve_aspect": false,
           "raycast_target": false
-        }
+        },
+        "mask": true
       },
       {
         "parentIndex": 163,
@@ -7893,7 +8374,7 @@
         "has_text": true,
         "text": {
           "value": "六个字的名字",
-          "font_asset_name": "",
+          "font_asset_name": "FZY4K SDF - dynamic",
           "color": [
             1.0,
             1.0,
@@ -8049,7 +8530,37 @@
           "type": 1,
           "preserve_aspect": false,
           "raycast_target": false
-        }
+        },
+        "has_layout": true,
+        "layout": {
+          "axis": 0,
+          "padding": [
+            10,
+            10,
+            0,
+            0
+          ],
+          "alignment": 2,
+          "spacing": 0.0,
+          "expand": [
+            false,
+            false
+          ],
+          "control": [
+            true,
+            true
+          ],
+          "child_scale": [
+            true,
+            true
+          ],
+          "reverse": false
+        },
+        "has_size_fitter": true,
+        "size_fitter": [
+          2,
+          2
+        ]
       },
       {
         "parentIndex": 168,
@@ -8092,7 +8603,7 @@
         "has_text": true,
         "text": {
           "value": "{0}",
-          "font_asset_name": "",
+          "font_asset_name": "FZY4K SDF - dynamic",
           "color": [
             0.8862745761871338,
             0.8862745761871338,
@@ -8153,7 +8664,7 @@
         "has_text": true,
         "text": {
           "value": "{0}",
-          "font_asset_name": "",
+          "font_asset_name": "MPLUSRounded1c-Medium SDF",
           "color": [
             0.13333334028720856,
             0.13333334028720856,
@@ -8261,6 +8772,52 @@
           "type": 1,
           "preserve_aspect": false,
           "raycast_target": false
+        },
+        "has_layout": true,
+        "layout": {
+          "axis": 0,
+          "padding": [
+            10,
+            10,
+            0,
+            0
+          ],
+          "alignment": 4,
+          "spacing": 0.0,
+          "expand": [
+            false,
+            false
+          ],
+          "control": [
+            true,
+            false
+          ],
+          "child_scale": [
+            false,
+            false
+          ],
+          "reverse": false
+        },
+        "has_size_fitter": true,
+        "size_fitter": [
+          2,
+          0
+        ],
+        "has_layout_element": true,
+        "layout_element": {
+          "ignore": false,
+          "min": [
+            130.0,
+            -1.0
+          ],
+          "preferred": [
+            -1.0,
+            -1.0
+          ],
+          "flexible": [
+            -1.0,
+            -1.0
+          ]
         }
       },
       {
@@ -8297,7 +8854,23 @@
         "rotation": 0.0,
         "scripts": [
           "LayoutElement"
-        ]
+        ],
+        "has_layout_element": true,
+        "layout_element": {
+          "ignore": false,
+          "min": [
+            35.0,
+            -1.0
+          ],
+          "preferred": [
+            -1.0,
+            -1.0
+          ],
+          "flexible": [
+            -1.0,
+            -1.0
+          ]
+        }
       },
       {
         "parentIndex": 173,
@@ -8389,7 +8962,7 @@
         "has_text": true,
         "text": {
           "value": "12",
-          "font_asset_name": "",
+          "font_asset_name": "FZY4K SDF - dynamic",
           "color": [
             0.7960785031318665,
             0.8117647767066956,
@@ -8449,7 +9022,7 @@
         "has_text": true,
         "text": {
           "value": "/",
-          "font_asset_name": "",
+          "font_asset_name": "FZY4K SDF - dynamic",
           "color": [
             0.8862745761871338,
             0.8862745761871338,
@@ -8509,7 +9082,7 @@
         "has_text": true,
         "text": {
           "value": "365",
-          "font_asset_name": "",
+          "font_asset_name": "FZY4K SDF - dynamic",
           "color": [
             0.8862745761871338,
             0.8862745761871338,
@@ -8640,7 +9213,7 @@
         "has_text": true,
         "text": {
           "value": "Quantité de cuisson : {0}",
-          "font_asset_name": "",
+          "font_asset_name": "MPLUSRounded1c-Medium SDF",
           "color": [
             0.13333334028720856,
             0.13333334028720856,
@@ -9282,7 +9855,7 @@
         "has_text": true,
         "text": {
           "value": "最大",
-          "font_asset_name": "",
+          "font_asset_name": "FZY4K SDF - dynamic",
           "color": [
             0.13333334028720856,
             0.13333334028720856,
@@ -9465,7 +10038,7 @@
         "has_text": true,
         "text": {
           "value": "Cuisiner",
-          "font_asset_name": "",
+          "font_asset_name": "MPLUSRounded1c-Medium SDF",
           "color": [
             0.13333334028720856,
             0.13333334028720856,
@@ -9586,6 +10159,22 @@
           "type": 0,
           "preserve_aspect": false,
           "raycast_target": false
+        },
+        "has_layout_element": true,
+        "layout_element": {
+          "ignore": true,
+          "min": [
+            -1.0,
+            -1.0
+          ],
+          "preferred": [
+            -1.0,
+            -1.0
+          ],
+          "flexible": [
+            -1.0,
+            -1.0
+          ]
         }
       },
       {
@@ -9730,7 +10319,7 @@
         "has_text": true,
         "text": {
           "value": "新",
-          "font_asset_name": "",
+          "font_asset_name": "FZY4K SDF - dynamic",
           "color": [
             0.9254902005195618,
             1.0,
@@ -9803,7 +10392,53 @@
           "type": 1,
           "preserve_aspect": false,
           "raycast_target": false
-        }
+        },
+        "has_layout_element": true,
+        "layout_element": {
+          "ignore": true,
+          "min": [
+            -1.0,
+            -1.0
+          ],
+          "preferred": [
+            -1.0,
+            -1.0
+          ],
+          "flexible": [
+            -1.0,
+            -1.0
+          ]
+        },
+        "has_layout": true,
+        "layout": {
+          "axis": 0,
+          "padding": [
+            8,
+            8,
+            0,
+            0
+          ],
+          "alignment": 4,
+          "spacing": 0.0,
+          "expand": [
+            false,
+            true
+          ],
+          "control": [
+            true,
+            true
+          ],
+          "child_scale": [
+            false,
+            false
+          ],
+          "reverse": false
+        },
+        "has_size_fitter": true,
+        "size_fitter": [
+          2,
+          0
+        ]
       },
       {
         "parentIndex": 205,
@@ -9845,7 +10480,7 @@
         "has_text": true,
         "text": {
           "value": "2",
-          "font_asset_name": "",
+          "font_asset_name": "FZY4K SDF - dynamic",
           "color": [
             1.0,
             1.0,
@@ -9943,7 +10578,7 @@
         "has_text": true,
         "text": {
           "value": "会心率+50%·会心伤害+50%，持续5场战斗。\n水元素亲和永久提升3点。",
-          "font_asset_name": "",
+          "font_asset_name": "MPLUSRounded1c-Medium SDF",
           "color": [
             0.8862745761871338,
             0.8862745761871338,
@@ -10035,7 +10670,23 @@
           "CanvasRenderer",
           "LayoutElement",
           "MirrorImage"
-        ]
+        ],
+        "has_layout_element": true,
+        "layout_element": {
+          "ignore": true,
+          "min": [
+            -1.0,
+            -1.0
+          ],
+          "preferred": [
+            -1.0,
+            -1.0
+          ],
+          "flexible": [
+            -1.0,
+            -1.0
+          ]
+        }
       },
       {
         "parentIndex": 209,
@@ -10170,7 +10821,8 @@
           "CanvasRenderer",
           "NoDrawingRayCast",
           "RectMask2D"
-        ]
+        ],
+        "rectmask2d": true
       },
       {
         "parentIndex": 213,
@@ -10241,6 +10893,11 @@
         "scripts": [
           "ContentSizeFitter",
           "LoopScrollGridLayoutGroup"
+        ],
+        "has_size_fitter": true,
+        "size_fitter": [
+          0,
+          2
         ]
       },
       {
@@ -10313,7 +10970,23 @@
           "CanvasRenderer",
           "LayoutElement",
           "MirrorImage"
-        ]
+        ],
+        "has_layout_element": true,
+        "layout_element": {
+          "ignore": true,
+          "min": [
+            -1.0,
+            -1.0
+          ],
+          "preferred": [
+            -1.0,
+            -1.0
+          ],
+          "flexible": [
+            -1.0,
+            -1.0
+          ]
+        }
       },
       {
         "parentIndex": 60,
@@ -10484,7 +11157,32 @@
         "scripts": [
           "HorizontalLayoutGroup",
           "CanvasGroup"
-        ]
+        ],
+        "has_layout": true,
+        "layout": {
+          "axis": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "alignment": 4,
+          "spacing": 17.0,
+          "expand": [
+            false,
+            false
+          ],
+          "control": [
+            true,
+            true
+          ],
+          "child_scale": [
+            false,
+            false
+          ],
+          "reverse": false
+        }
       },
       {
         "parentIndex": 221,
@@ -10535,6 +11233,22 @@
           "type": 0,
           "preserve_aspect": false,
           "raycast_target": false
+        },
+        "has_layout_element": true,
+        "layout_element": {
+          "ignore": false,
+          "min": [
+            -1.0,
+            -1.0
+          ],
+          "preferred": [
+            90.50160217285156,
+            73.15499877929688
+          ],
+          "flexible": [
+            -1.0,
+            -1.0
+          ]
         }
       },
       {
@@ -10579,7 +11293,7 @@
         "has_text": true,
         "text": {
           "value": "请选择料理目标",
-          "font_asset_name": "",
+          "font_asset_name": "FZY4K SDF - dynamic",
           "color": [
             0.30980393290519714,
             0.30980393290519714,
@@ -10597,7 +11311,12 @@
             0.0,
             0.0
           ]
-        }
+        },
+        "has_size_fitter": true,
+        "size_fitter": [
+          2,
+          0
+        ]
       },
       {
         "parentIndex": 59,
@@ -10954,6 +11673,11 @@
           "HorizontalLayoutGroupJSZX",
           "ContentSizeFitter",
           "LayoutElementClamper"
+        ],
+        "has_size_fitter": true,
+        "size_fitter": [
+          2,
+          0
         ]
       },
       {
@@ -10996,7 +11720,7 @@
         "has_text": true,
         "text": {
           "value": "料理锅",
-          "font_asset_name": "",
+          "font_asset_name": "MPLUSRounded1c-Medium SDF",
           "color": [
             0.13333334028720856,
             0.13333334028720856,
@@ -11065,6 +11789,22 @@
           "type": 1,
           "preserve_aspect": false,
           "raycast_target": false
+        },
+        "has_layout_element": true,
+        "layout_element": {
+          "ignore": true,
+          "min": [
+            -1.0,
+            -1.0
+          ],
+          "preferred": [
+            -1.0,
+            -1.0
+          ],
+          "flexible": [
+            -1.0,
+            -1.0
+          ]
         }
       },
       {
@@ -11274,7 +12014,23 @@
           "CanvasRenderer",
           "LayoutElement",
           "MirrorImage"
-        ]
+        ],
+        "has_layout_element": true,
+        "layout_element": {
+          "ignore": true,
+          "min": [
+            -1.0,
+            -1.0
+          ],
+          "preferred": [
+            -1.0,
+            -1.0
+          ],
+          "flexible": [
+            -1.0,
+            -1.0
+          ]
+        }
       },
       {
         "parentIndex": 235,
@@ -11502,13 +12258,13 @@
     "source_path": "Assets/Prefabs/UI/Cooking/CookingPanelItem.prefab",
     "source": {
       "bundle": "defaultpackage_assets_prefabs_ui_cooking.bundle",
-      "bundle_hash": "5b2b455726b8c4f6c699ce328f9bdfc1",
+      "bundle_hash": "5e4953a8ce3205bc1304c17a3b14f8e7",
       "path_id": "7013167902997705936",
       "origin": "official_cdn",
-      "url": "https://zhangjcsdl.leiting.com/patch/202609271456857/Android/DefaultPackage/5b2b455726b8c4f6c699ce328f9bdfc1.bundle",
-      "manifest": "854_156383",
-      "bundle_size": 158361,
-      "bundle_sha256": "3a4b0c6790370ad29f026b954172b32f6cbe3ba894b555a5b434e04c8faf7802"
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/5e4953a8ce3205bc1304c17a3b14f8e7.bundle",
+      "manifest": "911_156995",
+      "bundle_size": 158058,
+      "bundle_sha256": "434ebaa238c35b67ee8495561d307464a0ee701c184910f7641b9452c115e287"
     },
     "nodes": [
       {
