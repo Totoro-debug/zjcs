@@ -45,6 +45,8 @@
 
 [真言祝福](../../assets/reference/battle-animation/sage-blessing-current-status-graphs-source-manifest.json)、[暗星降临](../../assets/reference/battle-animation/sage-dark-star-current-status-graphs-source-manifest.json)与[幻光秘策](../../assets/reference/battle-animation/sage-overflow-shield-current-graphs-source-manifest.json)的状态资源使用固定当前来源，通过原生管理引用加载视图，演出依赖以当前官方配置为准。各技能的规则与 Windows 交付范围见对应条目。
 
+[灵契共鸣](../../assets/reference/battle-animation/sage-summon-resonance-current-status-graphs-source-manifest.json)与[灵契疗愈](../../assets/reference/battle-animation/sage-summon-restoration-current-status-graphs-source-manifest.json)的状态实体也使用固定当前来源；治疗子技能的资源与验证范围单独维护。
+
 | 技能类型 | 技能 ID | 技能名 | 技能品质 | 冷却时间 | 技能描述 | 特殊词条 | 来源 | 是否完成 | 实现要点 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 主动战技 | 10059 | 混沌秘文 | 稀有 | 2回合 | 对自身3格范围内的1个敌方目标造成1次暗元素伤害，并有40%基准概率附加狂乱，持续1回合。 | [狂乱【异常状态】](skills-glossary.md#term-0-24217)、[基准概率](skills-glossary.md#term-0-58) | 技能祈愿获取碎片后合成 | 已完成 | 官方 11380／11381／11382 暗元素伤害链路复用狂乱施加、解除和原生状态演出。当前来源、基准概率、三格射程、单目标、状态归属及恢复已验证；Unity 及 Windows Player 已验证碎片合成、装备、培养、重载、原生暗伤与狂乱状态、结算和返回，技能与背包存档保持一致。 |
