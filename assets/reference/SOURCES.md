@@ -50,6 +50,8 @@
 
 [相同载荷的当前来源绑定](current-identical-native-assets-source-manifest.json)及其[补充绑定](current-identical-native-assets-additional-source-manifest.json)仅覆盖完整官方 bundle 的 MD5、SHA-256 以及现有转换输出、元数据均保持一致的资源；这些载荷无需重复复制。变化的输入和已修改输出另行迁移，不能据此认定整个模块完成。
 
+[怪物动画](battle-animation/current-monster-animator-assets-source-manifest.json)与[泽之国道具动画](official-map/current-map13-prop-animators-source-manifest.json)的当前绑定按原生对象完整载荷比较，并核对既有派生输出。相同字节直接沿用原加载身份；这些绑定的范围仅以清单输出和逐对象来源为准。
+
 - [风魔之影](battle-rules/wind-shadow-source-manifest.json) · [技能碎片类型](skill-piece-types-source-manifest.json)
 - [召唤模型](battle-animation/live-monsters-source-manifest.json) · [动画绑定](battle-animation/monster-animator-bindings-source-manifest.json) · [控制器](battle-animation/monster-animation-controllers-source-manifest.json) · [附件](battle-animation/monster-attachments-source-manifest.json) · [阴影](battle-animation/monster-additional-shadows-source-manifest.json)
 - [公共状态与模型生命周期](battle-animation/status-model-lifecycle-source-manifest.json)

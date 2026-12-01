@@ -21,6 +21,17 @@ def sha(raw):
 
 
 def asset_records(document):
+    if 'assets' not in document and 'source_extraction' in document:
+        extraction = document['source_extraction']
+        for relative, native in extraction['nativeAnimatorSources'].items():
+            target = 'unity/Assets/Official/Combat/NativeMonsters/animators/' + relative.removeprefix('ExportedProject/Assets/')
+            if target not in document['outputs']:
+                continue
+            original = extraction['sources'][native['original']]
+            yield dict(relative=relative, target=target, expected=document['outputs'][target],
+                       meta_expected=document['outputs'].get(target + '.meta'), native_expected=native['sha256'],
+                       original=dict(original['source'], sha256=original['payload_sha256']))
+        return
     for row in document['assets']:
         native = row.get('native_source', row.get('native', {}))
         if isinstance(native, dict):
@@ -33,7 +44,8 @@ def asset_records(document):
         for name, digest in outputs.items():
             if name.startswith('unity/Assets/') and not name.endswith('.meta'):
                 yield dict(row, relative='ExportedProject/Assets/' + native.split('/ExportedProject/Assets/', 1)[1],
-                           target=name, expected=digest, meta_expected=outputs.get(name + '.meta'))
+                           target=name, expected=digest, meta_expected=outputs.get(name + '.meta'),
+                           native_expected=row.get('native_sha256', row.get('native', {}).get('sha256') if isinstance(row.get('native'), dict) else None))
 
 
 def layout(raw):
@@ -51,7 +63,7 @@ def layout(raw):
     return result
 
 
-def replace(receipt, caches, work, destination):
+def replace(receipt, caches, work, destination, *, include_clips=False):
     work = work.resolve()
     if work == validation_root() or not work.is_relative_to(validation_root()):
         raise ValueError('Use an isolated validation directory')
@@ -86,6 +98,8 @@ def replace(receipt, caches, work, destination):
             relative = row['relative']
             if not path.is_file() or relative not in checked or relative + '.meta' not in checked:
                 continue
+            if relative.startswith('ExportedProject/Assets/AnimationClip/') and checked[relative] != row.get('native_expected'):
+                continue  # Generated collision suffixes are not stable source identities.
             meta = Path(str(path) + '.meta')
             original_meta = (export / (relative + '.meta')).read_bytes()
             installed_meta = meta.read_bytes()
@@ -104,7 +118,8 @@ def replace(receipt, caches, work, destination):
     with Apk.current() as apk:
         for row in assets:
             name = row['target']
-            if not name.endswith(('.controller', '.overrideController')) or not (ROOT / name).is_file():
+            suffixes = ('.controller', '.overrideController', '.anim') if include_clips else ('.controller', '.overrideController')
+            if not name.endswith(suffixes) or not (ROOT / name).is_file():
                 continue
             if name in dirty or name + '.meta' in dirty:
                 pending.append(dict(path=name, reason='Concurrent modifications'))
@@ -126,6 +141,9 @@ def replace(receipt, caches, work, destination):
             raw = native.read_bytes()
             if sha(raw) != checked[row['relative']]:
                 raise ValueError('Current native controller payload changed: ' + row['relative'])
+            if row['relative'].startswith('ExportedProject/Assets/AnimationClip/') and sha(raw) != row.get('native_expected'):
+                pending.append(dict(path=name, reason='Generated clip path requires current identity mapping'))
+                continue
             unresolved = set(GUID.findall(raw)) - BUILTINS - mappings[index].keys()
             if unresolved:
                 pending.append(dict(path=name, reason='Current controller dependencies require binding',
@@ -135,19 +153,22 @@ def replace(receipt, caches, work, destination):
             if layout(old) != layout(payload):
                 pending.append(dict(path=name, reason='Controller serialization layout changed; module validation required'))
                 continue
-            kind = 'AnimatorOverrideController' if name.endswith('.overrideController') else 'AnimatorController'
+            kind = 'AnimationClip' if name.endswith('.anim') else 'AnimatorOverrideController' if name.endswith('.overrideController') else 'AnimatorController'
             old_docs = documents(old.decode('utf8').replace('\r\n', '\n'))
             current_docs = documents(payload.decode('utf8').replace('\r\n', '\n'))
             old_root, = [i for i, d in old_docs.items() if kind in d]
             current_root, = [i for i, d in current_docs.items() if kind in d]
             fields = current_docs[current_root][kind]
+            if kind == 'AnimationClip' and fields['m_Legacy'] != old_docs[old_root][kind]['m_Legacy']:
+                pending.append(dict(path=name, reason='Animation consumer mode requires adaptation'))
+                continue
             if old_root != current_root or fields['m_Name'] != old_docs[old_root][kind]['m_Name']:
                 pending.append(dict(path=name, reason='Controller root identity requires adaptation'))
                 continue
             original = row['original']
             bundle = original['bundle']
             if bundle not in original_bundles:
-                original_bundles[bundle] = [o for o in apk.objects(bundle) if o.type.name in ('AnimatorController', 'AnimatorOverrideController')]
+                original_bundles[bundle] = [o for o in apk.objects(bundle) if o.type.name in ('AnimatorController', 'AnimatorOverrideController', 'AnimationClip')]
             matches = [o for o in original_bundles[bundle] if str(o.path_id) == str(original['path_id']) and o.type.name == kind]
             if len(matches) != 1:
                 pending.append(dict(path=name, reason='Current official controller identity requires recovery'))
@@ -185,7 +206,7 @@ def replace(receipt, caches, work, destination):
     destination.write_text(json.dumps(dict(manifest=source.version, apk_sha256=source.apk_sha256,
         generator_sha256=sha(Path(__file__).read_bytes()), inputs=inputs, dependency_metadata=snapshots,
         outputs=plans, pending=pending,
-        replacement_policy='Existing AnimatorController/AnimatorOverrideController assets only. Preserve installed GUIDs, root IDs, serialized class layouts and versions; remap complete current dependency references to existing installed assets. Same-format direct replacement without runtime validation.'),
+        replacement_policy='Existing AnimatorController/AnimatorOverrideController and explicitly selected companion AnimationClip assets only. Preserve installed GUIDs, root IDs, serialized class layouts, versions and clip consumer modes; remap complete current dependency references to existing installed assets. Same-format direct replacement without runtime validation.'),
         ensure_ascii=False, indent=2) + '\n', encoding='utf8')
     print('Installed current controllers:', len(plans), 'changed:', sum(r['previous_sha256'] != r['sha256'] for r in plans), 'pending:', len(pending), flush=True)
 
@@ -196,5 +217,6 @@ if __name__ == '__main__':
     parser.add_argument('--cache', type=Path, action='append', required=True)
     parser.add_argument('--work', type=Path, required=True)
     parser.add_argument('--activate', type=Path, required=True)
+    parser.add_argument('--include-clips', action='store_true', help='Also replace the receipt\'s existing companion clips')
     args = parser.parse_args()
-    replace(args.receipt.resolve(), args.cache, args.work, args.activate)
+    replace(args.receipt.resolve(), args.cache, args.work, args.activate, include_clips=args.include_clips)
