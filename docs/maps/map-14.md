@@ -12,6 +12,8 @@
 
 既有实体材质中，完整运行字段及引用对象身份与当前来源一致的部分保留原生格式、GUID 和加载键，见[材质当前绑定](../../assets/reference/official-map/current-map14-entity-materials-source-manifest.json)。属性或依赖变化条目仍须替换，其他资源沿所属清单维护。
 
+既有材质的原生数组浮点属性及官方数值变化见[属性补充来源](../../assets/reference/official-map/current-map-material-properties-additional-source-manifest.json)中的本图输出；保持各文件原有容器写法及本地引用。
+
 部分既有材质的软溶解等浮点参数已按当前官方对象替换，共享着色器使用相同来源的完整 Windows 程序，见[材质属性来源](../../assets/reference/official-map/current-map-material-properties-source-manifest.json)中的本图输出；其余变化条目仍单独处理。
 
 ## 自定义实现

@@ -24,13 +24,16 @@ import yaml
 SHADER = 'unity/Assets/Game/Runtime/Official/World/NativeWater/Shaders/EnvironmentNoise.shader'
 
 
-def replace(work):
-    destination = ROOT / 'assets/reference/official-map/current-map-material-properties-source-manifest.json'
+def replace(work, previous_receipt=None):
+    destination = ROOT / ('assets/reference/official-map/current-map-material-properties-additional-source-manifest.json'
+                          if previous_receipt else 'assets/reference/official-map/current-map-material-properties-source-manifest.json')
     if destination.exists():
         raise FileExistsError(destination)
     if not work.resolve().is_relative_to((ROOT / 'output/validation').resolve()):
         raise ValueError('Use an isolated validation directory')
     work.mkdir(parents=True, exist_ok=True)
+    previous_raw = previous_receipt.read_bytes() if previous_receipt else None
+    previous = json.loads(previous_raw) if previous_raw else None
     selected = OfficialSource()
     base = selected.prepared_path / 'native-conversion'
     inventory_path = base / 'all-assets/inventory.json'
@@ -57,7 +60,8 @@ def replace(work):
     historical_shader, = [r for r in json.loads(shader_receipt_raw)['outputs'] if r['path'] == SHADER and r['original_shader'] == 'Effect/Noise_Mask_Pro']
     shader_before = (ROOT / SHADER).read_bytes()
     shader_meta = (ROOT / (SHADER + '.meta')).read_bytes()
-    if not matching_hash(shader_before, historical_shader['sha256']):
+    if not matching_hash(shader_before, historical_shader['sha256']) and not (previous
+            and sha(shader_before) == previous['shader']['sha256'] and sha(shader_meta) == previous['shader']['meta_sha256']):
         raise ValueError('Shared map shader needs source-history recovery')
     shader_payload = (cache / current_shader['path']).read_bytes()
     if sha(shader_payload) != current_shader['sha256']:
@@ -84,6 +88,9 @@ def replace(work):
         raise ValueError('Shared map shader has concurrent edits')
     inputs = {inventory_path.relative_to(ROOT).as_posix():sha(inventory_raw), source_path.relative_to(ROOT).as_posix():sha(source_raw),
               cache_path.relative_to(ROOT).as_posix():sha(cache_raw), shader_receipt_path.relative_to(ROOT).as_posix():sha(shader_receipt_raw)}
+    if previous_receipt:
+        inputs[previous_receipt.relative_to(ROOT).as_posix()] = sha(previous_raw)
+    selected_paths = {r['path'] for r in previous['pending']} if previous else None
     for name in ('bind_current_map_entity_materials.py', 'synchronize_shader_program_config.py', 'replace_current_native_shaders.py',
                  'prepare_unity_profession_reward_sprites.py'):
         inputs['scripts/' + name] = sha((ROOT / 'scripts' / name).read_bytes())
@@ -97,7 +104,7 @@ def replace(work):
         outputs = {r['path']:r for r in json.loads(native_raw)['outputs']}
         originals = {(r['cab'].lower(), r['path_id']):r for r in json.loads(table_raw)['materials']}
         for row in json.loads(receipt_raw)['pending']:
-            if row['reason'].startswith('Replace changed current Material fields:'):
+            if row['reason'].startswith('Replace changed current Material fields:') and (selected_paths is None or row['path'] in selected_paths):
                 tasks[row['cab']].append(dict(map=number, old=originals[row['cab'], row['path_id']], output=outputs[row['path']]))
         inputs.update({p.relative_to(ROOT).as_posix():sha(raw) for p, raw in ((receipt, receipt_raw), (table, table_raw), (native_receipt, native_raw))})
     plans, pending = [], []
@@ -129,7 +136,9 @@ def replace(work):
                         current = obj.read_typetree()
                         old_floats = dict(original['fields']['m_SavedProperties']['m_Floats'])
                         new_floats = dict(current['m_SavedProperties']['m_Floats'])
-                        if len(new_floats) != len(current['m_SavedProperties']['m_Floats']) or set(new_floats) - set(old_floats) != {'_UseSoftDissolve', '_DissolveSoftness'}:
+                        if (len(new_floats) != len(current['m_SavedProperties']['m_Floats'])
+                                or set(new_floats) - set(old_floats) - {'_UseSoftDissolve', '_DissolveSoftness'}
+                                or set(old_floats) - set(new_floats)):
                             raise ValueError('Material has additional property changes')
                         adapted = copy.deepcopy(original['fields'])
                         adapted['m_SavedProperties']['m_Floats'] = current['m_SavedProperties']['m_Floats']
@@ -144,9 +153,18 @@ def replace(work):
                         if native['serializedVersion'] != 8 or native['m_SavedProperties']['serializedVersion'] != 3 or native['m_Shader'].get('guid') != shader_guid.decode():
                             raise ValueError('Material format or installed shader binding changed')
                         floats = native['m_SavedProperties']['m_Floats']
-                        if not isinstance(floats, dict) or set(floats) != set(old_floats) or any(struct.pack('<f', floats[k]) != struct.pack('<f', v) for k, v in old_floats.items()):
+                        if isinstance(floats, dict):
+                            float_values, sequence_style = floats, False
+                        elif isinstance(floats, list) and all(isinstance(item, dict) and len(item) == 1 for item in floats):
+                            float_values = {key:value for item in floats for key, value in item.items()}
+                            if len(float_values) != len(floats):
+                                raise ValueError('Duplicate native Material float property')
+                            sequence_style = True
+                        else:
+                            raise ValueError('Native float property format changed; validation required')
+                        if set(float_values) != set(old_floats) or any(struct.pack('<f', float_values[k]) != struct.pack('<f', v) for k, v in old_floats.items()):
                             raise ValueError('Native float projection differs from official source')
-                        native['m_SavedProperties']['m_Floats'] = new_floats
+                        native['m_SavedProperties']['m_Floats'] = [{key:value} for key, value in new_floats.items()] if sequence_style else new_floats
                         body = yaml.dump({'Material':native}, Dumper=Dumper, sort_keys=False, allow_unicode=True, width=1000000)
                         payload = ('%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!21 &2100000\n' + body).encode('utf8')
                         if b'\r\n' in before:
@@ -191,7 +209,7 @@ def replace(work):
                              source=shader_source, original_sha256=current_shader['source']['object_sha256'],
                              load_name=shader_name.decode(), programs_per_pass=len(new_domains[0][2])),
                  program_filter=dict(path=FILTER, committed_sha256=sha(staged_filter), configuration=configuration),
-                 replacement_policy='Existing native map Material format 8/saved-property version 3 only. Replace current official float-property data including soft-dissolve parameters, retain all other native fields, GUIDs and object references. Replace the already used shared Windows shader from its complete current DefaultPackage conversion, retaining its local alias and matching CGPROGRAM/pass/keyword container format. Synchronize exact program filter counts and totals while preserving other sessions\' edits. Same-format direct replacement without runtime validation; additional changes remain pending.')
+                 replacement_policy='Existing native map Material format 8/saved-property version 3 only. Replace current official float-property data including soft-dissolve parameters, preserving each existing dictionary or native singleton-map sequence representation. Retain all other native fields, GUIDs and object references. Replace or retain the already used shared Windows shader from its complete current DefaultPackage conversion, retaining its local alias and matching CGPROGRAM/pass/keyword container format. Synchronize exact program filter counts and totals while preserving other sessions\' edits. Same-format direct replacement without runtime validation; additional changes remain pending.')
     destination.write_text(json.dumps(proof, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
     print('Installed current map Material properties:', len(plans), 'pending:', len(pending), flush=True)
 
@@ -199,5 +217,6 @@ def replace(work):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--work', type=Path, required=True)
+    parser.add_argument('--previous', type=Path, help='Finish only the pending scope of a prior property replacement receipt')
     args = parser.parse_args()
-    replace(args.work)
+    replace(args.work, args.previous.resolve() if args.previous else None)
