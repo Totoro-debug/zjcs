@@ -35,6 +35,54 @@ def write_staged_assets(queue, folder):
     return outputs
 
 
+def verify_staged_asset_references(folder, outputs, script_bindings):
+    """Check native local/subasset references before installing a resource closure."""
+    from prepare_current_partner_native import documents
+    scripts = {row['pointer']['guid'] for row in script_bindings.values()}
+    assets, names = {}, {}
+    for relative, expected in outputs.items():
+        path = folder / relative
+        raw = path.read_bytes()
+        if sha(raw) != expected:
+            raise ValueError('Native reference validation input changed: ' + relative)
+        if relative.endswith('.meta'):
+            continue
+        key = guid(Path(str(path) + '.meta'))
+        if key in assets:
+            raise ValueError('Duplicate staged native asset GUID: ' + repr((names[key], relative, key)))
+        assets[key] = documents(raw.decode('utf8')) if raw.startswith(b'%YAML') else None
+        names[key] = relative
+    count = dict(assets=len(assets), yaml_assets=0, references=0)
+
+    def visit(value, local, address):
+        if isinstance(value, dict):
+            if set(value).issubset({'fileID', 'guid', 'type'}) and value.get('fileID'):
+                key, file_id = value.get('guid'), value['fileID']
+                count['references'] += 1
+                if not key:
+                    valid = file_id in local
+                elif key.startswith('0000000000000000'):
+                    valid = True  # Unity engine-owned resources.
+                elif key in scripts:
+                    valid = file_id == 11500000
+                else:
+                    valid = key in assets and (assets[key] is None or file_id in assets[key])
+                if not valid:
+                    raise ValueError('Unresolved native object reference at ' + address + ': ' + repr(value))
+            else:
+                for key, child in value.items():
+                    visit(child, local, address + '/' + str(key))
+        elif isinstance(value, list):
+            for index, child in enumerate(value):
+                visit(child, local, address + '/' + str(index))
+
+    for key, payload in assets.items():
+        if payload is not None:
+            count['yaml_assets'] += 1
+            visit(payload, payload, names[key])
+    return count
+
+
 def install_staged_assets(work, folder, outputs, destination, prefix, *, previous_outputs=None):
     for relative, expected in outputs.items():
         if sha((folder/relative).read_bytes()) != expected:

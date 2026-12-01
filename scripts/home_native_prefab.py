@@ -194,7 +194,7 @@ def verify_empty_controller(source, docs, root):
     return {root: 'controller', native_id: 'empty-state-machine'}
 
 
-def bind_prefab(binding, bundle, relative, name, scope, *, source_root=None, native_root_id=None, prepare_component=None, external_asset_types=()):
+def bind_prefab(binding, bundle, relative, name, scope, *, source_root=None, native_root_id=None, prepare_component=None, external_asset_types=(), register_root=False):
     if (source_root is None) != (native_root_id is None):
         raise ValueError('Subtree binding needs both original and native root identities')
     if source_root is None:
@@ -219,10 +219,26 @@ def bind_prefab(binding, bundle, relative, name, scope, *, source_root=None, nat
     binding.recovery.recover(name, binding.work / 'recovered', bundle=bundle,
         native_relative=relative, source_root=root, native_root_id=native_root)
     binding.recovery.finalize(); _, _, panel, _ = binding.recovery.outputs[-1]
+    pointer = dict(fileID=panel['root'], guid=hashlib.md5((scope + ':prefab:' + identity(root)).encode()).hexdigest(), type=3)
+    if register_root:
+        # External prefabs may refer back to a component in the owning prefab.
+        # Register every original object before traversing those dependencies.
+        if root.read(check_read=False).m_Component[0].component.deref().read(check_read=False).m_Father.path_id:
+            raise ValueError('Only a complete original prefab can register its native file identity')
+        source_guid = guid(Path(str(binding.native / relative) + '.meta'))
+        binding.redirects[source_guid] = pointer
+        binding.script_guids.add(pointer['guid'])
+        for key, file_id in panel['objectMap'].items():
+            mapped = dict(fileID=file_id, guid=pointer['guid'], type=3)
+            binding.original_refs[key] = mapped
+            if hasattr(binding, 'prefab_object_pointers'):
+                binding.prefab_object_pointers[key] = mapped
+        if hasattr(binding, 'prefab_references'):
+            binding.prefab_references[source_guid] = pointer['guid']
     if any(value['type'] not in ('MonoBehaviour', *external_asset_types) for value in panel['unresolved'].values()):
         raise ValueError('Resolve additional original native entity references: ' + name)
-    for key, pointer in panel['external'].items():
-        binding.objects[pointer['guid']] = binding.original(key)
+    for key, external_pointer in panel['external'].items():
+        binding.objects[external_pointer['guid']] = binding.original(key)
     for key, file_id in panel['objectMap'].items():
         owner = binding.original(key)
         binding.learn(binding.recovery.fields(owner), next(iter(panel['documents'][file_id].values())), owner)
@@ -244,7 +260,6 @@ def bind_prefab(binding, bundle, relative, name, scope, *, source_root=None, nat
         if isinstance(data, dict):
             updated = binding.replace(data); data.clear(); data.update(updated)
         index += 1
-    pointer = dict(fileID=panel['root'], guid=hashlib.md5((scope + ':prefab:' + identity(root)).encode()).hexdigest(), type=3)
     binding.queue.append((Path(name + '.prefab'), pointer['guid'], resolved))
     staged = binding.work / 'assets'; outputs = write_staged_assets(binding.queue, staged)
     return outputs, staged, pointer, dict(root=identity(root), objects=panel['objectMap'], scripts=panel['scripts'],
