@@ -11,6 +11,7 @@ namespace Zjcs.Offline.HomeHudUI
     public sealed class OfflineHomeDelegateTaskWorldData
     {
         readonly Dictionary<int, bool> publicDefaults;
+        readonly Dictionary<int, int> mapOrders;
         readonly Dictionary<int, int[]> regionIds;
         readonly Dictionary<(int map, int area), int> areaRegions = new Dictionary<(int, int), int>();
         readonly Dictionary<int, (int map, int[] areas)[]> monsters;
@@ -20,6 +21,7 @@ namespace Zjcs.Offline.HomeHudUI
             var data = JObject.Parse(json ?? throw new ArgumentNullException(nameof(json)));
             if ((string)data["manifest"] != "911_156995") throw new FormatException("Review the original delegate world source.");
             publicDefaults = ((JArray)data["worldMaps"]).Cast<JObject>().ToDictionary(row => (int)row["ClassId"], row => (bool)row["IsDefaultPublicMap"]);
+            mapOrders = ((JArray)data["worldMaps"]).Cast<JObject>().ToDictionary(row => (int)row["ClassId"], row => (int)row["Order"]);
             var regions = ((JArray)data["worldRegions"]).Cast<JObject>().ToArray();
             if (regions.GroupBy(row => ((int)row["ClassId"], (int)row["Region"])).Any(group => group.Count() != 1))
                 throw new FormatException("Duplicate original map-region identity.");
@@ -34,6 +36,7 @@ namespace Zjcs.Offline.HomeHudUI
 
         public IReadOnlyList<int> RegionIds(int mapClassId) => Array.AsReadOnly((int[])regionIds[mapClassId].Clone());
         public bool IsDefaultPublicMap(int mapClassId) => publicDefaults[mapClassId];
+        public int MapOrder(int mapClassId) => mapOrders[mapClassId];
         public int AreaToRegion(int mapClassId, int area) => areaRegions.TryGetValue((mapClassId, area), out int region) ? region : -1;
         public bool IsPublicRegion(OfflineWorldProgress world, int mapClassId, int region)
         {

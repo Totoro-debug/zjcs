@@ -30,7 +30,7 @@ public static partial class HomeDelegateTaskRuntimeValidation
             AudioListener.volume = 0;
             Check(Path.Combine(work, "isolated-saves"));
             File.WriteAllText(Path.Combine(work, "delegate-result.json"), new JObject {
-                ["passed"] = true, ["checks"] = checks, ["scope"] = "Delegate refresh profile transactions; fixture acquisition owners; no native UI acceptance"
+                ["passed"] = true, ["checks"] = checks, ["scope"] = "Delegate profile transactions and original qualification owners; detached eligibility probes; no native UI acceptance"
             }.ToString());
             Debug.Log("HOME_DELEGATE_PROFILE_TRANSACTIONS_PASSED " + checks);
             exit = 0;
@@ -51,6 +51,8 @@ public static partial class HomeDelegateTaskRuntimeValidation
         var profile = OfflineMainlineProgressSession.OpenCharacter(slots, "slot-1");
         var data = OfflineHomeDelegateTaskData.Load(Resources.Load<TextAsset>("Home/home-delegate-task-data").text);
         CheckWorld(profile, Resources.Load<TextAsset>("Home/home-delegate-task-data").text);
+        CheckMaterials(profile, Resources.Load<TextAsset>("Home/home-delegate-task-data").text,
+            Resources.Load<TextAsset>("Home/home-delegate-task-sources").text);
         Require(string.IsNullOrEmpty(profile.Save.Tasks.DelegateStateJson), "Select a fixture before its first delegate refresh");
         DateTime now = new DateTime(2026, 12, 1, 6, 0, 0, DateTimeKind.Local);
         bool unlocked = false, broken = false;

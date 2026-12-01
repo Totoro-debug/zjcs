@@ -263,8 +263,12 @@ def build():
         raw = encode(data)
         receipt = dict(manifest=apk.version, apk_sha256=apk.source.apk_sha256, inputs=inputs, tables=proofs,
                        agent_coverage=dict(nation_shop=membership),
+                       runtime_bindings={name: sha((ROOT / name).read_bytes()) for name in (
+                           'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskMaterialSources.cs',
+                           'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskEligibility.cs',
+                           'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskWorldData.cs')},
                        output=dict(path=OUTPUT.relative_to(ROOT).as_posix(), sha256=sha(raw)),
-                       scope='Exact sources for delegate material acquisition; all original source agents checked; real-player trading excluded by confirmed offline policy. Runtime eligibility and native navigation remain separate work.')
+                       scope='Exact sources for delegate material acquisition; all original source agents checked; real-player trading excluded by confirmed offline policy. Runtime qualification binds the original home rules and saved region state; native navigation remains separate work.')
         return raw, encode(receipt)
 
 

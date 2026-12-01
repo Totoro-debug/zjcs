@@ -8,7 +8,7 @@
 
 维护主线、委托、日常／每周和活动任务进度。
 
-委托已接入[固定来源定义与原文](../../assets/reference/home-delegate-task-data-source-manifest.json)、条件读取、按组抽取、每日刷新和共用角色存档事务；[材料来源](../../assets/reference/home-delegate-task-sources-source-manifest.json)已完成官方来源代理、商人位置及商品依赖核对。当前委托页仍为占位实现，正式基础等级与材料来源宿主、原生列表、进度、交付和领取尚未完成，不能以数据接入或存档检查认定委托可用。
+委托已完成[固定来源定义与原文](../../assets/reference/home-delegate-task-data-source-manifest.json)、按组抽取、每日刷新和共用角色存档事务；资格宿主已接入共用基础等级、功能门槛、实际公开区域与[材料来源](../../assets/reference/home-delegate-task-sources-source-manifest.json)，原始代理及商品依赖已核对。当前委托页仍为占位实现，原生列表、进度、交付和领取尚未完成，不能以资格与存档模块通过验证认定委托可用。
 
 ## 委托任务规则原文
 
