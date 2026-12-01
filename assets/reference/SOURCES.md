@@ -68,6 +68,8 @@
 
 [容器格式变化的着色器](current-changed-shader-formats-source-manifest.json)按当前完整 Windows 转换替换，保留原加载名称与 GUID；凭据分别登记原安装字节和 Git 字节，并核对实际材质、项目管线、Windows 程序编译及 Play Mode 渲染。验证范围以所用材质和状态为准。
 
+[时序与副本的格式变化项](current-remaining-changed-shaders-source-manifest.json)另记录实际时序材质的主通道画面、UI 特效材质的矩形裁剪与着色，以及当前全部 Windows 程序的编译结果。[既有着色器范围索引](current-existing-shaders-coverage-source-manifest.json)逐项连接上述替换与沿用凭据，仅覆盖原有选择，不代表其他资源类型已完成。
+
 [既有后处理程序的当前绑定](current-pipeline-shader-programs-source-manifest.json)仅沿用已经过引擎源码等价确认、且当前属性、所选通道状态及完整程序均未变化的 HLSL。其他子着色器新增的程序不扩大原有使用范围。
 
 [与当前完整转换一致的着色器](current-cached-shader-payloads-source-manifest.json)按完整 Windows 输出核对程序与 ShaderLab 声明，源对象引用对应当前转换输入；依赖素材保留各自来源。该批网格与着色器的[逐项来源索引](current-inline-native-objects-coverage-source-manifest.json)连接上述分批凭据，范围限于原有选择。
