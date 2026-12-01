@@ -70,8 +70,18 @@ class OfficialSource:
         for document in (code, archive):
             if document['manifest'] != self.version or document['apk_sha256'] != self.apk_sha256:
                 raise ValueError('Official code receipt belongs to a different source')
+        expected_code_hash = archive['input_receipt']['sha256']
+        code_hash_matches = expected_code_hash == hashlib.sha256(code_raw).hexdigest()
+        if not code_hash_matches and self.prepared_path == CACHE / 'current':
+            # Some cache relocation tools rewrote path strings inside the JSON.
+            # Accept that exact reversible substitution only when it reconstructs
+            # the original receipt's complete byte hash; never rewrite the cache.
+            active_prefix = (CACHE / 'current').relative_to(ROOT).as_posix() + '/'
+            prior_prefix = active_prefix + self.version + '/'
+            restored = code_raw.replace(active_prefix.encode(), prior_prefix.encode())
+            code_hash_matches = expected_code_hash == hashlib.sha256(restored).hexdigest()
         if (prepared_identity(archive['input_receipt']['path']) != code_path.relative_to(ROOT).as_posix()
-                or archive['input_receipt']['sha256'] != hashlib.sha256(code_raw).hexdigest()
+                or not code_hash_matches
                 or archive['assemblies'] != code['assemblies']):
             raise ValueError('Official decompilation and assembly receipts differ')
         records, owners = {}, {}

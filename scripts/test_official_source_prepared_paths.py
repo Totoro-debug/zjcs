@@ -99,6 +99,22 @@ class PreparedSourceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Decoded official assembly changed'):
             selected.verify_code_files([source])
 
+    def test_rewritten_receipt_paths_must_reconstruct_the_exact_original_hash(self):
+        source, _ = self.inputs('current-version', self.cache / 'current')
+        code = self.cache / 'current/code-manifest.json'
+        original = code.read_bytes().replace(b'"assemblies":',
+            b'"source": ".tools/source-packages/current/current-version/official-code/input", "assemblies":', 1)
+        code.write_bytes(original.replace(b'/current/current-version/', b'/current/'))
+        receipt = self.cache / 'current/client-decompilation-manifest.json'
+        archive = json.loads(receipt.read_bytes())
+        archive['input_receipt']['sha256'] = digest(original)
+        receipt.write_text(json.dumps(archive))
+        selected = official_source.OfficialSource()
+        self.assertIn(source.relative_to(self.root).as_posix(), selected.verify_code_files([source]))
+        code.write_bytes(code.read_bytes().replace(b'official-code/input', b'official-code/changed'))
+        with self.assertRaisesRegex(ValueError, 'decompilation and assembly receipts differ'):
+            selected.verify_code_files([source])
+
 
 if __name__ == '__main__':
     unittest.main()
