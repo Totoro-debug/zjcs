@@ -1,0 +1,370 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "generator": {
+    "path": "scripts/bind_current_existing_battle_audio.py",
+    "sha256": "5a89a73ae30ae298707fb27f8dcf67532b30b80412e2d3dac9818aef4a6eddd2"
+  },
+  "packages": {
+    "wwisebnk_assets_wwisedata_android_battle_sfx_01_pck.rawfile": {
+      "bundle": {
+        "name": "wwisebnk_assets_wwisedata_android_battle_sfx_01_pck.rawfile",
+        "hash": "6f27a34c6343361683b15e4612683ba0",
+        "size": 4858688,
+        "record_offset": 511,
+        "unity_crc": 0,
+        "file_crc": 234266702,
+        "encrypted": false,
+        "dependencies": [],
+        "tags": [
+          "Payd_Base"
+        ],
+        "file": "6f27a34c6343361683b15e4612683ba0.rawfile"
+      },
+      "source": {
+        "origin": "apk_zip",
+        "entry": "assets/yoo/WwiseBnk/6f27a34c6343361683b15e4612683ba0.rawfile",
+        "apkSha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb"
+      },
+      "sha256": "8f299ed0d5b48aac4c701773c271c4bf0b244eb6c120bda30ab18609cc3503d0",
+      "apkCheckedFirst": {
+        "entry": "assets/yoo/WwiseBnk/6f27a34c6343361683b15e4612683ba0.rawfile",
+        "packaged": true
+      },
+      "banks": [
+        {
+          "bankId": 2732888503,
+          "sha256": "9c77b8e774a80facbb126f817f8a1ddabb5ec2da7052f3c9db7fc4fa0dafba88"
+        }
+      ]
+    },
+    "wwisebnk_assets_wwisedata_android_battle_sfx_02_pck.rawfile": {
+      "bundle": {
+        "name": "wwisebnk_assets_wwisedata_android_battle_sfx_02_pck.rawfile",
+        "hash": "5b894906ff2c34fa43f410813f41fce5",
+        "size": 16766306,
+        "record_offset": 638,
+        "unity_crc": 0,
+        "file_crc": 3824732090,
+        "encrypted": false,
+        "dependencies": [],
+        "tags": [
+          "Payd_Base"
+        ],
+        "file": "5b894906ff2c34fa43f410813f41fce5.rawfile"
+      },
+      "source": {
+        "origin": "apk_zip",
+        "entry": "assets/yoo/WwiseBnk/5b894906ff2c34fa43f410813f41fce5.rawfile",
+        "apkSha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb"
+      },
+      "sha256": "1aa3192ebc6c0e6fd439f63a0eddfd20f77b3acb5a46d8052d278ae157c08461",
+      "apkCheckedFirst": {
+        "entry": "assets/yoo/WwiseBnk/5b894906ff2c34fa43f410813f41fce5.rawfile",
+        "packaged": true
+      },
+      "banks": [
+        {
+          "bankId": 2732888500,
+          "sha256": "9ecc28bc68ab1c71468ddb883bb4010e9f86777940ca444d774c7751eafd8623"
+        }
+      ]
+    },
+    "wwisebnk_assets_wwisedata_android_version_006_season_06_pck.rawfile": {
+      "bundle": {
+        "name": "wwisebnk_assets_wwisedata_android_version_006_season_06_pck.rawfile",
+        "hash": "8fe0950ea0dbdde7c91e08abc74d0a38",
+        "size": 28969714,
+        "record_offset": 15693,
+        "unity_crc": 0,
+        "file_crc": 2905949302,
+        "encrypted": false,
+        "dependencies": [],
+        "tags": [],
+        "file": "8fe0950ea0dbdde7c91e08abc74d0a38.rawfile"
+      },
+      "source": {
+        "origin": "apk_zip",
+        "entry": "assets/yoo/WwiseBnk/8fe0950ea0dbdde7c91e08abc74d0a38.rawfile",
+        "apkSha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb"
+      },
+      "sha256": "5967fc0bdd2a1394fbc7f159a70e351b5304174ecf90057b138df141b8fa330f",
+      "apkCheckedFirst": {
+        "entry": "assets/yoo/WwiseBnk/8fe0950ea0dbdde7c91e08abc74d0a38.rawfile",
+        "packaged": true
+      },
+      "banks": [
+        {
+          "bankId": 3516396205,
+          "sha256": "12ffb2769f4ac505352d648b0bbf65cdb5e90616baa49be11070921df02d4388"
+        }
+      ]
+    }
+  },
+  "modules": [
+    {
+      "conversion": {
+        "path": "assets/reference/battle-animation/movement-sounds-source-manifest.json",
+        "sha256": "b84a799e3ad83a3041e7d75d880f62d35abc3e63d944a88999baff1053c8cf4a"
+      },
+      "event_bindings": [
+        {
+          "id": 1458168852,
+          "name": "Move_3601_2",
+          "guid": "46B4BFB5-88CA-4CB4-9B0B-69E1DF9DD48A",
+          "action_id": 440354227,
+          "sound_id": 1017810893,
+          "media_id": 170252623,
+          "clip_resource": "Combat/Audio/Media/170252623",
+          "channels": 2,
+          "sample_rate": 44100,
+          "frames": 52920,
+          "sample_width": 2,
+          "pcm_sha256": "21267bd2109280e753a7c76eee0055d61ccf167df315087effb146270cf17ac7"
+        },
+        {
+          "id": 1458168855,
+          "name": "Move_3601_1",
+          "guid": "56A7F76F-6A5D-4DAD-9122-1E5AA52FF15F",
+          "action_id": 603124562,
+          "sound_id": 455401596,
+          "media_id": 1021015715,
+          "clip_resource": "Combat/Audio/Media/1021015715",
+          "channels": 2,
+          "sample_rate": 44100,
+          "frames": 26460,
+          "sample_width": 2,
+          "pcm_sha256": "fb0ed9e287d605980f8acc6f7dba919cbb76e03569d2ec4b548adf2da9ec831a"
+        },
+        {
+          "id": 2438087003,
+          "name": "skill_mon3709_4x4_15159_psv",
+          "guid": "9D62E0FB-ED3C-4F5A-85B3-25C99CD65228",
+          "action_id": 670318734,
+          "sound_id": 181527346,
+          "media_id": 1012853114,
+          "clip_resource": "Combat/Audio/Media/1012853114",
+          "channels": 2,
+          "sample_rate": 48000,
+          "frames": 96000,
+          "sample_width": 2,
+          "pcm_sha256": "78e64cb8093c71f488ef65427d4e63091ed51b0b507facc3d8144b38f54aa9f1"
+        },
+        {
+          "id": 3272567383,
+          "name": "Monster_3703_Move_1",
+          "guid": "569D48E8-6BBC-4386-BC8A-40549E4D8228",
+          "action_id": 879678089,
+          "sound_id": 963022932,
+          "media_id": 466647138,
+          "clip_resource": "Combat/Audio/Media/466647138",
+          "channels": 2,
+          "sample_rate": 44100,
+          "frames": 57891,
+          "sample_width": 2,
+          "pcm_sha256": "2ed641bcadec6900277b889190d2ed29d2e8078acbe317f9bce0f47e4feb8445"
+        },
+        {
+          "id": 3405789661,
+          "name": "Monster_3617_Move",
+          "guid": "EDBA4300-C8A1-431E-9FE3-F9F6C0457128",
+          "action_id": 100829976,
+          "sound_id": 470611146,
+          "media_id": 770560902,
+          "clip_resource": "Combat/Audio/Media/770560902",
+          "channels": 2,
+          "sample_rate": 44100,
+          "frames": 35280,
+          "sample_width": 2,
+          "pcm_sha256": "ec297c0ac908bc07becd386f8a71c202f2d2562b0a8a814f16815f118c52fde3"
+        }
+      ],
+      "media": [
+        {
+          "media_id": 170252623,
+          "wem_sha256": "711198164111b6f6975fc121789379ab67fe4d183e2f35ee564ffb054fd87f4d",
+          "sources": [
+            {
+              "package": "wwisebnk_assets_wwisedata_android_battle_sfx_01_pck.rawfile",
+              "bankId": 2732888503,
+              "offset": 742396,
+              "bytes": 14590,
+              "mediaId": 170252623,
+              "sha256": "711198164111b6f6975fc121789379ab67fe4d183e2f35ee564ffb054fd87f4d",
+              "prefetchFragment": false
+            }
+          ],
+          "output": "unity/Assets/Official/Combat/Audio/Resources/Combat/Audio/Media/170252623.wav"
+        },
+        {
+          "media_id": 1021015715,
+          "wem_sha256": "b8287a18eeb1a7f097ad260e4f421bda3fb65a1f233a892c780ac3b7ad6de600",
+          "sources": [
+            {
+              "package": "wwisebnk_assets_wwisedata_android_battle_sfx_01_pck.rawfile",
+              "bankId": 2732888503,
+              "offset": 4353724,
+              "bytes": 9315,
+              "mediaId": 1021015715,
+              "sha256": "b8287a18eeb1a7f097ad260e4f421bda3fb65a1f233a892c780ac3b7ad6de600",
+              "prefetchFragment": false
+            }
+          ],
+          "output": "unity/Assets/Official/Combat/Audio/Resources/Combat/Audio/Media/1021015715.wav"
+        },
+        {
+          "media_id": 1012853114,
+          "wem_sha256": "451e85ba766f3e734ce8db3d7ae3d02db16e47be0e11a3cd4b9f518297a3c560",
+          "sources": [
+            {
+              "package": "wwisebnk_assets_wwisedata_android_version_006_season_06_pck.rawfile",
+              "bankId": 3516396205,
+              "offset": 16900276,
+              "bytes": 29229,
+              "mediaId": 1012853114,
+              "sha256": "451e85ba766f3e734ce8db3d7ae3d02db16e47be0e11a3cd4b9f518297a3c560",
+              "prefetchFragment": false
+            }
+          ],
+          "output": "unity/Assets/Official/Combat/Audio/Resources/Combat/Audio/Media/1012853114.wav"
+        },
+        {
+          "media_id": 466647138,
+          "wem_sha256": "c9105039ea22ddaa9d88ff3e2e455a98c0344a495911ea1d6da70bd8187a1549",
+          "sources": [
+            {
+              "package": "wwisebnk_assets_wwisedata_android_battle_sfx_01_pck.rawfile",
+              "bankId": 2732888503,
+              "offset": 1950668,
+              "bytes": 18395,
+              "mediaId": 466647138,
+              "sha256": "c9105039ea22ddaa9d88ff3e2e455a98c0344a495911ea1d6da70bd8187a1549",
+              "prefetchFragment": false
+            }
+          ],
+          "output": "unity/Assets/Official/Combat/Audio/Resources/Combat/Audio/Media/466647138.wav"
+        },
+        {
+          "media_id": 770560902,
+          "wem_sha256": "9c68cd20f14274a5861f6a05c732583b92cd0a4d71ff40e4200c6fb038a60d4f",
+          "sources": [
+            {
+              "package": "wwisebnk_assets_wwisedata_android_battle_sfx_01_pck.rawfile",
+              "bankId": 2732888503,
+              "offset": 3140028,
+              "bytes": 13575,
+              "mediaId": 770560902,
+              "sha256": "9c68cd20f14274a5861f6a05c732583b92cd0a4d71ff40e4200c6fb038a60d4f",
+              "prefetchFragment": false
+            }
+          ],
+          "output": "unity/Assets/Official/Combat/Audio/Resources/Combat/Audio/Media/770560902.wav"
+        }
+      ],
+      "config": "unity/Assets/Game/Resources/Combat/Audio/movement.json"
+    },
+    {
+      "conversion": {
+        "path": "assets/reference/battle-animation/cast-assets-source-manifest.json",
+        "sha256": "b460331f6023d7aeb1929f0ba4862f4dbc856f94f65e31d8f3abfde9226a267b"
+      },
+      "event_bindings": [
+        {
+          "id": 3777790779,
+          "name": "Skill_10032",
+          "action_id": 909645507,
+          "sound_id": 859125564,
+          "media_id": 248412158,
+          "clip_resource": "Combat/Casts/Media/248412158",
+          "channels": 2,
+          "sample_rate": 48000,
+          "frames": 129600,
+          "sample_width": 2,
+          "pcm_sha256": "ae864e568833337e2aacfd2a1dcf8b0271335038051115eb718d4a92d3b2874c"
+        }
+      ],
+      "media": [
+        {
+          "media_id": 248412158,
+          "wem_sha256": "5a40270622d2c62a2b01eb3bcfb64fceea0c9a697343fca68ff8ec400d38f151",
+          "sources": [
+            {
+              "package": "wwisebnk_assets_wwisedata_android_battle_sfx_02_pck.rawfile",
+              "bankId": 2732888500,
+              "offset": 3752428,
+              "bytes": 41620,
+              "mediaId": 248412158,
+              "sha256": "5a40270622d2c62a2b01eb3bcfb64fceea0c9a697343fca68ff8ec400d38f151",
+              "prefetchFragment": false
+            }
+          ],
+          "output": "unity/Assets/Official/Combat/Casts/Resources/Combat/Casts/Media/248412158.wav"
+        }
+      ],
+      "config": "unity/Assets/Game/Resources/Combat/cast-audio.json"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Resources/Combat/Audio/movement.json",
+      "sha256": "49b475533c27e0edfb49aea9665dc356524fe837ee6e6f0851d8019c6b384bfb"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Audio/Resources/Combat/Audio/Media/170252623.wav",
+      "sha256": "e26832478d2fd275933fece2e0ad8aad74e39940e19d0237f33b835dfd47e9fd"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Audio/Resources/Combat/Audio/Media/170252623.wav.meta",
+      "sha256": "d5206a9d74aabca67108d07f3516182c0dc425aa38d3cf35db1b0f09a891f1b0"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Audio/Resources/Combat/Audio/Media/1021015715.wav",
+      "sha256": "56651d4d1a35058b367b59053d4cbfde4dd3535f51ebd2fcddb53583564e1edf"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Audio/Resources/Combat/Audio/Media/1021015715.wav.meta",
+      "sha256": "54145863733838a6fa5c698c5d03ce2f72b90e51d7b20297e9d83e67abdcc250"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Audio/Resources/Combat/Audio/Media/1012853114.wav",
+      "sha256": "17eab2d2bacb309e0cfa5c83bf47da610d63991d4702e8907cc8872e77e2d842"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Audio/Resources/Combat/Audio/Media/1012853114.wav.meta",
+      "sha256": "a2004a9c4cb81c27a166c25ed5dda2091b18e26a8632a77b6a8e0c904839c94c"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Audio/Resources/Combat/Audio/Media/466647138.wav",
+      "sha256": "924f8d898fd7749ec680678eebb0e3ab0f9f46deefbadada2acc3129801e5c13"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Audio/Resources/Combat/Audio/Media/466647138.wav.meta",
+      "sha256": "dab2d0a4d07d2ef3ebb3da44ee2d95e1a80dc5f7360db3b6034638fbdb56de12"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Audio/Resources/Combat/Audio/Media/770560902.wav",
+      "sha256": "8561eba54fb496788eb6d5add8513b77c4696669e5418f42562b29697d11c680"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Audio/Resources/Combat/Audio/Media/770560902.wav.meta",
+      "sha256": "2972a28547bd8cc508c4b03a6f79cb614a5b7bd1a14eef0cd5caeeb55f48bd9d"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Combat/cast-audio.json",
+      "sha256": "7b32d415ff6aeab1a521cdd834fbef138c229c1cd17ba29345aab8c261a7b712"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Casts/Resources/Combat/Casts/Media/248412158.wav",
+      "sha256": "473a6ec5e7f751acdd589941418d6ceb6248bfe30c7848b367b537deee394fd4"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Casts/Resources/Combat/Casts/Media/248412158.wav.meta",
+      "sha256": "eb6e50881459ab3db728b47490c0057db41ecabf8295490c0a63443e23503709"
+    }
+  ],
+  "format_comparison": {
+    "complete_original_media_byte_identical": true,
+    "pcm_and_importers_preserved": true
+  },
+  "operation": "Current event/action/sound/media identities cover the existing battle samples. Identical complete WEM bytes reuse historical unnormalized PCM conversions. Only audio configuration manifest values change; gameplay graph and mixer rules retain separate provenance."
+}

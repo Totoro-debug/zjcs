@@ -56,6 +56,8 @@ APK 内置资源与在线更新资源分别使用对应的程序集解析；在�
 
 既有原生界面音效按[当前音频来源](../assets/reference/current-existing-native-audio-source-manifest.json)维护转换载荷与模块隔离后的加载身份，共用绑定约定见[官方来源](../assets/reference/SOURCES.md)。
 
+既有战斗 PCM 样本按[当前战斗音频来源](../assets/reference/battle-animation/current-existing-battle-audio-source-manifest.json)维护媒体与事件身份；战斗声音包及混音规则继续使用各自来源凭据。
+
 既有原生动画按[当前动画来源](../assets/reference/current-native-animation-assets-source-manifest.json)保留格式、GUID 和加载键。相同原始内容须核对实际对象引用；场景内编号变化时，须证明差异仅为已解析的对象引用编号，并核对当前脚本类型与本地 GUID。变化片段可按已用对象独立导出。编译后仅留哈希的曲线路径，须由当前控制器及其 Animator 所属层级恢复实际名称，不把转换器占位名称当作官方层级。
 
 ## Spine 角色动画迁移决策
