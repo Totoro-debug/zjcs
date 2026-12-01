@@ -30,6 +30,8 @@ namespace Zjcs.Offline.HomeHudUI
         readonly JObject settings;
         readonly Dictionary<string, string> texts;
         public IReadOnlyList<TaskConfig> Tasks { get; }
+        public string RuleTitleKey { get; }
+        public IReadOnlyList<string> RuleTipKeys { get; }
         public int InitialCompleteCount => (int)settings["DelegateTaskInitCompleteCount"];
         public int RefreshCount => (int)settings["DelegateTaskRefreshCount"];
         public int MaximumCount => (int)settings["DelegateTaskMaxCount"];
@@ -52,6 +54,15 @@ namespace Zjcs.Offline.HomeHudUI
             foreach (var task in Tasks)
                 if (!texts.ContainsKey(task.TitleKey) || !texts.ContainsKey(task.ProgressKey))
                     throw new FormatException("Original delegate title or progress text is missing: " + task.ClassId);
+            var ruleRows = ((JArray)data["ruleTips"]).Cast<JObject>().OrderBy(row => (int)row["Order"]).ToArray();
+            if (ruleRows.Length < 2 || ruleRows.Any(row => (string)row["RuleKey"] != "CommissionTaskRule" || (int)row["Order"] < 0)
+                || (int)ruleRows[0]["Order"] != 0 || ruleRows.GroupBy(row => (int)row["Order"]).Any(group => group.Count() != 1))
+                throw new FormatException("Original delegate rule title or body order is invalid.");
+            var ruleKeys = ruleRows.Select(row => $"rule_tip_CommissionTaskRule_{(int)row["Order"]}").ToArray();
+            if (ruleKeys.Any(key => !texts.ContainsKey(key)))
+                throw new FormatException("Original delegate rule text is missing.");
+            RuleTitleKey = ruleKeys[0];
+            RuleTipKeys = Array.AsReadOnly(ruleKeys.Skip(1).ToArray());
             conditions = ((JArray)data["conditions"]).Cast<JObject>().ToDictionary(row => (int)row["ClassId"]);
             var rewardRows = ((JArray)data["rewardRules"]).Cast<JObject>().ToArray();
             if (rewardRows.GroupBy(row => ((int)row["Id"], (int)row["Order"])).Any(group => group.Count() != 1))

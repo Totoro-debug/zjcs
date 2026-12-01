@@ -22,8 +22,12 @@ public static class DelegateCheck
         ["manifest"] = "911_156995", ["tasks"] = new JArray(Task(10, 5), Task(11, 5, false), Task(12, 5), Task(20, 7)),
         ["conditions"] = new JArray(new JObject { ["ClassId"] = 1, ["Condition"] = new JObject { ["_type"] = "NoneCondition" } }),
         ["rewardRules"] = new JArray(), ["levelNumbers"] = new JArray(),
+        ["ruleTips"] = new JArray(new JObject { ["RuleKey"] = "CommissionTaskRule", ["Order"] = 1 },
+            new JObject { ["RuleKey"] = "CommissionTaskRule", ["Order"] = 0 }),
         ["texts"] = new JArray(new[] { 10, 11, 12, 20 }.SelectMany(id => new[] { "title", "progress" }
-            .Select(suffix => new JObject { ["key"] = $"task_{id}_{suffix}", ["text"] = "Original " + suffix }))),
+            .Select(suffix => new JObject { ["key"] = $"task_{id}_{suffix}", ["text"] = "Original " + suffix }))
+            .Concat(new[] { 0, 1 }.Select(order => new JObject {
+                ["key"] = $"rule_tip_CommissionTaskRule_{order}", ["text"] = "Original rule " + order }))),
         ["taskSettings"] = new JObject {
             ["DelegateTaskInitCompleteCount"] = 4, ["DelegateTaskRefreshCount"] = 10,
             ["DelegateTaskMaxCount"] = 100, ["DelegateTaskAddCountItemId"] = 117,
@@ -72,6 +76,18 @@ public static class DelegateCheck
                 && actual.Text(task.ProgressKey) == expectedTexts[task.ProgressKey]),
             "Every original delegate title and progress description retains its official text");
         invalid = Fixture(); ((JArray)invalid["texts"]).RemoveAt(0);
+        Throws<FormatException>(() => OfflineHomeDelegateTaskData.Load(invalid.ToString()));
+        Require(data.RuleTitleKey == "rule_tip_CommissionTaskRule_0"
+            && data.RuleTipKeys.SequenceEqual(new[] { "rule_tip_CommissionTaskRule_1" }),
+            "Rule title and body follow original order independently of serialization order");
+        Require(actual.RuleTipKeys.Count == 6 && actual.Text(actual.RuleTitleKey) == expectedTexts[actual.RuleTitleKey]
+            && actual.RuleTipKeys.All(key => actual.Text(key) == expectedTexts[key]),
+            "Every original commission rule and unresolved language placeholder is preserved");
+        invalid = Fixture(); ((JArray)invalid["texts"]).RemoveAt(((JArray)invalid["texts"]).Count - 1);
+        Throws<FormatException>(() => OfflineHomeDelegateTaskData.Load(invalid.ToString()));
+        invalid = Fixture(); invalid["ruleTips"][0]["Order"] = 0;
+        Throws<FormatException>(() => OfflineHomeDelegateTaskData.Load(invalid.ToString()));
+        invalid = Fixture(); ((JArray)invalid["ruleTips"]).RemoveAt(1);
         Throws<FormatException>(() => OfflineHomeDelegateTaskData.Load(invalid.ToString()));
         CheckDailyRecord();
         CheckAcquisition(data, actual);

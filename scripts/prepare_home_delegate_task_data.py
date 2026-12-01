@@ -16,7 +16,7 @@ from prepare_home_mainline_task_data import read_texts
 
 OUTPUT = ROOT / 'unity/Assets/Game/Resources/Home/home-delegate-task-data.json'
 RECEIPT = ROOT / 'assets/reference/home-delegate-task-data-source-manifest.json'
-TABLES = {'task', 'game_settings', 'conditions', 'reward_rule', 'level_number'}
+TABLES = {'task', 'game_settings', 'conditions', 'reward_rule', 'level_number', 'rule_tip'}
 
 
 def digest(raw):
@@ -120,7 +120,13 @@ def build():
             raise ValueError('The selected source has no delegate definitions')
         data = dependencies(tasks, tables['conditions'], tables['reward_rule'], tables['level_number'])
         data.update(manifest=apk.version, taskSettings=tables['game_settings']['TaskSettings'])
+        tips = sorted((row for row in tables['rule_tip'] if row['RuleKey'] == 'CommissionTaskRule'),
+                      key=lambda row: row['Order'])
+        if not tips or tips[0]['Order'] != 0 or len({row['Order'] for row in tips}) != len(tips):
+            raise ValueError('Original commission rules have no unique title and body order')
+        data['ruleTips'] = tips
         keys = {f'task_{row["ClassId"]}_{suffix}' for row in tasks for suffix in ('title', 'progress')}
+        keys.update(f'rule_tip_{row["RuleKey"]}_{row["Order"]}' for row in tips)
         texts, language = {}, {}
         for name in ('wwisebnk_assets_launch_config_binary_language_zh_cn_text_g_bytes.rawfile',
                      'wwisebnk_assets_config_binary_language_zh_cn_text_g_bytes.rawfile'):
@@ -140,7 +146,7 @@ def build():
             sources.append(path)
         sources.extend(code / 'common-source/Common' / name for name in (
             'TaskInfoParser.cs', 'TaskInfoUtils.cs', 'LanguageUtils.cs', 'RewardRuleInfoParser.cs', 'LevelNumberParser.cs',
-            'PlayerTaskRecordData.cs', 'PlayerTaskRecordDataWrap.cs'))
+            'PlayerTaskRecordData.cs', 'PlayerTaskRecordDataWrap.cs', 'RuleTipInfoParser.cs', 'TaskRefreshUtils.cs'))
         provenance = apk.source.verify_code_files(sources)
         metadata = code / 'global-metadata.dat'
         code_receipt = json.loads((apk.source.prepared_path / 'code-manifest.json').read_bytes())
