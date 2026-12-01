@@ -18,6 +18,8 @@
 
 既有角色控制器片段的补充绑定见[共用动画来源](../../assets/reference/battle-animation/current-common-animations-source-manifest.json)与[模板动画来源](../../assets/reference/battle-animation/current-template-animations-source-manifest.json)，范围以其输出记录为准。
 
+既有角色战斗控制器按当前原生来源绑定，保留对象 GUID、序列化布局及既有片段加载入口；见[角色控制器来源](../../assets/reference/battle-animation/current-game-controllers-source-manifest.json)。
+
 ## 自定义实现
 
 自由转职生成三组方案后取消不消耗转职石，最终确认才扣：免费方案零个、非免费一个。免费间隔沿原 168 小时，生成免费方案时推进，放弃不重置；费用、方案、职业和奖励同笔保存。
