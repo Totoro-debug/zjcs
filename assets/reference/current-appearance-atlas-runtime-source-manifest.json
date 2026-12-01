@@ -1,0 +1,100 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "official_sources": {
+    ".tools/source-packages/current/911_156995/code-manifest.json": "a47317188c8d1f947b56ff1af73b4cd811a079860799915cf9103603afc200e9",
+    ".tools/source-packages/current/911_156995/client-decompilation-manifest.json": "d18ccfe361df375cbea9f8e44a40f67e76bf0b0af3e49533376b21d6aa95e9d5",
+    ".tools/source-packages/current/911_156995/official-code/client-source/AppearanceSystem.Runtime/AppearanceAtlasAsset.cs": "3d91c2ec4aa286301852fd794d4612d8ce0cd292c02f7d77170a0dda00547140",
+    ".tools/source-packages/current/911_156995/official-code/framework-source/ResourceAssetProxy.cs": "ecc6fbd1244461ed6df05906cd50dedd29aa3ed0d901bc9c7631bacfa44ac29b",
+    ".tools/source-packages/current/911_156995/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/911_156995/official-code/managed/decoded/Framework.dll": "d6e7c0150c87e4e659ab882444e0be87e38c5cb29e2020c4a19742f2ea23bc13"
+  },
+  "originals": [
+    {
+      "path": ".tools/source-packages/current/911_156995/official-code/client-source/AppearanceSystem.Runtime/AppearanceAtlasAsset.cs",
+      "sha256": "3d91c2ec4aa286301852fd794d4612d8ce0cd292c02f7d77170a0dda00547140"
+    },
+    {
+      "path": ".tools/source-packages/current/911_156995/official-code/framework-source/ResourceAssetProxy.cs",
+      "sha256": "ecc6fbd1244461ed6df05906cd50dedd29aa3ed0d901bc9c7631bacfa44ac29b"
+    }
+  ],
+  "generator": {
+    "path": "scripts/prepare_current_appearance_atlas_runtime.py",
+    "sha256": "fdd29b00d14d55f1d70a2b0259d8edaaf2ca43e1dc99916a7f208e02e56b6262"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Runtime/Official/AppearanceAtlasAssets.meta",
+      "sha256": "936536a969c650491b878313985ba00cdb0141e33f09a4f2cae7b7289c9e76c5"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/AppearanceAtlasAssets/AppearanceAtlasAsset.cs",
+      "sha256": "62b4b8433aca8bef1517a4cdb917fc32094c60d3ec57cf20e39af185143433c5"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/AppearanceAtlasAssets/AppearanceAtlasAsset.cs.meta",
+      "sha256": "860013af8da377423508cafb79f93649a14f5918003fc077b28e4652ea37b062"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/AppearanceAtlasAssets/BoundResourceAssetProxy.cs",
+      "sha256": "72b53b760f79c2cb4b94ec36c198ed52bdf1cbae6ddd652824de099a2faedd55"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/AppearanceAtlasAssets/BoundResourceAssetProxy.cs.meta",
+      "sha256": "b3e07ed3dae36957a683b999b9c0821d03b41a9652d1f3caaf3c45d56f188234"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/AppearanceAtlasAssets/Zjcs.Official.AppearanceAtlasAssets.asmdef",
+      "sha256": "c32aa38b41c502b12e4ae076e25eed9978cad6395f79cc444cf67b21d0dffce2"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/AppearanceAtlasAssets/Zjcs.Official.AppearanceAtlasAssets.asmdef.meta",
+      "sha256": "bc364e0b410550436be2eb94efa3ccedc86c42dbbbcba381a49b4abaaf6ed14b"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/NativeSpine/NativeAppearanceAtlasAsset.cs",
+      "sha256": "b158f74bb429e300a7d7cd670a9cde7eaa4cbda9a623d97fc843f6baef734a2d"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/NativeSpine/NativeAppearanceAtlasAsset.cs.meta",
+      "sha256": "20054d8b34846a1d9bacaf982fbf011c872fdc36bd6a36681695d7da71074e11"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/NativeSpine/Zjcs.Offline.NativeSpine.asmdef",
+      "sha256": "277046136b9ab74b2d31d233a45e8f4882556662ba2300df37a9c1a5e37f15f1"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/NativeSpine/Zjcs.Offline.NativeSpine.asmdef.meta",
+      "sha256": "7231c4338ddce34eb7c92289b8f9661ffe4587b7a6371db24a8df2e71e8f7d75"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/HomeHudUI/ResourceAssetProxy.cs",
+      "sha256": "8be26b32ca9302e54bd35b8245f9289d65addf289648cefb1902c9ab5a670c07"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/HomeHudUI/ResourceAssetProxy.cs.meta",
+      "sha256": "a8a5d41b57c07efd2b89a57fa99a2fe05c98e15bdf48cb97d2003dcbf3d710a9"
+    }
+  ],
+  "shared_proxy_verified_methods": [
+    "public override T Load()",
+    "public override void LoadAsync(",
+    "public override void Unload()",
+    "private void HandleCompleted("
+  ],
+  "operation": "Keep the official lazy atlas source, property delegation and Clear bodies. Reuse the migrated framework ResourceAssetProxy for requests/cache/completion. The local subclass binds its exact source atlas; an explicitly assigned scene container keeps its original lookup priority.",
+  "runtime_validation": {
+    "passed": true,
+    "checks": 19,
+    "fixture": {
+      "path": "scripts/fixtures/current_appearance_atlas_validation.cs",
+      "sha256": "1f9662dd9882885f72c2355075070dc7e97ce624060918f18372e79062e5785c"
+    },
+    "staging": {
+      "path": "scripts/prepare_current_appearance_atlas_validation.py",
+      "sha256": "76011c47f21fb8c83474049578a43713f1cc2a9b46004959179e4ae886d8c66b"
+    },
+    "scope": "Unity import/compilation and original lazy loading, property delegation, Clear, destroyed-source reload, scene-container priority and local-binding serialization. Production weapon rendering is validated by the owning resource replacement."
+  }
+}

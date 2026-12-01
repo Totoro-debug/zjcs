@@ -25,3 +25,5 @@
 复用角色的[行囊](../../character/inventory.md)及其事务，不复制物品。修复与装潢见[建筑管理](management.md)。
 
 武器架读取角色外观，不另存或复制装备。外观控制器通过共用 Spine 适配层使用原始骨骼、皮肤、动画与材质；纹理 GUID 映射到本地资源，沿用原始按需请求和引用释放。
+
+新版外观图集沿[官方 Atlas 代理](../../../assets/reference/current-appearance-atlas-runtime-source-manifest.json)按原始 GUID 懒加载并转发图集、材质和清理操作，共用资源代理的缓存及场景作用域。单机适配显式绑定对应的本地图集。

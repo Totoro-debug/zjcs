@@ -13,7 +13,7 @@ public class ResourceAssetProxy<T> : Zjcs.Official.ProfessionUI.AssetProxyBase<T
 
 	private Action<T> mCompletedCallback;
 
-	private IHomeHudResourceLoader ResourceLoader => HomeHudResourceScope.Resolve(ContainerSource);
+	protected virtual IHomeHudResourceLoader ResourceLoader => HomeHudResourceScope.Resolve(ContainerSource);
 
 	public override T Load()
 	{
