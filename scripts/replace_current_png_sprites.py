@@ -88,6 +88,12 @@ def replace(work, destination, selected, *, accept_committed_inputs=False):
                     matches = [name for name in local if name in selected and name.endswith('/' + leaf)]
                     if not matches:
                         matches = [name for name in known if name.endswith('/' + suffix)]
+                    if not matches and receipt.startswith('unity/Assets/'):
+                        # Early map tables retain the Godot URI while placing
+                        # the extracted PNG in their own Unity Sprites folder.
+                        local_target = (Path(receipt).parent / 'Sprites' / leaf).as_posix()
+                        if local_target in selected:
+                            matches = [local_target]
                 if len(matches) != 1:
                     continue
                 name = matches[0]

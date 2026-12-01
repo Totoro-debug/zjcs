@@ -38,6 +38,8 @@
 
 [其他既有 PNG 的当前绑定](current-remaining-pngs-source-manifest.json)同时保留历史输出哈希与实际安装载荷哈希；历史哈希不同的已提交图片作为独立输入快照，不改写原来源凭据。对应目录的同步见[补充图片配置绑定](current-remaining-png-bindings-source-manifest.json)。
 
+仍保留早期逻辑 URI 的本地图像通过[早期图片路径绑定](current-early-map-png-source-manifest.json)对应到原模块的既有 Sprites 目录；逻辑加载键与当前载荷哈希分别保留。
+
 [既有原生纹理的当前绑定](current-retained-texture-assets-source-manifest.json)仅覆盖 `outputs` 中的同格式载荷；`pending` 保留身份或格式差异，不属于已替换范围。
 
 [保留编辑器零值字段的补充绑定](current-editor-texture-assets-source-manifest.json)仅保留旧导出中的已知默认字段，使当前官方纹理载荷沿用既有序列化布局；实际纹理格式不一致的条目仍须转换和验证。

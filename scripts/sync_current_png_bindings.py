@@ -50,7 +50,7 @@ def sync(receipts, work, destination, *, only_configs=None):
                     ppu=value.m_PixelsToUnits,
                     pivot=[value.m_Pivot.x * row['width'], value.m_Pivot.y * row['height']],
                     normalized_pivot=[value.m_Pivot.x, value.m_Pivot.y])
-                definitions[name] = dict(fields=fields, sha256=row['sha256'], previous_sha256=row['previous_sha256'],
+                definitions[name] = dict(path=name, fields=fields, sha256=row['sha256'], previous_sha256=row['previous_sha256'],
                                          historical_output_sha256=row.get('historical_output_sha256'))
                 for alias in (name, 'res://' + name, name.removeprefix('unity/')):
                     aliases[alias] = name
@@ -108,7 +108,15 @@ def sync(receipts, work, destination, *, only_configs=None):
                             fields.update({key: binding['fields'][key] for key in ('width', 'height')})
                         if 'sha256' in value:
                             if value['sha256'] not in (binding['previous_sha256'], binding['sha256'], binding['historical_output_sha256']):
-                                raise ValueError('Sprite catalogue hash differs from its PNG: ' + name + location)
+                                # Legacy resource names retain the original PNG
+                                # digest after subsequent committed conversions.
+                                # It is a stable load key, not the current byte hash.
+                                digest = value['sha256']
+                                stem = Path(binding['path']).stem
+                                if (not isinstance(digest, str) or len(digest) != 64
+                                        or not all(c in '0123456789abcdef' for c in digest)
+                                        or not (stem.endswith('-' + digest[:10]) or stem.endswith('_' + digest))):
+                                    raise ValueError('Sprite catalogue hash differs from its PNG: ' + name + location)
                             fields['sha256'] = binding['sha256']
                 edited = []
                 for key, item in fields.items():
