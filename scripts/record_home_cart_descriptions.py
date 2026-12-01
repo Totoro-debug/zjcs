@@ -15,7 +15,8 @@ def sha(path):
 def build():
     source = OfficialSource()
     rules = {"rule_tip_CartRule_" + str(index) for index in range(6)}
-    keys = rules | {"item_4011_desc"}
+    required = rules | {"item_unrepair_desc_Cart"}
+    keys = required | {"item_4011_desc"}
     texts, language = {}, {}
     with Apk.current() as apk:
         if apk.version != source.version:
@@ -25,7 +26,7 @@ def build():
             verified = apk.reader.read("WwiseBnk", name)
             texts.update(read_texts(verified.data, keys))
             language[name] = dict(source=dict(verified.provenance), payload_sha256=sha_bytes(verified.data))
-    if not rules.issubset(texts) or not all(texts[key] for key in rules):
+    if not required.issubset(texts) or not all(texts[key] for key in required):
         raise ValueError("Selected original Cart rules are incomplete")
     inputs = (Path(__file__), ROOT / "official-source.json", ROOT / "scripts/official_apk.py",
               ROOT / "scripts/official_bundle_reader.py", ROOT / "scripts/official_source.py",
