@@ -37,6 +37,23 @@ def retain_editor_defaults(previous, payload):
     return payload
 
 
+def retain_version_layout(previous, payload):
+    """Keep the installed spelling of converter-supplied serialization versions."""
+    if not re.search(rb'(?m)^  serializedVersion:', previous):
+        payload = re.sub(rb'(?m)^  serializedVersion: 2\n', b'', payload)
+    for field in (b'm_TextureSettings', b'm_StreamData'):
+        pattern = rb'(?m)^  ' + field + rb':[^\n]*(?:\n    [^\n]*)*'
+        old = re.search(pattern, previous)
+        if old is None or b'serializedVersion:' in old[0]:
+            continue
+        def remove(match):
+            block = re.sub(rb', serializedVersion: 2(?=[,}])', b'', match[0])
+            block = re.sub(rb'serializedVersion: 2, ', b'', block)
+            return re.sub(rb'\n    serializedVersion: 2(?=\n|$)', b'', block)
+        payload = re.sub(pattern, remove, payload)
+    return payload
+
+
 def replace(receipt_paths, work, destination, *, only_paths=None):
     work = work.resolve()
     if work == validation_root() or not work.is_relative_to(validation_root()):
@@ -143,6 +160,7 @@ def replace(receipt_paths, work, destination, *, only_paths=None):
             if count != 1:
                 raise ValueError('Expected one converted Texture2D: ' + name)
             payload = retain_editor_defaults(old, payload)
+            payload = retain_version_layout(old, payload)
             if serialization_format(old) != serialization_format(payload):
                 pending.append(dict(path=name, reason='Serialization format changed; module validation required'))
                 continue

@@ -34,6 +34,8 @@
 
 [保留编辑器零值字段的补充绑定](current-editor-texture-assets-source-manifest.json)仅保留旧导出中的已知默认字段，使当前官方纹理载荷沿用既有序列化布局；实际纹理格式不一致的条目仍须转换和验证。
 
+[保留序列化版本字段布局的补充绑定](current-version-layout-texture-assets-source-manifest.json)覆盖既有职业角色及武器占位纹理；省略或显式写出的转换器版本字段沿用安装格式，纹理内容仍取自当前官方来源。
+
 主城任务奖励的[图片](current-home-task-reward-images-source-manifest.json)与[附属图片](current-home-task-reward-attachments-source-manifest.json)，以及[战斗关卡状态图片](battle-hud/current-stage-status-images-source-manifest.json)，仅绑定既有图片与实际引用的图集依赖；保持原有序列化格式和加载身份，其他资源仍保留各自来源凭据。
 
 [相同载荷的当前来源绑定](current-identical-native-assets-source-manifest.json)及其[补充绑定](current-identical-native-assets-additional-source-manifest.json)仅覆盖完整官方 bundle 的 MD5、SHA-256 以及现有转换输出、元数据均保持一致的资源；这些载荷无需重复复制。变化的输入和已修改输出另行迁移，不能据此认定整个模块完成。
