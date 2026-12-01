@@ -21,6 +21,8 @@ namespace Zjcs.Presentation.Home
         private HomeTutorialRunner initialTutorialRunner;
         private HomeStoryDialogAssets initialStoryAssets;
         private JObject initialStorySource;
+        internal bool InitialNativeEquipmentFlowActive => initialTutorialRunner != null
+            && !initialTutorialRunner.IsGuideCompleted("FirstEnterMap");
 
         private void InitializeInitialMainline()
         {

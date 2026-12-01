@@ -26,12 +26,24 @@ class EquipmentResources(ControlResources):
     def asset_guid(self, source_guid):
         return token(source_guid)
 
+    def load(self, source_guid):
+        pointer = super().load(source_guid)
+        if pointer.get('guid'):
+            self.script_guids.add(pointer['guid'])
+        return pointer
+
     def register_scripts(self):
         super().register_scripts()
         runtime = ROOT / 'unity/Assets/Game/Runtime'
         for name in ('CharacterPanelEquipListPanel', 'CharacterPanelEquipListPanelItem', 'LoopScrollRecyclable'):
             register_script(self, name, runtime / 'Official/EquipmentUI' / (name + '.cs'))
         register_script(self, 'StoryNodeRegister', runtime / 'Official/StoryNodes/StoryNodeRegister.cs')
+        register_script(self, 'PopupWindowSound', runtime / 'Official/WorldUI/WorldPopupWindowSound.cs')
+
+    def replace(self, value):
+        if isinstance(value, dict) and value.get('guid') in getattr(self, 'audio_guid_remap', {}):
+            return dict(value, guid=self.audio_guid_remap[value['guid']])
+        return super().replace(value)
 
 
 def stage(work):
@@ -80,6 +92,13 @@ def stage(work):
             if changes:
                 restored.append(dict(original=row['original'], fields=changes))
             fields['m_Script'] = binding.scripts['.'.join(filter(None, (row['namespace'], row['type'])))]
+            if row['type'] == 'PopupWindowSound':
+                owner = binding.original(row['original'])
+                original = recovery.fields(owner)
+                for key in ('ShowSound', 'HideSound'):
+                    fields[key] = binding.sound(original[key], owner)
+                    if fields[key].get('guid'):
+                        binding.script_guids.add(fields[key]['guid'])
         converted[record['name']] = binding.replace(docs)
         proofs.append(dict(record, restorations=restored))
     cursor = 0
@@ -88,6 +107,14 @@ def stage(work):
         cursor += 1
         if isinstance(item, dict):
             binding.replace(item)
+    queued = {asset_guid for _, asset_guid, _ in binding.queue}
+    for relative, (asset_guid, raw) in binding.audio_outputs.items():
+        if asset_guid not in queued:
+            binding.queue.append((relative, asset_guid, raw))
+            queued.add(asset_guid)
+    binding.audio_guid_remap = {asset_guid: token('audio:' + asset_guid)
+        for asset_guid, _ in binding.audio_outputs.values()}
+    binding.script_guids.update(binding.audio_guid_remap.values())
     folder = work / 'current-equipment-list'
     outputs = []
 
@@ -99,14 +126,18 @@ def stage(work):
 
     for name, docs in converted.items():
         relative = 'unity/Assets/Game/Resources/Equipment/UI/' + name + '.prefab'
-        write(relative, native_bytes(docs))
+        write(relative, native_bytes(binding.replace(docs)))
         write(relative + '.meta', ('fileFormatVersion: 2\nguid: ' + token(name) + '\nPrefabImporter:\n  externalObjects: {}\n').encode())
     for relative, asset_guid, item in binding.queue:
         raw = native_bytes(binding.replace(item)) if isinstance(item, dict) else item
         target = 'unity/Assets/Official/Equipment/NativeList/' + relative.as_posix()
         write(target, raw)
-        importer = 'ShaderImporter' if relative.suffix == '.shader' else 'TrueTypeFontImporter' if relative.suffix in ('.ttf', '.otf') else 'NativeFormatImporter'
-        write(target + '.meta', ('fileFormatVersion: 2\nguid: ' + asset_guid + '\n' + importer + ':\n  externalObjects: {}\n').encode())
+        importer = {'.shader': 'ShaderImporter', '.ttf': 'TrueTypeFontImporter', '.otf': 'TrueTypeFontImporter', '.wav': 'AudioImporter'}.get(relative.suffix, 'NativeFormatImporter')
+        asset_guid = binding.audio_guid_remap.get(asset_guid, asset_guid)
+        settings = '' if importer != 'AudioImporter' else ('  serializedVersion: 7\n  defaultSettings:\n'
+            '    loadType: 0\n    sampleRateSetting: 0\n    compressionFormat: 0\n    quality: 1\n'
+            '  forceToMono: 0\n  normalize: 0\n  preloadAudioData: 1\n  loadInBackground: 0\n  ambisonic: 0\n  3D: 0\n')
+        write(target + '.meta', ('fileFormatVersion: 2\nguid: ' + asset_guid + '\n' + importer + ':\n  externalObjects: {}\n' + settings).encode())
     from prepare_map16_story_source import decode_localization
     keys = {fields['myKey'] for docs in converted.values() for value in docs.values()
         if (fields := value.get('MonoBehaviour', {})).get('myKey')}
@@ -125,6 +156,7 @@ def stage(work):
     proof = dict(manifest=apk.version, apk_sha256=apk.source.apk_sha256, prefabs=proofs,
         original_sources=sources, inputs=binding.inputs, runtime_scripts=binding.script_sources,
         dependencies=binding.proof, outputs=outputs, language_font=identity(font), language=language,
+        audio=binding.audio_proof, audio_guid_remap=binding.audio_guid_remap,
         scope='Current native list/row staging. Production equipment icon and compare-window services must be bound before adoption by the character module.')
     (folder / 'source-manifest.json').write_text(json.dumps(proof, ensure_ascii=False, indent=2) + '\n', 'utf8')
     print('Staged original equipment list:', len(converted), 'prefabs,', len(binding.queue), 'dependencies', flush=True)

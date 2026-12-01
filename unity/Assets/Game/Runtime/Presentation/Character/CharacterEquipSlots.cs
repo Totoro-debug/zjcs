@@ -27,6 +27,12 @@ namespace Zjcs.Presentation.Character
         }
 
         private GameObject emptyIconPrefab;
+        private Zjcs.Offline.EquipmentUI.IOfflineCharacterEquipmentWindows nativeWindows;
+        public void BindNativeWindows(Zjcs.Offline.EquipmentUI.IOfflineCharacterEquipmentWindows windows)
+        {
+            nativeWindows = windows ?? throw new ArgumentNullException(nameof(windows));
+            if (slotRoot) Refresh(slotRoot);
+        }
         private OfficialCharacterAssetCatalog assets;
         private OfflineCharacterProgressionService progression;
         private OfficialEquipmentCatalog equipment;
@@ -76,13 +82,15 @@ namespace Zjcs.Presentation.Character
         public event Action Changed;
         public string LastMessage { get; private set; } = string.Empty;
 
-        public bool IsOpen => listDialog != null;
+        public bool IsOpen => listDialog != null || nativeWindows != null && nativeWindows.HasWindows;
         internal bool HasStoryPopup => listDialog || compareDialog || detailDialog || promoteDialog
-            || gemDialog || inheritDialog || purifyDialog || termInheritDialog || pieceDialog;
+            || gemDialog || inheritDialog || purifyDialog || termInheritDialog || pieceDialog
+            || nativeWindows != null && nativeWindows.HasWindows;
 
         public void Initialize(OfficialCharacterAssetCatalog assetCatalog,
             OfflineCharacterProgressionService characterProgression, OfficialEquipmentCatalog equipmentCatalog)
         {
+            nativeWindows = null;
             assets = assetCatalog ?? throw new ArgumentNullException(nameof(assetCatalog));
             progression = characterProgression ?? throw new ArgumentNullException(nameof(characterProgression));
             equipment = equipmentCatalog;
@@ -197,6 +205,7 @@ namespace Zjcs.Presentation.Character
 
         private GameObject BuildItemIcon(OfflineEquipmentInstance instance, Transform parent)
         {
+            if (nativeWindows != null) return nativeWindows.CreateEquippedIcon(instance, parent);
             OfficialCharacterPanelNode node = CharacterPanelNodeFactory.ReadRoot(itemTemplate);
             var nodes = new Dictionary<string, RectTransform>(StringComparer.Ordinal);
             var buttons = new Dictionary<string, Button>(StringComparer.Ordinal);
@@ -328,6 +337,7 @@ namespace Zjcs.Presentation.Character
 
         private void OpenList(Transform characterRoot, int position)
         {
+            if (nativeWindows != null) { nativeWindows.OpenList(position); return; }
             if (equipment == null || propSource == null)
             {
                 LastMessage = "Official equipment catalog is unavailable.";
@@ -464,6 +474,7 @@ namespace Zjcs.Presentation.Character
 
         public void CloseList()
         {
+            nativeWindows?.CloseAll();
             if (termInheritDialog != null) Destroy(termInheritDialog);
             termInheritDialog = null;
             if (pieceDialog != null) Destroy(pieceDialog);
@@ -489,6 +500,7 @@ namespace Zjcs.Presentation.Character
 
         public bool HandleEscape()
         {
+            if (nativeWindows != null && nativeWindows.HandleEscape()) return true;
             if (termInheritDialog != null)
             {
                 CloseTermInherit();
@@ -537,6 +549,7 @@ namespace Zjcs.Presentation.Character
 
         private void OpenDetail(Transform characterRoot, long instanceId)
         {
+            if (nativeWindows != null) { nativeWindows.OpenDetail(instanceId); return; }
             OfflineEquipmentInstance instance = progression.Player.Equipment.Instances
                 .FirstOrDefault(value => value.InstanceId == instanceId);
             if (instance == null) return;

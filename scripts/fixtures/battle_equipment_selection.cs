@@ -117,6 +117,29 @@ public static class EquipmentSelectionChecks
         R.BattleFormula.Instance.CheckEquipsAllEffectTerm(player.Level, (R.SubRank)player.SubRank,
             (R.Rank)player.SubRank, equips, reference, true, out var expected);
         var actual = new OfflineEquipmentPropSource(catalog, value => value).CollectBattlePassiveTerms(player, context);
+        R.BattleFormula.Instance.CheckEquipsAllEffectTerm(player.Level, (R.SubRank)player.SubRank,
+            (R.Rank)player.SubRank, equips, reference, false, out var expectedUi);
+        var actualUi = new OfflineEquipmentPropSource(catalog, value => value).EffectivePropertyIds(player, null, context);
+        var expectedUiKeys = expectedUi.Where(value => value.Value != null)
+            .Select(value => catalog.PositionForItem(player.Equipment.Instances.Single(item =>
+                item.InstanceId == value.Value.InstanceId).ItemId) + ":" + value.Key.PropId).OrderBy(value => value);
+        var actualUiKeys = actualUi.SelectMany(pair => pair.Value.Select(id => pair.Key + ":" + id)).OrderBy(value => value);
+        Require(expectedUiKeys.SequenceEqual(actualUiKeys), "Native equipment effect indicators differ from the original full mutex solver.");
+        if (equips.Count > 0)
+        {
+            var candidate = player.Equipment.Instances.Single(item => item.InstanceId == equips.Last().InstanceId);
+            var unworn = new OfflinePlayerProgress { Level = player.Level, SubRank = player.SubRank,
+                Wardrobe = player.Wardrobe, Equipment = new OfflineEquipmentProfile {
+                    Instances = player.Equipment.Instances, SlotProgress = player.Equipment.SlotProgress,
+                    Equipped = player.Equipment.Equipped.Where(slot => slot.InstanceId != candidate.InstanceId).ToList() } };
+            int wornCount = unworn.Equipment.Equipped.Count;
+            var candidateUi = new OfflineEquipmentPropSource(catalog, value => value)
+                .EffectivePropertyIds(unworn, candidate, context);
+            Require(expectedUiKeys.SequenceEqual(candidateUi.SelectMany(pair => pair.Value.Select(id => pair.Key + ":" + id)).OrderBy(value => value)),
+                "Viewing an unworn candidate differs from the original full mutex solver.");
+            Require(unworn.Equipment.Equipped.Count == wornCount && !unworn.Equipment.Equipped.Any(slot => slot.InstanceId == candidate.InstanceId),
+                "Candidate effect projection must not wear the candidate or mutate the profile.");
+        }
         var expectedKeys = expected.Where(value => value.Key is R.EquipPassiveSkillPropValue)
             .Select(value => value.Key.PropId + ":" + (value.Value?.InstanceId ?? 0)).OrderBy(value => value).ToArray();
         var actualKeys = actual.Select(value => value.AttributeId + ":" + value.EquipmentInstanceId).OrderBy(value => value).ToArray();

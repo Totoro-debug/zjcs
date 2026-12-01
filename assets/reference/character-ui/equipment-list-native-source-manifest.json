@@ -59,18 +59,74 @@
     ".tools/source-packages/current/911_156995/official-code/client-source/LoopScrollRecyclable.cs": "9ba5d0bfc1254c6736d53d54b8494d032a5c0f3cf0749b16b05316c21887825f",
     ".tools/source-packages/current/911_156995/official-code/client-source/ILoopScrollItemRecyclable.cs": "64cb835c0e5a5dd47478ea0e2326247723c6e70283ba6bcb48ff7cebde6784ca",
     ".tools/source-packages/current/911_156995/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
-    "scripts/prepare_current_equipment_list_native.py": "f8ee2a3fb9f3c5c9127e6ef1a3fe6a25d44a61bd03bd4688a98a6ac222aa9478",
+    "scripts/prepare_current_equipment_list_native.py": "958986b5a66b470b7f01055fd73155db88303e6e86f6186347b54f76b9707007",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/CharacterPanelEquipComparePanel.cs": "dbad7fd1af67285ca248b3134bde83892d38b7535ec22620640abc2b802927be",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/CharacterPanelEquipComparePanel.cs.meta": "408bea5f20d237a6e1c286971b02c6505d425ae7bd2b1764ce98e408b185ef9b",
     "unity/Assets/Game/Runtime/Official/EquipmentUI/CharacterPanelEquipListPanel.cs": "3ad26b944eb8d7e12770fabe2e3c5ab5967ca74e8a874c56ec7e33ae4e029dac",
     "unity/Assets/Game/Runtime/Official/EquipmentUI/CharacterPanelEquipListPanel.cs.meta": "c52b0830629815af80e76d5019af1e890ba1df5d2e9d6f3900a9870de46d8d19",
     "unity/Assets/Game/Runtime/Official/EquipmentUI/CharacterPanelEquipListPanelItem.cs": "eddde9e0e667b0dd04e439e82c51f3c3d08fef312d390301f156f7c0f19febf4",
     "unity/Assets/Game/Runtime/Official/EquipmentUI/CharacterPanelEquipListPanelItem.cs.meta": "74a355f3cdbb99a6a265bb016959e562ad6e1b4e2772be98ede042191337183e",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipCompareRedDotItem.cs": "f61fc17a76242a5e63b6dd1f87d0e8bfe0d39a8c691e86dd4244657847c01cf8",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipCompareRedDotItem.cs.meta": "36bdab4a6577270c3603fb0b8e31bcd501a4de9013d01de34d6e184e228550a1",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipDetailDialog.cs": "ec2ac2f87cbacf55944e294e3333f6e516d0e5b4d646b4e049d4ea96b3a36d2f",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipDetailDialog.cs.meta": "a4a426bd1bf654aeb685dedb448a9a2d395f66647fee59cb7690d52aee0558fe",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipLockUI.cs": "3c94924ce887cc38ce4f9e983868eadddbd87c9d094a6922c12a4e31a2dbb30d",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipLockUI.cs.meta": "3d6e470440efffaf53df2ac11290b41b900736da09779cdcd0a5c7cd2c0baa52",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipmentCompareServices.cs": "2562ea2bd2a5f8ee3cc9efbfe75fc6ec44784ddb8ee295846178bd1ea65b8c41",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipmentCompareServices.cs.meta": "b2d4fed3a0d65b900898eb4939ec4e5e3af316d05f5663b78b4fe763b49fcfcd",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipmentDetailServices.cs": "878b9ee550b49baaeb3c9dcd4851eac61829b477a3e434dd8f9e00bd743e9bce",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipmentDetailServices.cs.meta": "2004fa0af280328396ae589e7814d74f4c136bddfdc76b6e1a1214a10a10c6af",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipmentDetailTextServices.cs": "4cea253ddca6b9736f90149e195bd9f114dce1b1188c1fed7bcebbef7504a7f9",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipmentDetailTextServices.cs.meta": "a655ddaf80b99baced90f3d30b124784fb9836c5dbc53a5d3d5f74793d0f7401",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipmentGemServices.cs": "18f2e3a480241082bc83198eddffbcb11d3e0a7e98a38de68cc71f2bb1d88b39",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipmentGemServices.cs.meta": "0a50aecb94cb70c397e69e95f8324699f5777af0d5e622c65bb19be368df42ee",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipmentIconAssets.cs": "c45f967208274ba263a399dd4a9dba0226da04fbe4660432a1833bbb3d2211db",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipmentIconAssets.cs.meta": "5643fc5225295295bcd45bb43bcd7ec473216df707ca249111499dca90cc4500",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipmentIconServices.cs": "a2875044ef10b7833fa05e9b3f71b00991df4e179f9ef02058ce2019fe6d377f",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipmentIconServices.cs.meta": "60f820d52e3449accae43625c996e8b0b711d576f886adefa3e81310fff73c4b",
     "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipmentListServices.cs": "b4d6eb4895730390013c1930bce409555d147a1d475332958908ecac28562b65",
     "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipmentListServices.cs.meta": "93c3d06983656cd0d70a1f50270cc65d3d3fc4a817da7a2788bf9075d2373877",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipmentPropertyContext.cs": "7a1e79b4c28724310593ea0275c34839dc1ca294c1d71d89f6517a2f4caa72fb",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipmentPropertyContext.cs.meta": "586d6b09a866d9bcc915265a2cc5d55aaba924dadbb8d7ea3f7c1f09f0428e11",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipmentPropertyServices.cs": "ecfbd3ee87506f50a98ec9b40fa806fb371b798d0597d4f5da87025d2552c810",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipmentPropertyServices.cs.meta": "49410ed8a478f304fea1a7403da29a459e459aa9266a46a17674c49eb63ec41d",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipmentRedDotServices.cs": "81ace2ad6a4df1becd549038f6a36a8a8b87483269b39b4ad78b62b86e7fbc04",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipmentRedDotServices.cs.meta": "069e8431215659de7c964ddd53cc5724aaa380404ed87517d986d7f323265509",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipmentSuitServices.cs": "a7d81ec95bb3850d13727610294af9bbd8a726e96acb35a06c1c383ccbd29642",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipmentSuitServices.cs.meta": "f9157193a06782ce2e31fc48d1f55361aeb82c34a1df0c012d25c19338aaec9a",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipMutillPropItem.cs": "1ae625c67544018e2ccd995e55830e61bee09433fb83ec613b75e5f079975898",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipMutillPropItem.cs.meta": "84d30798a79ab5a4cee245327497db8e41569b3ffc5b0cd2ce22422194e1d949",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipPanelHaveBetterRedDotItem.cs": "c3a6c6e1afae467adbda9f7f413d387b058e3f35898090057eb1933aa1d44f6e",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipPanelHaveBetterRedDotItem.cs.meta": "0e17a5e79af4b3a6a90e1b076aa9eb1fe4e048f106c933c0ba1e26c5ee8d3fa6",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipPropPanel.cs": "f22721ccae0193fefb718c1d17e52869596c14658400f21726fd2cf0d6d4ce76",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipPropPanel.cs.meta": "7948b4f22a85c25ecc46e001a8e7078e0f7a0d14adb09e035c5e13d4ccb0b04e",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipRedDotItemBase.cs": "145aab8e58f9ec2bac7f8770df9bbef9a764451d18cb0f346da2366416468c0c",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipRedDotItemBase.cs.meta": "5531089ceaeca0bcc3b78d4d3d9b8cca270bde2969136b8b387d09df0acf44b1",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipSpecialPropItem.cs": "709c2533f9bb04c7ce4493564a2ee492f03594d06855210dc20f1df1e78133b1",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipSpecialPropItem.cs.meta": "8356b3590a6ff8a7d6980ba987b22414c02cb5d595278c5aa1c0e6ca0ad9f4a6",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipSuitGridItem.cs": "f7158d4e62eea75027c2bc693d388eab0ab0982f62a7413f535bec7699c84255",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipSuitGridItem.cs.meta": "26bd060a42597859b09822278d36549d337fd3e6d5b49c92305192bb93e7cba2",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipSuitPropItem.cs": "cd241eb9b7b6d9189102997b15f97311a46bd7b905d5ef4870eb83bb3f6800a4",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipSuitPropItem.cs.meta": "d46b53c983a95a16f3ed68c7ba5ae20d5e2da5acbffdf913a6379d29a89fa8ab",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipSuitPropsGroupUI.cs": "31d333f69217bfe647c409ddd10434eeb79ad6f4a4b0f2b6dee0a0d1040a99c5",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipSuitPropsGroupUI.cs.meta": "7fa02be0f1798cc59492e8067a315cff43d4edb547b7b4b681cedf812d0e7e2c",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipSuitTipUI.cs": "15c35c8a7f4d8a1de286a207731c6644afdcc7615d9c8e1e650add57a81c1d92",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/EquipSuitTipUI.cs.meta": "09970ee7a8d6dcf87fee1e2b111de705111352111532c5ae984be6428786cd3b",
     "unity/Assets/Game/Runtime/Official/EquipmentUI/ILoopScrollItemRecyclable.cs": "216fc250a3809d3350507e42cf7c2629426c178e27fae6ce5de22439d6055c73",
     "unity/Assets/Game/Runtime/Official/EquipmentUI/ILoopScrollItemRecyclable.cs.meta": "03b000c73890492e8432b26c6d82e2cc85e3d3c0220cec513d5a76de3363412c",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/ItemIconEquip.cs": "20a8835d7c5562634c81f50d24477903cf6b2550c38ff7dec0f55fd8578b2f0b",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/ItemIconEquip.cs.meta": "7013ddd385e75dc7b6b6758acd2d05693c72797ce59a96aabe29ee9d874b322c",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/ItemIconMiniGem.cs": "0c60728642ccbba09f5f9c0a5217b963317c474599c7ed9c5b45faa7ff9e7f71",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/ItemIconMiniGem.cs.meta": "9d4f2245a528dc75f31c5e5e2df31e69c41c0349d38807dd36dcaf2f29e404b0",
     "unity/Assets/Game/Runtime/Official/EquipmentUI/LoopScrollRecyclable.cs": "45230b003cf0752f799ba196742157c4601b985a33c77b35448ee9242ffbc970",
     "unity/Assets/Game/Runtime/Official/EquipmentUI/LoopScrollRecyclable.cs.meta": "916b6c9ea16f83e16628e8bdd7311ec2ea939776b1944be16b8bbeb6dcb07cad",
-    "unity/Assets/Game/Runtime/Official/EquipmentUI/Zjcs.Official.EquipmentUI.asmdef": "ab09f904e745dd66e0e3c26ddead7448791f84282b6fddd7ab898a8661289aaa",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/PlayerGemBlessPropItem.cs": "3e2be2da2203add41ea09edec88a70e26eae63504837be0ba48e42822e68e661",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/PlayerGemBlessPropItem.cs.meta": "815c57217e18dfed7afc7408d005f7025f5e94f52816c5965e7e983627c07dd9",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/PlayerGemPropItem.cs": "395c9ff6111507b6aeaa79981422c15e54cc210b55a9f80eab24d291adbea0cf",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/PlayerGemPropItem.cs.meta": "bd78bcccbe8284a3b77c6425ee99138bb13843e41e958f9421fe28bbb9988094",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/RankIsMatchDesc.cs": "7f1347850e8453d53ec0a90c9d107e641b8a9f3398e215a4261e6134b1f68b4d",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/RankIsMatchDesc.cs.meta": "a8ef12a331e4ebb97298275500429f68ae71d25aa3fc08570171ae0dfd9b0eca",
+    "unity/Assets/Game/Runtime/Official/EquipmentUI/Zjcs.Official.EquipmentUI.asmdef": "8efc633a47c6e73856e9e7fc90b4fbad9a6d9b46f10910d6e00e18d9cd809aa1",
     "unity/Assets/Game/Runtime/Official/EquipmentUI/Zjcs.Official.EquipmentUI.asmdef.meta": "59f65ef505382dab908109af692b42454b3e30d0461b9d808f6fe1b20603cf06"
   },
   "inputs": {
@@ -95,7 +151,6 @@
     ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/Image/UI/Common/Common2_Atlas/ImgRedDot_0.asset": "32ca5d260d86eec5758d301e295db46fe5988f724c5ecac54164cc8b06ff7079",
     ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/Image/UI/Common/Common2_Atlas/ImgNew_0.asset": "46d3a42e00b737554279a6a0fcf2be2bffb79b65cb61a82b188887f292771fa6",
     ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/Image/UI/Common/Common2_Atlas/ImgBlue_0.asset": "aa2e2b183bda6a7eecd79f029af82546c5fd042992a335f2fb1f33848ea558ee",
-    ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/Wwise/ScriptableObjects/Event/CB8A7372-135B-4855-B051-539D481AD83C.asset": "baad329d516ee4a7e171de31b07586819a08c927433c9ee127fd07ec552fa1c3",
     ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/Animation/UI/Common/Normal_0.anim": "db96a079b9aa95d5612005e8fc1b86289269de2e80579726ba28198eb070a79c",
     ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/Animation/UI/Common/Highlighted_0.anim": "11c0bfc0348200c8a9d70e2ab44c681a447bb73e5ecfd20e0ac930e35e80ee07",
     ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/Animation/UI/Common/Pressed_0.anim": "6115af211859758598fa85d9e665897bdd12ac92d35237f82aeb4c2d7dfe3a49",
@@ -2434,14 +2489,14 @@
       "meta_sha256": "611a232d5d05455ec089274856956e29195c4441c91367a6869400b30266921a"
     },
     "PopupWindowSound": {
-      "path": "unity/Assets/Game/Runtime/Official/ProfessionUI/PopupWindowSound.cs",
+      "path": "unity/Assets/Game/Runtime/Official/WorldUI/WorldPopupWindowSound.cs",
       "pointer": {
         "fileID": 11500000,
-        "guid": "0b00b7145e14850caff2703d650e189e",
+        "guid": "0bc699f445ac5597623098332b526883",
         "type": 3
       },
-      "sha256": "1aa92bdb50ef36abe24fe6caca7990457f46eba556921ee0663fe7a456175b28",
-      "meta_sha256": "89aa8c5eb2881e5d657ceb26a2ce2920c7113406d1845a4416599a8e647bbf32"
+      "sha256": "131ccdec985966688fef6211645706a5509de1798473feb501d9cc5ceb96a732",
+      "meta_sha256": "c00bd836f67a69655f43b2228bd75aef83d47482625c3bac2e5ab501667a9467"
     },
     "SafeArea": {
       "path": "unity/Assets/Game/Runtime/Official/WorldUI/WorldSafeArea.cs",
@@ -3039,24 +3094,6 @@
         "index_sha256": "769df21c80974149d13f85ca9f01b8361bfe89e3fcadf7aac71e3c59c247ef7b"
       }
     },
-    "cab-8ede2c00df79c3aff9bab2859b047085:-753408482005590457": {
-      "source": {
-        "bundle": "defaultpackage_assets_wwise_scriptableobjects_event.bundle",
-        "bundle_hash": "9d184a0c4a15fca51eceb792d2fed996",
-        "path_id": "-753408482005590457",
-        "origin": "official_cdn",
-        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9d184a0c4a15fca51eceb792d2fed996.bundle",
-        "manifest": "911_156995",
-        "bundle_size": 455694,
-        "bundle_sha256": "051082508b72becd0c80b686831ed676e0b78cff04cfb52154b4add34679823c"
-      },
-      "type": "MonoBehaviour",
-      "original_sha256": "b0fd80754641cfade7286f8fd325d784295be93627501e2feb8b046017f2bed5",
-      "native_path": ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/Wwise/ScriptableObjects/Event/CB8A7372-135B-4855-B051-539D481AD83C.asset",
-      "output": "Wwise/ScriptableObjects/Event/CB8A7372-135B-4855-B051-539D481AD83C.asset",
-      "guid": "043e775a40fb59a8b75961f35c2f4a89",
-      "geometry": null
-    },
     "cab-919f7bfeb57d2ef24dceebf11e1b4624:-7905913111627402023": {
       "source": {
         "bundle": "defaultpackage_assets_image_ui_bg.bundle",
@@ -3234,8 +3271,8 @@
     {
       "path": "unity/Assets/Game/Resources/Equipment/UI/CharacterPanelEquipListPanel.prefab",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Game/Resources/Equipment/UI/CharacterPanelEquipListPanel.prefab",
-        "sha256": "bb07b10c8dd584c3f91626be453e8fe51233033bc57d6af21a6130749557f8d3"
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Game/Resources/Equipment/UI/CharacterPanelEquipListPanel.prefab",
+        "sha256": "00b2677598f9ce975cb5cc379f4f201ec62508b6dc2b48aea670e186e1a3a383"
       },
       "previous": {
         "path": "unity/Assets/Game/Resources/Equipment/UI/CharacterPanelEquipListPanel.prefab",
@@ -3245,7 +3282,7 @@
     {
       "path": "unity/Assets/Game/Resources/Equipment/UI/CharacterPanelEquipListPanel.prefab.meta",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Game/Resources/Equipment/UI/CharacterPanelEquipListPanel.prefab.meta",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Game/Resources/Equipment/UI/CharacterPanelEquipListPanel.prefab.meta",
         "sha256": "7d0e94a0bb2c7461199bb293a5690afd8f5f1d63fefa9ffb6497359dc0cb646e"
       },
       "previous": {
@@ -3256,7 +3293,7 @@
     {
       "path": "unity/Assets/Game/Resources/Equipment/UI/CharacterPanelEquipListItem.prefab",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Game/Resources/Equipment/UI/CharacterPanelEquipListItem.prefab",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Game/Resources/Equipment/UI/CharacterPanelEquipListItem.prefab",
         "sha256": "9026d4adb4f4a37831cc09268b57a63d262fb12fc5707bf77b78d49b169b9abc"
       },
       "previous": {
@@ -3267,7 +3304,7 @@
     {
       "path": "unity/Assets/Game/Resources/Equipment/UI/CharacterPanelEquipListItem.prefab.meta",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Game/Resources/Equipment/UI/CharacterPanelEquipListItem.prefab.meta",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Game/Resources/Equipment/UI/CharacterPanelEquipListItem.prefab.meta",
         "sha256": "907fe460e15489e57854609397222ab67ffd08c390d23e06ca1ec64b3b344fef"
       },
       "previous": {
@@ -3278,7 +3315,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Animation/UI/UIDialog_Show_0.anim",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Animation/UI/UIDialog_Show_0.anim",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Animation/UI/UIDialog_Show_0.anim",
         "sha256": "019f0e2950cbcde2110facf6b683b264c7dffb3ff7cd8af1a025f88e426985d4"
       },
       "previous": {
@@ -3289,7 +3326,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Animation/UI/UIDialog_Show_0.anim.meta",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Animation/UI/UIDialog_Show_0.anim.meta",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Animation/UI/UIDialog_Show_0.anim.meta",
         "sha256": "bf83bcbfa3f41ef2d1bf141c994857797e3ed468b0d675d9c7833d8ed7bc4df1"
       },
       "previous": {
@@ -3300,7 +3337,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Animation/UI/UIDialog_Hide_0.anim",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Animation/UI/UIDialog_Hide_0.anim",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Animation/UI/UIDialog_Hide_0.anim",
         "sha256": "32da5cc4c6bc58d5e64f1ac091f5a4e5087bc3cbf92cd13d21f7b97b5ab73ac0"
       },
       "previous": {
@@ -3311,7 +3348,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Animation/UI/UIDialog_Hide_0.anim.meta",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Animation/UI/UIDialog_Hide_0.anim.meta",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Animation/UI/UIDialog_Hide_0.anim.meta",
         "sha256": "528098a9fd0ab974a7de42796f57a4f9571f5e5302e739af5af316321d1dcb20"
       },
       "previous": {
@@ -3322,7 +3359,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Image/UI/BG/BG_Atlas/ImgBg_PopUps_0.asset",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/BG/BG_Atlas/ImgBg_PopUps_0.asset",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/BG/BG_Atlas/ImgBg_PopUps_0.asset",
         "sha256": "87f49f3b70b3c6b09003d82d8adaaba5f9e4025ce920f9906506f320d636390b"
       },
       "previous": {
@@ -3333,7 +3370,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Image/UI/BG/BG_Atlas/ImgBg_PopUps_0.asset.meta",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/BG/BG_Atlas/ImgBg_PopUps_0.asset.meta",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/BG/BG_Atlas/ImgBg_PopUps_0.asset.meta",
         "sha256": "5277e192dab598d9c49696b003ce2b6f26af0ed817820afd65a2bee8f25b8d55"
       },
       "previous": {
@@ -3344,7 +3381,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Repeat/ImgBg_PopUpsWenLi_0.asset",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Repeat/ImgBg_PopUpsWenLi_0.asset",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Repeat/ImgBg_PopUpsWenLi_0.asset",
         "sha256": "50784ecd03ff5482a4f0afb8652cebbe2b2c4a24102d9954fba29f12d6b41bc1"
       },
       "previous": {
@@ -3355,7 +3392,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Repeat/ImgBg_PopUpsWenLi_0.asset.meta",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Repeat/ImgBg_PopUpsWenLi_0.asset.meta",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Repeat/ImgBg_PopUpsWenLi_0.asset.meta",
         "sha256": "1e7ef0ec9f71d01969c86a1c442e4774a96a8e4b91255227a7420d406413284e"
       },
       "previous": {
@@ -3366,7 +3403,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Image/UI/BG/BG_Atlas/ImgBg_PopUpsTitle_0.asset",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/BG/BG_Atlas/ImgBg_PopUpsTitle_0.asset",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/BG/BG_Atlas/ImgBg_PopUpsTitle_0.asset",
         "sha256": "8fd6f2eb20725a64cd19fa6cc4d11328c41b4efe2705d0c30f803dcecf66d454"
       },
       "previous": {
@@ -3377,7 +3414,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Image/UI/BG/BG_Atlas/ImgBg_PopUpsTitle_0.asset.meta",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/BG/BG_Atlas/ImgBg_PopUpsTitle_0.asset.meta",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/BG/BG_Atlas/ImgBg_PopUpsTitle_0.asset.meta",
         "sha256": "a400aba02d43abbb78e2163ade7fcb09a06679b876bb2254411bcb816e53529a"
       },
       "previous": {
@@ -3388,7 +3425,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common2_Atlas/IconRemind.asset",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common2_Atlas/IconRemind.asset",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common2_Atlas/IconRemind.asset",
         "sha256": "f7e4ab442fb8606257e7cbd6ff2fa14789a31029fb4d5cd4ba5518c2bf9e8adb"
       },
       "previous": {
@@ -3399,7 +3436,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common2_Atlas/IconRemind.asset.meta",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common2_Atlas/IconRemind.asset.meta",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common2_Atlas/IconRemind.asset.meta",
         "sha256": "7aa26d0ed5a126d41a83dfca7e2ff3215cfdafa88249260dec8bae456576c4de"
       },
       "previous": {
@@ -3410,7 +3447,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Wwise/ScriptableObjects/Event/ED37F1E2-92F1-446F-B68B-92DB8BAEF7A3_0.asset",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Wwise/ScriptableObjects/Event/ED37F1E2-92F1-446F-B68B-92DB8BAEF7A3_0.asset",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Wwise/ScriptableObjects/Event/ED37F1E2-92F1-446F-B68B-92DB8BAEF7A3_0.asset",
         "sha256": "52f1346fdc7b2b6ae827ab92c224ae99d27c68bf43326505b4e0d5ac531f5c0d"
       },
       "previous": {
@@ -3421,7 +3458,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Wwise/ScriptableObjects/Event/ED37F1E2-92F1-446F-B68B-92DB8BAEF7A3_0.asset.meta",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Wwise/ScriptableObjects/Event/ED37F1E2-92F1-446F-B68B-92DB8BAEF7A3_0.asset.meta",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Wwise/ScriptableObjects/Event/ED37F1E2-92F1-446F-B68B-92DB8BAEF7A3_0.asset.meta",
         "sha256": "58023fef5b68211f0c9260cd9412d3c2907363f88569e205fbff780685fcf7bb"
       },
       "previous": {
@@ -3432,7 +3469,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Animation/UI/Common/Btn_Base_Click_0.controller",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Animation/UI/Common/Btn_Base_Click_0.controller",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Animation/UI/Common/Btn_Base_Click_0.controller",
         "sha256": "68c57d46d370cfd07c6cce673937bdcc9050ca9fdc205b290a3f4fd80a3aa2be"
       },
       "previous": {
@@ -3443,7 +3480,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Animation/UI/Common/Btn_Base_Click_0.controller.meta",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Animation/UI/Common/Btn_Base_Click_0.controller.meta",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Animation/UI/Common/Btn_Base_Click_0.controller.meta",
         "sha256": "7cda94afafd00e397ac34d6345e69f95afb9eabbe4c361cb0899f2399f97ea2a"
       },
       "previous": {
@@ -3454,7 +3491,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common_Atlas/BtnOk_0.asset",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common_Atlas/BtnOk_0.asset",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common_Atlas/BtnOk_0.asset",
         "sha256": "7f302864bde60789ae120e52bf47eaf0a101c3f684f1d6ce1117b498d689fd28"
       },
       "previous": {
@@ -3465,7 +3502,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common_Atlas/BtnOk_0.asset.meta",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common_Atlas/BtnOk_0.asset.meta",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common_Atlas/BtnOk_0.asset.meta",
         "sha256": "a60b34e3c8b7046549ae1f9f2d632f42e6f40ebda08dea90e3eb677df4a2d42e"
       },
       "previous": {
@@ -3476,7 +3513,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common2_Atlas/ImgBlue_Upgrade_0.asset",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common2_Atlas/ImgBlue_Upgrade_0.asset",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common2_Atlas/ImgBlue_Upgrade_0.asset",
         "sha256": "57ba355e0b1699b029fad455c5febed434f146ddf3168cf9d90214707c0f33d1"
       },
       "previous": {
@@ -3487,7 +3524,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common2_Atlas/ImgBlue_Upgrade_0.asset.meta",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common2_Atlas/ImgBlue_Upgrade_0.asset.meta",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common2_Atlas/ImgBlue_Upgrade_0.asset.meta",
         "sha256": "4cac387b115459d3125f639816a5d9c373fd25eaf402f35c4c8391e8c3e1f787"
       },
       "previous": {
@@ -3498,7 +3535,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common2_Atlas/ImgBlueDot_0.asset",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common2_Atlas/ImgBlueDot_0.asset",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common2_Atlas/ImgBlueDot_0.asset",
         "sha256": "bd5bd501721d1db1276235bb6c49c4594d66cde59cfa17684e3c9bc628156f66"
       },
       "previous": {
@@ -3509,7 +3546,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common2_Atlas/ImgBlueDot_0.asset.meta",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common2_Atlas/ImgBlueDot_0.asset.meta",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common2_Atlas/ImgBlueDot_0.asset.meta",
         "sha256": "5ebb4fc00573c8c010b7f3e97f7159bff28a288df9012787e9fd05d5721d4956"
       },
       "previous": {
@@ -3520,7 +3557,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common2_Atlas/ImgRedDot_0.asset",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common2_Atlas/ImgRedDot_0.asset",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common2_Atlas/ImgRedDot_0.asset",
         "sha256": "4c3821758ff17399920af64f7d40f3d645e16fd297c61f5d1b8665b75de849d2"
       },
       "previous": {
@@ -3531,7 +3568,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common2_Atlas/ImgRedDot_0.asset.meta",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common2_Atlas/ImgRedDot_0.asset.meta",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common2_Atlas/ImgRedDot_0.asset.meta",
         "sha256": "0ffe9065225fa0e4f3886321e32320f26ab25fc95e754d1f6b1703751d62a29b"
       },
       "previous": {
@@ -3542,7 +3579,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common2_Atlas/ImgNew_0.asset",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common2_Atlas/ImgNew_0.asset",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common2_Atlas/ImgNew_0.asset",
         "sha256": "cbb1ebf1faee13ba861dfa1f98db25f6a4c43039f1783b0703ec398c5022fe5e"
       },
       "previous": {
@@ -3553,7 +3590,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common2_Atlas/ImgNew_0.asset.meta",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common2_Atlas/ImgNew_0.asset.meta",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common2_Atlas/ImgNew_0.asset.meta",
         "sha256": "c558183132b0123b2143a8f605b92f8b6d37c3a1012be9923e1ff5c6168d65f8"
       },
       "previous": {
@@ -3564,7 +3601,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common2_Atlas/ImgBlue_0.asset",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common2_Atlas/ImgBlue_0.asset",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common2_Atlas/ImgBlue_0.asset",
         "sha256": "d0842517b74cb0ce5469f023cf8dae29e355dd3695cd5809b69e9f533f5286e4"
       },
       "previous": {
@@ -3575,7 +3612,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common2_Atlas/ImgBlue_0.asset.meta",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common2_Atlas/ImgBlue_0.asset.meta",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Image/UI/Common/Common2_Atlas/ImgBlue_0.asset.meta",
         "sha256": "9778a351ae56c9f0312ab9cd0dbed90a70ad5f36edaa8a93dcad47556d430058"
       },
       "previous": {
@@ -3584,31 +3621,9 @@
       }
     },
     {
-      "path": "unity/Assets/Official/Equipment/NativeList/Wwise/ScriptableObjects/Event/CB8A7372-135B-4855-B051-539D481AD83C.asset",
-      "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Wwise/ScriptableObjects/Event/CB8A7372-135B-4855-B051-539D481AD83C.asset",
-        "sha256": "5f9388405a7f4b8184be158b6023aa543f801993f3a5d36fbd36e90cd4078ae7"
-      },
-      "previous": {
-        "path": "unity/Assets/Official/Equipment/NativeList/Wwise/ScriptableObjects/Event/CB8A7372-135B-4855-B051-539D481AD83C.asset",
-        "sha256": "5f9388405a7f4b8184be158b6023aa543f801993f3a5d36fbd36e90cd4078ae7"
-      }
-    },
-    {
-      "path": "unity/Assets/Official/Equipment/NativeList/Wwise/ScriptableObjects/Event/CB8A7372-135B-4855-B051-539D481AD83C.asset.meta",
-      "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Wwise/ScriptableObjects/Event/CB8A7372-135B-4855-B051-539D481AD83C.asset.meta",
-        "sha256": "86681293b849f9f30dfdd035673981ed2318d20f4afde414c6123bef7f441a02"
-      },
-      "previous": {
-        "path": "unity/Assets/Official/Equipment/NativeList/Wwise/ScriptableObjects/Event/CB8A7372-135B-4855-B051-539D481AD83C.asset.meta",
-        "sha256": "86681293b849f9f30dfdd035673981ed2318d20f4afde414c6123bef7f441a02"
-      }
-    },
-    {
       "path": "unity/Assets/Official/Equipment/NativeList/Converted/2d18f5c143cd7b36.asset",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Converted/2d18f5c143cd7b36.asset",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Converted/2d18f5c143cd7b36.asset",
         "sha256": "fd0d1870dc5eff67c294d06895dc4cea3b46425b0da13bfb5acf6667c3c78158"
       },
       "previous": {
@@ -3619,7 +3634,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Converted/2d18f5c143cd7b36.asset.meta",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Converted/2d18f5c143cd7b36.asset.meta",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Converted/2d18f5c143cd7b36.asset.meta",
         "sha256": "0a5bff0817538f736aec07472576745d64d52d2a0b3717ba9fa22d765e962c24"
       },
       "previous": {
@@ -3630,7 +3645,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Converted/2bc97c94df17e484.asset",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Converted/2bc97c94df17e484.asset",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Converted/2bc97c94df17e484.asset",
         "sha256": "0c561ba3f3d41ec927874fa4158dc79995a7305b03fb7aed9a22fd2942ce83e8"
       },
       "previous": {
@@ -3641,7 +3656,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Converted/2bc97c94df17e484.asset.meta",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Converted/2bc97c94df17e484.asset.meta",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Converted/2bc97c94df17e484.asset.meta",
         "sha256": "0d14ba817734a79254baf03f2d1f2d466cd6ab53c86ee55b517aefb4b5914c3c"
       },
       "previous": {
@@ -3652,7 +3667,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Converted/91f14a2534f5d27f.asset",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Converted/91f14a2534f5d27f.asset",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Converted/91f14a2534f5d27f.asset",
         "sha256": "8b78be1858b8133fc3c2b04778ac652757edf61ed712638ea517c5956275f070"
       },
       "previous": {
@@ -3663,7 +3678,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Converted/91f14a2534f5d27f.asset.meta",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Converted/91f14a2534f5d27f.asset.meta",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Converted/91f14a2534f5d27f.asset.meta",
         "sha256": "959c31ddefbcbbec21cc6dbec6e2d53c2b3bdd290fa7647294a626d68592456f"
       },
       "previous": {
@@ -3674,7 +3689,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Animation/UI/Common/Normal_0.anim",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Animation/UI/Common/Normal_0.anim",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Animation/UI/Common/Normal_0.anim",
         "sha256": "d8ed88afd85107f7e66a69bd8fced299189755e52712c07cba023580d4df6999"
       },
       "previous": {
@@ -3685,7 +3700,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Animation/UI/Common/Normal_0.anim.meta",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Animation/UI/Common/Normal_0.anim.meta",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Animation/UI/Common/Normal_0.anim.meta",
         "sha256": "d02e51b95d7e44dfbb924cf043b3ae07de7111bd00c0a05adcc4c111256996e1"
       },
       "previous": {
@@ -3696,7 +3711,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Animation/UI/Common/Highlighted_0.anim",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Animation/UI/Common/Highlighted_0.anim",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Animation/UI/Common/Highlighted_0.anim",
         "sha256": "432ba08833a62f215f3e65644e9daad75679914b833a68b28d5fbd4c90b98758"
       },
       "previous": {
@@ -3707,7 +3722,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Animation/UI/Common/Highlighted_0.anim.meta",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Animation/UI/Common/Highlighted_0.anim.meta",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Animation/UI/Common/Highlighted_0.anim.meta",
         "sha256": "c2f27a7fcfe34632964cec9193a966e993bab346c3869365f7de409439343e25"
       },
       "previous": {
@@ -3718,7 +3733,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Animation/UI/Common/Pressed_0.anim",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Animation/UI/Common/Pressed_0.anim",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Animation/UI/Common/Pressed_0.anim",
         "sha256": "244c59edad4571a09f2192c41196b549d46aa0e6830fbb9bd64fd8e510e06ebe"
       },
       "previous": {
@@ -3729,7 +3744,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Animation/UI/Common/Pressed_0.anim.meta",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Animation/UI/Common/Pressed_0.anim.meta",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Animation/UI/Common/Pressed_0.anim.meta",
         "sha256": "e688bf6b04445512fae4e6038a90b9c3a07fa2970f075e7449312d558bae32d3"
       },
       "previous": {
@@ -3740,7 +3755,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Animation/UI/Common/Selected_0.anim",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Animation/UI/Common/Selected_0.anim",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Animation/UI/Common/Selected_0.anim",
         "sha256": "762d6c1e1dfe64c5b9ca8305489f2fe6cf8cc2825a7aa03699d44d9376d67ee6"
       },
       "previous": {
@@ -3751,7 +3766,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Animation/UI/Common/Selected_0.anim.meta",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Animation/UI/Common/Selected_0.anim.meta",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Animation/UI/Common/Selected_0.anim.meta",
         "sha256": "bc1360e4f8a3a839d538e1b5353cfaf86b34de2e72c5f5708c3d2032f4914845"
       },
       "previous": {
@@ -3762,7 +3777,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Animation/UI/Common/Disabled_0.anim",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Animation/UI/Common/Disabled_0.anim",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Animation/UI/Common/Disabled_0.anim",
         "sha256": "d7e6ae4cf84884137ef7dd52622553166f41b6f125aa94bd182877fee11de63b"
       },
       "previous": {
@@ -3773,7 +3788,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Animation/UI/Common/Disabled_0.anim.meta",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Animation/UI/Common/Disabled_0.anim.meta",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Animation/UI/Common/Disabled_0.anim.meta",
         "sha256": "b7c5d850a91c5f01053d793485a04be050738cffbaca999192876609b356c67d"
       },
       "previous": {
@@ -3784,7 +3799,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Converted/65b73523b080e5e7.asset",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Converted/65b73523b080e5e7.asset",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Converted/65b73523b080e5e7.asset",
         "sha256": "1406cefa788b98f9adaba935485d067084b718be62d3b527fb26487e9fafde1a"
       },
       "previous": {
@@ -3795,7 +3810,7 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Converted/65b73523b080e5e7.asset.meta",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Converted/65b73523b080e5e7.asset.meta",
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Converted/65b73523b080e5e7.asset.meta",
         "sha256": "31b4d76da6494af43aa83e1606ab1ae6bbbe9dec123439a1cdbfb4be208bfcb0"
       },
       "previous": {
@@ -3804,20 +3819,42 @@
       }
     },
     {
-      "path": "unity/Assets/Game/Resources/Equipment/UI/list-texts.json",
+      "path": "unity/Assets/Official/Equipment/NativeList/Audio/Equip_Back.wav",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Game/Resources/Equipment/UI/list-texts.json",
-        "sha256": "f630cecba203532977830f253c80cf4225874227745d7cbaf31e10d1ea0bd79f"
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Audio/Equip_Back.wav",
+        "sha256": "2ad53c943b98c5d0d6d8d0e83a96667b8f13835a6869f321d6ee8e001b522194"
       },
       "previous": null
     },
     {
-      "path": "unity/Assets/Game/Resources/Equipment/UI/list-texts.json.meta",
+      "path": "unity/Assets/Official/Equipment/NativeList/Audio/Equip_Back.wav.meta",
       "staged": {
-        "path": "output/validation/initial-mainline-483e44018b074df59c8f02cbd7c84179/current-equipment-list/staged/unity/Assets/Game/Resources/Equipment/UI/list-texts.json.meta",
-        "sha256": "fd335980a790fb9372ffe679b1b37ab083d92432b3682bae2524d42dabac5636"
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Official/Equipment/NativeList/Audio/Equip_Back.wav.meta",
+        "sha256": "31a54e4e3eb916e9addf70e723bb8da5494682d9bd4a75dc48ae32b003625a81"
       },
       "previous": null
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Equipment/UI/list-texts.json",
+      "staged": {
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Game/Resources/Equipment/UI/list-texts.json",
+        "sha256": "f630cecba203532977830f253c80cf4225874227745d7cbaf31e10d1ea0bd79f"
+      },
+      "previous": {
+        "path": "unity/Assets/Game/Resources/Equipment/UI/list-texts.json",
+        "sha256": "f630cecba203532977830f253c80cf4225874227745d7cbaf31e10d1ea0bd79f"
+      }
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Equipment/UI/list-texts.json.meta",
+      "staged": {
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-equipment-list/staged/unity/Assets/Game/Resources/Equipment/UI/list-texts.json.meta",
+        "sha256": "fd335980a790fb9372ffe679b1b37ab083d92432b3682bae2524d42dabac5636"
+      },
+      "previous": {
+        "path": "unity/Assets/Game/Resources/Equipment/UI/list-texts.json.meta",
+        "sha256": "fd335980a790fb9372ffe679b1b37ab083d92432b3682bae2524d42dabac5636"
+      }
     }
   ],
   "language_font": {
@@ -3850,11 +3887,83 @@
       "md5": "70b7320eb60b7ed662804cf712d4ea53"
     }
   ],
+  "audio": {
+    "cab-8ede2c00df79c3aff9bab2859b047085:-753408482005590457": {
+      "event": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": -1230300647802800322
+        },
+        "m_Name": "CB8A7372-135B-4855-B051-539D481AD83C",
+        "objectName": "Equip_Back",
+        "id": 1169388331,
+        "guid": "CB8A7372-135B-4855-B051-539D481AD83C"
+      },
+      "original_sha256": "b0fd80754641cfade7286f8fd325d784295be93627501e2feb8b046017f2bed5",
+      "source": {
+        "bundle": "defaultpackage_assets_wwise_scriptableobjects_event.bundle",
+        "bundle_hash": "9d184a0c4a15fca51eceb792d2fed996",
+        "path_id": "-753408482005590457",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9d184a0c4a15fca51eceb792d2fed996.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 455694,
+        "bundle_sha256": "051082508b72becd0c80b686831ed676e0b78cff04cfb52154b4add34679823c"
+      },
+      "bank": {
+        "id": 775127471,
+        "language": 0,
+        "path": "Audio/Banks/wwisebnk_assets_wwisedata_android_ui_sfx_01_pck.rawfile/775127471-0.bnk",
+        "sha256": "017c49f1fb8454ba733a45f7e87852fc7543783a81654fd6a0f55bb9f61fa3a1"
+      },
+      "package": "wwisebnk_assets_wwisedata_android_ui_sfx_01_pck.rawfile",
+      "txtp": "../banks/351351401.wem #i  #v -16.0dB  ##memory\n\n\n\n# AUTOGENERATED WITH WWISER v20260808\n#\n# 775127471-0579-event.txtp\n# - banks/775127471.bnk\n#\n# PATH\n#   CAkEvent[579] 1169388331\n#\n#     CAkActionPlay[578] 222797385\n#\n#       CAkSound[275] 156470215\n#       * StreamType: 0x00 [Data/bnk]\n#\n#         Source 351351401\n#         * ulPluginID: 0x00040001 [VORBIS]\n#\n",
+      "gain_db": -16.0,
+      "media_id": 351351401,
+      "media_source": {
+        "path": "Audio/WEM/a8c2e791526b92119e479bac2900c4bd95f451bb01c02bdbd7f6ba15ba31203c.wem",
+        "sha256": "a8c2e791526b92119e479bac2900c4bd95f451bb01c02bdbd7f6ba15ba31203c",
+        "identities": [
+          {
+            "package": "wwisebnk_assets_wwisedata_android_minimum_pck.rawfile",
+            "bank_id": 3844515483,
+            "media_id": 351351401,
+            "language": 0
+          }
+        ]
+      },
+      "pcm": {
+        "channels": 2,
+        "rate": 48000,
+        "frames": 21600,
+        "sample_width": 2
+      },
+      "output": "Audio/Equip_Back.wav",
+      "output_sha256": "2ad53c943b98c5d0d6d8d0e83a96667b8f13835a6869f321d6ee8e001b522194",
+      "pointer": {
+        "fileID": 8300000,
+        "guid": "73e35c18a22c5f32467130752af9d1eb",
+        "type": 3
+      },
+      "tools": {
+        ".tools\\wwiser\\wwiser.py": "6a12fb9ba8ae3dc0724bfdcbf1ab1657e39e9c60e6bea091275cf044e3267323",
+        ".tools\\vgmstream\\vgmstream-cli.exe": "10fb0691538d3133f0115a071f89775fc99f32210b7e5991cfc3c2869247e4b2"
+      }
+    }
+  },
+  "audio_guid_remap": {
+    "73e35c18a22c5f32467130752af9d1eb": "15df37a1b74a50a5ac15291ae07775b4"
+  },
   "scope": "Current native list/row staging. Production equipment icon and compare-window services must be bound before adoption by the character module.",
   "installed_outputs": [
     {
       "path": "unity/Assets/Game/Resources/Equipment/UI/CharacterPanelEquipListPanel.prefab",
-      "sha256": "bb07b10c8dd584c3f91626be453e8fe51233033bc57d6af21a6130749557f8d3"
+      "sha256": "00b2677598f9ce975cb5cc379f4f201ec62508b6dc2b48aea670e186e1a3a383"
     },
     {
       "path": "unity/Assets/Game/Resources/Equipment/UI/CharacterPanelEquipListPanel.prefab.meta",
@@ -3981,14 +4090,6 @@
       "sha256": "9778a351ae56c9f0312ab9cd0dbed90a70ad5f36edaa8a93dcad47556d430058"
     },
     {
-      "path": "unity/Assets/Official/Equipment/NativeList/Wwise/ScriptableObjects/Event/CB8A7372-135B-4855-B051-539D481AD83C.asset",
-      "sha256": "5f9388405a7f4b8184be158b6023aa543f801993f3a5d36fbd36e90cd4078ae7"
-    },
-    {
-      "path": "unity/Assets/Official/Equipment/NativeList/Wwise/ScriptableObjects/Event/CB8A7372-135B-4855-B051-539D481AD83C.asset.meta",
-      "sha256": "86681293b849f9f30dfdd035673981ed2318d20f4afde414c6123bef7f441a02"
-    },
-    {
       "path": "unity/Assets/Official/Equipment/NativeList/Converted/2d18f5c143cd7b36.asset",
       "sha256": "fd0d1870dc5eff67c294d06895dc4cea3b46425b0da13bfb5acf6667c3c78158"
     },
@@ -4059,6 +4160,14 @@
     {
       "path": "unity/Assets/Official/Equipment/NativeList/Converted/65b73523b080e5e7.asset.meta",
       "sha256": "31b4d76da6494af43aa83e1606ab1ae6bbbe9dec123439a1cdbfb4be208bfcb0"
+    },
+    {
+      "path": "unity/Assets/Official/Equipment/NativeList/Audio/Equip_Back.wav",
+      "sha256": "2ad53c943b98c5d0d6d8d0e83a96667b8f13835a6869f321d6ee8e001b522194"
+    },
+    {
+      "path": "unity/Assets/Official/Equipment/NativeList/Audio/Equip_Back.wav.meta",
+      "sha256": "31a54e4e3eb916e9addf70e723bb8da5494682d9bd4a75dc48ae32b003625a81"
     },
     {
       "path": "unity/Assets/Game/Resources/Equipment/UI/list-texts.json",

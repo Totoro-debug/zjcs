@@ -30,26 +30,39 @@ namespace Zjcs.Offline.Progression
                 foreach (OfflineEquipmentGem equippedGem in instance.Gems)
                 {
                     if (equippedGem == null || equippedGem.ItemId <= 0) continue;
-                    Dictionary<string, object> gem = catalog.Find("gem", equippedGem.ItemId);
-                    if (gem == null) continue;
-                    int specialPropId = Integer(gem, "SpecialPropId");
-                    if (specialPropId > 0)
-                    {
-                        Dictionary<string, object> special = catalog.Find("equip_attributes_props", specialPropId, "Id");
-                        if (special == null || !(special.TryGetValue("Props", out object groups)
-                            && groups is List<object> rows) || rows.Count == 0) continue;
-                        Merge(result, rows[0] as Dictionary<string, object>);
-                        continue;
-                    }
-
-                    Dictionary<string, object> item = catalog.Find("item", equippedGem.ItemId);
-                    int propType = Integer(gem, "PropType");
-                    int propId = Integer(gem, "PropId");
-                    if (item == null || propType <= 0 || propId <= 0) continue;
-                    Add(result, propType, catalog.PropertyValue(propId, Integer(item, "Rank"), propType));
+                    MergeGem(result, equippedGem.ItemId);
                 }
             }
             return result;
+        }
+
+        // CalcCombatRatingGem and the formal gem property chunk consume the
+        // same original GemPartInfoParser.GetGemProp values.
+        public IReadOnlyDictionary<int, long> PropertiesForItems(IEnumerable<int> itemIds)
+        {
+            var result = new Dictionary<int, long>();
+            if (itemIds != null) foreach (int itemId in itemIds) MergeGem(result, itemId);
+            return result;
+        }
+
+        private void MergeGem(Dictionary<int, long> result, int itemId)
+        {
+            Dictionary<string, object> gem = catalog.Find("gem", itemId);
+            if (gem == null) return;
+            int specialPropId = Integer(gem, "SpecialPropId");
+            if (specialPropId > 0)
+            {
+                Dictionary<string, object> special = catalog.Find("equip_attributes_props", specialPropId, "Id");
+                if (special == null || !(special.TryGetValue("Props", out object groups)
+                    && groups is List<object> rows) || rows.Count == 0) return;
+                Merge(result, rows[0] as Dictionary<string, object>);
+                return;
+            }
+            Dictionary<string, object> item = catalog.Find("item", itemId);
+            int propType = Integer(gem, "PropType");
+            int propId = Integer(gem, "PropId");
+            if (item == null || propType <= 0 || propId <= 0) return;
+            Add(result, propType, catalog.PropertyValue(propId, Integer(item, "Rank"), propType));
         }
 
         public long CalculateCombatRating(OfflinePlayerProgress player, IReadOnlyDictionary<int, long> props,

@@ -5,6 +5,9 @@ namespace Zjcs.Presentation.Character
 {
     public sealed partial class OfficialCharacterPanelView
     {
+        public void BindNativeEquipment(Zjcs.Offline.EquipmentUI.IOfflineCharacterEquipmentWindows windows)
+            => equipSlots.BindNativeWindows(windows);
+
         public bool HasStoryPopup => activeDialog || propPanels != null && propPanels.HasDialog
             || rankPanel != null && rankPanel.IsOpen || equipSlots != null && equipSlots.HasStoryPopup
             || skillPanel != null && skillPanel.HasStoryPopup || wardrobeView != null && wardrobeView.HasStoryPopup;

@@ -185,6 +185,7 @@ class EquipmentDetailResources(ControlResources):
             register_script(self, name, runtime / 'Official/EquipmentUI' / (name + '.cs'))
         register_script(self, 'StoryNodeRegister', runtime / 'Official/StoryNodes/StoryNodeRegister.cs')
         official = runtime / 'Official'
+        register_script(self, 'ButtonSound', official / 'WorldUI/WorldButtonSound.cs')
         for path in (official / 'ItemDetailUI').glob('*.cs'):
             if Path(str(path) + '.meta').exists():
                 register_script(self, path.stem, path)
@@ -213,6 +214,11 @@ class EquipmentDetailResources(ControlResources):
 def prepare_component(binding, script, fields):
     original = binding.recovery.fields(binding.original(script['original']))
     restore_original_empty_values(original, fields)
+    if script['type'] == 'ButtonSound':
+        owner = binding.original(script['original'])
+        fields['ClickEvent'] = binding.sound(original['ClickEvent'], owner)
+        if fields['ClickEvent'].get('guid'):
+            binding.script_guids.add(fields['ClickEvent']['guid'])
     if script['type'] == 'PopupWindowSound':
         owner = binding.original(script['original'])
         for key in ('ShowSound', 'HideSound'):
@@ -271,6 +277,16 @@ def stage(work):
             prepare_component(binding, row, fields)
         converted[record['name']] = binding.replace(docs)
         proofs.append(dict(record, restorations=restored))
+    # These addresses are constructed by LanguageUtils at runtime rather than
+    # serialized into the native hierarchy. Convert the actual current assets.
+    quality_backgrounds = [row for row in assets if re.fullmatch(
+        r'Assets/Image/UI/ItemDetailDialog/Img(White|Blue|Purple|Orange|Gold|Red|Rainbow)_PopUps(_Small)?\.png', row['path'])]
+    required_backgrounds = {'Assets/Image/UI/ItemDetailDialog/ImgWhite_PopUps.png',
+                            'Assets/Image/UI/ItemDetailDialog/ImgWhite_PopUps_Small.png'}
+    if not required_backgrounds.issubset({row['path'] for row in quality_backgrounds}):
+        raise ValueError('Resolve the current original first-equipment quality backgrounds')
+    for row in quality_backgrounds:
+        binding.bind_dynamic_sprite(row['guid'])
     cursor = 0
     while cursor < len(binding.queue):
         item = binding.queue[cursor][2]
@@ -293,6 +309,12 @@ def stage(work):
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(raw)
         outputs.append(dict(path=relative, staged=identity(target), previous=identity(ROOT / relative) if (ROOT / relative).is_file() else None))
+
+    from current_initial_equipment_sources import verify as verify_initial_sources
+    initial_sources = verify_initial_sources(apk)
+    relative = 'unity/Assets/Game/Resources/Equipment/initial-item-sources.json'
+    write(relative, (json.dumps(dict(Manifest=apk.version, Items=initial_sources['Items']), ensure_ascii=False, indent=2) + '\n').encode())
+    write(relative + '.meta', ('fileFormatVersion: 2\nguid: ' + token('initial-item-sources') + '\nTextScriptImporter:\n  externalObjects: {}\n').encode())
 
     for name, docs in converted.items():
         relative = 'unity/Assets/Game/Resources/Equipment/UI/' + name + '.prefab'
@@ -335,8 +357,14 @@ def stage(work):
     # LanguageUtils.GetItemNameKey for the initial weapon awards. These are
     # dynamic controller inputs, not serialized text labels in the prefab.
     keys.update(('item_20000_name', 'item_20500_name'))
+    keys.update(('ItemType.Sword', 'ItemType.Wand'))
+    keys.update('Quality.' + name for name in ('White', 'Blue', 'Purple', 'Orange', 'Gold', 'Red', 'Rainbow'))
+    optional_keys = {'item_' + str(item) + suffix for item in (20000, 20500, 30000, 30500)
+                     for suffix in ('_desc', '_func_desc')}
+    keys.update(optional_keys)
+    keys.update(('item_30000_name', 'item_30500_name'))
     literal_candidates = {key for key in keys if not re.sub(r'<[^>]+>|\{\d+\}', '', key).strip('+-0123456789.,%[](): /')}
-    texts, language = decode_localization(apk, keys, keys - literal_candidates)
+    texts, language = decode_localization(apk, keys, keys - literal_candidates - optional_keys)
     literal_keys = literal_candidates - texts.keys()
     texts.update({key: key for key in literal_keys})
     relative = 'unity/Assets/Game/Resources/Equipment/UI/detail-texts.json'
@@ -346,6 +374,9 @@ def stage(work):
     sources = apk.source.verify_code_files([original_code / 'client-source' / (name + '.cs')
         for name in ('CharacterPanelEquipComparePanel', 'EquipDetailDialog', 'EquipPropPanel', 'EquipMutillPropItem', 'EquipSpecialPropItem', 'EquipSuitPropItem', 'EquipSuitPropsGroupUI', 'EquipSuitGridItem', 'EquipSuitTipUI', 'RankIsMatchDesc', 'EquipCompareRedDotItem', 'EquipPanelHaveBetterRedDotItem', 'EquipRedDotItemBase', 'PlayerGemPropItem', 'PlayerGemBlessPropItem', 'RedDotInHomeItem', 'RedDotMirrorItem', 'RedDotMutexItem')])
     sources[Path(__file__).resolve().relative_to(ROOT).as_posix()] = identity(Path(__file__).resolve())['sha256']
+    sources.update(initial_sources['original_sources'])
+    source_verifier = ROOT / 'scripts/current_initial_equipment_sources.py'
+    sources[source_verifier.relative_to(ROOT).as_posix()] = identity(source_verifier)['sha256']
     proof = dict(manifest=apk.version, apk_sha256=apk.source.apk_sha256, prefabs=proofs,
         original_sources=sources, inputs=binding.inputs, runtime_scripts=binding.script_sources,
         dependencies=binding.proof, outputs=outputs, language_font=identity(font), language=language,
@@ -353,7 +384,8 @@ def stage(work):
         dynamic_sprites=dynamic,
         external_prefabs=binding.external_prefabs,
         audio=binding.audio_proof, audio_guid_remap=binding.audio_guid_remap,
-        scope='Current native equipment detail/comparison staging. Bind shared formal equipment, property, item-detail and window services before adopting these prefabs.')
+        scope='Current native equipment detail/comparison staging. Bind shared formal equipment, property, item-detail and window services before adopting these prefabs.',
+        quality_backgrounds=quality_backgrounds, initial_item_sources=initial_sources)
     (folder / 'source-manifest.json').write_text(json.dumps(proof, ensure_ascii=False, indent=2) + '\n', 'utf8')
     print('Staged original equipment detail:', len(converted), 'prefabs,', len(binding.queue), 'dependencies', flush=True)
 

@@ -49,6 +49,9 @@ namespace Zjcs.Presentation.Home
                     case "WearSkillNode":
                         StartWindowWait(WaitWearSkills(data), () => completed(null));
                         return true;
+                    case "SelectFirstEquipNode":
+                        StartWindowWait(WaitSelectFirstEquipment(data), () => completed(null));
+                        return true;
                     default: return false;
                 }
             }

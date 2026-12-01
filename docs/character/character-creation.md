@@ -4,13 +4,13 @@
 
 状态：未完成
 
-首次装备选择和家园到大陆入口的原生剧情节点与窗口衔接尚未完成，不能据此认定新存档已可连续游玩至初始岛入口。
+家园到大陆入口的原生页面与剧情交接尚未完成，不能据此认定新存档已可连续游玩至初始岛入口。
 
 ## 功能简介
 
 本页管理新建存档后的开场剧情、捏脸命名、家园苏醒与准备，以及前往初始岛的完整流程和对白。实现与验收止于进入初始岛之前；初始岛地图、岛内剧情与首次战斗归[初始岛](../maps/map-10.md)。保留官方交互和竖屏表现。
 
-创角后进入正式家园，以原始未转职状态执行黑幕对白、倒地与转场，沿用同一场景和玩家角色；家园修复剧情的状态决定原始初始镜头焦点。后续按官方剧情恢复家园修复、初始武器、首次穿装备、首次装技能及进入初始岛的引导，删除自定义职业选择页与创建完成菜单。剧情图、分支、对白及奖励见[初始主线来源](../../assets/reference/character-creation/initial-mainline-source-manifest.json)，初始镜头与对白语音见[运行资源来源](../../assets/reference/character-creation/initial-mainline-runtime-source-manifest.json)，家园角色动作及场景绑定见[动作来源](../../assets/reference/character-creation/home-forced-story-actions-source-manifest.json)，模型层级及 Animator 见[原生模型来源](../../assets/reference/character-creation/home-actor-models-source-manifest.json)、[控制器来源](../../assets/reference/character-creation/home-animators-source-manifest.json)。首次穿装备与大陆入口的衔接仍未完成，连续主线仍待完整游玩验证。
+创角后进入正式家园，以原始未转职状态执行黑幕对白、倒地与转场，沿用同一场景和玩家角色；家园修复剧情的状态决定原始初始镜头焦点。后续按官方剧情恢复家园修复、初始武器、首次穿装备、首次装技能及进入初始岛的引导，删除自定义职业选择页与创建完成菜单。剧情图、分支、对白及奖励见[初始主线来源](../../assets/reference/character-creation/initial-mainline-source-manifest.json)，初始镜头与对白语音见[运行资源来源](../../assets/reference/character-creation/initial-mainline-runtime-source-manifest.json)，家园角色动作及场景绑定见[动作来源](../../assets/reference/character-creation/home-forced-story-actions-source-manifest.json)，模型层级及 Animator 见[原生模型来源](../../assets/reference/character-creation/home-actor-models-source-manifest.json)、[控制器来源](../../assets/reference/character-creation/home-animators-source-manifest.json)。家园准备通过共用原生装备、战技模块继续；大陆入口的衔接与完整新存档流程仍待完成。
 
 家园玩家模型复用正式角色的外观、骨骼、材质与部件服务，保留官方家园阶段、层间深度、离屏更新及倒地、起身动作覆盖；见[家园模型绑定](../../assets/reference/character-creation/home-native-player-source-manifest.json)。
 

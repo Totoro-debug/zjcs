@@ -12,7 +12,8 @@ namespace Zjcs.Presentation.Home
         internal bool AnyStoryPopupOpen => HomeModalOpen || LastModalPopupWindowIgnoringTips(panelsAndDialogsOnly: true)
             || CharacterPageOpen && characterRoot.GetComponent<Zjcs.Presentation.Character.OfficialCharacterPanelView>().HasStoryPopup;
 
-        internal GameObject FindCharacterStoryWindow(string path) => characterStoryWindows?.FindWindow(path);
+        internal GameObject FindCharacterStoryWindow(string path) => characterStoryWindows?.FindWindow(path)
+            ?? (canvas ? new Zjcs.Presentation.World.NativeStoryUiBindings(canvas.transform).FindWindow(path) : null);
         internal Zjcs.Presentation.Character.CharacterSkillPanel StorySkillPanel => characterRoot
             ? characterRoot.GetComponentInChildren<Zjcs.Presentation.Character.CharacterSkillPanel>(true) : null;
 

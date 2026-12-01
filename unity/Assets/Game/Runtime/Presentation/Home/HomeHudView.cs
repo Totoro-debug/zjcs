@@ -437,7 +437,9 @@ namespace Zjcs.Presentation.Home
             if (homePanel != null) homePanel.SetActive(false);
             try
             {
+                ReleaseNativeEquipment();
                 characterRuntime.OpenProfile(host.ActiveProfileSlotId, host.SavesRoot);
+                BindNativeEquipment();
                 BindCharacterStoryNodes();
             }
             catch (Exception error)
@@ -1233,6 +1235,7 @@ namespace Zjcs.Presentation.Home
 
         public void Dispose()
         {
+            ReleaseNativeEquipment();
             homeSkin?.Dispose();
             homeSkin = null;
             ReleaseNativeStatusEntries();
