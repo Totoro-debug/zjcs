@@ -10,7 +10,7 @@
 
 共用中文语言数据使用固定来源，并通过统一入口从通用目录加载；官方逻辑地址和原有读取顺序保持一致。
 
-既有 PNG 的图片目录随载荷同步更新哈希、边框等元数据，保留各目录原有的裁剪尺寸与锚点约定；裁剪后的图片尺寸不与完整 Sprite 矩形混用。范围见[图片配置绑定](../../assets/reference/current-png-bindings-source-manifest.json)，具体页面的其他字段仍由所属模块维护。
+既有 PNG 的图片目录随载荷同步更新哈希、边框等元数据，保留各目录原有的裁剪尺寸与锚点约定；裁剪后的图片尺寸不与完整 Sprite 矩形混用。范围见[图片配置绑定](../../assets/reference/current-png-bindings-source-manifest.json)及其[补充绑定](../../assets/reference/current-png-binding-additions-source-manifest.json)，具体页面的其他字段仍由所属模块维护。
 
 ## 自定义实现
 

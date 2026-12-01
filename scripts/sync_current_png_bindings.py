@@ -14,7 +14,7 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def sync(receipts, work, destination):
+def sync(receipts, work, destination, *, only_configs=None):
     work = work.resolve()
     if work == validation_root() or not work.is_relative_to(validation_root()):
         raise ValueError('Use an isolated validation directory')
@@ -65,6 +65,8 @@ def sync(receipts, work, destination):
     for relative in found.stdout.splitlines():
         path = ROOT / relative
         name = path.relative_to(ROOT).as_posix()
+        if only_configs is not None and name not in only_configs:
+            continue
         if path.name.endswith('manifest.json'):
             continue
         if name in dirty:
@@ -153,5 +155,12 @@ if __name__ == '__main__':
     parser.add_argument('--receipt', type=Path, action='append', required=True)
     parser.add_argument('--work', type=Path, required=True)
     parser.add_argument('--activate', type=Path, required=True)
+    parser.add_argument('--only-configs', type=Path, help='JSON array of existing configuration paths')
     args = parser.parse_args()
-    sync([path.resolve() for path in args.receipt], args.work, args.activate)
+    selected = None
+    if args.only_configs:
+        selected = json.loads(args.only_configs.read_bytes())
+        if not isinstance(selected, list) or not all(isinstance(name, str) for name in selected):
+            parser.error('--only-configs must contain a JSON array of paths')
+        selected = set(selected)
+    sync([path.resolve() for path in args.receipt], args.work, args.activate, only_configs=selected)

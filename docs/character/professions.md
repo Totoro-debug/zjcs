@@ -16,7 +16,7 @@
 
 既有角色场景动画片段使用当前来源，保留原有 GUID、加载路径、序列化格式及官方循环标志；见[动画片段来源](../../assets/reference/battle-animation/current-native-animations-source-manifest.json)。片段来源绑定不表示角色骨骼、控制器和所有演出已全部迁移。
 
-既有角色控制器片段的补充绑定见[共用动画来源](../../assets/reference/battle-animation/current-common-animations-source-manifest.json)，范围以其输出记录为准。
+既有角色控制器片段的补充绑定见[共用动画来源](../../assets/reference/battle-animation/current-common-animations-source-manifest.json)与[模板动画来源](../../assets/reference/battle-animation/current-template-animations-source-manifest.json)，范围以其输出记录为准。
 
 ## 自定义实现
 
