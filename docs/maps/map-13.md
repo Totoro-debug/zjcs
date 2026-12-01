@@ -10,6 +10,8 @@
 
 实体纹理采用相同来源，保留完整 mip 链、原始采样设置及本地资源引用，见[实体纹理清单](../../assets/reference/official-map/map13-native-entity-textures-source-manifest.json)。
 
+既有实体材质中，完整运行字段及引用对象身份与当前来源一致的部分保留原生格式、GUID 和加载键，见[材质当前绑定](../../assets/reference/official-map/current-map13-entity-materials-source-manifest.json)。属性或依赖变化条目仍须替换，其他资源沿所属清单维护。
+
 部分既有场景、环境、旗帜与界面纹理按相同来源直接替换，保留原有序列化布局、GUID 与加载路径；具体范围见[纹理补充绑定](../../assets/reference/current-editor-texture-assets-source-manifest.json)的本地图输出，不代表其他原生资源已全部替换。
 
 既有地图道具原生控制器与片段和当前来源逐项一致，保留已有关联数据、Windows 原生动画包及本地加载键；见[道具动画来源](../../assets/reference/official-map/current-map13-prop-animators-source-manifest.json)。道具骨骼和其他实体资源仍沿各自来源维护。

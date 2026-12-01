@@ -10,6 +10,8 @@
 
 实体纹理采用相同来源，保留完整 mip 链、原始采样设置及本地资源引用，见[实体纹理清单](../../assets/reference/official-map/map14-native-entity-textures-source-manifest.json)。
 
+既有实体材质中，完整运行字段及引用对象身份与当前来源一致的部分保留原生格式、GUID 和加载键，见[材质当前绑定](../../assets/reference/official-map/current-map14-entity-materials-source-manifest.json)。属性或依赖变化条目仍须替换，其他资源沿所属清单维护。
+
 ## 自定义实现
 
 - 剧情交物成功保存后才记次数，失败回滚，重复凭证不重复扣除。

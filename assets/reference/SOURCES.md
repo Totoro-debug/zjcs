@@ -64,6 +64,8 @@
 
 [伙伴共享包重排绑定](current-relocated-partner-materials-source-manifest.json)沿当前官方消费者的实际 CAB 引用恢复移动后的材质及纹理对象。材质全部字段、引用身份及纹理完整 mip 载荷一致时保留原 GUID 和安装字节，不按旧 bundle 路径直接判定资源缺失。
 
+[泽之国](official-map/current-map13-entity-materials-source-manifest.json)与[龙之国](official-map/current-map14-entity-materials-source-manifest.json)的实体材质当前绑定核对完整运行字段及逐字段的 CAB、对象编号和类型，沿用相同材质的本地格式与引用。清单中的属性或依赖变化条目另行替换，纹理和着色器载荷不据此标为完成。
+
 - [风魔之影](battle-rules/wind-shadow-source-manifest.json) · [技能碎片类型](skill-piece-types-source-manifest.json)
 - [召唤模型](battle-animation/live-monsters-source-manifest.json) · [动画绑定](battle-animation/monster-animator-bindings-source-manifest.json) · [控制器](battle-animation/monster-animation-controllers-source-manifest.json) · [附件](battle-animation/monster-attachments-source-manifest.json) · [阴影](battle-animation/monster-additional-shadows-source-manifest.json)
 - [公共状态与模型生命周期](battle-animation/status-model-lifecycle-source-manifest.json)
