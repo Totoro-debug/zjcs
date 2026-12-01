@@ -8,6 +8,8 @@
 
 地形分块、瓦片及关联精灵、纹理使用 `911_156995` 对应 APK 和资源，来源见[地形资源清单](../../assets/reference/official-map/map13-native-terrain-source-manifest.json)。
 
+实体纹理采用相同来源，保留完整 mip 链、原始采样设置及本地资源引用，见[实体纹理清单](../../assets/reference/official-map/map13-native-entity-textures-source-manifest.json)。
+
 ## 自定义实现
 
 - 通过山之国对应战斗碑后记录本图解锁。剧情跟随者去重保存，离开节点可清空，使用原官方模型。

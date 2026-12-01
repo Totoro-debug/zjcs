@@ -577,4 +577,9 @@ unity/Assets/Official/Home/WeaponParts/Resources/Home/WeaponTextures/*.asset fil
 unity/Assets/Official/World/Map/12/NativeTerrain/** -text whitespace=cr-at-eol,-blank-at-eol
 unity/Assets/Official/World/Map/13/NativeTerrain/** -text whitespace=cr-at-eol,-blank-at-eol
 unity/Assets/Official/World/Map/14/NativeTerrain/** -text whitespace=cr-at-eol,-blank-at-eol
+# Current native entity texture receipts retain exact payload/importer bytes.
+unity/Assets/Official/World/Map/13/NativeEntityTextures/** -text whitespace=cr-at-eol,-blank-at-eol
+unity/Assets/Official/World/Map/14/NativeEntityTextures/** -text whitespace=cr-at-eol,-blank-at-eol
+unity/Assets/Official/World/Map/13/NativeEntityTextures/**/*.texture.asset filter=lfs diff=lfs merge=lfs -text
+unity/Assets/Official/World/Map/14/NativeEntityTextures/**/*.texture.asset filter=lfs diff=lfs merge=lfs -text
 assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json filter=lfs diff=lfs merge=lfs -text
