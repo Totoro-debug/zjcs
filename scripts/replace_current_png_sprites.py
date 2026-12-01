@@ -50,7 +50,7 @@ def sprite_records(value, label=''):
             yield from sprite_records(child, label)
 
 
-def replace(work, destination, selected):
+def replace(work, destination, selected, *, accept_committed_inputs=False):
     work = work.resolve()
     if work == validation_root() or not work.is_relative_to(validation_root()):
         raise ValueError('Use an isolated validation directory')
@@ -74,6 +74,7 @@ def replace(work, destination, selected):
             if target in selected:
                 known.setdefault(target, set()).add(digest)
     dirty = set(subprocess.check_output(['git', 'diff', 'HEAD', '--name-only', '-z'], cwd=ROOT).decode('utf8').split('\0'))
+    tracked = set(subprocess.check_output(['git', 'ls-files', '-z', '--', 'unity/Assets'], cwd=ROOT).decode('utf8').split('\0')) if accept_committed_inputs else set()
     plans, inputs, pending, bundles, images = {}, {}, [], {}, {}
     with Apk.current() as apk:
         for receipt, (digest, document) in documents.items():
@@ -99,7 +100,7 @@ def replace(work, destination, selected):
                 expected = local.get(name, row.get('output_sha256', row.get('sha256')))
                 if not expected and len(known.get(name, [])) == 1:
                     expected = next(iter(known[name]))
-                if sha(old) != expected:
+                if sha(old) != expected and not (accept_committed_inputs and name in tracked):
                     pending.append(dict(path=name, reason='Installed PNG differs from its historical sprite receipt'))
                     continue
                 original = row['source']
@@ -136,6 +137,7 @@ def replace(work, destination, selected):
                 staged.parent.mkdir(parents=True, exist_ok=True)
                 staged.write_bytes(payload)
                 plans[name] = dict(path=name, previous_sha256=sha(old), sha256=sha(payload),
+                    historical_output_sha256=expected,
                     meta_sha256=sha(Path(str(path) + '.meta').read_bytes()),
                     source=apk.provenance(obj), original_sha256=sha(obj.get_raw_data()),
                     type=obj.type.name, name=value.m_Name, width=size[0], height=size[1], mode=mode,
@@ -172,8 +174,10 @@ if __name__ == '__main__':
     parser.add_argument('--work', type=Path, required=True)
     parser.add_argument('--activate', type=Path, required=True)
     parser.add_argument('--only-paths', type=Path, required=True)
+    parser.add_argument('--accept-committed-inputs', action='store_true',
+                        help='Use unchanged committed PNGs as explicit input snapshots when retired output hashes differ')
     args = parser.parse_args()
     selected = json.loads(args.only_paths.read_bytes())
     if not isinstance(selected, list) or not all(isinstance(path, str) for path in selected):
         parser.error('--only-paths must contain a JSON array of paths')
-    replace(args.work, args.activate, set(selected))
+    replace(args.work, args.activate, set(selected), accept_committed_inputs=args.accept_committed_inputs)

@@ -36,6 +36,8 @@
 
 [既有界面 PNG 的补充绑定](current-ui-png-images-source-manifest.json)覆盖清单中的原始路径式图片记录；配套目录中的 PNG 哈希及相关字段由[图片配置绑定](current-png-bindings-source-manifest.json)维护，保留既有表结构和模块中不属于图片替换的字段。
 
+[其他既有 PNG 的当前绑定](current-remaining-pngs-source-manifest.json)同时保留历史输出哈希与实际安装载荷哈希；历史哈希不同的已提交图片作为独立输入快照，不改写原来源凭据。对应目录的同步见[补充图片配置绑定](current-remaining-png-bindings-source-manifest.json)。
+
 [既有原生纹理的当前绑定](current-retained-texture-assets-source-manifest.json)仅覆盖 `outputs` 中的同格式载荷；`pending` 保留身份或格式差异，不属于已替换范围。
 
 [保留编辑器零值字段的补充绑定](current-editor-texture-assets-source-manifest.json)仅保留旧导出中的已知默认字段，使当前官方纹理载荷沿用既有序列化布局；实际纹理格式不一致的条目仍须转换和验证。

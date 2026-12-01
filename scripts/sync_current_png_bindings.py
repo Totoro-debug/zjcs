@@ -50,7 +50,8 @@ def sync(receipts, work, destination, *, only_configs=None):
                     ppu=value.m_PixelsToUnits,
                     pivot=[value.m_Pivot.x * row['width'], value.m_Pivot.y * row['height']],
                     normalized_pivot=[value.m_Pivot.x, value.m_Pivot.y])
-                definitions[name] = dict(fields=fields, sha256=row['sha256'], previous_sha256=row['previous_sha256'])
+                definitions[name] = dict(fields=fields, sha256=row['sha256'], previous_sha256=row['previous_sha256'],
+                                         historical_output_sha256=row.get('historical_output_sha256'))
                 for alias in (name, 'res://' + name, name.removeprefix('unity/')):
                     aliases[alias] = name
                 leaves.setdefault(Path(name).name, set()).add(name)
@@ -106,7 +107,7 @@ def sync(receipts, work, destination, *, only_configs=None):
                             fields['pivot'] = binding['fields']['normalized_pivot']
                             fields.update({key: binding['fields'][key] for key in ('width', 'height')})
                         if 'sha256' in value:
-                            if value['sha256'] not in (binding['previous_sha256'], binding['sha256']):
+                            if value['sha256'] not in (binding['previous_sha256'], binding['sha256'], binding['historical_output_sha256']):
                                 raise ValueError('Sprite catalogue hash differs from its PNG: ' + name + location)
                             fields['sha256'] = binding['sha256']
                 edited = []
