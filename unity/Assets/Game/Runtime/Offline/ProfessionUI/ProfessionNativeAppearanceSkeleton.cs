@@ -188,10 +188,17 @@ namespace Zjcs.Offline.ProfessionUI
                 if (!(Source.Constraints[i].Fields.TryGetValue("skin", out var required) && (bool)required) || SkinConstraints.Contains(i))
                     throw new NotSupportedException("Restore active original weapon constraint: " + Source.Constraints[i].Name);
             foreach (var section in Source.GetAnimation(animation))
-                if (section.Key != "bones") throw new NotSupportedException("Restore additional original weapon timeline: " + section.Key);
+                if (section.Key != "bones" && section.Key != "slots" && section.Key != "drawOrder")
+                    throw new NotSupportedException("Restore additional original weapon timeline: " + section.Key);
             if (!boneClips.TryGetValue(animation, out var tracks))
             { tracks = Source.CreateBoneTracks(animation); boneClips.Add(animation, tracks); }
-            Pose.Apply(tracks, time); SlotPose.Reset(); attachments.ResetSlots(); Array.Clear(deforms, 0, deforms.Length);
+            if (!slotClips.TryGetValue(animation, out var clip))
+            { clip = Source.CreateSlotClip(animation); slotClips.Add(animation, clip); }
+            nativeColors = false;
+            Pose.Apply(tracks, time); SlotPose.Apply(clip, time);
+            for (int i = 0; i < slots.Length; i++)
+                attachments.SetAttachment(i, attachments.Resolve(i, SlotPose.Attachment(i)));
+            Array.Clear(deforms, 0, deforms.Length);
         }
 
         private bool nativeColors;

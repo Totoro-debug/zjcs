@@ -14,6 +14,8 @@
 
 武器层级数据在完整对象和当前程序集解码字段均相同时更新来源记录，保留运行字段、节点顺序及加载键；范围见[层级记录绑定](../../assets/reference/current-weapon-hierarchy-records-source-manifest.json)。内容变化的层级与其预制体、材质等实际依赖一并迁移。
 
+共享武器模型保留现有数据容器、资源路径和 GUID，完整骨骼及图集区域取自固定来源；图集代理按官方 GUID 解析实际图集，载体显式登记数据来源版本。武器未混合采样通过共用骨骼和插槽模块执行附件切换与绘制顺序。范围及变化依赖的运行验证见[共享模型来源](../../assets/reference/current-weapon-shared-model-source-manifest.json)，新增未用贴图和预制体不随此绑定导入。
+
 职业角色的主纹理、染色纹理及武器占位纹理沿用安装时的序列化布局并接入当前来源，具体范围见[职业纹理绑定](../../assets/reference/current-version-layout-texture-assets-source-manifest.json)。
 
 既有角色场景动画片段使用当前来源，保留原有 GUID、加载路径、序列化格式及官方循环标志；见[动画片段来源](../../assets/reference/battle-animation/current-native-animations-source-manifest.json)。片段来源绑定不表示角色骨骼、控制器和所有演出已全部迁移。

@@ -15,12 +15,14 @@ namespace Zjcs.Offline.ProfessionUI
             public float[] duration;
         }
         [SerializeField] private string sourcePath, sourceGuid, sex;
+        [SerializeField] private string sourceManifest = "871_156598";
         [SerializeField] private TextAsset payload, originalMetadata;
         private ProfessionNativeSkeletonData data;
         private Settings settings;
         public string SourcePath => sourcePath;
         public string SourceGuid => sourceGuid;
         public string Sex => sex;
+        public string SourceManifest => sourceManifest;
         public string OriginalMetadata => originalMetadata ? originalMetadata.text : throw new InvalidOperationException("Original skeleton metadata is unbound.");
         public float DefaultMix => Configuration.defaultMix;
         public IReadOnlyList<string> ZSlots => Array.AsReadOnly(Configuration.zSlots);
@@ -46,7 +48,7 @@ namespace Zjcs.Offline.ProfessionUI
             {
                 if (data != null) return data;
                 if (!payload) throw new InvalidOperationException("Native original skeleton payload is unbound.");
-                var result = ProfessionNativeSkeletonData.Load(payload.bytes);
+                var result = ProfessionNativeSkeletonData.Load(payload.bytes, sourceManifest);
                 if (result.Sex != sex || result.DataScale != Configuration.scale)
                     throw new InvalidOperationException("Original skeleton carrier sex or scale differs from its payload.");
                 return data = result;
