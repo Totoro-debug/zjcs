@@ -3,6 +3,7 @@ Properties {
 
 }
 SubShader {
+LOD 0
 Tags { "QUEUE"="Transparent" "RenderPipeline"="UniversalPipeline" "RenderType"="Transparent" }
 Pass {
 Tags { "QUEUE"="Transparent" "RenderPipeline"="UniversalPipeline" "RenderType"="Transparent" }
@@ -18,7 +19,7 @@ CGPROGRAM
 #pragma target 4.5
 #pragma vertex vert
 #pragma fragment frag
-#pragma multi_compile __ USE_POINT_LIGHT_COOKIES
+#pragma multi_compile_local __ USE_POINT_LIGHT_COOKIES
 #include "UnityCG.cginc"
 #if defined(USE_POINT_LIGHT_COOKIES)
 struct Input { float3 vertex:POSITION; float2 uv:TEXCOORD0; };
@@ -26,6 +27,22 @@ struct Varying { float4 position:SV_POSITION; float2 uv:TEXCOORD0; float2 mask:T
 
 float _ShadowVolumeIntensity;
 float2 _GlobalMipBias;
+float4 Xhlslcc_UnusedXhlslcc_mtx4x4unity_MatrixPreviousMI[4];
+float4 Xhlslcc_UnusedXhlslcc_mtx4x4unity_MatrixPreviousM[4];
+float4 Xhlslcc_UnusedXunity_DynamicLightmapST;
+float4 Xhlslcc_UnusedXunity_LODFade;
+float4 Xhlslcc_UnusedXunity_LightmapST;
+float4 Xhlslcc_UnusedXunity_MotionVectorsParams;
+float4 Xhlslcc_UnusedXunity_ProbesOcclusion;
+float4 Xhlslcc_UnusedXunity_RendererBounds_Max;
+float4 Xhlslcc_UnusedXunity_RendererBounds_Min;
+float4 Xhlslcc_UnusedXunity_RenderingLayer;
+float4 Xhlslcc_UnusedXunity_SpecCube0_BoxMax;
+float4 Xhlslcc_UnusedXunity_SpecCube0_BoxMin;
+float4 Xhlslcc_UnusedXunity_SpecCube0_ProbePosition;
+float4 Xhlslcc_UnusedXunity_SpecCube1_BoxMax;
+float4 Xhlslcc_UnusedXunity_SpecCube1_BoxMin;
+float4 Xhlslcc_UnusedXunity_SpecCube1_ProbePosition;
 float4x4 _LightInvMatrix;
 half _FalloffIntensity;
 half _InnerAngleMult;
@@ -34,6 +51,18 @@ half _InverseHDREmulationScale;
 half _IsFullSpotlight;
 half _OuterAngle;
 half _VolumeOpacity;
+half4 Xhlslcc_UnusedXunity_LightData;
+half4 Xhlslcc_UnusedXunity_LightIndices[2];
+half4 Xhlslcc_UnusedXunity_SHAb;
+half4 Xhlslcc_UnusedXunity_SHAg;
+half4 Xhlslcc_UnusedXunity_SHAr;
+half4 Xhlslcc_UnusedXunity_SHBb;
+half4 Xhlslcc_UnusedXunity_SHBg;
+half4 Xhlslcc_UnusedXunity_SHBr;
+half4 Xhlslcc_UnusedXunity_SHC;
+half4 Xhlslcc_UnusedXunity_SpecCube0_HDR;
+half4 Xhlslcc_UnusedXunity_SpecCube1_HDR;
+half4 Xhlslcc_UnusedXunity_WorldTransformParams;
 half4 _LightColor;
 half4 _LightLookup_TexelSize;
 half4 _ShadowColorMask;
@@ -58,14 +87,14 @@ float3 u_xlat3;
     u_xlat1 = float4(UNITY_MATRIX_VP[0][3],UNITY_MATRIX_VP[1][3],UNITY_MATRIX_VP[2][3],UNITY_MATRIX_VP[3][3]) * u_xlat0.wwww + u_xlat1;
     output.position = u_xlat1;
     u_xlat1.xy = u_xlat1.xy / u_xlat1.ww;
-    output.uv5.xy = u_xlat1.xy * float2(0.5, 0.5) + float2(0.5, 0.5);
+    output.uv5.xy = u_xlat1.xy * float2(0.5,0.5) + float2(0.5,0.5);
     u_xlat3.xz = u_xlat0.yy * float4(_LightInvMatrix[0][1],_LightInvMatrix[1][1],_LightInvMatrix[2][1],_LightInvMatrix[3][1]).xy;
     u_xlat0.xy = float4(_LightInvMatrix[0][0],_LightInvMatrix[1][0],_LightInvMatrix[2][0],_LightInvMatrix[3][0]).xy * u_xlat0.xx + u_xlat3.xz;
     u_xlat0.xy = float4(_LightInvMatrix[0][2],_LightInvMatrix[1][2],_LightInvMatrix[2][2],_LightInvMatrix[3][2]).xy * u_xlat0.zz + u_xlat0.xy;
     u_xlat0.xy = u_xlat0.xy + float4(_LightInvMatrix[0][3],_LightInvMatrix[1][3],_LightInvMatrix[2][3],_LightInvMatrix[3][3]).xy;
-    u_xlat0.xy = u_xlat0.xy + float2(1.0, 1.0);
+    u_xlat0.xy = u_xlat0.xy + float2(1.0,1.0);
     u_xlat16_2 = _LightLookup_TexelSize.x * 0.5;
-    u_xlat0.zw = u_xlat0.xy * float2(0.5, 0.5) + float2(u_xlat16_2,u_xlat16_2);
+    u_xlat0.zw = u_xlat0.xy * float2(0.5,0.5) + (float2)(u_xlat16_2);
     u_xlat0.xy = input.uv.xy;
     phase0_Output0_1 = u_xlat0;
 output.uv = phase0_Output0_1.xy;
@@ -104,14 +133,14 @@ half u_xlat16_7;
         u_xlat1 = clamp(u_xlat1, 0.0, 1.0);
         u_xlat16_3 = dot(_ShadowColorMask, u_xlat1);
         u_xlat16_3 = (-u_xlat16_3) + 1.0;
-        u_xlat2.xyz = u_xlat16_0.xyz * float3(float3(_ShadowVolumeIntensity, _ShadowVolumeIntensity, _ShadowVolumeIntensity));
+        u_xlat2.xyz = u_xlat16_0.xyz * (float3)(float3(_ShadowVolumeIntensity, _ShadowVolumeIntensity, _ShadowVolumeIntensity));
         u_xlat16_7 = (-u_xlat16_3) + 1.0;
-        u_xlat2.xyz = u_xlat2.xyz * float3(u_xlat16_7,u_xlat16_7,u_xlat16_7);
-        u_xlat0.xyz = u_xlat16_0.xyz * float3(u_xlat16_3,u_xlat16_3,u_xlat16_3) + u_xlat2.xyz;
+        u_xlat2.xyz = u_xlat2.xyz * (float3)(u_xlat16_7);
+        u_xlat0.xyz = u_xlat16_0.xyz * (float3)(u_xlat16_3) + u_xlat2.xyz;
         u_xlat16_0.xyz = u_xlat0.xyz;
     }
-    u_xlat16_0 = u_xlat16_0 * float4(_VolumeOpacity,_VolumeOpacity,_VolumeOpacity,_VolumeOpacity);
-    result = u_xlat16_0 * float4(_InverseHDREmulationScale,_InverseHDREmulationScale,_InverseHDREmulationScale,_InverseHDREmulationScale);
+    u_xlat16_0 = u_xlat16_0 * (float4)(_VolumeOpacity);
+    result = u_xlat16_0 * (float4)(_InverseHDREmulationScale);
     return result;
 
 }
@@ -121,6 +150,22 @@ struct Varying { float4 position:SV_POSITION; float2 uv:TEXCOORD0; float2 mask:T
 
 float _ShadowVolumeIntensity;
 float2 _GlobalMipBias;
+float4 Xhlslcc_UnusedXhlslcc_mtx4x4unity_MatrixPreviousMI[4];
+float4 Xhlslcc_UnusedXhlslcc_mtx4x4unity_MatrixPreviousM[4];
+float4 Xhlslcc_UnusedXunity_DynamicLightmapST;
+float4 Xhlslcc_UnusedXunity_LODFade;
+float4 Xhlslcc_UnusedXunity_LightmapST;
+float4 Xhlslcc_UnusedXunity_MotionVectorsParams;
+float4 Xhlslcc_UnusedXunity_ProbesOcclusion;
+float4 Xhlslcc_UnusedXunity_RendererBounds_Max;
+float4 Xhlslcc_UnusedXunity_RendererBounds_Min;
+float4 Xhlslcc_UnusedXunity_RenderingLayer;
+float4 Xhlslcc_UnusedXunity_SpecCube0_BoxMax;
+float4 Xhlslcc_UnusedXunity_SpecCube0_BoxMin;
+float4 Xhlslcc_UnusedXunity_SpecCube0_ProbePosition;
+float4 Xhlslcc_UnusedXunity_SpecCube1_BoxMax;
+float4 Xhlslcc_UnusedXunity_SpecCube1_BoxMin;
+float4 Xhlslcc_UnusedXunity_SpecCube1_ProbePosition;
 float4x4 _LightInvMatrix;
 half _FalloffIntensity;
 half _InnerAngleMult;
@@ -129,6 +174,18 @@ half _InverseHDREmulationScale;
 half _IsFullSpotlight;
 half _OuterAngle;
 half _VolumeOpacity;
+half4 Xhlslcc_UnusedXunity_LightData;
+half4 Xhlslcc_UnusedXunity_LightIndices[2];
+half4 Xhlslcc_UnusedXunity_SHAb;
+half4 Xhlslcc_UnusedXunity_SHAg;
+half4 Xhlslcc_UnusedXunity_SHAr;
+half4 Xhlslcc_UnusedXunity_SHBb;
+half4 Xhlslcc_UnusedXunity_SHBg;
+half4 Xhlslcc_UnusedXunity_SHBr;
+half4 Xhlslcc_UnusedXunity_SHC;
+half4 Xhlslcc_UnusedXunity_SpecCube0_HDR;
+half4 Xhlslcc_UnusedXunity_SpecCube1_HDR;
+half4 Xhlslcc_UnusedXunity_WorldTransformParams;
 half4 _LightColor;
 half4 _LightLookup_TexelSize;
 half4 _ShadowColorMask;
@@ -152,14 +209,14 @@ float3 u_xlat3;
     u_xlat1 = float4(UNITY_MATRIX_VP[0][3],UNITY_MATRIX_VP[1][3],UNITY_MATRIX_VP[2][3],UNITY_MATRIX_VP[3][3]) * u_xlat0.wwww + u_xlat1;
     output.position = u_xlat1;
     u_xlat1.xy = u_xlat1.xy / u_xlat1.ww;
-    output.uv5.xy = u_xlat1.xy * float2(0.5, 0.5) + float2(0.5, 0.5);
+    output.uv5.xy = u_xlat1.xy * float2(0.5,0.5) + float2(0.5,0.5);
     u_xlat3.xz = u_xlat0.yy * float4(_LightInvMatrix[0][1],_LightInvMatrix[1][1],_LightInvMatrix[2][1],_LightInvMatrix[3][1]).xy;
     u_xlat0.xy = float4(_LightInvMatrix[0][0],_LightInvMatrix[1][0],_LightInvMatrix[2][0],_LightInvMatrix[3][0]).xy * u_xlat0.xx + u_xlat3.xz;
     u_xlat0.xy = float4(_LightInvMatrix[0][2],_LightInvMatrix[1][2],_LightInvMatrix[2][2],_LightInvMatrix[3][2]).xy * u_xlat0.zz + u_xlat0.xy;
     u_xlat0.xy = u_xlat0.xy + float4(_LightInvMatrix[0][3],_LightInvMatrix[1][3],_LightInvMatrix[2][3],_LightInvMatrix[3][3]).xy;
-    u_xlat0.xy = u_xlat0.xy + float2(1.0, 1.0);
+    u_xlat0.xy = u_xlat0.xy + float2(1.0,1.0);
     u_xlat16_2 = _LightLookup_TexelSize.x * 0.5;
-    u_xlat0.zw = u_xlat0.xy * float2(0.5, 0.5) + float2(u_xlat16_2,u_xlat16_2);
+    u_xlat0.zw = u_xlat0.xy * float2(0.5,0.5) + (float2)(u_xlat16_2);
     u_xlat0.xy = input.uv.xy;
     phase0_Output0_1 = u_xlat0;
 output.uv = phase0_Output0_1.xy;
@@ -196,14 +253,14 @@ half u_xlat16_7;
         u_xlat1 = clamp(u_xlat1, 0.0, 1.0);
         u_xlat16_3 = dot(_ShadowColorMask, u_xlat1);
         u_xlat16_3 = (-u_xlat16_3) + 1.0;
-        u_xlat2.xyz = u_xlat16_0.xyz * float3(float3(_ShadowVolumeIntensity, _ShadowVolumeIntensity, _ShadowVolumeIntensity));
+        u_xlat2.xyz = u_xlat16_0.xyz * (float3)(float3(_ShadowVolumeIntensity, _ShadowVolumeIntensity, _ShadowVolumeIntensity));
         u_xlat16_7 = (-u_xlat16_3) + 1.0;
-        u_xlat2.xyz = u_xlat2.xyz * float3(u_xlat16_7,u_xlat16_7,u_xlat16_7);
-        u_xlat0.xyz = u_xlat16_0.xyz * float3(u_xlat16_3,u_xlat16_3,u_xlat16_3) + u_xlat2.xyz;
+        u_xlat2.xyz = u_xlat2.xyz * (float3)(u_xlat16_7);
+        u_xlat0.xyz = u_xlat16_0.xyz * (float3)(u_xlat16_3) + u_xlat2.xyz;
         u_xlat16_0.xyz = u_xlat0.xyz;
     }
-    u_xlat16_0 = u_xlat16_0 * float4(_VolumeOpacity,_VolumeOpacity,_VolumeOpacity,_VolumeOpacity);
-    result = u_xlat16_0 * float4(_InverseHDREmulationScale,_InverseHDREmulationScale,_InverseHDREmulationScale,_InverseHDREmulationScale);
+    u_xlat16_0 = u_xlat16_0 * (float4)(_VolumeOpacity);
+    result = u_xlat16_0 * (float4)(_InverseHDREmulationScale);
     return result;
 
 }

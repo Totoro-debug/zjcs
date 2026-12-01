@@ -3,8 +3,10 @@ Properties {
 
 }
 SubShader {
+LOD 0
 Tags { "IGNOREPROJECTOR"="true" "RenderPipeline"="UniversalPipeline" "RenderType"="Opaque" }
 Pass {
+Name "Vertex Attributes"
 Tags { "IGNOREPROJECTOR"="true" "LIGHTMODE"="UniversalForward" "RenderPipeline"="UniversalPipeline" "RenderType"="Opaque" }
 Cull Back
 ZWrite On
@@ -19,9 +21,37 @@ CGPROGRAM
 #pragma vertex vert
 #pragma fragment frag
 #include "UnityCG.cginc"
-struct Input { float4 vertex:POSITION; float4 uv:TEXCOORD0; float4 uv1:TEXCOORD1; float4 uv2:TEXCOORD2; float4 uv3:TEXCOORD3; float4 color:COLOR; float4 normal:NORMAL; float4 tangent:TANGENT; };
-struct Varying { float4 position:SV_POSITION; float4 uv:TEXCOORD0; float4 world:TEXCOORD1; float4 mask:TEXCOORD2; float4 uv3:TEXCOORD3; float4 color:COLOR; float4 uv8:TEXCOORD8; float4 uv9:TEXCOORD9; };
+struct Input { float4 vertex:POSITION; float4 uv:TEXCOORD0; float4 uv1:TEXCOORD1; float4 uv2:TEXCOORD2; float4 uv3:TEXCOORD3; float4 color:COLOR0; float4 normal:NORMAL; float4 tangent:TANGENT; };
+struct Varying { float4 position:SV_POSITION; float4 uv:TEXCOORD0; float4 world:TEXCOORD1; float4 mask:TEXCOORD2; float4 uv3:TEXCOORD3; float4 color:COLOR0; float4 uv8:TEXCOORD8; float4 uv9:TEXCOORD9; };
 
+float4 Xhlslcc_UnusedXhlslcc_mtx4x4unity_MatrixPreviousMI[4];
+float4 Xhlslcc_UnusedXhlslcc_mtx4x4unity_MatrixPreviousM[4];
+float4 Xhlslcc_UnusedXunity_DynamicLightmapST;
+float4 Xhlslcc_UnusedXunity_LODFade;
+float4 Xhlslcc_UnusedXunity_LightmapST;
+float4 Xhlslcc_UnusedXunity_MotionVectorsParams;
+float4 Xhlslcc_UnusedXunity_ProbesOcclusion;
+float4 Xhlslcc_UnusedXunity_RendererBounds_Max;
+float4 Xhlslcc_UnusedXunity_RendererBounds_Min;
+float4 Xhlslcc_UnusedXunity_RenderingLayer;
+float4 Xhlslcc_UnusedXunity_SpecCube0_BoxMax;
+float4 Xhlslcc_UnusedXunity_SpecCube0_BoxMin;
+float4 Xhlslcc_UnusedXunity_SpecCube0_ProbePosition;
+float4 Xhlslcc_UnusedXunity_SpecCube1_BoxMax;
+float4 Xhlslcc_UnusedXunity_SpecCube1_BoxMin;
+float4 Xhlslcc_UnusedXunity_SpecCube1_ProbePosition;
+half4 Xhlslcc_UnusedXunity_LightData;
+half4 Xhlslcc_UnusedXunity_LightIndices[2];
+half4 Xhlslcc_UnusedXunity_SHAb;
+half4 Xhlslcc_UnusedXunity_SHAg;
+half4 Xhlslcc_UnusedXunity_SHAr;
+half4 Xhlslcc_UnusedXunity_SHBb;
+half4 Xhlslcc_UnusedXunity_SHBg;
+half4 Xhlslcc_UnusedXunity_SHBr;
+half4 Xhlslcc_UnusedXunity_SHC;
+half4 Xhlslcc_UnusedXunity_SpecCube0_HDR;
+half4 Xhlslcc_UnusedXunity_SpecCube1_HDR;
+half4 Xhlslcc_UnusedXunity_WorldTransformParams;
 int _DebugVertexAttributeMode;
 Varying vert(Input input) { Varying output = (Varying)0;
 float4 u_xlat0;
@@ -71,7 +101,7 @@ half4 frag(Varying input) : SV_Target { half4 result = 0;
             result = input.uv8;
             return result;
         default:
-            result = float4(0.0, 0.0, 0.0, 1.0);
+            result = float4(0.0,0.0,0.0,1.0);
             return result;
     }
     return result;

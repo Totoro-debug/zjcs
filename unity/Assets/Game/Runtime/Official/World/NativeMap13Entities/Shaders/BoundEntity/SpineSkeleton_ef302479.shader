@@ -1,23 +1,40 @@
 Shader "Zjcs/Official/World/Map13/BoundEntity/SpineSkeleton_ef302479" {
 Properties {
-_Cutoff ("Shadow alpha cutoff", Range(0.0,1.0)) = 0.10000000149011612
-_MainTex ("Main Texture", 2D) = "black" {}
+
+_Cutoff ("Shadow alpha cutoff", Range(0, 1)) = 0.10000000149011612
+
+_MainTex ("Main Texture", 2D) = "black" { }
+
 [Toggle(_STRAIGHT_ALPHA_INPUT)] _StraightAlphaInput ("Straight Alpha Texture", Float) = 0.0
+
 _StencilRef ("Stencil Reference", Float) = 1.0
+
 [Enum(UnityEngine.Rendering.CompareFunction)] _StencilComp ("Stencil Comparison", Float) = 8.0
-_OutlineWidth ("Outline Width", Range(0.0,8.0)) = 3.0
+
+_OutlineWidth ("Outline Width", Range(0, 8)) = 3.0
+
 [MaterialToggle(_USE_SCREENSPACE_OUTLINE_WIDTH)] _UseScreenSpaceOutlineWidth ("Width in Screen Space", Float) = 0.0
-_OutlineColor ("Outline Color", Color) = (1.0,1.0,0.0,1.0)
+
+_OutlineColor ("Outline Color", Color) = (1,1,0,1)
+
 _OutlineReferenceTexWidth ("Reference Texture Width", Float) = 1024.0
-_ThresholdEnd ("Outline Threshold", Range(0.0,1.0)) = 0.25
-_OutlineSmoothness ("Outline Smoothness", Range(0.0,1.0)) = 1.0
+
+_ThresholdEnd ("Outline Threshold", Range(0, 1)) = 0.25
+
+_OutlineSmoothness ("Outline Smoothness", Range(0, 1)) = 1.0
+
 [MaterialToggle(_USE8NEIGHBOURHOOD_ON)] _Use8Neighbourhood ("Sample 8 Neighbours", Float) = 1.0
-_OutlineOpaqueAlpha ("Opaque Alpha", Range(0.0,1.0)) = 1.0
-_OutlineMipLevel ("Outline Mip Level", Range(0.0,3.0)) = 0.0
+
+_OutlineOpaqueAlpha ("Opaque Alpha", Range(0, 1)) = 1.0
+
+_OutlineMipLevel ("Outline Mip Level", Range(0, 3)) = 0.0
+
 }
 SubShader {
+LOD 0
 Tags { "IGNOREPROJECTOR"="true" "PreviewType"="Plane" "QUEUE"="Transparent" "RenderType"="Transparent" }
 Pass {
+Name "Normal"
 Tags { "IGNOREPROJECTOR"="true" "PreviewType"="Plane" "QUEUE"="Transparent" "RenderType"="Transparent" }
 Cull Off
 ZWrite Off
@@ -34,8 +51,8 @@ CGPROGRAM
 #pragma multi_compile __ _STRAIGHT_ALPHA_INPUT
 #include "UnityCG.cginc"
 #if !defined(_STRAIGHT_ALPHA_INPUT)
-struct Input { float4 vertex:POSITION; float2 uv:TEXCOORD0; float4 color:COLOR; };
-struct Varying { float4 position:SV_POSITION; float2 uv:TEXCOORD0; float4 color:COLOR; };
+struct Input { float4 vertex:POSITION; float2 uv:TEXCOORD0; float4 color:COLOR0; };
+struct Varying { float4 position:SV_POSITION; float2 uv:TEXCOORD0; float4 color:COLOR0; };
 
 sampler2D _MainTex;
 Varying vert(Input input) { Varying output = (Varying)0;
@@ -55,12 +72,12 @@ bool u_xlatb9;
     output.position = float4(UNITY_MATRIX_VP[0][3],UNITY_MATRIX_VP[1][3],UNITY_MATRIX_VP[2][3],UNITY_MATRIX_VP[3][3]) * u_xlat0.wwww + u_xlat1;
     output.uv.xy = input.uv.xy;
     u_xlat16_2.xyz = input.color.xyz / input.color.www;
-    u_xlat0.xyz = u_xlat16_2.xyz * float3(0.305306017, 0.305306017, 0.305306017) + float3(0.682171106, 0.682171106, 0.682171106);
-    u_xlat0.xyz = u_xlat16_2.xyz * u_xlat0.xyz + float3(0.0125228781, 0.0125228781, 0.0125228781);
+    u_xlat0.xyz = u_xlat16_2.xyz * float3(0.305306017,0.305306017,0.305306017) + float3(0.682171106,0.682171106,0.682171106);
+    u_xlat0.xyz = u_xlat16_2.xyz * u_xlat0.xyz + float3(0.0125228781,0.0125228781,0.0125228781);
     u_xlat0.xyz = u_xlat0.xyz * u_xlat16_2.xyz;
     u_xlat16_2.xyz = u_xlat0.xyz * input.color.www;
-    u_xlat0.xyz = input.color.xyz * float3(0.305306017, 0.305306017, 0.305306017) + float3(0.682171106, 0.682171106, 0.682171106);
-    u_xlat0.xyz = input.color.xyz * u_xlat0.xyz + float3(0.0125228781, 0.0125228781, 0.0125228781);
+    u_xlat0.xyz = input.color.xyz * float3(0.305306017,0.305306017,0.305306017) + float3(0.682171106,0.682171106,0.682171106);
+    u_xlat0.xyz = input.color.xyz * u_xlat0.xyz + float3(0.0125228781,0.0125228781,0.0125228781);
     u_xlat0.xyz = u_xlat0.xyz * input.color.xyz;
     u_xlatb9 = input.color.w==0.0;
     u_xlat16_1.xyz = (bool(u_xlatb9)) ? u_xlat0.xyz : u_xlat16_2.xyz;
@@ -79,8 +96,8 @@ half4 u_xlat16_0;
 
 }
 #elif defined(_STRAIGHT_ALPHA_INPUT)
-struct Input { float4 vertex:POSITION; float2 uv:TEXCOORD0; float4 color:COLOR; };
-struct Varying { float4 position:SV_POSITION; float2 uv:TEXCOORD0; float4 color:COLOR; };
+struct Input { float4 vertex:POSITION; float2 uv:TEXCOORD0; float4 color:COLOR0; };
+struct Varying { float4 position:SV_POSITION; float2 uv:TEXCOORD0; float4 color:COLOR0; };
 
 sampler2D _MainTex;
 Varying vert(Input input) { Varying output = (Varying)0;
@@ -100,12 +117,12 @@ bool u_xlatb9;
     output.position = float4(UNITY_MATRIX_VP[0][3],UNITY_MATRIX_VP[1][3],UNITY_MATRIX_VP[2][3],UNITY_MATRIX_VP[3][3]) * u_xlat0.wwww + u_xlat1;
     output.uv.xy = input.uv.xy;
     u_xlat16_2.xyz = input.color.xyz / input.color.www;
-    u_xlat0.xyz = u_xlat16_2.xyz * float3(0.305306017, 0.305306017, 0.305306017) + float3(0.682171106, 0.682171106, 0.682171106);
-    u_xlat0.xyz = u_xlat16_2.xyz * u_xlat0.xyz + float3(0.0125228781, 0.0125228781, 0.0125228781);
+    u_xlat0.xyz = u_xlat16_2.xyz * float3(0.305306017,0.305306017,0.305306017) + float3(0.682171106,0.682171106,0.682171106);
+    u_xlat0.xyz = u_xlat16_2.xyz * u_xlat0.xyz + float3(0.0125228781,0.0125228781,0.0125228781);
     u_xlat0.xyz = u_xlat0.xyz * u_xlat16_2.xyz;
     u_xlat16_2.xyz = u_xlat0.xyz * input.color.www;
-    u_xlat0.xyz = input.color.xyz * float3(0.305306017, 0.305306017, 0.305306017) + float3(0.682171106, 0.682171106, 0.682171106);
-    u_xlat0.xyz = input.color.xyz * u_xlat0.xyz + float3(0.0125228781, 0.0125228781, 0.0125228781);
+    u_xlat0.xyz = input.color.xyz * float3(0.305306017,0.305306017,0.305306017) + float3(0.682171106,0.682171106,0.682171106);
+    u_xlat0.xyz = input.color.xyz * u_xlat0.xyz + float3(0.0125228781,0.0125228781,0.0125228781);
     u_xlat0.xyz = u_xlat0.xyz * input.color.xyz;
     u_xlatb9 = input.color.w==0.0;
     u_xlat16_1.xyz = (bool(u_xlatb9)) ? u_xlat0.xyz : u_xlat16_2.xyz;

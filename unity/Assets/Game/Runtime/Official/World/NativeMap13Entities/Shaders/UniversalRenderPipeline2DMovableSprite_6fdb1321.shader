@@ -1,9 +1,13 @@
 Shader "Zjcs/Official/World/Map13/Entity/UniversalRenderPipeline2DMovableSprite_6fdb1321" {
 Properties {
-_MainTex ("Diffuse", 2D) = "white" {}
-_Speed ("Speed", Vector) = (0.0,0.0,0.0,0.0)
+
+_MainTex ("Diffuse", 2D) = "white" { }
+
+_Speed ("Speed", Vector) = (0,0,0,0)
+
 }
 SubShader {
+LOD 0
 Tags { "QUEUE"="Transparent" "RenderPipeline"="UniversalPipeline" "RenderType"="Transparent" }
 Pass {
 Tags { "LIGHTMODE"="Universal2D" "QUEUE"="Transparent" "RenderPipeline"="UniversalPipeline" "RenderType"="Transparent" }
@@ -23,7 +27,7 @@ CGPROGRAM
 #include "UnityCG.cginc"
 #if defined(USE_SHAPE_LIGHT_TYPE_0)
 struct Input { float3 vertex:POSITION; float2 uv:TEXCOORD0; };
-struct Varying { float4 position:SV_POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; float2 world:TEXCOORD1; };
+struct Varying { float4 position:SV_POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; float2 world:TEXCOORD1; };
 
 float2 _GlobalMipBias;
 float4 Xhlslcc_UnusedXhlslcc_mtx4x4unity_MatrixPreviousMI[4];
@@ -77,10 +81,10 @@ float4 u_xlat1;
     u_xlat0 = float4(UNITY_MATRIX_VP[0][3],UNITY_MATRIX_VP[1][3],UNITY_MATRIX_VP[2][3],UNITY_MATRIX_VP[3][3]) * u_xlat0.wwww + u_xlat1;
     output.position = u_xlat0;
     u_xlat0.xyz = u_xlat0.xyw / u_xlat0.www;
-    output.color = float4(0.0, 0.0, 0.0, 0.0);
+    output.color = float4(0.0,0.0,0.0,0.0);
     output.uv.xy = input.uv.xy * _MainTex_ST.xy + _MainTex_ST.zw;
     u_xlat0.y = u_xlat0.y * _ProjectionParams.x;
-    u_xlat0.xzw = u_xlat0.xzy * float3(0.5, 0.5, 0.5);
+    u_xlat0.xzw = u_xlat0.xzy * float3(0.5,0.5,0.5);
     u_xlat0.xy = u_xlat0.zz + u_xlat0.xw;
     output.world.xy = u_xlat0.xy;
     return output;
@@ -102,23 +106,23 @@ bool u_xlatb13;
     u_xlat16_1.xyz = tex2Dbias(_ShapeLightTexture0, float4(input.world.xy, 0, _GlobalMipBias.x)).xyz;
     u_xlat16_2.x = dot(_ShapeLightMaskFilter0, _ShapeLightMaskFilter0);
     u_xlatb13 = u_xlat16_2.x!=0.0;
-    u_xlat16_2 = (-_ShapeLightInvertedFilter0) + float4(1.0, 1.0, 1.0, 1.0);
+    u_xlat16_2 = (-_ShapeLightInvertedFilter0) + float4(1.0,1.0,1.0,1.0);
     u_xlat16_2.x = dot(u_xlat16_2, _ShapeLightMaskFilter0);
     u_xlat16_2.xyz = u_xlat16_1.xyz * u_xlat16_2.xxx;
     u_xlat16_2.xyz = (bool(u_xlatb13)) ? u_xlat16_2.xyz : u_xlat16_1.xyz;
-    u_xlat16_3.xyz = u_xlat16_2.xyz * float3(_ShapeLightBlendFactors0.x, _ShapeLightBlendFactors0.x, _ShapeLightBlendFactors0.x);
-    u_xlat16_2.xyz = u_xlat16_2.xyz * float3(_ShapeLightBlendFactors0.y, _ShapeLightBlendFactors0.y, _ShapeLightBlendFactors0.y);
+    u_xlat16_3.xyz = u_xlat16_2.xyz * float3(_ShapeLightBlendFactors0.x,_ShapeLightBlendFactors0.x,_ShapeLightBlendFactors0.x);
+    u_xlat16_2.xyz = u_xlat16_2.xyz * float3(_ShapeLightBlendFactors0.y,_ShapeLightBlendFactors0.y,_ShapeLightBlendFactors0.y);
     u_xlat16_2.xyz = u_xlat16_0.xyz * u_xlat16_3.xyz + u_xlat16_2.xyz;
-    u_xlat16_1.xyz = float3(_HDREmulationScale,_HDREmulationScale,_HDREmulationScale) * u_xlat16_2.xyz + (-u_xlat16_0.xyz);
+    u_xlat16_1.xyz = (float3)(_HDREmulationScale) * u_xlat16_2.xyz + (-u_xlat16_0.xyz);
     u_xlat16_1.w = 0.0;
-    u_xlat16_0 = float4(float4(_UseSceneLighting, _UseSceneLighting, _UseSceneLighting, _UseSceneLighting)) * u_xlat16_1 + u_xlat16_0;
-    result = max(u_xlat16_0, float4(0.0, 0.0, 0.0, 0.0));
+    u_xlat16_0 = (float4)(float4(_UseSceneLighting, _UseSceneLighting, _UseSceneLighting, _UseSceneLighting)) * u_xlat16_1 + u_xlat16_0;
+    result = max(u_xlat16_0, float4(0.0,0.0,0.0,0.0));
     return result;
 
 }
 #elif !defined(USE_SHAPE_LIGHT_TYPE_0)
 struct Input { float3 vertex:POSITION; float2 uv:TEXCOORD0; };
-struct Varying { float4 position:SV_POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; float2 world:TEXCOORD1; };
+struct Varying { float4 position:SV_POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; float2 world:TEXCOORD1; };
 
 float2 _GlobalMipBias;
 float4 Xhlslcc_UnusedXhlslcc_mtx4x4unity_MatrixPreviousMI[4];
@@ -166,10 +170,10 @@ float4 u_xlat1;
     u_xlat0 = float4(UNITY_MATRIX_VP[0][3],UNITY_MATRIX_VP[1][3],UNITY_MATRIX_VP[2][3],UNITY_MATRIX_VP[3][3]) * u_xlat0.wwww + u_xlat1;
     output.position = u_xlat0;
     u_xlat0.xyz = u_xlat0.xyw / u_xlat0.www;
-    output.color = float4(0.0, 0.0, 0.0, 0.0);
+    output.color = float4(0.0,0.0,0.0,0.0);
     output.uv.xy = input.uv.xy * _MainTex_ST.xy + _MainTex_ST.zw;
     u_xlat0.y = u_xlat0.y * _ProjectionParams.x;
-    u_xlat0.xzw = u_xlat0.xzy * float3(0.5, 0.5, 0.5);
+    u_xlat0.xzw = u_xlat0.xzy * float3(0.5,0.5,0.5);
     u_xlat0.xy = u_xlat0.zz + u_xlat0.xw;
     output.world.xy = u_xlat0.xy;
     return output;
@@ -184,7 +188,7 @@ bool u_xlatb1;
     u_xlat16_0 = tex2Dbias(_MainTex, float4(u_xlat0.xy, 0, _GlobalMipBias.x));
     u_xlatb1 = u_xlat16_0.w==0.0;
     if(u_xlatb1){clip(-1);}
-    result = max(u_xlat16_0, float4(0.0, 0.0, 0.0, 0.0));
+    result = max(u_xlat16_0, float4(0.0,0.0,0.0,0.0));
     return result;
 
 }

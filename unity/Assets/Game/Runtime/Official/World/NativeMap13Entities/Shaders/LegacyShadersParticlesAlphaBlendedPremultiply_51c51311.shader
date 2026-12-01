@@ -1,9 +1,13 @@
 Shader "Zjcs/Official/World/Map13/Entity/LegacyShadersParticlesAlphaBlendedPremultiply_51c51311" {
 Properties {
-_MainTex ("Particle Texture", 2D) = "white" {}
-_InvFade ("Soft Particles Factor", Range(0.009999999776482582,3.0)) = 1.0
+
+_MainTex ("Particle Texture", 2D) = "white" { }
+
+_InvFade ("Soft Particles Factor", Range(0.01, 3)) = 1.0
+
 }
 SubShader {
+LOD 0
 Tags { "IGNOREPROJECTOR"="true" "PreviewType"="Plane" "QUEUE"="Transparent" "RenderType"="Transparent" }
 Pass {
 Tags { "IGNOREPROJECTOR"="true" "PreviewType"="Plane" "QUEUE"="Transparent" "RenderType"="Transparent" }
@@ -22,8 +26,8 @@ CGPROGRAM
 #pragma multi_compile __ SOFTPARTICLES_ON
 #include "UnityCG.cginc"
 #if !defined(SOFTPARTICLES_ON)
-struct Input { float4 vertex:POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; };
-struct Varying { float4 position:SV_POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; };
+struct Input { float4 vertex:POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; };
+struct Varying { float4 position:SV_POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; };
 
 float4 _MainTex_ST;
 sampler2D _MainTex;
@@ -56,8 +60,8 @@ half4 u_xlat16_0;
 
 }
 #elif defined(SOFTPARTICLES_ON)
-struct Input { float4 vertex:POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; };
-struct Varying { float4 position:SV_POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; float4 world:TEXCOORD1; };
+struct Input { float4 vertex:POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; };
+struct Varying { float4 position:SV_POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; float4 world:TEXCOORD1; };
 
 float _InvFade;
 float4 _MainTex_ST;
@@ -86,7 +90,7 @@ float u_xlat2;
     output.world.z = (-u_xlat0.x);
     u_xlat0.x = u_xlat1.y * _ProjectionParams.x;
     u_xlat0.w = u_xlat0.x * 0.5;
-    u_xlat0.xz = u_xlat1.xw * float2(0.5, 0.5);
+    u_xlat0.xz = u_xlat1.xw * float2(0.5,0.5);
     output.world.w = u_xlat1.w;
     output.world.xy = u_xlat0.zz + u_xlat0.xw;
     return output;

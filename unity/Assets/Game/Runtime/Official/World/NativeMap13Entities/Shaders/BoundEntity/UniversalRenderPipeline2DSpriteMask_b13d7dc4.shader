@@ -1,9 +1,13 @@
 Shader "Zjcs/Official/World/Map13/BoundEntity/UniversalRenderPipeline2DSpriteMask_b13d7dc4" {
 Properties {
-_MainTex ("Sprite Texture", 2D) = "white" {}
-_Cutoff ("Mask alpha cutoff", Range(0.0,1.0)) = 0.0
+
+_MainTex ("Sprite Texture", 2D) = "white" { }
+
+_Cutoff ("Mask alpha cutoff", Range(0, 1)) = 0.0
+
 }
 SubShader {
+LOD 0
 Tags { "CanUseSpriteAtlas"="true" "IGNOREPROJECTOR"="true" "PreviewType"="Plane" "QUEUE"="Transparent" "RenderPipeline"="UniversalPipeline" "RenderType"="Transparent" }
 Pass {
 Tags { "CanUseSpriteAtlas"="true" "IGNOREPROJECTOR"="true" "LIGHTMODE"="Universal2D" "PreviewType"="Plane" "QUEUE"="Transparent" "RenderPipeline"="UniversalPipeline" "RenderType"="Transparent" }
@@ -79,7 +83,7 @@ half u_xlat16_1;
     u_xlat16_1 = u_xlat16_0 + (-_Cutoff);
     u_xlatb0 = u_xlat16_1<0.0;
     if(u_xlatb0){clip(-1);}
-    result = float4(1.0, 1.0, 1.0, 0.200000003);
+    result = float4(1.0,1.0,1.0,0.200000003);
     return result;
 
 }
@@ -159,7 +163,7 @@ half u_xlat16_1;
     u_xlat16_1 = u_xlat16_0 + (-_Cutoff);
     u_xlatb0 = u_xlat16_1<0.0;
     if(u_xlatb0){clip(-1);}
-    result = float4(1.0, 1.0, 1.0, 0.200000003);
+    result = float4(1.0,1.0,1.0,0.200000003);
     return result;
 
 }
@@ -239,7 +243,7 @@ half u_xlat16_1;
     u_xlat16_1 = u_xlat16_0 + (-_Cutoff);
     u_xlatb0 = u_xlat16_1<0.0;
     if(u_xlatb0){clip(-1);}
-    result = float4(1.0, 1.0, 1.0, 0.200000003);
+    result = float4(1.0,1.0,1.0,0.200000003);
     return result;
 
 }

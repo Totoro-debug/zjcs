@@ -1,29 +1,52 @@
 Shader "Zjcs/Official/World/Map13/Entity/SpineSkeletonGraphicDye_a2f0973c" {
 Properties {
-_MainTex ("Sprite Texture", 2D) = "white" {}
-_Color ("Tint", Color) = (1.0,1.0,1.0,1.0)
+
+_MainTex ("Sprite Texture", 2D) = "white" { }
+
+_Color ("Tint", Color) = (1,1,1,1)
+
 [Enum(UnityEngine.Rendering.CompareFunction)] _StencilComp ("Stencil Comparison", Float) = 8.0
+
 _Stencil ("Stencil ID", Float) = 0.0
+
 [Enum(UnityEngine.Rendering.StencilOp)] _StencilOp ("Stencil Operation", Float) = 0.0
+
 _StencilWriteMask ("Stencil Write Mask", Float) = 255.0
+
 _StencilReadMask ("Stencil Read Mask", Float) = 255.0
+
 _ColorMask ("Color Mask", Float) = 15.0
+
 [Toggle(UNITY_UI_ALPHACLIP)] _UseUIAlphaClip ("Use Alpha Clip", Float) = 0.0
+
 [MaterialToggle] _ZWrite ("ZWrite", Float) = 0.0
-_DyeTex ("Dye Texture", 2D) = "black" {}
-_DyeHsv1 ("Dye Hsv1", Vector) = (0.0,0.0,0.0,1.0)
-_DyeHsv2 ("Dye Hsv2", Vector) = (0.0,0.0,0.0,1.0)
-_DyeHsv3 ("Dye Hsv3", Vector) = (0.0,0.0,0.0,1.0)
-_SolidColor ("Unlit Solid Color", Color) = (0.6600000262260437,0.6600000262260437,0.6600000262260437,1.0)
-_ClipLineX ("ClipLineX", Vector) = (0.0,0.0,0.0,1.0)
-_ClipLineY ("ClipLineY", Vector) = (0.0,0.0,0.0,1.0)
-_ClipLineC ("ClipLineC", Vector) = (0.0,0.0,0.0,1.0)
-_ClipDiag ("ClipDiag", Vector) = (0.0,0.0,0.0,0.0)
+
+_DyeTex ("Dye Texture", 2D) = "black" { }
+
+_DyeHsv1 ("Dye Hsv1", Vector) = (0,0,0,1)
+
+_DyeHsv2 ("Dye Hsv2", Vector) = (0,0,0,1)
+
+_DyeHsv3 ("Dye Hsv3", Vector) = (0,0,0,1)
+
+_SolidColor ("Unlit Solid Color", Color) = (0.66,0.66,0.66,1)
+
+_ClipLineX ("ClipLineX", Vector) = (0,0,0,1)
+
+_ClipLineY ("ClipLineY", Vector) = (0,0,0,1)
+
+_ClipLineC ("ClipLineC", Vector) = (0,0,0,1)
+
+_ClipDiag ("ClipDiag", Vector) = (0,0,0,0)
+
 [Toggle] _EnableHairClip ("EnableHairClip", Float) = 0.0
+
 }
 SubShader {
+LOD 0
 Tags { "CanUseSpriteAtlas"="true" "IGNOREPROJECTOR"="true" "PreviewType"="Plane" "QUEUE"="Transparent" "RenderType"="Transparent" }
 Pass {
+Name "Normal"
 Tags { "CanUseSpriteAtlas"="true" "IGNOREPROJECTOR"="true" "PreviewType"="Plane" "QUEUE"="Transparent" "RenderType"="Transparent" }
 Cull Off
 ZWrite [_ZWrite]
@@ -41,8 +64,8 @@ CGPROGRAM
 #pragma multi_compile_local __ _SOLID_COLOR
 #include "UnityCG.cginc"
 #if !defined(UNITY_UI_CLIP_RECT) && !defined(_SOLID_COLOR)
-struct Input { float4 vertex:POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; };
-struct Varying { float4 position:SV_POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; float4 world:TEXCOORD1; float4 mask:TEXCOORD2; float4 uv3:TEXCOORD3; float4 uv4:TEXCOORD4; };
+struct Input { float4 vertex:POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; };
+struct Varying { float4 position:SV_POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; float4 world:TEXCOORD1; float4 mask:TEXCOORD2; float4 uv3:TEXCOORD3; float4 uv4:TEXCOORD4; };
 
 float _UIMaskSoftnessX;
 float _UIMaskSoftnessY;
@@ -88,11 +111,11 @@ float2 u_xlat10;
     u_xlat10.xy = _ScreenParams.yy * float4(UNITY_MATRIX_P[0][1],UNITY_MATRIX_P[1][1],UNITY_MATRIX_P[2][1],UNITY_MATRIX_P[3][1]).xy;
     u_xlat10.xy = float4(UNITY_MATRIX_P[0][0],UNITY_MATRIX_P[1][0],UNITY_MATRIX_P[2][0],UNITY_MATRIX_P[3][0]).xy * _ScreenParams.xx + u_xlat10.xy;
     u_xlat10.xy = u_xlat1.ww / abs(u_xlat10.xy);
-    u_xlat10.xy = float2(_UIMaskSoftnessX, _UIMaskSoftnessY) * float2(0.25, 0.25) + abs(u_xlat10.xy);
-    output.mask.zw = float2(0.25, 0.25) / u_xlat10.xy;
-    u_xlat1 = max(_ClipRect, float4(-2e+10, -2e+10, -2e+10, -2e+10));
-    u_xlat1 = min(u_xlat1, float4(2e+10, 2e+10, 2e+10, 2e+10));
-    u_xlat10.xy = input.vertex.xy * float2(2.0, 2.0) + (-u_xlat1.xy);
+    u_xlat10.xy = float2(_UIMaskSoftnessX,_UIMaskSoftnessY) * float2(0.25,0.25) + abs(u_xlat10.xy);
+    output.mask.zw = float2(0.25,0.25) / u_xlat10.xy;
+    u_xlat1 = max(_ClipRect, float4(-2e+10,-2e+10,-2e+10,-2e+10));
+    u_xlat1 = min(u_xlat1, float4(2e+10,2e+10,2e+10,2e+10));
+    u_xlat10.xy = input.vertex.xy * float2(2.0,2.0) + (-u_xlat1.xy);
     output.mask.xy = (-u_xlat1.zw) + u_xlat10.xy;
     u_xlat1 = u_xlat0.xxxx * _ClipLineY + _ClipLineC;
     output.uv3 = u_xlat0.yyyy * _ClipLineX + u_xlat1;
@@ -158,7 +181,7 @@ half u_xlat16_13;
     u_xlat16_7.x = u_xlat16_13 / u_xlat16_7.x;
     u_xlat16_7.x = u_xlat16_0.z + u_xlat16_7.x;
     u_xlat4.xyz = tex2D(_DyeTex, input.uv.xy).xyz;
-    u_xlatb4.xyz = (u_xlat4.xyzx >= float4(0.100000001, 0.100000001, 0.100000001, 0.0)).xyz;
+    u_xlatb4.xyz = (u_xlat4.xyzx >= float4(0.100000001,0.100000001,0.100000001,0.0)).xyz;
     u_xlat4.x = u_xlatb4.x ? float(1.0) : 0.0;
     u_xlat4.y = u_xlatb4.y ? float(1.0) : 0.0;
     u_xlat4.z = u_xlatb4.z ? float(1.0) : 0.0;
@@ -167,24 +190,24 @@ half u_xlat16_13;
     u_xlat4.xyw = u_xlat4.xxx * _DyeHsv1.xyz + u_xlat5.xyz;
     u_xlat4.xyz = u_xlat4.zzz * _DyeHsv3.xyz + u_xlat4.xyw;
     u_xlat4.x = abs(u_xlat16_7.x) + u_xlat4.x;
-    u_xlat16_7.xyz = u_xlat4.xxx + float3(1.0, 0.666666687, 0.333333343);
+    u_xlat16_7.xyz = u_xlat4.xxx + float3(1.0,0.666666687,0.333333343);
     u_xlat16_7.xyz = frac(u_xlat16_7.xyz);
-    u_xlat16_7.xyz = u_xlat16_7.xyz * float3(6.0, 6.0, 6.0) + float3(-3.0, -3.0, -3.0);
-    u_xlat16_7.xyz = abs(u_xlat16_7.xyz) + float3(-1.0, -1.0, -1.0);
+    u_xlat16_7.xyz = u_xlat16_7.xyz * float3(6.0,6.0,6.0) + float3(-3.0,-3.0,-3.0);
+    u_xlat16_7.xyz = abs(u_xlat16_7.xyz) + float3(-1.0,-1.0,-1.0);
     u_xlat16_7.xyz = clamp(u_xlat16_7.xyz, 0.0, 1.0);
-    u_xlat16_7.xyz = u_xlat16_7.xyz + float3(-1.0, -1.0, -1.0);
+    u_xlat16_7.xyz = u_xlat16_7.xyz + float3(-1.0,-1.0,-1.0);
     u_xlat16_2.x = u_xlat16_0.x + 9.99999975e-05;
     u_xlat4.x = u_xlat16_0.x * u_xlat4.z + u_xlat16_0.x;
     u_xlat16_1.x = u_xlat16_1.x / u_xlat16_2.x;
     u_xlat10 = u_xlat16_1.x * u_xlat4.y + u_xlat16_1.x;
-    u_xlat16_1.xyz = float3(u_xlat10,u_xlat10,u_xlat10) * u_xlat16_7.xyz + float3(1.0, 1.0, 1.0);
+    u_xlat16_1.xyz = (float3)(u_xlat10) * u_xlat16_7.xyz + float3(1.0,1.0,1.0);
     result.xyz = u_xlat16_1.xyz * u_xlat4.xxx;
     return result;
 
 }
 #elif !defined(UNITY_UI_CLIP_RECT) && defined(_SOLID_COLOR)
-struct Input { float4 vertex:POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; };
-struct Varying { float4 position:SV_POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; float4 world:TEXCOORD1; float4 mask:TEXCOORD2; float4 uv3:TEXCOORD3; float4 uv4:TEXCOORD4; };
+struct Input { float4 vertex:POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; };
+struct Varying { float4 position:SV_POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; float4 world:TEXCOORD1; float4 mask:TEXCOORD2; float4 uv3:TEXCOORD3; float4 uv4:TEXCOORD4; };
 
 float _UIMaskSoftnessX;
 float _UIMaskSoftnessY;
@@ -227,11 +250,11 @@ float2 u_xlat10;
     u_xlat10.xy = _ScreenParams.yy * float4(UNITY_MATRIX_P[0][1],UNITY_MATRIX_P[1][1],UNITY_MATRIX_P[2][1],UNITY_MATRIX_P[3][1]).xy;
     u_xlat10.xy = float4(UNITY_MATRIX_P[0][0],UNITY_MATRIX_P[1][0],UNITY_MATRIX_P[2][0],UNITY_MATRIX_P[3][0]).xy * _ScreenParams.xx + u_xlat10.xy;
     u_xlat10.xy = u_xlat1.ww / abs(u_xlat10.xy);
-    u_xlat10.xy = float2(_UIMaskSoftnessX, _UIMaskSoftnessY) * float2(0.25, 0.25) + abs(u_xlat10.xy);
-    output.mask.zw = float2(0.25, 0.25) / u_xlat10.xy;
-    u_xlat1 = max(_ClipRect, float4(-2e+10, -2e+10, -2e+10, -2e+10));
-    u_xlat1 = min(u_xlat1, float4(2e+10, 2e+10, 2e+10, 2e+10));
-    u_xlat10.xy = input.vertex.xy * float2(2.0, 2.0) + (-u_xlat1.xy);
+    u_xlat10.xy = float2(_UIMaskSoftnessX,_UIMaskSoftnessY) * float2(0.25,0.25) + abs(u_xlat10.xy);
+    output.mask.zw = float2(0.25,0.25) / u_xlat10.xy;
+    u_xlat1 = max(_ClipRect, float4(-2e+10,-2e+10,-2e+10,-2e+10));
+    u_xlat1 = min(u_xlat1, float4(2e+10,2e+10,2e+10,2e+10));
+    u_xlat10.xy = input.vertex.xy * float2(2.0,2.0) + (-u_xlat1.xy);
     output.mask.xy = (-u_xlat1.zw) + u_xlat10.xy;
     u_xlat1 = u_xlat0.xxxx * _ClipLineY + _ClipLineC;
     output.uv3 = u_xlat0.yyyy * _ClipLineX + u_xlat1;
@@ -259,8 +282,8 @@ bool u_xlatb2;
     if(u_xlatb0.x){clip(-1);}
     u_xlat16_0 = tex2D(_MainTex, input.uv.xy).w;
     u_xlat16_1.x = u_xlat16_0 + _TextureSampleAdd.w;
-    u_xlat16_1.xy = u_xlat16_1.xx * input.color.ww + float2(-0.00100000005, -0.100000001);
-    u_xlatb0.xy = (u_xlat16_1.xyxx < float4(0.0, 0.0, 0.0, 0.0)).xy;
+    u_xlat16_1.xy = u_xlat16_1.xx * input.color.ww + float2(-0.00100000005,-0.100000001);
+    u_xlatb0.xy = (u_xlat16_1.xyxx < float4(0.0,0.0,0.0,0.0)).xy;
     if(u_xlatb0.x){clip(-1);}
     if(u_xlatb0.y){clip(-1);}
     result = _SolidColor;
@@ -268,8 +291,8 @@ bool u_xlatb2;
 
 }
 #elif defined(UNITY_UI_CLIP_RECT) && !defined(_SOLID_COLOR)
-struct Input { float4 vertex:POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; };
-struct Varying { float4 position:SV_POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; float4 world:TEXCOORD1; float4 mask:TEXCOORD2; float4 uv3:TEXCOORD3; float4 uv4:TEXCOORD4; };
+struct Input { float4 vertex:POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; };
+struct Varying { float4 position:SV_POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; float4 world:TEXCOORD1; float4 mask:TEXCOORD2; float4 uv3:TEXCOORD3; float4 uv4:TEXCOORD4; };
 
 float _UIMaskSoftnessX;
 float _UIMaskSoftnessY;
@@ -315,11 +338,11 @@ float2 u_xlat10;
     u_xlat10.xy = _ScreenParams.yy * float4(UNITY_MATRIX_P[0][1],UNITY_MATRIX_P[1][1],UNITY_MATRIX_P[2][1],UNITY_MATRIX_P[3][1]).xy;
     u_xlat10.xy = float4(UNITY_MATRIX_P[0][0],UNITY_MATRIX_P[1][0],UNITY_MATRIX_P[2][0],UNITY_MATRIX_P[3][0]).xy * _ScreenParams.xx + u_xlat10.xy;
     u_xlat10.xy = u_xlat1.ww / abs(u_xlat10.xy);
-    u_xlat10.xy = float2(_UIMaskSoftnessX, _UIMaskSoftnessY) * float2(0.25, 0.25) + abs(u_xlat10.xy);
-    output.mask.zw = float2(0.25, 0.25) / u_xlat10.xy;
-    u_xlat1 = max(_ClipRect, float4(-2e+10, -2e+10, -2e+10, -2e+10));
-    u_xlat1 = min(u_xlat1, float4(2e+10, 2e+10, 2e+10, 2e+10));
-    u_xlat10.xy = input.vertex.xy * float2(2.0, 2.0) + (-u_xlat1.xy);
+    u_xlat10.xy = float2(_UIMaskSoftnessX,_UIMaskSoftnessY) * float2(0.25,0.25) + abs(u_xlat10.xy);
+    output.mask.zw = float2(0.25,0.25) / u_xlat10.xy;
+    u_xlat1 = max(_ClipRect, float4(-2e+10,-2e+10,-2e+10,-2e+10));
+    u_xlat1 = min(u_xlat1, float4(2e+10,2e+10,2e+10,2e+10));
+    u_xlat10.xy = input.vertex.xy * float2(2.0,2.0) + (-u_xlat1.xy);
     output.mask.xy = (-u_xlat1.zw) + u_xlat10.xy;
     u_xlat1 = u_xlat0.xxxx * _ClipLineY + _ClipLineC;
     output.uv3 = u_xlat0.yyyy * _ClipLineX + u_xlat1;
@@ -392,7 +415,7 @@ half u_xlat16_13;
     u_xlat16_7.x = u_xlat16_13 / u_xlat16_7.x;
     u_xlat16_7.x = u_xlat16_0.z + u_xlat16_7.x;
     u_xlat4.xyz = tex2D(_DyeTex, input.uv.xy).xyz;
-    u_xlatb4.xyz = (u_xlat4.xyzx >= float4(0.100000001, 0.100000001, 0.100000001, 0.0)).xyz;
+    u_xlatb4.xyz = (u_xlat4.xyzx >= float4(0.100000001,0.100000001,0.100000001,0.0)).xyz;
     u_xlat4.x = u_xlatb4.x ? float(1.0) : 0.0;
     u_xlat4.y = u_xlatb4.y ? float(1.0) : 0.0;
     u_xlat4.z = u_xlatb4.z ? float(1.0) : 0.0;
@@ -401,24 +424,24 @@ half u_xlat16_13;
     u_xlat4.xyw = u_xlat4.xxx * _DyeHsv1.xyz + u_xlat5.xyz;
     u_xlat4.xyz = u_xlat4.zzz * _DyeHsv3.xyz + u_xlat4.xyw;
     u_xlat4.x = abs(u_xlat16_7.x) + u_xlat4.x;
-    u_xlat16_7.xyz = u_xlat4.xxx + float3(1.0, 0.666666687, 0.333333343);
+    u_xlat16_7.xyz = u_xlat4.xxx + float3(1.0,0.666666687,0.333333343);
     u_xlat16_7.xyz = frac(u_xlat16_7.xyz);
-    u_xlat16_7.xyz = u_xlat16_7.xyz * float3(6.0, 6.0, 6.0) + float3(-3.0, -3.0, -3.0);
-    u_xlat16_7.xyz = abs(u_xlat16_7.xyz) + float3(-1.0, -1.0, -1.0);
+    u_xlat16_7.xyz = u_xlat16_7.xyz * float3(6.0,6.0,6.0) + float3(-3.0,-3.0,-3.0);
+    u_xlat16_7.xyz = abs(u_xlat16_7.xyz) + float3(-1.0,-1.0,-1.0);
     u_xlat16_7.xyz = clamp(u_xlat16_7.xyz, 0.0, 1.0);
-    u_xlat16_7.xyz = u_xlat16_7.xyz + float3(-1.0, -1.0, -1.0);
+    u_xlat16_7.xyz = u_xlat16_7.xyz + float3(-1.0,-1.0,-1.0);
     u_xlat16_3.x = u_xlat16_0.x + 9.99999975e-05;
     u_xlat4.x = u_xlat16_0.x * u_xlat4.z + u_xlat16_0.x;
     u_xlat16_1.x = u_xlat16_1.x / u_xlat16_3.x;
     u_xlat10 = u_xlat16_1.x * u_xlat4.y + u_xlat16_1.x;
-    u_xlat16_1.xyz = float3(u_xlat10,u_xlat10,u_xlat10) * u_xlat16_7.xyz + float3(1.0, 1.0, 1.0);
+    u_xlat16_1.xyz = (float3)(u_xlat10) * u_xlat16_7.xyz + float3(1.0,1.0,1.0);
     result.xyz = u_xlat16_1.xyz * u_xlat4.xxx;
     return result;
 
 }
 #elif defined(UNITY_UI_CLIP_RECT) && defined(_SOLID_COLOR)
-struct Input { float4 vertex:POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; };
-struct Varying { float4 position:SV_POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; float4 world:TEXCOORD1; float4 mask:TEXCOORD2; float4 uv3:TEXCOORD3; float4 uv4:TEXCOORD4; };
+struct Input { float4 vertex:POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; };
+struct Varying { float4 position:SV_POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; float4 world:TEXCOORD1; float4 mask:TEXCOORD2; float4 uv3:TEXCOORD3; float4 uv4:TEXCOORD4; };
 
 float _UIMaskSoftnessX;
 float _UIMaskSoftnessY;
@@ -461,11 +484,11 @@ float2 u_xlat10;
     u_xlat10.xy = _ScreenParams.yy * float4(UNITY_MATRIX_P[0][1],UNITY_MATRIX_P[1][1],UNITY_MATRIX_P[2][1],UNITY_MATRIX_P[3][1]).xy;
     u_xlat10.xy = float4(UNITY_MATRIX_P[0][0],UNITY_MATRIX_P[1][0],UNITY_MATRIX_P[2][0],UNITY_MATRIX_P[3][0]).xy * _ScreenParams.xx + u_xlat10.xy;
     u_xlat10.xy = u_xlat1.ww / abs(u_xlat10.xy);
-    u_xlat10.xy = float2(_UIMaskSoftnessX, _UIMaskSoftnessY) * float2(0.25, 0.25) + abs(u_xlat10.xy);
-    output.mask.zw = float2(0.25, 0.25) / u_xlat10.xy;
-    u_xlat1 = max(_ClipRect, float4(-2e+10, -2e+10, -2e+10, -2e+10));
-    u_xlat1 = min(u_xlat1, float4(2e+10, 2e+10, 2e+10, 2e+10));
-    u_xlat10.xy = input.vertex.xy * float2(2.0, 2.0) + (-u_xlat1.xy);
+    u_xlat10.xy = float2(_UIMaskSoftnessX,_UIMaskSoftnessY) * float2(0.25,0.25) + abs(u_xlat10.xy);
+    output.mask.zw = float2(0.25,0.25) / u_xlat10.xy;
+    u_xlat1 = max(_ClipRect, float4(-2e+10,-2e+10,-2e+10,-2e+10));
+    u_xlat1 = min(u_xlat1, float4(2e+10,2e+10,2e+10,2e+10));
+    u_xlat10.xy = input.vertex.xy * float2(2.0,2.0) + (-u_xlat1.xy);
     output.mask.xy = (-u_xlat1.zw) + u_xlat10.xy;
     u_xlat1 = u_xlat0.xxxx * _ClipLineY + _ClipLineC;
     output.uv3 = u_xlat0.yyyy * _ClipLineX + u_xlat1;
@@ -500,8 +523,8 @@ half u_xlat16_3;
     u_xlat16_0 = tex2D(_MainTex, input.uv.xy).w;
     u_xlat16_3 = u_xlat16_0 + _TextureSampleAdd.w;
     u_xlat16_3 = u_xlat16_3 * input.color.w;
-    u_xlat16_1.xy = float2(u_xlat16_3,u_xlat16_3) * u_xlat16_1.xx + float2(-0.00100000005, -0.100000001);
-    u_xlatb0.xy = (u_xlat16_1.xyxx < float4(0.0, 0.0, 0.0, 0.0)).xy;
+    u_xlat16_1.xy = (float2)(u_xlat16_3) * u_xlat16_1.xx + float2(-0.00100000005,-0.100000001);
+    u_xlatb0.xy = (u_xlat16_1.xyxx < float4(0.0,0.0,0.0,0.0)).xy;
     if(u_xlatb0.x){clip(-1);}
     if(u_xlatb0.y){clip(-1);}
     result = _SolidColor;

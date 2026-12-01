@@ -1,14 +1,23 @@
 Shader "Zjcs/Official/World/Map13/BoundEntity/SpritesWaterMask_06eb90ce" {
 Properties {
-_MainTex ("Sprite Texture", 2D) = "white" {}
-_Color ("Tint", Color) = (1.0,1.0,1.0,1.0)
+
+_MainTex ("Sprite Texture", 2D) = "white" { }
+
+_Color ("Tint", Color) = (1,1,1,1)
+
 [MaterialToggle] PixelSnap ("Pixel snap", Float) = 0.0
-_RendererColor ("RendererColor", Color) = (1.0,1.0,1.0,1.0)
-_Flip ("Flip", Vector) = (1.0,1.0,1.0,1.0)
-_AlphaTex ("External Alpha", 2D) = "white" {}
+
+_RendererColor ("RendererColor", Color) = (1,1,1,1)
+
+_Flip ("Flip", Vector) = (1,1,1,1)
+
+_AlphaTex ("External Alpha", 2D) = "white" { }
+
 _EnableExternalAlpha ("Enable External Alpha", Float) = 0.0
+
 }
 SubShader {
+LOD 0
 Tags { "CanUseSpriteAtlas"="true" "IGNOREPROJECTOR"="true" "PreviewType"="Plane" "QUEUE"="Transparent" "RenderPipeline"="UniversalPipeline" "RenderType"="Transparent" }
 Pass {
 Tags { "CanUseSpriteAtlas"="true" "IGNOREPROJECTOR"="true" "LIGHTMODE"="WaterMask" "PreviewType"="Plane" "QUEUE"="Transparent" "RenderPipeline"="UniversalPipeline" "RenderType"="Transparent" }
@@ -18,16 +27,18 @@ ZTest LEqual
 Blend One Zero, One Zero
 BlendOp Max, Max
 ColorMask RGBA
+Stencil { Ref 0 ReadMask 255 WriteMask 255 Comp Always Pass Keep Fail Keep ZFail Keep }
+AlphaToMask Off
 CGPROGRAM
-#pragma target 3.0
+#pragma target 4.5
 #pragma vertex vert
 #pragma fragment frag
 #pragma multi_compile __ ETC1_EXTERNAL_ALPHA
-#pragma multi_compile __ PIXELSNAP_ON
+#pragma multi_compile_local __ PIXELSNAP_ON
 #include "UnityCG.cginc"
 #if !defined(ETC1_EXTERNAL_ALPHA) && !defined(PIXELSNAP_ON)
-struct Input { float4 vertex:POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; };
-struct Varying { float4 position:SV_POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; };
+struct Input { float4 vertex:POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; };
+struct Varying { float4 position:SV_POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; };
 
 half2 _Flip;
 half4 _Color;
@@ -60,14 +71,14 @@ half u_xlat16_1;
     u_xlat16_0 = tex2D(_MainTex, input.uv.xy).w;
     u_xlat16_1 = u_xlat16_0 * input.color.w + input.color.x;
     u_xlat16_1 = u_xlat16_1 + (-input.color.y);
-    result = float4(u_xlat16_1,u_xlat16_1,u_xlat16_1,u_xlat16_1);
+    result = (float4)(u_xlat16_1);
     result = clamp(result, 0.0, 1.0);
     return result;
 
 }
 #elif !defined(ETC1_EXTERNAL_ALPHA) && defined(PIXELSNAP_ON)
-struct Input { float4 vertex:POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; };
-struct Varying { float4 position:SV_POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; };
+struct Input { float4 vertex:POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; };
+struct Varying { float4 position:SV_POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; };
 
 half2 _Flip;
 half4 _Color;
@@ -87,7 +98,7 @@ float4 u_xlat1;
     u_xlat1 = float4(UNITY_MATRIX_VP[0][2],UNITY_MATRIX_VP[1][2],UNITY_MATRIX_VP[2][2],UNITY_MATRIX_VP[3][2]) * u_xlat0.zzzz + u_xlat1;
     u_xlat0 = float4(UNITY_MATRIX_VP[0][3],UNITY_MATRIX_VP[1][3],UNITY_MATRIX_VP[2][3],UNITY_MATRIX_VP[3][3]) * u_xlat0.wwww + u_xlat1;
     u_xlat0.xy = u_xlat0.xy / u_xlat0.ww;
-    u_xlat1.xy = _ScreenParams.xy * float2(0.5, 0.5);
+    u_xlat1.xy = _ScreenParams.xy * float2(0.5,0.5);
     u_xlat0.xy = u_xlat0.xy * u_xlat1.xy;
     u_xlat0.xy = round(u_xlat0.xy);
     u_xlat0.xy = u_xlat0.xy / u_xlat1.xy;
@@ -107,14 +118,14 @@ half u_xlat16_1;
     u_xlat16_0 = tex2D(_MainTex, input.uv.xy).w;
     u_xlat16_1 = u_xlat16_0 * input.color.w + input.color.x;
     u_xlat16_1 = u_xlat16_1 + (-input.color.y);
-    result = float4(u_xlat16_1,u_xlat16_1,u_xlat16_1,u_xlat16_1);
+    result = (float4)(u_xlat16_1);
     result = clamp(result, 0.0, 1.0);
     return result;
 
 }
 #elif defined(ETC1_EXTERNAL_ALPHA) && !defined(PIXELSNAP_ON)
-struct Input { float4 vertex:POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; };
-struct Varying { float4 position:SV_POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; };
+struct Input { float4 vertex:POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; };
+struct Varying { float4 position:SV_POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; };
 
 float _EnableExternalAlpha;
 half2 _Flip;
@@ -154,14 +165,14 @@ half u_xlat16_2;
     u_xlat0 = _EnableExternalAlpha * u_xlat0 + u_xlat16_2;
     u_xlat16_1 = u_xlat0 * input.color.w + input.color.x;
     u_xlat16_1 = u_xlat16_1 + (-input.color.y);
-    result = float4(u_xlat16_1,u_xlat16_1,u_xlat16_1,u_xlat16_1);
+    result = (float4)(u_xlat16_1);
     result = clamp(result, 0.0, 1.0);
     return result;
 
 }
 #elif defined(ETC1_EXTERNAL_ALPHA) && defined(PIXELSNAP_ON)
-struct Input { float4 vertex:POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; };
-struct Varying { float4 position:SV_POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; };
+struct Input { float4 vertex:POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; };
+struct Varying { float4 position:SV_POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; };
 
 float _EnableExternalAlpha;
 half2 _Flip;
@@ -183,7 +194,7 @@ float4 u_xlat1;
     u_xlat1 = float4(UNITY_MATRIX_VP[0][2],UNITY_MATRIX_VP[1][2],UNITY_MATRIX_VP[2][2],UNITY_MATRIX_VP[3][2]) * u_xlat0.zzzz + u_xlat1;
     u_xlat0 = float4(UNITY_MATRIX_VP[0][3],UNITY_MATRIX_VP[1][3],UNITY_MATRIX_VP[2][3],UNITY_MATRIX_VP[3][3]) * u_xlat0.wwww + u_xlat1;
     u_xlat0.xy = u_xlat0.xy / u_xlat0.ww;
-    u_xlat1.xy = _ScreenParams.xy * float2(0.5, 0.5);
+    u_xlat1.xy = _ScreenParams.xy * float2(0.5,0.5);
     u_xlat0.xy = u_xlat0.xy * u_xlat1.xy;
     u_xlat0.xy = round(u_xlat0.xy);
     u_xlat0.xy = u_xlat0.xy / u_xlat1.xy;
@@ -208,7 +219,7 @@ half u_xlat16_2;
     u_xlat0 = _EnableExternalAlpha * u_xlat0 + u_xlat16_2;
     u_xlat16_1 = u_xlat0 * input.color.w + input.color.x;
     u_xlat16_1 = u_xlat16_1 + (-input.color.y);
-    result = float4(u_xlat16_1,u_xlat16_1,u_xlat16_1,u_xlat16_1);
+    result = (float4)(u_xlat16_1);
     result = clamp(result, 0.0, 1.0);
     return result;
 

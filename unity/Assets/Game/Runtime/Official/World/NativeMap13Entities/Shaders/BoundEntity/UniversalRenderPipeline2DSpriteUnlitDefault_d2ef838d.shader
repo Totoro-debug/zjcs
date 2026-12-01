@@ -1,14 +1,23 @@
 Shader "Zjcs/Official/World/Map13/BoundEntity/UniversalRenderPipeline2DSpriteUnlitDefault_d2ef838d" {
 Properties {
-_MainTex ("Sprite Texture", 2D) = "white" {}
-_Color ("Tint", Color) = (1.0,1.0,1.0,1.0)
+
+_MainTex ("Sprite Texture", 2D) = "white" { }
+
+_Color ("Tint", Color) = (1,1,1,1)
+
 PixelSnap ("Pixel snap", Float) = 0.0
-_RendererColor ("RendererColor", Color) = (1.0,1.0,1.0,1.0)
-_Flip ("Flip", Vector) = (1.0,1.0,1.0,1.0)
-_AlphaTex ("External Alpha", 2D) = "white" {}
+
+_RendererColor ("RendererColor", Color) = (1,1,1,1)
+
+_Flip ("Flip", Vector) = (1,1,1,1)
+
+_AlphaTex ("External Alpha", 2D) = "white" { }
+
 _EnableExternalAlpha ("Enable External Alpha", Float) = 0.0
+
 }
 SubShader {
+LOD 0
 Tags { "QUEUE"="Transparent" "RenderPipeline"="UniversalPipeline" "RenderType"="Transparent" }
 Pass {
 Tags { "LIGHTMODE"="Universal2D" "QUEUE"="Transparent" "RenderPipeline"="UniversalPipeline" "RenderType"="Transparent" }
@@ -25,8 +34,8 @@ CGPROGRAM
 #pragma vertex vert
 #pragma fragment frag
 #include "UnityCG.cginc"
-struct Input { float3 vertex:POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; };
-struct Varying { float4 position:SV_POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; };
+struct Input { float3 vertex:POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; };
+struct Varying { float4 position:SV_POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; };
 
 float2 _GlobalMipBias;
 float4 Xhlslcc_UnusedXhlslcc_mtx4x4unity_MatrixPreviousMI[4];
@@ -107,8 +116,8 @@ CGPROGRAM
 #pragma vertex vert
 #pragma fragment frag
 #include "UnityCG.cginc"
-struct Input { float3 vertex:POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; };
-struct Varying { float4 position:SV_POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; };
+struct Input { float3 vertex:POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; };
+struct Varying { float4 position:SV_POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; };
 
 float2 _GlobalMipBias;
 float4 Xhlslcc_UnusedXhlslcc_mtx4x4unity_MatrixPreviousMI[4];

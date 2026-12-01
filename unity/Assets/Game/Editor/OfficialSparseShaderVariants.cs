@@ -39,7 +39,7 @@ namespace Zjcs.Editor
             ["Assets/Game/Runtime/Official/World/NativeMap13Entities/Shaders/SpineSkeletonGraphicCustom_05649282.shader"] = 16,
             ["Assets/Game/Runtime/Official/World/NativeMap13Entities/Shaders/UniversalRenderPipelineSpineSkeletonEffect2D_19e49995.shader"] = 768,
             ["Assets/Game/Runtime/Official/World/NativeMap13Entities/Shaders/BoundEntity/UniversalRenderPipelineSpineSkeletonEffect2D_19e49995.shader"] = 768,
-            ["Assets/Game/Runtime/Official/World/NativeMap13Entities/Shaders/BoundEntity/EffectNoiseMaskPro_6d8d993d.shader"] = 260,
+            ["Assets/Game/Runtime/Official/World/NativeMap13Entities/Shaders/BoundEntity/EffectNoiseMaskPro_6d8d993d.shader"] = 272,
             ["Assets/Game/Runtime/Official/World/NativeMap14/Shaders/Butterfly1.shader"] = 260,
             ["Assets/Game/Runtime/Offline/World/Map12/BuildingPreview.shader"] = 6,
             ["Assets/Official/Partners/UI/Card/Converted/59de19d261370c02.shader"] = 272,
@@ -126,6 +126,7 @@ namespace Zjcs.Editor
             ["Assets/Official/Dungeons/Effects/Converted/59de19d261370c02.shader"] = 272,
             ["Assets/Official/Home/NpcModels/Converted/b29a473e62738eea.shader"] = 768,
             ["Assets/Official/Home/NpcStoryPlayables/Converted/59de19d261370c02.shader"] = 272,
+            ["Assets/Game/Runtime/Official/World/NativeMap13Entities/Shaders/SkyboxProcedural_776bbedf.shader"] = 3,
         };
         private static readonly Dictionary<string, Selection> selections = new Dictionary<string, Selection>();
         public int callbackOrder => -100;
@@ -158,12 +159,12 @@ namespace Zjcs.Editor
                 stages += selection.PassCount * selection.Programs.Count * 2;
             }
             ValidateCoverage();
-            if (stages != 109828) throw new BuildFailedException("Original shader stage domain changed: " + stages);
+            if (stages != 109882) throw new BuildFailedException("Original shader stage domain changed: " + stages);
             Debug.Log("Original sparse shader domains validated: " + originalPrograms.Count + " assets / " + stages + " GPU stages.");
         }
 
         [MenuItem("Zjcs/Assets/Validate Original Sparse Shader Programs")]
-        public static void Validate() => ValidatePrograms(originalPrograms, 109828);
+        public static void Validate() => ValidatePrograms(originalPrograms, 109882);
 
         public static void ValidateCurrentSkillShaders()
         {

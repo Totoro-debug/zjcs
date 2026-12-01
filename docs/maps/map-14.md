@@ -12,6 +12,8 @@
 
 既有着色器源码文本按[当前程序来源](../../assets/reference/official-map/current-map-shader-source-texts-source-manifest.json)替换，保留本地路径与元数据；实际程序通道及编号以清单中的当前映射为准。
 
+本图复用的既有原生实体着色器采用[当前 Windows 着色器来源](../../assets/reference/official-map/current-map-native-shaders-source-manifest.json)，沿用共用加载名称、GUID 和回退绑定。
+
 既有原生实体材质按固定来源更新参数、颜色及共享包引用，保留原生格式、GUID 和本地加载键。见[材质来源](../../assets/reference/official-map/current-map14-entity-materials-source-manifest.json)、[参数替换](../../assets/reference/official-map/current-map-material-properties-additional-source-manifest.json)及[共享包重排](../../assets/reference/official-map/current-repacked-map-materials-source-manifest.json)；分项凭据汇总于[官方来源](../../assets/reference/SOURCES.md)，其他资源仍按所属清单维护。
 
 ## 自定义实现
