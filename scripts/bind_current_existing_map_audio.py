@@ -25,14 +25,27 @@ def bind():
     with OfficialBundleReader() as reader:
         source = reader.source
         for map_id in (11, 12, 14):
-            for kind in ('dialogue-audio', 'audio'):
+            for kind in ('dialogue-audio', 'audio', *('playable-audio',) * (map_id == 14)):
                 path = ROOT / f'assets/reference/official-map/map{map_id}-{kind}-source-manifest.json'
                 raw = path.read_bytes()
                 historical = json.loads(raw)
                 inputs = historical['inputs']
-                selected = inputs.get('packages', {})
-                if 'package' in inputs:
+                selected = inputs.get('packages', {}) if isinstance(inputs, dict) else {}
+                if isinstance(inputs, dict) and 'package' in inputs:
                     selected = {inputs['package']['name']: inputs['package']}
+                if kind == 'playable-audio':
+                    # The historical media search visited unrelated packages.
+                    # Bind only packages actually used by installed events/media.
+                    names = {media['package'] for event in historical['events']
+                             for action in event['actions'] for media in action.get('media', [])}
+                    for event in historical['events']:
+                        for bank in event['banks']:
+                            matches = [name for name in historical['packages']
+                                       if name.endswith('_' + bank.lower() + '_pck.rawfile')]
+                            if len(matches) != 1:
+                                raise ValueError('Ambiguous installed playable bank: ' + bank)
+                            names.update(matches)
+                    selected = {name: historical['packages'][name] for name in sorted(names)}
                 if not selected:
                     raise ValueError('Missing historical audio package identities: ' + str(path))
                 for name, old in selected.items():
