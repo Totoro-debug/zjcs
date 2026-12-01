@@ -566,6 +566,21 @@
       "cab": "CAB-014000ed2538cb87d1aa4612be612002",
       "name": "Sprites/Submersion",
       "object_sha256": "9ba97d8b17e8257165b6511024d39bf3c4acf66294bf5c61db18a89fde3360df"
+    },
+    {
+      "source": {
+        "bundle": "defaultpackage_unityshaders.bundle",
+        "bundle_hash": "3b6a3003933ca56077e80f8d2dd1f456",
+        "path_id": "-4055751637662985151",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/3b6a3003933ca56077e80f8d2dd1f456.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2934299,
+        "bundle_sha256": "84cbf86ce11fb98716818e563fd01b4c3989e7b5f713a4621af20c7c2603fd2d"
+      },
+      "cab": "CAB-014000ed2538cb87d1aa4612be612002",
+      "name": "Universal Render Pipeline/Lit",
+      "object_sha256": "65371bf8d41ab4b9cc609fb334f821739d7598653501dd30fe9bc0bab59ec262"
     }
   ],
   "outputs": [
@@ -74582,134 +74597,240 @@
         "assets/reference/official-map/map14-native-butterflies-source-manifest.json"
       ],
       "format": "GLSL UTF-8 text; existing version and vertex/fragment sections retained"
-    }
-  ],
-  "unresolved": [
+    },
     {
       "path": "unity/Assets/Official/World/Map/13/Source/EntityShaders/UniversalRenderPipelineLit_cc454bf0-p3-13.glsl.txt",
+      "sha256": "7351c7773bb7b80d6d990e8a3a31cd7fb049e7ddac978beb06aa1b7e3c66316c",
+      "meta_sha256": "d184975b5542cc24f155267cd88196a38a6979415df9c272e9dbeb406a514b5a",
+      "previous_sha256": "7351c7773bb7b80d6d990e8a3a31cd7fb049e7ddac978beb06aa1b7e3c66316c",
       "shader_path_id": "-4055751637662985151",
-      "previous": {
-        "pass_index": 3,
-        "index": 13,
-        "keywords": [
-          "LOD_FADE_CROSSFADE"
-        ],
-        "path": "unity/Assets/Official/World/Map/13/Source/EntityShaders/UniversalRenderPipelineLit_cc454bf0-p3-13.glsl.txt",
+      "subshader": 0,
+      "pass_index": 2,
+      "previous_pass_index": 3,
+      "keywords": [
+        "LOD_FADE_CROSSFADE"
+      ],
+      "previous_program_index": 13,
+      "current_program_index": 13,
+      "current_gpu_type": "kShaderGpuProgramGLES3",
+      "current_source": {
+        "path": ".tools/source-packages/current/native-conversion/all-assets/windows-shaders/Sources/7351c7773bb7b80d6d990e8a3a31cd7fb049e7ddac978beb06aa1b7e3c66316c.glsl.txt",
         "sha256": "7351c7773bb7b80d6d990e8a3a31cd7fb049e7ddac978beb06aa1b7e3c66316c"
       },
-      "reason": "Shader pass layout changed; recover pass identities before replacing stored programs"
+      "historical_receipts": [
+        "assets/reference/official-map/map13-entity-shaders-source-manifest.json",
+        "assets/reference/official-map/map14-entity-shaders-source-manifest.json"
+      ],
+      "format": "Identical complete GLSL UTF-8 text; unique current keyword/content identity across changed pass positions"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/Source/EntityShaders/UniversalRenderPipelineLit_cc454bf0-p4-15.glsl.txt",
+      "sha256": "4a546dc0da6b8773223d6782514915dcb46a64adf5b77b8627a69ae69e397962",
+      "meta_sha256": "b6ca343beb8985adb77732ed4f3f8e4582e9b83a9ad2914239d2fca20c9b7319",
+      "previous_sha256": "4a546dc0da6b8773223d6782514915dcb46a64adf5b77b8627a69ae69e397962",
       "shader_path_id": "-4055751637662985151",
-      "previous": {
-        "pass_index": 4,
-        "index": 15,
-        "keywords": [],
-        "path": "unity/Assets/Official/World/Map/13/Source/EntityShaders/UniversalRenderPipelineLit_cc454bf0-p4-15.glsl.txt",
+      "subshader": 0,
+      "pass_index": 3,
+      "previous_pass_index": 4,
+      "keywords": [],
+      "previous_program_index": 15,
+      "current_program_index": 15,
+      "current_gpu_type": "kShaderGpuProgramGLES3",
+      "current_source": {
+        "path": ".tools/source-packages/current/native-conversion/all-assets/windows-shaders/Sources/4a546dc0da6b8773223d6782514915dcb46a64adf5b77b8627a69ae69e397962.glsl.txt",
         "sha256": "4a546dc0da6b8773223d6782514915dcb46a64adf5b77b8627a69ae69e397962"
       },
-      "reason": "Shader pass layout changed; recover pass identities before replacing stored programs"
+      "historical_receipts": [
+        "assets/reference/official-map/map13-entity-shaders-source-manifest.json",
+        "assets/reference/official-map/map14-entity-shaders-source-manifest.json"
+      ],
+      "format": "Identical complete GLSL UTF-8 text; unique current keyword/content identity across changed pass positions"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/Source/EntityShaders/UniversalRenderPipelineLit_cc454bf0-p0-4.glsl.txt",
+      "sha256": "95aab3df32a97acecb4af96fb563437841e4fd4ebf9dbff52a5707c114094dc8",
+      "meta_sha256": "417a505b7dc79c5c1cababddeada381bfb59e6abd31dc44e0f49e78f08f898d9",
+      "previous_sha256": "95aab3df32a97acecb4af96fb563437841e4fd4ebf9dbff52a5707c114094dc8",
       "shader_path_id": "-4055751637662985151",
-      "previous": {
-        "pass_index": 0,
-        "index": 4,
-        "keywords": [
-          "EVALUATE_SH_VERTEX",
-          "LOD_FADE_CROSSFADE",
-          "_LIGHT_COOKIES"
-        ],
-        "path": "unity/Assets/Official/World/Map/13/Source/EntityShaders/UniversalRenderPipelineLit_cc454bf0-p0-4.glsl.txt",
+      "subshader": 0,
+      "pass_index": 0,
+      "previous_pass_index": 0,
+      "keywords": [
+        "EVALUATE_SH_VERTEX",
+        "LOD_FADE_CROSSFADE",
+        "_LIGHT_COOKIES"
+      ],
+      "previous_program_index": 4,
+      "current_program_index": 4,
+      "current_gpu_type": "kShaderGpuProgramGLES3",
+      "current_source": {
+        "path": ".tools/source-packages/current/native-conversion/all-assets/windows-shaders/Sources/95aab3df32a97acecb4af96fb563437841e4fd4ebf9dbff52a5707c114094dc8.glsl.txt",
         "sha256": "95aab3df32a97acecb4af96fb563437841e4fd4ebf9dbff52a5707c114094dc8"
       },
-      "reason": "Shader pass layout changed; recover pass identities before replacing stored programs"
+      "historical_receipts": [
+        "assets/reference/official-map/map13-entity-shaders-source-manifest.json",
+        "assets/reference/official-map/map14-entity-shaders-source-manifest.json"
+      ],
+      "format": "Identical complete GLSL UTF-8 text; unique current keyword/content identity across changed pass positions"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/Source/EntityShaders/UniversalRenderPipelineLit_cc454bf0-p0-5.glsl.txt",
+      "sha256": "734040a761f6a32947f64e2e7db7c18ad34112ec842c7548a5080170b68f4f3e",
+      "meta_sha256": "65287fda1651c9d044f66e853937c6e1e395541ea0d60781524ccd180894f42b",
+      "previous_sha256": "734040a761f6a32947f64e2e7db7c18ad34112ec842c7548a5080170b68f4f3e",
       "shader_path_id": "-4055751637662985151",
-      "previous": {
-        "pass_index": 0,
-        "index": 5,
-        "keywords": [
-          "EVALUATE_SH_VERTEX",
-          "_LIGHT_COOKIES"
-        ],
-        "path": "unity/Assets/Official/World/Map/13/Source/EntityShaders/UniversalRenderPipelineLit_cc454bf0-p0-5.glsl.txt",
+      "subshader": 0,
+      "pass_index": 0,
+      "previous_pass_index": 0,
+      "keywords": [
+        "EVALUATE_SH_VERTEX",
+        "_LIGHT_COOKIES"
+      ],
+      "previous_program_index": 5,
+      "current_program_index": 5,
+      "current_gpu_type": "kShaderGpuProgramGLES3",
+      "current_source": {
+        "path": ".tools/source-packages/current/native-conversion/all-assets/windows-shaders/Sources/734040a761f6a32947f64e2e7db7c18ad34112ec842c7548a5080170b68f4f3e.glsl.txt",
         "sha256": "734040a761f6a32947f64e2e7db7c18ad34112ec842c7548a5080170b68f4f3e"
       },
-      "reason": "Shader pass layout changed; recover pass identities before replacing stored programs"
+      "historical_receipts": [
+        "assets/reference/official-map/map13-entity-shaders-source-manifest.json",
+        "assets/reference/official-map/map14-entity-shaders-source-manifest.json"
+      ],
+      "format": "Identical complete GLSL UTF-8 text; unique current keyword/content identity across changed pass positions"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/Source/EntityShaders/UniversalRenderPipelineLit_cc454bf0-p0-6.glsl.txt",
+      "sha256": "4eb3aa194f420bd7d4ad206d31d788a1efe8cd08d08e92363611f4c9225926be",
+      "meta_sha256": "22cc7859242c0bd0462b52070850d27da5625f5565eadedcb559251c5d9b21b4",
+      "previous_sha256": "4eb3aa194f420bd7d4ad206d31d788a1efe8cd08d08e92363611f4c9225926be",
       "shader_path_id": "-4055751637662985151",
-      "previous": {
-        "pass_index": 0,
-        "index": 6,
-        "keywords": [
-          "EVALUATE_SH_VERTEX",
-          "LOD_FADE_CROSSFADE"
-        ],
-        "path": "unity/Assets/Official/World/Map/13/Source/EntityShaders/UniversalRenderPipelineLit_cc454bf0-p0-6.glsl.txt",
+      "subshader": 0,
+      "pass_index": 0,
+      "previous_pass_index": 0,
+      "keywords": [
+        "EVALUATE_SH_VERTEX",
+        "LOD_FADE_CROSSFADE"
+      ],
+      "previous_program_index": 6,
+      "current_program_index": 6,
+      "current_gpu_type": "kShaderGpuProgramGLES3",
+      "current_source": {
+        "path": ".tools/source-packages/current/native-conversion/all-assets/windows-shaders/Sources/4eb3aa194f420bd7d4ad206d31d788a1efe8cd08d08e92363611f4c9225926be.glsl.txt",
         "sha256": "4eb3aa194f420bd7d4ad206d31d788a1efe8cd08d08e92363611f4c9225926be"
       },
-      "reason": "Shader pass layout changed; recover pass identities before replacing stored programs"
+      "historical_receipts": [
+        "assets/reference/official-map/map13-entity-shaders-source-manifest.json",
+        "assets/reference/official-map/map14-entity-shaders-source-manifest.json"
+      ],
+      "format": "Identical complete GLSL UTF-8 text; unique current keyword/content identity across changed pass positions"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/Source/EntityShaders/UniversalRenderPipelineLit_cc454bf0-p0-7.glsl.txt",
+      "sha256": "72415ee973b5f658da205f58d0ea72ec0c89b7787cefa41658f564e29bfb66b5",
+      "meta_sha256": "c9fb0069cb93bf47bd14e3fc9b07351fb0f9a6cc3f0fccab3e0c7a6702bf636d",
+      "previous_sha256": "72415ee973b5f658da205f58d0ea72ec0c89b7787cefa41658f564e29bfb66b5",
       "shader_path_id": "-4055751637662985151",
-      "previous": {
-        "pass_index": 0,
-        "index": 7,
-        "keywords": [
-          "EVALUATE_SH_VERTEX"
-        ],
-        "path": "unity/Assets/Official/World/Map/13/Source/EntityShaders/UniversalRenderPipelineLit_cc454bf0-p0-7.glsl.txt",
+      "subshader": 0,
+      "pass_index": 0,
+      "previous_pass_index": 0,
+      "keywords": [
+        "EVALUATE_SH_VERTEX"
+      ],
+      "previous_program_index": 7,
+      "current_program_index": 7,
+      "current_gpu_type": "kShaderGpuProgramGLES3",
+      "current_source": {
+        "path": ".tools/source-packages/current/native-conversion/all-assets/windows-shaders/Sources/72415ee973b5f658da205f58d0ea72ec0c89b7787cefa41658f564e29bfb66b5.glsl.txt",
         "sha256": "72415ee973b5f658da205f58d0ea72ec0c89b7787cefa41658f564e29bfb66b5"
       },
-      "reason": "Shader pass layout changed; recover pass identities before replacing stored programs"
+      "historical_receipts": [
+        "assets/reference/official-map/map13-entity-shaders-source-manifest.json",
+        "assets/reference/official-map/map14-entity-shaders-source-manifest.json"
+      ],
+      "format": "Identical complete GLSL UTF-8 text; unique current keyword/content identity across changed pass positions"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/Source/EntityShaders/UniversalRenderPipelineLit_cc454bf0-p2-10.glsl.txt",
+      "sha256": "38ddfa6fd55a2170a347c2d1269ccc788d12e916cc77a634998938d62009c7d5",
+      "meta_sha256": "cfa758a3d1dfe4b3aaf58e8378d32c3e4f9c1870ceeca7f9c26bcff1085e5b0b",
+      "previous_sha256": "38ddfa6fd55a2170a347c2d1269ccc788d12e916cc77a634998938d62009c7d5",
       "shader_path_id": "-4055751637662985151",
-      "previous": {
-        "pass_index": 2,
-        "index": 10,
-        "keywords": [],
-        "path": "unity/Assets/Official/World/Map/13/Source/EntityShaders/UniversalRenderPipelineLit_cc454bf0-p2-10.glsl.txt",
+      "subshader": 0,
+      "pass_index": 1,
+      "previous_pass_index": 2,
+      "keywords": [],
+      "previous_program_index": 10,
+      "current_program_index": 10,
+      "current_gpu_type": "kShaderGpuProgramGLES3",
+      "current_source": {
+        "path": ".tools/source-packages/current/native-conversion/all-assets/windows-shaders/Sources/38ddfa6fd55a2170a347c2d1269ccc788d12e916cc77a634998938d62009c7d5.glsl.txt",
         "sha256": "38ddfa6fd55a2170a347c2d1269ccc788d12e916cc77a634998938d62009c7d5"
       },
-      "reason": "Shader pass layout changed; recover pass identities before replacing stored programs"
+      "historical_receipts": [
+        "assets/reference/official-map/map13-entity-shaders-source-manifest.json",
+        "assets/reference/official-map/map14-entity-shaders-source-manifest.json"
+      ],
+      "format": "Identical complete GLSL UTF-8 text; unique current keyword/content identity across changed pass positions"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/Source/EntityShaders/UniversalRenderPipelineLit_cc454bf0-p2-11.glsl.txt",
+      "sha256": "14a96caaae4b7432eb91a94b8677eb324fc7a72b001b37d2cec50156a09d52f4",
+      "meta_sha256": "2921635f8c954e377eb6caf9f94c0e9f7b50a7d59e88112ebe77ab75f82432d0",
+      "previous_sha256": "14a96caaae4b7432eb91a94b8677eb324fc7a72b001b37d2cec50156a09d52f4",
       "shader_path_id": "-4055751637662985151",
-      "previous": {
-        "pass_index": 2,
-        "index": 11,
-        "keywords": [
-          "LOD_FADE_CROSSFADE"
-        ],
-        "path": "unity/Assets/Official/World/Map/13/Source/EntityShaders/UniversalRenderPipelineLit_cc454bf0-p2-11.glsl.txt",
+      "subshader": 0,
+      "pass_index": 1,
+      "previous_pass_index": 2,
+      "keywords": [
+        "LOD_FADE_CROSSFADE"
+      ],
+      "previous_program_index": 11,
+      "current_program_index": 11,
+      "current_gpu_type": "kShaderGpuProgramGLES3",
+      "current_source": {
+        "path": ".tools/source-packages/current/native-conversion/all-assets/windows-shaders/Sources/14a96caaae4b7432eb91a94b8677eb324fc7a72b001b37d2cec50156a09d52f4.glsl.txt",
         "sha256": "14a96caaae4b7432eb91a94b8677eb324fc7a72b001b37d2cec50156a09d52f4"
       },
-      "reason": "Shader pass layout changed; recover pass identities before replacing stored programs"
+      "historical_receipts": [
+        "assets/reference/official-map/map13-entity-shaders-source-manifest.json",
+        "assets/reference/official-map/map14-entity-shaders-source-manifest.json"
+      ],
+      "format": "Identical complete GLSL UTF-8 text; unique current keyword/content identity across changed pass positions"
     },
     {
       "path": "unity/Assets/Official/World/Map/13/Source/EntityShaders/UniversalRenderPipelineLit_cc454bf0-p3-12.glsl.txt",
+      "sha256": "691fa1a34b1168db2447a2cee500a4b0dbbdb838e3b8062cf35dbc4f05383ae2",
+      "meta_sha256": "0d6fd5dcab7c78614c72fb9cef37d67fd50a53c58994019be10e8165fff0d6e1",
+      "previous_sha256": "691fa1a34b1168db2447a2cee500a4b0dbbdb838e3b8062cf35dbc4f05383ae2",
       "shader_path_id": "-4055751637662985151",
-      "previous": {
-        "pass_index": 3,
-        "index": 12,
-        "keywords": [],
-        "path": "unity/Assets/Official/World/Map/13/Source/EntityShaders/UniversalRenderPipelineLit_cc454bf0-p3-12.glsl.txt",
+      "subshader": 0,
+      "pass_index": 2,
+      "previous_pass_index": 3,
+      "keywords": [],
+      "previous_program_index": 12,
+      "current_program_index": 12,
+      "current_gpu_type": "kShaderGpuProgramGLES3",
+      "current_source": {
+        "path": ".tools/source-packages/current/native-conversion/all-assets/windows-shaders/Sources/691fa1a34b1168db2447a2cee500a4b0dbbdb838e3b8062cf35dbc4f05383ae2.glsl.txt",
         "sha256": "691fa1a34b1168db2447a2cee500a4b0dbbdb838e3b8062cf35dbc4f05383ae2"
       },
-      "reason": "Shader pass layout changed; recover pass identities before replacing stored programs"
+      "historical_receipts": [
+        "assets/reference/official-map/map13-entity-shaders-source-manifest.json",
+        "assets/reference/official-map/map14-entity-shaders-source-manifest.json"
+      ],
+      "format": "Identical complete GLSL UTF-8 text; unique current keyword/content identity across changed pass positions"
     }
   ],
-  "operation": "Replace only existing GLSL source text assets by the current program with identical subshader, pass and keyword identity. Preserve original local paths, metadata and line endings; retain matching current payloads without copying.",
-  "scope": "These are stored GLSL text sources, not Windows shader assets. Native shader assets, filtering configuration, materials and dependent resources retain their own current-source receipts."
+  "unresolved": [],
+  "operation": "Replace only existing GLSL source text assets by the current program with identical subshader, pass and keyword identity. Preserve original local paths, metadata and line endings; retain matching current payloads without copying. Programs moved between passes are bound only when complete source bytes and keywords identify exactly one current program; preserve the local filename and record the actual current pass.",
+  "scope": "These are stored GLSL text sources, not Windows shader assets. Native shader assets, filtering configuration, materials and dependent resources retain their own current-source receipts.",
+  "supplemental_generators": [
+    {
+      "path": "scripts/bind_current_relocated_map_shader_sources.py",
+      "sha256": "77deca8ccdf2f39308c251c5c19d7791ac23ea9f598d12b2141b91c8d557cf63"
+    }
+  ],
+  "previous_receipt_sha256": "b52ad646d22707266884856db16f45c8bab7c77bfc6150a829f5e9d0243b1869",
+  "previous_receipt_git_commit": "f6113bd85c8c97dcc884b4f23640846ca00d1db0"
 }

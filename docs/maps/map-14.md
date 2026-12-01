@@ -10,7 +10,7 @@
 
 实体纹理采用相同来源，保留完整 mip 链、原始采样设置及本地资源引用，见[实体纹理清单](../../assets/reference/official-map/map14-native-entity-textures-source-manifest.json)。
 
-既有着色器源码文本按[当前程序来源](../../assets/reference/official-map/current-map-shader-source-texts-source-manifest.json)替换，保留本地路径与元数据；通道结构变化的条目继续单独迁移。
+既有着色器源码文本按[当前程序来源](../../assets/reference/official-map/current-map-shader-source-texts-source-manifest.json)替换，保留本地路径与元数据；实际程序通道及编号以清单中的当前映射为准。
 
 既有原生实体材质按固定来源更新参数、颜色及共享包引用，保留原生格式、GUID 和本地加载键。见[材质来源](../../assets/reference/official-map/current-map14-entity-materials-source-manifest.json)、[参数替换](../../assets/reference/official-map/current-map-material-properties-additional-source-manifest.json)及[共享包重排](../../assets/reference/official-map/current-repacked-map-materials-source-manifest.json)；分项凭据汇总于[官方来源](../../assets/reference/SOURCES.md)，其他资源仍按所属清单维护。
 
