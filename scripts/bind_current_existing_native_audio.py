@@ -77,10 +77,13 @@ def bind(work):
             selected = []
             for key, row in rows.items():
                 if not isinstance(row, dict) or not all(k in row for k in (
-                        'media_source', 'output_sha256', 'pointer', 'package', 'bank', 'media_id')):
+                        'output_sha256', 'pointer', 'package', 'bank', 'media_id')):
                     continue
                 names = audio.get(row['pointer'].get('guid'), [])
-                installed = historical.get('installed_output_sha256', historical.get('installed', {}))
+                installed = historical.get('installed_output_sha256', historical.get('installed', historical.get('outputs', {})))
+                if isinstance(installed, list):
+                    installed = {item['path']: item['sha256'] for item in installed
+                                 if isinstance(item, dict) and 'path' in item and 'sha256' in item}
                 if isinstance(installed, dict):
                     declared = [name for name, digest in installed.items()
                         if name.startswith('unity/Assets/') and name.endswith('/' + row['output'])
@@ -105,10 +108,10 @@ def bind(work):
                     recovery = recovered[token]
                     if recovery['sha256'] != row['output_sha256']:
                         raise ValueError('Current decoded audio changed; install separately: ' + row['event']['objectName'])
-                for identity in (row['media_source'] or {}).get('identities', []):
+                for identity in (row.get('media_source') or {}).get('identities', []):
                     source.package(identity['package'])
                 media, media_sources = source.media(row['media_id'])
-                if row['media_source'] and sha(media) != row['media_source']['sha256']:
+                if row.get('media_source') and sha(media) != row['media_source']['sha256']:
                     raise ValueError('Changed original media requires conversion: ' + str(row['media_id']))
                 for name in names:
                     target = ROOT / name
