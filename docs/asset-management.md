@@ -48,6 +48,8 @@ APK 内置资源与在线更新资源分别使用对应的程序集解析；在�
 
 既有原生着色器与[当前完整 Windows 转换](../assets/reference/current-cached-shader-payloads-source-manifest.json)一致时，可沿用现有文件；须比较完整程序及 ShaderLab 声明，并核对转换所用的源对象引用。依赖素材仍按各自来源清单维护。
 
+程序容器格式变化的既有着色器按[相应来源凭据](../assets/reference/current-changed-shader-formats-source-manifest.json)单独维护验证结果；使用项目材质与实际管线核对 Windows 程序编译及渲染，覆盖范围以凭据为准。
+
 既有原生动画按[当前动画来源](../assets/reference/current-native-animation-assets-source-manifest.json)保留格式、GUID 和加载键。相同原始内容须核对实际对象引用；场景内编号变化时，须证明差异仅为已解析的对象引用编号，并核对当前脚本类型与本地 GUID。变化片段可按已用对象独立导出。编译后仅留哈希的曲线路径，须由当前控制器及其 Animator 所属层级恢复实际名称，不把转换器占位名称当作官方层级。
 
 ## Spine 角色动画迁移决策

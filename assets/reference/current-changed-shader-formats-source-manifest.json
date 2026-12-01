@@ -1,0 +1,166 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_manifest": "895_156822",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": [
+    {
+      "path": ".tools/source-packages/current/native-conversion/all-assets/windows-shaders/source-manifest.json",
+      "sha256": "4089ae3dd571fc347e62a7c04de33efa58d45b8a3f27210e266c76c2dae086e2"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/ElementFeedback/Resources/Combat/ElementFeedback/Material_f919b394d79d888b.mat",
+      "sha256": "3a13479a5716d1a301a7eaa2cb2f3f172c9d5fae166c42ed6ad7e99c2eb4649e"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/World/Mainline/RegionSpriteLit.mat",
+      "sha256": "6e67b589da8abd1ae7fbdae75f0e453a5ae6b8c39286021f5b6a94f51bce8967"
+    },
+    {
+      "path": ".tools/source-packages/current/native-conversion/source-manifest.json",
+      "sha256": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76"
+    },
+    {
+      "path": "scripts/fixtures/current_changed_shader_render_validation.cs",
+      "sha256": "c8a266647a36f541c418c92a0879f50a43c4487e2fe71a3b87c31f349ee51dc7"
+    },
+    {
+      "path": "scripts/fixtures/current_changed_shader_compiler_validation.cs",
+      "sha256": "7fc5bfc13fb36bdb89d3c9174e112f31864f77c739b5d43dcec302357f7fd585"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/ElementFeedback/Resources/Combat/ElementFeedback/Texture_cd9cbaa861506e25.png",
+      "sha256": "fbcbafea44647983900776d8d5bf01237bb91cf872d48430c15e1a37ec4608e3"
+    },
+    {
+      "path": "unity/ProjectSettings/ProjectVersion.txt",
+      "sha256": "2614e003ed0ed68494203d3772b96cc24405b70fcf7dc67286a2275272aa6336"
+    },
+    {
+      "path": "unity/ProjectSettings/GraphicsSettings.asset",
+      "sha256": "845117fe9fa6be78f4c768cb7a3308a705edeb6926ebe64c5a3a71482905dbad"
+    },
+    {
+      "path": "unity/ProjectSettings/QualitySettings.asset",
+      "sha256": "7702d920c08c6baaa59c25af58325ee7806d105a4580126c0469fb3656665376"
+    },
+    {
+      "path": "unity/ProjectSettings/ProjectSettings.asset",
+      "sha256": "0d9db9c691a120c86f16f9fd5a2820ce18cd977ab2d28f9ba040c7ced8386cbb"
+    },
+    {
+      "path": "scripts/unity_internal_display.ps1",
+      "sha256": "49d00b884f5670e8a25381c9f7a328125dac2c8d8243d738c0cefb7a6349bd8d"
+    },
+    {
+      "path": "unity-tools.json",
+      "sha256": "a4a35bbcfa39444a672229c88ac5008ee1d7a11c97f48cc1cff3c0443c86026b"
+    }
+  ],
+  "generators": [
+    {
+      "path": "scripts/record_current_changed_shader_formats.py",
+      "sha256": "a3ab46e0fb8545a578320685d8eb5504ae03653552c8d1fdb9a885d3c0c65fc6"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/WorldSpriteUnlit.shader",
+      "previous_sha256": "a906ada3cb10c1c71461d3ac22d6cd70b704d83b1bb84f615e7321f97b2496b6",
+      "sha256": "16bbcbbd5ace29713f715ef36416e11b29bf7cc13e5ae869053940a67c0c113e",
+      "meta_sha256": "6a0c6278b0b7f5e69a9d94e7202d7c37cf83351bb50614782c5ffc51e2d04930",
+      "source": {
+        "bundle": "defaultpackage_unityshaders.bundle",
+        "bundle_hash": "3b6a3003933ca56077e80f8d2dd1f456",
+        "path_id": "4053925350041733874",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/3b6a3003933ca56077e80f8d2dd1f456.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2934299,
+        "bundle_sha256": "84cbf86ce11fb98716818e563fd01b4c3989e7b5f713a4621af20c7c2603fd2d"
+      },
+      "cab": "CAB-014000ed2538cb87d1aa4612be612002",
+      "original_sha256": "0df63853ac1d3f16660b8a15f843c0d48408274d8ad6e172d2dd54ab76af71f7",
+      "name": "Universal Render Pipeline/2D/Sprite-Unlit-Default",
+      "converted_path": ".tools/source-packages/current/native-conversion/all-assets/windows-shaders/Assets/Shaders/8ce6a131132be6d150df192153e03e6f447625e3f0eb3f94fe62978afdc70f8f.shader",
+      "converted_sha256": "a2db08865a2dc838f24ac3c6619448bab338b0a1196bcd71226a0e3d8c5dd3cf",
+      "type": "Shader",
+      "previous_revision": "12bbdab7d7cd436a898725a9fcd1370be9398eb3",
+      "previous_committed_sha256": "a906ada3cb10c1c71461d3ac22d6cd70b704d83b1bb84f615e7321f97b2496b6",
+      "previous_dialects": [
+        "CGPROGRAM"
+      ],
+      "dialects": [
+        "CGPROGRAM",
+        "CGPROGRAM"
+      ]
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/World/Shaders/RegionSpriteLit.shader",
+      "previous_sha256": "9e3128b4c76f658a20c35041318398c2760b12b3efe45b272d15b860026b5f73",
+      "sha256": "9f25f592dbecc718d4b7a26726c9304a5543f6143df169b2edbd2472a56bfaa1",
+      "meta_sha256": "c52e053b8770c1216c52969996a334cf1f67da45f4c15fd1e2b9f36f738de41a",
+      "source": {
+        "bundle": "defaultpackage_unityshaders.bundle",
+        "bundle_hash": "3b6a3003933ca56077e80f8d2dd1f456",
+        "path_id": "3994547607707645358",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/3b6a3003933ca56077e80f8d2dd1f456.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2934299,
+        "bundle_sha256": "84cbf86ce11fb98716818e563fd01b4c3989e7b5f713a4621af20c7c2603fd2d"
+      },
+      "cab": "CAB-014000ed2538cb87d1aa4612be612002",
+      "original_sha256": "e2925ca54bc0939523923dbc8311b06b03ba17cdac46a1b5b2906d87d968a11a",
+      "name": "Universal Render Pipeline/2D/Sprite-Lit-Default",
+      "converted_path": ".tools/source-packages/current/native-conversion/all-assets/windows-shaders/Assets/Shaders/008a3aac2b91b89f1ab3683a4463235d6487263965857b28243f8764c2f7188b.shader",
+      "converted_sha256": "7e99a58f69e2e36e2f619cf233520661db47756fe392463d071b9a1cad748762",
+      "type": "Shader",
+      "previous_revision": "12bbdab7d7cd436a898725a9fcd1370be9398eb3",
+      "previous_committed_sha256": "bc9b7d23cac5d5cf700ecf4f8a8ad03d3393382283825c08d3f23bb4f80418cc",
+      "previous_dialects": [
+        "CGPROGRAM"
+      ],
+      "dialects": [
+        "CGPROGRAM",
+        "CGPROGRAM",
+        "CGPROGRAM"
+      ]
+    }
+  ],
+  "validation": {
+    "editor": "2022.3.57f1c2",
+    "backend": "Windows D3D11",
+    "compiled_gpu_stages": 40,
+    "play_mode": true,
+    "actual_material_render_states": 4,
+    "identical_primary_pass_images": [
+      {
+        "shader": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/WorldSpriteUnlit.shader",
+        "png_sha256": "51c9acaa2623eceb13b853b948caf592c5fbf251f5f1d67415662eb53dc052a2",
+        "visible_pixels": 5509,
+        "mean_difference": 0.0
+      },
+      {
+        "shader": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/WorldSpriteUnlit.shader",
+        "png_sha256": "5c6cf4cea4d1925cd609d9bbeedcfdcd8365cfd079a38a30a00b80d6f76ccb3b",
+        "visible_pixels": 5151,
+        "mean_difference": 0.0
+      },
+      {
+        "shader": "unity/Assets/Game/Runtime/Presentation/World/Shaders/RegionSpriteLit.shader",
+        "png_sha256": "fbdfc4daca4e42bf6c27f5be3cbe7696f5f8759b3cd72928e2cd397d2d296abb",
+        "visible_pixels": 5509,
+        "mean_difference": 0.0
+      },
+      {
+        "shader": "unity/Assets/Game/Runtime/Presentation/World/Shaders/RegionSpriteLit.shader",
+        "png_sha256": "acdcacfe56108ceb6f461efad273ed4883b58504765f1f8da3c680910460ed10",
+        "visible_pixels": 5151,
+        "mean_difference": 0.0
+      }
+    ],
+    "coverage": "Actual installed materials and official element-feedback texture rendered through SpriteRenderer in the production URP settings, white/tinted states. All current executable vertex/fragment program combinations across the added passes compiled for Windows. Offscreen pixel readback and images inspected; full battle/map gameplay remains separate."
+  },
+  "operation": "Replace only the two existing changed-format shaders from verified current Windows conversions. Preserve installed load names, paths and metadata GUIDs. Record successful post-replacement import, complete Windows program compilation and actual material Play Mode rendering."
+}
