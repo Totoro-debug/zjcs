@@ -40,7 +40,10 @@ public static class HomeCurrencyWindowsNativeValidation
         };
         EditorApplication.update+=()=>{if(SessionState.GetBool(Key,false)&&EditorApplication.timeSinceStartup>SessionState.GetFloat(Key+".Deadline",float.MaxValue))Finish(new TimeoutException("Original currency-window fixture timed out."));};
     }
-    public static void Run()
+    internal static bool WindowContentOnly=>SessionState.GetBool(Key+".WindowContentOnly",false);
+    public static void Run()=>Start(false);
+    public static void RunWindowContent()=>Start(true);
+    static void Start(bool contentOnly)
     {
         if(Application.isBatchMode)throw new InvalidOperationException("Original confirmation text waits for end of frame; run this fixture without -batchmode through the internal-display launcher.");
         var work=Path.GetFullPath(Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR"));
@@ -48,11 +51,13 @@ public static class HomeCurrencyWindowsNativeValidation
         Environment.SetEnvironmentVariable("ZJCS_BATTLE_INPUT_AUTOMATION","1");
         EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
         if(!Application.isBatchMode)EditorWindow.GetWindow(typeof(Editor).Assembly.GetType("UnityEditor.GameView"),false,"Game",false).Repaint();
+        SessionState.SetBool(Key+".WindowContentOnly",contentOnly);
         SessionState.SetBool(Key,true);SessionState.SetFloat(Key+".Deadline",(float)EditorApplication.timeSinceStartup+180);EditorApplication.EnterPlaymode();
     }
     public static void Finish(Exception error)
     {
         SessionState.SetBool(Key,false);if(error!=null)Debug.LogException(error);
+        else if(WindowContentOnly)Debug.Log("HOME_WINDOW_CONTENT_RUNTIME_PASSED: original popup and item-icon content; shared bindings and source fonts before Awake, inactive return, ownership checks, failed-injection cleanup and closing/disposal lifetime. Task ownership and Player acceptance remain required.");
         else Debug.Log("HOME_CURRENCY_WINDOWS_NATIVE_PASSED: complete original windows and pointer input; real-profile money quick-buy/exchange, original count observers, disk restoration, replay/overdraw rejection and disk-failure rollback; popup clips and subscription disposal. Other quick-buy entries, award/secondary-window presentation ports remain controlled; production HUD and Player remain pending.");
         EditorApplication.Exit(error==null?0:1);
     }
@@ -83,6 +88,47 @@ public sealed class HomeCurrencyWindowsNativeRunner:MonoBehaviour,IHomeCurrencyW
         while(steps.Count>0){bool next;object current=null;try{next=steps.Peek().MoveNext();if(next)current=steps.Peek().Current;}catch(Exception e){HomeCurrencyWindowsNativeValidation.Finish(e);yield break;}if(!next){steps.Pop();continue;}if(current is IEnumerator nested){steps.Push(nested);continue;}yield return current;}
         HomeCurrencyWindowsNativeValidation.Finish(null);
     }
+    IEnumerator CheckWindowContent()
+    {
+        var owner=windows.Popup(assets.quickBuyPrefab,assets.Text,_=>{},root=>root.GetComponent<QuickBuyDialog>().Init(1));
+        yield return Open(owner);
+        Capture("home-window-content-native.png");
+        bool injected=false;
+        var content=windows.InstantiateWindowContent(owner,assets.itemIconPrefab,owner.transform,false,root=>{
+            Require(!root.activeSelf&&!root.activeInHierarchy,"pooled window content remains inactive during injection");
+            Require(root.GetComponentsInChildren<TMP_Text>(true).All(text=>!text.font||text.font.sourceFontFile),"pooled window content receives its owner's configured source fonts");
+            root.GetComponent<ItemIcon>().Init(1);
+            var probe=root.AddComponent<HomeWindowContentActivationProbe>();probe.Ready=true;
+            Require(!probe.Awoke,"window content injection precedes Awake");injected=true;
+        });
+        Require(injected&&!content.activeSelf&&content.transform.parent==owner.transform,"native content factory returns the injected inactive child under its owner");
+        Require(Vector3.Distance(content.transform.localPosition,assets.itemIconPrefab.transform.localPosition)<.001f
+            &&Vector3.Distance(content.transform.localScale,assets.itemIconPrefab.transform.localScale)<.001f,"local content instantiation preserves the original prefab transform");
+        content.SetActive(true);
+        var activation=content.GetComponent<HomeWindowContentActivationProbe>();
+        Require(activation.Awoke&&activation.ReadyWhenAwake,"native content activates after profile binding");
+        content.SetActive(false);Object.Destroy(content);yield return null;
+        var world=windows.InstantiateWindowContent(owner,assets.itemIconPrefab,owner.transform,true,_=>{});
+        Require(!world.activeSelf&&Vector3.Distance(world.transform.position,assets.itemIconPrefab.transform.position)<.001f
+            &&Quaternion.Angle(world.transform.rotation,assets.itemIconPrefab.transform.rotation)<.001f
+            &&Vector3.Distance(world.transform.lossyScale,assets.itemIconPrefab.transform.lossyScale)<.001f,"world content instantiation preserves its original transform through inactive injection");
+        Object.Destroy(world);yield return null;
+        int children=owner.transform.childCount;
+        bool failed=false;
+        try{windows.InstantiateWindowContent(owner,assets.itemIconPrefab,owner.transform,false,_=>throw new InvalidOperationException("content injection fixture"));}
+        catch(InvalidOperationException error){failed=error.Message=="content injection fixture";}
+        Require(failed,"native content preserves an injection failure");yield return null;
+        Require(owner.transform.childCount==children,"failed content injection releases its inactive instance");
+        failed=false;try{windows.InstantiateWindowContent(owner,assets.itemIconPrefab,canvas.transform,false,_=>{});}catch(ArgumentException){failed=true;}
+        Require(failed,"content cannot borrow another popup's parent or font scope");
+        windows.Close(owner);
+        var closing=windows.InstantiateWindowContent(owner,assets.itemIconPrefab,owner.transform,false,_=>{});
+        Require(!closing.activeSelf,"native closing animation retains its content/font owner until destruction");
+        Object.Destroy(closing);yield return WaitClosed();
+        failed=false;try{windows.InstantiateWindowContent(owner,assets.itemIconPrefab,canvas.transform,false,_=>{});}catch(InvalidOperationException){failed=true;}
+        Require(failed,"destroyed popup cannot create content");
+        Require(borrowedIcons==0&&subscribers==0&&day==null&&increase==null,"pooled window content and native popup release their subscriptions");
+    }
     IEnumerator Exercise()
     {
         proof=JObject.Parse(AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/HomeCurrencyWindowsNativeValidation/fixture.json").text);
@@ -111,6 +157,7 @@ public sealed class HomeCurrencyWindowsNativeRunner:MonoBehaviour,IHomeCurrencyW
             BlurManager=this,Fonts=fonts,Screen=screen,Icons=this,PostSound=Post},this,assets);
         windows.WindowOpened+=root=>{foreach(var touch in root.GetComponentsInChildren<LongTouch>(true))touch.PointerPositionOverride=()=>pointer;};
         windows.WindowClosed+=root=>{if(root==active)active=null;};
+        if(HomeCurrencyWindowsNativeValidation.WindowContentOnly){yield return CheckWindowContent();Require(errors==0,"native window content produced no runtime errors");windows.Dispose();yield return null;yield break;}
         var info=assets.QuickBuy(1);Require(info.PriceList.SequenceEqual(new long[]{30,50,100})&&info.PriceBuyCount.SequenceEqual(new long[]{5,5,-1}),"selected official price tiers");
         Require(info.GetPrice(4,3,out var price)&&price==130,"price crosses original tiers");Require(info.GetMaxBuyCount(0,500)==11,"original multi-tier affordable count");
         long award=info.GetAwardItemCount(Level,SubRank);Require(award>0,"original award coefficient");
@@ -130,6 +177,7 @@ public sealed class HomeCurrencyWindowsNativeRunner:MonoBehaviour,IHomeCurrencyW
         allowLimit=true;Click(cost.Btn);yield return WaitClosed();Require(calls.IndexOf("buy:1:1")<calls.LastIndexOf("close"),"request precedes immediate close");Require(borrowedIcons==0&&subscribers==0&&day==null&&increase==null,"quick-buy releases icon and all subscriptions");
         int cancellations=0;yield return Open(windows.ShowQuickBuy(1,0,true,()=>cancellations++).gameObject);
         quick=active.GetComponent<QuickBuyDialog>();Require(Field<ItemIcon>(quick,"mIcon").GetInstanceID()==firstIconId,"original icon pool reuses the returned icon");Click(Field<Button>(quick,"mCancelBtn"));yield return WaitClosed();Require(cancellations==1,"native cancel callback once");
+        yield return CheckWindowContent();
         Require(!HomeCurrencyBuyLimit.CheckBuyLimitCountItem(-1,1,this,assets.Text,PopupLimitConfirm).GetAwaiter().GetResult(),"original missing item rejects buy-limit check");
         Require(HomeCurrencyBuyLimit.CheckBuyLimitCountItem(1,long.MaxValue,this,assets.Text,PopupLimitConfirm).GetAwaiter().GetResult(),"unlimited item skips held-count addition");
         counts[109]=29;Require(HomeCurrencyBuyLimit.CheckBuyLimitCountItem(109,1,this,assets.Text,PopupLimitConfirm).GetAwaiter().GetResult(),"original exact ownership limit needs no confirmation");
@@ -509,4 +557,10 @@ public sealed class HomeCurrencyWindowsNativeRunner:MonoBehaviour,IHomeCurrencyW
         public void SetReplacer(ITextReplacer replacer){}public bool TryGetText(string key,LanguageType language,out string result)=>TryGetOriginalText(key,language,out result);
         public bool TryGetText(string key,out string result)=>texts.TryGetValue(key,out result);public void AddDataProvider(ILanguageTextDataProvider provider){}
     }
+}
+
+public sealed class HomeWindowContentActivationProbe:MonoBehaviour
+{
+    public bool Ready,Awoke,ReadyWhenAwake;
+    void Awake(){Awoke=true;ReadyWhenAwake=Ready;}
 }

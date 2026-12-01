@@ -148,6 +148,24 @@ namespace Zjcs.Offline.HomeCurrencyUI
                 bindBeforeActivation?.Invoke(root);
             }, initialize ?? throw new ArgumentNullException(nameof(initialize)), true, stackingOwner);
 
+        // Native loop lists borrow inactive content and inject its task/profile
+        // services before activation. Keep shared controls and fonts within the
+        // owning popup's lifetime, including its normal closing animation.
+        public GameObject InstantiateWindowContent(GameObject windowRoot, GameObject prefab, Transform parent,
+            bool keepWorld, Action<GameObject> bindBeforeActivation)
+        {
+            if (disposed) throw new ObjectDisposedException(nameof(OfflineHomeCurrencyWindows));
+            if (bindBeforeActivation == null) throw new ArgumentNullException(nameof(bindBeforeActivation));
+            var window = windows.Find(value => value.Root == windowRoot);
+            if (window == null || !windowRoot)
+                throw new InvalidOperationException("Original content requires its live owning popup.");
+            if (!parent || (parent != windowRoot.transform && !parent.IsChildOf(windowRoot.transform)))
+                throw new ArgumentException("Original content must remain under its owning popup.", nameof(parent));
+            var root = InstantiateBound(prefab, parent, keepWorld, window.Fonts);
+            try { bindBeforeActivation(root); return root; }
+            catch { Object.Destroy(root); throw; }
+        }
+
         private IDisposable Register(GameObject root) => OfflineUiBindingModule.Register(root.transform,
             new OfflineUiBindings {
                 Localize = assets.Text, Font = () => OfflineHomeHudAssets.LoadDefault().defaultFont,
@@ -162,7 +180,7 @@ namespace Zjcs.Offline.HomeCurrencyUI
             staging.transform.SetParent(bindings.Canvas.transform, false);
             try
             {
-                var root = Object.Instantiate(prefab, staging.transform, false);
+                var root = Object.Instantiate(prefab, staging.transform, keepWorld);
                 root.SetActive(false);
                 Bind(root, fonts ?? bindings.Fonts);
                 root.transform.SetParent(parent, keepWorld);
