@@ -1,5 +1,6 @@
 """Source isolation and cache reuse tests for the worktree-free Unity exporter."""
 import json
+import os
 import hashlib
 import io
 from pathlib import Path
@@ -278,6 +279,94 @@ class SnapshotTests(unittest.TestCase):
         self.assertTrue((root / added.relative_to(self.repository)).exists())
         snapshot(self.repository, self.workspace, commit)
         self.assertEqual((root / added.relative_to(self.repository)).read_bytes(), b'class Added {}\n')
+
+    def case_fixture(self):
+        folder = self.asset.parent / 'models'
+        folder.mkdir()
+        asset = folder / 'plane.asset'
+        asset.write_bytes(b'original mesh bytes\n')
+        meta = asset.with_suffix('.asset.meta')
+        meta.write_bytes(b'fileFormatVersion: 2\nguid: 11111111111111111111111111111111\n')
+        folder.with_suffix('.meta').write_bytes(b'fileFormatVersion: 2\nguid: 22222222222222222222222222222222\n')
+        self.commit('original model')
+        return asset, meta, snapshot(self.repository, self.workspace)
+
+    def rename_case(self, source, target):
+        self.assertTrue(source.resolve().is_relative_to(self.repository.resolve()))
+        self.assertTrue(target.absolute().is_relative_to(self.repository.absolute()))
+        temporary = source.with_name(source.name + '.case-temp')
+        os.replace(source, temporary)
+        os.replace(temporary, target)
+
+    @unittest.skipUnless(os.name == 'nt', 'Windows case-preserving paths')
+    def test_case_only_asset_and_meta_rename_can_be_repeated(self):
+        self.git('config', 'core.ignorecase', 'false')
+        asset, meta, root = self.case_fixture()
+        renamed = asset.with_name('Plane.asset')
+        self.rename_case(asset, renamed)
+        self.rename_case(meta, renamed.with_suffix('.asset.meta'))
+        commit = self.commit('rename model case')
+        snapshot(self.repository, self.workspace, commit)
+        copied = root / renamed.relative_to(self.repository)
+        self.assertEqual(copied.read_bytes(), b'original mesh bytes\n')
+        self.assertIn('Plane.asset', [entry.name for entry in copied.parent.iterdir()])
+        self.assertNotIn('plane.asset', [entry.name for entry in copied.parent.iterdir()])
+        self.assertEqual(copied.with_suffix('.asset.meta').read_bytes(), renamed.with_suffix('.asset.meta').read_bytes())
+        snapshot(self.repository, self.workspace, commit)
+        self.assertEqual(copied.read_bytes(), b'original mesh bytes\n')
+
+    @unittest.skipUnless(os.name == 'nt', 'Windows case-preserving paths')
+    def test_case_only_directory_rename_keeps_descendants_and_folder_meta(self):
+        self.git('config', 'core.ignorecase', 'false')
+        asset, _, root = self.case_fixture()
+        previous = asset.parent
+        renamed = previous.with_name('Models')
+        self.rename_case(previous, renamed)
+        self.rename_case(previous.with_suffix('.meta'), renamed.with_suffix('.meta'))
+        # Windows resolves the old directory spelling too. Remove those index
+        # names explicitly so the fixture commit contains only the new spelling.
+        for path in (asset, asset.with_suffix('.asset.meta'), previous.with_suffix('.meta')):
+            self.git('update-index', '--force-remove', '--', path.relative_to(self.repository).as_posix())
+        commit = self.commit('rename model folder case')
+        snapshot(self.repository, self.workspace, commit)
+        copied = root / renamed.relative_to(self.repository)
+        self.assertIn('Models', [entry.name for entry in copied.parent.iterdir()])
+        self.assertNotIn('models', [entry.name for entry in copied.parent.iterdir()])
+        self.assertEqual((copied / asset.name).read_bytes(), b'original mesh bytes\n')
+        self.assertEqual(copied.with_suffix('.meta').read_bytes(), renamed.with_suffix('.meta').read_bytes())
+        snapshot(self.repository, self.workspace, commit)
+
+    @unittest.skipUnless(os.name == 'nt', 'Windows case-preserving paths')
+    def test_case_rename_does_not_keep_real_deletions_or_stale_bytes(self):
+        self.git('config', 'core.ignorecase', 'false')
+        asset, meta, root = self.case_fixture()
+        removed = asset.with_name('removed.asset')
+        removed.write_bytes(b'removed mesh')
+        self.commit('second model')
+        snapshot(self.repository, self.workspace)
+        renamed = asset.with_name('Plane.asset')
+        self.rename_case(asset, renamed)
+        self.rename_case(meta, renamed.with_suffix('.asset.meta'))
+        renamed.write_bytes(b'updated mesh bytes\n')
+        removed.unlink()
+        commit = self.commit('rename update and delete')
+        snapshot(self.repository, self.workspace, commit)
+        self.assertEqual((root / renamed.relative_to(self.repository)).read_bytes(), b'updated mesh bytes\n')
+        self.assertFalse((root / removed.relative_to(self.repository)).exists())
+        snapshot(self.repository, self.workspace, commit)
+
+    @unittest.skipUnless(os.name == 'nt', 'Windows case-insensitive collisions')
+    def test_case_colliding_commit_is_rejected_before_snapshot_changes(self):
+        root = snapshot(self.repository, self.workspace)
+        before = (self.workspace / 'committed-source-snapshot.json').read_bytes()
+        oid = self.git('rev-parse', 'HEAD:' + self.asset.relative_to(self.repository).as_posix())
+        other = self.asset.with_suffix('.CS').relative_to(self.repository).as_posix()
+        self.git('update-index', '--add', '--cacheinfo', '100644,' + oid + ',' + other)
+        self.git('commit', '-qm', 'case-colliding fixture')
+        with self.assertRaisesRegex(ValueError, 'collide on Windows'):
+            snapshot(self.repository, self.workspace)
+        self.assertEqual((self.workspace / 'committed-source-snapshot.json').read_bytes(), before)
+        self.assertEqual((root / self.asset.relative_to(self.repository)).read_bytes(), b'// original\nclass Test {}\n')
 
 
 if __name__ == '__main__':

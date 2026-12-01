@@ -7,6 +7,7 @@ from pathlib import Path, PurePosixPath
 import subprocess
 import tarfile
 import shutil
+import uuid
 
 
 INPUTS = ('unity/Assets', 'unity/Packages', 'unity/ProjectSettings', 'assets/reference', 'official-source.json')
@@ -88,6 +89,31 @@ def restore_lfs(repository, path, relative=None):
         temporary.unlink(missing_ok=True)
 
 
+def normalize_case_alias(root, old_name, new_name, normalized):
+    """Keep the committed spelling without deleting its Windows path alias."""
+    prior, wanted = PurePosixPath(old_name).parts, PurePosixPath(new_name).parts
+    if len(prior) != len(wanted) or old_name.casefold() != new_name.casefold():
+        raise ValueError('Expected a case-only snapshot rename')
+    for index, (old_part, new_part) in enumerate(zip(prior, wanted)):
+        relative = PurePosixPath(*wanted[:index], new_part).as_posix()
+        if old_part == new_part or relative in normalized:
+            continue
+        source = checked_path(root, PurePosixPath(*wanted[:index], old_part).as_posix())
+        target = checked_path(root, relative)
+        if not os.path.samefile(source, target):
+            raise ValueError('Case-only snapshot paths identify different objects')
+        temporary = checked_path(root, relative + '.snapshot-case-' + uuid.uuid4().hex)
+        if temporary.exists():
+            raise FileExistsError(temporary)
+        os.replace(source, temporary)
+        try:
+            os.replace(temporary, target)
+        except BaseException:
+            os.replace(temporary, source)
+            raise
+        normalized.add(relative)
+
+
 def snapshot(repository, workspace, commit='HEAD'):
     repository, workspace = Path(repository).resolve(), Path(workspace).absolute()
     allowed = repository / 'output/validation'
@@ -110,6 +136,9 @@ def snapshot(repository, workspace, commit='HEAD'):
         files[name.decode('utf8')] = oid
     if not any(name.startswith('unity/Assets/') for name in files):
         raise ValueError('Commit has no Unity source')
+    case_names = {name.casefold(): name for name in files} if os.name == 'nt' else {}
+    if os.name == 'nt' and len(case_names) != len(files):
+        raise ValueError('Committed snapshot paths collide on Windows')
     root = checked_path(workspace, 'source')
     receipt = workspace / 'committed-source-snapshot.json'
     previous = json.loads(receipt.read_text('utf8')) if receipt.exists() else None
@@ -231,8 +260,16 @@ def snapshot(repository, workspace, commit='HEAD'):
                 process.wait()
             process.stdin.close()
             process.stdout.close()
-    for name in old_files.keys() - files.keys():
-        checked_path(root, name, verified).unlink(missing_ok=True)
+    normalized = set()
+    for name in sorted(old_files.keys() - files.keys()):
+        prior = checked_path(root, name, verified)
+        alias = case_names.get(name.casefold())
+        if alias:
+            target = checked_path(root, alias, verified)
+            if prior.exists() and target.exists() and os.path.samefile(prior, target):
+                normalize_case_alias(root, name, alias, normalized)
+                continue
+        prior.unlink(missing_ok=True)
     records = {}
     for name, oid in files.items():
         stat = (root / name).stat()
