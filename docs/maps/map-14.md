@@ -10,15 +10,7 @@
 
 实体纹理采用相同来源，保留完整 mip 链、原始采样设置及本地资源引用，见[实体纹理清单](../../assets/reference/official-map/map14-native-entity-textures-source-manifest.json)。
 
-既有实体材质中，完整运行字段及引用对象身份与当前来源一致的部分保留原生格式、GUID 和加载键，见[材质当前绑定](../../assets/reference/official-map/current-map14-entity-materials-source-manifest.json)。属性或依赖变化条目仍须替换，其他资源沿所属清单维护。
-
-既有材质的原生数组浮点属性及官方数值变化见[属性补充来源](../../assets/reference/official-map/current-map-material-properties-additional-source-manifest.json)中的本图输出；保持各文件原有容器写法及本地引用。
-
-材质颜色的当前官方变化见[颜色来源](../../assets/reference/official-map/current-map-material-colors-source-manifest.json)，保持原有序列化形式和本地引用。
-
-当前共享包重排后的材质及纹理引用见[重打包材质来源](../../assets/reference/official-map/current-repacked-map-materials-source-manifest.json)，沿用原生格式和本地标识，变化的官方参数随同替换。
-
-部分既有材质的软溶解等浮点参数已按当前官方对象替换，共享着色器使用相同来源的完整 Windows 程序，见[材质属性来源](../../assets/reference/official-map/current-map-material-properties-source-manifest.json)中的本图输出；其余变化条目仍单独处理。
+既有原生实体材质按固定来源更新参数、颜色及共享包引用，保留原生格式、GUID 和本地加载键。见[材质来源](../../assets/reference/official-map/current-map14-entity-materials-source-manifest.json)、[参数替换](../../assets/reference/official-map/current-map-material-properties-additional-source-manifest.json)及[共享包重排](../../assets/reference/official-map/current-repacked-map-materials-source-manifest.json)；分项凭据汇总于[官方来源](../../assets/reference/SOURCES.md)，其他资源仍按所属清单维护。
 
 ## 自定义实现
 

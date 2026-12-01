@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Font Material
-  m_Shader: {fileID: 10101, guid: 0000000000000000e000000000000000, type: 0}
+  m_Shader: {fileID: 4800000, guid: df6119962b5e037a1f371a210aa65a38, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -25,18 +25,17 @@ Material:
     m_TexEnvs:
     - _MainTex:
         m_Texture: {fileID: 0}
-        m_Scale:
-          x: 1.0
-          y: 1.0
-        m_Offset:
-          x: 0.0
-          y: 0.0
+        m_Scale: {x: 1.0, y: 1.0}
+        m_Offset: {x: 0.0, y: 0.0}
     m_Ints: []
-    m_Floats: []
+    m_Floats:
+    - {_ColorMask: 15.0}
+    - {_Stencil: 0.0}
+    - {_StencilComp: 8.0}
+    - {_StencilOp: 0.0}
+    - {_StencilReadMask: 255.0}
+    - {_StencilWriteMask: 255.0}
+    - {_UseUIAlphaClip: 0.0}
     m_Colors:
-    - _Color:
-        r: 1.0
-        g: 1.0
-        b: 1.0
-        a: 1.0
+    - _Color: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
   m_BuildTextureStacks: []

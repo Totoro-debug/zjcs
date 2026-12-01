@@ -76,6 +76,8 @@
 
 [重打包地图材质的当前替换](official-map/current-repacked-map-materials-source-manifest.json)优先绑定所选在线资源中的同编号、同名对象，移动后的纹理引用须同时匹配当前别名表、实际安装载荷及官方原始像素。保留本地 GUID 与材质容器格式，并更新实际变化的参数；APK 保留副本与在线对象分开记录。
 
+[地图默认字体材质](official-map/current-map13-default-font-material-source-manifest.json)按当前数字字体的默认材质内容迁移；多个当前对象只有在完整原始字节一致时才作为同一内容来源组，不虚构历史对象编号映射。复用当前既有着色器并保留本地加载标识。
+
 - [风魔之影](battle-rules/wind-shadow-source-manifest.json) · [技能碎片类型](skill-piece-types-source-manifest.json)
 - [召唤模型](battle-animation/live-monsters-source-manifest.json) · [动画绑定](battle-animation/monster-animator-bindings-source-manifest.json) · [控制器](battle-animation/monster-animation-controllers-source-manifest.json) · [附件](battle-animation/monster-attachments-source-manifest.json) · [阴影](battle-animation/monster-additional-shadows-source-manifest.json)
 - [公共状态与模型生命周期](battle-animation/status-model-lifecycle-source-manifest.json)
