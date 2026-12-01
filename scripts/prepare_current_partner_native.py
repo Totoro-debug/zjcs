@@ -69,7 +69,7 @@ def documents(text):
 class PartnerNativeRecovery:
     def __init__(self, *, native_cache=None, export_name='native-export-all', bundle=BUNDLE):
         self.apk = Apk.current()
-        self.cache = Path(native_cache).resolve() if native_cache is not None else ROOT / '.tools/source-packages/current' / self.apk.version / 'native-conversion'
+        self.cache = Path(native_cache).resolve() if native_cache is not None else self.apk.source.prepared_path / 'native-conversion'
         if export_name == 'native-export-all' and not (self.cache/export_name).exists() and (self.cache/'native-export').exists():
             export_name = 'native-export'
         self.export_name = export_name
@@ -86,7 +86,7 @@ class PartnerNativeRecovery:
             self.cached = {row['cab'].lower() + ':' + row['path_id']: row for row in manifest['objects']}
             component_cache = dict(path=manifest_path.relative_to(ROOT).as_posix(), sha256=digest(manifest_path.read_bytes()))
         else:
-            allowed = (ROOT / '.tools/source-packages/current' / self.apk.version).resolve()
+            allowed = self.apk.source.prepared_path.resolve()
             if not self.cache.is_relative_to(allowed) or not re.fullmatch(r'native-export(?:-[a-z0-9]+)?', export_name):
                 raise ValueError('Use a verified selected native export cache')
             export_receipt = self.cache / (export_name + '-source-manifest.json')
