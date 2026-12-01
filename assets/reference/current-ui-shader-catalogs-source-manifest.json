@@ -363,25 +363,40 @@
       "path": "unity/Assets/Official/Combat/HudMaterials/Resources/Combat/battle-hud-materials.json",
       "type": "TextAsset",
       "previous_sha256": "ee51ee6e91d10e947e6c13c6be27978d6aa2cce27ae91e75f47eece8622322b0",
-      "sha256": "662fbae8b0df7834a112ea63ceeadd05907771bc5f604f75a3d9373676df23d5",
+      "sha256": "8aec38d5b77ada804cd9b78761bbcba786f87c2ac04074f1ef4101511a28c7d6",
       "meta_sha256": "a9fff69c7be688409625fb8d274495431774550c8fd3da3af72ef21c94d0b944",
-      "operation": "Update only the existing shader content-hash fields; retain catalog structure, legacy loading identities and unrelated module provenance"
+      "operation": "Update only the existing shader content-hash fields; retain catalog structure, legacy loading identities and unrelated module provenance",
+      "intermediate_outputs": [
+        {
+          "sha256": "662fbae8b0df7834a112ea63ceeadd05907771bc5f604f75a3d9373676df23d5"
+        }
+      ]
     },
     {
       "path": "unity/Assets/Official/World/Map/14/UI/HandIn/handin-ui.json",
       "type": "TextAsset",
       "previous_sha256": "1e7e9a366583da39ec672ac2cb177b67394e263faf0c286279304e5245c941e0",
-      "sha256": "f47938e7834f25f37fedc94b6dfa535a5d5bffbf9bd86f4fc151ae9ebf453051",
+      "sha256": "8929b9e4645072d24b8d679e373dfbc19683f0ef597f5399c4b95c723f42aeb0",
       "meta_sha256": "c1ca1d40237d487f4623608f613e058d106cbf77e36829032f78e5a32ab59dd5",
-      "operation": "Update only the existing shader content-hash fields; retain catalog structure, legacy loading identities and unrelated module provenance"
+      "operation": "Update only the existing shader content-hash fields; retain catalog structure, legacy loading identities and unrelated module provenance",
+      "intermediate_outputs": [
+        {
+          "sha256": "f47938e7834f25f37fedc94b6dfa535a5d5bffbf9bd86f4fc151ae9ebf453051"
+        }
+      ]
     },
     {
       "path": "unity/Assets/Game/Resources/Map14/UI/HandIn/catalog.json",
       "type": "TextAsset",
       "previous_sha256": "1e7e9a366583da39ec672ac2cb177b67394e263faf0c286279304e5245c941e0",
-      "sha256": "f47938e7834f25f37fedc94b6dfa535a5d5bffbf9bd86f4fc151ae9ebf453051",
+      "sha256": "8929b9e4645072d24b8d679e373dfbc19683f0ef597f5399c4b95c723f42aeb0",
       "meta_sha256": "e74980f3b98ff9e7df5f3accc4066873507c540c5edfaf68fc18955cce81de03",
-      "operation": "Update only the existing shader content-hash fields; retain catalog structure, legacy loading identities and unrelated module provenance"
+      "operation": "Update only the existing shader content-hash fields; retain catalog structure, legacy loading identities and unrelated module provenance",
+      "intermediate_outputs": [
+        {
+          "sha256": "f47938e7834f25f37fedc94b6dfa535a5d5bffbf9bd86f4fc151ae9ebf453051"
+        }
+      ]
     }
   ],
   "pending": [
@@ -476,5 +491,14 @@
       "previous_sha256": "cd39cca51e2a9bf9b4aae9f8fb2f0f50658389a9bfbf353d8078f74ce021cd9f",
       "sha256": "d845d16ecd70a8ed0e47a6452764961b666b4a318cc88704fc75c4318fef9974"
     }
-  ]
+  ],
+  "catalog_serialization": {
+    "generator": {
+      "path": "scripts/synchronize_current_shader_catalogs.py",
+      "sha256": "e8914b717c069a52b9a081abc89024809ccf9b5fce5474f29eef271ddfd385d5"
+    },
+    "previous_receipt_sha256": "10357373407ac3e47fb31d59bcd4777761bec5fe1d790c74bda05a85283e6380",
+    "baseline_ref": "43675cf11d272e6055cba69176ae3295664d73aa",
+    "operation": "Preserve the exact original JSON formatting and replace only the selected shader hash strings; parsed catalog content equals the installed shader update"
+  }
 }
