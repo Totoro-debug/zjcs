@@ -81,6 +81,35 @@ def stage(work, destination=None):
                 else:raise ValueError('Unsupported explicit native binding rule')
             elif old['method']=='Declared native shader/output record':
                 if not matching_hash(raw,recorded)or re.search(rb'\bShader\s+"([^"\r\n]+)"',raw)[1].decode()!=current['source']['name']:raise ValueError('Declared native shader/output identity changed')
+            elif old['method']=='Catalog native shader':
+                digest=recorded if isinstance(recorded,str)else recorded['sha256']
+                if not matching_hash(raw,digest):raise ValueError('Historical catalog shader output changed')
+                catalog=old['catalog'];data_raw=(ROOT/catalog['path']).read_bytes()
+                installed=receipt.get('outputs',{receipt.get('output'):receipt.get('output_sha256')})
+                if isinstance(installed,list):installed={r['path']:r['sha256']for r in installed}
+                if sha(data_raw)!=catalog['sha256']:raise ValueError('Selected shader catalog changed')
+                if not matching_hash(data_raw,installed[catalog['path']]):
+                    from current_conversion_state import records
+                    transition=catalog['transition_receipt'];transition_raw=(ROOT/transition).read_bytes();document=json.loads(transition_raw)
+                    if document['manifest']!=source.version or not any(r['path']==catalog['path']and r.get('previous_sha256')==installed[catalog['path']]and r['sha256']==sha(data_raw)for r in records(document)):raise ValueError('Historical catalog has no explicit current conversion')
+                    inputs[transition]=sha(transition_raw)
+                record=json.loads(data_raw)
+                for key in catalog['record_keys']:record=record[key]
+                if record!=catalog['record']:raise ValueError('Shader catalog row changed')
+                if catalog['kind']=='gray':
+                    pid=record['shaderSource']['path_id'];installed_path=record['shaderPath']
+                    if current['source']['name']!='UI/Gray':raise ValueError('Gray catalog native shader changed')
+                elif catalog['kind']=='hud':
+                    pid=record['key'];installed_path=record['path']
+                    if current['source']['name']!=record['name']:raise ValueError('HUD catalog native shader changed')
+                elif catalog['kind']=='timeline':
+                    pid=record['key'].rsplit(':',1)[-1]
+                    aliases={'Sprites/DefaultZWrite':'TimelineSpriteZWrite','Universal Render Pipeline/2D/Sprite-Unlit-Default':'TimelineSprite','UI/EffectDistort':'TimelineEffectDistort'}
+                    installed_path='Assets/Game/Runtime/Presentation/Combat/Shaders/'+aliases[record['name']]+'.shader'
+                    if current['source']['name']!=record['name']:raise ValueError('Timeline catalog native shader changed')
+                else:raise ValueError('Unsupported shader catalog')
+                if str(pid)!=current['source']['path_id']or installed_path!=path.removeprefix('unity/'):raise ValueError('Catalog points to a different installed shader')
+                inputs[catalog['path']]=sha(data_raw)
             for p in current['programs']:
                 if sha((cache/p['path']).read_bytes())!=p['sha256']:raise ValueError('Current native GPU source changed')
             src=current['source']
@@ -120,7 +149,9 @@ def stage(work, destination=None):
             target=work/'staged'/path;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(payload)
             plans.append(dict(path=path,type='Shader',previous_sha256=sha(raw),sha256=sha(payload),meta_sha256=sha(meta),source=apk.provenance(obj),cab=obj.assets_file.name,
                 original_sha256=src['object_sha256'],name=src['name'],native_name=name.decode(),native_fallback=fallbacks[0].strip().decode()if fallbacks else'',
-                historical_receipt=old['receipt'],identity_binding=old['method'],converted_path=(cache/current['path']).relative_to(ROOT).as_posix(),converted_sha256=current['sha256'],
+                historical_receipt=old['receipt'],historical_record_keys=old['record_keys'],identity_binding=old['method'],
+                catalog_binding={k:v for k,v in old.get('catalog',{}).items()if k!='record'},
+                converted_path=(cache/current['path']).relative_to(ROOT).as_posix(),converted_sha256=current['sha256'],
                 pass_count=len(containers(payload)),dialects=[p.decode()for p in containers(payload)]))
             if receipt_raw is not None:inputs[old['receipt']]=sha(receipt_raw)
         inputs[apk.native_union_identity['path']]=apk.native_union_identity['sha256']

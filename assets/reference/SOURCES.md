@@ -62,6 +62,8 @@
 
 [召唤与内置着色器的补充替换](current-remaining-native-shaders-source-manifest.json)覆盖既有召唤、职业裁剪、屏幕模糊和 2D 灯光载荷。APK 内置对象同时按实际序列化文件及对象编号定位，与在线共享着色器分开核对。
 
+[界面目录中的着色器替换](current-ui-shader-catalogs-source-manifest.json)按目录行中的原生对象身份和显式路径定位战斗 HUD、场景时序及交物界面载荷，并保留建筑预览的 UGUI 遮罩绑定；已有目录的着色器哈希同步更新，其他字段及模块来源保留原凭据。
+
 [容器格式变化的着色器](current-changed-shader-formats-source-manifest.json)按当前完整 Windows 转换替换，保留原加载名称与 GUID；凭据分别登记原安装字节和 Git 字节，并核对实际材质、项目管线、Windows 程序编译及 Play Mode 渲染。验证范围以所用材质和状态为准。
 
 [与当前完整转换一致的着色器](current-cached-shader-payloads-source-manifest.json)按完整 Windows 输出核对程序与 ShaderLab 声明，源对象引用对应当前转换输入；依赖素材保留各自来源。该批网格与着色器的[逐项来源索引](current-inline-native-objects-coverage-source-manifest.json)连接上述分批凭据，范围限于原有选择。

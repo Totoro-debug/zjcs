@@ -1,29 +1,52 @@
 Shader "Zjcs/Official/World/Map12/BuildingPreview" {
 Properties {
-_MainTex ("Sprite Texture", 2D) = "white" {}
+
+_MainTex ("Sprite Texture", 2D) = "white" { }
+
 [Toggle(_STRAIGHT_ALPHA_INPUT)] _StraightAlphaInput ("Straight Alpha Texture", Float) = 0.0
+
 [Toggle(_CANVAS_GROUP_COMPATIBLE)] _CanvasGroupCompatible ("CanvasGroup Compatible", Float) = 1.0
-_Color ("Tint", Color) = (1.0,1.0,1.0,1.0)
+
+_Color ("Tint", Color) = (1,1,1,1)
+
 [Enum(UnityEngine.Rendering.CompareFunction)] _StencilComp ("Stencil Comparison", Float) = 8.0
+
 _Stencil ("Stencil ID", Float) = 0.0
+
 [Enum(UnityEngine.Rendering.StencilOp)] _StencilOp ("Stencil Operation", Float) = 0.0
+
 _StencilWriteMask ("Stencil Write Mask", Float) = 255.0
+
 _StencilReadMask ("Stencil Read Mask", Float) = 255.0
+
 _ColorMask ("Color Mask", Float) = 15.0
+
 [Toggle(UNITY_UI_ALPHACLIP)] _UseUIAlphaClip ("Use Alpha Clip", Float) = 0.0
-_OutlineWidth ("Outline Width", Range(0.0,8.0)) = 3.0
+
+_OutlineWidth ("Outline Width", Range(0, 8)) = 3.0
+
 [MaterialToggle(_USE_SCREENSPACE_OUTLINE_WIDTH)] _UseScreenSpaceOutlineWidth ("Width in Screen Space", Float) = 0.0
-_OutlineColor ("Outline Color", Color) = (1.0,1.0,0.0,1.0)
+
+_OutlineColor ("Outline Color", Color) = (1,1,0,1)
+
 _OutlineReferenceTexWidth ("Reference Texture Width", Float) = 1024.0
-_ThresholdEnd ("Outline Threshold", Range(0.0,1.0)) = 0.25
-_OutlineSmoothness ("Outline Smoothness", Range(0.0,1.0)) = 1.0
+
+_ThresholdEnd ("Outline Threshold", Range(0, 1)) = 0.25
+
+_OutlineSmoothness ("Outline Smoothness", Range(0, 1)) = 1.0
+
 [MaterialToggle(_USE8NEIGHBOURHOOD_ON)] _Use8Neighbourhood ("Sample 8 Neighbours", Float) = 1.0
-_OutlineOpaqueAlpha ("Opaque Alpha", Range(0.0,1.0)) = 1.0
-_OutlineMipLevel ("Outline Mip Level", Range(0.0,3.0)) = 0.0
+
+_OutlineOpaqueAlpha ("Opaque Alpha", Range(0, 1)) = 1.0
+
+_OutlineMipLevel ("Outline Mip Level", Range(0, 3)) = 0.0
+
 }
 SubShader {
+LOD 0
 Tags { "CanUseSpriteAtlas"="true" "IGNOREPROJECTOR"="true" "PreviewType"="Plane" "QUEUE"="Transparent" "RenderType"="Transparent" }
 Pass {
+Name "Normal"
 Tags { "CanUseSpriteAtlas"="true" "IGNOREPROJECTOR"="true" "PreviewType"="Plane" "QUEUE"="Transparent" "RenderType"="Transparent" }
 Cull Off
 ZWrite Off
@@ -31,9 +54,10 @@ ZTest [unity_GUIZTestMode]
 Blend One OneMinusSrcAlpha, One OneMinusSrcAlpha
 BlendOp Add, Add
 ColorMask [_ColorMask]
-Stencil { Ref [_Stencil] Comp [_StencilComp] Pass [_StencilOp] ReadMask [_StencilReadMask] WriteMask [_StencilWriteMask] }
+Stencil { Ref [_Stencil] ReadMask [_StencilReadMask] WriteMask [_StencilWriteMask] Comp [_StencilComp] Pass [_StencilOp] Fail Keep ZFail Keep }
+AlphaToMask Off
 CGPROGRAM
-#pragma target 3.0
+#pragma target 4.5
 #pragma vertex vert
 #pragma fragment frag
 #pragma multi_compile __ UNITY_UI_ALPHACLIP
@@ -41,8 +65,8 @@ CGPROGRAM
 #pragma multi_compile __ _STRAIGHT_ALPHA_INPUT
 #include "UnityCG.cginc"
 #if !defined(UNITY_UI_ALPHACLIP) && !defined(_CANVAS_GROUP_COMPATIBLE) && !defined(_STRAIGHT_ALPHA_INPUT)
-struct Input { float4 vertex:POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; };
-struct Varying { float4 position:SV_POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; float4 world:TEXCOORD1; };
+struct Input { float4 vertex:POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; };
+struct Varying { float4 position:SV_POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; float4 world:TEXCOORD1; };
 
 float4 _ClipRect;
 half4 _Color;
@@ -65,18 +89,18 @@ float u_xlat3;
     u_xlat1 = float4(UNITY_MATRIX_VP[0][0],UNITY_MATRIX_VP[1][0],UNITY_MATRIX_VP[2][0],UNITY_MATRIX_VP[3][0]) * u_xlat0.xxxx + u_xlat1;
     u_xlat1 = float4(UNITY_MATRIX_VP[0][2],UNITY_MATRIX_VP[1][2],UNITY_MATRIX_VP[2][2],UNITY_MATRIX_VP[3][2]) * u_xlat0.zzzz + u_xlat1;
     output.position = float4(UNITY_MATRIX_VP[0][3],UNITY_MATRIX_VP[1][3],UNITY_MATRIX_VP[2][3],UNITY_MATRIX_VP[3][3]) * u_xlat0.wwww + u_xlat1;
-    u_xlat16_2.xyz = max(input.color.xyz, float3(0.0, 0.0, 0.0));
+    u_xlat16_2.xyz = max(input.color.xyz, float3(0.0,0.0,0.0));
     u_xlat0.xyz = log2(u_xlat16_2.xyz);
-    u_xlat0.xyz = u_xlat0.xyz * float3(0.416666657, 0.416666657, 0.416666657);
+    u_xlat0.xyz = u_xlat0.xyz * float3(0.416666657,0.416666657,0.416666657);
     u_xlat0.xyz = exp2(u_xlat0.xyz);
-    u_xlat0.xyz = u_xlat0.xyz * float3(1.05499995, 1.05499995, 1.05499995) + float3(-0.0549999997, -0.0549999997, -0.0549999997);
-    u_xlat0.xyz = max(u_xlat0.xyz, float3(0.0, 0.0, 0.0));
-    u_xlat1.xyz = u_xlat0.xyz * float3(0.305306017, 0.305306017, 0.305306017) + float3(0.682171106, 0.682171106, 0.682171106);
-    u_xlat1.xyz = u_xlat0.xyz * u_xlat1.xyz + float3(0.0125228781, 0.0125228781, 0.0125228781);
+    u_xlat0.xyz = u_xlat0.xyz * float3(1.05499995,1.05499995,1.05499995) + float3(-0.0549999997,-0.0549999997,-0.0549999997);
+    u_xlat0.xyz = max(u_xlat0.xyz, float3(0.0,0.0,0.0));
+    u_xlat1.xyz = u_xlat0.xyz * float3(0.305306017,0.305306017,0.305306017) + float3(0.682171106,0.682171106,0.682171106);
+    u_xlat1.xyz = u_xlat0.xyz * u_xlat1.xyz + float3(0.0125228781,0.0125228781,0.0125228781);
     u_xlat1.xyz = u_xlat0.xyz * u_xlat1.xyz;
     u_xlat16_2.xyz = u_xlat0.xyz / input.color.www;
-    u_xlat0.xyz = u_xlat16_2.xyz * float3(0.305306017, 0.305306017, 0.305306017) + float3(0.682171106, 0.682171106, 0.682171106);
-    u_xlat0.xyz = u_xlat16_2.xyz * u_xlat0.xyz + float3(0.0125228781, 0.0125228781, 0.0125228781);
+    u_xlat0.xyz = u_xlat16_2.xyz * float3(0.305306017,0.305306017,0.305306017) + float3(0.682171106,0.682171106,0.682171106);
+    u_xlat0.xyz = u_xlat16_2.xyz * u_xlat0.xyz + float3(0.0125228781,0.0125228781,0.0125228781);
     u_xlat16_2.xyz = u_xlat0.xyz * u_xlat16_2.xyz;
     u_xlat16_2.xyz = clamp(u_xlat16_2.xyz, 0.0, 1.0);
     u_xlat16_2.xyz = u_xlat16_2.xyz * input.color.www;
@@ -116,8 +140,8 @@ half4 u_xlat16_1;
 
 }
 #elif !defined(UNITY_UI_ALPHACLIP) && !defined(_CANVAS_GROUP_COMPATIBLE) && defined(_STRAIGHT_ALPHA_INPUT)
-struct Input { float4 vertex:POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; };
-struct Varying { float4 position:SV_POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; float4 world:TEXCOORD1; };
+struct Input { float4 vertex:POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; };
+struct Varying { float4 position:SV_POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; float4 world:TEXCOORD1; };
 
 float4 _ClipRect;
 half4 _Color;
@@ -140,18 +164,18 @@ float u_xlat3;
     u_xlat1 = float4(UNITY_MATRIX_VP[0][0],UNITY_MATRIX_VP[1][0],UNITY_MATRIX_VP[2][0],UNITY_MATRIX_VP[3][0]) * u_xlat0.xxxx + u_xlat1;
     u_xlat1 = float4(UNITY_MATRIX_VP[0][2],UNITY_MATRIX_VP[1][2],UNITY_MATRIX_VP[2][2],UNITY_MATRIX_VP[3][2]) * u_xlat0.zzzz + u_xlat1;
     output.position = float4(UNITY_MATRIX_VP[0][3],UNITY_MATRIX_VP[1][3],UNITY_MATRIX_VP[2][3],UNITY_MATRIX_VP[3][3]) * u_xlat0.wwww + u_xlat1;
-    u_xlat16_2.xyz = max(input.color.xyz, float3(0.0, 0.0, 0.0));
+    u_xlat16_2.xyz = max(input.color.xyz, float3(0.0,0.0,0.0));
     u_xlat0.xyz = log2(u_xlat16_2.xyz);
-    u_xlat0.xyz = u_xlat0.xyz * float3(0.416666657, 0.416666657, 0.416666657);
+    u_xlat0.xyz = u_xlat0.xyz * float3(0.416666657,0.416666657,0.416666657);
     u_xlat0.xyz = exp2(u_xlat0.xyz);
-    u_xlat0.xyz = u_xlat0.xyz * float3(1.05499995, 1.05499995, 1.05499995) + float3(-0.0549999997, -0.0549999997, -0.0549999997);
-    u_xlat0.xyz = max(u_xlat0.xyz, float3(0.0, 0.0, 0.0));
-    u_xlat1.xyz = u_xlat0.xyz * float3(0.305306017, 0.305306017, 0.305306017) + float3(0.682171106, 0.682171106, 0.682171106);
-    u_xlat1.xyz = u_xlat0.xyz * u_xlat1.xyz + float3(0.0125228781, 0.0125228781, 0.0125228781);
+    u_xlat0.xyz = u_xlat0.xyz * float3(1.05499995,1.05499995,1.05499995) + float3(-0.0549999997,-0.0549999997,-0.0549999997);
+    u_xlat0.xyz = max(u_xlat0.xyz, float3(0.0,0.0,0.0));
+    u_xlat1.xyz = u_xlat0.xyz * float3(0.305306017,0.305306017,0.305306017) + float3(0.682171106,0.682171106,0.682171106);
+    u_xlat1.xyz = u_xlat0.xyz * u_xlat1.xyz + float3(0.0125228781,0.0125228781,0.0125228781);
     u_xlat1.xyz = u_xlat0.xyz * u_xlat1.xyz;
     u_xlat16_2.xyz = u_xlat0.xyz / input.color.www;
-    u_xlat0.xyz = u_xlat16_2.xyz * float3(0.305306017, 0.305306017, 0.305306017) + float3(0.682171106, 0.682171106, 0.682171106);
-    u_xlat0.xyz = u_xlat16_2.xyz * u_xlat0.xyz + float3(0.0125228781, 0.0125228781, 0.0125228781);
+    u_xlat0.xyz = u_xlat16_2.xyz * float3(0.305306017,0.305306017,0.305306017) + float3(0.682171106,0.682171106,0.682171106);
+    u_xlat0.xyz = u_xlat16_2.xyz * u_xlat0.xyz + float3(0.0125228781,0.0125228781,0.0125228781);
     u_xlat16_2.xyz = u_xlat0.xyz * u_xlat16_2.xyz;
     u_xlat16_2.xyz = clamp(u_xlat16_2.xyz, 0.0, 1.0);
     u_xlat16_2.xyz = u_xlat16_2.xyz * input.color.www;
@@ -193,8 +217,8 @@ half4 u_xlat16_2;
 
 }
 #elif !defined(UNITY_UI_ALPHACLIP) && defined(_CANVAS_GROUP_COMPATIBLE) && defined(_STRAIGHT_ALPHA_INPUT)
-struct Input { float4 vertex:POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; };
-struct Varying { float4 position:SV_POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; float4 world:TEXCOORD1; };
+struct Input { float4 vertex:POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; };
+struct Varying { float4 position:SV_POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; float4 world:TEXCOORD1; };
 
 float4 _ClipRect;
 half4 _Color;
@@ -250,8 +274,8 @@ half4 u_xlat16_2;
 
 }
 #elif defined(UNITY_UI_ALPHACLIP) && !defined(_CANVAS_GROUP_COMPATIBLE) && !defined(_STRAIGHT_ALPHA_INPUT)
-struct Input { float4 vertex:POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; };
-struct Varying { float4 position:SV_POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; float4 world:TEXCOORD1; };
+struct Input { float4 vertex:POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; };
+struct Varying { float4 position:SV_POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; float4 world:TEXCOORD1; };
 
 float4 _ClipRect;
 half4 _Color;
@@ -274,18 +298,18 @@ float u_xlat3;
     u_xlat1 = float4(UNITY_MATRIX_VP[0][0],UNITY_MATRIX_VP[1][0],UNITY_MATRIX_VP[2][0],UNITY_MATRIX_VP[3][0]) * u_xlat0.xxxx + u_xlat1;
     u_xlat1 = float4(UNITY_MATRIX_VP[0][2],UNITY_MATRIX_VP[1][2],UNITY_MATRIX_VP[2][2],UNITY_MATRIX_VP[3][2]) * u_xlat0.zzzz + u_xlat1;
     output.position = float4(UNITY_MATRIX_VP[0][3],UNITY_MATRIX_VP[1][3],UNITY_MATRIX_VP[2][3],UNITY_MATRIX_VP[3][3]) * u_xlat0.wwww + u_xlat1;
-    u_xlat16_2.xyz = max(input.color.xyz, float3(0.0, 0.0, 0.0));
+    u_xlat16_2.xyz = max(input.color.xyz, float3(0.0,0.0,0.0));
     u_xlat0.xyz = log2(u_xlat16_2.xyz);
-    u_xlat0.xyz = u_xlat0.xyz * float3(0.416666657, 0.416666657, 0.416666657);
+    u_xlat0.xyz = u_xlat0.xyz * float3(0.416666657,0.416666657,0.416666657);
     u_xlat0.xyz = exp2(u_xlat0.xyz);
-    u_xlat0.xyz = u_xlat0.xyz * float3(1.05499995, 1.05499995, 1.05499995) + float3(-0.0549999997, -0.0549999997, -0.0549999997);
-    u_xlat0.xyz = max(u_xlat0.xyz, float3(0.0, 0.0, 0.0));
-    u_xlat1.xyz = u_xlat0.xyz * float3(0.305306017, 0.305306017, 0.305306017) + float3(0.682171106, 0.682171106, 0.682171106);
-    u_xlat1.xyz = u_xlat0.xyz * u_xlat1.xyz + float3(0.0125228781, 0.0125228781, 0.0125228781);
+    u_xlat0.xyz = u_xlat0.xyz * float3(1.05499995,1.05499995,1.05499995) + float3(-0.0549999997,-0.0549999997,-0.0549999997);
+    u_xlat0.xyz = max(u_xlat0.xyz, float3(0.0,0.0,0.0));
+    u_xlat1.xyz = u_xlat0.xyz * float3(0.305306017,0.305306017,0.305306017) + float3(0.682171106,0.682171106,0.682171106);
+    u_xlat1.xyz = u_xlat0.xyz * u_xlat1.xyz + float3(0.0125228781,0.0125228781,0.0125228781);
     u_xlat1.xyz = u_xlat0.xyz * u_xlat1.xyz;
     u_xlat16_2.xyz = u_xlat0.xyz / input.color.www;
-    u_xlat0.xyz = u_xlat16_2.xyz * float3(0.305306017, 0.305306017, 0.305306017) + float3(0.682171106, 0.682171106, 0.682171106);
-    u_xlat0.xyz = u_xlat16_2.xyz * u_xlat0.xyz + float3(0.0125228781, 0.0125228781, 0.0125228781);
+    u_xlat0.xyz = u_xlat16_2.xyz * float3(0.305306017,0.305306017,0.305306017) + float3(0.682171106,0.682171106,0.682171106);
+    u_xlat0.xyz = u_xlat16_2.xyz * u_xlat0.xyz + float3(0.0125228781,0.0125228781,0.0125228781);
     u_xlat16_2.xyz = u_xlat0.xyz * u_xlat16_2.xyz;
     u_xlat16_2.xyz = clamp(u_xlat16_2.xyz, 0.0, 1.0);
     u_xlat16_2.xyz = u_xlat16_2.xyz * input.color.www;
@@ -329,8 +353,8 @@ half u_xlat16_2;
 
 }
 #elif defined(UNITY_UI_ALPHACLIP) && !defined(_CANVAS_GROUP_COMPATIBLE) && defined(_STRAIGHT_ALPHA_INPUT)
-struct Input { float4 vertex:POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; };
-struct Varying { float4 position:SV_POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; float4 world:TEXCOORD1; };
+struct Input { float4 vertex:POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; };
+struct Varying { float4 position:SV_POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; float4 world:TEXCOORD1; };
 
 float4 _ClipRect;
 half4 _Color;
@@ -353,18 +377,18 @@ float u_xlat3;
     u_xlat1 = float4(UNITY_MATRIX_VP[0][0],UNITY_MATRIX_VP[1][0],UNITY_MATRIX_VP[2][0],UNITY_MATRIX_VP[3][0]) * u_xlat0.xxxx + u_xlat1;
     u_xlat1 = float4(UNITY_MATRIX_VP[0][2],UNITY_MATRIX_VP[1][2],UNITY_MATRIX_VP[2][2],UNITY_MATRIX_VP[3][2]) * u_xlat0.zzzz + u_xlat1;
     output.position = float4(UNITY_MATRIX_VP[0][3],UNITY_MATRIX_VP[1][3],UNITY_MATRIX_VP[2][3],UNITY_MATRIX_VP[3][3]) * u_xlat0.wwww + u_xlat1;
-    u_xlat16_2.xyz = max(input.color.xyz, float3(0.0, 0.0, 0.0));
+    u_xlat16_2.xyz = max(input.color.xyz, float3(0.0,0.0,0.0));
     u_xlat0.xyz = log2(u_xlat16_2.xyz);
-    u_xlat0.xyz = u_xlat0.xyz * float3(0.416666657, 0.416666657, 0.416666657);
+    u_xlat0.xyz = u_xlat0.xyz * float3(0.416666657,0.416666657,0.416666657);
     u_xlat0.xyz = exp2(u_xlat0.xyz);
-    u_xlat0.xyz = u_xlat0.xyz * float3(1.05499995, 1.05499995, 1.05499995) + float3(-0.0549999997, -0.0549999997, -0.0549999997);
-    u_xlat0.xyz = max(u_xlat0.xyz, float3(0.0, 0.0, 0.0));
-    u_xlat1.xyz = u_xlat0.xyz * float3(0.305306017, 0.305306017, 0.305306017) + float3(0.682171106, 0.682171106, 0.682171106);
-    u_xlat1.xyz = u_xlat0.xyz * u_xlat1.xyz + float3(0.0125228781, 0.0125228781, 0.0125228781);
+    u_xlat0.xyz = u_xlat0.xyz * float3(1.05499995,1.05499995,1.05499995) + float3(-0.0549999997,-0.0549999997,-0.0549999997);
+    u_xlat0.xyz = max(u_xlat0.xyz, float3(0.0,0.0,0.0));
+    u_xlat1.xyz = u_xlat0.xyz * float3(0.305306017,0.305306017,0.305306017) + float3(0.682171106,0.682171106,0.682171106);
+    u_xlat1.xyz = u_xlat0.xyz * u_xlat1.xyz + float3(0.0125228781,0.0125228781,0.0125228781);
     u_xlat1.xyz = u_xlat0.xyz * u_xlat1.xyz;
     u_xlat16_2.xyz = u_xlat0.xyz / input.color.www;
-    u_xlat0.xyz = u_xlat16_2.xyz * float3(0.305306017, 0.305306017, 0.305306017) + float3(0.682171106, 0.682171106, 0.682171106);
-    u_xlat0.xyz = u_xlat16_2.xyz * u_xlat0.xyz + float3(0.0125228781, 0.0125228781, 0.0125228781);
+    u_xlat0.xyz = u_xlat16_2.xyz * float3(0.305306017,0.305306017,0.305306017) + float3(0.682171106,0.682171106,0.682171106);
+    u_xlat0.xyz = u_xlat16_2.xyz * u_xlat0.xyz + float3(0.0125228781,0.0125228781,0.0125228781);
     u_xlat16_2.xyz = u_xlat0.xyz * u_xlat16_2.xyz;
     u_xlat16_2.xyz = clamp(u_xlat16_2.xyz, 0.0, 1.0);
     u_xlat16_2.xyz = u_xlat16_2.xyz * input.color.www;
@@ -409,8 +433,8 @@ half4 u_xlat16_2;
 
 }
 #elif defined(UNITY_UI_ALPHACLIP) && defined(_CANVAS_GROUP_COMPATIBLE) && defined(_STRAIGHT_ALPHA_INPUT)
-struct Input { float4 vertex:POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; };
-struct Varying { float4 position:SV_POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; float4 world:TEXCOORD1; };
+struct Input { float4 vertex:POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; };
+struct Varying { float4 position:SV_POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; float4 world:TEXCOORD1; };
 
 float4 _ClipRect;
 half4 _Color;
