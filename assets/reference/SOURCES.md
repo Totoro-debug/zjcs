@@ -64,6 +64,8 @@
 
 [界面目录中的着色器替换](current-ui-shader-catalogs-source-manifest.json)按目录行中的原生对象身份和显式路径定位战斗 HUD、场景时序及交物界面载荷，并保留建筑预览的 UGUI 遮罩绑定；已有目录的着色器哈希同步更新，其他字段及模块来源保留原凭据。
 
+[时序粒子的固定程序替换](current-timeline-particle-shader-source-manifest.json)保留原有首通道与固定 `USE_MAINTEX` 范围，从当前原生程序更新译码、已用属性和渲染状态；不增加第二通道或其他关键词组合。
+
 [容器格式变化的着色器](current-changed-shader-formats-source-manifest.json)按当前完整 Windows 转换替换，保留原加载名称与 GUID；凭据分别登记原安装字节和 Git 字节，并核对实际材质、项目管线、Windows 程序编译及 Play Mode 渲染。验证范围以所用材质和状态为准。
 
 [既有后处理程序的当前绑定](current-pipeline-shader-programs-source-manifest.json)仅沿用已经过引擎源码等价确认、且当前属性、所选通道状态及完整程序均未变化的 HLSL。其他子着色器新增的程序不扩大原有使用范围。

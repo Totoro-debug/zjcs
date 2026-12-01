@@ -1,0 +1,105 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_manifest": "895_156822",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": [
+    {
+      "path": "assets/reference/battle-hud/timeline-particles-source-manifest.json",
+      "sha256": "33264f50e62e2313d1ecb77d01563847ef268a2773e479e558e57d579de6fa1b"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Timeline/Source/Particles/USE_MAINTEX-pass-0.glsl.txt",
+      "sha256": "60cb17fe2e0411c8918c269d859581c2091560241c120185c73df6e14643ea93"
+    },
+    {
+      "path": ".tools/source-packages/current/native-conversion/all-assets/windows-shaders/source-manifest.json",
+      "sha256": "4089ae3dd571fc347e62a7c04de33efa58d45b8a3f27210e266c76c2dae086e2"
+    },
+    {
+      "path": ".tools/source-packages/current/native-conversion/all-assets/inventory.json",
+      "sha256": "8d7a318d6069f9dc307f8a13322acca8dbb6ac88fdbc3bf4ad72b07863b464b9"
+    },
+    {
+      "path": ".tools/source-packages/current/native-conversion/source-manifest.json",
+      "sha256": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76"
+    }
+  ],
+  "generators": [
+    {
+      "path": "scripts/replace_current_timeline_particle_shader.py",
+      "sha256": "02e15e6ef64a4994a0c825580308c86cd0918baa96e30d85b225adecf6885a4d"
+    },
+    {
+      "path": "scripts/convert_current_windows_shaders.py",
+      "sha256": "41f58ab1e79513ebf1da0544e32a36e13883799e0086c01ce1d1cda84dc8c151"
+    },
+    {
+      "path": "scripts/prepare_unity_map13_entity_shaders.py",
+      "sha256": "41f8bad92bbc91147556477e0691c8dee7aff5de08d38138b591194a4dcf5791"
+    },
+    {
+      "path": "scripts/prepare_unity_map13_environment_shader.py",
+      "sha256": "02bf4c75a554d7bffd5505d425c8629e12fd30bbd42d844be49d3f2f94186ff8"
+    },
+    {
+      "path": "scripts/prepare_battle_hud_materials.py",
+      "sha256": "10f0b09a274ea14ffd090b80d0395c633e32e8be18d8a224eb749009163c8f1b"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/TimelineParticleMainTex.shader",
+      "type": "Shader",
+      "previous_sha256": "d6dcb272c2d34379a6be41983447c1d975e722c4aa9e200c42a309178eba0a78",
+      "sha256": "92dcd07f1248f6b285ec7091f90f9d2941f17d260a6d875a3ed159c7ad4570f8",
+      "meta_sha256": "6818a07174a8e40c5e11a33dfd5827ef9536a74d2cd0bbaac55eec5b32018a7f",
+      "source": {
+        "bundle": "defaultpackage_unityshaders.bundle",
+        "bundle_hash": "3b6a3003933ca56077e80f8d2dd1f456",
+        "path_id": "-1464726073327024352",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/3b6a3003933ca56077e80f8d2dd1f456.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2934299,
+        "bundle_sha256": "84cbf86ce11fb98716818e563fd01b4c3989e7b5f713a4621af20c7c2603fd2d"
+      },
+      "cab": "CAB-014000ed2538cb87d1aa4612be612002",
+      "original_sha256": "1123c0eabc687b465fd70c372618fa088ab2dd5f070336efa2792f6eadf1efb8",
+      "selected_program": {
+        "subshader": 0,
+        "pass_index": 0,
+        "keywords": [
+          "USE_MAINTEX"
+        ],
+        "sha256": "60cb17fe2e0411c8918c269d859581c2091560241c120185c73df6e14643ea93"
+      },
+      "dialect": "CGPROGRAM",
+      "property_names": [
+        "_MainTex",
+        "_MainColor",
+        "_MainTex_MoveCenter",
+        "_Maintex_Rota",
+        "_Maintex_Rotator",
+        "_UseCustomData",
+        "_ClampMainUV",
+        "_ColorIntensity",
+        "_IntensityAffectAlpha",
+        "_WorldClipHeight",
+        "_BlendOp",
+        "_SrcBlend",
+        "_DstBlend",
+        "_CullMode",
+        "_ZWrite",
+        "_ZTest",
+        "_ColorMask",
+        "_Stencil",
+        "_StencilComp",
+        "_StencilOp",
+        "_StencilReadMask",
+        "_StencilWriteMask"
+      ]
+    }
+  ],
+  "operation": "Replace the existing first-pass USE_MAINTEX particle port with the current exact native GPU translation, selected current properties and render state. Preserve shader load name, path and metadata GUID. Keep one CGPROGRAM pass and the historical fixed variant scope; do not convert or install the unused second pass or other keyword combinations. Same-format replacement requires no runtime validation."
+}
