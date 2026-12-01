@@ -164,6 +164,7 @@ def build():
                            'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskDailyRecord.cs',
                            'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskConditions.cs',
                            'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskRefresh.cs',
+                           'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskSession.cs',
                            'unity/Assets/Game/Runtime/Offline/Progression/OfflineTransactionRandom.cs')},
                        output=dict(path=OUTPUT.relative_to(ROOT).as_posix(), sha256=digest(raw)),
                        scope='Original delegate definitions, acquisition condition closure and reward scaling only. '

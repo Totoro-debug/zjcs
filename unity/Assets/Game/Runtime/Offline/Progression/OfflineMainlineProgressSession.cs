@@ -316,6 +316,7 @@ namespace Zjcs.Offline.Progression
     public sealed class OfflineTaskProgress
     {
         public List<int> ClaimedMainlineTaskIds = new List<int>();
+        public string DelegateStateJson = string.Empty;
     }
 
     public sealed partial class OfflineMainlineProgressSession
@@ -1338,7 +1339,8 @@ namespace Zjcs.Offline.Progression
                 || save.World.CompletedEntityTags.Count > 100000 || save.World.ActivatedGoddessRegions.Count > 100000
                 || save.World.ActivatedWitches.Count > 100000
                 || save.World.OpenChestCounts.Count > 10000 || save.World.AppliedEventIds.Count > 200000
-                || save.Tasks.ClaimedMainlineTaskIds.Count > 10000)
+                || save.Tasks.ClaimedMainlineTaskIds.Count > 10000
+                || save.Tasks.DelegateStateJson == null || save.Tasks.DelegateStateJson.Length > 2_000_000)
             { reason = "player-or-counts"; return false; }
             if (save.Player.StatueVisitDate.Length > 0
                 && !DateTime.TryParseExact(save.Player.StatueVisitDate, "yyyyMMdd",
@@ -1428,6 +1430,7 @@ namespace Zjcs.Offline.Progression
             if (save.Player == null) save.Player = new OfflinePlayerProgress();
             if (save.World == null) save.World = new OfflineWorldProgress();
             if (save.Tasks == null) save.Tasks = new OfflineTaskProgress();
+            if (save.Tasks.DelegateStateJson == null) save.Tasks.DelegateStateJson = string.Empty;
             if (save.Player.Inventory == null) save.Player.Inventory = new List<OfflineItemStack>();
             if (save.Player.NpcFollowerClassIds == null) save.Player.NpcFollowerClassIds = new List<int>();
             if (save.Player.AppliedInventoryEventIds == null) save.Player.AppliedInventoryEventIds = new List<string>();
