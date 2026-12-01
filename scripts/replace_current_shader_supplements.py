@@ -16,7 +16,7 @@ from replace_current_native_shader_domains import FILTER
 from replace_current_native_shaders import program_domains
 
 
-def stage(work):
+def stage(work, destination=None):
     source=OfficialSource();cache=source.prepared_path/'native-conversion/all-assets/windows-shaders'
     cache_path=cache/'source-manifest.json';cache_raw=cache_path.read_bytes();converted=json.loads(cache_raw)
     inventory=cache.parent/'inventory.json';inventory_raw=inventory.read_bytes()
@@ -58,6 +58,22 @@ def stage(work):
                 installed=receipt.get('installed_output_sha256',receipt.get('installed',receipt.get('outputs',{})))
                 if isinstance(installed,list):installed={r['path']:r['sha256']for r in installed if isinstance(r,dict)and 'path'in r and 'sha256'in r}
                 if not matching_hash(raw,installed[path])or recorded['name']!=current['source']['name']:raise ValueError('Recorded native name/output mapping changed')
+            elif old['method'].startswith('Explicit native source/output'):
+                installed=receipt['outputs']
+                if isinstance(installed,list):installed={r['path']:r['sha256']for r in installed}
+                if not matching_hash(raw,installed[path]):raise ValueError('Historical installed shader changed')
+                if str(recorded['source']['path_id'])!=current['source']['path_id']:raise ValueError('Explicit native object binding changed')
+                rule=old['binding_rule']
+                if rule=='recorded output':
+                    if recorded['output']!=path:raise ValueError('Native record names a different installed shader')
+                elif rule=='single shader':
+                    if old['record_keys']!=['shader']:raise ValueError('Expected the single recorded shader')
+                elif rule=='map14 root fog':
+                    expected='Zjcs/Official/World/Map14/RootFog/'+recorded['name'].rsplit('/',1)[-1]
+                    if re.search(rb'\bShader\s+"([^"\r\n]+)"',raw)[1].decode()!=expected:raise ValueError('Root fog generator load-name binding changed')
+                else:raise ValueError('Unsupported explicit native binding rule')
+            elif old['method']=='Declared native shader/output record':
+                if not matching_hash(raw,recorded)or re.search(rb'\bShader\s+"([^"\r\n]+)"',raw)[1].decode()!=current['source']['name']:raise ValueError('Declared native shader/output identity changed')
             for p in current['programs']:
                 if sha((cache/p['path']).read_bytes())!=p['sha256']:raise ValueError('Current native GPU source changed')
             src=current['source'];bundle=src['input'].removeprefix('inputs/DefaultPackage/')
@@ -103,14 +119,15 @@ def stage(work):
     proof=dict(format=1,manifest=source.version,apk_manifest=source.apk_version,apk_sha256=source.apk_sha256,selection_sha256=sha(selection_raw),
         inputs=[dict(path=p,sha256=s)for p,s in inputs.items()],generators=[dict(path=p,sha256=sha((ROOT/p).read_bytes()))for p in ('scripts/replace_current_shader_supplements.py','scripts/replace_current_map_native_shaders.py','scripts/replace_current_native_shader_domains.py','scripts/replace_current_native_shaders.py')],
         outputs=plans,pending=pending,program_filter=dict(path=FILTER,changes=filter_plans,additions=additions,index_before_sha256=sha(index_before),index_after_sha256=sha(index_after),working_before_sha256=sha(filter_before),working_after_sha256=sha(after)),
+        destination=destination or 'assets/reference/current-shader-supplements-source-manifest.json',
         operation='Refresh only selected existing shader files from the complete current Windows conversion. Preserve program container formats, load names, fallback declarations, paths and metadata GUIDs; update exact build program domains. Same-format direct replacement requires no runtime validation. Unresolved priority hints are outside the completed output scope.')
     (work/'plan.json').write_bytes(encode(proof));print('Staged current shader files:',len(plans),'filter updates:',len(filter_plans),'additions:',len(additions),'pending hints:',len(pending),flush=True)
 
 
 def install(work):
-    destination=ROOT/'assets/reference/current-shader-supplements-source-manifest.json'
-    if destination.exists():raise FileExistsError(destination)
     proof=json.loads((work/'plan.json').read_bytes())
+    destination=ROOT/proof.get('destination','assets/reference/current-shader-supplements-source-manifest.json')
+    if destination.parent!=(ROOT/'assets/reference')or destination.exists():raise ValueError('Use a new source receipt in assets/reference')
     for r in proof['inputs']+proof['generators']:
         if sha((ROOT/r['path']).read_bytes())!=r['sha256']:raise ValueError('Shader staging input/generator changed')
     for r in proof['outputs']:
@@ -125,6 +142,6 @@ def install(work):
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--work',type=Path,required=True);parser.add_argument('--install',action='store_true');args=parser.parse_args();work=args.work.resolve()
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--work',type=Path,required=True);parser.add_argument('--install',action='store_true');parser.add_argument('--receipt');args=parser.parse_args();work=args.work.resolve()
     if not work.is_relative_to((ROOT/'output/validation').resolve()):raise ValueError('Use an isolated validation directory')
-    install(work)if args.install else stage(work)
+    install(work)if args.install else stage(work,args.receipt)

@@ -58,6 +58,8 @@
 
 [其他既有着色器的当前绑定](current-shader-supplements-source-manifest.json)补充完整当前转换、历史转换内容及原生对象名所证明的安装文件；同格式输出保留原加载别名与元数据，容器格式变化的资源单独验证。
 
+[显式对象绑定的补充替换](current-mapped-shaders-source-manifest.json)沿历史安装路径、单一着色器记录及原生成器的名称映射确认雾层、小地图和结算预览的既有载荷；只替换对应文件，不重建所属模块的其他资源。
+
 [容器格式变化的着色器](current-changed-shader-formats-source-manifest.json)按当前完整 Windows 转换替换，保留原加载名称与 GUID；凭据分别登记原安装字节和 Git 字节，并核对实际材质、项目管线、Windows 程序编译及 Play Mode 渲染。验证范围以所用材质和状态为准。
 
 [与当前完整转换一致的着色器](current-cached-shader-payloads-source-manifest.json)按完整 Windows 输出核对程序与 ShaderLab 声明，源对象引用对应当前转换输入；依赖素材保留各自来源。该批网格与着色器的[逐项来源索引](current-inline-native-objects-coverage-source-manifest.json)连接上述分批凭据，范围限于原有选择。

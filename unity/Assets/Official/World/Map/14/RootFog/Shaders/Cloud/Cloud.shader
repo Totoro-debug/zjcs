@@ -1,17 +1,29 @@
 Shader "Zjcs/Official/World/Map14/RootFog/Cloud" {
 Properties {
-_MainTex ("Texture", 2D) = "white" {}
-_MainTiling ("Main Tiling", Range(0.0010000000474974513,1.0)) = 1.0
-_Tint ("Tint", Color) = (1.0,1.0,1.0,1.0)
-_NoiseTex ("Noise", 2D) = "white" {}
-_NoiseTiling ("Noise Tiling", Range(0.10000000149011612,20.0)) = 1.0
-_MaskTex ("Mask", 2D) = "white" {}
-_CloudDir ("Cloud Dir", Vector) = (0.0,0.0,0.0,0.0)
-_Strength ("Strength", Range(0.0,20.0)) = 1.0
-_DisturbSpeed ("Disturb Speed", Range(0.0,0.5)) = 0.05000000074505806
-_CloudRect ("Cloud Rect", Vector) = (-0.5,-0.5,1.0,1.0)
+
+_MainTex ("Texture", 2D) = "white" { }
+
+_MainTiling ("Main Tiling", Range(0.001, 1)) = 1.0
+
+_Tint ("Tint", Color) = (1,1,1,1)
+
+_NoiseTex ("Noise", 2D) = "white" { }
+
+_NoiseTiling ("Noise Tiling", Range(0.1, 20)) = 1.0
+
+_MaskTex ("Mask", 2D) = "white" { }
+
+_CloudDir ("Cloud Dir", Vector) = (0,0,0,0)
+
+_Strength ("Strength", Range(0, 20)) = 1.0
+
+_DisturbSpeed ("Disturb Speed", Range(0, 0.5)) = 0.05000000074505806
+
+_CloudRect ("Cloud Rect", Vector) = (-0.5,-0.5,1,1)
+
 }
 SubShader {
+LOD 0
 Tags { "QUEUE"="Transparent" "RenderType"="Transparent" }
 Pass {
 Tags { "QUEUE"="Transparent" "RenderType"="Transparent" }
@@ -21,8 +33,10 @@ ZTest Always
 Blend SrcAlpha OneMinusSrcAlpha, SrcAlpha OneMinusSrcAlpha
 BlendOp Add, Add
 ColorMask RGBA
+Stencil { Ref 0 ReadMask 255 WriteMask 255 Comp Always Pass Keep Fail Keep ZFail Keep }
+AlphaToMask Off
 CGPROGRAM
-#pragma target 3.0
+#pragma target 4.5
 #pragma vertex vert
 #pragma fragment frag
 #include "UnityCG.cginc"
@@ -32,10 +46,38 @@ struct Varying { float4 position:SV_POSITION; float2 uv:TEXCOORD0; float2 world:
 float _DisturbSpeed;
 float _MainTiling;
 float2 _GlobalMipBias;
+float4 Xhlslcc_UnusedXhlslcc_mtx4x4unity_MatrixPreviousMI[4];
+float4 Xhlslcc_UnusedXhlslcc_mtx4x4unity_MatrixPreviousM[4];
+float4 Xhlslcc_UnusedXunity_DynamicLightmapST;
+float4 Xhlslcc_UnusedXunity_LODFade;
+float4 Xhlslcc_UnusedXunity_LightmapST;
+float4 Xhlslcc_UnusedXunity_MotionVectorsParams;
+float4 Xhlslcc_UnusedXunity_ProbesOcclusion;
+float4 Xhlslcc_UnusedXunity_RendererBounds_Max;
+float4 Xhlslcc_UnusedXunity_RendererBounds_Min;
+float4 Xhlslcc_UnusedXunity_RenderingLayer;
+float4 Xhlslcc_UnusedXunity_SpecCube0_BoxMax;
+float4 Xhlslcc_UnusedXunity_SpecCube0_BoxMin;
+float4 Xhlslcc_UnusedXunity_SpecCube0_ProbePosition;
+float4 Xhlslcc_UnusedXunity_SpecCube1_BoxMax;
+float4 Xhlslcc_UnusedXunity_SpecCube1_BoxMin;
+float4 Xhlslcc_UnusedXunity_SpecCube1_ProbePosition;
 half _NoiseTiling;
 half _Strength;
 half2 _CloudDir;
 half3 _Tint;
+half4 Xhlslcc_UnusedXunity_LightData;
+half4 Xhlslcc_UnusedXunity_LightIndices[2];
+half4 Xhlslcc_UnusedXunity_SHAb;
+half4 Xhlslcc_UnusedXunity_SHAg;
+half4 Xhlslcc_UnusedXunity_SHAr;
+half4 Xhlslcc_UnusedXunity_SHBb;
+half4 Xhlslcc_UnusedXunity_SHBg;
+half4 Xhlslcc_UnusedXunity_SHBr;
+half4 Xhlslcc_UnusedXunity_SHC;
+half4 Xhlslcc_UnusedXunity_SpecCube0_HDR;
+half4 Xhlslcc_UnusedXunity_SpecCube1_HDR;
+half4 Xhlslcc_UnusedXunity_WorldTransformParams;
 sampler2D _MainTex;
 sampler2D _MaskTex;
 sampler2D _NoiseTex;
@@ -55,10 +97,10 @@ float2 u_xlat4;
     output.position = u_xlat1;
     u_xlat1.xyz = u_xlat1.xyw / u_xlat1.www;
     u_xlat4.xy = _Time.yy * _CloudDir.xy;
-    output.uv.xy = u_xlat0.xy * float2(_MainTiling,_MainTiling) + u_xlat4.xy;
-    output.world.xy = u_xlat0.xy * float2(float2(_NoiseTiling, _NoiseTiling));
+    output.uv.xy = u_xlat0.xy * (float2)(_MainTiling) + u_xlat4.xy;
+    output.world.xy = u_xlat0.xy * (float2)(float2(_NoiseTiling, _NoiseTiling));
     u_xlat0.x = u_xlat1.y * _ProjectionParams.x;
-    u_xlat1.xz = u_xlat1.xz * float2(0.5, 0.5);
+    u_xlat1.xz = u_xlat1.xz * float2(0.5,0.5);
     u_xlat1.w = u_xlat0.x * 0.5;
     u_xlat0.xy = u_xlat1.zz + u_xlat1.xw;
     output.mask.xy = u_xlat0.xy;

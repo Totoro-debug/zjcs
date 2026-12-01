@@ -1,12 +1,18 @@
 Shader "Zjcs/Official/World/Map13/MainlineCloudCloudDisappear" {
 Properties {
-_MainTex ("Sprite Texture", 2D) = "white" {}
+
+_MainTex ("Sprite Texture", 2D) = "white" { }
+
 _CellSize ("CellSize", Float) = 2.0
+
 _DiffusionSpeed ("Diffusion Speed", Float) = 3.0
+
 }
 SubShader {
+LOD 0
 Tags { "CanUseSpriteAtlas"="true" "IGNOREPROJECTOR"="true" "PreviewType"="Plane" "QUEUE"="Transparent" "RenderType"="Transparent" }
 Pass {
+Name "CloudDisappear"
 Tags { "CanUseSpriteAtlas"="true" "IGNOREPROJECTOR"="true" "PreviewType"="Plane" "QUEUE"="Transparent" "RenderType"="Transparent" }
 Cull Off
 ZWrite Off
@@ -14,8 +20,10 @@ ZTest LEqual
 Blend One Zero, One Zero
 BlendOp Max, Max
 ColorMask RGBA
+Stencil { Ref 0 ReadMask 255 WriteMask 255 Comp Always Pass Keep Fail Keep ZFail Keep }
+AlphaToMask Off
 CGPROGRAM
-#pragma target 3.0
+#pragma target 4.5
 #pragma vertex vert
 #pragma fragment frag
 #include "UnityCG.cginc"
@@ -25,6 +33,34 @@ struct Varying { float4 position:SV_POSITION; float2 uv:TEXCOORD0; float world:T
 float _CellSize;
 float _DiffusionSpeed;
 float2 _GlobalMipBias;
+float4 Xhlslcc_UnusedXhlslcc_mtx4x4unity_MatrixPreviousMI[4];
+float4 Xhlslcc_UnusedXhlslcc_mtx4x4unity_MatrixPreviousM[4];
+float4 Xhlslcc_UnusedXunity_DynamicLightmapST;
+float4 Xhlslcc_UnusedXunity_LODFade;
+float4 Xhlslcc_UnusedXunity_LightmapST;
+float4 Xhlslcc_UnusedXunity_MotionVectorsParams;
+float4 Xhlslcc_UnusedXunity_ProbesOcclusion;
+float4 Xhlslcc_UnusedXunity_RendererBounds_Max;
+float4 Xhlslcc_UnusedXunity_RendererBounds_Min;
+float4 Xhlslcc_UnusedXunity_RenderingLayer;
+float4 Xhlslcc_UnusedXunity_SpecCube0_BoxMax;
+float4 Xhlslcc_UnusedXunity_SpecCube0_BoxMin;
+float4 Xhlslcc_UnusedXunity_SpecCube0_ProbePosition;
+float4 Xhlslcc_UnusedXunity_SpecCube1_BoxMax;
+float4 Xhlslcc_UnusedXunity_SpecCube1_BoxMin;
+float4 Xhlslcc_UnusedXunity_SpecCube1_ProbePosition;
+half4 Xhlslcc_UnusedXunity_LightData;
+half4 Xhlslcc_UnusedXunity_LightIndices[2];
+half4 Xhlslcc_UnusedXunity_SHAb;
+half4 Xhlslcc_UnusedXunity_SHAg;
+half4 Xhlslcc_UnusedXunity_SHAr;
+half4 Xhlslcc_UnusedXunity_SHBb;
+half4 Xhlslcc_UnusedXunity_SHBg;
+half4 Xhlslcc_UnusedXunity_SHBr;
+half4 Xhlslcc_UnusedXunity_SHC;
+half4 Xhlslcc_UnusedXunity_SpecCube0_HDR;
+half4 Xhlslcc_UnusedXunity_SpecCube1_HDR;
+half4 Xhlslcc_UnusedXunity_WorldTransformParams;
 sampler2D _MainTex;
 Varying vert(Input input) { Varying output = (Varying)0;
 float3 u_xlat0;
@@ -57,8 +93,8 @@ half u_xlat16_1;
     u_xlat0 = u_xlat0 / _CellSize;
     u_xlat0 = clamp(u_xlat0, 0.0, 1.0);
     u_xlat16_1 = tex2Dbias(_MainTex, float4(input.uv.xy, 0, _GlobalMipBias.x)).w;
-    result.xw = float2(u_xlat0,u_xlat0) * float2(u_xlat16_1,u_xlat16_1);
-    result.yz = float2(0.0, 0.0);
+    result.xw = (float2)(u_xlat0) * (float2)(u_xlat16_1);
+    result.yz = float2(0.0,0.0);
     return result;
 
 }
