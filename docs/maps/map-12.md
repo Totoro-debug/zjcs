@@ -8,6 +8,8 @@
 
 既有对白与背景音乐的版本及来源绑定见[当前音频清单](../../assets/reference/official-map/current-existing-map-audio-source-manifest.json)，共用处理约定见[官方来源](../../assets/reference/SOURCES.md)。
 
+既有弹窗音效的当前媒体选择与增益另见[界面音效来源](../../assets/reference/current-standalone-ui-audio-source-manifest.json)，保留原有 WAV、GUID 与导入设置。
+
 地形分块、瓦片及关联精灵、纹理使用 `911_156995` 对应 APK 和资源，来源见[地形资源清单](../../assets/reference/official-map/map12-native-terrain-source-manifest.json)。
 
 部分既有场景、环境与区域标签纹理按相同来源直接替换，保留原有序列化布局、GUID 与加载路径；具体范围见[纹理补充绑定](../../assets/reference/current-editor-texture-assets-source-manifest.json)的本地图输出，不代表整张地图的其余原生资源已全部替换。
