@@ -11,222 +11,64 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 55386bceb3c80b1a25400e7802f9bc1e, type: 3}
   m_Name: 6_-10
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: null
   IsPartial: 0
-  Pos:
-    x: 6
-    y: -10
+  Pos: {x: 6, y: -10}
   Bounds:
-    m_Position:
-      x: 84
-      y: -140
-      z: 0
-    m_Size:
-      x: 14
-      y: 14
-      z: 1
+    m_Position: {x: 84, y: -140, z: 0}
+    m_Size: {x: 14, y: 14, z: 1}
   TilemapDatas:
   - Name: GroundRug_Omen_Grass01
-    CellSize:
-      x: 1
-      y: 1
+    CellSize: {x: 1.0, y: 1.0}
     Tiles:
-    - Index: 169
-      TileIndex: 0
-    - Index: 170
-      TileIndex: 0
-    - Index: 172
-      TileIndex: 0
-    - Index: 182
-      TileIndex: 1
-    - Index: 183
-      TileIndex: 2
-    - Index: 184
-      TileIndex: 2
-    - Index: 185
-      TileIndex: 1
-    - Index: 186
-      TileIndex: 2
-    - Index: 187
-      TileIndex: 3
+    - {Index: 169, TileIndex: 0}
+    - {Index: 170, TileIndex: 0}
+    - {Index: 172, TileIndex: 0}
+    - {Index: 182, TileIndex: 1}
+    - {Index: 183, TileIndex: 2}
+    - {Index: 184, TileIndex: 2}
+    - {Index: 185, TileIndex: 1}
+    - {Index: 186, TileIndex: 2}
+    - {Index: 187, TileIndex: 3}
     HasOffset: 1
     MatrixIndexes: ffffffffffff0000ffffffff0000ffffffff
   - Name: GroundRug_Omen_Grass02
-    CellSize:
-      x: 1
-      y: 1
+    CellSize: {x: 1.0, y: 1.0}
     Tiles:
-    - Index: 182
-      TileIndex: 4
-    - Index: 183
-      TileIndex: 4
-    - Index: 184
-      TileIndex: 4
-    - Index: 185
-      TileIndex: 4
-    - Index: 186
-      TileIndex: 4
-    - Index: 187
-      TileIndex: 5
+    - {Index: 182, TileIndex: 4}
+    - {Index: 183, TileIndex: 4}
+    - {Index: 184, TileIndex: 4}
+    - {Index: 185, TileIndex: 4}
+    - {Index: 186, TileIndex: 4}
+    - {Index: 187, TileIndex: 5}
     HasOffset: 1
     MatrixIndexes: 01000100010001000100ffff
   - Name: Object
-    CellSize:
-      x: 1
-      y: 1
+    CellSize: {x: 1.0, y: 1.0}
     Tiles:
-    - Index: 182
-      TileIndex: 6
-    - Index: 184
-      TileIndex: 7
+    - {Index: 182, TileIndex: 6}
+    - {Index: 184, TileIndex: 7}
     HasOffset: 1
-    MatrixIndexes: 02000200
+    MatrixIndexes: '02000200'
   - Name: Shadow
-    CellSize:
-      x: 1
-      y: 1
+    CellSize: {x: 1.0, y: 1.0}
     Tiles:
-    - Index: 160
-      TileIndex: 8
-    - Index: 174
-      TileIndex: 9
-    - Index: 183
-      TileIndex: 10
-    - Index: 187
-      TileIndex: 10
-    - Index: 188
-      TileIndex: 9
+    - {Index: 160, TileIndex: 8}
+    - {Index: 174, TileIndex: 9}
+    - {Index: 183, TileIndex: 10}
+    - {Index: 187, TileIndex: 10}
+    - {Index: 188, TileIndex: 9}
     HasOffset: 1
-    MatrixIndexes: 03000400050006000700
+    MatrixIndexes: '03000400050006000700'
   Matrices:
-  - e00: 5.9604645E-08
-    e01: -0.99999994
-    e02: 0
-    e03: 1
-    e10: 0.99999994
-    e11: 5.9604645E-08
-    e12: 0
-    e13: 0
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 0
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 5.9604645E-08
-    e01: 0.99999994
-    e02: 0
-    e03: 0
-    e10: -0.99999994
-    e11: 5.9604645E-08
-    e12: 0
-    e13: 1
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 0
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 1
-    e01: 0
-    e02: 0
-    e03: 0
-    e10: 0
-    e11: 1
-    e12: 0
-    e13: 0
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: -127
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 1
-    e01: 0
-    e02: 0
-    e03: -0.12
-    e10: 0
-    e11: 0.9
-    e12: 0
-    e13: 0.936
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: -128.064
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 1
-    e01: 0
-    e02: 0
-    e03: -0.1
-    e10: 0
-    e11: 1
-    e12: 0
-    e13: 0.85
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: -127.15
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 0.8
-    e01: 0
-    e02: 0
-    e03: 0.3
-    e10: 0
-    e11: 0.65
-    e12: 0
-    e13: 0
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: -127
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 1
-    e01: 0
-    e02: 0
-    e03: 0.21
-    e10: 0
-    e11: 1.25
-    e12: 0
-    e13: 0
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: -127
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 1
-    e01: 0
-    e02: 0
-    e03: -0.1
-    e10: 0
-    e11: 1
-    e12: 0
-    e13: 0.85
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: -126.15
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
+  - {e00: 5.960464477539063e-08, e10: -0.9999999403953552, e20: 0.0, e30: 1.0, e01: 0.9999999403953552, e11: 5.960464477539063e-08, e21: 0.0, e31: 0.0, e02: 0.0, e12: 0.0, e22: 1.0, e32: 0.0, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 5.960464477539063e-08, e10: 0.9999999403953552, e20: 0.0, e30: 0.0, e01: -0.9999999403953552, e11: 5.960464477539063e-08, e21: 0.0, e31: 1.0, e02: 0.0, e12: 0.0, e22: 1.0, e32: 0.0, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 1.0, e10: 0.0, e20: 0.0, e30: 0.0, e01: 0.0, e11: 1.0, e21: 0.0, e31: 0.0, e02: 0.0, e12: 0.0, e22: 1.0, e32: -127.0, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 1.0, e10: 0.0, e20: 0.0, e30: -0.11999999731779099, e01: 0.0, e11: 0.8999999761581421, e21: 0.0, e31: 0.9359999895095825, e02: 0.0, e12: 0.0, e22: 1.0, e32: -128.06399536132812, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 1.0, e10: 0.0, e20: 0.0, e30: -0.10000000149011612, e01: 0.0, e11: 1.0, e21: 0.0, e31: 0.8500000238418579, e02: 0.0, e12: 0.0, e22: 1.0, e32: -127.1500015258789, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 0.800000011920929, e10: 0.0, e20: 0.0, e30: 0.30000001192092896, e01: 0.0, e11: 0.6499999761581421, e21: 0.0, e31: 0.0, e02: 0.0, e12: 0.0, e22: 1.0, e32: -127.0, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 1.0, e10: 0.0, e20: 0.0, e30: 0.20999999344348907, e01: 0.0, e11: 1.25, e21: 0.0, e31: 0.0, e02: 0.0, e12: 0.0, e22: 1.0, e32: -127.0, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 1.0, e10: 0.0, e20: 0.0, e30: -0.10000000149011612, e01: 0.0, e11: 1.0, e21: 0.0, e31: 0.8500000238418579, e02: 0.0, e12: 0.0, e22: 1.0, e32: -126.1500015258789, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
   Tiles:
   - {fileID: 11400000, guid: 1a961fcdfc33da0eefcdde8249d70b77, type: 2}
   - {fileID: 11400000, guid: 28cacf8288d35b2a1742df168d73a92a, type: 2}

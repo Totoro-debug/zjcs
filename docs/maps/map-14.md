@@ -6,6 +6,8 @@
 
 共用地图迁移及活动保存规则见[世界地图](world-map.md)，开放范围见[离线政策](../common/offline-access.md)。
 
+地形分块、瓦片及关联精灵、纹理使用 `911_156995` 对应 APK 和资源，来源见[地形资源清单](../../assets/reference/official-map/map14-native-terrain-source-manifest.json)。
+
 ## 自定义实现
 
 - 剧情交物成功保存后才记次数，失败回滚，重复凭证不重复扣除。

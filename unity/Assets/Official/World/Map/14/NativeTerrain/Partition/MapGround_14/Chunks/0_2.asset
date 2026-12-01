@@ -10,1515 +10,444 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 55386bceb3c80b1a25400e7802f9bc1e, type: 3}
-  m_Name: 0_2
-  m_EditorClassIdentifier:
+  m_Name: '0_2'
+  m_EditorClassIdentifier: null
   IsPartial: 0
-  Pos:
-    x: 0
-    y: 2
+  Pos: {x: 0, y: 2}
   Bounds:
-    m_Position:
-      x: 0
-      y: 28
-      z: 0
-    m_Size:
-      x: 14
-      y: 14
-      z: 1
+    m_Position: {x: 0, y: 28, z: 0}
+    m_Size: {x: 14, y: 14, z: 1}
   TilemapDatas:
   - Name: Maprug01
-    CellSize:
-      x: 1
-      y: 1
+    CellSize: {x: 1.0, y: 1.0}
     Tiles:
-    - Index: 42
-      TileIndex: 0
-    - Index: 43
-      TileIndex: 0
-    - Index: 44
-      TileIndex: 0
-    - Index: 45
-      TileIndex: 0
-    - Index: 46
-      TileIndex: 0
-    - Index: 56
-      TileIndex: 0
-    - Index: 57
-      TileIndex: 0
-    - Index: 58
-      TileIndex: 0
-    - Index: 59
-      TileIndex: 0
-    - Index: 60
-      TileIndex: 0
-    - Index: 61
-      TileIndex: 0
-    - Index: 62
-      TileIndex: 0
-    - Index: 63
-      TileIndex: 0
-    - Index: 70
-      TileIndex: 0
-    - Index: 71
-      TileIndex: 0
-    - Index: 72
-      TileIndex: 0
-    - Index: 73
-      TileIndex: 0
-    - Index: 74
-      TileIndex: 0
-    - Index: 75
-      TileIndex: 0
-    - Index: 76
-      TileIndex: 0
-    - Index: 77
-      TileIndex: 0
-    - Index: 78
-      TileIndex: 0
-    - Index: 79
-      TileIndex: 0
-    - Index: 84
-      TileIndex: 0
-    - Index: 85
-      TileIndex: 0
-    - Index: 86
-      TileIndex: 0
-    - Index: 87
-      TileIndex: 0
-    - Index: 88
-      TileIndex: 0
-    - Index: 89
-      TileIndex: 0
-    - Index: 90
-      TileIndex: 0
-    - Index: 91
-      TileIndex: 0
-    - Index: 92
-      TileIndex: 0
-    - Index: 93
-      TileIndex: 0
-    - Index: 94
-      TileIndex: 0
-    - Index: 95
-      TileIndex: 0
-    - Index: 96
-      TileIndex: 0
-    - Index: 97
-      TileIndex: 0
-    - Index: 98
-      TileIndex: 0
-    - Index: 99
-      TileIndex: 0
-    - Index: 100
-      TileIndex: 0
-    - Index: 101
-      TileIndex: 0
-    - Index: 102
-      TileIndex: 0
-    - Index: 103
-      TileIndex: 0
-    - Index: 104
-      TileIndex: 0
-    - Index: 105
-      TileIndex: 0
-    - Index: 106
-      TileIndex: 0
-    - Index: 107
-      TileIndex: 0
-    - Index: 108
-      TileIndex: 0
-    - Index: 109
-      TileIndex: 0
-    - Index: 110
-      TileIndex: 0
-    - Index: 111
-      TileIndex: 0
-    - Index: 112
-      TileIndex: 0
-    - Index: 113
-      TileIndex: 0
-    - Index: 114
-      TileIndex: 0
-    - Index: 115
-      TileIndex: 0
-    - Index: 116
-      TileIndex: 1
-    - Index: 117
-      TileIndex: 2
-    - Index: 118
-      TileIndex: 3
-    - Index: 119
-      TileIndex: 0
-    - Index: 120
-      TileIndex: 0
-    - Index: 121
-      TileIndex: 0
-    - Index: 122
-      TileIndex: 0
-    - Index: 123
-      TileIndex: 0
-    - Index: 124
-      TileIndex: 0
-    - Index: 125
-      TileIndex: 1
-    - Index: 126
-      TileIndex: 0
-    - Index: 127
-      TileIndex: 0
-    - Index: 128
-      TileIndex: 0
-    - Index: 129
-      TileIndex: 1
-    - Index: 132
-      TileIndex: 4
-    - Index: 133
-      TileIndex: 0
-    - Index: 134
-      TileIndex: 0
-    - Index: 135
-      TileIndex: 0
-    - Index: 136
-      TileIndex: 0
-    - Index: 137
-      TileIndex: 0
-    - Index: 138
-      TileIndex: 0
-    - Index: 139
-      TileIndex: 5
-    - Index: 140
-      TileIndex: 0
-    - Index: 141
-      TileIndex: 0
-    - Index: 142
-      TileIndex: 6
-    - Index: 145
-      TileIndex: 7
-    - Index: 147
-      TileIndex: 8
-    - Index: 148
-      TileIndex: 3
-    - Index: 149
-      TileIndex: 0
-    - Index: 150
-      TileIndex: 0
-    - Index: 151
-      TileIndex: 0
-    - Index: 152
-      TileIndex: 0
-    - Index: 153
-      TileIndex: 6
-    - Index: 154
-      TileIndex: 0
-    - Index: 155
-      TileIndex: 0
-    - Index: 156
-      TileIndex: 0
-    - Index: 157
-      TileIndex: 5
-    - Index: 158
-      TileIndex: 9
-    - Index: 159
-      TileIndex: 0
-    - Index: 160
-      TileIndex: 5
-    - Index: 163
-      TileIndex: 10
-    - Index: 164
-      TileIndex: 0
-    - Index: 165
-      TileIndex: 0
-    - Index: 166
-      TileIndex: 0
-    - Index: 167
-      TileIndex: 1
-    - Index: 168
-      TileIndex: 0
-    - Index: 169
-      TileIndex: 0
-    - Index: 170
-      TileIndex: 0
-    - Index: 171
-      TileIndex: 0
-    - Index: 172
-      TileIndex: 0
-    - Index: 173
-      TileIndex: 0
-    - Index: 174
-      TileIndex: 0
-    - Index: 175
-      TileIndex: 11
-    - Index: 177
-      TileIndex: 3
-    - Index: 178
-      TileIndex: 0
-    - Index: 179
-      TileIndex: 0
-    - Index: 180
-      TileIndex: 0
-    - Index: 181
-      TileIndex: 5
-    - Index: 182
-      TileIndex: 0
-    - Index: 183
-      TileIndex: 0
-    - Index: 184
-      TileIndex: 0
-    - Index: 185
-      TileIndex: 0
-    - Index: 186
-      TileIndex: 0
-    - Index: 187
-      TileIndex: 0
-    - Index: 188
-      TileIndex: 0
-    - Index: 189
-      TileIndex: 5
-    - Index: 191
-      TileIndex: 4
-    - Index: 192
-      TileIndex: 0
-    - Index: 193
-      TileIndex: 0
-    - Index: 194
-      TileIndex: 0
-    - Index: 195
-      TileIndex: 1
+    - {Index: 42, TileIndex: 0}
+    - {Index: 43, TileIndex: 0}
+    - {Index: 44, TileIndex: 0}
+    - {Index: 45, TileIndex: 0}
+    - {Index: 46, TileIndex: 0}
+    - {Index: 56, TileIndex: 0}
+    - {Index: 57, TileIndex: 0}
+    - {Index: 58, TileIndex: 0}
+    - {Index: 59, TileIndex: 0}
+    - {Index: 60, TileIndex: 0}
+    - {Index: 61, TileIndex: 0}
+    - {Index: 62, TileIndex: 0}
+    - {Index: 63, TileIndex: 0}
+    - {Index: 70, TileIndex: 0}
+    - {Index: 71, TileIndex: 0}
+    - {Index: 72, TileIndex: 0}
+    - {Index: 73, TileIndex: 0}
+    - {Index: 74, TileIndex: 0}
+    - {Index: 75, TileIndex: 0}
+    - {Index: 76, TileIndex: 0}
+    - {Index: 77, TileIndex: 0}
+    - {Index: 78, TileIndex: 0}
+    - {Index: 79, TileIndex: 0}
+    - {Index: 84, TileIndex: 0}
+    - {Index: 85, TileIndex: 0}
+    - {Index: 86, TileIndex: 0}
+    - {Index: 87, TileIndex: 0}
+    - {Index: 88, TileIndex: 0}
+    - {Index: 89, TileIndex: 0}
+    - {Index: 90, TileIndex: 0}
+    - {Index: 91, TileIndex: 0}
+    - {Index: 92, TileIndex: 0}
+    - {Index: 93, TileIndex: 0}
+    - {Index: 94, TileIndex: 0}
+    - {Index: 95, TileIndex: 0}
+    - {Index: 96, TileIndex: 0}
+    - {Index: 97, TileIndex: 0}
+    - {Index: 98, TileIndex: 0}
+    - {Index: 99, TileIndex: 0}
+    - {Index: 100, TileIndex: 0}
+    - {Index: 101, TileIndex: 0}
+    - {Index: 102, TileIndex: 0}
+    - {Index: 103, TileIndex: 0}
+    - {Index: 104, TileIndex: 0}
+    - {Index: 105, TileIndex: 0}
+    - {Index: 106, TileIndex: 0}
+    - {Index: 107, TileIndex: 0}
+    - {Index: 108, TileIndex: 0}
+    - {Index: 109, TileIndex: 0}
+    - {Index: 110, TileIndex: 0}
+    - {Index: 111, TileIndex: 0}
+    - {Index: 112, TileIndex: 0}
+    - {Index: 113, TileIndex: 0}
+    - {Index: 114, TileIndex: 0}
+    - {Index: 115, TileIndex: 0}
+    - {Index: 116, TileIndex: 1}
+    - {Index: 117, TileIndex: 2}
+    - {Index: 118, TileIndex: 3}
+    - {Index: 119, TileIndex: 0}
+    - {Index: 120, TileIndex: 0}
+    - {Index: 121, TileIndex: 0}
+    - {Index: 122, TileIndex: 0}
+    - {Index: 123, TileIndex: 0}
+    - {Index: 124, TileIndex: 0}
+    - {Index: 125, TileIndex: 1}
+    - {Index: 126, TileIndex: 0}
+    - {Index: 127, TileIndex: 0}
+    - {Index: 128, TileIndex: 0}
+    - {Index: 129, TileIndex: 1}
+    - {Index: 132, TileIndex: 4}
+    - {Index: 133, TileIndex: 0}
+    - {Index: 134, TileIndex: 0}
+    - {Index: 135, TileIndex: 0}
+    - {Index: 136, TileIndex: 0}
+    - {Index: 137, TileIndex: 0}
+    - {Index: 138, TileIndex: 0}
+    - {Index: 139, TileIndex: 5}
+    - {Index: 140, TileIndex: 0}
+    - {Index: 141, TileIndex: 0}
+    - {Index: 142, TileIndex: 6}
+    - {Index: 145, TileIndex: 7}
+    - {Index: 147, TileIndex: 8}
+    - {Index: 148, TileIndex: 3}
+    - {Index: 149, TileIndex: 0}
+    - {Index: 150, TileIndex: 0}
+    - {Index: 151, TileIndex: 0}
+    - {Index: 152, TileIndex: 0}
+    - {Index: 153, TileIndex: 6}
+    - {Index: 154, TileIndex: 0}
+    - {Index: 155, TileIndex: 0}
+    - {Index: 156, TileIndex: 0}
+    - {Index: 157, TileIndex: 5}
+    - {Index: 158, TileIndex: 9}
+    - {Index: 159, TileIndex: 0}
+    - {Index: 160, TileIndex: 5}
+    - {Index: 163, TileIndex: 10}
+    - {Index: 164, TileIndex: 0}
+    - {Index: 165, TileIndex: 0}
+    - {Index: 166, TileIndex: 0}
+    - {Index: 167, TileIndex: 1}
+    - {Index: 168, TileIndex: 0}
+    - {Index: 169, TileIndex: 0}
+    - {Index: 170, TileIndex: 0}
+    - {Index: 171, TileIndex: 0}
+    - {Index: 172, TileIndex: 0}
+    - {Index: 173, TileIndex: 0}
+    - {Index: 174, TileIndex: 0}
+    - {Index: 175, TileIndex: 11}
+    - {Index: 177, TileIndex: 3}
+    - {Index: 178, TileIndex: 0}
+    - {Index: 179, TileIndex: 0}
+    - {Index: 180, TileIndex: 0}
+    - {Index: 181, TileIndex: 5}
+    - {Index: 182, TileIndex: 0}
+    - {Index: 183, TileIndex: 0}
+    - {Index: 184, TileIndex: 0}
+    - {Index: 185, TileIndex: 0}
+    - {Index: 186, TileIndex: 0}
+    - {Index: 187, TileIndex: 0}
+    - {Index: 188, TileIndex: 0}
+    - {Index: 189, TileIndex: 5}
+    - {Index: 191, TileIndex: 4}
+    - {Index: 192, TileIndex: 0}
+    - {Index: 193, TileIndex: 0}
+    - {Index: 194, TileIndex: 0}
+    - {Index: 195, TileIndex: 1}
     HasOffset: 0
     MatrixIndexes: ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
   - Name: Maprug01_Soft
-    CellSize:
-      x: 1
-      y: 1
+    CellSize: {x: 1.0, y: 1.0}
     Tiles:
-    - Index: 102
-      TileIndex: 12
-    - Index: 103
-      TileIndex: 12
-    - Index: 111
-      TileIndex: 12
-    - Index: 115
-      TileIndex: 12
-    - Index: 118
-      TileIndex: 12
-    - Index: 125
-      TileIndex: 12
-    - Index: 128
-      TileIndex: 12
-    - Index: 132
-      TileIndex: 12
-    - Index: 133
-      TileIndex: 12
-    - Index: 139
-      TileIndex: 12
-    - Index: 142
-      TileIndex: 12
-    - Index: 144
-      TileIndex: 12
-    - Index: 145
-      TileIndex: 12
-    - Index: 148
-      TileIndex: 12
-    - Index: 153
-      TileIndex: 12
-    - Index: 160
-      TileIndex: 12
-    - Index: 162
-      TileIndex: 12
-    - Index: 166
-      TileIndex: 12
-    - Index: 173
-      TileIndex: 13
-    - Index: 177
-      TileIndex: 12
-    - Index: 181
-      TileIndex: 12
-    - Index: 189
-      TileIndex: 12
-    - Index: 191
-      TileIndex: 12
+    - {Index: 102, TileIndex: 12}
+    - {Index: 103, TileIndex: 12}
+    - {Index: 111, TileIndex: 12}
+    - {Index: 115, TileIndex: 12}
+    - {Index: 118, TileIndex: 12}
+    - {Index: 125, TileIndex: 12}
+    - {Index: 128, TileIndex: 12}
+    - {Index: 132, TileIndex: 12}
+    - {Index: 133, TileIndex: 12}
+    - {Index: 139, TileIndex: 12}
+    - {Index: 142, TileIndex: 12}
+    - {Index: 144, TileIndex: 12}
+    - {Index: 145, TileIndex: 12}
+    - {Index: 148, TileIndex: 12}
+    - {Index: 153, TileIndex: 12}
+    - {Index: 160, TileIndex: 12}
+    - {Index: 162, TileIndex: 12}
+    - {Index: 166, TileIndex: 12}
+    - {Index: 173, TileIndex: 13}
+    - {Index: 177, TileIndex: 12}
+    - {Index: 181, TileIndex: 12}
+    - {Index: 189, TileIndex: 12}
+    - {Index: 191, TileIndex: 12}
     HasOffset: 1
-    MatrixIndexes: 00000000010000000000010000000000000001000000020003000000010000000400000000000000050000000600
+    MatrixIndexes: '00000000010000000000010000000000000001000000020003000000010000000400000000000000050000000600'
   - Name: UnderObject
-    CellSize:
-      x: 1
-      y: 1
+    CellSize: {x: 1.0, y: 1.0}
     Tiles:
-    - Index: 33
-      TileIndex: 14
-    - Index: 42
-      TileIndex: 15
-    - Index: 43
-      TileIndex: 15
-    - Index: 47
-      TileIndex: 15
-    - Index: 48
-      TileIndex: 15
-    - Index: 49
-      TileIndex: 15
-    - Index: 50
-      TileIndex: 16
-    - Index: 56
-      TileIndex: 15
-    - Index: 57
-      TileIndex: 15
-    - Index: 58
-      TileIndex: 15
-    - Index: 59
-      TileIndex: 15
-    - Index: 60
-      TileIndex: 17
-    - Index: 61
-      TileIndex: 17
-    - Index: 62
-      TileIndex: 15
-    - Index: 63
-      TileIndex: 15
-    - Index: 64
-      TileIndex: 16
-    - Index: 65
-      TileIndex: 16
-    - Index: 66
-      TileIndex: 16
-    - Index: 67
-      TileIndex: 14
-    - Index: 70
-      TileIndex: 15
-    - Index: 79
-      TileIndex: 15
-    - Index: 80
-      TileIndex: 15
-    - Index: 81
-      TileIndex: 15
-    - Index: 82
-      TileIndex: 15
-    - Index: 83
-      TileIndex: 15
-    - Index: 84
-      TileIndex: 15
-    - Index: 85
-      TileIndex: 17
-    - Index: 86
-      TileIndex: 15
-    - Index: 87
-      TileIndex: 17
-    - Index: 90
-      TileIndex: 17
-    - Index: 91
-      TileIndex: 15
-    - Index: 92
-      TileIndex: 15
-    - Index: 93
-      TileIndex: 15
-    - Index: 94
-      TileIndex: 15
-    - Index: 95
-      TileIndex: 15
-    - Index: 96
-      TileIndex: 15
-    - Index: 97
-      TileIndex: 15
-    - Index: 98
-      TileIndex: 15
-    - Index: 99
-      TileIndex: 17
-    - Index: 100
-      TileIndex: 17
-    - Index: 101
-      TileIndex: 17
-    - Index: 104
-      TileIndex: 15
-    - Index: 105
-      TileIndex: 15
-    - Index: 106
-      TileIndex: 15
-    - Index: 107
-      TileIndex: 15
-    - Index: 108
-      TileIndex: 15
-    - Index: 109
-      TileIndex: 15
-    - Index: 110
-      TileIndex: 15
-    - Index: 111
-      TileIndex: 15
-    - Index: 113
-      TileIndex: 17
-    - Index: 119
-      TileIndex: 18
-    - Index: 120
-      TileIndex: 17
-    - Index: 121
-      TileIndex: 15
-    - Index: 122
-      TileIndex: 15
-    - Index: 123
-      TileIndex: 15
-    - Index: 124
-      TileIndex: 15
-    - Index: 126
-      TileIndex: 19
-    - Index: 135
-      TileIndex: 17
-    - Index: 137
-      TileIndex: 15
-    - Index: 138
-      TileIndex: 15
-    - Index: 143
-      TileIndex: 19
-    - Index: 151
-      TileIndex: 17
-    - Index: 152
-      TileIndex: 17
-    - Index: 155
-      TileIndex: 17
-    - Index: 156
-      TileIndex: 20
-    - Index: 157
-      TileIndex: 17
-    - Index: 158
-      TileIndex: 15
-    - Index: 160
-      TileIndex: 19
-    - Index: 168
-      TileIndex: 15
-    - Index: 169
-      TileIndex: 15
-    - Index: 170
-      TileIndex: 19
-    - Index: 174
-      TileIndex: 21
-    - Index: 177
-      TileIndex: 20
-    - Index: 179
-      TileIndex: 18
-    - Index: 182
-      TileIndex: 15
-    - Index: 183
-      TileIndex: 15
-    - Index: 184
-      TileIndex: 15
-    - Index: 186
-      TileIndex: 15
-    - Index: 187
-      TileIndex: 17
-    - Index: 191
-      TileIndex: 22
+    - {Index: 33, TileIndex: 14}
+    - {Index: 42, TileIndex: 15}
+    - {Index: 43, TileIndex: 15}
+    - {Index: 47, TileIndex: 15}
+    - {Index: 48, TileIndex: 15}
+    - {Index: 49, TileIndex: 15}
+    - {Index: 50, TileIndex: 16}
+    - {Index: 56, TileIndex: 15}
+    - {Index: 57, TileIndex: 15}
+    - {Index: 58, TileIndex: 15}
+    - {Index: 59, TileIndex: 15}
+    - {Index: 60, TileIndex: 17}
+    - {Index: 61, TileIndex: 17}
+    - {Index: 62, TileIndex: 15}
+    - {Index: 63, TileIndex: 15}
+    - {Index: 64, TileIndex: 16}
+    - {Index: 65, TileIndex: 16}
+    - {Index: 66, TileIndex: 16}
+    - {Index: 67, TileIndex: 14}
+    - {Index: 70, TileIndex: 15}
+    - {Index: 79, TileIndex: 15}
+    - {Index: 80, TileIndex: 15}
+    - {Index: 81, TileIndex: 15}
+    - {Index: 82, TileIndex: 15}
+    - {Index: 83, TileIndex: 15}
+    - {Index: 84, TileIndex: 15}
+    - {Index: 85, TileIndex: 17}
+    - {Index: 86, TileIndex: 15}
+    - {Index: 87, TileIndex: 17}
+    - {Index: 90, TileIndex: 17}
+    - {Index: 91, TileIndex: 15}
+    - {Index: 92, TileIndex: 15}
+    - {Index: 93, TileIndex: 15}
+    - {Index: 94, TileIndex: 15}
+    - {Index: 95, TileIndex: 15}
+    - {Index: 96, TileIndex: 15}
+    - {Index: 97, TileIndex: 15}
+    - {Index: 98, TileIndex: 15}
+    - {Index: 99, TileIndex: 17}
+    - {Index: 100, TileIndex: 17}
+    - {Index: 101, TileIndex: 17}
+    - {Index: 104, TileIndex: 15}
+    - {Index: 105, TileIndex: 15}
+    - {Index: 106, TileIndex: 15}
+    - {Index: 107, TileIndex: 15}
+    - {Index: 108, TileIndex: 15}
+    - {Index: 109, TileIndex: 15}
+    - {Index: 110, TileIndex: 15}
+    - {Index: 111, TileIndex: 15}
+    - {Index: 113, TileIndex: 17}
+    - {Index: 119, TileIndex: 18}
+    - {Index: 120, TileIndex: 17}
+    - {Index: 121, TileIndex: 15}
+    - {Index: 122, TileIndex: 15}
+    - {Index: 123, TileIndex: 15}
+    - {Index: 124, TileIndex: 15}
+    - {Index: 126, TileIndex: 19}
+    - {Index: 135, TileIndex: 17}
+    - {Index: 137, TileIndex: 15}
+    - {Index: 138, TileIndex: 15}
+    - {Index: 143, TileIndex: 19}
+    - {Index: 151, TileIndex: 17}
+    - {Index: 152, TileIndex: 17}
+    - {Index: 155, TileIndex: 17}
+    - {Index: 156, TileIndex: 20}
+    - {Index: 157, TileIndex: 17}
+    - {Index: 158, TileIndex: 15}
+    - {Index: 160, TileIndex: 19}
+    - {Index: 168, TileIndex: 15}
+    - {Index: 169, TileIndex: 15}
+    - {Index: 170, TileIndex: 19}
+    - {Index: 174, TileIndex: 21}
+    - {Index: 177, TileIndex: 20}
+    - {Index: 179, TileIndex: 18}
+    - {Index: 182, TileIndex: 15}
+    - {Index: 183, TileIndex: 15}
+    - {Index: 184, TileIndex: 15}
+    - {Index: 186, TileIndex: 15}
+    - {Index: 187, TileIndex: 17}
+    - {Index: 191, TileIndex: 22}
     HasOffset: 1
     MatrixIndexes: 07000800080008000800080009000800080008000800ffffffff080008000a000b000b0007000800080008000800080008000800ffff0800ffffffff08000800080008000800080008000800ffffffffffff08000800080008000800080008000800ffffffffffff0800080008000800ffffffff08000800ffffffffffffffffffffffff0800ffff08000800ffffffffffffffff0800080008000800ffffffff
   - Name: UnderObjec01
-    CellSize:
-      x: 1
-      y: 1
+    CellSize: {x: 1.0, y: 1.0}
     Tiles:
-    - Index: 12
-      TileIndex: 23
-    - Index: 13
-      TileIndex: 24
+    - {Index: 12, TileIndex: 23}
+    - {Index: 13, TileIndex: 24}
     HasOffset: 1
     MatrixIndexes: 0c000d00
   - Name: UnderObject_Bridge
-    CellSize:
-      x: 1
-      y: 1
+    CellSize: {x: 1.0, y: 1.0}
     Tiles:
-    - Index: 74
-      TileIndex: 25
+    - {Index: 74, TileIndex: 25}
     HasOffset: 0
     MatrixIndexes: ffff
   - Name: Water_Mesh
-    CellSize:
-      x: 1
-      y: 1
+    CellSize: {x: 1.0, y: 1.0}
     Tiles:
-    - Index: 0
-      TileIndex: 26
-    - Index: 1
-      TileIndex: 26
-    - Index: 2
-      TileIndex: 26
-    - Index: 3
-      TileIndex: 26
-    - Index: 4
-      TileIndex: 26
-    - Index: 5
-      TileIndex: 26
-    - Index: 6
-      TileIndex: 26
-    - Index: 7
-      TileIndex: 26
-    - Index: 8
-      TileIndex: 26
-    - Index: 9
-      TileIndex: 26
-    - Index: 10
-      TileIndex: 26
-    - Index: 11
-      TileIndex: 26
-    - Index: 12
-      TileIndex: 26
-    - Index: 13
-      TileIndex: 26
-    - Index: 14
-      TileIndex: 26
-    - Index: 15
-      TileIndex: 26
-    - Index: 16
-      TileIndex: 26
-    - Index: 17
-      TileIndex: 26
-    - Index: 18
-      TileIndex: 26
-    - Index: 19
-      TileIndex: 26
-    - Index: 20
-      TileIndex: 26
-    - Index: 21
-      TileIndex: 26
-    - Index: 22
-      TileIndex: 26
-    - Index: 23
-      TileIndex: 26
-    - Index: 24
-      TileIndex: 26
-    - Index: 25
-      TileIndex: 26
-    - Index: 26
-      TileIndex: 26
-    - Index: 27
-      TileIndex: 26
-    - Index: 36
-      TileIndex: 26
-    - Index: 37
-      TileIndex: 26
-    - Index: 38
-      TileIndex: 26
-    - Index: 39
-      TileIndex: 26
-    - Index: 40
-      TileIndex: 26
-    - Index: 41
-      TileIndex: 26
-    - Index: 50
-      TileIndex: 26
-    - Index: 51
-      TileIndex: 26
-    - Index: 52
-      TileIndex: 26
-    - Index: 53
-      TileIndex: 26
-    - Index: 54
-      TileIndex: 26
-    - Index: 55
-      TileIndex: 26
+    - {Index: 0, TileIndex: 26}
+    - {Index: 1, TileIndex: 26}
+    - {Index: 2, TileIndex: 26}
+    - {Index: 3, TileIndex: 26}
+    - {Index: 4, TileIndex: 26}
+    - {Index: 5, TileIndex: 26}
+    - {Index: 6, TileIndex: 26}
+    - {Index: 7, TileIndex: 26}
+    - {Index: 8, TileIndex: 26}
+    - {Index: 9, TileIndex: 26}
+    - {Index: 10, TileIndex: 26}
+    - {Index: 11, TileIndex: 26}
+    - {Index: 12, TileIndex: 26}
+    - {Index: 13, TileIndex: 26}
+    - {Index: 14, TileIndex: 26}
+    - {Index: 15, TileIndex: 26}
+    - {Index: 16, TileIndex: 26}
+    - {Index: 17, TileIndex: 26}
+    - {Index: 18, TileIndex: 26}
+    - {Index: 19, TileIndex: 26}
+    - {Index: 20, TileIndex: 26}
+    - {Index: 21, TileIndex: 26}
+    - {Index: 22, TileIndex: 26}
+    - {Index: 23, TileIndex: 26}
+    - {Index: 24, TileIndex: 26}
+    - {Index: 25, TileIndex: 26}
+    - {Index: 26, TileIndex: 26}
+    - {Index: 27, TileIndex: 26}
+    - {Index: 36, TileIndex: 26}
+    - {Index: 37, TileIndex: 26}
+    - {Index: 38, TileIndex: 26}
+    - {Index: 39, TileIndex: 26}
+    - {Index: 40, TileIndex: 26}
+    - {Index: 41, TileIndex: 26}
+    - {Index: 50, TileIndex: 26}
+    - {Index: 51, TileIndex: 26}
+    - {Index: 52, TileIndex: 26}
+    - {Index: 53, TileIndex: 26}
+    - {Index: 54, TileIndex: 26}
+    - {Index: 55, TileIndex: 26}
     HasOffset: 0
     MatrixIndexes: ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
   - Name: Object
-    CellSize:
-      x: 1
-      y: 1
+    CellSize: {x: 1.0, y: 1.0}
     Tiles:
-    - Index: 42
-      TileIndex: 27
-    - Index: 43
-      TileIndex: 28
-    - Index: 44
-      TileIndex: 29
-    - Index: 47
-      TileIndex: 30
-    - Index: 56
-      TileIndex: 31
-    - Index: 57
-      TileIndex: 32
-    - Index: 60
-      TileIndex: 33
-    - Index: 61
-      TileIndex: 34
-    - Index: 70
-      TileIndex: 35
-    - Index: 71
-      TileIndex: 29
-    - Index: 76
-      TileIndex: 29
-    - Index: 79
-      TileIndex: 36
-    - Index: 81
-      TileIndex: 30
-    - Index: 90
-      TileIndex: 34
-    - Index: 92
-      TileIndex: 33
-    - Index: 93
-      TileIndex: 28
-    - Index: 95
-      TileIndex: 28
-    - Index: 99
-      TileIndex: 31
-    - Index: 101
-      TileIndex: 31
-    - Index: 103
-      TileIndex: 27
-    - Index: 104
-      TileIndex: 28
-    - Index: 105
-      TileIndex: 34
-    - Index: 106
-      TileIndex: 30
-    - Index: 109
-      TileIndex: 35
-    - Index: 110
-      TileIndex: 36
-    - Index: 112
-      TileIndex: 37
-    - Index: 114
-      TileIndex: 38
-    - Index: 118
-      TileIndex: 39
-    - Index: 120
-      TileIndex: 34
-    - Index: 123
-      TileIndex: 32
-    - Index: 124
-      TileIndex: 34
-    - Index: 134
-      TileIndex: 40
-    - Index: 136
-      TileIndex: 39
-    - Index: 137
-      TileIndex: 36
-    - Index: 139
-      TileIndex: 31
-    - Index: 149
-      TileIndex: 41
-    - Index: 151
-      TileIndex: 28
-    - Index: 153
-      TileIndex: 42
-    - Index: 154
-      TileIndex: 41
-    - Index: 155
-      TileIndex: 31
-    - Index: 157
-      TileIndex: 43
-    - Index: 158
-      TileIndex: 32
-    - Index: 159
-      TileIndex: 37
-    - Index: 168
-      TileIndex: 36
-    - Index: 171
-      TileIndex: 29
-    - Index: 182
-      TileIndex: 34
-    - Index: 184
-      TileIndex: 28
-    - Index: 185
-      TileIndex: 39
-    - Index: 188
-      TileIndex: 43
-    - Index: 194
-      TileIndex: 37
-    - Index: 195
-      TileIndex: 42
+    - {Index: 42, TileIndex: 27}
+    - {Index: 43, TileIndex: 28}
+    - {Index: 44, TileIndex: 29}
+    - {Index: 47, TileIndex: 30}
+    - {Index: 56, TileIndex: 31}
+    - {Index: 57, TileIndex: 32}
+    - {Index: 60, TileIndex: 33}
+    - {Index: 61, TileIndex: 34}
+    - {Index: 70, TileIndex: 35}
+    - {Index: 71, TileIndex: 29}
+    - {Index: 76, TileIndex: 29}
+    - {Index: 79, TileIndex: 36}
+    - {Index: 81, TileIndex: 30}
+    - {Index: 90, TileIndex: 34}
+    - {Index: 92, TileIndex: 33}
+    - {Index: 93, TileIndex: 28}
+    - {Index: 95, TileIndex: 28}
+    - {Index: 99, TileIndex: 31}
+    - {Index: 101, TileIndex: 31}
+    - {Index: 103, TileIndex: 27}
+    - {Index: 104, TileIndex: 28}
+    - {Index: 105, TileIndex: 34}
+    - {Index: 106, TileIndex: 30}
+    - {Index: 109, TileIndex: 35}
+    - {Index: 110, TileIndex: 36}
+    - {Index: 112, TileIndex: 37}
+    - {Index: 114, TileIndex: 38}
+    - {Index: 118, TileIndex: 39}
+    - {Index: 120, TileIndex: 34}
+    - {Index: 123, TileIndex: 32}
+    - {Index: 124, TileIndex: 34}
+    - {Index: 134, TileIndex: 40}
+    - {Index: 136, TileIndex: 39}
+    - {Index: 137, TileIndex: 36}
+    - {Index: 139, TileIndex: 31}
+    - {Index: 149, TileIndex: 41}
+    - {Index: 151, TileIndex: 28}
+    - {Index: 153, TileIndex: 42}
+    - {Index: 154, TileIndex: 41}
+    - {Index: 155, TileIndex: 31}
+    - {Index: 157, TileIndex: 43}
+    - {Index: 158, TileIndex: 32}
+    - {Index: 159, TileIndex: 37}
+    - {Index: 168, TileIndex: 36}
+    - {Index: 171, TileIndex: 29}
+    - {Index: 182, TileIndex: 34}
+    - {Index: 184, TileIndex: 28}
+    - {Index: 185, TileIndex: 39}
+    - {Index: 188, TileIndex: 43}
+    - {Index: 194, TileIndex: 37}
+    - {Index: 195, TileIndex: 42}
     HasOffset: 1
     MatrixIndexes: 0e000e000e000e000f0010000f000f001100120012001200120013001300130013001400140014001400140014001500140016001600160016001700160018001800180019001a001a001a001b001b001b001c001b001d001d001e001e001e001e001e001e00
   - Name: Shadow
-    CellSize:
-      x: 1
-      y: 1
+    CellSize: {x: 1.0, y: 1.0}
     Tiles:
-    - Index: 8
-      TileIndex: 44
-    - Index: 22
-      TileIndex: 45
-    - Index: 36
-      TileIndex: 45
-    - Index: 46
-      TileIndex: 46
-    - Index: 49
-      TileIndex: 46
-    - Index: 50
-      TileIndex: 47
-    - Index: 57
-      TileIndex: 46
-    - Index: 73
-      TileIndex: 46
-    - Index: 78
-      TileIndex: 46
-    - Index: 80
-      TileIndex: 46
-    - Index: 83
-      TileIndex: 46
-    - Index: 84
-      TileIndex: 46
-    - Index: 108
-      TileIndex: 46
-    - Index: 111
-      TileIndex: 46
-    - Index: 123
-      TileIndex: 46
-    - Index: 138
-      TileIndex: 46
-    - Index: 158
-      TileIndex: 46
-    - Index: 169
-      TileIndex: 46
-    - Index: 173
-      TileIndex: 46
+    - {Index: 8, TileIndex: 44}
+    - {Index: 22, TileIndex: 45}
+    - {Index: 36, TileIndex: 45}
+    - {Index: 46, TileIndex: 46}
+    - {Index: 49, TileIndex: 46}
+    - {Index: 50, TileIndex: 47}
+    - {Index: 57, TileIndex: 46}
+    - {Index: 73, TileIndex: 46}
+    - {Index: 78, TileIndex: 46}
+    - {Index: 80, TileIndex: 46}
+    - {Index: 83, TileIndex: 46}
+    - {Index: 84, TileIndex: 46}
+    - {Index: 108, TileIndex: 46}
+    - {Index: 111, TileIndex: 46}
+    - {Index: 123, TileIndex: 46}
+    - {Index: 138, TileIndex: 46}
+    - {Index: 158, TileIndex: 46}
+    - {Index: 169, TileIndex: 46}
+    - {Index: 173, TileIndex: 46}
     HasOffset: 1
     MatrixIndexes: 1f0020002100220022002300240025002500260025002700280029002a002b002c002d002e00
   Matrices:
-  - e00: 2
-    e01: 0
-    e02: 0
-    e03: 0
-    e10: 0
-    e11: 2
-    e12: 0
-    e13: 0
-    e20: 0
-    e21: 0
-    e22: 2
-    e23: 0
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 2
-    e01: 0
-    e02: 0
-    e03: -0.39
-    e10: 0
-    e11: 2
-    e12: 0
-    e13: 0
-    e20: 0
-    e21: 0
-    e22: 2
-    e23: 0
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 2
-    e01: 0
-    e02: 0
-    e03: 0
-    e10: 0
-    e11: 2
-    e12: 0
-    e13: 0.1
-    e20: 0
-    e21: 0
-    e22: 2
-    e23: 0
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 2
-    e01: 0
-    e02: 0
-    e03: 0
-    e10: 0
-    e11: 2
-    e12: 0
-    e13: 0.17
-    e20: 0
-    e21: 0
-    e22: 2
-    e23: 0
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 2
-    e01: 0
-    e02: 0
-    e03: 0.71
-    e10: 0
-    e11: 2
-    e12: 0
-    e13: 0
-    e20: 0
-    e21: 0
-    e22: 2
-    e23: 0
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 2
-    e01: 0
-    e02: 0
-    e03: -0.31
-    e10: 0
-    e11: 2
-    e12: 0
-    e13: 0
-    e20: 0
-    e21: 0
-    e22: 2
-    e23: 0
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 2
-    e01: 0
-    e02: 0
-    e03: 0.04
-    e10: 0
-    e11: 2
-    e12: 0
-    e13: 0
-    e20: 0
-    e21: 0
-    e22: 2
-    e23: 0
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 5.9604645E-08
-    e01: 0.99999994
-    e02: -8.742278E-08
-    e03: 0
-    e10: 0.99999994
-    e11: 5.9604645E-08
-    e12: 0
-    e13: 0.6
-    e20: 0
-    e21: -8.742278E-08
-    e22: -0.9999999
-    e23: 0
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 1
-    e01: 0
-    e02: 0
-    e03: -0.07
-    e10: 0
-    e11: 1
-    e12: 0
-    e13: -0.02
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 0
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: -1
-    e01: 0
-    e02: -8.742278E-08
-    e03: 0.35
-    e10: 0
-    e11: 1
-    e12: 0
-    e13: -0.2
-    e20: 8.742278E-08
-    e21: 0
-    e22: -1
-    e23: 0
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: -1
-    e01: 0
-    e02: -8.742278E-08
-    e03: 0.35
-    e10: 0
-    e11: 1
-    e12: 0
-    e13: -0.43
-    e20: 8.742278E-08
-    e21: 0
-    e22: -1
-    e23: 0
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 5.9604645E-08
-    e01: -0.99999994
-    e02: 0
-    e03: 1.3
-    e10: 0.99999994
-    e11: 5.9604645E-08
-    e12: 0
-    e13: 0.7
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 0
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 5.9604645E-08
-    e01: -0.99999994
-    e02: -8.742278E-08
-    e03: 1.3
-    e10: -0.99999994
-    e11: 5.9604645E-08
-    e12: 0
-    e13: 0.3
-    e20: 0
-    e21: 8.742278E-08
-    e22: -0.9999999
-    e23: 0
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 5.9604645E-08
-    e01: 0.99999994
-    e02: 0
-    e03: 0
-    e10: -0.99999994
-    e11: 5.9604645E-08
-    e12: 0
-    e13: 0.4
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 0
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 1
-    e01: 0
-    e02: 0
-    e03: 0
-    e10: 0
-    e11: 1
-    e12: 0
-    e13: 0
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 31
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 1
-    e01: 0
-    e02: 0
-    e03: 0
-    e10: 0
-    e11: 1
-    e12: 0
-    e13: 0
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 32
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 1
-    e01: 0
-    e02: 0
-    e03: -0.1
-    e10: 0
-    e11: 1
-    e12: 0
-    e13: 0
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 32
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 1
-    e01: 0
-    e02: 0
-    e03: -0.2
-    e10: 0
-    e11: 1
-    e12: 0
-    e13: 0
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 33
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 1
-    e01: 0
-    e02: 0
-    e03: 0
-    e10: 0
-    e11: 1
-    e12: 0
-    e13: 0
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 33
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 1
-    e01: 0
-    e02: 0
-    e03: 0
-    e10: 0
-    e11: 1
-    e12: 0
-    e13: 0
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 34
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 1
-    e01: 0
-    e02: 0
-    e03: 0
-    e10: 0
-    e11: 1
-    e12: 0
-    e13: 0
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 35
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 1
-    e01: 0
-    e02: 0
-    e03: -0.2
-    e10: 0
-    e11: 1
-    e12: 0
-    e13: 0
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 35
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 1
-    e01: 0
-    e02: 0
-    e03: 0
-    e10: 0
-    e11: 1
-    e12: 0
-    e13: 0
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 36
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 1
-    e01: 0
-    e02: 0
-    e03: -0.1
-    e10: 0
-    e11: 1
-    e12: 0
-    e13: 0
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 36
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 1
-    e01: 0
-    e02: 0
-    e03: 0
-    e10: 0
-    e11: 1
-    e12: 0
-    e13: 0
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 37
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 1
-    e01: 0
-    e02: 0
-    e03: 0.21
-    e10: 0
-    e11: 1
-    e12: 0
-    e13: -0.21
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 36.79
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 1
-    e01: 0
-    e02: 0
-    e03: 0
-    e10: 0
-    e11: 1
-    e12: 0
-    e13: 0
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 38
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 1
-    e01: 0
-    e02: 0
-    e03: 0
-    e10: 0
-    e11: 1
-    e12: 0
-    e13: 0
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 39
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 1
-    e01: 0
-    e02: 0
-    e03: -0.1
-    e10: 0
-    e11: 1
-    e12: 0
-    e13: 0
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 39
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 1
-    e01: 0
-    e02: 0
-    e03: 0
-    e10: 0
-    e11: 1
-    e12: 0
-    e13: 0
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 40
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 1
-    e01: 0
-    e02: 0
-    e03: 0
-    e10: 0
-    e11: 1
-    e12: 0
-    e13: 0
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 41
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 1
-    e01: 0
-    e02: 0
-    e03: -0.02
-    e10: 0
-    e11: 0.9
-    e12: 0
-    e13: 0.936
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 28.936
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 1
-    e01: 0
-    e02: 0
-    e03: 0
-    e10: 0
-    e11: 1
-    e12: 0
-    e13: 0.85
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 29.85
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 1
-    e01: 0
-    e02: 0
-    e03: 0
-    e10: 0
-    e11: 1
-    e12: 0
-    e13: 0.85
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 30.85
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 1
-    e01: 0
-    e02: 0
-    e03: -0.1
-    e10: 0
-    e11: 0.8
-    e12: 0
-    e13: 0.01
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 31.01
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 1
-    e01: 0
-    e02: 0
-    e03: 0
-    e10: 0
-    e11: 1
-    e12: 0
-    e13: 0.85
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 31.85
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 0.7
-    e01: 0
-    e02: 0
-    e03: 0.44
-    e10: 0
-    e11: 0.5
-    e12: 0
-    e13: 0.01
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 32.01
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 1
-    e01: 0
-    e02: 0
-    e03: -0.1
-    e10: 0
-    e11: 0.8
-    e12: 0
-    e13: 0.01
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 33.01
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 1
-    e01: 0
-    e02: 0
-    e03: 0.14
-    e10: 0
-    e11: 0.6
-    e12: 0
-    e13: 0.01
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 33.01
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 1
-    e01: 0
-    e02: 0
-    e03: 0.14
-    e10: 0
-    e11: 0.6
-    e12: 0
-    e13: 0.01
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 34.01
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 1
-    e01: 0
-    e02: 0
-    e03: -0.1
-    e10: 0
-    e11: 0.8
-    e12: 0
-    e13: 0.01
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 35.01
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 1
-    e01: 0
-    e02: 0
-    e03: 0.14
-    e10: 0
-    e11: 0.6
-    e12: 0
-    e13: 0.01
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 35.01
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 0.7
-    e01: 0
-    e02: 0
-    e03: 0.44
-    e10: 0
-    e11: 0.5
-    e12: 0
-    e13: 0.01
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 36.01
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 1
-    e01: 0
-    e02: 0
-    e03: 0.14
-    e10: 0
-    e11: 0.6
-    e12: 0
-    e13: 0.01
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 37.01
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 0.7
-    e01: 0
-    e02: 0
-    e03: 0.44
-    e10: 0
-    e11: 0.5
-    e12: 0
-    e13: 0.01
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 39.01
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 1
-    e01: 0
-    e02: 0
-    e03: 0.14
-    e10: 0
-    e11: 0.6
-    e12: 0
-    e13: 0.01
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 40.01
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
-  - e00: 1
-    e01: 0
-    e02: 0
-    e03: -0.1
-    e10: 0
-    e11: 0.8
-    e12: 0
-    e13: 0.01
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 40.01
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
+  - {e00: 2.0, e10: 0.0, e20: 0.0, e30: 0.0, e01: 0.0, e11: 2.0, e21: 0.0, e31: 0.0, e02: 0.0, e12: 0.0, e22: 2.0, e32: 0.0, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 2.0, e10: 0.0, e20: 0.0, e30: -0.38999998569488525, e01: 0.0, e11: 2.0, e21: 0.0, e31: 0.0, e02: 0.0, e12: 0.0, e22: 2.0, e32: 0.0, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 2.0, e10: 0.0, e20: 0.0, e30: 0.0, e01: 0.0, e11: 2.0, e21: 0.0, e31: 0.10000000149011612, e02: 0.0, e12: 0.0, e22: 2.0, e32: 0.0, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 2.0, e10: 0.0, e20: 0.0, e30: 0.0, e01: 0.0, e11: 2.0, e21: 0.0, e31: 0.17000000178813934, e02: 0.0, e12: 0.0, e22: 2.0, e32: 0.0, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 2.0, e10: 0.0, e20: 0.0, e30: 0.7099999785423279, e01: 0.0, e11: 2.0, e21: 0.0, e31: 0.0, e02: 0.0, e12: 0.0, e22: 2.0, e32: 0.0, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 2.0, e10: 0.0, e20: 0.0, e30: -0.3100000023841858, e01: 0.0, e11: 2.0, e21: 0.0, e31: 0.0, e02: 0.0, e12: 0.0, e22: 2.0, e32: 0.0, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 2.0, e10: 0.0, e20: 0.0, e30: 0.03999999910593033, e01: 0.0, e11: 2.0, e21: 0.0, e31: 0.0, e02: 0.0, e12: 0.0, e22: 2.0, e32: 0.0, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 5.960464477539063e-08, e10: 0.9999999403953552, e20: -8.742277657347586e-08, e30: 0.0, e01: 0.9999999403953552, e11: 5.960464477539063e-08, e21: 0.0, e31: 0.6000000238418579, e02: 0.0, e12: -8.742277657347586e-08, e22: -0.9999998807907104, e32: 0.0, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 1.0, e10: 0.0, e20: 0.0, e30: -0.07000000029802322, e01: 0.0, e11: 1.0, e21: 0.0, e31: -0.019999999552965164, e02: 0.0, e12: 0.0, e22: 1.0, e32: 0.0, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: -1.0, e10: 0.0, e20: -8.742277657347586e-08, e30: 0.3499999940395355, e01: 0.0, e11: 1.0, e21: 0.0, e31: -0.20000000298023224, e02: 8.742277657347586e-08, e12: 0.0, e22: -1.0, e32: 0.0, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: -1.0, e10: 0.0, e20: -8.742277657347586e-08, e30: 0.3499999940395355, e01: 0.0, e11: 1.0, e21: 0.0, e31: -0.4300000071525574, e02: 8.742277657347586e-08, e12: 0.0, e22: -1.0, e32: 0.0, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 5.960464477539063e-08, e10: -0.9999999403953552, e20: 0.0, e30: 1.2999999523162842, e01: 0.9999999403953552, e11: 5.960464477539063e-08, e21: 0.0, e31: 0.699999988079071, e02: 0.0, e12: 0.0, e22: 1.0, e32: 0.0, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 5.960464477539063e-08, e10: -0.9999999403953552, e20: -8.742277657347586e-08, e30: 1.2999999523162842, e01: -0.9999999403953552, e11: 5.960464477539063e-08, e21: 0.0, e31: 0.30000001192092896, e02: 0.0, e12: 8.742277657347586e-08, e22: -0.9999998807907104, e32: 0.0, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 5.960464477539063e-08, e10: 0.9999999403953552, e20: 0.0, e30: 0.0, e01: -0.9999999403953552, e11: 5.960464477539063e-08, e21: 0.0, e31: 0.4000000059604645, e02: 0.0, e12: 0.0, e22: 1.0, e32: 0.0, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 1.0, e10: 0.0, e20: 0.0, e30: 0.0, e01: 0.0, e11: 1.0, e21: 0.0, e31: 0.0, e02: 0.0, e12: 0.0, e22: 1.0, e32: 31.0, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 1.0, e10: 0.0, e20: 0.0, e30: 0.0, e01: 0.0, e11: 1.0, e21: 0.0, e31: 0.0, e02: 0.0, e12: 0.0, e22: 1.0, e32: 32.0, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 1.0, e10: 0.0, e20: 0.0, e30: -0.10000000149011612, e01: 0.0, e11: 1.0, e21: 0.0, e31: 0.0, e02: 0.0, e12: 0.0, e22: 1.0, e32: 32.0, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 1.0, e10: 0.0, e20: 0.0, e30: -0.20000000298023224, e01: 0.0, e11: 1.0, e21: 0.0, e31: 0.0, e02: 0.0, e12: 0.0, e22: 1.0, e32: 33.0, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 1.0, e10: 0.0, e20: 0.0, e30: 0.0, e01: 0.0, e11: 1.0, e21: 0.0, e31: 0.0, e02: 0.0, e12: 0.0, e22: 1.0, e32: 33.0, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 1.0, e10: 0.0, e20: 0.0, e30: 0.0, e01: 0.0, e11: 1.0, e21: 0.0, e31: 0.0, e02: 0.0, e12: 0.0, e22: 1.0, e32: 34.0, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 1.0, e10: 0.0, e20: 0.0, e30: 0.0, e01: 0.0, e11: 1.0, e21: 0.0, e31: 0.0, e02: 0.0, e12: 0.0, e22: 1.0, e32: 35.0, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 1.0, e10: 0.0, e20: 0.0, e30: -0.20000000298023224, e01: 0.0, e11: 1.0, e21: 0.0, e31: 0.0, e02: 0.0, e12: 0.0, e22: 1.0, e32: 35.0, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 1.0, e10: 0.0, e20: 0.0, e30: 0.0, e01: 0.0, e11: 1.0, e21: 0.0, e31: 0.0, e02: 0.0, e12: 0.0, e22: 1.0, e32: 36.0, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 1.0, e10: 0.0, e20: 0.0, e30: -0.10000000149011612, e01: 0.0, e11: 1.0, e21: 0.0, e31: 0.0, e02: 0.0, e12: 0.0, e22: 1.0, e32: 36.0, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 1.0, e10: 0.0, e20: 0.0, e30: 0.0, e01: 0.0, e11: 1.0, e21: 0.0, e31: 0.0, e02: 0.0, e12: 0.0, e22: 1.0, e32: 37.0, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 1.0, e10: 0.0, e20: 0.0, e30: 0.20999999344348907, e01: 0.0, e11: 1.0, e21: 0.0, e31: -0.20999999344348907, e02: 0.0, e12: 0.0, e22: 1.0, e32: 36.790000915527344, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 1.0, e10: 0.0, e20: 0.0, e30: 0.0, e01: 0.0, e11: 1.0, e21: 0.0, e31: 0.0, e02: 0.0, e12: 0.0, e22: 1.0, e32: 38.0, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 1.0, e10: 0.0, e20: 0.0, e30: 0.0, e01: 0.0, e11: 1.0, e21: 0.0, e31: 0.0, e02: 0.0, e12: 0.0, e22: 1.0, e32: 39.0, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 1.0, e10: 0.0, e20: 0.0, e30: -0.10000000149011612, e01: 0.0, e11: 1.0, e21: 0.0, e31: 0.0, e02: 0.0, e12: 0.0, e22: 1.0, e32: 39.0, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 1.0, e10: 0.0, e20: 0.0, e30: 0.0, e01: 0.0, e11: 1.0, e21: 0.0, e31: 0.0, e02: 0.0, e12: 0.0, e22: 1.0, e32: 40.0, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 1.0, e10: 0.0, e20: 0.0, e30: 0.0, e01: 0.0, e11: 1.0, e21: 0.0, e31: 0.0, e02: 0.0, e12: 0.0, e22: 1.0, e32: 41.0, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 1.0, e10: 0.0, e20: 0.0, e30: -0.019999999552965164, e01: 0.0, e11: 0.8999999761581421, e21: 0.0, e31: 0.9359999895095825, e02: 0.0, e12: 0.0, e22: 1.0, e32: 28.93600082397461, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 1.0, e10: 0.0, e20: 0.0, e30: 0.0, e01: 0.0, e11: 1.0, e21: 0.0, e31: 0.8500000238418579, e02: 0.0, e12: 0.0, e22: 1.0, e32: 29.850000381469727, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 1.0, e10: 0.0, e20: 0.0, e30: 0.0, e01: 0.0, e11: 1.0, e21: 0.0, e31: 0.8500000238418579, e02: 0.0, e12: 0.0, e22: 1.0, e32: 30.850000381469727, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 1.0, e10: 0.0, e20: 0.0, e30: -0.10000000149011612, e01: 0.0, e11: 0.800000011920929, e21: 0.0, e31: 0.009999999776482582, e02: 0.0, e12: 0.0, e22: 1.0, e32: 31.010000228881836, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 1.0, e10: 0.0, e20: 0.0, e30: 0.0, e01: 0.0, e11: 1.0, e21: 0.0, e31: 0.8500000238418579, e02: 0.0, e12: 0.0, e22: 1.0, e32: 31.850000381469727, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 0.699999988079071, e10: 0.0, e20: 0.0, e30: 0.4399999976158142, e01: 0.0, e11: 0.5, e21: 0.0, e31: 0.009999999776482582, e02: 0.0, e12: 0.0, e22: 1.0, e32: 32.0099983215332, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 1.0, e10: 0.0, e20: 0.0, e30: -0.10000000149011612, e01: 0.0, e11: 0.800000011920929, e21: 0.0, e31: 0.009999999776482582, e02: 0.0, e12: 0.0, e22: 1.0, e32: 33.0099983215332, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 1.0, e10: 0.0, e20: 0.0, e30: 0.14000000059604645, e01: 0.0, e11: 0.6000000238418579, e21: 0.0, e31: 0.009999999776482582, e02: 0.0, e12: 0.0, e22: 1.0, e32: 33.0099983215332, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 1.0, e10: 0.0, e20: 0.0, e30: 0.14000000059604645, e01: 0.0, e11: 0.6000000238418579, e21: 0.0, e31: 0.009999999776482582, e02: 0.0, e12: 0.0, e22: 1.0, e32: 34.0099983215332, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 1.0, e10: 0.0, e20: 0.0, e30: -0.10000000149011612, e01: 0.0, e11: 0.800000011920929, e21: 0.0, e31: 0.009999999776482582, e02: 0.0, e12: 0.0, e22: 1.0, e32: 35.0099983215332, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 1.0, e10: 0.0, e20: 0.0, e30: 0.14000000059604645, e01: 0.0, e11: 0.6000000238418579, e21: 0.0, e31: 0.009999999776482582, e02: 0.0, e12: 0.0, e22: 1.0, e32: 35.0099983215332, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 0.699999988079071, e10: 0.0, e20: 0.0, e30: 0.4399999976158142, e01: 0.0, e11: 0.5, e21: 0.0, e31: 0.009999999776482582, e02: 0.0, e12: 0.0, e22: 1.0, e32: 36.0099983215332, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 1.0, e10: 0.0, e20: 0.0, e30: 0.14000000059604645, e01: 0.0, e11: 0.6000000238418579, e21: 0.0, e31: 0.009999999776482582, e02: 0.0, e12: 0.0, e22: 1.0, e32: 37.0099983215332, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 0.699999988079071, e10: 0.0, e20: 0.0, e30: 0.4399999976158142, e01: 0.0, e11: 0.5, e21: 0.0, e31: 0.009999999776482582, e02: 0.0, e12: 0.0, e22: 1.0, e32: 39.0099983215332, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 1.0, e10: 0.0, e20: 0.0, e30: 0.14000000059604645, e01: 0.0, e11: 0.6000000238418579, e21: 0.0, e31: 0.009999999776482582, e02: 0.0, e12: 0.0, e22: 1.0, e32: 40.0099983215332, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
+  - {e00: 1.0, e10: 0.0, e20: 0.0, e30: -0.10000000149011612, e01: 0.0, e11: 0.800000011920929, e21: 0.0, e31: 0.009999999776482582, e02: 0.0, e12: 0.0, e22: 1.0, e32: 40.0099983215332, e03: 0.0, e13: 0.0, e23: 0.0, e33: 1.0}
   Tiles:
   - {fileID: 11400000, guid: 6a45c3ccdc586616f71e2883044ebf88, type: 2}
   - {fileID: 11400000, guid: d3a2c5a9108dc54df952f0ad378cdc42, type: 2}
