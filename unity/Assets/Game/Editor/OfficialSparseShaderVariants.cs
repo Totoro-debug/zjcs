@@ -23,7 +23,7 @@ namespace Zjcs.Editor
             ["Assets/Game/Resources/Treasure/NativePromote/Converted/59de19d261370c02.shader"] = 272,
             ["Assets/Official/Combat/RoundUI/Converted/59de19d261370c02.shader"] = 272,
             ["Assets/Game/Runtime/Official/World/NativeWater/Shaders/EnvironmentNoise.shader"] = 272,
-            ["Assets/Game/Runtime/Presentation/Home/Shaders/FruitTree_59de19d261370c02.shader"] = 260,
+            ["Assets/Game/Runtime/Presentation/Home/Shaders/FruitTree_59de19d261370c02.shader"] = 272,
             ["Assets/Official/Home/DiningTable/Native/Converted/59de19d261370c02.shader"] = 272,
             ["Assets/Official/Home/Bed/Native/Converted/59de19d261370c02.shader"] = 272,
             ["Assets/Official/Home/Desk/Native/Converted/59de19d261370c02.shader"] = 272,
@@ -40,7 +40,7 @@ namespace Zjcs.Editor
             ["Assets/Game/Runtime/Official/World/NativeMap13Entities/Shaders/UniversalRenderPipelineSpineSkeletonEffect2D_19e49995.shader"] = 768,
             ["Assets/Game/Runtime/Official/World/NativeMap13Entities/Shaders/BoundEntity/UniversalRenderPipelineSpineSkeletonEffect2D_19e49995.shader"] = 768,
             ["Assets/Game/Runtime/Official/World/NativeMap13Entities/Shaders/BoundEntity/EffectNoiseMaskPro_6d8d993d.shader"] = 272,
-            ["Assets/Game/Runtime/Official/World/NativeMap14/Shaders/Butterfly1.shader"] = 260,
+            ["Assets/Game/Runtime/Official/World/NativeMap14/Shaders/Butterfly1.shader"] = 272,
             ["Assets/Game/Runtime/Offline/World/Map12/BuildingPreview.shader"] = 6,
             ["Assets/Official/Partners/UI/Card/Converted/59de19d261370c02.shader"] = 272,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/Cast_Noise_Mask_Pro_0.shader"] = 272,
@@ -49,7 +49,7 @@ namespace Zjcs.Editor
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/FearGraph_Noise_Mask_Pro_0.shader"] = 272,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/FirstPromotionStatus_Noise_Mask_Pro_0.shader"] = 272,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/FirstPromotionStatus_SpriteSequence.shader"] = 4,
-            ["Assets/Game/Runtime/Presentation/Combat/Shaders/GroundEffectNoiseMaskPro.shader"] = 260,
+            ["Assets/Game/Runtime/Presentation/Combat/Shaders/GroundEffectNoiseMaskPro.shader"] = 272,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/GridEntity_Noise_Mask_Pro_0.shader"] = 272,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/FireCoreSkillGraph_Noise_Mask_Pro.shader"] = 260,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/FinalShadowSkillGraph_Noise_Mask_Pro.shader"] = 272,
@@ -97,12 +97,12 @@ namespace Zjcs.Editor
             ["Assets/Official/Combat/NativePartnerAssets/OriginalSkeletonEffect.shader"] = 768,
             ["Assets/Official/Combat/DemonResultRtModels/OriginalSkeletonEffect.shader"] = 768,
             ["Assets/Official/Combat/DemonResultRtModels/shaders/0acd001ab2a50fe9138876feb10a6193dd286155a16607a22e1c5900ec55c414.shader"] = 3,
-            ["Assets/Official/Combat/DemonResultRtPrefab/Resources/Combat/DemonResultRtPrefab/Payload/Converted/59de19d261370c02.shader"] = 260,
+            ["Assets/Official/Combat/DemonResultRtPrefab/Resources/Combat/DemonResultRtPrefab/Payload/Converted/59de19d261370c02.shader"] = 272,
             ["Assets/Official/Combat/DemonResultRtPrefab/Resources/Combat/DemonResultRtPrefab/Payload/Converted/a6ffae7daff41fb6.shader"] = 3,
             ["Assets/Official/Combat/DemonResultRtPrefab/Resources/Combat/DemonResultRtPrefab/Payload/Converted/b29a473e62738eea.shader"] = 768,
             ["Assets/Official/Combat/NativeMonsters/shaders/0acd001ab2a50fe9138876feb10a6193dd286155a16607a22e1c5900ec55c414.shader"] = 3,
             ["Assets/Official/DailyChallenges/ActivityRtMonsters/OriginalSkeletonEffect.shader"] = 768,
-            ["Assets/Official/DailyChallenges/ActivityRtPrefab/Resources/DailyChallenges/ActivityRtPrefab/Payload/Converted/59de19d261370c02.shader"] = 260,
+            ["Assets/Official/DailyChallenges/ActivityRtPrefab/Resources/DailyChallenges/ActivityRtPrefab/Payload/Converted/59de19d261370c02.shader"] = 272,
             ["Assets/Official/DailyChallenges/ActivityRtPrefab/Resources/DailyChallenges/ActivityRtPrefab/Payload/Converted/b29a473e62738eea.shader"] = 768,
             ["Assets/Official/DailyChallenges/Resources/ActivityMonsterIcons/Converted/893dda98db004c56.shader"] = 16,
             ["Assets/Official/DailyChallenges/Resources/ActivityMonsterIcons/Converted/b29a473e62738eea.shader"] = 768,
@@ -118,7 +118,7 @@ namespace Zjcs.Editor
             ["Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Converted/59de19d261370c02.shader"] = 272,
             ["Assets/Official/World/Shared/NativeMiniMapMarkersCurrent/Converted/59de19d261370c02.shader"] = 272,
             ["Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Converted/59de19d261370c02.shader"] = 272,
-            ["Assets/Official/World/Map/16/NativeStoryPlayables/Shaders/Noise_Mask_Pro.shader"] = 260,
+            ["Assets/Official/World/Map/16/NativeStoryPlayables/Shaders/Noise_Mask_Pro.shader"] = 272,
             ["Assets/Official/Dungeons/Chests/Dependencies/Converted/5dfd400a7875c92f.shader"] = 6,
             ["Assets/Official/Combat/StageActors/3281/OriginalSkeletonEffect.shader"] = 768,
             ["Assets/Official/Combat/StageActors/3282/OriginalSkeletonEffect.shader"] = 768,
@@ -159,12 +159,12 @@ namespace Zjcs.Editor
                 stages += selection.PassCount * selection.Programs.Count * 2;
             }
             ValidateCoverage();
-            if (stages != 110794) throw new BuildFailedException("Original shader stage domain changed: " + stages);
+            if (stages != 111082) throw new BuildFailedException("Original shader stage domain changed: " + stages);
             Debug.Log("Original sparse shader domains validated: " + originalPrograms.Count + " assets / " + stages + " GPU stages.");
         }
 
         [MenuItem("Zjcs/Assets/Validate Original Sparse Shader Programs")]
-        public static void Validate() => ValidatePrograms(originalPrograms, 110794);
+        public static void Validate() => ValidatePrograms(originalPrograms, 111082);
 
         public static void ValidateCurrentSkillShaders()
         {

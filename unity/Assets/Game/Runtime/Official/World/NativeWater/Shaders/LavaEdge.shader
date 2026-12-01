@@ -1,16 +1,27 @@
 Shader "Zjcs/Official/World/Map13/LavaEdge" {
 Properties {
-_MainTex ("Texture", 2D) = "white" {}
+
+_MainTex ("Texture", 2D) = "white" { }
+
 _MainTile ("Main Tile", Float) = 1.0
+
 _MoveSpeed ("Move Speed", Float) = 1.0
-_NoiseTex ("Noise Tex", 2D) = "black" {}
+
+_NoiseTex ("Noise Tex", 2D) = "black" { }
+
 _NoiseTile ("Noise Tile", Float) = 1.0
+
 _NoiseSpeed ("Noise Speed", Float) = 1.0
+
 _DisturbStrength ("Disturb Strength", Float) = 0.10000000149011612
-_Start ("Start", Range(0.0,1.0)) = 0.5299999713897705
-_LightAtten ("Light Atten", Range(0.0,1.0)) = 0.0
+
+_Start ("Start", Range(0, 1)) = 0.5299999713897705
+
+_LightAtten ("Light Atten", Range(0, 1)) = 0.0
+
 }
 SubShader {
+LOD 0
 Tags { "QUEUE"="Transparent" "RenderPipeline"="UniversalPipeline" "RenderType"="Transparent" }
 Pass {
 Tags { "LIGHTMODE"="Universal2D" "QUEUE"="Transparent" "RenderPipeline"="UniversalPipeline" "RenderType"="Transparent" }
@@ -23,7 +34,7 @@ ColorMask RGBA
 Stencil { Ref 0 ReadMask 255 WriteMask 255 Comp Always Pass Keep Fail Keep ZFail Keep }
 AlphaToMask Off
 CGPROGRAM
-#pragma target 3.0
+#pragma target 4.5
 #pragma vertex vert
 #pragma fragment frag
 #pragma multi_compile __ USE_SHAPE_LIGHT_TYPE_0
@@ -59,7 +70,7 @@ float4 u_xlat0;
     u_xlat0.xyz = u_xlat0.xyw / u_xlat0.www;
     output.uv.xy = input.uv.xy;
     u_xlat0.y = u_xlat0.y * _ProjectionParams.x;
-    u_xlat0.xzw = u_xlat0.xzy * float3(0.5, 0.5, 0.5);
+    u_xlat0.xzw = u_xlat0.xzy * float3(0.5,0.5,0.5);
     u_xlat0.xy = u_xlat0.zz + u_xlat0.xw;
     output.world.xy = u_xlat0.xy;
     return output;
@@ -76,7 +87,7 @@ half3 u_xlat16_3;
 float u_xlat8;
 bool u_xlatb13;
 
-    u_xlat0.xy = input.uv.xx * float2(_NoiseTile, _MainTile);
+    u_xlat0.xy = input.uv.xx * float2(_NoiseTile,_MainTile);
     u_xlat1.x = 0.0;
     u_xlat1.y = _Time.y * _NoiseSpeed;
     u_xlat0.z = 0.5;
@@ -93,19 +104,19 @@ bool u_xlatb13;
     u_xlat16_1.xyz = tex2Dbias(_ShapeLightTexture0, float4(input.world.xy, 0, _GlobalMipBias.x)).xyz;
     u_xlat16_2.x = dot(_ShapeLightMaskFilter0, _ShapeLightMaskFilter0);
     u_xlatb13 = u_xlat16_2.x!=0.0;
-    u_xlat16_2 = (-_ShapeLightInvertedFilter0) + float4(1.0, 1.0, 1.0, 1.0);
+    u_xlat16_2 = (-_ShapeLightInvertedFilter0) + float4(1.0,1.0,1.0,1.0);
     u_xlat16_2.x = dot(u_xlat16_2, _ShapeLightMaskFilter0);
     u_xlat16_2.xyz = u_xlat16_1.xyz * u_xlat16_2.xxx;
     u_xlat16_2.xyz = (bool(u_xlatb13)) ? u_xlat16_2.xyz : u_xlat16_1.xyz;
-    u_xlat16_3.xyz = u_xlat16_2.xyz * float3(_ShapeLightBlendFactors0.x, _ShapeLightBlendFactors0.x, _ShapeLightBlendFactors0.x);
-    u_xlat16_2.xyz = u_xlat16_2.xyz * float3(_ShapeLightBlendFactors0.y, _ShapeLightBlendFactors0.y, _ShapeLightBlendFactors0.y);
+    u_xlat16_3.xyz = u_xlat16_2.xyz * float3(_ShapeLightBlendFactors0.x,_ShapeLightBlendFactors0.x,_ShapeLightBlendFactors0.x);
+    u_xlat16_2.xyz = u_xlat16_2.xyz * float3(_ShapeLightBlendFactors0.y,_ShapeLightBlendFactors0.y,_ShapeLightBlendFactors0.y);
     u_xlat16_2.xyz = u_xlat16_0.xyz * u_xlat16_3.xyz + u_xlat16_2.xyz;
-    u_xlat16_1.xyz = float3(_HDREmulationScale,_HDREmulationScale,_HDREmulationScale) * u_xlat16_2.xyz + (-u_xlat16_0.xyz);
+    u_xlat16_1.xyz = (float3)(_HDREmulationScale) * u_xlat16_2.xyz + (-u_xlat16_0.xyz);
     u_xlat16_1.w = 0.0;
-    u_xlat16_1 = float4(float4(_UseSceneLighting, _UseSceneLighting, _UseSceneLighting, _UseSceneLighting)) * u_xlat16_1 + u_xlat16_0;
-    u_xlat16_1 = max(u_xlat16_1, float4(0.0, 0.0, 0.0, 0.0));
+    u_xlat16_1 = (float4)(float4(_UseSceneLighting, _UseSceneLighting, _UseSceneLighting, _UseSceneLighting)) * u_xlat16_1 + u_xlat16_0;
+    u_xlat16_1 = max(u_xlat16_1, float4(0.0,0.0,0.0,0.0));
     u_xlat16_0 = u_xlat16_0 + (-u_xlat16_1);
-    result = float4(float4(_LightAtten, _LightAtten, _LightAtten, _LightAtten)) * u_xlat16_0 + u_xlat16_1;
+    result = (float4)(float4(_LightAtten, _LightAtten, _LightAtten, _LightAtten)) * u_xlat16_0 + u_xlat16_1;
     return result;
 
 }
@@ -134,7 +145,7 @@ float4 u_xlat0;
     u_xlat0.xyz = u_xlat0.xyw / u_xlat0.www;
     output.uv.xy = input.uv.xy;
     u_xlat0.y = u_xlat0.y * _ProjectionParams.x;
-    u_xlat0.xzw = u_xlat0.xzy * float3(0.5, 0.5, 0.5);
+    u_xlat0.xzw = u_xlat0.xzy * float3(0.5,0.5,0.5);
     u_xlat0.xy = u_xlat0.zz + u_xlat0.xw;
     output.world.xy = u_xlat0.xy;
     return output;
@@ -148,7 +159,7 @@ half4 u_xlat16_1;
 bool u_xlatb1;
 float u_xlat4;
 
-    u_xlat0.xy = input.uv.xx * float2(_NoiseTile, _MainTile);
+    u_xlat0.xy = input.uv.xx * float2(_NoiseTile,_MainTile);
     u_xlat1.x = 0.0;
     u_xlat1.y = _Time.y * _NoiseSpeed;
     u_xlat0.z = 0.5;
@@ -162,9 +173,9 @@ float u_xlat4;
     u_xlat16_0 = tex2Dbias(_MainTex, float4(u_xlat1.xy, 0, _GlobalMipBias.x));
     u_xlatb1 = u_xlat16_0.w==0.0;
     if(u_xlatb1){clip(-1);}
-    u_xlat16_1 = max(u_xlat16_0, float4(0.0, 0.0, 0.0, 0.0));
+    u_xlat16_1 = max(u_xlat16_0, float4(0.0,0.0,0.0,0.0));
     u_xlat16_0 = u_xlat16_0 + (-u_xlat16_1);
-    result = float4(float4(_LightAtten, _LightAtten, _LightAtten, _LightAtten)) * u_xlat16_0 + u_xlat16_1;
+    result = (float4)(float4(_LightAtten, _LightAtten, _LightAtten, _LightAtten)) * u_xlat16_0 + u_xlat16_1;
     return result;
 
 }
