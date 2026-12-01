@@ -747,6 +747,7 @@ namespace Zjcs.Presentation.Home
 
         public bool TryHandleBack()
         {
+            if (activeDialog != null && activeDialogPreservesNativeFurnitureWindows) { CloseDialog(); return true; }
             if (NativeCurrencyModalOpen) { nativeCurrencyWindows.CloseLast(); return true; }
             if (nativeCartWindows != null && nativeCartWindows.HasWindows)
             {
@@ -799,9 +800,12 @@ namespace Zjcs.Presentation.Home
 
         // ---------------------------------------------------------------- windows
 
-        private GameObject OpenDialog(string panelKey, Action<HomeUiRenderer, GameObject> build)
+        private bool activeDialogPreservesNativeFurnitureWindows;
+
+        private GameObject OpenDialog(string panelKey, Action<HomeUiRenderer, GameObject> build,
+            bool preserveNativeFurnitureWindows = false)
         {
-            CloseDialog();
+            CloseDialogCore(preserveNativeFurnitureWindows);
             var root = new GameObject("HomeDialog", typeof(RectTransform), typeof(Image), typeof(Button));
             root.transform.SetParent(canvas.transform, false);
             RectTransform rect = (RectTransform)root.transform;
@@ -820,16 +824,21 @@ namespace Zjcs.Presentation.Home
             activeDialog = root;
             activeDialogRenderer = renderer;
             activePanelKey = panelKey;
+            activeDialogPreservesNativeFurnitureWindows = preserveNativeFurnitureWindows;
             return panel;
         }
 
-        public void CloseDialog()
+        public void CloseDialog() => CloseDialogCore(activeDialogPreservesNativeFurnitureWindows);
+
+        private void CloseDialogCore(bool preserveNativeFurnitureWindows)
         {
             bool wasOpen = activeDialog != null;
             CloseNativePetScoreDialog();
-            ReleaseNativeBedWindow();
-            ReleaseNativeBedOutput();
-            ReleaseNativeCartWindow();
+            if (!preserveNativeFurnitureWindows) {
+                ReleaseNativeBedWindow();
+                ReleaseNativeBedOutput();
+                ReleaseNativeCartWindow();
+            }
             repairWindows?.Dispose();
             repairWindows = null;
             if (repairCapture != null) UnityEngine.Object.Destroy(repairCapture);
@@ -879,6 +888,7 @@ namespace Zjcs.Presentation.Home
             activeDialog = null;
             activeDialogRenderer = null;
             activePanelKey = null;
+            activeDialogPreservesNativeFurnitureWindows = false;
             cartOpen = false;
             bedOpen = false;
             petGachaRenderer = null;

@@ -27,7 +27,7 @@ namespace Zjcs.Presentation.Home
         private int selectedTaskTab;
 
         public void OpenTaskPanel(OfflineMainlineProgressSession progress = null,
-            Action<OfficialMainlineTaskDefinition> navigate = null)
+            Action<OfficialMainlineTaskDefinition> navigate = null, bool preserveNativeFurnitureWindows = false)
         {
             taskProgress = progress ?? host.Profile;
             taskNavigate = navigate ?? NavigateMainlineTask;
@@ -42,7 +42,7 @@ namespace Zjcs.Presentation.Home
                 BindTaskTab(3, "Weekly");
                 BindTaskTab(4, "AchievementTitle");
                 SelectTaskTab(0);
-            });
+            }, preserveNativeFurnitureWindows);
             RefreshTasks();
         }
 
