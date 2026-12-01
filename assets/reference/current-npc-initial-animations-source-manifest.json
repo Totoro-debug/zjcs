@@ -1,0 +1,56 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/NpcModelOverrideInitAnimConfig.cs": "1be53ac35cf0bce710f2f911a3a6c686a394bc2bb06c368adf72eab1d9781df3",
+    ".tools/source-packages/current/official-code/client-source/NpcUtils.cs": "e9467b887a42ad5a2297373577d2f2049b5ce258878f277fad3701e574c61277",
+    ".tools/source-packages/current/official-code/client-source/AppearanceSystem.Runtime/AppearanceUtils.cs": "a1e99b4f9f8f12be6bcdd61a944b0a3e511cd7acb60b99097186669e68ca81e0",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    "scripts/prepare_current_npc_initial_animations.py": "16b0e95cf9ae476a25717a6cfaada1058ea5bf5768c0af6d00fcb290bcf88eaf",
+    "scripts/prepare_current_partner_native.py": "37ddda7fbef05be7060d197525d860e5033a596c2e1cd48022aca81f4c0360ba",
+    "scripts/official_source.py": "4a717ec4d7a868ed9525f078f70dec1b7bdee700f1fd43361cf6d8347b419e53"
+  },
+  "source": {
+    "bundle": "defaultpackage_assets_scriptableconfig_modules_npc.bundle",
+    "bundle_hash": "4b4cb1cf846ea17957b693cb6197b9e9",
+    "path_id": "4372000845530648273",
+    "origin": "apk_zip",
+    "manifest": "911_156995",
+    "apk_manifest": "895_156822",
+    "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+    "apk_entry": "assets/yoo/DefaultPackage/4b4cb1cf846ea17957b693cb6197b9e9.bundle",
+    "raw_size": 542,
+    "raw_sha256": "ed0134bd79f45bf2894d8342f2d4be0b7016f707a71bf55bced109b00f071e67"
+  },
+  "original_object_sha256": "6723d90ccc1ca27af861f98a1ab6837f005592c0412b3f0d976d14c9b9586d7f",
+  "original_fields": {
+    "m_GameObject": {
+      "m_FileID": 0,
+      "m_PathID": 0
+    },
+    "m_Enabled": 1,
+    "m_Script": {
+      "m_FileID": 1,
+      "m_PathID": -4205072127751512227
+    },
+    "m_Name": "NpcModelOverrideInitAnimConfig",
+    "mNpcInitAnimDict": {
+      "mSerializeBuffer": [
+        {
+          "Key": 10608,
+          "Value": "200/idle_01"
+        }
+      ]
+    }
+  },
+  "outputs": {
+    "unity/Assets/Game/Resources/Partners/npc-initial-animations.json": "497aa58732ca856307e2f4cebaa6c4272d84e31c9c5ce37fa59084b886206fab",
+    "unity/Assets/Game/Runtime/Offline/PartnersUI/OfflinePartnerDetailConfiguration.cs": "77060ebc6b9f9d0dc09aa9b11b3e0cb72007619bf11471adca8d4d3d83928ac3",
+    "unity/Assets/Game/Resources/Partners/npc-initial-animations.json.meta": "d9a8d766e2b59b4c125fbc160b334450f9d292ce656594ec0763906747951bf9",
+    "unity/Assets/Game/Runtime/Offline/PartnersUI/OfflinePartnerNpcInitialAnimations.cs.meta": "b43d31135260ac3baddee13266ce4caa3340f18055421e0cfbe1db47ecb89dfc",
+    "unity/Assets/Game/Runtime/Offline/PartnersUI/OfflinePartnerNpcInitialAnimations.cs": "9eea6fdb3f5491fb253816ec9f96698ef7df2d20c6ac664bb91403ebbc2877d7"
+  },
+  "scope": "Original NPC initial-animation override configuration, default naming and proxy/graphic checks. The shared native actor plays the original named animation. Model/window binding and visual acceptance remain required."
+}

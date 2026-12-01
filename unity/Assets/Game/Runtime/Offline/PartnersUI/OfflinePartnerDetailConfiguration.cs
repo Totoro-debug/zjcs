@@ -66,7 +66,7 @@ namespace Zjcs.Offline.PartnersUI
             => images[id].TryGetFullBodyImagePath(kind, out path, region);
             public static string GetNpcStartingAnimName(int npcId)
     {
-        return $"npc_{npcId}/idle_01";
+        return OfflinePartnerNpcInitialAnimations.LoadDefault().GetStartingAnimName(npcId);
     }
         private static int Int(Dictionary<string, object> row, string key) => Convert.ToInt32(row[key], CultureInfo.InvariantCulture);
         private sealed class RegionImages
