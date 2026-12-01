@@ -31,7 +31,7 @@ namespace Zjcs.Official.HomeDelegateTaskDetailUI
         PlayerTask mTaskData;
         readonly ICondition.DataHub mDataHub = new ICondition.DataHub();
         readonly List<NativeIcon> mItemIcons = new List<NativeIcon>();
-        List<IDisposable> modelHandles;
+        ProfessionResourceOperationBag modelHandles;
         public IHomeDelegateTaskDetailServices Services { private get; set; }
 
         void Awake()
@@ -44,15 +44,14 @@ namespace Zjcs.Official.HomeDelegateTaskDetailUI
         protected override void OnEnableAndInited()
         {
             base.OnEnableAndInited();
-            modelHandles = new List<IDisposable>();
+            modelHandles = new ProfessionResourceOperationBag();
             Refresh();
         }
 
         protected override void OnDisableAndInited()
         {
             RecycleItemIcons();
-            foreach (var handle in modelHandles) handle.Dispose();
-            modelHandles.Clear();
+            modelHandles.Dispose();
             base.OnDisableAndInited();
         }
 

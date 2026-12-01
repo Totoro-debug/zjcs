@@ -19,6 +19,7 @@ def build():
     code = source.prepared_path / 'official-code'
     inputs = source.verify_code_files([code / relative for relative in (
         'client-source/DelegateTaskDetailDialog.cs',
+        'client-source/DelegateTaskConditionItem.cs',
         'client-source/UIUtils.cs', 'client-source/EUIInstantiateFlag.cs',
         'client-source/NpcUtils.cs', 'common-source/Common/ICondition.cs',
         'common-source/Common/PlayerTaskDataUtils.cs')])
@@ -32,6 +33,7 @@ def build():
     for path in (Path(__file__), ROOT / 'scripts/official_source.py', ROOT / 'official-source.json',
                  ROOT / 'unity/Assets/Game/Runtime/Official/HomeTaskUI/HomeTaskServices.cs',
                  ROOT / 'unity/Assets/Game/Runtime/Official/HomeTaskUI/TaskGoal.cs',
+                 ROOT / 'unity/Assets/Game/Runtime/Official/ProfessionUI/ProfessionImageResourceBridge.cs',
                  ROOT / 'assets/reference/partner-gift-controller-source-manifest.json',
                  ROOT / 'unity/Assets/Game/Runtime/Official/PartnersUI/GiftController/NpcFriendshipLevelContent.cs'):
         inputs[path.relative_to(ROOT).as_posix()] = sha(path)
