@@ -18,6 +18,8 @@
 
 [委托完成费用控件](../../assets/reference/home-task-cost-runtime-source-manifest.json)已按固定来源迁移并通过 Unity 导入与编译，保留免费次数、委托卷轴足够／不足三个分支及库存事件生命周期，费用显示复用原生通用控件。实际每日次数、库存及提交事务仍由任务宿主接入，不能据此标记委托功能完成。
 
+[委托详情控制器](../../assets/reference/home-delegate-task-detail-runtime-source-manifest.json)已按固定来源迁移并通过 Unity 导入与编译，保留状态判定顺序、好感度预览、奖励展示及提交成功后关闭的回调，复用正式任务目标和同伴好感度控件。原生预制体、同伴模型与真实任务事务仍待接入，详情功能尚未完成。
+
 ## 委托任务规则原文
 
 固定来源的 `CommissionTaskRule` 标题为“委托任务规则”，正文按原顺序保留：

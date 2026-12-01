@@ -1,0 +1,33 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/DelegateTaskDetailDialog.cs": "7a8563bc0139c54508b43038e373003c92d5e2c475ec1238532af7d277abc0a7",
+    ".tools/source-packages/current/official-code/client-source/UIUtils.cs": "b6a88b20df5a8222afafd086f2ae949a5dc661380901bfed6f92449802f57fcf",
+    ".tools/source-packages/current/official-code/client-source/EUIInstantiateFlag.cs": "75fcad2295edf2361f46434beaa63315b8d96db58059af41b6e98212d253fed2",
+    ".tools/source-packages/current/official-code/client-source/NpcUtils.cs": "e9467b887a42ad5a2297373577d2f2049b5ce258878f277fad3701e574c61277",
+    ".tools/source-packages/current/official-code/common-source/Common/ICondition.cs": "60fa9a7988cc1b976cef01d606f36bacd936d7879949dae145f3674ae5e749cd",
+    ".tools/source-packages/current/official-code/common-source/Common/PlayerTaskDataUtils.cs": "fabdb2728bb22cae8eaa8d66bc387d246f9433b32cd0f27fafb9afd5d29e1019",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "scripts/record_home_delegate_task_detail_runtime.py": "64bae1ebbc6440e34402ebd8bef56ecc8087ffbc353a9a5d5bf190d9396a4e95",
+    "scripts/official_source.py": "4a717ec4d7a868ed9525f078f70dec1b7bdee700f1fd43361cf6d8347b419e53",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "unity/Assets/Game/Runtime/Official/HomeTaskUI/HomeTaskServices.cs": "eca02b308dfbd34f70bb64513da04bd92a963c5dcdbe97421e4c87dcd4729650",
+    "unity/Assets/Game/Runtime/Official/HomeTaskUI/TaskGoal.cs": "5f70aace26962f0a4c58ab1a01670cf94c280919799904cabc5447db881d687c",
+    "assets/reference/partner-gift-controller-source-manifest.json": "ec6d837432f91568d5b6933065f4f6c9683e600e1eb413acf63ac21a3123f838",
+    "unity/Assets/Game/Runtime/Official/PartnersUI/GiftController/NpcFriendshipLevelContent.cs": "c208b5380ff101310a440a3a91371937b0da6d5d165480e06d10e1155635aa2a"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/HomeDelegateTaskDetailUI/DelegateTaskDetailDialog.cs": "8e193c442805ca0fe323c1dec8d6198cfbb56437ce1690345839c40f17c607e4",
+    "unity/Assets/Game/Runtime/Official/HomeDelegateTaskDetailUI/IHomeDelegateTaskDetailServices.cs": "912432d0709d1ec1da53afb2c7329f8bb243c8e64a0164b32eeb430081478f3a",
+    "unity/Assets/Game/Runtime/Official/HomeDelegateTaskDetailUI/Zjcs.Official.HomeDelegateTaskDetailUI.asmdef": "8f6672e08751b6f959576ad4377818c5d7eefab622f219cb38e6659eab794772",
+    "unity/Assets/Game/Runtime/Official/HomeDelegateTaskDetailUI.meta": "ff2dca353133ab379972b801948f09d0aa5a11ddb04b0474b74bcf428238839c",
+    "unity/Assets/Game/Runtime/Official/HomeDelegateTaskDetailUI/DelegateTaskDetailDialog.cs.meta": "96a5f46ff48b91ed689e2ab4eeb1c5663820cdb66dbc3cf5b367a18167f63bec",
+    "unity/Assets/Game/Runtime/Official/HomeDelegateTaskDetailUI/IHomeDelegateTaskDetailServices.cs.meta": "36b2150b9c49e21cc1f2f92aaffc02506e71168019d339f4524a1270d18b85fc",
+    "unity/Assets/Game/Runtime/Official/HomeDelegateTaskDetailUI/Zjcs.Official.HomeDelegateTaskDetailUI.asmdef.meta": "1874c007f8a3cdd12f9bdd4373285b4c359d7293c8f3cd9e5bd50d8ac844a8a5"
+  },
+  "scope": "Original delegate-detail controller refresh order, status precedence, task goals, NPC friendship preview, reward display and success-only close callbacks. Existing task goals and partner friendship controls are reused. NPC model loading, actual reward/profile operations and native window resources remain host bindings; this controller port does not generate rewards or complete building/Player acceptance."
+}
