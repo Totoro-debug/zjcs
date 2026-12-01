@@ -196,7 +196,7 @@ def build():
             'PlayerTaskData.cs', 'TaskState.cs', 'MonsterMapInfo.cs', 'MonsterMapInfoParser.cs',
             'MapRegionEntityInfoManager.cs', 'MapRegionInfoParser.cs', 'Player.cs',
             'PlayerTaskDataWrap.cs', 'PlayerTaskDataUtils.cs', 'PlayerTaskComparer.cs', 'JsonUtils.cs',
-            'HandInItemCondition.cs', 'GameMonsterDestroyCondition.cs', 'MultiSubmitTaskParam.cs', 'RandomRewardTaskParam.cs'))
+            'HandInItemCondition.cs', 'GameMonsterDestroyCondition.cs', 'MultiSubmitTaskParam.cs', 'RandomRewardTaskParam.cs', 'ItemDropInfo.cs'))
         sources.append(code / 'common-source/MessagePack.Formatters.Common/MonsterMapInfoFormatter.cs')
         provenance = apk.source.verify_code_files(sources)
         metadata = code / 'global-metadata.dat'
@@ -218,6 +218,8 @@ def build():
                            'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskWorldData.cs',
                            'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskStatus.cs',
                            'unity/Assets/Game/Runtime/Offline/Progression/OfflineTaskParameters.cs',
+                           'unity/Assets/Game/Runtime/Offline/Progression/OfflineRewardDropPreview.cs',
+                           'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskRewardPreview.cs',
                            'unity/Assets/Game/Runtime/Offline/Progression/OfflineWorldRegionVisibility.cs',
                            'unity/Assets/Game/Runtime/Offline/Progression/OfflineTransactionRandom.cs')},
                        output=dict(path=OUTPUT.relative_to(ROOT).as_posix(), sha256=digest(raw)),

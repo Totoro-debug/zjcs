@@ -51,6 +51,7 @@ public static partial class HomeDelegateTaskRuntimeValidation
         var profile = OfflineMainlineProgressSession.OpenCharacter(slots, "slot-1");
         var data = OfflineHomeDelegateTaskData.Load(Resources.Load<TextAsset>("Home/home-delegate-task-data").text);
         CheckWorld(profile, Resources.Load<TextAsset>("Home/home-delegate-task-data").text);
+        CheckRewardPreviews(data);
         CheckMaterials(profile, Resources.Load<TextAsset>("Home/home-delegate-task-data").text,
             Resources.Load<TextAsset>("Home/home-delegate-task-sources").text);
         Require(string.IsNullOrEmpty(profile.Save.Tasks.DelegateStateJson), "Select a fixture before its first delegate refresh");
