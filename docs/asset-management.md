@@ -44,6 +44,8 @@ APK 内置资源与在线更新资源分别使用对应的程序集解析；在�
 
 官方仅保留部分关键词组合的 shader，Windows 构建按实际保留的程序组合编译和过滤；新增原生 shader 时同步接入公共过滤器，同名 shader 的独立载荷也须分别登记。替换或删除载荷时同步移除失效绑定并重核程序域总数，不生成官方未提供的程序。
 
+既有原生动画按[当前动画来源](../assets/reference/current-native-animation-assets-source-manifest.json)保留格式、GUID 和加载键。相同原始内容须核对实际对象引用；变化片段可按已用对象独立导出。编译后仅留哈希的曲线路径，须由当前控制器及其 Animator 所属层级恢复实际名称，不把转换器占位名称当作官方层级。
+
 ## Spine 角色动画迁移决策
 
 角色动画沿用[角色创建中的免费原生迁移方案](character/character-creation.md#spine-迁移决策)，共享调用方引用同一决定。
