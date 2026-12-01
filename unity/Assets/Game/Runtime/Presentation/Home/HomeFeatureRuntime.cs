@@ -1003,6 +1003,7 @@ namespace Zjcs.Presentation.Home
                 Profession = player.Wardrobe.Profession,
                 ItemCount = profile.InventoryCount,
                 MapRegionProgress = MapRegionProgress,
+                MapWorldActive = mapClassId => profile.Save.World.Maps.Any(map => map.MapClassId == mapClassId),
                 StoryCount = name => StoryCount(name),
                 StoryStatus = name => StoryStatus(name),
                 HasItemOfType = itemType => player.Inventory.Any(stack => stack != null && stack.Count > 0

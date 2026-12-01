@@ -345,7 +345,7 @@ namespace Zjcs.Offline.CharacterCreation
                 session.Save.CreatedAtUnixSeconds = slots.GetCreatedAtUnixSeconds(slotId);
 
             var partners = new OfflineCharacterProgressionService(session, characterCatalog, refreshDerivedProgress: false);
-            ProgressionResult result = session.ApplyCharacterMutation(player =>
+            ProgressionResult result = session.ApplyCharacterInitialization(player =>
             {
                 player.CharacterName = draft.name;
                 player.CharacterCreated = true;
@@ -361,7 +361,7 @@ namespace Zjcs.Offline.CharacterCreation
                 player.Wardrobe.WornItems = wornItems;
                 player.Wardrobe.Dyes = dyes;
                 partners.AddAutomaticNpcs(player);
-            }, "character-create:" + slotId);
+            }, 10, new[] { 0, 1, 2, 3, 4 }, "character-create:" + slotId);
 
             if (result.Status != ProgressionResultStatus.Applied)
                 return Fail(string.IsNullOrEmpty(result.Message) ? "角色存档未能保存。" : result.Message, out error);

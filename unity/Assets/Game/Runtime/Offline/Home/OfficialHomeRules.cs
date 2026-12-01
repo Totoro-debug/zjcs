@@ -274,6 +274,7 @@ namespace Zjcs.Offline.Home
         public Func<string, int> StoryStatus = _ => 0;
         public Func<int, bool> HasItemOfType = _ => false;
         public Func<int, int, int> MapRegionProgress = (_, __) => 0;
+        public Func<int, bool> MapWorldActive = _ => false;
         public bool AnyGoddessActive;
         public bool HasManualMeetNpc;
     }
@@ -580,10 +581,11 @@ namespace Zjcs.Offline.Home
                     return context.AnyGoddessActive;
                 case "HasManualMeetNpcCondition":
                     return context.HasManualMeetNpc;
+                case "MapWorldActivedCondition":
+                    return context.MapWorldActive(node.MapClassId);
                 case "MapLocationCondition":
                 case "MapRegionActivedCondition":
                 case "MapRegionGoddessCondition":
-                case "MapWorldActivedCondition":
                 case "MapGoddessCondition":
                     return true; // Map progress is tracked by the world module; home unlock rows use level gates instead.
                 default:
