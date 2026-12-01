@@ -3,6 +3,7 @@ Properties {
 
 }
 SubShader {
+LOD 0
 Tags { "IGNOREPROJECTOR"="true" "RenderPipeline"="UniversalPipeline" "RenderType"="Opaque" }
 Pass {
 Tags { "IGNOREPROJECTOR"="true" "RenderPipeline"="UniversalPipeline" "RenderType"="Opaque" }
@@ -68,7 +69,7 @@ float4 u_xlat1;
 half4 frag(Varying input) : SV_Target { half4 result = 0;
 
 
-    result = float4(1.0, 0.0, 1.0, 1.0);
+    result = float4(1.0,0.0,1.0,1.0);
     return result;
 
 }

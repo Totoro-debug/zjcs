@@ -1,19 +1,30 @@
 Shader "Zjcs/Official/ProfessionUI/WeaponLoaderUniversalRenderPipelineSpineSkeleton_5e7ae649" {
 Properties {
-_Cutoff ("Shadow alpha cutoff", Range(0.0,1.0)) = 0.10000000149011612
-_MainTex ("Main Texture", 2D) = "black" {}
+
+_Cutoff ("Shadow alpha cutoff", Range(0, 1)) = 0.10000000149011612
+
+_MainTex ("Main Texture", 2D) = "black" { }
+
 [Toggle(_STRAIGHT_ALPHA_INPUT)] _StraightAlphaInput ("Straight Alpha Texture", Float) = 0.0
+
 [Toggle(_ZWRITE)] _ZWrite ("Depth Write", Float) = 0.0
+
 [MaterialToggle(_TINT_BLACK_ON)] _TintBlack ("Tint Black", Float) = 0.0
-_Color ("    Light Color", Color) = (1.0,1.0,1.0,1.0)
-_Black ("    Dark Color", Color) = (0.0,0.0,0.0,0.0)
+
+_Color ("    Light Color", Color) = (1,1,1,1)
+
+_Black ("    Dark Color", Color) = (0,0,0,0)
+
 _StencilRef ("Stencil Reference", Float) = 1.0
+
 [Enum(UnityEngine.Rendering.CompareFunction)] _StencilComp ("Stencil Comparison", Float) = 8.0
+
 }
 SubShader {
 LOD 100
 Tags { "IGNOREPROJECTOR"="true" "QUEUE"="Transparent" "RenderPipeline"="UniversalPipeline" "RenderType"="Transparent" }
 Pass {
+Name "Forward"
 Tags { "IGNOREPROJECTOR"="true" "LIGHTMODE"="UniversalForward" "QUEUE"="Transparent" "RenderPipeline"="UniversalPipeline" "RenderType"="Transparent" }
 Cull Off
 ZWrite [_ZWrite]
@@ -30,8 +41,8 @@ CGPROGRAM
 #pragma multi_compile __ _STRAIGHT_ALPHA_INPUT
 #include "UnityCG.cginc"
 #if !defined(_STRAIGHT_ALPHA_INPUT)
-struct Input { float3 vertex:POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; };
-struct Varying { float4 position:SV_POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; };
+struct Input { float3 vertex:POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; };
+struct Varying { float4 position:SV_POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; };
 
 float4 Xhlslcc_UnusedXhlslcc_mtx4x4unity_MatrixPreviousMI[4];
 float4 Xhlslcc_UnusedXhlslcc_mtx4x4unity_MatrixPreviousM[4];
@@ -71,24 +82,24 @@ bool u_xlatb2;
 bool3 u_xlatb3;
 
     u_xlat16_0.xyz = input.color.xyz / input.color.www;
-    u_xlat16_1.xyz = u_xlat16_0.xyz + float3(0.0549999997, 0.0549999997, 0.0549999997);
-    u_xlat16_1.xyz = u_xlat16_1.xyz * float3(0.947867334, 0.947867334, 0.947867334);
+    u_xlat16_1.xyz = u_xlat16_0.xyz + float3(0.0549999997,0.0549999997,0.0549999997);
+    u_xlat16_1.xyz = u_xlat16_1.xyz * float3(0.947867334,0.947867334,0.947867334);
     u_xlat2.xyz = log2(abs(u_xlat16_1.xyz));
-    u_xlat2.xyz = u_xlat2.xyz * float3(2.4000001, 2.4000001, 2.4000001);
+    u_xlat2.xyz = u_xlat2.xyz * float3(2.4000001,2.4000001,2.4000001);
     u_xlat2.xyz = exp2(u_xlat2.xyz);
-    u_xlat16_1.xyz = u_xlat16_0.xyz * float3(0.0773993805, 0.0773993805, 0.0773993805);
-    u_xlatb3.xyz = (float4(0.0404499993, 0.0404499993, 0.0404499993, 0.0) >= u_xlat16_0.xyzx).xyz;
+    u_xlat16_1.xyz = u_xlat16_0.xyz * float3(0.0773993805,0.0773993805,0.0773993805);
+    u_xlatb3.xyz = (float4(0.0404499993,0.0404499993,0.0404499993,0.0) >= u_xlat16_0.xyzx).xyz;
     u_xlat16_0.x = (u_xlatb3.x) ? u_xlat16_1.x : u_xlat2.x;
     u_xlat16_0.y = (u_xlatb3.y) ? u_xlat16_1.y : u_xlat2.y;
     u_xlat16_0.z = (u_xlatb3.z) ? u_xlat16_1.z : u_xlat2.z;
     u_xlat16_0.xyz = u_xlat16_0.xyz * input.color.www;
-    u_xlat16_1.xyz = input.color.xyz + float3(0.0549999997, 0.0549999997, 0.0549999997);
-    u_xlat16_1.xyz = u_xlat16_1.xyz * float3(0.947867334, 0.947867334, 0.947867334);
+    u_xlat16_1.xyz = input.color.xyz + float3(0.0549999997,0.0549999997,0.0549999997);
+    u_xlat16_1.xyz = u_xlat16_1.xyz * float3(0.947867334,0.947867334,0.947867334);
     u_xlat2.xyz = log2(abs(u_xlat16_1.xyz));
-    u_xlat2.xyz = u_xlat2.xyz * float3(2.4000001, 2.4000001, 2.4000001);
+    u_xlat2.xyz = u_xlat2.xyz * float3(2.4000001,2.4000001,2.4000001);
     u_xlat2.xyz = exp2(u_xlat2.xyz);
-    u_xlat16_1.xyz = input.color.xyz * float3(0.0773993805, 0.0773993805, 0.0773993805);
-    u_xlatb3.xyz = (float4(0.0404499993, 0.0404499993, 0.0404499993, 0.0) >= input.color.xyzx).xyz;
+    u_xlat16_1.xyz = input.color.xyz * float3(0.0773993805,0.0773993805,0.0773993805);
+    u_xlatb3.xyz = (float4(0.0404499993,0.0404499993,0.0404499993,0.0) >= input.color.xyzx).xyz;
     {
         float4 hlslcc_movcTemp = u_xlat16_1;
         hlslcc_movcTemp.x = (u_xlatb3.x) ? u_xlat16_1.x : u_xlat2.x;
@@ -123,8 +134,8 @@ half4 u_xlat16_0;
 
 }
 #elif defined(_STRAIGHT_ALPHA_INPUT)
-struct Input { float3 vertex:POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; };
-struct Varying { float4 position:SV_POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; };
+struct Input { float3 vertex:POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; };
+struct Varying { float4 position:SV_POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; };
 
 float4 Xhlslcc_UnusedXhlslcc_mtx4x4unity_MatrixPreviousMI[4];
 float4 Xhlslcc_UnusedXhlslcc_mtx4x4unity_MatrixPreviousM[4];
@@ -164,24 +175,24 @@ bool u_xlatb2;
 bool3 u_xlatb3;
 
     u_xlat16_0.xyz = input.color.xyz / input.color.www;
-    u_xlat16_1.xyz = u_xlat16_0.xyz + float3(0.0549999997, 0.0549999997, 0.0549999997);
-    u_xlat16_1.xyz = u_xlat16_1.xyz * float3(0.947867334, 0.947867334, 0.947867334);
+    u_xlat16_1.xyz = u_xlat16_0.xyz + float3(0.0549999997,0.0549999997,0.0549999997);
+    u_xlat16_1.xyz = u_xlat16_1.xyz * float3(0.947867334,0.947867334,0.947867334);
     u_xlat2.xyz = log2(abs(u_xlat16_1.xyz));
-    u_xlat2.xyz = u_xlat2.xyz * float3(2.4000001, 2.4000001, 2.4000001);
+    u_xlat2.xyz = u_xlat2.xyz * float3(2.4000001,2.4000001,2.4000001);
     u_xlat2.xyz = exp2(u_xlat2.xyz);
-    u_xlat16_1.xyz = u_xlat16_0.xyz * float3(0.0773993805, 0.0773993805, 0.0773993805);
-    u_xlatb3.xyz = (float4(0.0404499993, 0.0404499993, 0.0404499993, 0.0) >= u_xlat16_0.xyzx).xyz;
+    u_xlat16_1.xyz = u_xlat16_0.xyz * float3(0.0773993805,0.0773993805,0.0773993805);
+    u_xlatb3.xyz = (float4(0.0404499993,0.0404499993,0.0404499993,0.0) >= u_xlat16_0.xyzx).xyz;
     u_xlat16_0.x = (u_xlatb3.x) ? u_xlat16_1.x : u_xlat2.x;
     u_xlat16_0.y = (u_xlatb3.y) ? u_xlat16_1.y : u_xlat2.y;
     u_xlat16_0.z = (u_xlatb3.z) ? u_xlat16_1.z : u_xlat2.z;
     u_xlat16_0.xyz = u_xlat16_0.xyz * input.color.www;
-    u_xlat16_1.xyz = input.color.xyz + float3(0.0549999997, 0.0549999997, 0.0549999997);
-    u_xlat16_1.xyz = u_xlat16_1.xyz * float3(0.947867334, 0.947867334, 0.947867334);
+    u_xlat16_1.xyz = input.color.xyz + float3(0.0549999997,0.0549999997,0.0549999997);
+    u_xlat16_1.xyz = u_xlat16_1.xyz * float3(0.947867334,0.947867334,0.947867334);
     u_xlat2.xyz = log2(abs(u_xlat16_1.xyz));
-    u_xlat2.xyz = u_xlat2.xyz * float3(2.4000001, 2.4000001, 2.4000001);
+    u_xlat2.xyz = u_xlat2.xyz * float3(2.4000001,2.4000001,2.4000001);
     u_xlat2.xyz = exp2(u_xlat2.xyz);
-    u_xlat16_1.xyz = input.color.xyz * float3(0.0773993805, 0.0773993805, 0.0773993805);
-    u_xlatb3.xyz = (float4(0.0404499993, 0.0404499993, 0.0404499993, 0.0) >= input.color.xyzx).xyz;
+    u_xlat16_1.xyz = input.color.xyz * float3(0.0773993805,0.0773993805,0.0773993805);
+    u_xlatb3.xyz = (float4(0.0404499993,0.0404499993,0.0404499993,0.0) >= input.color.xyzx).xyz;
     {
         float4 hlslcc_movcTemp = u_xlat16_1;
         hlslcc_movcTemp.x = (u_xlatb3.x) ? u_xlat16_1.x : u_xlat2.x;
@@ -220,6 +231,7 @@ half4 u_xlat16_0;
 ENDCG
 }
 Pass {
+Name "DepthOnly"
 Tags { "IGNOREPROJECTOR"="true" "LIGHTMODE"="DepthOnly" "QUEUE"="Transparent" "RenderPipeline"="UniversalPipeline" "RenderType"="Transparent" }
 Cull Off
 ZWrite On
@@ -234,7 +246,7 @@ CGPROGRAM
 #pragma vertex vert
 #pragma fragment frag
 #include "UnityCG.cginc"
-struct Input { float4 vertex:POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; };
+struct Input { float4 vertex:POSITION; float4 color:COLOR0; float2 uv:TEXCOORD0; };
 struct Varying { float4 position:SV_POSITION; float4 uv:TEXCOORD0; };
 
 float4 Xhlslcc_UnusedXhlslcc_mtx4x4unity_MatrixPreviousMI[4];
@@ -293,7 +305,7 @@ float u_xlat0;
 half u_xlat16_0;
 bool u_xlatb0;
 
-float4 hlslcc_FragCoord = float4(input.position.xyz, 1.0/input.position.w);
+float4 hlslcc_FragCoord = float4(input.position.xyz,1.0/input.position.w);
     u_xlat16_0 = tex2D(_MainTex, input.uv.xy).w;
     u_xlat0 = u_xlat16_0 * input.uv.w + (-_Cutoff);
     u_xlatb0 = u_xlat0<0.0;

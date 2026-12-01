@@ -1,28 +1,48 @@
 Shader "Zjcs/Official/ProfessionUI/WeaponLoaderUniversalRenderPipelineUnlit_7e660c82" {
 Properties {
-_BaseMap ("Texture", 2D) = "white" {}
-_BaseColor ("Color", Color) = (1.0,1.0,1.0,1.0)
-_Cutoff ("AlphaCutout", Range(0.0,1.0)) = 0.5
+
+_BaseMap ("Texture", 2D) = "white" { }
+
+_BaseColor ("Color", Color) = (1,1,1,1)
+
+_Cutoff ("AlphaCutout", Range(0, 1)) = 0.5
+
 _Surface ("__surface", Float) = 0.0
+
 _Blend ("__mode", Float) = 0.0
+
 _Cull ("__cull", Float) = 2.0
+
 [ToggleUI] _AlphaClip ("__clip", Float) = 0.0
+
 _BlendOp ("__blendop", Float) = 0.0
+
 _SrcBlend ("__src", Float) = 1.0
+
 _DstBlend ("__dst", Float) = 0.0
+
 _SrcBlendAlpha ("__srcA", Float) = 1.0
+
 _DstBlendAlpha ("__dstA", Float) = 0.0
+
 _ZWrite ("__zw", Float) = 1.0
+
 _AlphaToMask ("__alphaToMask", Float) = 0.0
+
 _QueueOffset ("Queue offset", Float) = 0.0
-_MainTex ("BaseMap", 2D) = "white" {}
-_Color ("Base Color", Color) = (0.5,0.5,0.5,1.0)
+
+_MainTex ("BaseMap", 2D) = "white" { }
+
+_Color ("Base Color", Color) = (0.5,0.5,0.5,1)
+
 _SampleGI ("SampleGI", Float) = 0.0
+
 }
 SubShader {
 LOD 100
 Tags { "IGNOREPROJECTOR"="true" "RenderPipeline"="UniversalPipeline" "RenderType"="Opaque" "UniversalMaterialType"="Unlit" }
 Pass {
+Name "Unlit"
 Tags { "IGNOREPROJECTOR"="true" "RenderPipeline"="UniversalPipeline" "RenderType"="Opaque" "UniversalMaterialType"="Unlit" }
 Cull [_Cull]
 ZWrite [_ZWrite]
@@ -178,8 +198,8 @@ half4 u_xlat16_1;
 half u_xlat16_2;
 bool u_xlatb3;
 
-float4 hlslcc_FragCoord = float4(input.position.xyz, 1.0/input.position.w);
-    u_xlat0.xy = hlslcc_FragCoord.xy * float2(float2(_DitheringTextureInvSize, _DitheringTextureInvSize));
+float4 hlslcc_FragCoord = float4(input.position.xyz,1.0/input.position.w);
+    u_xlat0.xy = hlslcc_FragCoord.xy * (float2)(float2(_DitheringTextureInvSize, _DitheringTextureInvSize));
     u_xlat16_0 = tex2Dbias(_DitheringTexture, float4(u_xlat0.xy, 0, _GlobalMipBias.x)).w;
     u_xlatb3 = unity_LODFade.x>=0.0;
     u_xlat0.x = (u_xlatb3) ? abs(u_xlat16_0) : -abs(u_xlat16_0);
@@ -198,17 +218,7 @@ float4 hlslcc_FragCoord = float4(input.position.xyz, 1.0/input.position.w);
 ENDCG
 }
 Pass {
-Tags { "IGNOREPROJECTOR"="true" "LIGHTMODE"="UniversalGBuffer" "RenderPipeline"="UniversalPipeline" "RenderType"="Opaque" "UniversalMaterialType"="Unlit" }
-Cull [_Cull]
-ZWrite [_ZWrite]
-ZTest LEqual
-Blend [_SrcBlend] [_DstBlend], [_SrcBlendAlpha] [_DstBlendAlpha]
-BlendOp Add, Add
-ColorMask RGBA
-Stencil { Ref 0 ReadMask 255 WriteMask 255 Comp Always Pass Keep Fail Keep ZFail Keep }
-AlphaToMask Off
-}
-Pass {
+Name "DepthOnly"
 Tags { "IGNOREPROJECTOR"="true" "LIGHTMODE"="DepthOnly" "RenderPipeline"="UniversalPipeline" "RenderType"="Opaque" "UniversalMaterialType"="Unlit" }
 Cull [_Cull]
 ZWrite On
@@ -274,7 +284,7 @@ float4 u_xlat1;
 half4 frag(Varying input) : SV_Target { half4 result = 0;
 
 
-float4 hlslcc_FragCoord = float4(input.position.xyz, 1.0/input.position.w);
+float4 hlslcc_FragCoord = float4(input.position.xyz,1.0/input.position.w);
     result = hlslcc_FragCoord.z;
     return result;
 
@@ -334,8 +344,8 @@ half u_xlat16_0;
 bool u_xlatb0;
 bool u_xlatb1;
 
-float4 hlslcc_FragCoord = float4(input.position.xyz, 1.0/input.position.w);
-    u_xlat0.xy = hlslcc_FragCoord.xy * float2(_DitheringTextureInvSize,_DitheringTextureInvSize);
+float4 hlslcc_FragCoord = float4(input.position.xyz,1.0/input.position.w);
+    u_xlat0.xy = hlslcc_FragCoord.xy * (float2)(_DitheringTextureInvSize);
     u_xlat16_0 = tex2Dbias(_DitheringTexture, float4(u_xlat0.xy, 0, _GlobalMipBias.x)).w;
     u_xlatb1 = unity_LODFade.x>=0.0;
     u_xlat0.x = (u_xlatb1) ? abs(u_xlat16_0) : -abs(u_xlat16_0);
@@ -350,6 +360,7 @@ float4 hlslcc_FragCoord = float4(input.position.xyz, 1.0/input.position.w);
 ENDCG
 }
 Pass {
+Name "DepthNormalsOnly"
 Tags { "IGNOREPROJECTOR"="true" "LIGHTMODE"="DepthNormalsOnly" "RenderPipeline"="UniversalPipeline" "RenderType"="Opaque" "UniversalMaterialType"="Unlit" }
 Cull [_Cull]
 ZWrite On
@@ -416,10 +427,10 @@ float u_xlat6;
     u_xlat6 = dot(u_xlat0.xyz, u_xlat0.xyz);
     u_xlat6 = max(u_xlat6, 1.17549435e-38);
     u_xlat6 = rsqrt(u_xlat6);
-    u_xlat0.xyz = float3(u_xlat6,u_xlat6,u_xlat6) * u_xlat0.xyz;
+    u_xlat0.xyz = (float3)(u_xlat6) * u_xlat0.xyz;
     u_xlat6 = dot(u_xlat0.xyz, u_xlat0.xyz);
     u_xlat6 = rsqrt(u_xlat6);
-    output.world.xyz = float3(u_xlat6,u_xlat6,u_xlat6) * u_xlat0.xyz;
+    output.world.xyz = (float3)(u_xlat6) * u_xlat0.xyz;
     return output;
 
 }
@@ -487,10 +498,10 @@ float u_xlat6;
     u_xlat6 = dot(u_xlat0.xyz, u_xlat0.xyz);
     u_xlat6 = max(u_xlat6, 1.17549435e-38);
     u_xlat6 = rsqrt(u_xlat6);
-    u_xlat0.xyz = float3(u_xlat6,u_xlat6,u_xlat6) * u_xlat0.xyz;
+    u_xlat0.xyz = (float3)(u_xlat6) * u_xlat0.xyz;
     u_xlat6 = dot(u_xlat0.xyz, u_xlat0.xyz);
     u_xlat6 = rsqrt(u_xlat6);
-    output.world.xyz = float3(u_xlat6,u_xlat6,u_xlat6) * u_xlat0.xyz;
+    output.world.xyz = (float3)(u_xlat6) * u_xlat0.xyz;
     return output;
 
 }
@@ -500,8 +511,8 @@ half u_xlat16_0;
 bool u_xlatb0;
 bool u_xlatb1;
 
-float4 hlslcc_FragCoord = float4(input.position.xyz, 1.0/input.position.w);
-    u_xlat0.xy = hlslcc_FragCoord.xy * float2(_DitheringTextureInvSize,_DitheringTextureInvSize);
+float4 hlslcc_FragCoord = float4(input.position.xyz,1.0/input.position.w);
+    u_xlat0.xy = hlslcc_FragCoord.xy * (float2)(_DitheringTextureInvSize);
     u_xlat16_0 = tex2Dbias(_DitheringTexture, float4(u_xlat0.xy, 0, _GlobalMipBias.x)).w;
     u_xlatb1 = unity_LODFade.x>=0.0;
     u_xlat0.x = (u_xlatb1) ? abs(u_xlat16_0) : -abs(u_xlat16_0);

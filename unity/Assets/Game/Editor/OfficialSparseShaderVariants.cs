@@ -43,14 +43,14 @@ namespace Zjcs.Editor
             ["Assets/Game/Runtime/Official/World/NativeMap14/Shaders/Butterfly1.shader"] = 260,
             ["Assets/Game/Runtime/Offline/World/Map12/BuildingPreview.shader"] = 6,
             ["Assets/Official/Partners/UI/Card/Converted/59de19d261370c02.shader"] = 272,
-            ["Assets/Game/Runtime/Presentation/Combat/Shaders/Cast_Noise_Mask_Pro_0.shader"] = 260,
+            ["Assets/Game/Runtime/Presentation/Combat/Shaders/Cast_Noise_Mask_Pro_0.shader"] = 272,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/ConquerorGraph_Noise_Mask_Pro_0.shader"] = 272,
-            ["Assets/Game/Runtime/Presentation/Combat/Shaders/DarkStatus_Noise_Mask_Pro_0.shader"] = 260,
+            ["Assets/Game/Runtime/Presentation/Combat/Shaders/DarkStatus_Noise_Mask_Pro_0.shader"] = 272,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/FearGraph_Noise_Mask_Pro_0.shader"] = 272,
-            ["Assets/Game/Runtime/Presentation/Combat/Shaders/FirstPromotionStatus_Noise_Mask_Pro_0.shader"] = 260,
+            ["Assets/Game/Runtime/Presentation/Combat/Shaders/FirstPromotionStatus_Noise_Mask_Pro_0.shader"] = 272,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/FirstPromotionStatus_SpriteSequence.shader"] = 4,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/GroundEffectNoiseMaskPro.shader"] = 260,
-            ["Assets/Game/Runtime/Presentation/Combat/Shaders/GridEntity_Noise_Mask_Pro_0.shader"] = 260,
+            ["Assets/Game/Runtime/Presentation/Combat/Shaders/GridEntity_Noise_Mask_Pro_0.shader"] = 272,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/FireCoreSkillGraph_Noise_Mask_Pro.shader"] = 260,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/FinalShadowSkillGraph_Noise_Mask_Pro.shader"] = 272,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/FrenzyTotemSkillGraph_Noise_Mask_Pro.shader"] = 272,
@@ -69,24 +69,24 @@ namespace Zjcs.Editor
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/MeteorFireSkillGraph_Noise_Mask_Pro.shader"] = 272,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/PotentialRebirthSkillGraph_Noise_Mask_Pro.shader"] = 272,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/RepellingWindSkillGraph_Noise_Mask_Pro.shader"] = 272,
-            ["Assets/Game/Runtime/Presentation/Combat/Shaders/MonsterBodyEffect_Noise_Mask_Pro_0.shader"] = 260,
-            ["Assets/Game/Runtime/Presentation/Combat/Shaders/MovementEffect_Noise_Mask_Pro_0.shader"] = 260,
-            ["Assets/Game/Runtime/Presentation/Combat/Shaders/PartnerHp_Noise_Mask_Pro_0.shader"] = 260,
-            ["Assets/Game/Runtime/Presentation/Combat/Shaders/PetFollower_Noise_Mask_Pro_0.shader"] = 260,
-            ["Assets/Game/Runtime/Presentation/Combat/Shaders/PetTransfer_Noise_Mask_Pro_0.shader"] = 260,
-            ["Assets/Game/Runtime/Presentation/Combat/Shaders/PlayerEffect_Noise_Mask_Pro_0.shader"] = 260,
-            ["Assets/Game/Runtime/Presentation/Combat/Shaders/ProfessionStatus_Noise_Mask_Pro_0.shader"] = 260,
+            ["Assets/Game/Runtime/Presentation/Combat/Shaders/MonsterBodyEffect_Noise_Mask_Pro_0.shader"] = 272,
+            ["Assets/Game/Runtime/Presentation/Combat/Shaders/MovementEffect_Noise_Mask_Pro_0.shader"] = 272,
+            ["Assets/Game/Runtime/Presentation/Combat/Shaders/PartnerHp_Noise_Mask_Pro_0.shader"] = 272,
+            ["Assets/Game/Runtime/Presentation/Combat/Shaders/PetFollower_Noise_Mask_Pro_0.shader"] = 272,
+            ["Assets/Game/Runtime/Presentation/Combat/Shaders/PetTransfer_Noise_Mask_Pro_0.shader"] = 272,
+            ["Assets/Game/Runtime/Presentation/Combat/Shaders/PlayerEffect_Noise_Mask_Pro_0.shader"] = 272,
+            ["Assets/Game/Runtime/Presentation/Combat/Shaders/ProfessionStatus_Noise_Mask_Pro_0.shader"] = 272,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/SkillGraph_FullScreen-Polar.shader"] = 3,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/SkillGraph_Spine-SkeletonEffect-URP-2D.shader"] = 768,
-            ["Assets/Game/Runtime/Presentation/Combat/Shaders/StatusAnimation_Noise_Mask_Pro_0.shader"] = 260,
-            ["Assets/Game/Runtime/Presentation/Combat/Shaders/StatusFrozen_Noise_Mask_Pro_0.shader"] = 260,
-            ["Assets/Game/Runtime/Presentation/Combat/Shaders/StatusMaterial_Noise_Mask_Pro_0.shader"] = 260,
-            ["Assets/Game/Runtime/Presentation/Combat/Shaders/StatusOrbit_Noise_Mask_Pro_0.shader"] = 260,
-            ["Assets/Game/Runtime/Presentation/Combat/Shaders/StatusSpineFollower_Noise_Mask_Pro_0.shader"] = 260,
-            ["Assets/Game/Runtime/Presentation/Combat/Shaders/SummonRoleViews_Noise_Mask_Pro_0.shader"] = 260,
+            ["Assets/Game/Runtime/Presentation/Combat/Shaders/StatusAnimation_Noise_Mask_Pro_0.shader"] = 272,
+            ["Assets/Game/Runtime/Presentation/Combat/Shaders/StatusFrozen_Noise_Mask_Pro_0.shader"] = 272,
+            ["Assets/Game/Runtime/Presentation/Combat/Shaders/StatusMaterial_Noise_Mask_Pro_0.shader"] = 272,
+            ["Assets/Game/Runtime/Presentation/Combat/Shaders/StatusOrbit_Noise_Mask_Pro_0.shader"] = 272,
+            ["Assets/Game/Runtime/Presentation/Combat/Shaders/StatusSpineFollower_Noise_Mask_Pro_0.shader"] = 272,
+            ["Assets/Game/Runtime/Presentation/Combat/Shaders/SummonRoleViews_Noise_Mask_Pro_0.shader"] = 272,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/SummonRoleViews_Noise_Mask_Pro.shader"] = 272,
-            ["Assets/Game/Runtime/Presentation/Combat/Shaders/Track_Noise_Mask_Pro_0.shader"] = 260,
-            ["Assets/Game/Runtime/Presentation/Combat/Shaders/WeaponPrefab_Noise_Mask_Pro_0.shader"] = 260,
+            ["Assets/Game/Runtime/Presentation/Combat/Shaders/Track_Noise_Mask_Pro_0.shader"] = 272,
+            ["Assets/Game/Runtime/Presentation/Combat/Shaders/WeaponPrefab_Noise_Mask_Pro_0.shader"] = 272,
             ["Assets/Official/Combat/NativeMonsters/OriginalSkeletonEffect.shader"] = 768,
             ["Assets/Official/Combat/SageRockSummonActor/OriginalSkeletonEffect.shader"] = 768,
             ["Assets/Official/Combat/SageVoodooDollActor/OriginalSkeletonEffect.shader"] = 768,
@@ -159,12 +159,12 @@ namespace Zjcs.Editor
                 stages += selection.PassCount * selection.Programs.Count * 2;
             }
             ValidateCoverage();
-            if (stages != 109882) throw new BuildFailedException("Original shader stage domain changed: " + stages);
+            if (stages != 110794) throw new BuildFailedException("Original shader stage domain changed: " + stages);
             Debug.Log("Original sparse shader domains validated: " + originalPrograms.Count + " assets / " + stages + " GPU stages.");
         }
 
         [MenuItem("Zjcs/Assets/Validate Original Sparse Shader Programs")]
-        public static void Validate() => ValidatePrograms(originalPrograms, 109882);
+        public static void Validate() => ValidatePrograms(originalPrograms, 110794);
 
         public static void ValidateCurrentSkillShaders()
         {
