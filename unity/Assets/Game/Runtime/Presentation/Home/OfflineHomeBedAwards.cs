@@ -73,6 +73,15 @@ namespace Zjcs.Presentation.Home
             public void Dispose() { value = default; }
         }
         sealed class Done : IHomeAwardPopupOperation { public bool IsDone => true; }
+        sealed class CountedItem : IProfessionItemData
+        {
+            public CountedItem(IProfessionItemInfo info, long count) { Info = info; Count = count; }
+            public int Id => Info.ClassId;
+            public long Count { get; }
+            public IProfessionItemInfo Info { get; }
+            public Quality GetQuality() => Info.Quality;
+            public bool CanExpire() => false;
+        }
         readonly HomeFeatureRuntime home;
         readonly Canvas canvas;
         readonly Action<AudioClip, GameObject> postSound;
@@ -89,6 +98,8 @@ namespace Zjcs.Presentation.Home
         readonly Formula formula = new Formula(Zjcs.Official.HomeIncomeRules.HomeIncomePropertyCatalog.Get);
         readonly Dictionary<ItemIcon, IDisposable> iconScopes = new Dictionary<ItemIcon, IDisposable>();
         IDisposable scope;
+        readonly Dictionary<int, long> observedCounts = new Dictionary<int, long>();
+        readonly IDisposable profileSubscription;
         AwardListPanel panel;
         bool disposed;
         uint playingId;
@@ -172,6 +183,8 @@ namespace Zjcs.Presentation.Home
                 scope = OfflineUiBindingModule.Register(root.transform, new OfflineUiBindings {
                     Localize = Text, Font = () => hud.defaultFont, Images = _ => images,
                     Pool = (_, prefab, parent, world) => Object.Instantiate(prefab, parent, world) });
+                profileSubscription = Zjcs.Offline.Progression.OfflinePlayerSessionNotifications.Subscribe(
+                    new Zjcs.Offline.State.ProfileSlotCatalog(home.SavesRoot), home.ActiveProfileSlotId, OnProfileCommitted);
             }
             catch { Dispose(); throw; }
         }
@@ -390,19 +403,32 @@ namespace Zjcs.Presentation.Home
         public long GetItemAmount(int id)
         {
             GetItemInfo(id);
-            return id == experience.ClassId ? home.Profile.Save.Player.Experience
+            long count = id == experience.ClassId ? home.Profile.Save.Player.Experience
                 : Zjcs.Offline.Progression.OfflineItemAutoIncrease.Count(
                     home.Profile.Save.Player.Inventory.FirstOrDefault(item => item.ItemId == id), DateTime.UtcNow);
+            if (!observedCounts.ContainsKey(id)) observedCounts.Add(id, count);
+            return count;
         }
-#pragma warning disable 0067, 0414
         public event Action<IProfessionItemData, long, object> OnItemCountUpdate;
-#pragma warning restore 0067, 0414
+        void OnProfileCommitted()
+        {
+            if (disposed || observedCounts.Count == 0) return;
+            home.Profile.Reload();
+            foreach (int id in observedCounts.Keys.ToArray()) {
+                long previous = observedCounts[id], count = GetItemAmount(id);
+                if (previous == count) continue;
+                observedCounts[id] = count;
+                OnItemCountUpdate?.Invoke(new CountedItem(GetItemInfo(id), count), previous, null);
+            }
+        }
         public bool CanGetItemFromMapLocation(object location) => throw OutsideBed("map item sources");
         static NotSupportedException OutsideBed(string branch) => new NotSupportedException("The selected home income queue does not consume " + branch + ".");
         public void Dispose()
         {
             if (disposed) return;
             disposed = true;
+            profileSubscription?.Dispose();
+            observedCounts.Clear();
             if (panel) { panel.gameObject.SetActive(false); Object.Destroy(panel.gameObject); }
             foreach (var icon in iconScopes.Keys.ToArray()) RecycleIcon(icon);
             panel = null; OnWindowOpened = null; OnItemCountUpdate = null;
