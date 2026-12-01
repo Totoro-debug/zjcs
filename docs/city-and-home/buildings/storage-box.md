@@ -26,4 +26,6 @@
 
 武器架读取角色外观，不另存或复制装备。外观控制器通过共用 Spine 适配层使用原始骨骼、皮肤、动画与材质；纹理 GUID 映射到本地资源，沿用原始按需请求和引用释放。
 
+家园武器资源及本地外观目录统一使用 `911_156995` 对应 APK 和资源，来源见[武器资源清单](../../../assets/reference/home-weapon-parts-source-manifest.json)。保留原有预制体引用和官方皮肤配置。
+
 新版外观图集沿[官方 Atlas 代理](../../../assets/reference/current-appearance-atlas-runtime-source-manifest.json)按原始 GUID 懒加载并转发图集、材质和清理操作，共用资源代理的缓存及场景作用域。单机适配显式绑定对应的本地图集。

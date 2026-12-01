@@ -568,4 +568,9 @@ unity/Assets/Official/Skills/DetailWidgets/Converted/*.asset filter=lfs diff=lfs
 unity/Assets/Official/**/CurrentImages/*.texture2d.asset filter=lfs diff=lfs merge=lfs -text
 # Native Cooking TextureImporter metadata uses empty serialized YAML fields.
 unity/Assets/Game/Resources/Cooking/Sprites/*.meta whitespace=cr-at-eol,-blank-at-eol
+# Current Home weapon closures preserve original atlas and generated payload bytes.
+unity/Assets/Official/Home/WeaponParts/** -text whitespace=cr-at-eol,-blank-at-eol
+unity/Assets/Official/Home/WeaponParts.meta -text whitespace=cr-at-eol,-blank-at-eol
+unity/Assets/Official/Home/WeaponParts/Converted/*.asset filter=lfs diff=lfs merge=lfs -text
+unity/Assets/Official/Home/WeaponParts/Resources/Home/WeaponTextures/*.asset filter=lfs diff=lfs merge=lfs -text
 assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json filter=lfs diff=lfs merge=lfs -text
