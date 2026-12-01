@@ -52,6 +52,8 @@
 
 [独立原生对象的当前绑定](current-inline-native-objects-source-manifest.json)覆盖完整对象字节相同、无非空对象引用及外部流载荷的既有网格和着色器；保留原转换文件、GUID 和元数据。带依赖或内容变化的对象不纳入该绑定。
 
+[既有着色器的当前程序替换](current-retained-shader-programs-source-manifest.json)另覆盖该范围中内容变化、程序容器格式一致的着色器；保持名称、通道数与元数据，构建过滤配置同步到当前完整程序组合。
+
 [怪物动画](battle-animation/current-monster-animator-assets-source-manifest.json)与[泽之国道具动画](official-map/current-map13-prop-animators-source-manifest.json)的当前绑定按原生对象完整载荷比较，并核对既有派生输出。相同字节直接沿用原加载身份；这些绑定的范围仅以清单输出和逐对象来源为准。
 
 [既有原生动画的当前来源](current-native-animation-assets-source-manifest.json)核对完整官方对象及本地引用，变化片段仅导出已有对象并保留序列化版本、名称、GUID 和路径。场景内编号重排须仅调整已解析引用即可重建完整历史对象哈希，并记录当前引用身份。曲线路径由当前 Animator、控制器到该片段的实际引用及子层级的 CRC32 对应关系恢复；SDK 脚本和已声明的项目脚本分别核对类型与 GUID，其他依赖继续单独迁移。
