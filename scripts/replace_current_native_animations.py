@@ -20,10 +20,17 @@ def sha(raw):
 def candidates(value):
     if isinstance(value, dict):
         native = value.get('native', {})
+        if not native:
+            native = value.get('native_source', value.get('native_path', {}))
+        if isinstance(native, str):
+            native = dict(path=native)
         if isinstance(native, dict) and native.get('path', '').endswith('.anim'):
-            for output in value.get('outputs', []):
+            outputs = value.get('outputs', [])
+            if isinstance(outputs, dict):
+                outputs = [dict(path=path, sha256=digest) for path, digest in outputs.items()]
+            for output in outputs:
                 if isinstance(output, dict) and output.get('path', '').endswith('.anim'):
-                    yield value, output
+                    yield dict(value, native=native), output
         for child in value.values():
             if isinstance(child, (dict, list)):
                 yield from candidates(child)
