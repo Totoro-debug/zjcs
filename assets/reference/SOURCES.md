@@ -72,6 +72,8 @@
 
 [既有后处理程序的当前绑定](current-pipeline-shader-programs-source-manifest.json)仅沿用已经过引擎源码等价确认、且当前属性、所选通道状态及完整程序均未变化的 HLSL。其他子着色器新增的程序不扩大原有使用范围。
 
+[武器层级记录的当前绑定](current-weapon-hierarchy-records-source-manifest.json)逐项核对完整原生对象及当前程序集解码字段，只更新内容未变记录的来源；运行字段、层级顺序和加载键保持原值。该范围仅覆盖层级数据，变化层级及原生预制体、材质等依赖另行迁移。
+
 [与当前完整转换一致的着色器](current-cached-shader-payloads-source-manifest.json)按完整 Windows 输出核对程序与 ShaderLab 声明，源对象引用对应当前转换输入；依赖素材保留各自来源。该批网格与着色器的[逐项来源索引](current-inline-native-objects-coverage-source-manifest.json)连接上述分批凭据，范围限于原有选择。
 
 [怪物动画](battle-animation/current-monster-animator-assets-source-manifest.json)与[泽之国道具动画](official-map/current-map13-prop-animators-source-manifest.json)的当前绑定按原生对象完整载荷比较，并核对既有派生输出。相同字节直接沿用原加载身份；这些绑定的范围仅以清单输出和逐对象来源为准。

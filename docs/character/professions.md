@@ -12,6 +12,8 @@
 
 既有武器高、低清原生贴图使用固定来源，保留原有 GUID、加载路径、对象编号及纹理格式；来源见[武器贴图绑定](../../assets/reference/battle-animation/current-weapon-texture-assets-source-manifest.json)与[重新分包条目的补充绑定](../../assets/reference/battle-animation/current-weapon-relocated-textures-source-manifest.json)。此范围仅覆盖已接入的贴图，不表示武器骨骼、动画或其他外观资源已全部替换。
 
+武器层级数据在完整对象和当前程序集解码字段均相同时更新来源记录，保留运行字段、节点顺序及加载键；范围见[层级记录绑定](../../assets/reference/current-weapon-hierarchy-records-source-manifest.json)。内容变化的层级与其预制体、材质等实际依赖一并迁移。
+
 职业角色的主纹理、染色纹理及武器占位纹理沿用安装时的序列化布局并接入当前来源，具体范围见[职业纹理绑定](../../assets/reference/current-version-layout-texture-assets-source-manifest.json)。
 
 既有角色场景动画片段使用当前来源，保留原有 GUID、加载路径、序列化格式及官方循环标志；见[动画片段来源](../../assets/reference/battle-animation/current-native-animations-source-manifest.json)。片段来源绑定不表示角色骨骼、控制器和所有演出已全部迁移。
