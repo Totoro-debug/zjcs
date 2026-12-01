@@ -30,7 +30,7 @@ using Zjcs.Offline.State;
 using Object=UnityEngine.Object;
 
 [InitializeOnLoad]
-public static class HomeCurrencyWindowsNativeValidation
+public static partial class HomeCurrencyWindowsNativeValidation
 {
     const string Key="Zjcs.HomeCurrencyWindowsNativeValidation";
     static HomeCurrencyWindowsNativeValidation()
@@ -54,15 +54,18 @@ public static class HomeCurrencyWindowsNativeValidation
         SessionState.SetBool(Key+".WindowContentOnly",contentOnly);
         SessionState.SetBool(Key,true);SessionState.SetFloat(Key+".Deadline",(float)EditorApplication.timeSinceStartup+180);EditorApplication.EnterPlaymode();
     }
+    static partial void AdditionalResult(ref string message);
     public static void Finish(Exception error)
     {
+        string additionalResult=null;AdditionalResult(ref additionalResult);
         SessionState.SetBool(Key,false);if(error!=null)Debug.LogException(error);
+        else if(additionalResult!=null)Debug.Log(additionalResult);
         else if(WindowContentOnly)Debug.Log("HOME_WINDOW_CONTENT_RUNTIME_PASSED: original popup and item-icon content; shared bindings and source fonts before Awake, inactive return, ownership checks, failed-injection cleanup and closing/disposal lifetime. Task ownership and Player acceptance remain required.");
         else Debug.Log("HOME_CURRENCY_WINDOWS_NATIVE_PASSED: complete original windows and pointer input; real-profile money quick-buy/exchange, original count observers, disk restoration, replay/overdraw rejection and disk-failure rollback; popup clips and subscription disposal. Other quick-buy entries, award/secondary-window presentation ports remain controlled; production HUD and Player remain pending.");
         EditorApplication.Exit(error==null?0:1);
     }
 }
-public sealed class HomeCurrencyWindowsNativeRunner:MonoBehaviour,IHomeCurrencyWindowServices,IHomeCurrencyWindowPlayer,
+public sealed partial class HomeCurrencyWindowsNativeRunner:MonoBehaviour,IHomeCurrencyWindowServices,IHomeCurrencyWindowPlayer,
     IProfessionItemIconContext,IProfessionItemColors,IProfessionItemPlayer,IHomeCountColors,IWorldWindowBlurManager,IPlayerItemUIHost,IOfflineHomeCurrencyWindowPresentation
 {
     Camera cameraUi;RenderTexture target;Canvas canvas;EventSystem events;Vector2 pointer;int errors,sounds,borrowedIcons,subscribers,details;
@@ -88,6 +91,7 @@ public sealed class HomeCurrencyWindowsNativeRunner:MonoBehaviour,IHomeCurrencyW
         while(steps.Count>0){bool next;object current=null;try{next=steps.Peek().MoveNext();if(next)current=steps.Peek().Current;}catch(Exception e){HomeCurrencyWindowsNativeValidation.Finish(e);yield break;}if(!next){steps.Pop();continue;}if(current is IEnumerator nested){steps.Push(nested);continue;}yield return current;}
         HomeCurrencyWindowsNativeValidation.Finish(null);
     }
+    partial void SelectAdditionalExercise(ref IEnumerator exercise);
     IEnumerator CheckWindowContent()
     {
         var owner=windows.Popup(assets.quickBuyPrefab,assets.Text,_=>{},root=>root.GetComponent<QuickBuyDialog>().Init(1));
@@ -157,6 +161,8 @@ public sealed class HomeCurrencyWindowsNativeRunner:MonoBehaviour,IHomeCurrencyW
             BlurManager=this,Fonts=fonts,Screen=screen,Icons=this,PostSound=Post},this,assets);
         windows.WindowOpened+=root=>{foreach(var touch in root.GetComponentsInChildren<LongTouch>(true))touch.PointerPositionOverride=()=>pointer;};
         windows.WindowClosed+=root=>{if(root==active)active=null;};
+        IEnumerator additionalExercise=null;SelectAdditionalExercise(ref additionalExercise);
+        if(additionalExercise!=null){yield return additionalExercise;Require(errors==0,"native additional window produced no runtime errors");windows.Dispose();yield return null;yield break;}
         if(HomeCurrencyWindowsNativeValidation.WindowContentOnly){yield return CheckWindowContent();Require(errors==0,"native window content produced no runtime errors");windows.Dispose();yield return null;yield break;}
         var info=assets.QuickBuy(1);Require(info.PriceList.SequenceEqual(new long[]{30,50,100})&&info.PriceBuyCount.SequenceEqual(new long[]{5,5,-1}),"selected official price tiers");
         Require(info.GetPrice(4,3,out var price)&&price==130,"price crosses original tiers");Require(info.GetMaxBuyCount(0,500)==11,"original multi-tier affordable count");
