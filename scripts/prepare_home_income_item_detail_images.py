@@ -22,6 +22,18 @@ class IncomeDetailImagesBinding(PartnerCardBinding):
         self.script_guids, self.original_refs = set(), {}
 
     def asset_guid(self, source_guid):
+        obj = self.objects.get(source_guid)
+        previous = self.previous.get('objects', {}).get(identity(obj)) if obj is not None else None
+        if previous is not None:
+            if previous['original_sha256'] != sha(obj.get_raw_data()) or previous['type'] != obj.type.name:
+                raise ValueError('The installed income image has a different original object')
+            target = DEST / previous['output']
+            for path in (target, Path(str(target) + '.meta')):
+                if sha(path.read_bytes()) != self.previous['outputs'][path.relative_to(ROOT).as_posix()]:
+                    raise ValueError('Preserve changed installed income image: ' + str(path))
+            if guid(Path(str(target) + '.meta')) != previous['guid']:
+                raise ValueError('The installed income image GUID differs')
+            return previous['guid']
         return hashlib.md5(('zjcs:home-income-detail-images:' + source_guid).encode()).hexdigest()
 
     def load(self, source_guid):
@@ -50,6 +62,9 @@ class IncomeDetailImagesBinding(PartnerCardBinding):
         return super().load(source_guid)
 
     def build_images(self):
+        self.previous = json.loads(RECEIPT.read_bytes()) if RECEIPT.is_file() else {}
+        if self.previous and self.previous['manifest'] != self.recovery.apk.version:
+            raise ValueError('Preserve income image identities from a different official source')
         self.shared = json.loads(SHARED_RECEIPT.read_bytes())
         if self.shared['manifest'] != self.recovery.apk.version:
             raise ValueError('Income and shared detail images must use the same official input')
@@ -80,15 +95,12 @@ class IncomeDetailImagesBinding(PartnerCardBinding):
 
 
 def install():
-    shared = json.loads(SHARED_RECEIPT.read_bytes())
-    native_receipt, = [path for path in shared['inputs'] if path.endswith('/native-export-source-manifest.json')]
-    native_receipt = ROOT / native_receipt
-    if sha(native_receipt.read_bytes()) != shared['inputs'][native_receipt.relative_to(ROOT).as_posix()]:
-        raise ValueError('The shared native image cache receipt changed')
-    cache = native_receipt.parent
-    recovery = PartnerNativeRecovery(native_cache=cache, export_name='native-export', bundle=BUNDLE)
+    recovery = PartnerNativeRecovery(bundle=BUNDLE)
     try:
-        binding = IncomeDetailImagesBinding(validation_directory(), recovery=recovery)
+        # The current export is a checkpoint. Each consumed sprite, dependency
+        # and metadata file is checked against its recorded output hash;
+        # borrowing a texture additionally requires identical original bytes.
+        binding = IncomeDetailImagesBinding(validation_directory(), recovery=recovery, allow_checkpoint=True)
         folder, outputs, catalog_folder, catalog_outputs = binding.build_images()
         prior = json.loads(RECEIPT.read_bytes()).get('outputs', {}) if RECEIPT.is_file() else {}
         installed = install_staged_assets(binding.work, folder, outputs, DEST, 'home-income-detail-images', previous_outputs=prior)
