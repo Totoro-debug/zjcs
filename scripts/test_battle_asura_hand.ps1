@@ -21,7 +21,7 @@ $taskCatalog.ApplySkillRulePack([IO.File]::ReadAllText($taskPack),$taskSource.ou
 [BattleAsuraHandHarness]::Run($taskCatalog, $taskFormula, $taskItems)
 
 # Compile the official method verbatim, independently of the migrated formula.
-$taskOriginal = [IO.File]::ReadAllText((Join-Path $taskRoot '.tools/source-packages/current/911_156995/official-code/common-source/Common/BattleFormulaHandler.cs'))
+$taskOriginal = [IO.File]::ReadAllText((Join-Path $taskRoot '.tools/source-packages/current/official-code/common-source/Common/BattleFormulaHandler.cs'))
 $taskStart = $taskOriginal.IndexOf('public long CalcTrueDamage(')
 if ($taskStart -lt 0) { throw 'Official breaking shield formula is missing.' }
 $taskOpen = $taskOriginal.IndexOf('{', $taskStart)

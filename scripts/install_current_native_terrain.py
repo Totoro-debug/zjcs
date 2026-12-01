@@ -73,7 +73,7 @@ def install(work):
             outputs.append(dict(path=entry['path'], sha256=plan['outputs'][relative],
                                 meta_sha256=plan['outputs'][relative + '.meta']))
         exported = []
-        native_prefix = '.tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/'
+        native_prefix = '.tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/'
         for entry in previous['exported_inputs']:
             name = native_prefix + entry['path']
             if name in plan['native_inputs']:

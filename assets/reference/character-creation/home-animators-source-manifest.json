@@ -1,13 +1,13 @@
 {
   "manifest": "911_156995",
   "sources": {
-    ".tools/source-packages/current/911_156995/code-manifest.json": "a47317188c8d1f947b56ff1af73b4cd811a079860799915cf9103603afc200e9",
-    ".tools/source-packages/current/911_156995/client-decompilation-manifest.json": "d18ccfe361df375cbea9f8e44a40f67e76bf0b0af3e49533376b21d6aa95e9d5",
-    ".tools/source-packages/current/911_156995/official-code/client-source/AppearanceSystem.Runtime/AppearanceAddressUtils.cs": "97d0805f9ab9c32bddbbd4cee9321acae6653441c512f539b52c1320ec95be22",
-    ".tools/source-packages/current/911_156995/official-code/client-source/AppearanceSystem.Runtime/AppearanceUtils.cs": "a1e99b4f9f8f12be6bcdd61a944b0a3e511cd7acb60b99097186669e68ca81e0",
-    ".tools/source-packages/current/911_156995/official-code/client-source/AppearanceSystem/PlayerAnimatorAppearance.cs": "178f3f5496a25dc8bc552de29ce6233a940f334deab4e72ecb2ac0fdba76eb1d",
-    ".tools/source-packages/current/911_156995/official-code/client-source/Home/HomePlayerBehaviour.cs": "bbe5af5f70f8ca56a52e07a5fd75b3b5fc8e2db871b536aa46efa4f4193e63f4",
-    ".tools/source-packages/current/911_156995/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/code-manifest.json": "a47317188c8d1f947b56ff1af73b4cd811a079860799915cf9103603afc200e9",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "d18ccfe361df375cbea9f8e44a40f67e76bf0b0af3e49533376b21d6aa95e9d5",
+    ".tools/source-packages/current/official-code/client-source/AppearanceSystem.Runtime/AppearanceAddressUtils.cs": "97d0805f9ab9c32bddbbd4cee9321acae6653441c512f539b52c1320ec95be22",
+    ".tools/source-packages/current/official-code/client-source/AppearanceSystem.Runtime/AppearanceUtils.cs": "a1e99b4f9f8f12be6bcdd61a944b0a3e511cd7acb60b99097186669e68ca81e0",
+    ".tools/source-packages/current/official-code/client-source/AppearanceSystem/PlayerAnimatorAppearance.cs": "178f3f5496a25dc8bc552de29ce6233a940f334deab4e72ecb2ac0fdba76eb1d",
+    ".tools/source-packages/current/official-code/client-source/Home/HomePlayerBehaviour.cs": "bbe5af5f70f8ca56a52e07a5fd75b3b5fc8e2db871b536aa46efa4f4193e63f4",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
     "scripts/prepare_home_animators.py": "52738f4e732714f5c92efe48d17748ba12e1cea47c5c1e84895a46964f0b9e69",
     "scripts/prepare_battle_game_animators.py": "68ffa1f9bfcec17d4293588b66cec1d085edb903f103ad5a3d884e0f3cc16d53",
     "unity/Assets/Game/Resources/Home/forced-story-actions.json": "33be3a1f34e1bc141b44d81bf3f703e2df15d0925a70aa6bfc6f4f80202358c6",
@@ -16,7 +16,7 @@
     "assets/reference/home-decoration-actor-actions-source-manifest.json": "1a2d43a189d215cf3c852e166f9eb203931bfa7ec5d83dc14ce86080731fde25"
   },
   "native_receipt": {
-    "path": ".tools/source-packages/current/911_156995/native-conversion/native-export-source-manifest.json",
+    "path": ".tools/source-packages/current/native-conversion/native-export-source-manifest.json",
     "sha256": "088c5b1f776f1a588b80aa3faf9f1eddf0122b42225ceaac623876d213149dd9"
   },
   "native_export_completed": false,
@@ -67,7 +67,7 @@
   },
   "objects": [
     {
-      "native": ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Character/Model/Anim/Home/Female_Home_Fashi_Controller.overrideController",
+      "native": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Character/Model/Anim/Home/Female_Home_Fashi_Controller.overrideController",
       "native_sha256": "c04c278b7a25775c92b127494b1377fd1e00ee17fb49c22c4465948c4f3c1b75",
       "source": {
         "bundle": "defaultpackage_assets_appearanceassets_character_model_anim_home.bundle",
@@ -86,7 +86,7 @@
       "name": "Female_Home_Fashi_Controller"
     },
     {
-      "native": ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Character/Model/Anim/Home/Female_Home_Zhanshi_Controller.overrideController",
+      "native": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Character/Model/Anim/Home/Female_Home_Zhanshi_Controller.overrideController",
       "native_sha256": "76a19d10595f62d1dc9fd69eb2a2d4c56bbd69cf12ee3033d6c4792b67cd0dfa",
       "source": {
         "bundle": "defaultpackage_assets_appearanceassets_character_model_anim_home.bundle",
@@ -105,7 +105,7 @@
       "name": "Female_Home_Zhanshi_Controller"
     },
     {
-      "native": ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Character/Model/Anim/Home/Home_Controller.controller",
+      "native": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Character/Model/Anim/Home/Home_Controller.controller",
       "native_sha256": "65cf3b1d1299a6e697c86ce5beb4f11dc9d78568fb25364bbb6801abcf654a58",
       "source": {
         "bundle": "defaultpackage_assets_appearanceassets_character_model_anim_home.bundle",
@@ -124,7 +124,7 @@
       "name": "Home_Controller"
     },
     {
-      "native": ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Character/Model/Anim/Home/HomeLoop.anim",
+      "native": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Character/Model/Anim/Home/HomeLoop.anim",
       "native_sha256": "e5c9bfcb2d6bdc87e7b981434b688bc85a7635daa31bc9759e548a0c15fd5f37",
       "source": {
         "bundle": "defaultpackage_assets_appearanceassets_character_model_anim_home.bundle",
@@ -143,7 +143,7 @@
       "name": "HomeLoop"
     },
     {
-      "native": ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Character/Model/Anim/Home/HomeOnce.anim",
+      "native": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Character/Model/Anim/Home/HomeOnce.anim",
       "native_sha256": "3cb6cb0ba958fad2ca4db1f9ef02713da38898aa0ed5270b4f394a2656737649",
       "source": {
         "bundle": "defaultpackage_assets_appearanceassets_character_model_anim_home.bundle",
@@ -162,7 +162,7 @@
       "name": "HomeOnce"
     },
     {
-      "native": ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Character/Model/Anim/Home/Male_Home_Fashi_Controller.overrideController",
+      "native": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Character/Model/Anim/Home/Male_Home_Fashi_Controller.overrideController",
       "native_sha256": "112df76751651047663e91d1e514b7522a5448966d159bf74bb40d3961d3ca48",
       "source": {
         "bundle": "defaultpackage_assets_appearanceassets_character_model_anim_home.bundle",
@@ -181,7 +181,7 @@
       "name": "Male_Home_Fashi_Controller"
     },
     {
-      "native": ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Character/Model/Anim/Home/Male_Home_Zhanshi_Controller.overrideController",
+      "native": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Character/Model/Anim/Home/Male_Home_Zhanshi_Controller.overrideController",
       "native_sha256": "7c98d74fd83236eb18f82705d19e1588c2c67c93789295dfef09cb015c1851be",
       "source": {
         "bundle": "defaultpackage_assets_appearanceassets_character_model_anim_home.bundle",
@@ -200,7 +200,7 @@
       "name": "Male_Home_Zhanshi_Controller"
     },
     {
-      "native": ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Character/Model/Female_1/Anim/home_climbStairs_02.anim",
+      "native": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Character/Model/Female_1/Anim/home_climbStairs_02.anim",
       "native_sha256": "2a81ba2e1b9993f36f2527432820c00c654a1d0035ced5f5b73f074e14ce9c03",
       "source": {
         "bundle": "defaultpackage_assets_appearanceassets_character_model_female_1_anim.bundle",
@@ -217,7 +217,7 @@
       "name": "home/climbStairs_02"
     },
     {
-      "native": ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Character/Model/Male_1/Anim/home_climbStairs_01.anim",
+      "native": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Character/Model/Male_1/Anim/home_climbStairs_01.anim",
       "native_sha256": "5891cfa6fcb674a05be4d733aee82ed5ce399491455647cbb4eb434122f46667",
       "source": {
         "bundle": "defaultpackage_assets_appearanceassets_character_model_male_1_anim.bundle",
@@ -234,7 +234,7 @@
       "name": "home/climbStairs_01"
     },
     {
-      "native": ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Character/Model/Male_1/Anim/home_climbStairs_02.anim",
+      "native": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Character/Model/Male_1/Anim/home_climbStairs_02.anim",
       "native_sha256": "0668566c4d0fb09843f766df1ee0109da5908b516962e7288e5664336075e919",
       "source": {
         "bundle": "defaultpackage_assets_appearanceassets_character_model_male_1_anim.bundle",
@@ -251,7 +251,7 @@
       "name": "home/climbStairs_02"
     },
     {
-      "native": ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Character/Model/Male_1/Anim/home_idle_01.anim",
+      "native": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Character/Model/Male_1/Anim/home_idle_01.anim",
       "native_sha256": "391b26881d3fbe3bd650b7e35d190e136d41473ee26b51c6569880e611ca69cd",
       "source": {
         "bundle": "defaultpackage_assets_appearanceassets_character_model_male_1_anim.bundle",
@@ -268,7 +268,7 @@
       "name": "home/idle_01"
     },
     {
-      "native": ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Character/Model/Male_1/Anim/home_wakeUp_01.anim",
+      "native": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Character/Model/Male_1/Anim/home_wakeUp_01.anim",
       "native_sha256": "348c93c1940524c635d64c19c2cfcbd1764d3ab5d4f01a67fd19d1bd2a63aa23",
       "source": {
         "bundle": "defaultpackage_assets_appearanceassets_character_model_male_1_anim.bundle",
@@ -285,7 +285,7 @@
       "name": "home/wakeUp_01"
     },
     {
-      "native": ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Character/Model/Male_1/Anim/home_wakeUp_02.anim",
+      "native": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Character/Model/Male_1/Anim/home_wakeUp_02.anim",
       "native_sha256": "d8ff4507961060d2c783a518586df51dbf51d75ccf68867141de31a35fb1d16a",
       "source": {
         "bundle": "defaultpackage_assets_appearanceassets_character_model_male_1_anim.bundle",
@@ -302,7 +302,7 @@
       "name": "home/wakeUp_02"
     },
     {
-      "native": ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Character/Model/Male_1/Anim/home_walk_01.anim",
+      "native": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Character/Model/Male_1/Anim/home_walk_01.anim",
       "native_sha256": "ddc8770126e12118dbbd2ec8519e6d3ab2446d51e213b0448732c19c12e49ca7",
       "source": {
         "bundle": "defaultpackage_assets_appearanceassets_character_model_male_1_anim.bundle",

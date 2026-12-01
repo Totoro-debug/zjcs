@@ -54,7 +54,7 @@ def build():
         assert all(token not in text for token in ('Parsers.', 'MeManager.', 'WindowManager.', 'MoneyUtils.'))
         emit(name,text)
     factory = read('PlayerItemUIHandlerFactory')
-    current_factory=ROOT/'.tools/source-packages/current/911_156995/official-code/client-source/PlayerItemUIHandlerFactory.cs'
+    current_factory=ROOT/'.tools/source-packages/current/official-code/client-source/PlayerItemUIHandlerFactory.cs'
     inputs[current_factory.relative_to(ROOT).as_posix()]=sha(current_factory)
     current_text=current_factory.read_text('utf-8-sig').replace('\r\n','\n')
     assert 'case PlayerItemType.SandsOfTime:' not in current_text and 'default:\n\t\t\treturn new PlayerDefaultItemUIHandler(playerItemUIItemIdProvider.ItemId);' in current_text

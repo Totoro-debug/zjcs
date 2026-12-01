@@ -10,7 +10,7 @@ def match(work):
     assert marker['format']==1 and Path(marker['repository']).resolve()==ROOT
 
     graph=json.loads((work/'current-terrain-original-graph.json').read_bytes());objects=graph['objects']
-    native=ROOT/'.tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets'
+    native=ROOT/'.tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets'
     def sprite_key(fields):
         words,second=fields['m_RenderDataKey']
         return (''.join(f'{words[f"data[{i}]"]:08x}'[::-1] for i in range(4)),str(second))

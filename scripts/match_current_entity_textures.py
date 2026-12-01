@@ -10,7 +10,7 @@ def match(work):
     marker=json.loads((work/'.zjcs-validation.json').read_bytes())
     assert marker['format']==1 and Path(marker['repository']).resolve()==ROOT
 
-    bank=json.loads((ROOT/'.tools/source-packages/current/911_156995/native-conversion/all-assets/windows-textures/source-manifest.json').read_bytes())
+    bank=json.loads((ROOT/'.tools/source-packages/current/native-conversion/all-assets/windows-textures/source-manifest.json').read_bytes())
     available={row['source']['cab'].lower()+':'+row['source']['path_id']:row for row in bank['textures']}
     results={};targets={};aliases={};conflicts=[]
     for number in (13,14):

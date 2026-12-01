@@ -18,7 +18,7 @@ def prepare(work):
     proof = json.loads(receipt.read_bytes())
     assert proof['manifest'] == '911_156995'
     assets = ROOT / 'unity/Assets/Official/Combat/SkillGraphRuntime/Resources/Combat/SkillGraphs'
-    native = ROOT / '.tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets'
+    native = ROOT / '.tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets'
     payloads = list(proof['outputs'])
     for row in proof.get('external_assets', []):
         payloads.extend([row['target'], row['target_meta']])

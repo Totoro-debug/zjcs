@@ -36,7 +36,7 @@ def adapt_duplicate_font_instances(text):
 
 
 def duplicate_font_adaptation():
-    source = ROOT / ".tools/source-packages/current/911_156995/official-code/framework-firstpass-source/FontAssetFontService.cs"
+    source = ROOT / ".tools/source-packages/current/official-code/framework-firstpass-source/FontAssetFontService.cs"
     manifest = json.loads((ROOT / "assets/reference/profession-ui/font-service-source-manifest.json").read_bytes())
     original = next(port["source"] for port in manifest["ports"] if port["source"]["path"].endswith("/FontAssetFontService.cs"))
     if record(source)["sha256"] != original["sha256"]:

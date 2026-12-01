@@ -966,10 +966,10 @@
     "scripts/prepare_current_partner_native.py": "8e7b7f8aa20d1560fada4147ec290308f1a52522e0cdf77bcdf8f0c262561aa0",
     "scripts/official_apk.py": "4525f07b1ff359fc52d7c33005833985e4210877bb41219ef03314fcf39571fb",
     "scripts/official_manifest.py": "1aae5bd86af587511466e17308719c2e6b356be4117942809c7e6ba89e2d7399",
-    ".tools/source-packages/current/911_156995/native-conversion/native-export-source-manifest.json": "088c5b1f776f1a588b80aa3faf9f1eddf0122b42225ceaac623876d213149dd9",
-    ".tools/source-packages/current/911_156995/native-conversion/all-assets/windows-textures/source-manifest.json": "824cbce0b14a01f988f8307e213d88dc8c0f97879abe7a85ca96e9057b0cac52",
-    ".tools/source-packages/current/911_156995/native-conversion/all-assets/windows-shaders/source-manifest.json": "4089ae3dd571fc347e62a7c04de33efa58d45b8a3f27210e266c76c2dae086e2",
-    ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/Materials/Spine/SkeletonGraphicDefault_0.mat": "59e5e7f9486aeb5f25344d1ecbef1d058c0571ebf10a54be0642989568388179"
+    ".tools/source-packages/current/native-conversion/native-export-source-manifest.json": "088c5b1f776f1a588b80aa3faf9f1eddf0122b42225ceaac623876d213149dd9",
+    ".tools/source-packages/current/native-conversion/all-assets/windows-textures/source-manifest.json": "824cbce0b14a01f988f8307e213d88dc8c0f97879abe7a85ca96e9057b0cac52",
+    ".tools/source-packages/current/native-conversion/all-assets/windows-shaders/source-manifest.json": "4089ae3dd571fc347e62a7c04de33efa58d45b8a3f27210e266c76c2dae086e2",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Materials/Spine/SkeletonGraphicDefault_0.mat": "59e5e7f9486aeb5f25344d1ecbef1d058c0571ebf10a54be0642989568388179"
   },
   "windows_dependencies": {
     "cab-1459ea81a9c46f791d23980752a1d57a:-2134980323444458201": {
@@ -1067,7 +1067,7 @@
       },
       "type": "Material",
       "original_sha256": "cf51da2b35b9e3be98a079d9ddccbf764db2d7831fa613645113fad431dbc216",
-      "native_path": ".tools/source-packages/current/911_156995/native-conversion/native-export/ExportedProject/Assets/Materials/Spine/SkeletonGraphicDefault_0.mat",
+      "native_path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Materials/Spine/SkeletonGraphicDefault_0.mat",
       "output": "Materials/Spine/SkeletonGraphicDefault_0.mat",
       "guid": "37dd70830ff31358ffa62333390b6662",
       "geometry": null
@@ -1566,11 +1566,11 @@
   "scope": "Current APK-first settlement chest skeletons, full Windows textures, renderer material and original grade/row catalog installed at generic paths. All current animations were compared with the original SDK; actual local actor sequences and eight rendered states passed. Complete result-window and reward-effect migration remain separate.",
   "original_code": [
     {
-      "path": ".tools/source-packages/current/911_156995/official-code/client-source/DailyDungeonChestUI.cs",
+      "path": ".tools/source-packages/current/official-code/client-source/DailyDungeonChestUI.cs",
       "sha256": "0b21ffd7e0a9a74df84beb2a870c630f4678a1aead14c117a0343623f42c8a37"
     },
     {
-      "path": ".tools/source-packages/current/911_156995/official-code/client-source/AppearanceSystem/SkeletonGraphicAnimSequence.cs",
+      "path": ".tools/source-packages/current/official-code/client-source/AppearanceSystem/SkeletonGraphicAnimSequence.cs",
       "sha256": "0f30e07c0c3400b9ef8b833d02bcddb7cac9d14f3edfab4fc816691c5b456a27"
     }
   ],
