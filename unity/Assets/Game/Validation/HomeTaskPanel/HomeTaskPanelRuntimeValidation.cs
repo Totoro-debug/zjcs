@@ -281,5 +281,7 @@ public sealed partial class HomeTaskPanelValidationDriver : MonoBehaviour
         while (lists.MoveNext()) yield return lists.Current;
         var rows = CheckRows();
         while (rows.MoveNext()) yield return rows.Current;
+        var widgets = CheckWidgets();
+        while (widgets.MoveNext()) yield return widgets.Current;
     }
 }
