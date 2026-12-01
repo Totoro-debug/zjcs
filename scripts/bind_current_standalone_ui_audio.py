@@ -17,13 +17,29 @@ def bind(work):
         raise ValueError('Use an isolated validation directory')
     decoded, packages, modules, outputs = {}, {}, [], []
     with OfficialBundleReader() as reader:
-        for name in ('profession-ui/windows-audio', 'official-map/map12-ui-audio'):
+        for name in ('profession-ui/windows-audio', 'official-map/map12-ui-audio',
+                     'official-map/map12-team-target-audio', 'npc-assistance/roadblock-supplements'):
             receipt = ROOT / ('assets/reference/' + name + '-source-manifest.json')
             raw = receipt.read_bytes()
             historical = json.loads(raw)
             expected = {row['path']: row['sha256'] for row in historical['outputs']}
             bindings = []
-            for event in historical['events']:
+            events = historical.get('events')
+            if name == 'official-map/map12-team-target-audio':
+                target_name, = [path for path in expected if path.endswith('.wav')]
+                events = [dict(historical, path=target_name,
+                               bank=dict(historical['bank'], package=historical['package']['name']))]
+            elif name == 'npc-assistance/roadblock-supplements':
+                events = []
+                for original in historical['audio']:
+                    bank_id, media_id = re.findall(r'\.\./(\d+)\.bnk .*?##(\d+)\.wem', original['graph'])[0]
+                    package_name, = [package for package, row in original['packages'].items()
+                        if any(bank['bankId'] == int(bank_id) for bank in row.get('banks', []))]
+                    target_name, = [path for path in expected if path.endswith('/' + original['event'] + '.wav')]
+                    events.append(dict(name=original['event'], event_id=original['eventId'],
+                        bank_id=int(bank_id), media_id=int(media_id), clip=target_name,
+                        bank=dict(package=package_name)))
+            for event in events:
                 event_id = event.get('event_id', event.get('id'))
                 bank_id = event.get('bank_id', event.get('bank', {}).get('id'))
                 media_id = event.get('media_id', event.get('media', {}).get('id'))
