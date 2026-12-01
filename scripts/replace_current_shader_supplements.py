@@ -43,7 +43,7 @@ def stage(work, destination=None):
                 for key in old['record_keys']:recorded=recorded[key]
                 if recorded!=old['original']:raise ValueError('Historical shader record changed')
             current=current_by_path[old['converted_path']]
-            if current['source']!=old['current']or not current['source']['input'].startswith('inputs/DefaultPackage/'):raise ValueError('Recover current shader input package')
+            if current['source']!=old['current']:raise ValueError('Recover current shader input identity')
             payload=(cache/current['path']).read_bytes()
             if sha(payload)!=current['sha256']or current['generator_sha256']!=converted['generator_sha256']:raise ValueError('Converted current shader changed')
             if old['receipt'] is None:
@@ -59,15 +59,22 @@ def stage(work, destination=None):
                 if isinstance(installed,list):installed={r['path']:r['sha256']for r in installed if isinstance(r,dict)and 'path'in r and 'sha256'in r}
                 if not matching_hash(raw,installed[path])or recorded['name']!=current['source']['name']:raise ValueError('Recorded native name/output mapping changed')
             elif old['method'].startswith('Explicit native source/output'):
-                installed=receipt['outputs']
+                installed=receipt.get('installed_output_sha256',receipt.get('outputs'))
+                if installed is None:installed=[receipt['output']]
                 if isinstance(installed,list):installed={r['path']:r['sha256']for r in installed}
                 if not matching_hash(raw,installed[path]):raise ValueError('Historical installed shader changed')
-                if str(recorded['source']['path_id'])!=current['source']['path_id']:raise ValueError('Explicit native object binding changed')
+                if str(recorded.get('source',recorded)['path_id'])!=current['source']['path_id']:raise ValueError('Explicit native object binding changed')
                 rule=old['binding_rule']
                 if rule=='recorded output':
-                    if recorded['output']!=path:raise ValueError('Native record names a different installed shader')
+                    if recorded.get('output',recorded.get('path'))!=path:raise ValueError('Native record names a different installed shader')
                 elif rule=='single shader':
                     if old['record_keys']!=['shader']:raise ValueError('Expected the single recorded shader')
+                elif rule=='sole installed shader':
+                    if [p for p in installed if p.endswith('.shader')]!=[path]:raise ValueError('Expected a single installed shader in the source catalog')
+                elif rule=='screen blur':
+                    if Path(path).name!=recorded['windows_shader']or not matching_hash(raw,recorded['windows_sha256']):raise ValueError('Blur conversion names a different installed shader')
+                elif rule=='single shader input':
+                    if old['record_keys']!=['input']or receipt['output']['path']!=path:raise ValueError('Expected the single recorded shader input/output')
                 elif rule=='map14 root fog':
                     expected='Zjcs/Official/World/Map14/RootFog/'+recorded['name'].rsplit('/',1)[-1]
                     if re.search(rb'\bShader\s+"([^"\r\n]+)"',raw)[1].decode()!=expected:raise ValueError('Root fog generator load-name binding changed')
@@ -76,8 +83,14 @@ def stage(work, destination=None):
                 if not matching_hash(raw,recorded)or re.search(rb'\bShader\s+"([^"\r\n]+)"',raw)[1].decode()!=current['source']['name']:raise ValueError('Declared native shader/output identity changed')
             for p in current['programs']:
                 if sha((cache/p['path']).read_bytes())!=p['sha256']:raise ValueError('Current native GPU source changed')
-            src=current['source'];bundle=src['input'].removeprefix('inputs/DefaultPackage/')
-            obj,=[o for o in apk.objects(bundle)if o.type.name=='Shader'and str(o.path_id)==src['path_id']and o.assets_file.name==src['cab']]
+            src=current['source']
+            if src['input'].startswith('inputs/DefaultPackage/'):
+                objects=apk.objects(src['input'].removeprefix('inputs/DefaultPackage/'))
+            elif src['input']=='inputs/data.unity3d':
+                apk.load_builtin('assets/bin/Data/data.unity3d')
+                objects=apk.env.get_cab(src['cab']).objects.values()
+            else:raise ValueError('Recover current shader input package')
+            obj,=[o for o in objects if o.type.name=='Shader'and str(o.path_id)==src['path_id']and o.assets_file.name==src['cab']]
             if sha(obj.get_raw_data())!=src['object_sha256']:raise ValueError('Current native shader differs from conversion')
             if not containers(raw)or containers(raw)!=containers(payload):
                 pending.append(dict(path=path,receipt=old['receipt'],reason='Program container format changed; separate validation required'));continue
@@ -91,10 +104,10 @@ def stage(work, destination=None):
             else:
                 payload,n=re.subn(rb'(?mi)^\s*Fallback\s+Off\s*$',b'',payload)
             if n!=1:raise ValueError('Current conversion lacks an explicit fallback declaration: '+path)
-            try:before,after=program_domains(raw),program_domains(payload)
+            try:after=program_domains(payload)
             except ValueError:
                 if selectors(raw)!=selectors(payload):raise ValueError('Fixed/mutually exclusive shader selectors changed')
-                before=after=None
+                after=None
             registered=re.findall(rb'\["'+re.escape(path.removeprefix('unity/').encode())+rb'"\] = (\d+),',index_before)
             sparse=after is not None and any(p[1]and len(p[2])<(1<<len(p[1]))for p in after)
             if after is not None and(registered or sparse):
