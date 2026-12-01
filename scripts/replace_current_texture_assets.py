@@ -17,6 +17,26 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
+def retain_editor_defaults(previous, payload):
+    """Retain only known zero-valued editor fields absent from player type trees."""
+    for field in (b'm_ImageContentsHash', b'm_VTOnly', b'm_AlphaIsTransparency'):
+        if re.search(rb'(?m)^  ' + field + rb':', payload):
+            continue
+        match = re.search(rb'(?m)^  ' + field + rb':[^\n]*(?:\n    [^\n]*)*\n?', previous)
+        if match is None:
+            continue
+        value = yaml.safe_load(match[0].decode('utf8'))[field.decode()]
+        expected = {'serializedVersion': 2, 'Hash': '0' * 32} if field == b'm_ImageContentsHash' else 0
+        # YAML interprets the all-zero hash as an integer in some exports.
+        if isinstance(value, dict) and value.get('Hash') == 0:
+            value['Hash'] = '0' * 32
+        if value != expected:
+            return payload
+        block = match[0].replace(b'\r\n', b'\n').rstrip(b'\n') + b'\n'
+        payload = payload.replace(b'  image data:', block + b'  image data:', 1)
+    return payload
+
+
 def replace(receipt_paths, work, destination, *, only_paths=None):
     work = work.resolve()
     if work == validation_root() or not work.is_relative_to(validation_root()):
@@ -122,6 +142,7 @@ def replace(receipt_paths, work, destination, *, only_paths=None):
             payload, count = re.subn(rb'(?m)^--- !u!28 &-?\d+', b'--- !u!28 &' + header[1], payload)
             if count != 1:
                 raise ValueError('Expected one converted Texture2D: ' + name)
+            payload = retain_editor_defaults(old, payload)
             if serialization_format(old) != serialization_format(payload):
                 pending.append(dict(path=name, reason='Serialization format changed; module validation required'))
                 continue
@@ -136,9 +157,12 @@ def replace(receipt_paths, work, destination, *, only_paths=None):
                         pixels_sha256=current['pixels_sha256'], cached_output=native,
                         relocated_catalog=relocated_catalog,
                         historical_receipt=receipt_path.relative_to(ROOT).as_posix())
-            if name in plans and plans[name] != plan:
-                raise ValueError('Conflicting texture plans: ' + name)
-            plans[name] = plan
+            if name in plans:
+                compare = lambda record: {key: value for key, value in record.items() if key != 'historical_receipt'}
+                if compare(plans[name]) != compare(plan):
+                    raise ValueError('Conflicting texture plans: ' + name)
+            else:
+                plans[name] = plan
             if len(plans) % 64 == 0:
                 print('Staged existing texture assets:', len(plans), flush=True)
     for name, digest in inputs.items():

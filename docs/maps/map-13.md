@@ -10,6 +10,8 @@
 
 实体纹理采用相同来源，保留完整 mip 链、原始采样设置及本地资源引用，见[实体纹理清单](../../assets/reference/official-map/map13-native-entity-textures-source-manifest.json)。
 
+部分既有场景、环境、旗帜与界面纹理按相同来源直接替换，保留原有序列化布局、GUID 与加载路径；具体范围见[纹理补充绑定](../../assets/reference/current-editor-texture-assets-source-manifest.json)的本地图输出，不代表其他原生资源已全部替换。
+
 ## 自定义实现
 
 - 通过山之国对应战斗碑后记录本图解锁。剧情跟随者去重保存，离开节点可清空，使用原官方模型。
