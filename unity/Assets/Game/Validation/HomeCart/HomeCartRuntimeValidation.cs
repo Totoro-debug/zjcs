@@ -327,11 +327,11 @@ public static class HomeCartRuntimeValidation
     private static void ClickUiToggle(Toggle toggle)
         => Zjcs.Validation.HomeCommon.HomeValidationInput.Click(toggle, Require);
 
-    private static IEnumerator WaitForDialogReady<T>(Action<T> onReady) where T : MonoBehaviour
+    private static IEnumerator WaitForDialogReady<T>(Action<T> onReady, float timeout = 120) where T : MonoBehaviour
     {
-        float deadline = Time.realtimeSinceStartup + 20f;
+        float deadline = Time.realtimeSinceStartup + timeout;
         T dialog = null;
-        while (Time.realtimeSinceStartup < deadline)
+        while (true)
         {
             dialog = Object.FindObjectOfType<T>();
             if (dialog != null && dialog.gameObject.activeInHierarchy)
@@ -339,6 +339,9 @@ public static class HomeCartRuntimeValidation
                 var wp = dialog.GetComponent<WorldPopupWindow>();
                 if (wp == null || wp.State == WorldPopupWindow.EState.Show) break;
             }
+            // A background render can span the deadline. Observe readiness on
+            // that frame before timing out, and never return an unready popup.
+            if (Time.realtimeSinceStartup >= deadline) { dialog = null; break; }
             yield return null;
         }
         yield return WaitFrames(2);
@@ -533,47 +536,61 @@ public static class HomeCartRuntimeValidation
             "The official floating XP award retains its authored click-through content");
         yield return Capture("income-xp-award.png");
         yield return CloseAllModals(home);
-        AddInventoryItem(home.Profile, 50500, 1, "income-detail-test:owned-equipment:" + Guid.NewGuid().ToString("N"));
-        Require(home.Profile.InventoryCount(50500) > 0, "Use an actually committed ordinary equipment reward for the detail presentation fixture");
+        var detailIds = new[] { 50500, 50400, 50501, 50600, 50700 };
+        foreach (int itemId in detailIds) {
+            AddInventoryItem(home.Profile, itemId, 1, "income-detail-test:owned-equipment:" + Guid.NewGuid().ToString("N"));
+            Require(home.Profile.InventoryCount(itemId) > 0, "Use a committed ordinary equipment reward for each original quality: " + itemId);
+        }
+        var nativeData = Newtonsoft.Json.Linq.JObject.Parse(Resources.Load<TextAsset>("Home/income-item-details").text);
+        var expectedTexts = nativeData["Texts"].ToDictionary(row => (string)row["Key"], row => (string)row["Value"]);
         inventory = Newtonsoft.Json.Linq.JArray.FromObject(home.Profile.Save.Player.Inventory).ToString();
         home.SetHangUpQuickReceiveState(EFurniture.Cart, false);
         FocusCart(home);
         uiPointer.ClickWorldPoint(home, FindTouchCollider(CartController(home)).bounds.center);
         FurnitureCartDialog cart = null;
-        yield return WaitForDialogReady<FurnitureCartDialog>(value => cart = value);
+        yield return WaitForDialogReady<FurnitureCartDialog>(value => cart = value, 120);
         Require(cart, "Open the actual Cart window before checking its reward details");
         var services = Field<OfflineHomeCartServices>(home.Hud.NativeCartWindows, "cartServices");
         var rewardCatalog = Field<OfflineHomeBedAwards>(services, "bedAwards");
-        home.Hud.NativeCartWindows.ShowAwardPanel(new List<AwardData> {
-            new AwardData { Catalog = rewardCatalog, AwardId = 50500, Amount = 1 } });
+        home.Hud.NativeCartWindows.ShowAwardPanel(detailIds.Select(itemId =>
+            new AwardData { Catalog = rewardCatalog, AwardId = itemId, Amount = 1 }).ToList());
         AwardPanel cartAwards = null;
-        yield return WaitForDialogReady<AwardPanel>(value => cartAwards = value);
+        yield return WaitForDialogReady<AwardPanel>(value => cartAwards = value, 120);
         Require(cartAwards, "The original Cart award panel presents the committed item without granting it");
         yield return Capture("income-cart-award.png");
-        var icon = cartAwards.GetComponentsInChildren<ItemIcon>(false).First(value => value.Button && value.Button.isActiveAndEnabled && value.Button.IsInteractable());
-        yield return Zjcs.Validation.HomeCommon.HomeValidationInput.WaitUntilClickable(icon.Button, Require);
-        Zjcs.Validation.HomeCommon.HomeValidationInput.ClickVisible(icon.Button, Require);
-        Zjcs.Official.ItemDetailUI.ItemDetailDialog detail = null;
-        yield return WaitForDialogReady<Zjcs.Official.ItemDetailUI.ItemDetailDialog>(value => detail = value);
-        Require(detail && detail.ItemInfo.ClassId == 50500, "Clicking the actual Cart award icon opens the original ordinary item-detail dialog");
-        Require(detail.NameText.Text != "item_50500_name" && detail.TypeText.Text != "ItemType.RandomReward", "Income detail name and type use original localized text");
-        Require(detail.ItemImage.sprite && detail.QualityBg.sprite && !detail.QualityText.Text.StartsWith("Quality.", StringComparison.Ordinal), "Income detail binds the native reward icon, quality background and quality text");
-        Require(detail.ItemCountGo.activeSelf == detail.ItemInfo.CanOverlap && !detail.ItemSourceObj.activeSelf,
-            "Original reward detail preserves its stack-count branch and verified empty source list");
-        Require(detail.GetComponent<WorldPopupWindow>().Canvas.sortingOrder > cartAwards.GetComponent<WorldPopupWindow>().Canvas.sortingOrder,
-            "Shared popup ordering places item details above the award window");
-        RequireVisibleDetail(detail.gameObject);
-        yield return Capture("income-cart-detail.png");
-        Require(home.Profile.Save.Player.Experience == experience
-            && Newtonsoft.Json.Linq.JArray.FromObject(home.Profile.Save.Player.Inventory).ToString() == inventory,
-            "Opening income details does not grant the award again or change inventory");
-        var mask = Object.FindObjectsOfType<WorldWindowMask>().Single(value => value.AttachWindow == detail.GetComponent<WorldPopupWindow>());
-        yield return Zjcs.Validation.HomeCommon.HomeValidationInput.WaitUntilClickable(mask.Button, Require);
-        Zjcs.Validation.HomeCommon.HomeValidationInput.ClickVisible(mask.Button, Require);
-        yield return WaitForDialogClosed<Zjcs.Official.ItemDetailUI.ItemDetailDialog>();
-        Require(!Object.FindObjectOfType<Zjcs.Official.ItemDetailUI.ItemDetailDialog>() && cartAwards && cartAwards.gameObject.activeInHierarchy,
-            "Native detail close animation completes and leaves the Cart award window open");
-        Require(home.Profile.Save.Player.Experience == experience, "Closing native income details preserves the committed experience count");
+        foreach (int itemId in detailIds) {
+            var icon = cartAwards.GetComponentsInChildren<ItemIcon>(false).Single(value => value.myInfo.ClassId == itemId && value.Button && value.Button.isActiveAndEnabled && value.Button.IsInteractable());
+            yield return Zjcs.Validation.HomeCommon.HomeValidationInput.WaitUntilClickable(icon.Button, Require);
+            Zjcs.Validation.HomeCommon.HomeValidationInput.ClickVisible(icon.Button, Require);
+            Zjcs.Official.ItemDetailUI.ItemDetailDialog detail = null;
+            yield return WaitForDialogReady<Zjcs.Official.ItemDetailUI.ItemDetailDialog>(value => detail = value, 120);
+            Require(detail && detail.ItemInfo.ClassId == itemId, "Clicking the actual Cart award icon opens the original ordinary item-detail dialog");
+            var expectedItem = nativeData["Items"].Single(row => (int)row["ClassId"] == itemId);
+            Require(detail.NameText.Text == expectedTexts[(string)expectedItem["NameKey"]]
+                && detail.TypeText.Text == expectedTexts[(string)expectedItem["TypeKey"]], "Income detail renders the exact original name and type: " + itemId);
+            Require(detail.ItemImage.sprite && detail.QualityBg.sprite
+                && detail.QualityText.Text == expectedTexts["Quality." + detail.ItemInfo.Quality],
+                "Income detail binds the native reward icon, quality background and exact quality text: " + itemId);
+            if (itemId == detailIds[0])
+                Require(new[] { 1, 1500, 41300, 41400, 42000, 42001, 42200 }.All(id => !rewardCatalog.IncomeDetails.CanOpen(id)),
+                    "Items with original sources remain gated until their full source owner is bound");
+            Require(detail.ItemCountGo.activeSelf == detail.ItemInfo.CanOverlap && !detail.ItemSourceObj.activeSelf,
+                "Original reward detail preserves its stack-count branch and verified empty source list");
+            Require(detail.GetComponent<WorldPopupWindow>().Canvas.sortingOrder > cartAwards.GetComponent<WorldPopupWindow>().Canvas.sortingOrder,
+                "Shared popup ordering places item details above the award window");
+            RequireVisibleDetail(detail.gameObject);
+            yield return Capture(itemId == 50500 ? "income-cart-detail.png" : "income-cart-detail-" + itemId + ".png");
+            Require(home.Profile.Save.Player.Experience == experience
+                && Newtonsoft.Json.Linq.JArray.FromObject(home.Profile.Save.Player.Inventory).ToString() == inventory,
+                "Opening income details does not grant the award again or change inventory");
+            var mask = Object.FindObjectsOfType<WorldWindowMask>().Single(value => value.AttachWindow == detail.GetComponent<WorldPopupWindow>());
+            yield return Zjcs.Validation.HomeCommon.HomeValidationInput.WaitUntilClickable(mask.Button, Require);
+            Zjcs.Validation.HomeCommon.HomeValidationInput.ClickVisible(mask.Button, Require);
+            yield return WaitForDialogClosed<Zjcs.Official.ItemDetailUI.ItemDetailDialog>();
+            Require(!Object.FindObjectOfType<Zjcs.Official.ItemDetailUI.ItemDetailDialog>() && cartAwards && cartAwards.gameObject.activeInHierarchy,
+                "Native detail close animation completes and leaves the Cart award window open");
+            Require(home.Profile.Save.Player.Experience == experience, "Closing native income details preserves the committed experience count");
+        }
         yield return CloseAllModals(home);
         home.Close(); home = null;
         yield return WaitFrames(3);

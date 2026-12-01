@@ -99,7 +99,11 @@ try {
         '12-cart-scene-collect-award.png',
         '13-cart-all-resources-unlocked.png')
     if ($DetailsFromSave) { $frames = @('probe-cart-detail.png','probe-cart-addition.png','13-cart-all-resources-unlocked.png') }
-    if ($IncomeDetails) { $frames = @('income-xp-award.png','income-cart-award.png','income-cart-detail.png') }
+    if ($IncomeDetails) {
+        $frames = @('income-xp-award.png','income-cart-award.png','income-cart-detail.png',
+            'income-cart-detail-50400.png','income-cart-detail-50501.png',
+            'income-cart-detail-50600.png','income-cart-detail-50700.png')
+    }
     $expectedScope = if ($IncomeDetails) { 'income-details' } elseif ($DetailsFromSave) { 'details' } else { 'all' }
     if ($result.scope -ne $expectedScope) { throw "Unexpected Cart validation scope: $($result.scope)" }
     foreach ($frame in $frames) {

@@ -38,6 +38,7 @@ namespace Zjcs.Presentation.Home
         [Serializable] private sealed class UiRules { public string manifest; public Palette global_colors; }
         private readonly Dictionary<int, Item> items;
         private readonly Dictionary<string, string> texts;
+        private readonly Dictionary<string, Sprite> extraImages;
         private readonly HashSet<int> sourceFree;
         private readonly Palette colors;
         private readonly WorldTextReplacer replacer;
@@ -60,6 +61,9 @@ namespace Zjcs.Presentation.Home
             this.fallbackText = fallbackText ?? throw new ArgumentNullException(nameof(fallbackText));
             this.sourceOwner = sourceOwner;
             Assets = OfficialPetItemDetailAssetCatalog.LoadDefault();
+            var imageCatalog = Resources.Load<Zjcs.Offline.ProfessionUI.OfflineProfessionImageCatalog>("Home/IncomeItemDetailImages");
+            if (!imageCatalog) throw new InvalidOperationException("Original ordinary income detail images are unbound.");
+            extraImages = imageCatalog.Entries.ToDictionary(row => row.Path, row => row.Asset as Sprite);
             var asset = Resources.Load<TextAsset>("Home/income-item-details");
             var data = asset ? JsonUtility.FromJson<Data>(asset.text) : null;
             var ui = JsonUtility.FromJson<UiRules>(Assets.Rules.text);
@@ -88,6 +92,7 @@ namespace Zjcs.Presentation.Home
         public Sprite LoadSprite(string address)
         {
             string path = address.StartsWith("Assets/", StringComparison.Ordinal) ? address : "Assets/Image/" + address;
+            if (extraImages.TryGetValue(path, out var sprite) && sprite) return sprite;
             var entry = Assets.Images.FirstOrDefault(row => row.path == path && row.asset is Sprite);
             if (entry != null) return (Sprite)entry.asset;
             using var operation = incomeImages.LoadAsset<Sprite>(path);

@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import subprocess
 
 from official_apk import Apk, ROOT
 from official_tables import Constructors
@@ -14,7 +15,8 @@ PAYLOAD = ROOT / 'unity/Assets/Game/Resources/Home/income-item-details.json'
 RECEIPT = ROOT / 'assets/reference/home-income-item-details-source-manifest.json'
 TABLES = ('hang_up', 'hang_up_reward', 'reward_rule', 'item', 'game_settings',
           'item_source', 'item_map_location', 'item_count_limit',
-          'trading_post_item', 'arena_season_limited_treasure', 'treasure')
+          'trading_post_item', 'arena_season_limited_treasure', 'treasure',
+          'quick_buy', 'item_merge', 'cooking', 'random_reward', 'treasure_gacha', 'profession_base')
 
 
 def digest(data):
@@ -25,7 +27,61 @@ def encode(value):
     return (json.dumps(value, ensure_ascii=False, separators=(',', ':'), allow_nan=False) + '\n').encode('utf8')
 
 
-def build():
+def source_free_items(tables, item_ids, settings, types):
+    """Prove absence using supersets; never treat a filtered source as absent."""
+    items = tables['item']
+    random_type = next(number for number, name in types.items() if name == 'RandomReward')
+    treasure_ids = {row['ClassId'] for row in tables['treasure']}
+    treasure_pieces = {row['TreasurePieceId'] for row in tables['treasure']}
+    profession_skills = {item for row in tables['profession_base'] for item in (row['Skills'] or [])}
+    random_outputs = set()
+    for row in tables['random_reward']:
+        selector = row['RandomItemRangeSelector']
+        if not selector:
+            # IdList takes precedence. Unioning both branches can only exclude
+            # more IDs from this proof, never hide a real source.
+            random_outputs.update(row['IdList'] or [])
+            item_types = set(row['ItemTypes'] or [])
+            random_outputs.update(item['ClassId'] for item in items if item['ItemType'] in item_types)
+        elif selector['_type'] == 'RandomItemRangeTreasureGachaSelector':
+            random_outputs.update(item for info in tables['treasure_gacha'] for item in (info['ChestGachaItems'] or []))
+            random_outputs.update(treasure_pieces)
+        elif selector['_type'] == 'RandomItemRangeProfessionSkillSelector':
+            random_outputs.update(profession_skills)
+            random_outputs.update(item + 2000 for item in profession_skills)
+        else:
+            raise ValueError('Inspect the original random range selector: ' + selector['_type'])
+    skill_types = set(settings['SkillTypes']) | set(settings['SkillPieceTypes'])
+    nation_types = set(settings['NationShopItemSourceAttentionItemType'])
+    # Register's first eight agents. Filters, player conditions, stage rewards
+    # and trader contents only narrow these sets. Stage and element chests
+    # expand RandomReward; they cannot emit a box absent from every range.
+    before_ignore = {row['ItemId'] for row in tables['quick_buy']}
+    before_ignore |= {row['Id'] for row in tables['item_source']}
+    before_ignore |= {row['ProductId'] for row in tables['item_merge']}
+    before_ignore |= {row['Id'] for row in tables['cooking']}
+    before_ignore |= {row['ClassId'] for row in items if row['ItemType'] in skill_types}
+    before_ignore |= treasure_ids | treasure_pieces | random_outputs
+    before_ignore |= {row['ClassId'] for row in items if row['ItemType'] != random_type}
+    before_ignore |= {row['ClassId'] - 2000 for row in items if row['ItemType'] in settings['SkillPieceTypes']}
+    before_ignore |= {row['ClassId'] for row in items if row['ItemType'] in nation_types}
+    before_ignore -= set(settings['IgnoreSourceItemIdList'])
+    # The final six agents run after ignore removal. Pet/legion yield no data.
+    after_ignore = {row['ItemId'] for row in tables['item_map_location']} | treasure_ids
+    after_ignore |= {row['ClassId'] for row in tables['trading_post_item'] if row['ShowItemSource']}
+    treasure_by_piece = {row['TreasurePieceId']: row['ClassId'] for row in tables['treasure']}
+    for row in tables['arena_season_limited_treasure']:
+        piece = row['SlotItemIds'].get(0, 0)
+        if piece > 0:
+            after_ignore.add(piece)
+            after_ignore.add(treasure_by_piece.get(piece, 0))
+    return sorted(item_ids - (before_ignore | after_ignore))
+
+
+def build(runtime_snapshots=None):
+    runtime_snapshots = {path: subprocess.check_output(
+        ['git', 'rev-parse', '--verify', commit + '^{commit}'], cwd=ROOT).decode().strip()
+        for path, commit in (runtime_snapshots or {}).items()}
     with Apk.current() as apk:
         code = ROOT / '.tools/source-packages/current' / apk.version / 'official-code'
         constructors = Constructors(code)
@@ -87,20 +143,10 @@ def build():
             verified = apk.reader.read('WwiseBnk', name)
             texts.update(read_texts(verified.data, keys))
             language[name] = dict(source=dict(verified.provenance), payload_sha256=digest(verified.data))
-        # Register removes ignored items before the final six source agents.
-        # Conservatively exclude every treasure even if its region has no drop;
-        # only the remaining ignored IDs are proven to have an empty final list.
-        ignored = set(settings['IgnoreSourceItemIdList']) & item_ids
-        post_ignore_ids = {row['ItemId'] for row in tables['item_map_location']}
-        post_ignore_ids |= {row['ClassId'] for row in tables['treasure']}
-        post_ignore_ids |= {row['ClassId'] for row in tables['trading_post_item'] if row['ShowItemSource']}
-        treasure_by_piece = {row['TreasurePieceId']: row['ClassId'] for row in tables['treasure']}
-        for row in tables['arena_season_limited_treasure']:
-            piece = row['SlotItemIds'].get(0, 0)
-            if piece > 0:
-                post_ignore_ids.add(piece)
-                post_ignore_ids.add(treasure_by_piece.get(piece, 0))
-        source_free = sorted(ignored - post_ignore_ids)
+        formula = constructors.source('Formula')
+        if 'return skillId + 2000;' not in formula or 'return pieceId - 2000;' not in formula:
+            raise ValueError('Inspect the original skill/piece source conversion')
+        source_free = source_free_items(tables, item_ids, settings, types)
         if 50 not in source_free:
             raise ValueError('Bind the original XP item sources before opening bed reward details')
         output_items = set(settings['OutputAdditionSetting']['ItemOutputGroupTypeDict'] or {})
@@ -122,10 +168,16 @@ def build():
             code / 'client-source/ItemDetailDialog.cs', code / 'client-source/ItemDetailDialogAddition.cs',
             code / 'client-source/GMFunction/ItemDetailGmTools.cs']
         inputs += [code / 'common-source' / name for name in (
+            'ItemSourceQuickBuyAgent.cs', 'Common/ItemSourceConfigAgent.cs',
+            'Common/ItemSourceItemMergeAgent.cs', 'Common/ItemSourceCookingAgent.cs',
+            'Common/ItemSourceGachaAgent.cs', 'Common/ItemSourceChestGachaAgent.cs',
+            'Common/ItemSourceStageAgent.cs', 'Common/ItemSourceNationShopAgent.cs',
             'Common/ItemSourceMapResourceAgent.cs', 'Common/ItemSourceWorldExploreTreasureAgent.cs',
             'Common/ItemSourcePetGachaAgent.cs', 'Common/ItemSourceLegionAgent.cs',
             'ItemSourceTradingPostAgent.cs', 'ItemSourceArenaSeasonLimitedTreasureAgent.cs',
-            'Common/TreasureInfoParser.cs', 'Common/ArenaSeasonAwardSlot.cs')]
+            'Common/TreasureInfoParser.cs', 'Common/ArenaSeasonAwardSlot.cs',
+            'Common/RandomRewardInfoParser.cs', 'Common/RewardRuleInfoParser.cs',
+            'Common/RandomItemRangeTreasureGachaSelector.cs', 'Common/RandomItemRangeProfessionSkillSelector.cs')]
         for name, source in constructors.sources.items():
             if source:
                 path = constructors.source_root / (name + '.cs')
@@ -142,22 +194,38 @@ def build():
             'unity/Assets/Game/Runtime/Offline/HomeCurrencyUI/HomeNativeWindowOrder.cs',
             'unity/Assets/Game/Runtime/Offline/HomeCurrencyUI/OfflineHomeCurrencyWindows.cs',
             'unity/Assets/Game/Resources/PetGacha/OfficialPetItemDetailAssetCatalog.asset',
+            'unity/Assets/Game/Resources/Home/IncomeItemDetailImages.asset',
+            'assets/reference/home-income-item-detail-images-source-manifest.json',
             'assets/reference/pet-item-detail-native-source-manifest.json',
             'assets/reference/pet-item-detail-runtime-source-manifest.json')]
+        def runtime_bytes(path):
+            relative = path.relative_to(ROOT).as_posix()
+            if relative not in runtime_snapshots:
+                return path.read_bytes()
+            return subprocess.check_output(['git', 'show', runtime_snapshots[relative] + ':' + relative], cwd=ROOT)
+        if runtime_snapshots.keys() - {path.relative_to(ROOT).as_posix() for path in runtime_inputs}:
+            raise ValueError('Runtime snapshots must name a declared runtime binding')
         receipt = dict(manifest=apk.version, tables=proofs, language=language,
             inputs={path.relative_to(ROOT).as_posix(): digest(path.read_bytes()) for path in inputs},
-            runtime_bindings={path.relative_to(ROOT).as_posix(): digest(path.read_bytes()) for path in runtime_inputs},
+            runtime_bindings={path.relative_to(ROOT).as_posix(): digest(runtime_bytes(path)) for path in runtime_inputs},
             output=dict(path=PAYLOAD.relative_to(ROOT).as_posix(), sha256=digest(raw)),
             absent_text_keys=sorted(keys - texts.keys()),
-            scope='Original ordinary detail definitions and raw source configuration for bed/Cart rewards; VerifiedSourceFreeItems are ignored IDs with no final source after the post-ignore agents. Their production popup uses the shared original native detail catalog. Other item-source generation, conditions and navigation remain separate runtime work.')
+            scope='Original ordinary detail definitions and raw source configuration for bed/Cart rewards; VerifiedSourceFreeItems are absent from conservative supersets of every original source agent output, preserving registration and ignore-removal order. Their production popup uses the shared original native detail catalog. Other item-source generation, conditions and navigation remain separate runtime work.')
+        if runtime_snapshots:
+            receipt['runtime_source_commits'] = runtime_snapshots
         return raw, encode(receipt)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
+    parser.add_argument('--runtime-snapshot', action='append', default=[], metavar='PATH=COMMIT',
+        help='Pin a shared runtime input to a committed snapshot; --check reuses recorded choices.')
     args = parser.parse_args()
-    raw, receipt = build()
+    runtime_snapshots = dict(value.rsplit('=', 1) for value in args.runtime_snapshot)
+    if args.check and not runtime_snapshots:
+        runtime_snapshots = json.loads(RECEIPT.read_bytes()).get('runtime_source_commits', {})
+    raw, receipt = build(runtime_snapshots)
     if args.check:
         if PAYLOAD.read_bytes() != raw or RECEIPT.read_bytes() != receipt:
             raise ValueError('Original income item-detail inputs differ')
