@@ -15,6 +15,7 @@
 - 伙伴界面中的玩家模型复用经核验的场景占位贴图，High 贴图、染色图及加载映射按固定来源更新。NPC 与职业图像共用原生资源。见[贴图来源](../../../assets/reference/partner-ui-high-textures-source-manifest.json)与[战斗表现约定](../../combat/battle-execution.md#表现与恢复)。
 - 既有送礼、好感及输入弹窗图片按固定来源替换，保留序列化格式与引用身份。见[送礼图片](../../../assets/reference/current-partner-gift-controller-source-manifest.json)、[好感图片](../../../assets/reference/current-partner-friendship-dialog-source-manifest.json)、[输入弹窗图片](../../../assets/reference/current-partner-input-dialog-source-manifest.json)及[主题 NPC 图片](../../../assets/reference/battle-animation/current-theme-npc-images-source-manifest.json)。图片来源不代表对应控制逻辑和完整交互已迁移。
 - 既有伙伴原生战斗动画片段与当前来源一致，保留原有 GUID、路径及消费方式；见[动画来源](../../../assets/reference/current-partner-animations-source-manifest.json)和[同名片段的对象绑定](../../../assets/reference/current-partner-shared-animations-source-manifest.json)。此范围不包含骨骼和控制器的整体替换。
+- 既有原生战斗控制器已按当前来源绑定完整片段引用，保留原 GUID、加载入口及序列化布局；见[控制器来源](../../../assets/reference/current-partner-controllers-source-manifest.json)。骨骼与其他表现资源仍沿各自清单维护。
 
 ## 好感送礼与加成
 

@@ -40,14 +40,14 @@ def layout(raw):
     result = {}
     def shape(value):
         if isinstance(value, dict):
+            if 'fileID' in value and set(value) <= {'fileID', 'guid', 'type'}:
+                return 'PPtr'
             return {key: child if key == 'serializedVersion' else shape(child) for key, child in value.items()}
         return 'array' if isinstance(value, list) else 'scalar'
     for value in documents(raw.decode('utf8').replace('\r\n', '\n')).values():
         kind, fields = next(iter(value.items()))
         current = shape(fields)
-        if kind in result and result[kind] != current:
-            raise ValueError('Multiple serialized layouts for ' + kind)
-        result[kind] = current
+        result.setdefault(kind, set()).add(json.dumps(current, sort_keys=True))
     return result
 
 
