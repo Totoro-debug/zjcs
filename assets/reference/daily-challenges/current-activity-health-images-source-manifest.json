@@ -1,0 +1,256 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "previous_receipt": {
+    "path": "assets/reference/daily-challenges/activity-health-native-source-manifest.json",
+    "sha256": "d5cde3db59513a5e0212a24f51d355358d1874ccd1619e024ec4b7645227e054"
+  },
+  "generator_sha256": "3f77957512f3c36febdb47f5d6e9eb666f7ce36624b3438ae87d92c6278cbafc",
+  "converters": [
+    {
+      "path": "scripts/prepare_unity_map12_team_panel_sprites.py",
+      "sha256": "fd2346b94c04249231f8a6e3845cd807c7df9b46702ee2257150f49823b584ff"
+    },
+    {
+      "path": "scripts/convert_current_texture_mips.py",
+      "sha256": "56697a503021614dfd26553e035ad16485db6effefbd17d94583531c15736af7"
+    },
+    {
+      "path": "scripts/prepare_unity_profession_skill_icons.py",
+      "sha256": "f21317e891f05525fd42b4749a001504ac8acc9a09f09c6f4e52cf2c66cb0b13"
+    }
+  ],
+  "replacement_policy": "Matching native Unity field layout, class, local fileID and texture format; direct replacement without runtime validation.",
+  "sprites": [
+    {
+      "path": "unity/Assets/Official/DailyChallenges/UI/Health/Image/UI/Character/Character_Atlas/ImgBgLoad.asset",
+      "sha256": "34770bfe2a28543367d70c1705679395ffa648245c8e5a64cb096280ed88b0d4",
+      "guid": "ffd68ec4b9208e4ae45e9b56807752db",
+      "identity": "CAB-7d4e1738fd2c38d4c62db598c87053fd:682534229807506848",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_character.bundle",
+        "bundle_hash": "9c1d435372a9110d5416d3bf229f9b3a",
+        "path_id": "682534229807506848",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/9c1d435372a9110d5416d3bf229f9b3a.bundle",
+        "raw_size": 633617,
+        "raw_sha256": "50fea4697379c6c46ff298cb87e8494421ac91bd3161c448200f1f373230c96b"
+      },
+      "object_sha256": "ecd6c1b0a847e8103fa60a3842622fc1a23fa1952ebbaaf2a8b1179a28c3b012",
+      "previous_sha256": "9abd2edc4bb7192bf105e544dc86c519ba3bbb1558182e9593e589c4f935dfcc",
+      "meta_sha256": "9d03b9624f63e236bd577b2be453b39e2b987416501a4b911b09472388cd0da6",
+      "texture": "CAB-7d4e1738fd2c38d4c62db598c87053fd:7731476519406912345",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_character.bundle",
+          "bundle_hash": "9c1d435372a9110d5416d3bf229f9b3a",
+          "path_id": "-4773812762296335527",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/9c1d435372a9110d5416d3bf229f9b3a.bundle",
+          "raw_size": 633617,
+          "raw_sha256": "50fea4697379c6c46ff298cb87e8494421ac91bd3161c448200f1f373230c96b"
+        },
+        "object_sha256": "e0c6ff2bb3e332c6a6947bca9f750230a2fcd0614017d480d53e7b3f876e6817",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": 7731476519406912345
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 392.0,
+            "y": 568.0,
+            "width": 30.0,
+            "height": 29.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 392.0,
+            "y": 568.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 407.0,
+            "z": 100.0,
+            "w": 582.5
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 3,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgBgLoad",
+        "path": "Assets/Official/DailyChallenges/UI/Health/Image/UI/Character/Character_Atlas/ImgBgLoad.asset",
+        "guid": "ffd68ec4b9208e4ae45e9b56807752db",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 30.0,
+          "height": 29.0
+        },
+        "pivot": {
+          "x": 15.0,
+          "y": 14.5
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 14.0,
+          "y": 0.0,
+          "z": 16.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": -0.15000000596046448,
+            "y": 0.14499999582767487
+          },
+          {
+            "x": 0.15000000596046448,
+            "y": 0.14499999582767487
+          },
+          {
+            "x": -0.15000000596046448,
+            "y": -0.14499999582767487
+          },
+          {
+            "x": 0.15000000596046448,
+            "y": -0.14499999582767487
+          }
+        ],
+        "triangles": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uv": [
+          {
+            "x": 0.3828124994179234,
+            "y": 0.5830078120925464
+          },
+          {
+            "x": 0.4121093755820766,
+            "y": 0.5830078120925464
+          },
+          {
+            "x": 0.3828124994179234,
+            "y": 0.5546875004074536
+          },
+          {
+            "x": 0.4121093755820766,
+            "y": 0.5546875004074536
+          }
+        ],
+        "physics_shapes": []
+      }
+    }
+  ],
+  "textures": [
+    {
+      "path": "unity/Assets/Official/DailyChallenges/UI/Health/Converted/68b6597bf3d603ca.asset",
+      "sha256": "a226ae31cbb35bec8a4f8acfd4aeb60d81f06e82bd2f5676feffcdfdfa48104b",
+      "guid": "054501c1360f266541263d60e303e735",
+      "identity": "CAB-7d4e1738fd2c38d4c62db598c87053fd:7731476519406912345",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_character.bundle",
+        "bundle_hash": "9c1d435372a9110d5416d3bf229f9b3a",
+        "path_id": "7731476519406912345",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/9c1d435372a9110d5416d3bf229f9b3a.bundle",
+        "raw_size": 633617,
+        "raw_sha256": "50fea4697379c6c46ff298cb87e8494421ac91bd3161c448200f1f373230c96b"
+      },
+      "object_sha256": "359292cfacc90bf591fb83f1b1be24bd8328cf845e60587539ef9d95cdb08529",
+      "previous_sha256": "a226ae31cbb35bec8a4f8acfd4aeb60d81f06e82bd2f5676feffcdfdfa48104b",
+      "meta_sha256": "a2ebcb2edb57c37a2da704faa4a748eca00f25959b57b3479440fe7f5d1e5ec0",
+      "original_fields": {
+        "m_Name": "sactx-0-1024x1024-ASTC 6x6-Character_Atlas-9abe92f1",
+        "m_ForcedFallbackFormat": 4,
+        "m_DownscaleFallback": false,
+        "m_IsAlphaChannelOptional": false,
+        "m_Width": 1024,
+        "m_Height": 1024,
+        "m_CompleteImageSize": 467856,
+        "m_MipsStripped": 0,
+        "m_TextureFormat": 50,
+        "m_MipCount": 1,
+        "m_IsReadable": false,
+        "m_IsPreProcessed": false,
+        "m_IgnoreMipmapLimit": false,
+        "m_MipmapLimitGroupName": "",
+        "m_StreamingMipmaps": false,
+        "m_StreamingMipmapsPriority": 0,
+        "m_ImageCount": 1,
+        "m_TextureDimension": 2,
+        "m_TextureSettings": {
+          "m_FilterMode": 1,
+          "m_Aniso": 1,
+          "m_MipBias": 0.0,
+          "m_WrapU": 1,
+          "m_WrapV": 1,
+          "m_WrapW": 1
+        },
+        "m_LightmapFormat": 0,
+        "m_ColorSpace": 1,
+        "m_PlatformBlob": [],
+        "m_StreamData": {
+          "offset": 771664,
+          "size": 467856,
+          "path": "archive:/CAB-7d4e1738fd2c38d4c62db598c87053fd/CAB-7d4e1738fd2c38d4c62db598c87053fd.resS"
+        }
+      },
+      "encoded_sha256": "542545fb841f317f9144e82e6970d61a5c1ecfc2653f995790adf4ae6333dc7b",
+      "pixels_sha256": "e3c46ca23ba8bf496ff66680d5e043bc946bcbfe3ce6eb63f5023dc519d2c45d",
+      "mips": [
+        {
+          "level": 0,
+          "width": 1024,
+          "height": 1024,
+          "astc_offset": 0,
+          "astc_size": 467856,
+          "astc_sha256": "542545fb841f317f9144e82e6970d61a5c1ecfc2653f995790adf4ae6333dc7b",
+          "rgba_offset": 0,
+          "rgba_size": 4194304,
+          "rgba_sha256": "e3c46ca23ba8bf496ff66680d5e043bc946bcbfe3ce6eb63f5023dc519d2c45d",
+          "face": 0,
+          "source_face_offset": 0,
+          "native_offset": 0
+        }
+      ],
+      "profile": "LDR_SRGB",
+      "format": 4
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/DailyChallenges/UI/Health/Converted/68b6597bf3d603ca.asset",
+      "previous_sha256": "a226ae31cbb35bec8a4f8acfd4aeb60d81f06e82bd2f5676feffcdfdfa48104b",
+      "sha256": "a226ae31cbb35bec8a4f8acfd4aeb60d81f06e82bd2f5676feffcdfdfa48104b",
+      "meta_sha256": "a2ebcb2edb57c37a2da704faa4a748eca00f25959b57b3479440fe7f5d1e5ec0"
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/UI/Health/Image/UI/Character/Character_Atlas/ImgBgLoad.asset",
+      "previous_sha256": "9abd2edc4bb7192bf105e544dc86c519ba3bbb1558182e9593e589c4f935dfcc",
+      "sha256": "34770bfe2a28543367d70c1705679395ffa648245c8e5a64cb096280ed88b0d4",
+      "meta_sha256": "9d03b9624f63e236bd577b2be453b39e2b987416501a4b911b09472388cd0da6"
+    }
+  ]
+}

@@ -1,0 +1,550 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "previous_receipt": {
+    "path": "assets/reference/daily-challenges/activity-selector-native-source-manifest.json",
+    "sha256": "f65907182cfde8a7eab1d9204d2baf1c6615b310dd32c8d6cd4777c55099e336"
+  },
+  "generator_sha256": "3f77957512f3c36febdb47f5d6e9eb666f7ce36624b3438ae87d92c6278cbafc",
+  "converters": [
+    {
+      "path": "scripts/prepare_unity_map12_team_panel_sprites.py",
+      "sha256": "fd2346b94c04249231f8a6e3845cd807c7df9b46702ee2257150f49823b584ff"
+    },
+    {
+      "path": "scripts/convert_current_texture_mips.py",
+      "sha256": "56697a503021614dfd26553e035ad16485db6effefbd17d94583531c15736af7"
+    },
+    {
+      "path": "scripts/prepare_unity_profession_skill_icons.py",
+      "sha256": "f21317e891f05525fd42b4749a001504ac8acc9a09f09c6f4e52cf2c66cb0b13"
+    }
+  ],
+  "replacement_policy": "Matching native Unity field layout, class, local fileID and texture format; direct replacement without runtime validation.",
+  "sprites": [
+    {
+      "path": "unity/Assets/Official/DailyChallenges/UI/Selector/Image/UI/Christams/MapEasterEgg/MapEasterEgg_Atlas/ImgChristmas_Lock_1.asset",
+      "sha256": "f7b7930abc1e70b207871ebf4b9a9635d197fa0c3351d2089c8aaf9bc85a7707",
+      "guid": "3460282ba591f02b0c6db482daa9f2af",
+      "identity": "CAB-c21d9f75bb9bf56593f5af34cd87e6be:-6159785897879043866",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_christams.bundle",
+        "bundle_hash": "99b9e6132cea23da9d3d98a1b9d7757d",
+        "path_id": "-6159785897879043866",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/99b9e6132cea23da9d3d98a1b9d7757d.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 7921032,
+        "bundle_sha256": "ed33314b38ea038c4fbf09231731eac918637edee498bb01f0ba7e5c3be42a66"
+      },
+      "object_sha256": "18e47e84c968747a85a0c87a252ff0837e1f14fce7b0dcf865e80a9c3b675f8e",
+      "previous_sha256": "6c186209dc0e057fa9fd642a38050f6f355daf62599b45411d165bf49dc479c5",
+      "meta_sha256": "a6a4d62e13f8d2dc943418c81bdf64f7631fc4cba2edb75b87b9ab2136e3cd1b",
+      "texture": "CAB-c21d9f75bb9bf56593f5af34cd87e6be:-2083926565188180032",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_christams.bundle",
+          "bundle_hash": "99b9e6132cea23da9d3d98a1b9d7757d",
+          "path_id": "-6611448419522156608",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/99b9e6132cea23da9d3d98a1b9d7757d.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 7921032,
+          "bundle_sha256": "ed33314b38ea038c4fbf09231731eac918637edee498bb01f0ba7e5c3be42a66"
+        },
+        "object_sha256": "30f659d4543dbc1040631abecff9a72ec56d18a0110d815bae376a7bfa88ff5e",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": -2083926565188180032
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 507.0,
+            "y": 296.0,
+            "width": 28.0,
+            "height": 32.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 507.0,
+            "y": 296.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 521.0,
+            "z": 100.0,
+            "w": 312.0
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 67,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgChristmas_Lock_1",
+        "path": "Assets/Official/DailyChallenges/UI/Selector/Image/UI/Christams/MapEasterEgg/MapEasterEgg_Atlas/ImgChristmas_Lock_1.asset",
+        "guid": "3460282ba591f02b0c6db482daa9f2af",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 28.0,
+          "height": 32.0
+        },
+        "pivot": {
+          "x": 14.0,
+          "y": 16.0
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": -0.14000000059604645,
+            "y": 0.1599999964237213
+          },
+          {
+            "x": 0.14000000059604645,
+            "y": 0.1599999964237213
+          },
+          {
+            "x": -0.14000000059604645,
+            "y": -0.1599999964237213
+          },
+          {
+            "x": 0.14000000059604645,
+            "y": -0.1599999964237213
+          }
+        ],
+        "triangles": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uv": [
+          {
+            "x": 0.49511718744179234,
+            "y": 0.32031249965075403
+          },
+          {
+            "x": 0.5224609375582077,
+            "y": 0.32031249965075403
+          },
+          {
+            "x": 0.49511718744179234,
+            "y": 0.28906250034924597
+          },
+          {
+            "x": 0.5224609375582077,
+            "y": 0.28906250034924597
+          }
+        ],
+        "physics_shapes": []
+      }
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/UI/Selector/Image/UI/Christams/MapEasterEgg/MapEasterEgg_Atlas/ImgBg_Slide.asset",
+      "sha256": "2deca77c0c1206930a8e9179b2e7c843d74aa7b0cead8d44265851f8cc095d47",
+      "guid": "6d3af12b66c1297fe24335bfcf92742c",
+      "identity": "CAB-c21d9f75bb9bf56593f5af34cd87e6be:8407628173600725016",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_christams.bundle",
+        "bundle_hash": "99b9e6132cea23da9d3d98a1b9d7757d",
+        "path_id": "8407628173600725016",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/99b9e6132cea23da9d3d98a1b9d7757d.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 7921032,
+        "bundle_sha256": "ed33314b38ea038c4fbf09231731eac918637edee498bb01f0ba7e5c3be42a66"
+      },
+      "object_sha256": "6b34854b216b8abd2b6a22971ee7053ead6cc32a54e1c5c12aaedd8a851358f5",
+      "previous_sha256": "ab103f9f7bda2031d66886c24f146472c57cbdafcf5f7cc84afb90f336891383",
+      "meta_sha256": "3ebd09e3111715fbab4b34652a7732dde22ebac21734fe30927926f77c97c630",
+      "texture": "CAB-c21d9f75bb9bf56593f5af34cd87e6be:-2083926565188180032",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_christams.bundle",
+          "bundle_hash": "99b9e6132cea23da9d3d98a1b9d7757d",
+          "path_id": "-6611448419522156608",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/99b9e6132cea23da9d3d98a1b9d7757d.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 7921032,
+          "bundle_sha256": "ed33314b38ea038c4fbf09231731eac918637edee498bb01f0ba7e5c3be42a66"
+        },
+        "object_sha256": "30f659d4543dbc1040631abecff9a72ec56d18a0110d815bae376a7bfa88ff5e",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": -2083926565188180032
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 392.0,
+            "y": 388.0,
+            "width": 232.0,
+            "height": 116.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 392.0,
+            "y": 388.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 508.0,
+            "z": 100.0,
+            "w": 446.0
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 3,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgBg_Slide",
+        "path": "Assets/Official/DailyChallenges/UI/Selector/Image/UI/Christams/MapEasterEgg/MapEasterEgg_Atlas/ImgBg_Slide.asset",
+        "guid": "6d3af12b66c1297fe24335bfcf92742c",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 232.0,
+          "height": 116.0
+        },
+        "pivot": {
+          "x": 116.0,
+          "y": 58.0
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 230.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": -1.159999966621399,
+            "y": 0.5799999833106995
+          },
+          {
+            "x": 1.159999966621399,
+            "y": 0.5799999833106995
+          },
+          {
+            "x": -1.159999966621399,
+            "y": -0.5799999833106995
+          },
+          {
+            "x": 1.159999966621399,
+            "y": -0.5799999833106995
+          }
+        ],
+        "triangles": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uv": [
+          {
+            "x": 0.382812503259629,
+            "y": 0.4921874983701855
+          },
+          {
+            "x": 0.609374996740371,
+            "y": 0.4921874983701855
+          },
+          {
+            "x": 0.382812503259629,
+            "y": 0.3789062516298145
+          },
+          {
+            "x": 0.609374996740371,
+            "y": 0.3789062516298145
+          }
+        ],
+        "physics_shapes": []
+      }
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/UI/Selector/Image/UI/Christams/MapEasterEgg/MapEasterEgg_Atlas/ImgBg_SlideSelected.asset",
+      "sha256": "70dfcbb31fe26ffc3a1db7f5cdd20867b24ca9bf3470c97f0663e57c67361e6f",
+      "guid": "f695dd4b88f8dc58434f63137192839f",
+      "identity": "CAB-c21d9f75bb9bf56593f5af34cd87e6be:-8296964901957055571",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_christams.bundle",
+        "bundle_hash": "99b9e6132cea23da9d3d98a1b9d7757d",
+        "path_id": "-8296964901957055571",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/99b9e6132cea23da9d3d98a1b9d7757d.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 7921032,
+        "bundle_sha256": "ed33314b38ea038c4fbf09231731eac918637edee498bb01f0ba7e5c3be42a66"
+      },
+      "object_sha256": "a29b59e2d02837b2fcd4c28ee0bd348f6ecac6bc69b6d4b537e0bea07d8b549f",
+      "previous_sha256": "f9fe4d288360092e37f55ec43e0e5a8d2d98b3e0a887a7ce977df85d8f76c99d",
+      "meta_sha256": "3911ffa06f43c0c5373fc0f8e3932e100badf022008eff9a0bad817a3a8707c6",
+      "texture": "CAB-c21d9f75bb9bf56593f5af34cd87e6be:-2083926565188180032",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_christams.bundle",
+          "bundle_hash": "99b9e6132cea23da9d3d98a1b9d7757d",
+          "path_id": "-6611448419522156608",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/99b9e6132cea23da9d3d98a1b9d7757d.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 7921032,
+          "bundle_sha256": "ed33314b38ea038c4fbf09231731eac918637edee498bb01f0ba7e5c3be42a66"
+        },
+        "object_sha256": "30f659d4543dbc1040631abecff9a72ec56d18a0110d815bae376a7bfa88ff5e",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": -2083926565188180032
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 392.0,
+            "y": 644.0,
+            "width": 236.0,
+            "height": 79.9522933959961
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 392.0,
+            "y": 644.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 510.0,
+            "z": 100.0,
+            "w": 684.0
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 67,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgBg_SlideSelected",
+        "path": "Assets/Official/DailyChallenges/UI/Selector/Image/UI/Christams/MapEasterEgg/MapEasterEgg_Atlas/ImgBg_SlideSelected.asset",
+        "guid": "f695dd4b88f8dc58434f63137192839f",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 236.0,
+          "height": 80.0
+        },
+        "pivot": {
+          "x": 118.0,
+          "y": 40.0
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": -0.8299999833106995,
+            "y": 0.4000000059604645
+          },
+          {
+            "x": 1.1799999475479126,
+            "y": -0.4000000059604645
+          },
+          {
+            "x": 1.1799999475479126,
+            "y": 0.4000000059604645
+          },
+          {
+            "x": -1.0399999618530273,
+            "y": 0.3400000035762787
+          },
+          {
+            "x": -1.1799999475479126,
+            "y": 0.029999999329447746
+          },
+          {
+            "x": -1.1799999475479126,
+            "y": -0.4000000059604645
+          }
+        ],
+        "triangles": [
+          5,
+          4,
+          1,
+          3,
+          1,
+          4,
+          0,
+          1,
+          3,
+          2,
+          1,
+          0
+        ],
+        "uv": [
+          {
+            "x": 0.4169921891298145,
+            "y": 0.7070312505820766
+          },
+          {
+            "x": 0.6132812448777258,
+            "y": 0.6289062494179234
+          },
+          {
+            "x": 0.6132812448777258,
+            "y": 0.7070312505820766
+          },
+          {
+            "x": 0.3964843787252903,
+            "y": 0.701171875349246
+          },
+          {
+            "x": 0.38281250512227416,
+            "y": 0.6708984374345164
+          },
+          {
+            "x": 0.38281250512227416,
+            "y": 0.6289062494179234
+          }
+        ],
+        "physics_shapes": []
+      }
+    }
+  ],
+  "textures": [
+    {
+      "path": "unity/Assets/Official/DailyChallenges/UI/Selector/Converted/2626250305ba796c.asset",
+      "sha256": "baae23983683b05a3f94eeb24693f52f45fb0abe4f4f8fd3f3618ca0bdeea4cb",
+      "guid": "14fc8e2d46ed2f2b3cb8f1d4ee8d7c9f",
+      "identity": "CAB-c21d9f75bb9bf56593f5af34cd87e6be:-2083926565188180032",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_christams.bundle",
+        "bundle_hash": "99b9e6132cea23da9d3d98a1b9d7757d",
+        "path_id": "-2083926565188180032",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/99b9e6132cea23da9d3d98a1b9d7757d.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 7921032,
+        "bundle_sha256": "ed33314b38ea038c4fbf09231731eac918637edee498bb01f0ba7e5c3be42a66"
+      },
+      "object_sha256": "dd6e529781d0eacb90668ed8b3a72b45e89c95f6520fc927cab376dd19d0d7e8",
+      "previous_sha256": "baae23983683b05a3f94eeb24693f52f45fb0abe4f4f8fd3f3618ca0bdeea4cb",
+      "meta_sha256": "149484559ad38212cbf1ebcc7d77a000785e4bfbb8b5a0c26dfdad5fc93e8b00",
+      "original_fields": {
+        "m_Name": "sactx-0-1024x1024-ASTC 6x6-MapEasterEgg_Atlas-533c2df3",
+        "m_ForcedFallbackFormat": 4,
+        "m_DownscaleFallback": false,
+        "m_IsAlphaChannelOptional": false,
+        "m_Width": 1024,
+        "m_Height": 1024,
+        "m_CompleteImageSize": 467856,
+        "m_MipsStripped": 0,
+        "m_TextureFormat": 50,
+        "m_MipCount": 1,
+        "m_IsReadable": false,
+        "m_IsPreProcessed": false,
+        "m_IgnoreMipmapLimit": false,
+        "m_MipmapLimitGroupName": "",
+        "m_StreamingMipmaps": false,
+        "m_StreamingMipmapsPriority": 0,
+        "m_ImageCount": 1,
+        "m_TextureDimension": 2,
+        "m_TextureSettings": {
+          "m_FilterMode": 1,
+          "m_Aniso": 1,
+          "m_MipBias": 0.0,
+          "m_WrapU": 1,
+          "m_WrapV": 1,
+          "m_WrapW": 1
+        },
+        "m_LightmapFormat": 0,
+        "m_ColorSpace": 1,
+        "m_PlatformBlob": [],
+        "m_StreamData": {
+          "offset": 5785440,
+          "size": 467856,
+          "path": "archive:/CAB-c21d9f75bb9bf56593f5af34cd87e6be/CAB-c21d9f75bb9bf56593f5af34cd87e6be.resS"
+        }
+      },
+      "encoded_sha256": "952149c1c588f681e4be6d82818d25ccd8f3cab26a4e71f25a9e5086fcde4e1d",
+      "pixels_sha256": "36e8e9d9111a467a621e351fa40866774b27de34f49dbe82c842852d11362cc8",
+      "mips": [
+        {
+          "level": 0,
+          "width": 1024,
+          "height": 1024,
+          "astc_offset": 0,
+          "astc_size": 467856,
+          "astc_sha256": "952149c1c588f681e4be6d82818d25ccd8f3cab26a4e71f25a9e5086fcde4e1d",
+          "rgba_offset": 0,
+          "rgba_size": 4194304,
+          "rgba_sha256": "36e8e9d9111a467a621e351fa40866774b27de34f49dbe82c842852d11362cc8",
+          "face": 0,
+          "source_face_offset": 0,
+          "native_offset": 0
+        }
+      ],
+      "profile": "LDR_SRGB",
+      "format": 4
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/DailyChallenges/UI/Selector/Converted/2626250305ba796c.asset",
+      "previous_sha256": "baae23983683b05a3f94eeb24693f52f45fb0abe4f4f8fd3f3618ca0bdeea4cb",
+      "sha256": "baae23983683b05a3f94eeb24693f52f45fb0abe4f4f8fd3f3618ca0bdeea4cb",
+      "meta_sha256": "149484559ad38212cbf1ebcc7d77a000785e4bfbb8b5a0c26dfdad5fc93e8b00"
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/UI/Selector/Image/UI/Christams/MapEasterEgg/MapEasterEgg_Atlas/ImgChristmas_Lock_1.asset",
+      "previous_sha256": "6c186209dc0e057fa9fd642a38050f6f355daf62599b45411d165bf49dc479c5",
+      "sha256": "f7b7930abc1e70b207871ebf4b9a9635d197fa0c3351d2089c8aaf9bc85a7707",
+      "meta_sha256": "a6a4d62e13f8d2dc943418c81bdf64f7631fc4cba2edb75b87b9ab2136e3cd1b"
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/UI/Selector/Image/UI/Christams/MapEasterEgg/MapEasterEgg_Atlas/ImgBg_Slide.asset",
+      "previous_sha256": "ab103f9f7bda2031d66886c24f146472c57cbdafcf5f7cc84afb90f336891383",
+      "sha256": "2deca77c0c1206930a8e9179b2e7c843d74aa7b0cead8d44265851f8cc095d47",
+      "meta_sha256": "3ebd09e3111715fbab4b34652a7732dde22ebac21734fe30927926f77c97c630"
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/UI/Selector/Image/UI/Christams/MapEasterEgg/MapEasterEgg_Atlas/ImgBg_SlideSelected.asset",
+      "previous_sha256": "f9fe4d288360092e37f55ec43e0e5a8d2d98b3e0a887a7ce977df85d8f76c99d",
+      "sha256": "70dfcbb31fe26ffc3a1db7f5cdd20867b24ca9bf3470c97f0663e57c67361e6f",
+      "meta_sha256": "3911ffa06f43c0c5373fc0f8e3932e100badf022008eff9a0bad817a3a8707c6"
+    }
+  ]
+}

@@ -1,0 +1,1732 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "previous_receipt": {
+    "path": "assets/reference/battle-animation/theme-npc-native-source-manifest.json",
+    "sha256": "6abcf58cb34710d1f254723c4a7c094d220614b75df3cb1989d1f1081a103b16"
+  },
+  "generator_sha256": "3f77957512f3c36febdb47f5d6e9eb666f7ce36624b3438ae87d92c6278cbafc",
+  "converters": [
+    {
+      "path": "scripts/prepare_unity_map12_team_panel_sprites.py",
+      "sha256": "fd2346b94c04249231f8a6e3845cd807c7df9b46702ee2257150f49823b584ff"
+    },
+    {
+      "path": "scripts/convert_current_texture_mips.py",
+      "sha256": "56697a503021614dfd26553e035ad16485db6effefbd17d94583531c15736af7"
+    },
+    {
+      "path": "scripts/prepare_unity_profession_skill_icons.py",
+      "sha256": "f21317e891f05525fd42b4749a001504ac8acc9a09f09c6f4e52cf2c66cb0b13"
+    }
+  ],
+  "replacement_policy": "Matching native Unity field layout, class, local fileID and texture format; direct replacement without runtime validation.",
+  "sprites": [
+    {
+      "path": "unity/Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Image/UI/LuoTianyi/ImgLuoTianYi_BattleBuffBg.asset",
+      "sha256": "cbab0f2a15dc0b38359dd526c31006f6f190a001268cc0c3ac9f9387a2a3a9af",
+      "guid": "8ba1dcc86fbb530cba9f087d1c275ec8",
+      "identity": "CAB-16e770e3846b8e94689675781a7067d3:-4372894469727032868",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_luotianyi.bundle",
+        "bundle_hash": "393f20311f004c166c023c165fa6e62a",
+        "path_id": "-4372894469727032868",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/393f20311f004c166c023c165fa6e62a.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2599803,
+        "bundle_sha256": "a69b541d1d619d295041fe20f339b827971d7eec14d4639ac081dc92239e6da6"
+      },
+      "object_sha256": "d6d7a08b12e5a8256f861332e94549878bb62948fb818df75d356d462267109b",
+      "previous_sha256": "f74a16d797a23bc1cf8cefa651c3a716c505c3360ad72fd95b3a7560a7349898",
+      "meta_sha256": "cdd6ea24d929c5ef417eba2063ea1d67dbeaf284adc6286426bc4bdd676e8501",
+      "texture": "CAB-16e770e3846b8e94689675781a7067d3:-975201656772859428",
+      "atlas": null,
+      "expected": {
+        "name": "ImgLuoTianYi_BattleBuffBg",
+        "path": "Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Image/UI/LuoTianyi/ImgLuoTianYi_BattleBuffBg.asset",
+        "guid": "8ba1dcc86fbb530cba9f087d1c275ec8",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 289.0,
+          "height": 243.0
+        },
+        "pivot": {
+          "x": 144.5,
+          "y": 121.5
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": 1.4450000524520874,
+            "y": -0.5649999976158142
+          },
+          {
+            "x": 1.3849999904632568,
+            "y": -0.9449999928474426
+          },
+          {
+            "x": 1.4450000524520874,
+            "y": -0.8650000095367432
+          },
+          {
+            "x": 1.3250000476837158,
+            "y": -0.33500000834465027
+          },
+          {
+            "x": 1.225000023841858,
+            "y": -0.9950000047683716
+          },
+          {
+            "x": 1.184999942779541,
+            "y": 0.17499999701976776
+          },
+          {
+            "x": 1.1449999809265137,
+            "y": 0.375
+          },
+          {
+            "x": 1.0950000286102295,
+            "y": 0.5950000286102295
+          },
+          {
+            "x": 0.9950000047683716,
+            "y": 0.875
+          },
+          {
+            "x": 0.9150000214576721,
+            "y": -1.024999976158142
+          },
+          {
+            "x": 0.824999988079071,
+            "y": 1.0449999570846558
+          },
+          {
+            "x": 0.8050000071525574,
+            "y": -1.024999976158142
+          },
+          {
+            "x": 0.6949999928474426,
+            "y": 1.1150000095367432
+          },
+          {
+            "x": 0.5849999785423279,
+            "y": 1.215000033378601
+          },
+          {
+            "x": 0.375,
+            "y": 1.215000033378601
+          },
+          {
+            "x": -0.3149999976158142,
+            "y": 1.0049999952316284
+          },
+          {
+            "x": -1.0850000381469727,
+            "y": -1.215000033378601
+          },
+          {
+            "x": -1.3550000190734863,
+            "y": 0.675000011920929
+          },
+          {
+            "x": -1.4450000524520874,
+            "y": 0.6449999809265137
+          },
+          {
+            "x": -1.4450000524520874,
+            "y": -1.215000033378601
+          }
+        ],
+        "triangles": [
+          19,
+          18,
+          16,
+          17,
+          16,
+          18,
+          15,
+          16,
+          17,
+          11,
+          16,
+          15,
+          14,
+          11,
+          15,
+          13,
+          11,
+          14,
+          12,
+          11,
+          13,
+          10,
+          11,
+          12,
+          9,
+          11,
+          10,
+          8,
+          9,
+          10,
+          4,
+          9,
+          8,
+          7,
+          4,
+          8,
+          6,
+          4,
+          7,
+          5,
+          4,
+          6,
+          3,
+          4,
+          5,
+          1,
+          4,
+          3,
+          0,
+          1,
+          3,
+          2,
+          1,
+          0
+        ],
+        "uv": [
+          {
+            "x": 1.0000000181495112,
+            "y": 0.26748971291530277
+          },
+          {
+            "x": 0.9792387510253484,
+            "y": 0.11111111405455036
+          },
+          {
+            "x": 1.0000000181495112,
+            "y": 0.14403291788611391
+          },
+          {
+            "x": 0.9584775251500747,
+            "y": 0.3621399142614608
+          },
+          {
+            "x": 0.9238754407757294,
+            "y": 0.09053497746157547
+          },
+          {
+            "x": 0.9100345822766578,
+            "y": 0.5720164596789168
+          },
+          {
+            "x": 0.8961937650264753,
+            "y": 0.654320987654321
+          },
+          {
+            "x": 0.8788927434637472,
+            "y": 0.7448559788519463
+          },
+          {
+            "x": 0.8442906590894019,
+            "y": 0.8600823045267489
+          },
+          {
+            "x": 0.8166090039645925,
+            "y": 0.0781893102229868
+          },
+          {
+            "x": 0.7854671239027927,
+            "y": 0.930041134602739
+          },
+          {
+            "x": 0.7785467152777015,
+            "y": 0.0781893102229868
+          },
+          {
+            "x": 0.7404844265908106,
+            "y": 0.9588477405501
+          },
+          {
+            "x": 0.7024221379039197,
+            "y": 1.0000000137360499
+          },
+          {
+            "x": 0.629757785467128,
+            "y": 1.0000000137360499
+          },
+          {
+            "x": 0.39100346103259026,
+            "y": 0.9135802449512874
+          },
+          {
+            "x": 0.12456746084879838,
+            "y": -1.3736049824781379e-08
+          },
+          {
+            "x": 0.031141861912288467,
+            "y": 0.7777777826835098
+          },
+          {
+            "x": -1.814951121188365e-08,
+            "y": 0.7654320909162607
+          },
+          {
+            "x": -1.814951121188365e-08,
+            "y": -1.3736049824781379e-08
+          }
+        ],
+        "physics_shapes": []
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Image/UI/LuoTianyi/CollectNote_Atlas/ImgLuoTianYi_BattleLight1.asset",
+      "sha256": "d1e2e9a7d6c4bbe06692bc73ca938ee12ebd131a3a8bcf5c228ed1a2a0942cb0",
+      "guid": "b7713d82c7725cf0942937c0e00a4593",
+      "identity": "CAB-16e770e3846b8e94689675781a7067d3:-2931514208550327315",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_luotianyi.bundle",
+        "bundle_hash": "393f20311f004c166c023c165fa6e62a",
+        "path_id": "-2931514208550327315",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/393f20311f004c166c023c165fa6e62a.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2599803,
+        "bundle_sha256": "a69b541d1d619d295041fe20f339b827971d7eec14d4639ac081dc92239e6da6"
+      },
+      "object_sha256": "4e2180c5e9b0c536526047670323c9a09975361e672fa18840c39b3701959776",
+      "previous_sha256": "9e44fd739a680834ce93acbc03176f3256ff5c0e1994cb4c436e41f36db8ed57",
+      "meta_sha256": "9009682b55f678eacd056192fd54532f160c0ae92f63890baf88d53bc32e38fb",
+      "texture": "CAB-16e770e3846b8e94689675781a7067d3:1098119552193793163",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_luotianyi.bundle",
+          "bundle_hash": "393f20311f004c166c023c165fa6e62a",
+          "path_id": "8488693433360518283",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/393f20311f004c166c023c165fa6e62a.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 2599803,
+          "bundle_sha256": "a69b541d1d619d295041fe20f339b827971d7eec14d4639ac081dc92239e6da6"
+        },
+        "object_sha256": "3d3ca815b47470215d93110abfc16ee8576bc347f82e69ae311644d2855ef30b",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": 1098119552193793163
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 0.0,
+            "y": 172.0,
+            "width": 297.0,
+            "height": 267.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 0.0,
+            "y": 172.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 148.5,
+            "z": 100.0,
+            "w": 305.5
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 67,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgLuoTianYi_BattleLight1",
+        "path": "Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Image/UI/LuoTianyi/CollectNote_Atlas/ImgLuoTianYi_BattleLight1.asset",
+        "guid": "b7713d82c7725cf0942937c0e00a4593",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 297.0,
+          "height": 267.0
+        },
+        "pivot": {
+          "x": 148.5,
+          "y": 133.5
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": 0.7450000047683716,
+            "y": 0.7649999856948853
+          },
+          {
+            "x": 0.5950000286102295,
+            "y": 0.2549999952316284
+          },
+          {
+            "x": 0.9350000023841858,
+            "y": 0.5049999952316284
+          },
+          {
+            "x": 0.32499998807907104,
+            "y": 1.0049999952316284
+          },
+          {
+            "x": 1.3350000381469727,
+            "y": 0.03500000014901161
+          },
+          {
+            "x": 1.4850000143051147,
+            "y": -0.6150000095367432
+          },
+          {
+            "x": 1.4850000143051147,
+            "y": -0.3449999988079071
+          },
+          {
+            "x": 1.2649999856948853,
+            "y": -0.9449999928474426
+          },
+          {
+            "x": 1.2549999952316284,
+            "y": -1.0549999475479126
+          },
+          {
+            "x": 1.1150000095367432,
+            "y": 0.2849999964237213
+          },
+          {
+            "x": 1.0449999570846558,
+            "y": 0.29499998688697815
+          },
+          {
+            "x": 0.7250000238418579,
+            "y": 0.06499999761581421
+          },
+          {
+            "x": 0.06499999761581421,
+            "y": 1.1449999809265137
+          },
+          {
+            "x": -0.45500001311302185,
+            "y": 1.3250000476837158
+          },
+          {
+            "x": -0.6349999904632568,
+            "y": 1.3350000381469727
+          },
+          {
+            "x": -0.824999988079071,
+            "y": 1.3350000381469727
+          },
+          {
+            "x": -0.8550000190734863,
+            "y": 1.2549999952316284
+          },
+          {
+            "x": -0.9049999713897705,
+            "y": 0.925000011920929
+          },
+          {
+            "x": -1.274999976158142,
+            "y": -1.3350000381469727
+          },
+          {
+            "x": -1.1050000190734863,
+            "y": 1.1749999523162842
+          },
+          {
+            "x": -1.1749999523162842,
+            "y": 1.3350000381469727
+          },
+          {
+            "x": -1.4249999523162842,
+            "y": 1.3350000381469727
+          },
+          {
+            "x": -1.4850000143051147,
+            "y": 1.315000057220459
+          },
+          {
+            "x": -1.4850000143051147,
+            "y": -1.3350000381469727
+          }
+        ],
+        "triangles": [
+          23,
+          22,
+          18,
+          21,
+          18,
+          22,
+          20,
+          18,
+          21,
+          19,
+          18,
+          20,
+          17,
+          18,
+          19,
+          8,
+          18,
+          17,
+          16,
+          8,
+          17,
+          15,
+          8,
+          16,
+          14,
+          8,
+          15,
+          13,
+          8,
+          14,
+          12,
+          8,
+          13,
+          1,
+          8,
+          12,
+          3,
+          1,
+          12,
+          11,
+          8,
+          1,
+          10,
+          8,
+          11,
+          9,
+          8,
+          10,
+          4,
+          8,
+          9,
+          7,
+          8,
+          4,
+          5,
+          7,
+          4,
+          6,
+          5,
+          4,
+          3,
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "uv": [
+          {
+            "x": 0.2177734379656613,
+            "y": 0.7460937472060323
+          },
+          {
+            "x": 0.20312500279396772,
+            "y": 0.6464843740686774
+          },
+          {
+            "x": 0.23632812523283064,
+            "y": 0.6953124990686774
+          },
+          {
+            "x": 0.17675781133584678,
+            "y": 0.7929687490686774
+          },
+          {
+            "x": 0.2753906287252903,
+            "y": 0.6035156250291038
+          },
+          {
+            "x": 0.29003906389698386,
+            "y": 0.47656249813735485
+          },
+          {
+            "x": 0.29003906389698386,
+            "y": 0.5292968752328306
+          },
+          {
+            "x": 0.26855468610301614,
+            "y": 0.41210937639698386
+          },
+          {
+            "x": 0.2675781245343387,
+            "y": 0.3906250102445483
+          },
+          {
+            "x": 0.2539062509313226,
+            "y": 0.6523437493015081
+          },
+          {
+            "x": 0.24707030830904841,
+            "y": 0.6542968724388629
+          },
+          {
+            "x": 0.21582031482830644,
+            "y": 0.6093749995343387
+          },
+          {
+            "x": 0.15136718726716936,
+            "y": 0.8203124962747097
+          },
+          {
+            "x": 0.10058593621943146,
+            "y": 0.8554687593132257
+          },
+          {
+            "x": 0.08300781343132257,
+            "y": 0.8574218824505806
+          },
+          {
+            "x": 0.06445312616415322,
+            "y": 0.8574218824505806
+          },
+          {
+            "x": 0.06152343563735485,
+            "y": 0.8417968740686774
+          },
+          {
+            "x": 0.056640627793967724,
+            "y": 0.7773437523283064
+          },
+          {
+            "x": 0.020507814828306437,
+            "y": 0.3359374925494194
+          },
+          {
+            "x": 0.03710937313735485,
+            "y": 0.8261718656867743
+          },
+          {
+            "x": 0.030273442156612873,
+            "y": 0.8574218824505806
+          },
+          {
+            "x": 0.005859379656612873,
+            "y": 0.8574218824505806
+          },
+          {
+            "x": -1.3969838619232178e-09,
+            "y": 0.8535156361758709
+          },
+          {
+            "x": -1.3969838619232178e-09,
+            "y": 0.3359374925494194
+          }
+        ],
+        "physics_shapes": []
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Image/UI/LuoTianyi/CollectNote_Atlas/ImgLuoTianYi_BattleSound.asset",
+      "sha256": "8eb76d7873eb867f8484e71b0e0ae755d12ba232303f10ffb669d6a984af73ea",
+      "guid": "507a70e114835a3f98434aff502ad9b9",
+      "identity": "CAB-16e770e3846b8e94689675781a7067d3:-1880257257359089974",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_luotianyi.bundle",
+        "bundle_hash": "393f20311f004c166c023c165fa6e62a",
+        "path_id": "-1880257257359089974",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/393f20311f004c166c023c165fa6e62a.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2599803,
+        "bundle_sha256": "a69b541d1d619d295041fe20f339b827971d7eec14d4639ac081dc92239e6da6"
+      },
+      "object_sha256": "c706405249dc7ef9c5dcda12d298cd161e866ba95079aad723b3f6fb017a0707",
+      "previous_sha256": "8128a7d22521aa05bbfd8c65cdce222b588a1223c7dbfe83fddc52732d39a9af",
+      "meta_sha256": "39b5291ce4966d146e212cf7b546e174b827cc20d3367e14933eed369457185e",
+      "texture": "CAB-16e770e3846b8e94689675781a7067d3:1098119552193793163",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_luotianyi.bundle",
+          "bundle_hash": "393f20311f004c166c023c165fa6e62a",
+          "path_id": "8488693433360518283",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/393f20311f004c166c023c165fa6e62a.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 2599803,
+          "bundle_sha256": "a69b541d1d619d295041fe20f339b827971d7eec14d4639ac081dc92239e6da6"
+        },
+        "object_sha256": "3d3ca815b47470215d93110abfc16ee8576bc347f82e69ae311644d2855ef30b",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": 1098119552193793163
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 820.0,
+            "y": 110.0,
+            "width": 35.0,
+            "height": 58.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 820.0,
+            "y": 110.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 837.5,
+            "z": 100.0,
+            "w": 139.0
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 67,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgLuoTianYi_BattleSound",
+        "path": "Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Image/UI/LuoTianyi/CollectNote_Atlas/ImgLuoTianYi_BattleSound.asset",
+        "guid": "507a70e114835a3f98434aff502ad9b9",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 35.0,
+          "height": 58.0
+        },
+        "pivot": {
+          "x": 17.5,
+          "y": 29.0
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": 0.17499999701976776,
+            "y": 0.28999999165534973
+          },
+          {
+            "x": 0.11500000208616257,
+            "y": -0.28999999165534973
+          },
+          {
+            "x": 0.17499999701976776,
+            "y": -0.2199999988079071
+          },
+          {
+            "x": -0.10499999672174454,
+            "y": 0.28999999165534973
+          },
+          {
+            "x": -0.16500000655651093,
+            "y": -0.28999999165534973
+          },
+          {
+            "x": -0.17499999701976776,
+            "y": 0.2199999988079071
+          },
+          {
+            "x": -0.17499999701976776,
+            "y": -0.2800000011920929
+          }
+        ],
+        "triangles": [
+          6,
+          5,
+          4,
+          3,
+          4,
+          5,
+          1,
+          4,
+          3,
+          0,
+          1,
+          3,
+          2,
+          1,
+          0
+        ],
+        "uv": [
+          {
+            "x": 0.8349609372089617,
+            "y": 0.3281249983701855
+          },
+          {
+            "x": 0.8291015627037268,
+            "y": 0.2148437516298145
+          },
+          {
+            "x": 0.8349609372089617,
+            "y": 0.22851562523283064
+          },
+          {
+            "x": 0.8076171878201421,
+            "y": 0.3281249983701855
+          },
+          {
+            "x": 0.8017578118597157,
+            "y": 0.2148437516298145
+          },
+          {
+            "x": 0.8007812502910383,
+            "y": 0.31445312476716936
+          },
+          {
+            "x": 0.8007812502910383,
+            "y": 0.21679687476716936
+          }
+        ],
+        "physics_shapes": []
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Image/UI/LuoTianyi/CollectNote_Atlas/ImgLuoTianYi_BattleSound1.asset",
+      "sha256": "13f79e4053a0b46732793fee1a6f28c74a31914c8c036acfd427146643007fd6",
+      "guid": "9f4348c2580f53ce8e33764521fef52b",
+      "identity": "CAB-16e770e3846b8e94689675781a7067d3:-1904370492548000769",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_luotianyi.bundle",
+        "bundle_hash": "393f20311f004c166c023c165fa6e62a",
+        "path_id": "-1904370492548000769",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/393f20311f004c166c023c165fa6e62a.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2599803,
+        "bundle_sha256": "a69b541d1d619d295041fe20f339b827971d7eec14d4639ac081dc92239e6da6"
+      },
+      "object_sha256": "89dfdb5be5b4fab54217ca6f305122adacc8d2431fba672cfadd28bda83d73e3",
+      "previous_sha256": "7d5122ae98a3e333f48e28475568e6f897b75586fde70fb653b0c0a93f04c377",
+      "meta_sha256": "3e80b3c23c225c85d22fc07c0ed90dbdee91ad5c1c9456c4568b5cc0c483b3b6",
+      "texture": "CAB-16e770e3846b8e94689675781a7067d3:1098119552193793163",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_luotianyi.bundle",
+          "bundle_hash": "393f20311f004c166c023c165fa6e62a",
+          "path_id": "8488693433360518283",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/393f20311f004c166c023c165fa6e62a.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 2599803,
+          "bundle_sha256": "a69b541d1d619d295041fe20f339b827971d7eec14d4639ac081dc92239e6da6"
+        },
+        "object_sha256": "3d3ca815b47470215d93110abfc16ee8576bc347f82e69ae311644d2855ef30b",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": 1098119552193793163
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 767.0,
+            "y": 76.0,
+            "width": 49.0,
+            "height": 60.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 767.0,
+            "y": 76.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 791.5,
+            "z": 100.0,
+            "w": 106.0
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 67,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgLuoTianYi_BattleSound1",
+        "path": "Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Image/UI/LuoTianyi/CollectNote_Atlas/ImgLuoTianYi_BattleSound1.asset",
+        "guid": "9f4348c2580f53ce8e33764521fef52b",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 49.0,
+          "height": 60.0
+        },
+        "pivot": {
+          "x": 24.5,
+          "y": 30.0
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": 0.24500000476837158,
+            "y": 0.30000001192092896
+          },
+          {
+            "x": 0.125,
+            "y": -0.30000001192092896
+          },
+          {
+            "x": 0.24500000476837158,
+            "y": -0.20999999344348907
+          },
+          {
+            "x": -0.08500000089406967,
+            "y": 0.30000001192092896
+          },
+          {
+            "x": -0.24500000476837158,
+            "y": 0.05000000074505806
+          },
+          {
+            "x": -0.24500000476837158,
+            "y": -0.30000001192092896
+          }
+        ],
+        "triangles": [
+          5,
+          4,
+          1,
+          3,
+          1,
+          4,
+          0,
+          1,
+          3,
+          2,
+          1,
+          0
+        ],
+        "uv": [
+          {
+            "x": 0.7968750004656613,
+            "y": 0.26562500232830644
+          },
+          {
+            "x": 0.78515625,
+            "y": 0.14843749767169356
+          },
+          {
+            "x": 0.7968750004656613,
+            "y": 0.16601562628056854
+          },
+          {
+            "x": 0.7646484374126885,
+            "y": 0.26562500232830644
+          },
+          {
+            "x": 0.7490234370343387,
+            "y": 0.21679687514551915
+          },
+          {
+            "x": 0.7490234370343387,
+            "y": 0.14843749767169356
+          }
+        ],
+        "physics_shapes": []
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Image/UI/Common/Common_Atlas/C_none_0.asset",
+      "sha256": "74f69b91a4100f8834c547a87b7f9988f533fd3430e05d01071025354214c3b2",
+      "guid": "ac63d7acae395fe8918e419a61fd8390",
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:-6201727972171027686",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "-6201727972171027686",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "73f8e0b4f17d8d9838fad0f678437b3e0ed26585c7e2525ce6ac4bd90ab90699",
+      "previous_sha256": "a163c716e5c55c45c3a881ded1d8b409a5ca48c0c90b982faf2ff7364eadfd9c",
+      "meta_sha256": "c01ca4ce1fe2e7f264f469bee511a2abc8e2c38a8c4dab2c89a08da9e6038c60",
+      "texture": "CAB-b162472e6e43e3e3d8cef5582d2f004d:8373551068376853463",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_common.bundle",
+          "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+          "path_id": "7027170908951735255",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 1332283,
+          "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+        },
+        "object_sha256": "cfa51853f6c5aaa48b2f77865200d09b4baaa63806b1179881266654b18487eb",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": 8373551068376853463
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 978.0,
+            "y": 136.0,
+            "width": 16.0,
+            "height": 16.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 978.0,
+            "y": 136.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 986.0,
+            "z": 100.0,
+            "w": 144.0
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 67,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "C_none",
+        "path": "Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Image/UI/Common/Common_Atlas/C_none_0.asset",
+        "guid": "ac63d7acae395fe8918e419a61fd8390",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 16.0,
+          "height": 16.0
+        },
+        "pivot": {
+          "x": 8.0,
+          "y": 8.0
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": -0.07999999821186066,
+            "y": 0.07999999821186066
+          },
+          {
+            "x": 0.07999999821186066,
+            "y": 0.07999999821186066
+          },
+          {
+            "x": -0.07999999821186066,
+            "y": -0.07999999821186066
+          },
+          {
+            "x": 0.07999999821186066,
+            "y": -0.07999999821186066
+          }
+        ],
+        "triangles": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uv": [
+          {
+            "x": 0.4775390625873115,
+            "y": 0.07421874991268851
+          },
+          {
+            "x": 0.4853515624126885,
+            "y": 0.07421874991268851
+          },
+          {
+            "x": 0.4775390625873115,
+            "y": 0.06640625008731149
+          },
+          {
+            "x": 0.4853515624126885,
+            "y": 0.06640625008731149
+          }
+        ],
+        "physics_shapes": []
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Image/UI/LuoTianyi/CollectNote_Atlas/ImgLuoTianYi_BattleSound2.asset",
+      "sha256": "9718e8726083ce81a4e28ff8528cfaa777b1808dca4d14c2af123f4e83cd8447",
+      "guid": "3f542e026c6a55418c2ba7d4716d38dc",
+      "identity": "CAB-16e770e3846b8e94689675781a7067d3:5243788495961447557",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_luotianyi.bundle",
+        "bundle_hash": "393f20311f004c166c023c165fa6e62a",
+        "path_id": "5243788495961447557",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/393f20311f004c166c023c165fa6e62a.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2599803,
+        "bundle_sha256": "a69b541d1d619d295041fe20f339b827971d7eec14d4639ac081dc92239e6da6"
+      },
+      "object_sha256": "6b6adaed8fdf992e147e830fef337e678889bea1a2ff682014c3c86f6327882a",
+      "previous_sha256": "a005faf8006aaba24df7a875a21d2ba7d65e5817a8e5f82c7aa9fb8a12738e9f",
+      "meta_sha256": "a5eb71acb6d50ee3427ce3b984bcc1587155c9937e113df583058bd7bdb18ba2",
+      "texture": "CAB-16e770e3846b8e94689675781a7067d3:1098119552193793163",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_luotianyi.bundle",
+          "bundle_hash": "393f20311f004c166c023c165fa6e62a",
+          "path_id": "8488693433360518283",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/393f20311f004c166c023c165fa6e62a.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 2599803,
+          "bundle_sha256": "a69b541d1d619d295041fe20f339b827971d7eec14d4639ac081dc92239e6da6"
+        },
+        "object_sha256": "3d3ca815b47470215d93110abfc16ee8576bc347f82e69ae311644d2855ef30b",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": 1098119552193793163
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 855.0,
+            "y": 0.0,
+            "width": 51.0,
+            "height": 62.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 855.0,
+            "y": 0.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 880.5,
+            "z": 100.0,
+            "w": 31.0
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 67,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgLuoTianYi_BattleSound2",
+        "path": "Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Image/UI/LuoTianyi/CollectNote_Atlas/ImgLuoTianYi_BattleSound2.asset",
+        "guid": "3f542e026c6a55418c2ba7d4716d38dc",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 51.0,
+          "height": 62.0
+        },
+        "pivot": {
+          "x": 25.5,
+          "y": 31.0
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": 0.2549999952316284,
+            "y": 0.3100000023841858
+          },
+          {
+            "x": 0.19499999284744263,
+            "y": -0.3100000023841858
+          },
+          {
+            "x": 0.2549999952316284,
+            "y": -0.2199999988079071
+          },
+          {
+            "x": -0.0949999988079071,
+            "y": 0.3100000023841858
+          },
+          {
+            "x": -0.24500000476837158,
+            "y": 0.23999999463558197
+          },
+          {
+            "x": -0.2549999952316284,
+            "y": 0.09000000357627869
+          },
+          {
+            "x": -0.2549999952316284,
+            "y": -0.3100000023841858
+          }
+        ],
+        "triangles": [
+          6,
+          5,
+          1,
+          4,
+          1,
+          5,
+          3,
+          1,
+          4,
+          0,
+          1,
+          3,
+          2,
+          1,
+          0
+        ],
+        "uv": [
+          {
+            "x": 0.8847656245343387,
+            "y": 0.12109375046566129
+          },
+          {
+            "x": 0.8789062493015081,
+            "y": -4.656612873077393e-10
+          },
+          {
+            "x": 0.8847656245343387,
+            "y": 0.017578125232830644
+          },
+          {
+            "x": 0.8505859376164153,
+            "y": 0.12109375046566129
+          },
+          {
+            "x": 0.8359374995343387,
+            "y": 0.1074218739522621
+          },
+          {
+            "x": 0.8349609379656613,
+            "y": 0.07812500069849193
+          },
+          {
+            "x": 0.8349609379656613,
+            "y": -4.656612873077393e-10
+          }
+        ],
+        "physics_shapes": []
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Image/UI/LuoTianyi/CollectNote_Atlas/ImgLuoTianYi_BattleLight.asset",
+      "sha256": "cfd4f77d95cdfa7b0250692c1eb9532179172c07242f645474eb900418c7f064",
+      "guid": "27475a03742f5ab3800ba6b964cd26c6",
+      "identity": "CAB-16e770e3846b8e94689675781a7067d3:-8295267555275868986",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_luotianyi.bundle",
+        "bundle_hash": "393f20311f004c166c023c165fa6e62a",
+        "path_id": "-8295267555275868986",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/393f20311f004c166c023c165fa6e62a.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2599803,
+        "bundle_sha256": "a69b541d1d619d295041fe20f339b827971d7eec14d4639ac081dc92239e6da6"
+      },
+      "object_sha256": "b3770dd8ff4265513995e180d4536f594715068f2a6869313d7937a0fe79c581",
+      "previous_sha256": "e902374e75fb9507ce17b84a17b6a90734c0ea68ab2e66ae839ac7a553a8cc7d",
+      "meta_sha256": "0849aa1a1b6029602141ef00d6e6bbcbe20f5d45180231f6e6163326583243f1",
+      "texture": "CAB-16e770e3846b8e94689675781a7067d3:1098119552193793163",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_luotianyi.bundle",
+          "bundle_hash": "393f20311f004c166c023c165fa6e62a",
+          "path_id": "8488693433360518283",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/393f20311f004c166c023c165fa6e62a.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 2599803,
+          "bundle_sha256": "a69b541d1d619d295041fe20f339b827971d7eec14d4639ac081dc92239e6da6"
+        },
+        "object_sha256": "3d3ca815b47470215d93110abfc16ee8576bc347f82e69ae311644d2855ef30b",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": 1098119552193793163
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 528.0,
+            "y": 0.0,
+            "width": 235.0,
+            "height": 119.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 528.0,
+            "y": 0.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 645.5,
+            "z": 100.0,
+            "w": 59.5
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 67,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgLuoTianYi_BattleLight",
+        "path": "Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Image/UI/LuoTianyi/CollectNote_Atlas/ImgLuoTianYi_BattleLight.asset",
+        "guid": "27475a03742f5ab3800ba6b964cd26c6",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 235.0,
+          "height": 119.0
+        },
+        "pivot": {
+          "x": 117.5,
+          "y": 59.5
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": 1.1749999523162842,
+            "y": 0.5950000286102295
+          },
+          {
+            "x": -0.9049999713897705,
+            "y": -0.5950000286102295
+          },
+          {
+            "x": 1.1749999523162842,
+            "y": -0.35499998927116394
+          },
+          {
+            "x": -1.0049999952316284,
+            "y": 0.5950000286102295
+          },
+          {
+            "x": -1.1349999904632568,
+            "y": 0.5849999785423279
+          },
+          {
+            "x": -1.1749999523162842,
+            "y": 0.3449999988079071
+          },
+          {
+            "x": -1.1749999523162842,
+            "y": -0.5950000286102295
+          }
+        ],
+        "triangles": [
+          6,
+          5,
+          1,
+          4,
+          1,
+          5,
+          3,
+          1,
+          4,
+          0,
+          1,
+          3,
+          2,
+          1,
+          0
+        ],
+        "uv": [
+          {
+            "x": 0.7451171828433871,
+            "y": 0.23242188058793545
+          },
+          {
+            "x": 0.5419921902939677,
+            "y": -5.587935447692871e-09
+          },
+          {
+            "x": 0.7451171828433871,
+            "y": 0.04687500209547579
+          },
+          {
+            "x": 0.5322265629656613,
+            "y": 0.23242188058793545
+          },
+          {
+            "x": 0.5195312509313226,
+            "y": 0.23046874580904841
+          },
+          {
+            "x": 0.5156250046566129,
+            "y": 0.18359374976716936
+          },
+          {
+            "x": 0.5156250046566129,
+            "y": -5.587935447692871e-09
+          }
+        ],
+        "physics_shapes": []
+      }
+    }
+  ],
+  "textures": [
+    {
+      "path": "unity/Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Converted/a515ece48adc4e3a.asset",
+      "sha256": "4dfb835af1c00b4a808d2efb644e4cb32e5e46aca5dcba662a3c781579e29674",
+      "guid": "322b4b9a5f005f58920038743c95fcc3",
+      "identity": "CAB-16e770e3846b8e94689675781a7067d3:-975201656772859428",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_luotianyi.bundle",
+        "bundle_hash": "393f20311f004c166c023c165fa6e62a",
+        "path_id": "-975201656772859428",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/393f20311f004c166c023c165fa6e62a.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2599803,
+        "bundle_sha256": "a69b541d1d619d295041fe20f339b827971d7eec14d4639ac081dc92239e6da6"
+      },
+      "object_sha256": "36f88a40572a0415c129c2429b00fb372ad2f86728e1f6e348efd266fb2836c1",
+      "previous_sha256": "4dfb835af1c00b4a808d2efb644e4cb32e5e46aca5dcba662a3c781579e29674",
+      "meta_sha256": "a2428a2093a7f2ce76a92f737e236b1431c7ab4ffc9c5188ec5b623041079371",
+      "original_fields": {
+        "m_Name": "ImgLuoTianYi_BattleBuffBg",
+        "m_ForcedFallbackFormat": 4,
+        "m_DownscaleFallback": false,
+        "m_IsAlphaChannelOptional": false,
+        "m_Width": 289,
+        "m_Height": 243,
+        "m_CompleteImageSize": 32144,
+        "m_MipsStripped": 0,
+        "m_TextureFormat": 50,
+        "m_MipCount": 1,
+        "m_IsReadable": false,
+        "m_IsPreProcessed": false,
+        "m_IgnoreMipmapLimit": false,
+        "m_MipmapLimitGroupName": "",
+        "m_StreamingMipmaps": false,
+        "m_StreamingMipmapsPriority": 0,
+        "m_ImageCount": 1,
+        "m_TextureDimension": 2,
+        "m_TextureSettings": {
+          "m_FilterMode": 1,
+          "m_Aniso": 1,
+          "m_MipBias": 0.0,
+          "m_WrapU": 1,
+          "m_WrapV": 1,
+          "m_WrapW": 1
+        },
+        "m_LightmapFormat": 6,
+        "m_ColorSpace": 1,
+        "m_PlatformBlob": [],
+        "m_StreamData": {
+          "offset": 3082368,
+          "size": 32144,
+          "path": "archive:/CAB-16e770e3846b8e94689675781a7067d3/CAB-16e770e3846b8e94689675781a7067d3.resS"
+        }
+      },
+      "encoded_sha256": "cd8e049cfe10b59ae52126d2c4c93837b1f52de9846651778e31fae26e9266ab",
+      "pixels_sha256": "ed94d30d70978e37aaaa3edd545b81f2dc0875d6b9cd3ea491e085fa43c5ff96",
+      "mips": [
+        {
+          "level": 0,
+          "width": 289,
+          "height": 243,
+          "astc_offset": 0,
+          "astc_size": 32144,
+          "astc_sha256": "cd8e049cfe10b59ae52126d2c4c93837b1f52de9846651778e31fae26e9266ab",
+          "rgba_offset": 0,
+          "rgba_size": 280908,
+          "rgba_sha256": "ed94d30d70978e37aaaa3edd545b81f2dc0875d6b9cd3ea491e085fa43c5ff96",
+          "face": 0,
+          "source_face_offset": 0,
+          "native_offset": 0
+        }
+      ],
+      "profile": "LDR_SRGB",
+      "format": 4
+    },
+    {
+      "path": "unity/Assets/Official/Combat/ThemeUI/CurrentImages/sactx-0-1024x512-ASTC 6x6-CollectNote_Atlas-63929473-25a8ccf52d.texture2d.asset",
+      "sha256": "e295eaa1d46a099ce0d39e7c91c6f67e109b71f64281050f90a5034a9d8be7ba",
+      "guid": "15cb23a892cd6dfdfc0d0d39fbad410a",
+      "identity": "CAB-16e770e3846b8e94689675781a7067d3:1098119552193793163",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_luotianyi.bundle",
+        "bundle_hash": "393f20311f004c166c023c165fa6e62a",
+        "path_id": "1098119552193793163",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/393f20311f004c166c023c165fa6e62a.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2599803,
+        "bundle_sha256": "a69b541d1d619d295041fe20f339b827971d7eec14d4639ac081dc92239e6da6"
+      },
+      "object_sha256": "069c682f24c253b67d7993d65afa21c4ff805ea16f718d944bb464f97d8ac1ce",
+      "original_fields": {
+        "m_Name": "sactx-0-1024x512-ASTC 6x6-CollectNote_Atlas-63929473",
+        "m_ForcedFallbackFormat": 4,
+        "m_DownscaleFallback": false,
+        "m_IsAlphaChannelOptional": false,
+        "m_Width": 1024,
+        "m_Height": 512,
+        "m_CompleteImageSize": 235296,
+        "m_MipsStripped": 0,
+        "m_TextureFormat": 50,
+        "m_MipCount": 1,
+        "m_IsReadable": false,
+        "m_IsPreProcessed": false,
+        "m_IgnoreMipmapLimit": false,
+        "m_MipmapLimitGroupName": "",
+        "m_StreamingMipmaps": false,
+        "m_StreamingMipmapsPriority": 0,
+        "m_ImageCount": 1,
+        "m_TextureDimension": 2,
+        "m_TextureSettings": {
+          "m_FilterMode": 1,
+          "m_Aniso": 1,
+          "m_MipBias": 0.0,
+          "m_WrapU": 1,
+          "m_WrapV": 1,
+          "m_WrapW": 1
+        },
+        "m_LightmapFormat": 0,
+        "m_ColorSpace": 1,
+        "m_PlatformBlob": [],
+        "m_StreamData": {
+          "offset": 3114512,
+          "size": 235296,
+          "path": "archive:/CAB-16e770e3846b8e94689675781a7067d3/CAB-16e770e3846b8e94689675781a7067d3.resS"
+        }
+      },
+      "encoded_sha256": "37d88db3e8a10f36a81a1df762bbb72c9c65b808213c5a53496d06d6a8d690ab",
+      "pixels_sha256": "8199e2eea1372bd132c492be9ddb575b20ddc80beca0cac553921f19b6886271",
+      "mips": [
+        {
+          "level": 0,
+          "width": 1024,
+          "height": 512,
+          "astc_offset": 0,
+          "astc_size": 235296,
+          "astc_sha256": "37d88db3e8a10f36a81a1df762bbb72c9c65b808213c5a53496d06d6a8d690ab",
+          "rgba_offset": 0,
+          "rgba_size": 2097152,
+          "rgba_sha256": "8199e2eea1372bd132c492be9ddb575b20ddc80beca0cac553921f19b6886271",
+          "face": 0,
+          "source_face_offset": 0,
+          "native_offset": 0
+        }
+      ],
+      "profile": "LDR_SRGB",
+      "format": 4
+    },
+    {
+      "path": "unity/Assets/Official/Combat/ThemeUI/CurrentImages/sactx-0-2048x2048-ASTC 6x6-Common_Atlas-a05f9d6f-78ac756e57.texture2d.asset",
+      "sha256": "1406cefa788b98f9adaba935485d067084b718be62d3b527fb26487e9fafde1a",
+      "guid": "98bb18ff09357177c5b63a8ad3475692",
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:8373551068376853463",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "8373551068376853463",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "474a39d0cd480e17a20181ca0a87b2030b1416a52da97cc9bb9ef42d5bda5759",
+      "original_fields": {
+        "m_Name": "sactx-0-2048x2048-ASTC 6x6-Common_Atlas-a05f9d6f",
+        "m_ForcedFallbackFormat": 4,
+        "m_DownscaleFallback": false,
+        "m_IsAlphaChannelOptional": false,
+        "m_Width": 2048,
+        "m_Height": 2048,
+        "m_CompleteImageSize": 1871424,
+        "m_MipsStripped": 0,
+        "m_TextureFormat": 50,
+        "m_MipCount": 1,
+        "m_IsReadable": false,
+        "m_IsPreProcessed": false,
+        "m_IgnoreMipmapLimit": false,
+        "m_MipmapLimitGroupName": "",
+        "m_StreamingMipmaps": false,
+        "m_StreamingMipmapsPriority": 0,
+        "m_ImageCount": 1,
+        "m_TextureDimension": 2,
+        "m_TextureSettings": {
+          "m_FilterMode": 1,
+          "m_Aniso": 1,
+          "m_MipBias": 0.0,
+          "m_WrapU": 1,
+          "m_WrapV": 1,
+          "m_WrapW": 1
+        },
+        "m_LightmapFormat": 0,
+        "m_ColorSpace": 1,
+        "m_PlatformBlob": [],
+        "m_StreamData": {
+          "offset": 3371168,
+          "size": 1871424,
+          "path": "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d.resS"
+        }
+      },
+      "encoded_sha256": "0c3b8591165ccbbea136624f1a51c6b14c623f6c8f66c016fb7570bd63476887",
+      "pixels_sha256": "7bd95fab0f346b1f36231d21ed22e69b1ddb7316144e5674c98d54b71c8ebb1f",
+      "mips": [
+        {
+          "level": 0,
+          "width": 2048,
+          "height": 2048,
+          "astc_offset": 0,
+          "astc_size": 1871424,
+          "astc_sha256": "0c3b8591165ccbbea136624f1a51c6b14c623f6c8f66c016fb7570bd63476887",
+          "rgba_offset": 0,
+          "rgba_size": 16777216,
+          "rgba_sha256": "7bd95fab0f346b1f36231d21ed22e69b1ddb7316144e5674c98d54b71c8ebb1f",
+          "face": 0,
+          "source_face_offset": 0,
+          "native_offset": 0
+        }
+      ],
+      "profile": "LDR_SRGB",
+      "format": 4
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Converted/a515ece48adc4e3a.asset",
+      "previous_sha256": "4dfb835af1c00b4a808d2efb644e4cb32e5e46aca5dcba662a3c781579e29674",
+      "sha256": "4dfb835af1c00b4a808d2efb644e4cb32e5e46aca5dcba662a3c781579e29674",
+      "meta_sha256": "a2428a2093a7f2ce76a92f737e236b1431c7ab4ffc9c5188ec5b623041079371"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Image/UI/LuoTianyi/ImgLuoTianYi_BattleBuffBg.asset",
+      "previous_sha256": "f74a16d797a23bc1cf8cefa651c3a716c505c3360ad72fd95b3a7560a7349898",
+      "sha256": "cbab0f2a15dc0b38359dd526c31006f6f190a001268cc0c3ac9f9387a2a3a9af",
+      "meta_sha256": "cdd6ea24d929c5ef417eba2063ea1d67dbeaf284adc6286426bc4bdd676e8501"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/ThemeUI/CurrentImages/sactx-0-1024x512-ASTC 6x6-CollectNote_Atlas-63929473-25a8ccf52d.texture2d.asset",
+      "previous_sha256": null,
+      "sha256": "e295eaa1d46a099ce0d39e7c91c6f67e109b71f64281050f90a5034a9d8be7ba",
+      "meta_sha256": null
+    },
+    {
+      "path": "unity/Assets/Official/Combat/ThemeUI/CurrentImages/sactx-0-1024x512-ASTC 6x6-CollectNote_Atlas-63929473-25a8ccf52d.texture2d.asset.meta",
+      "previous_sha256": null,
+      "sha256": "d6afa857905de427fb15b2538aca129083bf8da2b43f8846d416df3d8c411fa1",
+      "meta_sha256": null
+    },
+    {
+      "path": "unity/Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Image/UI/LuoTianyi/CollectNote_Atlas/ImgLuoTianYi_BattleLight1.asset",
+      "previous_sha256": "9e44fd739a680834ce93acbc03176f3256ff5c0e1994cb4c436e41f36db8ed57",
+      "sha256": "d1e2e9a7d6c4bbe06692bc73ca938ee12ebd131a3a8bcf5c228ed1a2a0942cb0",
+      "meta_sha256": "9009682b55f678eacd056192fd54532f160c0ae92f63890baf88d53bc32e38fb"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Image/UI/LuoTianyi/CollectNote_Atlas/ImgLuoTianYi_BattleSound.asset",
+      "previous_sha256": "8128a7d22521aa05bbfd8c65cdce222b588a1223c7dbfe83fddc52732d39a9af",
+      "sha256": "8eb76d7873eb867f8484e71b0e0ae755d12ba232303f10ffb669d6a984af73ea",
+      "meta_sha256": "39b5291ce4966d146e212cf7b546e174b827cc20d3367e14933eed369457185e"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Image/UI/LuoTianyi/CollectNote_Atlas/ImgLuoTianYi_BattleSound1.asset",
+      "previous_sha256": "7d5122ae98a3e333f48e28475568e6f897b75586fde70fb653b0c0a93f04c377",
+      "sha256": "13f79e4053a0b46732793fee1a6f28c74a31914c8c036acfd427146643007fd6",
+      "meta_sha256": "3e80b3c23c225c85d22fc07c0ed90dbdee91ad5c1c9456c4568b5cc0c483b3b6"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/ThemeUI/CurrentImages/sactx-0-2048x2048-ASTC 6x6-Common_Atlas-a05f9d6f-78ac756e57.texture2d.asset",
+      "previous_sha256": null,
+      "sha256": "1406cefa788b98f9adaba935485d067084b718be62d3b527fb26487e9fafde1a",
+      "meta_sha256": null
+    },
+    {
+      "path": "unity/Assets/Official/Combat/ThemeUI/CurrentImages/sactx-0-2048x2048-ASTC 6x6-Common_Atlas-a05f9d6f-78ac756e57.texture2d.asset.meta",
+      "previous_sha256": null,
+      "sha256": "1dc9d1a6a42ebcd34fa07b66b4082c346ddb535d3f720189d10e7e06f6280323",
+      "meta_sha256": null
+    },
+    {
+      "path": "unity/Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Image/UI/Common/Common_Atlas/C_none_0.asset",
+      "previous_sha256": "a163c716e5c55c45c3a881ded1d8b409a5ca48c0c90b982faf2ff7364eadfd9c",
+      "sha256": "74f69b91a4100f8834c547a87b7f9988f533fd3430e05d01071025354214c3b2",
+      "meta_sha256": "c01ca4ce1fe2e7f264f469bee511a2abc8e2c38a8c4dab2c89a08da9e6038c60"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Image/UI/LuoTianyi/CollectNote_Atlas/ImgLuoTianYi_BattleSound2.asset",
+      "previous_sha256": "a005faf8006aaba24df7a875a21d2ba7d65e5817a8e5f82c7aa9fb8a12738e9f",
+      "sha256": "9718e8726083ce81a4e28ff8528cfaa777b1808dca4d14c2af123f4e83cd8447",
+      "meta_sha256": "a5eb71acb6d50ee3427ce3b984bcc1587155c9937e113df583058bd7bdb18ba2"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Image/UI/LuoTianyi/CollectNote_Atlas/ImgLuoTianYi_BattleLight.asset",
+      "previous_sha256": "e902374e75fb9507ce17b84a17b6a90734c0ea68ab2e66ae839ac7a553a8cc7d",
+      "sha256": "cfd4f77d95cdfa7b0250692c1eb9532179172c07242f645474eb900418c7f064",
+      "meta_sha256": "0849aa1a1b6029602141ef00d6e6bbcbe20f5d45180231f6e6163326583243f1"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/ThemeUI/CurrentImages.meta",
+      "previous_sha256": null,
+      "sha256": "8c1bdeea46c4c0f8f88802b66e2d6dda525b0136c8ca1c5517b585ab3b22eaca",
+      "meta_sha256": null
+    }
+  ]
+}

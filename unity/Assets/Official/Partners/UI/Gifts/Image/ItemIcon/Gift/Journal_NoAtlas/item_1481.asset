@@ -7,37 +7,33 @@ Sprite:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: item_1481
-  m_Rect: {serializedVersion: 2, x: 33.026752, y: 45.042908, width: 184.92194, height: 158.93034}
-  m_Offset: {x: 2.5122805, y: 3.4919229}
-  m_Border: {x: 0, y: 0, z: 0, w: 0}
-  m_PixelsToUnits: 100
-  m_Pivot: {x: 0.5135856, y: 0.5219714}
+  m_Rect: {x: 0.0, y: 0.0, width: 256.0, height: 256.0, serializedVersion: 2}
+  m_Offset: {x: 0.0, y: 0.0}
+  m_Border: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_PixelsToUnits: 100.0
+  m_Pivot: {x: 0.5, y: 0.5}
   m_Extrude: 1
   m_IsPolygon: 0
-  m_AtlasName: null
-  m_PackingTag: null
   m_RenderDataKey: {07eeb45027b0cb24fa9fddbbf81b7059: 21300000}
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
-    serializedVersion: 3
     texture: {fileID: 2800000, guid: a665e4f2b38faea329840748fa097cf1, type: 2}
     alphaTexture: {fileID: 0}
     secondaryTextures: []
     m_SubMeshes:
-    - serializedVersion: 2
-      firstByte: 0
+    - firstByte: 0
       indexCount: 27
       topology: 0
       baseVertex: 0
       firstVertex: 0
       vertexCount: 11
       localAABB:
-        m_Center: {x: 0, y: 0, z: 0}
-        m_Extent: {x: 0, y: 0, z: 0}
+        m_Center: {x: 0.0, y: 0.0, z: 0.0}
+        m_Extent: {x: 0.0, y: 0.0, z: 0.0}
+      serializedVersion: 2
     m_IndexBuffer: 0a0009000800050008000900070008000500060007000500010006000500040001000500030001000400000001000300020001000000
     m_VertexData:
-      serializedVersion: 3
       m_VertexCount: 11
       m_Channels:
       - {stream: 0, offset: 0, format: 0, dimension: 3}
@@ -55,14 +51,21 @@ Sprite:
       - {stream: 0, offset: 0, format: 0, dimension: 0}
       - {stream: 0, offset: 0, format: 0, dimension: 0}
       m_DataSize: 232
-      _typelessdata: 6666663fc3f5283f00000000a470bd3ee17a54bf000000006666663f85ebd1be000000007b14ae3e5c8f423f000000008fc275be5c8f423f00000000d7a3f0be5c8f023f00000000ae4721bfe17a54bf0000000048e13abf14ae47bf000000001f856bbf000000bf00000000333373bf3d0a57be00000000333373bf14aec7be0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+      serializedVersion: 3
+      _typelessdata: 6666663fc3f5283f00000000a470bd3ee17a54bf000000006666663f85ebd1be000000007b14ae3e5c8f423f000000008fc275be5c8f423f00000000d7a3f0be5c8f023f00000000ae4721bfe17a54bf0000000048e13abf14ae47bf000000001f856bbf000000bf00000000333373bf3d0a57be00000000333373bf14aec7be0000000000000000000000000000000000005a3f0000423f0000253f0000343e00005a3f0000ae3e0000223f00004c3f0000d03e00004c3f0000a23e0000333f0000823e0000343e00005c3e0100483e0000103e00009c3e0000043e0000d63e0000043e0000b23e
     m_Bindpose: []
-    textureRect: {serializedVersion: 2, x: 33.026752, y: 45.042908, width: 184.92194, height: 158.93034}
-    textureRectOffset: {x: 0, y: 0}
-    atlasRectOffset: {x: -1, y: -1}
+    textureRect: {x: 33.02675247192383, y: 45.04290771484375, width: 184.92193603515625, height: 158.9303436279297, serializedVersion: 2}
+    textureRectOffset: {x: 33.02675247192383, y: 45.04290771484375}
+    atlasRectOffset: {x: -1.0, y: -1.0}
     settingsRaw: 64
-    uvTransform: {x: 100, y: 128, z: 100, w: 128}
-    downscaleMultiplier: 1
+    uvTransform: {x: 100.0, y: 128.0, z: 100.0, w: 128.0}
+    downscaleMultiplier: 1.0
+    serializedVersion: 3
+  m_PhysicsShape: []
+  m_Bones: []
+  m_AtlasName: null
+  m_PackingTag: null
+  m_SpriteID: null
   m_AtlasRD:
     serializedVersion: 3
     texture: {fileID: 0}
@@ -83,6 +86,3 @@ Sprite:
     settingsRaw: 0
     uvTransform: {x: 0, y: 0, z: 0, w: 0}
     downscaleMultiplier: 0
-  m_PhysicsShape: []
-  m_Bones: []
-  m_SpriteID: null

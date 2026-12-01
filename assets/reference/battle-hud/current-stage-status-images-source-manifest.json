@@ -1,0 +1,260 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "previous_receipt": {
+    "path": "assets/reference/battle-hud/stage-status-native-source-manifest.json",
+    "sha256": "2d95e00ebf83c7423ad808cadc1e1a02deb82d9ffa622484e79bb3f5e50c27fc"
+  },
+  "generator_sha256": "3f77957512f3c36febdb47f5d6e9eb666f7ce36624b3438ae87d92c6278cbafc",
+  "converters": [
+    {
+      "path": "scripts/prepare_unity_map12_team_panel_sprites.py",
+      "sha256": "fd2346b94c04249231f8a6e3845cd807c7df9b46702ee2257150f49823b584ff"
+    },
+    {
+      "path": "scripts/convert_current_texture_mips.py",
+      "sha256": "56697a503021614dfd26553e035ad16485db6effefbd17d94583531c15736af7"
+    },
+    {
+      "path": "scripts/prepare_unity_profession_skill_icons.py",
+      "sha256": "f21317e891f05525fd42b4749a001504ac8acc9a09f09c6f4e52cf2c66cb0b13"
+    }
+  ],
+  "replacement_policy": "Matching native Unity field layout, class, local fileID and texture format; direct replacement without runtime validation.",
+  "sprites": [
+    {
+      "path": "unity/Assets/Official/Combat/StageStatusUI/Image/UI/Common/Common_Atlas/ImgList_Bg.asset",
+      "sha256": "1f4d38b1130524ac2844c3e321694e5c27387cdbbab65f3ecd5db36cba44713e",
+      "guid": "f15763be68cf8288ae3a69c3e1232fe5",
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:-3641402513287788493",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "-3641402513287788493",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "a7fa0cf9c71ba55ef96a54dd9f91b9d18286332fb5463ce7aafbbde2cc137e4a",
+      "previous_sha256": "5ccd40c332b9604d092ad67936be26c9e92b182965fefe4414021f2679e49bea",
+      "meta_sha256": "e7db7566f4c14ce3d78204b0a8bd00512326a105ba588061a15d9445bb06a6c1",
+      "texture": "CAB-b162472e6e43e3e3d8cef5582d2f004d:8373551068376853463",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_common.bundle",
+          "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+          "path_id": "7027170908951735255",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 1332283,
+          "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+        },
+        "object_sha256": "cfa51853f6c5aaa48b2f77865200d09b4baaa63806b1179881266654b18487eb",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": 8373551068376853463
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 927.0,
+            "y": 598.0,
+            "width": 76.0,
+            "height": 73.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 927.0,
+            "y": 598.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 965.0,
+            "z": 100.0,
+            "w": 634.5
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 3,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgList_Bg",
+        "path": "Assets/Official/Combat/StageStatusUI/Image/UI/Common/Common_Atlas/ImgList_Bg.asset",
+        "guid": "f15763be68cf8288ae3a69c3e1232fe5",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 76.0,
+          "height": 73.0
+        },
+        "pivot": {
+          "x": 38.0,
+          "y": 36.5
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 36.0,
+          "y": 36.0,
+          "z": 36.0,
+          "w": 36.0
+        },
+        "vertices": [
+          {
+            "x": -0.3799999952316284,
+            "y": 0.36500000953674316
+          },
+          {
+            "x": 0.3799999952316284,
+            "y": 0.36500000953674316
+          },
+          {
+            "x": -0.3799999952316284,
+            "y": -0.36500000953674316
+          },
+          {
+            "x": 0.3799999952316284,
+            "y": -0.36500000953674316
+          }
+        ],
+        "triangles": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uv": [
+          {
+            "x": 0.45263671898283064,
+            "y": 0.3276367192156613
+          },
+          {
+            "x": 0.48974609351716936,
+            "y": 0.3276367192156613
+          },
+          {
+            "x": 0.45263671898283064,
+            "y": 0.2919921870343387
+          },
+          {
+            "x": 0.48974609351716936,
+            "y": 0.2919921870343387
+          }
+        ],
+        "physics_shapes": []
+      }
+    }
+  ],
+  "textures": [
+    {
+      "path": "unity/Assets/Official/Combat/StageStatusUI/CurrentImages/sactx-0-2048x2048-ASTC 6x6-Common_Atlas-a05f9d6f-78ac756e57.texture2d.asset",
+      "sha256": "1406cefa788b98f9adaba935485d067084b718be62d3b527fb26487e9fafde1a",
+      "guid": "778ff3472ce6d86ad2c4cb767dec8e0f",
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:8373551068376853463",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "8373551068376853463",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "474a39d0cd480e17a20181ca0a87b2030b1416a52da97cc9bb9ef42d5bda5759",
+      "original_fields": {
+        "m_Name": "sactx-0-2048x2048-ASTC 6x6-Common_Atlas-a05f9d6f",
+        "m_ForcedFallbackFormat": 4,
+        "m_DownscaleFallback": false,
+        "m_IsAlphaChannelOptional": false,
+        "m_Width": 2048,
+        "m_Height": 2048,
+        "m_CompleteImageSize": 1871424,
+        "m_MipsStripped": 0,
+        "m_TextureFormat": 50,
+        "m_MipCount": 1,
+        "m_IsReadable": false,
+        "m_IsPreProcessed": false,
+        "m_IgnoreMipmapLimit": false,
+        "m_MipmapLimitGroupName": "",
+        "m_StreamingMipmaps": false,
+        "m_StreamingMipmapsPriority": 0,
+        "m_ImageCount": 1,
+        "m_TextureDimension": 2,
+        "m_TextureSettings": {
+          "m_FilterMode": 1,
+          "m_Aniso": 1,
+          "m_MipBias": 0.0,
+          "m_WrapU": 1,
+          "m_WrapV": 1,
+          "m_WrapW": 1
+        },
+        "m_LightmapFormat": 0,
+        "m_ColorSpace": 1,
+        "m_PlatformBlob": [],
+        "m_StreamData": {
+          "offset": 3371168,
+          "size": 1871424,
+          "path": "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d.resS"
+        }
+      },
+      "encoded_sha256": "0c3b8591165ccbbea136624f1a51c6b14c623f6c8f66c016fb7570bd63476887",
+      "pixels_sha256": "7bd95fab0f346b1f36231d21ed22e69b1ddb7316144e5674c98d54b71c8ebb1f",
+      "mips": [
+        {
+          "level": 0,
+          "width": 2048,
+          "height": 2048,
+          "astc_offset": 0,
+          "astc_size": 1871424,
+          "astc_sha256": "0c3b8591165ccbbea136624f1a51c6b14c623f6c8f66c016fb7570bd63476887",
+          "rgba_offset": 0,
+          "rgba_size": 16777216,
+          "rgba_sha256": "7bd95fab0f346b1f36231d21ed22e69b1ddb7316144e5674c98d54b71c8ebb1f",
+          "face": 0,
+          "source_face_offset": 0,
+          "native_offset": 0
+        }
+      ],
+      "profile": "LDR_SRGB",
+      "format": 4
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Combat/StageStatusUI/CurrentImages/sactx-0-2048x2048-ASTC 6x6-Common_Atlas-a05f9d6f-78ac756e57.texture2d.asset",
+      "previous_sha256": null,
+      "sha256": "1406cefa788b98f9adaba935485d067084b718be62d3b527fb26487e9fafde1a",
+      "meta_sha256": null
+    },
+    {
+      "path": "unity/Assets/Official/Combat/StageStatusUI/CurrentImages/sactx-0-2048x2048-ASTC 6x6-Common_Atlas-a05f9d6f-78ac756e57.texture2d.asset.meta",
+      "previous_sha256": null,
+      "sha256": "21709e65235f20b6cffe6573f2b19a3044dd1030a5a92e59093f690d23c5b67a",
+      "meta_sha256": null
+    },
+    {
+      "path": "unity/Assets/Official/Combat/StageStatusUI/Image/UI/Common/Common_Atlas/ImgList_Bg.asset",
+      "previous_sha256": "5ccd40c332b9604d092ad67936be26c9e92b182965fefe4414021f2679e49bea",
+      "sha256": "1f4d38b1130524ac2844c3e321694e5c27387cdbbab65f3ecd5db36cba44713e",
+      "meta_sha256": "e7db7566f4c14ce3d78204b0a8bd00512326a105ba588061a15d9445bb06a6c1"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/StageStatusUI/CurrentImages.meta",
+      "previous_sha256": null,
+      "sha256": "0dacce076b0f95688267c49da7e650c5247a367d8049dc56aee7adfe24c219a2",
+      "meta_sha256": null
+    }
+  ]
+}

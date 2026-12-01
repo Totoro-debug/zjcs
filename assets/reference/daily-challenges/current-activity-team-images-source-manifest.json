@@ -1,0 +1,1342 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "previous_receipt": {
+    "path": "assets/reference/daily-challenges/activity-team-native-source-manifest.json",
+    "sha256": "3412a8d5fb5e12526f3ce2d593efeb8804940ce42c42100b26e11faf5bdd2875"
+  },
+  "generator_sha256": "3f77957512f3c36febdb47f5d6e9eb666f7ce36624b3438ae87d92c6278cbafc",
+  "converters": [
+    {
+      "path": "scripts/prepare_unity_map12_team_panel_sprites.py",
+      "sha256": "fd2346b94c04249231f8a6e3845cd807c7df9b46702ee2257150f49823b584ff"
+    },
+    {
+      "path": "scripts/convert_current_texture_mips.py",
+      "sha256": "56697a503021614dfd26553e035ad16485db6effefbd17d94583531c15736af7"
+    },
+    {
+      "path": "scripts/prepare_unity_profession_skill_icons.py",
+      "sha256": "f21317e891f05525fd42b4749a001504ac8acc9a09f09c6f4e52cf2c66cb0b13"
+    }
+  ],
+  "replacement_policy": "Matching native Unity field layout, class, local fileID and texture format; direct replacement without runtime validation.",
+  "sprites": [
+    {
+      "path": "unity/Assets/Official/DailyChallenges/UI/Team/Image/UI/Common/Common_Atlas/BtnNo_0.asset",
+      "sha256": "d6667fb56610717a855af435b3f2cce5383ee0d48363f49b3fec5b2448e6ad90",
+      "guid": "e4e47ea101b9cc934976c392bf1ec7b2",
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:-6659397028781360860",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "-6659397028781360860",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "74214ecbb3edf365c752fbbabf5a6ea29cec8fc35c2840e1d6d857f9d53607c1",
+      "previous_sha256": "161a57e8b52c16e6d9d81bc65d6141941124261e3f78f05c00bff6d4117d1678",
+      "meta_sha256": "eaff0e3a5cc56385a6e5cc7053e4acee43ebd113fe70f2081ed6b7d63cb752dd",
+      "texture": "CAB-b162472e6e43e3e3d8cef5582d2f004d:8373551068376853463",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_common.bundle",
+          "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+          "path_id": "7027170908951735255",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 1332283,
+          "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+        },
+        "object_sha256": "cfa51853f6c5aaa48b2f77865200d09b4baaa63806b1179881266654b18487eb",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": 8373551068376853463
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 386.0,
+            "y": 892.0,
+            "width": 209.0,
+            "height": 105.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 386.0,
+            "y": 892.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 490.5,
+            "z": 100.0,
+            "w": 944.5
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 3,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "BtnNo",
+        "path": "Assets/Official/DailyChallenges/UI/Team/Image/UI/Common/Common_Atlas/BtnNo_0.asset",
+        "guid": "e4e47ea101b9cc934976c392bf1ec7b2",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 209.0,
+          "height": 105.0
+        },
+        "pivot": {
+          "x": 104.5,
+          "y": 52.5
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 149.0,
+          "y": 0.0,
+          "z": 152.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": -1.0449999570846558,
+            "y": 0.5249999761581421
+          },
+          {
+            "x": 1.0449999570846558,
+            "y": 0.5249999761581421
+          },
+          {
+            "x": -1.0449999570846558,
+            "y": -0.5249999761581421
+          },
+          {
+            "x": 1.0449999570846558,
+            "y": -0.5249999761581421
+          }
+        ],
+        "triangles": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uv": [
+          {
+            "x": 0.1884765645954758,
+            "y": 0.4868164050858468
+          },
+          {
+            "x": 0.2905273416545242,
+            "y": 0.4868164050858468
+          },
+          {
+            "x": 0.1884765645954758,
+            "y": 0.4355468761641532
+          },
+          {
+            "x": 0.2905273416545242,
+            "y": 0.4355468761641532
+          }
+        ],
+        "physics_shapes": []
+      }
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/UI/Team/Image/UI/Common/Common_Atlas/ImgBlue_Upgrade_0.asset",
+      "sha256": "a12a52a2e35555c9927e59cab8b79906203be9aa10e6c5b17ed857ac14188c7d",
+      "guid": "bf02ab8e4491e40638a9d800371230ef",
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:2059025318228428294",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "2059025318228428294",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "1148263097c0627dfabbaea88dfcdb279dd921906069ebc5fe3333b388c2a2fe",
+      "previous_sha256": "0f4c5a785b5ea504dab7a8e13c06a6bcc0fdf7aee111177121e6c2f446132c93",
+      "meta_sha256": "3b7defc979b0a9068758e46a38ede6d9fe328709bb22e689e9f8d6f6e4eba8c4",
+      "texture": "CAB-b162472e6e43e3e3d8cef5582d2f004d:7156034100685763919",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_common.bundle",
+          "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+          "path_id": "-7279391711368186545",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 1332283,
+          "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+        },
+        "object_sha256": "b9119cdf18e7daf5fae13f2484dac21fea332f706111652201061e2975ecaebb",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": 7156034100685763919
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 1598.0,
+            "y": 638.0,
+            "width": 40.0,
+            "height": 40.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 1598.0,
+            "y": 638.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 1618.0,
+            "z": 100.0,
+            "w": 658.0
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 67,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgBlue_Upgrade",
+        "path": "Assets/Official/DailyChallenges/UI/Team/Image/UI/Common/Common_Atlas/ImgBlue_Upgrade_0.asset",
+        "guid": "bf02ab8e4491e40638a9d800371230ef",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 40.0,
+          "height": 40.0
+        },
+        "pivot": {
+          "x": 20.0,
+          "y": 20.0
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": 0.18000000715255737,
+            "y": 0.12999999523162842
+          },
+          {
+            "x": 0.20000000298023224,
+            "y": -0.07999999821186066
+          },
+          {
+            "x": 0.20000000298023224,
+            "y": 0.07999999821186066
+          },
+          {
+            "x": 0.18000000715255737,
+            "y": -0.12999999523162842
+          },
+          {
+            "x": 0.14000000059604645,
+            "y": 0.20000000298023224
+          },
+          {
+            "x": 0.12999999523162842,
+            "y": -0.18000000715255737
+          },
+          {
+            "x": 0.10000000149011612,
+            "y": -0.20000000298023224
+          },
+          {
+            "x": -0.10000000149011612,
+            "y": 0.20000000298023224
+          },
+          {
+            "x": -0.12999999523162842,
+            "y": 0.18000000715255737
+          },
+          {
+            "x": -0.17000000178813934,
+            "y": -0.20000000298023224
+          },
+          {
+            "x": -0.20000000298023224,
+            "y": 0.12999999523162842
+          },
+          {
+            "x": -0.20000000298023224,
+            "y": -0.12999999523162842
+          }
+        ],
+        "triangles": [
+          11,
+          10,
+          9,
+          8,
+          9,
+          10,
+          6,
+          9,
+          8,
+          7,
+          6,
+          8,
+          4,
+          6,
+          7,
+          5,
+          6,
+          4,
+          3,
+          5,
+          4,
+          0,
+          3,
+          4,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uv": [
+          {
+            "x": 0.798828125349246,
+            "y": 0.6552734370343387
+          },
+          {
+            "x": 0.7998046876455192,
+            "y": 0.634765625174623
+          },
+          {
+            "x": 0.7998046876455192,
+            "y": 0.650390624825377
+          },
+          {
+            "x": 0.798828125349246,
+            "y": 0.6298828129656613
+          },
+          {
+            "x": 0.7968750000291038,
+            "y": 0.6621093752910383
+          },
+          {
+            "x": 0.7963867185171694,
+            "y": 0.6249999993015081
+          },
+          {
+            "x": 0.7949218750727596,
+            "y": 0.6230468747089617
+          },
+          {
+            "x": 0.7851562499272404,
+            "y": 0.6621093752910383
+          },
+          {
+            "x": 0.7836914064828306,
+            "y": 0.6601562506984919
+          },
+          {
+            "x": 0.7817382811626885,
+            "y": 0.6230468747089617
+          },
+          {
+            "x": 0.7802734373544808,
+            "y": 0.6552734370343387
+          },
+          {
+            "x": 0.7802734373544808,
+            "y": 0.6298828129656613
+          }
+        ],
+        "physics_shapes": []
+      }
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/UI/Team/Image/UI/Common/Common_Atlas/ImgBlueDot_0.asset",
+      "sha256": "bad30641d81499909fccb691962249b75a958b3106cac1b3341bb936b9f5cf12",
+      "guid": "d185df2ef9562596c3a6a5898383fa6e",
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:1673019341292112014",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "1673019341292112014",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "704f4f0907493ff0326392e0c97fc8214537230d355ed7dffb0b98c0aff4d707",
+      "previous_sha256": "a796b950c338a20cb20f7273bbbd6e2b5750b71de09c10de58da820206670077",
+      "meta_sha256": "854614ed0227ccf44ab3e6bd08ccce05983682325c114e6b6563750bfc29e126",
+      "texture": "CAB-b162472e6e43e3e3d8cef5582d2f004d:7156034100685763919",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_common.bundle",
+          "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+          "path_id": "-7279391711368186545",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 1332283,
+          "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+        },
+        "object_sha256": "b9119cdf18e7daf5fae13f2484dac21fea332f706111652201061e2975ecaebb",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": 7156034100685763919
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 416.0,
+            "y": 946.0,
+            "width": 40.0,
+            "height": 40.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 416.0,
+            "y": 946.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 436.0,
+            "z": 100.0,
+            "w": 966.0
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 67,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgBlueDot",
+        "path": "Assets/Official/DailyChallenges/UI/Team/Image/UI/Common/Common_Atlas/ImgBlueDot_0.asset",
+        "guid": "d185df2ef9562596c3a6a5898383fa6e",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 40.0,
+          "height": 40.0
+        },
+        "pivot": {
+          "x": 20.0,
+          "y": 20.0
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": 0.18000000715255737,
+            "y": 0.12999999523162842
+          },
+          {
+            "x": 0.20000000298023224,
+            "y": -0.07999999821186066
+          },
+          {
+            "x": 0.20000000298023224,
+            "y": 0.07999999821186066
+          },
+          {
+            "x": 0.18000000715255737,
+            "y": -0.12999999523162842
+          },
+          {
+            "x": 0.14000000059604645,
+            "y": 0.20000000298023224
+          },
+          {
+            "x": 0.12999999523162842,
+            "y": -0.18000000715255737
+          },
+          {
+            "x": 0.10000000149011612,
+            "y": -0.20000000298023224
+          },
+          {
+            "x": -0.10000000149011612,
+            "y": 0.20000000298023224
+          },
+          {
+            "x": -0.12999999523162842,
+            "y": 0.18000000715255737
+          },
+          {
+            "x": -0.17000000178813934,
+            "y": -0.20000000298023224
+          },
+          {
+            "x": -0.20000000298023224,
+            "y": 0.12999999523162842
+          },
+          {
+            "x": -0.20000000298023224,
+            "y": -0.12999999523162842
+          }
+        ],
+        "triangles": [
+          11,
+          10,
+          9,
+          8,
+          9,
+          10,
+          6,
+          9,
+          8,
+          7,
+          6,
+          8,
+          4,
+          6,
+          7,
+          5,
+          6,
+          4,
+          3,
+          5,
+          4,
+          0,
+          3,
+          4,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uv": [
+          {
+            "x": 0.22167968784924597,
+            "y": 0.9560546870343387
+          },
+          {
+            "x": 0.22265625014551915,
+            "y": 0.935546875174623
+          },
+          {
+            "x": 0.22265625014551915,
+            "y": 0.951171874825377
+          },
+          {
+            "x": 0.22167968784924597,
+            "y": 0.9306640629656613
+          },
+          {
+            "x": 0.21972656252910383,
+            "y": 0.9628906252910383
+          },
+          {
+            "x": 0.21923828101716936,
+            "y": 0.9257812493015081
+          },
+          {
+            "x": 0.21777343757275958,
+            "y": 0.9238281247089617
+          },
+          {
+            "x": 0.20800781242724042,
+            "y": 0.9628906252910383
+          },
+          {
+            "x": 0.20654296898283064,
+            "y": 0.9609375006984919
+          },
+          {
+            "x": 0.2045898436626885,
+            "y": 0.9238281247089617
+          },
+          {
+            "x": 0.20312499985448085,
+            "y": 0.9560546870343387
+          },
+          {
+            "x": 0.20312499985448085,
+            "y": 0.9306640629656613
+          }
+        ],
+        "physics_shapes": []
+      }
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/UI/Team/Image/UI/Common/Common_Atlas/ImgRedDot_0.asset",
+      "sha256": "3146c5c1fde406a6187a0c2d3b3fc460d372722d2a8a73938885a032a7003d45",
+      "guid": "fd102eec9c827f7b819d2741d5db3075",
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:4383800175575554389",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "4383800175575554389",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "710f1921e84d2aaee387b1b35fc4681b16363ba4c6fb7fb35bf65bae213622a1",
+      "previous_sha256": "c33824dc071149ae06d99fde3e326d0dfe82977a3ddf0372f462eaa394bba8df",
+      "meta_sha256": "658ad77fb87e525c009f9e6177c547a2bd28889a17ccec260216e699ed3244fd",
+      "texture": "CAB-b162472e6e43e3e3d8cef5582d2f004d:7156034100685763919",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_common.bundle",
+          "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+          "path_id": "-7279391711368186545",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 1332283,
+          "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+        },
+        "object_sha256": "b9119cdf18e7daf5fae13f2484dac21fea332f706111652201061e2975ecaebb",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": 7156034100685763919
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 1915.0,
+            "y": 155.0,
+            "width": 40.0,
+            "height": 40.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 1915.0,
+            "y": 155.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 1935.0,
+            "z": 100.0,
+            "w": 175.0
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 67,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgRedDot",
+        "path": "Assets/Official/DailyChallenges/UI/Team/Image/UI/Common/Common_Atlas/ImgRedDot_0.asset",
+        "guid": "fd102eec9c827f7b819d2741d5db3075",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 40.0,
+          "height": 40.0
+        },
+        "pivot": {
+          "x": 20.0,
+          "y": 20.0
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": 0.18000000715255737,
+            "y": 0.12999999523162842
+          },
+          {
+            "x": 0.20000000298023224,
+            "y": -0.07999999821186066
+          },
+          {
+            "x": 0.20000000298023224,
+            "y": 0.07999999821186066
+          },
+          {
+            "x": 0.18000000715255737,
+            "y": -0.12999999523162842
+          },
+          {
+            "x": 0.14000000059604645,
+            "y": 0.20000000298023224
+          },
+          {
+            "x": 0.12999999523162842,
+            "y": -0.18000000715255737
+          },
+          {
+            "x": 0.10000000149011612,
+            "y": -0.20000000298023224
+          },
+          {
+            "x": -0.10000000149011612,
+            "y": 0.20000000298023224
+          },
+          {
+            "x": -0.12999999523162842,
+            "y": 0.18000000715255737
+          },
+          {
+            "x": -0.17000000178813934,
+            "y": -0.20000000298023224
+          },
+          {
+            "x": -0.20000000298023224,
+            "y": 0.12999999523162842
+          },
+          {
+            "x": -0.20000000298023224,
+            "y": -0.12999999523162842
+          }
+        ],
+        "triangles": [
+          11,
+          10,
+          9,
+          8,
+          9,
+          10,
+          6,
+          9,
+          8,
+          7,
+          6,
+          8,
+          4,
+          6,
+          7,
+          5,
+          6,
+          4,
+          3,
+          5,
+          4,
+          0,
+          3,
+          4,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uv": [
+          {
+            "x": 0.953613281599246,
+            "y": 0.1835937495343387
+          },
+          {
+            "x": 0.9545898438955192,
+            "y": 0.16308593767462298
+          },
+          {
+            "x": 0.9545898438955192,
+            "y": 0.17871093732537702
+          },
+          {
+            "x": 0.953613281599246,
+            "y": 0.1582031254656613
+          },
+          {
+            "x": 0.9516601562791038,
+            "y": 0.1904296877910383
+          },
+          {
+            "x": 0.9511718747671694,
+            "y": 0.15332031180150807
+          },
+          {
+            "x": 0.9497070313227596,
+            "y": 0.1513671872089617
+          },
+          {
+            "x": 0.9399414061772404,
+            "y": 0.1904296877910383
+          },
+          {
+            "x": 0.9384765627328306,
+            "y": 0.18847656319849193
+          },
+          {
+            "x": 0.9365234374126885,
+            "y": 0.1513671872089617
+          },
+          {
+            "x": 0.9350585936044808,
+            "y": 0.1835937495343387
+          },
+          {
+            "x": 0.9350585936044808,
+            "y": 0.1582031254656613
+          }
+        ],
+        "physics_shapes": []
+      }
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/UI/Team/Image/UI/Common/Common_Atlas/ImgNew_0.asset",
+      "sha256": "df0d1f9a0ebc03199902029e9d5a5a1a7bdeb65674e6a7ec9f6f59137597f924",
+      "guid": "1b6933ce6bf1231afc6d6265d31706c6",
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:-6372661115795781098",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "-6372661115795781098",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "b1ae42cf96dcd0be67b3b6fae6334059324a204a081acdc26bd6f1f9b8aee3fd",
+      "previous_sha256": "14174b9d4b3767a19f4579733adcb4814b953f0f5c61eb56a98eade65cd981f1",
+      "meta_sha256": "fdd7d30caa372d74f168f42c762cca01304bc1beaccae4f55416619ccab7bcac",
+      "texture": "CAB-b162472e6e43e3e3d8cef5582d2f004d:7156034100685763919",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_common.bundle",
+          "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+          "path_id": "-7279391711368186545",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 1332283,
+          "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+        },
+        "object_sha256": "b9119cdf18e7daf5fae13f2484dac21fea332f706111652201061e2975ecaebb",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": 7156034100685763919
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 1225.0,
+            "y": 681.0,
+            "width": 80.0,
+            "height": 80.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 1225.0,
+            "y": 681.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 1265.0,
+            "z": 100.0,
+            "w": 721.0
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 67,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgNew",
+        "path": "Assets/Official/DailyChallenges/UI/Team/Image/UI/Common/Common_Atlas/ImgNew_0.asset",
+        "guid": "1b6933ce6bf1231afc6d6265d31706c6",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 80.0,
+          "height": 80.0
+        },
+        "pivot": {
+          "x": 40.0,
+          "y": 40.0
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": 0.25999999046325684,
+            "y": 0.4000000059604645
+          },
+          {
+            "x": 0.4000000059604645,
+            "y": -0.3499999940395355
+          },
+          {
+            "x": 0.4000000059604645,
+            "y": 0.30000001192092896
+          },
+          {
+            "x": 0.23999999463558197,
+            "y": -0.4000000059604645
+          },
+          {
+            "x": -0.33000001311302185,
+            "y": -0.4000000059604645
+          },
+          {
+            "x": -0.3799999952316284,
+            "y": 0.4000000059604645
+          },
+          {
+            "x": -0.4000000059604645,
+            "y": 0.3100000023841858
+          },
+          {
+            "x": -0.4000000059604645,
+            "y": -0.3499999940395355
+          }
+        ],
+        "triangles": [
+          7,
+          6,
+          4,
+          5,
+          4,
+          6,
+          0,
+          4,
+          5,
+          3,
+          4,
+          0,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uv": [
+          {
+            "x": 0.6303710932843387,
+            "y": 0.7431640630820766
+          },
+          {
+            "x": 0.6372070315410383,
+            "y": 0.6699218755820766
+          },
+          {
+            "x": 0.6372070315410383,
+            "y": 0.7333984386641532
+          },
+          {
+            "x": 0.6293945309880655,
+            "y": 0.6650390619179234
+          },
+          {
+            "x": 0.6015624993597157,
+            "y": 0.6650390619179234
+          },
+          {
+            "x": 0.5991210939828306,
+            "y": 0.7431640630820766
+          },
+          {
+            "x": 0.5981445309589617,
+            "y": 0.7343750002328306
+          },
+          {
+            "x": 0.5981445309589617,
+            "y": 0.6699218755820766
+          }
+        ],
+        "physics_shapes": []
+      }
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/UI/Team/Image/UI/Common/Common_Atlas/ImgBlue_0.asset",
+      "sha256": "57d5cbaab3d7b45c1bda6451254354a5599fc7322db404ae98c1f950594dbb73",
+      "guid": "384296d74a578be6829a26c2181287b2",
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:-4762768040487269659",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "-4762768040487269659",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "61d7a69f726d1bbf100ca09444fd94be9d4a00e2e1d7c370706eb6fbe2e6c860",
+      "previous_sha256": "42094b6a7cc908657db5afcf7aa8cf5c14f93ee4131a05054ec07741f9146447",
+      "meta_sha256": "bfdbd85150ad460b8811f2f497016c3765baafa8a68c09a13af7045f7738d580",
+      "texture": "CAB-b162472e6e43e3e3d8cef5582d2f004d:7156034100685763919",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_common.bundle",
+          "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+          "path_id": "-7279391711368186545",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 1332283,
+          "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+        },
+        "object_sha256": "b9119cdf18e7daf5fae13f2484dac21fea332f706111652201061e2975ecaebb",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": 7156034100685763919
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 1904.0,
+            "y": 67.0,
+            "width": 40.0,
+            "height": 40.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 1904.0,
+            "y": 67.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 1924.0,
+            "z": 100.0,
+            "w": 87.0
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 3,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgBlue",
+        "path": "Assets/Official/DailyChallenges/UI/Team/Image/UI/Common/Common_Atlas/ImgBlue_0.asset",
+        "guid": "384296d74a578be6829a26c2181287b2",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 40.0,
+          "height": 40.0
+        },
+        "pivot": {
+          "x": 20.0,
+          "y": 20.0
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 19.0,
+          "y": 0.0,
+          "z": 19.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": -0.20000000298023224,
+            "y": 0.20000000298023224
+          },
+          {
+            "x": 0.20000000298023224,
+            "y": 0.20000000298023224
+          },
+          {
+            "x": -0.20000000298023224,
+            "y": -0.20000000298023224
+          },
+          {
+            "x": 0.20000000298023224,
+            "y": -0.20000000298023224
+          }
+        ],
+        "triangles": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uv": [
+          {
+            "x": 0.9296874998544808,
+            "y": 0.1044921877910383
+          },
+          {
+            "x": 0.9492187501455192,
+            "y": 0.1044921877910383
+          },
+          {
+            "x": 0.9296874998544808,
+            "y": 0.0654296872089617
+          },
+          {
+            "x": 0.9492187501455192,
+            "y": 0.0654296872089617
+          }
+        ],
+        "physics_shapes": []
+      }
+    }
+  ],
+  "textures": [
+    {
+      "path": "unity/Assets/Official/DailyChallenges/UI/CurrentImages/sactx-0-2048x2048-ASTC 6x6-Common_Atlas-a05f9d6f-78ac756e57.texture2d.asset",
+      "sha256": "1406cefa788b98f9adaba935485d067084b718be62d3b527fb26487e9fafde1a",
+      "guid": "92826e56d38624ab4ecc5443999afaae",
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:8373551068376853463",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "8373551068376853463",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "474a39d0cd480e17a20181ca0a87b2030b1416a52da97cc9bb9ef42d5bda5759",
+      "original_fields": {
+        "m_Name": "sactx-0-2048x2048-ASTC 6x6-Common_Atlas-a05f9d6f",
+        "m_ForcedFallbackFormat": 4,
+        "m_DownscaleFallback": false,
+        "m_IsAlphaChannelOptional": false,
+        "m_Width": 2048,
+        "m_Height": 2048,
+        "m_CompleteImageSize": 1871424,
+        "m_MipsStripped": 0,
+        "m_TextureFormat": 50,
+        "m_MipCount": 1,
+        "m_IsReadable": false,
+        "m_IsPreProcessed": false,
+        "m_IgnoreMipmapLimit": false,
+        "m_MipmapLimitGroupName": "",
+        "m_StreamingMipmaps": false,
+        "m_StreamingMipmapsPriority": 0,
+        "m_ImageCount": 1,
+        "m_TextureDimension": 2,
+        "m_TextureSettings": {
+          "m_FilterMode": 1,
+          "m_Aniso": 1,
+          "m_MipBias": 0.0,
+          "m_WrapU": 1,
+          "m_WrapV": 1,
+          "m_WrapW": 1
+        },
+        "m_LightmapFormat": 0,
+        "m_ColorSpace": 1,
+        "m_PlatformBlob": [],
+        "m_StreamData": {
+          "offset": 3371168,
+          "size": 1871424,
+          "path": "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d.resS"
+        }
+      },
+      "encoded_sha256": "0c3b8591165ccbbea136624f1a51c6b14c623f6c8f66c016fb7570bd63476887",
+      "pixels_sha256": "7bd95fab0f346b1f36231d21ed22e69b1ddb7316144e5674c98d54b71c8ebb1f",
+      "mips": [
+        {
+          "level": 0,
+          "width": 2048,
+          "height": 2048,
+          "astc_offset": 0,
+          "astc_size": 1871424,
+          "astc_sha256": "0c3b8591165ccbbea136624f1a51c6b14c623f6c8f66c016fb7570bd63476887",
+          "rgba_offset": 0,
+          "rgba_size": 16777216,
+          "rgba_sha256": "7bd95fab0f346b1f36231d21ed22e69b1ddb7316144e5674c98d54b71c8ebb1f",
+          "face": 0,
+          "source_face_offset": 0,
+          "native_offset": 0
+        }
+      ],
+      "profile": "LDR_SRGB",
+      "format": 4
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/UI/CurrentImages/sactx-0-2048x1024-ASTC 6x6-Common2_Atlas-ff2f2c50-d64e7abbd8.texture2d.asset",
+      "sha256": "8b78be1858b8133fc3c2b04778ac652757edf61ed712638ea517c5956275f070",
+      "guid": "386218e3cda6cfda307c7dca08c569cb",
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:7156034100685763919",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "7156034100685763919",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "ecdc8da21e962878097a69b502d440ad17b661dc7d1e6c3b5d4d2dbf1c825219",
+      "original_fields": {
+        "m_Name": "sactx-0-2048x1024-ASTC 6x6-Common2_Atlas-ff2f2c50",
+        "m_ForcedFallbackFormat": 4,
+        "m_DownscaleFallback": false,
+        "m_IsAlphaChannelOptional": false,
+        "m_Width": 2048,
+        "m_Height": 1024,
+        "m_CompleteImageSize": 935712,
+        "m_MipsStripped": 0,
+        "m_TextureFormat": 50,
+        "m_MipCount": 1,
+        "m_IsReadable": false,
+        "m_IsPreProcessed": false,
+        "m_IgnoreMipmapLimit": false,
+        "m_MipmapLimitGroupName": "",
+        "m_StreamingMipmaps": false,
+        "m_StreamingMipmapsPriority": 0,
+        "m_ImageCount": 1,
+        "m_TextureDimension": 2,
+        "m_TextureSettings": {
+          "m_FilterMode": 1,
+          "m_Aniso": 1,
+          "m_MipBias": 0.0,
+          "m_WrapU": 1,
+          "m_WrapV": 1,
+          "m_WrapW": 1
+        },
+        "m_LightmapFormat": 0,
+        "m_ColorSpace": 1,
+        "m_PlatformBlob": [],
+        "m_StreamData": {
+          "offset": 2434976,
+          "size": 935712,
+          "path": "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d.resS"
+        }
+      },
+      "encoded_sha256": "a2e808f6a819541c9900892d7abdeb295b2e78493d7fce2d8923d131435b32e1",
+      "pixels_sha256": "f42d53a4e79aa2cf660e805978ac0c82f3bf4668084b1a42224968cb688df2d8",
+      "mips": [
+        {
+          "level": 0,
+          "width": 2048,
+          "height": 1024,
+          "astc_offset": 0,
+          "astc_size": 935712,
+          "astc_sha256": "a2e808f6a819541c9900892d7abdeb295b2e78493d7fce2d8923d131435b32e1",
+          "rgba_offset": 0,
+          "rgba_size": 8388608,
+          "rgba_sha256": "f42d53a4e79aa2cf660e805978ac0c82f3bf4668084b1a42224968cb688df2d8",
+          "face": 0,
+          "source_face_offset": 0,
+          "native_offset": 0
+        }
+      ],
+      "profile": "LDR_SRGB",
+      "format": 4
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/DailyChallenges/UI/CurrentImages/sactx-0-2048x2048-ASTC 6x6-Common_Atlas-a05f9d6f-78ac756e57.texture2d.asset",
+      "previous_sha256": "1406cefa788b98f9adaba935485d067084b718be62d3b527fb26487e9fafde1a",
+      "sha256": "1406cefa788b98f9adaba935485d067084b718be62d3b527fb26487e9fafde1a",
+      "meta_sha256": "7bdea2e98b538ee5af3f0aaca47f275c65288e72ca010688ea061d57af1c86f7"
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/UI/CurrentImages/sactx-0-2048x2048-ASTC 6x6-Common_Atlas-a05f9d6f-78ac756e57.texture2d.asset.meta",
+      "previous_sha256": "7bdea2e98b538ee5af3f0aaca47f275c65288e72ca010688ea061d57af1c86f7",
+      "sha256": "7bdea2e98b538ee5af3f0aaca47f275c65288e72ca010688ea061d57af1c86f7",
+      "meta_sha256": null
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/UI/Team/Image/UI/Common/Common_Atlas/BtnNo_0.asset",
+      "previous_sha256": "161a57e8b52c16e6d9d81bc65d6141941124261e3f78f05c00bff6d4117d1678",
+      "sha256": "d6667fb56610717a855af435b3f2cce5383ee0d48363f49b3fec5b2448e6ad90",
+      "meta_sha256": "eaff0e3a5cc56385a6e5cc7053e4acee43ebd113fe70f2081ed6b7d63cb752dd"
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/UI/CurrentImages/sactx-0-2048x1024-ASTC 6x6-Common2_Atlas-ff2f2c50-d64e7abbd8.texture2d.asset",
+      "previous_sha256": "8b78be1858b8133fc3c2b04778ac652757edf61ed712638ea517c5956275f070",
+      "sha256": "8b78be1858b8133fc3c2b04778ac652757edf61ed712638ea517c5956275f070",
+      "meta_sha256": "86a7719ee3c99452d1059c8e75d1fd1bd052d78231fe9e53687009434b57db1e"
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/UI/CurrentImages/sactx-0-2048x1024-ASTC 6x6-Common2_Atlas-ff2f2c50-d64e7abbd8.texture2d.asset.meta",
+      "previous_sha256": "86a7719ee3c99452d1059c8e75d1fd1bd052d78231fe9e53687009434b57db1e",
+      "sha256": "86a7719ee3c99452d1059c8e75d1fd1bd052d78231fe9e53687009434b57db1e",
+      "meta_sha256": null
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/UI/Team/Image/UI/Common/Common_Atlas/ImgBlue_Upgrade_0.asset",
+      "previous_sha256": "0f4c5a785b5ea504dab7a8e13c06a6bcc0fdf7aee111177121e6c2f446132c93",
+      "sha256": "a12a52a2e35555c9927e59cab8b79906203be9aa10e6c5b17ed857ac14188c7d",
+      "meta_sha256": "3b7defc979b0a9068758e46a38ede6d9fe328709bb22e689e9f8d6f6e4eba8c4"
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/UI/Team/Image/UI/Common/Common_Atlas/ImgBlueDot_0.asset",
+      "previous_sha256": "a796b950c338a20cb20f7273bbbd6e2b5750b71de09c10de58da820206670077",
+      "sha256": "bad30641d81499909fccb691962249b75a958b3106cac1b3341bb936b9f5cf12",
+      "meta_sha256": "854614ed0227ccf44ab3e6bd08ccce05983682325c114e6b6563750bfc29e126"
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/UI/Team/Image/UI/Common/Common_Atlas/ImgRedDot_0.asset",
+      "previous_sha256": "c33824dc071149ae06d99fde3e326d0dfe82977a3ddf0372f462eaa394bba8df",
+      "sha256": "3146c5c1fde406a6187a0c2d3b3fc460d372722d2a8a73938885a032a7003d45",
+      "meta_sha256": "658ad77fb87e525c009f9e6177c547a2bd28889a17ccec260216e699ed3244fd"
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/UI/Team/Image/UI/Common/Common_Atlas/ImgNew_0.asset",
+      "previous_sha256": "14174b9d4b3767a19f4579733adcb4814b953f0f5c61eb56a98eade65cd981f1",
+      "sha256": "df0d1f9a0ebc03199902029e9d5a5a1a7bdeb65674e6a7ec9f6f59137597f924",
+      "meta_sha256": "fdd7d30caa372d74f168f42c762cca01304bc1beaccae4f55416619ccab7bcac"
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/UI/Team/Image/UI/Common/Common_Atlas/ImgBlue_0.asset",
+      "previous_sha256": "42094b6a7cc908657db5afcf7aa8cf5c14f93ee4131a05054ec07741f9146447",
+      "sha256": "57d5cbaab3d7b45c1bda6451254354a5599fc7322db404ae98c1f950594dbb73",
+      "meta_sha256": "bfdbd85150ad460b8811f2f497016c3765baafa8a68c09a13af7045f7738d580"
+    }
+  ]
+}
