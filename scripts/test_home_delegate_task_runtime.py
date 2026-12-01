@@ -45,6 +45,10 @@ def main():
         'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskData.cs',
         'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskDailyRecord.cs',
         'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskConditions.cs',
+        'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskRefresh.cs',
+        'unity/Assets/Game/Runtime/Offline/Progression/OfflineRefreshClock.cs',
+        'unity/Assets/Game/Runtime/Offline/Progression/OfflineTransactionRandom.cs',
+        'scripts/fixtures/home_delegate_task_refresh_validation.cs',
         'scripts/fixtures/home_delegate_task_data_validation.cs'))
     response = work / 'compile.rsp'
     response.write_text('\n'.join('"' + line + '"' for line in lines) + '\n')

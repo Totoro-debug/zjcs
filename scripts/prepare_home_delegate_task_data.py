@@ -146,7 +146,8 @@ def build():
             sources.append(path)
         sources.extend(code / 'common-source/Common' / name for name in (
             'TaskInfoParser.cs', 'TaskInfoUtils.cs', 'LanguageUtils.cs', 'RewardRuleInfoParser.cs', 'LevelNumberParser.cs',
-            'PlayerTaskRecordData.cs', 'PlayerTaskRecordDataWrap.cs', 'RuleTipInfoParser.cs', 'TaskRefreshUtils.cs'))
+            'PlayerTaskRecordData.cs', 'PlayerTaskRecordDataWrap.cs', 'RuleTipInfoParser.cs', 'TaskRefreshUtils.cs',
+            'PlayerTaskData.cs', 'TaskState.cs'))
         provenance = apk.source.verify_code_files(sources)
         metadata = code / 'global-metadata.dat'
         code_receipt = json.loads((apk.source.prepared_path / 'code-manifest.json').read_bytes())
@@ -161,7 +162,9 @@ def build():
                        runtime_bindings={name: digest((ROOT / name).read_bytes()) for name in (
                            'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskData.cs',
                            'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskDailyRecord.cs',
-                           'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskConditions.cs')},
+                           'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskConditions.cs',
+                           'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskRefresh.cs',
+                           'unity/Assets/Game/Runtime/Offline/Progression/OfflineTransactionRandom.cs')},
                        output=dict(path=OUTPUT.relative_to(ROOT).as_posix(), sha256=digest(raw)),
                        scope='Original delegate definitions, acquisition condition closure and reward scaling only. '
                              'Native UI, instance transactions, refresh, progress and claiming remain separate runtime work.')
