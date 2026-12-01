@@ -86,6 +86,8 @@
 
 [既有武器 Sprite 的当前替换](current-weapon-sprites-source-manifest.json)沿当前消费者与元数据定位原生对象，复用完整网格、图集 UV、枢轴及物理轮廓转换，保留原路径、GUID 和序列化布局。最新 APK 保留的单图与线上分帧载荷不同时，分别绑定实际需要的纹理；仅补齐既有 Sprite 的必要依赖，不扩大 Sprite 范围。
 
+[武器图集索引与加载器的当前替换](current-weapon-loader-assets-source-manifest.json)保留现有载体格式，完整写入当前原生材质顺序、占位映射及高低清引用。已有材质与加载器继续共用相同占位纹理对象，其余映射复用项目中已安装的当前资源，不主动转换未用贴图。
+
 [与当前完整转换一致的着色器](current-cached-shader-payloads-source-manifest.json)按完整 Windows 输出核对程序与 ShaderLab 声明，源对象引用对应当前转换输入；依赖素材保留各自来源。该批网格与着色器的[逐项来源索引](current-inline-native-objects-coverage-source-manifest.json)连接上述分批凭据，范围限于原有选择。
 
 [怪物动画](battle-animation/current-monster-animator-assets-source-manifest.json)与[泽之国道具动画](official-map/current-map13-prop-animators-source-manifest.json)的当前绑定按原生对象完整载荷比较，并核对既有派生输出。相同字节直接沿用原加载身份；这些绑定的范围仅以清单输出和逐对象来源为准。
