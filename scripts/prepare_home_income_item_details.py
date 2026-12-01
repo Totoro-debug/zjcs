@@ -16,7 +16,8 @@ RECEIPT = ROOT / 'assets/reference/home-income-item-details-source-manifest.json
 TABLES = ('hang_up', 'hang_up_reward', 'reward_rule', 'item', 'game_settings',
           'item_source', 'item_map_location', 'item_count_limit',
           'trading_post_item', 'arena_season_limited_treasure', 'treasure',
-          'quick_buy', 'item_merge', 'cooking', 'random_reward', 'treasure_gacha', 'profession_base')
+          'quick_buy', 'item_merge', 'cooking', 'random_reward', 'treasure_gacha', 'profession_base',
+          'stage', 'gacha', 'chest')
 
 
 def digest(data):
@@ -27,30 +28,30 @@ def encode(value):
     return (json.dumps(value, ensure_ascii=False, separators=(',', ':'), allow_nan=False) + '\n').encode('utf8')
 
 
+def possible_random_items(row, tables):
+    """Keep every possible output without applying player-dependent filters."""
+    treasure_pieces = {row['TreasurePieceId'] for row in tables['treasure']}
+    profession_skills = {item for row in tables['profession_base'] for item in (row['Skills'] or [])}
+    selector = row['RandomItemRangeSelector']
+    if not selector:
+        # IdList takes precedence. Unioning both branches only enlarges this proof.
+        item_types = set(row['ItemTypes'] or [])
+        return set(row['IdList'] or []) | {
+            item['ClassId'] for item in tables['item'] if item['ItemType'] in item_types}
+    if selector['_type'] == 'RandomItemRangeTreasureGachaSelector':
+        return {item for info in tables['treasure_gacha'] for item in (info['ChestGachaItems'] or [])} | treasure_pieces
+    if selector['_type'] == 'RandomItemRangeProfessionSkillSelector':
+        return profession_skills | {item + 2000 for item in profession_skills}
+    raise ValueError('Inspect the original random range selector: ' + selector['_type'])
+
+
 def source_free_items(tables, item_ids, settings, types):
     """Prove absence using supersets; never treat a filtered source as absent."""
     items = tables['item']
     random_type = next(number for number, name in types.items() if name == 'RandomReward')
     treasure_ids = {row['ClassId'] for row in tables['treasure']}
     treasure_pieces = {row['TreasurePieceId'] for row in tables['treasure']}
-    profession_skills = {item for row in tables['profession_base'] for item in (row['Skills'] or [])}
-    random_outputs = set()
-    for row in tables['random_reward']:
-        selector = row['RandomItemRangeSelector']
-        if not selector:
-            # IdList takes precedence. Unioning both branches can only exclude
-            # more IDs from this proof, never hide a real source.
-            random_outputs.update(row['IdList'] or [])
-            item_types = set(row['ItemTypes'] or [])
-            random_outputs.update(item['ClassId'] for item in items if item['ItemType'] in item_types)
-        elif selector['_type'] == 'RandomItemRangeTreasureGachaSelector':
-            random_outputs.update(item for info in tables['treasure_gacha'] for item in (info['ChestGachaItems'] or []))
-            random_outputs.update(treasure_pieces)
-        elif selector['_type'] == 'RandomItemRangeProfessionSkillSelector':
-            random_outputs.update(profession_skills)
-            random_outputs.update(item + 2000 for item in profession_skills)
-        else:
-            raise ValueError('Inspect the original random range selector: ' + selector['_type'])
+    random_outputs = set().union(*(possible_random_items(row, tables) for row in tables['random_reward']))
     skill_types = set(settings['SkillTypes']) | set(settings['SkillPieceTypes'])
     nation_types = set(settings['NationShopItemSourceAttentionItemType'])
     # Register's first eight agents. Filters, player conditions, stage rewards
@@ -76,6 +77,76 @@ def source_free_items(tables, item_ids, settings, types):
             after_ignore.add(piece)
             after_ignore.add(treasure_by_piece.get(piece, 0))
     return sorted(item_ids - (before_ignore | after_ignore))
+
+
+def verified_source_rows(tables, item_ids, settings, types, source_types, achievement_types):
+    """Emit complete QuickBuy/config/map rows only after excluding all other agents."""
+    items = {row['ClassId']: row for row in tables['item']}
+    random_type = next(number for number, name in types.items() if name == 'RandomReward')
+    random_rules = {row['Id']: row for row in tables['random_reward']}
+    treasure_ids = {row['ClassId'] for row in tables['treasure']}
+    treasure_pieces = {row['TreasurePieceId'] for row in tables['treasure']}
+
+    def award_items(rule_ids):
+        rules = [row for row in tables['reward_rule'] if row['Id'] in rule_ids]
+        if set(rule_ids) - {row['Id'] for row in rules}:
+            raise ValueError('Original item sources reference an absent reward rule')
+        result = set()
+        for rule in rules:
+            for item_id in rule['IdList'] or []:
+                if item_id not in items:
+                    raise ValueError('Original item source reward references an absent item')
+                if items[item_id]['ItemType'] == random_type:
+                    if item_id not in random_rules:
+                        raise ValueError('Original item source reward has no random range')
+                    result.update(possible_random_items(random_rules[item_id], tables))
+                else:
+                    result.add(item_id)
+        return result
+
+    stage_rules = {rule for row in tables['stage']
+        if (row['Repeat'] == -1 or row['Reset'] != 0) and row['UserStart'] for rule in row['Awards'] or []}
+    stage_items = award_items(stage_rules)
+    stage_items |= {item - 2000 for item in stage_items if item in items
+        and items[item]['ItemType'] in settings['SkillPieceTypes']}
+    element_count = next(number for number, name in achievement_types.items() if name == 'OpenElementChestCount')
+    chest_ids = {row['ChestId'] for row in tables['gacha'] if row['CountAchievementType'] == element_count}
+    chests = [row for row in tables['chest'] if row['ClassId'] in chest_ids]
+    if chest_ids - {row['ClassId'] for row in chests} or any(not row['RewardRules'] for row in chests):
+        raise ValueError('Original element chest source has no bound first reward rule')
+    element_items = award_items({row['RewardRules'][0] for row in chests})
+    skill_types = set(settings['SkillTypes']) | set(settings['SkillPieceTypes'])
+    nation_types = set(settings['NationShopItemSourceAttentionItemType'])
+    other_early = {row['ProductId'] for row in tables['item_merge']} | {row['Id'] for row in tables['cooking']}
+    other_early |= {item for item, row in items.items() if row['ItemType'] in skill_types | nation_types}
+    other_early |= treasure_ids | treasure_pieces | stage_items | element_items
+    other_early -= set(settings['IgnoreSourceItemIdList'])
+    other_late = treasure_ids | {row['ClassId'] for row in tables['trading_post_item'] if row['ShowItemSource']}
+    treasure_by_piece = {row['TreasurePieceId']: row['ClassId'] for row in tables['treasure']}
+    for row in tables['arena_season_limited_treasure']:
+        piece = row['SlotItemIds'].get(0, 0)
+        if piece > 0:
+            if piece not in treasure_by_piece:
+                raise ValueError('Inspect the original arena source treasure/piece conversion')
+            other_late.update((piece, treasure_by_piece[piece]))
+    unbound = item_ids & (other_early | other_late)
+    if unbound:
+        raise ValueError('Migrate additional original income source agents: ' + ', '.join(map(str, sorted(unbound))))
+    source_ids = {name: number for number, name in source_types.items()}
+    result = {item: [] for item in sorted(item_ids)}
+    for row in tables['quick_buy']:
+        if row['ItemId'] in result:
+            result[row['ItemId']].append(dict(Type=source_ids['QuickBuy'], Parameter='', BlockCondition=0))
+    for row in tables['item_source']:
+        if row['Id'] in result:
+            result[row['Id']].append(dict(Type=row['ItemSourceType'], Parameter=row['Param'], BlockCondition=row['BlockCondition']))
+    for item in settings['IgnoreSourceItemIdList']:
+        if item in result:
+            result[item].clear()
+    for row in tables['item_map_location']:
+        if row['ItemId'] in result:
+            result[row['ItemId']].append(dict(Type=source_ids['MapResource'], Parameter='', BlockCondition=0))
+    return [dict(ItemId=item, Rows=rows) for item, rows in result.items()]
 
 
 def build(runtime_snapshots=None):
@@ -114,6 +185,10 @@ def build(runtime_snapshots=None):
             raise ValueError('Original income rewards reference absent items')
         types = enum_names(code / 'common-source/Common/ItemType.cs')
         qualities = enum_names(code / 'common-source/Common/Quality.cs')
+        source_types = enum_names(code / 'common-source/Common/ItemSourceType.cs')
+        achievement_types = enum_names(code / 'common-source/Common/AchievementType.cs')
+        if enum_names(code / 'common-source/Common/StageResetType.cs').get(0) != 'None':
+            raise ValueError('Inspect the original non-resettable stage source branch')
         settings = tables['game_settings']
         special = set(settings['EquipTypes']) | set(settings['MonsterSkillTypes']) | set(settings['SkillPieceTypes'])
         special |= set(settings['HomeDecorationTypes']) | set(settings['AppearanceTypes']) | set(settings['SkillTypes'])
@@ -125,7 +200,8 @@ def build(runtime_snapshots=None):
         special |= {number for number, name in types.items() if name in factory_types}
         if any(row['CanUse'] or row['ItemType'] in special for row in items):
             raise ValueError('Migrate the selected original specialized item-detail factory branch')
-        keys = {'{0}'}
+        keys = {'{0}', 'FurnitureSourceTitle_4011', 'ItemSourceType.DelegateTask',
+                'ItemInfoDialog.Limit.FurnitureHangUp', 'ItemInfoDialog.Limit.DelegateTask'}
         definitions = []
         for row in items:
             item_id = row['ClassId']
@@ -147,6 +223,7 @@ def build(runtime_snapshots=None):
         if 'return skillId + 2000;' not in formula or 'return pieceId - 2000;' not in formula:
             raise ValueError('Inspect the original skill/piece source conversion')
         source_free = source_free_items(tables, item_ids, settings, types)
+        sources = verified_source_rows(tables, item_ids - set(source_free), settings, types, source_types, achievement_types)
         if 50 not in source_free:
             raise ValueError('Bind the original XP item sources before opening bed reward details')
         output_items = set(settings['OutputAdditionSetting']['ItemOutputGroupTypeDict'] or {})
@@ -158,6 +235,7 @@ def build(runtime_snapshots=None):
             SourceRows=[row for row in tables['item_source'] if row['Id'] in item_ids],
             IgnoreSourceItems=[item for item in settings['IgnoreSourceItemIdList'] if item in item_ids],
             VerifiedSourceFreeItems=source_free,
+            VerifiedSources=sources,
             MapLocations=[row for row in tables['item_map_location'] if row['ItemId'] in item_ids],
             CountLimits=[row for row in tables['item_count_limit'] if row['ClassId'] in item_ids],
             Texts=[dict(Key=key, Value=texts[key]) for key in sorted(texts)])
@@ -177,7 +255,10 @@ def build(runtime_snapshots=None):
             'ItemSourceTradingPostAgent.cs', 'ItemSourceArenaSeasonLimitedTreasureAgent.cs',
             'Common/TreasureInfoParser.cs', 'Common/ArenaSeasonAwardSlot.cs',
             'Common/RandomRewardInfoParser.cs', 'Common/RewardRuleInfoParser.cs',
-            'Common/RandomItemRangeTreasureGachaSelector.cs', 'Common/RandomItemRangeProfessionSkillSelector.cs')]
+            'Common/RandomItemRangeTreasureGachaSelector.cs', 'Common/RandomItemRangeProfessionSkillSelector.cs',
+            'Common/StageInfoParser.cs', 'Common/LubanKeyCsvParser.cs', 'Common/LubanParserHelper.cs',
+            'Common/ParserRegister.cs', 'Common/ItemMapLocationInfoParser.cs', 'Common/StageResetType.cs',
+            'Common/ItemSourceType.cs', 'Common/AchievementType.cs')]
         for name, source in constructors.sources.items():
             if source:
                 path = constructors.source_root / (name + '.cs')
@@ -210,7 +291,7 @@ def build(runtime_snapshots=None):
             runtime_bindings={path.relative_to(ROOT).as_posix(): digest(runtime_bytes(path)) for path in runtime_inputs},
             output=dict(path=PAYLOAD.relative_to(ROOT).as_posix(), sha256=digest(raw)),
             absent_text_keys=sorted(keys - texts.keys()),
-            scope='Original ordinary detail definitions and raw source configuration for bed/Cart rewards; VerifiedSourceFreeItems are absent from conservative supersets of every original source agent output, preserving registration and ignore-removal order. Their production popup uses the shared original native detail catalog. Other item-source generation, conditions and navigation remain separate runtime work.')
+            scope='Original ordinary detail definitions for bed/Cart rewards. VerifiedSourceFreeItems have no possible original sources. VerifiedSources preserves complete QuickBuy/config/map source order only after excluding every other original agent, including stage rewards and element chest random ranges. Player-dependent source visibility, limits and navigation remain separate runtime work; source rows do not enable an unbound popup.')
         if runtime_snapshots:
             receipt['runtime_source_commits'] = runtime_snapshots
         return raw, encode(receipt)

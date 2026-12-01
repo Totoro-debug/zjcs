@@ -2,7 +2,7 @@
 import copy
 import unittest
 
-from prepare_home_income_item_details import source_free_items
+from prepare_home_income_item_details import source_free_items, verified_source_rows
 
 
 class SourceAbsenceTests(unittest.TestCase):
@@ -87,6 +87,95 @@ class SourceAbsenceTests(unittest.TestCase):
     def test_unknown_range_selector_requires_inspection(self):
         self.tables['random_reward'] = [dict(RandomItemRangeSelector=dict(_type='UninspectedSelector'))]
         with self.assertRaisesRegex(ValueError, 'original random range selector'):
+            self.result()
+
+
+class VerifiedSourceRowsTests(unittest.TestCase):
+    item_id = 42001
+
+    def setUp(self):
+        fixture = SourceAbsenceTests()
+        fixture.setUp()
+        self.tables, self.settings = fixture.tables, fixture.settings
+        self.tables.update(stage=[], gacha=[], chest=[], reward_rule=[])
+        self.tables['item'] = [dict(ClassId=self.item_id, ItemType=99)]
+        self.tables['item_source'] = [dict(Id=self.item_id, ItemSourceType=12, Param='4011', BlockCondition=0),
+            dict(Id=self.item_id, ItemSourceType=19, Param='', BlockCondition=510)]
+
+    def result(self):
+        return verified_source_rows(self.tables, {self.item_id}, self.settings, {110: 'RandomReward', 99: 'Material'},
+            {20: 'QuickBuy', 4: 'MapResource'}, {95: 'OpenElementChestCount'})[0]['Rows']
+
+    def stage(self, awards, **changes):
+        self.tables['stage'] = [dict(dict(Repeat=-1, Reset=0, UserStart=True, Awards=awards), **changes)]
+
+    def test_registration_order_and_block_condition_are_preserved(self):
+        self.tables['quick_buy'] = [dict(ItemId=self.item_id)]
+        self.tables['item_map_location'] = [dict(ItemId=self.item_id)]
+        rows = self.result()
+        self.assertEqual([20, 12, 19, 4], [row['Type'] for row in rows])
+        self.assertEqual(dict(Type=12, Parameter='4011', BlockCondition=0), rows[1])
+        self.assertEqual(510, rows[2]['BlockCondition'])
+        self.settings['IgnoreSourceItemIdList'] = [self.item_id]
+        self.assertEqual([dict(Type=4, Parameter='', BlockCondition=0)], self.result())
+
+    def test_repeat_and_user_start_determine_which_stage_awards_need_an_owner(self):
+        self.tables['reward_rule'] = [dict(Id=10, IdList=[self.item_id], Condition={'unknown': True}, Percent=0)]
+        self.stage([10], Repeat=1)
+        self.assertEqual(2, len(self.result()))
+        self.stage([10], UserStart=False)
+        self.assertEqual(2, len(self.result()))
+        self.stage([10], Repeat=1, Reset=1)
+        with self.assertRaisesRegex(ValueError, 'additional original income source agents'):
+            self.result()
+
+    def test_stage_random_range_and_skill_piece_conversion_are_not_omitted(self):
+        self.tables['item'] += [dict(ClassId=50000, ItemType=110), dict(ClassId=self.item_id + 2000, ItemType=231)]
+        self.tables['random_reward'] = [dict(Id=50000, IdList=[self.item_id + 2000], ItemTypes=[], RandomItemRangeSelector=None)]
+        self.tables['reward_rule'] = [dict(Id=10, IdList=[50000])]
+        self.settings['SkillPieceTypes'] = [231]
+        self.stage([10])
+        with self.assertRaisesRegex(ValueError, 'additional original income source agents'):
+            self.result()
+
+    def test_element_chests_use_the_first_rule_and_expand_its_package(self):
+        self.tables['gacha'] = [dict(CountAchievementType=95, ChestId=6300)]
+        self.tables['chest'] = [dict(ClassId=6300, RewardRules=[10, 11])]
+        self.tables['item'].append(dict(ClassId=50000, ItemType=110))
+        self.tables['random_reward'] = [dict(Id=50000, IdList=[self.item_id], ItemTypes=[], RandomItemRangeSelector=None)]
+        self.tables['reward_rule'] = [dict(Id=10, IdList=[]), dict(Id=11, IdList=[50000])]
+        self.assertEqual(2, len(self.result()))
+        self.tables['reward_rule'][0]['IdList'] = [50000]
+        with self.assertRaisesRegex(ValueError, 'additional original income source agents'):
+            self.result()
+
+    def test_ignored_early_agents_do_not_require_a_source_owner(self):
+        self.tables['item_merge'] = [dict(ProductId=self.item_id)]
+        with self.assertRaisesRegex(ValueError, 'additional original income source agents'):
+            self.result()
+        self.settings['IgnoreSourceItemIdList'] = [self.item_id]
+        self.assertEqual([], self.result())
+
+    def test_late_trading_source_survives_the_ignore_boundary(self):
+        self.settings['IgnoreSourceItemIdList'] = [self.item_id]
+        self.tables['trading_post_item'] = [dict(ClassId=self.item_id, ShowItemSource=True)]
+        with self.assertRaisesRegex(ValueError, 'additional original income source agents'):
+            self.result()
+
+    def test_missing_reward_inputs_cannot_silently_prove_absence(self):
+        self.stage([10])
+        with self.assertRaisesRegex(ValueError, 'absent reward rule'):
+            self.result()
+        self.tables['reward_rule'] = [dict(Id=10, IdList=[50000])]
+        with self.assertRaisesRegex(ValueError, 'absent item'):
+            self.result()
+        self.tables['item'].append(dict(ClassId=50000, ItemType=110))
+        with self.assertRaisesRegex(ValueError, 'no random range'):
+            self.result()
+
+    def test_missing_element_chest_inputs_cannot_silently_prove_absence(self):
+        self.tables['gacha'] = [dict(CountAchievementType=95, ChestId=6300)]
+        with self.assertRaisesRegex(ValueError, 'no bound first reward rule'):
             self.result()
 
 
