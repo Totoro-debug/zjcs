@@ -1,5 +1,6 @@
 """Dependency integrity for repeatable delegate tasks, before runtime binding."""
 import unittest
+import msgpack
 from prepare_home_delegate_task_data import dependencies
 
 
@@ -75,6 +76,31 @@ class DelegateDataTests(unittest.TestCase):
                      ([task()], [], [rule(), rule()], [])):
             with self.assertRaisesRegex(ValueError, 'Duplicate original'):
                 dependencies(*args)
+
+
+
+
+class MonsterLocationTests(unittest.TestCase):
+    def decode(self, value):
+        from prepare_home_delegate_task_data import monster_locations
+        return monster_locations(msgpack.packb(value))
+
+    def test_original_distribution_order_and_empty_area_set(self):
+        self.assertEqual(self.decode([{3204: {12: [], 11: [3, 0]}}]),
+                         [{'MonsterId': 3204, 'Maps': [{'MapClassId': 12, 'Areas': []}, {'MapClassId': 11, 'Areas': [3, 0]}]}])
+
+    def test_invalid_formatter_shape(self):
+        for value in [[], {}, [[], {}], [None]]:
+            with self.subTest(value=value), self.assertRaises(ValueError): self.decode(value)
+
+    def test_invalid_identity_or_area(self):
+        for value in [{True: {}}, {0: {}}, {1: {'11': []}}, {1: {11: [-1]}}, {1: {11: [True]}}, {1: {11: [0, 0]}}]:
+            with self.subTest(value=value), self.assertRaises(ValueError): self.decode([value])
+
+    def test_duplicate_dictionary_keys_rejected(self):
+        from prepare_home_delegate_task_data import monster_locations
+        raw = b'\x91\x82' + msgpack.packb(3204) + msgpack.packb({11: [0]}) + msgpack.packb(3204) + msgpack.packb({12: [1]})
+        with self.assertRaises(ValueError): monster_locations(raw)
 
 
 if __name__ == '__main__':

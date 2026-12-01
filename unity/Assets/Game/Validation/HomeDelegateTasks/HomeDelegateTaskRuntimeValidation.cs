@@ -8,7 +8,7 @@ using Zjcs.Offline.HomeHudUI;
 using Zjcs.Offline.Progression;
 using Zjcs.Offline.State;
 
-public static class HomeDelegateTaskRuntimeValidation
+public static partial class HomeDelegateTaskRuntimeValidation
 {
     static int checks;
     static void Require(bool value, string message)
@@ -50,8 +50,8 @@ public static class HomeDelegateTaskRuntimeValidation
         Require(slots.Contains("slot-1"), "The launcher copied an actual isolated character fixture");
         var profile = OfflineMainlineProgressSession.OpenCharacter(slots, "slot-1");
         var data = OfflineHomeDelegateTaskData.Load(Resources.Load<TextAsset>("Home/home-delegate-task-data").text);
-        Require(profile.ApplyInventoryTransaction("delegate-validation:init:" + Guid.NewGuid().ToString("N"),
-            save => save.Tasks.DelegateStateJson = string.Empty).IsApplied, "Initialize only the isolated task ledger");
+        CheckWorld(profile, Resources.Load<TextAsset>("Home/home-delegate-task-data").text);
+        Require(string.IsNullOrEmpty(profile.Save.Tasks.DelegateStateJson), "Select a fixture before its first delegate refresh");
         DateTime now = new DateTime(2026, 12, 1, 6, 0, 0, DateTimeKind.Local);
         bool unlocked = false, broken = false;
         int seeds = 0, notifications = 0;

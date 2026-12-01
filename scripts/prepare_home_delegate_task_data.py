@@ -1,4 +1,4 @@
-"""Decode complete official delegate definitions and their referenced conditions.
+"""Decode official delegate definitions, referenced conditions and world eligibility.
 
 This prepares inputs for the native task owner; it never creates task instances,
 refreshes a save, or substitutes unsupported acquisition conditions.
@@ -6,17 +6,19 @@ refreshes a save, or substitutes unsupported acquisition conditions.
 import argparse
 import hashlib
 import json
+import msgpack
 from pathlib import Path
 import re
 
 from official_apk import Apk, ROOT
 from official_tables import Constructors
+from official_manifest import read_asset_manifest
 from prepare_home_income_item_details import encode, write_generated
 from prepare_home_mainline_task_data import read_texts
 
 OUTPUT = ROOT / 'unity/Assets/Game/Resources/Home/home-delegate-task-data.json'
 RECEIPT = ROOT / 'assets/reference/home-delegate-task-data-source-manifest.json'
-TABLES = {'task', 'game_settings', 'conditions', 'reward_rule', 'level_number', 'rule_tip'}
+TABLES = {'task', 'game_settings', 'conditions', 'reward_rule', 'level_number', 'rule_tip', 'map_world', 'map_region'}
 
 
 def digest(raw):
@@ -91,6 +93,32 @@ def dependencies(tasks, conditions, reward_rules, level_numbers):
                 rewardRules=rules, levelNumbers=numbers)
 
 
+def monster_locations(raw):
+    def pairs(values):
+        result = {}
+        for key, value in values:
+            if key in result:
+                raise ValueError('Duplicate original monster map key: ' + str(key))
+            result[key] = value
+        return result
+    original = msgpack.unpackb(raw, raw=False, strict_map_key=False, object_pairs_hook=pairs)
+    if not isinstance(original, list) or len(original) != 1 or not isinstance(original[0], dict):
+        raise ValueError('Review the original MonsterMapInfo formatter')
+    result = []
+    for monster, maps in original[0].items():
+        if type(monster) is not int or monster <= 0 or not isinstance(maps, dict):
+            raise ValueError('Invalid original monster identity or public-map dictionary')
+        locations = []
+        for identity, areas in maps.items():
+            if type(identity) is not int or identity <= 0 or not isinstance(areas, list) or any(type(area) is not int or area < 0 for area in areas):
+                raise ValueError('Invalid original monster map or area set')
+            if len(areas) != len(set(areas)):
+                raise ValueError('Duplicate original monster area')
+            locations.append(dict(MapClassId=identity, Areas=areas))
+        result.append(dict(MonsterId=monster, Maps=locations))
+    return result
+
+
 def build():
     with Apk.current() as apk:
         if apk.version != '911_156995':
@@ -100,19 +128,23 @@ def build():
         mapping = {name.rsplit('/', 1)[-1]: kind for kind, name in re.findall(
             r'new (Tb\w+)\(loader\("([^"]+)"\)\)', constructors.source('Tables'))}
         tables, proofs = {}, {}
-        for obj in apk.objects('defaultpackage_assets_config_luban.bundle'):
-            if obj.type.name != 'TextAsset':
-                continue
-            value = obj.read()
-            name = value.m_Name.rsplit('/', 1)[-1].removesuffix('.g')
-            if name not in TABLES:
-                continue
-            if name in tables:
-                raise ValueError('Ambiguous original table: ' + name)
-            raw = value.m_Script.encode('utf8', 'surrogateescape')
-            tables[name] = constructors.table(raw, mapping[name])
-            proofs[name] = dict(source=apk.provenance(obj), payload_sha256=digest(raw),
-                                constructor=mapping[name])
+        manifest = read_asset_manifest(apk.source.manifest_bytes('DefaultPackage', apk.archive))
+        selected = {}
+        for name in TABLES:
+            rows = [row for row in manifest if row['path'].casefold().endswith('/' + name + '.g.bytes')]
+            if len(rows) != 1:
+                raise ValueError('The original delegate table is absent or ambiguous: ' + name)
+            selected[name] = rows[0]
+        for bundle in sorted({row['bundle'] for row in selected.values()}):
+            objects = {path.casefold(): obj for path, obj in apk.container(bundle)}
+            for name, row in sorted(selected.items()):
+                if row['bundle'] != bundle:
+                    continue
+                obj = objects[row['path'].casefold()].deref()
+                raw = obj.read().m_Script.encode('utf8', 'surrogateescape')
+                tables[name] = constructors.table(raw, mapping[name])
+                proofs[name] = dict(source=apk.provenance(obj), payload_sha256=digest(raw),
+                                    constructor=mapping[name])
         if tables.keys() != TABLES:
             raise ValueError('Missing delegate tables: ' + repr(TABLES - tables.keys()))
         tasks = [row for row in tables['task'] if row['TaskType'] == 6]
@@ -120,6 +152,20 @@ def build():
             raise ValueError('The selected source has no delegate definitions')
         data = dependencies(tasks, tables['conditions'], tables['reward_rule'], tables['level_number'])
         data.update(manifest=apk.version, taskSettings=tables['game_settings']['TaskSettings'])
+        monster = []
+        for obj in apk.objects('defaultpackage_assets_config_mapinfowrap.bundle'):
+            if obj.type.name != 'TextAsset':
+                continue
+            value = obj.read()
+            if value.m_Name not in ('monster_mapInfo.g', 'monster_mapInfo.g.bytes'):
+                continue
+            raw = value.m_Script.encode('utf8', 'surrogateescape')
+            monster.append(monster_locations(raw))
+            proofs['monster_map_info'] = dict(source=apk.provenance(obj), payload_sha256=digest(raw),
+                                             formatter='MonsterMapInfoFormatter')
+        if len(monster) != 1:
+            raise ValueError('The original public monster map payload is absent or ambiguous')
+        data.update(worldMaps=tables['map_world'], worldRegions=tables['map_region'], monsterAreas=monster[0])
         tips = sorted((row for row in tables['rule_tip'] if row['RuleKey'] == 'CommissionTaskRule'),
                       key=lambda row: row['Order'])
         if not tips or tips[0]['Order'] != 0 or len({row['Order'] for row in tips}) != len(tips):
@@ -147,14 +193,16 @@ def build():
         sources.extend(code / 'common-source/Common' / name for name in (
             'TaskInfoParser.cs', 'TaskInfoUtils.cs', 'LanguageUtils.cs', 'RewardRuleInfoParser.cs', 'LevelNumberParser.cs',
             'PlayerTaskRecordData.cs', 'PlayerTaskRecordDataWrap.cs', 'RuleTipInfoParser.cs', 'TaskRefreshUtils.cs',
-            'PlayerTaskData.cs', 'TaskState.cs'))
+            'PlayerTaskData.cs', 'TaskState.cs', 'MonsterMapInfo.cs', 'MonsterMapInfoParser.cs',
+            'MapRegionEntityInfoManager.cs', 'MapRegionInfoParser.cs', 'Player.cs'))
+        sources.append(code / 'common-source/MessagePack.Formatters.Common/MonsterMapInfoFormatter.cs')
         provenance = apk.source.verify_code_files(sources)
         metadata = code / 'global-metadata.dat'
         code_receipt = json.loads((apk.source.prepared_path / 'code-manifest.json').read_bytes())
         if digest(metadata.read_bytes()) != code_receipt['metadata_sha256']:
             raise ValueError('Original IL2CPP metadata differs from its extraction receipt')
         provenance[metadata.relative_to(ROOT).as_posix()] = digest(metadata.read_bytes())
-        for path in (Path(__file__), ROOT / 'scripts/official_tables.py', ROOT / 'scripts/official_source.py'):
+        for path in (Path(__file__), ROOT / 'scripts/official_tables.py', ROOT / 'scripts/official_source.py', ROOT / 'scripts/official_manifest.py'):
             provenance[path.relative_to(ROOT).as_posix()] = digest(path.read_bytes())
         raw = encode(data)
         receipt = dict(manifest=apk.version, apk_sha256=apk.source.apk_sha256,
@@ -165,9 +213,11 @@ def build():
                            'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskConditions.cs',
                            'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskRefresh.cs',
                            'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskSession.cs',
+                           'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskWorldData.cs',
+                           'unity/Assets/Game/Runtime/Offline/Progression/OfflineWorldRegionVisibility.cs',
                            'unity/Assets/Game/Runtime/Offline/Progression/OfflineTransactionRandom.cs')},
                        output=dict(path=OUTPUT.relative_to(ROOT).as_posix(), sha256=digest(raw)),
-                       scope='Original delegate definitions, acquisition condition closure and reward scaling only. '
+                       scope='Original delegate definitions, acquisition condition closure, reward scaling and public-monster/map-region inputs. '
                              'Native UI, instance transactions, refresh, progress and claiming remain separate runtime work.')
         return raw, encode(receipt)
 
