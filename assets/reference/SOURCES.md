@@ -62,6 +62,8 @@
 
 [保留换行字节的着色器绑定](current-retained-native-shaders-source-manifest.json)及[字体材质绑定](current-retained-font-material-source-manifest.json)区分历史输出哈希、当前安装字节和元数据换行约定；只在当前原生对象、完整字段或转换载荷相符时沿用，不改写历史来源。
 
+[伙伴共享包重排绑定](current-relocated-partner-materials-source-manifest.json)沿当前官方消费者的实际 CAB 引用恢复移动后的材质及纹理对象。材质全部字段、引用身份及纹理完整 mip 载荷一致时保留原 GUID 和安装字节，不按旧 bundle 路径直接判定资源缺失。
+
 - [风魔之影](battle-rules/wind-shadow-source-manifest.json) · [技能碎片类型](skill-piece-types-source-manifest.json)
 - [召唤模型](battle-animation/live-monsters-source-manifest.json) · [动画绑定](battle-animation/monster-animator-bindings-source-manifest.json) · [控制器](battle-animation/monster-animation-controllers-source-manifest.json) · [附件](battle-animation/monster-attachments-source-manifest.json) · [阴影](battle-animation/monster-additional-shadows-source-manifest.json)
 - [公共状态与模型生命周期](battle-animation/status-model-lifecycle-source-manifest.json)
