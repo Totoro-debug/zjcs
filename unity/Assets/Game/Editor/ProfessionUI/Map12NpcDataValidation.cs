@@ -79,7 +79,7 @@ namespace Zjcs.Editor.ProfessionUI
             var asset = Resources.Load<TextAsset>("Map12/TeamNpcSkeletons/catalog");
             if (!asset) throw new InvalidDataException("Original native NPC data catalog is unbound.");
             var catalog = JsonUtility.FromJson<NpcDataCatalog>(asset.text);
-            Require(catalog.manifest == "871_156598" && catalog.models.Length == 34 &&
+            Require(catalog.manifest == "911_156995" && catalog.models.Length == 34 &&
                 catalog.renderers.Length == 92 && catalog.prefabSourceSha256.Length == 64,
                 "Original native NPC skeleton inventory differs.");
             TextAsset sourcePrefabs = AssetDatabase.LoadAssetAtPath<TextAsset>(

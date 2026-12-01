@@ -14,6 +14,8 @@
 
 既有界面图片的补充来源见[界面 PNG 绑定](../../assets/reference/current-ui-png-images-source-manifest.json)，源目录和运行目录中的图片哈希、边框按[配套配置绑定](../../assets/reference/current-png-bindings-source-manifest.json)同步。
 
+既有共用 NPC 骨骼、图集文本和本地数据包采用[当前 NPC 数据来源](../../assets/reference/official-map/current-shared-npc-skeleton-data-source-manifest.json)，保留原数据包格式、GUID 和加载路径。分段动画按当前字符串表解码，仅转换已有选择范围；渲染器与预制体绑定继续保留各自来源身份。
+
 ## 自定义实现
 
 - 私图战斗建筑等级取地区等级加放置偏移，未显式阶位继承地区；怪物沿原公式及阵型偏移计算。固定宝箱相对等级及阶位同样沿地区配置。

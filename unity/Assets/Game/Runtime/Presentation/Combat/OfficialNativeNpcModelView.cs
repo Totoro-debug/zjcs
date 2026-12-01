@@ -83,21 +83,27 @@ namespace Zjcs.Presentation.Combat
                 if (materials.ContainsKey(key)) continue;
                 if (blend != 0) throw new NotSupportedException("Bind the original NPC blend material: " + key);
                 string page = Path.GetFileNameWithoutExtension(attachment.Page);
-                bool weapon = page == "pWeapon_100_8440";
-                string expected = "npc_" + classId;
-                if (page != expected && !(classId == 8440 && weapon))
-                    throw new InvalidDataException("Original NPC skin references an unexpected atlas page: " + page);
                 string model = classId == 8440 ? "npc_big_model" : "npc_middle_model";
-                string materialKey = classId == 8440
-                    ? "CAB-35db32a9156215d66e80a363a190f94d:Material:" + (weapon ? "-8049600694219881985" : "-8287306839946497736")
-                    : "CAB-b9b1514d5b015c219a6e35eb0745556e:Material:" + (classId == 8402 ? "1601366034732659983"
-                        : classId == 8441 ? "-6569910388499614487" : "-8466807034191633858");
+                string materialKey = SourceMaterialKey(classId, page);
                 Material original = originals.Load<Material>(materialKey);
                 Texture2D texture = textures.Load<Texture2D>("Assets/AppearanceAssets/Npc/" + model + "/Atlas/High/" + page + ".png");
                 var material = new Material(original) { name = "Official NPC " + classId + " " + page };
                 material.mainTexture = texture;
                 materials.Add(key, material);
             }
+        }
+
+        private static string SourceMaterialKey(int id, string page)
+        {
+            bool weapon = id == 8440 && page == "pWeapon_100_8440";
+            bool map = id == 8402 && page == "map";
+            if (page != "npc_" + id && !weapon && !map)
+                throw new InvalidDataException("Original NPC skin references an unexpected atlas page: " + page);
+            if (map) return "CAB-b9b1514d5b015c219a6e35eb0745556e:Material:-2812753711028434485";
+            return id == 8440
+                ? "CAB-35db32a9156215d66e80a363a190f94d:Material:" + (weapon ? "-8049600694219881985" : "-8287306839946497736")
+                : "CAB-b9b1514d5b015c219a6e35eb0745556e:Material:" + (id == 8402 ? "1601366034732659983"
+                    : id == 8441 ? "-6569910388499614487" : "-8466807034191633858");
         }
 
         private static string MaterialKey(string page, int blend) => page + ":" + blend;

@@ -1,0 +1,415 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "npcClassId": 8402,
+  "page": "map",
+  "inputs": [
+    {
+      "path": "assets/reference/official-map/current-shared-npc-skeleton-data-source-manifest.json",
+      "sha256": "198ffbf0468b1a4ad06044bd55318b099546e1f9ec2b28a6ace6b96cb5dd2a63"
+    },
+    {
+      "path": "assets/reference/dungeon-ui/current-window-source-manifest.json",
+      "sha256": "fed7f94f64005de74ad711541cc9be637962d678c676c4547f3741fe64644952"
+    },
+    {
+      "path": "assets/reference/official-map/current-map13-entity-materials-source-manifest.json",
+      "sha256": "e66c597616dfcdbf13817130f82b0c5c990432865d1d03344b47642234c3104d"
+    }
+  ],
+  "original_material": {
+    "source": {
+      "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_materials.bundle",
+      "bundle_hash": "b684b8bc4e09272393f74a85540b3c4c",
+      "path_id": "-2812753711028434485",
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b684b8bc4e09272393f74a85540b3c4c.bundle",
+      "manifest": "911_156995",
+      "bundle_size": 16146,
+      "bundle_sha256": "0444b51ad0a000f9369a3652fc429968a44818b9e070f95d69c4c7c54d48ea25"
+    },
+    "cab": "CAB-b9b1514d5b015c219a6e35eb0745556e",
+    "path_id": "-2812753711028434485",
+    "type": "Material",
+    "raw_sha256": "35146f400c67499f9796e682954ddcbd36f53bc42cd9b4e46ff3e0b92b90dadf",
+    "fields": {
+      "m_Name": "npc_middle_model_map",
+      "m_Shader": {
+        "m_FileID": 1,
+        "m_PathID": 9169776915593584302
+      },
+      "m_ValidKeywords": [
+        "_LIGHT_ON"
+      ],
+      "m_InvalidKeywords": [
+        "_ALPHABLEND_ON"
+      ],
+      "m_LightmapFlags": 4,
+      "m_EnableInstancingVariants": false,
+      "m_DoubleSidedGI": false,
+      "m_CustomRenderQueue": -1,
+      "stringTagMap": [],
+      "disabledShaderPasses": [],
+      "m_SavedProperties": {
+        "m_TexEnvs": [
+          [
+            "_DissolveTex",
+            {
+              "m_Texture": {
+                "m_FileID": 0,
+                "m_PathID": 0
+              },
+              "m_Scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "m_Offset": {
+                "x": 0.0,
+                "y": 0.0
+              }
+            }
+          ],
+          [
+            "_DistortionTex",
+            {
+              "m_Texture": {
+                "m_FileID": 0,
+                "m_PathID": 0
+              },
+              "m_Scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "m_Offset": {
+                "x": 0.0,
+                "y": 0.0
+              }
+            }
+          ],
+          [
+            "_IceNoiseTex",
+            {
+              "m_Texture": {
+                "m_FileID": 0,
+                "m_PathID": 0
+              },
+              "m_Scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "m_Offset": {
+                "x": 0.0,
+                "y": 0.0
+              }
+            }
+          ],
+          [
+            "_IceTex",
+            {
+              "m_Texture": {
+                "m_FileID": 0,
+                "m_PathID": 0
+              },
+              "m_Scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "m_Offset": {
+                "x": 0.0,
+                "y": 0.0
+              }
+            }
+          ],
+          [
+            "_MainTex",
+            {
+              "m_Texture": {
+                "m_FileID": 2,
+                "m_PathID": 592004541825610323
+              },
+              "m_Scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "m_Offset": {
+                "x": 0.0,
+                "y": 0.0
+              }
+            }
+          ],
+          [
+            "_MaskTex",
+            {
+              "m_Texture": {
+                "m_FileID": 0,
+                "m_PathID": 0
+              },
+              "m_Scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "m_Offset": {
+                "x": 0.0,
+                "y": 0.0
+              }
+            }
+          ]
+        ],
+        "m_Ints": [],
+        "m_Floats": [
+          [
+            "_BaseStrength",
+            0.5
+          ],
+          [
+            "_ColorEnhancement",
+            1.0
+          ],
+          [
+            "_DissolveLineWidth",
+            0.10000000149011612
+          ],
+          [
+            "_DissolveOffsetThreshold",
+            0.5
+          ],
+          [
+            "_DissolveThreshold",
+            0.0
+          ],
+          [
+            "_Distortion",
+            0.0
+          ],
+          [
+            "_DistortionTex_Rota",
+            0.0
+          ],
+          [
+            "_DistortionTex_Rotator",
+            0.0
+          ],
+          [
+            "_ExtraStrength",
+            1.0
+          ],
+          [
+            "_FordingOffset",
+            0.0
+          ],
+          [
+            "_FordingScale",
+            1.0
+          ],
+          [
+            "_HitEffectBlend",
+            0.0
+          ],
+          [
+            "_Hue",
+            0.0
+          ],
+          [
+            "_Light",
+            1.0
+          ],
+          [
+            "_LightAffectsAdditive",
+            0.0
+          ],
+          [
+            "_LightAtten",
+            0.5649999976158142
+          ],
+          [
+            "_Saturation",
+            1.0
+          ],
+          [
+            "_StencilComp",
+            8.0
+          ],
+          [
+            "_StencilOp",
+            0.0
+          ],
+          [
+            "_StencilRef",
+            1.0
+          ],
+          [
+            "_StraightAlphaInput",
+            1.0
+          ],
+          [
+            "_TintBlack",
+            0.0
+          ],
+          [
+            "_Value",
+            1.0
+          ],
+          [
+            "_ZWrite",
+            1.0
+          ]
+        ],
+        "m_Colors": [
+          [
+            "_Black",
+            {
+              "r": 0.0,
+              "g": 0.0,
+              "b": 0.0,
+              "a": 0.0
+            }
+          ],
+          [
+            "_BoundingBox",
+            {
+              "r": 0.0,
+              "g": 0.0,
+              "b": 0.0,
+              "a": 0.0
+            }
+          ],
+          [
+            "_Color",
+            {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          ],
+          [
+            "_DissolveColor",
+            {
+              "r": 0.0,
+              "g": 0.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          ],
+          [
+            "_DissolveOffset",
+            {
+              "r": 0.0,
+              "g": 0.0,
+              "b": 0.0,
+              "a": 0.0
+            }
+          ],
+          [
+            "_DistortionTex_MoveCenter",
+            {
+              "r": 0.0,
+              "g": 0.0,
+              "b": 0.5,
+              "a": 0.5
+            }
+          ],
+          [
+            "_DyeHsv1",
+            {
+              "r": 0.0,
+              "g": 0.0,
+              "b": 0.0,
+              "a": 1.0
+            }
+          ],
+          [
+            "_DyeHsv2",
+            {
+              "r": 0.0,
+              "g": 0.0,
+              "b": 0.0,
+              "a": 1.0
+            }
+          ],
+          [
+            "_DyeHsv3",
+            {
+              "r": 0.0,
+              "g": 0.0,
+              "b": 0.0,
+              "a": 1.0
+            }
+          ],
+          [
+            "_FordingColor",
+            {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          ],
+          [
+            "_HitEffectColor",
+            {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          ]
+        ]
+      },
+      "m_BuildTextureStacks": []
+    }
+  },
+  "original_texture": {
+    "property": "_MainTex",
+    "asset_guid": "e698c898cc6f4964fbc02f539385fcef",
+    "address": "Assets/AppearanceAssets/Npc/npc_middle_model/Atlas/High/map.png",
+    "source": {
+      "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_atlas_default.bundle",
+      "bundle_hash": "9742c6f8c2b06d788bec16751c71c337",
+      "path_id": "8281451777613581642",
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9742c6f8c2b06d788bec16751c71c337.bundle",
+      "manifest": "911_156995",
+      "bundle_size": 2760040,
+      "bundle_sha256": "3a654778cf743f7802ed1e5070b9a5b283077ae3b307b7af5fe73037bf394003"
+    },
+    "object_sha256": "5bb102489e7b2cf4307776a07120ea2a48f600450ef33760d6e4176a56b17635",
+    "pointer": {
+      "fileID": 2800000,
+      "guid": "935ecc3a62beb56f6bb90a3dc75ac23b",
+      "type": 2
+    }
+  },
+  "reused": [
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEntityMaterials/4d735e1c27fce8d8a947d431d00e12e3/-2812753711028434485.mat",
+      "sha256": "2ff6463c2115c189c9caa052ecf50cdc7471aa3b2ae2c9e886b0387acf16e41f",
+      "meta_sha256": "d39bfc6c59bad307931e5b0c95e17427ffdf6608669f40ff5b00d27d77e253bc"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/Actors/Textures/e5184a69175a9733.asset",
+      "sha256": "75214216f0dff6a63fddb7cf16fe58438946a29ddccc0077c8a02f5da6ea0050",
+      "meta_sha256": "0dd4a8b7d8e885402d7bf5c34c36ba18f636b617aea70eea76b1664424ecb116"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Resources/Map13/Native/npc-follower-material-catalog.asset",
+      "sha256": "4680aea0041e52ac8cf9277a417ac40296ccf052440430956dd2aa82ef931c12",
+      "previous_sha256": "b9a1e95761943efc5054e10a83f17a4ac25957f8aa6b17abfc0f816816ecb406",
+      "meta_sha256": "9bfc92e76ae9bebc2bc5812da92fbf3e0fa5aa8f73d5570f6129c599409e3088"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Map13/Native/npc-follower-texture-catalog.asset",
+      "sha256": "1aba214ce426ba0389a2d526d3250aea389abee418448c92bb8c39b9143d928a",
+      "previous_sha256": "dc476e82f3cbfcfed6bb4e2f904c6f1a84bae11dfe414dace9831958a3383619",
+      "meta_sha256": "b3c3b010bb557944b7b0b5da6e2998b6083df7029367132db47d8fcca721ec6a"
+    }
+  ],
+  "generator": {
+    "path": "scripts/bind_current_npc8402_map_page.py",
+    "sha256": "e24e7999610316bfdef3001daf8bd1f8bde6ad7ee6281df2d9815ec28584d3a7"
+  },
+  "operation": "Bind the additional map page used by the current existing NPC 8402 skin. Reuse the existing current map atlas material and the current full texture already used by the dungeon actor. No new image, material or unused animation is converted."
+}

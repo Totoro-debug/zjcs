@@ -14,7 +14,7 @@ from UnityPy.helpers.TypeTreeGenerator import TypeTreeGenerator
 class CurrentSchemas(ScriptSchemas):
     def __init__(self, managed_directory=None, *, apk_assemblies=False):
         source = OfficialSource()
-        base = ROOT/'.tools/source-packages/current'/source.version
+        base = source.prepared_path
         code = json.loads((base/'code-manifest.json').read_bytes())
         raw = (base/'official-code/global-metadata.dat').read_bytes()
         if hashlib.sha256(raw).hexdigest() != code['metadata_sha256']:

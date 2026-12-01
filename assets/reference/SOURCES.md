@@ -54,6 +54,10 @@
 
 [泽之国相同骨骼文本](official-map/current-map13-identical-skeleton-texts-source-manifest.json)同时核对当前 TextAsset 完整原始字节和实际文本载荷，分段动画另核对当前资源 GUID、路径及容器对象。已有解码骨骼须与当前完整输入的解码结果一致；变化的 NPC 数据及其派生输出不纳入该绑定。
 
+[共用 NPC 骨骼数据](official-map/current-shared-npc-skeleton-data-source-manifest.json)替换既有原始、解码、图集和本地数据包，按当前懒加载表、资源 GUID 及字符串表读取已选分段动画。包格式、元数据及本地加载键保持一致，源目录与运行目录同步；未使用的新增分段文件不转换。数据目录显式区分当前骨骼来源和仍沿原凭据维护的渲染器、预制体绑定。
+
+当前 NPC 皮肤引入的[地图页依赖](official-map/current-npc8402-map-page-source-manifest.json)绑定实际官方材质及目标纹理地址，复用已安装的当前材质和完整图集；不将占位纹理作为目标图集使用，也不额外转换未使用资源。
+
 [既有材质的当前绑定](current-material-assets-source-manifest.json)核对原生材质完整载荷、当前解析后的纹理与着色器对象身份，以及安装时的 GUID 重映射和[共享纹理去重关系](shared-textures-source-manifest.json)。相同材质直接沿用既有格式与引用；依赖载荷仍由各自来源清单维护，不据此认定整个界面或特效完成迁移。
 
 原始材质仅因 PPtr 文件索引重排而变化时，使用[逐字段补充绑定](current-material-fields-source-manifest.json)核对解析后的对象身份、全部运行字段和 Unity Float32 实际数值；编辑器默认字段及既有序列化版本单独限定。实际参数或依赖不同的材质另行替换。
