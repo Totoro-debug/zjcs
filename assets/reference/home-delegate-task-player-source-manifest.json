@@ -1,0 +1,29 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/common-source/Common/TaskInfo.cs": "a7cba1b5f0d07d68cbab71596b6fdd530141489c2a6216122afc815f964d7a60",
+    ".tools/source-packages/current/official-code/common-source/Common/TaskInfoParser.cs": "211ed0571d709dae89fb640510c99cf85cc75aa50b1b6a383019c7f2131655b5",
+    ".tools/source-packages/current/official-code/common-source/Common/PlayerTask.cs": "efc2418de9efc287f2718ba0624e4c3e4c4d44c84783c587bd193d98471fe504",
+    ".tools/source-packages/current/official-code/common-source/Common/PlayerTaskDataUtils.cs": "fabdb2728bb22cae8eaa8d66bc387d246f9433b32cd0f27fafb9afd5d29e1019",
+    ".tools/source-packages/current/official-code/common-source/Common/PlayerTaskComparer.cs": "dce0173451c58a44497027ca34f4b4fa6738400413e732f4ab2b957add2f0604",
+    ".tools/source-packages/current/official-code/common-source/Common/HandInItemCondition.cs": "4c88fdebd6e03dbc23da9de2e9a0743c06646486d75efff8f59f6c18b93c0c62",
+    ".tools/source-packages/current/official-code/common-source/Common/GameMonsterDestroyCondition.cs": "751c93ece20fe802e72f18193c6a147bbe35139abd87d0775e21127abf77afa5",
+    ".tools/source-packages/current/official-code/client-source/TaskDataUtils.cs": "2fab9ddcece5154a50af8e8d9a1610af174a73a58235fa6dbb0b9c86356b1785",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "scripts/prepare_home_delegate_task_player.py": "418a3e99d644ca3507cc33f62b3c27c36e5d9300584d1feb4f9c004c86a261d5",
+    "scripts/official_source.py": "4a717ec4d7a868ed9525f078f70dec1b7bdee700f1fd43361cf6d8347b419e53",
+    "unity/Assets/Game/Resources/Home/home-delegate-task-data.json": "a1d9d2a4054e4777001f561b99e4d5b84503de77ab800b53ce2c4c30feba5809",
+    "unity/Assets/Game/Runtime/Offline/HomeTaskUI/OfflineHomeDelegateTaskPlayer.cs": "f87a4a0d3bd36003901bab824e44e505b800cafeb8371c8006ed373d97987b67",
+    "unity/Assets/Game/Runtime/Offline/HomeTaskUI/OfflineHomeDelegateTaskPlayer.cs.meta": "4c03231ac776c2221ec214c5ce683753b0c8f84cf27196f466e13c6507dff638",
+    "unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskSession.cs": "8fa461d4c725de458d4cb1698adee244fd68733dca82c2dc908b8c0b84ecfeab",
+    "unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskStatus.cs": "4a5ae1c35ff547a2389080fc1fa6338dba20eb6dba2ea8ee8da10b186cb3a3e3",
+    "unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskDailyRecord.cs": "8eda362885d4adb492002cb210ab261dfa48ddb57376a86c1af79f66c3ac3360",
+    "unity/Assets/Game/Runtime/Official/HomeTaskUI/IHomeTaskRowServices.cs": "c6b517b5d71ebd2a82900dac9fd200df5ed396268aa569a6e353755f8021f421",
+    "unity/Assets/Game/Runtime/Official/HomeTaskUI/IHomeDelegateTaskListServices.cs": "e0674bc8d486e23b9fa4adde8da14932b463ed12b8f694a2d35a024ce024e9db"
+  },
+  "scope": "Actual shared-ledger native task instances, original row metadata/publisher derivation, per-instance progress/readiness/reward queries, delegate comparer and coherent committed add/update/remove events. Negative UI identities are a local adapter encoding; saved identities are unchanged. Native navigation/reward/window/submit services and full prefab acceptance remain separate work."
+}

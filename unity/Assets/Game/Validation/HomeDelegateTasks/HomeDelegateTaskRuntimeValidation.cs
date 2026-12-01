@@ -30,7 +30,7 @@ public static partial class HomeDelegateTaskRuntimeValidation
             AudioListener.volume = 0;
             Check(Path.Combine(work, "isolated-saves"));
             File.WriteAllText(Path.Combine(work, "delegate-result.json"), new JObject {
-                ["passed"] = true, ["checks"] = checks, ["scope"] = "Delegate profile transactions and original qualification owners; detached eligibility probes; no native UI acceptance"
+                ["passed"] = true, ["checks"] = checks, ["scope"] = "Delegate profile transactions, original qualification owners and native per-instance model/events; detached eligibility and service dispatch probes; no native prefab or building acceptance"
             }.ToString());
             Debug.Log("HOME_DELEGATE_PROFILE_TRANSACTIONS_PASSED " + checks);
             exit = 0;
@@ -123,6 +123,7 @@ public static partial class HomeDelegateTaskRuntimeValidation
             Require(session.Refresh(now.AddDays(2)).IsApplied && session.Read().Tasks.Count == 10
                 && Inventory(profile) == inventory && durableNotifications, "The failed refresh can be retried without losing unrelated state");
         }
+        CheckNativePlayer(profile, slots, data);
         CheckSavedParameters(profile, slots, data);
     }
 
