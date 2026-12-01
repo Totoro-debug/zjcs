@@ -1,0 +1,28 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/TaskPartialListForHonorTitleTask.cs": "5248fa7e2d464a1f3dc81128303750e6c10840823e269c747d4c658b0b0658c7",
+    ".tools/source-packages/current/official-code/client-source/TaskListLiteItemForHonorTitleTask.cs": "ad50b85810b7ed0475731bbb2845ebf3813cd6f4ef4646fb445cc9fca30996a4",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    "scripts/prepare_home_task_honor_runtime.py": "a4539e1f626aedd3f1eaffd765d95b6685d0a7ebf8c19e5fc54c10f88b5f2e6f",
+    "unity/Assets/Game/Runtime/Official/HomeTaskHonorUI/IHomeTaskHonorRowServices.cs": "cf82b613884df51a707410d4fac79cc6dc7912d88bcfd54507c1bbad07da81ea",
+    "scripts/official_source.py": "4a717ec4d7a868ed9525f078f70dec1b7bdee700f1fd43361cf6d8347b419e53",
+    "unity/Assets/Game/Runtime/Official/TeamUI/HonorTitleItemProvider.cs": "ebf8040877178eaaf5d2361f9ed64a594789895e6e711467fba65ba9db0ba128",
+    "unity/Assets/Game/Runtime/Official/HomeTaskUI/TaskPartialList.cs": "5cf3c5c99827a6815a2376ea29067e42c8e58920ffa4553857dbafc1a76745d5",
+    "unity/Assets/Game/Runtime/Official/HomeTaskUI/IHomeTaskRowServices.cs": "c6b517b5d71ebd2a82900dac9fd200df5ed396268aa569a6e353755f8021f421"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/HomeTaskHonorUI/TaskPartialListForHonorTitleTask.cs": "7167d3b9a342ec0c26380b36772e6c77a5dd8351979cdae973536e621a31bfdf",
+    "unity/Assets/Game/Runtime/Official/HomeTaskHonorUI/TaskListLiteItemForHonorTitleTask.cs": "d11f9d47a2589c183ad96419258ba7ede782b4dcc57bc2ad8392f335fb8a2683",
+    "unity/Assets/Game/Runtime/Official/HomeTaskHonorUI/Zjcs.Official.HomeTaskHonorUI.asmdef": "868e2e8a632272ee983f3591006db3d31da77bfcf4bb4a54a2121ab2a840f977",
+    "unity/Assets/Game/Runtime/Official/HomeTaskHonorUI/TaskPartialListForHonorTitleTask.cs.meta": "34aadbc20658adffbc30a10a26eb13aab412d384390cd23272e6a705ee23f509",
+    "unity/Assets/Game/Runtime/Official/HomeTaskHonorUI/TaskListLiteItemForHonorTitleTask.cs.meta": "229c66ffce6b219dca78600a85b37a7e6cfc41b8c85277570559d86fec9ca2b1",
+    "unity/Assets/Game/Runtime/Official/HomeTaskHonorUI/Zjcs.Official.HomeTaskHonorUI.asmdef.meta": "c7700b8dbed696fc4d2f4937a9c69a89114da0d5744ce5452e57589018edd66b",
+    "unity/Assets/Game/Runtime/Official/HomeTaskHonorUI/IHomeTaskHonorRowServices.cs.meta": "ec43de29f754ec7dcbf43182174c3a6510bfc490f9c9492dff7a76d0d1b8de6d",
+    "unity/Assets/Game/Runtime/Official/HomeTaskHonorUI.meta": "17f9f819ec7169f46cc6bf285517703a202d72559db46da43c79a040ec2d07f4"
+  },
+  "scope": "Original honor task list sorting, alternating row anchors, state, title, duration/progress/completion display and original detail/claim requests. Uses the shared native title provider; real task/title metadata, state, limits and native destinations are explicit host services. Whole task-window acceptance remains separate."
+}

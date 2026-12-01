@@ -12,6 +12,8 @@
 
 完整任务窗口所需的[活动挂槽与飞星计数表现](../../assets/reference/home-task-activity-runtime-source-manifest.json)已按固定来源迁移并通过 Unity 导入与编译；视图读取实际活动记录，不生成活动、分数或奖励。完整窗口与实际来源导航仍待接入核验。
 
+[称号任务列表与任务行](../../assets/reference/home-task-honor-runtime-source-manifest.json)已迁移并通过 Unity 导入与编译，保留原排序、左右锚点、状态、期限／进度显示及详情／领取请求，并复用原生称号表现；实际任务数据与目标窗口仍待接入，不补造称号任务。
+
 ## 委托任务规则原文
 
 固定来源的 `CommissionTaskRule` 标题为“委托任务规则”，正文按原顺序保留：
