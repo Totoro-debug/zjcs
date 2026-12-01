@@ -33,6 +33,8 @@ def output_records(value):
 
 def sprite_records(value, label=''):
     if isinstance(value, dict):
+        if value.get('bundle') and 'path_id' in value and label.endswith('.png'):
+            yield label, dict(source=value, sha256=value.get('sha256'))
         source = value.get('source', {})
         if isinstance(source, dict) and source.get('bundle') and 'path_id' in source:
             output = value.get('output', value.get('path', label))
@@ -77,7 +79,7 @@ def replace(work, destination, selected):
         for receipt, (digest, document) in documents.items():
             local = dict(output_records(document.get('outputs', {})))
             for suffix, row in sprite_records(document):
-                suffix = suffix.replace('\\', '/')
+                suffix = suffix.replace('\\', '/').removeprefix('res://')
                 if suffix.startswith('unity/Assets/'):
                     matches = [suffix] if suffix in selected else []
                 else:

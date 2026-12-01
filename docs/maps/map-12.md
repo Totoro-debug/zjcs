@@ -12,6 +12,8 @@
 
 既有地面、实体与界面 PNG 精灵按官方对象身份接入当前来源，保留图片尺寸、颜色通道和导入设置；范围见[PNG 精灵绑定](../../assets/reference/current-png-sprites-source-manifest.json)的本地图输出。
 
+既有界面图片的补充来源见[界面 PNG 绑定](../../assets/reference/current-ui-png-images-source-manifest.json)，源目录和运行目录中的图片哈希、边框按[配套配置绑定](../../assets/reference/current-png-bindings-source-manifest.json)同步。
+
 ## 自定义实现
 
 - 私图战斗建筑等级取地区等级加放置偏移，未显式阶位继承地区；怪物沿原公式及阵型偏移计算。固定宝箱相对等级及阶位同样沿地区配置。
