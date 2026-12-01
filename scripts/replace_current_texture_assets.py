@@ -1,0 +1,137 @@
+"""Replace existing native texture assets from the selected verified conversion cache."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+
+from official_source import OfficialSource
+from official_apk import ROOT
+from replace_current_native_images import serialization_format
+from validation_workspace import validation_root
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def replace(receipt_paths, work, destination):
+    work = work.resolve()
+    if work == validation_root() or not work.is_relative_to(validation_root()):
+        raise ValueError('Use an isolated validation directory')
+    if destination.exists():
+        raise FileExistsError(destination)
+    work.mkdir(parents=True, exist_ok=True)
+    source = OfficialSource()
+    cache = source.prepared_path / 'native-conversion'
+    conversion = cache / 'all-assets/windows-textures'
+    inputs = {}
+
+    def read(path):
+        raw = path.read_bytes()
+        inputs[path.relative_to(ROOT).as_posix()] = sha(raw)
+        return json.loads(raw)
+
+    native_inputs = read(cache / 'source-manifest.json')
+    inventory = read(cache / 'all-assets/inventory.json')
+    textures = read(conversion / 'source-manifest.json')
+    if (any(d['manifest'] != source.version for d in (native_inputs, inventory, textures))
+            or native_inputs['apk_sha256'] != source.apk_sha256
+            or inventory['input_manifest_sha256'] != inputs[(cache / 'source-manifest.json').relative_to(ROOT).as_posix()]
+            or textures['inventory_sha256'] != inputs[(cache / 'all-assets/inventory.json').relative_to(ROOT).as_posix()]
+            or not textures['completed']):
+        raise ValueError('Texture conversion cache is not bound to the selected official source')
+    bank = {}
+    for row in textures['textures']:
+        if not row['source']['input'].startswith('inputs/DefaultPackage/'):
+            continue
+        key = (Path(row['source']['input']).name, str(row['source']['path_id']))
+        if key in bank:
+            raise ValueError('Ambiguous texture identity: ' + str(key))
+        bank[key] = row
+    dirty = set(subprocess.check_output(['git', 'diff', 'HEAD', '--name-only', '-z'], cwd=ROOT).decode('utf8').split('\0'))
+    plans = {}
+    pending = []
+    for receipt_path in receipt_paths:
+        document = read(receipt_path)
+        for row in document['textures']:
+            output = row.get('output', {})
+            if not isinstance(output, dict) or not output.get('path', '').startswith('unity/Assets/'):
+                continue
+            name = output['path']
+            path = ROOT / name
+            if not path.is_file():
+                continue
+            current = bank.get((row['source']['bundle'], str(row['source']['path_id'])))
+            if current is None or current['source']['name'] != row['original_fields']['m_Name']:
+                pending.append(dict(path=name, reason='Current texture identity requires recovery'))
+                continue
+            if name in dirty or name + '.meta' in dirty:
+                pending.append(dict(path=name, reason='Concurrent modifications'))
+                continue
+            old = path.read_bytes()
+            if sha(old) != output['sha256']:
+                pending.append(dict(path=name, reason='Installed texture differs from its historical receipt'))
+                continue
+            native = current['outputs'][0]
+            payload = (conversion / native['path']).read_bytes()
+            if sha(payload) != native['sha256']:
+                raise ValueError('Cached texture payload changed: ' + name)
+            # Preserve the installed local object ID as well as its metadata GUID.
+            header = re.search(rb'(?m)^--- !u!28 &(-?\d+)', old)
+            if header is None:
+                raise ValueError('Expected an existing Texture2D asset: ' + name)
+            payload, count = re.subn(rb'(?m)^--- !u!28 &-?\d+', b'--- !u!28 &' + header[1], payload)
+            if count != 1:
+                raise ValueError('Expected one converted Texture2D: ' + name)
+            if serialization_format(old) != serialization_format(payload):
+                pending.append(dict(path=name, reason='Serialization format changed; module validation required'))
+                continue
+            if b'\r\n' in old:
+                payload = payload.replace(b'\r\n', b'\n').replace(b'\n', b'\r\n')
+            metadata = Path(str(path) + '.meta').read_bytes()
+            staged = work / 'staged' / name
+            staged.parent.mkdir(parents=True, exist_ok=True)
+            staged.write_bytes(payload)
+            plan = dict(path=name, previous_sha256=sha(old), sha256=sha(payload),
+                        meta_sha256=sha(metadata), source=current['source'],
+                        pixels_sha256=current['pixels_sha256'], cached_output=native,
+                        historical_receipt=receipt_path.relative_to(ROOT).as_posix())
+            if name in plans and plans[name] != plan:
+                raise ValueError('Conflicting texture plans: ' + name)
+            plans[name] = plan
+            if len(plans) % 64 == 0:
+                print('Staged existing texture assets:', len(plans), flush=True)
+    for name, digest in inputs.items():
+        if sha((ROOT / name).read_bytes()) != digest:
+            raise ValueError('Source receipt changed during staging: ' + name)
+    for name, row in plans.items():
+        path = ROOT / name
+        if (sha(path.read_bytes()) != row['previous_sha256']
+                or sha(Path(str(path) + '.meta').read_bytes()) != row['meta_sha256']
+                or sha((work / 'staged' / name).read_bytes()) != row['sha256']):
+            raise ValueError('Texture changed during staging: ' + name)
+    for name, row in plans.items():
+        if row['previous_sha256'] != row['sha256']:
+            path = ROOT / name
+            temporary = path.with_name(path.name + '.current.tmp')
+            temporary.write_bytes((work / 'staged' / name).read_bytes())
+            temporary.replace(path)
+    proof = dict(manifest=source.version, apk_sha256=source.apk_sha256,
+                 generator_sha256=sha(Path(__file__).read_bytes()), inputs=inputs,
+                 replacement_policy='Existing Texture2D assets only; preserve GUID, local fileID, serialized field layout and native texture format. Same-format direct replacement without runtime validation.',
+                 outputs=list(plans.values()), pending=pending)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(json.dumps(proof, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
+    print('Installed:', len(plans), 'changed:', sum(r['previous_sha256'] != r['sha256'] for r in plans.values()),
+          'pending:', len(pending), flush=True)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--receipt', type=Path, action='append', required=True)
+    parser.add_argument('--work', type=Path, required=True)
+    parser.add_argument('--activate', type=Path, required=True)
+    args = parser.parse_args()
+    replace([p.resolve() for p in args.receipt], args.work, args.activate)
