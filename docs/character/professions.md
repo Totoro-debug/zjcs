@@ -14,6 +14,8 @@
 
 武器预制体目录中已有的独立贴图另见[预制体贴图绑定](../../assets/reference/current-weapon-prefab-textures-source-manifest.json)。同格式沿用既有容器、路径和 GUID；无独立地址的共享依赖按实际原生对象恢复，当前材质引用的线上载荷优先于 APK 保留副本，不扩展贴图范围。
 
+现有武器 Sprite 的原生网格、图集 UV、枢轴和实际纹理依赖见[Sprite 绑定](../../assets/reference/current-weapon-sprites-source-manifest.json)。仍被既有 Sprite 引用的 APK 单图与线上分帧图片分别管理，避免共用 GUID 覆盖不同载荷。
+
 武器原生加载器及高清资源绑定中的已有材质，完整字段与当前固定来源一致时直接沿用现有文件；实际纹理、着色器引用须同时匹配当前对象身份。范围见[武器材质绑定](../../assets/reference/current-weapon-materials-source-manifest.json)。预制体内既有特效材质见[特效材质绑定](../../assets/reference/current-weapon-effect-materials-source-manifest.json)，数值按原生字段类型比较并保留原材质写法，贴图来源沿当前实际引用选择；这些绑定不代表预制体层级已全部迁移。
 
 武器层级数据在完整对象和当前程序集解码字段均相同时更新来源记录，保留运行字段、节点顺序及加载键；范围见[层级记录绑定](../../assets/reference/current-weapon-hierarchy-records-source-manifest.json)。内容变化的层级与其预制体、材质等实际依赖一并迁移。
