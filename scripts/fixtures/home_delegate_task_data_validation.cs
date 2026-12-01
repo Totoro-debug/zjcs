@@ -73,7 +73,43 @@ public static class DelegateCheck
             "Every original delegate title and progress description retains its official text");
         invalid = Fixture(); ((JArray)invalid["texts"]).RemoveAt(0);
         Throws<FormatException>(() => OfflineHomeDelegateTaskData.Load(invalid.ToString()));
+        CheckDailyRecord();
         Console.WriteLine("HOME_DELEGATE_TASK_DATA_RUNTIME_PASSED " + checks);
         return 0;
+    }
+
+    static void CheckDailyRecord()
+    {
+        var beforeBoundary = new DateTime(2026, 12, 1, 4, 59, 59);
+        var afterBoundary = beforeBoundary.AddSeconds(1);
+        bool SameDay(DateTime left, DateTime right) => left.AddHours(-5).Date == right.AddHours(-5).Date;
+        var state = new OfflineHomeDelegateTaskDailyRecord.State {
+            CompletedCount = 2, ExtraCount = 5, LastUpdate = beforeBoundary };
+        Require(OfflineHomeDelegateTaskDailyRecord.Completed(state, beforeBoundary, SameDay) == 2
+            && OfflineHomeDelegateTaskDailyRecord.Extra(state, beforeBoundary, SameDay) == 5
+            && OfflineHomeDelegateTaskDailyRecord.Remaining(state, beforeBoundary, 4, SameDay) == 7,
+            "Same-day counters preserve the original remaining-count formula");
+        Require(OfflineHomeDelegateTaskDailyRecord.Completed(state, afterBoundary, SameDay) == 0
+            && OfflineHomeDelegateTaskDailyRecord.Extra(state, afterBoundary, SameDay) == 3
+            && OfflineHomeDelegateTaskDailyRecord.Remaining(state, afterBoundary, 4, SameDay) == 7,
+            "A shared refresh boundary resets completions and carries only unused extra count");
+        var next = OfflineHomeDelegateTaskDailyRecord.Update(state, afterBoundary, SameDay, 1, 2);
+        Require(next.CompletedCount == 1 && next.ExtraCount == 5 && next.LastUpdate == afterBoundary,
+            "Refresh precedes completion and extra-count increments");
+        Require(state.CompletedCount == 2 && state.ExtraCount == 5 && state.LastUpdate == beforeBoundary,
+            "Projection cannot mutate saved state before its transaction commits");
+        var same = OfflineHomeDelegateTaskDailyRecord.Update(next, afterBoundary.AddMinutes(1), SameDay, 1);
+        Require(same.CompletedCount == 2 && same.ExtraCount == 5 && same.LastUpdate == afterBoundary,
+            "Same-day updates retain the original refresh timestamp");
+        state.CompletedCount = 9;
+        Require(OfflineHomeDelegateTaskDailyRecord.Extra(state, afterBoundary, SameDay) == 0
+            && OfflineHomeDelegateTaskDailyRecord.Remaining(state, beforeBoundary, 4, SameDay) == 0,
+            "Spent extra counts do not carry and negative remaining counts clamp to zero");
+        Require(!OfflineHomeDelegateTaskDailyRecord.CanFinishMore(state, beforeBoundary, 4, false, SameDay)
+            && OfflineHomeDelegateTaskDailyRecord.CanFinishMore(state, beforeBoundary, 4, true, SameDay),
+            "A real add-count item preserves the original completion-eligibility branch");
+        Require(OfflineHomeDelegateTaskDailyRecord.CanContinueMore(state, beforeBoundary, 4, false, 99, 100, SameDay)
+            && !OfflineHomeDelegateTaskDailyRecord.CanContinueMore(state, beforeBoundary, 4, false, 100, 100, SameDay),
+            "At exhausted completion quota, active-instance capacity controls continuation");
     }
 }

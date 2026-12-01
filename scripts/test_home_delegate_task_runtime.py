@@ -43,6 +43,7 @@ def main():
     lines.extend('-r:' + str(path) for path in references + [assembly])
     lines.extend(str(ROOT / path) for path in (
         'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskData.cs',
+        'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskDailyRecord.cs',
         'scripts/fixtures/home_delegate_task_data_validation.cs'))
     response = work / 'compile.rsp'
     response.write_text('\n'.join('"' + line + '"' for line in lines) + '\n')

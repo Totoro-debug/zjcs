@@ -139,7 +139,8 @@ def build():
                 path = constructors.source_root.parent / 'Common.LubanGen' / (name + '.cs')
             sources.append(path)
         sources.extend(code / 'common-source/Common' / name for name in (
-            'TaskInfoParser.cs', 'TaskInfoUtils.cs', 'LanguageUtils.cs', 'RewardRuleInfoParser.cs', 'LevelNumberParser.cs'))
+            'TaskInfoParser.cs', 'TaskInfoUtils.cs', 'LanguageUtils.cs', 'RewardRuleInfoParser.cs', 'LevelNumberParser.cs',
+            'PlayerTaskRecordData.cs', 'PlayerTaskRecordDataWrap.cs'))
         provenance = apk.source.verify_code_files(sources)
         metadata = code / 'global-metadata.dat'
         code_receipt = json.loads((apk.source.prepared_path / 'code-manifest.json').read_bytes())
@@ -151,6 +152,9 @@ def build():
         raw = encode(data)
         receipt = dict(manifest=apk.version, apk_sha256=apk.source.apk_sha256,
                        tables=proofs, language=language, inputs=provenance,
+                       runtime_bindings={name: digest((ROOT / name).read_bytes()) for name in (
+                           'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskData.cs',
+                           'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskDailyRecord.cs')},
                        output=dict(path=OUTPUT.relative_to(ROOT).as_posix(), sha256=digest(raw)),
                        scope='Original delegate definitions, acquisition condition closure and reward scaling only. '
                              'Native UI, instance transactions, refresh, progress and claiming remain separate runtime work.')
