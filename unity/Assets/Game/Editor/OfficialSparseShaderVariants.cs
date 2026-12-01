@@ -22,7 +22,7 @@ namespace Zjcs.Editor
             ["Assets/Game/Runtime/Official/Dungeons/Spine/SpineSkeletonGraphic_884_156692.shader"] = 6,
             ["Assets/Game/Resources/Treasure/NativePromote/Converted/59de19d261370c02.shader"] = 272,
             ["Assets/Official/Combat/RoundUI/Converted/59de19d261370c02.shader"] = 272,
-            ["Assets/Game/Runtime/Official/World/NativeWater/Shaders/EnvironmentNoise.shader"] = 260,
+            ["Assets/Game/Runtime/Official/World/NativeWater/Shaders/EnvironmentNoise.shader"] = 272,
             ["Assets/Game/Runtime/Presentation/Home/Shaders/FruitTree_59de19d261370c02.shader"] = 260,
             ["Assets/Official/Home/DiningTable/Native/Converted/59de19d261370c02.shader"] = 272,
             ["Assets/Official/Home/Bed/Native/Converted/59de19d261370c02.shader"] = 272,
@@ -158,12 +158,12 @@ namespace Zjcs.Editor
                 stages += selection.PassCount * selection.Programs.Count * 2;
             }
             ValidateCoverage();
-            if (stages != 109492) throw new BuildFailedException("Original shader stage domain changed: " + stages);
+            if (stages != 109540) throw new BuildFailedException("Original shader stage domain changed: " + stages);
             Debug.Log("Original sparse shader domains validated: " + originalPrograms.Count + " assets / " + stages + " GPU stages.");
         }
 
         [MenuItem("Zjcs/Assets/Validate Original Sparse Shader Programs")]
-        public static void Validate() => ValidatePrograms(originalPrograms, 109492);
+        public static void Validate() => ValidatePrograms(originalPrograms, 109540);
 
         public static void ValidateCurrentSkillShaders()
         {
