@@ -36,10 +36,17 @@ if ($memory.FreePhysicalMemory -lt 4MB -or $memory.FreeVirtualMemory -lt 8MB) {
 $names = @('ZJCS_CART_PROJECT','ZJCS_VALIDATION_DIR','ZJCS_REPOSITORY_ROOT','ZJCS_BATTLE_INPUT_AUTOMATION','ZJCS_CART_PROBE_SAVE_ROOT','ZJCS_HOME_CART_TIMEOUT_SECONDS','ZJCS_HOME_INCOME_DETAIL_ONLY')
 $previous = @{}
 foreach ($name in $names) { $previous[$name] = [Environment]::GetEnvironmentVariable($name) }
-function Wait-CartValidationProcess($Process, [string]$Log) {
+function Wait-CartValidationProcess($Process, [string]$Log, [string]$CompletionPath) {
     $timer = [Diagnostics.Stopwatch]::StartNew()
+    $completionTimer = $null
     while (-not $Process.WaitForExit(10000)) {
-        if ($timer.Elapsed.TotalMinutes -gt $TimeoutMinutes -or ((Test-Path -LiteralPath $Log) -and
+        if (-not $completionTimer -and $CompletionPath -and (Test-Path -LiteralPath $CompletionPath)) {
+            $completionTimer = [Diagnostics.Stopwatch]::StartNew()
+        }
+        # A completed run still must exit successfully; allow bounded editor cleanup.
+        $timedOut = $timer.Elapsed.TotalMinutes -gt $TimeoutMinutes -and
+            (-not $completionTimer -or $completionTimer.Elapsed.TotalSeconds -gt 120)
+        if ($timedOut -or ((Test-Path -LiteralPath $Log) -and
             (Select-String -LiteralPath $Log -Pattern 'error CS\d+|Scripts have compiler errors' -Quiet))) {
             Stop-Process -Id $Process.Id
             throw "Cart validation stopped after timeout or compiler failure: $Log"
@@ -79,8 +86,8 @@ try {
     $process = Start-UnityOnInternalDisplay -Editor $executable -ArgumentList $arguments
     $process.PriorityClass = 'BelowNormal'
     Write-Output "Cart $($PSCmdlet.ParameterSetName) PID=$($process.Id): $work"
-    Wait-CartValidationProcess $process $log
     $resultPath = Join-Path $work 'cart-result.json'
+    Wait-CartValidationProcess $process $log $resultPath
     if (-not (Test-Path -LiteralPath $resultPath)) { throw "Cart verification produced no result: $log" }
     $result = Get-Content -LiteralPath $resultPath -Raw | ConvertFrom-Json
     if ($process.ExitCode -ne 0 -or -not $result.passed) { throw "Cart verification failed: $($result.error) ($work)" }
