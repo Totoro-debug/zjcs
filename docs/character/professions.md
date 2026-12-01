@@ -20,7 +20,7 @@
 
 图集材质索引与高、低清加载器保留原有载体及 GUID，顺序和映射取自当前原生配置，见[图集与加载器绑定](../../assets/reference/current-weapon-loader-assets-source-manifest.json)。占位纹理必须与材质使用同一 Unity 对象；新增映射仅引用已安装的当前资源。
 
-武器层级数据在完整对象和当前程序集解码字段均相同时更新来源记录，保留运行字段、节点顺序及加载键；范围见[层级记录绑定](../../assets/reference/current-weapon-hierarchy-records-source-manifest.json)。内容变化的层级与其预制体、材质等实际依赖一并迁移。
+现有武器预制体和完整层级记录取自当前原生对象，见[预制体与层级绑定](../../assets/reference/current-weapon-prefabs-source-manifest.json)。保留加载路径、GUID、根对象编号以及已有绘制端点；节点、粒子和原生字段沿官方配置更新，标准依赖复用项目已迁移资源，G_073 的显式低清加载器沿当前映射绑定。同格式替换不扩展预制体范围。
 
 共享武器模型保留现有数据容器、资源路径和 GUID，完整骨骼及图集区域取自固定来源；图集代理按官方 GUID 解析实际图集，载体显式登记数据来源版本。武器未混合采样通过共用骨骼和插槽模块执行附件切换与绘制顺序。范围及变化依赖的运行验证见[共享模型来源](../../assets/reference/current-weapon-shared-model-source-manifest.json)，新增未用贴图和预制体不随此绑定导入。
 
