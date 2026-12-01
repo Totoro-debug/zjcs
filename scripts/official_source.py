@@ -55,6 +55,14 @@ class OfficialSource:
 
     def verify_code_files(self, paths):
         """Verify consumed C# against the selected assembly/decompilation receipts."""
+        def prepared_identity(name):
+            # Relocating the active cache preserves the original receipt bytes.
+            # Only its former version directory aliases the current location.
+            prior = (CACHE / 'current' / self.version).relative_to(ROOT).as_posix() + '/'
+            current = self.prepared_path.relative_to(ROOT).as_posix() + '/'
+            if prior != current and name.startswith(prior):
+                return current + name[len(prior):]
+            return name
         code_path = self.prepared_path / 'code-manifest.json'
         archive_path = self.prepared_path / 'client-decompilation-manifest.json'
         code_raw, archive_raw = code_path.read_bytes(), archive_path.read_bytes()
@@ -62,17 +70,18 @@ class OfficialSource:
         for document in (code, archive):
             if document['manifest'] != self.version or document['apk_sha256'] != self.apk_sha256:
                 raise ValueError('Official code receipt belongs to a different source')
-        if (archive['input_receipt']['path'] != code_path.relative_to(ROOT).as_posix()
+        if (prepared_identity(archive['input_receipt']['path']) != code_path.relative_to(ROOT).as_posix()
                 or archive['input_receipt']['sha256'] != hashlib.sha256(code_raw).hexdigest()
                 or archive['assemblies'] != code['assemblies']):
             raise ValueError('Official decompilation and assembly receipts differ')
         records, owners = {}, {}
         for project in archive['projects']:
             for record in project['files']:
-                if record['path'] in records:
+                identity = prepared_identity(record['path'])
+                if identity in records:
                     raise ValueError('Duplicate official code identity: ' + record['path'])
-                records[record['path']] = record
-                owners[record['path']] = project['assembly']
+                records[identity] = record
+                owners[identity] = project['assembly']
         result = {
             code_path.relative_to(ROOT).as_posix(): hashlib.sha256(code_raw).hexdigest(),
             archive_path.relative_to(ROOT).as_posix(): hashlib.sha256(archive_raw).hexdigest(),

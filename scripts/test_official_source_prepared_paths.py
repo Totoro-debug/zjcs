@@ -67,6 +67,26 @@ class PreparedSourceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'outside the selected source'):
             official_source.OfficialSource().verify_code_files([source])
 
+    def test_relocation_preserves_original_receipt_bytes_and_hashes(self):
+        source, _ = self.inputs('current-version', self.cache / 'current')
+        receipt = self.cache / 'current/client-decompilation-manifest.json'
+        document = json.loads(receipt.read_bytes())
+        # An original receipt keeps the location used when it was generated.
+        for project in document['projects']:
+            for entry in project['files']:
+                entry['path'] = entry['path'].replace('/current/', '/current/current-version/', 1)
+        document['input_receipt']['path'] = document['input_receipt']['path'].replace(
+            '/current/', '/current/current-version/', 1)
+        receipt.write_text(json.dumps(document))
+        original = receipt.read_bytes()
+        selected = official_source.OfficialSource()
+        self.assertIn(source.relative_to(self.root).as_posix(), selected.verify_code_files([source]))
+        self.assertEqual(receipt.read_bytes(), original)
+        document['input_receipt']['sha256'] = '0' * 64
+        receipt.write_text(json.dumps(document))
+        with self.assertRaisesRegex(ValueError, 'decompilation and assembly receipts differ'):
+            selected.verify_code_files([source])
+
     def test_moved_cache_still_rejects_modified_source_and_assembly(self):
         source, assembly = self.inputs('current-version', self.cache / 'current')
         selected = official_source.OfficialSource()
