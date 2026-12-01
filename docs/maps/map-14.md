@@ -14,6 +14,8 @@
 
 既有材质的原生数组浮点属性及官方数值变化见[属性补充来源](../../assets/reference/official-map/current-map-material-properties-additional-source-manifest.json)中的本图输出；保持各文件原有容器写法及本地引用。
 
+材质颜色的当前官方变化见[颜色来源](../../assets/reference/official-map/current-map-material-colors-source-manifest.json)，保持原有序列化形式和本地引用。
+
 部分既有材质的软溶解等浮点参数已按当前官方对象替换，共享着色器使用相同来源的完整 Windows 程序，见[材质属性来源](../../assets/reference/official-map/current-map-material-properties-source-manifest.json)中的本图输出；其余变化条目仍单独处理。
 
 ## 自定义实现
