@@ -58,6 +58,10 @@
 
 [既有原生模块着色器的当前绑定](current-installed-native-shaders-source-manifest.json)使用当前完整 Windows 转换结果，保留加载名称、元数据及已有关键词程序域；程序域变化的条目须连同编译过滤配置更新。伙伴立绘的[材质参数与着色器引用](current-partner-portrait-materials-source-manifest.json)单独绑定当前官方字段，不扩展到未使用的资源。
 
+[程序域变化的补充替换](current-native-shader-domains-source-manifest.json)同步安装当前官方关键词组合，并更新公共过滤器；[过滤配置绑定](current-shader-program-filter-source-manifest.json)按已安装程序分支维护逐项数量、整体及所属子集总数。过滤配置本身不代表其引用的全部资源已完成来源替换。
+
+[保留换行字节的着色器绑定](current-retained-native-shaders-source-manifest.json)及[字体材质绑定](current-retained-font-material-source-manifest.json)区分历史输出哈希、当前安装字节和元数据换行约定；只在当前原生对象、完整字段或转换载荷相符时沿用，不改写历史来源。
+
 - [风魔之影](battle-rules/wind-shadow-source-manifest.json) · [技能碎片类型](skill-piece-types-source-manifest.json)
 - [召唤模型](battle-animation/live-monsters-source-manifest.json) · [动画绑定](battle-animation/monster-animator-bindings-source-manifest.json) · [控制器](battle-animation/monster-animation-controllers-source-manifest.json) · [附件](battle-animation/monster-attachments-source-manifest.json) · [阴影](battle-animation/monster-additional-shadows-source-manifest.json)
 - [公共状态与模型生命周期](battle-animation/status-model-lifecycle-source-manifest.json)
