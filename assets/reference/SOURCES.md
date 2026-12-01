@@ -54,6 +54,8 @@
 
 [既有材质的当前绑定](current-material-assets-source-manifest.json)核对原生材质完整载荷、当前解析后的纹理与着色器对象身份，以及安装时的 GUID 重映射和[共享纹理去重关系](shared-textures-source-manifest.json)。相同材质直接沿用既有格式与引用；依赖载荷仍由各自来源清单维护，不据此认定整个界面或特效完成迁移。
 
+原始材质仅因 PPtr 文件索引重排而变化时，使用[逐字段补充绑定](current-material-fields-source-manifest.json)核对解析后的对象身份、全部运行字段和 Unity Float32 实际数值；编辑器默认字段及既有序列化版本单独限定。实际参数或依赖不同的材质另行替换。
+
 - [风魔之影](battle-rules/wind-shadow-source-manifest.json) · [技能碎片类型](skill-piece-types-source-manifest.json)
 - [召唤模型](battle-animation/live-monsters-source-manifest.json) · [动画绑定](battle-animation/monster-animator-bindings-source-manifest.json) · [控制器](battle-animation/monster-animation-controllers-source-manifest.json) · [附件](battle-animation/monster-attachments-source-manifest.json) · [阴影](battle-animation/monster-additional-shadows-source-manifest.json)
 - [公共状态与模型生命周期](battle-animation/status-model-lifecycle-source-manifest.json)

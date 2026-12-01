@@ -1,0 +1,231 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "generator_sha256": "38c9f292c20ded14a66a6c6b2212b4fe42957abe98e609b6ba4b693078d99ca0",
+  "inputs": {
+    "assets/reference/home-backdrop-native-source-manifest.json": "0762abbe8d157a2ff21168840302f7fe80705c8cf28094ab8e4806817c216311",
+    "assets/reference/shared-textures-source-manifest.json": "107974d29475e709db47d851839fb20f50f95ce0c00c3c3709add22eb8dc250b",
+    "scripts/bind_current_materials.py": "328880db10f73dac64c11f6c109f8b3f6f533447ee2af5d472e2e05dd0da190d"
+  },
+  "sources": [
+    {
+      "path": "unity/Assets/Official/Home/BackdropNative/Material/Home_Back_Common_ColorBlend.mat",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_home_dynamic_theme_background.bundle",
+        "bundle_hash": "14e2ccb153ff3ce65b6ebd5a3ee7493c",
+        "path_id": "8389431529906677176",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/14e2ccb153ff3ce65b6ebd5a3ee7493c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 6385221,
+        "bundle_sha256": "56fa2f58370867bfc29b4d00170ccbe3c460e062d8ac13b6c05a651c4d12940a"
+      },
+      "original_sha256": "a2f7659832e11ebaf33bc57de8c2181810b06a4371010b740acfc94296152628",
+      "historical_original_sha256": "c3da44e1677f9de69b093ad5ade160cabaac7679e228b976b281af531c05c64b",
+      "references": [
+        {
+          "field": "Material/m_Shader",
+          "pointer": {
+            "fileID": 4800000,
+            "guid": "31d35f44eee2b5b04b217e6f462d59a4",
+            "type": 3
+          },
+          "source": {
+            "bundle": "defaultpackage_unityshaders.bundle",
+            "bundle_hash": "3b6a3003933ca56077e80f8d2dd1f456",
+            "path_id": "-4794096346636692449",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/3b6a3003933ca56077e80f8d2dd1f456.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2934299,
+            "bundle_sha256": "84cbf86ce11fb98716818e563fd01b4c3989e7b5f713a4621af20c7c2603fd2d"
+          }
+        }
+      ]
+    },
+    {
+      "path": "unity/Assets/Official/Home/BackdropNative/Materials/Home/Nebula.mat",
+      "source": {
+        "bundle": "defaultpackage_share_465d317f4bb9fb0c2221e583ce262687.bundle",
+        "bundle_hash": "7a5f7fb6aa738ec838f356477fe6cea8",
+        "path_id": "-2422729355185209435",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7a5f7fb6aa738ec838f356477fe6cea8.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 117924,
+        "bundle_sha256": "b6cd935525a09b0b6b69c1a4ad002d264a77e4f4963e3ae32d68186ec4f629b1"
+      },
+      "original_sha256": "df6cfe5411ac4ba8a6b0ba257ceb3c3202ccf5b3fdcfa7f72e7ed24fbb71af03",
+      "historical_original_sha256": "042aa4c63a72794f6753035cf3dc46400262542aa4e77e1a42d4ced326e64413",
+      "references": [
+        {
+          "field": "Material/m_Shader",
+          "pointer": {
+            "fileID": 4800000,
+            "guid": "7406c410f71692e0c1cc9f7645e00669",
+            "type": 3
+          },
+          "source": {
+            "bundle": "defaultpackage_unityshaders.bundle",
+            "bundle_hash": "3b6a3003933ca56077e80f8d2dd1f456",
+            "path_id": "3994197584507525546",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/3b6a3003933ca56077e80f8d2dd1f456.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2934299,
+            "bundle_sha256": "84cbf86ce11fb98716818e563fd01b4c3989e7b5f713a4621af20c7c2603fd2d"
+          }
+        },
+        {
+          "field": "Material/m_SavedProperties/m_TexEnvs/_MaskTex/m_Texture",
+          "pointer": {
+            "fileID": 2800000,
+            "guid": "23a1d6ffd105df4627ca474b8a37306f",
+            "type": 2
+          },
+          "source": {
+            "bundle": "defaultpackage_share_10d8d4f9fcc6a69ba8ee2af8f96b1896.bundle",
+            "bundle_hash": "3bb2c9f40f440fe5fcb226d58964b961",
+            "path_id": "4259216555797876143",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/3bb2c9f40f440fe5fcb226d58964b961.bundle",
+            "raw_size": 97309,
+            "raw_sha256": "49535f2eef98238b41f6ff07371df590c61a695025ac16ad23e85fd958a974c8"
+          }
+        },
+        {
+          "field": "Material/m_SavedProperties/m_TexEnvs/_NoiseTex/m_Texture",
+          "pointer": {
+            "fileID": 2800000,
+            "guid": "da513a59fdf9165ae8494191782f93ca",
+            "type": 2
+          },
+          "source": {
+            "bundle": "defaultpackage_share_465d317f4bb9fb0c2221e583ce262687.bundle",
+            "bundle_hash": "7a5f7fb6aa738ec838f356477fe6cea8",
+            "path_id": "795634249591548356",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7a5f7fb6aa738ec838f356477fe6cea8.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 117924,
+            "bundle_sha256": "b6cd935525a09b0b6b69c1a4ad002d264a77e4f4963e3ae32d68186ec4f629b1"
+          }
+        }
+      ]
+    },
+    {
+      "path": "unity/Assets/Official/Home/BackdropNative/Material/CR-LIt-ColorShift.mat",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_home_dynamic_theme_background.bundle",
+        "bundle_hash": "14e2ccb153ff3ce65b6ebd5a3ee7493c",
+        "path_id": "-7000126118948607743",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/14e2ccb153ff3ce65b6ebd5a3ee7493c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 6385221,
+        "bundle_sha256": "56fa2f58370867bfc29b4d00170ccbe3c460e062d8ac13b6c05a651c4d12940a"
+      },
+      "original_sha256": "902124ca1282c5d2e709972f465100ac75234a10d952e4e86dac455dd9a9675f",
+      "historical_original_sha256": "ebeddd0592ecd15e68f057e50eb91b5214be60f8fb915e47836e6d678caa43cd",
+      "references": [
+        {
+          "field": "Material/m_Shader",
+          "pointer": {
+            "fileID": 4800000,
+            "guid": "229a813e83d98e38dab66f41d0a29245",
+            "type": 3
+          },
+          "source": {
+            "bundle": "defaultpackage_unityshaders.bundle",
+            "bundle_hash": "3b6a3003933ca56077e80f8d2dd1f456",
+            "path_id": "3818920609969635741",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/3b6a3003933ca56077e80f8d2dd1f456.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2934299,
+            "bundle_sha256": "84cbf86ce11fb98716818e563fd01b4c3989e7b5f713a4621af20c7c2603fd2d"
+          }
+        }
+      ]
+    },
+    {
+      "path": "unity/Assets/Official/Home/BackdropNative/Material/Fx_QiLang_129_1F_Home_Night.mat",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_home_dynamic_theme_background.bundle",
+        "bundle_hash": "14e2ccb153ff3ce65b6ebd5a3ee7493c",
+        "path_id": "-8286951489396067421",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/14e2ccb153ff3ce65b6ebd5a3ee7493c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 6385221,
+        "bundle_sha256": "56fa2f58370867bfc29b4d00170ccbe3c460e062d8ac13b6c05a651c4d12940a"
+      },
+      "original_sha256": "85599a718aab09ed44d9045b08350799e0c710954f9f7bec06b29e949858a111",
+      "historical_original_sha256": "4cf111b8635a968d7ae7349fda2727ed0b49e6cc90475dd5f5d135ac03eda7be",
+      "references": [
+        {
+          "field": "Material/m_Shader",
+          "pointer": {
+            "fileID": 4800000,
+            "guid": "f9b040f50e2190abfb9739c6c159bb8c",
+            "type": 3
+          },
+          "source": {
+            "bundle": "defaultpackage_unityshaders.bundle",
+            "bundle_hash": "3b6a3003933ca56077e80f8d2dd1f456",
+            "path_id": "-1464726073327024352",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/3b6a3003933ca56077e80f8d2dd1f456.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2934299,
+            "bundle_sha256": "84cbf86ce11fb98716818e563fd01b4c3989e7b5f713a4621af20c7c2603fd2d"
+          }
+        },
+        {
+          "field": "Material/m_SavedProperties/m_TexEnvs/_MainTex/m_Texture",
+          "pointer": {
+            "fileID": 2800000,
+            "guid": "c743f5ea35b888d40b3894140e66dc6b",
+            "type": 2
+          },
+          "source": {
+            "bundle": "defaultpackage_share_95cbd7ca569b7604eb6518e4c4c41b6a.bundle",
+            "bundle_hash": "51a86f8eeeb0f0ad084f2813226d025c",
+            "path_id": "-4048982095224782275",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/51a86f8eeeb0f0ad084f2813226d025c.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 21696,
+            "bundle_sha256": "9642735800e5d3abdef3623339e20dcd67fdd7d5c22ac802ff2e02fdec39973e"
+          }
+        }
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Home/BackdropNative/Material/Home_Back_Common_ColorBlend.mat",
+      "sha256": "788ec6c53001efd5bb58d8efeda3f41cb388d126544d370c8b96a1aaf1c48ec9",
+      "meta_sha256": "2f7a047d30a448ebcf3782bd7f6f82067df1d7ac33961b7f36983522c85e3a41"
+    },
+    {
+      "path": "unity/Assets/Official/Home/BackdropNative/Materials/Home/Nebula.mat",
+      "sha256": "b1eb6f418bb16e7778c1c102226482f4ff876038994347d1150f34c44e0e8f33",
+      "meta_sha256": "08b3c18474310e49093e1c0d77690c073d959be8a91f001cdfbf91fdb650d4a4"
+    },
+    {
+      "path": "unity/Assets/Official/Home/BackdropNative/Material/CR-LIt-ColorShift.mat",
+      "sha256": "dac057a43cd2bc17837e87ef62986060c01ebaeb4748c77ffefefeb8ffaff061",
+      "meta_sha256": "0f85e46c463915b6724307bbf816158e3b4192f31490cfb00294b5212f650c92"
+    },
+    {
+      "path": "unity/Assets/Official/Home/BackdropNative/Material/Fx_QiLang_129_1F_Home_Night.mat",
+      "sha256": "1f2835fc17bee847ac6b592e315443e581726f6d4c379c518b328b44ef8ffa89",
+      "meta_sha256": "ffb529288e1154b5a2c3acc68b54eb4bbc90a757219a44fcf80cd30b7a11f911"
+    }
+  ],
+  "replacement_policy": "Current Material fields, property names, arrays, nulls and resolved dependency identities match installed data. Unity Float32 values compare by binary representation. Only known empty editor fields and unchanged serialization versions are retained. Source PPtr file-index relocation does not require rewriting identical Windows material values or runtime validation. Dependency payloads are separately sourced."
+}
