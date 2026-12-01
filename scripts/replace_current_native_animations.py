@@ -32,7 +32,7 @@ def candidates(value):
             yield from candidates(child)
 
 
-def replace(receipts, work, destination, cache):
+def replace(receipts, work, destination, cache, *, only_paths=None):
     work = work.resolve()
     if work == validation_root() or not work.is_relative_to(validation_root()):
         raise ValueError('Use an isolated validation directory')
@@ -63,6 +63,8 @@ def replace(receipts, work, destination, cache):
             proof_inputs[receipt.relative_to(ROOT).as_posix()] = sha(raw)
             for previous, output in candidates(json.loads(raw)):
                 name = output['path']
+                if only_paths is not None and name not in only_paths:
+                    continue
                 path = ROOT / name
                 if not name.startswith('unity/Assets/') or not path.is_file():
                     continue
@@ -111,12 +113,35 @@ def replace(receipts, work, destination, cache):
                     continue
                 if bundle not in bundles:
                     by_name = {}
+                    seen = set()
+                    def add_clip(clip):
+                        key = (clip.assets_file.name, clip.path_id)
+                        if key not in seen:
+                            seen.add(key)
+                            value = clip.read()
+                            by_name.setdefault(value.m_Name, []).append((clip, value))
+                    def add_controller(controller):
+                        if controller.type.name == 'AnimatorOverrideController':
+                            controller = controller.read().m_Controller.deref()
+                        if controller.type.name == 'AnimatorController':
+                            for pointer in controller.read().m_AnimationClips:
+                                if pointer:
+                                    add_clip(pointer.deref())
                     for obj in apk.objects(bundle):
                         if obj.type.name == 'AnimationClip':
-                            value = obj.read()
-                            by_name.setdefault(value.m_Name, []).append((obj, value))
+                            add_clip(obj)
+                        elif obj.type.name == 'AnimatorController':
+                            add_controller(obj)
+                        elif obj.type.name == 'Animator':
+                            controller = obj.read().m_Controller
+                            if controller:
+                                add_controller(controller.deref())
                     bundles[bundle] = by_name
                 matches = bundles[bundle].get(after['m_Name'], [])
+                identified = [(obj, value) for obj, value in matches
+                              if str(obj.path_id) == str(original.get('path_id'))]
+                if len(identified) == 1:
+                    matches = identified
                 if len(matches) != 1:
                     pending.append(dict(path=name, reason='Current original animation identity is ambiguous or absent'))
                     continue
@@ -172,5 +197,12 @@ if __name__ == '__main__':
     parser.add_argument('--work', type=Path, required=True)
     parser.add_argument('--activate', type=Path, required=True)
     parser.add_argument('--cache', type=Path, required=True)
+    parser.add_argument('--only-paths', type=Path, help='JSON array of existing repository-relative paths')
     args = parser.parse_args()
-    replace([p.resolve() for p in args.receipt], args.work, args.activate, args.cache)
+    selected = None
+    if args.only_paths:
+        selected = json.loads(args.only_paths.read_bytes())
+        if not isinstance(selected, list) or not all(isinstance(path, str) for path in selected):
+            parser.error('--only-paths must contain a JSON array of paths')
+        selected = set(selected)
+    replace([p.resolve() for p in args.receipt], args.work, args.activate, args.cache, only_paths=selected)
