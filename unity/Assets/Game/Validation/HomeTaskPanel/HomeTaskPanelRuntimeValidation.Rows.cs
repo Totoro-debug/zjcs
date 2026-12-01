@@ -28,9 +28,11 @@ public sealed partial class HomeTaskPanelValidationDriver
         public bool Unlimited;
         public long Maximum = 1;
         public int ClassId => Id;
-        public TaskType TaskType => TaskType.Normal;
+        public TaskType TaskType => Type;
         public override TaskCondition FinishCondition => Condition;
-        public override TaskCondition DisplayCondition => throw new NotSupportedException();
+        public TaskCondition Display;
+        public TaskType Type = TaskType.Normal;
+        public override TaskCondition DisplayCondition => Display;
         public override bool IsAllowTrace => false;
         public override bool ShowProgressBar => false;
         public override int Order => 0;

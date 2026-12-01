@@ -172,8 +172,10 @@ public sealed partial class HomeTaskPanelValidationDriver
         int returned = services.Icons.Returned; int loaded = services.Loaded; row.Clear();
         Require(services.Icons.Returned > returned && services.Released == 0,
             "Delegate Clear recycles target icons while retaining resource handles until the original destroy boundary");
+        var listSteps = CheckDelegateListFromTemplate(root, services);
+        while (listSteps.MoveNext()) yield return listSteps.Current;
         Object.Destroy(root); yield return null;
-        Require(services.Released == loaded && services.Events.ItemListeners == 0 && services.Friendship.Listeners == 0,
+        Require(services.Released == services.Loaded && services.Events.ItemListeners == 0 && services.Friendship.Listeners == 0,
             "Destroying a reused delegate row releases every loaded resource and task/partner listener exactly once");
         foreach (var sprite in services.Sprites.Values) Object.Destroy(sprite);
         Object.Destroy(texture); Object.Destroy(clip); Object.Destroy(sequence.gameObject); yield return null;

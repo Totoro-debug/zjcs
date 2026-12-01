@@ -1,0 +1,25 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/TaskPartialListForDelegateTask.cs": "508183d96ddb219b7a8eea843b74c96789f4c3d9341889e5f5501bf3430ae6d1",
+    ".tools/source-packages/current/official-code/common-source/Common/PlayerTaskComparer.cs": "dce0173451c58a44497027ca34f4b4fa6738400413e732f4ab2b957add2f0604",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "scripts/prepare_home_delegate_task_list_runtime.py": "ef18e914249ac00bc3db77f274f23f344776ce32c953b3bbead91bce2b2c83b2",
+    "scripts/prepare_home_task_panel_runtime.py": "6ab8a654b84ba0eae8eebe14ac5d0977a596d2aded22b249ff4d9b5b5447c382",
+    "scripts/official_source.py": "4a717ec4d7a868ed9525f078f70dec1b7bdee700f1fd43361cf6d8347b419e53",
+    "unity/Assets/Game/Runtime/Official/HomeTaskUI/IHomeDelegateTaskListServices.cs": "e0674bc8d486e23b9fa4adde8da14932b463ed12b8f694a2d35a024ce024e9db",
+    "unity/Assets/Game/Runtime/Official/HomeTaskUI/IHomeDelegateTaskListServices.cs.meta": "39c836e3717f00557a0eb1b4bcf7a5786aad7af6b2c34cc64f7c2e2d6190c4aa",
+    "unity/Assets/Game/Runtime/Official/HomeTaskUI/TaskPartialList.cs": "5cf3c5c99827a6815a2376ea29067e42c8e58920ffa4553857dbafc1a76745d5",
+    "unity/Assets/Game/Runtime/Official/HomeTaskUI/TaskListLiteItemForDelegateTask.cs": "ca37d54baebdcad97dfa6d976bbf142b9b362391d59ab3be892421068ac131ec",
+    "unity/Assets/Game/Runtime/Official/PartnersUI/ListItemShowSequence.cs": "364eedcf576065785227b1b48e2610ac9bbd5a857f4ca95f97e7a40bcef87789"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/HomeTaskUI/TaskPartialListForDelegateTask.cs": "35a271e981654394289b91e212e44fb96f26830b8e5c5241cf17a4db1c4d4c82",
+    "unity/Assets/Game/Runtime/Official/HomeTaskUI/TaskPartialListForDelegateTask.cs.meta": "3c873603ca0a7cf736117e018f52419053f0b28b7e34203928f21737ec1a32e1"
+  },
+  "scope": "Original delegate list filters received instances after shared visibility/sorting, uses the distinct delegate comparer and binds entrance sequence only during first refresh after enable. Pool return clears queued entrance and row targets. Actual profile/prefab bindings remain separate work."
+}
