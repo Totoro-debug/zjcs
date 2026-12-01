@@ -1,0 +1,571 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_manifest": "895_156822",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": [
+    {
+      "path": "assets/reference/official-map/map13-native-pipeline-source-manifest.json",
+      "sha256": "3918208d8feed8f1b540b3a817c982e64f33c84db335e2d21504ec517d9cd8f9"
+    },
+    {
+      "path": "assets/reference/official-map/map13-pipeline-baseline-binding-source-manifest.json",
+      "sha256": "36fe68a0ddf32c3b2474818dd99dc74aaaffdc74d1eaf2c423caee571a57474c"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/Source/native-pipeline-baseline-cases.json",
+      "sha256": "af086e7a76795122d5b00eacaae89ad9d48295ec9b9567c0ef06ce958e3e0750"
+    },
+    {
+      "path": ".tools/source-packages/current/native-conversion/all-assets/windows-shaders/source-manifest.json",
+      "sha256": "4089ae3dd571fc347e62a7c04de33efa58d45b8a3f27210e266c76c2dae086e2"
+    },
+    {
+      "path": ".tools/source-packages/current/native-conversion/all-assets/inventory.json",
+      "sha256": "8d7a318d6069f9dc307f8a13322acca8dbb6ac88fdbc3bf4ad72b07863b464b9"
+    },
+    {
+      "path": "unity/Packages/com.unity.render-pipelines.universal/Shaders/PostProcessing/BokehDepthOfField.shader",
+      "sha256": "d49585d78df4e9fa63b41a7a6f45d53ec306e4780266a1c7c13ca655d78e49a6"
+    },
+    {
+      "path": "unity/Packages/com.unity.render-pipelines.universal/Shaders/PostProcessing/FinalPost.shader",
+      "sha256": "26e3ad25a37ff693ec389cfa1d96f96ff7897618d1656da86669edf6093a1948"
+    },
+    {
+      "path": ".tools/source-packages/current/native-conversion/source-manifest.json",
+      "sha256": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76"
+    }
+  ],
+  "generator": {
+    "path": "scripts/bind_current_pipeline_shader_programs.py",
+    "sha256": "36f9668feea5e1a626ce8823b81120a6aed65fa05dd8bd96acd1ee887772433b"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Runtime/Official/World/NativeWater/Shaders/Pipeline/OriginalBokehDepthOfField.shader",
+      "type": "Shader",
+      "sha256": "5f279391de23c6db845ab3c5b18f83a46210580bd21267f9efbc688f0bada480",
+      "meta_sha256": "3591f09f3de1c4634da7e580fb836ddb8d7ceb10728c7f7db37070a25dd45c28",
+      "source": {
+        "bundle": "assets/bin/Data/data.unity3d",
+        "bundle_hash": "890e459ef3e82d1f8656352cf17fe07f",
+        "path_id": "54",
+        "origin": "apk_zip",
+        "manifest": "895_156822",
+        "apk_entry": "assets/bin/Data/data.unity3d",
+        "raw_size": 3998712,
+        "raw_sha256": "c357b972e62a034735137f1c1690b41a8c143da539840414dd625a3eb90b23f3"
+      },
+      "cab": "globalgamemanagers.assets",
+      "original_sha256": "3ab95649fd535c683689e444a8786a628911530c6e39fbdfc4f20f5d705fea60",
+      "name": "Hidden/Universal Render Pipeline/BokehDepthOfField",
+      "original_subshader_index": 1,
+      "selected_programs": [
+        {
+          "pass_index": 0,
+          "keywords": [],
+          "sha256": "f9df1c0e6a739a5f368424b1b8e8418ae35e756130fdb4c6f6e38e0dfdd9644d"
+        },
+        {
+          "pass_index": 1,
+          "keywords": [],
+          "sha256": "bc5e7615ea42c9e9963795b154a460d317c04a81ca17836abc23900af37d15a2"
+        },
+        {
+          "pass_index": 2,
+          "keywords": [],
+          "sha256": "b2fa2b264abbc66b8c2813e05ee97b4eea161436fdd90f7d4616e19a399f16de"
+        },
+        {
+          "pass_index": 3,
+          "keywords": [],
+          "sha256": "2f21f4b71b602c597f6fe5a25e18447fb68b5a203fbef53b19f532fa45d69fb3"
+        },
+        {
+          "pass_index": 4,
+          "keywords": [],
+          "sha256": "83ca4952680b98e57ae000ca11c99393e8e2db544a2fe1f070fbf8ca5831da64"
+        }
+      ],
+      "pass_states": [
+        {
+          "subshader_index": 1,
+          "pass_index": 0,
+          "state_sha256": "512968263666c33bcdfa3d3e26bbd67e1ccbaaea1b87d92d80fb6666d3a52c8f"
+        },
+        {
+          "subshader_index": 1,
+          "pass_index": 1,
+          "state_sha256": "1bdbe56851cf8523a997213658f7720dbec56b77150d3e5bfdd1da15348c8166"
+        },
+        {
+          "subshader_index": 1,
+          "pass_index": 2,
+          "state_sha256": "faaea993e479196c9ff8934ca834f08b584c8d32ebb4025eb41d3f43460503bd"
+        },
+        {
+          "subshader_index": 1,
+          "pass_index": 3,
+          "state_sha256": "56292306bd4b1e8dd19b172ac1d82d0b7ef361afb75fc0c943b2b13b4e679993"
+        },
+        {
+          "subshader_index": 1,
+          "pass_index": 4,
+          "state_sha256": "46a1eb4186dc97763778b16a41815cadc136be5196baada97ce38dd3197452fa"
+        }
+      ],
+      "baseline_path": "unity/Packages/com.unity.render-pipelines.universal/Shaders/PostProcessing/BokehDepthOfField.shader",
+      "baseline_sha256": "d49585d78df4e9fa63b41a7a6f45d53ec306e4780266a1c7c13ca655d78e49a6",
+      "operation": "Retain existing native Windows HLSL: every selected current original GLES program, property and pass state equals its recorded engine-source equivalence proof. Additional unused subshader programs are outside this existing resource scope."
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/World/NativeWater/Shaders/Pipeline/OriginalFinalPost.shader",
+      "type": "Shader",
+      "sha256": "9b0479ec4fbcedee0dcc713794a5acab5a3ac1ff961c1653eaa9f3bb7f555a45",
+      "meta_sha256": "85d7d431fa40fc4f8b52677acf6322f4e7f04273730cefe4ab82696ae0db0f71",
+      "source": {
+        "bundle": "assets/bin/Data/data.unity3d",
+        "bundle_hash": "890e459ef3e82d1f8656352cf17fe07f",
+        "path_id": "70",
+        "origin": "apk_zip",
+        "manifest": "895_156822",
+        "apk_entry": "assets/bin/Data/data.unity3d",
+        "raw_size": 3998712,
+        "raw_sha256": "c357b972e62a034735137f1c1690b41a8c143da539840414dd625a3eb90b23f3"
+      },
+      "cab": "globalgamemanagers.assets",
+      "original_sha256": "fae2ecb499d7f450811a9150b6690ec2142775f7473adfe26354d408bb94fc75",
+      "name": "Hidden/Universal Render Pipeline/FinalPost",
+      "original_subshader_index": 1,
+      "selected_programs": [
+        {
+          "pass_index": 0,
+          "keywords": [],
+          "sha256": "7ae307f857f6d2be4e2d84f8096d5c0c3bab4dd9155eaf4a32b0956f4f2f9a8b"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_LINEAR_TO_SRGB_CONVERSION"
+          ],
+          "sha256": "29b3306c62442835fa4d7a38998e7c64ed6f7c666ae3ca890d3b411b24b01326"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_DITHERING"
+          ],
+          "sha256": "3114d6b0fad30c41be1260866d186f1205b15cafbcb90cd97c246393e9c3593c"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_DITHERING",
+            "_LINEAR_TO_SRGB_CONVERSION"
+          ],
+          "sha256": "2a43bd6a6a5b0f4b8110e27bd7f69bd0be4cc5c01b7e2c5b39bfa1f616302edc"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_FILM_GRAIN"
+          ],
+          "sha256": "4622a27b58a02c4f3b2a34f0449645ce558adeb82c8ccd06e31594711b361a50"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_FILM_GRAIN",
+            "_LINEAR_TO_SRGB_CONVERSION"
+          ],
+          "sha256": "cbe85b24e989100031802914cccbff5671870234872d9f2842175e97e74ae7b9"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_DITHERING",
+            "_FILM_GRAIN"
+          ],
+          "sha256": "85e7f89149d924b5e2e02359e61f90b0f377704a197381499968df1e50cd33bb"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_DITHERING",
+            "_FILM_GRAIN",
+            "_LINEAR_TO_SRGB_CONVERSION"
+          ],
+          "sha256": "23b34476ae81ece94dc7941d295f7ed61a3aa9cdcc2333483fdaa7f64f0a2a10"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_FXAA"
+          ],
+          "sha256": "ddb0505750fe31fe4a2c0c8a73d48cfe86ba903dfd9a495784e87ce53f6c273d"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_FXAA",
+            "_LINEAR_TO_SRGB_CONVERSION"
+          ],
+          "sha256": "156689d7b52e2a80f6a02d25c3c2d1dd9aae132216d4ecceb527cfe3a2207125"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_DITHERING",
+            "_FXAA"
+          ],
+          "sha256": "8c67600d6dacd8dbd0f4d8fe4e487b4aec9e6414c5568e41224d7ba29e1810c3"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_DITHERING",
+            "_FXAA",
+            "_LINEAR_TO_SRGB_CONVERSION"
+          ],
+          "sha256": "35b913b0d38e23dbcfe55cbf973c80b4342e45e52945fa051a2dbd0309c3e7f3"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_FILM_GRAIN",
+            "_FXAA"
+          ],
+          "sha256": "e7ee4678868166eccfe9f8d17ff2420c25aa9057fc607aef22db8fbe01ce3cff"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_FILM_GRAIN",
+            "_FXAA",
+            "_LINEAR_TO_SRGB_CONVERSION"
+          ],
+          "sha256": "fc5483db8b7c35e12fbe107eef37cbc0c67a43b460a52cc568cb69a0ec36be90"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_DITHERING",
+            "_FILM_GRAIN",
+            "_FXAA"
+          ],
+          "sha256": "e73832ce321f4a3093721decfe47acb3c87d069d3bdf8c1b5444aedc7af1b2c7"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_DITHERING",
+            "_FILM_GRAIN",
+            "_FXAA",
+            "_LINEAR_TO_SRGB_CONVERSION"
+          ],
+          "sha256": "f95c8e9faf8296fe6e31a6dc5682c26830134f5c41a418f7d67ec8fc34690c98"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_POINT_SAMPLING"
+          ],
+          "sha256": "7ae307f857f6d2be4e2d84f8096d5c0c3bab4dd9155eaf4a32b0956f4f2f9a8b"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_LINEAR_TO_SRGB_CONVERSION",
+            "_POINT_SAMPLING"
+          ],
+          "sha256": "29b3306c62442835fa4d7a38998e7c64ed6f7c666ae3ca890d3b411b24b01326"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_DITHERING",
+            "_POINT_SAMPLING"
+          ],
+          "sha256": "3114d6b0fad30c41be1260866d186f1205b15cafbcb90cd97c246393e9c3593c"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_DITHERING",
+            "_LINEAR_TO_SRGB_CONVERSION",
+            "_POINT_SAMPLING"
+          ],
+          "sha256": "2a43bd6a6a5b0f4b8110e27bd7f69bd0be4cc5c01b7e2c5b39bfa1f616302edc"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_FILM_GRAIN",
+            "_POINT_SAMPLING"
+          ],
+          "sha256": "4622a27b58a02c4f3b2a34f0449645ce558adeb82c8ccd06e31594711b361a50"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_FILM_GRAIN",
+            "_LINEAR_TO_SRGB_CONVERSION",
+            "_POINT_SAMPLING"
+          ],
+          "sha256": "cbe85b24e989100031802914cccbff5671870234872d9f2842175e97e74ae7b9"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_DITHERING",
+            "_FILM_GRAIN",
+            "_POINT_SAMPLING"
+          ],
+          "sha256": "85e7f89149d924b5e2e02359e61f90b0f377704a197381499968df1e50cd33bb"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_DITHERING",
+            "_FILM_GRAIN",
+            "_LINEAR_TO_SRGB_CONVERSION",
+            "_POINT_SAMPLING"
+          ],
+          "sha256": "23b34476ae81ece94dc7941d295f7ed61a3aa9cdcc2333483fdaa7f64f0a2a10"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_FXAA",
+            "_POINT_SAMPLING"
+          ],
+          "sha256": "ddb0505750fe31fe4a2c0c8a73d48cfe86ba903dfd9a495784e87ce53f6c273d"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_FXAA",
+            "_LINEAR_TO_SRGB_CONVERSION",
+            "_POINT_SAMPLING"
+          ],
+          "sha256": "156689d7b52e2a80f6a02d25c3c2d1dd9aae132216d4ecceb527cfe3a2207125"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_DITHERING",
+            "_FXAA",
+            "_POINT_SAMPLING"
+          ],
+          "sha256": "8c67600d6dacd8dbd0f4d8fe4e487b4aec9e6414c5568e41224d7ba29e1810c3"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_DITHERING",
+            "_FXAA",
+            "_LINEAR_TO_SRGB_CONVERSION",
+            "_POINT_SAMPLING"
+          ],
+          "sha256": "35b913b0d38e23dbcfe55cbf973c80b4342e45e52945fa051a2dbd0309c3e7f3"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_FILM_GRAIN",
+            "_FXAA",
+            "_POINT_SAMPLING"
+          ],
+          "sha256": "e7ee4678868166eccfe9f8d17ff2420c25aa9057fc607aef22db8fbe01ce3cff"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_FILM_GRAIN",
+            "_FXAA",
+            "_LINEAR_TO_SRGB_CONVERSION",
+            "_POINT_SAMPLING"
+          ],
+          "sha256": "fc5483db8b7c35e12fbe107eef37cbc0c67a43b460a52cc568cb69a0ec36be90"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_DITHERING",
+            "_FILM_GRAIN",
+            "_FXAA",
+            "_POINT_SAMPLING"
+          ],
+          "sha256": "e73832ce321f4a3093721decfe47acb3c87d069d3bdf8c1b5444aedc7af1b2c7"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_DITHERING",
+            "_FILM_GRAIN",
+            "_FXAA",
+            "_LINEAR_TO_SRGB_CONVERSION",
+            "_POINT_SAMPLING"
+          ],
+          "sha256": "f95c8e9faf8296fe6e31a6dc5682c26830134f5c41a418f7d67ec8fc34690c98"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_RCAS"
+          ],
+          "sha256": "7ae307f857f6d2be4e2d84f8096d5c0c3bab4dd9155eaf4a32b0956f4f2f9a8b"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_LINEAR_TO_SRGB_CONVERSION",
+            "_RCAS"
+          ],
+          "sha256": "29b3306c62442835fa4d7a38998e7c64ed6f7c666ae3ca890d3b411b24b01326"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_DITHERING",
+            "_RCAS"
+          ],
+          "sha256": "3114d6b0fad30c41be1260866d186f1205b15cafbcb90cd97c246393e9c3593c"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_DITHERING",
+            "_LINEAR_TO_SRGB_CONVERSION",
+            "_RCAS"
+          ],
+          "sha256": "2a43bd6a6a5b0f4b8110e27bd7f69bd0be4cc5c01b7e2c5b39bfa1f616302edc"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_FILM_GRAIN",
+            "_RCAS"
+          ],
+          "sha256": "4622a27b58a02c4f3b2a34f0449645ce558adeb82c8ccd06e31594711b361a50"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_FILM_GRAIN",
+            "_LINEAR_TO_SRGB_CONVERSION",
+            "_RCAS"
+          ],
+          "sha256": "cbe85b24e989100031802914cccbff5671870234872d9f2842175e97e74ae7b9"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_DITHERING",
+            "_FILM_GRAIN",
+            "_RCAS"
+          ],
+          "sha256": "85e7f89149d924b5e2e02359e61f90b0f377704a197381499968df1e50cd33bb"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_DITHERING",
+            "_FILM_GRAIN",
+            "_LINEAR_TO_SRGB_CONVERSION",
+            "_RCAS"
+          ],
+          "sha256": "23b34476ae81ece94dc7941d295f7ed61a3aa9cdcc2333483fdaa7f64f0a2a10"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_FXAA",
+            "_RCAS"
+          ],
+          "sha256": "ddb0505750fe31fe4a2c0c8a73d48cfe86ba903dfd9a495784e87ce53f6c273d"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_FXAA",
+            "_LINEAR_TO_SRGB_CONVERSION",
+            "_RCAS"
+          ],
+          "sha256": "156689d7b52e2a80f6a02d25c3c2d1dd9aae132216d4ecceb527cfe3a2207125"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_DITHERING",
+            "_FXAA",
+            "_RCAS"
+          ],
+          "sha256": "8c67600d6dacd8dbd0f4d8fe4e487b4aec9e6414c5568e41224d7ba29e1810c3"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_DITHERING",
+            "_FXAA",
+            "_LINEAR_TO_SRGB_CONVERSION",
+            "_RCAS"
+          ],
+          "sha256": "35b913b0d38e23dbcfe55cbf973c80b4342e45e52945fa051a2dbd0309c3e7f3"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_FILM_GRAIN",
+            "_FXAA",
+            "_RCAS"
+          ],
+          "sha256": "e7ee4678868166eccfe9f8d17ff2420c25aa9057fc607aef22db8fbe01ce3cff"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_FILM_GRAIN",
+            "_FXAA",
+            "_LINEAR_TO_SRGB_CONVERSION",
+            "_RCAS"
+          ],
+          "sha256": "fc5483db8b7c35e12fbe107eef37cbc0c67a43b460a52cc568cb69a0ec36be90"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_DITHERING",
+            "_FILM_GRAIN",
+            "_FXAA",
+            "_RCAS"
+          ],
+          "sha256": "e73832ce321f4a3093721decfe47acb3c87d069d3bdf8c1b5444aedc7af1b2c7"
+        },
+        {
+          "pass_index": 0,
+          "keywords": [
+            "_DITHERING",
+            "_FILM_GRAIN",
+            "_FXAA",
+            "_LINEAR_TO_SRGB_CONVERSION",
+            "_RCAS"
+          ],
+          "sha256": "f95c8e9faf8296fe6e31a6dc5682c26830134f5c41a418f7d67ec8fc34690c98"
+        }
+      ],
+      "pass_states": [
+        {
+          "subshader_index": 1,
+          "pass_index": 0,
+          "state_sha256": "6534110f4f1baa85db06837cee71843c9cbdede808fcc127586e54ee244d37b7"
+        }
+      ],
+      "baseline_path": "unity/Packages/com.unity.render-pipelines.universal/Shaders/PostProcessing/FinalPost.shader",
+      "baseline_sha256": "26e3ad25a37ff693ec389cfa1d96f96ff7897618d1656da86669edf6093a1948",
+      "operation": "Retain existing native Windows HLSL: every selected current original GLES program, property and pass state equals its recorded engine-source equivalence proof. Additional unused subshader programs are outside this existing resource scope."
+    }
+  ],
+  "operation": "Bind only the already used engine post-processing shader selections to exact current original programs and unchanged render states. Keep existing files, metadata, Windows platform branches and loading bindings; no unused resource conversion or runtime validation."
+}
