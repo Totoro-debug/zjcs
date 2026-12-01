@@ -76,11 +76,12 @@ UNITY_BINDING(0) uniform UnityPerMaterial {
 	UNITY_UNIFORM mediump float                _LightAtten;
 	UNITY_UNIFORM mediump float Xhlslcc_UnusedX_DitherAlpha;
 	UNITY_UNIFORM float                _WorldClipHeight;
+	UNITY_UNIFORM mediump float Xhlslcc_UnusedX_Intensity;
 	UNITY_UNIFORM vec4                _ClipLineX;
 	UNITY_UNIFORM vec4                _ClipLineY;
 	UNITY_UNIFORM vec4                _ClipLineC;
 	UNITY_UNIFORM vec4                _ClipDiag;
-	UNITY_UNIFORM float                _EnableHairClip;
+	UNITY_UNIFORM mediump float                _EnableHairClip;
 #if HLSLCC_ENABLE_UNIFORM_BUFFERS
 };
 #endif
@@ -216,11 +217,12 @@ UNITY_BINDING(0) uniform UnityPerMaterial {
 	UNITY_UNIFORM mediump float                _LightAtten;
 	UNITY_UNIFORM mediump float Xhlslcc_UnusedX_DitherAlpha;
 	UNITY_UNIFORM float                _WorldClipHeight;
+	UNITY_UNIFORM mediump float Xhlslcc_UnusedX_Intensity;
 	UNITY_UNIFORM vec4                _ClipLineX;
 	UNITY_UNIFORM vec4                _ClipLineY;
 	UNITY_UNIFORM vec4                _ClipLineC;
 	UNITY_UNIFORM vec4                _ClipDiag;
-	UNITY_UNIFORM float                _EnableHairClip;
+	UNITY_UNIFORM mediump float                _EnableHairClip;
 #if HLSLCC_ENABLE_UNIFORM_BUFFERS
 };
 #endif

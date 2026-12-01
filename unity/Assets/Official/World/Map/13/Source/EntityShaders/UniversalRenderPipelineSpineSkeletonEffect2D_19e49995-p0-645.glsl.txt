@@ -56,6 +56,8 @@ UNITY_BINDING(1) uniform UnityPerDraw {
 #if HLSLCC_ENABLE_UNIFORM_BUFFERS
 UNITY_BINDING(0) uniform UnityPerMaterial {
 #endif
+	UNITY_UNIFORM mediump vec4 Xhlslcc_UnusedX_Color;
+	UNITY_UNIFORM mediump vec4 Xhlslcc_UnusedX_Black;
 	UNITY_UNIFORM mediump vec4                _HitEffectColor;
 	UNITY_UNIFORM mediump float                _HitEffectBlend;
 	UNITY_UNIFORM vec4 Xhlslcc_UnusedX_DissolveTex_ST;
@@ -189,6 +191,8 @@ uniform 	mediump float _UseSceneLighting;
 #if HLSLCC_ENABLE_UNIFORM_BUFFERS
 UNITY_BINDING(0) uniform UnityPerMaterial {
 #endif
+	UNITY_UNIFORM mediump vec4 Xhlslcc_UnusedX_Color;
+	UNITY_UNIFORM mediump vec4 Xhlslcc_UnusedX_Black;
 	UNITY_UNIFORM mediump vec4                _HitEffectColor;
 	UNITY_UNIFORM mediump float                _HitEffectBlend;
 	UNITY_UNIFORM vec4 Xhlslcc_UnusedX_DissolveTex_ST;

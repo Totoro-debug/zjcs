@@ -60,6 +60,8 @@
 
 [既有原生模块着色器的当前绑定](current-installed-native-shaders-source-manifest.json)使用当前完整 Windows 转换结果，保留加载名称、元数据及已有关键词程序域；程序域变化的条目须连同编译过滤配置更新。伙伴立绘的[材质参数与着色器引用](current-partner-portrait-materials-source-manifest.json)单独绑定当前官方字段，不扩展到未使用的资源。
 
+[地图 GLSL 源码文本](official-map/current-map-shader-source-texts-source-manifest.json)按当前着色器对象、通道及关键词绑定已有文件，仅替换既有文本。保留本地文件名和元数据，实际程序编号以清单中的当前映射为准；通道结构变化须先恢复对应关系。Windows 着色器及编译过滤配置继续沿各自清单维护。
+
 [程序域变化的补充替换](current-native-shader-domains-source-manifest.json)同步安装当前官方关键词组合，并更新公共过滤器；[过滤配置绑定](current-shader-program-filter-source-manifest.json)按已安装程序分支维护逐项数量、整体及所属子集总数。过滤配置本身不代表其引用的全部资源已完成来源替换。
 
 [保留换行字节的着色器绑定](current-retained-native-shaders-source-manifest.json)及[字体材质绑定](current-retained-font-material-source-manifest.json)区分历史输出哈希、当前安装字节和元数据换行约定；只在当前原生对象、完整字段或转换载荷相符时沿用，不改写历史来源。
