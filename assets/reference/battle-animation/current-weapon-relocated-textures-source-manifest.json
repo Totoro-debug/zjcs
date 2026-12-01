@@ -1,0 +1,396 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "generator_sha256": "ccc309a3784f1c5a7e859c496dcc664996619bedeaa54c04149de3c93c14f1e6",
+  "inputs": {
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    ".tools/source-packages/current/native-conversion/all-assets/inventory.json": "8d7a318d6069f9dc307f8a13322acca8dbb6ac88fdbc3bf4ad72b07863b464b9",
+    ".tools/source-packages/current/native-conversion/all-assets/windows-textures/source-manifest.json": "824cbce0b14a01f988f8307e213d88dc8c0f97879abe7a85ca96e9057b0cac52",
+    "assets/reference/battle-animation/weapon-high-textures-source-manifest.json": "f053d2a27dad81d734649a5241c4c88510c5d2cbf167087e3f503b827e068740",
+    "assets/reference/battle-animation/weapon-low-textures-source-manifest.json": "97ea65525d4efc442203c66578267ecd18cb8bf1fb81f23684b0812ff593cd8d"
+  },
+  "replacement_policy": "Existing Texture2D assets only; preserve GUID, local fileID, serialized field layout and native texture format. Same-format direct replacement without runtime validation.",
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Combat/WeaponTextures/Resources/Combat/WeaponHighPayloads/a87f91c63b8fbbdc19e576e5267883b932eb88743073fffc7b2b8c9e51d67609.asset",
+      "previous_sha256": "3d02d0625141e69ea2585d8cf6594f9ca02420c9a969cfacee78fd4837a6139d",
+      "sha256": "3d02d0625141e69ea2585d8cf6594f9ca02420c9a969cfacee78fd4837a6139d",
+      "meta_sha256": "2960421aa61e57a1885c6892d49907ae570a8b140b769739ff62379a30b828fe",
+      "source": {
+        "input": "inputs/DefaultPackage/defaultpackage_assets_appearanceassets_character_pweapon_atlas_pay03.bundle",
+        "cab": "CAB-7905a097f9dd49545fb1f320d3149317",
+        "path_id": "8689599969672560006",
+        "type": "Texture2D",
+        "object_sha256": "38967ba4ae92e8e26689bac07a10637913f5a43d7ebd0e05be179eadc5d0d546",
+        "name": "pWeapon_100_147",
+        "width": 192,
+        "height": 812,
+        "format": 48,
+        "format_name": "ASTC_RGB_4x4",
+        "mips": 1,
+        "images": 1,
+        "dimension": 2,
+        "stripped": 0
+      },
+      "pixels_sha256": "11702cf2e4a1dbdf24a873a9048211166967fadc15ed3b27e16915ebd19b884c",
+      "cached_output": {
+        "path": "Assets/Textures/d9/d9741bddca5807625c763b5cd9d6301b0413bdeea3fc1e3451996644c5eb0e1d.asset",
+        "bytes": 1248166,
+        "sha256": "3d02d0625141e69ea2585d8cf6594f9ca02420c9a969cfacee78fd4837a6139d"
+      },
+      "relocated_catalog": [
+        {
+          "address": "",
+          "path": "Assets/AppearanceAssets/Character/pWeapon/Atlas/High/pWeapon_100_147.png",
+          "guid": "ad7ed03f01f60aa499dbb61cb9a7b9c1",
+          "tags": [],
+          "bundle": "defaultpackage_assets_appearanceassets_character_pweapon_atlas_pay03.bundle"
+        }
+      ],
+      "historical_receipt": "assets/reference/battle-animation/weapon-high-textures-source-manifest.json"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/WeaponTextures/Resources/Combat/WeaponHighPayloads/ca362945eef99e8d18e1ab71187d322f4cdf8c2decb6186b641eed85b83180b6.asset",
+      "previous_sha256": "580c1c1b8989487e935255438b9809a50a1dc4c6833c31bc985ff203c20b006b",
+      "sha256": "580c1c1b8989487e935255438b9809a50a1dc4c6833c31bc985ff203c20b006b",
+      "meta_sha256": "0ff4a22918eaffd4fe82f72666715618470823ddbe7ba81541710eee54995021",
+      "source": {
+        "input": "inputs/DefaultPackage/defaultpackage_assets_appearanceassets_character_pweapon_atlas_pay03.bundle",
+        "cab": "CAB-7905a097f9dd49545fb1f320d3149317",
+        "path_id": "3823329746222649212",
+        "type": "Texture2D",
+        "object_sha256": "a742a5ee419be4d3f23ae698b515edbfcf05dc8e5c96513ed2c4946a70548abf",
+        "name": "pWeapon_100_154",
+        "width": 152,
+        "height": 744,
+        "format": 48,
+        "format_name": "ASTC_RGB_4x4",
+        "mips": 1,
+        "images": 1,
+        "dimension": 2,
+        "stripped": 0
+      },
+      "pixels_sha256": "288333029edde70a5238b7fcb89fae50d4721c5de6db4d0638d922e244ef7c4b",
+      "cached_output": {
+        "path": "Assets/Textures/70/706dd523e4e8fbbea6949e033cc21ca81e476b20a9adcaad219cfb7fb2d46b5c.asset",
+        "bytes": 905638,
+        "sha256": "580c1c1b8989487e935255438b9809a50a1dc4c6833c31bc985ff203c20b006b"
+      },
+      "relocated_catalog": [
+        {
+          "address": "",
+          "path": "Assets/AppearanceAssets/Character/pWeapon/Atlas/High/pWeapon_100_154.png",
+          "guid": "e60a64cdd70a90f4694b8cb0aab2c1e7",
+          "tags": [],
+          "bundle": "defaultpackage_assets_appearanceassets_character_pweapon_atlas_pay03.bundle"
+        }
+      ],
+      "historical_receipt": "assets/reference/battle-animation/weapon-high-textures-source-manifest.json"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/WeaponTextures/Resources/Combat/WeaponHighPayloads/7b95d24a3695ece8b7807dbd4ea04ec88fcc88c08fecfd16e7b7e5a323d6ede6.asset",
+      "previous_sha256": "66df7d03657d9ad83a8e58ea9a3093e1ed784a4a21e148cb4dd83ea4ad7c794f",
+      "sha256": "66df7d03657d9ad83a8e58ea9a3093e1ed784a4a21e148cb4dd83ea4ad7c794f",
+      "meta_sha256": "41299571d1bf613563ffabaaaee520ca47174dc96fc549b3fc503a7c9061e3de",
+      "source": {
+        "input": "inputs/DefaultPackage/defaultpackage_assets_appearanceassets_character_pweapon_atlas_activity02.bundle",
+        "cab": "CAB-b4183bda44d2cc0569bcfacb7365f56c",
+        "path_id": "-672898800161311300",
+        "type": "Texture2D",
+        "object_sha256": "03f295c1435fd32117c9b6df4ba0bb3452683fafa9a85781df9e88daa56e9816",
+        "name": "pWeapon_200_10306",
+        "width": 224,
+        "height": 760,
+        "format": 48,
+        "format_name": "ASTC_RGB_4x4",
+        "mips": 1,
+        "images": 1,
+        "dimension": 2,
+        "stripped": 0
+      },
+      "pixels_sha256": "f46dc43549572eda09f54376d676f2508b0478af4baf597c382c520a0c6f1883",
+      "cached_output": {
+        "path": "Assets/Textures/09/0971967d40b2ec234606120ca03f6b39ffb0b7f6f130a5535550db2222370342.asset",
+        "bytes": 1362856,
+        "sha256": "66df7d03657d9ad83a8e58ea9a3093e1ed784a4a21e148cb4dd83ea4ad7c794f"
+      },
+      "relocated_catalog": [
+        {
+          "address": "",
+          "path": "Assets/AppearanceAssets/Character/pWeapon/Atlas/High/pWeapon_200_10306.png",
+          "guid": "3cf5cbb28c988a449bf6f0a6c287b2b7",
+          "tags": [],
+          "bundle": "defaultpackage_assets_appearanceassets_character_pweapon_atlas_activity02.bundle"
+        }
+      ],
+      "historical_receipt": "assets/reference/battle-animation/weapon-high-textures-source-manifest.json"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/WeaponTextures/Resources/Combat/WeaponHighPayloads/a8283c52241612c8948673d0d5b6e7c5691e62b9ae644c09154e3cab2fc63aca.asset",
+      "previous_sha256": "348a1db154d129c383fb89a73dc699baa63df20d4748777b4f394a9723c59302",
+      "sha256": "348a1db154d129c383fb89a73dc699baa63df20d4748777b4f394a9723c59302",
+      "meta_sha256": "569e209886bd109fa3827f51b8e298d2adba6b54122a92d0014654e8869b6223",
+      "source": {
+        "input": "inputs/DefaultPackage/defaultpackage_assets_appearanceassets_character_pweapon_atlas_pay03.bundle",
+        "cab": "CAB-7905a097f9dd49545fb1f320d3149317",
+        "path_id": "-7538969012515705053",
+        "type": "Texture2D",
+        "object_sha256": "be13e0c8a1d972cee2a68614c39470c3eb8acc42ca870f3c6cfde77953234373",
+        "name": "pWeapon_200_147",
+        "width": 224,
+        "height": 732,
+        "format": 48,
+        "format_name": "ASTC_RGB_4x4",
+        "mips": 1,
+        "images": 1,
+        "dimension": 2,
+        "stripped": 0
+      },
+      "pixels_sha256": "1b0ac430bb352f9177f920638b447c3bd0617279304586d6065105d4968cbbee",
+      "cached_output": {
+        "path": "Assets/Textures/83/83fd8c61616242784439b3f508fb96527954b675264f1ae0c7a9a7e8e9198377.asset",
+        "bytes": 1312678,
+        "sha256": "348a1db154d129c383fb89a73dc699baa63df20d4748777b4f394a9723c59302"
+      },
+      "relocated_catalog": [
+        {
+          "address": "",
+          "path": "Assets/AppearanceAssets/Character/pWeapon/Atlas/High/pWeapon_200_147.png",
+          "guid": "26e2b2d7f3da5404384201e7945b5d5b",
+          "tags": [],
+          "bundle": "defaultpackage_assets_appearanceassets_character_pweapon_atlas_pay03.bundle"
+        }
+      ],
+      "historical_receipt": "assets/reference/battle-animation/weapon-high-textures-source-manifest.json"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/WeaponTextures/Resources/Combat/WeaponHighPayloads/24256fbd1a0a87365f7f355cfa4d16d302d0ffe359c532b4c490b6900a18442a.asset",
+      "previous_sha256": "fe6c8984e5cd8a2362fd75d2c10d59eb87247ee180272accb8df7169c4a48918",
+      "sha256": "fe6c8984e5cd8a2362fd75d2c10d59eb87247ee180272accb8df7169c4a48918",
+      "meta_sha256": "b223e1aa9d1f00418524d90b7755d009e389faab90481fcf489315eacfe3224e",
+      "source": {
+        "input": "inputs/DefaultPackage/defaultpackage_assets_appearanceassets_character_pweapon_atlas_pay03.bundle",
+        "cab": "CAB-7905a097f9dd49545fb1f320d3149317",
+        "path_id": "4188947002852533429",
+        "type": "Texture2D",
+        "object_sha256": "d6022459cfff1be64bb2fd0353e16175ee01a34a501f05f1ff3308540450f540",
+        "name": "pWeapon_200_154",
+        "width": 176,
+        "height": 724,
+        "format": 48,
+        "format_name": "ASTC_RGB_4x4",
+        "mips": 1,
+        "images": 1,
+        "dimension": 2,
+        "stripped": 0
+      },
+      "pixels_sha256": "69c9e65dddbfd1b21dfb2b156964537704da4a55227773f6c5843fd3ed100d4b",
+      "cached_output": {
+        "path": "Assets/Textures/07/07e18e34deaa9e86fa36de01427233f53d04784f38d5231a939f72379cba5867.asset",
+        "bytes": 1020326,
+        "sha256": "fe6c8984e5cd8a2362fd75d2c10d59eb87247ee180272accb8df7169c4a48918"
+      },
+      "relocated_catalog": [
+        {
+          "address": "",
+          "path": "Assets/AppearanceAssets/Character/pWeapon/Atlas/High/pWeapon_200_154.png",
+          "guid": "39ad80e5e80e8b648a3536a61e52ed5a",
+          "tags": [],
+          "bundle": "defaultpackage_assets_appearanceassets_character_pweapon_atlas_pay03.bundle"
+        }
+      ],
+      "historical_receipt": "assets/reference/battle-animation/weapon-high-textures-source-manifest.json"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/WeaponLowTextures/Resources/Combat/WeaponLowPayloads/ba2869cd45fae6a62574aed98a5c94abf904995a76ae76e0dbedc8c6e40db178.asset",
+      "previous_sha256": "72dfe8a87545c7cb12cec13f563294826817823117230d1a434f05dc3696bc90",
+      "sha256": "72dfe8a87545c7cb12cec13f563294826817823117230d1a434f05dc3696bc90",
+      "meta_sha256": "e928e78648427b57100c3033c6e500210169ab9d0e410dd59de4b47cbbb1349f",
+      "source": {
+        "input": "inputs/DefaultPackage/defaultpackage_assets_appearanceassets_character_pweapon_atlas_pay03.bundle",
+        "cab": "CAB-7905a097f9dd49545fb1f320d3149317",
+        "path_id": "-6802103303601368280",
+        "type": "Texture2D",
+        "object_sha256": "c5184f6aae50cf68ff307e0ecf537253f9d5e36536c553009387e8b23fb535ee",
+        "name": "pWeapon_100_147_Low",
+        "width": 96,
+        "height": 406,
+        "format": 50,
+        "format_name": "ASTC_RGB_6x6",
+        "mips": 1,
+        "images": 1,
+        "dimension": 2,
+        "stripped": 0
+      },
+      "pixels_sha256": "2f58d2630ce6bcb07f83f7b25119b7cd0074d418b923e048d0f6a8b1f31895c4",
+      "cached_output": {
+        "path": "Assets/Textures/a5/a510ace6be4930f95f60b61e202dbf0e90c04bd49c1e0a3466a13faa7d7f09b8.asset",
+        "bytes": 312745,
+        "sha256": "72dfe8a87545c7cb12cec13f563294826817823117230d1a434f05dc3696bc90"
+      },
+      "relocated_catalog": [
+        {
+          "address": "",
+          "path": "Assets/AppearanceAssets/Character/pWeapon/Atlas/Low/pWeapon_100_147_Low.png",
+          "guid": "df05c6581e51c4b4b98263125bb2e7bb",
+          "tags": [],
+          "bundle": "defaultpackage_assets_appearanceassets_character_pweapon_atlas_pay03.bundle"
+        }
+      ],
+      "historical_receipt": "assets/reference/battle-animation/weapon-low-textures-source-manifest.json"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/WeaponLowTextures/Resources/Combat/WeaponLowPayloads/aa4bd800fc8a51f0b5bb5f4e7865c0601fcb8a9e7addc93f4b7822b0791281e6.asset",
+      "previous_sha256": "9099291367ec4c3579262ef93610392f7d92720bd88768ea643ca95567cac02e",
+      "sha256": "9099291367ec4c3579262ef93610392f7d92720bd88768ea643ca95567cac02e",
+      "meta_sha256": "b4f3b0cc9e0d259109cecd3c6478a857aa3ccc48856e44d98c6ff5d2361d38ad",
+      "source": {
+        "input": "inputs/DefaultPackage/defaultpackage_assets_appearanceassets_character_pweapon_atlas_pay03.bundle",
+        "cab": "CAB-7905a097f9dd49545fb1f320d3149317",
+        "path_id": "4695582355904447775",
+        "type": "Texture2D",
+        "object_sha256": "3fd570783938b7b79a2fd71e3d14d939a296983f818b9b2e0425d8c6a04d2e28",
+        "name": "pWeapon_100_154_Low",
+        "width": 76,
+        "height": 372,
+        "format": 50,
+        "format_name": "ASTC_RGB_6x6",
+        "mips": 1,
+        "images": 1,
+        "dimension": 2,
+        "stripped": 0
+      },
+      "pixels_sha256": "62c394f74d1766f757f97ab0f3cef69a2102790019c4925da579ccdd07486ae2",
+      "cached_output": {
+        "path": "Assets/Textures/65/65e2f3aa810b83050187f94952005fb7ef23bc27390cb08269bc849b2919e71c.asset",
+        "bytes": 227113,
+        "sha256": "9099291367ec4c3579262ef93610392f7d92720bd88768ea643ca95567cac02e"
+      },
+      "relocated_catalog": [
+        {
+          "address": "",
+          "path": "Assets/AppearanceAssets/Character/pWeapon/Atlas/Low/pWeapon_100_154_Low.png",
+          "guid": "5b54ba592e8eae249b88f83b87b22e59",
+          "tags": [],
+          "bundle": "defaultpackage_assets_appearanceassets_character_pweapon_atlas_pay03.bundle"
+        }
+      ],
+      "historical_receipt": "assets/reference/battle-animation/weapon-low-textures-source-manifest.json"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/WeaponLowTextures/Resources/Combat/WeaponLowPayloads/105fcaf81b08fdcb963eae03c80b09a3960078eca2c140675129115589dd3568.asset",
+      "previous_sha256": "bdce0b074c1d5c2c94e9dceb726c38fe01c528ca33d6e3c88b130bcad6e44d9b",
+      "sha256": "bdce0b074c1d5c2c94e9dceb726c38fe01c528ca33d6e3c88b130bcad6e44d9b",
+      "meta_sha256": "a2b736f1ac6827a610e31ad9fb090a4122039a5f0173165c17b30d4d54a5c488",
+      "source": {
+        "input": "inputs/DefaultPackage/defaultpackage_assets_appearanceassets_character_pweapon_atlas_activity02.bundle",
+        "cab": "CAB-b4183bda44d2cc0569bcfacb7365f56c",
+        "path_id": "7140260468719338925",
+        "type": "Texture2D",
+        "object_sha256": "c6143fbba91c53bc86870e753d2bf55c15dc6489110f62612d23b39bd8ba3ee9",
+        "name": "pWeapon_200_10306_Low",
+        "width": 112,
+        "height": 380,
+        "format": 50,
+        "format_name": "ASTC_RGB_6x6",
+        "mips": 1,
+        "images": 1,
+        "dimension": 2,
+        "stripped": 0
+      },
+      "pixels_sha256": "4f92e5f33b5ee9342d7dabbcd4781b53adf78a7742f4d72c937841ddcd9444fc",
+      "cached_output": {
+        "path": "Assets/Textures/ca/ca8b6c99865722e78b08ec5401b4306caa0f729b730dea5644e8cb0234bda157.asset",
+        "bytes": 341420,
+        "sha256": "bdce0b074c1d5c2c94e9dceb726c38fe01c528ca33d6e3c88b130bcad6e44d9b"
+      },
+      "relocated_catalog": [
+        {
+          "address": "",
+          "path": "Assets/AppearanceAssets/Character/pWeapon/Atlas/Low/pWeapon_200_10306_Low.png",
+          "guid": "6e5810c3e40c88d47ac82ba68ab842f4",
+          "tags": [],
+          "bundle": "defaultpackage_assets_appearanceassets_character_pweapon_atlas_activity02.bundle"
+        }
+      ],
+      "historical_receipt": "assets/reference/battle-animation/weapon-low-textures-source-manifest.json"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/WeaponLowTextures/Resources/Combat/WeaponLowPayloads/caa2dbfaa3db5626eda3bef5980db358fb5cef80095aa7e3a224f778a25568f1.asset",
+      "previous_sha256": "94fda2333a9e856aa663b1e43d69fdd5791458d08868732422914d25ace098c0",
+      "sha256": "94fda2333a9e856aa663b1e43d69fdd5791458d08868732422914d25ace098c0",
+      "meta_sha256": "717fabd93c2809e4206d5484534a64269fd238c249119c154c8ff43484b855db",
+      "source": {
+        "input": "inputs/DefaultPackage/defaultpackage_assets_appearanceassets_character_pweapon_atlas_pay03.bundle",
+        "cab": "CAB-7905a097f9dd49545fb1f320d3149317",
+        "path_id": "1648174466480188663",
+        "type": "Texture2D",
+        "object_sha256": "b110b70b3d9319d5b175f69da0cd386da871ab33c22b83302f14e3264c715ba2",
+        "name": "pWeapon_200_147_Low",
+        "width": 112,
+        "height": 366,
+        "format": 50,
+        "format_name": "ASTC_RGB_6x6",
+        "mips": 1,
+        "images": 1,
+        "dimension": 2,
+        "stripped": 0
+      },
+      "pixels_sha256": "3ebf03836168047a2427f23ec7891e2f523edea6647ea2eb21ccd51cb1bd3c88",
+      "cached_output": {
+        "path": "Assets/Textures/9f/9f182586e46611c32248783fc4b9b296b9fc8ff07d9b378bf3cdb849d13b95bf.asset",
+        "bytes": 328874,
+        "sha256": "94fda2333a9e856aa663b1e43d69fdd5791458d08868732422914d25ace098c0"
+      },
+      "relocated_catalog": [
+        {
+          "address": "",
+          "path": "Assets/AppearanceAssets/Character/pWeapon/Atlas/Low/pWeapon_200_147_Low.png",
+          "guid": "02623f661215a8843ab1725dd95ad786",
+          "tags": [],
+          "bundle": "defaultpackage_assets_appearanceassets_character_pweapon_atlas_pay03.bundle"
+        }
+      ],
+      "historical_receipt": "assets/reference/battle-animation/weapon-low-textures-source-manifest.json"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/WeaponLowTextures/Resources/Combat/WeaponLowPayloads/68d588bd9deebd38d7e827ebf832581da83ce1ae171d0d89195308bfe404b6fd.asset",
+      "previous_sha256": "c3449e97123587ee577ffa9beb02d5d6d7e74a80d96537bc108131678af54061",
+      "sha256": "c3449e97123587ee577ffa9beb02d5d6d7e74a80d96537bc108131678af54061",
+      "meta_sha256": "006302748c962d37d33405559a121c8bfe7d1b0bc1bbc1b77ae870c976717513",
+      "source": {
+        "input": "inputs/DefaultPackage/defaultpackage_assets_appearanceassets_character_pweapon_atlas_pay03.bundle",
+        "cab": "CAB-7905a097f9dd49545fb1f320d3149317",
+        "path_id": "-4225164542697196709",
+        "type": "Texture2D",
+        "object_sha256": "22e3b0dbf1c11f93e5e34580e265f2fa730fe5243e126e7eaeb379a919d413e6",
+        "name": "pWeapon_200_154_Low",
+        "width": 88,
+        "height": 362,
+        "format": 50,
+        "format_name": "ASTC_RGB_6x6",
+        "mips": 1,
+        "images": 1,
+        "dimension": 2,
+        "stripped": 0
+      },
+      "pixels_sha256": "f64b7fb7f330e107c2ac02c1daf9cf01010b724ba043f81c6a9ee23cff6af993",
+      "cached_output": {
+        "path": "Assets/Textures/4a/4a11c4ddeed75cfef1ce642da2bab9cf4c245c36b7305f90fe335fbc0d81a62d.asset",
+        "bytes": 255785,
+        "sha256": "c3449e97123587ee577ffa9beb02d5d6d7e74a80d96537bc108131678af54061"
+      },
+      "relocated_catalog": [
+        {
+          "address": "",
+          "path": "Assets/AppearanceAssets/Character/pWeapon/Atlas/Low/pWeapon_200_154_Low.png",
+          "guid": "2de80b4990303204bad66ce822b43e13",
+          "tags": [],
+          "bundle": "defaultpackage_assets_appearanceassets_character_pweapon_atlas_pay03.bundle"
+        }
+      ],
+      "historical_receipt": "assets/reference/battle-animation/weapon-low-textures-source-manifest.json"
+    }
+  ],
+  "pending": []
+}

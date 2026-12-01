@@ -16,7 +16,7 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def replace(receipt_paths, work, destination):
+def replace(receipt_paths, work, destination, *, only_paths=None):
     work = work.resolve()
     if work == validation_root() or not work.is_relative_to(validation_root()):
         raise ValueError('Use an isolated validation directory')
@@ -60,10 +60,27 @@ def replace(receipt_paths, work, destination):
             if not isinstance(output, dict) or not output.get('path', '').startswith('unity/Assets/'):
                 continue
             name = output['path']
+            if only_paths is not None and name not in only_paths:
+                continue
             path = ROOT / name
             if not path.is_file():
                 continue
             current = bank.get((row['source']['bundle'], str(row['source']['path_id'])))
+            relocated_catalog = []
+            if current is None:
+                # Packing can move an existing texture to another bundle. Retain
+                # both its stable object ID and name; a name alone is ambiguous
+                # between character and NPC atlases.
+                candidates = [item for (_, number), item in bank.items()
+                              if number == str(row['source']['path_id'])
+                              and item['source']['name'] == row['original_fields']['m_Name']]
+                if len(candidates) == 1:
+                    candidate = candidates[0]
+                    relocated_catalog = [asset for asset in native_inputs['catalogs']['DefaultPackage']['merged']
+                                         if asset['bundle'] == Path(candidate['source']['input']).name
+                                         and Path(asset['path']).stem == candidate['source']['name']]
+                    if len(relocated_catalog) == 1:
+                        current = candidate
             if current is None or current['source']['name'] != row['original_fields']['m_Name']:
                 pending.append(dict(path=name, reason='Current texture identity requires recovery'))
                 continue
@@ -97,6 +114,7 @@ def replace(receipt_paths, work, destination):
             plan = dict(path=name, previous_sha256=sha(old), sha256=sha(payload),
                         meta_sha256=sha(metadata), source=current['source'],
                         pixels_sha256=current['pixels_sha256'], cached_output=native,
+                        relocated_catalog=relocated_catalog,
                         historical_receipt=receipt_path.relative_to(ROOT).as_posix())
             if name in plans and plans[name] != plan:
                 raise ValueError('Conflicting texture plans: ' + name)
@@ -133,5 +151,12 @@ if __name__ == '__main__':
     parser.add_argument('--receipt', type=Path, action='append', required=True)
     parser.add_argument('--work', type=Path, required=True)
     parser.add_argument('--activate', type=Path, required=True)
+    parser.add_argument('--only-paths', type=Path, help='JSON array of existing repository-relative paths')
     args = parser.parse_args()
-    replace([p.resolve() for p in args.receipt], args.work, args.activate)
+    selected = None
+    if args.only_paths:
+        selected = json.loads(args.only_paths.read_bytes())
+        if not isinstance(selected, list) or not all(isinstance(path, str) for path in selected):
+            parser.error('--only-paths must contain a JSON array of paths')
+        selected = set(selected)
+    replace([p.resolve() for p in args.receipt], args.work, args.activate, only_paths=selected)
