@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.UI;
+using Zjcs.Official.ProfessionUI;
 using Zjcs.Official.WorldUI;
 
 namespace Zjcs.Official.HomeUI
@@ -41,7 +42,9 @@ namespace Zjcs.Official.HomeUI
             SubTitleName.SetKey(Services.GetFurnitureTypeNameKey(Furniture));
             RepairBtnTxt.SetKey(isBuild ? "ui_build_text" : "ui_fix_text");
             foreach (Transform child in ImageSlot) Destroy(child.gameObject);
-            Instantiate(Services.GetFurnitureIconPrefab(Furniture), ImageSlot).SetState(true);
+            var icon = Instantiate(Services.GetFurnitureIconPrefab(Furniture), ImageSlot);
+            ProfessionUiInstantiation.ResetUI(icon.gameObject);
+            icon.SetState(true);
         }
 
         private void OnRepairBtnClick()

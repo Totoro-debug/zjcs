@@ -367,10 +367,7 @@ namespace Zjcs.Presentation.Home
         public GameObject Instantiate(GameObject prefab, Transform parent, EUIInstantiateFlag flag = EUIInstantiateFlag.All)
         {
             var clone = Clone(prefab, parent);
-            if ((flag & EUIInstantiateFlag.Position) != 0) clone.transform.localPosition = Vector3.zero;
-            if ((flag & EUIInstantiateFlag.Rotation) != 0) clone.transform.localRotation = Quaternion.identity;
-            if ((flag & EUIInstantiateFlag.Scale) != 0) clone.transform.localScale = Vector3.one;
-            if ((flag & EUIInstantiateFlag.AutoActive) != 0) clone.SetActive(true);
+            ProfessionUiInstantiation.ResetUI(clone, flag);
             return clone;
         }
         public void InstantiateAsync(string prefab, Transform parent, Action<GameObject> callback) => throw OutsideBed("item effect");

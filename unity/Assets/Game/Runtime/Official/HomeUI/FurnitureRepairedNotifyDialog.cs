@@ -36,7 +36,9 @@ namespace Zjcs.Official.HomeUI
             int id = Services.GetFurnitureItemId(mFurniture);
             NameTxt.SetKey("item_" + id + "_name");
             foreach (Transform child in IconSlot) Destroy(child.gameObject);
-            Instantiate(Services.GetFurnitureIconPrefab(mFurniture), IconSlot).SetState(true);
+            var icon = Instantiate(Services.GetFurnitureIconPrefab(mFurniture), IconSlot);
+            ProfessionUiInstantiation.ResetUI(icon.gameObject);
+            icon.SetState(true);
             Services.GetValidHangUpIdList(mFurniture, mHangUpList);
             bool flag = mHangUpList.Count > 0;
             mPropStateSwitcher.SetState(flag);

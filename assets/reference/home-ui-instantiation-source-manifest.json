@@ -1,0 +1,24 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/UIUtils.cs": "b6a88b20df5a8222afafd086f2ae949a5dc661380901bfed6f92449802f57fcf",
+    ".tools/source-packages/current/official-code/client-source/EUIInstantiateFlag.cs": "75fcad2295edf2361f46434beaa63315b8d96db58059af41b6e98212d253fed2",
+    ".tools/source-packages/current/official-code/client-source/FurnitureRepairDialog.cs": "c541b7fb837aad458241ef4441e25ac2059f3a88dda1e8a7b15e71a4aad19208",
+    ".tools/source-packages/current/official-code/client-source/FurnitureRepairedNotifyDialog.cs": "77eede1039622bbabc6d6e533c2e340e68b4153a1f881f64cfaff0222e018349",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    "scripts/record_home_ui_instantiation.py": "7273458c24049d0c78c7409eed850bdc69f0db72e17710063f3ac0d8fc10252e",
+    "scripts/official_source.py": "4a717ec4d7a868ed9525f078f70dec1b7bdee700f1fd43361cf6d8347b419e53",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499"
+  },
+  "runtime_bindings": {
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/ProfessionUiInstantiation.cs": "9e87459df0f70f7714c081eb06bc12c066495f44b46dfc3c4b994bada19dfb02",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/ProfessionUiInstantiation.cs.meta": "44240b8611dfbbdb65681cf7c5b88115cfd069adcc56fd682cc6892ea1985533",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/EUIInstantiateFlag.cs": "c8bf780fd66e17e21c2841cfea28d4aaa1856520c907f592630282de14f20177",
+    "unity/Assets/Game/Runtime/Official/HomeUI/FurnitureRepairDialog.cs": "87efd3772f3ec0514f80c3d4710daac351d1729ec29763cb7cc44316658a1af9",
+    "unity/Assets/Game/Runtime/Official/HomeUI/FurnitureRepairedNotifyDialog.cs": "c52d74cd52a2616e2b52712b27ffe919aa14910d2ac09fde6037a3a3afa71462"
+  },
+  "scope": "Current UIUtils.ResetUI flag order and GameObject-prefab Instantiate<T> default All, used by original repair and repaired-notification icon creation. Original hierarchy and icon resource payloads remain pinned by home-repair-native-source-manifest.json."
+}
