@@ -1,0 +1,1284 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_manifest": "895_156822",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "mapClassId": 12,
+  "inputs": [
+    {
+      "path": "assets/reference/official-map/map12-team-invite-animation-source-manifest.json",
+      "sha256": "8cf31eddccb2d86b68321b88bc03697fd773a460135023beff32cc1e282e2e86"
+    },
+    {
+      "path": "assets/reference/current-native-animation-assets-source-manifest.json",
+      "sha256": "88a56983b85b09092a26c41ae9ea41448c4175baf75d0835240495dc91efebd5"
+    },
+    {
+      "path": "unity/Assets/Official/Home/UI/CartWindows/Animation/UI/Common/Normal.anim",
+      "sha256": "db96a079b9aa95d5612005e8fc1b86289269de2e80579726ba28198eb070a79c"
+    },
+    {
+      "path": "unity/Library/PackageCache/com.unity.ugui@1.0.0/Runtime/UI/Core/Image.cs",
+      "sha256": "351dd72516d240f5722c55f72f8e95a0a92cf71e83358bbc922eee47bdb78502"
+    },
+    {
+      "path": "unity/Library/PackageCache/com.unity.ugui@1.0.0/Runtime/UI/Core/Image.cs.meta",
+      "sha256": "5d5268c445723f854020175a8fdfe91d4ca7fbc62f360438d4224a3ecca32066"
+    },
+    {
+      "path": "unity/Library/PackageCache/com.unity.ugui@1.0.0/Runtime/UnityEngine.UI.asmdef",
+      "sha256": "5e1a5809db8304714763c1eab0c2086b4816b806902da5aac2aa46b18addffde"
+    },
+    {
+      "path": "unity/Library/PackageCache/com.unity.textmeshpro@3.0.6/Scripts/Runtime/TextMeshProUGUI.cs",
+      "sha256": "f25b03386b3b6eaef0f6f164ae0230b74f09ea53145fdf8bcb6d4a01786af425"
+    },
+    {
+      "path": "unity/Library/PackageCache/com.unity.textmeshpro@3.0.6/Scripts/Runtime/TextMeshProUGUI.cs.meta",
+      "sha256": "dabd328cbb3096519a4356686931a62663f4c934771d9525260ca4d6972620fd"
+    },
+    {
+      "path": "unity/Library/PackageCache/com.unity.textmeshpro@3.0.6/Scripts/Runtime/Unity.TextMeshPro.asmdef",
+      "sha256": "40e5e46f68d9a30400b00e6c624eafb8e10479b37d2e34b15cca16cc248fe8cd"
+    },
+    {
+      "path": ".tools/source-packages/current/native-conversion/source-manifest.json",
+      "sha256": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76"
+    }
+  ],
+  "generators": [
+    {
+      "path": "scripts/replace_current_map12_invite_animations.py",
+      "sha256": "f26b9ce093ece09966479a05dc815bb6e035a1d55988c333978f8770f0d2fb2e"
+    },
+    {
+      "path": "scripts/index_current_used_animations.py",
+      "sha256": "e5e8f97690eb1317a21cce61b3be529e9cc0d22c10e83f30a9b47364a68c3410"
+    }
+  ],
+  "locator_sha256": "421f6973e621351a2ef57793e796fe37af1fe92144f31960639b0da508b1a39f",
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/World/Map/12/UI/Team/InviteAnimations/CharacterPanel_BgLoop-29a8bc2a37.anim",
+      "type": "AnimationClip",
+      "guid": "8f552321cf1d29a96c8757c83be30713",
+      "source": {
+        "bundle": "defaultpackage_share_a4b039d159484dc5064ae0890a0174a0.bundle",
+        "bundle_hash": "801c9ed3e0b0b019bbaf77233e7ec09a",
+        "path_id": "-1553133123068916769",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/801c9ed3e0b0b019bbaf77233e7ec09a.bundle",
+        "raw_size": 1006,
+        "raw_sha256": "cffcb4c57452b6b0e5473cf43a5d453a8add2259ef681a4926b3bcb2a89dc076"
+      },
+      "cab": "CAB-0170758528fdc48420d4ae42427b44d7",
+      "name": "CharacterPanel_BgLoop",
+      "original_sha256": "baebfff1c471a148a32b244842ae7d3a874d80d7468854ce6a37897eff7dba6a",
+      "historical_original_sha256": "baebfff1c471a148a32b244842ae7d3a874d80d7468854ce6a37897eff7dba6a",
+      "previous_sha256": "f9476b987387aca76a3ac05c82b9e82748ea6d50dbc591a57bca871196912539",
+      "meta_sha256": "49fa8ff5d695acc80e8f2f7f68218faeab4aec53fe52b819bb0a33ad329c10ba",
+      "reference_bindings": [],
+      "sha256": "f9476b987387aca76a3ac05c82b9e82748ea6d50dbc591a57bca871196912539",
+      "operation": "Retain identical current object and verified GUID reference closure"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/UI/Team/InviteAnimations/HpSlider-910c2277ed.anim",
+      "type": "AnimationClip",
+      "guid": "91bb4fa1399901518512b93dad14a86c",
+      "source": {
+        "bundle": "defaultpackage_assets_animation_ui_cooking.bundle",
+        "bundle_hash": "03b323b61d795e3158347601f0306ead",
+        "path_id": "4115514743812544491",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/03b323b61d795e3158347601f0306ead.bundle",
+        "raw_size": 2367,
+        "raw_sha256": "cd0f1dd8d4c8d9e7153e3f1dc5a2385ca18339f872a48c1171e7ae3ef594e887"
+      },
+      "cab": "CAB-154d0356819b205c30c820e691ce28d4",
+      "name": "HpSlider",
+      "original_sha256": "413df69e2bef00884b3e984ccbe11ae39431292e72ac51ace353936953a61ebe",
+      "historical_original_sha256": "413df69e2bef00884b3e984ccbe11ae39431292e72ac51ace353936953a61ebe",
+      "previous_sha256": "56b33e66394c0546110590d93318dc3f0a5bfead3ee6ce122dfd40dc32affd9f",
+      "meta_sha256": "f9ee4da0799115332f79b675ebeb964403c9ebd88836a9900b8f35336be45a18",
+      "reference_bindings": [
+        {
+          "guid": "fe87c0e1cc204ed48ad3b37840f39efc",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui_cooking.bundle",
+            "bundle_hash": "03b323b61d795e3158347601f0306ead",
+            "path_id": "350208831926335389",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/03b323b61d795e3158347601f0306ead.bundle",
+            "raw_size": 2367,
+            "raw_sha256": "cd0f1dd8d4c8d9e7153e3f1dc5a2385ca18339f872a48c1171e7ae3ef594e887"
+          },
+          "cab": "CAB-154d0356819b205c30c820e691ce28d4",
+          "original_sha256": "99675d4fbd7698ff1cc99aa93d8e632769d16ae1a79243473d964cf438e02705",
+          "binding": {
+            "kind": "Current SDK script identity",
+            "full_name": "UnityEngine.UI.Image",
+            "assembly": "UnityEngine.UI"
+          }
+        }
+      ],
+      "sha256": "56b33e66394c0546110590d93318dc3f0a5bfead3ee6ce122dfd40dc32affd9f",
+      "operation": "Retain identical current object and verified GUID reference closure"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/UI/Team/InviteAnimations/UIDropDownController-f8bd595a1b.controller",
+      "type": "AnimatorController",
+      "guid": "00759ebb7b21b31bba41a036bcad5f20",
+      "source": {
+        "bundle": "defaultpackage_assets_animation_ui.bundle",
+        "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+        "path_id": "-8389467541782740115",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+        "raw_size": 7330,
+        "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+      },
+      "cab": "CAB-acb89e46c0e3f584025132259703b7fd",
+      "name": "UIDropDownController",
+      "original_sha256": "b3215a43b2336f14a6f01ffad1fae83379818f26d4b64d75d0b9e6f333c52f9f",
+      "historical_original_sha256": "b3215a43b2336f14a6f01ffad1fae83379818f26d4b64d75d0b9e6f333c52f9f",
+      "previous_sha256": "7a5f0dc657cdd514a6be13a7610e0ac8fc3dec35c2508294230f79beb2fae5a2",
+      "meta_sha256": "87dbde5c055602d74a8b6ecbcc4f6c8e210b408cc2253520b500a24c74d59f31",
+      "reference_bindings": [
+        {
+          "guid": "438186fafcc40152a7b24cc4ce3bf918",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui.bundle",
+            "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+            "path_id": "4413146016443390695",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+            "raw_size": 7330,
+            "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+          },
+          "cab": "CAB-acb89e46c0e3f584025132259703b7fd",
+          "original_sha256": "8273d9ed49f65c3d3bec50dcf38221d55bf355bab32360e8f7c72a5189c94336",
+          "binding": {
+            "kind": "Current installed animation closure",
+            "path": "unity/Assets/Official/World/Map/12/UI/Team/InviteAnimations/UIDropDown_Idle-4bdf0eb647.anim"
+          }
+        },
+        {
+          "guid": "1aef7bdf7b3be784462d3afa92e7378f",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui.bundle",
+            "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+            "path_id": "4383028793889189903",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+            "raw_size": 7330,
+            "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+          },
+          "cab": "CAB-acb89e46c0e3f584025132259703b7fd",
+          "original_sha256": "7ea3350da750c095e2739dd2f1f5cffdc7816992efedd000c7c4d6d396ea4ec8",
+          "binding": {
+            "kind": "Current installed animation closure",
+            "path": "unity/Assets/Official/World/Map/12/UI/Team/InviteAnimations/UIDropDown_Show-800543c626.anim"
+          }
+        },
+        {
+          "guid": "ba4f22f3b4e9912aeb8f12cda1e03033",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui.bundle",
+            "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+            "path_id": "-8560240761830219616",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+            "raw_size": 7330,
+            "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+          },
+          "cab": "CAB-acb89e46c0e3f584025132259703b7fd",
+          "original_sha256": "6528fc27167aafc0a618a811eaa402d7294de094bdad4244896651a48a5564df",
+          "binding": {
+            "kind": "Current installed animation closure",
+            "path": "unity/Assets/Official/World/Map/12/UI/Team/InviteAnimations/UIDropDown_Hide-b009d9e34d.anim"
+          }
+        }
+      ],
+      "sha256": "7a5f0dc657cdd514a6be13a7610e0ac8fc3dec35c2508294230f79beb2fae5a2",
+      "operation": "Retain identical current object and verified GUID reference closure"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/UI/Team/InviteAnimations/UIDropDown_Hide-b009d9e34d.anim",
+      "type": "AnimationClip",
+      "guid": "ba4f22f3b4e9912aeb8f12cda1e03033",
+      "source": {
+        "bundle": "defaultpackage_assets_animation_ui.bundle",
+        "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+        "path_id": "-8560240761830219616",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+        "raw_size": 7330,
+        "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+      },
+      "cab": "CAB-acb89e46c0e3f584025132259703b7fd",
+      "name": "UIDropDown_Hide",
+      "original_sha256": "6528fc27167aafc0a618a811eaa402d7294de094bdad4244896651a48a5564df",
+      "historical_original_sha256": "6528fc27167aafc0a618a811eaa402d7294de094bdad4244896651a48a5564df",
+      "previous_sha256": "49b68ef6f79918b31f18735749642ff0e982a8cc80eda32e1b1ebf5f51d195b5",
+      "meta_sha256": "3f769035ebc8fccc27490cca80213ef9dcf357af994e98ba55214b16e8d2bab2",
+      "reference_bindings": [
+        {
+          "guid": "fe87c0e1cc204ed48ad3b37840f39efc",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui.bundle",
+            "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+            "path_id": "350208831926335389",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+            "raw_size": 7330,
+            "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+          },
+          "cab": "CAB-acb89e46c0e3f584025132259703b7fd",
+          "original_sha256": "99675d4fbd7698ff1cc99aa93d8e632769d16ae1a79243473d964cf438e02705",
+          "binding": {
+            "kind": "Current SDK script identity",
+            "full_name": "UnityEngine.UI.Image",
+            "assembly": "UnityEngine.UI"
+          }
+        }
+      ],
+      "sha256": "49b68ef6f79918b31f18735749642ff0e982a8cc80eda32e1b1ebf5f51d195b5",
+      "operation": "Retain identical current object and verified GUID reference closure"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/UI/Team/InviteAnimations/ToggleOn-20a13e25d4.anim",
+      "type": "AnimationClip",
+      "guid": "77238bc7e6e6c75a3407e9273dba26cb",
+      "source": {
+        "bundle": "defaultpackage_assets_animation_ui.bundle",
+        "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+        "path_id": "-8893950686705692815",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+        "raw_size": 7330,
+        "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+      },
+      "cab": "CAB-acb89e46c0e3f584025132259703b7fd",
+      "name": "ToggleOn",
+      "original_sha256": "e899f33df9842f70c52470845e66a119f568b1d08493a44be0928df470a63a47",
+      "historical_original_sha256": "e899f33df9842f70c52470845e66a119f568b1d08493a44be0928df470a63a47",
+      "previous_sha256": "7a6765b81e76195a20bc3d30de8431e2980e8fc40583a85cb25b60ece31719de",
+      "meta_sha256": "0529ac18c9218642314ba023ba807834f06fd02f779ad5a7dce217aa3a739e8c",
+      "reference_bindings": [],
+      "sha256": "7a6765b81e76195a20bc3d30de8431e2980e8fc40583a85cb25b60ece31719de",
+      "operation": "Retain identical current object and verified GUID reference closure"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/UI/Team/InviteAnimations/ToggleOff-8169f02949.anim",
+      "type": "AnimationClip",
+      "guid": "76c80ea9d71404ff31734cf7f1028d6a",
+      "source": {
+        "bundle": "defaultpackage_assets_animation_ui.bundle",
+        "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+        "path_id": "2088333010137370481",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+        "raw_size": 7330,
+        "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+      },
+      "cab": "CAB-acb89e46c0e3f584025132259703b7fd",
+      "name": "ToggleOff",
+      "original_sha256": "86db43cb9db9e8500e773066c23e3d7abf1ff148f848c8441880363cf8be147e",
+      "historical_original_sha256": "86db43cb9db9e8500e773066c23e3d7abf1ff148f848c8441880363cf8be147e",
+      "previous_sha256": "60a1d4ae51219b3b49588fdf37db0b09e0ba88fd2591749557f61ba2d7996651",
+      "meta_sha256": "4f542409e923c1dc106093445bd8a410fda3d7067fc5d229a8a0da512adfcb8e",
+      "reference_bindings": [],
+      "sha256": "60a1d4ae51219b3b49588fdf37db0b09e0ba88fd2591749557f61ba2d7996651",
+      "operation": "Retain identical current object and verified GUID reference closure"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/UI/Team/InviteAnimations/UIDropDown_Show-800543c626.anim",
+      "type": "AnimationClip",
+      "guid": "1aef7bdf7b3be784462d3afa92e7378f",
+      "source": {
+        "bundle": "defaultpackage_assets_animation_ui.bundle",
+        "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+        "path_id": "4383028793889189903",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+        "raw_size": 7330,
+        "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+      },
+      "cab": "CAB-acb89e46c0e3f584025132259703b7fd",
+      "name": "UIDropDown_Show",
+      "original_sha256": "7ea3350da750c095e2739dd2f1f5cffdc7816992efedd000c7c4d6d396ea4ec8",
+      "historical_original_sha256": "7ea3350da750c095e2739dd2f1f5cffdc7816992efedd000c7c4d6d396ea4ec8",
+      "previous_sha256": "5b706239396e2fa8464930dca18d264425b1e7274d2aecbcf58185a85a5cc31b",
+      "meta_sha256": "ef6f3ee9f3daaefd227e3e024281191fde49a7eff26ae670a9683e201dbfc7f5",
+      "reference_bindings": [
+        {
+          "guid": "fe87c0e1cc204ed48ad3b37840f39efc",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui.bundle",
+            "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+            "path_id": "350208831926335389",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+            "raw_size": 7330,
+            "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+          },
+          "cab": "CAB-acb89e46c0e3f584025132259703b7fd",
+          "original_sha256": "99675d4fbd7698ff1cc99aa93d8e632769d16ae1a79243473d964cf438e02705",
+          "binding": {
+            "kind": "Current SDK script identity",
+            "full_name": "UnityEngine.UI.Image",
+            "assembly": "UnityEngine.UI"
+          }
+        }
+      ],
+      "sha256": "5b706239396e2fa8464930dca18d264425b1e7274d2aecbcf58185a85a5cc31b",
+      "operation": "Retain identical current object and verified GUID reference closure"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/UI/Team/InviteAnimations/UIDropDown_Idle-4bdf0eb647.anim",
+      "type": "AnimationClip",
+      "guid": "438186fafcc40152a7b24cc4ce3bf918",
+      "source": {
+        "bundle": "defaultpackage_assets_animation_ui.bundle",
+        "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+        "path_id": "4413146016443390695",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+        "raw_size": 7330,
+        "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+      },
+      "cab": "CAB-acb89e46c0e3f584025132259703b7fd",
+      "name": "UIDropDown_Idle",
+      "original_sha256": "8273d9ed49f65c3d3bec50dcf38221d55bf355bab32360e8f7c72a5189c94336",
+      "historical_original_sha256": "8273d9ed49f65c3d3bec50dcf38221d55bf355bab32360e8f7c72a5189c94336",
+      "previous_sha256": "6f2348678d349fcdeb0a73cb96e35b7f776c4e0b80ec530161a96e67707dbe70",
+      "meta_sha256": "6fabeb6db8af435281dd6e51fc5b4636c00cfd159ff64aa0efcd4cfd4585b947",
+      "reference_bindings": [],
+      "sha256": "6f2348678d349fcdeb0a73cb96e35b7f776c4e0b80ec530161a96e67707dbe70",
+      "operation": "Retain identical current object and verified GUID reference closure"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/UI/Team/InviteAnimations/ToggleAnimatorController-33009d8279.controller",
+      "type": "AnimatorController",
+      "guid": "1ea0855b43d128f877d9839827512a17",
+      "source": {
+        "bundle": "defaultpackage_assets_animation_ui.bundle",
+        "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+        "path_id": "9024401823200431985",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+        "raw_size": 7330,
+        "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+      },
+      "cab": "CAB-acb89e46c0e3f584025132259703b7fd",
+      "name": "ToggleAnimatorController",
+      "original_sha256": "3bd65aabebe6bec190bb0ff71ca049f6e397a1c9c6f7b85a5811b9b02f75d4be",
+      "historical_original_sha256": "3bd65aabebe6bec190bb0ff71ca049f6e397a1c9c6f7b85a5811b9b02f75d4be",
+      "previous_sha256": "27ed41c8ef57828bb6afecc8e88cfa4fc6e008accb378ddc01e1a2dd215c7f8f",
+      "meta_sha256": "2baad761839b387497662fcc633ffebd9c7b63421549db79bcdc5cb52c12ebcd",
+      "reference_bindings": [
+        {
+          "guid": "77238bc7e6e6c75a3407e9273dba26cb",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui.bundle",
+            "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+            "path_id": "-8893950686705692815",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+            "raw_size": 7330,
+            "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+          },
+          "cab": "CAB-acb89e46c0e3f584025132259703b7fd",
+          "original_sha256": "e899f33df9842f70c52470845e66a119f568b1d08493a44be0928df470a63a47",
+          "binding": {
+            "kind": "Current installed animation closure",
+            "path": "unity/Assets/Official/World/Map/12/UI/Team/InviteAnimations/ToggleOn-20a13e25d4.anim"
+          }
+        },
+        {
+          "guid": "76c80ea9d71404ff31734cf7f1028d6a",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui.bundle",
+            "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+            "path_id": "2088333010137370481",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+            "raw_size": 7330,
+            "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+          },
+          "cab": "CAB-acb89e46c0e3f584025132259703b7fd",
+          "original_sha256": "86db43cb9db9e8500e773066c23e3d7abf1ff148f848c8441880363cf8be147e",
+          "binding": {
+            "kind": "Current installed animation closure",
+            "path": "unity/Assets/Official/World/Map/12/UI/Team/InviteAnimations/ToggleOff-8169f02949.anim"
+          }
+        }
+      ],
+      "sha256": "27ed41c8ef57828bb6afecc8e88cfa4fc6e008accb378ddc01e1a2dd215c7f8f",
+      "operation": "Retain identical current object and verified GUID reference closure"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/UI/Team/InviteAnimations/Disabled-de060053fa.anim",
+      "type": "AnimationClip",
+      "guid": "cc1e35a7632c56730ae91db409f8b6bc",
+      "source": {
+        "bundle": "defaultpackage_assets_animation_ui_common.bundle",
+        "bundle_hash": "4984e430653bcfeed7bc1bc96c3d6300",
+        "path_id": "-3058570119357427593",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/4984e430653bcfeed7bc1bc96c3d6300.bundle",
+        "raw_size": 4082,
+        "raw_sha256": "dec7ef797be61b631da8b0a5493221ca1753b0c27548338b09c57f53b46491b7"
+      },
+      "cab": "CAB-c7fb6f6fa5e12c6915469bf220c6cfff",
+      "name": "Disabled",
+      "original_sha256": "e1b41eacc86057fde63ae1b32f4e70ee1ad91217452325727afa6466edd2a64f",
+      "historical_original_sha256": "e1b41eacc86057fde63ae1b32f4e70ee1ad91217452325727afa6466edd2a64f",
+      "previous_sha256": "fd758250c96b133b3195660a6c88a0591f91af5f7f5df43e83c9f19eaa013e51",
+      "meta_sha256": "afe5b8e0d5a540dbc2e1fa461ee03166d706e73c2014927d9ad4476a64fa32c7",
+      "reference_bindings": [],
+      "sha256": "fd758250c96b133b3195660a6c88a0591f91af5f7f5df43e83c9f19eaa013e51",
+      "operation": "Retain identical current object and verified GUID reference closure"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/UI/Team/InviteAnimations/Pressed-60fc043ed1.anim",
+      "type": "AnimationClip",
+      "guid": "782cb9e961fba86a05ab985b35620b62",
+      "source": {
+        "bundle": "defaultpackage_assets_animation_ui_common.bundle",
+        "bundle_hash": "4984e430653bcfeed7bc1bc96c3d6300",
+        "path_id": "-4299415247689576329",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/4984e430653bcfeed7bc1bc96c3d6300.bundle",
+        "raw_size": 4082,
+        "raw_sha256": "dec7ef797be61b631da8b0a5493221ca1753b0c27548338b09c57f53b46491b7"
+      },
+      "cab": "CAB-c7fb6f6fa5e12c6915469bf220c6cfff",
+      "name": "Pressed",
+      "original_sha256": "b06163d231d9946d298f04fa95014bd722ea8967fb752d4a611f2b6fea9f5da4",
+      "historical_original_sha256": "b06163d231d9946d298f04fa95014bd722ea8967fb752d4a611f2b6fea9f5da4",
+      "previous_sha256": "6115af211859758598fa85d9e665897bdd12ac92d35237f82aeb4c2d7dfe3a49",
+      "meta_sha256": "08faeb1bfc9605488edb0b9fb55f495b058c04e22de2f8dbcf9514ed742d3bd2",
+      "reference_bindings": [],
+      "sha256": "6115af211859758598fa85d9e665897bdd12ac92d35237f82aeb4c2d7dfe3a49",
+      "operation": "Retain identical current object and verified GUID reference closure"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/UI/Team/InviteAnimations/Selected-b5b376ab29.anim",
+      "type": "AnimationClip",
+      "guid": "9c688c2e3fbc0702cdb168112cde7b44",
+      "source": {
+        "bundle": "defaultpackage_assets_animation_ui_common.bundle",
+        "bundle_hash": "4984e430653bcfeed7bc1bc96c3d6300",
+        "path_id": "-510987642694758281",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/4984e430653bcfeed7bc1bc96c3d6300.bundle",
+        "raw_size": 4082,
+        "raw_sha256": "dec7ef797be61b631da8b0a5493221ca1753b0c27548338b09c57f53b46491b7"
+      },
+      "cab": "CAB-c7fb6f6fa5e12c6915469bf220c6cfff",
+      "name": "Selected",
+      "original_sha256": "29a913ba2061a3fbcafbf0de7f7ecd48dc0f055b7b83688b78188d0f1d42eaae",
+      "historical_original_sha256": "29a913ba2061a3fbcafbf0de7f7ecd48dc0f055b7b83688b78188d0f1d42eaae",
+      "previous_sha256": "cc4c01706fbbd7a9bed9fa6f7f01ffc2c050c0909916d85ee553149d6d14a1b3",
+      "meta_sha256": "a148bef64e49daeea8963903d444f95d842f0a87e05c1773e734d908a7b4c304",
+      "reference_bindings": [],
+      "sha256": "cc4c01706fbbd7a9bed9fa6f7f01ffc2c050c0909916d85ee553149d6d14a1b3",
+      "operation": "Retain identical current object and verified GUID reference closure"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/UI/Team/InviteAnimations/Btn_Base_Click-93d34733b2.controller",
+      "type": "AnimatorController",
+      "guid": "c79e076818b2eea0f768a4b48f7a2cbb",
+      "source": {
+        "bundle": "defaultpackage_assets_animation_ui_common.bundle",
+        "bundle_hash": "4984e430653bcfeed7bc1bc96c3d6300",
+        "path_id": "-6001556034672029577",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/4984e430653bcfeed7bc1bc96c3d6300.bundle",
+        "raw_size": 4082,
+        "raw_sha256": "dec7ef797be61b631da8b0a5493221ca1753b0c27548338b09c57f53b46491b7"
+      },
+      "cab": "CAB-c7fb6f6fa5e12c6915469bf220c6cfff",
+      "name": "Btn_Base_Click",
+      "original_sha256": "11147b9d40965317d03fb30843d21eac828243a75e56f24f618349dd7d5be6e0",
+      "historical_original_sha256": "11147b9d40965317d03fb30843d21eac828243a75e56f24f618349dd7d5be6e0",
+      "previous_sha256": "6c207940c5f36687d4bd742ff47352770c13acb9662e2c331412dac16688e384",
+      "meta_sha256": "54af48397f0b4ddc8cb7b61b32b77589705e65c80762b6ab0c13f8333c82aca4",
+      "reference_bindings": [
+        {
+          "guid": "ff54267ee4feb67f35659368991ccb7a",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui_common.bundle",
+            "bundle_hash": "4984e430653bcfeed7bc1bc96c3d6300",
+            "path_id": "4450864898414448759",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/4984e430653bcfeed7bc1bc96c3d6300.bundle",
+            "raw_size": 4082,
+            "raw_sha256": "dec7ef797be61b631da8b0a5493221ca1753b0c27548338b09c57f53b46491b7"
+          },
+          "cab": "CAB-c7fb6f6fa5e12c6915469bf220c6cfff",
+          "original_sha256": "b1521a172458fba3bf28ef087b45a5959fed73b0b9132c462bb5062da3b71f07",
+          "binding": {
+            "kind": "Current installed animation closure",
+            "path": "unity/Assets/Official/World/Map/12/UI/Team/InviteAnimations/Normal-3abc616404.anim"
+          }
+        },
+        {
+          "guid": "f47e092ceff0e0dafd6e73d1d564d22a",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui_common.bundle",
+            "bundle_hash": "4984e430653bcfeed7bc1bc96c3d6300",
+            "path_id": "-7480438013181063049",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/4984e430653bcfeed7bc1bc96c3d6300.bundle",
+            "raw_size": 4082,
+            "raw_sha256": "dec7ef797be61b631da8b0a5493221ca1753b0c27548338b09c57f53b46491b7"
+          },
+          "cab": "CAB-c7fb6f6fa5e12c6915469bf220c6cfff",
+          "original_sha256": "bd2cfada6cc3b52aae6074059fb93f3d07bbb2484fca5a7abe5863247d61597c",
+          "binding": {
+            "kind": "Current installed animation closure",
+            "path": "unity/Assets/Official/World/Map/12/UI/Team/InviteAnimations/Highlighted-49bbd655ed.anim"
+          }
+        },
+        {
+          "guid": "782cb9e961fba86a05ab985b35620b62",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui_common.bundle",
+            "bundle_hash": "4984e430653bcfeed7bc1bc96c3d6300",
+            "path_id": "-4299415247689576329",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/4984e430653bcfeed7bc1bc96c3d6300.bundle",
+            "raw_size": 4082,
+            "raw_sha256": "dec7ef797be61b631da8b0a5493221ca1753b0c27548338b09c57f53b46491b7"
+          },
+          "cab": "CAB-c7fb6f6fa5e12c6915469bf220c6cfff",
+          "original_sha256": "b06163d231d9946d298f04fa95014bd722ea8967fb752d4a611f2b6fea9f5da4",
+          "binding": {
+            "kind": "Current installed animation closure",
+            "path": "unity/Assets/Official/World/Map/12/UI/Team/InviteAnimations/Pressed-60fc043ed1.anim"
+          }
+        },
+        {
+          "guid": "9c688c2e3fbc0702cdb168112cde7b44",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui_common.bundle",
+            "bundle_hash": "4984e430653bcfeed7bc1bc96c3d6300",
+            "path_id": "-510987642694758281",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/4984e430653bcfeed7bc1bc96c3d6300.bundle",
+            "raw_size": 4082,
+            "raw_sha256": "dec7ef797be61b631da8b0a5493221ca1753b0c27548338b09c57f53b46491b7"
+          },
+          "cab": "CAB-c7fb6f6fa5e12c6915469bf220c6cfff",
+          "original_sha256": "29a913ba2061a3fbcafbf0de7f7ecd48dc0f055b7b83688b78188d0f1d42eaae",
+          "binding": {
+            "kind": "Current installed animation closure",
+            "path": "unity/Assets/Official/World/Map/12/UI/Team/InviteAnimations/Selected-b5b376ab29.anim"
+          }
+        },
+        {
+          "guid": "cc1e35a7632c56730ae91db409f8b6bc",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui_common.bundle",
+            "bundle_hash": "4984e430653bcfeed7bc1bc96c3d6300",
+            "path_id": "-3058570119357427593",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/4984e430653bcfeed7bc1bc96c3d6300.bundle",
+            "raw_size": 4082,
+            "raw_sha256": "dec7ef797be61b631da8b0a5493221ca1753b0c27548338b09c57f53b46491b7"
+          },
+          "cab": "CAB-c7fb6f6fa5e12c6915469bf220c6cfff",
+          "original_sha256": "e1b41eacc86057fde63ae1b32f4e70ee1ad91217452325727afa6466edd2a64f",
+          "binding": {
+            "kind": "Current installed animation closure",
+            "path": "unity/Assets/Official/World/Map/12/UI/Team/InviteAnimations/Disabled-de060053fa.anim"
+          }
+        }
+      ],
+      "sha256": "6c207940c5f36687d4bd742ff47352770c13acb9662e2c331412dac16688e384",
+      "operation": "Retain identical current object and verified GUID reference closure"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/UI/Team/InviteAnimations/Highlighted-49bbd655ed.anim",
+      "type": "AnimationClip",
+      "guid": "f47e092ceff0e0dafd6e73d1d564d22a",
+      "source": {
+        "bundle": "defaultpackage_assets_animation_ui_common.bundle",
+        "bundle_hash": "4984e430653bcfeed7bc1bc96c3d6300",
+        "path_id": "-7480438013181063049",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/4984e430653bcfeed7bc1bc96c3d6300.bundle",
+        "raw_size": 4082,
+        "raw_sha256": "dec7ef797be61b631da8b0a5493221ca1753b0c27548338b09c57f53b46491b7"
+      },
+      "cab": "CAB-c7fb6f6fa5e12c6915469bf220c6cfff",
+      "name": "Highlighted",
+      "original_sha256": "bd2cfada6cc3b52aae6074059fb93f3d07bbb2484fca5a7abe5863247d61597c",
+      "historical_original_sha256": "bd2cfada6cc3b52aae6074059fb93f3d07bbb2484fca5a7abe5863247d61597c",
+      "previous_sha256": "11c0bfc0348200c8a9d70e2ab44c681a447bb73e5ecfd20e0ac930e35e80ee07",
+      "meta_sha256": "b958860e3f1ef8971369147adda895cd54217edd274a357d0666de3975b21ac4",
+      "reference_bindings": [],
+      "sha256": "11c0bfc0348200c8a9d70e2ab44c681a447bb73e5ecfd20e0ac930e35e80ee07",
+      "operation": "Retain identical current object and verified GUID reference closure"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/UI/Team/InviteAnimations/Normal-3abc616404.anim",
+      "type": "AnimationClip",
+      "guid": "ff54267ee4feb67f35659368991ccb7a",
+      "source": {
+        "bundle": "defaultpackage_assets_animation_ui_common.bundle",
+        "bundle_hash": "4984e430653bcfeed7bc1bc96c3d6300",
+        "path_id": "4450864898414448759",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/4984e430653bcfeed7bc1bc96c3d6300.bundle",
+        "raw_size": 4082,
+        "raw_sha256": "dec7ef797be61b631da8b0a5493221ca1753b0c27548338b09c57f53b46491b7"
+      },
+      "cab": "CAB-c7fb6f6fa5e12c6915469bf220c6cfff",
+      "name": "Normal",
+      "original_sha256": "b1521a172458fba3bf28ef087b45a5959fed73b0b9132c462bb5062da3b71f07",
+      "historical_original_sha256": "ba857058e3722d722cf1daa0074dd40992385f6dd09926ca7f78e88a00cb48ff",
+      "previous_sha256": "4dd795bea32dfbcfc1e82ead0098f004f2d9ba93010e9022fb2ce328e2187952",
+      "meta_sha256": "b1186477a25a92bb80152aa1b296a5aa754cf8e421d841527c51ba17baa35700",
+      "reference_bindings": [],
+      "conversion": {
+        "path": "unity/Assets/Official/Home/UI/CartWindows/Animation/UI/Common/Normal.anim",
+        "sha256": "db96a079b9aa95d5612005e8fc1b86289269de2e80579726ba28198eb070a79c",
+        "source_receipt": "assets/reference/current-native-animation-assets-source-manifest.json"
+      },
+      "sha256": "db96a079b9aa95d5612005e8fc1b86289269de2e80579726ba28198eb070a79c",
+      "operation": "Replace existing clip from verified current native conversion"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/UI/Team/InviteAnimations/TabBottomBarCell_Off-94b9e4e5d8.anim",
+      "type": "AnimationClip",
+      "guid": "05a031aa32484346869b0349fff91e93",
+      "source": {
+        "bundle": "defaultpackage_assets_animation_ui_public.bundle",
+        "bundle_hash": "86a8b3049ff5f564e28126d62af4141f",
+        "path_id": "-2849171038072524916",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/86a8b3049ff5f564e28126d62af4141f.bundle",
+        "raw_size": 5937,
+        "raw_sha256": "8f50ce82b2098fdbc053b2c1ad855130ae0fc4feb956a0393d010d6667dfa343"
+      },
+      "cab": "CAB-fae735c2ceb3404cfd774705eaa8361e",
+      "name": "TabBottomBarCell_Off",
+      "original_sha256": "79c62b90e247b560b3c801b843052f6eea9fc1732347a35f6c5d614d44bbeddc",
+      "historical_original_sha256": "79c62b90e247b560b3c801b843052f6eea9fc1732347a35f6c5d614d44bbeddc",
+      "previous_sha256": "b035b69c67d41abce0046a1aee012adbd073027acb9b3113ace4b0565a4e0899",
+      "meta_sha256": "ae0d73ccab5e446c515b9c24ab7f244dfea7105a5032dff8537e0de002026c36",
+      "reference_bindings": [
+        {
+          "guid": "f4688fdb7df04437aeb418b961361dc5",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui_public.bundle",
+            "bundle_hash": "86a8b3049ff5f564e28126d62af4141f",
+            "path_id": "7477354737935883349",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/86a8b3049ff5f564e28126d62af4141f.bundle",
+            "raw_size": 5937,
+            "raw_sha256": "8f50ce82b2098fdbc053b2c1ad855130ae0fc4feb956a0393d010d6667dfa343"
+          },
+          "cab": "CAB-fae735c2ceb3404cfd774705eaa8361e",
+          "original_sha256": "a168fcab4cde4ed7c8efc2dee7ca5984616e669b1d266badf061cc8d651be997",
+          "binding": {
+            "kind": "Current SDK script identity",
+            "full_name": "TMPro.TextMeshProUGUI",
+            "assembly": "Unity.TextMeshPro"
+          }
+        },
+        {
+          "guid": "f4688fdb7df04437aeb418b961361dc5",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui_public.bundle",
+            "bundle_hash": "86a8b3049ff5f564e28126d62af4141f",
+            "path_id": "7477354737935883349",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/86a8b3049ff5f564e28126d62af4141f.bundle",
+            "raw_size": 5937,
+            "raw_sha256": "8f50ce82b2098fdbc053b2c1ad855130ae0fc4feb956a0393d010d6667dfa343"
+          },
+          "cab": "CAB-fae735c2ceb3404cfd774705eaa8361e",
+          "original_sha256": "a168fcab4cde4ed7c8efc2dee7ca5984616e669b1d266badf061cc8d651be997",
+          "binding": {
+            "kind": "Current SDK script identity",
+            "full_name": "TMPro.TextMeshProUGUI",
+            "assembly": "Unity.TextMeshPro"
+          }
+        },
+        {
+          "guid": "f4688fdb7df04437aeb418b961361dc5",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui_public.bundle",
+            "bundle_hash": "86a8b3049ff5f564e28126d62af4141f",
+            "path_id": "7477354737935883349",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/86a8b3049ff5f564e28126d62af4141f.bundle",
+            "raw_size": 5937,
+            "raw_sha256": "8f50ce82b2098fdbc053b2c1ad855130ae0fc4feb956a0393d010d6667dfa343"
+          },
+          "cab": "CAB-fae735c2ceb3404cfd774705eaa8361e",
+          "original_sha256": "a168fcab4cde4ed7c8efc2dee7ca5984616e669b1d266badf061cc8d651be997",
+          "binding": {
+            "kind": "Current SDK script identity",
+            "full_name": "TMPro.TextMeshProUGUI",
+            "assembly": "Unity.TextMeshPro"
+          }
+        },
+        {
+          "guid": "fe87c0e1cc204ed48ad3b37840f39efc",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui_public.bundle",
+            "bundle_hash": "86a8b3049ff5f564e28126d62af4141f",
+            "path_id": "350208831926335389",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/86a8b3049ff5f564e28126d62af4141f.bundle",
+            "raw_size": 5937,
+            "raw_sha256": "8f50ce82b2098fdbc053b2c1ad855130ae0fc4feb956a0393d010d6667dfa343"
+          },
+          "cab": "CAB-fae735c2ceb3404cfd774705eaa8361e",
+          "original_sha256": "99675d4fbd7698ff1cc99aa93d8e632769d16ae1a79243473d964cf438e02705",
+          "binding": {
+            "kind": "Current SDK script identity",
+            "full_name": "UnityEngine.UI.Image",
+            "assembly": "UnityEngine.UI"
+          }
+        },
+        {
+          "guid": "fe87c0e1cc204ed48ad3b37840f39efc",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui_public.bundle",
+            "bundle_hash": "86a8b3049ff5f564e28126d62af4141f",
+            "path_id": "350208831926335389",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/86a8b3049ff5f564e28126d62af4141f.bundle",
+            "raw_size": 5937,
+            "raw_sha256": "8f50ce82b2098fdbc053b2c1ad855130ae0fc4feb956a0393d010d6667dfa343"
+          },
+          "cab": "CAB-fae735c2ceb3404cfd774705eaa8361e",
+          "original_sha256": "99675d4fbd7698ff1cc99aa93d8e632769d16ae1a79243473d964cf438e02705",
+          "binding": {
+            "kind": "Current SDK script identity",
+            "full_name": "UnityEngine.UI.Image",
+            "assembly": "UnityEngine.UI"
+          }
+        },
+        {
+          "guid": "fe87c0e1cc204ed48ad3b37840f39efc",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui_public.bundle",
+            "bundle_hash": "86a8b3049ff5f564e28126d62af4141f",
+            "path_id": "350208831926335389",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/86a8b3049ff5f564e28126d62af4141f.bundle",
+            "raw_size": 5937,
+            "raw_sha256": "8f50ce82b2098fdbc053b2c1ad855130ae0fc4feb956a0393d010d6667dfa343"
+          },
+          "cab": "CAB-fae735c2ceb3404cfd774705eaa8361e",
+          "original_sha256": "99675d4fbd7698ff1cc99aa93d8e632769d16ae1a79243473d964cf438e02705",
+          "binding": {
+            "kind": "Current SDK script identity",
+            "full_name": "UnityEngine.UI.Image",
+            "assembly": "UnityEngine.UI"
+          }
+        },
+        {
+          "guid": "fe87c0e1cc204ed48ad3b37840f39efc",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui_public.bundle",
+            "bundle_hash": "86a8b3049ff5f564e28126d62af4141f",
+            "path_id": "350208831926335389",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/86a8b3049ff5f564e28126d62af4141f.bundle",
+            "raw_size": 5937,
+            "raw_sha256": "8f50ce82b2098fdbc053b2c1ad855130ae0fc4feb956a0393d010d6667dfa343"
+          },
+          "cab": "CAB-fae735c2ceb3404cfd774705eaa8361e",
+          "original_sha256": "99675d4fbd7698ff1cc99aa93d8e632769d16ae1a79243473d964cf438e02705",
+          "binding": {
+            "kind": "Current SDK script identity",
+            "full_name": "UnityEngine.UI.Image",
+            "assembly": "UnityEngine.UI"
+          }
+        },
+        {
+          "guid": "fe87c0e1cc204ed48ad3b37840f39efc",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui_public.bundle",
+            "bundle_hash": "86a8b3049ff5f564e28126d62af4141f",
+            "path_id": "350208831926335389",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/86a8b3049ff5f564e28126d62af4141f.bundle",
+            "raw_size": 5937,
+            "raw_sha256": "8f50ce82b2098fdbc053b2c1ad855130ae0fc4feb956a0393d010d6667dfa343"
+          },
+          "cab": "CAB-fae735c2ceb3404cfd774705eaa8361e",
+          "original_sha256": "99675d4fbd7698ff1cc99aa93d8e632769d16ae1a79243473d964cf438e02705",
+          "binding": {
+            "kind": "Current SDK script identity",
+            "full_name": "UnityEngine.UI.Image",
+            "assembly": "UnityEngine.UI"
+          }
+        }
+      ],
+      "sha256": "b035b69c67d41abce0046a1aee012adbd073027acb9b3113ace4b0565a4e0899",
+      "operation": "Retain identical current object and verified GUID reference closure"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/UI/Team/InviteAnimations/TabBottomBarCellController-644bde8bb4.overrideController",
+      "type": "AnimatorOverrideController",
+      "guid": "6e76e4a08dfb1f9f9cf7a4b75bfc64da",
+      "source": {
+        "bundle": "defaultpackage_assets_animation_ui_public.bundle",
+        "bundle_hash": "86a8b3049ff5f564e28126d62af4141f",
+        "path_id": "-4629522505758015844",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/86a8b3049ff5f564e28126d62af4141f.bundle",
+        "raw_size": 5937,
+        "raw_sha256": "8f50ce82b2098fdbc053b2c1ad855130ae0fc4feb956a0393d010d6667dfa343"
+      },
+      "cab": "CAB-fae735c2ceb3404cfd774705eaa8361e",
+      "name": "TabBottomBarCellController",
+      "original_sha256": "1c4c7ce11510a2e9de1e4955564c41a9a872682fce7091d88a1eca16730aa32e",
+      "historical_original_sha256": "1c4c7ce11510a2e9de1e4955564c41a9a872682fce7091d88a1eca16730aa32e",
+      "previous_sha256": "d4963378bceeeae39cb97eb27b42a5c3715074bfa57685aa968cee42235f187e",
+      "meta_sha256": "e53049a122556eec6ddc36d0d194e2cb248f31c6af979535c4d6a8944c3fcfc1",
+      "reference_bindings": [
+        {
+          "guid": "1ea0855b43d128f877d9839827512a17",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui.bundle",
+            "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+            "path_id": "9024401823200431985",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+            "raw_size": 7330,
+            "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+          },
+          "cab": "CAB-acb89e46c0e3f584025132259703b7fd",
+          "original_sha256": "3bd65aabebe6bec190bb0ff71ca049f6e397a1c9c6f7b85a5811b9b02f75d4be",
+          "binding": {
+            "kind": "Current installed animation closure",
+            "path": "unity/Assets/Official/World/Map/12/UI/Team/InviteAnimations/ToggleAnimatorController-33009d8279.controller"
+          }
+        },
+        {
+          "guid": "76c80ea9d71404ff31734cf7f1028d6a",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui.bundle",
+            "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+            "path_id": "2088333010137370481",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+            "raw_size": 7330,
+            "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+          },
+          "cab": "CAB-acb89e46c0e3f584025132259703b7fd",
+          "original_sha256": "86db43cb9db9e8500e773066c23e3d7abf1ff148f848c8441880363cf8be147e",
+          "binding": {
+            "kind": "Current installed animation closure",
+            "path": "unity/Assets/Official/World/Map/12/UI/Team/InviteAnimations/ToggleOff-8169f02949.anim"
+          }
+        },
+        {
+          "guid": "05a031aa32484346869b0349fff91e93",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui_public.bundle",
+            "bundle_hash": "86a8b3049ff5f564e28126d62af4141f",
+            "path_id": "-2849171038072524916",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/86a8b3049ff5f564e28126d62af4141f.bundle",
+            "raw_size": 5937,
+            "raw_sha256": "8f50ce82b2098fdbc053b2c1ad855130ae0fc4feb956a0393d010d6667dfa343"
+          },
+          "cab": "CAB-fae735c2ceb3404cfd774705eaa8361e",
+          "original_sha256": "79c62b90e247b560b3c801b843052f6eea9fc1732347a35f6c5d614d44bbeddc",
+          "binding": {
+            "kind": "Current installed animation closure",
+            "path": "unity/Assets/Official/World/Map/12/UI/Team/InviteAnimations/TabBottomBarCell_Off-94b9e4e5d8.anim"
+          }
+        },
+        {
+          "guid": "77238bc7e6e6c75a3407e9273dba26cb",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui.bundle",
+            "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+            "path_id": "-8893950686705692815",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+            "raw_size": 7330,
+            "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+          },
+          "cab": "CAB-acb89e46c0e3f584025132259703b7fd",
+          "original_sha256": "e899f33df9842f70c52470845e66a119f568b1d08493a44be0928df470a63a47",
+          "binding": {
+            "kind": "Current installed animation closure",
+            "path": "unity/Assets/Official/World/Map/12/UI/Team/InviteAnimations/ToggleOn-20a13e25d4.anim"
+          }
+        },
+        {
+          "guid": "1340d752f996ee19143096d8c0088134",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui_public.bundle",
+            "bundle_hash": "86a8b3049ff5f564e28126d62af4141f",
+            "path_id": "1218550075129455500",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/86a8b3049ff5f564e28126d62af4141f.bundle",
+            "raw_size": 5937,
+            "raw_sha256": "8f50ce82b2098fdbc053b2c1ad855130ae0fc4feb956a0393d010d6667dfa343"
+          },
+          "cab": "CAB-fae735c2ceb3404cfd774705eaa8361e",
+          "original_sha256": "159d5bbb71910a9a38879e63ab5904f7b2cc83cea6709ef995d4202348cc310c",
+          "binding": {
+            "kind": "Current installed animation closure",
+            "path": "unity/Assets/Official/World/Map/12/UI/Team/InviteAnimations/TabBottomBarCell_On-2e3d6c3a44.anim"
+          }
+        }
+      ],
+      "sha256": "d4963378bceeeae39cb97eb27b42a5c3715074bfa57685aa968cee42235f187e",
+      "operation": "Retain identical current object and verified GUID reference closure"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/UI/Team/InviteAnimations/TabBottomBarCell_On-2e3d6c3a44.anim",
+      "type": "AnimationClip",
+      "guid": "1340d752f996ee19143096d8c0088134",
+      "source": {
+        "bundle": "defaultpackage_assets_animation_ui_public.bundle",
+        "bundle_hash": "86a8b3049ff5f564e28126d62af4141f",
+        "path_id": "1218550075129455500",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/86a8b3049ff5f564e28126d62af4141f.bundle",
+        "raw_size": 5937,
+        "raw_sha256": "8f50ce82b2098fdbc053b2c1ad855130ae0fc4feb956a0393d010d6667dfa343"
+      },
+      "cab": "CAB-fae735c2ceb3404cfd774705eaa8361e",
+      "name": "TabBottomBarCell_On",
+      "original_sha256": "159d5bbb71910a9a38879e63ab5904f7b2cc83cea6709ef995d4202348cc310c",
+      "historical_original_sha256": "159d5bbb71910a9a38879e63ab5904f7b2cc83cea6709ef995d4202348cc310c",
+      "previous_sha256": "c43627cbcef1e3da85f98c29cd614b1c56c147186888b1a67b6ae41692b4c3cf",
+      "meta_sha256": "def50be936d68ce79ee1bce2daec6c6a29b62f5f9f74d80ec5cdf86424aa9446",
+      "reference_bindings": [
+        {
+          "guid": "f4688fdb7df04437aeb418b961361dc5",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui_public.bundle",
+            "bundle_hash": "86a8b3049ff5f564e28126d62af4141f",
+            "path_id": "7477354737935883349",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/86a8b3049ff5f564e28126d62af4141f.bundle",
+            "raw_size": 5937,
+            "raw_sha256": "8f50ce82b2098fdbc053b2c1ad855130ae0fc4feb956a0393d010d6667dfa343"
+          },
+          "cab": "CAB-fae735c2ceb3404cfd774705eaa8361e",
+          "original_sha256": "a168fcab4cde4ed7c8efc2dee7ca5984616e669b1d266badf061cc8d651be997",
+          "binding": {
+            "kind": "Current SDK script identity",
+            "full_name": "TMPro.TextMeshProUGUI",
+            "assembly": "Unity.TextMeshPro"
+          }
+        },
+        {
+          "guid": "f4688fdb7df04437aeb418b961361dc5",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui_public.bundle",
+            "bundle_hash": "86a8b3049ff5f564e28126d62af4141f",
+            "path_id": "7477354737935883349",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/86a8b3049ff5f564e28126d62af4141f.bundle",
+            "raw_size": 5937,
+            "raw_sha256": "8f50ce82b2098fdbc053b2c1ad855130ae0fc4feb956a0393d010d6667dfa343"
+          },
+          "cab": "CAB-fae735c2ceb3404cfd774705eaa8361e",
+          "original_sha256": "a168fcab4cde4ed7c8efc2dee7ca5984616e669b1d266badf061cc8d651be997",
+          "binding": {
+            "kind": "Current SDK script identity",
+            "full_name": "TMPro.TextMeshProUGUI",
+            "assembly": "Unity.TextMeshPro"
+          }
+        },
+        {
+          "guid": "f4688fdb7df04437aeb418b961361dc5",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui_public.bundle",
+            "bundle_hash": "86a8b3049ff5f564e28126d62af4141f",
+            "path_id": "7477354737935883349",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/86a8b3049ff5f564e28126d62af4141f.bundle",
+            "raw_size": 5937,
+            "raw_sha256": "8f50ce82b2098fdbc053b2c1ad855130ae0fc4feb956a0393d010d6667dfa343"
+          },
+          "cab": "CAB-fae735c2ceb3404cfd774705eaa8361e",
+          "original_sha256": "a168fcab4cde4ed7c8efc2dee7ca5984616e669b1d266badf061cc8d651be997",
+          "binding": {
+            "kind": "Current SDK script identity",
+            "full_name": "TMPro.TextMeshProUGUI",
+            "assembly": "Unity.TextMeshPro"
+          }
+        },
+        {
+          "guid": "fe87c0e1cc204ed48ad3b37840f39efc",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui_public.bundle",
+            "bundle_hash": "86a8b3049ff5f564e28126d62af4141f",
+            "path_id": "350208831926335389",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/86a8b3049ff5f564e28126d62af4141f.bundle",
+            "raw_size": 5937,
+            "raw_sha256": "8f50ce82b2098fdbc053b2c1ad855130ae0fc4feb956a0393d010d6667dfa343"
+          },
+          "cab": "CAB-fae735c2ceb3404cfd774705eaa8361e",
+          "original_sha256": "99675d4fbd7698ff1cc99aa93d8e632769d16ae1a79243473d964cf438e02705",
+          "binding": {
+            "kind": "Current SDK script identity",
+            "full_name": "UnityEngine.UI.Image",
+            "assembly": "UnityEngine.UI"
+          }
+        },
+        {
+          "guid": "fe87c0e1cc204ed48ad3b37840f39efc",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui_public.bundle",
+            "bundle_hash": "86a8b3049ff5f564e28126d62af4141f",
+            "path_id": "350208831926335389",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/86a8b3049ff5f564e28126d62af4141f.bundle",
+            "raw_size": 5937,
+            "raw_sha256": "8f50ce82b2098fdbc053b2c1ad855130ae0fc4feb956a0393d010d6667dfa343"
+          },
+          "cab": "CAB-fae735c2ceb3404cfd774705eaa8361e",
+          "original_sha256": "99675d4fbd7698ff1cc99aa93d8e632769d16ae1a79243473d964cf438e02705",
+          "binding": {
+            "kind": "Current SDK script identity",
+            "full_name": "UnityEngine.UI.Image",
+            "assembly": "UnityEngine.UI"
+          }
+        },
+        {
+          "guid": "fe87c0e1cc204ed48ad3b37840f39efc",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui_public.bundle",
+            "bundle_hash": "86a8b3049ff5f564e28126d62af4141f",
+            "path_id": "350208831926335389",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/86a8b3049ff5f564e28126d62af4141f.bundle",
+            "raw_size": 5937,
+            "raw_sha256": "8f50ce82b2098fdbc053b2c1ad855130ae0fc4feb956a0393d010d6667dfa343"
+          },
+          "cab": "CAB-fae735c2ceb3404cfd774705eaa8361e",
+          "original_sha256": "99675d4fbd7698ff1cc99aa93d8e632769d16ae1a79243473d964cf438e02705",
+          "binding": {
+            "kind": "Current SDK script identity",
+            "full_name": "UnityEngine.UI.Image",
+            "assembly": "UnityEngine.UI"
+          }
+        },
+        {
+          "guid": "fe87c0e1cc204ed48ad3b37840f39efc",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui_public.bundle",
+            "bundle_hash": "86a8b3049ff5f564e28126d62af4141f",
+            "path_id": "350208831926335389",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/86a8b3049ff5f564e28126d62af4141f.bundle",
+            "raw_size": 5937,
+            "raw_sha256": "8f50ce82b2098fdbc053b2c1ad855130ae0fc4feb956a0393d010d6667dfa343"
+          },
+          "cab": "CAB-fae735c2ceb3404cfd774705eaa8361e",
+          "original_sha256": "99675d4fbd7698ff1cc99aa93d8e632769d16ae1a79243473d964cf438e02705",
+          "binding": {
+            "kind": "Current SDK script identity",
+            "full_name": "UnityEngine.UI.Image",
+            "assembly": "UnityEngine.UI"
+          }
+        },
+        {
+          "guid": "fe87c0e1cc204ed48ad3b37840f39efc",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui_public.bundle",
+            "bundle_hash": "86a8b3049ff5f564e28126d62af4141f",
+            "path_id": "350208831926335389",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/86a8b3049ff5f564e28126d62af4141f.bundle",
+            "raw_size": 5937,
+            "raw_sha256": "8f50ce82b2098fdbc053b2c1ad855130ae0fc4feb956a0393d010d6667dfa343"
+          },
+          "cab": "CAB-fae735c2ceb3404cfd774705eaa8361e",
+          "original_sha256": "99675d4fbd7698ff1cc99aa93d8e632769d16ae1a79243473d964cf438e02705",
+          "binding": {
+            "kind": "Current SDK script identity",
+            "full_name": "UnityEngine.UI.Image",
+            "assembly": "UnityEngine.UI"
+          }
+        }
+      ],
+      "sha256": "c43627cbcef1e3da85f98c29cd614b1c56c147186888b1a67b6ae41692b4c3cf",
+      "operation": "Retain identical current object and verified GUID reference closure"
+    }
+  ],
+  "operation": "Refresh only the previously installed invitation animation/controller closure, preserving serialized formats, paths, GUIDs and metadata. Prefer current online objects to retained APK counterparts. Other invitation prefab resources keep their own receipts.",
+  "lookup_coverage": {
+    "current_default_package_bundles": 23186,
+    "selected_objects": 18,
+    "missing": 0,
+    "errors": 0
+  }
+}

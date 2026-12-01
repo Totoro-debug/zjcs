@@ -54,6 +54,8 @@
 
 [既有原生动画的当前来源](current-native-animation-assets-source-manifest.json)核对完整官方对象及本地引用，变化片段仅导出已有对象并保留序列化版本、名称、GUID 和路径。场景内编号重排须仅调整已解析引用即可重建完整历史对象哈希，并记录当前引用身份。曲线路径由当前 Animator、控制器到该片段的实际引用及子层级的 CRC32 对应关系恢复；SDK 脚本和已声明的项目脚本分别核对类型与 GUID，其他依赖继续单独迁移。
 
+[山之国邀请动画](official-map/current-map12-invite-animation-source-manifest.json)另按既有选择保留完整控制器与片段引用，变化片段复用已迁移的相同当前官方对象；不扩展邀请界面的资源选择。
+
 [泽之国相同骨骼文本](official-map/current-map13-identical-skeleton-texts-source-manifest.json)同时核对当前 TextAsset 完整原始字节和实际文本载荷，分段动画另核对当前资源 GUID、路径及容器对象。已有解码骨骼须与当前完整输入的解码结果一致；变化的 NPC 数据及其派生输出不纳入该绑定。
 
 [共用 NPC 骨骼数据](official-map/current-shared-npc-skeleton-data-source-manifest.json)替换既有原始、解码、图集和本地数据包，按当前懒加载表、资源 GUID 及字符串表读取已选分段动画。包格式、元数据及本地加载键保持一致，源目录与运行目录同步；未使用的新增分段文件不转换。数据目录显式区分当前骨骼来源和仍沿原凭据维护的渲染器、预制体绑定。

@@ -16,6 +16,8 @@
 
 既有共用 NPC 骨骼、图集文本和本地数据包采用[当前 NPC 数据来源](../../assets/reference/official-map/current-shared-npc-skeleton-data-source-manifest.json)，保留原数据包格式、GUID 和加载路径。分段动画按当前字符串表解码，仅转换已有选择范围；渲染器与预制体绑定继续保留各自来源身份。
 
+既有邀请界面动画、控制器和覆盖控制器按[当前动画来源](../../assets/reference/official-map/current-map12-invite-animation-source-manifest.json)同步；保留原序列化格式、GUID、路径及依赖绑定，仅替换内容变化的已有片段。
+
 ## 自定义实现
 
 - 私图战斗建筑等级取地区等级加放置偏移，未显式阶位继承地区；怪物沿原公式及阵型偏移计算。固定宝箱相对等级及阶位同样沿地区配置。
