@@ -50,7 +50,7 @@ def first_argument(text):
 
 
 def diagnostics(text):
-    pattern = re.compile(r'(?P<indent>[\t ]+)(?:GLoggerErrorInterpolatedStringHandler )?message = new GLoggerErrorInterpolatedStringHandler\([^\n]+\);\s*if \(enabled\)\s*\{(?P<body>.*?)\}\s*Log.Error\(ref message, [^\n]+\);', re.S)
+    pattern = re.compile(r'(?P<indent>[\t ]+)(?:GLogger(?:Error|Warn)InterpolatedStringHandler )?message = new GLogger(?P<level>Error|Warn)InterpolatedStringHandler\([^\n]+\);\s*if \(enabled\)\s*\{(?P<body>.*?)\}\s*Log.(?P=level)\(ref message, [^\n]+\);', re.S)
 
     def convert(match):
         parts = []
@@ -62,7 +62,7 @@ def diagnostics(text):
             if found is None:
                 raise ValueError('Review the original task diagnostic: ' + line)
             parts.append(found[2] if found[1] == 'Literal' else first_argument(found[2]))
-        return match['indent'] + 'Debug.LogError(string.Concat(new object[] { ' + ', '.join(parts) + ' }));'
+        return match['indent'] + 'Debug.Log' + ('Warning' if match['level'] == 'Warn' else 'Error') + '(string.Concat(new object[] { ' + ', '.join(parts) + ' }));'
 
     result = pattern.sub(convert, text)
     result = re.sub(r'^\s*GLoggerErrorInterpolatedStringHandler message;\n', '\n', result, flags=re.M)

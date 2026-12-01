@@ -82,7 +82,7 @@ public sealed class TaskPanelListProbe : MonoBehaviour, ITaskPartialList
     public void Clear() { ActiveWhenCleared = gameObject.activeInHierarchy; Clears++; }
 }
 
-public sealed class HomeTaskPanelValidationDriver : MonoBehaviour
+public sealed partial class HomeTaskPanelValidationDriver : MonoBehaviour
 {
     sealed class Player : IHomeTaskPlayer
     {
@@ -277,5 +277,7 @@ public sealed class HomeTaskPanelValidationDriver : MonoBehaviour
         root.SetActive(false); subscription.Dispose(); Object.Destroy(root); Object.Destroy(system.gameObject);
         yield return null;
         Require(services.Events.Listeners == 0, "Destroying the tested controller leaves no player event listeners");
+        var lists = CheckLists();
+        while (lists.MoveNext()) yield return lists.Current;
     }
 }
