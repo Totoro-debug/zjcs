@@ -28,6 +28,7 @@ namespace Zjcs.Offline.HomeHudUI
         readonly Dictionary<int, JObject> levelNumbers;
         readonly KeyValuePair<int, int>[] weights;
         readonly JObject settings;
+        readonly Dictionary<string, string> texts;
         public IReadOnlyList<TaskConfig> Tasks { get; }
         public int InitialCompleteCount => (int)settings["DelegateTaskInitCompleteCount"];
         public int RefreshCount => (int)settings["DelegateTaskRefreshCount"];
@@ -47,6 +48,10 @@ namespace Zjcs.Offline.HomeHudUI
                     throw new FormatException("Review the original delegate instance policy: " + row["ClassId"]);
             Tasks = Array.AsReadOnly(rows.Select(row => new TaskConfig(row)).ToArray());
             tasks = Tasks.ToDictionary(row => row.ClassId);
+            texts = ((JArray)data["texts"]).Cast<JObject>().ToDictionary(row => (string)row["key"], row => (string)row["text"]);
+            foreach (var task in Tasks)
+                if (!texts.ContainsKey(task.TitleKey) || !texts.ContainsKey(task.ProgressKey))
+                    throw new FormatException("Original delegate title or progress text is missing: " + task.ClassId);
             conditions = ((JArray)data["conditions"]).Cast<JObject>().ToDictionary(row => (int)row["ClassId"]);
             var rewardRows = ((JArray)data["rewardRules"]).Cast<JObject>().ToArray();
             if (rewardRows.GroupBy(row => ((int)row["Id"], (int)row["Order"])).Any(group => group.Count() != 1))
@@ -69,6 +74,7 @@ namespace Zjcs.Offline.HomeHudUI
             => Array.AsReadOnly(rewards[id].Select(row => (JObject)row.DeepClone()).ToArray());
         public JObject CopyLevelNumber(int id) => (JObject)levelNumbers[id].DeepClone();
         public JObject CopySettings() => (JObject)settings.DeepClone();
+        public string Text(string key) => texts[key];
 
         // Confirmed local policy: filter each group by real acquisition
         // conditions, choose the group by its original weight, then choose an

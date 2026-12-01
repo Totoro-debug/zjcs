@@ -22,6 +22,8 @@ public static class DelegateCheck
         ["manifest"] = "911_156995", ["tasks"] = new JArray(Task(10, 5), Task(11, 5, false), Task(12, 5), Task(20, 7)),
         ["conditions"] = new JArray(new JObject { ["ClassId"] = 1, ["Condition"] = new JObject { ["_type"] = "NoneCondition" } }),
         ["rewardRules"] = new JArray(), ["levelNumbers"] = new JArray(),
+        ["texts"] = new JArray(new[] { 10, 11, 12, 20 }.SelectMany(id => new[] { "title", "progress" }
+            .Select(suffix => new JObject { ["key"] = $"task_{id}_{suffix}", ["text"] = "Original " + suffix }))),
         ["taskSettings"] = new JObject {
             ["DelegateTaskInitCompleteCount"] = 4, ["DelegateTaskRefreshCount"] = 10,
             ["DelegateTaskMaxCount"] = 100, ["DelegateTaskAddCountItemId"] = 117,
@@ -64,6 +66,13 @@ public static class DelegateCheck
         var selectedActual = actual.Draw(row => JToken.DeepEquals(row, original["AcquestCondition"]), _ => 0);
         Require(selectedActual != null, "Original composite acquisition callback reaches a configured weighted group");
         Require(actual.CopyLevelNumber(6)["Nums"].Any(), "Original reward subrank scaling is retained");
+        var expectedTexts = ((JArray)raw["texts"]).Cast<JObject>()
+            .ToDictionary(row => (string)row["key"], row => (string)row["text"]);
+        Require(actual.Tasks.All(task => actual.Text(task.TitleKey) == expectedTexts[task.TitleKey]
+                && actual.Text(task.ProgressKey) == expectedTexts[task.ProgressKey]),
+            "Every original delegate title and progress description retains its official text");
+        invalid = Fixture(); ((JArray)invalid["texts"]).RemoveAt(0);
+        Throws<FormatException>(() => OfflineHomeDelegateTaskData.Load(invalid.ToString()));
         Console.WriteLine("HOME_DELEGATE_TASK_DATA_RUNTIME_PASSED " + checks);
         return 0;
     }

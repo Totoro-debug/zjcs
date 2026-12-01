@@ -12,6 +12,7 @@ import re
 from official_apk import Apk, ROOT
 from official_tables import Constructors
 from prepare_home_income_item_details import encode, write_generated
+from prepare_home_mainline_task_data import read_texts
 
 OUTPUT = ROOT / 'unity/Assets/Game/Resources/Home/home-delegate-task-data.json'
 RECEIPT = ROOT / 'assets/reference/home-delegate-task-data-source-manifest.json'
@@ -119,6 +120,16 @@ def build():
             raise ValueError('The selected source has no delegate definitions')
         data = dependencies(tasks, tables['conditions'], tables['reward_rule'], tables['level_number'])
         data.update(manifest=apk.version, taskSettings=tables['game_settings']['TaskSettings'])
+        keys = {f'task_{row["ClassId"]}_{suffix}' for row in tasks for suffix in ('title', 'progress')}
+        texts, language = {}, {}
+        for name in ('wwisebnk_assets_launch_config_binary_language_zh_cn_text_g_bytes.rawfile',
+                     'wwisebnk_assets_config_binary_language_zh_cn_text_g_bytes.rawfile'):
+            verified = apk.reader.read('WwiseBnk', name)
+            texts.update(read_texts(verified.data, keys))
+            language[name] = dict(source=dict(verified.provenance), payload_sha256=digest(verified.data))
+        if keys - texts.keys():
+            raise ValueError('Original delegate text is absent: ' + repr(sorted(keys - texts.keys())[:12]))
+        data['texts'] = [dict(key=key, text=value) for key, value in sorted(texts.items())]
         sources = []
         for name, text in constructors.sources.items():
             if not text:
@@ -128,7 +139,7 @@ def build():
                 path = constructors.source_root.parent / 'Common.LubanGen' / (name + '.cs')
             sources.append(path)
         sources.extend(code / 'common-source/Common' / name for name in (
-            'TaskInfoParser.cs', 'RewardRuleInfoParser.cs', 'LevelNumberParser.cs'))
+            'TaskInfoParser.cs', 'TaskInfoUtils.cs', 'LanguageUtils.cs', 'RewardRuleInfoParser.cs', 'LevelNumberParser.cs'))
         provenance = apk.source.verify_code_files(sources)
         metadata = code / 'global-metadata.dat'
         code_receipt = json.loads((apk.source.prepared_path / 'code-manifest.json').read_bytes())
@@ -139,7 +150,7 @@ def build():
             provenance[path.relative_to(ROOT).as_posix()] = digest(path.read_bytes())
         raw = encode(data)
         receipt = dict(manifest=apk.version, apk_sha256=apk.source.apk_sha256,
-                       tables=proofs, inputs=provenance,
+                       tables=proofs, language=language, inputs=provenance,
                        output=dict(path=OUTPUT.relative_to(ROOT).as_posix(), sha256=digest(raw)),
                        scope='Original delegate definitions, acquisition condition closure and reward scaling only. '
                              'Native UI, instance transactions, refresh, progress and claiming remain separate runtime work.')
