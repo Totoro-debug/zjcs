@@ -239,6 +239,46 @@
     {
       "path": "unity/Assets/Game/Runtime/Official/WorldUI/NoDrawingRayCast.cs.meta",
       "sha256": "5e7d19cee4ab59b784b51609205c2de4b78365584e30f1b8128de85bf5aab8e4"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/HomeSceneUiControls/CustomRenderer.cs",
+      "sha256": "d733b70c798148a379a86cca0859289958348b540fbb414270725647a213560a"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/HomeSceneUiControls/CustomRenderer.cs.meta",
+      "sha256": "9ae230d5953cfa72a36e70bb951a184eb1283501ee0843351fdac045bd00c18c"
+    },
+    {
+      "path": "unity/Packages/com.unity.render-pipelines.universal/Runtime/2D/Light2D.cs",
+      "sha256": "1966f8a479ee69de48df5b11dc54547c51064556b4da74d5a10bb68415586225"
+    },
+    {
+      "path": "unity/Packages/com.unity.render-pipelines.universal/Runtime/2D/Light2D.cs.meta",
+      "sha256": "440e36c8e494f83334d5f61e05043843cab2ad81c77148980d572c2a25af359e"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/HomeSceneUiControls/SpriteRendererGroup.cs",
+      "sha256": "43543403f448eede5c3a1b73ac20e25f2af1300fd6e2e33064e271979144e671"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/HomeSceneUiControls/SpriteRendererGroup.cs.meta",
+      "sha256": "ef3afc7c03d8131389f39acd0d35f40fd5592c4d64f1fbc302b710f2405503f6"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WorldUI/WorldSafeArea.cs",
+      "sha256": "fff828a38a243dd049c4837211f8f8e43cebfa0c33b241e2aa6af38f6a554f05"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WorldUI/WorldSafeArea.cs.meta",
+      "sha256": "9932fda5602ab090b04d88b8ab7881a3f4fdb998a5dbc738888d5c373a18bf8b"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/BattleRoundUI/SpriteRendererCanvas.cs",
+      "sha256": "533089b2b656bb1d954fcc3a0b5c25473a2cb8e77eb7b193e32f4ad09f0b6003"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/BattleRoundUI/SpriteRendererCanvas.cs.meta",
+      "sha256": "a8baf2ddbb646be6cf3d0721c0cbf6beca30f0d2686540557fbb3ba6edb6a021"
     }
   ],
   "generators": [
@@ -260,7 +300,7 @@
     },
     {
       "path": "scripts/bind_current_animation_references.py",
-      "sha256": "b201f151f657e0dc6cbf4f3f19925253396d7ef1fdf31725e323a15d06359733"
+      "sha256": "ddc0ceffb41ae0e97c88f3156476e669a444f28cd2b1f4200c86708c4bd4b334"
     }
   ],
   "selection_sha256": "597d0249f41aac75b4ce95fb00dd04d77eaba22ef6375fd55678658b6914f1f3",
@@ -14832,11 +14872,13 @@
         }
       ],
       "operation": "Retain full current original bytes with verified declared native GUID/script reference identities"
-    }
-  ],
-  "pending": [
+    },
     {
       "path": "unity/Assets/Official/Home/BackdropNative/AnimationClip/Back_Cloud_Common.anim",
+      "previous_sha256": "b20e018435360227bbb41b4872b0da56853de314dccdc36b936375550bd5c3af",
+      "sha256": "b20e018435360227bbb41b4872b0da56853de314dccdc36b936375550bd5c3af",
+      "meta_sha256": "90ea6b847660dbc5fae74185b223d04f553255a54a0bca4d08b602b410287794",
+      "type": "AnimationClip",
       "source": {
         "bundle": "defaultpackage_assets_prefabs_home_dynamic_theme_background.bundle",
         "bundle_hash": "14e2ccb153ff3ce65b6ebd5a3ee7493c",
@@ -14847,42 +14889,81 @@
         "bundle_size": 6385221,
         "bundle_sha256": "56fa2f58370867bfc29b4d00170ccbe3c460e062d8ac13b6c05a651c4d12940a"
       },
-      "reason": "Bind current non-null animation dependencies separately"
-    },
-    {
-      "path": "unity/Assets/Official/Home/EnvironmentNative/AnimationClip/Day_Common.anim",
-      "source": {
-        "bundle": "defaultpackage_assets_scenes_main.bundle",
-        "bundle_hash": "3e14d3e22d0761d950555642bfa131c3",
-        "path_id": "181",
-        "origin": "apk_zip",
-        "manifest": "884_156692",
-        "apk_manifest": "881_156673",
-        "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
-        "apk_entry": "assets/yoo/DefaultPackage/3e14d3e22d0761d950555642bfa131c3.bundle",
-        "raw_size": 247249,
-        "raw_sha256": "c08d26af6aebe7b99492ab9cbc3529dfe9a702eeb42c2738c1bc5acc4a2d3925"
-      },
-      "reason": "Recover current scene-local object identity"
-    },
-    {
-      "path": "unity/Assets/Official/Home/EnvironmentNative/AnimationClip/Night_Common.anim",
-      "source": {
-        "bundle": "defaultpackage_assets_scenes_main.bundle",
-        "bundle_hash": "3e14d3e22d0761d950555642bfa131c3",
-        "path_id": "180",
-        "origin": "apk_zip",
-        "manifest": "884_156692",
-        "apk_manifest": "881_156673",
-        "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
-        "apk_entry": "assets/yoo/DefaultPackage/3e14d3e22d0761d950555642bfa131c3.bundle",
-        "raw_size": 247249,
-        "raw_sha256": "c08d26af6aebe7b99492ab9cbc3529dfe9a702eeb42c2738c1bc5acc4a2d3925"
-      },
-      "reason": "Recover current scene-local object identity"
+      "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d",
+      "name": "Back_Cloud_Common",
+      "original_sha256": "92d993f4a461ce0a2ef56f8e900664699da81981c7a0efd1c6bb72aba3e25e7f",
+      "historical_original_sha256": "92d993f4a461ce0a2ef56f8e900664699da81981c7a0efd1c6bb72aba3e25e7f",
+      "historical_receipt": "assets/reference/home-backdrop-native-source-manifest.json",
+      "reference_bindings": [
+        {
+          "guid": "0326d0d1542696f6a6b763ef72ceacbf",
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_home_dynamic_theme_background.bundle",
+            "bundle_hash": "14e2ccb153ff3ce65b6ebd5a3ee7493c",
+            "path_id": "7551203798804326696",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/14e2ccb153ff3ce65b6ebd5a3ee7493c.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 6385221,
+            "bundle_sha256": "56fa2f58370867bfc29b4d00170ccbe3c460e062d8ac13b6c05a651c4d12940a"
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d",
+          "original_sha256": "2229767b3ba53fb751b14425c2a98935f4b1345b3626e97b1e10d231e03a306b",
+          "binding": {
+            "kind": "Explicit existing native script binding",
+            "original_type": "CustomRenderer",
+            "declared_type": "CustomRenderer"
+          }
+        },
+        {
+          "guid": "073797afb82c5a1438f328866b10b3f0",
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_home_dynamic_theme_background.bundle",
+            "bundle_hash": "14e2ccb153ff3ce65b6ebd5a3ee7493c",
+            "path_id": "-9183979003112163416",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/14e2ccb153ff3ce65b6ebd5a3ee7493c.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 6385221,
+            "bundle_sha256": "56fa2f58370867bfc29b4d00170ccbe3c460e062d8ac13b6c05a651c4d12940a"
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d",
+          "original_sha256": "ffd9e4bb582a2ca3b30b029109b9fa7cfaab5a604913a710a74a1bd5914639b6",
+          "binding": {
+            "kind": "Explicit existing native script binding",
+            "original_type": "UnityEngine.Rendering.Universal.Light2D",
+            "declared_type": "UnityEngine.Rendering.Universal.Light2D"
+          }
+        },
+        {
+          "guid": "949b626c23e73225fb795ffa6d6ebb95",
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_home_dynamic_theme_background.bundle",
+            "bundle_hash": "14e2ccb153ff3ce65b6ebd5a3ee7493c",
+            "path_id": "5034222661188679",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/14e2ccb153ff3ce65b6ebd5a3ee7493c.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 6385221,
+            "bundle_sha256": "56fa2f58370867bfc29b4d00170ccbe3c460e062d8ac13b6c05a651c4d12940a"
+          },
+          "cab": "CAB-6d650071462b1a12abf0b0d737df3e4d",
+          "original_sha256": "a1da6cc6b894ec375b384534b6d678580d2a27cd2ea91165412cbc82fad24c75",
+          "binding": {
+            "kind": "Explicit existing native script binding",
+            "original_type": "SpriteRendererGroup",
+            "declared_type": "SpriteRendererGroup"
+          }
+        }
+      ],
+      "operation": "Retain full current original bytes with verified declared native GUID/script reference identities"
     },
     {
       "path": "unity/Assets/Official/Partners/UI/Achievements/Prefabs/UI/Achievement/AchievementPanelBase_In.anim",
+      "previous_sha256": "d612442e902e47844f9644db2f9174b3886c2b4049830fc8a580c32e95bec4cc",
+      "sha256": "d612442e902e47844f9644db2f9174b3886c2b4049830fc8a580c32e95bec4cc",
+      "meta_sha256": "b870a2ab2d11ff923a1f5e3185544d380af26c23d55aa30be1219a246632e0b9",
+      "type": "AnimationClip",
       "source": {
         "bundle": "defaultpackage_share_8932604213846e1ffd8477c59186fafe.bundle",
         "bundle_hash": "aa02b9c08fe06b6a7947b75bb8f8a7aa",
@@ -14895,10 +14976,47 @@
         "raw_size": 852,
         "raw_sha256": "d0458fdc39780a793fe0855c650d796515f7002588f3105d7ace63b376ad0426"
       },
-      "reason": "Bind current non-null animation dependencies separately"
+      "cab": "CAB-0bcc9d52b678ceca7e30bb90ba38582f",
+      "name": "AchievementPanelBase_In",
+      "original_sha256": "361c7795ee135460291c7ac4bb33506806e8716a70d1408a182fc49e1666613e",
+      "historical_original_sha256": "361c7795ee135460291c7ac4bb33506806e8716a70d1408a182fc49e1666613e",
+      "historical_receipt": "assets/reference/partner-detail-window-native-source-manifest.json",
+      "reference_bindings": [
+        {
+          "guid": "c2d0088124f9085b5533afccb0f57c20",
+          "source": {
+            "bundle": "defaultpackage_share_8932604213846e1ffd8477c59186fafe.bundle",
+            "bundle_hash": "aa02b9c08fe06b6a7947b75bb8f8a7aa",
+            "path_id": "8836438698230943202",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/aa02b9c08fe06b6a7947b75bb8f8a7aa.bundle",
+            "raw_size": 852,
+            "raw_sha256": "d0458fdc39780a793fe0855c650d796515f7002588f3105d7ace63b376ad0426"
+          },
+          "cab": "CAB-0bcc9d52b678ceca7e30bb90ba38582f",
+          "original_sha256": "d88c780c4984ca6eeca4801e0377b5ea18d277ab4d8a0b2d703c5af675f7a8a3",
+          "binding": {
+            "kind": "Declared native script GUID with Unity Behaviour enabled binding",
+            "original_type": "SafeArea",
+            "declared_type": "SafeArea",
+            "inherited_properties": [
+              "m_Enabled"
+            ],
+            "historical_script_sha256": "c1830ecf97ec03faa73750c501ffc29f461fc9dd465387053e67e2104d0040e9"
+          }
+        }
+      ],
+      "operation": "Retain full current original bytes with verified declared native GUID/script reference identities"
     },
     {
       "path": "unity/Assets/Official/Combat/DamageUI/Animation/UI/Game/DamageFloatEffectScene/GameCanvas_FlyText_Block_Scene.anim",
+      "previous_sha256": "1e9253adee5834841203a55e092bf5eb260bcfacdeb0f4db76bfecee18900b20",
+      "sha256": "1e9253adee5834841203a55e092bf5eb260bcfacdeb0f4db76bfecee18900b20",
+      "meta_sha256": "f8008aa745a4b0d354889ee2cfb921f5b998c1d6d6a36b0607f062535ec9cffe",
+      "type": "AnimationClip",
       "source": {
         "bundle": "defaultpackage_assets_animation_ui_game_damagefloateffectscene.bundle",
         "bundle_hash": "0f8870a0854bc115a5325fbd9fc9f154",
@@ -14911,10 +15029,65 @@
         "raw_size": 5647,
         "raw_sha256": "8408f7071649cb2c0c145396735ce00b2118e49806c80c91e91b82c9272e8661"
       },
-      "reason": "Bind current non-null animation dependencies separately"
+      "cab": "CAB-f2db309a63d34d6bce9fc7b05a05fd42",
+      "name": "GameCanvas_FlyText_Block_Scene",
+      "original_sha256": "39093bffce8ab869acc41a75120b9272795157708a65ab7c94d7c41a91f7d6ad",
+      "historical_original_sha256": "39093bffce8ab869acc41a75120b9272795157708a65ab7c94d7c41a91f7d6ad",
+      "historical_receipt": "assets/reference/battle-hud/damage-ui-native-source-manifest.json",
+      "reference_bindings": [
+        {
+          "guid": "9541d86e2fd84c1d9990edf0852d74ab",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui_game_damagefloateffectscene.bundle",
+            "bundle_hash": "0f8870a0854bc115a5325fbd9fc9f154",
+            "path_id": "6627610752530350053",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/0f8870a0854bc115a5325fbd9fc9f154.bundle",
+            "raw_size": 5647,
+            "raw_sha256": "8408f7071649cb2c0c145396735ce00b2118e49806c80c91e91b82c9272e8661"
+          },
+          "cab": "CAB-f2db309a63d34d6bce9fc7b05a05fd42",
+          "original_sha256": "85b73fa89afb7907d2214c030cefcaed9987d2692462ce584a3d385f71d4a8e5",
+          "binding": {
+            "kind": "Explicit existing native script binding",
+            "original_type": "TMPro.TextMeshPro",
+            "declared_type": "TMPro.TextMeshPro"
+          }
+        },
+        {
+          "guid": "caa8508cb498b20c57448853928d36ca",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui_game_damagefloateffectscene.bundle",
+            "bundle_hash": "0f8870a0854bc115a5325fbd9fc9f154",
+            "path_id": "7650439078503098955",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/0f8870a0854bc115a5325fbd9fc9f154.bundle",
+            "raw_size": 5647,
+            "raw_sha256": "8408f7071649cb2c0c145396735ce00b2118e49806c80c91e91b82c9272e8661"
+          },
+          "cab": "CAB-f2db309a63d34d6bce9fc7b05a05fd42",
+          "original_sha256": "14132bcf67d73ba4ff66162938cae0a31210446c43f47bf7869fff75f68167bd",
+          "binding": {
+            "kind": "Explicit existing native script binding",
+            "original_type": "SpriteRendererCanvas",
+            "declared_type": "SpriteRendererCanvas"
+          }
+        }
+      ],
+      "operation": "Retain full current original bytes with verified declared native GUID/script reference identities"
     },
     {
       "path": "unity/Assets/Official/Combat/DamageUI/Animation/UI/Game/DamageFloatEffectScene/GameCanvas_FlyText_Crit_Combine_Scene.anim",
+      "previous_sha256": "144a0d27a077e2b85558cd419cccc93f9c3ea9c3c4aaa6c7c2232203b3476e4f",
+      "sha256": "144a0d27a077e2b85558cd419cccc93f9c3ea9c3c4aaa6c7c2232203b3476e4f",
+      "meta_sha256": "808a9ba86215bd0dbc6557192540fa876dfacd1e98d722f7fc62966c42ff0033",
+      "type": "AnimationClip",
       "source": {
         "bundle": "defaultpackage_assets_animation_ui_game_damagefloateffectscene.bundle",
         "bundle_hash": "0f8870a0854bc115a5325fbd9fc9f154",
@@ -14927,10 +15100,65 @@
         "raw_size": 5647,
         "raw_sha256": "8408f7071649cb2c0c145396735ce00b2118e49806c80c91e91b82c9272e8661"
       },
-      "reason": "Bind current non-null animation dependencies separately"
+      "cab": "CAB-f2db309a63d34d6bce9fc7b05a05fd42",
+      "name": "GameCanvas_FlyText_Crit_Combine_Scene",
+      "original_sha256": "10c456c7af8e0cc683e18a485462cbb436699f8f2e6476d771f870bd3355b37a",
+      "historical_original_sha256": "10c456c7af8e0cc683e18a485462cbb436699f8f2e6476d771f870bd3355b37a",
+      "historical_receipt": "assets/reference/battle-hud/damage-ui-native-source-manifest.json",
+      "reference_bindings": [
+        {
+          "guid": "caa8508cb498b20c57448853928d36ca",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui_game_damagefloateffectscene.bundle",
+            "bundle_hash": "0f8870a0854bc115a5325fbd9fc9f154",
+            "path_id": "7650439078503098955",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/0f8870a0854bc115a5325fbd9fc9f154.bundle",
+            "raw_size": 5647,
+            "raw_sha256": "8408f7071649cb2c0c145396735ce00b2118e49806c80c91e91b82c9272e8661"
+          },
+          "cab": "CAB-f2db309a63d34d6bce9fc7b05a05fd42",
+          "original_sha256": "14132bcf67d73ba4ff66162938cae0a31210446c43f47bf7869fff75f68167bd",
+          "binding": {
+            "kind": "Explicit existing native script binding",
+            "original_type": "SpriteRendererCanvas",
+            "declared_type": "SpriteRendererCanvas"
+          }
+        },
+        {
+          "guid": "9541d86e2fd84c1d9990edf0852d74ab",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui_game_damagefloateffectscene.bundle",
+            "bundle_hash": "0f8870a0854bc115a5325fbd9fc9f154",
+            "path_id": "6627610752530350053",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/0f8870a0854bc115a5325fbd9fc9f154.bundle",
+            "raw_size": 5647,
+            "raw_sha256": "8408f7071649cb2c0c145396735ce00b2118e49806c80c91e91b82c9272e8661"
+          },
+          "cab": "CAB-f2db309a63d34d6bce9fc7b05a05fd42",
+          "original_sha256": "85b73fa89afb7907d2214c030cefcaed9987d2692462ce584a3d385f71d4a8e5",
+          "binding": {
+            "kind": "Explicit existing native script binding",
+            "original_type": "TMPro.TextMeshPro",
+            "declared_type": "TMPro.TextMeshPro"
+          }
+        }
+      ],
+      "operation": "Retain full current original bytes with verified declared native GUID/script reference identities"
     },
     {
       "path": "unity/Assets/Official/Combat/DamageUI/Animation/UI/Game/DamageFloatEffectScene/GameCanvas_FlyText_Normal_Scene.anim",
+      "previous_sha256": "6a54c0273d0bb60d7ee6af48571fc80a6b3424109f3fb417b67bd9bdcd4f1c8a",
+      "sha256": "6a54c0273d0bb60d7ee6af48571fc80a6b3424109f3fb417b67bd9bdcd4f1c8a",
+      "meta_sha256": "10a2418203c02f7c5031116cc161a7e79eb296c500fed5ed1bf90dc9f6c40620",
+      "type": "AnimationClip",
       "source": {
         "bundle": "defaultpackage_assets_animation_ui_game_damagefloateffectscene.bundle",
         "bundle_hash": "0f8870a0854bc115a5325fbd9fc9f154",
@@ -14943,10 +15171,65 @@
         "raw_size": 5647,
         "raw_sha256": "8408f7071649cb2c0c145396735ce00b2118e49806c80c91e91b82c9272e8661"
       },
-      "reason": "Bind current non-null animation dependencies separately"
+      "cab": "CAB-f2db309a63d34d6bce9fc7b05a05fd42",
+      "name": "GameCanvas_FlyText_Normal_Scene",
+      "original_sha256": "fd63905f29b98a2d6deb453afc918df4e4340391103fb7d3e1aa65849adfc227",
+      "historical_original_sha256": "fd63905f29b98a2d6deb453afc918df4e4340391103fb7d3e1aa65849adfc227",
+      "historical_receipt": "assets/reference/battle-hud/damage-ui-native-source-manifest.json",
+      "reference_bindings": [
+        {
+          "guid": "9541d86e2fd84c1d9990edf0852d74ab",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui_game_damagefloateffectscene.bundle",
+            "bundle_hash": "0f8870a0854bc115a5325fbd9fc9f154",
+            "path_id": "6627610752530350053",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/0f8870a0854bc115a5325fbd9fc9f154.bundle",
+            "raw_size": 5647,
+            "raw_sha256": "8408f7071649cb2c0c145396735ce00b2118e49806c80c91e91b82c9272e8661"
+          },
+          "cab": "CAB-f2db309a63d34d6bce9fc7b05a05fd42",
+          "original_sha256": "85b73fa89afb7907d2214c030cefcaed9987d2692462ce584a3d385f71d4a8e5",
+          "binding": {
+            "kind": "Explicit existing native script binding",
+            "original_type": "TMPro.TextMeshPro",
+            "declared_type": "TMPro.TextMeshPro"
+          }
+        },
+        {
+          "guid": "caa8508cb498b20c57448853928d36ca",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui_game_damagefloateffectscene.bundle",
+            "bundle_hash": "0f8870a0854bc115a5325fbd9fc9f154",
+            "path_id": "7650439078503098955",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/0f8870a0854bc115a5325fbd9fc9f154.bundle",
+            "raw_size": 5647,
+            "raw_sha256": "8408f7071649cb2c0c145396735ce00b2118e49806c80c91e91b82c9272e8661"
+          },
+          "cab": "CAB-f2db309a63d34d6bce9fc7b05a05fd42",
+          "original_sha256": "14132bcf67d73ba4ff66162938cae0a31210446c43f47bf7869fff75f68167bd",
+          "binding": {
+            "kind": "Explicit existing native script binding",
+            "original_type": "SpriteRendererCanvas",
+            "declared_type": "SpriteRendererCanvas"
+          }
+        }
+      ],
+      "operation": "Retain full current original bytes with verified declared native GUID/script reference identities"
     },
     {
       "path": "unity/Assets/Official/Combat/DamageUI/Animation/UI/Game/DamageFloatEffectScene/GameCanvas_FlyText_Cure_Scene.anim",
+      "previous_sha256": "ede8c4f98ebd81da0802cefe2a9228df51859a91c63d339d024c933199357415",
+      "sha256": "ede8c4f98ebd81da0802cefe2a9228df51859a91c63d339d024c933199357415",
+      "meta_sha256": "6d6b5144a5616471d59fa21c9e3f2fc9821be03386ca9e7e3b23fef92c590d1f",
+      "type": "AnimationClip",
       "source": {
         "bundle": "defaultpackage_assets_animation_ui_game_damagefloateffectscene.bundle",
         "bundle_hash": "0f8870a0854bc115a5325fbd9fc9f154",
@@ -14959,8 +15242,156 @@
         "raw_size": 5647,
         "raw_sha256": "8408f7071649cb2c0c145396735ce00b2118e49806c80c91e91b82c9272e8661"
       },
-      "reason": "Bind current non-null animation dependencies separately"
+      "cab": "CAB-f2db309a63d34d6bce9fc7b05a05fd42",
+      "name": "GameCanvas_FlyText_Cure_Scene",
+      "original_sha256": "ee012a19cd71edfa1fc56cc040e801465fb521f72bbed6997dcdaab70b653211",
+      "historical_original_sha256": "ee012a19cd71edfa1fc56cc040e801465fb521f72bbed6997dcdaab70b653211",
+      "historical_receipt": "assets/reference/battle-hud/damage-ui-native-source-manifest.json",
+      "reference_bindings": [
+        {
+          "guid": "caa8508cb498b20c57448853928d36ca",
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui_game_damagefloateffectscene.bundle",
+            "bundle_hash": "0f8870a0854bc115a5325fbd9fc9f154",
+            "path_id": "7650439078503098955",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/0f8870a0854bc115a5325fbd9fc9f154.bundle",
+            "raw_size": 5647,
+            "raw_sha256": "8408f7071649cb2c0c145396735ce00b2118e49806c80c91e91b82c9272e8661"
+          },
+          "cab": "CAB-f2db309a63d34d6bce9fc7b05a05fd42",
+          "original_sha256": "14132bcf67d73ba4ff66162938cae0a31210446c43f47bf7869fff75f68167bd",
+          "binding": {
+            "kind": "Explicit existing native script binding",
+            "original_type": "SpriteRendererCanvas",
+            "declared_type": "SpriteRendererCanvas"
+          }
+        }
+      ],
+      "operation": "Retain full current original bytes with verified declared native GUID/script reference identities"
+    },
+    {
+      "path": "unity/Assets/Official/Home/EnvironmentNative/AnimationClip/Day_Common.anim",
+      "previous_sha256": "abd11435133d68389121581340d0c842117ae137ffaa5a906d2b91f0337b82ad",
+      "sha256": "abd11435133d68389121581340d0c842117ae137ffaa5a906d2b91f0337b82ad",
+      "meta_sha256": "d3253554d129e67713c4a1124d1a5d5837e60716432728e7cc1f8437fe495cb2",
+      "type": "AnimationClip",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "178",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      },
+      "cab": "CAB-751fab858e3d97e99b41c72f3fe69e13.sharedAssets",
+      "name": "Day_Common",
+      "original_sha256": "6e0684a9af1f3334ef30240fdae193d021d43ae4d616839e105eba1ebbec93b1",
+      "historical_original_sha256": "c646ef546eb963a2e4b4798ab0908418aefed72451a3911704206201be5c339e",
+      "historical_receipt": "assets/reference/home-environment-native-source-manifest.json",
+      "reference_bindings": [
+        {
+          "guid": "073797afb82c5a1438f328866b10b3f0",
+          "source": {
+            "bundle": "defaultpackage_assets_scenes_main.bundle",
+            "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+            "path_id": "169",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 248313,
+            "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+          },
+          "cab": "CAB-751fab858e3d97e99b41c72f3fe69e13.sharedAssets",
+          "original_sha256": "ffd9e4bb582a2ca3b30b029109b9fa7cfaab5a604913a710a74a1bd5914639b6",
+          "binding": {
+            "kind": "Explicit existing native script binding",
+            "original_type": "UnityEngine.Rendering.Universal.Light2D",
+            "declared_type": "UnityEngine.Rendering.Universal.Light2D"
+          }
+        }
+      ],
+      "operation": "Retain identical animation content with verified current native GUID/script reference identities",
+      "scene_local_identity": {
+        "kind": "Complete historical raw hash reconstructed using typed scene-local reference IDs only",
+        "historical_path_id": "181",
+        "current_path_id": "178",
+        "local_id_delta": 3,
+        "historical_raw_sha256": "c646ef546eb963a2e4b4798ab0908418aefed72451a3911704206201be5c339e",
+        "references": [
+          {
+            "m_FileID": 0,
+            "m_PathID": 169
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": 169
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": 169
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": 169
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": 169
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": 169
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": 169
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": 169
+          }
+        ]
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Home/EnvironmentNative/AnimationClip/Night_Common.anim",
+      "previous_sha256": "f04d0383e9fb3054afcbc1a4e53e19c17db0de990fa4673cd01a37adb563fad0",
+      "sha256": "f04d0383e9fb3054afcbc1a4e53e19c17db0de990fa4673cd01a37adb563fad0",
+      "meta_sha256": "cb32d8bf0f580293257217b50b13c831677a8af3314788f8992c64a5c893e29a",
+      "type": "AnimationClip",
+      "source": {
+        "bundle": "defaultpackage_assets_scenes_main.bundle",
+        "bundle_hash": "d50ed29ba656c8678ee09c974a30ed6c",
+        "path_id": "177",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/d50ed29ba656c8678ee09c974a30ed6c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 248313,
+        "bundle_sha256": "ee8b413fd82e73dcbcc537779b56a059e1256ff190e4b20173677479779f6999"
+      },
+      "cab": "CAB-751fab858e3d97e99b41c72f3fe69e13.sharedAssets",
+      "name": "Night_Common",
+      "original_sha256": "b4863660f52c089459021c60de0f74d27066e16b85b0342a92029e6aa376abe5",
+      "historical_original_sha256": "b4863660f52c089459021c60de0f74d27066e16b85b0342a92029e6aa376abe5",
+      "historical_receipt": "assets/reference/home-environment-native-source-manifest.json",
+      "reference_bindings": [],
+      "operation": "Retain identical animation content with verified current native GUID/script reference identities",
+      "scene_local_identity": {
+        "kind": "Complete historical raw hash reconstructed using typed scene-local reference IDs only",
+        "historical_path_id": "180",
+        "current_path_id": "177",
+        "local_id_delta": 3,
+        "historical_raw_sha256": "b4863660f52c089459021c60de0f74d27066e16b85b0342a92029e6aa376abe5",
+        "references": []
+      }
     }
   ],
+  "pending": [],
   "operation": "Existing native animation assets only. Preserve GUIDs, local paths, clip names and serialized versions. Retain exact current contents with verified references; replace changed clips from independent complete exports and real current animator-owned path CRCs. Other assets, scripts and controller dependencies retain separate source provenance."
 }
