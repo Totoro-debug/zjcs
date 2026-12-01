@@ -197,6 +197,9 @@ namespace Zjcs.Editor
                 if (Environment.GetEnvironmentVariable("ZJCS_NATIVE_RESOURCE_PACKS") == "1") {
                     resourcePacks = NativeResourcePacks.NativeResourcePackBuild.Prepare(workspace);
                     resourcePacks.ExcludeFromPlayer();
+                    // Release temporary pack and import objects before player serialization.
+                    EditorUtility.UnloadUnusedAssetsImmediate();
+                    GC.Collect();
                 }
                 report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
                 {
