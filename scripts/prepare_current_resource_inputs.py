@@ -60,7 +60,7 @@ def dependency_bundles(roots):
 def prepare(destination, bundle_roots=None):
     source = OfficialSource()
     destination = destination.resolve()
-    allowed = (ROOT / '.tools/source-packages/current' / source.version).resolve()
+    allowed = source.prepared_path.resolve()
     if not destination.is_relative_to(allowed) or destination == allowed:
         raise ValueError('Use a dedicated conversion cache below ' + str(allowed))
     destination.mkdir(parents=True, exist_ok=True)

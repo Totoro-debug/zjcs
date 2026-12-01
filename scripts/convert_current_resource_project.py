@@ -28,8 +28,9 @@ def sha(path):
 def prepare_managed_inputs(cache, inputs_subdir='inputs'):
     """Stage verified original hot-update and AOT descriptors for native field decoding."""
     cache = Path(cache).resolve()
-    version = OfficialSource().version
-    allowed = (ROOT / '.tools/source-packages/current' / version).resolve()
+    source = OfficialSource()
+    version = source.version
+    allowed = source.prepared_path.resolve()
     if not cache.is_relative_to(allowed):
         raise ValueError('Use the selected current managed input cache')
     code = allowed / 'code-manifest.json'
@@ -83,8 +84,9 @@ def prepare_managed_inputs(cache, inputs_subdir='inputs'):
 
 def convert(cache, inputs_subdir='inputs', export_name='native-export'):
     cache = cache.resolve()
-    version = OfficialSource().version
-    allowed = (ROOT / '.tools/source-packages/current' / version).resolve()
+    source = OfficialSource()
+    version = source.version
+    allowed = source.prepared_path.resolve()
     if not cache.is_relative_to(allowed):
         raise ValueError('Use the selected current conversion cache')
     receipt_path = cache / 'source-manifest.json'
