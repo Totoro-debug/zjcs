@@ -78,9 +78,11 @@
 
 [既有武器网格的当前替换](current-weapon-meshes-source-manifest.json)沿当前原生预制体的网格引用及对应导出 GUID 绑定完整载荷，逐字段核对缓冲与浮点数据后保留原路径、元数据和序列化布局。同格式条目直接替换；导出位置变化按消费者恢复，依赖拆分须随预制体一起迁移，未用网格不导入。该清单独立限定网格范围，不认证整包导出缓存或其他武器依赖。
 
-[武器预制体内独立贴图的当前替换](current-weapon-prefab-textures-source-manifest.json)仅覆盖历史已安装的 Texture2D，使用完整 mip 像素、保留的原生对象编号和名称恢复历史绑定，再接入固定来源的完整转换载荷。移动到无独立地址共享包的对象按当前实际 CAB 和完整对象字节核验，保留本地格式与加载身份，不导入未用贴图。
+[武器预制体内独立贴图的当前替换](current-weapon-prefab-textures-source-manifest.json)仅覆盖历史已安装的 Texture2D，使用完整 mip 像素、保留的原生对象编号和名称恢复历史绑定，再接入固定来源的完整转换载荷。移动到无独立地址共享包的对象按当前实际 CAB 和完整对象字节核验；当前材质实际引用的线上对象优先于 APK 保留副本，多个当前副本须完整转换字节一致才共用本地纹理。保留本地格式与加载身份，不导入未用贴图。
 
 [武器加载器与高清材质的当前绑定](current-weapon-materials-source-manifest.json)逐字段比较当前原生材质及实际着色器、纹理对象身份；同值材质保留既有文件和 GUID，比较时仅归一已知编辑器空字段与属性映射写法。此范围不包含预制体目录内其他特效材质，其依赖载荷仍由各自凭据限定。
+
+[武器特效材质的当前绑定](current-weapon-effect-materials-source-manifest.json)通过历史完整层级恢复本地引用，再沿当前原生消费者绑定实际材质。已失去场景消费者的既有材质，仅将同路径元数据用作检索线索，并独立比较当前原生对象的完整字段和实际依赖。浮点负零按原生字段类型比较，完整字段一致时保留原材质文件；贴图依赖按当前引用重绑，不假定整包导出完成。
 
 [与当前完整转换一致的着色器](current-cached-shader-payloads-source-manifest.json)按完整 Windows 输出核对程序与 ShaderLab 声明，源对象引用对应当前转换输入；依赖素材保留各自来源。该批网格与着色器的[逐项来源索引](current-inline-native-objects-coverage-source-manifest.json)连接上述分批凭据，范围限于原有选择。
 
