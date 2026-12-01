@@ -116,12 +116,13 @@ def normalize_case_alias(root, old_name, new_name, normalized):
 
 def snapshot(repository, workspace, commit='HEAD'):
     repository, workspace = Path(repository).resolve(), Path(workspace).absolute()
-    allowed = repository / 'output/validation'
+    release = workspace == repository / 'output/release/snapshot'
+    allowed = repository / ('output/release' if release else 'output/validation')
     if (workspace.parent != allowed or workspace.is_symlink() or workspace.is_junction()
             or allowed.is_symlink() or allowed.is_junction()
             or allowed.parent.is_symlink() or allowed.parent.is_junction()):
-        raise ValueError('An independent validation session is required')
-    marker = json.loads((workspace / '.zjcs-validation.json').read_text('utf-8-sig'))
+        raise ValueError('An independent validation session or fixed release snapshot is required')
+    marker = json.loads((workspace / ('.zjcs-release.json' if release else '.zjcs-validation.json')).read_text('utf-8-sig'))
     if marker['format'] != 1 or Path(marker['repository']).resolve() != repository:
         raise ValueError('Snapshot workspace belongs to another repository')
     target_commit = git(repository, 'rev-parse', '--verify', commit + '^{commit}').decode().strip()

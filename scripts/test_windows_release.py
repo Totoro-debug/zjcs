@@ -52,8 +52,8 @@ class ReleaseTests(unittest.TestCase):
         (repository/'.gitignore').write_text('/output/\n/unity/Library/\n')
         scripts = repository/'scripts'
         scripts.mkdir()
-        for name in ('release_windows.ps1', 'unity_internal_display.ps1', 'validation_workspace.ps1',
-                     'committed_unity_snapshot.py', 'release_source_bytes.py'):
+        for name in ('release_windows.ps1', 'release_workspace.ps1', 'unity_internal_display.ps1', 'validation_workspace.ps1',
+                     'committed_unity_snapshot.py', 'release_source_bytes.py', 'windows_player_snapshot.ps1'):
             shutil.copyfile(Path(__file__).parent/name, scripts/name)
         (repository/'unity/Assets').mkdir(parents=True)
         (repository/'assets/reference').mkdir(parents=True)
@@ -70,6 +70,19 @@ class ReleaseTests(unittest.TestCase):
         (equipment/'equipment-runtime-rules.json').write_bytes(b'{}\n')
         (equipment/'source-manifest.json').write_text(json.dumps({'output': {
             'bytes': 3, 'sha256': hashlib.sha256(b'{}\n').hexdigest()}}))
+        combat = repository/'unity/Assets/Game/Resources/Combat'
+        combat.mkdir(parents=True)
+        for name in ('battle-skill-qualities', 'battle-hud-graphic-bindings'):
+            (combat/(name + '.json')).write_bytes(b'{}\n')
+            (combat/(name + '-source-manifest.json')).write_text(json.dumps({
+                'output_sha256': hashlib.sha256(b'{}\n').hexdigest()}))
+        hud = repository/'unity/Assets/Official/Combat/HUD'
+        hud.mkdir(parents=True)
+        (hud/'panels.json').write_bytes(b'{}\n')
+        (hud/'panels-runtime-source-manifest.json').write_text(json.dumps({
+            key + suffix: value for key in ('source', 'output')
+            for suffix, value in (('_path', 'Assets/Official/Combat/HUD/panels.json'),
+                                  ('_sha256', hashlib.sha256(b'{}\n').hexdigest()))}))
         ui = gradient.parent/'skill-ui.json'
         ui.write_bytes(b'{"native":true}\n')
         meta = Path(str(ui) + '.meta')
@@ -83,8 +96,9 @@ class ReleaseTests(unittest.TestCase):
         git('add', '.')
         git('commit', '-qm', 'fixture')
         shell = shutil.which('pwsh') or 'powershell'
-        def prepare(ok=True):
-            result = subprocess.run([shell, '-NoProfile', '-File', str(scripts/'release_windows.ps1'), '-PrepareOnly', '-SourceSnapshot'],
+        def prepare(ok=True, snapshot_mode=True):
+            result = subprocess.run([shell, '-NoProfile', '-File', str(scripts/'release_windows.ps1'), '-PrepareOnly',
+                                     *(['-SourceSnapshot'] if snapshot_mode else [])],
                                     capture_output=True, text=True, encoding='utf-8', errors='replace')
             if ok:
                 self.assertEqual(result.returncode, 0, result.stdout+result.stderr)
@@ -93,6 +107,7 @@ class ReleaseTests(unittest.TestCase):
         asset.write_text('uncommitted')
         prepare()
         workspace = Path(json.loads((repository/'output/windows-release-snapshot.json').read_text(encoding='utf-8-sig'))['workspace'])
+        self.assertEqual(workspace, repository/'output/release/snapshot')
         self.assertFalse((workspace/'source/.git').exists())
         self.assertEqual(git('worktree', 'list', '--porcelain').count('worktree '), 1)
         copied = workspace/'source/unity/Assets/source.txt'
@@ -105,7 +120,23 @@ class ReleaseTests(unittest.TestCase):
         cache = workspace/'source/unity/Library/cache'
         cache.parent.mkdir()
         cache.write_text('retained')
+        # Exercise the one-time move of an existing cache, including source timestamps.
+        legacy = repository/('output/validation/windows-release-' + 'a' * 32)
+        legacy.parent.mkdir(parents=True)
+        workspace.rename(legacy)
+        (legacy/'.zjcs-release.json').rename(legacy/'.zjcs-validation.json')
+        state = json.loads((legacy/'.zjcs-validation.json').read_text('utf-8-sig'))
+        state['ownerPid'] = os.getpid()
+        (legacy/'.zjcs-validation.json').write_text(json.dumps(state))
+        pointer = repository/'output/windows-release-snapshot.json'
+        pointer.write_text(json.dumps({'workspace': str(legacy)}))
+        prepare(ok=False)
+        self.assertFalse(workspace.exists())
+        self.assertEqual((legacy/'source/unity/Library/cache').read_text(), 'retained')
+        state['ownerPid'] = 0
+        (legacy/'.zjcs-validation.json').write_text(json.dumps(state))
         prepare()
+        self.assertFalse(legacy.exists())
         self.assertEqual(copied.stat().st_mtime_ns, stamp)
         self.assertEqual(copied_ui.stat().st_mtime_ns, ui_stamp)
         asset.write_text('next commit')
@@ -126,6 +157,42 @@ class ReleaseTests(unittest.TestCase):
                 prepare(ok=False)
             finally:
                 msvcrt.locking(lock.fileno(), msvcrt.LK_UNLCK, 1)
+        # A separate fixed checkout cache must retain its Library and repair Git after migration.
+        prepare(snapshot_mode=False)
+        checkout = repository/'output/release/checkout'
+        checkout_cache = checkout/'source/unity/Library/cache'
+        checkout_cache.parent.mkdir()
+        checkout_cache.write_text('checkout cache')
+        legacy = repository/('output/validation/windows-release-' + 'b' * 32)
+        checkout.rename(legacy)
+        (legacy/'.zjcs-release.json').rename(legacy/'.zjcs-validation.json')
+        state = json.loads((legacy/'.zjcs-validation.json').read_text('utf-8-sig'))
+        state['ownerPid'] = 0
+        (legacy/'.zjcs-validation.json').write_text(json.dumps(state))
+        pointer = repository/'output/windows-release.json'
+        pointer.write_text(json.dumps({'workspace': str(legacy)}))
+        prepare(snapshot_mode=False)
+        self.assertEqual(checkout_cache.read_text(), 'checkout cache')
+        self.assertEqual(subprocess.check_output(['git', '-C', str(checkout/'source'), 'rev-parse', 'HEAD'], text=True).strip(), git('rev-parse', 'HEAD'))
+        self.assertEqual(cache.read_text(), 'retained')
+        self.assertFalse(legacy.exists())
+        # Validation must copy a fixed cached Player under the same release lock.
+        player = workspace/'Player/Zjcs.exe'
+        player.parent.mkdir()
+        player.write_bytes(b'player')
+        (workspace/'build.json').write_text(json.dumps({'commit': git('rev-parse', 'HEAD')}))
+        validation = self.root/'player-validation'
+        validation.mkdir()
+        runner = self.root/'snapshot.ps1'
+        runner.write_text("param($Tool,$Player,$Workspace,$Repository)\n. $Tool\nResolve-ZjcsWindowsPlayerSnapshot $Player $Workspace $Repository\n")
+        result = subprocess.run([shell, '-NoProfile', '-File', str(runner), str(scripts/'windows_player_snapshot.ps1'),
+                                 str(player), str(validation), str(repository)], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(next(validation.glob('player-build-*/Zjcs.exe')).read_bytes(), b'player')
+        # Fixed-directory identity cannot be silently replaced by an unrelated directory.
+        marker = workspace/'.zjcs-release.json'
+        marker.rename(workspace/'hidden-marker.json')
+        prepare(ok=False)
 
     def test_source_corruption_cannot_change_expected_hash(self):
         asset = self.root/'rules.json'

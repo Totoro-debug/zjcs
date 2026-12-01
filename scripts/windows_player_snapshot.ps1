@@ -3,8 +3,10 @@ function Resolve-ZjcsWindowsPlayerSnapshot([string]$PlayerPath, [string]$Workspa
     $playerDirectory = $inputPlayer.Directory
     $cache = $playerDirectory.Parent
     $validationRoot = [IO.Path]::GetFullPath((Join-Path $Repository 'output/validation')).TrimEnd('\','/')
-    if ($playerDirectory.Name -ne 'Player' -or $cache.Name -notlike 'windows-release-*' -or
-        $cache.Parent.FullName.TrimEnd('\','/') -ne $validationRoot) { return $inputPlayer.FullName }
+    $releaseRoot = [IO.Path]::GetFullPath((Join-Path $Repository 'output/release')).TrimEnd('\','/')
+    $legacy = $cache.Name -like 'windows-release-*' -and $cache.Parent.FullName.TrimEnd('\','/') -eq $validationRoot
+    $fixed = $cache.Name -in @('checkout','snapshot') -and $cache.Parent.FullName.TrimEnd('\','/') -eq $releaseRoot
+    if ($playerDirectory.Name -ne 'Player' -or -not ($legacy -or $fixed)) { return $inputPlayer.FullName }
     $lease = $null
     while ($null -eq $lease) {
         try { $lease = [IO.File]::Open((Join-Path $Repository 'output/windows-release.lock'), 'OpenOrCreate', 'ReadWrite', 'None') }

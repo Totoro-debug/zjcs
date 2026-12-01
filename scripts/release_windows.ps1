@@ -1,3 +1,12 @@
+<#
+.SYNOPSIS
+Build a committed version using a persistent workspace under output/release.
+.DESCRIPTION
+Checkout and -SourceSnapshot retain separate source, Library and Player directories.
+-PrepareOnly updates committed inputs without starting Unity. -BuildOnly builds without
+copying into the installed game. -CleanBuildCache explicitly requests a cache rebuild.
+Legacy GUID caches are migrated when idle. The main Unity project is never modified.
+#>
 param(
     [string]$Commit = 'HEAD',
     [switch]$PrepareOnly,
@@ -8,6 +17,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $repository = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 . (Join-Path $PSScriptRoot 'validation_workspace.ps1')
+. (Join-Path $PSScriptRoot 'release_workspace.ps1')
 . (Join-Path $PSScriptRoot 'unity_internal_display.ps1')
 function Invoke-ReleaseGit([string[]]$GitArguments) {
     # Runtime source manifests hash the original bytes.  A Windows user's
@@ -18,6 +28,10 @@ function Invoke-ReleaseGit([string[]]$GitArguments) {
 }
 # An OS file lock is released on process exit, including interrupted builds.
 $output = Join-Path $repository 'output'
+if ((Test-Path -LiteralPath $output) -and
+    ((Get-Item -LiteralPath $output -Force).Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+    throw 'Release output root must not be linked'
+}
 New-Item -ItemType Directory -Path $output -Force | Out-Null
 $lock = [IO.File]::Open((Join-Path $output 'windows-release.lock'), 'OpenOrCreate', 'ReadWrite', 'None')
 $workspaceLease = $null
@@ -27,38 +41,12 @@ foreach ($name in $environmentNames) { $previousEnvironment[$name] = [Environmen
 try {
     $timer = [Diagnostics.Stopwatch]::StartNew()
     $target = Invoke-ReleaseGit -GitArguments @('-C', $repository, 'rev-parse', '--verify', ($Commit+'^{commit}'))
-    $pointer = Join-Path $output $(if ($SourceSnapshot) { 'windows-release-snapshot.json' } else { 'windows-release.json' })
-    $workspace = $null
-    if (Test-Path -LiteralPath $pointer) {
-        $candidate = (Get-Content -LiteralPath $pointer -Raw | ConvertFrom-Json).workspace
-        $root = [IO.Path]::GetFullPath((Get-ZjcsValidationRoot)).TrimEnd('\','/')
-        $candidate = [IO.Path]::GetFullPath($candidate)
-        if ([IO.Path]::GetDirectoryName($candidate) -ne $root -or
-            [IO.Path]::GetFileName($candidate) -notmatch '^windows-release-[a-f0-9]{32}$') { throw 'Invalid release workspace pointer' }
-        if (Test-Path -LiteralPath $candidate) {
-            $marker = Get-Content -LiteralPath (Join-Path $candidate '.zjcs-validation.json') -Raw | ConvertFrom-Json
-            if ($marker.repository -ne $repository) { throw 'Release workspace belongs to another repository' }
-            # Worktrees created before byte-preserving checkout can contain CRLF
-            # files that Git considers clean. Keep those caches untouched.
-            $byteMarker = Join-Path $candidate $(if ($SourceSnapshot) { 'committed-source-snapshot.json' } else { 'byte-preserved-checkout.json' })
-            if (Test-Path -LiteralPath $byteMarker) {
-                if ($SourceSnapshot) { $workspace = $candidate } else {
-                $byteState = Get-Content -LiteralPath $byteMarker -Raw | ConvertFrom-Json
-                if ($byteState.format -notin @(1,2)) { throw 'Invalid release checkout marker' }
-                if ($byteState.format -eq 2) { $workspace = $candidate }
-                }
-            }
-        }
-    }
-    if (-not $workspace) {
-        $workspace = New-ZjcsValidationWorkspace -Name 'windows-release'
-        @{workspace=$workspace} | ConvertTo-Json | Set-Content -LiteralPath $pointer -Encoding utf8
-    }
+    $workspace = Get-ZjcsReleaseWorkspace -SourceSnapshot:$SourceSnapshot
     # A reused cache belongs to the current build while its process is alive.
     # Keep its marker readable, but prevent deletion during import and delivery.
-    $workspaceMarker = Join-Path $workspace '.zjcs-validation.json'
+    $workspaceMarker = Join-Path $workspace '.zjcs-release.json'
     $workspaceState = Get-Content -LiteralPath $workspaceMarker -Raw | ConvertFrom-Json
-    $workspaceState.ownerPid = $PID
+    $workspaceState | Add-Member -NotePropertyName ownerPid -NotePropertyValue $PID -Force
     $workspaceState | ConvertTo-Json | Set-Content -LiteralPath $workspaceMarker -Encoding utf8
     $workspaceLease = [IO.File]::Open($workspaceMarker, 'Open', 'Read', 'Read')
     $source = Join-Path $workspace 'source'
