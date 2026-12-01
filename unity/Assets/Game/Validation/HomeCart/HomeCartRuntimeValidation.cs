@@ -35,7 +35,7 @@ using Object = UnityEngine.Object;
 #if UNITY_EDITOR
 [InitializeOnLoad]
 #endif
-public static class HomeCartRuntimeValidation
+public static partial class HomeCartRuntimeValidation
 {
     private const string Active = "Zjcs.HomeCartRuntimeValidation.Active";
     private static int errors;
@@ -725,6 +725,7 @@ public static class HomeCartRuntimeValidation
         var pointer = new NativePointer();
         home = OpenHome(slot, saveRoot, pointer);
         yield return WaitFrames(6);
+        yield return EnsureCartRepaired();
         FocusCart(home);
         yield return WaitFrames(3);
 

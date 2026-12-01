@@ -121,6 +121,7 @@ try {
     $result = Get-Content -LiteralPath $resultPath -Raw | ConvertFrom-Json
     if ($process.ExitCode -ne 0 -or -not $result.passed) { throw "Cart verification failed: $($result.error) ($work)" }
     $frames = @(
+        '00-cart-ready.png',
         '01-cart-4206-normal.png',
         '02-cart-4266-maidcafe.png',
         '03-cart-4266-snow.png',
