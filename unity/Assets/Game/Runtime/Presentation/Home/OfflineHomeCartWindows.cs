@@ -411,16 +411,7 @@ namespace Zjcs.Presentation.Home
             showing = shown =>
             {
                 shown.OnShowing -= showing;
-                int order = canvas.sortingOrder;
-                foreach (var current in windows)
-                {
-                    if (current != window && current.Root && !current.Closing)
-                    {
-                        var currentPopup = current.Root.GetComponent<WorldPopupWindow>();
-                        if (currentPopup) order = Math.Max(order, currentPopup.Canvas.sortingOrder);
-                    }
-                }
-                shown.SetCanvasSortingOrder(order + 10);
+                OfflineHomeWindowOrder.Show(canvas, shown);
                 if (mask) mask.AttachToWindow(shown);
             };
             popup.OnShowing += showing;
