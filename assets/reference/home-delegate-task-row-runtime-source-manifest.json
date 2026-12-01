@@ -1,0 +1,31 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/TaskListLiteItemForDelegateTask.cs": "184176a06f24f3e97fba2fa8b9972b54f531d60836ba82b9229fb028ecc43e64",
+    ".tools/source-packages/current/official-code/client-source/ListItemShowSequence.cs": "a89ff87b5083ce7a30736a2a138aaf39db3074ea52eb5566653cef5fffe089d6",
+    ".tools/source-packages/current/official-code/client-source/IShowSequenceItem.cs": "9d3249f042efbe2beaa8cf909e1957a3eb7da5f4494b6db1bfad5b56a7175945",
+    ".tools/source-packages/current/official-code/client-source/NpcMeetProgressItem.cs": "0562b7bcdfaae99d707cbdcaa8bb00626f8735d4e0f84e7ce8a06c886710efd9",
+    ".tools/source-packages/current/official-code/client-source/NpcFriendshipLevelShowGroup.cs": "1f8830794cce4c374f4e839471fb567b9926651941a6c1218942d4cb70eb15a1",
+    ".tools/source-packages/current/official-code/client-source/ItemProgress.cs": "1d797c5299275e3c605c896124f9737a7278ceb1155614b9e8628175eaa14db0",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    "scripts/prepare_home_delegate_task_row_runtime.py": "5482c03516fe1d1725d1c503ec3101ffe15587132bcd28ceeee4ed24fb01867d",
+    "scripts/prepare_home_task_panel_runtime.py": "6ab8a654b84ba0eae8eebe14ac5d0977a596d2aded22b249ff4d9b5b5447c382",
+    "scripts/prepare_home_task_row_runtime.py": "88f9da36e2f54219cd6b01ce56c0280d77a749c70e74abd47357aaa980a31033",
+    "scripts/official_source.py": "4a717ec4d7a868ed9525f078f70dec1b7bdee700f1fd43361cf6d8347b419e53",
+    "docs/common/offline-access.md": "e8e89dcab5637ebb0e9c2067937746d45e29a1545f6864fcf62380f3c56d13d8",
+    "unity/Assets/Game/Runtime/Official/HomeTaskUI/IHomeDelegateTaskRowServices.cs": "a72646d39d9fa27feb24ff834c8a49d8e3c0fcbd3c2cbfc5f3738f1eb31862c7",
+    "unity/Assets/Game/Runtime/Official/HomeTaskUI/IHomeDelegateTaskRowServices.cs.meta": "a4d0f0ca8210013882d73e87549ca021905b1088e673a8abcac242b8dc8ebb97",
+    "unity/Assets/Game/Runtime/Official/HomeTaskUI/BaseTaskListLiteItem.cs": "3e97596c0314708057cbeb9cb42df47ace6d66e0c4391c213a0d46bf99c89057",
+    "unity/Assets/Game/Runtime/Official/PartnersUI/ListItemShowSequence.cs": "364eedcf576065785227b1b48e2610ac9bbd5a857f4ca95f97e7a40bcef87789",
+    "unity/Assets/Game/Runtime/Official/PartnersUI/Roster/NpcFriendshipLevelShowGroup.cs": "1f1ea0ff298ff9642e0d6224ecf8656ff0e18b722b0a12907d530e8b5d392685",
+    "unity/Assets/Game/Runtime/Official/WorldUI/WorldItemProgress.cs": "46f6bb0ed6b3779364a5543e98eb01712d24183378eb088e7eaae01d0634b698"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/HomeTaskUI/TaskListLiteItemForDelegateTask.cs": "ca37d54baebdcad97dfa6d976bbf142b9b362391d59ab3be892421068ac131ec",
+    "unity/Assets/Game/Runtime/Official/HomeTaskUI/TaskListLiteItemForDelegateTask.cs.meta": "daf273640ab20e20dd0452720809e5ff5d9d8b64b054f6bb428ea0aeee75c598"
+  },
+  "scope": "Original delegate row style, NPC meeting/friendship, item/monster targets, icon refresh/recycle, resource handle lifetime, merge/navigation/submit dispatch and entrance sequence. Real-player trading follows the confirmed disabled branch. Actual local service bindings, original prefab rendering and building acceptance remain separate work."
+}

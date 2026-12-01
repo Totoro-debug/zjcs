@@ -38,8 +38,10 @@ public sealed partial class HomeTaskPanelValidationDriver
         public override ITaskTraceTarget GetTaskTraceTarget() => null;
         public bool IsUnlimit => Unlimited;
         public long CompletedTimes => Maximum;
-        public bool IsHighValueTask => false;
-        public int PublishNpcId => 0;
+        public bool HighValue;
+        public int NpcId;
+        public bool IsHighValueTask => HighValue;
+        public int PublishNpcId => NpcId;
     }
     sealed class RowTask : PlayerTaskDataWrap
     {
@@ -54,7 +56,8 @@ public sealed partial class HomeTaskPanelValidationDriver
         public override TaskInfo Info() => Row;
         public override bool IsCompletedState() => Completed;
         public override bool IsHandInItemsTask() => throw new NotSupportedException();
-        public override Dictionary<int,long> GetNeedHandInItemsDict() => throw new NotSupportedException();
+        public Dictionary<int,long> Requirements;
+        public override Dictionary<int,long> GetNeedHandInItemsDict() => Requirements;
         public override bool CanGetReward(IHomeTaskPlayer player) => Reward;
         public override void InitRewardIconWithProbability(IItemIconManager icons, Transform slot, List<TaskIcon> results) => throw new NotSupportedException();
         public override bool CanFinish(IHomeTaskPlayer player) => throw new NotSupportedException();
@@ -64,6 +67,10 @@ public sealed partial class HomeTaskPanelValidationDriver
         public override bool ShouldShowCountdown() => false;
         public override TimeSpan? GetRemainTime() => null;
     }
+    sealed class RowItem : Zjcs.Official.HomeTaskUI.PlayerItemDataWrap
+    { readonly Zjcs.Official.HomeTaskUI.ItemInfo info;
+      public RowItem(int id) { info = new Zjcs.Official.HomeTaskUI.ItemInfo { ClassId = id }; }
+      public override Zjcs.Official.HomeTaskUI.ItemInfo Info => info; }
     sealed class RowPlayer : IHomeTaskPlayer
     {
         public readonly Dictionary<long,RowTask> Tasks = new Dictionary<long,RowTask>();
@@ -78,6 +85,9 @@ public sealed partial class HomeTaskPanelValidationDriver
         public event Action<int> OnLevelUpdate;
         public int Listeners => OnTaskUpdate?.GetInvocationList().Length ?? 0;
         public void UpdateTask(PlayerTaskDataWrap task) => OnTaskUpdate?.Invoke(task);
+        public int ItemListeners => OnItemCountUpdate?.GetInvocationList().Length ?? 0;
+        public readonly Dictionary<int,long> Inventory = new Dictionary<int,long>();
+        public void UpdateItem(int id) => OnItemCountUpdate?.Invoke(new RowItem(id), 0, null);
         public IEnumerable<PlayerTask> PinTasks() => throw new NotSupportedException();
         public bool IsPinnedTask(long id) => Tasks[id].Pinned;
         public PlayerTask GetTaskData(long id) => Tasks.TryGetValue(id, out var task) ? task : null;
@@ -85,17 +95,20 @@ public sealed partial class HomeTaskPanelValidationDriver
         public int Level => 38;
         public long CombatRating => 0;
         public SubRank SubRank => (SubRank)3;
-        public long GetItemAmount(int id) => throw new NotSupportedException();
+        public long GetItemAmount(int id) => Inventory.TryGetValue(id, out long count) ? count : 0;
         public bool HasItems(Dictionary<int,long> items) => throw new NotSupportedException();
     }
     sealed class RowIcons : IItemIconManager
     {
         public Transform Pool;
         public int Returned;
-        public TaskIcon GetIcon(int id, Transform parent) => throw new NotSupportedException();
+        public readonly List<TaskRowIconProbe> Goals = new List<TaskRowIconProbe>();
+        public TaskIcon GetIcon(int id, Transform parent)
+        { var node = new GameObject("Goal icon fixture", typeof(RectTransform)); node.transform.SetParent(parent, false);
+          var icon = node.AddComponent<TaskRowIconProbe>(); icon.ClassId = id; Goals.Add(icon); return icon; }
         public void RecycleIcon(TaskIcon icon) { Returned++; icon.gameObject.SetActive(false); icon.transform.SetParent(Pool, false); }
     }
-    sealed class RowServices : IHomeTaskRowServices
+    class RowServices : IHomeTaskRowServices
     {
         sealed class Registration : IDisposable
         {
