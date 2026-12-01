@@ -62,7 +62,7 @@
 
 [召唤与内置着色器的补充替换](current-remaining-native-shaders-source-manifest.json)覆盖既有召唤、职业裁剪、屏幕模糊和 2D 灯光载荷。APK 内置对象同时按实际序列化文件及对象编号定位，与在线共享着色器分开核对。
 
-[界面目录中的着色器替换](current-ui-shader-catalogs-source-manifest.json)按目录行中的原生对象身份和显式路径定位战斗 HUD、场景时序及交物界面载荷，并保留建筑预览的 UGUI 遮罩绑定；已有目录的着色器哈希同步更新，其他字段及模块来源保留原凭据。
+[界面目录中的着色器替换](current-ui-shader-catalogs-source-manifest.json)按目录行中的原生对象身份和显式路径定位战斗 HUD、场景时序及交物界面载荷，并保留建筑预览的 UGUI 遮罩绑定；已有目录的着色器哈希同步更新，其他字段及模块来源保留原凭据。[HUD 哈希补充同步](current-hud-shader-hashes-source-manifest.json)另连接此前程序替换与现用目录字段。
 
 [时序粒子的固定程序替换](current-timeline-particle-shader-source-manifest.json)保留原有首通道与固定 `USE_MAINTEX` 范围，从当前原生程序更新译码、已用属性和渲染状态；不增加第二通道或其他关键词组合。
 
