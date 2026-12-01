@@ -29,10 +29,10 @@ namespace Zjcs.Editor
             ["Assets/Official/Home/Desk/Native/Converted/59de19d261370c02.shader"] = 272,
             ["Assets/Official/Home/Airship/Native/Converted/59de19d261370c02.shader"] = 260,
             ["Assets/Official/Home/Cart/Native/Converted/59de19d261370c02.shader"] = 260,
-            ["Assets/Official/Home/UI/CartWindows/Converted/59de19d261370c02.shader"] = 260,
+            ["Assets/Official/Home/UI/CartWindows/Converted/59de19d261370c02.shader"] = 272,
             ["Assets/Official/Home/House/Native/Converted/59de19d261370c02.shader"] = 272,
             ["Assets/Official/Home/StorageBox/Native/Converted/59de19d261370c02.shader"] = 260,
-            ["Assets/Official/Home/WeaponParts/Converted/59de19d261370c02.shader"] = 260,
+            ["Assets/Official/Home/WeaponParts/Converted/59de19d261370c02.shader"] = 272,
             ["Assets/Official/Home/WeatherNative/Converted/59de19d261370c02.shader"] = 272,
             ["Assets/Official/Home/FruitTree/Native/Converted/59de19d261370c02.shader"] = 260,
             ["Assets/Game/Runtime/Official/Combat/Shaders/OfficialSummonSkeletonEffect2D.shader"] = 768,
@@ -42,7 +42,7 @@ namespace Zjcs.Editor
             ["Assets/Game/Runtime/Official/World/NativeMap13Entities/Shaders/BoundEntity/EffectNoiseMaskPro_6d8d993d.shader"] = 260,
             ["Assets/Game/Runtime/Official/World/NativeMap14/Shaders/Butterfly1.shader"] = 260,
             ["Assets/Game/Runtime/Offline/World/Map12/BuildingPreview.shader"] = 6,
-            ["Assets/Official/Partners/UI/Card/Converted/59de19d261370c02.shader"] = 260,
+            ["Assets/Official/Partners/UI/Card/Converted/59de19d261370c02.shader"] = 272,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/Cast_Noise_Mask_Pro_0.shader"] = 260,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/ConquerorGraph_Noise_Mask_Pro_0.shader"] = 272,
             ["Assets/Game/Runtime/Presentation/Combat/Shaders/DarkStatus_Noise_Mask_Pro_0.shader"] = 260,
@@ -107,7 +107,7 @@ namespace Zjcs.Editor
             ["Assets/Official/DailyChallenges/Resources/ActivityMonsterIcons/Converted/893dda98db004c56.shader"] = 16,
             ["Assets/Official/DailyChallenges/Resources/ActivityMonsterIcons/Converted/b29a473e62738eea.shader"] = 768,
             ["Assets/Official/DailyChallenges/UI/Activity/Converted/4e00a32c496e3e94.shader"] = 16,
-            ["Assets/Official/DailyChallenges/UI/Activity/Converted/59de19d261370c02.shader"] = 260,
+            ["Assets/Official/DailyChallenges/UI/Activity/Converted/59de19d261370c02.shader"] = 272,
             ["Assets/Official/DailyChallenges/UI/Activity/Converted/6a51e3ded6b39a3c.shader"] = 12,
             ["Assets/Official/DailyChallenges/UI/Activity/Converted/b29a473e62738eea.shader"] = 768,
             ["Assets/Official/DailyChallenges/UI/Rank/Converted/4e00a32c496e3e94.shader"] = 16,
@@ -115,7 +115,7 @@ namespace Zjcs.Editor
             ["Assets/Official/Partners/UI/DetailActors/Converted/5dfd400a7875c92f.shader"] = 6,
             ["Assets/Official/Partners/UI/DetailActors/Converted/b29a473e62738eea.shader"] = 768,
             ["Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Converted/5dfd400a7875c92f.shader"] = 6,
-            ["Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Converted/59de19d261370c02.shader"] = 260,
+            ["Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Converted/59de19d261370c02.shader"] = 272,
             ["Assets/Official/World/Shared/NativeMiniMapMarkersCurrent/Converted/59de19d261370c02.shader"] = 260,
             ["Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Converted/59de19d261370c02.shader"] = 260,
             ["Assets/Official/World/Map/16/NativeStoryPlayables/Shaders/Noise_Mask_Pro.shader"] = 260,
@@ -158,12 +158,12 @@ namespace Zjcs.Editor
                 stages += selection.PassCount * selection.Programs.Count * 2;
             }
             ValidateCoverage();
-            if (stages != 109252) throw new BuildFailedException("Original shader stage domain changed: " + stages);
+            if (stages != 109492) throw new BuildFailedException("Original shader stage domain changed: " + stages);
             Debug.Log("Original sparse shader domains validated: " + originalPrograms.Count + " assets / " + stages + " GPU stages.");
         }
 
         [MenuItem("Zjcs/Assets/Validate Original Sparse Shader Programs")]
-        public static void Validate() => ValidatePrograms(originalPrograms, 109252);
+        public static void Validate() => ValidatePrograms(originalPrograms, 109492);
 
         public static void ValidateCurrentSkillShaders()
         {
@@ -176,7 +176,7 @@ namespace Zjcs.Editor
 
         public static void ValidateHomeFurnitureShaders() => ValidatePrograms(originalPrograms.Where(row =>
             row.Key.StartsWith("Assets/Official/Home/", StringComparison.Ordinal))
-            .ToDictionary(row => row.Key, row => row.Value), 11632, validateProject: false);
+            .ToDictionary(row => row.Key, row => row.Value), 14400, validateProject: false);
 
         public static void ValidateDiningTableShaders()
         {
@@ -245,7 +245,7 @@ namespace Zjcs.Editor
             ValidateProgramDomains();
             ValidatePrograms(originalPrograms.Where(row => row.Key.StartsWith(
                 "Assets/Official/Combat/ThemeUI/", StringComparison.Ordinal))
-                .ToDictionary(row => row.Key, row => row.Value), 1052);
+                .ToDictionary(row => row.Key, row => row.Value), 1100);
         }
 
         private static void ValidatePrograms(IReadOnlyDictionary<string, int> programsToValidate, int expectedStages,

@@ -1,0 +1,773 @@
+{
+  "generator_sha256": "0150da611a947ce87cbd419c56ed3035175ec13cd67c4d99f9b4cc7226dc4a1a",
+  "domain_reader": {
+    "path": "scripts/replace_current_native_shaders.py",
+    "sha256": "8a3d9beb21f31e34faa688578e4849259158e61f400e089ff13883812a85f9d0"
+  },
+  "configuration": {
+    "path": "unity/Assets/Game/Editor/OfficialSparseShaderVariants.cs",
+    "gpu_stages": 109492,
+    "home_gpu_stages": 14400,
+    "theme_ui_gpu_stages": 1100,
+    "shader_payloads": [
+      {
+        "path": "unity/Assets/Game/Runtime/Official/ProfessionUI/SpineSkeletonGraphicHeightClip.shader",
+        "sha256": "c3791cbc7ccdddefaa6f0c424e5c5150d0ee681fd0506391af1c22c94842e2bb",
+        "passes": 1,
+        "programs_per_pass": 16,
+        "program_domains_sha256": "c90a5f93e39c640e07716300f65a8e6571df0c65077032dc66db8f94472eccf7"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Official/Dungeons/Spine/SpineSkeletonGraphic_884_156692.shader",
+        "sha256": "31ab34a07471ae51581e04c2f4b6c4ddcf93ab53cf5c129278d3b33ac2c6d83e",
+        "passes": 1,
+        "programs_per_pass": 6,
+        "program_domains_sha256": "e7eeb1af0dd37da96dd75962f585e5a62920c224186cfdaa82779f445f0f2462"
+      },
+      {
+        "path": "unity/Assets/Game/Resources/Treasure/NativePromote/Converted/59de19d261370c02.shader",
+        "sha256": "62239ee2dafef87bdecd73062f9f801edb77e228454921ef6cbeff549475c9f0",
+        "passes": 2,
+        "programs_per_pass": 272,
+        "program_domains_sha256": "fafbf8e5e015d257d0a713f409a7e4db16084b492b66f74db47472396ffb30ad"
+      },
+      {
+        "path": "unity/Assets/Official/Combat/RoundUI/Converted/59de19d261370c02.shader",
+        "sha256": "34c1e060fab7e04276d0878c1b5375ca43c9b78072374f9121fee47eb4d14388",
+        "passes": 2,
+        "programs_per_pass": 272,
+        "program_domains_sha256": "fafbf8e5e015d257d0a713f409a7e4db16084b492b66f74db47472396ffb30ad"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Official/World/NativeWater/Shaders/EnvironmentNoise.shader",
+        "sha256": "63bd6a58036ba0543e02137abe57c780864a004e3ff463547bf54f38d5932a4e",
+        "passes": 2,
+        "programs_per_pass": 260,
+        "program_domains_sha256": "70f6c73f6f72f320fd67f3afd12e6dcf77ce72dad6e647e0393137e88eaad44a"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Home/Shaders/FruitTree_59de19d261370c02.shader",
+        "sha256": "c2b7697371265f6303a0c9fd1d5de0ddd53498a0a120477f90f4b3ab8e739443",
+        "passes": 2,
+        "programs_per_pass": 260,
+        "program_domains_sha256": "70f6c73f6f72f320fd67f3afd12e6dcf77ce72dad6e647e0393137e88eaad44a"
+      },
+      {
+        "path": "unity/Assets/Official/Home/DiningTable/Native/Converted/59de19d261370c02.shader",
+        "sha256": "62239ee2dafef87bdecd73062f9f801edb77e228454921ef6cbeff549475c9f0",
+        "passes": 2,
+        "programs_per_pass": 272,
+        "program_domains_sha256": "fafbf8e5e015d257d0a713f409a7e4db16084b492b66f74db47472396ffb30ad"
+      },
+      {
+        "path": "unity/Assets/Official/Home/Bed/Native/Converted/59de19d261370c02.shader",
+        "sha256": "62239ee2dafef87bdecd73062f9f801edb77e228454921ef6cbeff549475c9f0",
+        "passes": 2,
+        "programs_per_pass": 272,
+        "program_domains_sha256": "fafbf8e5e015d257d0a713f409a7e4db16084b492b66f74db47472396ffb30ad"
+      },
+      {
+        "path": "unity/Assets/Official/Home/Desk/Native/Converted/59de19d261370c02.shader",
+        "sha256": "62239ee2dafef87bdecd73062f9f801edb77e228454921ef6cbeff549475c9f0",
+        "passes": 2,
+        "programs_per_pass": 272,
+        "program_domains_sha256": "fafbf8e5e015d257d0a713f409a7e4db16084b492b66f74db47472396ffb30ad"
+      },
+      {
+        "path": "unity/Assets/Official/Home/Airship/Native/Converted/59de19d261370c02.shader",
+        "sha256": "9cb8bfecdb52d69825d8de83232d14e26cb0f2d131e64e9e91d9faf7b78df49c",
+        "passes": 2,
+        "programs_per_pass": 260,
+        "program_domains_sha256": "70f6c73f6f72f320fd67f3afd12e6dcf77ce72dad6e647e0393137e88eaad44a"
+      },
+      {
+        "path": "unity/Assets/Official/Home/Cart/Native/Converted/59de19d261370c02.shader",
+        "sha256": "9cb8bfecdb52d69825d8de83232d14e26cb0f2d131e64e9e91d9faf7b78df49c",
+        "passes": 2,
+        "programs_per_pass": 260,
+        "program_domains_sha256": "70f6c73f6f72f320fd67f3afd12e6dcf77ce72dad6e647e0393137e88eaad44a"
+      },
+      {
+        "path": "unity/Assets/Official/Home/UI/CartWindows/Converted/59de19d261370c02.shader",
+        "sha256": "62239ee2dafef87bdecd73062f9f801edb77e228454921ef6cbeff549475c9f0",
+        "passes": 2,
+        "programs_per_pass": 272,
+        "program_domains_sha256": "fafbf8e5e015d257d0a713f409a7e4db16084b492b66f74db47472396ffb30ad"
+      },
+      {
+        "path": "unity/Assets/Official/Home/House/Native/Converted/59de19d261370c02.shader",
+        "sha256": "62239ee2dafef87bdecd73062f9f801edb77e228454921ef6cbeff549475c9f0",
+        "passes": 2,
+        "programs_per_pass": 272,
+        "program_domains_sha256": "fafbf8e5e015d257d0a713f409a7e4db16084b492b66f74db47472396ffb30ad"
+      },
+      {
+        "path": "unity/Assets/Official/Home/StorageBox/Native/Converted/59de19d261370c02.shader",
+        "sha256": "9cb8bfecdb52d69825d8de83232d14e26cb0f2d131e64e9e91d9faf7b78df49c",
+        "passes": 2,
+        "programs_per_pass": 260,
+        "program_domains_sha256": "70f6c73f6f72f320fd67f3afd12e6dcf77ce72dad6e647e0393137e88eaad44a"
+      },
+      {
+        "path": "unity/Assets/Official/Home/WeaponParts/Converted/59de19d261370c02.shader",
+        "sha256": "62239ee2dafef87bdecd73062f9f801edb77e228454921ef6cbeff549475c9f0",
+        "passes": 2,
+        "programs_per_pass": 272,
+        "program_domains_sha256": "fafbf8e5e015d257d0a713f409a7e4db16084b492b66f74db47472396ffb30ad"
+      },
+      {
+        "path": "unity/Assets/Official/Home/WeatherNative/Converted/59de19d261370c02.shader",
+        "sha256": "62239ee2dafef87bdecd73062f9f801edb77e228454921ef6cbeff549475c9f0",
+        "passes": 2,
+        "programs_per_pass": 272,
+        "program_domains_sha256": "fafbf8e5e015d257d0a713f409a7e4db16084b492b66f74db47472396ffb30ad"
+      },
+      {
+        "path": "unity/Assets/Official/Home/FruitTree/Native/Converted/59de19d261370c02.shader",
+        "sha256": "9cb8bfecdb52d69825d8de83232d14e26cb0f2d131e64e9e91d9faf7b78df49c",
+        "passes": 2,
+        "programs_per_pass": 260,
+        "program_domains_sha256": "70f6c73f6f72f320fd67f3afd12e6dcf77ce72dad6e647e0393137e88eaad44a"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Official/Combat/Shaders/OfficialSummonSkeletonEffect2D.shader",
+        "sha256": "1d27934a1892cded082edcc6b8aad1095ec27550238ab133d45d757c65c4e916",
+        "passes": 1,
+        "programs_per_pass": 768,
+        "program_domains_sha256": "276e5881343bdd0fd203a8e0422ecadc1151d9fcab06d3d7955866bdcc6fe1c8"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Official/World/NativeMap13Entities/Shaders/SpineSkeletonGraphicCustom_05649282.shader",
+        "sha256": "be5b9536ffab01919736a02ab8071ba4113cf49d55c29d856fee86cd05e3eb05",
+        "passes": 1,
+        "programs_per_pass": 16,
+        "program_domains_sha256": "c90a5f93e39c640e07716300f65a8e6571df0c65077032dc66db8f94472eccf7"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Official/World/NativeMap13Entities/Shaders/UniversalRenderPipelineSpineSkeletonEffect2D_19e49995.shader",
+        "sha256": "e7b72cb4f5be7e8b2fc6980a5bb62c65365d78a2675b0c53debb4a4544b01191",
+        "passes": 1,
+        "programs_per_pass": 768,
+        "program_domains_sha256": "276e5881343bdd0fd203a8e0422ecadc1151d9fcab06d3d7955866bdcc6fe1c8"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Official/World/NativeMap13Entities/Shaders/BoundEntity/UniversalRenderPipelineSpineSkeletonEffect2D_19e49995.shader",
+        "sha256": "3602d9cead1689729b6e38235bd8b1a49e5486368e43272c34ff232fa554204e",
+        "passes": 1,
+        "programs_per_pass": 768,
+        "program_domains_sha256": "276e5881343bdd0fd203a8e0422ecadc1151d9fcab06d3d7955866bdcc6fe1c8"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Official/World/NativeMap13Entities/Shaders/BoundEntity/EffectNoiseMaskPro_6d8d993d.shader",
+        "sha256": "7d2543b766ae49f4f9df40d7ef3fa9c375241eca104888636e18724036c3f674",
+        "passes": 2,
+        "programs_per_pass": 260,
+        "program_domains_sha256": "70f6c73f6f72f320fd67f3afd12e6dcf77ce72dad6e647e0393137e88eaad44a"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Official/World/NativeMap14/Shaders/Butterfly1.shader",
+        "sha256": "abd2d834c4f6827c921169b76974c84118a9a8c920ce45a44b81465ef67ff1c0",
+        "passes": 2,
+        "programs_per_pass": 260,
+        "program_domains_sha256": "70f6c73f6f72f320fd67f3afd12e6dcf77ce72dad6e647e0393137e88eaad44a"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Offline/World/Map12/BuildingPreview.shader",
+        "sha256": "148902e6d83e75d60a598eb1ee49f31c59f9a5ac2dcd894638341f7f5a8d4c84",
+        "passes": 1,
+        "programs_per_pass": 6,
+        "program_domains_sha256": "e7eeb1af0dd37da96dd75962f585e5a62920c224186cfdaa82779f445f0f2462"
+      },
+      {
+        "path": "unity/Assets/Official/Partners/UI/Card/Converted/59de19d261370c02.shader",
+        "sha256": "62239ee2dafef87bdecd73062f9f801edb77e228454921ef6cbeff549475c9f0",
+        "passes": 2,
+        "programs_per_pass": 272,
+        "program_domains_sha256": "fafbf8e5e015d257d0a713f409a7e4db16084b492b66f74db47472396ffb30ad"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/Cast_Noise_Mask_Pro_0.shader",
+        "sha256": "c7b8f06f5845fffe08dcbc085112dd0a1e528d15effb23f68e35eb193c3c022c",
+        "passes": 2,
+        "programs_per_pass": 260,
+        "program_domains_sha256": "70f6c73f6f72f320fd67f3afd12e6dcf77ce72dad6e647e0393137e88eaad44a"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/ConquerorGraph_Noise_Mask_Pro_0.shader",
+        "sha256": "99e7578b7c355f2d1d87f8af00d014ea001b8b56dc3d65633cdf1d05cf16acca",
+        "passes": 2,
+        "programs_per_pass": 272,
+        "program_domains_sha256": "fafbf8e5e015d257d0a713f409a7e4db16084b492b66f74db47472396ffb30ad"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/DarkStatus_Noise_Mask_Pro_0.shader",
+        "sha256": "85f0c1cdfdf2eb0cdd0c77bef135919d8f952ecc9821d0407e43c53f7cd235d1",
+        "passes": 2,
+        "programs_per_pass": 260,
+        "program_domains_sha256": "70f6c73f6f72f320fd67f3afd12e6dcf77ce72dad6e647e0393137e88eaad44a"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/FearGraph_Noise_Mask_Pro_0.shader",
+        "sha256": "133ebb23c6a44e7c8312f567fbd80e04a1fa45139e71837ff9203c8a42798234",
+        "passes": 2,
+        "programs_per_pass": 272,
+        "program_domains_sha256": "fafbf8e5e015d257d0a713f409a7e4db16084b492b66f74db47472396ffb30ad"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/FirstPromotionStatus_Noise_Mask_Pro_0.shader",
+        "sha256": "ed4953029fee867e3aa49b578726022374c116a75f43cb567d33b5dd5b11b864",
+        "passes": 2,
+        "programs_per_pass": 260,
+        "program_domains_sha256": "70f6c73f6f72f320fd67f3afd12e6dcf77ce72dad6e647e0393137e88eaad44a"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/FirstPromotionStatus_SpriteSequence.shader",
+        "sha256": "9a377271a136dafc78887a4beb604e38ecc69593d655747c1368c967cfb3d14f",
+        "passes": 1,
+        "programs_per_pass": 4,
+        "program_domains_sha256": "03827ebfcd84a283d546c3fdf00f7157f0c4627b18ea4c6203fdd734b4e91a3c"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/GroundEffectNoiseMaskPro.shader",
+        "sha256": "7c93f5752ed478b4e589d9413ae7208198a06fbc9344831234a6e08d54145458",
+        "passes": 2,
+        "programs_per_pass": 260,
+        "program_domains_sha256": "70f6c73f6f72f320fd67f3afd12e6dcf77ce72dad6e647e0393137e88eaad44a"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/GridEntity_Noise_Mask_Pro_0.shader",
+        "sha256": "69e6fc2be9511614ca348b50d820c00446658052c13c43036eb49ac6aaab47f1",
+        "passes": 2,
+        "programs_per_pass": 260,
+        "program_domains_sha256": "70f6c73f6f72f320fd67f3afd12e6dcf77ce72dad6e647e0393137e88eaad44a"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/FireCoreSkillGraph_Noise_Mask_Pro.shader",
+        "sha256": "23b0eccebf30317cd8356c1973ffcae0c9e7f675ccad64dc6aa990d5267a8442",
+        "passes": 2,
+        "programs_per_pass": 260,
+        "program_domains_sha256": "70f6c73f6f72f320fd67f3afd12e6dcf77ce72dad6e647e0393137e88eaad44a"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/FinalShadowSkillGraph_Noise_Mask_Pro.shader",
+        "sha256": "425e5934edad0e7af362ec2deab5d077bc94c64f813138adb0b233107ac77cd5",
+        "passes": 2,
+        "programs_per_pass": 272,
+        "program_domains_sha256": "fafbf8e5e015d257d0a713f409a7e4db16084b492b66f74db47472396ffb30ad"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/FrenzyTotemSkillGraph_Noise_Mask_Pro.shader",
+        "sha256": "4f1f42aa58fb998259a03f12a88778ba6c15f54cf83e5214e227011e96ba03a1",
+        "passes": 2,
+        "programs_per_pass": 272,
+        "program_domains_sha256": "fafbf8e5e015d257d0a713f409a7e4db16084b492b66f74db47472396ffb30ad"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/FrenzyTotemStatus_Noise_Mask_Pro.shader",
+        "sha256": "7c6e574ec61c593962fc6c8619c1e3eb6657b75946f946260165c86193fcc410",
+        "passes": 2,
+        "programs_per_pass": 272,
+        "program_domains_sha256": "fafbf8e5e015d257d0a713f409a7e4db16084b492b66f74db47472396ffb30ad"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/ShadowRevengeStatus_Noise_Mask_Pro.shader",
+        "sha256": "90e348fe36c7879b56be629a59641a6a2f4a567c2e4649f8db1721a569dcf77e",
+        "passes": 2,
+        "programs_per_pass": 272,
+        "program_domains_sha256": "fafbf8e5e015d257d0a713f409a7e4db16084b492b66f74db47472396ffb30ad"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/WarlockExplosionSkillGraph_Noise_Mask_Pro.shader",
+        "sha256": "6ad44f5fc30cd4ff01b624e84bb9d637ee9f62878678df0ff501228b12fa543f",
+        "passes": 2,
+        "programs_per_pass": 272,
+        "program_domains_sha256": "fafbf8e5e015d257d0a713f409a7e4db16084b492b66f74db47472396ffb30ad"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/QuickCastingSkillGraph_Noise_Mask_Pro.shader",
+        "sha256": "ec8ba812fd3dff350c5084fced6d83763685471282bbadc8bc259b77c8612271",
+        "passes": 2,
+        "programs_per_pass": 272,
+        "program_domains_sha256": "fafbf8e5e015d257d0a713f409a7e4db16084b492b66f74db47472396ffb30ad"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/LightScorchSkillGraph_Noise_Mask_Pro.shader",
+        "sha256": "1d2b72e734185364e92b203a067a0c0d303e41a684b4cdad7a17dd6216fa3561",
+        "passes": 2,
+        "programs_per_pass": 272,
+        "program_domains_sha256": "fafbf8e5e015d257d0a713f409a7e4db16084b492b66f74db47472396ffb30ad"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/LightScorchStatus_Noise_Mask_Pro.shader",
+        "sha256": "1c2d77073adbcb300a9949ae75fd258684cbdff041c0c20e54886b3ce6cdebd6",
+        "passes": 2,
+        "programs_per_pass": 272,
+        "program_domains_sha256": "fafbf8e5e015d257d0a713f409a7e4db16084b492b66f74db47472396ffb30ad"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/DivineThunderSkillGraph_Noise_Mask_Pro.shader",
+        "sha256": "f3df797a15b9d52caeb56dc0313f95199c4eaf2420747302de8ef39c72da2bc2",
+        "passes": 2,
+        "programs_per_pass": 272,
+        "program_domains_sha256": "fafbf8e5e015d257d0a713f409a7e4db16084b492b66f74db47472396ffb30ad"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/IceGuardianSkillGraph_Noise_Mask_Pro.shader",
+        "sha256": "b557b9072fb59a11854f64ee07919dfa978ec4d8638c984d3c74f769a36b4574",
+        "passes": 2,
+        "programs_per_pass": 272,
+        "program_domains_sha256": "fafbf8e5e015d257d0a713f409a7e4db16084b492b66f74db47472396ffb30ad"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/IceGuardianStatus_Noise_Mask_Pro.shader",
+        "sha256": "00e312ab784e005880033a09e6eadd1101510aad76d207724b1dc9e8e30e41fa",
+        "passes": 2,
+        "programs_per_pass": 272,
+        "program_domains_sha256": "fafbf8e5e015d257d0a713f409a7e4db16084b492b66f74db47472396ffb30ad"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/WindRoarSkillGraph_Noise_Mask_Pro.shader",
+        "sha256": "3765a9c67b5c832c9ca042f7e9fc9db2dba94353dd826bd8589741248442ef5f",
+        "passes": 2,
+        "programs_per_pass": 272,
+        "program_domains_sha256": "fafbf8e5e015d257d0a713f409a7e4db16084b492b66f74db47472396ffb30ad"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/WaterVortexSkillGraph_Noise_Mask_Pro.shader",
+        "sha256": "3bf6a5b143fd1c0560bf7c11970a391f7590b1997c5496e314896f0c0f501c7a",
+        "passes": 2,
+        "programs_per_pass": 272,
+        "program_domains_sha256": "fafbf8e5e015d257d0a713f409a7e4db16084b492b66f74db47472396ffb30ad"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/WaterSummonSkillGraph_Noise_Mask_Pro.shader",
+        "sha256": "7f3957e4684b69e0c57fee692c83f9e9ea0205d15d92da76c39001342175782f",
+        "passes": 2,
+        "programs_per_pass": 272,
+        "program_domains_sha256": "fafbf8e5e015d257d0a713f409a7e4db16084b492b66f74db47472396ffb30ad"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/MeteorFireSkillGraph_Noise_Mask_Pro.shader",
+        "sha256": "22c95961209c2953c3852b945a21f74bc2acd994f01d2ac3447d779c32b34556",
+        "passes": 2,
+        "programs_per_pass": 272,
+        "program_domains_sha256": "fafbf8e5e015d257d0a713f409a7e4db16084b492b66f74db47472396ffb30ad"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/PotentialRebirthSkillGraph_Noise_Mask_Pro.shader",
+        "sha256": "5a9adf846d5140ac8c5d418fee182f61e685de7d9bf7bb79e3489e05fa7bdb01",
+        "passes": 2,
+        "programs_per_pass": 272,
+        "program_domains_sha256": "fafbf8e5e015d257d0a713f409a7e4db16084b492b66f74db47472396ffb30ad"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/RepellingWindSkillGraph_Noise_Mask_Pro.shader",
+        "sha256": "bb70ed23729af4dee643cfa48c608ec1f0fb7dee1f096f8ac42b9e984c438a1f",
+        "passes": 2,
+        "programs_per_pass": 272,
+        "program_domains_sha256": "fafbf8e5e015d257d0a713f409a7e4db16084b492b66f74db47472396ffb30ad"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/MonsterBodyEffect_Noise_Mask_Pro_0.shader",
+        "sha256": "cdbe6b0ab1176b3ab20a40ee3e7128d88ad5d793736b216b428543a2ee236a2c",
+        "passes": 2,
+        "programs_per_pass": 260,
+        "program_domains_sha256": "70f6c73f6f72f320fd67f3afd12e6dcf77ce72dad6e647e0393137e88eaad44a"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/MovementEffect_Noise_Mask_Pro_0.shader",
+        "sha256": "dad8ad859aecf6f58fa8d863ee035ee3830dfbd72a58f08557cfbe9024dd6014",
+        "passes": 2,
+        "programs_per_pass": 260,
+        "program_domains_sha256": "70f6c73f6f72f320fd67f3afd12e6dcf77ce72dad6e647e0393137e88eaad44a"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/PartnerHp_Noise_Mask_Pro_0.shader",
+        "sha256": "f14b4b46d7247db9955ddf71f07d07f8d229232fcb3ee3cadfef6920dc534446",
+        "passes": 2,
+        "programs_per_pass": 260,
+        "program_domains_sha256": "70f6c73f6f72f320fd67f3afd12e6dcf77ce72dad6e647e0393137e88eaad44a"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/PetFollower_Noise_Mask_Pro_0.shader",
+        "sha256": "35404a210a29dab2246f32be45defa86dfd770335ba84172d1c0360341561acf",
+        "passes": 2,
+        "programs_per_pass": 260,
+        "program_domains_sha256": "70f6c73f6f72f320fd67f3afd12e6dcf77ce72dad6e647e0393137e88eaad44a"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/PetTransfer_Noise_Mask_Pro_0.shader",
+        "sha256": "1cbcbba97258eab80d50ba4a62d832420de1bf6928c423c585e5a84b4bdc3c35",
+        "passes": 2,
+        "programs_per_pass": 260,
+        "program_domains_sha256": "70f6c73f6f72f320fd67f3afd12e6dcf77ce72dad6e647e0393137e88eaad44a"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/PlayerEffect_Noise_Mask_Pro_0.shader",
+        "sha256": "0e5b8eeb9c47b9f545c804c73c34533b1b4c1ddbc719bcc3dcfd5d3e8e43652c",
+        "passes": 2,
+        "programs_per_pass": 260,
+        "program_domains_sha256": "70f6c73f6f72f320fd67f3afd12e6dcf77ce72dad6e647e0393137e88eaad44a"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/ProfessionStatus_Noise_Mask_Pro_0.shader",
+        "sha256": "7b50b5cc6f267675b7e2a31e083dbf37daa9ee52217b4908bf29e085da93a381",
+        "passes": 2,
+        "programs_per_pass": 260,
+        "program_domains_sha256": "70f6c73f6f72f320fd67f3afd12e6dcf77ce72dad6e647e0393137e88eaad44a"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/SkillGraph_FullScreen-Polar.shader",
+        "sha256": "09bbc7ed50de6700c8fd2193b630a8a38ab3b3f00e3dd9a4112aea8946290c74",
+        "passes": 1,
+        "programs_per_pass": 3,
+        "program_domains_sha256": "83a04106a8169147b30fcad20aa2764dc7228a213b5f41f0466e01e77098b9d9"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/SkillGraph_Spine-SkeletonEffect-URP-2D.shader",
+        "sha256": "174f74e47b0cf93909921a9e53c648357df25694dfcc07540489aac11300ceb2",
+        "passes": 1,
+        "programs_per_pass": 768,
+        "program_domains_sha256": "276e5881343bdd0fd203a8e0422ecadc1151d9fcab06d3d7955866bdcc6fe1c8"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/StatusAnimation_Noise_Mask_Pro_0.shader",
+        "sha256": "bc0e7293545a48c1fd6253bb6cda3562c6f378b0d4a2ccc80e034a1a42a09835",
+        "passes": 2,
+        "programs_per_pass": 260,
+        "program_domains_sha256": "70f6c73f6f72f320fd67f3afd12e6dcf77ce72dad6e647e0393137e88eaad44a"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/StatusFrozen_Noise_Mask_Pro_0.shader",
+        "sha256": "3e3ca0464aec81fb8b3aea4240646b9d02118f69480f2d1f0f4b484b4acb0dcd",
+        "passes": 2,
+        "programs_per_pass": 260,
+        "program_domains_sha256": "70f6c73f6f72f320fd67f3afd12e6dcf77ce72dad6e647e0393137e88eaad44a"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/StatusMaterial_Noise_Mask_Pro_0.shader",
+        "sha256": "2208c9ff5e08eeffe6378f1514d08a8768bb1c6e55d4b446ed4f619d0ab72a12",
+        "passes": 2,
+        "programs_per_pass": 260,
+        "program_domains_sha256": "70f6c73f6f72f320fd67f3afd12e6dcf77ce72dad6e647e0393137e88eaad44a"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/StatusOrbit_Noise_Mask_Pro_0.shader",
+        "sha256": "84a4d4f804a60ac5abd5d7e7127b2dc653b1978d581624c1147362168dfce485",
+        "passes": 2,
+        "programs_per_pass": 260,
+        "program_domains_sha256": "70f6c73f6f72f320fd67f3afd12e6dcf77ce72dad6e647e0393137e88eaad44a"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/StatusSpineFollower_Noise_Mask_Pro_0.shader",
+        "sha256": "fe66a07cbf37b2e66a62cb0668c7db7f437b20f5f80762f08b846fa0d67d7a9b",
+        "passes": 2,
+        "programs_per_pass": 260,
+        "program_domains_sha256": "70f6c73f6f72f320fd67f3afd12e6dcf77ce72dad6e647e0393137e88eaad44a"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/SummonRoleViews_Noise_Mask_Pro_0.shader",
+        "sha256": "7fb0ff490d7fb2c845528dff64114e84a8579acbccb3291bf567f56632ea33c1",
+        "passes": 2,
+        "programs_per_pass": 260,
+        "program_domains_sha256": "70f6c73f6f72f320fd67f3afd12e6dcf77ce72dad6e647e0393137e88eaad44a"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/SummonRoleViews_Noise_Mask_Pro.shader",
+        "sha256": "83a37bb6a7beb4a3fc1d2261fe64f05ae75e2db4baa8b762ae42b2f9af4d9593",
+        "passes": 2,
+        "programs_per_pass": 272,
+        "program_domains_sha256": "fafbf8e5e015d257d0a713f409a7e4db16084b492b66f74db47472396ffb30ad"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/Track_Noise_Mask_Pro_0.shader",
+        "sha256": "4dec1582c16adaf2218554dc34aaeca4f915276aa03126a146a3f24576f1339e",
+        "passes": 2,
+        "programs_per_pass": 260,
+        "program_domains_sha256": "70f6c73f6f72f320fd67f3afd12e6dcf77ce72dad6e647e0393137e88eaad44a"
+      },
+      {
+        "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/WeaponPrefab_Noise_Mask_Pro_0.shader",
+        "sha256": "248286efb8ff58a4f29d98f0908ef0020f2804e762680e0c99bcc2bd1b9cd551",
+        "passes": 2,
+        "programs_per_pass": 260,
+        "program_domains_sha256": "70f6c73f6f72f320fd67f3afd12e6dcf77ce72dad6e647e0393137e88eaad44a"
+      },
+      {
+        "path": "unity/Assets/Official/Combat/NativeMonsters/OriginalSkeletonEffect.shader",
+        "sha256": "2effb82caa6118b46eb095c038bb361859913e823f61ce549e5f82fca256931e",
+        "passes": 1,
+        "programs_per_pass": 768,
+        "program_domains_sha256": "276e5881343bdd0fd203a8e0422ecadc1151d9fcab06d3d7955866bdcc6fe1c8"
+      },
+      {
+        "path": "unity/Assets/Official/Combat/SageRockSummonActor/OriginalSkeletonEffect.shader",
+        "sha256": "fcedf853fdf5de92420d2ba1bd2646eebe84c6c5f2333e959a5fb3d3de276aea",
+        "passes": 1,
+        "programs_per_pass": 768,
+        "program_domains_sha256": "276e5881343bdd0fd203a8e0422ecadc1151d9fcab06d3d7955866bdcc6fe1c8"
+      },
+      {
+        "path": "unity/Assets/Official/Combat/SageVoodooDollActor/OriginalSkeletonEffect.shader",
+        "sha256": "fcedf853fdf5de92420d2ba1bd2646eebe84c6c5f2333e959a5fb3d3de276aea",
+        "passes": 1,
+        "programs_per_pass": 768,
+        "program_domains_sha256": "276e5881343bdd0fd203a8e0422ecadc1151d9fcab06d3d7955866bdcc6fe1c8"
+      },
+      {
+        "path": "unity/Assets/Official/Combat/SoulSplashGroupActor3205/OriginalSkeletonEffect.shader",
+        "sha256": "fcedf853fdf5de92420d2ba1bd2646eebe84c6c5f2333e959a5fb3d3de276aea",
+        "passes": 1,
+        "programs_per_pass": 768,
+        "program_domains_sha256": "276e5881343bdd0fd203a8e0422ecadc1151d9fcab06d3d7955866bdcc6fe1c8"
+      },
+      {
+        "path": "unity/Assets/Official/Combat/SoulSplashGroupActor3401/OriginalSkeletonEffect.shader",
+        "sha256": "fcedf853fdf5de92420d2ba1bd2646eebe84c6c5f2333e959a5fb3d3de276aea",
+        "passes": 1,
+        "programs_per_pass": 768,
+        "program_domains_sha256": "276e5881343bdd0fd203a8e0422ecadc1151d9fcab06d3d7955866bdcc6fe1c8"
+      },
+      {
+        "path": "unity/Assets/Official/Combat/WaterSummonActor/OriginalSkeletonEffect.shader",
+        "sha256": "fcedf853fdf5de92420d2ba1bd2646eebe84c6c5f2333e959a5fb3d3de276aea",
+        "passes": 1,
+        "programs_per_pass": 768,
+        "program_domains_sha256": "276e5881343bdd0fd203a8e0422ecadc1151d9fcab06d3d7955866bdcc6fe1c8"
+      },
+      {
+        "path": "unity/Assets/Official/Combat/FrenzyTotemActor/OriginalSkeletonEffect.shader",
+        "sha256": "fcedf853fdf5de92420d2ba1bd2646eebe84c6c5f2333e959a5fb3d3de276aea",
+        "passes": 1,
+        "programs_per_pass": 768,
+        "program_domains_sha256": "276e5881343bdd0fd203a8e0422ecadc1151d9fcab06d3d7955866bdcc6fe1c8"
+      },
+      {
+        "path": "unity/Assets/Official/Combat/NativePartnerAssets/OriginalSkeletonEffect.shader",
+        "sha256": "2effb82caa6118b46eb095c038bb361859913e823f61ce549e5f82fca256931e",
+        "passes": 1,
+        "programs_per_pass": 768,
+        "program_domains_sha256": "276e5881343bdd0fd203a8e0422ecadc1151d9fcab06d3d7955866bdcc6fe1c8"
+      },
+      {
+        "path": "unity/Assets/Official/Combat/DemonResultRtModels/OriginalSkeletonEffect.shader",
+        "sha256": "2effb82caa6118b46eb095c038bb361859913e823f61ce549e5f82fca256931e",
+        "passes": 1,
+        "programs_per_pass": 768,
+        "program_domains_sha256": "276e5881343bdd0fd203a8e0422ecadc1151d9fcab06d3d7955866bdcc6fe1c8"
+      },
+      {
+        "path": "unity/Assets/Official/Combat/DemonResultRtModels/shaders/0acd001ab2a50fe9138876feb10a6193dd286155a16607a22e1c5900ec55c414.shader",
+        "sha256": "0acd001ab2a50fe9138876feb10a6193dd286155a16607a22e1c5900ec55c414",
+        "passes": 1,
+        "programs_per_pass": 3,
+        "program_domains_sha256": "b2e22b2b700dd012511aa96efd7c75ab28b02c846a26962b4d72e7fa824bda75"
+      },
+      {
+        "path": "unity/Assets/Official/Combat/DemonResultRtPrefab/Resources/Combat/DemonResultRtPrefab/Payload/Converted/59de19d261370c02.shader",
+        "sha256": "9cb8bfecdb52d69825d8de83232d14e26cb0f2d131e64e9e91d9faf7b78df49c",
+        "passes": 2,
+        "programs_per_pass": 260,
+        "program_domains_sha256": "70f6c73f6f72f320fd67f3afd12e6dcf77ce72dad6e647e0393137e88eaad44a"
+      },
+      {
+        "path": "unity/Assets/Official/Combat/DemonResultRtPrefab/Resources/Combat/DemonResultRtPrefab/Payload/Converted/a6ffae7daff41fb6.shader",
+        "sha256": "0acd001ab2a50fe9138876feb10a6193dd286155a16607a22e1c5900ec55c414",
+        "passes": 1,
+        "programs_per_pass": 3,
+        "program_domains_sha256": "b2e22b2b700dd012511aa96efd7c75ab28b02c846a26962b4d72e7fa824bda75"
+      },
+      {
+        "path": "unity/Assets/Official/Combat/DemonResultRtPrefab/Resources/Combat/DemonResultRtPrefab/Payload/Converted/b29a473e62738eea.shader",
+        "sha256": "2effb82caa6118b46eb095c038bb361859913e823f61ce549e5f82fca256931e",
+        "passes": 1,
+        "programs_per_pass": 768,
+        "program_domains_sha256": "276e5881343bdd0fd203a8e0422ecadc1151d9fcab06d3d7955866bdcc6fe1c8"
+      },
+      {
+        "path": "unity/Assets/Official/Combat/NativeMonsters/shaders/0acd001ab2a50fe9138876feb10a6193dd286155a16607a22e1c5900ec55c414.shader",
+        "sha256": "0acd001ab2a50fe9138876feb10a6193dd286155a16607a22e1c5900ec55c414",
+        "passes": 1,
+        "programs_per_pass": 3,
+        "program_domains_sha256": "b2e22b2b700dd012511aa96efd7c75ab28b02c846a26962b4d72e7fa824bda75"
+      },
+      {
+        "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/OriginalSkeletonEffect.shader",
+        "sha256": "2effb82caa6118b46eb095c038bb361859913e823f61ce549e5f82fca256931e",
+        "passes": 1,
+        "programs_per_pass": 768,
+        "program_domains_sha256": "276e5881343bdd0fd203a8e0422ecadc1151d9fcab06d3d7955866bdcc6fe1c8"
+      },
+      {
+        "path": "unity/Assets/Official/DailyChallenges/ActivityRtPrefab/Resources/DailyChallenges/ActivityRtPrefab/Payload/Converted/59de19d261370c02.shader",
+        "sha256": "9cb8bfecdb52d69825d8de83232d14e26cb0f2d131e64e9e91d9faf7b78df49c",
+        "passes": 2,
+        "programs_per_pass": 260,
+        "program_domains_sha256": "70f6c73f6f72f320fd67f3afd12e6dcf77ce72dad6e647e0393137e88eaad44a"
+      },
+      {
+        "path": "unity/Assets/Official/DailyChallenges/ActivityRtPrefab/Resources/DailyChallenges/ActivityRtPrefab/Payload/Converted/b29a473e62738eea.shader",
+        "sha256": "2effb82caa6118b46eb095c038bb361859913e823f61ce549e5f82fca256931e",
+        "passes": 1,
+        "programs_per_pass": 768,
+        "program_domains_sha256": "276e5881343bdd0fd203a8e0422ecadc1151d9fcab06d3d7955866bdcc6fe1c8"
+      },
+      {
+        "path": "unity/Assets/Official/DailyChallenges/Resources/ActivityMonsterIcons/Converted/893dda98db004c56.shader",
+        "sha256": "ebc6f4d3f266d15a9fcc313ba82adf3466c11f9eb712b7d158107fba5b303a14",
+        "passes": 1,
+        "programs_per_pass": 16,
+        "program_domains_sha256": "c90a5f93e39c640e07716300f65a8e6571df0c65077032dc66db8f94472eccf7"
+      },
+      {
+        "path": "unity/Assets/Official/DailyChallenges/Resources/ActivityMonsterIcons/Converted/b29a473e62738eea.shader",
+        "sha256": "fcedf853fdf5de92420d2ba1bd2646eebe84c6c5f2333e959a5fb3d3de276aea",
+        "passes": 1,
+        "programs_per_pass": 768,
+        "program_domains_sha256": "276e5881343bdd0fd203a8e0422ecadc1151d9fcab06d3d7955866bdcc6fe1c8"
+      },
+      {
+        "path": "unity/Assets/Official/DailyChallenges/UI/Activity/Converted/4e00a32c496e3e94.shader",
+        "sha256": "c76b7919960ced11d1fc85dad263fb450fb142ef1286936e10a3496e63abbd35",
+        "passes": 1,
+        "programs_per_pass": 16,
+        "program_domains_sha256": "c90a5f93e39c640e07716300f65a8e6571df0c65077032dc66db8f94472eccf7"
+      },
+      {
+        "path": "unity/Assets/Official/DailyChallenges/UI/Activity/Converted/59de19d261370c02.shader",
+        "sha256": "62239ee2dafef87bdecd73062f9f801edb77e228454921ef6cbeff549475c9f0",
+        "passes": 2,
+        "programs_per_pass": 272,
+        "program_domains_sha256": "fafbf8e5e015d257d0a713f409a7e4db16084b492b66f74db47472396ffb30ad"
+      },
+      {
+        "path": "unity/Assets/Official/DailyChallenges/UI/Activity/Converted/6a51e3ded6b39a3c.shader",
+        "sha256": "634722e9287169345af30724d8304b3403316b53467d2d3759e524523211769e",
+        "passes": 1,
+        "programs_per_pass": 12,
+        "program_domains_sha256": "868b97b4bcec82ce78d2fdb65499fc4db6b6a3bd9e2d6831698ebb557d78319f"
+      },
+      {
+        "path": "unity/Assets/Official/DailyChallenges/UI/Activity/Converted/b29a473e62738eea.shader",
+        "sha256": "fcedf853fdf5de92420d2ba1bd2646eebe84c6c5f2333e959a5fb3d3de276aea",
+        "passes": 1,
+        "programs_per_pass": 768,
+        "program_domains_sha256": "276e5881343bdd0fd203a8e0422ecadc1151d9fcab06d3d7955866bdcc6fe1c8"
+      },
+      {
+        "path": "unity/Assets/Official/DailyChallenges/UI/Rank/Converted/4e00a32c496e3e94.shader",
+        "sha256": "c76b7919960ced11d1fc85dad263fb450fb142ef1286936e10a3496e63abbd35",
+        "passes": 1,
+        "programs_per_pass": 16,
+        "program_domains_sha256": "c90a5f93e39c640e07716300f65a8e6571df0c65077032dc66db8f94472eccf7"
+      },
+      {
+        "path": "unity/Assets/Official/DailyChallenges/UI/Rank/Converted/b29a473e62738eea.shader",
+        "sha256": "fcedf853fdf5de92420d2ba1bd2646eebe84c6c5f2333e959a5fb3d3de276aea",
+        "passes": 1,
+        "programs_per_pass": 768,
+        "program_domains_sha256": "276e5881343bdd0fd203a8e0422ecadc1151d9fcab06d3d7955866bdcc6fe1c8"
+      },
+      {
+        "path": "unity/Assets/Official/Partners/UI/DetailActors/Converted/5dfd400a7875c92f.shader",
+        "sha256": "73b39f002b5b757a282f533f632368c9e7dcbceb60eb3858bcbc144d6014e01b",
+        "passes": 1,
+        "programs_per_pass": 6,
+        "program_domains_sha256": "e7eeb1af0dd37da96dd75962f585e5a62920c224186cfdaa82779f445f0f2462"
+      },
+      {
+        "path": "unity/Assets/Official/Partners/UI/DetailActors/Converted/b29a473e62738eea.shader",
+        "sha256": "fcedf853fdf5de92420d2ba1bd2646eebe84c6c5f2333e959a5fb3d3de276aea",
+        "passes": 1,
+        "programs_per_pass": 768,
+        "program_domains_sha256": "276e5881343bdd0fd203a8e0422ecadc1151d9fcab06d3d7955866bdcc6fe1c8"
+      },
+      {
+        "path": "unity/Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Converted/5dfd400a7875c92f.shader",
+        "sha256": "73b39f002b5b757a282f533f632368c9e7dcbceb60eb3858bcbc144d6014e01b",
+        "passes": 1,
+        "programs_per_pass": 6,
+        "program_domains_sha256": "e7eeb1af0dd37da96dd75962f585e5a62920c224186cfdaa82779f445f0f2462"
+      },
+      {
+        "path": "unity/Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Converted/59de19d261370c02.shader",
+        "sha256": "62239ee2dafef87bdecd73062f9f801edb77e228454921ef6cbeff549475c9f0",
+        "passes": 2,
+        "programs_per_pass": 272,
+        "program_domains_sha256": "fafbf8e5e015d257d0a713f409a7e4db16084b492b66f74db47472396ffb30ad"
+      },
+      {
+        "path": "unity/Assets/Official/World/Shared/NativeMiniMapMarkersCurrent/Converted/59de19d261370c02.shader",
+        "sha256": "9cb8bfecdb52d69825d8de83232d14e26cb0f2d131e64e9e91d9faf7b78df49c",
+        "passes": 2,
+        "programs_per_pass": 260,
+        "program_domains_sha256": "70f6c73f6f72f320fd67f3afd12e6dcf77ce72dad6e647e0393137e88eaad44a"
+      },
+      {
+        "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Converted/59de19d261370c02.shader",
+        "sha256": "9cb8bfecdb52d69825d8de83232d14e26cb0f2d131e64e9e91d9faf7b78df49c",
+        "passes": 2,
+        "programs_per_pass": 260,
+        "program_domains_sha256": "70f6c73f6f72f320fd67f3afd12e6dcf77ce72dad6e647e0393137e88eaad44a"
+      },
+      {
+        "path": "unity/Assets/Official/World/Map/16/NativeStoryPlayables/Shaders/Noise_Mask_Pro.shader",
+        "sha256": "5eb0117bec984f7b689d932e8bada7b860958efb06ff22d129cd798f3f0157ad",
+        "passes": 2,
+        "programs_per_pass": 260,
+        "program_domains_sha256": "70f6c73f6f72f320fd67f3afd12e6dcf77ce72dad6e647e0393137e88eaad44a"
+      },
+      {
+        "path": "unity/Assets/Official/Dungeons/Chests/Dependencies/Converted/5dfd400a7875c92f.shader",
+        "sha256": "73b39f002b5b757a282f533f632368c9e7dcbceb60eb3858bcbc144d6014e01b",
+        "passes": 1,
+        "programs_per_pass": 6,
+        "program_domains_sha256": "e7eeb1af0dd37da96dd75962f585e5a62920c224186cfdaa82779f445f0f2462"
+      },
+      {
+        "path": "unity/Assets/Official/Combat/StageActors/3281/OriginalSkeletonEffect.shader",
+        "sha256": "fcedf853fdf5de92420d2ba1bd2646eebe84c6c5f2333e959a5fb3d3de276aea",
+        "passes": 1,
+        "programs_per_pass": 768,
+        "program_domains_sha256": "276e5881343bdd0fd203a8e0422ecadc1151d9fcab06d3d7955866bdcc6fe1c8"
+      },
+      {
+        "path": "unity/Assets/Official/Combat/StageActors/3282/OriginalSkeletonEffect.shader",
+        "sha256": "fcedf853fdf5de92420d2ba1bd2646eebe84c6c5f2333e959a5fb3d3de276aea",
+        "passes": 1,
+        "programs_per_pass": 768,
+        "program_domains_sha256": "276e5881343bdd0fd203a8e0422ecadc1151d9fcab06d3d7955866bdcc6fe1c8"
+      },
+      {
+        "path": "unity/Assets/Official/Combat/StageActors/3283/OriginalSkeletonEffect.shader",
+        "sha256": "fcedf853fdf5de92420d2ba1bd2646eebe84c6c5f2333e959a5fb3d3de276aea",
+        "passes": 1,
+        "programs_per_pass": 768,
+        "program_domains_sha256": "276e5881343bdd0fd203a8e0422ecadc1151d9fcab06d3d7955866bdcc6fe1c8"
+      },
+      {
+        "path": "unity/Assets/Official/Dungeons/Effects/Converted/59de19d261370c02.shader",
+        "sha256": "62239ee2dafef87bdecd73062f9f801edb77e228454921ef6cbeff549475c9f0",
+        "passes": 2,
+        "programs_per_pass": 272,
+        "program_domains_sha256": "fafbf8e5e015d257d0a713f409a7e4db16084b492b66f74db47472396ffb30ad"
+      },
+      {
+        "path": "unity/Assets/Official/Home/NpcModels/Converted/b29a473e62738eea.shader",
+        "sha256": "fcedf853fdf5de92420d2ba1bd2646eebe84c6c5f2333e959a5fb3d3de276aea",
+        "passes": 1,
+        "programs_per_pass": 768,
+        "program_domains_sha256": "276e5881343bdd0fd203a8e0422ecadc1151d9fcab06d3d7955866bdcc6fe1c8"
+      },
+      {
+        "path": "unity/Assets/Official/Home/NpcStoryPlayables/Converted/59de19d261370c02.shader",
+        "sha256": "62239ee2dafef87bdecd73062f9f801edb77e228454921ef6cbeff549475c9f0",
+        "passes": 2,
+        "programs_per_pass": 272,
+        "program_domains_sha256": "fafbf8e5e015d257d0a713f409a7e4db16084b492b66f74db47472396ffb30ad"
+      }
+    ]
+  },
+  "committed_configuration_sha256": "c2764a89a15ae46caab69884d7390e2c28d25ffbe3293451959c3e98bb3438ec",
+  "policy": "Program counts and GPU stage totals are derived from the exact installed shader branches. The recorded committed view excludes other sessions' unstaged additions; those edits remain in the working file with independently derived totals. This configuration synchronization does not claim migration of unrelated shader payloads."
+}
