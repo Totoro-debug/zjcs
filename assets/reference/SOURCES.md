@@ -72,6 +72,8 @@
 
 [地图材质颜色替换](official-map/current-map-material-colors-source-manifest.json)覆盖当前官方颜色值变化，保留既有颜色容器、其他字段及引用。历史原始字段表继续保留原来源，当前替换值由独立清单绑定。
 
+[共享纹理去重后的地图材质绑定](official-map/current-map13-deduplicated-materials-source-manifest.json)同时核对当前完整字段、原始引用和已记录的 GUID 去重关系；原始输出与后续去重哈希分别保留，不将有凭据的共享引用改动误判为未知修改。
+
 - [风魔之影](battle-rules/wind-shadow-source-manifest.json) · [技能碎片类型](skill-piece-types-source-manifest.json)
 - [召唤模型](battle-animation/live-monsters-source-manifest.json) · [动画绑定](battle-animation/monster-animator-bindings-source-manifest.json) · [控制器](battle-animation/monster-animation-controllers-source-manifest.json) · [附件](battle-animation/monster-attachments-source-manifest.json) · [阴影](battle-animation/monster-additional-shadows-source-manifest.json)
 - [公共状态与模型生命周期](battle-animation/status-model-lifecycle-source-manifest.json)
