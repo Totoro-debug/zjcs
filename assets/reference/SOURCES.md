@@ -30,6 +30,8 @@
 
 原生图片的当前来源清单独立登记 Sprite、完整图集和既有加载身份；历史原生模块清单保留原输入凭据。只有图片依赖完成替换时，不能将整个原生界面或其控制逻辑标为已迁移。
 
+[既有原生纹理的当前绑定](current-retained-texture-assets-source-manifest.json)仅覆盖 `outputs` 中的同格式载荷；`pending` 保留身份或格式差异，不属于已替换范围。
+
 主城任务奖励的[图片](current-home-task-reward-images-source-manifest.json)与[附属图片](current-home-task-reward-attachments-source-manifest.json)，以及[战斗关卡状态图片](battle-hud/current-stage-status-images-source-manifest.json)，仅绑定既有图片与实际引用的图集依赖；保持原有序列化格式和加载身份，其他资源仍保留各自来源凭据。
 
 [相同载荷的当前来源绑定](current-identical-native-assets-source-manifest.json)及其[补充绑定](current-identical-native-assets-additional-source-manifest.json)仅覆盖完整官方 bundle 的 MD5、SHA-256 以及现有转换输出、元数据均保持一致的资源；这些载荷无需重复复制。变化的输入和已修改输出另行迁移，不能据此认定整个模块完成。

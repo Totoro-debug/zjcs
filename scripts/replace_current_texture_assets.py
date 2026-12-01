@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import yaml
 
 from official_source import OfficialSource
 from official_apk import ROOT
@@ -55,16 +56,39 @@ def replace(receipt_paths, work, destination, *, only_paths=None):
     pending = []
     for receipt_path in receipt_paths:
         document = read(receipt_path)
-        for row in document['textures']:
+        recorded = document.get('installed_output_sha256', document.get('installed', document.get('outputs', {})))
+        if isinstance(recorded, list):
+            recorded = {row['path']: row['sha256'] for row in recorded
+                        if isinstance(row, dict) and 'path' in row and 'sha256' in row}
+        if not isinstance(recorded, dict):
+            recorded = {}
+        rows = document['textures']
+        if isinstance(rows, dict):
+            rows = rows.values()
+        for row in rows:
+            if not isinstance(row, dict) or not isinstance(row.get('source'), dict):
+                continue
             output = row.get('output', {})
+            if not output and row.get('path') in recorded:
+                output = dict(path=row['path'], sha256=recorded[row['path']])
             if not isinstance(output, dict) or not output.get('path', '').startswith('unity/Assets/'):
                 continue
             name = output['path']
+            if not name.endswith('.asset') or not row['source'].get('bundle') or 'path_id' not in row['source']:
+                continue
             if only_paths is not None and name not in only_paths:
                 continue
             path = ROOT / name
             if not path.is_file():
                 continue
+            old = path.read_bytes()
+            header = re.search(rb'(?m)^--- !u!28 &(-?\d+)', old)
+            if header is None:
+                continue
+            name_field = re.search(rb'(?m)^  m_Name: (.*)\r?$', old)
+            original_name = row.get('original_fields', {}).get('m_Name')
+            if original_name is None and name_field is not None:
+                original_name = str(yaml.safe_load(name_field[1].decode('utf8')))
             current = bank.get((row['source']['bundle'], str(row['source']['path_id'])))
             relocated_catalog = []
             if current is None:
@@ -73,7 +97,7 @@ def replace(receipt_paths, work, destination, *, only_paths=None):
                 # between character and NPC atlases.
                 candidates = [item for (_, number), item in bank.items()
                               if number == str(row['source']['path_id'])
-                              and item['source']['name'] == row['original_fields']['m_Name']]
+                              and item['source']['name'] == original_name]
                 if len(candidates) == 1:
                     candidate = candidates[0]
                     relocated_catalog = [asset for asset in native_inputs['catalogs']['DefaultPackage']['merged']
@@ -81,13 +105,12 @@ def replace(receipt_paths, work, destination, *, only_paths=None):
                                          and Path(asset['path']).stem == candidate['source']['name']]
                     if len(relocated_catalog) == 1:
                         current = candidate
-            if current is None or current['source']['name'] != row['original_fields']['m_Name']:
+            if current is None or current['source']['name'] != original_name:
                 pending.append(dict(path=name, reason='Current texture identity requires recovery'))
                 continue
             if name in dirty or name + '.meta' in dirty:
                 pending.append(dict(path=name, reason='Concurrent modifications'))
                 continue
-            old = path.read_bytes()
             if sha(old) != output['sha256']:
                 pending.append(dict(path=name, reason='Installed texture differs from its historical receipt'))
                 continue
@@ -96,9 +119,6 @@ def replace(receipt_paths, work, destination, *, only_paths=None):
             if sha(payload) != native['sha256']:
                 raise ValueError('Cached texture payload changed: ' + name)
             # Preserve the installed local object ID as well as its metadata GUID.
-            header = re.search(rb'(?m)^--- !u!28 &(-?\d+)', old)
-            if header is None:
-                raise ValueError('Expected an existing Texture2D asset: ' + name)
             payload, count = re.subn(rb'(?m)^--- !u!28 &-?\d+', b'--- !u!28 &' + header[1], payload)
             if count != 1:
                 raise ValueError('Expected one converted Texture2D: ' + name)

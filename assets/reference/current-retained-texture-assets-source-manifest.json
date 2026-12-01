@@ -1,0 +1,2968 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "generator_sha256": "42d65cae6e318e3dc3a5195f0d37b5874a90d8221e7acaa71ddbc97aa5ae96bf",
+  "inputs": {
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    ".tools/source-packages/current/native-conversion/all-assets/inventory.json": "8d7a318d6069f9dc307f8a13322acca8dbb6ac88fdbc3bf4ad72b07863b464b9",
+    ".tools/source-packages/current/native-conversion/all-assets/windows-textures/source-manifest.json": "824cbce0b14a01f988f8307e213d88dc8c0f97879abe7a85ca96e9057b0cac52",
+    "assets/reference/partner-native-role-views-source-manifest.json": "c80aed110be301e8b828240ae3968a77025557ef56782a6e651a2a7b6d2962d8",
+    "assets/reference/battle-animation/additional-status-assets-source-manifest.json": "bf98c6e57fa3f76bf7a29786e6f488cb6f1cd47cd0742a9018690519136ba3ec",
+    "assets/reference/battle-animation/air-combo-assets-source-manifest.json": "bef72f12ef11c2cd00f507bff120515af6387a99f7092f31e5557ba23515657f",
+    "assets/reference/battle-animation/cast-assets-source-manifest.json": "b460331f6023d7aeb1929f0ba4862f4dbc856f94f65e31d8f3abfde9226a267b",
+    "assets/reference/battle-animation/character-death-assets-source-manifest.json": "a03a99bcb4c6bff380131a66119bd28c61e730ea344c2122a8f1f9ca2bca0a9d",
+    "assets/reference/battle-animation/dark-status-assets-source-manifest.json": "df3c741d39accd9689b4c8409bedf8262d154f37dba78518bbc068c04caa63c3",
+    "assets/reference/battle-animation/demon-result-rt-model-source-manifest.json": "38ecfad8867beb4a8418aae70af1161ee66a1465eb9952150bdc3c655cedcfa8",
+    "assets/reference/battle-animation/embedded-monster-skeletons-source-manifest.json": "aa9284d85b56ae4b0efcd52ab9b183f1c5e07763beb41a49d7ba198e5a7a4c8e",
+    "assets/reference/battle-animation/first-promotion-status-assets-source-manifest.json": "cee1b517d25192ceb5ec40e7201ef5260642d7b895bca0dc980f3a4210173c7e",
+    "assets/reference/battle-animation/grid-entity-assets-source-manifest.json": "7f602640ee54cb5433c731cceb609839f62f77c45106467c7bd0d7e236136cea",
+    "assets/reference/battle-animation/ground-effects-assets-source-manifest.json": "6a13fcc8288686bd563ad215f64fd9c5eb35151eddd03874f065d82ab10b408f",
+    "assets/reference/battle-animation/live-monsters-source-manifest.json": "21dd8f72a47b982d382e7a25974c5bcfe84c9d2a2f68e0e4e2af83ffcae7f1c8",
+    "assets/reference/battle-animation/local-clothing-textures-source-manifest.json": "2366d13b4c218f1092f28304c6aeb69b5175bc0ff41389ce4cb18241b9d75353",
+    "assets/reference/battle-animation/monster-body-effects-source-manifest.json": "4ea47cafc8ee8def0e069830c9f63e25c08178fb475a9275ddb2128e6709cffc",
+    "assets/reference/battle-animation/movement-effects-source-manifest.json": "ebef54941c5fc31efdda9f496a60ddea658ba7b011798346dc23ca414277b678",
+    "assets/reference/battle-animation/partner-native-hp-bars-source-manifest.json": "e0f76688ae8bf2c38d1f36f5a4cd34f8097c7494c3ba7cd42f99fb7a8ed79ec0",
+    "assets/reference/battle-animation/pet-followers-source-manifest.json": "2c9eafa74e5af0376dad74217163553a8aceeec99c39a4d262f6998a23363f7f",
+    "assets/reference/battle-animation/pet-transfers-source-manifest.json": "3bdfcaa83a361baf3b8d52760f74d20e472f4ca830ea33d07665a6f5771f3646",
+    "assets/reference/battle-animation/player-effect-assets-source-manifest.json": "0aac030f59d98afeb54739c7431ec89367acc67d3baf8ab8bc06f653aa666b51",
+    "assets/reference/battle-animation/profession-status-assets-source-manifest.json": "a1eff5cb4c75671e724c44cc2dc2f656eda80591efbb4ac8d44785b8e1a92b3e",
+    "assets/reference/battle-animation/spine-follower-assets-source-manifest.json": "075d240c60ef1f646c586f3eaa9d2c56188f10ac1c880744b4e734353331376d",
+    "assets/reference/battle-animation/status-burn-assets-source-manifest.json": "4ac541774177610dab094a5257a6b8d47a894312c1418d2a3f8c28b7a23cf9e3",
+    "assets/reference/battle-animation/status-frozen-assets-source-manifest.json": "7af7ed4743d25f04eae5aa0c9b01f564dbb66cf9518bc014d5e0db9e6c8174c0",
+    "assets/reference/battle-animation/status-material-assets-source-manifest.json": "4e9d518b3f117775a598ed23b2319f68e4d13c10469dfbb64e6931ec24a87ddb",
+    "assets/reference/battle-animation/status-orbit-assets-source-manifest.json": "edb3f28c76ee85154c1e7774f6d4240cca1b223f72b9e01f8054df5767fd03cc",
+    "assets/reference/battle-animation/status-pause-assets-source-manifest.json": "4b09a92d42fcb7529e687af6f9494ee03a4e35889eb1f0f95fdfadcff2ce68b9",
+    "assets/reference/battle-animation/summon-role-views-source-manifest.json": "b1ce6fa8ba5a5241d4751d3fa67c9917d80e4f65f684af1732440bf75cd06a35",
+    "assets/reference/battle-animation/track-assets-source-manifest.json": "fb3d8fd2b4165d0e0eea3a5967c3be76bb63a313d65653518ebfd1f1d7a13302",
+    "assets/reference/battle-animation/weapon-high-textures-source-manifest.json": "f053d2a27dad81d734649a5241c4c88510c5d2cbf167087e3f503b827e068740",
+    "assets/reference/battle-animation/weapon-low-textures-source-manifest.json": "97ea65525d4efc442203c66578267ecd18cb8bf1fb81f23684b0812ff593cd8d",
+    "assets/reference/battle-animation/weapon-prefab-assets-source-manifest.json": "15cd46a72e2bbdb6600e4c6d584e9352dbd3622931a375acca3e1ec62b6abec6",
+    "assets/reference/battle-hud/timeline-source-manifest.json": "390a127bfe936aaa51e3f4452f2a56d1d8d4c2801be0e9e8776aa9fee5c615d5",
+    "assets/reference/character-creation/opening-skill-effects-source-manifest.json": "fd4ece6f613b7fdfcc2d1b6b681a22e78e2db08edbb85f273788d81bc456e83c",
+    "assets/reference/daily-challenges/activity-rt-monster-assets-source-manifest.json": "c38af6e634f40e976f1ed277f887ba576539ad7a515c6267817d9b7d4079e508",
+    "assets/reference/official-map/current-resource-windows-source-manifest.json": "64cb18e75cea3fd2e38dbe59fd52ba59cc2b7f09d92392bcd611cfec9d96e782",
+    "assets/reference/official-map/map12-matching-mesh-source-manifest.json": "a3fc7c6a3cc8646a6bde6b9a06d870d68e7bd94c2294e707fc3674b1f3d1eaa0",
+    "assets/reference/official-map/map12-native-environment-scene-source-manifest.json": "4082421ed00d88935d983662f1cba4edd4e751199ccf09e1f3b54a58d92ed15f",
+    "assets/reference/official-map/map12-native-region-labels-source-manifest.json": "e8b93d065d9a8a04ca5354ff2b0dd44cd02d84603c8ec57c36d326e897118ac0",
+    "assets/reference/official-map/map12-native-scene-source-manifest.json": "8abfdf1eca5ce78c9d3ff45120d5db05b84fdf7256d6d9e645851974e17d3ae4",
+    "assets/reference/official-map/map13-native-environment-scene-source-manifest.json": "6095f5c6d967d22ea2aa040adb9574a6b78f9a0c7d6329054e8f489fd1b2d8fa",
+    "assets/reference/official-map/map13-native-flag-scene-source-manifest.json": "721b7f6b62257a3bc5e9b5ae2080745a69f42043008607a11ce65819e099b92d",
+    "assets/reference/official-map/map13-native-flags-source-manifest.json": "1c9f2094f20948bb97a4a27710e2b4929d1b87afaac42b4f96b9080b68a77f0f",
+    "assets/reference/official-map/map13-native-minimap-descriptions-source-manifest.json": "b90c530b964e78d7a103103194718f02498ebf13d1ac4e2290d258b99456e13f",
+    "assets/reference/official-map/map13-native-minimap-filter-source-manifest.json": "8f96675eaeebd0254a0f49bc1a77cf283de16aba1d46c5e9af206efe1c44da05",
+    "assets/reference/official-map/map13-native-minimap-mark-dialogs-source-manifest.json": "013803703a930f3cb05100eda84f1f245a3dfb42fd7daaff1272cf7c2b96c5fe",
+    "assets/reference/official-map/map13-native-minimap-marks-source-manifest.json": "30b68f8960e7fb51649a7b92aaf85b5f2bc706fae752605eac951ccc556824f4",
+    "assets/reference/official-map/map13-native-minimap-masks-source-manifest.json": "c812ff4f483a053d7b6d2addf300121c2dda967fa479273d35481996349f036c",
+    "assets/reference/official-map/map13-native-minimap-regions-source-manifest.json": "8b5a7872785a2833e5744a06e18b1397fce7b4626e0f95f9f00ceb6a490e63c0",
+    "assets/reference/official-map/map13-native-minimap-resource-points-source-manifest.json": "46bb07e24f9c78747d5004552c3dbc2f0a893acac25a3eb1c68fc5498ee445d3",
+    "assets/reference/official-map/map13-native-minimap-settings-source-manifest.json": "0e69b81760268f6d56f749b62d10f78cfad30ad63d7c92ff724fe18a5f6e20be",
+    "assets/reference/official-map/map13-native-region-labels-source-manifest.json": "ca6afdfb757daf4e1fbbf23de81e96a6530309ac5d37f61f2446ea7556feb852",
+    "assets/reference/official-map/map13-native-scene-source-manifest.json": "3e9864dda42a4f0dd6e94f0ab6dd35f761f1a0274ada736efa247807922c5f20",
+    "assets/reference/official-map/map13-native-ui-particle-assets-source-manifest.json": "b6c68b817288ad9559311f4267aa7e514d6ef6901ecbe35e8b01cc9c6aeb4d5a",
+    "assets/reference/official-map/map14-native-butterflies-source-manifest.json": "ab54690ce166e988271e94a57898d7cc094b14d3a1664ba6e4fde438bd4a806a",
+    "assets/reference/official-map/map14-native-chaos-appearance-playable-source-manifest.json": "3da59b10be0d7fb2ce3f6d9de3f0e8bd07654b08045d493ec38c108928dc1300",
+    "assets/reference/official-map/map14-native-environment-scene-source-manifest.json": "520c75f342fa9e4382573ad503d3a8c541275b3c682517b472b8146fa4a37d04",
+    "assets/reference/official-map/map14-native-npc-appearance-playables-source-manifest.json": "f47f460bd46a558aff3ffe2dd12bfee9e5c5cc239d4d8042faae7b901bedbda3",
+    "assets/reference/official-map/map14-native-region-labels-source-manifest.json": "4b113f9d23032529cba0cc5cf98f61ef33e219345e6639d2497b3c99eb78bde8",
+    "assets/reference/official-map/map14-native-scene-source-manifest.json": "14bd6b830da2fc2454edf8aadb9eb52dc76da42aa2ba49b456bdcbb90d8e9a95",
+    "assets/reference/official-map/map14-suimo-native-performance-source-manifest.json": "3c811bf41e6a00601c9ad1f65222c96b28d10a6ec2d7b28249d0d2c1dc764df3",
+    "assets/reference/official-map/map16-native-story-playables-source-manifest.json": "3c69913b4423873fc9633db2fb17b4d2c61b4c178a9a8439078bcb7dbdda6a3b",
+    "assets/reference/profession-ui/character-textures-source-manifest.json": "5e805283f7d3d0d12e447069180d4f1ff1ac62bf639d63154a06f82a4e470b53",
+    "assets/reference/profession-ui/fonts-source-manifest.json": "69ccae9e75eec332cff18658aec7c4e5fee5cb93dea9277292b5f11924acded1",
+    "assets/reference/profession-ui/native-attachments-source-manifest.json": "1069d150dea6620c37e1c49a691a520426fd1d288f7a9a9bc7a9c823ea0a5ae1",
+    "assets/reference/profession-ui/property-resources-source-manifest.json": "42e429a4af94c1a6c6687c74efdee075561aa4ee1834e5728c85999b81ba481f",
+    "assets/reference/profession-ui/weapon-resources-source-manifest.json": "691e9cbe972191df4c5fd1237f0cc36c95548cd398b02b29baccadb4e2020ab3",
+    "assets/reference/profession-ui/weapon-texture-loader-source-manifest.json": "fcc42599fd17fb943cedda97802e4fd566145c66fef2a94b29635169cbae7d30"
+  },
+  "replacement_policy": "Existing Texture2D assets only; preserve GUID, local fileID, serialized field layout and native texture format. Same-format direct replacement without runtime validation.",
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Combat/EmbeddedMonsterSkeletons/Resources/Combat/EmbeddedMonsterSkeletons/monster_3636-high.asset",
+      "previous_sha256": "7a123da5da941a1fb5d85ab12ff93897b1f50adfcafe10787e4976537c9e2668",
+      "sha256": "03766c037471f8bce95dfc0b654d52f81b6d5e0750b3600a97b61c68cce246ba",
+      "meta_sha256": "821c5ed38295970a443359254899ad9cbc6dbf28953bc03f80646707a0fc9e9a",
+      "source": {
+        "input": "inputs/DefaultPackage/defaultpackage_assets_appearanceassets_monster_monster_3636.bundle",
+        "cab": "CAB-16007b5d6c66095af415f7f4c669f2f4",
+        "path_id": "4071099889102788255",
+        "type": "Texture2D",
+        "object_sha256": "4bd030dc18cd9d613a72ac86fc76bfd7551bc65cd7bb0af2004e05e857e882da",
+        "name": "monster_3636",
+        "width": 308,
+        "height": 2024,
+        "format": 48,
+        "format_name": "ASTC_RGB_4x4",
+        "mips": 1,
+        "images": 1,
+        "dimension": 2,
+        "stripped": 0
+      },
+      "pixels_sha256": "95fa9042ad4f63f6d1694155608dc602072566e4ae2b39876eeb86515f63bd56",
+      "cached_output": {
+        "path": "Assets/Textures/82/82318e1723a92e43e4c17ae1c7d2fb93600a2b1cfa3fda7d180b333bbaa225db.asset",
+        "bytes": 4988070,
+        "sha256": "03766c037471f8bce95dfc0b654d52f81b6d5e0750b3600a97b61c68cce246ba"
+      },
+      "relocated_catalog": [],
+      "historical_receipt": "assets/reference/battle-animation/embedded-monster-skeletons-source-manifest.json"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/PropertyResources/sactx-0-512x1024-ASTC 4x4-Props_Atlas-1ab0c8ae-aa7e9492d6.texture2d.asset",
+      "previous_sha256": "cf544b00cf847c33b44675673e955d60b1421b8eab1285a1b90124d66bb0976b",
+      "sha256": "cf544b00cf847c33b44675673e955d60b1421b8eab1285a1b90124d66bb0976b",
+      "meta_sha256": "2791c3b4dca6aebc91ca078924d0793d9070dace901a71e6b9c7c50531c66957",
+      "source": {
+        "input": "inputs/DefaultPackage/defaultpackage_assets_image_itemicon_props_props_atlas.bundle",
+        "cab": "CAB-e3383639618ba04066763412dec17a55",
+        "path_id": "-8137505314335782070",
+        "type": "Texture2D",
+        "object_sha256": "f764a1dfc632ab8ab75c2543b25e12d239b1b9c61cf1e0ec1769316e2bfb2814",
+        "name": "sactx-0-512x1024-ASTC 4x4-Props_Atlas-1ab0c8ae",
+        "width": 512,
+        "height": 1024,
+        "format": 48,
+        "format_name": "ASTC_RGB_4x4",
+        "mips": 1,
+        "images": 1,
+        "dimension": 2,
+        "stripped": 0
+      },
+      "pixels_sha256": "8aba8362e51add66cb1bf2b6bea276aaeba04b2a8f136abf992c82858000a2bc",
+      "cached_output": {
+        "path": "Assets/Textures/a5/a5e6f01c4817d9eca53eb1b646241cda6c014a513b541f6ae68af083725bca9a.asset",
+        "bytes": 4195272,
+        "sha256": "cf544b00cf847c33b44675673e955d60b1421b8eab1285a1b90124d66bb0976b"
+      },
+      "relocated_catalog": [],
+      "historical_receipt": "assets/reference/profession-ui/property-resources-source-manifest.json"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/PropertyResources/sactx-0-256x512-ASTC 6x6-Element_Atlas-5c51df54-83517ba4be.texture2d.asset",
+      "previous_sha256": "3960522def3e6547a25d13b89a58fde99a7f91b34de9a79307f1e396a55f9351",
+      "sha256": "3960522def3e6547a25d13b89a58fde99a7f91b34de9a79307f1e396a55f9351",
+      "meta_sha256": "a07ac87f15140e54bfa19bde6bfcee4114569c1dcc6812f61d766902e68896db",
+      "source": {
+        "input": "inputs/DefaultPackage/defaultpackage_assets_image_ui_common.bundle",
+        "cab": "CAB-b162472e6e43e3e3d8cef5582d2f004d",
+        "path_id": "-7774548610682771385",
+        "type": "Texture2D",
+        "object_sha256": "f314ba53adba0d1bbf034dbb4617f41fb617cad4fb03c7cf26f756193733033f",
+        "name": "sactx-0-256x512-ASTC 6x6-Element_Atlas-5c51df54",
+        "width": 256,
+        "height": 512,
+        "format": 50,
+        "format_name": "ASTC_RGB_6x6",
+        "mips": 1,
+        "images": 1,
+        "dimension": 2,
+        "stripped": 0
+      },
+      "pixels_sha256": "65ae3d0d30f45b91289c629bae8572f8bae8ecf60adf13f0c2caabb8afa41277",
+      "cached_output": {
+        "path": "Assets/Textures/55/55b2db02b6ac8a87973994f89cdef1a5ed8ca848badcf1c0b0ccba91ec9a486a.asset",
+        "bytes": 1049542,
+        "sha256": "3960522def3e6547a25d13b89a58fde99a7f91b34de9a79307f1e396a55f9351"
+      },
+      "relocated_catalog": [],
+      "historical_receipt": "assets/reference/profession-ui/property-resources-source-manifest.json"
+    }
+  ],
+  "pending": [
+    {
+      "path": "unity/Assets/Official/ProfessionUI/CharacterTextures/body_0_G_012_placeholder.placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/CharacterTextures/body_0_G_014_placeholder.placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/Resources/Map12/Matching/Textures/977144906ebbaa40.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/Resources/Map12/Matching/Textures/c125168a81f58499.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/Resources/Map12/Matching/Textures/a2ce4f2f5028be94.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/Resources/Map12/Matching/Textures/4919b34ccc0d01d1.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/Resources/Map12/Matching/Textures/1962c469e984d222.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/CustomWater/Submersions/Coral_UnderObject.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/CustomWater/Submersions/General_Manual/General_Manual_atlas.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/CustomWater/Submersions/General_Manual/General_Manual_mask_atlas.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/CustomWater/Textures/Map/di_mask02.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/CustomWater/Textures/Map/di_mask04.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/CustomWater/Textures/Map/Map12_Water_Mask/Map12_Lake_04_mask.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/CustomWater/Textures/Map/Map12_Water_Mask/Map12_Lake_09_mask.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/CustomWater/Textures/Map/shuidi3.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/Lava/Lava.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/textures/Fx_Fire_001_1_F.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/textures/Fx_GuangDian_12.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/textures/Fx_GuangDian_15_1.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/textures/Fx_GuangDian_19.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/textures/Fx_GuangDian_21.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/textures/Fx_GuangYun_61.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/textures/Fx_Huo_131.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/textures/Fx_Mask_02_2.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/textures/Fx_RaoDon_0005.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/textures/Fx_RaoDon_0009.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/textures/Fx_Shui_116.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/textures/Fx_Shui_117.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/textures/Fx_WenLi_0001.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/textures/Fx_WenLi_118.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/textures/Fx_WenLi_12.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/textures/Fx_WenLi_12_2.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/textures/Fx_WenLi_12_4.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/textures/Fx_WenLi_12_5.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/textures/Fx_WenLi_12_6.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/textures/Fx_WenLi_141.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/textures/Fx_WenLi_144_F.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/textures/Fx_WenLi_45.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/textures/Fx_Yan_167.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/textures/Fx_Yan_238_F.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/textures/Fx_Yan_71.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/textures/Fx_YanWu_0005.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/textures/Fx_YanWu_0007.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/textures/Fx_YanWu_0007_2.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/textures/Map/Fx_Ground_Cliff2_mask.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/textures/Map/Fx_Ground_highcorner12_mask.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/textures/Map/Fx_Ground_highcorner13_mask.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/textures/Map/Fx_Ground_highcorner19_mask.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/textures/Map/Fx_Ground_highcorner8_mask.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/textures/Map/Fx_Ground_highcorner9_mask.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Image/MapWorld/WorldOther/xuxian.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Texture2D/Fx_Ground_highcorner14_mask.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Texture2D/Fx_Ground_highcorner15_mask.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Texture2D/Fx_GuangYun_61_1.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Texture2D/Fx_XingZhuang_370_F.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Texture2D/Fx_XingZhuang_371_F1.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Texture2D/Fx_XingZhuang_372_F.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Texture2D/Fx_XingZhuang_373_1_F.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Texture2D/Fx_XingZhuang_373_2_F.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Texture2D/Fx_XingZhuang_373_3_F.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Texture2D/Fx_XingZhuang_373_4_F.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Texture2D/Fx_XingZhuang_373_5_F.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Texture2D/Fx_XingZhuang_373_F.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Texture2D/Fx_XingZhuang_616_F.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Texture2D/Fx_XingZhuang_617_F.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Texture2D/Fx_XingZhuang_618_F.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Texture2D/Fx_XingZhuang_619_F.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Texture2D/Fx_XingZhuang_620_F.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Texture2D/Fx_XingZhuang_623_F.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Texture2D/Fx_XingZhuang_625_F.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Textures/LavaEdge.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeRegionLabels/Effect/CustomWater/Textures/Map/Map12_Water_Mask/Map12_Lake_01_mask.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeRegionLabels/Effect/CustomWater/Textures/Map/Map12_Water_Mask/Map12_Lake_02_mask.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeRegionLabels/Effect/CustomWater/Textures/Map/Map12_Water_Mask/Map12_Lake_03_mask.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeRegionLabels/Effect/CustomWater/Textures/Map/Map12_Water_Mask/Map12_Lake_05_mask.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeRegionLabels/Effect/CustomWater/Textures/Map/Map12_Water_Mask/Map12_Lake_06_mask.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeRegionLabels/Effect/CustomWater/Textures/Map/Map12_Water_Mask/Map12_Lake_07_mask.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeRegionLabels/Effect/CustomWater/Textures/Map/Map12_Water_Mask/Map12_Lake_10_mask.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeRegionLabels/Effect/CustomWater/Textures/Map/Map12_Water_Mask/Map12_Lake_11_mask.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeRegionLabels/Effect/CustomWater/Textures/Map/Map12_Water_Mask/Map12_Lake_12_mask.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeRegionLabels/Texture2D/Fx_Ground_highcorner10_mask.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeRegionLabels/Texture2D/Fx_Ground_highcorner11_mask.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeRegionLabels/Texture2D/Fx_XingZhuang_621_F.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeRegionLabels/Texture2D/Fx_XingZhuang_622_F.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeRegionLabels/Texture2D/sactx-0-1024x2048-ASTC 6x6-World_Atlas-68ad306f.texture.asset",
+      "reason": "Current texture identity requires recovery"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeRegionLabels/Texture2D/sactx-0-2048x2048-ASTC 6x6-Common_Atlas-7a2befb3.texture.asset",
+      "reason": "Current texture identity requires recovery"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeScene/Effect/CustomWater/Textures/default_water_mask.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeScene/Effect/CustomWater/Textures/IntersectionNoise.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeScene/Effect/CustomWater/Textures/Normal.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeScene/Effect/CustomWater/Textures/SWS_Caustics.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeScene/Effect/CustomWater/Textures/SWS_Foam1.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeScene/Image/MapScence/Map12/Ground12/Ground12_Manual/Ground12_Manual_mask_atlas.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeScene/Texture2D/sactx-0-1024x1024-ASTC 6x6-Ground12_Atlas_mask-674875dd.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeScene/Textures/Lava.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/CustomWater/Submersions/Coral_UnderObject.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/CustomWater/Submersions/General_Manual/General_Manual_atlas.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/CustomWater/Submersions/General_Manual/General_Manual_mask_atlas.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Effect/CustomWater/Textures/Map/Map13_Water_Mask/HotSpring.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Effect/CustomWater/Textures/Map/Map13_Water_Mask/HotSpring02.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Effect/CustomWater/Textures/Map/Map13_Water_Mask/HotSpring03.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Effect/CustomWater/Textures/Map/Map13_Water_Mask/HotSpring04.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Effect/CustomWater/Textures/Map/Map13_Water_Mask/Snake_Water.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Effect/CustomWater/Textures/Map/Map13_Water_Mask/Snake_Water_mask.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Effect/CustomWater/Textures/Map/Map13_Water_Mask/Swamp01_mask.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Effect/CustomWater/Textures/Map/Map13_Water_Mask/Swamp02_mask.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Effect/CustomWater/Textures/Map/Map13_Water_Mask/Swamp03_mask.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Effect/CustomWater/Textures/Map/Map13_Water_Mask/UnderObject__Pool01.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Effect/textures/Fx_glow02.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Effect/textures/Fx_Glow03_5_F.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Effect/textures/Fx_Glow08_F.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Effect/textures/Fx_Glow_0001.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Effect/textures/Fx_GuangDian_12_3.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Effect/textures/Fx_GuangDian_65.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Effect/textures/Fx_GuangDian_68.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Effect/textures/Fx_GuangDian_92_4_F.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Effect/textures/Fx_GuangDian_93.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Effect/textures/Fx_Huo_11.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Effect/textures/Fx_Huo_131_2_F.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Effect/textures/Fx_Mask_0003_2.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Effect/textures/Fx_Mask_14.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Effect/textures/Fx_RaoDon_0002.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Effect/textures/Fx_RaoDon_0003.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Effect/textures/Fx_Shui_118_F.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Effect/textures/Fx_Shui_150.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Effect/textures/Fx_Shui_151.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Effect/textures/Fx_Shui_151_0001.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Effect/textures/Fx_shui_159.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Effect/textures/FX_Suikuai4_4x4.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Effect/textures/Fx_WenLi_0002.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Effect/textures/Fx_WenLi_108.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Effect/textures/Fx_WenLi_45.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Effect/textures/Fx_Yan_136.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Effect/textures/Fx_Yan_165_F.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Effect/textures/Fx_Yan_166_F.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Effect/textures/XingZhuang/Fx_XingZhuang_809_F.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Image/MapGame/Sacred_Snake/Object/Entity1260_Manual/Entity1260_Manual_atlas.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Image/MapGame/Sacred_Snake/Object/Entity1260_Manual/Entity1260_Manual_mask_atlas.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Image/MapScence/Map13/Object13/Object13_Light/Object13_Light01.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Image/MapScence/Map13/Object13/Object13_Water/Object16_Whale.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Image/MapScence/Map13/Object13/Object13_Water/Object16_Whale_mask.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Image/MapScence/Map13/UnderObject13/Water_Bridge/Water_Bridge_atlas.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Image/MapScence/Map13/UnderObject13/Water_Bridge/Water_Bridge_mask_atlas.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Image/MapWorld/WorldOther/202157-1488.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Image/MapWorld/WorldOther/xuxian.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeFlagScene/Effect/CustomWater/Textures/Map/Map13_Water_Mask/island2.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeFlagScene/Effect/CustomWater/Textures/Map/Map13_Water_Mask/island2_mask.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeFlagScene/Image/MapEntity/Entity13/Building_Shrine/Shrine_Manual/Shrine_Manual_atlas.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeFlagScene/Image/MapEntity/Entity13/Building_Shrine/Shrine_Manual/Shrine_Manual_mask_atlas.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeFlagScene/Texture2D/sactx-0-1024x512-ASTC 6x6-Shrine_Atlas-e182a532.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeFlags/map_yuanShuiShenShe_Piaodai_01.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeFlags/map_yuanShuiShenShe_Piaodai_02.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeFlags/map_yuanShuiShenShe_Piaodai_03.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeMiniMapRegions/Image/MapWorld/MiniMap_Special/ground_private_region_pic.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeMiniMapMasks/Image/MapWorld/MiniMap_Special/ground_type_none1.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeMiniMapMasks/Image/MapWorld/MiniMap_Special/ground_type_none1.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeFlagScene/Effect/CustomWater/Textures/Map/Map13_Water_Mask/island2.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeFlagScene/Effect/CustomWater/Textures/Map/Map13_Water_Mask/island2_mask.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeRegionLabels/Effect/CustomWater/Textures/Map/Map13_Water_Mask/Octopus_mask.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeRegionLabels/Effect/CustomWater/Textures/Map/Map13_Water_Mask/Swamp04_mask.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeRegionLabels/Effect/CustomWater/Textures/Map/Map13_Water_Mask/UnderObject__Pool02.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeRegionLabels/Effect/textures/Map/Fx_Map_Fog01.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeRegionLabels/Effect/textures/Map/Fx_Map_Fog02.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeRegionLabels/Texture2D/sactx-0-1024x2048-ASTC 6x6-World_Atlas-68ad306f.texture.asset",
+      "reason": "Current texture identity requires recovery"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeRegionLabels/Texture2D/sactx-0-2048x2048-ASTC 6x6-Common_Atlas-7a2befb3.texture.asset",
+      "reason": "Current texture identity requires recovery"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeScene/Effect/CustomWater/Textures/default_water_mask.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeScene/Effect/CustomWater/Textures/IntersectionNoise.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeScene/Effect/CustomWater/Textures/Normal.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeScene/Effect/CustomWater/Textures/SWS_Caustics.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeScene/Effect/CustomWater/Textures/SWS_Foam1.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeScene/Texture2D/sactx-0-2048x1024-ASTC 6x6-Ground13_Atlas_mask-e46729ec.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeScene/Textures/Lava.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/UIParticles/Textures/12e5a4b0aa907696.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/UIParticles/Textures/20e445265d9db911.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/UIParticles/Textures/cb2f21afa4a49fca.texture.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeButterflies/home_butterfly_SkeletonData.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeButterflies/Effect_Butterfly_SkeletonData.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/CustomWater/Submersions/Game/Utopia_Leaf01.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/CustomWater/Submersions/Game/Utopia_Leaf01_mask.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/CustomWater/Submersions/General_Manual/General_Manual_atlas.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/CustomWater/Submersions/General_Manual/General_Manual_mask_atlas.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/CustomWater/Textures/Map/di_mask02.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/CustomWater/Textures/Map/di_mask04.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/CustomWater/Textures/Map/Map14_Water_Mask/Map14_Pond_01_mask.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/CustomWater/Textures/Map/Map14_Water_Mask/Map14_Pond_02_mask.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/CustomWater/Textures/Map/Map14_Water_Mask/Map14_Pond_03_mask.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/CustomWater/Textures/Map/Map14_Water_Mask/UnderWater01.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/CustomWater/Textures/Map/Map14_Water_Mask/UnderWater02.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/Fx_glow02.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/Fx_Glow03.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/Fx_GuangDian_12_1.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/Fx_GuangDian_64.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/Fx_Mask_00.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/Fx_Mask_0002.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/Fx_Mask_0004.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/Fx_Mask_0014.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/Fx_Mask_0016.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/Fx_Mask_08_1 2.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/Fx_Mask_08_2F.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/Fx_RaoDon_0002.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/Fx_RaoDon_0003.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/Fx_RaoDon_0007.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/Fx_RaoDon_0009.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/Fx_RaoDon_0011.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/FX_Shui_0002.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/FX_Shui_0005_1F.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/Fx_Shui_136_1.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/Fx_Shui_150.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/Fx_WenLi_0002.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/Fx_WenLi_117.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/Fx_WenLi_17_F.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/Fx_WenLi_20_F.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/Fx_WenLi_25.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/Fx_XueHua_0002.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/Fx_Yan_136.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/Fx_Yan_163.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/Fx_Yan_187.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/Fx_Yan_71.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/glow1.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/Map/Eff_Map_Clouds.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/Map/Eff_Map_FuWen_Loong_0004.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/Map/Eff_Map_FuWen_Loong_0005.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/Map/Eff_Map_GeneralMausoleum_0004.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/Map/Eff_Map_GeneralMausoleum_0005.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/Map/Eff_Map_Smoke_Loong_0001.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/Map/Fx_YamataNoOrochi_0005.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/Map/Fx_YamataNoOrochi_0008.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/XingZhuang/Fx_XingZhuang_956.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Image/MapScence/Map14/Light14/MapGround14_Light01.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Image/MapScence/Map14/Light14/MapGround14_Light02.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Image/MapWorld/WorldOther/xuxian.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Packages/com.unity.render-pipelines.universal/Textures/2D/Sparkle.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Texture2D/Eff_Map_FuWen_Loong_0001.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Texture2D/Eff_Map_FuWen_Loong_0002.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Texture2D/Eff_Map_FuWen_Loong_0003.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Texture2D/sactx-0-256x256-ASTC 6x6-Ground14_Fog_Atlas-dd8e597b.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeRegionLabels/Effect/CustomWater/Textures/Map/di_mask03.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeRegionLabels/Effect/CustomWater/Textures/Map/Map14_Water_Mask/Map14_Pond_04_mask.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeRegionLabels/Effect/CustomWater/Textures/Map/Map14_Water_Mask/Map14_Pond_05_mask.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeRegionLabels/Effect/textures/Fx_GuangDian_19.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeRegionLabels/Effect/textures/Fx_GuangDian_68.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeRegionLabels/Effect/textures/Fx_GuangDian_92_4_F.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeRegionLabels/Effect/textures/Fx_Huo_131.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeRegionLabels/Effect/textures/Fx_WenLi_12.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeRegionLabels/Effect/textures/Map/Eff_Map_ViewazureClouds_03F.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeRegionLabels/Effect/textures/Map/Eff_Map_ViewazureClouds_04F.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeRegionLabels/Image/MapScence/Map14/Object14/Object14_Light/Object14_Light02.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeRegionLabels/Texture2D/sactx-0-1024x2048-ASTC 6x6-World_Atlas-68ad306f.texture.asset",
+      "reason": "Current texture identity requires recovery"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeRegionLabels/Texture2D/sactx-0-2048x2048-ASTC 6x6-Common_Atlas-7a2befb3.texture.asset",
+      "reason": "Current texture identity requires recovery"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeScene/Effect/CustomWater/Textures/default_water_mask.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeScene/Effect/CustomWater/Textures/IntersectionNoise.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeScene/Effect/CustomWater/Textures/Normal.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeScene/Effect/CustomWater/Textures/SWS_Caustics.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeScene/Effect/CustomWater/Textures/SWS_Foam1.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeScene/Image/MapScence/Map14/Ground14/Ground14_Manual/Ground14_Manual_mask_atlas.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeScene/Image/MapScence/Map14/Ground14/Ground14_Manual/Sources/Ground_Highland20_Dark_mask_f.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeScene/Image/MapScence/Map14/Ground14/UnderGround_Sect_Fog.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeScene/Texture2D/sactx-0-1024x1024-ASTC 6x6-Ground14_Atlas_mask-9e5bd7cd.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeScene/Texture2D/sactx-0-2048x1024-ASTC 6x6-Ground_Edge_Atlas-1744be99.texture.asset",
+      "reason": "Installed texture differs from its historical receipt"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/CharacterTextures/body_100_M_01_placeholder.placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/CharacterTextures/body_100_M_01.main.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/CharacterTextures/body_100_M_01.dye.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/CharacterTextures/body_200_M_01_placeholder.placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/CharacterTextures/body_200_M_01.main.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/CharacterTextures/body_200_M_01.dye.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/CharacterTextures/brow_placeholder.placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/CharacterTextures/brow.main.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/CharacterTextures/ethnicity_01_placeholder.placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/CharacterTextures/ethnicity_01.main.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/CharacterTextures/ethnicity_01.dye.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/CharacterTextures/face_placeholder.placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/CharacterTextures/face.main.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/CharacterTextures/face.dye.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/CharacterTextures/hair_G_01_placeholder.placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/CharacterTextures/hair_G_01.main.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/CharacterTextures/hair_M_01_placeholder.placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/CharacterTextures/hair_M_01.main.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/CharacterTextures/hair_M_01.dye.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/CharacterTextures/map_placeholder.placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/CharacterTextures/map.main.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/CharacterTextures/body_100_F_01_placeholder.placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/CharacterTextures/body_100_F_01.main.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/CharacterTextures/body_100_F_01.dye.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/CharacterTextures/body_200_F_01_placeholder.placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/CharacterTextures/body_200_F_01.main.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/CharacterTextures/body_200_F_01.dye.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/CharacterTextures/brow_placeholder.8a5d20c28d55.placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/CharacterTextures/brow.0593927bde0b.main.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/CharacterTextures/face_placeholder.7b7fae281569.placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/CharacterTextures/face.608d88ac070d.main.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/CharacterTextures/face.85b39a6b4c14.dye.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/CharacterTextures/hair_F_01_placeholder.placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/CharacterTextures/hair_F_01.main.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/CharacterTextures/hair_F_01.dye.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/CharacterTextures/body_200_M_01.main.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/CharacterTextures/body_200_M_01.dye.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponResources/pWeapon_100_007_placeholder.placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponResources/pWeapon_100_007.main.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponResources/pWeapon_200_007_placeholder.placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponResources/pWeapon_200_007.main.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_001_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/IceNoise.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/IceTexture.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_002_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_003_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_004_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_005_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_006_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponResources/pWeapon_100_007_placeholder.placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_008_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_009_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_010_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_011_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_012_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_013_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_014_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_015_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_016_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_017_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_018_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_019_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_020_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_021_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_022_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_023_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_024_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_025_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_026_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_027_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_028_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_029_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_030_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_031_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_032_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_033_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_034_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_035_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_036_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_037_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_038_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_039_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_040_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_041_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_042_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_043_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_044_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_045_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_046_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_047_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_048_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_049_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_050_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_051_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_052_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_053_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_054_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_055_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_056_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_057_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_058_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_059_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_060_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_061_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_062_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_063_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_064_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_065_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_066_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_067_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_068_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_069_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_070_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_071_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_072_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_073_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_074_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_075_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_076_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_077_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_078_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_079_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_080_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_081_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_082_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_083_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_084_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_085_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_086_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_087_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_088_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_089_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_090_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_091_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_092_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_093_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_094_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_095_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_096_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_097_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_098_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_099_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_100_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_101_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_10111_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_10113_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_10114_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_102_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_10206_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_103_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_104_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_10408_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_10411_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_105_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_10501_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_10505_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_10507_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_106_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_10602_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_10603_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_10606_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_10607_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_107_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_10703_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_10704_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_10705_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_10707_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_108_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_10801_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_10802_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_10806_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_10807_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_109_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_110_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_11001_1_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_11001_2_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_11001_3_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_11003_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_111_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_112_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_113_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_114_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_115_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_116_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_117_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_118_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_119_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_120_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_121_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_122_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_123_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_124_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_125_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_126_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_127_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_128_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_129_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_130_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_131_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_132_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_133_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_134_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_135_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_136_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_137_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_138_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_139_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_140_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_141_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_142_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_143_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_144_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_145_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_146_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_147_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_148_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_149_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_150_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_151_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_152_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_153_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_154_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_8404_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_8408_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_8411_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_8421_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_8422_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_8423_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_8427_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_8438_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_8440_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_8442_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_8451_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_8452_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_8454_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_M_001_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_M_002_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_M_003_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_M_004_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_M_005_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_M_006_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_M_007_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_100_M_008_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_001_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_002_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_003_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_004_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_005_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_006_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponResources/pWeapon_200_007_placeholder.placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_008_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_009_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_010_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_011_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_012_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_013_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_014_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_015_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_016_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_017_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_018_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_019_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_020_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_021_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_022_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_023_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_024_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_025_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_026_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_027_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_028_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_029_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_030_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_031_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_032_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_033_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_034_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_035_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_036_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_037_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_038_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_039_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_040_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_041_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_042_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_043_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_044_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_045_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_046_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_047_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_048_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_049_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_050_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_051_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_052_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_053_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_054_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_055_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_056_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_057_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_058_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_059_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_060_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_061_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_062_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_063_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_064_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_065_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_066_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_067_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_068_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_069_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_070_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_071_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_072_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_073_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_074_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_075_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_076_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_077_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_078_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_079_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_080_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_081_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_082_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_083_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_084_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_085_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_086_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_087_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_088_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_089_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_090_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_091_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_092_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_093_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_094_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_095_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_096_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_097_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_098_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_099_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_100_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_101_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_10109_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_10110_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_10112_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_102_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_103_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_10306_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_104_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_10409_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_10410_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_10412_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_105_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_10502_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_10503_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_10504_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_10506_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_106_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_10601_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_10604_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_10605_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_10608_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_107_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_10701_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_10702_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_10706_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_10708_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_108_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_10803_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_10804_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_10805_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_109_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_110_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_11002_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_11004_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_11027_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_111_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_112_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_113_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_114_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_115_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_116_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_117_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_118_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_119_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_120_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_121_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_122_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_123_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_124_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_125_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_126_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_127_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_128_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_129_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_130_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_131_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_132_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_133_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_134_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_135_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_136_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_137_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_138_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_139_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_140_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_141_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_142_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_143_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_144_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_145_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_146_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_147_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_148_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_149_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_150_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_151_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_152_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_153_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_154_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_8404_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_8406_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_8409_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_8411_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_8424_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_8439_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_8441_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_8453_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_8455_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_M_001_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_M_002_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_M_003_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_M_004_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_M_005_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_M_006_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_M_007_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_M_008_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_M_009_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/WeaponTextureLoader/pWeapon_200_M_010_placeholder.texture2d.asset",
+      "reason": "Serialization format changed; module validation required"
+    }
+  ]
+}
