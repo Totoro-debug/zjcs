@@ -10,6 +10,8 @@
 
 各幻兽的名称、品质、类型、援护／实体化／战斗技能、获取方式及逐只迁移详情见[幻兽资料](pet-catalog.md)；技能引用的共用解释见[特殊词条](../skills/skills-glossary.md)。
 
+已接入的幻兽技能界面 PNG 精灵采用当前官方来源，保留原有尺寸、颜色通道、GUID 和导入设置；具体范围见[PNG 精灵绑定](../../assets/reference/current-png-sprites-source-manifest.json)的幻兽技能界面输出，不代表其他界面资源与控制逻辑已全部迁移。
+
 ## 自定义实现
 
 - 本地保存各项培养及赛季祝福；切季冻结历史，不编造官方未配置的赛季曲线。取得见[幻兽结缘](../city-and-home/functions/pet-gacha.md)。

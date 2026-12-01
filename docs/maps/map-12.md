@@ -10,6 +10,8 @@
 
 部分既有场景、环境与区域标签纹理按相同来源直接替换，保留原有序列化布局、GUID 与加载路径；具体范围见[纹理补充绑定](../../assets/reference/current-editor-texture-assets-source-manifest.json)的本地图输出，不代表整张地图的其余原生资源已全部替换。
 
+既有地面、实体与界面 PNG 精灵按官方对象身份接入当前来源，保留图片尺寸、颜色通道和导入设置；范围见[PNG 精灵绑定](../../assets/reference/current-png-sprites-source-manifest.json)的本地图输出。
+
 ## 自定义实现
 
 - 私图战斗建筑等级取地区等级加放置偏移，未显式阶位继承地区；怪物沿原公式及阵型偏移计算。固定宝箱相对等级及阶位同样沿地区配置。

@@ -30,6 +30,8 @@
 
 原生图片的当前来源清单独立登记 Sprite、完整图集和既有加载身份；历史原生模块清单保留原输入凭据。只有图片依赖完成替换时，不能将整个原生界面或其控制逻辑标为已迁移。
 
+[既有 PNG 精灵的当前绑定](current-png-sprites-source-manifest.json)覆盖清单输出中的山之国、幻兽技能、幻想阶梯及创角试炼界面图片。尺寸、颜色通道、GUID 和导入设置保持既有格式；相同像素保留原 PNG 字节。待处理条目不属于此绑定的替换范围。
+
 [既有原生纹理的当前绑定](current-retained-texture-assets-source-manifest.json)仅覆盖 `outputs` 中的同格式载荷；`pending` 保留身份或格式差异，不属于已替换范围。
 
 [保留编辑器零值字段的补充绑定](current-editor-texture-assets-source-manifest.json)仅保留旧导出中的已知默认字段，使当前官方纹理载荷沿用既有序列化布局；实际纹理格式不一致的条目仍须转换和验证。
