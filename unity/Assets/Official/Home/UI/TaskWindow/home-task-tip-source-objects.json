@@ -1,0 +1,2718 @@
+{
+  "manifest": "911_156995",
+  "objects": {
+    "cab-ae2d5c3f68ce955e06f5f85d19eb6498:6991737825750876114": {
+      "type": "TipDotNodeGraph",
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": -8529226852921705281
+        },
+        "m_Name": "Task",
+        "nodes": [
+          {
+            "m_FileID": 0,
+            "m_PathID": 2483480694324985810
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": 5056203110388203474
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": -8218317516720701486
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": -7015372143871787054
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": -309132885582479406
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": -6824202028300632110
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": -3761663819618582574
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": -6720758710983000110
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": -3001600186328285230
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": 2613920562057183186
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": -2362955457922531374
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": -5163309776038461486
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": -1927337960163639342
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": -5928655344388538414
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": 5819453354495377362
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": -1682850108082815022
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": 1153773495393320914
+          }
+        ],
+        "Type": 0,
+        "Scope": 0
+      },
+      "original_sha256": "0a1f9689904a566593208f7c464a6ffa30113a89214ec22c0457a50cd5ebbe00",
+      "source": {
+        "bundle": "defaultpackage_assets_scriptableconfig_tipdotgraphassets_functionentry.bundle",
+        "bundle_hash": "8fe270c08a28ac25e1455314092d802a",
+        "path_id": "6991737825750876114",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/8fe270c08a28ac25e1455314092d802a.bundle",
+        "raw_size": 11541,
+        "raw_sha256": "db214dbc4ef395d51d3bfca2b8009fba241b464c5c8827189e939526cf1072c5"
+      }
+    },
+    "cab-ae2d5c3f68ce955e06f5f85d19eb6498:2483480694324985810": {
+      "type": "TipDotGraphNode",
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 5724687058716032082
+        },
+        "m_Name": "[1][State]任务是否有提示",
+        "graph": {
+          "m_FileID": 0,
+          "m_PathID": 6991737825750876114
+        },
+        "position": {
+          "x": -200.0,
+          "y": -136.0
+        },
+        "ports": {
+          "keys": [
+            "Parents",
+            "Childs"
+          ],
+          "values": [
+            {
+              "_fieldName": "Parents",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": 2483480694324985810
+              },
+              "_typeQualifiedName": "XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "connections": [],
+              "_direction": 0,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            },
+            {
+              "_fieldName": "Childs",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": 2483480694324985810
+              },
+              "_typeQualifiedName": "XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "connections": [
+                {
+                  "fieldName": "Parents",
+                  "node": {
+                    "m_FileID": 0,
+                    "m_PathID": 5056203110388203474
+                  },
+                  "reroutePoints": []
+                },
+                {
+                  "fieldName": "Parents",
+                  "node": {
+                    "m_FileID": 0,
+                    "m_PathID": -8218317516720701486
+                  },
+                  "reroutePoints": []
+                },
+                {
+                  "fieldName": "Parents",
+                  "node": {
+                    "m_FileID": 0,
+                    "m_PathID": -7015372143871787054
+                  },
+                  "reroutePoints": []
+                },
+                {
+                  "fieldName": "Parents",
+                  "node": {
+                    "m_FileID": 0,
+                    "m_PathID": -309132885582479406
+                  },
+                  "reroutePoints": []
+                },
+                {
+                  "fieldName": "Parents",
+                  "node": {
+                    "m_FileID": 0,
+                    "m_PathID": -1682850108082815022
+                  },
+                  "reroutePoints": []
+                }
+              ],
+              "_direction": 1,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            }
+          ]
+        },
+        "NodeId": -1,
+        "Mono": "",
+        "IsMonoShow": 0,
+        "Parents": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "Childs": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "IsBan": 0,
+        "NodeDesc": "任务是否有提示",
+        "SelectedType": "",
+        "NodeName": "TaskHasTip",
+        "TipDotNodeId": 1,
+        "TipDotNode": {
+          "rid": 4800079948099355009
+        },
+        "RuntimeTipDotNode": {
+          "rid": -2
+        },
+        "PresetData": {
+          "Priority": 1,
+          "PresetTipLevel": 0,
+          "NeedAllShow": 0,
+          "IsRoot": 0,
+          "IgnoreLevels": [],
+          "IsReverse": 0
+        },
+        "references": {
+          "version": 2,
+          "RefIds": [
+            {
+              "rid": -2,
+              "type": {
+                "class": "",
+                "ns": "",
+                "asm": ""
+              }
+            },
+            {
+              "rid": 4800079948099355009,
+              "type": {
+                "class": "TipDotCommonNode",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "Parents": [],
+                "Childs": [],
+                "NodeKey": {
+                  "GraphName": "Task",
+                  "NodeName": "TaskHasTip"
+                },
+                "TipDotInfo": {
+                  "TipLevel": 0,
+                  "Data": ""
+                },
+                "IsShowTip": 0
+              }
+            }
+          ]
+        }
+      },
+      "original_sha256": "2f48937ad9efb7725dc5e984e1bf5a666dffa30e58b27a4d709fd547b24932ac",
+      "source": {
+        "bundle": "defaultpackage_assets_scriptableconfig_tipdotgraphassets_functionentry.bundle",
+        "bundle_hash": "8fe270c08a28ac25e1455314092d802a",
+        "path_id": "2483480694324985810",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/8fe270c08a28ac25e1455314092d802a.bundle",
+        "raw_size": 11541,
+        "raw_sha256": "db214dbc4ef395d51d3bfca2b8009fba241b464c5c8827189e939526cf1072c5"
+      }
+    },
+    "cab-ae2d5c3f68ce955e06f5f85d19eb6498:5056203110388203474": {
+      "type": "TipDotGraphNode",
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 5724687058716032082
+        },
+        "m_Name": "[2][State]日常任务是否有提示",
+        "graph": {
+          "m_FileID": 0,
+          "m_PathID": 6991737825750876114
+        },
+        "position": {
+          "x": 616.0,
+          "y": -1816.0
+        },
+        "ports": {
+          "keys": [
+            "Parents",
+            "Childs"
+          ],
+          "values": [
+            {
+              "_fieldName": "Parents",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": 5056203110388203474
+              },
+              "_typeQualifiedName": "XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "connections": [
+                {
+                  "fieldName": "Childs",
+                  "node": {
+                    "m_FileID": 0,
+                    "m_PathID": 2483480694324985810
+                  },
+                  "reroutePoints": []
+                }
+              ],
+              "_direction": 0,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            },
+            {
+              "_fieldName": "Childs",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": 5056203110388203474
+              },
+              "_typeQualifiedName": "XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "connections": [
+                {
+                  "fieldName": "Parents",
+                  "node": {
+                    "m_FileID": 0,
+                    "m_PathID": -6824202028300632110
+                  },
+                  "reroutePoints": []
+                }
+              ],
+              "_direction": 1,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            }
+          ]
+        },
+        "NodeId": -1,
+        "Mono": "",
+        "IsMonoShow": 0,
+        "Parents": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "Childs": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "IsBan": 0,
+        "NodeDesc": "日常任务是否有提示",
+        "SelectedType": "",
+        "NodeName": "DailyTaskHasTip",
+        "TipDotNodeId": 2,
+        "TipDotNode": {
+          "rid": 4800079948099355010
+        },
+        "RuntimeTipDotNode": {
+          "rid": -2
+        },
+        "PresetData": {
+          "Priority": 1,
+          "PresetTipLevel": 4,
+          "NeedAllShow": 0,
+          "IsRoot": 0,
+          "IgnoreLevels": [],
+          "IsReverse": 0
+        },
+        "references": {
+          "version": 2,
+          "RefIds": [
+            {
+              "rid": -2,
+              "type": {
+                "class": "",
+                "ns": "",
+                "asm": ""
+              }
+            },
+            {
+              "rid": 4800079948099355010,
+              "type": {
+                "class": "TipDotCommonNode",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "Parents": [],
+                "Childs": [],
+                "NodeKey": {
+                  "GraphName": "Task",
+                  "NodeName": "DailyTaskHasTip"
+                },
+                "TipDotInfo": {
+                  "TipLevel": 0,
+                  "Data": ""
+                },
+                "IsShowTip": 0
+              }
+            }
+          ]
+        }
+      },
+      "original_sha256": "4eed9d7835a24469dc37a7e414dcddd7b45259012c0a09872be27aeafedcf4a7",
+      "source": {
+        "bundle": "defaultpackage_assets_scriptableconfig_tipdotgraphassets_functionentry.bundle",
+        "bundle_hash": "8fe270c08a28ac25e1455314092d802a",
+        "path_id": "5056203110388203474",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/8fe270c08a28ac25e1455314092d802a.bundle",
+        "raw_size": 11541,
+        "raw_sha256": "db214dbc4ef395d51d3bfca2b8009fba241b464c5c8827189e939526cf1072c5"
+      }
+    },
+    "cab-ae2d5c3f68ce955e06f5f85d19eb6498:-6824202028300632110": {
+      "type": "TipDotGraphConditionNode",
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1122313616411804370
+        },
+        "m_Name": "[6][Cnd]检查任务类型是否有提示",
+        "graph": {
+          "m_FileID": 0,
+          "m_PathID": 6991737825750876114
+        },
+        "position": {
+          "x": 1208.0,
+          "y": -1640.0
+        },
+        "ports": {
+          "keys": [
+            "Parents",
+            "Childs"
+          ],
+          "values": [
+            {
+              "_fieldName": "Parents",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": -6824202028300632110
+              },
+              "_typeQualifiedName": "XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "connections": [
+                {
+                  "fieldName": "Childs",
+                  "node": {
+                    "m_FileID": 0,
+                    "m_PathID": 5056203110388203474
+                  },
+                  "reroutePoints": []
+                }
+              ],
+              "_direction": 0,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            },
+            {
+              "_fieldName": "Childs",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": -6824202028300632110
+              },
+              "_typeQualifiedName": "XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "connections": [],
+              "_direction": 1,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            }
+          ]
+        },
+        "NodeId": -1,
+        "Mono": "",
+        "IsMonoShow": 0,
+        "Parents": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "Childs": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "IsBan": 0,
+        "NodeDesc": "",
+        "SelectedType": "",
+        "NodeName": "",
+        "TipDotNodeId": 6,
+        "TipDotNode": {
+          "rid": 4800079948099355015
+        },
+        "RuntimeTipDotNode": {
+          "rid": -2
+        },
+        "PresetData": {
+          "Priority": 1,
+          "PresetTipLevel": 4,
+          "NeedAllShow": 0,
+          "IsRoot": 0,
+          "IgnoreLevels": [],
+          "IsReverse": 0
+        },
+        "references": {
+          "version": 2,
+          "RefIds": [
+            {
+              "rid": -2,
+              "type": {
+                "class": "",
+                "ns": "",
+                "asm": ""
+              }
+            },
+            {
+              "rid": 4800079948099355015,
+              "type": {
+                "class": "TipDotTaskTypeHasTipConditionNode",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "Parents": [],
+                "Childs": [],
+                "NodeKey": {
+                  "GraphName": "Task",
+                  "NodeName": "62881b19-c57d-4480-9d72-3d6bd040f78a"
+                },
+                "TipDotInfo": {
+                  "TipLevel": 0,
+                  "Data": ""
+                },
+                "IsShowTip": 0,
+                "TaskTypes": [
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "original_sha256": "60922e95cf7e2722ae53e1238fa9f06aa043e3ce6f33e0a78d85f73feaa82c78",
+      "source": {
+        "bundle": "defaultpackage_assets_scriptableconfig_tipdotgraphassets_functionentry.bundle",
+        "bundle_hash": "8fe270c08a28ac25e1455314092d802a",
+        "path_id": "-6824202028300632110",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/8fe270c08a28ac25e1455314092d802a.bundle",
+        "raw_size": 11541,
+        "raw_sha256": "db214dbc4ef395d51d3bfca2b8009fba241b464c5c8827189e939526cf1072c5"
+      }
+    },
+    "cab-ae2d5c3f68ce955e06f5f85d19eb6498:-8218317516720701486": {
+      "type": "TipDotGraphNode",
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 5724687058716032082
+        },
+        "m_Name": "[3][State]周常任务是否有提示",
+        "graph": {
+          "m_FileID": 0,
+          "m_PathID": 6991737825750876114
+        },
+        "position": {
+          "x": 616.0,
+          "y": -1448.0
+        },
+        "ports": {
+          "keys": [
+            "Parents",
+            "Childs"
+          ],
+          "values": [
+            {
+              "_fieldName": "Parents",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": -8218317516720701486
+              },
+              "_typeQualifiedName": "XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "connections": [
+                {
+                  "fieldName": "Childs",
+                  "node": {
+                    "m_FileID": 0,
+                    "m_PathID": 2483480694324985810
+                  },
+                  "reroutePoints": []
+                }
+              ],
+              "_direction": 0,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            },
+            {
+              "_fieldName": "Childs",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": -8218317516720701486
+              },
+              "_typeQualifiedName": "XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "connections": [
+                {
+                  "fieldName": "Parents",
+                  "node": {
+                    "m_FileID": 0,
+                    "m_PathID": -3761663819618582574
+                  },
+                  "reroutePoints": []
+                }
+              ],
+              "_direction": 1,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            }
+          ]
+        },
+        "NodeId": -1,
+        "Mono": "",
+        "IsMonoShow": 0,
+        "Parents": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "Childs": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "IsBan": 0,
+        "NodeDesc": "周常任务是否有提示",
+        "SelectedType": "",
+        "NodeName": "WeeklyHasTip",
+        "TipDotNodeId": 3,
+        "TipDotNode": {
+          "rid": 4800079948099355011
+        },
+        "RuntimeTipDotNode": {
+          "rid": -2
+        },
+        "PresetData": {
+          "Priority": 1,
+          "PresetTipLevel": 4,
+          "NeedAllShow": 0,
+          "IsRoot": 0,
+          "IgnoreLevels": [],
+          "IsReverse": 0
+        },
+        "references": {
+          "version": 2,
+          "RefIds": [
+            {
+              "rid": -2,
+              "type": {
+                "class": "",
+                "ns": "",
+                "asm": ""
+              }
+            },
+            {
+              "rid": 4800079948099355011,
+              "type": {
+                "class": "TipDotCommonNode",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "Parents": [],
+                "Childs": [],
+                "NodeKey": {
+                  "GraphName": "Task",
+                  "NodeName": "WeeklyHasTip"
+                },
+                "TipDotInfo": {
+                  "TipLevel": 0,
+                  "Data": ""
+                },
+                "IsShowTip": 0
+              }
+            }
+          ]
+        }
+      },
+      "original_sha256": "eb353c00fcfd71d7d98400a4aff7060842e2424eba3d9f8d7ced8b4e42cddd3f",
+      "source": {
+        "bundle": "defaultpackage_assets_scriptableconfig_tipdotgraphassets_functionentry.bundle",
+        "bundle_hash": "8fe270c08a28ac25e1455314092d802a",
+        "path_id": "-8218317516720701486",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/8fe270c08a28ac25e1455314092d802a.bundle",
+        "raw_size": 11541,
+        "raw_sha256": "db214dbc4ef395d51d3bfca2b8009fba241b464c5c8827189e939526cf1072c5"
+      }
+    },
+    "cab-ae2d5c3f68ce955e06f5f85d19eb6498:-3761663819618582574": {
+      "type": "TipDotGraphConditionNode",
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1122313616411804370
+        },
+        "m_Name": "[7][Cnd]检查任务类型是否有提示",
+        "graph": {
+          "m_FileID": 0,
+          "m_PathID": 6991737825750876114
+        },
+        "position": {
+          "x": 1256.0,
+          "y": -1256.0
+        },
+        "ports": {
+          "keys": [
+            "Parents",
+            "Childs"
+          ],
+          "values": [
+            {
+              "_fieldName": "Parents",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": -3761663819618582574
+              },
+              "_typeQualifiedName": "XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "connections": [
+                {
+                  "fieldName": "Childs",
+                  "node": {
+                    "m_FileID": 0,
+                    "m_PathID": -8218317516720701486
+                  },
+                  "reroutePoints": []
+                }
+              ],
+              "_direction": 0,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            },
+            {
+              "_fieldName": "Childs",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": -3761663819618582574
+              },
+              "_typeQualifiedName": "XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "connections": [],
+              "_direction": 1,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            }
+          ]
+        },
+        "NodeId": -1,
+        "Mono": "",
+        "IsMonoShow": 0,
+        "Parents": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "Childs": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "IsBan": 0,
+        "NodeDesc": "",
+        "SelectedType": "",
+        "NodeName": "",
+        "TipDotNodeId": 7,
+        "TipDotNode": {
+          "rid": 4800079948099355017
+        },
+        "RuntimeTipDotNode": {
+          "rid": -2
+        },
+        "PresetData": {
+          "Priority": 1,
+          "PresetTipLevel": 4,
+          "NeedAllShow": 0,
+          "IsRoot": 0,
+          "IgnoreLevels": [],
+          "IsReverse": 0
+        },
+        "references": {
+          "version": 2,
+          "RefIds": [
+            {
+              "rid": -2,
+              "type": {
+                "class": "",
+                "ns": "",
+                "asm": ""
+              }
+            },
+            {
+              "rid": 4800079948099355017,
+              "type": {
+                "class": "TipDotTaskTypeHasTipConditionNode",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "Parents": [],
+                "Childs": [],
+                "NodeKey": {
+                  "GraphName": "Task",
+                  "NodeName": "db308b69-953c-4f89-b6da-eed1f0ba8756"
+                },
+                "TipDotInfo": {
+                  "TipLevel": 0,
+                  "Data": ""
+                },
+                "IsShowTip": 0,
+                "TaskTypes": [
+                  2
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "original_sha256": "0fed3322cb48ebff30594d3421ef0f069c4080bc380e30bfb96287aa39af6bbb",
+      "source": {
+        "bundle": "defaultpackage_assets_scriptableconfig_tipdotgraphassets_functionentry.bundle",
+        "bundle_hash": "8fe270c08a28ac25e1455314092d802a",
+        "path_id": "-3761663819618582574",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/8fe270c08a28ac25e1455314092d802a.bundle",
+        "raw_size": 11541,
+        "raw_sha256": "db214dbc4ef395d51d3bfca2b8009fba241b464c5c8827189e939526cf1072c5"
+      }
+    },
+    "cab-ae2d5c3f68ce955e06f5f85d19eb6498:-7015372143871787054": {
+      "type": "TipDotGraphNode",
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 5724687058716032082
+        },
+        "m_Name": "[4][State]任务任务是否有提示",
+        "graph": {
+          "m_FileID": 0,
+          "m_PathID": 6991737825750876114
+        },
+        "position": {
+          "x": 616.0,
+          "y": -120.0
+        },
+        "ports": {
+          "keys": [
+            "Parents",
+            "Childs"
+          ],
+          "values": [
+            {
+              "_fieldName": "Parents",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": -7015372143871787054
+              },
+              "_typeQualifiedName": "XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "connections": [
+                {
+                  "fieldName": "Childs",
+                  "node": {
+                    "m_FileID": 0,
+                    "m_PathID": 2483480694324985810
+                  },
+                  "reroutePoints": []
+                }
+              ],
+              "_direction": 0,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            },
+            {
+              "_fieldName": "Childs",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": -7015372143871787054
+              },
+              "_typeQualifiedName": "XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "connections": [
+                {
+                  "fieldName": "Parents",
+                  "node": {
+                    "m_FileID": 0,
+                    "m_PathID": -3001600186328285230
+                  },
+                  "reroutePoints": []
+                },
+                {
+                  "fieldName": "Parents",
+                  "node": {
+                    "m_FileID": 0,
+                    "m_PathID": 2613920562057183186
+                  },
+                  "reroutePoints": []
+                }
+              ],
+              "_direction": 1,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            }
+          ]
+        },
+        "NodeId": -1,
+        "Mono": "",
+        "IsMonoShow": 0,
+        "Parents": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "Childs": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "IsBan": 0,
+        "NodeDesc": "任务任务是否有提示",
+        "SelectedType": "",
+        "NodeName": "DelegateTaskHasTip",
+        "TipDotNodeId": 4,
+        "TipDotNode": {
+          "rid": 4800079948099355012
+        },
+        "RuntimeTipDotNode": {
+          "rid": -2
+        },
+        "PresetData": {
+          "Priority": 1,
+          "PresetTipLevel": 0,
+          "NeedAllShow": 0,
+          "IsRoot": 0,
+          "IgnoreLevels": [],
+          "IsReverse": 0
+        },
+        "references": {
+          "version": 2,
+          "RefIds": [
+            {
+              "rid": -2,
+              "type": {
+                "class": "",
+                "ns": "",
+                "asm": ""
+              }
+            },
+            {
+              "rid": 4800079948099355012,
+              "type": {
+                "class": "TipDotCommonNode",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "Parents": [],
+                "Childs": [],
+                "NodeKey": {
+                  "GraphName": "Task",
+                  "NodeName": "DelegateTaskHasTip"
+                },
+                "TipDotInfo": {
+                  "TipLevel": 0,
+                  "Data": ""
+                },
+                "IsShowTip": 0
+              }
+            }
+          ]
+        }
+      },
+      "original_sha256": "982aeb66650fc1e6345eb29818a51a3c95b9e25d92624614b3b6cf97155e1639",
+      "source": {
+        "bundle": "defaultpackage_assets_scriptableconfig_tipdotgraphassets_functionentry.bundle",
+        "bundle_hash": "8fe270c08a28ac25e1455314092d802a",
+        "path_id": "-7015372143871787054",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/8fe270c08a28ac25e1455314092d802a.bundle",
+        "raw_size": 11541,
+        "raw_sha256": "db214dbc4ef395d51d3bfca2b8009fba241b464c5c8827189e939526cf1072c5"
+      }
+    },
+    "cab-ae2d5c3f68ce955e06f5f85d19eb6498:-3001600186328285230": {
+      "type": "TipDotGraphNode",
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 5724687058716032082
+        },
+        "m_Name": "[9][State]委托任务是否有免费完成次数",
+        "graph": {
+          "m_FileID": 0,
+          "m_PathID": 6991737825750876114
+        },
+        "position": {
+          "x": 1192.0,
+          "y": -408.0
+        },
+        "ports": {
+          "keys": [
+            "Parents",
+            "Childs"
+          ],
+          "values": [
+            {
+              "_fieldName": "Parents",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": -3001600186328285230
+              },
+              "_typeQualifiedName": "XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "connections": [
+                {
+                  "fieldName": "Childs",
+                  "node": {
+                    "m_FileID": 0,
+                    "m_PathID": -7015372143871787054
+                  },
+                  "reroutePoints": []
+                }
+              ],
+              "_direction": 0,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            },
+            {
+              "_fieldName": "Childs",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": -3001600186328285230
+              },
+              "_typeQualifiedName": "XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "connections": [
+                {
+                  "fieldName": "Parents",
+                  "node": {
+                    "m_FileID": 0,
+                    "m_PathID": -6720758710983000110
+                  },
+                  "reroutePoints": []
+                }
+              ],
+              "_direction": 1,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            }
+          ]
+        },
+        "NodeId": -1,
+        "Mono": "",
+        "IsMonoShow": 0,
+        "Parents": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "Childs": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "IsBan": 0,
+        "NodeDesc": "委托任务是否有免费完成次数",
+        "SelectedType": "",
+        "NodeName": "DelegateTaskHasFreeCount",
+        "TipDotNodeId": 9,
+        "TipDotNode": {
+          "rid": 4800079948099355020
+        },
+        "RuntimeTipDotNode": {
+          "rid": -2
+        },
+        "PresetData": {
+          "Priority": 1,
+          "PresetTipLevel": 4,
+          "NeedAllShow": 0,
+          "IsRoot": 0,
+          "IgnoreLevels": [],
+          "IsReverse": 0
+        },
+        "references": {
+          "version": 2,
+          "RefIds": [
+            {
+              "rid": -2,
+              "type": {
+                "class": "",
+                "ns": "",
+                "asm": ""
+              }
+            },
+            {
+              "rid": 4800079948099355020,
+              "type": {
+                "class": "TipDotCommonNode",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "Parents": [],
+                "Childs": [],
+                "NodeKey": {
+                  "GraphName": "Task",
+                  "NodeName": "DelegateTaskHasFreeCount"
+                },
+                "TipDotInfo": {
+                  "TipLevel": 0,
+                  "Data": ""
+                },
+                "IsShowTip": 0
+              }
+            }
+          ]
+        }
+      },
+      "original_sha256": "0c6dccfaca9f6386a71f8ec02d82d2d9d161f8c52f72eb7b147362b036fb20c3",
+      "source": {
+        "bundle": "defaultpackage_assets_scriptableconfig_tipdotgraphassets_functionentry.bundle",
+        "bundle_hash": "8fe270c08a28ac25e1455314092d802a",
+        "path_id": "-3001600186328285230",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/8fe270c08a28ac25e1455314092d802a.bundle",
+        "raw_size": 11541,
+        "raw_sha256": "db214dbc4ef395d51d3bfca2b8009fba241b464c5c8827189e939526cf1072c5"
+      }
+    },
+    "cab-ae2d5c3f68ce955e06f5f85d19eb6498:-6720758710983000110": {
+      "type": "TipDotGraphConditionNode",
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1122313616411804370
+        },
+        "m_Name": "[8][Cnd]委托任务是否有免费完成次数",
+        "graph": {
+          "m_FileID": 0,
+          "m_PathID": 6991737825750876114
+        },
+        "position": {
+          "x": 1864.0,
+          "y": -392.0
+        },
+        "ports": {
+          "keys": [
+            "Parents",
+            "Childs"
+          ],
+          "values": [
+            {
+              "_fieldName": "Parents",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": -6720758710983000110
+              },
+              "_typeQualifiedName": "XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "connections": [
+                {
+                  "fieldName": "Childs",
+                  "node": {
+                    "m_FileID": 0,
+                    "m_PathID": -3001600186328285230
+                  },
+                  "reroutePoints": []
+                }
+              ],
+              "_direction": 0,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            },
+            {
+              "_fieldName": "Childs",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": -6720758710983000110
+              },
+              "_typeQualifiedName": "XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "connections": [],
+              "_direction": 1,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            }
+          ]
+        },
+        "NodeId": -1,
+        "Mono": "",
+        "IsMonoShow": 0,
+        "Parents": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "Childs": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "IsBan": 0,
+        "NodeDesc": "",
+        "SelectedType": "",
+        "NodeName": "",
+        "TipDotNodeId": 8,
+        "TipDotNode": {
+          "rid": 4800079948099355019
+        },
+        "RuntimeTipDotNode": {
+          "rid": -2
+        },
+        "PresetData": {
+          "Priority": 1,
+          "PresetTipLevel": 4,
+          "NeedAllShow": 0,
+          "IsRoot": 0,
+          "IgnoreLevels": [],
+          "IsReverse": 0
+        },
+        "references": {
+          "version": 2,
+          "RefIds": [
+            {
+              "rid": -2,
+              "type": {
+                "class": "",
+                "ns": "",
+                "asm": ""
+              }
+            },
+            {
+              "rid": 4800079948099355019,
+              "type": {
+                "class": "TipDotDelegateTaskFreeCountConditionNode",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "Parents": [],
+                "Childs": [],
+                "NodeKey": {
+                  "GraphName": "Task",
+                  "NodeName": "907b79aa-1002-449f-aa0f-3b5ce1cf1cea"
+                },
+                "TipDotInfo": {
+                  "TipLevel": 0,
+                  "Data": ""
+                },
+                "IsShowTip": 0
+              }
+            }
+          ]
+        }
+      },
+      "original_sha256": "523c9e7989b0751e10781a707df196e529fcc55b53abff3eb522fe6546cfdfd6",
+      "source": {
+        "bundle": "defaultpackage_assets_scriptableconfig_tipdotgraphassets_functionentry.bundle",
+        "bundle_hash": "8fe270c08a28ac25e1455314092d802a",
+        "path_id": "-6720758710983000110",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/8fe270c08a28ac25e1455314092d802a.bundle",
+        "raw_size": 11541,
+        "raw_sha256": "db214dbc4ef395d51d3bfca2b8009fba241b464c5c8827189e939526cf1072c5"
+      }
+    },
+    "cab-ae2d5c3f68ce955e06f5f85d19eb6498:2613920562057183186": {
+      "type": "TipDotGraphNode",
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 5724687058716032082
+        },
+        "m_Name": "[10][State]委托任务是否有额外完成次数",
+        "graph": {
+          "m_FileID": 0,
+          "m_PathID": 6991737825750876114
+        },
+        "position": {
+          "x": 1192.0,
+          "y": 216.0
+        },
+        "ports": {
+          "keys": [
+            "Parents",
+            "Childs"
+          ],
+          "values": [
+            {
+              "_fieldName": "Parents",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": 2613920562057183186
+              },
+              "_typeQualifiedName": "XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "connections": [
+                {
+                  "fieldName": "Childs",
+                  "node": {
+                    "m_FileID": 0,
+                    "m_PathID": -7015372143871787054
+                  },
+                  "reroutePoints": []
+                }
+              ],
+              "_direction": 0,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            },
+            {
+              "_fieldName": "Childs",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": 2613920562057183186
+              },
+              "_typeQualifiedName": "XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "connections": [
+                {
+                  "fieldName": "Parents",
+                  "node": {
+                    "m_FileID": 0,
+                    "m_PathID": -2362955457922531374
+                  },
+                  "reroutePoints": []
+                }
+              ],
+              "_direction": 1,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            }
+          ]
+        },
+        "NodeId": -1,
+        "Mono": "",
+        "IsMonoShow": 0,
+        "Parents": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "Childs": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "IsBan": 0,
+        "NodeDesc": "委托任务是否有额外完成次数",
+        "SelectedType": "",
+        "NodeName": "DelegateTaskHasExtraCount",
+        "TipDotNodeId": 10,
+        "TipDotNode": {
+          "rid": 4800079948099355023
+        },
+        "RuntimeTipDotNode": {
+          "rid": -2
+        },
+        "PresetData": {
+          "Priority": 1,
+          "PresetTipLevel": 3,
+          "NeedAllShow": 0,
+          "IsRoot": 0,
+          "IgnoreLevels": [],
+          "IsReverse": 0
+        },
+        "references": {
+          "version": 2,
+          "RefIds": [
+            {
+              "rid": -2,
+              "type": {
+                "class": "",
+                "ns": "",
+                "asm": ""
+              }
+            },
+            {
+              "rid": 4800079948099355023,
+              "type": {
+                "class": "TipDotCommonNode",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "Parents": [],
+                "Childs": [],
+                "NodeKey": {
+                  "GraphName": "Task",
+                  "NodeName": "DelegateTaskHasExtraCount"
+                },
+                "TipDotInfo": {
+                  "TipLevel": 0,
+                  "Data": ""
+                },
+                "IsShowTip": 0
+              }
+            }
+          ]
+        }
+      },
+      "original_sha256": "92431750ff0c046e5ace9fd41859f73f406c4d2f1483137b57d530540b27c829",
+      "source": {
+        "bundle": "defaultpackage_assets_scriptableconfig_tipdotgraphassets_functionentry.bundle",
+        "bundle_hash": "8fe270c08a28ac25e1455314092d802a",
+        "path_id": "2613920562057183186",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/8fe270c08a28ac25e1455314092d802a.bundle",
+        "raw_size": 11541,
+        "raw_sha256": "db214dbc4ef395d51d3bfca2b8009fba241b464c5c8827189e939526cf1072c5"
+      }
+    },
+    "cab-ae2d5c3f68ce955e06f5f85d19eb6498:-2362955457922531374": {
+      "type": "TipDotGraphConditionNode",
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1122313616411804370
+        },
+        "m_Name": "[11][Cnd]委托任务是否有额外完成次数",
+        "graph": {
+          "m_FileID": 0,
+          "m_PathID": 6991737825750876114
+        },
+        "position": {
+          "x": 1864.0,
+          "y": 232.0
+        },
+        "ports": {
+          "keys": [
+            "Parents",
+            "Childs"
+          ],
+          "values": [
+            {
+              "_fieldName": "Parents",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": -2362955457922531374
+              },
+              "_typeQualifiedName": "XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "connections": [
+                {
+                  "fieldName": "Childs",
+                  "node": {
+                    "m_FileID": 0,
+                    "m_PathID": 2613920562057183186
+                  },
+                  "reroutePoints": []
+                }
+              ],
+              "_direction": 0,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            },
+            {
+              "_fieldName": "Childs",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": -2362955457922531374
+              },
+              "_typeQualifiedName": "XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "connections": [],
+              "_direction": 1,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            }
+          ]
+        },
+        "NodeId": -1,
+        "Mono": "",
+        "IsMonoShow": 0,
+        "Parents": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "Childs": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "IsBan": 0,
+        "NodeDesc": "",
+        "SelectedType": "",
+        "NodeName": "",
+        "TipDotNodeId": 11,
+        "TipDotNode": {
+          "rid": 4800079948099355031
+        },
+        "RuntimeTipDotNode": {
+          "rid": -2
+        },
+        "PresetData": {
+          "Priority": 1,
+          "PresetTipLevel": 4,
+          "NeedAllShow": 0,
+          "IsRoot": 0,
+          "IgnoreLevels": [],
+          "IsReverse": 0
+        },
+        "references": {
+          "version": 2,
+          "RefIds": [
+            {
+              "rid": -2,
+              "type": {
+                "class": "",
+                "ns": "",
+                "asm": ""
+              }
+            },
+            {
+              "rid": 4800079948099355031,
+              "type": {
+                "class": "TipDotDelegateTaskExtraCountConditionNode",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "Parents": [],
+                "Childs": [],
+                "NodeKey": {
+                  "GraphName": "Task",
+                  "NodeName": "eeebddfa-9620-4823-a1f7-47522934671b"
+                },
+                "TipDotInfo": {
+                  "TipLevel": 0,
+                  "Data": ""
+                },
+                "IsShowTip": 0
+              }
+            }
+          ]
+        }
+      },
+      "original_sha256": "913ac6f7830854d6311b4ffb0c4bae3a1c2fafbee5eaaec35031ee855debde95",
+      "source": {
+        "bundle": "defaultpackage_assets_scriptableconfig_tipdotgraphassets_functionentry.bundle",
+        "bundle_hash": "8fe270c08a28ac25e1455314092d802a",
+        "path_id": "-2362955457922531374",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/8fe270c08a28ac25e1455314092d802a.bundle",
+        "raw_size": 11541,
+        "raw_sha256": "db214dbc4ef395d51d3bfca2b8009fba241b464c5c8827189e939526cf1072c5"
+      }
+    },
+    "cab-ae2d5c3f68ce955e06f5f85d19eb6498:-309132885582479406": {
+      "type": "TipDotGraphNode",
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 5724687058716032082
+        },
+        "m_Name": "[5][State]指引任务是否有提示",
+        "graph": {
+          "m_FileID": 0,
+          "m_PathID": 6991737825750876114
+        },
+        "position": {
+          "x": 632.0,
+          "y": 1016.0
+        },
+        "ports": {
+          "keys": [
+            "Parents",
+            "Childs"
+          ],
+          "values": [
+            {
+              "_fieldName": "Parents",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": -309132885582479406
+              },
+              "_typeQualifiedName": "XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "connections": [
+                {
+                  "fieldName": "Childs",
+                  "node": {
+                    "m_FileID": 0,
+                    "m_PathID": 2483480694324985810
+                  },
+                  "reroutePoints": []
+                }
+              ],
+              "_direction": 0,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            },
+            {
+              "_fieldName": "Childs",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": -309132885582479406
+              },
+              "_typeQualifiedName": "XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "connections": [
+                {
+                  "fieldName": "Parents",
+                  "node": {
+                    "m_FileID": 0,
+                    "m_PathID": -5163309776038461486
+                  },
+                  "reroutePoints": []
+                },
+                {
+                  "fieldName": "Parents",
+                  "node": {
+                    "m_FileID": 0,
+                    "m_PathID": -1927337960163639342
+                  },
+                  "reroutePoints": []
+                }
+              ],
+              "_direction": 1,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            }
+          ]
+        },
+        "NodeId": -1,
+        "Mono": "",
+        "IsMonoShow": 0,
+        "Parents": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "Childs": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "IsBan": 0,
+        "NodeDesc": "指引任务是否有提示",
+        "SelectedType": "",
+        "NodeName": "GuideTaskHasTip",
+        "TipDotNodeId": 5,
+        "TipDotNode": {
+          "rid": 4800079948099355013
+        },
+        "RuntimeTipDotNode": {
+          "rid": -2
+        },
+        "PresetData": {
+          "Priority": 1,
+          "PresetTipLevel": 4,
+          "NeedAllShow": 0,
+          "IsRoot": 0,
+          "IgnoreLevels": [],
+          "IsReverse": 0
+        },
+        "references": {
+          "version": 2,
+          "RefIds": [
+            {
+              "rid": -2,
+              "type": {
+                "class": "",
+                "ns": "",
+                "asm": ""
+              }
+            },
+            {
+              "rid": 4800079948099355013,
+              "type": {
+                "class": "TipDotCommonNode",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "Parents": [],
+                "Childs": [],
+                "NodeKey": {
+                  "GraphName": "Task",
+                  "NodeName": "GuideTaskHasTip"
+                },
+                "TipDotInfo": {
+                  "TipLevel": 0,
+                  "Data": ""
+                },
+                "IsShowTip": 0
+              }
+            }
+          ]
+        }
+      },
+      "original_sha256": "54359c943fb9c8253a666b6797e07b4aa6087964716cf0ef88d52d374932d9fe",
+      "source": {
+        "bundle": "defaultpackage_assets_scriptableconfig_tipdotgraphassets_functionentry.bundle",
+        "bundle_hash": "8fe270c08a28ac25e1455314092d802a",
+        "path_id": "-309132885582479406",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/8fe270c08a28ac25e1455314092d802a.bundle",
+        "raw_size": 11541,
+        "raw_sha256": "db214dbc4ef395d51d3bfca2b8009fba241b464c5c8827189e939526cf1072c5"
+      }
+    },
+    "cab-ae2d5c3f68ce955e06f5f85d19eb6498:-5163309776038461486": {
+      "type": "TipDotGraphNode",
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 5724687058716032082
+        },
+        "m_Name": "[12][State]是否有未被限制的任务提示",
+        "graph": {
+          "m_FileID": 0,
+          "m_PathID": 6991737825750876114
+        },
+        "position": {
+          "x": 1208.0,
+          "y": 712.0
+        },
+        "ports": {
+          "keys": [
+            "Parents",
+            "Childs"
+          ],
+          "values": [
+            {
+              "_fieldName": "Parents",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": -5163309776038461486
+              },
+              "_typeQualifiedName": "XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "connections": [
+                {
+                  "fieldName": "Childs",
+                  "node": {
+                    "m_FileID": 0,
+                    "m_PathID": -309132885582479406
+                  },
+                  "reroutePoints": []
+                }
+              ],
+              "_direction": 0,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            },
+            {
+              "_fieldName": "Childs",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": -5163309776038461486
+              },
+              "_typeQualifiedName": "XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "connections": [
+                {
+                  "fieldName": "Parents",
+                  "node": {
+                    "m_FileID": 0,
+                    "m_PathID": -5928655344388538414
+                  },
+                  "reroutePoints": []
+                }
+              ],
+              "_direction": 1,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            }
+          ]
+        },
+        "NodeId": -1,
+        "Mono": "",
+        "IsMonoShow": 0,
+        "Parents": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "Childs": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "IsBan": 0,
+        "NodeDesc": "是否有未被限制的任务提示",
+        "SelectedType": "",
+        "NodeName": "HasUnlimitTaskTypeTip",
+        "TipDotNodeId": 12,
+        "TipDotNode": {
+          "rid": 4800079948099355026
+        },
+        "RuntimeTipDotNode": {
+          "rid": -2
+        },
+        "PresetData": {
+          "Priority": 1,
+          "PresetTipLevel": 3,
+          "NeedAllShow": 0,
+          "IsRoot": 0,
+          "IgnoreLevels": [],
+          "IsReverse": 0
+        },
+        "references": {
+          "version": 2,
+          "RefIds": [
+            {
+              "rid": -2,
+              "type": {
+                "class": "",
+                "ns": "",
+                "asm": ""
+              }
+            },
+            {
+              "rid": 4800079948099355026,
+              "type": {
+                "class": "TipDotCommonNode",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "Parents": [],
+                "Childs": [],
+                "NodeKey": {
+                  "GraphName": "Task",
+                  "NodeName": "HasUnlimitTaskTypeTip"
+                },
+                "TipDotInfo": {
+                  "TipLevel": 0,
+                  "Data": ""
+                },
+                "IsShowTip": 0
+              }
+            }
+          ]
+        }
+      },
+      "original_sha256": "f1b268b1c7c0d52362b0de8b5155a64d5b9566eea214ff1ba25555856e9ecc59",
+      "source": {
+        "bundle": "defaultpackage_assets_scriptableconfig_tipdotgraphassets_functionentry.bundle",
+        "bundle_hash": "8fe270c08a28ac25e1455314092d802a",
+        "path_id": "-5163309776038461486",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/8fe270c08a28ac25e1455314092d802a.bundle",
+        "raw_size": 11541,
+        "raw_sha256": "db214dbc4ef395d51d3bfca2b8009fba241b464c5c8827189e939526cf1072c5"
+      }
+    },
+    "cab-ae2d5c3f68ce955e06f5f85d19eb6498:-5928655344388538414": {
+      "type": "TipDotGraphConditionNode",
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1122313616411804370
+        },
+        "m_Name": "[14][Cnd]检查任务类型是否未被限制",
+        "graph": {
+          "m_FileID": 0,
+          "m_PathID": 6991737825750876114
+        },
+        "position": {
+          "x": 1880.0,
+          "y": 728.0
+        },
+        "ports": {
+          "keys": [
+            "Parents",
+            "Childs"
+          ],
+          "values": [
+            {
+              "_fieldName": "Parents",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": -5928655344388538414
+              },
+              "_typeQualifiedName": "XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "connections": [
+                {
+                  "fieldName": "Childs",
+                  "node": {
+                    "m_FileID": 0,
+                    "m_PathID": -5163309776038461486
+                  },
+                  "reroutePoints": []
+                }
+              ],
+              "_direction": 0,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            },
+            {
+              "_fieldName": "Childs",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": -5928655344388538414
+              },
+              "_typeQualifiedName": "XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "connections": [],
+              "_direction": 1,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            }
+          ]
+        },
+        "NodeId": -1,
+        "Mono": "",
+        "IsMonoShow": 0,
+        "Parents": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "Childs": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "IsBan": 0,
+        "NodeDesc": "",
+        "SelectedType": "",
+        "NodeName": "",
+        "TipDotNodeId": 14,
+        "TipDotNode": {
+          "rid": 4800079948099355032
+        },
+        "RuntimeTipDotNode": {
+          "rid": -2
+        },
+        "PresetData": {
+          "Priority": 1,
+          "PresetTipLevel": 4,
+          "NeedAllShow": 0,
+          "IsRoot": 0,
+          "IgnoreLevels": [],
+          "IsReverse": 0
+        },
+        "references": {
+          "version": 2,
+          "RefIds": [
+            {
+              "rid": -2,
+              "type": {
+                "class": "",
+                "ns": "",
+                "asm": ""
+              }
+            },
+            {
+              "rid": 4800079948099355032,
+              "type": {
+                "class": "TipDotTaskTypeUnlimitConditionNode",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "Parents": [],
+                "Childs": [],
+                "NodeKey": {
+                  "GraphName": "Task",
+                  "NodeName": "07db9600-e2de-4cf3-b502-db8ead8a797d"
+                },
+                "TipDotInfo": {
+                  "TipLevel": 0,
+                  "Data": ""
+                },
+                "IsShowTip": 0,
+                "TaskTypes": [
+                  3
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "original_sha256": "60a5336f90c0ea49042979bb8ead0cffc1fc81e68b134d3af238b1fe42ab78f0",
+      "source": {
+        "bundle": "defaultpackage_assets_scriptableconfig_tipdotgraphassets_functionentry.bundle",
+        "bundle_hash": "8fe270c08a28ac25e1455314092d802a",
+        "path_id": "-5928655344388538414",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/8fe270c08a28ac25e1455314092d802a.bundle",
+        "raw_size": 11541,
+        "raw_sha256": "db214dbc4ef395d51d3bfca2b8009fba241b464c5c8827189e939526cf1072c5"
+      }
+    },
+    "cab-ae2d5c3f68ce955e06f5f85d19eb6498:-1927337960163639342": {
+      "type": "TipDotGraphNode",
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 5724687058716032082
+        },
+        "m_Name": "[13][State]检查指引任务类型是否有提示",
+        "graph": {
+          "m_FileID": 0,
+          "m_PathID": 6991737825750876114
+        },
+        "position": {
+          "x": 1208.0,
+          "y": 1368.0
+        },
+        "ports": {
+          "keys": [
+            "Parents",
+            "Childs"
+          ],
+          "values": [
+            {
+              "_fieldName": "Parents",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": -1927337960163639342
+              },
+              "_typeQualifiedName": "XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "connections": [
+                {
+                  "fieldName": "Childs",
+                  "node": {
+                    "m_FileID": 0,
+                    "m_PathID": -309132885582479406
+                  },
+                  "reroutePoints": []
+                }
+              ],
+              "_direction": 0,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            },
+            {
+              "_fieldName": "Childs",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": -1927337960163639342
+              },
+              "_typeQualifiedName": "XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "connections": [
+                {
+                  "fieldName": "Parents",
+                  "node": {
+                    "m_FileID": 0,
+                    "m_PathID": 5819453354495377362
+                  },
+                  "reroutePoints": []
+                }
+              ],
+              "_direction": 1,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            }
+          ]
+        },
+        "NodeId": -1,
+        "Mono": "",
+        "IsMonoShow": 0,
+        "Parents": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "Childs": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "IsBan": 0,
+        "NodeDesc": "检查指引任务类型是否有提示",
+        "SelectedType": "",
+        "NodeName": "CheckGuideTaskTypeHasTip",
+        "TipDotNodeId": 13,
+        "TipDotNode": {
+          "rid": 4800079948099355027
+        },
+        "RuntimeTipDotNode": {
+          "rid": -2
+        },
+        "PresetData": {
+          "Priority": 1,
+          "PresetTipLevel": 4,
+          "NeedAllShow": 0,
+          "IsRoot": 0,
+          "IgnoreLevels": [],
+          "IsReverse": 0
+        },
+        "references": {
+          "version": 2,
+          "RefIds": [
+            {
+              "rid": -2,
+              "type": {
+                "class": "",
+                "ns": "",
+                "asm": ""
+              }
+            },
+            {
+              "rid": 4800079948099355027,
+              "type": {
+                "class": "TipDotCommonNode",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "Parents": [],
+                "Childs": [],
+                "NodeKey": {
+                  "GraphName": "Task",
+                  "NodeName": "CheckGuideTaskTypeHasTip"
+                },
+                "TipDotInfo": {
+                  "TipLevel": 0,
+                  "Data": ""
+                },
+                "IsShowTip": 0
+              }
+            }
+          ]
+        }
+      },
+      "original_sha256": "686952ac8c99605347e55f7f51ce96394219d93a3123b1e391e2c2f1c3774f0f",
+      "source": {
+        "bundle": "defaultpackage_assets_scriptableconfig_tipdotgraphassets_functionentry.bundle",
+        "bundle_hash": "8fe270c08a28ac25e1455314092d802a",
+        "path_id": "-1927337960163639342",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/8fe270c08a28ac25e1455314092d802a.bundle",
+        "raw_size": 11541,
+        "raw_sha256": "db214dbc4ef395d51d3bfca2b8009fba241b464c5c8827189e939526cf1072c5"
+      }
+    },
+    "cab-ae2d5c3f68ce955e06f5f85d19eb6498:5819453354495377362": {
+      "type": "TipDotGraphConditionNode",
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1122313616411804370
+        },
+        "m_Name": "[15][Cnd]检查任务类型是否有提示",
+        "graph": {
+          "m_FileID": 0,
+          "m_PathID": 6991737825750876114
+        },
+        "position": {
+          "x": 1864.0,
+          "y": 1384.0
+        },
+        "ports": {
+          "keys": [
+            "Parents",
+            "Childs"
+          ],
+          "values": [
+            {
+              "_fieldName": "Parents",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": 5819453354495377362
+              },
+              "_typeQualifiedName": "XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "connections": [
+                {
+                  "fieldName": "Childs",
+                  "node": {
+                    "m_FileID": 0,
+                    "m_PathID": -1927337960163639342
+                  },
+                  "reroutePoints": []
+                }
+              ],
+              "_direction": 0,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            },
+            {
+              "_fieldName": "Childs",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": 5819453354495377362
+              },
+              "_typeQualifiedName": "XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "connections": [],
+              "_direction": 1,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            }
+          ]
+        },
+        "NodeId": -1,
+        "Mono": "",
+        "IsMonoShow": 0,
+        "Parents": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "Childs": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "IsBan": 0,
+        "NodeDesc": "",
+        "SelectedType": "",
+        "NodeName": "",
+        "TipDotNodeId": 15,
+        "TipDotNode": {
+          "rid": 4800079948099355033
+        },
+        "RuntimeTipDotNode": {
+          "rid": -2
+        },
+        "PresetData": {
+          "Priority": 1,
+          "PresetTipLevel": 4,
+          "NeedAllShow": 0,
+          "IsRoot": 0,
+          "IgnoreLevels": [],
+          "IsReverse": 0
+        },
+        "references": {
+          "version": 2,
+          "RefIds": [
+            {
+              "rid": -2,
+              "type": {
+                "class": "",
+                "ns": "",
+                "asm": ""
+              }
+            },
+            {
+              "rid": 4800079948099355033,
+              "type": {
+                "class": "TipDotTaskTypeHasTipConditionNode",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "Parents": [],
+                "Childs": [],
+                "NodeKey": {
+                  "GraphName": "Task",
+                  "NodeName": "e8c70c33-d2c0-46a8-bcb4-5ada5a3e741c"
+                },
+                "TipDotInfo": {
+                  "TipLevel": 0,
+                  "Data": ""
+                },
+                "IsShowTip": 0,
+                "TaskTypes": [
+                  0,
+                  3,
+                  4,
+                  5,
+                  10
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "original_sha256": "323f5170bd1ce3c779fee4b9e7d6ca2f8ffd28eb1140cf9c34d410dab0bad2d8",
+      "source": {
+        "bundle": "defaultpackage_assets_scriptableconfig_tipdotgraphassets_functionentry.bundle",
+        "bundle_hash": "8fe270c08a28ac25e1455314092d802a",
+        "path_id": "5819453354495377362",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/8fe270c08a28ac25e1455314092d802a.bundle",
+        "raw_size": 11541,
+        "raw_sha256": "db214dbc4ef395d51d3bfca2b8009fba241b464c5c8827189e939526cf1072c5"
+      }
+    },
+    "cab-ae2d5c3f68ce955e06f5f85d19eb6498:-1682850108082815022": {
+      "type": "TipDotGraphNode",
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 5724687058716032082
+        },
+        "m_Name": "[16][State]成就称号任务是否有提示",
+        "graph": {
+          "m_FileID": 0,
+          "m_PathID": 6991737825750876114
+        },
+        "position": {
+          "x": 584.0,
+          "y": -760.0
+        },
+        "ports": {
+          "keys": [
+            "Parents",
+            "Childs"
+          ],
+          "values": [
+            {
+              "_fieldName": "Parents",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": -1682850108082815022
+              },
+              "_typeQualifiedName": "XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "connections": [
+                {
+                  "fieldName": "Childs",
+                  "node": {
+                    "m_FileID": 0,
+                    "m_PathID": 2483480694324985810
+                  },
+                  "reroutePoints": []
+                }
+              ],
+              "_direction": 0,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            },
+            {
+              "_fieldName": "Childs",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": -1682850108082815022
+              },
+              "_typeQualifiedName": "XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "connections": [
+                {
+                  "fieldName": "Parents",
+                  "node": {
+                    "m_FileID": 0,
+                    "m_PathID": 1153773495393320914
+                  },
+                  "reroutePoints": []
+                }
+              ],
+              "_direction": 1,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            }
+          ]
+        },
+        "NodeId": -1,
+        "Mono": "",
+        "IsMonoShow": 0,
+        "Parents": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "Childs": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "IsBan": 0,
+        "NodeDesc": "成就称号任务是否有提示",
+        "SelectedType": "",
+        "NodeName": "",
+        "TipDotNodeId": 16,
+        "TipDotNode": {
+          "rid": 3343529440795688964
+        },
+        "RuntimeTipDotNode": {
+          "rid": -2
+        },
+        "PresetData": {
+          "Priority": 1,
+          "PresetTipLevel": 4,
+          "NeedAllShow": 0,
+          "IsRoot": 0,
+          "IgnoreLevels": [],
+          "IsReverse": 0
+        },
+        "references": {
+          "version": 2,
+          "RefIds": [
+            {
+              "rid": -2,
+              "type": {
+                "class": "",
+                "ns": "",
+                "asm": ""
+              }
+            },
+            {
+              "rid": 3343529440795688964,
+              "type": {
+                "class": "TipDotCommonNode",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "Parents": [],
+                "Childs": [],
+                "NodeKey": {
+                  "GraphName": "",
+                  "NodeName": ""
+                },
+                "TipDotInfo": {
+                  "TipLevel": 0,
+                  "Data": ""
+                },
+                "IsShowTip": 0
+              }
+            }
+          ]
+        }
+      },
+      "original_sha256": "c57ec2933d3341a351fee3cb4763dc9ccc7c9949fa18bac733015c6fbe9d8c9b",
+      "source": {
+        "bundle": "defaultpackage_assets_scriptableconfig_tipdotgraphassets_functionentry.bundle",
+        "bundle_hash": "8fe270c08a28ac25e1455314092d802a",
+        "path_id": "-1682850108082815022",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/8fe270c08a28ac25e1455314092d802a.bundle",
+        "raw_size": 11541,
+        "raw_sha256": "db214dbc4ef395d51d3bfca2b8009fba241b464c5c8827189e939526cf1072c5"
+      }
+    },
+    "cab-ae2d5c3f68ce955e06f5f85d19eb6498:1153773495393320914": {
+      "type": "TipDotGraphConditionNode",
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": 1122313616411804370
+        },
+        "m_Name": "[17][Cnd]检查任务类型是否有提示",
+        "graph": {
+          "m_FileID": 0,
+          "m_PathID": 6991737825750876114
+        },
+        "position": {
+          "x": 1256.0,
+          "y": -792.0
+        },
+        "ports": {
+          "keys": [
+            "Parents",
+            "Childs"
+          ],
+          "values": [
+            {
+              "_fieldName": "Parents",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": 1153773495393320914
+              },
+              "_typeQualifiedName": "XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "connections": [
+                {
+                  "fieldName": "Childs",
+                  "node": {
+                    "m_FileID": 0,
+                    "m_PathID": -1682850108082815022
+                  },
+                  "reroutePoints": []
+                }
+              ],
+              "_direction": 0,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            },
+            {
+              "_fieldName": "Childs",
+              "_node": {
+                "m_FileID": 0,
+                "m_PathID": 1153773495393320914
+              },
+              "_typeQualifiedName": "XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "connections": [],
+              "_direction": 1,
+              "_connectionType": 0,
+              "_typeConstraint": 0,
+              "_flowConnectionType": 0,
+              "_dynamic": 0
+            }
+          ]
+        },
+        "NodeId": -1,
+        "Mono": "",
+        "IsMonoShow": 0,
+        "Parents": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "Childs": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "IsBan": 0,
+        "NodeDesc": "",
+        "SelectedType": "",
+        "NodeName": "",
+        "TipDotNodeId": 17,
+        "TipDotNode": {
+          "rid": 3343529440795688966
+        },
+        "RuntimeTipDotNode": {
+          "rid": -2
+        },
+        "PresetData": {
+          "Priority": 1,
+          "PresetTipLevel": 4,
+          "NeedAllShow": 0,
+          "IsRoot": 0,
+          "IgnoreLevels": [],
+          "IsReverse": 0
+        },
+        "references": {
+          "version": 2,
+          "RefIds": [
+            {
+              "rid": -2,
+              "type": {
+                "class": "",
+                "ns": "",
+                "asm": ""
+              }
+            },
+            {
+              "rid": 3343529440795688966,
+              "type": {
+                "class": "TipDotTaskTypeHasTipConditionNode",
+                "ns": "",
+                "asm": "Assembly-CSharp"
+              },
+              "data": {
+                "Parents": [],
+                "Childs": [],
+                "NodeKey": {
+                  "GraphName": "",
+                  "NodeName": ""
+                },
+                "TipDotInfo": {
+                  "TipLevel": 0,
+                  "Data": ""
+                },
+                "IsShowTip": 0,
+                "TaskTypes": [
+                  35
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "original_sha256": "f7a73be9600fe1f87ceac468f52ab2618a3f0eaefef5d2d3fea5513d22723c07",
+      "source": {
+        "bundle": "defaultpackage_assets_scriptableconfig_tipdotgraphassets_functionentry.bundle",
+        "bundle_hash": "8fe270c08a28ac25e1455314092d802a",
+        "path_id": "1153773495393320914",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/8fe270c08a28ac25e1455314092d802a.bundle",
+        "raw_size": 11541,
+        "raw_sha256": "db214dbc4ef395d51d3bfca2b8009fba241b464c5c8827189e939526cf1072c5"
+      }
+    }
+  }
+}

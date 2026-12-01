@@ -1,7 +1,7 @@
 """Write and install explicitly bound home-native resource closures."""
 import hashlib
 from pathlib import Path
-import shutil
+import re
 import subprocess
 
 import yaml
@@ -91,15 +91,26 @@ def install_staged_assets(work, folder, outputs, destination, prefix, *, previou
     wanted = work / (prefix + '-guids.txt')
     wanted.write_text(''.join(line + '\n' for line in wanted_lines), 'utf8')
     existing = {}
-    if shutil.which('rg'):
-        found = subprocess.run(['rg', '-l', '-F', '-f', str(wanted), 'unity/Assets', '-g', '*.meta'], cwd=ROOT, capture_output=True, text=True)
-        if found.returncode not in (0, 1):
-            raise ValueError(found.stderr)
-        matched_metas = [ROOT / name for name in found.stdout.splitlines()]
+    wanted_set = {line.removeprefix('guid: ') for line in wanted_lines}
+    # Sprite importer metadata can contain very large packed geometry tables.
+    # The asset GUID is in its header; do not search every importer payload for
+    # every requested GUID. Git enumerates the same visible asset files without
+    # recursively opening ignored Unity caches.
+    listed = subprocess.run(['git', 'ls-files', '--cached', '--others', '--exclude-standard', '-z', '--',
+        'unity/Assets/*.meta'], cwd=ROOT, capture_output=True)
+    if listed.returncode == 0:
+        candidates = [ROOT / name.decode('utf8') for name in set(listed.stdout.split(b'\0')) if name]
     else:
-        wanted_set = set(wanted_lines)
-        matched_metas = [meta for meta in (ROOT / 'unity/Assets').rglob('*.meta')
-                         if any(line in wanted_set for line in meta.read_text('utf8', errors='ignore').splitlines())]
+        candidates = list((ROOT / 'unity/Assets').rglob('*.meta'))
+    matched_metas = []
+    for meta in candidates:
+        with meta.open('rb') as stream:
+            header = stream.read(256)
+            match = re.search(rb'(?:^|\n)guid: ([a-f0-9]{32})(?:\r?\n|$)', header)
+            if match is None:
+                match = re.search(rb'(?:^|\n)guid: ([a-f0-9]{32})(?:\r?\n|$)', header + stream.read())
+        if match is not None and match[1].decode('ascii') in wanted_set:
+            matched_metas.append(meta)
     for meta in matched_metas:
         key = guid(meta)
         if key in existing: raise ValueError('Existing native GUID collision: ' + key)

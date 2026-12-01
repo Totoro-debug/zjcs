@@ -8,9 +8,11 @@
 
 维护主线、委托、日常／每周和活动任务进度。
 
-委托的[定义／规则原文](../../assets/reference/home-delegate-task-data-source-manifest.json)、资格与[材料来源](../../assets/reference/home-delegate-task-sources-source-manifest.json)、每日刷新及共用存档刷新事务已完成；实例进度读取、排序与奖励预览已接入，库存就绪不代替交付进度。[原生分页](../../assets/reference/home-task-panel-runtime-source-manifest.json)、[循环列表](../../assets/reference/home-task-list-runtime-source-manifest.json)、[共用任务行](../../assets/reference/home-task-row-runtime-source-manifest.json)、[分类／好感度控件](../../assets/reference/home-task-widgets-runtime-source-manifest.json)、[委托行](../../assets/reference/home-delegate-task-row-runtime-source-manifest.json)及[委托列表](../../assets/reference/home-delegate-task-list-runtime-source-manifest.json)已迁移并通过播放模式交互检查；[存档到原生任务模型](../../assets/reference/home-delegate-task-player-source-manifest.json)已验证同类实例独立恢复，以及提交后刷新时的增删改事件。当前入口仍为占位实现，完整原始预制体、窗口／导航／奖励宿主、进度累计、实际交付和领取尚未完成。
+委托的[定义／规则原文](../../assets/reference/home-delegate-task-data-source-manifest.json)、资格与[材料来源](../../assets/reference/home-delegate-task-sources-source-manifest.json)、每日刷新及共用存档刷新事务已完成；实例进度读取、排序与奖励预览已接入，库存就绪不代替交付进度。[原生分页](../../assets/reference/home-task-panel-runtime-source-manifest.json)、[循环列表](../../assets/reference/home-task-list-runtime-source-manifest.json)、[共用任务行](../../assets/reference/home-task-row-runtime-source-manifest.json)、[分类／好感度控件](../../assets/reference/home-task-widgets-runtime-source-manifest.json)、[委托行](../../assets/reference/home-delegate-task-row-runtime-source-manifest.json)及[委托列表](../../assets/reference/home-delegate-task-list-runtime-source-manifest.json)已迁移并通过播放模式交互检查；[存档到原生任务模型](../../assets/reference/home-delegate-task-player-source-manifest.json)已验证同类实例独立恢复，以及提交后刷新时的增删改事件。当前入口仍为占位实现，窗口／导航／奖励宿主、进度累计、实际交付和领取尚未完成。
 
-完整任务窗口所需的[活动挂槽与飞星计数表现](../../assets/reference/home-task-activity-runtime-source-manifest.json)已按固定来源迁移并通过 Unity 导入与编译；视图读取实际活动记录，不生成活动、分数或奖励。完整窗口与实际来源导航仍待接入核验。
+[完整任务窗口与资源](../../assets/reference/home-task-window-native-source-manifest.json)已按固定来源恢复原生层级、分页和任务行引用、动态特效、字体材质及界面原文，并通过 Unity 导入、组件与对象身份核验。任务功能仍需接入真实窗口宿主和存档事务后运行验证。
+
+完整任务窗口所需的[活动挂槽与飞星计数表现](../../assets/reference/home-task-activity-runtime-source-manifest.json)已按固定来源迁移并通过 Unity 导入与编译；视图读取实际活动记录，不生成活动、分数或奖励。窗口宿主与实际来源导航仍待接入核验。
 
 [称号任务列表与任务行](../../assets/reference/home-task-honor-runtime-source-manifest.json)已迁移并通过 Unity 导入与编译，保留原排序、左右锚点、状态、期限／进度显示及详情／领取请求，并复用原生称号表现；实际任务数据与目标窗口仍待接入，不补造称号任务。
 
