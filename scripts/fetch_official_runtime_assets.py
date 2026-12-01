@@ -161,7 +161,7 @@ def main():
     else:
         raw, resource_version, roots = configuration()
         destination = (official.cloud_path if resource_version == official.profile['resource_version']
-                       else CACHE / 'cloud/runtime' / resource_version)
+                       else CACHE / 'cloud' / resource_version)
     destination.mkdir(parents=True, exist_ok=True)
     (destination / 'server-config.json').write_bytes(raw)
     manifests, provenance = [], []

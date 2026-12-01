@@ -209,7 +209,7 @@ def main():
         roots.append(base.rstrip('/') + '/' + version + '/Android')
     if not roots:
         raise ValueError('No official CDN root')
-    destination = CACHE / 'cloud/runtime' / version
+    destination = CACHE / 'cloud' / version
     destination.mkdir(parents=True, exist_ok=True)
     (destination / 'server-config.json').write_bytes(raw)
     manifests, bundles, versions = [], [], set()

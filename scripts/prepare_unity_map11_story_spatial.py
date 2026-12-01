@@ -141,7 +141,7 @@ def build(map_id=11):
     if map_id == 14:
         active = json.loads((ROOT / "official-source.json").read_bytes())
         resource_version = active["profiles"][active["active"]]["resource_version"]
-        inventory_path = ROOT / ".tools/source-packages/cloud" / "runtime" / resource_version / "inventory.json"
+        inventory_path = ROOT / active["profiles"][active["active"]]["cloud_cache"] / "inventory.json"
         inventory = json.loads(inventory_path.read_bytes())
         story_bundle = next((item for item in inventory["bundles"]
                              if item["name"] == settings_source["bundle"]), None)
