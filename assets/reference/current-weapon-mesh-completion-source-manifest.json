@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": [
+    {
+      "path": "assets/reference/current-weapon-meshes-source-manifest.json",
+      "sha256": "fb168872acab26e45daadd1f4100f72ae37c2da64392313c00453f0f4b23f04c"
+    },
+    {
+      "path": "assets/reference/current-weapon-prefabs-source-manifest.json",
+      "sha256": "8d23e4e0e9a9f2c0c0f194e2aaf6d1e5d7ff3169dcc653f3dc5f31659e884795"
+    },
+    {
+      "path": ".tools/source-packages/current/native-conversion/source-manifest.json",
+      "sha256": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76"
+    }
+  ],
+  "generator": {
+    "path": "scripts/complete_current_weapon_mesh_binding.py",
+    "sha256": "6a2e86b749185bf9700e882461d95377925c1a7e218f99b96bf0f374d31ecdc9"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Combat/WeaponPrefabs/Resources/Combat/WeaponPrefabs/Effect/models/youdoong_0.asset",
+      "sha256": "83dc33177baeb17c313f5b296b80a96703542c513d34e7d52b3ca3ef5627de45",
+      "meta_sha256": "40fa6ad2dc71e15d5316563f888442f4250325b47d45073cf6bcb3343097e498",
+      "source": {
+        "bundle": "defaultpackage_share_c614730b103131c48134e00ac8620006.bundle",
+        "bundle_hash": "8323794e4826a4e8a180aa8d3455c171",
+        "path_id": "-5672503319522164103",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/8323794e4826a4e8a180aa8d3455c171.bundle",
+        "raw_size": 3016,
+        "raw_sha256": "90964d566ee4990514fe7992e1d09009d6c0888d492c92a7898d6f07f4c9c96e"
+      },
+      "object_sha256": "0940314bb0cacbcc1e7783f951b69c9cfb7506bd188c99eed4d9f7447d4352b9"
+    }
+  ],
+  "supersedes_pending": {
+    "receipt": "assets/reference/current-weapon-meshes-source-manifest.json",
+    "path": "unity/Assets/Official/Combat/WeaponPrefabs/Resources/Combat/WeaponPrefabs/Effect/models/youdoong_0.asset"
+  },
+  "scope": "Remaining existing Mesh only. Every current native Mesh field, binary buffer and Float32 value equals the installed asset. The current prefab references are already independently rebuilt; a new native mesh is reused from its own current installed dependency instead of overwriting this distinct old local binding. Retain identical data, GUID and path; no conversion or runtime validation."
+}

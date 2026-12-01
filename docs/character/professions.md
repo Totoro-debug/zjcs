@@ -24,7 +24,7 @@
 
 共享武器模型保留现有数据容器、资源路径和 GUID，完整骨骼及图集区域取自固定来源；图集代理按官方 GUID 解析实际图集，载体显式登记数据来源版本。武器未混合采样通过共用骨骼和插槽模块执行附件切换与绘制顺序。范围及变化依赖的运行验证见[共享模型来源](../../assets/reference/current-weapon-shared-model-source-manifest.json)，新增未用贴图和预制体不随此绑定导入。
 
-既有武器独立网格沿当前预制体的实际引用取自固定来源，保留加载路径、GUID 和 Unity 序列化布局；同格式直接替换，导出重命名及共享依赖拆分按实际消费者处理。范围与未处理依赖见[武器网格来源](../../assets/reference/current-weapon-meshes-source-manifest.json)，不据此认定预制体和材质已全部更新。
+既有武器独立网格沿当前预制体的实际引用取自固定来源，保留加载路径、GUID 和 Unity 序列化布局；同格式直接替换，导出重命名及共享依赖拆分按实际消费者处理。范围见[武器网格来源](../../assets/reference/current-weapon-meshes-source-manifest.json)及其[剩余条目补充绑定](../../assets/reference/current-weapon-mesh-completion-source-manifest.json)，各类依赖仍由所属来源凭据分别限定。
 
 职业角色的主纹理、染色纹理及武器占位纹理沿用安装时的序列化布局并接入当前来源，具体范围见[职业纹理绑定](../../assets/reference/current-version-layout-texture-assets-source-manifest.json)。
 
