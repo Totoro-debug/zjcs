@@ -6,6 +6,8 @@
 
 共用地图迁移及活动保存规则见[世界地图](world-map.md)，开放范围见[离线政策](../common/offline-access.md)。
 
+既有对白与背景音乐按[当前音频来源](../../assets/reference/official-map/current-existing-map-audio-source-manifest.json)绑定 `911_156995`；原始音频包内容一致时沿用既有转换文件、GUID 与加载路径，音频配置同步版本标识。
+
 ## 自定义实现
 
 - 失落女神像在对应地区探索度达到 100% 后激活，每座首次激活统一增加床经验收益与小推车金币收益各 1%，不叠加原表其他资源奖励。普通女神激活不使用地区珍宝预览作奖励；遗失女神探寻另见[命运探寻](../travel-notes/world-exploration.md)。
