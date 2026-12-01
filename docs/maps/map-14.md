@@ -16,6 +16,8 @@
 
 材质颜色的当前官方变化见[颜色来源](../../assets/reference/official-map/current-map-material-colors-source-manifest.json)，保持原有序列化形式和本地引用。
 
+当前共享包重排后的材质及纹理引用见[重打包材质来源](../../assets/reference/official-map/current-repacked-map-materials-source-manifest.json)，沿用原生格式和本地标识，变化的官方参数随同替换。
+
 部分既有材质的软溶解等浮点参数已按当前官方对象替换，共享着色器使用相同来源的完整 Windows 程序，见[材质属性来源](../../assets/reference/official-map/current-map-material-properties-source-manifest.json)中的本图输出；其余变化条目仍单独处理。
 
 ## 自定义实现

@@ -16,6 +16,8 @@
 
 材质颜色的当前官方变化见[颜色来源](../../assets/reference/official-map/current-map-material-colors-source-manifest.json)，保持原有序列化形式和本地引用。
 
+当前共享包重排后的材质及纹理引用见[重打包材质来源](../../assets/reference/official-map/current-repacked-map-materials-source-manifest.json)，沿用原生格式和本地标识，变化的官方参数随同替换。
+
 共享纹理去重改写引用后的既有材质另见[去重后来源绑定](../../assets/reference/official-map/current-map13-deduplicated-materials-source-manifest.json)，保留已核验的标准引用。
 
 部分既有场景、环境、旗帜与界面纹理按相同来源直接替换，保留原有序列化布局、GUID 与加载路径；具体范围见[纹理补充绑定](../../assets/reference/current-editor-texture-assets-source-manifest.json)的本地图输出，不代表其他原生资源已全部替换。

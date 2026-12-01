@@ -74,6 +74,8 @@
 
 [共享纹理去重后的地图材质绑定](official-map/current-map13-deduplicated-materials-source-manifest.json)同时核对当前完整字段、原始引用和已记录的 GUID 去重关系；原始输出与后续去重哈希分别保留，不将有凭据的共享引用改动误判为未知修改。
 
+[重打包地图材质的当前替换](official-map/current-repacked-map-materials-source-manifest.json)优先绑定所选在线资源中的同编号、同名对象，移动后的纹理引用须同时匹配当前别名表、实际安装载荷及官方原始像素。保留本地 GUID 与材质容器格式，并更新实际变化的参数；APK 保留副本与在线对象分开记录。
+
 - [风魔之影](battle-rules/wind-shadow-source-manifest.json) · [技能碎片类型](skill-piece-types-source-manifest.json)
 - [召唤模型](battle-animation/live-monsters-source-manifest.json) · [动画绑定](battle-animation/monster-animator-bindings-source-manifest.json) · [控制器](battle-animation/monster-animation-controllers-source-manifest.json) · [附件](battle-animation/monster-attachments-source-manifest.json) · [阴影](battle-animation/monster-additional-shadows-source-manifest.json)
 - [公共状态与模型生命周期](battle-animation/status-model-lifecycle-source-manifest.json)
