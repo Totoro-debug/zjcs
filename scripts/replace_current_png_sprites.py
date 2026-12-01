@@ -1,4 +1,4 @@
-"""Replace only existing PNG sprite extracts using their recorded official identities."""
+"""Replace only existing PNG extracts using their recorded official image identities."""
 import argparse
 import hashlib
 import io
@@ -105,8 +105,8 @@ def replace(work, destination, selected):
                 if bundle not in bundles:
                     bundles[bundle] = {str(obj.path_id): obj for obj in apk.objects(bundle)}
                 obj = bundles[bundle].get(number)
-                if obj is None or obj.type.name != 'Sprite':
-                    pending.append(dict(path=name, reason='Current original Sprite identity requires recovery'))
+                if obj is None or obj.type.name not in ('Sprite', 'Texture2D'):
+                    pending.append(dict(path=name, reason='Current original image identity requires recovery'))
                     continue
                 value = obj.read()
                 if row.get('name') and row['name'] != value.m_Name:
@@ -136,7 +136,7 @@ def replace(work, destination, selected):
                 plans[name] = dict(path=name, previous_sha256=sha(old), sha256=sha(payload),
                     meta_sha256=sha(Path(str(path) + '.meta').read_bytes()),
                     source=apk.provenance(obj), original_sha256=sha(obj.get_raw_data()),
-                    name=value.m_Name, width=size[0], height=size[1], mode=mode,
+                    type=obj.type.name, name=value.m_Name, width=size[0], height=size[1], mode=mode,
                     pixels_sha256=sha(converted[1]), historical_receipt=receipt)
                 inputs[receipt] = digest
                 if len(plans) % 64 == 0:
@@ -158,7 +158,7 @@ def replace(work, destination, selected):
             temporary.replace(path)
     proof = dict(manifest=source.version, apk_sha256=source.apk_sha256,
         generator_sha256=sha(Path(__file__).read_bytes()), inputs=inputs,
-        replacement_policy='Existing official Sprite PNG extracts only. Preserve dimensions, channel format, GUIDs, importers and paths; identical pixels retain the installed PNG bytes. Same-format replacement without runtime validation.',
+        replacement_policy='Existing official Sprite or Texture2D PNG extracts only. Preserve dimensions, channel format, GUIDs, importers and paths; identical pixels retain the installed PNG bytes. Same-format replacement without runtime validation.',
         outputs=list(plans.values()), pending=pending)
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(json.dumps(proof, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
