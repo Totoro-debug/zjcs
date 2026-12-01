@@ -14,7 +14,7 @@
 
 部分既有场景、环境、旗帜与界面纹理按相同来源直接替换，保留原有序列化布局、GUID 与加载路径；具体范围见[纹理补充绑定](../../assets/reference/current-editor-texture-assets-source-manifest.json)的本地图输出，不代表其他原生资源已全部替换。
 
-既有地图道具原生控制器与片段和当前来源逐项一致，保留已有关联数据、Windows 原生动画包及本地加载键；见[道具动画来源](../../assets/reference/official-map/current-map13-prop-animators-source-manifest.json)。道具骨骼和其他实体资源仍沿各自来源维护。
+既有地图道具原生控制器与片段和当前来源逐项一致，保留已有关联数据、Windows 原生动画包及本地加载键；见[道具动画来源](../../assets/reference/official-map/current-map13-prop-animators-source-manifest.json)。相同内容的骨骼原始数据、图集文本及分段动画按[当前文本来源](../../assets/reference/official-map/current-map13-identical-skeleton-texts-source-manifest.json)绑定；已有解码文件仅在与当前完整输入一致时沿用。NPC 变化数据及其他派生资源仍按所属清单迁移。
 
 ## 自定义实现
 

@@ -52,6 +52,8 @@
 
 [怪物动画](battle-animation/current-monster-animator-assets-source-manifest.json)与[泽之国道具动画](official-map/current-map13-prop-animators-source-manifest.json)的当前绑定按原生对象完整载荷比较，并核对既有派生输出。相同字节直接沿用原加载身份；这些绑定的范围仅以清单输出和逐对象来源为准。
 
+[泽之国相同骨骼文本](official-map/current-map13-identical-skeleton-texts-source-manifest.json)同时核对当前 TextAsset 完整原始字节和实际文本载荷，分段动画另核对当前资源 GUID、路径及容器对象。已有解码骨骼须与当前完整输入的解码结果一致；变化的 NPC 数据及其派生输出不纳入该绑定。
+
 [既有材质的当前绑定](current-material-assets-source-manifest.json)核对原生材质完整载荷、当前解析后的纹理与着色器对象身份，以及安装时的 GUID 重映射和[共享纹理去重关系](shared-textures-source-manifest.json)。相同材质直接沿用既有格式与引用；依赖载荷仍由各自来源清单维护，不据此认定整个界面或特效完成迁移。
 
 原始材质仅因 PPtr 文件索引重排而变化时，使用[逐字段补充绑定](current-material-fields-source-manifest.json)核对解析后的对象身份、全部运行字段和 Unity Float32 实际数值；编辑器默认字段及既有序列化版本单独限定。实际参数或依赖不同的材质另行替换。
