@@ -43,7 +43,7 @@ def serialization_format(raw):
     return (header.groups(), shape(document), texture_format[1] if texture_format else None)
 
 
-def stage(receipt_path, work):
+def stage(receipt_path, work, *, only_paths=None):
     work = work.resolve()
     if work == validation_root() or not work.is_relative_to(validation_root()):
         raise ValueError('Use an isolated session below output/validation')
@@ -62,6 +62,8 @@ def stage(receipt_path, work):
             continue  # Shared resources are owned by their separate receipt.
         if len(matches) != 1:
             raise ValueError('Resolve the installed image path: ' + row['output'])
+        if only_paths is not None and matches[0] not in only_paths:
+            continue
         path = ROOT / matches[0]
         if not path.is_file():
             continue  # Already retired by a module conversion.
@@ -75,7 +77,7 @@ def stage(receipt_path, work):
         if key in targets:
             raise ValueError('Ambiguous source image identity: ' + str(key))
         targets[key] = (path, raw, row)
-    if not targets:
+    if not any(row['type'] == 'Sprite' for _, _, row in targets.values()):
         raise ValueError('No retained native image closure in this receipt')
 
     with Apk.current() as apk:
@@ -242,7 +244,15 @@ if __name__ == '__main__':
     parser.add_argument('--receipt', type=Path, required=True)
     parser.add_argument('--work', type=Path, required=True)
     parser.add_argument('--activate', type=Path)
+    parser.add_argument('--only-paths', type=Path,
+                        help='JSON array of existing repository-relative image paths to replace')
     args = parser.parse_args()
-    staged = stage(args.receipt, args.work.resolve())
+    selected = None
+    if args.only_paths:
+        selected = json.loads(args.only_paths.read_bytes())
+        if not isinstance(selected, list) or not all(isinstance(path, str) for path in selected):
+            parser.error('--only-paths must contain a JSON array of paths')
+        selected = set(selected)
+    staged = stage(args.receipt, args.work.resolve(), only_paths=selected)
     if args.activate:
         activate(staged, args.activate.resolve())
