@@ -44,6 +44,7 @@ def main():
     lines.extend(str(ROOT / path) for path in (
         'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskData.cs',
         'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskDailyRecord.cs',
+        'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskConditions.cs',
         'scripts/fixtures/home_delegate_task_data_validation.cs'))
     response = work / 'compile.rsp'
     response.write_text('\n'.join('"' + line + '"' for line in lines) + '\n')
@@ -54,11 +55,13 @@ def main():
     options = dict(check=True, timeout=180, creationflags=subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0)
     with (work / 'compile.log').open('wb') as log:
         subprocess.run([str(dotnet), str(compiler), '@' + str(response)], stdout=log, stderr=subprocess.STDOUT, **options)
+    runtime_options = dict(options, check=False)
     result = subprocess.run([str(dotnet), str(output), str(ROOT / 'unity/Assets/Game/Resources/Home/home-delegate-task-data.json')],
-                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, **options)
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, **runtime_options)
     (work / 'runtime.log').write_bytes(result.stdout)
     print(result.stdout.decode().strip())
     print(work)
+    result.check_returncode()
 
 
 if __name__ == '__main__':

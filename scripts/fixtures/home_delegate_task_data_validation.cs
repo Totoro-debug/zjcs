@@ -74,6 +74,7 @@ public static class DelegateCheck
         invalid = Fixture(); ((JArray)invalid["texts"]).RemoveAt(0);
         Throws<FormatException>(() => OfflineHomeDelegateTaskData.Load(invalid.ToString()));
         CheckDailyRecord();
+        CheckAcquisition(data, actual);
         Console.WriteLine("HOME_DELEGATE_TASK_DATA_RUNTIME_PASSED " + checks);
         return 0;
     }
@@ -111,5 +112,64 @@ public static class DelegateCheck
         Require(OfflineHomeDelegateTaskDailyRecord.CanContinueMore(state, beforeBoundary, 4, false, 99, 100, SameDay)
             && !OfflineHomeDelegateTaskDailyRecord.CanContinueMore(state, beforeBoundary, 4, false, 100, 100, SameDay),
             "At exhausted completion quota, active-instance capacity controls continuation");
+    }
+
+    static void CheckAcquisition(OfflineHomeDelegateTaskData fixture, OfflineHomeDelegateTaskData actual)
+    {
+        var calls = new List<int>();
+        var context = new OfflineHomeDelegateTaskConditionContext {
+            Level = () => 38, ItemCount = id => id == 10 ? 7 : 0,
+            NpcFriendshipLevel = _ => 2, RegionActive = (map, region) => map == 17 && region == 21,
+            CanGetItem = id => { calls.Add(id); return id != 2; },
+            CanFightMonster = id => { calls.Add(id); return id != 2; }
+        };
+        var conditions = new OfflineHomeDelegateTaskConditions(fixture, context);
+        Require(conditions.IsMet(JObject.Parse(@"{'_type':'LevelCondition','Level':38,'Op':'>='}"))
+            && !conditions.IsMet(JObject.Parse(@"{'_type':'LevelCondition','Level':38,'Op':'>'}")),
+            "Level acquisition preserves the actual comparison boundary");
+        foreach (var pair in new[] { (">", false), ("<", false), ("=", true), ("<=", true), ("!=", false), (">=", true) }) {
+            var row = JObject.Parse(@"{'_type':'HasItemCondition','ClassId':10,'Count':7}"); row["Op"] = pair.Item1;
+            Require(conditions.IsMet(row) == pair.Item2, "Original item-count comparison: " + pair.Item1);
+        }
+        var friendship = JObject.Parse(@"{'_type':'NpcFriendshipLevelCondition','NpcClassId':1,'FriendshipLevel':2,'IsReverse':false}");
+        Require(conditions.IsMet(friendship), "Friendship equality satisfies its normal boundary");
+        friendship["IsReverse"] = true;
+        Require(!conditions.IsMet(friendship), "Reversed friendship requires strictly lower level");
+        friendship["FriendshipLevel"] = 3;
+        Require(conditions.IsMet(friendship), "Reversed friendship includes lower values");
+        Require(conditions.IsMet(JObject.Parse(@"{'_type':'MapRegionActivedCondition','MapClassId':17,'Region':21}"))
+            && !conditions.IsMet(JObject.Parse(@"{'_type':'MapRegionActivedCondition','MapClassId':17,'Region':20}")),
+            "Region acquisition queries the actual map and region together");
+        foreach (var pair in new[] { ("CanGetItemsCondition", "ClassIds"), ("CanFightMonsterCondition", "MonsterIds") }) {
+            calls.Clear();
+            var row = new JObject { ["_type"] = pair.Item1, [pair.Item2] = new JArray(1, 2, 3) };
+            Require(!conditions.IsMet(row) && calls.SequenceEqual(new[] { 1, 2 }),
+                "Source/monster acquisition preserves original all-members short circuit");
+        }
+        var copy = JObject.Parse(Fixture().ToString());
+        copy["conditions"] = new JArray(
+            new JObject { ["ClassId"] = 1, ["Condition"] = JObject.Parse(@"{'_type':'LevelCondition','Level':99,'Op':'>='}") },
+            new JObject { ["ClassId"] = 2, ["Condition"] = JObject.Parse(@"{'_type':'UnmigratedCondition'}") });
+        var conditional = new OfflineHomeDelegateTaskConditions(OfflineHomeDelegateTaskData.Load(copy.ToString()), context);
+        Require(!conditional.IsMet(JObject.Parse(@"{'_type':'CompositeAndCondition','Ids':[1,2]}")),
+            "AND stops before an unreachable unbound condition");
+        copy["conditions"][0]["Condition"]["Level"] = 1;
+        conditional = new OfflineHomeDelegateTaskConditions(OfflineHomeDelegateTaskData.Load(copy.ToString()), context);
+        Require(conditional.IsMet(JObject.Parse(@"{'_type':'CompositeOrCondition','Ids':[1,2]}")),
+            "OR stops before an unreachable unbound condition");
+        Throws<NotSupportedException>(() => conditional.IsMet(JObject.Parse(@"{'_type':'UnmigratedCondition'}")));
+        var unbound = new OfflineHomeDelegateTaskConditions(fixture, new OfflineHomeDelegateTaskConditionContext());
+        Throws<InvalidOperationException>(() => unbound.IsMet(JObject.Parse(@"{'_type':'LevelCondition','Level':1,'Op':'>='}")));
+        context.Level = () => int.MaxValue; context.ItemCount = _ => long.MaxValue;
+        context.NpcFriendshipLevel = _ => int.MaxValue; context.RegionActive = (_, __) => true;
+        context.CanGetItem = _ => true; context.CanFightMonster = _ => true;
+        var current = new OfflineHomeDelegateTaskConditions(actual, context);
+        var highResults = actual.Tasks.Select(task => current.IsMet((JObject)task.CopyOriginalRow()["AcquestCondition"])).ToArray();
+        Require(highResults.Any(value => value) && highResults.Any(value => !value),
+            "High inventory and friendship still respect original reverse and upper-bound acquisition conditions");
+        context.NpcFriendshipLevel = _ => 0; context.RegionActive = (_, __) => false;
+        context.CanGetItem = _ => false; context.CanFightMonster = _ => false; context.ItemCount = _ => 0;
+        Require(actual.Tasks.All(task => !current.IsMet((JObject)task.CopyOriginalRow()["AcquestCondition"])),
+            "A player without original friendship/world/source prerequisites receives no eligible delegate");
     }
 }

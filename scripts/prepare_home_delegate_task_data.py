@@ -154,7 +154,8 @@ def build():
                        tables=proofs, language=language, inputs=provenance,
                        runtime_bindings={name: digest((ROOT / name).read_bytes()) for name in (
                            'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskData.cs',
-                           'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskDailyRecord.cs')},
+                           'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskDailyRecord.cs',
+                           'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskConditions.cs')},
                        output=dict(path=OUTPUT.relative_to(ROOT).as_posix(), sha256=digest(raw)),
                        scope='Original delegate definitions, acquisition condition closure and reward scaling only. '
                              'Native UI, instance transactions, refresh, progress and claiming remain separate runtime work.')
