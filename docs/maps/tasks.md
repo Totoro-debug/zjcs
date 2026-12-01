@@ -14,6 +14,8 @@
 
 [称号任务列表与任务行](../../assets/reference/home-task-honor-runtime-source-manifest.json)已迁移并通过 Unity 导入与编译，保留原排序、左右锚点、状态、期限／进度显示及详情／领取请求，并复用原生称号表现；实际任务数据与目标窗口仍待接入，不补造称号任务。
 
+[委托完成费用控件](../../assets/reference/home-task-cost-runtime-source-manifest.json)已按固定来源迁移并通过 Unity 导入与编译，保留免费次数、委托卷轴足够／不足三个分支及库存事件生命周期，费用显示复用原生通用控件。实际每日次数、库存及提交事务仍由任务宿主接入，不能据此标记委托功能完成。
+
 ## 委托任务规则原文
 
 固定来源的 `CommissionTaskRule` 标题为“委托任务规则”，正文按原顺序保留：

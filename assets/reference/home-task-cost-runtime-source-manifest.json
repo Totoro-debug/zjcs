@@ -1,0 +1,24 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/TaskCostAppointItem.cs": "b0b98b9b3d06457c763e0f4687536c6a68d9a61c0a4f91416e8904043c6832ae",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    "unity/Assets/Game/Runtime/Official/HomeTaskCostUI/IHomeTaskCostServices.cs": "0dcf977a5dfe0692f4767adae1bf822e391b79735e2769ba5cf2e263c2947a6d",
+    "scripts/prepare_home_task_cost_runtime.py": "495b141fca92ceb14178224c4e57244784af28257c35e1d55349457cca225d14",
+    "scripts/official_source.py": "4a717ec4d7a868ed9525f078f70dec1b7bdee700f1fd43361cf6d8347b419e53",
+    "unity/Assets/Game/Runtime/Official/HomeTaskUI/HomeTaskServices.cs": "eca02b308dfbd34f70bb64513da04bd92a963c5dcdbe97421e4c87dcd4729650",
+    "unity/Assets/Game/Runtime/Official/HomeCurrencyWindowsUI/PlayerCostMoneyContent.cs": "bd123c020204f7648237ffa5734c83be004c114df0b63028a294cb138a749584"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/HomeTaskCostUI/TaskCostAppointItem.cs": "bb722ff752b7722868ffe625a8dccc73878ebe49237d665ff261517f71e4e666",
+    "unity/Assets/Game/Runtime/Official/HomeTaskCostUI/Zjcs.Official.HomeTaskCostUI.asmdef": "d685643e4e477b6146e3a74f369b9f111cb53c32ef4a1f79583fae728872025c",
+    "unity/Assets/Game/Runtime/Official/HomeTaskCostUI.meta": "7a0d803853ebfecdf74ab1a69d655524ba9d90d8db214be7bae689e130d7a2a5",
+    "unity/Assets/Game/Runtime/Official/HomeTaskCostUI/TaskCostAppointItem.cs.meta": "7b415a5bcbe775b54aef9ac83ec6b3544cd67358f9ebd80e729e421a7b9721dc",
+    "unity/Assets/Game/Runtime/Official/HomeTaskCostUI/Zjcs.Official.HomeTaskCostUI.asmdef.meta": "c357cced2ed0ce483e45fa060034c794dcb92f33ec2b1d618253798d652acf9f",
+    "unity/Assets/Game/Runtime/Official/HomeTaskCostUI/IHomeTaskCostServices.cs.meta": "a1e5bb4f73bbde02aaf949256a019b96859deddba4a5e897dc86effc2a9d87f6"
+  },
+  "scope": "Original task completion cost state, free-count/scroll branches and inventory-event lifecycle. Existing native PlayerCostMoneyContent is reused. The view does not mutate daily counts or inventory; actual window ownership, submit transaction and building acceptance remain required."
+}
