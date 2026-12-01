@@ -90,6 +90,7 @@ public static class DelegateCheck
         invalid = Fixture(); ((JArray)invalid["ruleTips"]).RemoveAt(1);
         Throws<FormatException>(() => OfflineHomeDelegateTaskData.Load(invalid.ToString()));
         checks += DelegateRefreshCheck.Run(actual);
+        checks += DelegateStatusCheck.Run(actual);
         CheckDailyRecord();
         CheckAcquisition(data, actual);
         Console.WriteLine("HOME_DELEGATE_TASK_DATA_RUNTIME_PASSED " + checks);

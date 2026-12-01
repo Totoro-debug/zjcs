@@ -122,6 +122,7 @@ public static partial class HomeDelegateTaskRuntimeValidation
             Require(session.Refresh(now.AddDays(2)).IsApplied && session.Read().Tasks.Count == 10
                 && Inventory(profile) == inventory && durableNotifications, "The failed refresh can be retried without losing unrelated state");
         }
+        CheckSavedParameters(profile, slots, data);
     }
 
     static string Inventory(OfflineMainlineProgressSession profile)
