@@ -15,6 +15,35 @@ $repository = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 . (Join-Path $PSScriptRoot 'unity_internal_display.ps1')
 . (Join-Path $PSScriptRoot 'windows_player_snapshot.ps1')
 $work = New-ZjcsValidationWorkspace -Name 'cart-runtime'
+if ($DetailsFromSave) {
+    $inputSave = [IO.Path]::GetFullPath($DetailsFromSave).TrimEnd('\','/')
+    $validationRoot = (Get-ZjcsValidationRoot).TrimEnd('\','/')
+    if (-not $inputSave.StartsWith($validationRoot + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) {
+        throw 'Cart probes only accept an isolated validation save.'
+    }
+    $saveAncestor = [IO.DirectoryInfo]::new($inputSave)
+    while ($saveAncestor -and -not $saveAncestor.FullName.Equals($validationRoot, [StringComparison]::OrdinalIgnoreCase)) {
+        if ($saveAncestor.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Linked validation saves are forbidden.' }
+        $saveAncestor = $saveAncestor.Parent
+    }
+    Assert-ZjcsValidationTree $inputSave
+    $sourceFiles = @(Get-ChildItem -LiteralPath $inputSave -Recurse -File -Force)
+    $hashes = @{}
+    foreach ($file in $sourceFiles) { $hashes[$file.FullName.Substring($inputSave.Length)] = (Get-FileHash -LiteralPath $file.FullName).Hash }
+    $probeSave = Join-Path $work 'input-saves'
+    Copy-Item -LiteralPath $inputSave -Destination $probeSave -Recurse -Force
+    Assert-ZjcsValidationTree $inputSave
+    $currentFiles = @(Get-ChildItem -LiteralPath $inputSave -Recurse -File -Force)
+    if ($currentFiles.Count -ne $hashes.Count) { throw 'The input validation save changed during snapshot preparation.' }
+    foreach ($file in $currentFiles) {
+        $relative = $file.FullName.Substring($inputSave.Length)
+        if (-not $hashes.ContainsKey($relative) -or (Get-FileHash -LiteralPath $file.FullName).Hash -ne $hashes[$relative] -or
+            (Get-FileHash -LiteralPath ($probeSave + $relative)).Hash -ne $hashes[$relative]) {
+            throw 'The input validation save changed during snapshot preparation.'
+        }
+    }
+    $DetailsFromSave = $probeSave
+}
 if ($PSCmdlet.ParameterSetName -eq 'Editor') {
     $project = [IO.Path]::GetFullPath($ProjectPath)
     . (Join-Path $PSScriptRoot 'assert_home_validation_project.ps1')
