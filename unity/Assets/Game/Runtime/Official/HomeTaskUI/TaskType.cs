@@ -1,0 +1,47 @@
+namespace Zjcs.Official.HomeTaskUI
+{
+
+public enum TaskType
+{
+	Normal = 0,
+	Daily = 1,
+	Weekly = 2,
+	Event = 3,
+	Profession = 4,
+	Branch = 5,
+	Delegate = 6,
+	BattlePassDaily = 7,
+	BattlePassWeekly = 8,
+	BattlePassSeason = 9,
+	Main = 10,
+	PayActivityJump = 11,
+	PayActivitySeason = 12,
+	PayActivityDaily = 13,
+	PayActivityWeekly = 14,
+	SevenDayTask = 15,
+	BingoActivityWeekly = 16,
+	BingoActivityDaily = 17,
+	BingoActivitySeason = 18,
+	ScratchCardActivityWeekly = 19,
+	ScratchCardActivityDaily = 20,
+	ScratchCardActivitySeason = 21,
+	ScratchCardActivityMain = 22,
+	Map15GroupDaily = 23,
+	ActivityGrowthFund = 24,
+	ActivtiySeaasonBadge = 25,
+	LinkagePuzzleTask = 26,
+	ActivityTaskSeason = 27,
+	ActivityTaskDaily = 28,
+	ActivityTaskWeekly = 29,
+	PayActivityOnce = 30,
+	BingoActivityOnce = 31,
+	ActivityTaskOnce = 32,
+	MusicFestival = 33,
+	MapConsumingEvent = 34,
+	AchievementTitle = 35,
+	ActivityPayRebate = 36,
+	CelebrationAlbum = 37,
+	PiggyBank = 38,
+	All = 9999
+}
+}
