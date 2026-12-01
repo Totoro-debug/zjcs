@@ -2,9 +2,11 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
+import tempfile
 
 from official_apk import Apk, ROOT
 from official_tables import Constructors
@@ -26,6 +28,20 @@ def digest(data):
 
 def encode(value):
     return (json.dumps(value, ensure_ascii=False, separators=(',', ':'), allow_nan=False) + '\n').encode('utf8')
+
+
+def write_generated(path, data):
+    # Editors can memory-map generated inputs on Windows. Replacing a complete
+    # sibling file avoids truncating either mapped or already-current content.
+    if path.is_file() and path.read_bytes() == data:
+        return
+    with tempfile.NamedTemporaryFile(dir=path.parent, prefix=path.name + '.', delete=False) as stream:
+        temporary = Path(stream.name)
+        stream.write(data)
+    try:
+        os.replace(temporary, path)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 def possible_random_items(row, tables):
@@ -311,8 +327,8 @@ if __name__ == '__main__':
         if PAYLOAD.read_bytes() != raw or RECEIPT.read_bytes() != receipt:
             raise ValueError('Original income item-detail inputs differ')
     else:
-        PAYLOAD.write_bytes(raw)
-        RECEIPT.write_bytes(receipt)
-        PAYLOAD.with_name(PAYLOAD.name + '.meta').write_text('fileFormatVersion: 2\nguid: '
-            + hashlib.md5(b'zjcs:home-income-item-details').hexdigest() + '\n', encoding='utf8', newline='\n')
+        write_generated(PAYLOAD, raw)
+        write_generated(RECEIPT, receipt)
+        write_generated(PAYLOAD.with_name(PAYLOAD.name + '.meta'), ('fileFormatVersion: 2\nguid: '
+            + hashlib.md5(b'zjcs:home-income-item-details').hexdigest() + '\n').encode('utf8'))
     print('HOME_INCOME_ITEM_DETAIL_INPUTS_VERIFIED')
