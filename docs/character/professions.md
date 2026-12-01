@@ -12,6 +12,8 @@
 
 既有武器高、低清原生贴图使用固定来源，保留原有 GUID、加载路径、对象编号及纹理格式；来源见[武器贴图绑定](../../assets/reference/battle-animation/current-weapon-texture-assets-source-manifest.json)与[重新分包条目的补充绑定](../../assets/reference/battle-animation/current-weapon-relocated-textures-source-manifest.json)。此范围仅覆盖已接入的贴图，不表示武器骨骼、动画或其他外观资源已全部替换。
 
+武器预制体目录中已有的独立贴图另见[预制体贴图绑定](../../assets/reference/current-weapon-prefab-textures-source-manifest.json)。同格式沿用既有容器、路径和 GUID；无独立地址的共享依赖按实际原生对象恢复，不扩展贴图范围。
+
 武器层级数据在完整对象和当前程序集解码字段均相同时更新来源记录，保留运行字段、节点顺序及加载键；范围见[层级记录绑定](../../assets/reference/current-weapon-hierarchy-records-source-manifest.json)。内容变化的层级与其预制体、材质等实际依赖一并迁移。
 
 共享武器模型保留现有数据容器、资源路径和 GUID，完整骨骼及图集区域取自固定来源；图集代理按官方 GUID 解析实际图集，载体显式登记数据来源版本。武器未混合采样通过共用骨骼和插槽模块执行附件切换与绘制顺序。范围及变化依赖的运行验证见[共享模型来源](../../assets/reference/current-weapon-shared-model-source-manifest.json)，新增未用贴图和预制体不随此绑定导入。
