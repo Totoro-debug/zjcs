@@ -56,7 +56,7 @@ public static class HomeTaskPanelRuntimeValidation
         string escaped = error == null ? "null" : "\"" + error.Replace("\\", "\\\\").Replace("\"", "\\\"").Replace("\r", "\\r").Replace("\n", "\\n") + "\"";
         File.WriteAllText(Path.Combine(work, "task-panel-result.json"), "{\"passed\":" + (exit == 0 ? "true" : "false")
             + ",\"checks\":" + checks + ",\"error\":" + escaped
-            + ",\"scope\":\"Original pagination controllers and native tab/state/text data contracts; fixture task/window services; no recovered prefab rendering or building acceptance\"}");
+            + ",\"scope\":\"Original pagination, native loop-list reuse and common row controller lifetimes/actions; fixture task/window/reward services; no recovered prefab rendering or building acceptance\"}");
         if (exit == 0) Debug.Log("HOME_TASK_PANEL_CONTROLLERS_PASSED " + checks);
         else Debug.LogError(error);
         EditorApplication.Exit(exit);
@@ -279,5 +279,7 @@ public sealed partial class HomeTaskPanelValidationDriver : MonoBehaviour
         Require(services.Events.Listeners == 0, "Destroying the tested controller leaves no player event listeners");
         var lists = CheckLists();
         while (lists.MoveNext()) yield return lists.Current;
+        var rows = CheckRows();
+        while (rows.MoveNext()) yield return rows.Current;
     }
 }
