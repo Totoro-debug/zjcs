@@ -199,3 +199,5 @@
 | 10914 | [露希尔](partners/10914.md) | 部分完成 |
 
 既有伙伴战斗骨骼包及其原始骨骼、图集文本、骨骼 JSON 和区域 JSON 按[当前完整内容来源](../../../assets/reference/battle-animation/current-partner-skeleton-packets-source-manifest.json)逐项核对。内容相同时保留载荷、GUID 与消费者兼容标签，当前输入来源单独记录；目录的其他字段和渲染依赖分别维护。
+
+详情页既有未分段模型包按[当前完整骨骼来源](../../../assets/reference/current-partner-detail-skeleton-packets-source-manifest.json)核对原始骨骼、图集区域及缩放，并确认本地数据资产到包文件的 GUID 绑定。内容相同时保留载荷与消费者兼容标签；分段动画和已迁移绑定另行核对，其他数据资产字段及渲染依赖继续按各自来源维护。

@@ -290,3 +290,5 @@
 [怪物完整骨骼包](battle-animation/current-monster-skeleton-packets-source-manifest.json)核对当前原始骨骼的全部解码字节、实际图集的完整区域数据及原生缩放，再比较既有压缩包的完整内容、摘要与结束位置。相同时保留原载荷及消费者兼容标签；当前输入来源另行记录，不将历史标签当作当前输入版本，也不据此更新其他目录字段。
 
 [伙伴战斗完整骨骼包与副本](battle-animation/current-partner-skeleton-packets-source-manifest.json)通过已有加载器的原始路径定位当前 SkeletonDataAsset，核对完整骨骼二进制、实际图集、全部区域、缩放与压缩包内容，并核对已安装 JSON 和原始文本副本。内容一致时保留载荷、GUID 与消费者兼容标签，实际当前输入另行记录；其他目录字段和渲染依赖不据此标为当前。
+
+[伙伴详情完整骨骼包](current-partner-detail-skeleton-packets-source-manifest.json)仅绑定已有未分段模型：核对历史实际包内对象身份、当前类型与名称、本地数据资产到载荷的 GUID，以及完整骨骼、实际图集区域和缩放。相同时保留包字节及消费者兼容标签，当前来源单独记录；分段动画、已迁移绑定、数据资产其他字段和渲染依赖分别核对。
