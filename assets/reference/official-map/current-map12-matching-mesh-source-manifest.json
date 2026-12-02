@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "generator": {
+    "path": "scripts/bind_current_existing_mesh_payloads.py",
+    "sha256": "7c1ebf4f57bcc4ba95386be0a90278e4571250e6a99ed649ecf4b37fc67c17ae"
+  },
+  "inputs": [
+    {
+      "path": ".tools/source-packages/current/native-conversion/source-manifest.json",
+      "sha256": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76"
+    },
+    {
+      "path": "assets/reference/official-map/map12-matching-mesh-source-manifest.json",
+      "sha256": "a3fc7c6a3cc8646a6bde6b9a06d870d68e7bd94c2294e707fc3674b1f3d1eaa0"
+    },
+    {
+      "path": "scripts/current_native_apk.py",
+      "sha256": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447"
+    },
+    {
+      "path": "scripts/official_apk.py",
+      "sha256": "4525f07b1ff359fc52d7c33005833985e4210877bb41219ef03314fcf39571fb"
+    },
+    {
+      "path": "scripts/official_source.py",
+      "sha256": "4a717ec4d7a868ed9525f078f70dec1b7bdee700f1fd43361cf6d8347b419e53"
+    },
+    {
+      "path": "scripts/refresh_current_weapon_meshes.py",
+      "sha256": "9a5ba7eaf235aac80ac0bd35623fe18bcc287ee803880e5d209837372ec300be"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/World/Map/12/Resources/Map12/Matching/Meshes/Cylinder001.asset",
+      "sha256": "b8608765270409781908fabb4cee18f734ef3f4d2c254107629a5b3e16edf4d2",
+      "meta_sha256": "7a19f05cac24d6e5c5743514208738549aad1ee3c533137ad20462ecba8f179f",
+      "local_file_id": 4300000,
+      "historical": [
+        {
+          "receipt": "assets/reference/official-map/map12-matching-mesh-source-manifest.json",
+          "section": "outputs",
+          "sha256": "b8608765270409781908fabb4cee18f734ef3f4d2c254107629a5b3e16edf4d2"
+        }
+      ],
+      "current": {
+        "cab": "cab-76cbfead6e8284c28b700c4a62a01e83",
+        "source": {
+          "bundle": "defaultpackage_share_36da97d77fec350b0e425ccc173dbdc4.bundle",
+          "bundle_hash": "dd012d1e6008db0019d5dd3c80b1c7b6",
+          "path_id": "-8219740664882560100",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/dd012d1e6008db0019d5dd3c80b1c7b6.bundle",
+          "raw_size": 2510,
+          "raw_sha256": "73d2746addf896fbae925fc3cb76eaffe3ca3260e5a24ff6a0c54ea6ac5919a1"
+        },
+        "object_sha256": "207713df343b530a2c9a73a07a80fdbf03d93160a4933dcc27264ff738ba4f5f"
+      },
+      "format": "Existing Unity Mesh class 43 serialization and every native field retained"
+    }
+  ],
+  "operation": "Bind only existing, historically recorded standalone Mesh payloads whose complete native fields equal a verified current official object. Binary buffers and float32 values are compared in full; YAML null is equivalent only to a proven zero-length native bone, packed or collision buffer. External object references and streamed data are excluded. Equal content is retained with its existing local ID, GUID and bytes; no runtime validation is required. This does not certify consumer prefab identities, generated meshes, changed meshes or the incomplete global exporter. No unused assets are converted or installed."
+}
