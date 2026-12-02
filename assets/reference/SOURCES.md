@@ -154,6 +154,8 @@
 
 原始材质仅因 PPtr 文件索引重排而变化时，使用[逐字段补充绑定](current-material-fields-source-manifest.json)核对解析后的对象身份、全部运行字段和 Unity Float32 实际数值；编辑器默认字段及既有序列化版本单独限定。实际参数或依赖不同的材质另行替换。
 
+[其他既有材质的完整载荷绑定](current-existing-material-payloads-source-manifest.json)同时核对当前完整字段、关键字、属性映射、依赖归属和实际安装对象编号；同值材质保留文件、GUID 与格式。同名在线对象已有变化时不回退绑定 APK 旧副本，缺少依赖凭据或字段不同的条目继续单独处理。
+
 [既有原生模块着色器的当前绑定](current-installed-native-shaders-source-manifest.json)使用当前完整 Windows 转换结果，保留加载名称、元数据及已有关键词程序域；程序域变化的条目须连同编译过滤配置更新。伙伴立绘的[材质参数与着色器引用](current-partner-portrait-materials-source-manifest.json)单独绑定当前官方字段，不扩展到未使用的资源。
 
 [地图 GLSL 源码文本](official-map/current-map-shader-source-texts-source-manifest.json)按当前着色器对象、通道及关键词绑定已有文件，仅替换既有文本。保留本地文件名和元数据，实际程序通道及编号以清单中的当前映射为准；跨通道位置调整时，只有完整源码和关键词唯一匹配当前程序才绑定该对应关系。Windows 着色器及编译过滤配置继续沿各自清单维护。

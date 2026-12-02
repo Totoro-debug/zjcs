@@ -47,6 +47,8 @@ APK 内置资源与在线更新资源分别使用对应的程序集解析；在�
 
 官方对象完整字节相同且无外部引用时，可按[独立对象来源绑定](../assets/reference/current-inline-native-objects-source-manifest.json)沿用已有原生转换结果，保留文件与元数据。网格的外部流数据、对象引用及内容变化另行处理，不能只比较主对象就认定依赖也已迁移。
 
+已有材质按[完整字段与依赖绑定](../assets/reference/current-existing-material-payloads-source-manifest.json)核对当前对象、Float32 数值、关键字及实际引用编号，同值同格式时沿用原文件。同名在线对象发生变化时继续迁移当前对象，不能回退绑定仍保留旧值的 APK 副本。
+
 已有独立网格的完整原生字段与当前官方对象一致时，可按[网格载荷绑定](../assets/reference/current-existing-mesh-payloads-source-manifest.json)沿用原文件；完整字段比较包含二进制缓冲与浮点精度，并排除非空引用及外部流。载荷一致不等于消费者预制体或生成网格也已迁移。
 
 网格格式比较包含顶点属性、通道偏移和步长；YAML 字段布局相同仍可能存在顶点格式变化。此类替换按[陷阱网格来源与验证](../assets/reference/battle-animation/current-grid-trap-mesh-source-manifest.json)核对实际 Unity 导入及受影响的演出、渲染与回收。
