@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "assets/reference/current-font-owned-material-identities-source-manifest.json": "b91a934864218455ed739cd5ea925f42285de9989d5aa63a340c54b5d59b48e3",
+    "assets/reference/official-map/map13-native-text-binding-source-manifest.json": "8751a7317dccca549fbd1110254281a1ae251bf58606113f0f523763fc5b25d5",
+    "unity/Assets/Official/World/Map/13/NativeText/FZY4K-Dynamic.asset": "b08ebb6fea17df55cf37449eb453dcba4265325acb4f72c291e2ae98b2c15e48",
+    "unity/Assets/Official/World/Map/13/NativeText/FZY4K-Dynamic.asset.meta": "30682e401bd897c359e0f209e209ced0d192b668b5200570a1093dd31a9c3330",
+    "unity/Assets/Official/World/Map/13/NativeText/FZY4K-Dynamic.mat": "4c2a08525bde29347ab1beae240d40ba32f393d9c8151e3aa4dcf54a860128df",
+    "unity/Assets/Official/World/Map/13/NativeText/FZY4K-Dynamic.mat.meta": "f76adb50c0bfa8bc22f8550a15873e43194f3bf32a5f62fc053438fa67d2ccff",
+    "unity/Assets/Official/World/Map/13/NativeText/FZY4K-Dynamic-Atlas.texture.asset.meta": "be23f7e1ca31b649809b83e6f9f63faaea498ee463138ed6f8607f627a5b3990",
+    "unity/Assets/Official/World/Map/13/NativeText/FZY4K.ttf": "90023872dffe6a58503de655bd0631bf3334ce3b6b72cc75a6625b685c94c386",
+    "unity/Assets/Official/World/Map/13/NativeText/FZY4K.ttf.meta": "0a5540b36c84777b4844a6d20dc83d478f7baf1643eb02c3125362067c3e3471",
+    ".tools/source-packages/current/native-conversion/all-assets/windows-textures/source-manifest.json": "824cbce0b14a01f988f8307e213d88dc8c0f97879abe7a85ca96e9057b0cac52",
+    ".tools/source-packages/current/native-conversion/all-assets/inventory.json": "8d7a318d6069f9dc307f8a13322acca8dbb6ac88fdbc3bf4ad72b07863b464b9",
+    ".tools/source-packages/current/native-conversion/all-assets/windows-textures/Assets/Textures/ac/ac573a40fda4c096503f63b6fb416a5c988e043d77cf8a59540bbc4e45c652f5.asset": "3c2d4082c52c96edb636f8e4a27bd11616b531b1ed30720d662b2d1d2201f8c9",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "scripts/refresh_current_map13_font_atlas.py": "a23122c273b206754713f184bf226c21e9b380a2faff6c34f412ffbced0a40c2"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeText/FZY4K-Dynamic-Atlas.texture.asset",
+      "previous_sha256": "63a0645d298c671be4fcae509ec58df567963669e4691e8010a498f4fd2b80f3",
+      "sha256": "59f2131a62425c5f40f9e80e779198a84f08ad060096d915199dfcd20447273b",
+      "meta_sha256": "be23f7e1ca31b649809b83e6f9f63faaea498ee463138ed6f8607f627a5b3990",
+      "source": {
+        "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
+        "bundle_hash": "b1e5db39fe5aaac57bdb73ee09395051",
+        "path_id": "3935595767026349506",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b1e5db39fe5aaac57bdb73ee09395051.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 409847,
+        "bundle_sha256": "e9ae57151af00ec7351d388073647428805b4be8e5535cc2d015563bd4ad69cf"
+      },
+      "cab": "CAB-43221b4d126447a2b398f3477e814a2c",
+      "object_sha256": "5100748872e5a73c20864292b0f19fb862964e3c2c50785768804056276fd4d8",
+      "pixels_sha256": "9c606b4672d8d9551548cf74215eda08d32a8c65f6abbcc0bf6bf6a6a1da80bf",
+      "cached_output": {
+        "path": "Assets/Textures/ac/ac573a40fda4c096503f63b6fb416a5c988e043d77cf8a59540bbc4e45c652f5.asset",
+        "bytes": 8389556,
+        "sha256": "3c2d4082c52c96edb636f8e4a27bd11616b531b1ed30720d662b2d1d2201f8c9"
+      },
+      "format": "Same existing readable Alpha8 Texture2D class, version and field layout; complete 2048x2048 current atlas; original GUID retained"
+    }
+  ],
+  "operation": "Replace the existing empty Map13 font-local atlas with its complete current official Alpha8 pixels. The current font, owned Material and native atlas match their original source objects; installed font/Material/TTF snapshots and local metadata remain bound. Preserve the local mutable atlas instance rather than sharing another font cache. Same serialization format: direct replacement without runtime validation. This does not certify other font assets or glyph-cache states."
+}
