@@ -1,0 +1,1178 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/common-source/Common/Tables.cs": "313a976684183e646240e3e8373ad02ed654db60d8f002a4a300c104c0aef2f8",
+    ".tools/source-packages/current/official-code/common-source/Common/TbItemInfo.cs": "45527afad5dfc59ad9a71e78d3ab1bab5701c0fc621c8d918f61c3bffdc947e3",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemInfo.cs": "c3b71fe9b9ca0f4bbe7cf8913c1b3db52a9b06a7cf6e91a0842ec130fceb7227",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemEffect.cs": "bad642dadc92e47e31a231691b3739dfe066f9cda973432decf492b637c19ea6",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemEffectWrapItem.cs": "b411505be181c04a3c47d309866e28621588fc9f8aaff1a761ff4181f4fe8fc5",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemEffectAutoIncrease.cs": "a13e64a337dac83fd309fc312f58adba1a0f955fc043e97f13b611c661557a8c",
+    ".tools/source-packages/current/official-code/common-source/Common/TbGameSettings.cs": "4474564fb05b56044586275733a8216bb19469288bade6fa84cc6510f701212c",
+    ".tools/source-packages/current/official-code/common-source/Common/GameSettings.cs": "25c37afe72ab0119c465c83b67e95755eb3c3a8ba36e2f8b6b2f385e66c32a21",
+    ".tools/source-packages/current/official-code/common-source/Common/BattleRoyaleSetting.cs": "a2e10a06e0843e3919e186a0850c79d3fd2cf60652a50881a38dcd66eaf682a5",
+    ".tools/source-packages/current/official-code/common-source/Common/BattleSettings.cs": "7a30f57277735b3474263d69da328788fec4bda9d4d454dfdd0e9116940b8f86",
+    ".tools/source-packages/current/official-code/common-source/Common/GamePlayModeBattleSpeed.cs": "ccc2f68700bed5f2e3b70392fff9f2bee4ab9100e823a60458c63fee29bac9c0",
+    ".tools/source-packages/current/official-code/common-source/Common/GamePlayModeSpeed.cs": "9644cda7bb23569ac4060b3628f064f05facb854a997201454cd2e411257d109",
+    ".tools/source-packages/current/official-code/common-source/Common/BattleAISetting.cs": "7bbbd83863678f46292c40442a9b99d974bb5f5d01559572a191281781a3ec22",
+    ".tools/source-packages/current/official-code/common-source/Common/FightSkillEntityAIPriorityOverride.cs": "7144e1b2fb3fc224d0bb935f41e498fd8a3562173731a015283157e3831902a9",
+    ".tools/source-packages/current/official-code/common-source/Common/StatusMutexGroup.cs": "1c2a4ddb6ee8e1d9d77d83753bc921d9720fc25d3a4c803ce755ae5804418f7a",
+    ".tools/source-packages/current/official-code/common-source/Common/GameSettingsFightRound.cs": "1c359e6f4252f15b953abc3c4dba2384b819f403937adf81dc2eefee21758ae7",
+    ".tools/source-packages/current/official-code/common-source/Common/GameSettingsFightVoteLeave.cs": "680ae2ac27ae77c4971d9a06bf372fc2aee51548cc2c96e47da7eeeda6649c13",
+    ".tools/source-packages/current/official-code/common-source/Common/GameSettingsFightRecord.cs": "2909d59c92d09afc36b9d6859ea433fbd7b80cee3cbb442421ba989bf62cf1e7",
+    ".tools/source-packages/current/official-code/common-source/Common/DamageTestSetting.cs": "106c2e0c89c3713af7f9ec6c3e94328af81f88a98883ddf64a644e6dc29cc834",
+    ".tools/source-packages/current/official-code/common-source/Common/LegionPlunderSetting.cs": "94e255f6854b8767ce71686291fdb5a7aad34312349da72dd03e1610c1ce1d72",
+    ".tools/source-packages/current/official-code/common-source/Common/FreeBattleSetting.cs": "28962ab3925fbeb2873204f0d440829cae27ff2e94daa3971288ecb1a0170e93",
+    ".tools/source-packages/current/official-code/common-source/Common/LostImportantPlayerSetting.cs": "422702df1371ed684e61fb6554448421b0c0cfd41d23941243d5c6748cf0a744",
+    ".tools/source-packages/current/official-code/common-source/Common/PlayerChatDataSetting.cs": "1abd9eb6f71a12afb6424700ce8a63908e8a2f20950d0c0908401816a65a59e6",
+    ".tools/source-packages/current/official-code/common-source/Common/SkillPieceChestSetting.cs": "c5df20d27afc828e4ee679171ba3602136d955d90d2d73805b8b8d4a83717e0a",
+    ".tools/source-packages/current/official-code/common-source/Common/UniverseAccountSetting.cs": "aeefb4d12c4b9b72d448d9d766f231160cc264dd12343fe5d3a78b006d5e917e",
+    ".tools/source-packages/current/official-code/common-source/Common/ActivitySetting.cs": "8f3769714f483f286d456a1e14bc82685777ce226bb8e24d44fd55f6f7367e7c",
+    ".tools/source-packages/current/official-code/common-source/Common/LevelSubRankData.cs": "2e3cadec183460a5ffb5534438be4db17d2df61090f294009d8ec73ab3838777",
+    ".tools/source-packages/current/official-code/common-source/Common/ActivityGachaSetting.cs": "1a3e9d40a7cca72097305f4e0390021fd47549b4d094659e22de214b6372c8df",
+    ".tools/source-packages/current/official-code/common-source/Common/ActivityGrowthFundSetting.cs": "6b28811c44155405b52e9ebb557c1ab9179776097795328ab0a777ae077428a9",
+    ".tools/source-packages/current/official-code/common-source/Common/ActivityJumpGameSetting.cs": "ea216032de01271dfd5528635042abd37a597696b71c3a2c60068ec058f0ff68",
+    ".tools/source-packages/current/official-code/common-source/Common/ActivityMatch3GameSetting.cs": "4b2baf22637b715685c6f87fce43dbc8e2437aebca74af7aa500aaffc24080b1",
+    ".tools/source-packages/current/official-code/common-source/Common/Match3SkillScoreConfig.cs": "bf39806c621faefad0b17670d1a8b65e939402717c68b7f2724d82d2b02ccbdc",
+    ".tools/source-packages/current/official-code/common-source/Common/AppearanceGiftSetting.cs": "572f7fc920d38a729c5deed392f58a3814e817fb3dee7f80790b1b494963b480",
+    ".tools/source-packages/current/official-code/common-source/Common/BagSetting.cs": "5b12db04681b9a9819c9b8ff8f51f7216cdecde9befd8921cf63af1b4a47cacb",
+    ".tools/source-packages/current/official-code/common-source/Common/BBQSetting.cs": "2f5a8a4d656bfcbe6b583b96c299b83d9337da85d2c5fdd41d033466ecaa74ff",
+    ".tools/source-packages/current/official-code/common-source/Common/BlessLevelSettings.cs": "9a4aacb1b8349aefc695c42c6c19c1f5f8241083b65ed00e7d648809623c81f0",
+    ".tools/source-packages/current/official-code/common-source/Common/AstrologicalSeasonSetting.cs": "a5ecc083e83cd3d364a968492b75f901a638fd393c3174b169814247cd47c442",
+    ".tools/source-packages/current/official-code/common-source/Common/PlanesMergeStepConfig.cs": "959a0b420dd95d3ebb680a3bc6fab2fa2e5e24c641631edf671aafdc52aa030f",
+    ".tools/source-packages/current/official-code/common-source/Common/PlanesMergeNoticeConfig.cs": "f15511d44104b34f2edfdd583ef82eb45f629e1e82c72aaa7805e8e930e28ce9",
+    ".tools/source-packages/current/official-code/common-source/Common/AstrologicalContractChargeRateStage.cs": "5f960c2958331e785a3eb0aee5c11e73608a88198dd864e4139aacfbff3abdcf",
+    ".tools/source-packages/current/official-code/common-source/Common/ChangeProfessionSetting.cs": "842b865f55217adfe3f6e2684af2c32875a272805dc4c77dba57ea5d1491820f",
+    ".tools/source-packages/current/official-code/common-source/Common/CommonRetrySetting.cs": "0e359b767a53eafd5bbbbcd284f1f9f44c62fd0d410c499f9162f08433213e83",
+    ".tools/source-packages/current/official-code/common-source/Common/ThirdPartyPayPopupSetting.cs": "f981d9b97834c1d60687b70106b2928f7cde6054d4ae2914ba028632f9fe889c",
+    ".tools/source-packages/current/official-code/common-source/Common/DebugLoginSetting.cs": "95747bedd134d22af7ea8ce978335116b0efc26dbc48fbd95d6e5f8d4af78f92",
+    ".tools/source-packages/current/official-code/common-source/Common/EnterGameSetting.cs": "81e6ef2f520625e4b03aee5291cce6cdeb899ca3137609c4c030b064910eb6b2",
+    ".tools/source-packages/current/official-code/common-source/Common/GlobalIdData.cs": "7fdcc348043781ed154892c77cb32ca9179273f6d7232be49b86685e5fd431a8",
+    ".tools/source-packages/current/official-code/common-source/Common/ImportantDelegateTaskRefreshConfig.cs": "dcab2830c934bf94717bb74ad94e4f06a15fcc3e955b800a561d45a6304f8428",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemSwapSettings.cs": "7899e7919b2d42bbb9a681b1688c957d3e0904ea5e1d022f0dbe26153341ade2",
+    ".tools/source-packages/current/official-code/common-source/Common/LegionMapSetting.cs": "b0499e0ab50294a8bcdfdafb5eabe73655e39c8d91d49a172e549f7e1d71d929",
+    ".tools/source-packages/current/official-code/common-source/Common/LegionFightSettings.cs": "2977b11c3c973e13cdc4b1688746e537123b1308953e926b140d759654892c43",
+    ".tools/source-packages/current/official-code/common-source/Common/LegionActivityTopSetting.cs": "50e73910310e43abc862413eb476cc4ee84ffd9bedf8e90b573f543704420edf",
+    ".tools/source-packages/current/official-code/common-source/Common/VegetableDogActivitySetting.cs": "338c7c677690f1a8ddf490c9550e222fcfb2e14140a5def90c50c27b557ebbb5",
+    ".tools/source-packages/current/official-code/common-source/Common/MusicFestivalActivitySetting.cs": "db63cb586f507f0f9f3d8899ecb108ff9360684eaba7084a5d6aea3e926d656a",
+    ".tools/source-packages/current/official-code/common-source/Common/MapChannelStatusLimitConfig.cs": "06210c9eb9be7f59aade5aca4941690376d210ffa1506b31fc7a4d6ece927891",
+    ".tools/source-packages/current/official-code/common-source/Common/MapRegionUnhandleEntityConfig.cs": "072b5fde9db233d08ee54ccc91090aa76066dd1bd4707e52287bd28e27969a35",
+    ".tools/source-packages/current/official-code/common-source/Common/MapHideAndSeekConfig.cs": "c64cef83a3a8412d7b1cfea5e9b2d540e90434043d0b99496c4449d40c43f030",
+    ".tools/source-packages/current/official-code/common-source/Common/MessagePushTimeSetting.cs": "8e5337367b5ef3bd0601562dda3e270dfe448f13052c2c7441e47c976a4f7ae2",
+    ".tools/source-packages/current/official-code/common-source/Common/NpcAdventureSettings.cs": "2b71e1cb3156820390a9846fa15188f0835433ea5d91b5e44d743dc26986a864",
+    ".tools/source-packages/current/official-code/common-source/Common/NpcFriendshipTagSettings.cs": "3b0d4af1ed4879451c5be93b5aa161efe5f2b8c352724a5fc8195a44671bb294",
+    ".tools/source-packages/current/official-code/common-source/Common/NpcTalentTreeSetting.cs": "cbe4713e571a9348df278b5ca342873e1b711cd07a1c0a6e672f450ca555cebc",
+    ".tools/source-packages/current/official-code/common-source/Common/PlanesIconConfigSetting.cs": "4bbbc73a6829e95275dd4b195c57a7761b04bfc2d749cf833092cc418acf3efe",
+    ".tools/source-packages/current/official-code/common-source/Common/PlanesMergeConfig.cs": "448e97987106773f19a2e9d2b320ee1921e0eb5b3e77dfb8753c8ae6b5f7501a",
+    ".tools/source-packages/current/official-code/common-source/Common/PlanesMergeTimeConfig.cs": "0cb2918f55c3c86738706c712858a353e08c30457ed32f93726b5c0ce77d6eeb",
+    ".tools/source-packages/current/official-code/common-source/Common/PlayerCreateTemplateInfo.cs": "9d63c14c6dc8e70f71e0ca470eccb109fb554998ce5b3d6d95350992e0708de0",
+    ".tools/source-packages/current/official-code/common-source/Common/PurifySetting.cs": "5b12da9f9ddc4a19cb2941a3aea3a3f92e1037392b50aa21adfb1d8093c6847a",
+    ".tools/source-packages/current/official-code/common-source/Common/InheritSetting.cs": "fd283d37373de23a14ddbf077816b49421dd5f30ec807f17021f2ddd0329e052",
+    ".tools/source-packages/current/official-code/common-source/Common/ResetSkillSetting.cs": "019b8d0fd8cbf34134388e61e8d975493fbff86535d5cdf571a137f3fb5efecd",
+    ".tools/source-packages/current/official-code/common-source/Common/RoleTradeSetting.cs": "539847d37b8e5d5683db84dbd7e2a91ac6efee555611b11262897b9c2b9b8b24",
+    ".tools/source-packages/current/official-code/common-source/Common/ServerManageConfig.cs": "96fb07314972b08fabab530a4522d50c3b9402d84f582713c635d31108f91909",
+    ".tools/source-packages/current/official-code/common-source/Common/SkillGachaSettings.cs": "36dbf94fb67c661e23584d056aace4ef808ecbf9c4f5bd0bbddc0d3493e58d48",
+    ".tools/source-packages/current/official-code/common-source/Common/SkillGachaCustomSelectionSettings.cs": "9f2e13d250ed13bb541393bb89b96bab5082d8ccd4c93fdf518b907f77a2deb8",
+    ".tools/source-packages/current/official-code/common-source/Common/SplitSettings.cs": "22f3a42a522684e11dc6243c4c3dc08ac3d85559c36c33c12cf072830c3516e1",
+    ".tools/source-packages/current/official-code/common-source/Common/StoreReviewURL.cs": "82a9a9debf0df52fb1ce2dbde054a4482b4fd8f9d34b53d2a2776540b07ef143",
+    ".tools/source-packages/current/official-code/common-source/Common/TaskSettings.cs": "4539747a5ab8447409606b55193544bf4b156caf0d9f09cf45cfbc75d2f2a80a",
+    ".tools/source-packages/current/official-code/common-source/Common/Season5Settings.cs": "5ce90e06373ba2a0972d2bb433402d177b250525f55d4579922c1bf624debe44",
+    ".tools/source-packages/current/official-code/common-source/Common/TeamChallengeSetting.cs": "10141a9323acfd60a916e2f9f9da2c353d5c625facfbff9cdc0e4532907b7f6a",
+    ".tools/source-packages/current/official-code/common-source/Common/ChallengeStorySetting.cs": "22a6f70833e4299fc282ca1464686d9d9c2e1f27348b91b257b65794ca238f40",
+    ".tools/source-packages/current/official-code/common-source/Common/ChallengeStorySettingNPCInfo.cs": "1c18d2c4ff52983bed2bc6f1ae6f6a0a3218fc5cf796fc45b1ee036696657bd5",
+    ".tools/source-packages/current/official-code/common-source/Common/DomainTeamChallengeSetting.cs": "e4eec449510a154e3a9b5c0e8af1b09a7d9d7e5e7ae2530d492e04c998a5a464",
+    ".tools/source-packages/current/official-code/common-source/Common/DomainTeamChallengeArrangeDivisionSetting.cs": "571e59492e7206767b18b936e13316e13967298e13906b162bc09106907a1767",
+    ".tools/source-packages/current/official-code/common-source/Common/DomainTeamChallengeSettingPlayData.cs": "1f1f6213adafb5f550bf9fe6f785d2fc8c4d3b8d6d6d89ebe19196daf5d43122",
+    ".tools/source-packages/current/official-code/common-source/Common/ThumbsUpSettings.cs": "7ef2cd4cf904af3fa3cd97c90f91fcfe9afe93afbb5493c70e88c558682cab43",
+    ".tools/source-packages/current/official-code/common-source/Common/TreasureSettings.cs": "f5d32468cc1b705af6e4788863ac4fd10a915bc92ac9461f439ea6e5e222447c",
+    ".tools/source-packages/current/official-code/common-source/Common/TreasureCommonMaterailSetting.cs": "4707b55f4f6ac9f9e9e503be9337acbfc7faeeadedbc7e0586e435377c79d1d5",
+    ".tools/source-packages/current/official-code/common-source/Common/TreasurePieceSplitSetting.cs": "7ad8ba16745e02e6df930557d678ac36623a046e6969167dfe7eaaec6790f4c2",
+    ".tools/source-packages/current/official-code/common-source/Common/MaxRegisterInfo.cs": "fb0d6945dc208aef6102f8e33e6aa6e58437a40064a97c2225f8a340b7911ddf",
+    ".tools/source-packages/current/official-code/common-source/Common/BindEmailSettings.cs": "7872b51bb1a66bfc9a751ec614cce23d3a061349979b9829df1ad255942b3ff1",
+    ".tools/source-packages/current/official-code/common-source/Common/NpcFightProps.cs": "d95400881a3ca16a0af56626f662c2ddbb823d1587e0a1a73b8cc6b4dd7d093f",
+    ".tools/source-packages/current/official-code/common-source/Common/NewPlayerCompensationSettings.cs": "dacded63d3108776c862f833685a4ff7f93516d06f729347b26b2e4f82c4f40c",
+    ".tools/source-packages/current/official-code/common-source/Common/MapLostGoddessPropInfos.cs": "ba00431568b5395941cea69c6aa8ec722ab5fe51c4698203b3caf79c01c812c2",
+    ".tools/source-packages/current/official-code/common-source/Common/MapLostGoddessPropInfo.cs": "860b6b8c95efa17a0e5426e875fb2cd43c16e65d63109a64ffb2378d1d3d13f7",
+    ".tools/source-packages/current/official-code/common-source/Common/MapSelectUISetting.cs": "8f6f529304ce99dbfefbc7f1d54ab6e07efa6875b645d060bef217195d0faa70",
+    ".tools/source-packages/current/official-code/common-source/Common/TeamMatchSetting.cs": "c356260cdcc829f8cbb5afb7f1facf978ea0caf3df08bc0d8eb6e83985499693",
+    ".tools/source-packages/current/official-code/common-source/Common/DailyDungeonSetting.cs": "ebec345f71c8586146e6bb4f6bf9be4c702a7930d20b7414f907986d5fecb3ea",
+    ".tools/source-packages/current/official-code/common-source/Common/MultiplayerBattleSetting.cs": "41900af1a4abb38c00b94d31aef4cc012933ba7456a05a4550a485234303f4ba",
+    ".tools/source-packages/current/official-code/common-source/Common/DemonInvadeConfig.cs": "47c55e9fc8775633fd71a62652feb84a72307ff6a17a0390470b37f20cade70e",
+    ".tools/source-packages/current/official-code/common-source/Common/RecordFightNpcSetting.cs": "bd9d2abe2e002cd93b693ede13b5c16b5c8e0e9aa8420e7cc165ef66bd70c5a0",
+    ".tools/source-packages/current/official-code/common-source/Common/FightSkillSetting.cs": "1de38f15c32c0ae1eaf048373265a005c08f822eaf27732bc2dc597763e9b813",
+    ".tools/source-packages/current/official-code/common-source/Common/FightSkillExtPassiveSkill.cs": "eb3c3959e9a94f3a2d15d5f7e789e526e9e2a942d56c76f15364b2781fe0ed8c",
+    ".tools/source-packages/current/official-code/common-source/Common/DemonKingBattleSetting.cs": "f00763744bfd02b620f20b2c810bc1010b5ce930ae5e3033b0229e1945a59173",
+    ".tools/source-packages/current/official-code/common-source/Common/Pay.cs": "2d7c254a5b4cf3851a11760ef48996d7b6ac639507fbeaa84cf43227811b8a2b",
+    ".tools/source-packages/current/official-code/common-source/Common/RefundBanSettings.cs": "812729ea2026cafef022b9e9908cc182aed4c965b643b702c21ffcd7b9136935",
+    ".tools/source-packages/current/official-code/common-source/Common/RefundBanRule.cs": "e227b789ecd83b453c1ac42087a34996c6b445e77006523838c0dcb4969cdc38",
+    ".tools/source-packages/current/official-code/common-source/Common/RefundBanRegionConfig.cs": "4abf0c2b5879502fa466b858bc14b338134079602f38a922826a84268a305ef3",
+    ".tools/source-packages/current/official-code/common-source/Common/MopUp.cs": "200ede81f35b69b69968e4f5bcc37abd8a65ed6a85d9dce46b35b8383c019bf2",
+    ".tools/source-packages/current/official-code/common-source/Common/DailySignInfo.cs": "3b07198ba3d29b80d4e9035d7b5f55f7484741bff9a8988898ce7da6255b594b",
+    ".tools/source-packages/current/official-code/common-source/Common/ArenaSetting.cs": "85f95fa85f3d8450531dfd673f6d710e8f21d2500cc3be120f4d1b3e8c41583d",
+    ".tools/source-packages/current/official-code/common-source/Common/FirstPaySetting.cs": "89ca8bfeaeb614d633438d689b474bce25ef88a934ef56da2a302909101e6119",
+    ".tools/source-packages/current/official-code/common-source/Common/PetSetting.cs": "cfd836c26f48758884530c3348d461b5d3641aef63dfaf6a1129878cd7969358",
+    ".tools/source-packages/current/official-code/common-source/Common/ActivePaySetting.cs": "ce162fba3797df7875488dddf71a42189930d61eaec2c3d1ca4edfaebc6f3f0a",
+    ".tools/source-packages/current/official-code/common-source/Common/PeriodicPayGiftSetting.cs": "04a5d066503d155f7f1654a149732c8f4ceb5ed98ccef6bf2c65f1dcfbab823f",
+    ".tools/source-packages/current/official-code/common-source/Common/TopUpRebateSetting.cs": "602c07d5dfd92d73c4cf221e2fd039f2e9ad37df279f62434116fe71b6a42d7a",
+    ".tools/source-packages/current/official-code/common-source/Common/DemonBattlefieldGameSettings.cs": "e9b9efda54a5ad99a83ad39947090374ee7c7c202eeb0050462a7c26ec37af3f",
+    ".tools/source-packages/current/official-code/common-source/Common/TDAReportSetting.cs": "8e0c366f41f575757c5bccf7bc7f4f5aefcd036ed190db02bb66c9d6685220d3",
+    ".tools/source-packages/current/official-code/common-source/Common/GameMatchInfo.cs": "fe4dfe020f5756b598a4ea17f162f96095152817858cdf5544615186126bf851",
+    ".tools/source-packages/current/official-code/common-source/Common/RecentBuddySetting.cs": "ecd12804ea79ff314b0b0f132df49b80565062616a5c1845c8f88744e87a82a5",
+    ".tools/source-packages/current/official-code/common-source/Common/MapExploreSetting.cs": "6a396f16911d1c6210a70358e1aeb8e70bab6e573062d1a14c699197b8c719d7",
+    ".tools/source-packages/current/official-code/common-source/Common/GemMergeStorySetting.cs": "869fc2ad3043d24e3c0026899f6d46ca77f915b1b4ccd8310a0ae34310b598f0",
+    ".tools/source-packages/current/official-code/common-source/Common/DialogSetting.cs": "d03364194c03c0ec13e8564e599bdcfadb160072ca24cee6dfc65ef47e3bbfed",
+    ".tools/source-packages/current/official-code/common-source/Common/TradingPostSetting.cs": "0fc8630b99f30b95bc7f33dc5177bd4f35ffd0c258f1f1a426b73187cfd8f443",
+    ".tools/source-packages/current/official-code/common-source/Common/AuctionSetting.cs": "fd4f4685176848cc49dfa3e930046ce36b338688ecd955ea7696f01b3fa3226f",
+    ".tools/source-packages/current/official-code/common-source/Common/StoreReviewSetting.cs": "9ffdbf6e0f8c1d8bb0c8b061a8d9276e26187059a73f52ad27255319786ea9f9",
+    ".tools/source-packages/current/official-code/common-source/Common/MiniGameSettings.cs": "b4c60183a9b547483c964370eba0a6107e5b8b470b2b30fe688d8b72075feaa4",
+    ".tools/source-packages/current/official-code/common-source/Common/GachaByproductsItems.cs": "765eefacc6d3045d1700db8b9d8af7168edd06839964f90e4a8d63dda649ed1b",
+    ".tools/source-packages/current/official-code/common-source/Common/ScratchCardActivitySetting.cs": "2fde08b4c13c7f7a8ba7e13ac262c9d7d42360efae5ea56bd22b8d25259ee108",
+    ".tools/source-packages/current/official-code/common-source/Common/RoomMatchInfo.cs": "4ab31d55200a904088e1390663fe6b114f748ab4a7eb13e45ef35cb9fdfd3a3e",
+    ".tools/source-packages/current/official-code/common-source/Common/BindPhoneSettings.cs": "2faa3570a067b5812d3244847fc4d0496238454f5bee7ffe06b03112c0c4db7f",
+    ".tools/source-packages/current/official-code/common-source/Common/CloudDouDownloadClientSetting.cs": "ec27d3d534ebf917dfd55b7a2b8f42680e898138ee1e3851296b686791eb8666",
+    ".tools/source-packages/current/official-code/common-source/Common/GameSettingsJointStrike.cs": "49f314fa9c42c1508fedec8a8d5fd08d8049d5bee6cf8547cc4d0e9aeee45bc9",
+    ".tools/source-packages/current/official-code/common-source/Common/MultiGroupRivalryGameSettings.cs": "02c5ea13cccc3c51a40d059d881898899b776ad450579338593fb3d725225121",
+    ".tools/source-packages/current/official-code/common-source/Common/SecretAreaSettings.cs": "7a11183097530b6a2a890b3b3de2ebe733d1ffe792aa5e574dc2ede42e5e940c",
+    ".tools/source-packages/current/official-code/common-source/Common/ActivityComebackSetting.cs": "a8c9d7780faf61554dcf1517f4174fc6c70691efe599ecca046c88a7923ea12f",
+    ".tools/source-packages/current/official-code/common-source/Common/ActivityPayRebateSetting.cs": "51c88948a346e156bc7397e3eecab8d0859064fc758403132b1f29c8f106ceec",
+    ".tools/source-packages/current/official-code/common-source/Common/AwardRetrieveSetting.cs": "71b826d485fefd2ce86cdabca45cf456536c7fdf79d624aa130c58841425d574",
+    ".tools/source-packages/current/official-code/common-source/Common/AwardRetrieveNpcActionCondition.cs": "7525bac31846c8216a58eedc00fe877d386b5ff5a6414121de0a9fd14ccab5a9",
+    ".tools/source-packages/current/official-code/common-source/Common/AwardRetrieveNpcDialogCondition.cs": "2d5605e52733e2f2e5e00ba182fd3d83ff5b8ebc8362f1633ab6b5b1b233f233",
+    ".tools/source-packages/current/official-code/common-source/Common/BulletScreenSetting.cs": "f8a1fc7ee597cfec9655121a2dffb7d626284295fc78f619b728533dedf94ab5",
+    ".tools/source-packages/current/official-code/common-source/Common/HomeVisitSetting.cs": "f72ad05a6a96df0a5ff78c583d5155a168d28f3f5339cfc91b5b18df59ac0639",
+    ".tools/source-packages/current/official-code/common-source/Common/OutputAdditionSetting.cs": "53ac244846299e5706d61e5d384b13910c18bab3012ba18c6e55f47f9629e384",
+    ".tools/source-packages/current/official-code/common-source/Common/PayTestSetting.cs": "d00a76746f5100c9c65aa2204869169c6e14a1b86fbf3415846ee75f9dfcf095",
+    ".tools/source-packages/current/official-code/common-source/Common/KnowledgeQuizSetting.cs": "ab682c497a804cf03b4901e787e478aa6f83bea0e5a64101fbe77a5fc9eb572e",
+    ".tools/source-packages/current/official-code/common-source/Common/ActivityGrowthAccelerationSetting.cs": "43af5f3d64eaaa21f5e46d0552647e981286f1711916e25a93d316b94c089c8b",
+    ".tools/source-packages/current/official-code/common-source/Common/PlanesSearchSetting.cs": "6b5db68ee2ac922916b0180bc194c27f20315b15d4ed07e4f46a2e557288973f",
+    ".tools/source-packages/current/official-code/common-source/Common/PlanesSearchRegionConfig.cs": "77b4b1fe4d1e94d78733b80867dad9f71aa81ade8804c318d7589de04b26cc27",
+    ".tools/source-packages/current/official-code/common-source/Common/CompanionSetting.cs": "6622fb86558a5be29db16d46f21c3d435de5935282a0b37ae9eb3d612f97ee77",
+    ".tools/source-packages/current/official-code/common-source/Common/MapKitchenConfig.cs": "925f249f498c8e19498d69ae5c094bf14c5be62c74ca09a01b04401809938ae5",
+    ".tools/source-packages/current/official-code/common-source/Common/Pos2d.cs": "758ca83bbeb038896bb0307d65f81caabbb772338d322a54b82423303d7b6716",
+    ".tools/source-packages/current/official-code/common-source/Common/GoogleLevelUpSettings.cs": "6b6c0f40e86625fe3d963950846fe71a386089cce513035245f453c0ed5f2781",
+    ".tools/source-packages/current/official-code/common-source/Common/JigsawFastCompleteSetting.cs": "c7f03b8118fff5735a3a555465185e7cd92b49b7419dceb3e581f0f273c91dab",
+    ".tools/source-packages/current/official-code/common-source/Common/ClientVersionUpdateActivitySetting.cs": "078432f90fe6069fcd1c3bad425e2a7e11a501108829b3c7f93a44808a06d34c",
+    ".tools/source-packages/current/official-code/common-source/Common/ShopBatchBuySetting.cs": "58c24ebc8627a7c92aec42b55ae59702df9b1752685112acca42f9be2f2f0ed2",
+    ".tools/source-packages/current/official-code/common-source/Common/RandomProbabilityDisplaySetting.cs": "cc300f18f090c89a9539eedbee3d67d6ef42ff5b5fedd48ccfdc171b2f34be44",
+    ".tools/source-packages/current/official-code/common-source/Common/TbItemSourceInfo.cs": "c9b6d1e9bb1ea7f04df5775a32c263ef37a94281c6172c15216e56d6218fb70e",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemSourceInfo.cs": "f713adb27e8d0c5c814b93ebbcd870ce813153c9e4bd7f237f397629a9e2bcf9",
+    ".tools/source-packages/current/official-code/common-source/Common/TbQuickBuyInfo.cs": "d28d82590ba856052e958d97a37e303099c38a0e6db2e6abdca2b724d909be25",
+    ".tools/source-packages/current/official-code/common-source/Common/QuickBuyInfo.cs": "031a22d080dcd1fdf0cce48fb4f0abbec5523f8b485a4787ec669403137d7c40",
+    ".tools/source-packages/current/official-code/common-source/Common/ICondition.cs": "60fa9a7988cc1b976cef01d606f36bacd936d7879949dae145f3674ae5e749cd",
+    ".tools/source-packages/current/official-code/common-source/Common/CompositeAndCondition.cs": "1a7d5ccf8f1dcf8401e1a46aeb4596bd464f5c8774edc50adcdb4d55b111571c",
+    ".tools/source-packages/current/official-code/common-source/Common/CompositeCondition.cs": "7de24926c7cea6aae865e15c8876195bc06e198f3fee2049ec0be8da7db3da6b",
+    ".tools/source-packages/current/official-code/common-source/Common/WorldMapProgressCondition.cs": "0fd8b5193fa3ab9685836afd98b57aae9ee39a14f2fbdde45bf3d87e0701225d",
+    ".tools/source-packages/current/official-code/common-source/Common/LevelCondition.cs": "99f8200bc30dcb941fadd301f0d192ef8417955f9db82db309be9542372ca5cf",
+    ".tools/source-packages/current/official-code/common-source/Common/HasItemCondition.cs": "d4f63cedfbf3e8d02a84476cdbe5293bcc0b9fdfb7e9191529a942f92348ba6f",
+    ".tools/source-packages/current/official-code/common-source/Common/MapUnlockCondition.cs": "4967a1cb05b4d1029b1590501eb1fb6e0957193c9c7827626eed5368dde779f8",
+    ".tools/source-packages/current/official-code/common-source/Common/TbItemMergeInfo.cs": "9fe0f36678898aa39007f8799ae65a2e0ff5e8b505c0bdd79f0d49605f838bc6",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemMergeInfo.cs": "ddab39ba940d32fbc286a4a9fc084b3575c116fe7d0ac74142fdbf1f772f66db",
+    ".tools/source-packages/current/official-code/common-source/Common/TbCookingInfo.cs": "df9a7bdbf398018328fd8463a723ad6530a813b44547fc244105e203f5694528",
+    ".tools/source-packages/current/official-code/common-source/Common/CookingInfo.cs": "2e28ee944723a00a9d2313bf788df155708a7a20bb63439f4065b07f8e50c305",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemPartInfo.cs": "685012dc0b4db06adf6b1b5f4d37e04ac1197b2391763694badfdbf1ae278cea",
+    ".tools/source-packages/current/official-code/common-source/Common/CookingExtraInfoBase.cs": "4ec24c63ec932f1a38e1a9626875cb70d1637f5bce68cdd5be3500d56120880a",
+    ".tools/source-packages/current/official-code/common-source/Common/CookingExtraInfoRecovery.cs": "a91a947360bfaa251e9e44516294ae28262eb74505bc8a96abddaecfebf83cba",
+    ".tools/source-packages/current/official-code/common-source/Common/NoneCondition.cs": "f52b9e5e8f51ffec64b2781a9a0395ca38f6032ed367960a6198fdd803ad586f",
+    ".tools/source-packages/current/official-code/common-source/Common/CookingExtraInfoBuff.cs": "2a555f70cc36a306afe0fa98565d06ba851fda16e046d2a158bf7461cae3985b",
+    ".tools/source-packages/current/official-code/common-source/Common/CookingExtraInfoProp.cs": "3aae207b45a237b206d5d614c3b0372028403dff10645dbb028b9ed14a70580f",
+    ".tools/source-packages/current/official-code/common-source/Common/AlwaysCondition.cs": "d5525bc8d9c519a74f2ed9d36c4a7ed550a5ccc041c348f1701fc8273b954860",
+    ".tools/source-packages/current/official-code/common-source/Common/UsedItemCondition.cs": "f794dd25de23365ea4199b2c87bc8242e387e08197db53a0f10baf07e686fd12",
+    ".tools/source-packages/current/official-code/common-source/Common/TbTreasureInfo.cs": "80fe9a1f801811e60f8421d6da6770415a2a5c6f02c663e679d254b0a4d95431",
+    ".tools/source-packages/current/official-code/common-source/Common/TreasureDataBase.cs": "72ab8ddd35c026327bf49e7c3e6b9570cd5539775ae7b4867eb1edb4e8fbf49d",
+    ".tools/source-packages/current/official-code/common-source/Common/TreasureDataEquipSplitTimes.cs": "a070a3a495d115801213e9f46c7eafeb7447d561e94e21762332fcf658835e9e",
+    ".tools/source-packages/current/official-code/common-source/Common/TreasureData.cs": "7ecec37da9f6484b1b6dbb4c0eba7a7a84939b3b1fdf278b821b652a78928877",
+    ".tools/source-packages/current/official-code/common-source/Common/TreasureDataEquipLevel.cs": "4e3fece06bf66a6378711bf9f0a7b9d11f3dd8af0cd108da3949bf4b79857315",
+    ".tools/source-packages/current/official-code/common-source/Common/TreasureDataCostItem.cs": "f9908489c947bd259d84e56bb34a664147d61360cc0323a822201839ced8973a",
+    ".tools/source-packages/current/official-code/common-source/Common/TreasureDataGameEndResult.cs": "8e000afced2a6c4b59d2750abfa6d2ad3f92a130486cfbdd7aa0eee981b5ca53",
+    ".tools/source-packages/current/official-code/common-source/Common/TreasureDataBattleStatus.cs": "a2ead8cf3079bbd33cfb288e82bd02355692ad542851141c904d873d32e09793",
+    ".tools/source-packages/current/official-code/common-source/Common/TreasureDataMapExploreData.cs": "1094948074dcd0ff4ffe11a6648480f6d0b22c43f97c1f1f1c69b8f87a0638bb",
+    ".tools/source-packages/current/official-code/common-source/Common/TreasureDataGameDestroyMonsterKind.cs": "2bd30b3d210df905b3871e7bb20cccc058eefaff91140f497bf903995f1d7f3f",
+    ".tools/source-packages/current/official-code/common-source/Common/TreasureDataTaskCompleteTimes.cs": "dd85547a511eeb329dc5786cf1ffbf0c69cb4eab3e43fd319680677b9bddb7da",
+    ".tools/source-packages/current/official-code/common-source/Common/TreasureDataGetItem.cs": "4c456655cc9a1508d0442b5d8d9de38dd0d3e94a40295f2e9e811d7f1de3d419",
+    ".tools/source-packages/current/official-code/common-source/Common/ITreasureEffect.cs": "4776ce4d85204b6754c8ef0e4d1b63e1345bd6d532b2e16b1715f5bb778662dd",
+    ".tools/source-packages/current/official-code/common-source/Common/TreasureEffectTask.cs": "ac95ff9ef1916cf75f70912c60fccc6dc30ac58e03fbab3ba83b20e8986e7e62",
+    ".tools/source-packages/current/official-code/common-source/Common/TreasureInfo.cs": "32db4cddd07db08cabf2182a7505ee4c98fe42a2fcf0d225372ea94e91cf47a2",
+    ".tools/source-packages/current/official-code/common-source/Common/TbTreasureGachaInfo.cs": "f256c65dca796aab5ce5f5b8d1af32109d22e2bfa1bd127fe435ccbc7cbc7651",
+    ".tools/source-packages/current/official-code/common-source/Common/TreasureGachaInfo.cs": "b76a759ace70da1a852b2745e8be09d0197a916c45c855d1b764c60e0e7171e1",
+    ".tools/source-packages/current/official-code/common-source/Common/TbGachaInfo.cs": "6dfa4f55b01c370799b4b05f5c13171d6394b067be7e02ed5d938f0a0a23211e",
+    ".tools/source-packages/current/official-code/common-source/Common/GachaInfo.cs": "65c605dfa4766b749d8e6612b5fdd23f033438f17a5d09d1d1c74d1efdbdf0b7",
+    ".tools/source-packages/current/official-code/common-source/Common/TbChestInfo.cs": "ead626465fb17951d4eff526345945987c722e00ac5d69d166442a0b49cc86ae",
+    ".tools/source-packages/current/official-code/common-source/Common/ChestInfo.cs": "7bf00d68c48b0ad93969abc35eb3d2fccf84ab7680c4f0aea94b414b50d00719",
+    ".tools/source-packages/current/official-code/common-source/Common/TbStageInfo.cs": "910e20cad04b3274093926c9382c671af0cf4b89df649d0839ce0962db7cc1f9",
+    ".tools/source-packages/current/official-code/common-source/Common/StageInfo.cs": "2e74b84021e43ae63af965c3d05502bb0676d241f3bd6c09926541a9939ea1fb",
+    ".tools/source-packages/current/official-code/common-source/Common/TbRewardRuleInfo.cs": "ba5603824d4c87642cf1f950379df87ebc84d05ca64fbd17bc1467646fe504c1",
+    ".tools/source-packages/current/official-code/common-source/Common/MapGroupLocationCondition.cs": "d51e568d8474f1ac04ca1c2181f4f25197cc03c71ffd077854b92314658dc899",
+    ".tools/source-packages/current/official-code/common-source/Common/SubRankCondition.cs": "26102d5eb5f05f137079b8b888fd3b236b42992124147d927e4197a553f3856c",
+    ".tools/source-packages/current/official-code/common-source/Common/MapLocationCondition.cs": "def782b1f2b231ae5557c7e4328d353deb8a4906fabcc3f1db56cadd3c2d27a5",
+    ".tools/source-packages/current/official-code/common-source/Common/PlayerProfessionCondition.cs": "aab00582befdfa0170aaaadc7b94fff520a3e7a297778ed094f1d6a207c41655",
+    ".tools/source-packages/current/official-code/common-source/Common/PlayerProfessionFactionCondition.cs": "bbdc25a4f79632e1cdc03418324198387dc20994772e5ea79dcc94c158ff3eeb",
+    ".tools/source-packages/current/official-code/common-source/Common/CompositeOrCondition.cs": "b4d4f14990bcc59bb196a4bfcc360df4d38f1142e040ec9015c14211b6530aca",
+    ".tools/source-packages/current/official-code/common-source/Common/RegionCodeCondition.cs": "4d1f14fd4fd30a44f59d0b6ac7eebcd704bdb990e054c34bd800820c7c0f0e21",
+    ".tools/source-packages/current/official-code/common-source/Common/RewardRuleInfo.cs": "9c3443e9edd071a49b15691f6eca8acb509fda1ec1bb05c1ce0fcec02cc6c49f",
+    ".tools/source-packages/current/official-code/common-source/Common/TbRandomRewardInfo.cs": "ad68aba5b250428175ba04129fb8c4ed44ed11c515ae7d45f435d2ecc6837a6f",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemFilterBase.cs": "627f33e494dfd55a7df4c20da698bc038a7a3a1756ad98e7be51e40cdc231e89",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemFilterForProfessionUnlockedSkill.cs": "927226f14dfa93fc8e817242a50353329c80223eba860fd16c7cf959a2d6043b",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemFilterForProfessionSkill.cs": "373769b1207a4014234b48aac0241f498f54b8df07f75d8c763c54fbe3b6d60b",
+    ".tools/source-packages/current/official-code/common-source/Common/RandomRewardInfo.cs": "58981a4ba49925b3a85ccc64f5ea21a4a11ed24a4fb054671fa79fc8e2097848",
+    ".tools/source-packages/current/official-code/common-source/Common/RandomItemRangeSelectorBase.cs": "4e0cf0fd57ebfcac881c520c19915b29a6b8eb4529b66468132292301d394fed",
+    ".tools/source-packages/current/official-code/common-source/Common/RandomItemRangeTreasureGachaSelector.cs": "5f7244dba61dab5be955e106471d06fcf875258241c5cc2c427ebebdf027966f",
+    ".tools/source-packages/current/official-code/common-source/Common/RandomItemRangeProfessionSkillSelector.cs": "189397e4e1f058b2e32605bfe2bc7bcbdd596e90359462c0c5af6e9b761c202a",
+    ".tools/source-packages/current/official-code/common-source/Common/TbProfessionBaseInfo.cs": "38276d28eb58824e4a00eaaddd1ac4a42c7d7a263ea13adce9882b6c7b24c5b6",
+    ".tools/source-packages/current/official-code/common-source/Common/ProfessionBaseInfo.cs": "8e157ce33784b5e550847106566581ab83d3d5b6b4635efa6bd7938f541490f2",
+    ".tools/source-packages/current/official-code/common-source/Common/ProfessionPromotePrerequisitesCondition.cs": "7b4e5c2a3572d1c0d97d2132dd5c780ef251e7785dadb0252ec36bbc2a0e30bb",
+    ".tools/source-packages/current/official-code/common-source/Common/TbItemMapLocationInfo.cs": "5e143080d290a999ddf13a0fa70ed92eaf4b1472821fee951a70167898904ab6",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemMapLocationInfo.cs": "1f6e2b23ed9576cc080222f25cd08ed33a471044d63fcdcf6e773e432e42778c",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemMapLocationData.cs": "68dc3ca069d01c6bcb51c53add8bb75fcba53ccf6f8336a746d561bf8665702b",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemMapLocationMapAreaData.cs": "d4bce1cf55061b22bbf56bc53602829f5c385668379de9179308a464f1127316",
+    ".tools/source-packages/current/official-code/common-source/Common/TbMapRegionInfo.cs": "258715211bf3d24f619622a6fecad7382f23541751266910be8a1e2b35402d71",
+    ".tools/source-packages/current/official-code/common-source/Common/MapRegionInfo.cs": "c98644f4854ff2f4c4e03b4e517d8d6799d323f6eabb7bbc6f64d281c2537a36",
+    ".tools/source-packages/current/official-code/common-source/Common/TbArenaSeasonLimitedTreasureInfo.cs": "fbd621ee02c2ec106bd68e9d09f376fe1b333c373c8ef6a8cfa112de8e86a219",
+    ".tools/source-packages/current/official-code/common-source/Common/ArenaSeasonLimitedTreasureInfo.cs": "f90d564607e50d230777b8b834519017a2f6064bc970d712f1c6085d87d08505",
+    ".tools/source-packages/current/official-code/common-source/Common/TbTradingPostItemInfo.cs": "411189404695ba0d9dea51c7ed241c942181088d435f5cda4c571029b775dee9",
+    ".tools/source-packages/current/official-code/common-source/Common/TradingPostItemInfo.cs": "e33174de77f29d2798784a589198d38f45ac52939889e725d409e4db75c1248e",
+    ".tools/source-packages/current/official-code/common-source/ItemSourceQuickBuyAgent.cs": "17c2b20cdba7133adc60933611d6556737e4692ad4b92907472d1c1bf926a31d",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemSourceConfigAgent.cs": "5e668ead81faf04d003463fd01c38f95d4473af23390b8b63e5cca2dbbb37d63",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemSourceItemMergeAgent.cs": "595d22bc320915345116ca2aad95a556845d322a24ced8499ba74434ecd44b73",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemSourceCookingAgent.cs": "065d84be812533f61b697600033e3c0284d5be4c7c564fac0c9e1fa1ff5d91d1",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemSourceGachaAgent.cs": "10d9752cbe5cdff1cce7b4210c6d1f51a735978bc0e0b6b9a7e0804786af81d2",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemSourceChestGachaAgent.cs": "08c41317249a16bd6aefc0d42cac30af2af1b524435017f3b6b30bc915070183",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemSourceStageAgent.cs": "4448fe794ab2b452b7447e002d494b94ce5534b7766351d1353168087e255bbc",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemSourceNationShopAgent.cs": "b70f8ed11b9487a2ac90f116512fad40261235daa955ec5e7e75a78ddf6bd81d",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemSourceMapResourceAgent.cs": "f739275d114ff5d34fa0b9b140a68596211c80b986b4efd970bcd0d54a583bca",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemSourceWorldExploreTreasureAgent.cs": "29da00194cf11ceee2508d88fc6ccd1496254f8475cd14f9a0b51eddd345d464",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemSourcePetGachaAgent.cs": "3e7fb5fe27a9de9670ef14e3939770bd6605b26e5696e78366052279d954948d",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemSourceLegionAgent.cs": "a6a200a411e45d5e9333eb76547ea99b16c27bb06bafd61c691717c5582efa71",
+    ".tools/source-packages/current/official-code/common-source/ItemSourceTradingPostAgent.cs": "15c81c891b0b8b4e7df95439d5c5d2ce0c9e3a4cfaa1da3dab1a0eff98e61668",
+    ".tools/source-packages/current/official-code/common-source/ItemSourceArenaSeasonLimitedTreasureAgent.cs": "a0ad24eb6e9dac47da4f13ad3083a9778f6cd85f3a4101cb65ad5618e96cf4c1",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemSourceDataManager.cs": "6e3171f484017e53e5af293df593af7964ffd17302b471e67278a89edf2cbfe4",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemSourceType.cs": "46ef41eb597957961226f8dd67591dc432a6b3ea1b1f15d40868a5eafed47c01",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemSourceData.cs": "8009a078a70337387b3ab5e1698ec21b71846aa546fba8879accc6d80f0edf29",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemSourceBlockData.cs": "138161bf34b24e6dc60e2c258a91cba6c3f2d59daa5c47fd7008f326768f3815",
+    ".tools/source-packages/current/official-code/common-source/Common/RewardRuleInfoParser.cs": "a5a5b571b7ec6b7f799e00505ef5c1f4655f0eed1d0d492b674a9a013ebe56b7",
+    ".tools/source-packages/current/official-code/common-source/Common/RandomRewardInfoParser.cs": "c6d54b8cd3a717d2334e5d3a3b1eae6047c72e1f00a9f92a5192c5edcb4f3aa0",
+    ".tools/source-packages/current/official-code/common-source/Common/TreasureGachaInfoParser.cs": "2fe09f7da562203b4cdb0c55ecee3e4b878a8adf6f080681992c69d1e0f22a81",
+    ".tools/source-packages/current/official-code/common-source/Common/MapRegionInfoParser.cs": "5c3bed3d35ebc2597df3206c5d075ea7583493560370181a275af3db6641d9f3",
+    ".tools/source-packages/current/official-code/common-source/Common/Formula.cs": "3c91df3a23dd30e2646fe608317d595f648282156a28aeafbac9095c221fa5a1",
+    ".tools/source-packages/current/official-code/common-source/Common/ArenaSeasonAwardSlot.cs": "729d136489ba0653af7fe44275b54c79ed12fdbbbb8006a8bfb64c7848a3c1e7",
+    ".tools/source-packages/current/official-code/common-source/Common/LanguageUtils.cs": "9247a48d4b6bc6616ca676576ffdc7898e4c74b44aace89fb36f000a910d24b3",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "wwisebnk_assets_launch_config_binary_language_zh_cn_text_g_bytes.rawfile": {
+      "origin": "apk_zip",
+      "apk_entry": "assets/yoo/WwiseBnk/495eff606d09ccff377d3b54ba4c1bc4.rawfile",
+      "manifest": "911_156995",
+      "apk_manifest": "895_156822",
+      "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+      "raw_size": 5556,
+      "raw_sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365",
+      "sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365"
+    },
+    "wwisebnk_assets_config_binary_language_zh_cn_text_g_bytes.rawfile": {
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/WwiseBnk/70b7320eb60b7ed662804cf712d4ea53.rawfile",
+      "manifest": "911_156995",
+      "size": 5862572,
+      "sha256": "2c702b912d9a7c18125af79c25a3aa9d28ffe120c1c12a44da80acf570f22e2f"
+    },
+    "scripts/prepare_treasure_item_sources.py": "529f56c84f1f7e08762589ff74166d73d1a6fb0e695ce27bfa04686cfb019188",
+    "scripts/item_source_analysis.py": "01cb700eb0c7ae0eda73f3a039903839f6ec17c709b26fb20f2ca8ff89af332f",
+    "scripts/official_tables.py": "df2b357649272fd7883707e1f490d6e7e98ff664224f2e3fecabfd50ce894372",
+    "scripts/official_manifest.py": "1aae5bd86af587511466e17308719c2e6b356be4117942809c7e6ba89e2d7399",
+    "scripts/prepare_treasure_item_source_reference.py": "2c732420489b45e7ab614bf5c33575d35a6a5b559acf9f2e15224343a08e13ae",
+    "scripts/fixtures/treasure_item_source_reference_ports.cs": "6930090c9ba4cb20a283c6ebe2e785b3fa9d49d5b00df190c9568c7ec1848f35",
+    "scripts/fixtures/treasure_item_sources_validation.cs": "14167156f3fba45f5fa199beae558c920a4488073b85e914078d76d85ee367d9",
+    "scripts/test_treasure_item_sources.ps1": "e16fdd3e7b96c6709e889ccfd2c0de5bd4e993716c798e28859e93c89c06abf3",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/ItemSourceType.cs": "e9262beebdfdbf8406707aeb72f17f5a5e31239ae23cc2c20077ec07a0f051b8",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineItemSourceCatalog.cs": "d44f534d07a4d273a9f6c502d5ac4b807d45082709631626cf7ba16356665a60",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineItemSourceCatalog.cs.meta": "58b236051bdbc50f8f3ae8460e36da0878f6338bfbe78acc35a1c71bcbefa17b",
+    "unity/Assets/Game/Runtime/Offline/Progression/Zjcs.Offline.Progression.asmdef": "1fc29c1d238ed1ee3284270df934ae8b2f00e9799f4ae22d4731b83038ab81ef"
+  },
+  "tables": {
+    "item": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "3644532119292667704",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "payload_sha256": "0f777902783fc584a8043fc14a2df8fe0f07bbb3fcd3887e564657c2f17e285d"
+    },
+    "game_settings": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "-3869022733471997335",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "payload_sha256": "2e1a3181062eb5a0ebe6bef3adb06ed08b45fac82dbc953a0993d6a8ce9958d8"
+    },
+    "item_source": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "-1580433603850228129",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "payload_sha256": "43e2e720486fe71214cf973a8bf7b8e5553afacc70cc6e7c93053fc61d21b8f0"
+    },
+    "quick_buy": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "-7898873451773041390",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "payload_sha256": "e03e20064c948ceb3497c3f66ed465897e9ab673d33a6c8dbfc87456cf3bd7a5"
+    },
+    "item_merge": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "1863956717474416006",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "payload_sha256": "3c20b5005b3d7879d72f6ba1e61f07aae4b2f7e8748e7c633a3a551a5057457c"
+    },
+    "cooking": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "-8444196477551710108",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "payload_sha256": "9194b40c24c9f2ce25ae4eb9eb0ccfddb6a58698fa794c9f99094dfd248f85f1"
+    },
+    "treasure": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "7733361644517771591",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "payload_sha256": "06a1b4c37100a4e565671394bfb60ded0c9bbaafdc56a78445876a68424a3aa5"
+    },
+    "treasure_gacha": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "2668533331533088631",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "payload_sha256": "e524a4f58fe3b18f439f8de06277e211d665dff566e10fa083e758eb3a676412"
+    },
+    "gacha": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "-808150010654255474",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "payload_sha256": "715f3f290ef66de24333160a7524f7169c92939bd7d9b7f0803c2e7271924dd3"
+    },
+    "chest": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "-333521089236523491",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "payload_sha256": "ca912f6c69cf847c28bca8e6ad41e09ab47f8563848c0e10d2147c7f8eb26e64"
+    },
+    "stage": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "-1310591482892603796",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "payload_sha256": "89afeea754f7c66e526931af6cc27836b20fb59b6aa7bd420ce3b83ee8c0f5c2"
+    },
+    "reward_rule": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "7169546492845704538",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "payload_sha256": "7a2da753b8d9ad1e6c39a1349a5a322b15fa878fbf535c8ad2114363a815826d"
+    },
+    "random_reward": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "3530266630744679519",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "payload_sha256": "ae26d48fd831e704adccd0dc73704b00f90b7ecfcbfbf57a9d0f70795d629322"
+    },
+    "profession_base": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "-5402877092816210485",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "payload_sha256": "76d19b35a8b38dc3002f468e66eada67c57f9c02bd0228a55ea3ff79de831bb0"
+    },
+    "item_map_location": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban_map.bundle",
+        "bundle_hash": "434535a78612c95a1fdf98ff038c84cb",
+        "path_id": "7969109528480059088",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/434535a78612c95a1fdf98ff038c84cb.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 222861,
+        "bundle_sha256": "d72a390b57e0dadeb811b4c16aae1a30436bb0909c826dbf2fa147aab3a3b122"
+      },
+      "payload_sha256": "be1c6166fd797b53e6c056926be3b97ecddf306cedaaffe061d9f5090ff68318"
+    },
+    "map_region": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban_map.bundle",
+        "bundle_hash": "434535a78612c95a1fdf98ff038c84cb",
+        "path_id": "-475710695530452369",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/434535a78612c95a1fdf98ff038c84cb.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 222861,
+        "bundle_sha256": "d72a390b57e0dadeb811b4c16aae1a30436bb0909c826dbf2fa147aab3a3b122"
+      },
+      "payload_sha256": "14057a02e07c9df55e868d5855b92a21682ace1ba15050b47b74f9f92ea2a8ca"
+    },
+    "arena_season_limited_treasure": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban_arena.bundle",
+        "bundle_hash": "992322477f82cae9b8e11e20fe2229ef",
+        "path_id": "-1910280249420617444",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/992322477f82cae9b8e11e20fe2229ef.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1354,
+        "bundle_sha256": "28d59ad4f181f99d5a0519fb1d5fd11a2037b4055a7bf4dcab2b0c0c68f704e9"
+      },
+      "payload_sha256": "eec614c6aaee64564a7d7fb14e7255688c71328fbc1a11fa016bfd103ec67d18"
+    },
+    "trading_post_item": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "6248069029871927155",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "payload_sha256": "449fe620f4dcf9d6fb619ec14dbf031b58f9b76923ee67cc640858671443ba41"
+    }
+  },
+  "analysis": {
+    "excluded_agents": {
+      "ItemSourceQuickBuyAgent": {
+        "selected_matches": []
+      },
+      "ItemSourceItemMergeAgent": {
+        "selected_matches": []
+      },
+      "ItemSourceCookingAgent": {
+        "selected_matches": []
+      },
+      "ItemSourceGachaAgent": {
+        "selected_matches": []
+      },
+      "ItemSourceNationShopAgent": {
+        "selected_matches": []
+      },
+      "ItemSourceMapResourceAgent": {
+        "selected_matches": []
+      },
+      "ItemSourceTradingPostAgent": {
+        "selected_matches": []
+      },
+      "ItemSourceStageAgent": {
+        "selected_matches": []
+      }
+    },
+    "element_rules": [
+      {
+        "Id": 20304,
+        "Order": -1,
+        "Condition": null,
+        "Percent": 1.0,
+        "IdList": [
+          51309,
+          51314,
+          51319
+        ],
+        "WeightList": [
+          850,
+          120,
+          30
+        ],
+        "CountList": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "LevelCountId": null,
+        "SubRankCountId": null,
+        "IndexMininum": [
+          0,
+          10,
+          40
+        ],
+        "RecordSharedId": "20300"
+      },
+      {
+        "Id": 20303,
+        "Order": -1,
+        "Condition": null,
+        "Percent": 1.0,
+        "IdList": [
+          51308,
+          51313,
+          51318
+        ],
+        "WeightList": [
+          850,
+          120,
+          30
+        ],
+        "CountList": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "LevelCountId": null,
+        "SubRankCountId": null,
+        "IndexMininum": [
+          0,
+          10,
+          40
+        ],
+        "RecordSharedId": "20300"
+      },
+      {
+        "Id": 20302,
+        "Order": -1,
+        "Condition": null,
+        "Percent": 1.0,
+        "IdList": [
+          51307,
+          51312,
+          51317
+        ],
+        "WeightList": [
+          850,
+          120,
+          30
+        ],
+        "CountList": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "LevelCountId": null,
+        "SubRankCountId": null,
+        "IndexMininum": [
+          0,
+          10,
+          40
+        ],
+        "RecordSharedId": "20300"
+      },
+      {
+        "Id": 20301,
+        "Order": -1,
+        "Condition": null,
+        "Percent": 1.0,
+        "IdList": [
+          51305,
+          51310,
+          51315
+        ],
+        "WeightList": [
+          850,
+          120,
+          30
+        ],
+        "CountList": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "LevelCountId": null,
+        "SubRankCountId": null,
+        "IndexMininum": [
+          0,
+          10,
+          40
+        ],
+        "RecordSharedId": "20300"
+      },
+      {
+        "Id": 20300,
+        "Order": -1,
+        "Condition": null,
+        "Percent": 1.0,
+        "IdList": [
+          51306,
+          51311,
+          51316
+        ],
+        "WeightList": [
+          850,
+          120,
+          30
+        ],
+        "CountList": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "LevelCountId": null,
+        "SubRankCountId": null,
+        "IndexMininum": [
+          0,
+          10,
+          40
+        ],
+        "RecordSharedId": "20300"
+      }
+    ],
+    "element_packages": [
+      {
+        "Id": 51309,
+        "RandomItemRangeSelector": {
+          "DefaultGachaIds": [
+            11
+          ],
+          "MapClassId": -1,
+          "Quality": 3,
+          "ElementTypes": [
+            102
+          ],
+          "IsNeedMet": true,
+          "IsPiece": false,
+          "_type": "RandomItemRangeTreasureGachaSelector"
+        },
+        "IdList": [],
+        "WeightOfIdList": [],
+        "ItemFilters": [],
+        "ItemTypes": null,
+        "ElementTypes": null,
+        "Rank": -1,
+        "Quality": 3,
+        "MinCount": 1,
+        "MaxCount": 1,
+        "LevelCountId": 0,
+        "SubRankCountId": 0,
+        "BlackList": null,
+        "IsCanAutoExpend": false,
+        "WeightScaleFactor": 0.0,
+        "WeightScaleCountLimit": 0
+      },
+      {
+        "Id": 51314,
+        "RandomItemRangeSelector": {
+          "DefaultGachaIds": [
+            11
+          ],
+          "MapClassId": -1,
+          "Quality": 4,
+          "ElementTypes": [
+            102
+          ],
+          "IsNeedMet": true,
+          "IsPiece": false,
+          "_type": "RandomItemRangeTreasureGachaSelector"
+        },
+        "IdList": [],
+        "WeightOfIdList": [],
+        "ItemFilters": [],
+        "ItemTypes": null,
+        "ElementTypes": null,
+        "Rank": -1,
+        "Quality": 4,
+        "MinCount": 1,
+        "MaxCount": 1,
+        "LevelCountId": 0,
+        "SubRankCountId": 0,
+        "BlackList": null,
+        "IsCanAutoExpend": false,
+        "WeightScaleFactor": 0.0,
+        "WeightScaleCountLimit": 0
+      },
+      {
+        "Id": 51319,
+        "RandomItemRangeSelector": {
+          "DefaultGachaIds": [
+            11
+          ],
+          "MapClassId": -1,
+          "Quality": 5,
+          "ElementTypes": [
+            102
+          ],
+          "IsNeedMet": true,
+          "IsPiece": false,
+          "_type": "RandomItemRangeTreasureGachaSelector"
+        },
+        "IdList": [],
+        "WeightOfIdList": [],
+        "ItemFilters": [],
+        "ItemTypes": null,
+        "ElementTypes": null,
+        "Rank": -1,
+        "Quality": 5,
+        "MinCount": 1,
+        "MaxCount": 1,
+        "LevelCountId": 0,
+        "SubRankCountId": 0,
+        "BlackList": null,
+        "IsCanAutoExpend": false,
+        "WeightScaleFactor": 0.0,
+        "WeightScaleCountLimit": 0
+      },
+      {
+        "Id": 51308,
+        "RandomItemRangeSelector": {
+          "DefaultGachaIds": [
+            11
+          ],
+          "MapClassId": -1,
+          "Quality": 3,
+          "ElementTypes": [
+            101
+          ],
+          "IsNeedMet": true,
+          "IsPiece": false,
+          "_type": "RandomItemRangeTreasureGachaSelector"
+        },
+        "IdList": [],
+        "WeightOfIdList": [],
+        "ItemFilters": [],
+        "ItemTypes": null,
+        "ElementTypes": null,
+        "Rank": -1,
+        "Quality": 3,
+        "MinCount": 1,
+        "MaxCount": 1,
+        "LevelCountId": 0,
+        "SubRankCountId": 0,
+        "BlackList": null,
+        "IsCanAutoExpend": false,
+        "WeightScaleFactor": 0.0,
+        "WeightScaleCountLimit": 0
+      },
+      {
+        "Id": 51313,
+        "RandomItemRangeSelector": {
+          "DefaultGachaIds": [
+            11
+          ],
+          "MapClassId": -1,
+          "Quality": 4,
+          "ElementTypes": [
+            101
+          ],
+          "IsNeedMet": true,
+          "IsPiece": false,
+          "_type": "RandomItemRangeTreasureGachaSelector"
+        },
+        "IdList": [],
+        "WeightOfIdList": [],
+        "ItemFilters": [],
+        "ItemTypes": null,
+        "ElementTypes": null,
+        "Rank": -1,
+        "Quality": 4,
+        "MinCount": 1,
+        "MaxCount": 1,
+        "LevelCountId": 0,
+        "SubRankCountId": 0,
+        "BlackList": null,
+        "IsCanAutoExpend": false,
+        "WeightScaleFactor": 0.0,
+        "WeightScaleCountLimit": 0
+      },
+      {
+        "Id": 51318,
+        "RandomItemRangeSelector": {
+          "DefaultGachaIds": [
+            11
+          ],
+          "MapClassId": -1,
+          "Quality": 5,
+          "ElementTypes": [
+            101
+          ],
+          "IsNeedMet": true,
+          "IsPiece": false,
+          "_type": "RandomItemRangeTreasureGachaSelector"
+        },
+        "IdList": [],
+        "WeightOfIdList": [],
+        "ItemFilters": [],
+        "ItemTypes": null,
+        "ElementTypes": null,
+        "Rank": -1,
+        "Quality": 5,
+        "MinCount": 1,
+        "MaxCount": 1,
+        "LevelCountId": 0,
+        "SubRankCountId": 0,
+        "BlackList": null,
+        "IsCanAutoExpend": false,
+        "WeightScaleFactor": 0.0,
+        "WeightScaleCountLimit": 0
+      },
+      {
+        "Id": 51307,
+        "RandomItemRangeSelector": {
+          "DefaultGachaIds": [
+            11
+          ],
+          "MapClassId": -1,
+          "Quality": 3,
+          "ElementTypes": [
+            100
+          ],
+          "IsNeedMet": true,
+          "IsPiece": false,
+          "_type": "RandomItemRangeTreasureGachaSelector"
+        },
+        "IdList": [],
+        "WeightOfIdList": [],
+        "ItemFilters": [],
+        "ItemTypes": null,
+        "ElementTypes": null,
+        "Rank": -1,
+        "Quality": 3,
+        "MinCount": 1,
+        "MaxCount": 1,
+        "LevelCountId": 0,
+        "SubRankCountId": 0,
+        "BlackList": null,
+        "IsCanAutoExpend": false,
+        "WeightScaleFactor": 0.0,
+        "WeightScaleCountLimit": 0
+      },
+      {
+        "Id": 51312,
+        "RandomItemRangeSelector": {
+          "DefaultGachaIds": [
+            11
+          ],
+          "MapClassId": -1,
+          "Quality": 4,
+          "ElementTypes": [
+            100
+          ],
+          "IsNeedMet": true,
+          "IsPiece": false,
+          "_type": "RandomItemRangeTreasureGachaSelector"
+        },
+        "IdList": [],
+        "WeightOfIdList": [],
+        "ItemFilters": [],
+        "ItemTypes": null,
+        "ElementTypes": null,
+        "Rank": -1,
+        "Quality": 4,
+        "MinCount": 1,
+        "MaxCount": 1,
+        "LevelCountId": 0,
+        "SubRankCountId": 0,
+        "BlackList": null,
+        "IsCanAutoExpend": false,
+        "WeightScaleFactor": 0.0,
+        "WeightScaleCountLimit": 0
+      },
+      {
+        "Id": 51317,
+        "RandomItemRangeSelector": {
+          "DefaultGachaIds": [
+            11
+          ],
+          "MapClassId": -1,
+          "Quality": 5,
+          "ElementTypes": [
+            100
+          ],
+          "IsNeedMet": true,
+          "IsPiece": false,
+          "_type": "RandomItemRangeTreasureGachaSelector"
+        },
+        "IdList": [],
+        "WeightOfIdList": [],
+        "ItemFilters": [],
+        "ItemTypes": null,
+        "ElementTypes": null,
+        "Rank": -1,
+        "Quality": 5,
+        "MinCount": 1,
+        "MaxCount": 1,
+        "LevelCountId": 0,
+        "SubRankCountId": 0,
+        "BlackList": null,
+        "IsCanAutoExpend": false,
+        "WeightScaleFactor": 0.0,
+        "WeightScaleCountLimit": 0
+      },
+      {
+        "Id": 51305,
+        "RandomItemRangeSelector": {
+          "DefaultGachaIds": [
+            11
+          ],
+          "MapClassId": -1,
+          "Quality": 3,
+          "ElementTypes": [
+            103
+          ],
+          "IsNeedMet": true,
+          "IsPiece": false,
+          "_type": "RandomItemRangeTreasureGachaSelector"
+        },
+        "IdList": [],
+        "WeightOfIdList": [],
+        "ItemFilters": [],
+        "ItemTypes": null,
+        "ElementTypes": null,
+        "Rank": -1,
+        "Quality": 3,
+        "MinCount": 1,
+        "MaxCount": 1,
+        "LevelCountId": 0,
+        "SubRankCountId": 0,
+        "BlackList": null,
+        "IsCanAutoExpend": false,
+        "WeightScaleFactor": 0.0,
+        "WeightScaleCountLimit": 0
+      },
+      {
+        "Id": 51310,
+        "RandomItemRangeSelector": {
+          "DefaultGachaIds": [
+            11
+          ],
+          "MapClassId": -1,
+          "Quality": 4,
+          "ElementTypes": [
+            103
+          ],
+          "IsNeedMet": true,
+          "IsPiece": false,
+          "_type": "RandomItemRangeTreasureGachaSelector"
+        },
+        "IdList": [],
+        "WeightOfIdList": [],
+        "ItemFilters": [],
+        "ItemTypes": null,
+        "ElementTypes": null,
+        "Rank": -1,
+        "Quality": 4,
+        "MinCount": 1,
+        "MaxCount": 1,
+        "LevelCountId": 0,
+        "SubRankCountId": 0,
+        "BlackList": null,
+        "IsCanAutoExpend": false,
+        "WeightScaleFactor": 0.0,
+        "WeightScaleCountLimit": 0
+      },
+      {
+        "Id": 51315,
+        "RandomItemRangeSelector": {
+          "DefaultGachaIds": [
+            11
+          ],
+          "MapClassId": -1,
+          "Quality": 5,
+          "ElementTypes": [
+            103
+          ],
+          "IsNeedMet": true,
+          "IsPiece": false,
+          "_type": "RandomItemRangeTreasureGachaSelector"
+        },
+        "IdList": [],
+        "WeightOfIdList": [],
+        "ItemFilters": [],
+        "ItemTypes": null,
+        "ElementTypes": null,
+        "Rank": -1,
+        "Quality": 5,
+        "MinCount": 1,
+        "MaxCount": 1,
+        "LevelCountId": 0,
+        "SubRankCountId": 0,
+        "BlackList": null,
+        "IsCanAutoExpend": false,
+        "WeightScaleFactor": 0.0,
+        "WeightScaleCountLimit": 0
+      },
+      {
+        "Id": 51306,
+        "RandomItemRangeSelector": {
+          "DefaultGachaIds": [
+            11
+          ],
+          "MapClassId": -1,
+          "Quality": 3,
+          "ElementTypes": [
+            104
+          ],
+          "IsNeedMet": true,
+          "IsPiece": false,
+          "_type": "RandomItemRangeTreasureGachaSelector"
+        },
+        "IdList": [],
+        "WeightOfIdList": [],
+        "ItemFilters": [],
+        "ItemTypes": null,
+        "ElementTypes": null,
+        "Rank": -1,
+        "Quality": 3,
+        "MinCount": 1,
+        "MaxCount": 1,
+        "LevelCountId": 0,
+        "SubRankCountId": 0,
+        "BlackList": null,
+        "IsCanAutoExpend": false,
+        "WeightScaleFactor": 0.0,
+        "WeightScaleCountLimit": 0
+      },
+      {
+        "Id": 51311,
+        "RandomItemRangeSelector": {
+          "DefaultGachaIds": [
+            11
+          ],
+          "MapClassId": -1,
+          "Quality": 4,
+          "ElementTypes": [
+            104
+          ],
+          "IsNeedMet": true,
+          "IsPiece": false,
+          "_type": "RandomItemRangeTreasureGachaSelector"
+        },
+        "IdList": [],
+        "WeightOfIdList": [],
+        "ItemFilters": [],
+        "ItemTypes": null,
+        "ElementTypes": null,
+        "Rank": -1,
+        "Quality": 4,
+        "MinCount": 1,
+        "MaxCount": 1,
+        "LevelCountId": 0,
+        "SubRankCountId": 0,
+        "BlackList": null,
+        "IsCanAutoExpend": false,
+        "WeightScaleFactor": 0.0,
+        "WeightScaleCountLimit": 0
+      },
+      {
+        "Id": 51316,
+        "RandomItemRangeSelector": {
+          "DefaultGachaIds": [
+            11
+          ],
+          "MapClassId": -1,
+          "Quality": 5,
+          "ElementTypes": [
+            104
+          ],
+          "IsNeedMet": true,
+          "IsPiece": false,
+          "_type": "RandomItemRangeTreasureGachaSelector"
+        },
+        "IdList": [],
+        "WeightOfIdList": [],
+        "ItemFilters": [],
+        "ItemTypes": null,
+        "ElementTypes": null,
+        "Rank": -1,
+        "Quality": 5,
+        "MinCount": 1,
+        "MaxCount": 1,
+        "LevelCountId": 0,
+        "SubRankCountId": 0,
+        "BlackList": null,
+        "IsCanAutoExpend": false,
+        "WeightScaleFactor": 0.0,
+        "WeightScaleCountLimit": 0
+      }
+    ]
+  },
+  "outputs": {
+    "unity/Assets/Game/Resources/Treasure/treasure-item-sources.json": "1a0756c89094e35e94c60afed17fe6114209a5ce700262fbd5bd3671fd6fd8af",
+    "unity/Assets/Game/Resources/Treasure/treasure-item-sources.json.meta": "3e77deeedbf3c8088554f53b5c0bcce4e81a80f005754de36d6da396447f72f4",
+    "unity/Assets/Game/Runtime/Official/ItemSources/ItemSourceType.cs": "a150511cbcc8e4f502df9de2f05bfdbf47a7bd0b4ab46b7cfc639a5346bcaf0d",
+    "unity/Assets/Game/Runtime/Official/ItemSources/Zjcs.Official.ItemSources.asmdef": "7cb9960830dfab18ac20b9028a1b4a27f8db4b8c371e715f8da8086ee8488054",
+    "unity/Assets/Game/Runtime/Official/ItemSources/ItemSourceType.cs.meta": "cc7868d36b40c3ea009b5e4e856d03f4d23249d293a8e3755af11ca8fb461fb6",
+    "unity/Assets/Game/Runtime/Official/ItemSources/Zjcs.Official.ItemSources.asmdef.meta": "bb73b3c77413369544ea501253ec2c90daa16247d74e5f93e9a9cbe65f4f4faf",
+    "unity/Assets/Game/Runtime/Official/ItemSources.meta": "e8f087a82d85689c6789aefb4d3a2c7b6441dbf7c3bdad8e201c295790400b72"
+  },
+  "scope": "Complete original source rows for current treasure and fragment IDs; native handler limits, descriptions and navigation are a separate runtime boundary. Conservative bounds only prove excluded agents cannot emit selected IDs; retained element preview uses the original null-player selector."
+}

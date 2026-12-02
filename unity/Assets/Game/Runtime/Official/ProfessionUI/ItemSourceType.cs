@@ -35,7 +35,8 @@ public enum ItemSourceType
 	LegionMapBreeding,
 	LegionMapGather,
 	Navigate,
-	TradingPost
+	TradingPost,
+	ArenaSeasonLimitedTreasure
 }
 
 }
