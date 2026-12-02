@@ -39,13 +39,10 @@ namespace Zjcs.Offline.World.MainlineMiniMapEntities
             var views = new NativeMap14SharedViewCache(world.Assemblies);
             try
             {
-                var mapping = world.LoEntityIds;
-                var lookup = mapping.GetType().GetMethod("GetLoEntIdByEntId")
-                    ?? throw new MissingMethodException(mapping.GetType().FullName, "GetLoEntIdByEntId");
                 var identifier = world.Assemblies.CommonType("EcEntityIdentifier");
                 var result = new MainlineMiniMapSharedWorld(world.Assemblies, world.Root.Container,
-                    views.Wrap, queries, id => (int)lookup.Invoke(mapping,
-                        new[] { Activator.CreateInstance(identifier, id.ContainerId, id.EntityId) }));
+                    views.Wrap, queries, id => world.GetPlacementId(
+                        Activator.CreateInstance(identifier, id.ContainerId, id.EntityId)));
                 result.ownedViews = views;
                 return result;
             }

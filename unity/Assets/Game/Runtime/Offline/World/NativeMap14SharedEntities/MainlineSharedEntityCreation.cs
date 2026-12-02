@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 
 namespace Zjcs.Offline.World.NativeMap14SharedEntities
 {
@@ -13,6 +14,7 @@ namespace Zjcs.Offline.World.NativeMap14SharedEntities
         private readonly NativeMap14SharedData data;
         private readonly NativeMap14SharedRoot root;
         private readonly MainlineSharedMapConfiguration messages;
+        private readonly MethodInfo getPlacementId;
         public object LoEntityIds { get; }
 
         public MainlineSharedEntityCreation(NativeMap14SharedAssemblies shared,
@@ -23,7 +25,11 @@ namespace Zjcs.Offline.World.NativeMap14SharedEntities
             this.root = root;
             this.messages = messages;
             LoEntityIds = Activator.CreateInstance(shared.CommonType("MapLoEntityIdManager"));
+            getPlacementId = LoEntityIds.GetType().GetMethod("GetLoEntIdByEntId", new[] { shared.CommonType("EcEntityIdentifier") })
+                ?? throw new MissingMethodException(LoEntityIds.GetType().FullName, "GetLoEntIdByEntId");
         }
+
+        public int GetPlacementId(object identifier) => (int)getPlacementId.Invoke(LoEntityIds, new[] { identifier });
 
         public void Populate(Func<int, int> regionStatus, Func<int, long> statusContainerId = null)
         {
@@ -98,10 +104,9 @@ namespace Zjcs.Offline.World.NativeMap14SharedEntities
                 ApplyActivation(entity, id, player);
                 targets.Add(new KeyValuePair<int, object>(id, entity));
             }
-            var placementOf = LoEntityIds.GetType().GetMethod("GetLoEntIdByEntId");
             var ids = new HashSet<int>(((IEnumerable)regions[region]).Cast<object>().Select(row => (int)Get(row, "LoEntityId")));
             var previous = ((IDictionary)Get(root.Container, "EntityDict")).Values.Cast<object>()
-                .Where(entity => ids.Contains((int)placementOf.Invoke(LoEntityIds, new[] { Get(entity, "Id") }))).ToArray();
+                .Where(entity => ids.Contains(GetPlacementId(Get(entity, "Id")))).ToArray();
             var statusValue = Enum.ToObject(shared.CommonType("MapRegionStatus"), status);
             player.GetType().GetMethod("TryFireOnMapStatusPrepareUpdate")
                 .Invoke(player, new object[] { data.MapClassId, region, statusValue });
@@ -155,10 +160,9 @@ namespace Zjcs.Offline.World.NativeMap14SharedEntities
         public void Synchronize(IReadOnlyDictionary<int, MainlineSharedEntityState> states, bool started)
         {
             if (states == null) throw new ArgumentNullException(nameof(states));
-            var placementOf = LoEntityIds.GetType().GetMethod("GetLoEntIdByEntId");
             foreach (object entity in ((IDictionary)Get(root.Container, "EntityDict")).Values.Cast<object>().ToArray())
             {
-                int placement = (int)placementOf.Invoke(LoEntityIds, new[] { Get(entity, "Id") });
+                int placement = GetPlacementId(Get(entity, "Id"));
                 if (placement < 0 || !states.TryGetValue(placement, out var state)) continue;
                 ApplyState(entity, state, started);
             }
@@ -166,9 +170,8 @@ namespace Zjcs.Offline.World.NativeMap14SharedEntities
 
         public void SynchronizeActivations(object player)
         {
-            var placementOf = LoEntityIds.GetType().GetMethod("GetLoEntIdByEntId");
             foreach (object entity in ((IDictionary)Get(root.Container, "EntityDict")).Values.Cast<object>().ToArray())
-                ApplyActivation(entity, (int)placementOf.Invoke(LoEntityIds, new[] { Get(entity, "Id") }), player);
+                ApplyActivation(entity, GetPlacementId(Get(entity, "Id")), player);
         }
 
         private void ApplyActivation(object entity, int placement, object player)

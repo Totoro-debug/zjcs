@@ -204,20 +204,16 @@ namespace Zjcs.Presentation.World
             var presentation = CreateEntityPresentation();
             foreach (Map10RuntimeEntity entity in mapEntities.Values)
             {
-                int state = entity.State;
-                Map13WaterState waterState = puzzleModule?.WaterState(entity.PlacementId);
+                MainlineMapEntityPresentation.Result result = ReadLiveEntityPresentation(presentation, entity, out var waterState);
                 if (waterState != null)
                 {
                     if (!entity.Grid.Equals(waterState.Grid))
                         mapGridVisibility?.SetEntityPosition(entity.PlacementId,
                             new Zjcs.Official.World.NativeTerrain.Common.Pos2d(waterState.Grid.X, waterState.Grid.Y));
                     entity.Grid = waterState.Grid;
-                    state = waterState.State;
                     entity.Active = waterState.Spawned;
                     entityView.SetEntityGrid(entity.PlacementId, waterState.Grid);
                 }
-                bool spawned = waterState?.Spawned ?? puzzleModule?.IsSpawned(entity) ?? entity.Active;
-                MainlineMapEntityPresentation.Result result = presentation.Read(entity, state, spawned);
                 miniMap.SetEntityPresentation(entity.PlacementId, result);
                 entityView.SetEntityState(entity.PlacementId, result.State);
                 bool active = result.Active;
@@ -236,6 +232,15 @@ namespace Zjcs.Presentation.World
         private MainlineMapEntityPresentation CreateEntityPresentation() =>
             new MainlineMapEntityPresentation(session.Definition, MapProfile, localSave,
                 progressionSave.Save, mapLogicTags, regions.IsRegionAccessible, DateTimeOffset.UtcNow.ToUnixTimeSeconds());
+
+        private MainlineMapEntityPresentation.Result ReadLiveEntityPresentation(
+            MainlineMapEntityPresentation presentation, Map10RuntimeEntity entity, out Map13WaterState waterState)
+        {
+            waterState = puzzleModule?.WaterState(entity.PlacementId);
+            int state = waterState?.State ?? entity.State;
+            bool spawned = waterState?.Spawned ?? puzzleModule?.IsSpawned(entity) ?? entity.Active;
+            return presentation.Read(entity, state, spawned);
+        }
 
         private bool IsMapLogicEntityDestroyed(int placementId)
         {

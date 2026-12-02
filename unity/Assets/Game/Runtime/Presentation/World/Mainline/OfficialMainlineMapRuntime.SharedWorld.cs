@@ -82,9 +82,13 @@ namespace Zjcs.Presentation.World
             }
             var presentation = CreateEntityPresentation();
             var states = mapEntities.ToDictionary(pair => pair.Key,
-                pair => new MainlineSharedEntityState(pair.Value.EntityClassId,
-                    presentation.Read(pair.Value, pair.Value.State, pair.Value.Active).State,
-                    pair.Value.Grid.X, pair.Value.Grid.Y));
+                pair =>
+                {
+                    var entity = pair.Value;
+                    var state = ReadLiveEntityPresentation(presentation, entity, out var waterState);
+                    var grid = waterState?.Grid ?? entity.Grid;
+                    return new MainlineSharedEntityState(entity.EntityClassId, state.State, grid.X, grid.Y);
+                });
             if (mainlineSharedState != null)
                 mainlineSharedState.Publish(states, regions.regionPoints, OriginalRegionStatus,
                     navigation.currentGrid.X, navigation.currentGrid.Y);

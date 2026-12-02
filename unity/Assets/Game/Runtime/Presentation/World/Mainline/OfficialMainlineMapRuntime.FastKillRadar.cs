@@ -121,8 +121,7 @@ namespace Zjcs.Presentation.World
             private Owner GetOwner(NativeMap14SharedViewEntity view)
             {
                 if (owners.TryGetValue(view.Id, out var owner)) return owner;
-                int placement = (int)runtime.mainlineSharedWorld.LoEntityIds.GetType().GetMethod("GetLoEntIdByEntId")
-                    .Invoke(runtime.mainlineSharedWorld.LoEntityIds, new[] { NativeMap14SharedPrefabs.Get(view.Original, "Id") });
+                int placement = runtime.mainlineSharedWorld.GetPlacementId(NativeMap14SharedPrefabs.Get(view.Original, "Id"));
                 var host = runtime.entityView.FindEntityObject(placement);
                 if (!host) return null;
                 var go = new GameObject("OriginalRadarEntity"); go.transform.SetParent(host.transform, false);

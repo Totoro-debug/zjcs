@@ -26,6 +26,15 @@ namespace Zjcs.Offline.World.NativeMap14SharedEntities
         public bool IsLoaded { get; private set; }
         public bool IsReady { get; private set; }
 
+        // This is the original container's current mapping; entity replacement
+        // can change the runtime identifier during a region transition.
+        public int GetPlacementId(object originalIdentifier)
+        {
+            RequireActive();
+            if (entities == null) throw new InvalidOperationException("Load the original map before looking up a placement.");
+            return entities.GetPlacementId(originalIdentifier);
+        }
+
         private readonly long containerId;
         private MainlineSharedEntityCreation entities;
         private MainlineSharedMapConfiguration clientConfiguration;

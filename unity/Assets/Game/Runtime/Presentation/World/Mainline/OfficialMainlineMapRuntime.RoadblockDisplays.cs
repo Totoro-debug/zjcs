@@ -55,8 +55,7 @@ namespace Zjcs.Presentation.World
             {
                 int classId = (int)NativeMap14SharedPrefabs.Get(original, "ClassId");
                 if (!catalog.entries.Any(e => e.classId == classId)) continue;
-                int placement = (int)mainlineSharedWorld.LoEntityIds.GetType().GetMethod("GetLoEntIdByEntId")
-                    .Invoke(mainlineSharedWorld.LoEntityIds, new[] { NativeMap14SharedPrefabs.Get(original, "Id") });
+                int placement = mainlineSharedWorld.GetPlacementId(NativeMap14SharedPrefabs.Get(original, "Id"));
                 if (OfficialMainlineRoadblockRules.Find(placement) != null) originals.Add(placement, original);
             }
             foreach (var existing in roadblockDisplays.ToArray())
