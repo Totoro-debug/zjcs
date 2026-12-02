@@ -20,6 +20,7 @@ namespace Zjcs.Offline.Progression
         public List<OfflineNpcTalentTree> NpcTalentTrees = new List<OfflineNpcTalentTree>();
         public List<OfflinePartnerAchievementRecord> PartnerAchievements = new List<OfflinePartnerAchievementRecord>();
         public List<OfflineCharacterTreasure> Treasures = new List<OfflineCharacterTreasure>();
+        public List<OfflineCumulativeCounter> CumulativeCounters = new List<OfflineCumulativeCounter>();
         public List<OfflineTreasureElementLevel> TreasureElementLevels = new List<OfflineTreasureElementLevel>();
         public OfflineTreasureSlotProgress TreasureSlots = new OfflineTreasureSlotProgress();
         public List<OfflineTreasurePlanName> TreasurePlanNames = new List<OfflineTreasurePlanName>();
@@ -71,6 +72,7 @@ namespace Zjcs.Offline.Progression
             if (progress.NpcTalentTrees == null) progress.NpcTalentTrees = new List<OfflineNpcTalentTree>();
             if (progress.PartnerAchievements == null) progress.PartnerAchievements = new List<OfflinePartnerAchievementRecord>();
             if (progress.Treasures == null) progress.Treasures = new List<OfflineCharacterTreasure>();
+            if (progress.CumulativeCounters == null) progress.CumulativeCounters = new List<OfflineCumulativeCounter>();
             if (progress.TreasureElementLevels == null)
                 progress.TreasureElementLevels = new List<OfflineTreasureElementLevel>();
             if (progress.TreasureSlots == null) progress.TreasureSlots = new OfflineTreasureSlotProgress();
@@ -104,6 +106,7 @@ namespace Zjcs.Offline.Progression
                 || progress.NpcTalentTrees == null || progress.NpcTalentTrees.Count > 1000
                 || !OfflinePartnerAchievementRecord.IsValid(progress.PartnerAchievements)
                 || progress.Treasures == null || progress.Treasures.Count > 5000
+                || !OfflineCumulativeCounters.IsValid(progress.CumulativeCounters)
                 || progress.TreasureElementLevels == null || progress.TreasureElementLevels.Count > 100
                 || progress.TreasureStrengtheningSandsSpent < 0
                 || !OfflineAchievementGroupProgress.IsValid(progress.TreasureGiftAchievements)

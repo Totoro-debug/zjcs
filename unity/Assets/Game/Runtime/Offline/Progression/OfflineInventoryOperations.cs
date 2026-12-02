@@ -32,6 +32,16 @@ namespace Zjcs.Offline.Progression
 
         public static InventoryOperationResult Grant(OfflinePlayerProgress player, int itemId, long count,
             long acquiredAtUnixSeconds, long expiresAtUnixSeconds = 0, bool trackAcquisition = false)
+            => GrantCore(player, itemId, count, acquiredAtUnixSeconds, expiresAtUnixSeconds, trackAcquisition, null);
+
+        public static InventoryOperationResult GrantFromSource(OfflinePlayerProgress player, int itemId, long count,
+            long acquiredAtUnixSeconds, Zjcs.Official.TreasureTaskRules.SourceOperate source,
+            long expiresAtUnixSeconds = 0, bool trackAcquisition = false)
+            => GrantCore(player, itemId, count, acquiredAtUnixSeconds, expiresAtUnixSeconds, trackAcquisition, source);
+
+        private static InventoryOperationResult GrantCore(OfflinePlayerProgress player, int itemId, long count,
+            long acquiredAtUnixSeconds, long expiresAtUnixSeconds, bool trackAcquisition,
+            Zjcs.Official.TreasureTaskRules.SourceOperate? source)
         {
             if (player == null || itemId <= 0 || count <= 0 || acquiredAtUnixSeconds < 0
                 || expiresAtUnixSeconds < 0 || expiresAtUnixSeconds > 0 && expiresAtUnixSeconds < acquiredAtUnixSeconds)
@@ -49,6 +59,8 @@ namespace Zjcs.Offline.Progression
                 if (count > MaximumTrackedUnitRecords - currentRecords)
                     return new InventoryOperationResult(InventoryOperationStatus.InvalidArgument);
             }
+            if (!OfflineCumulativeCounters.CanRecordInventory(player, itemId, count, source, false))
+                return new InventoryOperationResult(InventoryOperationStatus.InvalidArgument);
             if (stack == null) stack = FindOrCreate(player, itemId);
             else if (stack.UnitRecords == null) stack.UnitRecords = new List<OfflineItemUnitRecord>();
             if (trackAcquisition || expiresAtUnixSeconds > 0)
@@ -61,11 +73,22 @@ namespace Zjcs.Offline.Progression
                     });
             }
             OfflineItemAutoIncrease.SetCount(stack, currentCount + count, now);
+            OfflineCumulativeCounters.RecordItemObtained(player, itemId, count, source);
             return new InventoryOperationResult(InventoryOperationStatus.Applied, count);
         }
 
         public static InventoryOperationResult Consume(OfflinePlayerProgress player, int itemId, long count,
             long nowUnixSeconds, bool oldestExpiryFirst = false, bool requireUnexpired = false)
+            => ConsumeCore(player, itemId, count, nowUnixSeconds, oldestExpiryFirst, requireUnexpired, null);
+
+        public static InventoryOperationResult ConsumeFromSource(OfflinePlayerProgress player, int itemId, long count,
+            long nowUnixSeconds, Zjcs.Official.TreasureTaskRules.SourceOperate source,
+            bool oldestExpiryFirst = false, bool requireUnexpired = false)
+            => ConsumeCore(player, itemId, count, nowUnixSeconds, oldestExpiryFirst, requireUnexpired, source);
+
+        private static InventoryOperationResult ConsumeCore(OfflinePlayerProgress player, int itemId, long count,
+            long nowUnixSeconds, bool oldestExpiryFirst, bool requireUnexpired,
+            Zjcs.Official.TreasureTaskRules.SourceOperate? source)
         {
             if (player == null || itemId <= 0 || count <= 0 || nowUnixSeconds < 0)
                 return new InventoryOperationResult(InventoryOperationStatus.InvalidArgument);
@@ -78,6 +101,8 @@ namespace Zjcs.Offline.Progression
             if (currentCount < count) return new InventoryOperationResult(InventoryOperationStatus.InsufficientItems);
             if (requireUnexpired && count > currentCount - ExpiredCount(stack, nowUnixSeconds))
                 return new InventoryOperationResult(InventoryOperationStatus.InsufficientItems);
+            if (!OfflineCumulativeCounters.CanRecordInventory(player, itemId, count, source, true))
+                return new InventoryOperationResult(InventoryOperationStatus.InvalidArgument);
 
             if (oldestExpiryFirst && stack.UnitRecords.Count > 0)
             {
@@ -99,6 +124,7 @@ namespace Zjcs.Offline.Progression
 
             OfflineItemAutoIncrease.SetCount(stack, currentCount - count, now);
             if (stack.Count == 0 && stack.AutoIncrease == null) player.Inventory.Remove(stack);
+            OfflineCumulativeCounters.RecordItemCost(player, itemId, count, source);
             return new InventoryOperationResult(InventoryOperationStatus.Applied, count);
         }
 

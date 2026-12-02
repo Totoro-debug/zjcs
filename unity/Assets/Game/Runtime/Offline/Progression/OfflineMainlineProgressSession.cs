@@ -1187,6 +1187,7 @@ namespace Zjcs.Offline.Progression
         {
             RefreshMap15Preparation(next, nowUnixSeconds);
             RefreshMap16Preparation(next, nowUnixSeconds);
+            OfflineTreasureTaskProgress.Synchronize(next.Player);
             string json = JsonUtility.ToJson(next, true);
             if (!Validate(next, out string reason))
                 throw new InvalidDataException("The save payload does not match the current profile format: " + reason);

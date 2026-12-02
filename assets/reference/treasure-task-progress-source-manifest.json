@@ -1,0 +1,34 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/common-source/Common/Player.cs": "e96ddc2bb91a1d310f847ff51c93966d119ac3045db9cd191455fbeda3f983f6",
+    ".tools/source-packages/current/official-code/common-source/Common/BlackboardDataWrap.cs": "d3f2cda3a8a9063d4c1e1a5b6336eb452884f84cb3c64cdfc53c1a1954688e8e",
+    ".tools/source-packages/current/official-code/common-source/Common/BlackboardDataKeyGetItem.cs": "cc832d678ec3903f50ffdcfeeb9e495ed9974789ec279f813c422a4e09709e96",
+    ".tools/source-packages/current/official-code/common-source/Common/BlackboardDataKeyCostItem.cs": "ebc543478a5560f2f1f16c9a564c1a4c7bd65659b61703739da7adbb30ffbc1c",
+    ".tools/source-packages/current/official-code/common-source/Common/TreasureInfo.cs": "32db4cddd07db08cabf2182a7505ee4c98fe42a2fcf0d225372ea94e91cf47a2",
+    ".tools/source-packages/current/official-code/common-source/MsgPlayerTreasureHitcoutUpdate.cs": "bf326a0e23105ffed78e01d262a9dd31e4aa9bc15dd54572fdad71b15491ac26",
+    ".tools/source-packages/current/official-code/client-source/TreasureDummyPropProvider.cs": "96cf89e6ef4ad3dfee582ce3697f95d63581c4dc4702666837edaae42927d424",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "scripts/record_treasure_task_progress.py": "981974f28d7dbd55cea81e290ac5f236e302b3acc0be5544abd29ee06c18ad54",
+    "assets/reference/treasure-task-queries-source-manifest.json": "b548e4b2250379ac3463980369241d9301b3c6817a18c14fc69565871977d6d7",
+    "scripts/fixtures/treasure_task_counters_validation.cs": "1ff5cb34e6cfe91e12ecd3330b274a6459525b7f192550be13af93d45a3cfa6e",
+    "scripts/test_treasure_tasks.ps1": "4f1433c3b0ab6e3e37cd59ecb8f9a63a41969e21bbf191dc648a5d79b703f8cd"
+  },
+  "runtime_lf_sha256": {
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineCumulativeCounters.cs": "d8b2cc7b7bd868cba33747b5e4f1931cca2d561683540b5b09ff5a3a41cf9d0c",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureTaskProgress.cs": "f4353ae7a4b5e6fe5913d0df82374431e0b85459f005c4b18319b0361360d83b",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineCharacterPropertyProgress.cs": "6ec1ae0f10a4f22563185931ab9bb38c19b0c4f2d6b2c06e9580c8a48d876d18",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineInventoryOperations.cs": "d76e1c1c01f6268a5612d901183b249d9523fa6e97ea883a23d28e1554b6496f",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineMainlineProgressSession.cs": "44ccc91f21a67652210ffb55f5a4d6dad2436a74bae59aac407cf88459eb39e9",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineFruitTreeService.cs": "4b66283cf478e335ece46b7fc78e2d27a6e4d16d4fc1da97147cfe2d7c8d7f25"
+  },
+  "offline_policy": "Confirmed full-history producer records: synchronize on acquisition and in each successful cloned save transaction; save failures and request replays cannot duplicate progress.",
+  "producers": [
+    "Existing full fruit-tree TotalCollected is queried directly, including historical saves.",
+    "Shared inventory grants and costs record original category/ParamsKey identities. Explicit source APIs preserve source-filtered queries; no event-ID or net-balance inference."
+  ],
+  "remaining": "Other producers, direct inventory mutations, formal workbench owner and rendered task updates still require integration and gameplay verification."
+}

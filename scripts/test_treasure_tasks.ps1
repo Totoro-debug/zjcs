@@ -1,6 +1,7 @@
 param(
     [Parameter(Mandatory)][string]$SourceWork,
     [Parameter(Mandatory)][string]$ProjectPath,
+    [switch]$Counters,
     [string]$Editor='D:/Tool/Unity/Editor/Unity.exe'
 )
 $ErrorActionPreference='Stop'
@@ -17,6 +18,10 @@ if (@(Get-CimInstance Win32_Process -Filter "Name='Unity.exe'" | Where-Object {
 }).Count) { throw 'Do not stage into a running source project.' }
 python (Join-Path $PSScriptRoot 'prepare_treasure_task_queries.py') --check
 if ($LASTEXITCODE -ne 0) { throw 'Original task query source verification failed.' }
+if($Counters) {
+    python (Join-Path $PSScriptRoot 'record_treasure_task_progress.py') --check
+    if($LASTEXITCODE -ne 0){throw 'Task transaction source verification failed.'}
+}
 python (Join-Path $PSScriptRoot 'prepare_treasure_task_reference.py') --work $work
 if ($LASTEXITCODE -ne 0) { throw 'Original task reference preparation failed.' }
 $inputs=@{}
@@ -36,16 +41,29 @@ $fixture=Join-Path $project 'Assets/Editor/TreasureTasksValidation'
 [void](New-Item -ItemType Directory -Path $fixture -Force)
 Copy-Item -LiteralPath (Join-Path $work 'OriginalTreasureTaskQueries.cs') -Destination $fixture -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/treasure_tasks_validation.cs') -Destination (Join-Path $fixture 'TreasureTasksValidation.cs') -Force
-@{name='Zjcs.Validation.TreasureTasks';includePlatforms=@('Editor');references=@('Zjcs.Official.TreasureCultivation','Zjcs.Offline.Progression','Unity.Newtonsoft.Json')} |
+$references=@('Zjcs.Official.TreasureCultivation','Zjcs.Offline.Progression','Unity.Newtonsoft.Json')
+if($Counters) {
+    foreach($name in @('OfflineCumulativeCounters','OfflineTreasureTaskProgress','OfflineCharacterPropertyProgress','OfflineMainlineProgressSession','OfflineInventoryOperations')) {
+        $relative='unity/Assets/Game/Runtime/Offline/Progression/'+$name+'.cs'
+        Copy-Item -LiteralPath (Join-Path $repository $relative) -Destination (Join-Path $project $relative.Substring(6)) -Force
+        $inputs[$relative]=(Get-FileHash -LiteralPath (Join-Path $repository $relative)).Hash.ToLowerInvariant()
+    }
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/treasure_task_counters_validation.cs') -Destination (Join-Path $fixture 'TreasureTaskCountersValidation.cs') -Force
+    $references+=@('Zjcs.Offline.CharacterCreation','Zjcs.Offline.State')
+} elseif(Test-Path -LiteralPath (Join-Path $fixture 'TreasureTaskCountersValidation.cs')) {
+    Remove-Item -LiteralPath (Join-Path $fixture 'TreasureTaskCountersValidation.cs')
+}
+@{name='Zjcs.Validation.TreasureTasks';includePlatforms=@('Editor');references=$references} |
     ConvertTo-Json | Set-Content -LiteralPath (Join-Path $fixture 'TreasureTasksValidation.asmdef') -Encoding utf8
 $inputs | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $work 'task-query-staged-source.json') -Encoding utf8
 $previous=$env:ZJCS_TREASURE_TASKS_OUTPUT
 try {
     $env:ZJCS_TREASURE_TASKS_OUTPUT=$work
     $log=Join-Path $work ('treasure-tasks-'+[guid]::NewGuid().ToString('N')+'.log')
+    $entry=if($Counters){'Zjcs.Validation.TreasureTasks.TreasureTaskCountersValidation.Run'}else{'Zjcs.Validation.TreasureTasks.TreasureTasksValidation.Run'}
     $process=Start-UnityOnInternalDisplay -Editor $Editor -ArgumentList @(
         '-batchmode','-nographics','-muteAudio','-job-worker-count','2','-gc-helper-count','2',
-        '-projectPath',('"'+$project+'"'),'-executeMethod','Zjcs.Validation.TreasureTasks.TreasureTasksValidation.Run','-logFile',('"'+$log+'"'))
+        '-projectPath',('"'+$project+'"'),'-executeMethod',$entry,'-logFile',('"'+$log+'"'))
     $process.PriorityClass='BelowNormal'
     Write-Output "Treasure tasks PID=$($process.Id): $log"
     $deadline=[DateTime]::UtcNow.AddMinutes(15)
