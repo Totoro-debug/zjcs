@@ -11,6 +11,8 @@ EXPORT_RECEIPT = ROOT / "assets/reference/official-map/map14-native-entity-expor
 EXPORT_ROOT = ROOT / ".tools/map14-entity-native-cache-871_156598/restored"
 PACKAGED_ROOT = ROOT / "unity/Assets/Official/World/Map/14/NativeEntityPrefabs"
 CURRENT_FIELDS = ROOT / "assets/reference/official-map/current-map14-entity-component-fields-source-manifest.json"
+CURRENT_LOCK_FIELDS = ROOT / "assets/reference/official-map/current-map14-lock-component-fields-source-manifest.json"
+CURRENT_REINDEXED_VIEWS = ROOT / "assets/reference/official-map/current-map14-reindexed-view-fields-source-manifest.json"
 
 
 def main(require_cache=False):
@@ -26,13 +28,20 @@ def main(require_cache=False):
     }
     assert len(exported) >= len(prefabs)
     current = {}
-    if CURRENT_FIELDS.exists():
+    for current_receipt in (CURRENT_FIELDS, CURRENT_LOCK_FIELDS, CURRENT_REINDEXED_VIEWS):
+        if not current_receipt.exists():
+            continue
         from official_source import OfficialSource
         active = OfficialSource()
-        replacement = json.loads(CURRENT_FIELDS.read_bytes())
+        replacement = json.loads(current_receipt.read_bytes())
         assert replacement['manifest'] == active.version and replacement['apk_sha256'] == active.apk_sha256
-        current = {row['path']: row for row in replacement['outputs']}
-        assert len(current) == len(replacement['outputs'])
+        selected = {row['path']: row for row in replacement['outputs']}
+        assert len(selected) == len(replacement['outputs']) and not current.keys() & selected.keys()
+        if replacement.get('validation_required'):
+            validation = replacement['validation']['result']
+            assert validation['completed'] and validation['map_entry_passed'] and validation['map_restore_passed']
+            assert validation['outputs'] == {path: row['sha256'] for path, row in selected.items()}
+        current.update(selected)
     for entry in prefabs:
         relative = Path(entry["path"].replace("Assets/Prefabs/", "", 1))
         export_input = Path(".tools/map14-entity-native-cache-871_156598/export/ExportedProject") / entry["path"]

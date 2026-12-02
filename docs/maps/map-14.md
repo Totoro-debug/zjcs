@@ -30,6 +30,8 @@
 
 整包引用表变化但实体数据未变化的既有 prefab，按[实际引用补充绑定](../../assets/reference/official-map/current-map14-used-reference-prefab-graphs-source-manifest.json)及[恢复历史输入后的补充绑定](../../assets/reference/official-map/current-map14-recovered-reference-prefab-graphs-source-manifest.json)逐字段核对当前 CAB 与对象编号；未用表项增补不触发资源改写，实际播放对象变化另行处理。[引用编号重排绑定](../../assets/reference/official-map/current-map14-reindexed-entity-prefab-graphs-source-manifest.json)另行核对完整内置与托管字段，仅将引用编号还原为实际 CAB／对象编号。
 
+整包引用编号重排且视图数据变化的已有 prefab，按[当前视图驱动字段来源](../../assets/reference/official-map/current-map14-reindexed-view-fields-source-manifest.json)替换完整驱动记录；其他组件的完整数据与实际对象引用保持一致。实际播放对象发生变化的记录另行迁移，保留既有布局与资源身份。
+
 ## 自定义实现
 
 - 剧情交物成功保存后才记次数，失败回滚，重复凭证不重复扣除。

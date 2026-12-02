@@ -395,248 +395,183 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
+  m_EditorHideFlags: 0
+  m_EditorClassIdentifier:
   m_GameObject: {fileID: 1709254077376921}
   m_Enabled: 1
-  m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ba7f5330c3ed630e2f31d8535cea8c98, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: ''
   mECViews:
-  - rid: 6993618048258933596
-  - rid: 6993618048258933597
-  - rid: 6993618048258933672
-  - rid: 6993618050929131942
-  - rid: 7749467058675122569
-  - rid: 7749467100143419712
-  - rid: 7749467445138030686
-  - rid: 3508806065020207152
-  - rid: 3508806065020207250
-  - rid: 3508806065020207252
-  - rid: 6776149817751240708
-  - rid: 6776150089182740595
-  - rid: 6776150106158137369
+  - {rid: 6993618048258933596}
+  - {rid: 6993618048258933597}
+  - {rid: 6993618048258933672}
+  - {rid: 6993618050929131942}
+  - {rid: 7749467058675122569}
+  - {rid: 7749467100143419712}
+  - {rid: 7749467445138030686}
+  - {rid: 3508806065020207152}
+  - {rid: 3508806065020207250}
+  - {rid: 3508806065020207252}
+  - {rid: 6776149817751240708}
+  - {rid: 6776150089182740595}
+  - {rid: 6776150106158137369}
   references:
     version: 2
     RefIds:
     - rid: -2
-      type:
-        class:
-        ns:
-        asm:
+      type: {class: '', ns: '', asm: ''}
     - rid: 3508806065020207152
-      type:
-        class: ECTipdotLinkerView
-        ns:
-        asm: Assembly-CSharp
+      type: {class: ECTipdotLinkerView, ns: '', asm: Assembly-CSharp}
       data:
         mTipdotLinker: {fileID: 114045458335737618}
-        mTipdotLinkerPrefabGuidProxy:
-          mAssetGuid:
+        mTipdotLinkerPrefabGuidProxy: {mAssetGuid: ''}
         mLoadedPrefabSlot: {fileID: 0}
     - rid: 3508806065020207250
-      type:
-        class: ECTransformView
-        ns:
-        asm: Assembly-CSharp
-      data:
-        mSetZ: 0
+      type: {class: ECTransformView, ns: '', asm: Assembly-CSharp}
+      data: {mSetZ: 0}
     - rid: 3508806065020207252
-      type:
-        class: ECTransformLockerView
-        ns:
-        asm: Assembly-CSharp
+      type: {class: ECTransformLockerView, ns: '', asm: Assembly-CSharp}
       data:
         mLockTransform: {fileID: 224694121525821480}
     - rid: 4334974448666148886
-      type:
-        class: ECWorldStageInteractionOperationOnlyStory
-        ns:
-        asm: Assembly-CSharp
+      type: {class: ECWorldStageInteractionOperationOnlyStory, ns: '', asm: Assembly-CSharp}
       data:
         mNpcTalkScenario: 1
         StoryEndOperation:
-          InteractionOperation:
-            rid: -2
+          InteractionOperation: {rid: -2}
     - rid: 6776149817751240708
-      type:
-        class: ECSpineShallowEffectStaticView
-        ns:
-        asm: Assembly-CSharp
+      type: {class: ECSpineShallowEffectStaticView, ns: '', asm: Assembly-CSharp}
       data:
         mTargetTransform: {fileID: 0}
         mMonsterLoader: {fileID: 0}
         mAppearanceRendererLite: {fileID: 0}
+        mAutoTransform: 0
     - rid: 6776149951982338061
-      type:
-        class: ECWorldStageCfgConditionProvider
-        ns:
-        asm: Assembly-CSharp
+      type: {class: ECWorldStageCfgConditionProvider, ns: '', asm: Assembly-CSharp}
       data:
         mConditionStateCfgsList:
         - Configs:
           - MapEntityBehMatchId: 15814642
             StageStateCfg:
-              myUIName:
+              myUIName: ''
               myStartPlayable: {fileID: 0}
               myLoopPlayable: {fileID: 1709254077376921, guid: 9e3eb386650a1fa47b46bf9b831195f7, type: 2}
               InteractionOperation:
-                InteractionOperation:
-                  rid: 6776149956049502413
+                InteractionOperation: {rid: 6776149956049502413}
           - MapEntityBehMatchId: 5814642
             StageStateCfg:
-              myUIName:
+              myUIName: ''
               myStartPlayable: {fileID: 0}
               myLoopPlayable: {fileID: 0}
               InteractionOperation:
-                InteractionOperation:
-                  rid: 6776150089182740572
+                InteractionOperation: {rid: 6776150089182740572}
           - MapEntityBehMatchId: 58141652
             StageStateCfg:
-              myUIName:
+              myUIName: ''
               myStartPlayable: {fileID: 0}
               myLoopPlayable: {fileID: 0}
               InteractionOperation:
-                InteractionOperation:
-                  rid: 6776149956049502407
+                InteractionOperation: {rid: 6776149956049502407}
           - MapEntityBehMatchId: 53142203
             StageStateCfg:
-              myUIName:
+              myUIName: ''
               myStartPlayable: {fileID: 0}
               myLoopPlayable: {fileID: 0}
               InteractionOperation:
-                InteractionOperation:
-                  rid: 6776149956049502408
+                InteractionOperation: {rid: 6776149956049502408}
           - MapEntityBehMatchId: 58145743
             StageStateCfg:
-              myUIName:
+              myUIName: ''
               myStartPlayable: {fileID: 0}
               myLoopPlayable: {fileID: 0}
               InteractionOperation:
-                InteractionOperation:
-                  rid: 6776149956049502409
+                InteractionOperation: {rid: 6776149956049502409}
           - MapEntityBehMatchId: 58147417
             StageStateCfg:
-              myUIName:
+              myUIName: ''
               myStartPlayable: {fileID: 0}
               myLoopPlayable: {fileID: 0}
               InteractionOperation:
-                InteractionOperation:
-                  rid: 6776149956049502410
+                InteractionOperation: {rid: 6776149956049502410}
           - MapEntityBehMatchId: 58148447
             StageStateCfg:
-              myUIName:
+              myUIName: ''
               myStartPlayable: {fileID: 0}
               myLoopPlayable: {fileID: 0}
               InteractionOperation:
-                InteractionOperation:
-                  rid: 6776149956049502411
+                InteractionOperation: {rid: 6776149956049502411}
           - MapEntityBehMatchId: 258149733
             StageStateCfg:
-              myUIName:
+              myUIName: ''
               myStartPlayable: {fileID: 0}
               myLoopPlayable: {fileID: 1709254077376921, guid: 48188135489a9a5459c24a0b475740b6, type: 2}
               InteractionOperation:
-                InteractionOperation:
-                  rid: 6776149956049502413
+                InteractionOperation: {rid: 6776149956049502413}
           - MapEntityBehMatchId: 158149733
             StageStateCfg:
-              myUIName:
+              myUIName: ''
               myStartPlayable: {fileID: 0}
               myLoopPlayable: {fileID: 1709254077376921, guid: a67c4b5385b632e43bf3340aeb664123, type: 2}
               InteractionOperation:
-                InteractionOperation:
-                  rid: 6776149956049502413
+                InteractionOperation: {rid: 6776149956049502413}
           - MapEntityBehMatchId: 58149733
             StageStateCfg:
-              myUIName:
+              myUIName: ''
               myStartPlayable: {fileID: 0}
               myLoopPlayable: {fileID: 0}
               InteractionOperation:
-                InteractionOperation:
-                  rid: 4334974448666148886
+                InteractionOperation: {rid: 4334974448666148886}
           - MapEntityBehMatchId: -1
             StageStateCfg:
-              myUIName:
+              myUIName: ''
               myStartPlayable: {fileID: 0}
               myLoopPlayable: {fileID: 0}
               InteractionOperation:
-                InteractionOperation:
-                  rid: 6776149956049502413
+                InteractionOperation: {rid: 6776149956049502413}
     - rid: 6776149956049502407
-      type:
-        class: ECWorldStageInteractionOperationOnlyStory
-        ns:
-        asm: Assembly-CSharp
+      type: {class: ECWorldStageInteractionOperationOnlyStory, ns: '', asm: Assembly-CSharp}
       data:
         mNpcTalkScenario: 1
         StoryEndOperation:
-          InteractionOperation:
-            rid: -2
+          InteractionOperation: {rid: -2}
     - rid: 6776149956049502408
-      type:
-        class: ECWorldStageInteractionOperationOnlyStory
-        ns:
-        asm: Assembly-CSharp
+      type: {class: ECWorldStageInteractionOperationOnlyStory, ns: '', asm: Assembly-CSharp}
       data:
         mNpcTalkScenario: 1
         StoryEndOperation:
-          InteractionOperation:
-            rid: -2
+          InteractionOperation: {rid: -2}
     - rid: 6776149956049502409
-      type:
-        class: ECWorldStageInteractionOperationOnlyStory
-        ns:
-        asm: Assembly-CSharp
+      type: {class: ECWorldStageInteractionOperationOnlyStory, ns: '', asm: Assembly-CSharp}
       data:
         mNpcTalkScenario: 1
         StoryEndOperation:
-          InteractionOperation:
-            rid: -2
+          InteractionOperation: {rid: -2}
     - rid: 6776149956049502410
-      type:
-        class: ECWorldStageInteractionOperationOnlyStory
-        ns:
-        asm: Assembly-CSharp
+      type: {class: ECWorldStageInteractionOperationOnlyStory, ns: '', asm: Assembly-CSharp}
       data:
         mNpcTalkScenario: 1
         StoryEndOperation:
-          InteractionOperation:
-            rid: -2
+          InteractionOperation: {rid: -2}
     - rid: 6776149956049502411
-      type:
-        class: ECWorldStageInteractionOperationOnlyStory
-        ns:
-        asm: Assembly-CSharp
+      type: {class: ECWorldStageInteractionOperationOnlyStory, ns: '', asm: Assembly-CSharp}
       data:
         mNpcTalkScenario: 1
         StoryEndOperation:
-          InteractionOperation:
-            rid: -2
+          InteractionOperation: {rid: -2}
     - rid: 6776149956049502413
-      type:
-        class: ECWorldStageInteractionOperationOnlyStory
-        ns:
-        asm: Assembly-CSharp
+      type: {class: ECWorldStageInteractionOperationOnlyStory, ns: '', asm: Assembly-CSharp}
       data:
         mNpcTalkScenario: 1
         StoryEndOperation:
-          InteractionOperation:
-            rid: -2
+          InteractionOperation: {rid: -2}
     - rid: 6776150089182740572
-      type:
-        class: ECWorldStageInteractionOperationOnlyStory
-        ns:
-        asm: Assembly-CSharp
+      type: {class: ECWorldStageInteractionOperationOnlyStory, ns: '', asm: Assembly-CSharp}
       data:
         mNpcTalkScenario: 6
         StoryEndOperation:
-          InteractionOperation:
-            rid: -2
+          InteractionOperation: {rid: -2}
     - rid: 6776150089182740595
-      type:
-        class: ECEntityLockView
-        ns:
-        asm: Assembly-CSharp
+      type: {class: ECEntityLockView, ns: '', asm: Assembly-CSharp}
       data:
         mLockEffect: {fileID: 0}
         mEffectSlot: {fileID: 0}
@@ -644,17 +579,11 @@ MonoBehaviour:
           mStateConfigs: []
           mOwner: {fileID: 1709254077376921}
     - rid: 6776150106158137369
-      type:
-        class: ECMeshMaterialPropertyView
-        ns:
-        asm: Assembly-CSharp
+      type: {class: ECMeshMaterialPropertyView, ns: '', asm: Assembly-CSharp}
       data:
         mAppearanceTarget: {fileID: 1703437598541787}
     - rid: 6993618048258933596
-      type:
-        class: ECAttachAgentView
-        ns:
-        asm: Assembly-CSharp
+      type: {class: ECAttachAgentView, ns: '', asm: Assembly-CSharp}
       data:
         Configs:
           Values:
@@ -681,10 +610,7 @@ MonoBehaviour:
           - BoneName: HeadPoint
             Bone: {fileID: 4026196548002408}
     - rid: 6993618048258933597
-      type:
-        class: ECWorldStageView
-        ns:
-        asm: Assembly-CSharp
+      type: {class: ECWorldStageView, ns: '', asm: Assembly-CSharp}
       data:
         EntityIcon: {fileID: 0}
         mCanInteractAfterMove: 1
@@ -692,62 +618,39 @@ MonoBehaviour:
           mStateConfigs: []
           mOwner: {fileID: 1709254077376921}
         mWorldStageCfgProviderData:
-          ECWorldStageCfgProvider:
-            rid: 6776149951982338061
+          ECWorldStageCfgProvider: {rid: 6776149951982338061}
     - rid: 6993618048258933672
-      type:
-        class: ECGridTransformView
-        ns:
-        asm: Assembly-CSharp
+      type: {class: ECGridTransformView, ns: '', asm: Assembly-CSharp}
       data:
         mUpdatePosImmediately: 1
         mSetZ: 1
-        mOffsetZ: 0
-        mOffsetZPerX: 0.001
+        mOffsetZ: 0.0
+        mOffsetZPerX: 0.0010000000474974513
         mFlipTransform: {fileID: 0}
         mClientOverrideEntityDimensionBounds: []
     - rid: 6993618050929131942
-      type:
-        class: ECAnimatorView
-        ns:
-        asm: Assembly-CSharp
+      type: {class: ECAnimatorView, ns: '', asm: Assembly-CSharp}
       data:
         mAnimator: {fileID: 95711914853252429}
     - rid: 7749467058675122569
-      type:
-        class: ECClientVisibilityView
-        ns:
-        asm: Assembly-CSharp
+      type: {class: ECClientVisibilityView, ns: '', asm: Assembly-CSharp}
       data: {}
     - rid: 7749467100143419712
-      type:
-        class: ECPlayableSupporterView
-        ns:
-        asm: Assembly-CSharp
+      type: {class: ECPlayableSupporterView, ns: '', asm: Assembly-CSharp}
       data:
         mIsIgnoreFadeOut: 0
         mAppearPlayable: {fileID: 0}
         mLoopPlayable: {fileID: 0}
         mECPlayableHandlers:
-        - Handler:
-            rid: 7749467110574129292
+        - Handler: {rid: 7749467110574129292}
     - rid: 7749467110574129292
-      type:
-        class: ECPlayableWorldStageHandler
-        ns:
-        asm: Assembly-CSharp
-      data:
-        mIsNotCutOffInStartPlayable: 0
+      type: {class: ECPlayableWorldStageHandler, ns: '', asm: Assembly-CSharp}
+      data: {mIsNotCutOffInStartPlayable: 0}
     - rid: 7749467445138030686
-      type:
-        class: ECEntityOverrideGroundTypeByVisibility
-        ns:
-        asm: Assembly-CSharp
+      type: {class: ECEntityOverrideGroundTypeByVisibility, ns: '', asm: Assembly-CSharp}
       data:
         mIsShowComponentBodyPosInfos:
-        - Pos:
-            X: 0
-            Y: 0
+        - Pos: {X: 0, Y: 0}
           GroundType: 1
           IgnoreClick: 0
           OverrideGroundType: 1
