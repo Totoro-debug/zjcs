@@ -79,7 +79,9 @@ namespace Zjcs.Official.HomeDelegateTaskDetailUI
             var info = Services.NpcInfo(id);
             for (int i = mModelSlot.childCount - 1; i >= 0; i--)
                 Destroy(mModelSlot.GetChild(i).gameObject);
-            modelHandles.Add(Services.InstantiateNpcFigure(id, mModelSlot));
+            var operation = modelHandles.Add(Services.LoadNpcFigure(id));
+            var model = Services.InstantiateNpcFigure(operation.Result, mModelSlot);
+            Services.InitializeNpcFigureAnimation(model, id);
             var npc = Services.Friendship.Player.GetNpcByClassId(id);
             bool hasMet = npc != null;
             mFriendshipContentSlot.SetActive(hasMet);

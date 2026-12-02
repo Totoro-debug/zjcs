@@ -18,7 +18,9 @@
 
 [委托完成费用控件](../../assets/reference/home-task-cost-runtime-source-manifest.json)已按固定来源迁移并通过 Unity 导入与编译，保留免费次数、委托卷轴足够／不足三个分支及库存事件生命周期，费用显示复用原生通用控件。实际每日次数、库存及提交事务仍由任务宿主接入，不能据此标记委托功能完成。
 
-[委托详情控制器](../../assets/reference/home-delegate-task-detail-runtime-source-manifest.json)及[原生层级与静态资源](../../assets/reference/home-delegate-task-detail-native-source-manifest.json)已按固定来源迁移，并通过 Unity 导入、对象身份和组件引用核验，保留状态判定顺序、好感度预览、奖励展示及提交成功后关闭的回调，复用正式任务目标和同伴好感度控件。同伴模型、真实任务事务及正式入口仍待接入运行验证，详情功能尚未完成。
+[委托详情控制器](../../assets/reference/home-delegate-task-detail-runtime-source-manifest.json)及[原生层级与静态资源](../../assets/reference/home-delegate-task-detail-native-source-manifest.json)已按固定来源迁移，并通过 Unity 导入、对象身份和组件引用核验，保留状态判定顺序、好感度预览、奖励展示及提交成功后关闭的回调，复用正式任务目标和同伴好感度控件。
+
+详情窗口的共用弹窗接入与未结识发布者分支交互已完成 Unity 运行验证，包含五种原生状态、按钮点击、成功回调后关闭、遮罩返回与重复打开。NPC 模型复用正式同伴的加载、原始缩放和初始动画实现，先保留资源句柄再实例化；背景图资源限定在所属窗口，关闭后释放模型、图标、资源句柄及事件订阅。上述状态与请求使用受控测试数据，真实任务交付、好感结算、正式入口及 Windows Player 验证仍未完成，不能据此标记委托功能完成。
 
 ## 委托任务规则原文
 
