@@ -23,6 +23,7 @@ namespace Zjcs.Offline.TreasureUI
         readonly List<Entry> entries = new List<Entry>();
         bool disposed;
         public int Count => entries.Count;
+        public event Action Changed;
 
         public OfflineTreasureWindowGroup(MonoBehaviour host, OfflineHomeCurrencyWindows windows,
             Func<OfflineTreasureDetailWindowView, OfflineTreasureDetailWindowContext> detail,
@@ -100,6 +101,7 @@ namespace Zjcs.Offline.TreasureUI
             if (!entries.Remove(entry)) return;
             entry.Unsubscribe();
             if (entry.View) UnityEngine.Object.Destroy(entry.View);
+            Changed?.Invoke();
         }
         public void CloseAll()
         {

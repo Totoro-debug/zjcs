@@ -50,6 +50,7 @@ namespace Zjcs.Offline.TreasureUI
         public TreasurePanelTreasureContent Collection=>content?content.GetComponent<TreasurePanelTreasureContent>():null;
         public WorldPopupWindow Window=>content?content.GetComponent<WorldPopupWindow>():null;
         public GameObject Content=>content;
+        public event Action Released;
 
         public void Open(OfflineTreasureWindowContext value,TreasureTabType? initialTab=null,TreasureTabCatalog? catalog=null)
         {
@@ -132,6 +133,7 @@ namespace Zjcs.Offline.TreasureUI
             factory?.Dispose();factory=null;
             if(scope)Destroy(scope);scope=null;
             assets=null;context=null;
+            Released?.Invoke();
         }
         private void OnDestroy(){Close();}
     }

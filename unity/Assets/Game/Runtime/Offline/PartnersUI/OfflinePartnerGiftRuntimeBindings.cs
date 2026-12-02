@@ -28,6 +28,7 @@ namespace Zjcs.Offline.PartnersUI
         private readonly SafeAction tipInitialized = new SafeAction();
         private readonly SafeAction tipPreClear = new SafeAction();
         private readonly ItemIconAttachmentManager attachments;
+        public ItemIconAttachmentManager AttachmentManager => attachments;
         private readonly MainPlayerProxy player;
         public OfflinePartnerGiftRuntimeBindings(OfflineMainlineProgressSession session,
             OfficialPartnerCatalog catalog, OfficialPartnerGiftPageAssetCatalog assets,

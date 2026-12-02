@@ -160,6 +160,9 @@ public static partial class TreasureDetailNativeValidation
         home=HomeFeatureRuntime.BeginWithNativePointer(slot,saveRoot,null,new Pointer());home.TutorialAutoStartEnabled=false;
         for(int i=0;i<12;i++)yield return null;
         profile=home.Profile;
+        if(Environment.GetEnvironmentVariable("ZJCS_HOME_TREASURE_WORKBENCH")=="1") {
+            yield return CheckWorkbench(profiles,slot,ordinary);if(home)home.Close();home=null;yield return null;yield break;
+        }
         if(Environment.GetEnvironmentVariable("ZJCS_HOME_TREASURE_SOURCES")=="1") {
             yield return CheckSceneSourceBindings(profiles,slot,saveRoot);home.Close();home=null;yield return null;yield break;
         }
@@ -292,7 +295,8 @@ public static partial class TreasureDetailNativeValidation
     private static void Finish(Exception error)
     {
         SessionState.SetBool(Active,false);Application.logMessageReceived-=Log;
-        if(home)home.Close();home=null;fonts?.Dispose();fonts=null;
+        try { if(home)home.Close(); } catch(Exception cleanup) { error=error==null?cleanup:new AggregateException(error,cleanup); }
+        home=null;fonts?.Dispose();fonts=null;
         if(error==null){File.WriteAllText(Path.Combine(Work,"result.json"),"{\"success\":true,\"checks\":"+checks+"}");Debug.Log("TREASURE_DETAIL_NATIVE_PASSED: "+checks);}
         else Debug.LogException(error);EditorApplication.Exit(error==null?0:1);
     }

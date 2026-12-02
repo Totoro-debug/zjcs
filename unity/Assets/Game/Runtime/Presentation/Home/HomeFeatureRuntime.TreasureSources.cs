@@ -14,6 +14,7 @@ namespace Zjcs.Presentation.Home
 {
     public sealed partial class HomeFeatureRuntime
     {
+        internal Zjcs.Offline.PartnersUI.OfflinePartnerLocalizationService HomeLocalization { get; private set; }
         internal Zjcs.Official.HomeHudUI.IHomePlayerUiServices TreasureWindowPlayer => storage;
         internal int TreasureCurrentSeason
         {

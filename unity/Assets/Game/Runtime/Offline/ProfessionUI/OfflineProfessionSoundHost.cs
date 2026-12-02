@@ -64,7 +64,7 @@ namespace Zjcs.Offline.ProfessionUI
         public void SetScalingFactor(GameObject emitter, float factor) { RequiredObject(emitter).ScalingFactor = factor; }
         public void UnregisterGameObject(GameObject emitter) { objects.Remove(emitter.GetInstanceID()); }
 
-        public void Bind(OfflineProfessionAudioCatalog catalog)
+        public void Bind(OfflineProfessionAudioCatalog catalog, bool installAsGlobal = true)
         {
             if (bound) throw new InvalidOperationException("Profession sound host is already bound.");
             if (catalog == null || catalog.Events == null) throw new ArgumentNullException(nameof(catalog));
@@ -79,7 +79,7 @@ namespace Zjcs.Offline.ProfessionUI
                 events.Add(entry.EventId, entry);
             }
             previous = OfficialWwiseEvent.Host;
-            OfficialWwiseEvent.Host = this;
+            if (installAsGlobal) OfficialWwiseEvent.Host = this;
             bound = true;
         }
         public uint PostEvent(uint eventId, GameObject emitter)

@@ -14,6 +14,9 @@ namespace Zjcs.Offline.ProfessionUI
         readonly Func<GameObject, Transform, EUIInstantiateFlag, GameObject> instantiate;
         readonly Action<IProfessionItemData, IWindowOperator, long, Action<GameObject>> popupData;
         readonly Action<IProfessionItemInfo, IWindowOperator, long, Action<GameObject>> popupInfo;
+        public Action<GameObject, bool> Gray { get; set; }
+        public Func<int, IReadOnlyList<IProfessionItemSource>> SourceData { get; set; }
+        public Func<int, string> ItemNameKey { get; set; }
         public ItemIconConfig Config { get; }
         public IProfessionItemPlayer Player { get; }
         public UnityEngine.Object GrayConfig => common.GrayConfig;
@@ -37,12 +40,15 @@ namespace Zjcs.Offline.ProfessionUI
             ?? throw new InvalidOperationException("Original scene item definition is absent: " + itemId);
         public object Compact(long count) => common.Compact(count);
         public object CultureText(string key) => common.CultureText(key);
-        public string GetItemNameKey(int itemId) => common.GetItemNameKey(itemId);
+        public string GetItemNameKey(int itemId) => ItemNameKey != null ? ItemNameKey(itemId) : common.GetItemNameKey(itemId);
         public bool TryGetSourceData(int itemId, out IReadOnlyList<IProfessionItemSource> sources)
-            => common.TryGetSourceData(itemId, out sources);
+        {
+            if (SourceData == null) return common.TryGetSourceData(itemId, out sources);
+            sources = SourceData(itemId); return sources != null;
+        }
         public bool CanMerge(int itemId, bool recursion) => common.CanMerge(itemId, recursion);
         public object GetLocationInfos(int itemId) => common.GetLocationInfos(itemId);
-        public void SetUIGray(UnityEngine.Object config, GameObject target, bool gray) => common.SetUIGray(config, target, gray);
+        public void SetUIGray(UnityEngine.Object config, GameObject target, bool gray) { if (Gray != null) Gray(target, gray); else common.SetUIGray(config, target, gray); }
         public void SetSoundSwitch(ProfessionItemSoundSwitch value, GameObject emitter) => common.SetSoundSwitch(value, emitter);
         public GameObject Instantiate(GameObject prefab, Transform parent, EUIInstantiateFlag flag = EUIInstantiateFlag.All)
             => instantiate(prefab, parent, flag);

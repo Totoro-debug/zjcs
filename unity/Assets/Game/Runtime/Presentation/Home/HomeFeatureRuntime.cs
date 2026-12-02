@@ -779,6 +779,7 @@ namespace Zjcs.Presentation.Home
                 Zjcs.Official.HomeFastHangUpUI.OfficialHomeFastHangUpAssetCatalog.LoadDefault().texts,
                 Resources.Load<Zjcs.Official.HomePlayerPanelUI.OfficialHomePlayerPanelAssetCatalog>("Home/OfficialHomePlayerPanelAssetCatalog").localizedTexts,
                 Zjcs.Official.HomePlayerInfoUI.OfficialHomePlayerInfoAssetCatalog.LoadDefault().LocalizedTexts);
+            HomeLocalization = localization;
             LanguageManager.Initialize(localization);
             var propertyBindings = new OfflineProfessionPropertyBindings(friendshipAssets.PropertyConfiguration,
                 partnerDetailImages, localization, (owner, path, name, description, control) => { },
@@ -1345,6 +1346,7 @@ namespace Zjcs.Presentation.Home
         private void OpenFurniture(int type)
         {
             if (type == 0) hud.ShowBed();
+            else if (type == 1) hud.ShowTreasure();
             else if (type == 10) hud.ShowCart();
             else if (type == 2) OpenPartnerTab(NpcPanelTabType.NpcList);
             else if (type == 6) hud.ShowMail();

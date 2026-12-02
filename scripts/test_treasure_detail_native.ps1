@@ -5,10 +5,12 @@ param(
     [switch]$Family,
     [switch]$Collection,
     [switch]$SceneSources,
+    [switch]$SceneWorkbench,
     [string]$Editor='D:/Tool/Unity/Editor/Unity.exe',
     [string]$Python='D:/miniconda3/envs/comm/python.exe'
 )
 $ErrorActionPreference='Stop'
+if($SceneWorkbench){$Collection=[switch]::new($true)}
 if($Collection){$Family=[switch]::new($true)}
 if($Family){$Piece=[switch]::new($true)}
 $repository=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
@@ -46,7 +48,7 @@ foreach($name in $receipts){
     foreach($entry in $receipt.outputs.PSObject.Properties){if($entry.Name.StartsWith('unity/')){$wanted[$entry.Name]=$entry.Value}}
 }
 $native=Get-Content -LiteralPath (Join-Path $repository 'assets/reference/treasure-detail-native-source-manifest.json') -Raw|ConvertFrom-Json
-foreach($folder in @('Official/TreasureDetailUI','Official/TreasurePromoteUI','Official/ItemDetailUI','Offline/TreasureUI')){
+foreach($folder in @('Official/TreasureDetailUI','Official/TreasurePromoteUI','Official/ItemDetailUI','Offline/TreasureUI','Official/MainlandUI','Offline/MainlandUI')){
     foreach($file in Get-ChildItem -LiteralPath (Join-Path $repository ('unity/Assets/Game/Runtime/'+$folder)) -File -Recurse){
         $key=$file.FullName.Substring($repository.Length+1).Replace('\','/');$wanted[$key]=(Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
     }
@@ -59,6 +61,17 @@ foreach($file in @('Presentation/Home/OfflineHomeTreasureAssets.cs','Offline/Hom
 }
 foreach($file in @('Official/WorldUI/WorldNativeGradientData.cs','Official/ProfessionUI/ProfessionPlayerPropItem.cs','Official/ProfessionUI/ProfessionImageResourceBridge.cs',
     'Offline/ProfessionUI/OfflineProfessionPropertyScope.cs','Offline/ProfessionUI/OfflineSceneItemIconContext.cs','Offline/Progression/OfflineTreasureTipService.cs','Offline/HomeCurrencyUI/OfflineHomeCurrencyWindows.cs',
+    'Presentation/Home/HomeHudView.NativeMainland.cs',
+    'Presentation/Home/HomeFeatureRuntime.MainlandEntry.cs','Presentation/Home/HomeFeatureRuntime.MainlandState.cs',
+    'Presentation/Home/HomeFeatureRuntime.MainlandStory.cs','Presentation/Home/HomeFeatureRuntime.MainlandTips.cs',
+    'Offline/HomeHudUI/OfflineHomeHudConditions.cs','Official/HomeCamera/UIBloomManager.cs','Official/SkillsUI/FancyScrollView.cs',
+    'Offline/Progression/OfflineTreasureTaskCatalog.cs','Offline/ProfessionUI/OfflineProfessionSoundHost.cs',
+    'Presentation/Home/HomeFeatureRuntime.cs','Presentation/Home/HomeHudView.cs','Presentation/Home/HomeHudView.NativeTreasure.cs',
+    'Offline/PartnersUI/OfflinePartnerLocalizationService.cs','Offline/PartnersUI/OfflinePartnerGiftRuntimeBindings.cs',
+    'Offline/Progression/OfflineCumulativeCounters.cs','Offline/Progression/OfflineTreasureTaskProgress.cs',
+    'Offline/Progression/OfflineCharacterPropertyProgress.cs','Offline/Progression/OfflineInventoryOperations.cs',
+    'Offline/Progression/OfflineMainlineProgressSession.cs','Offline/Progression/OfflineFruitTreeService.cs',
+    'Official/TreasureCultivation/OfficialTreasureTaskQueries.cs',
     'Presentation/Home/HomeFeatureRuntime.NativeStorage.cs','Presentation/Home/HomeFeatureRuntime.TreasureSources.cs','Presentation/Home/Zjcs.Presentation.Home.asmdef',
     'Offline/Progression/OfflineItemSourceCatalog.cs','Offline/Progression/OfflineArenaRewardSeason.cs','Offline/Progression/Zjcs.Offline.Progression.asmdef',
     'Official/ItemSources/ItemSourceRulePorts.cs','Offline/HomeUI/OfflineCurrentHomeFurniture.cs',
@@ -68,6 +81,10 @@ foreach($file in @('Official/WorldUI/WorldNativeGradientData.cs','Official/Profe
         $key='unity/Assets/Game/Runtime/'+$file+$suffix
         $wanted[$key]=(Get-FileHash -LiteralPath (Join-Path $repository $key) -Algorithm SHA256).Hash.ToLowerInvariant()
     }
+}
+foreach($name in @('treasure-task-data.json','treasure-task-data.json.meta')){
+    $key='unity/Assets/Game/Resources/Treasure/'+$name
+    $wanted[$key]=(Get-FileHash -LiteralPath (Join-Path $repository $key) -Algorithm SHA256).Hash.ToLowerInvariant()
 }
 $used=@{}
 foreach($script in $native.selection.scripts){$name=if($script.namespace){$script.namespace+'.'+$script.type}else{$script.type};$used[$name]=$true}
@@ -153,6 +170,7 @@ Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/treasure_piece_native_
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/treasure_family_native_validation.cs') -Destination (Join-Path $fixture 'TreasureFamilyNativeValidation.cs') -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/treasure_gacha_condition_reference.cs') -Destination (Join-Path $fixture 'TreasureGachaConditionReference.cs') -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_treasure_source_runtime_validation.cs') -Destination (Join-Path $fixture 'HomeTreasureSourceRuntimeValidation.cs') -Force
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_treasure_workbench_validation.cs') -Destination (Join-Path $fixture 'HomeTreasureWorkbenchValidation.cs') -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/treasure_collection_native_validation.cs') -Destination (Join-Path $fixture 'TreasureCollectionNativeValidation.cs') -Force
 @{name='TreasureDetailNativeValidation';includePlatforms=@('Editor');references=@(
     'Launch','Zjcs.Editor','Zjcs.Presentation.Home','Zjcs.Offline.Home','Zjcs.Offline.HomeUI',
@@ -170,6 +188,7 @@ $wanted['scripts/fixtures/treasure_detail_native_validation.cs']=(Get-FileHash -
 $wanted['scripts/fixtures/treasure_piece_native_validation.cs']=(Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'fixtures/treasure_piece_native_validation.cs') -Algorithm SHA256).Hash.ToLowerInvariant()
 $wanted['scripts/fixtures/treasure_family_native_validation.cs']=(Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'fixtures/treasure_family_native_validation.cs') -Algorithm SHA256).Hash.ToLowerInvariant()
 $wanted['scripts/fixtures/home_treasure_source_runtime_validation.cs']=(Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_treasure_source_runtime_validation.cs') -Algorithm SHA256).Hash.ToLowerInvariant()
+$wanted['scripts/fixtures/home_treasure_workbench_validation.cs']=(Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_treasure_workbench_validation.cs') -Algorithm SHA256).Hash.ToLowerInvariant()
 $wanted['scripts/fixtures/treasure_collection_native_validation.cs']=(Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'fixtures/treasure_collection_native_validation.cs') -Algorithm SHA256).Hash.ToLowerInvariant()
 $wanted|ConvertTo-Json|Set-Content -LiteralPath (Join-Path $work 'staged-source.json') -Encoding utf8
 . (Join-Path $PSScriptRoot 'unity_internal_display.ps1')
@@ -178,17 +197,22 @@ $oldPiece=$env:ZJCS_TREASURE_PIECE
 $oldFamily=$env:ZJCS_TREASURE_FAMILY
 $oldCollection=$env:ZJCS_TREASURE_COLLECTION
 $oldSceneSources=$env:ZJCS_HOME_TREASURE_SOURCES
+$oldSceneWorkbench=$env:ZJCS_HOME_TREASURE_WORKBENCH
 try{
     $env:ZJCS_TREASURE_DETAIL_PROJECT=$project;$env:ZJCS_TREASURE_DETAIL_OUTPUT=$work;$env:ZJCS_BATTLE_INPUT_AUTOMATION='1'
     $env:ZJCS_TREASURE_PIECE=if($Piece){'1'}else{'0'}
     $env:ZJCS_TREASURE_FAMILY=if($Family){'1'}else{'0'}
     $env:ZJCS_TREASURE_COLLECTION=if($Collection){'1'}else{'0'}
     $env:ZJCS_HOME_TREASURE_SOURCES=if($SceneSources){'1'}else{'0'}
-    $log=Join-Path $work 'unity.log'
+    $env:ZJCS_HOME_TREASURE_WORKBENCH=if($SceneWorkbench){'1'}else{'0'}
+    $log=Join-Path $work ('unity-'+[Guid]::NewGuid().ToString('N')+'.log')
+$log|Set-Content -LiteralPath (Join-Path $work 'current-unity-log.txt') -Encoding utf8
+    $result=Join-Path $work 'result.json'
+    if(Test-Path -LiteralPath $result){Remove-Item -LiteralPath $result}
     $process=Start-UnityOnInternalDisplay -Editor $Editor -ArgumentList @('-muteAudio','-job-worker-count','2','-gc-helper-count','2',
         '-projectPath',('"'+$project+'"'),'-executeMethod','TreasureDetailNativeValidation.Run','-logFile',('"'+$log+'"'))
     $process.PriorityClass='BelowNormal'
-}finally{$env:ZJCS_TREASURE_DETAIL_PROJECT=$oldProject;$env:ZJCS_TREASURE_DETAIL_OUTPUT=$oldOutput;$env:ZJCS_BATTLE_INPUT_AUTOMATION=$oldAutomation;$env:ZJCS_TREASURE_PIECE=$oldPiece;$env:ZJCS_TREASURE_FAMILY=$oldFamily;$env:ZJCS_TREASURE_COLLECTION=$oldCollection;$env:ZJCS_HOME_TREASURE_SOURCES=$oldSceneSources}
+}finally{$env:ZJCS_TREASURE_DETAIL_PROJECT=$oldProject;$env:ZJCS_TREASURE_DETAIL_OUTPUT=$oldOutput;$env:ZJCS_BATTLE_INPUT_AUTOMATION=$oldAutomation;$env:ZJCS_TREASURE_PIECE=$oldPiece;$env:ZJCS_TREASURE_FAMILY=$oldFamily;$env:ZJCS_TREASURE_COLLECTION=$oldCollection;$env:ZJCS_HOME_TREASURE_SOURCES=$oldSceneSources;$env:ZJCS_HOME_TREASURE_WORKBENCH=$oldSceneWorkbench}
 Write-Output ('Treasure detail PID '+$process.Id+', output: '+$work)
 $timer=[Diagnostics.Stopwatch]::StartNew()
 while(-not $process.WaitForExit(10000)){

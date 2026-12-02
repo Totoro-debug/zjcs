@@ -11,6 +11,11 @@ namespace Zjcs.Offline.PartnersUI
         public LanguageType CurrentLanguage => LanguageType.zh_CN;
         public OfflinePartnerLocalizationService(params TextAsset[] documents)
         { foreach (var document in documents ?? Array.Empty<TextAsset>()) Add(document); }
+        public void AddTexts(IEnumerable<KeyValuePair<string,string>> entries)
+        {
+            if (entries == null) throw new ArgumentNullException(nameof(entries));
+            foreach (var entry in entries) values[entry.Key] = entry.Value;
+        }
         public void ReloadData() { }
         public bool ContainsKey(string key) => values.ContainsKey(key);
         public bool TryGetOriginalText(string key, LanguageType language, out string result) => values.TryGetValue(key, out result);

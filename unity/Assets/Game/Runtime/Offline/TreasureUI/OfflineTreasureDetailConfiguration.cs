@@ -45,7 +45,8 @@ namespace Zjcs.Offline.TreasureUI
         private readonly Palette colors;
         private readonly Zjcs.Official.World.NativeLabelUI.Framework.WorldTextReplacer textReplacer;
         public IReadOnlyCollection<Item> Items=>items.Values;
-        public OfflineTreasureDetailConfiguration(TextAsset asset)
+        public OfflineTreasureDetailConfiguration(TextAsset asset) : this(asset,null) { }
+        public OfflineTreasureDetailConfiguration(TextAsset asset,IReadOnlyDictionary<string,string> additionalTexts)
         {
             if(!asset)throw new ArgumentNullException(nameof(asset));
             var data=JsonUtility.FromJson<Payload>(asset.text)??throw new FormatException("Original treasure detail data is invalid.");
@@ -58,6 +59,7 @@ namespace Zjcs.Offline.TreasureUI
             }
             friendship=data.FriendshipQuality.ToDictionary(row=>row.Quality,row=>row.Value);
             texts=data.Texts.ToDictionary(row=>row.Key,row=>row.Value);
+            if(additionalTexts!=null)foreach(var row in additionalTexts)texts[row.Key]=row.Value;
             textReplacer=new Zjcs.Official.World.NativeLabelUI.Framework.WorldTextReplacer(TextValue);
             colors=data.GlobalColors??throw new FormatException("Original detail quality colors are absent.");
         }
