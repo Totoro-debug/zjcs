@@ -8,6 +8,8 @@ import re
 import subprocess
 import tempfile
 
+from item_source_analysis import possible_random_items
+from item_source_projection import verified_source_rows
 from official_apk import Apk, ROOT
 from official_tables import Constructors
 from prepare_home_mainline_task_data import read_texts
@@ -44,22 +46,6 @@ def write_generated(path, data):
         temporary.unlink(missing_ok=True)
 
 
-def possible_random_items(row, tables):
-    """Keep every possible output without applying player-dependent filters."""
-    treasure_pieces = {row['TreasurePieceId'] for row in tables['treasure']}
-    profession_skills = {item for row in tables['profession_base'] for item in (row['Skills'] or [])}
-    selector = row['RandomItemRangeSelector']
-    if not selector:
-        # IdList takes precedence. Unioning both branches only enlarges this proof.
-        item_types = set(row['ItemTypes'] or [])
-        return set(row['IdList'] or []) | {
-            item['ClassId'] for item in tables['item'] if item['ItemType'] in item_types}
-    if selector['_type'] == 'RandomItemRangeTreasureGachaSelector':
-        return {item for info in tables['treasure_gacha'] for item in (info['ChestGachaItems'] or [])} | treasure_pieces
-    if selector['_type'] == 'RandomItemRangeProfessionSkillSelector':
-        return profession_skills | {item + 2000 for item in profession_skills}
-    raise ValueError('Inspect the original random range selector: ' + selector['_type'])
-
 
 def source_free_items(tables, item_ids, settings, types):
     """Prove absence using supersets; never treat a filtered source as absent."""
@@ -95,82 +81,13 @@ def source_free_items(tables, item_ids, settings, types):
     return sorted(item_ids - (before_ignore | after_ignore))
 
 
-def verified_source_rows(tables, item_ids, settings, types, source_types, achievement_types):
-    """Emit complete QuickBuy/config/map rows only after excluding all other agents."""
-    items = {row['ClassId']: row for row in tables['item']}
-    random_type = next(number for number, name in types.items() if name == 'RandomReward')
-    random_rules = {row['Id']: row for row in tables['random_reward']}
-    treasure_ids = {row['ClassId'] for row in tables['treasure']}
-    treasure_pieces = {row['TreasurePieceId'] for row in tables['treasure']}
-
-    def award_items(rule_ids):
-        rules = [row for row in tables['reward_rule'] if row['Id'] in rule_ids]
-        if set(rule_ids) - {row['Id'] for row in rules}:
-            raise ValueError('Original item sources reference an absent reward rule')
-        result = set()
-        for rule in rules:
-            for item_id in rule['IdList'] or []:
-                if item_id not in items:
-                    raise ValueError('Original item source reward references an absent item')
-                if items[item_id]['ItemType'] == random_type:
-                    if item_id not in random_rules:
-                        raise ValueError('Original item source reward has no random range')
-                    result.update(possible_random_items(random_rules[item_id], tables))
-                else:
-                    result.add(item_id)
-        return result
-
-    stage_rules = {rule for row in tables['stage']
-        if (row['Repeat'] == -1 or row['Reset'] != 0) and row['UserStart'] for rule in row['Awards'] or []}
-    stage_items = award_items(stage_rules)
-    stage_items |= {item - 2000 for item in stage_items if item in items
-        and items[item]['ItemType'] in settings['SkillPieceTypes']}
-    element_count = next(number for number, name in achievement_types.items() if name == 'OpenElementChestCount')
-    chest_ids = {row['ChestId'] for row in tables['gacha'] if row['CountAchievementType'] == element_count}
-    chests = [row for row in tables['chest'] if row['ClassId'] in chest_ids]
-    if chest_ids - {row['ClassId'] for row in chests} or any(not row['RewardRules'] for row in chests):
-        raise ValueError('Original element chest source has no bound first reward rule')
-    element_items = award_items({row['RewardRules'][0] for row in chests})
-    skill_types = set(settings['SkillTypes']) | set(settings['SkillPieceTypes'])
-    nation_types = set(settings['NationShopItemSourceAttentionItemType'])
-    other_early = {row['ProductId'] for row in tables['item_merge']} | {row['Id'] for row in tables['cooking']}
-    other_early |= {item for item, row in items.items() if row['ItemType'] in skill_types | nation_types}
-    other_early |= treasure_ids | treasure_pieces | stage_items | element_items
-    other_early -= set(settings['IgnoreSourceItemIdList'])
-    other_late = treasure_ids | {row['ClassId'] for row in tables['trading_post_item'] if row['ShowItemSource']}
-    treasure_by_piece = {row['TreasurePieceId']: row['ClassId'] for row in tables['treasure']}
-    for row in tables['arena_season_limited_treasure']:
-        piece = row['SlotItemIds'].get(0, 0)
-        if piece > 0:
-            if piece not in treasure_by_piece:
-                raise ValueError('Inspect the original arena source treasure/piece conversion')
-            other_late.update((piece, treasure_by_piece[piece]))
-    unbound = item_ids & (other_early | other_late)
-    if unbound:
-        raise ValueError('Migrate additional original income source agents: ' + ', '.join(map(str, sorted(unbound))))
-    source_ids = {name: number for number, name in source_types.items()}
-    result = {item: [] for item in sorted(item_ids)}
-    for row in tables['quick_buy']:
-        if row['ItemId'] in result:
-            result[row['ItemId']].append(dict(Type=source_ids['QuickBuy'], Parameter='', BlockCondition=0))
-    for row in tables['item_source']:
-        if row['Id'] in result:
-            result[row['Id']].append(dict(Type=row['ItemSourceType'], Parameter=row['Param'], BlockCondition=row['BlockCondition']))
-    for item in settings['IgnoreSourceItemIdList']:
-        if item in result:
-            result[item].clear()
-    for row in tables['item_map_location']:
-        if row['ItemId'] in result:
-            result[row['ItemId']].append(dict(Type=source_ids['MapResource'], Parameter='', BlockCondition=0))
-    return [dict(ItemId=item, Rows=rows) for item, rows in result.items()]
-
 
 def build(runtime_snapshots=None):
     runtime_snapshots = {path: subprocess.check_output(
         ['git', 'rev-parse', '--verify', commit + '^{commit}'], cwd=ROOT).decode().strip()
         for path, commit in (runtime_snapshots or {}).items()}
     with Apk.current() as apk:
-        code = ROOT / '.tools/source-packages/current' / apk.version / 'official-code'
+        code = apk.source.prepared_path / 'official-code'
         constructors = Constructors(code)
         mapping = {name.rsplit('/', 1)[-1]: kind for kind, name in
                    re.findall(r'new (Tb\w+)\(loader\("([^"]+)"\)\)', constructors.source('Tables'))}
@@ -255,11 +172,14 @@ def build(runtime_snapshots=None):
             MapLocations=[row for row in tables['item_map_location'] if row['ItemId'] in item_ids],
             CountLimits=[row for row in tables['item_count_limit'] if row['ClassId'] in item_ids],
             Texts=[dict(Key=key, Value=texts[key]) for key in sorted(texts)])
-        inputs = [Path(__file__), ROOT / 'official-source.json', ROOT / 'scripts/official_tables.py',
+        inputs = [Path(__file__), ROOT / 'scripts/item_source_projection.py', ROOT / 'scripts/item_source_analysis.py', ROOT / 'official-source.json', ROOT / 'scripts/official_tables.py',
             ROOT / 'scripts/prepare_home_mainline_task_data.py', ROOT / 'scripts/prepare_pet_item_detail_native.py',
             code / 'global-metadata.dat', code / 'common-source/Common/LanguageUtils.cs',
             code / 'common-source/Common/ItemSourceDataManager.cs', code / 'client-source/ItemDetailDialogFactory.cs',
             code / 'client-source/ItemDetailDialog.cs', code / 'client-source/ItemDetailDialogAddition.cs',
+            code / 'client-source/ItemSourceItem.cs', code / 'client-source/ClientItemSourceFurnitureHangUpHandler.cs',
+            code / 'client-source/ClientItemSourceDelegateTaskHandler.cs', code / 'client-source/FurnitureHangUpNavigateHandler.cs',
+            code / 'client-source/TaskPanelNavigateHandler.cs',
             code / 'client-source/GMFunction/ItemDetailGmTools.cs']
         inputs += [code / 'common-source' / name for name in (
             'ItemSourceQuickBuyAgent.cs', 'Common/ItemSourceConfigAgent.cs',
@@ -275,6 +195,9 @@ def build(runtime_snapshots=None):
             'Common/StageInfoParser.cs', 'Common/LubanKeyCsvParser.cs', 'Common/LubanParserHelper.cs',
             'Common/ParserRegister.cs', 'Common/ItemMapLocationInfoParser.cs', 'Common/StageResetType.cs',
             'Common/ItemSourceType.cs', 'Common/AchievementType.cs')]
+        inputs += [code / 'common-source/Common' / name for name in (
+            'ItemSourceFurnitureHangUpHandler.cs', 'ItemSourceDelegateTaskHandler.cs',
+            'ItemSourceHandler.cs', 'ItemSourceData.cs', 'ItemSourceBlockData.cs')]
         for name, source in constructors.sources.items():
             if source:
                 path = constructors.source_root / (name + '.cs')
@@ -285,8 +208,17 @@ def build(runtime_snapshots=None):
         runtime_inputs = [ROOT / path for path in (
             'unity/Assets/Game/Runtime/Presentation/Home/OfflineHomeIncomeItemDetails.cs',
             'unity/Assets/Game/Runtime/Presentation/Home/HomeHudView.IncomeItemDetails.cs',
+            'unity/Assets/Game/Runtime/Presentation/Home/HomeHudView.SystemMessages.cs',
+            'assets/reference/battle-hud/current-system-message-source-manifest.json',
+            'unity/Assets/Game/Runtime/Presentation/Home/HomeHudView.cs',
+            'unity/Assets/Game/Runtime/Presentation/Home/HomeHudView.Tasks.cs',
             'unity/Assets/Game/Runtime/Presentation/Home/OfflineHomeBedAwards.cs',
+            'unity/Assets/Game/Runtime/Official/ProfessionUI/ProfessionUiInstantiation.cs',
+            'unity/Assets/Game/Runtime/Presentation/Home/HomeHudView.NativeFunctionMenu.cs',
+            'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeHudConditions.cs',
             'unity/Assets/Game/Runtime/Presentation/Home/OfflineHomeCartServices.cs',
+            'unity/Assets/Game/Runtime/Presentation/Home/OfflineHomeCartWindows.cs',
+            'unity/Assets/Game/Runtime/Offline/Progression/OfflinePlayerSessionNotifications.cs',
             'unity/Assets/Game/Runtime/Presentation/Home/OfflineHomeWindowOrder.cs',
             'unity/Assets/Game/Runtime/Offline/HomeCurrencyUI/HomeNativeWindowOrder.cs',
             'unity/Assets/Game/Runtime/Offline/HomeCurrencyUI/OfflineHomeCurrencyWindows.cs',
@@ -307,7 +239,7 @@ def build(runtime_snapshots=None):
             runtime_bindings={path.relative_to(ROOT).as_posix(): digest(runtime_bytes(path)) for path in runtime_inputs},
             output=dict(path=PAYLOAD.relative_to(ROOT).as_posix(), sha256=digest(raw)),
             absent_text_keys=sorted(keys - texts.keys()),
-            scope='Original ordinary detail definitions for bed/Cart rewards. VerifiedSourceFreeItems have no possible original sources. VerifiedSources preserves complete QuickBuy/config/map source order only after excluding every other original agent, including stage rewards and element chest random ranges. Player-dependent source visibility, limits and navigation remain separate runtime work; source rows do not enable an unbound popup.')
+            scope='Original ordinary detail definitions for bed/Cart rewards. VerifiedSourceFreeItems have no possible original sources. VerifiedSources preserves complete QuickBuy/config/merge/map source order only after excluding every other original agent, including stage rewards and element chest random ranges. Player-dependent source visibility, limits and navigation remain separate runtime work; source rows do not enable an unbound popup.')
         if runtime_snapshots:
             receipt['runtime_source_commits'] = runtime_snapshots
         return raw, encode(receipt)
