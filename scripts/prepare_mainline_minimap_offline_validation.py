@@ -4,7 +4,7 @@ from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from official_apk import ROOT
 from validation_workspace import validation_directory
-from validation_assemblies import stage_runtime_modules
+from validation_assemblies import resolve_runtime_modules, stage_runtime_modules
 
 
 def main():
@@ -107,7 +107,7 @@ def main():
        if guid.startswith(b'000000') or guid in package_guids:continue
        if guid not in index:raise ValueError('Unbound native asset '+guid.decode()+' '+str(p))
        pending.append(index[guid])
-    external_refs={ref for name in selected for ref in json.loads(modules[name].read_bytes()).get('references',[])}
+    _, _, external_refs=resolve_runtime_modules(runtime,selected)
     if external_refs & {'spine-unity','spine-csharp'}:
      # Existing original-playable dependencies include the installed Spine ABI,
      # which lives outside Game/Runtime and is not found by stage_modules.

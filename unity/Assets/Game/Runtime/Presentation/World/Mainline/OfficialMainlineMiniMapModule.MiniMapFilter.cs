@@ -62,7 +62,7 @@ namespace Zjcs.Presentation.World
                 FullMiniMapObject(miniMapFilterFields.mEntryBtn).GetComponent<Button>().onClick.AddListener(() => SetMiniMapFilterExpanded(true));
                 FullMiniMapObject(miniMapFilterFields.mButton).GetComponent<Button>().onClick.AddListener(() =>
                 {
-                    bool selected = !miniMapUiData.minimapMarks.All(value => miniMapFilters[value.name]);
+                    bool selected = CurrentMiniMapSelectionType() != MiniMapMarkUIFilterSetting.SelectionType.All;
                     foreach (var mark in miniMapUiData.minimapMarks) miniMapFilters[mark.name] = selected;
                     RefreshMiniMapFilter();
                     SaveMiniMapFilter();
@@ -98,9 +98,7 @@ namespace Zjcs.Presentation.World
                     foreach (string path in transition.myActiveObj) Find(path).gameObject.SetActive(selected);
                     foreach (string path in transition.myDeactiveObj) Find(path).gameObject.SetActive(!selected);
                 }
-                bool all = miniMapUiData.minimapMarks.All(value => miniMapFilters[value.name]);
-                bool none = miniMapUiData.minimapMarks.All(value => !miniMapFilters[value.name]);
-                int selection = all ? 1 : none ? 0 : 2;
+                int selection = (int)CurrentMiniMapSelectionType();
                 foreach (var reference in miniMapFilterFields.references.RefIds)
                 {
                     var rows = reference.data.mStateGameObjectData?.GoConfig;
@@ -118,18 +116,20 @@ namespace Zjcs.Presentation.World
                 miniMapFilterState = new MainlineMiniMapFilterPersistentState(
                     new ProfileSlotCatalog(host.persistentDataPath), host.slotId);
                 foreach (var row in miniMapFilterState.State.FilterState) miniMapFilters.Add(row.Key, row.Value);
-                // Original AcquireMark defaults entity marks to true and resource layers to false.
                 foreach (var mark in miniMapUiData.minimapMarks)
-                    if (!miniMapFilters.ContainsKey(mark.name)) miniMapFilters.Add(mark.name, !int.TryParse(mark.name, out _));
+                {
+                    bool resourceLayer = int.TryParse(mark.name, out _);
+                    miniMapFilters[mark.name] = MiniMapMarkUIFilterSetting.GetSelection(miniMapFilters, mark.name, resourceLayer);
+                }
             }
+
+            private MiniMapMarkUIFilterSetting.SelectionType CurrentMiniMapSelectionType() =>
+                MiniMapMarkUIFilterSetting.GetSelectionType(miniMapUiData.minimapMarks.Select(mark => miniMapFilters[mark.name]));
 
             private void SaveMiniMapFilter()
             {
                 miniMapFilterState.State.FilterState = new Dictionary<string, bool>(miniMapFilters, StringComparer.Ordinal);
-                bool all = miniMapUiData.minimapMarks.All(value => miniMapFilters[value.name]);
-                bool none = miniMapUiData.minimapMarks.All(value => !miniMapFilters[value.name]);
-                miniMapFilterState.State.SelectionState = all ? MiniMapMarkUIFilterSetting.SelectionType.All
-                    : none ? MiniMapMarkUIFilterSetting.SelectionType.None : MiniMapMarkUIFilterSetting.SelectionType.Free;
+                miniMapFilterState.State.SelectionState = CurrentMiniMapSelectionType();
                 miniMapFilterState.WriteStateAsync().GetAwaiter().GetResult();
             }
         }

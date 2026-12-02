@@ -60,10 +60,9 @@ public class MinimapKeepSizeObjHelper
 	{
 		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
 		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
-		float zoomRate = cameraController.GetZoomRate();
-		if (!(zoomRate < 0f) && !(zoomRate > 1f) && !((Object)(object)mContent == (Object)null) && !(mZoomThreshold <= 0f) && !(zoomRate <= 0f))
+		if (mContent != null && MiniMapKeepSizeHandler.TryGetMarkScale(cameraController.MiniMapCamera.orthographicSize,
+			cameraController.mySizeMin, cameraController.mySizeMax, mZoomThreshold, out float scale))
 		{
-			float scale = MiniMapKeepSizeHandler.GetScale(cameraController, mZoomThreshold, zoomRate);
 			mContent.transform.localScale = Vector3.one * scale;
 		}
 	}

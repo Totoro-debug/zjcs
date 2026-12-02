@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Threading;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -314,28 +315,7 @@ public class MiniMapMarkUIFilter : MonoBehaviour
 
 	private MiniMapMarkUIFilterSetting.SelectionType GetSelectionType()
 	{
-		bool flag = true;
-		bool flag2 = true;
-		foreach (MiniMapMarkFilterItem value in mFilterItems.Values)
-		{
-			if (value.Selected)
-			{
-				flag = false;
-			}
-			else
-			{
-				flag2 = false;
-			}
-		}
-		if (!flag && !flag2)
-		{
-			return MiniMapMarkUIFilterSetting.SelectionType.Free;
-		}
-		if (!flag2)
-		{
-			return MiniMapMarkUIFilterSetting.SelectionType.None;
-		}
-		return MiniMapMarkUIFilterSetting.SelectionType.All;
+		return MiniMapMarkUIFilterSetting.GetSelectionType(mFilterItems.Values.Select(value => value.Selected));
 	}
 
 	private MiniMapMarkFilterItem AcquireMark(MiniMapFilterMarkInfo markInfo)
@@ -355,11 +335,7 @@ public class MiniMapMarkUIFilter : MonoBehaviour
 		}
 		miniMapMarkFilterItem.Init(markInfo.Name, value.Result, markInfo.Description, OnMarkValueChanged);
 		bool flag = mResourceLayerMatcher.TryGetValue(markInfo.Name, out var value2);
-		if (!FilterDataProxy.FilterState.TryGetValue(markInfo.Name, out var value3) && !flag)
-		{
-			value3 = true;
-			FilterDataProxy.FilterState.Add(markInfo.Name, value3);
-		}
+		bool value3 = MiniMapMarkUIFilterSetting.GetSelection(FilterDataProxy.FilterState, markInfo.Name, flag);
 		miniMapMarkFilterItem.Selected = value3;
 		if (flag)
 		{

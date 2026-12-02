@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using Zjcs.Official.World.Map13MiniMap;
 
 namespace Zjcs.Presentation.World
 {
@@ -95,15 +96,11 @@ namespace Zjcs.Presentation.World
                         if (fullMiniMapCamera != null)
                         {
                             var camera = FullMiniMapSettings.CameraControllerSetting;
-                            float rate = (fullMiniMapCamera.orthographicSize - camera.MinCameraOrthographicSize)
-                                / (camera.MaxCameraOrthographicSize - camera.MinCameraOrthographicSize);
                             float threshold = FullMiniMapSettings.MarkZoomThreshold > 0
                                 ? FullMiniMapSettings.MarkZoomThreshold : support.fields.mDefaultZoomThreshold;
-                            if (threshold > 0 && rate > 0 && rate <= 1)
-                            {
-                                float size = Mathf.Lerp(camera.MinCameraOrthographicSize, camera.MaxCameraOrthographicSize, threshold);
-                                scale = Vector3.one * (rate <= threshold ? 1 : fullMiniMapCamera.orthographicSize / size);
-                            }
+                            if (MiniMapKeepSizeHandler.TryGetMarkScale(fullMiniMapCamera.orthographicSize,
+                                camera.MinCameraOrthographicSize, camera.MaxCameraOrthographicSize, threshold, out float zoomScale))
+                                scale = Vector3.one * zoomScale;
                         }
                         mark.ScaleContents[index++].localScale = scale;
                     }
