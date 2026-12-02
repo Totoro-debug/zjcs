@@ -188,6 +188,8 @@
 
 [字体实际材质身份](current-font-owned-material-identities-source-manifest.json)沿当前动态字体对象的原始引用恢复，区分同名静态与动态材质；字体、材质及原始图集的完整对象字节分别核对。相同字段与本地图集依赖的[材质绑定](current-font-owned-materials-source-manifest.json)沿用原字节，冷启动缓存等派生状态另行处理。
 
+[气之国来源包未变化的已有实体预制体](official-map/current-map14-unchanged-entity-prefabs-source-manifest.json)核对完整官方包字节及既有 prefab／meta 绑定，保留本地序列化载荷和加载标识；来源包已变化的条目继续单独迁移，外部资源与运行代码不随此项认定完成。
+
 [战斗字体预热缓存](current-element-font-cache-source-manifest.json)核对当前官方字体、实际材质、初始图集对象、源 TTF 及原始字形像素，保留已有动态字形缓存；[对应材质](current-element-font-material-source-manifest.json)沿用字体内部的图集对象 ID，不将预热像素登记为官方原始图集。
 
 [地牢动态字体图集](current-dungeon-font-png-source-manifest.json)按当前字体实际材质引用迁移完整 Alpha8 数据，保留已有 RGBA PNG、字形坐标、导入器及 GUID；相同格式直接替换。[对应材质](current-dungeon-dynamic-font-material-source-manifest.json)迁移当前完整字段并继续绑定同一字体的本地图集。
