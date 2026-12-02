@@ -79,6 +79,8 @@ Unity 生成的 Sprite 载体按[历史生成身份与当前对象](../assets/re
 
 带本地加载别名的着色器按[显式对象绑定](../assets/reference/current-mapped-shaders-source-manifest.json)关联官方对象，保留历史输出及生成器名称映射作为凭据；不能仅按文件名猜测来源或重建整个模块。
 
+历史手工适配的 [ColorShift](../assets/reference/current-ui-color-shift-shader-source-manifest.json)使用当前完整程序替换；本地加载名称、元数据和已有关键字域保持绑定，程序容器相同时直接替换。
+
 程序容器格式变化的既有着色器按[相应来源凭据](../assets/reference/current-changed-shader-formats-source-manifest.json)单独维护验证结果；使用项目材质与实际管线核对 Windows 程序编译及渲染，覆盖范围以凭据为准。
 
 已确认与官方引擎程序等价的 Windows HLSL，可在[当前所选程序、属性及渲染状态均相同](../assets/reference/current-pipeline-shader-programs-source-manifest.json)时继续沿用；新增的未用子着色器不自动纳入转换范围。
