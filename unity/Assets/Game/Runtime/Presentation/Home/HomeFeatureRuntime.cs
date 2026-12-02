@@ -773,17 +773,21 @@ namespace Zjcs.Presentation.Home
                 rewardAttachmentCatalog != null ? rewardAttachmentCatalog.Entries : null,
                 currencyImages != null ? currencyImages.Entries : null);
             var partnerGiftImages = new OfflineProfessionImageResourceLoader(partnerGiftCatalog);
+            var tooltipAssets = Zjcs.Offline.PropertyTooltipUI.OfficialPropertyTooltipAssets.LoadDefault();
+            OfflineProfessionGradientPresets.Register(new[] { Resources.Load<TMPro.TMP_ColorGradient>(
+                "Treasure/NativeDetail/TextMesh Pro/Assets/Color Gradient Presets/GreenRainbow") });
             var localization = new OfflinePartnerLocalizationService(partnerDetailAssets.Texts,
                 partnerDetailAssets.Common.GiftTexts, friendshipAssets.PropertyTexts, friendshipAssets.DialogTexts,
                 partnerGiftAssets.GiftTexts, partnerGiftAssets.RelationshipTexts,
                 Zjcs.Official.HomeFastHangUpUI.OfficialHomeFastHangUpAssetCatalog.LoadDefault().texts,
                 Resources.Load<Zjcs.Official.HomePlayerPanelUI.OfficialHomePlayerPanelAssetCatalog>("Home/OfficialHomePlayerPanelAssetCatalog").localizedTexts,
-                Zjcs.Official.HomePlayerInfoUI.OfficialHomePlayerInfoAssetCatalog.LoadDefault().LocalizedTexts);
+                Zjcs.Official.HomePlayerInfoUI.OfficialHomePlayerInfoAssetCatalog.LoadDefault().LocalizedTexts, tooltipAssets.Texts);
             HomeLocalization = localization;
             LanguageManager.Initialize(localization);
-            var propertyBindings = new OfflineProfessionPropertyBindings(friendshipAssets.PropertyConfiguration,
-                partnerDetailImages, localization, (owner, path, name, description, control) => { },
-                (owner, rank, description, effect, noEffect, noSeason) => { });
+            var propertyBindings = new OfflineProfessionPropertyBindings(tooltipAssets.Configuration,
+                new OfflineProfessionImageResourceLoader(tooltipAssets.Images), localization,
+                (owner, path, name, description, control) => hud.PopupPropertyEntry(owner, path, name, description, control),
+                (owner, rank, description, effect, noEffect, noSeason) => hud.PopupPropertyBlessing(owner, rank, description, effect, noEffect, noSeason));
             ProfessionPropertyBindings.Current = propertyBindings;
             var properties = new OfflinePartnerFriendshipProperties(partnerCatalog, propertyBindings, () => false);
             partnerDetailSource = new OfflinePartnerDetailPropertySource(profile, partnerCatalog, properties);

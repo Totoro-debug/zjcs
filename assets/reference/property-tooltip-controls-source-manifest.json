@@ -1,0 +1,37 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/EntryDetailDialog.cs": "de50755b4e9670ce92f8509a877a3432f61d266c376984c422d85beec82c588e",
+    ".tools/source-packages/current/official-code/client-source/EntryDetailDialogItem.cs": "e527f77bea8e29cb166bee40d9f476aa88cdb59de04dbded237bad6b9be9da52",
+    ".tools/source-packages/current/official-code/client-source/EntryDetailAdditionBaseItem.cs": "38d0e5c8f9301d68378d8ae93252f19a6b9a1c7b55ae1e743d2ba9eafac36203",
+    ".tools/source-packages/current/official-code/client-source/EntryDetailAdditionEndTimeItem.cs": "90d053acf2e4f31441dc7ed8eb5a1da0d8a144995fd33d2930f8e31982c5efcf",
+    ".tools/source-packages/current/official-code/client-source/PopTipNormal.cs": "360d6cc66e5fff5934a289469978af13feaa367aaffa4b5a6b621c051232491c",
+    ".tools/source-packages/current/official-code/client-source/PopTipBlessProp.cs": "1e6b05b29864b295ae86ae8099fd6da2455b4d64f636f28b452726efcfca527f",
+    ".tools/source-packages/current/official-code/client-source/RankIsMatchDesc.cs": "e29982909cc620474340a502716cf704347320f53195a8aa697c378aa47f9f44",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    "scripts/prepare_property_tooltip_controls.py": "f25a4269b0f403b05eed3687df90445d4fba34435a5b22d396172b26ec18b38b"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/PropertyTooltipUI/EntryDetailDialog.cs": "fdc21f7f6229bc64f87ce4cab446dc9e50fe23d2b6d520f9f142b62c0b1320c4",
+    "unity/Assets/Game/Runtime/Official/PropertyTooltipUI/EntryDetailDialogItem.cs": "1e95f335b14829da211b17dabadd91666649e85de10074abb511bc1e17c0d932",
+    "unity/Assets/Game/Runtime/Official/PropertyTooltipUI/EntryDetailAdditionBaseItem.cs": "20d71f8acc0df741997550f9292e704b3e069c54e7561be5e001892a5d349579",
+    "unity/Assets/Game/Runtime/Official/PropertyTooltipUI/EntryDetailAdditionEndTimeItem.cs": "df76db165b2fd9fdb2cd2defdf588212bea8ef10066f46fcb8866f66a0e37918",
+    "unity/Assets/Game/Runtime/Official/PropertyTooltipUI/PopTipNormal.cs": "aa51bf4102b2b3803be21471057736b7a7888fa1d8d76b34812eaf8d705cdaed",
+    "unity/Assets/Game/Runtime/Official/PropertyTooltipUI/PopTipBlessProp.cs": "baa77c90638a616118788b44fe2d152e019f178c66750b725bbe6d2108095ebe",
+    "unity/Assets/Game/Runtime/Official/PropertyTooltipUI/RankIsMatchDesc.cs": "b5ea75847291f6bf250ddf273dd29eaa6c7053c7ed8a35a51951ff73ae10953b",
+    "unity/Assets/Game/Runtime/Official/PropertyTooltipUI/EntryDetailDialog.cs.meta": "5c58ac8dbc47bdc367a4113813ed7a07d31eee6fc24bf63ddf86362c2a81e5bd",
+    "unity/Assets/Game/Runtime/Official/PropertyTooltipUI/EntryDetailDialogItem.cs.meta": "7f452e880d9b0292fdea25320ae4e684856c892e4beaa25f26c5c2d92a455399",
+    "unity/Assets/Game/Runtime/Official/PropertyTooltipUI/EntryDetailAdditionBaseItem.cs.meta": "057cbdc8e069df045858202b4c344d74f13b81797169b1cae9fed034bf5ce9e0",
+    "unity/Assets/Game/Runtime/Official/PropertyTooltipUI/EntryDetailAdditionEndTimeItem.cs.meta": "0fe76c6ef2c48f1a7cd49d147eedd439071c66054e255e8bb1a31309cba8ffb5",
+    "unity/Assets/Game/Runtime/Official/PropertyTooltipUI/PopTipNormal.cs.meta": "1990c59082bbc4190132c6c853a42ba598cf452732a057437e315b54db48b747",
+    "unity/Assets/Game/Runtime/Official/PropertyTooltipUI/PopTipBlessProp.cs.meta": "62818a7c9455a298ed276d28ef2eb7dc098237504917abced1716fedf1833000",
+    "unity/Assets/Game/Runtime/Official/PropertyTooltipUI/RankIsMatchDesc.cs.meta": "aaaea3ed3135e60334c0afc6469795dea3a06ef76f2b3edc752ea8c0433bacb0"
+  },
+  "adaptations": [
+    "Keep original tooltip hierarchy, list data, display text, positioning and outside-pointer dismissal.",
+    "Supply scene input/resources/windows and the shared original rank-to-season name owner.",
+    "Restore the compiler-generated async list refresh; cancel deferred work after popup disable."
+  ]
+}

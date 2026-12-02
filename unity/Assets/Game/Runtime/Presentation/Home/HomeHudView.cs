@@ -774,6 +774,7 @@ namespace Zjcs.Presentation.Home
             nativeCartServices?.Tick();
             nativeCartWindows?.Tick();
             nativeTreasure?.Tick();
+            propertyTooltips?.Tick();
             host.SetFantasyTowerBackgroundExecution(AnyModalOpen);
             UpdatePartnerDetailRuntime();
             TickPetIntroduction();
@@ -876,6 +877,7 @@ namespace Zjcs.Presentation.Home
         {
             bool wasOpen = activeDialog != null;
             CloseNativePetScoreDialog();
+            propertyTooltips?.CloseAll();
             if (!preserveNativeFurnitureWindows) {
                 nativeTreasure?.Close();
                 ReleaseNativeBedWindow();
@@ -1293,6 +1295,7 @@ namespace Zjcs.Presentation.Home
             homeSkin?.Dispose();
             homeSkin = null;
             ReleaseNativeStatusEntries();
+            propertyTooltips?.Dispose(); propertyTooltips = null;
             ReleaseNativePlayerPanel();
             nativeTreasure?.Dispose(); nativeTreasure = null;
             ReleaseNativeCurrencyBar();

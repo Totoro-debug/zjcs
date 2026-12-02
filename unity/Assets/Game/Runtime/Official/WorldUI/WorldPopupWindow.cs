@@ -30,7 +30,10 @@ namespace Zjcs.Official.WorldUI
         public event Action<GameObject> OnPauseEvent, OnResumeEvent;
         [SerializeField] private bool mCloseByClickMask;
         [SerializeField] private int mMaskType;
+        [SerializeField] private int mWindowType;
         [SerializeField] private bool mFullScreen;
+        public int MaskType => mMaskType;
+        public int WindowType => mWindowType;
         public bool FullScreenDisplay => mFullScreen || mMaskType == 3;
         public bool CloseByClickMask { get => mCloseByClickMask; set => mCloseByClickMask = value; }
 

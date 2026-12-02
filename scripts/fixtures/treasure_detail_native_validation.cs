@@ -160,6 +160,9 @@ public static partial class TreasureDetailNativeValidation
         home=HomeFeatureRuntime.BeginWithNativePointer(slot,saveRoot,null,new Pointer());home.TutorialAutoStartEnabled=false;
         for(int i=0;i<12;i++)yield return null;
         profile=home.Profile;
+        if(Environment.GetEnvironmentVariable("ZJCS_HOME_PROPERTY_TOOLTIPS")=="1") {
+            yield return CheckPropertyTooltips(profiles,slot,ordinary);yield break;
+        }
         if(Environment.GetEnvironmentVariable("ZJCS_HOME_TREASURE_WORKBENCH")=="1") {
             yield return CheckWorkbench(profiles,slot,ordinary);if(home)home.Close();home=null;yield return null;yield break;
         }

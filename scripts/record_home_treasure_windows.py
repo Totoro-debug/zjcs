@@ -31,7 +31,7 @@ def build():
     for name in ('treasure-window-native', 'treasure-detail-native', 'treasure-piece-native',
                  'treasure-promote-native', 'treasure-element-native', 'treasure-panel-native',
                  'treasure-slots-native', 'treasure-page-native', 'home-treasure-runtime-assets',
-                 'treasure-task-queries', 'treasure-task-progress', 'home-treasure-source-runtime'):
+                 'treasure-task-queries', 'treasure-task-progress', 'home-treasure-source-runtime', 'property-tooltip-runtime'):
         path = 'assets/reference/' + name + '-source-manifest.json'
         inputs[path] = sha(path)
     for name in ('scripts/record_home_treasure_windows.py', 'scripts/test_treasure_detail_native.ps1',
@@ -44,7 +44,7 @@ def build():
         inputs=inputs,
         outputs={RUNTIME + name: sha(RUNTIME + name) for name in OUTPUTS},
         scope='Formal city workbench entry and shared native collection/detail/fragment/cultivation window ownership. '
-              'Generic material/reward details, property tooltips, remaining source destinations and Windows Player validation remain incomplete.',
+              'Generic material/reward details, remaining source destinations, continuous unlock validation and Windows Player validation remain incomplete.',
         adaptations=[
             'Use the city profile, existing cultivation/slot transactions, lifetime task queries, actual red-dot graphs and popup host.',
             'Extend the existing localization owner with verified native window words; do not replace the application language service.',

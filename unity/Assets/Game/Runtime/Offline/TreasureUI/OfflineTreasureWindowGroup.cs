@@ -37,6 +37,12 @@ namespace Zjcs.Offline.TreasureUI
         public OfflineTreasureDetailWindowView OpenDetail(int id, bool operations = false,
             bool replace = false, Action<GameObject> initialized = null)
             => OpenDetailView((view, context) => view.Open(context, id, operations, replace), initialized);
+        public OfflineTreasureDetailWindowView OpenDetail(Zjcs.Official.TreasureProperties.SnapshotTreasure snapshot,
+            bool operations = false, Action<GameObject> initialized = null)
+        {
+            if (snapshot == null) throw new ArgumentNullException(nameof(snapshot));
+            return OpenDetailView((view, context) => view.Open(context, snapshot, operations), initialized);
+        }
         public OfflineTreasureDetailWindowView OpenPiece(int id, bool buttons = false, long required = 0,
             Action<GameObject> initialized = null)
             => OpenDetailView((view, context) => view.OpenPiece(context, id, buttons, required), initialized);

@@ -16,7 +16,7 @@ using Zjcs.Official.WorldUI;
 
 public static partial class TreasureDetailNativeValidation
 {
-    static IEnumerator CheckWorkbench(ProfileSlotCatalog profiles,string slot,int ordinary)
+    static IEnumerator CheckWorkbench(ProfileSlotCatalog profiles,string slot,int ordinary,bool closeScene=true)
     {
         var rules=OfflineTreasureCatalog.Load();
         var config=new OfflineTreasureDetailConfiguration(OfflineTreasureDetailAssets.LoadDefault().Configuration);
@@ -78,8 +78,10 @@ public static partial class TreasureDetailNativeValidation
         Require(windows.WindowCount==0,"Formal family closes its masks and original hide animations.");
         home.Hud.ShowTreasure();yield return new WaitForSeconds(1.2f);
         Require(collection.Window&&collection.Window.State==WorldPopupWindow.EState.Show,"The same scene owner reopens the original collection.");
-        home.Close();home=null;yield return new WaitForSeconds(.5f);
-        Require(!collection,"Closing the city releases its native treasure owner after all windows drain.");
+        if(closeScene) {
+            home.Close();home=null;yield return new WaitForSeconds(.5f);
+            Require(!collection,"Closing the city releases its native treasure owner after all windows drain.");
+        }
         var cold=OfflineMainlineProgressSession.OpenCharacter(profiles,slot);
         Require(cold.Save.Player.CharacterProperties.Treasures.Any(item=>item.ClassId==ordinary&&item.Active&&item.Star==1),"Formal window lifetime preserves the actual role's treasure state.");
     }

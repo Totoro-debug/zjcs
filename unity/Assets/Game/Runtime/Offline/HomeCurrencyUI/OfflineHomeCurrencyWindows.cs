@@ -35,7 +35,7 @@ namespace Zjcs.Offline.HomeCurrencyUI
     {
         private sealed class Window
         {
-            public GameObject Root, Mask;
+            public GameObject Root, Mask, Parent;
             public IDisposable Binding;
             public Coroutine Preparation;
             public Action<GameObject> InitializeAfterActivation;
@@ -148,6 +148,19 @@ namespace Zjcs.Offline.HomeCurrencyUI
                 bindBeforeActivation?.Invoke(root);
             }, initialize ?? throw new ArgumentNullException(nameof(initialize)), true, stackingOwner);
 
+        public GameObject PopupWithoutMask(GameObject prefab, Func<string, string> localize,
+            Action<GameObject> bindBeforeActivation, Action<GameObject> initialize, Canvas stackingOwner = null)
+        {
+            var original = prefab ? prefab.GetComponent<WorldPopupWindow>() : null;
+            if (!original || original.MaskType != 0)
+                throw new ArgumentException("Use the original window's explicit None mask configuration.", nameof(prefab));
+            return Create(prefab, root => {
+                if (localize != null)
+                    foreach (var text in root.GetComponentsInChildren<WorldMultiLanguageText>(true)) text.Localizer = localize;
+                bindBeforeActivation?.Invoke(root);
+            }, initialize ?? throw new ArgumentNullException(nameof(initialize)), true, stackingOwner, withoutMask: true);
+        }
+
         // Native loop lists borrow inactive content and inject its task/profile
         // services before activation. Keep shared controls and fonts within the
         // owning popup's lifetime, including its normal closing animation.
@@ -208,7 +221,7 @@ namespace Zjcs.Offline.HomeCurrencyUI
             foreach (var pay in root.GetComponentsInChildren<PayMoneyChangeDialog>(true)) pay.Services = services;
         }
 
-        private GameObject Create(GameObject prefab, Action<GameObject> initialize, Action<GameObject> afterActivation = null, bool isolatedFonts = false, Canvas stackingOwner = null)
+        private GameObject Create(GameObject prefab, Action<GameObject> initialize, Action<GameObject> afterActivation = null, bool isolatedFonts = false, Canvas stackingOwner = null, bool withoutMask = false)
         {
             if (disposed) throw new ObjectDisposedException(nameof(OfflineHomeCurrencyWindows));
             var window = new Window { InitializeAfterActivation = afterActivation, StackingOwner = stackingOwner };
@@ -224,11 +237,23 @@ namespace Zjcs.Offline.HomeCurrencyUI
                 initialize(window.Root);
                 var popup = window.Root.GetComponent<WorldPopupWindow>();
                 popup.SetMaskClickAction(() => Close(window.Root));
-                window.Mask = InstantiateBound(bindings.BlurMaskPrefab, bindings.Canvas.transform, false);
-                var mask = window.Mask.GetComponent<WorldWindowBlurMask>();
-                if (!mask || mask.MaskType != 3)
-                    throw new InvalidOperationException("Original currency popup requires its selected blur mask.");
-                mask.BlurManager = bindings.BlurManager;
+                WorldWindowBlurMask mask = null;
+                if (!withoutMask) {
+                    window.Mask = InstantiateBound(bindings.BlurMaskPrefab, bindings.Canvas.transform, false);
+                    mask = window.Mask.GetComponent<WorldWindowBlurMask>();
+                    if (!mask || mask.MaskType != 3)
+                        throw new InvalidOperationException("Original currency popup requires its selected blur mask.");
+                    mask.BlurManager = bindings.BlurManager;
+                }
+                else if (popup.WindowType == 2) {
+                    // Original dialog strategy attaches to the last panel that
+                    // can own children; another dialog is never its parent.
+                    for (int index = windows.Count - 1; index >= 0; index--)
+                        if (windows[index] != window && windows[index].Root &&
+                            windows[index].Root.GetComponent<WorldPopupWindow>().WindowType == 1) {
+                            window.Parent = windows[index].Root; break;
+                        }
+                }
                 window.Preparation = bindings.CoroutineHost.StartCoroutine(Prepare(window, popup, mask));
                 return window.Root;
             }
@@ -237,7 +262,8 @@ namespace Zjcs.Offline.HomeCurrencyUI
 
         private IEnumerator Prepare(Window window, WorldPopupWindow popup, WorldWindowBlurMask mask)
         {
-            yield return mask.Prepare(popup, false);
+            if (mask) yield return mask.Prepare(popup, false);
+            else yield return null;
             if (!windows.Contains(window)) yield break;
             window.Root.SetActive(true);
             try { window.InitializeAfterActivation?.Invoke(window.Root); }
@@ -257,7 +283,7 @@ namespace Zjcs.Offline.HomeCurrencyUI
                 if (window.StackingOwner && shown.Canvas.sortingOrder <= window.StackingOwner.sortingOrder)
                     shown.SetCanvasSortingOrder(window.StackingOwner.sortingOrder + 10);
                 currentSortingOrder = shown.Canvas.sortingOrder;
-                mask.AttachToWindow(shown);
+                if (mask) mask.AttachToWindow(shown);
             };
             popup.OnShowing += showing;
             popup.Show();
@@ -286,6 +312,10 @@ namespace Zjcs.Offline.HomeCurrencyUI
         private void Destroy(Window window)
         {
             if (!windows.Remove(window)) return;
+            if (!ReferenceEquals(window.Root, null)) {
+                var children = windows.FindAll(value => ReferenceEquals(value.Parent, window.Root));
+                for (int index = children.Count - 1; index >= 0; index--) Close(children[index].Root);
+            }
             RestoreSortingOrder();
             if (window.Preparation != null) bindings.CoroutineHost.StopCoroutine(window.Preparation);
             window.Preparation = null;
