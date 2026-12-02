@@ -35,6 +35,7 @@ namespace Zjcs.Offline.TreasureUI
         public TMP_FontAsset Font;
         public Action<GameObject> BindNativeTree;
         public Action<AudioClip,GameObject> PostSound;
+        public Action<GameObject> Initialized;
     }
     // Complete original windows; shared popup ownership supplies their native masks, safe areas and show/hide animations.
     public sealed class OfflineTreasurePromoteWindowView:MonoBehaviour,IProfessionDebugUIServices
@@ -53,6 +54,7 @@ namespace Zjcs.Offline.TreasureUI
         public TreasurePromotePanel Panel=>content?content.GetComponent<TreasurePromotePanel>():null;
         public WorldPopupWindow Window=>content?content.GetComponent<WorldPopupWindow>():null;
         public GameObject Content=>content;
+        public event Action Released;
         public void Open(OfflineTreasurePromoteWindowContext value,int itemId)
         {
             if(context!=null)throw new InvalidOperationException("Original treasure promotion is already open.");
@@ -78,7 +80,7 @@ namespace Zjcs.Offline.TreasureUI
                 value.Windows.Popup(assets.Prefab,Localize,root=>{
                     content=root;uiBinding=Register(root);BindTree(root);
                     if(!Panel||!Window)throw new InvalidOperationException("Complete original promotion controllers are unavailable.");
-                },root=>{Panel.Init(itemId);responsesReady=true;});
+                },root=>{Panel.Init(itemId);responsesReady=true;value.Initialized?.Invoke(root);});
             }
             catch{Release();throw;}
         }
@@ -182,6 +184,7 @@ namespace Zjcs.Offline.TreasureUI
             currencyBinding?.Dispose();currencyBinding=null;
             foreach(var binding in currencyPlayers)binding.Dispose();currencyPlayers.Clear();
             if(staging)Destroy(staging);staging=content=null;Services=null;UseItemBindings=null;context=null;assets=null;mainClosed=false;
+            Released?.Invoke();
         }
         private void OnDestroy(){Close();if(context!=null&&nested.Count==0&&!content)Release();}
     }

@@ -1,0 +1,32 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/TreasureDetailDialog.cs": "1237f1c745a12471d9084cce0d3408cbb343ea657f2c88ab0a87c4d212e73f6c",
+    ".tools/source-packages/current/official-code/client-source/TreasurePieceDialog.cs": "b0cae146d20e7bfa12af608c2efdd4e6308af7fdbe027d40fbc73dfc1691321f",
+    ".tools/source-packages/current/official-code/client-source/TreasurePromotePanel.cs": "ab5cb0d5239f3bbd941a2fdae8ec45bc78c315f86dd385866b0a09e20fcf2aa1",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    "assets/reference/treasure-piece-runtime-source-manifest.json": "2b1cedcb225829f56edd5ee09a85a274d6aec5202189085bb5526206beceef6f",
+    "assets/reference/treasure-promote-controls-source-manifest.json": "fbb48bc938224f8303ffa880fa4d3fc39ccc68a3ce9b2a20c97d466ec356da0d",
+    "assets/reference/treasure-promote-native-source-manifest.json": "1a9a94cd2ad28962c08d402059b3c1ba3559c642bc723911de281e1cdd4b75ff",
+    "scripts/record_treasure_family_runtime.py": "4789a8a014d7f3b7a8990095b26a31572332bc5c991e3fd5618f468d2536269f",
+    "scripts/test_treasure_detail_native.ps1": "d429e11da42c8e5bc66b567806303d11b34a80209b4e93e7c94ba9875b8bcb2c",
+    "scripts/fixtures/treasure_detail_native_validation.cs": "334bfca8e04f02e0eeaf3a7e2c7fddfdd6c436ed9eb3c42950cc8eff8873022b",
+    "scripts/fixtures/treasure_family_native_validation.cs": "4a992a306987aed8e22dd4ef9db7158cb40232907fec65f9ae29272be43236f6"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Offline/TreasureUI/OfflineTreasureWindowGroup.cs": "713fb4042ee9c2118a5b5a5cbd52701505dad882603c4e9bc581d0f4a91dd9b8",
+    "unity/Assets/Game/Runtime/Offline/TreasureUI/OfflineTreasureWindowGroup.cs.meta": "1c10dd228f6ea2a19860ceb29986da23571e48edca8afb7efc7c047a83d325d9",
+    "unity/Assets/Game/Runtime/Offline/TreasureUI/OfflineTreasureDetailWindowView.cs": "4aaf2cba1425b919cae3b05f0e2c18ddf734285203f05d52600d295a8699fddf",
+    "unity/Assets/Game/Runtime/Offline/TreasureUI/OfflineTreasureDetailWindowView.cs.meta": "6fc596960100e97ab889288aa0a50ea61b0f25e72cebc78453d51358bc0e2a7e",
+    "unity/Assets/Game/Runtime/Offline/TreasureUI/OfflineTreasurePromoteWindowView.cs": "ce627b3b04db8eb9ed2a4ba062aca459069340d44966cc60745bafe566018317",
+    "unity/Assets/Game/Runtime/Offline/TreasureUI/OfflineTreasurePromoteWindowView.cs.meta": "08ce0a793dd145e8345e53dff8145da61b3c0d06c75d388924d78829593e79d2",
+    "unity/Assets/Game/Runtime/Offline/ProfessionUI/OfflineSceneItemIconContext.cs": "c4830929d3893413a1fff511c5096ea683d6b2574972f7989ff02ca3cbfee40f",
+    "unity/Assets/Game/Runtime/Offline/ProfessionUI/OfflineSceneItemIconContext.cs.meta": "24f9bd094926a6d4066ffe12eacdf236261710adced0261ff5659c80a8d6fe6e",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureTipService.cs": "c8523e749b2fbce4d911eef33f73ea5ac679354d663bc93485867af408a44699",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureTipService.cs.meta": "baa1b8dcc015892e84a55dad7e3580d1c8f46d7cbd6cd62099b754268e679023"
+  },
+  "scope": "Original detail training closes its parent after the actual child Init; original fragment training retains its parent. The shared scene owner tracks each complete view release, including nested awakening-material windows, and closes only its own family. Catalog/player/popup binding is composed through the common native ItemIcon context. The main workbench entry and gameplay task-counter producers remain separate integration scopes."
+}

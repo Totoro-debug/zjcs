@@ -8,12 +8,13 @@
     ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
     "assets/reference/treasure-piece-controls-source-manifest.json": "13d8ba0f85cd72d7d24e50e62579e7f79e2062ead43dc6fbe41a600f92650f02",
     "assets/reference/treasure-piece-native-source-manifest.json": "22143edaf81e8e84a2bdba619ee27fb5f2836cc069a8c6c79e30de1c4446cefe",
-    "assets/reference/treasure-detail-controls-source-manifest.json": "4675e92f580890c414dcccd4e34333ee5ec780b290c10e69aec58563d896c210",
+    "assets/reference/treasure-detail-controls-source-manifest.json": "22260ec9cfd7de82a6498ab7dc7c5b29546967779ffca4265f5a1bf9f985ad75",
     "assets/reference/treasure-detail-configuration-source-manifest.json": "760a9bc26af4e397dd390e29156bd302d44293e891ba5db966d4d3c0bffb9d9c",
-    "scripts/record_treasure_piece_runtime.py": "0a84e814e7362de9586b90eb7bccafaa6cba3f8ff5035b4d53d11f9b86d62277",
-    "scripts/test_treasure_detail_native.ps1": "2fe710cafede37cd7d309e4925f00c33f2a4c1e679be755975542010acafa431",
-    "scripts/fixtures/treasure_detail_native_validation.cs": "3f0fd74a7da0e88acd313cbe94462cb8396413b1e399aae6236d5068755ae89d",
-    "scripts/fixtures/treasure_piece_native_validation.cs": "a8b17789d71ce0193375b88cb4ee2aca803325b446194ce9bc112ab4eebdafd7"
+    "scripts/record_treasure_piece_runtime.py": "2ed79c9681331e5091de5bfad8751f6fc4937c74e2f35255323bd3c8c39a02f5",
+    "scripts/test_treasure_detail_native.ps1": "d429e11da42c8e5bc66b567806303d11b34a80209b4e93e7c94ba9875b8bcb2c",
+    "scripts/fixtures/treasure_detail_native_validation.cs": "334bfca8e04f02e0eeaf3a7e2c7fddfdd6c436ed9eb3c42950cc8eff8873022b",
+    "scripts/fixtures/treasure_piece_native_validation.cs": "a8b17789d71ce0193375b88cb4ee2aca803325b446194ce9bc112ab4eebdafd7",
+    "scripts/fixtures/treasure_family_native_validation.cs": "4a992a306987aed8e22dd4ef9db7158cb40232907fec65f9ae29272be43236f6"
   },
   "outputs": {
     "unity/Assets/Game/Runtime/Official/TreasurePromoteUI/TreasurePieceDialog.cs": "0e12b5fac52f88e5f0519ec08b1af1eb20c8a073562e87a9065895023df002e6",
@@ -26,7 +27,7 @@
     "unity/Assets/Game/Runtime/Offline/TreasureUI/OfflineTreasureDetailConfiguration.cs.meta": "d95b7ad4d1e0904d32db5ee1298dae6328fdd5ea5b0dd209c3d1a4da2a8cac14",
     "unity/Assets/Game/Runtime/Offline/TreasureUI/OfflineTreasureItemDetailBindings.cs": "5041ee4f5d71325b2f3765d51308b9ded8053162729f80a79d19152797bf8b3d",
     "unity/Assets/Game/Runtime/Offline/TreasureUI/OfflineTreasureItemDetailBindings.cs.meta": "5a3fadaac0af5b4af3f015dc7884edf6428120fee1bc785138ca4387116660f5",
-    "unity/Assets/Game/Runtime/Offline/TreasureUI/OfflineTreasureDetailWindowView.cs": "2eec7a3406a47cfadab16dbfd13a5ebf94501c17f5881a8d8c47bbd0f248a99a",
+    "unity/Assets/Game/Runtime/Offline/TreasureUI/OfflineTreasureDetailWindowView.cs": "4aaf2cba1425b919cae3b05f0e2c18ddf734285203f05d52600d295a8699fddf",
     "unity/Assets/Game/Runtime/Offline/TreasureUI/OfflineTreasureDetailWindowView.cs.meta": "6fc596960100e97ab889288aa0a50ea61b0f25e72cebc78453d51358bc0e2a7e"
   },
   "scope": "Original fragment preview, merge/rank/max state selection, live inventory progress, training navigation and native popup lifecycle. Both detail modes bind their actual output-addition definition and common player services before activation. Actual fragment merge uses the existing durable cultivation transaction and successful-close callback; the shared post-activation owner performs next-frame slot setup. Building entry, actual parent/child cultivation windows and full collection/source navigation remain separate integration scopes."

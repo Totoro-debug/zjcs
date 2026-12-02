@@ -48,6 +48,7 @@ namespace Zjcs.Offline.Progression
         private readonly Func<long> now;
         public OfflineTreasureTipCatalog Catalog { get; }
         public OfflineTreasureService Cultivation { get; }
+        public OfflineTreasureSlotService Slots=>slots;
         public OfflineTreasureTipService(OfflineMainlineProgressSession session,OfflineTreasureCatalog treasures,
             OfflineTreasureTipCatalog catalog,OfflineTreasureSlotService slots,Func<long> now=null)
         {

@@ -31,6 +31,7 @@ namespace Zjcs.Offline.TreasureUI
         public Action<GameObject> BindNativeTree;
         public Action<AudioClip,GameObject> PostSound;
         public Action<int,bool> PopupTreasure,PopupPiece;
+        public Action<GameObject> Initialized;
     }
     // Complete original detail hierarchy. The shared window host owns nesting, masks, source navigation and other popups.
     public sealed class OfflineTreasureDetailWindowView:MonoBehaviour,ITreasureSuitViewServices,ITreasureNpcEffectServices
@@ -48,6 +49,7 @@ namespace Zjcs.Offline.TreasureUI
         public TreasurePieceDialog PiecePanel=>content?content.GetComponent<TreasurePieceDialog>():null;
         public WorldPopupWindow Window=>content?content.GetComponent<WorldPopupWindow>():null;
         public GameObject Content=>content;
+        public event Action Released;
         public IProfessionImageResourceLoader Resources=>context.Images;
         public LanguageType Language=>LanguageType.zh_CN;
         public void Open(OfflineTreasureDetailWindowContext value,int itemId,bool canOperation=false,bool canShowReplace=false)
@@ -100,7 +102,7 @@ namespace Zjcs.Offline.TreasureUI
                         Pool=(scope,prefab,parent,keepWorld)=>InstantiateAndBind(prefab,parent,keepWorld,false)});
                     BindTree(root);
                     if(!(pieceMode?(bool)PiecePanel:(bool)Panel)||!Window)throw new InvalidOperationException("Complete original treasure detail controller/window is unbound.");
-                },root=>initialize());
+                },root=>{initialize();value.Initialized?.Invoke(root);});
             }
             catch{Release();throw;}
         }
@@ -169,6 +171,7 @@ namespace Zjcs.Offline.TreasureUI
             uiBinding?.Dispose();uiBinding=null;propertyBinding?.Dispose();propertyBinding=null;
             if(staging)Destroy(staging);staging=content=null;services=null;context=null;
             pieceTexts.Clear();pieceMode=false;definition=null;
+            Released?.Invoke();
         }
         private void OnDestroy(){if(context!=null&&content)context.Windows.Close(content);Release();}
     }

@@ -96,7 +96,9 @@ public static partial class TreasureDetailNativeValidation
         var data=new PointerEventData(EventSystem.current){position=point,button=PointerEventData.InputButton.Left};
         var hits=new List<RaycastResult>();EventSystem.current.RaycastAll(data,hits);
         Require(hits.Count>0&&ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject)==button.gameObject,
-            "Actual full-window button wins raycasts: "+button.name+" at "+point+", hits="+string.Join(",",hits.Select(hit=>hit.gameObject.name)));
+            "Actual full-window button wins raycasts: "+button.name+" at "+point+", hits="+string.Join(",",hits.Select(hit=>hit.gameObject.name))+
+            ", canvases="+string.Join(",",button.GetComponentsInParent<Canvas>(true).Select(row=>row.name+":"+row.sortingOrder+":"+row.overrideSorting))+
+            ", groups="+string.Join(",",button.GetComponentsInParent<CanvasGroup>(true).Select(row=>row.name+":"+row.alpha+":"+row.blocksRaycasts+":"+row.interactable)));
         ExecuteEvents.ExecuteHierarchy(hits[0].gameObject,data,ExecuteEvents.pointerDownHandler);
         ExecuteEvents.ExecuteHierarchy(hits[0].gameObject,data,ExecuteEvents.pointerUpHandler);
         ExecuteEvents.ExecuteHierarchy(hits[0].gameObject,data,ExecuteEvents.pointerClickHandler);
@@ -161,8 +163,8 @@ public static partial class TreasureDetailNativeValidation
         var windows=Field<OfflineHomeCurrencyWindows>(home.Hud,"nativeCurrencyWindows");
         var common=Field<OfflineHomeCurrencyWindowBindings>(windows,"bindings");
         var info=(IHomePlayerInfoBindings)Field<object>(home.Hud,"nativePlayerServices");
-        var slots=new OfflineTreasureSlotService(profile,OfflineTreasureSlotCatalog.LoadDefault());
-        var tips=new OfflineTreasureTipService(profile,rules,OfflineTreasureTipCatalog.LoadDefault(),slots);
+        var tips=home.TreasureTips??throw new InvalidOperationException("The actual scene's treasure service is unavailable.");
+        var slots=tips.Slots;
         var icons=new OfflineTreasureIconServices(profile,tips,slots,id=>config.GetItem(id),home.PartnerGiftBindings.TipDotSystem,
             ()=>tables.GetMaxTreasureBaseLevel(profile.Save.Player.SubRank),
             (go,gray)=>home.PartnerGiftBindings.SetUIGray(home.PartnerGiftBindings.GrayConfig,go,gray),
@@ -276,6 +278,8 @@ public static partial class TreasureDetailNativeValidation
         Require(before.SequenceEqual(File.ReadAllBytes(saveFile)),"Training navigation, task viewing and full-window close/reopen never rewrite the saved role.");
         if(Environment.GetEnvironmentVariable("ZJCS_TREASURE_PIECE")=="1")
             yield return CheckPieceDialogs(profile,profiles,slot,rules,tables,config,tips,slots,icons,windows,common,context,ordinary,saveFile);
+        if(Environment.GetEnvironmentVariable("ZJCS_TREASURE_FAMILY")=="1")
+            yield return CheckNativeFamily(profile,profiles,slot,rules,tables,player,properties,config,tips,slots,icons,windows,common,context,ordinary,saveFile);
         icons.Dispose();Object.Destroy(sound.gameObject);home.Close();home=null;yield return null;
     }
     [Serializable] private sealed class LanguageRow { public string key,text; }
