@@ -18,7 +18,7 @@ def sha(raw):
 def prepare(destination, names):
     source = OfficialSource()
     destination = destination.resolve()
-    destination.relative_to(ROOT / '.tools/source-packages/current' / source.version)
+    destination.relative_to(source.prepared_path.resolve())
     names = sorted(set(names))
     if not names:
         raise ValueError('Select explicit official Wwise packages')
