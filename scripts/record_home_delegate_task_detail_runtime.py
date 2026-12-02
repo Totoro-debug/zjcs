@@ -45,6 +45,7 @@ def build():
                  ROOT / 'assets/reference/current-npc-initial-animations-source-manifest.json',
                  ROOT / 'assets/reference/current-partner-region-images-source-manifest.json',
                  ROOT / 'scripts/fixtures/home_delegate_task_detail_runtime_validation.cs',
+                 ROOT / 'scripts/fixtures/home_delegate_task_detail_profile_validation.cs',
                  ROOT / 'scripts/prepare_home_delegate_task_detail_validation.py',
                  ROOT / 'scripts/test_home_delegate_task_detail_runtime.ps1'):
         inputs[path.relative_to(ROOT).as_posix()] = sha(path)

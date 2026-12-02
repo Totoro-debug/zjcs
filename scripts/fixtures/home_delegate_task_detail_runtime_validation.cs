@@ -34,7 +34,7 @@ public static partial class HomeCurrencyWindowsNativeValidation
     {
         if (!DelegateDetailOnly) return;
         SessionState.SetBool(DetailKey, false);
-        message = "HOME_DELEGATE_TASK_DETAIL_RUNTIME_PASSED: actual original window/10608 figure/override animation, five native states, task condition and reward controls, pointer callbacks and success-only close, popup order, owner preservation, repeated opening, model handles/texture/subscription release. Task transactions, met-NPC friendship and production/Player acceptance remain required.";
+        message = "HOME_DELEGATE_TASK_DETAIL_RUNTIME_PASSED: actual original window/10608 figure/override animation, five native states, task condition and reward controls, pointer callbacks and success-only close, popup order, owner preservation, repeated opening, model handles/texture/subscription release. Actual saved material/duplicate/monster instances drive original descriptions, inventory display and committed scalar progress; cold profile restoration and all source definition text formatting checked. Task transactions, met-NPC friendship and production/Player acceptance remain required.";
     }
 }
 
@@ -120,6 +120,9 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
             }
             active = owner; Click(Field<Button>(owner.GetComponent<Zjcs.Official.HomeCurrencyWindowsUI.QuickBuyDialog>(), "mCancelBtn")); yield return WaitClosed();
             Require(services.Requests == 2 && services.Navigations == 1 && subscribers == 0 && borrowedIcons == 0, "native detail interactions and owner release finish once");
+            yield return CheckSavedDelegateDescriptions(figures, config, fixture);
+            manager.Update();
+            Require(textures.LoadedResourceTextureCount == 0, "saved-task native description windows release actual figure textures");
         }
         finally { ProfessionAppearanceTextureBindings.Current = previousTextures; }
     }
@@ -144,7 +147,7 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
         public int Requests, Navigations, LiveHandles, Borrowed, Observers; public Action Pending;
         public TaskUI.IHomeTaskServices Tasks { get; } public IPartnerGiftUiServices Friendship { get; }
         public IHomeTaskCostServices Cost { get; }
-        public DetailPorts(HomeCurrencyWindowsNativeRunner owner, OfflineHomeTaskNpcFigures figures, OfflinePartnerDetailConfiguration config, JObject fixture, Func<string, string> text)
+        public DetailPorts(HomeCurrencyWindowsNativeRunner owner, OfflineHomeTaskNpcFigures figures, OfflinePartnerDetailConfiguration config, JObject fixture, Func<string, string> text, TaskUI.IHomeTaskPlayer actualPlayer = null)
         {
             this.owner = owner; this.figures = figures; this.config = config; this.text = text; Task = new DetailTask(this);
             var player = DelegateDetailProbeProxy.Create<TaskUI.IHomeTaskPlayer>((method, args) => {
@@ -160,7 +163,7 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
             var colors = DelegateDetailProbeProxy.Create<TaskUI.IHomeTaskGlobalColors>((method, args) => method.Name == "get_Value"
                 ? new TaskUI.GlobalColors { EnoughColor = new Color(.4627451f, .4745098f, .09411765f, 1), LackColor = new Color(.9254902f, .3372549f, .3372549f, 1) } : throw new NotSupportedException(method.Name));
             Tasks = DelegateDetailProbeProxy.Create<TaskUI.IHomeTaskServices>((method, args) => method.Name switch {
-                "get_Player" => player, "get_Conditions" => conditions, "get_GlobalColors" => colors,
+                "get_Player" => actualPlayer ?? player, "get_Conditions" => conditions, "get_GlobalColors" => colors,
                 "get_ItemIconManager" => null, "get_mMapInput" => null, "get_NavigateManager" => null,
                 _ => throw new NotSupportedException(method.Name) });
             Cost = DelegateDetailProbeProxy.Create<IHomeTaskCostServices>((method, args) => method.Name switch {

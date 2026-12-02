@@ -46,6 +46,9 @@ def stage(work, project):
     detail = source.read_text('utf8')
     start = detail.index('// These controlled')
     (folder / 'HomeDelegateTaskDetailRuntimeValidation.cs').write_text(detail[:start] + namespace + detail[start:] + '\n}\n', 'utf8', newline='\n')
+    profile = (ROOT / 'scripts/fixtures/home_delegate_task_detail_profile_validation.cs').read_text('utf8')
+    start = profile.index('// Actual persisted')
+    (folder / 'HomeDelegateTaskDetailProfileValidation.cs').write_text(profile[:start] + namespace + profile[start:] + '\n}\n', 'utf8', newline='\n')
     path = folder / 'HomeCurrencyWindowsNativeValidation.asmdef'
     assembly = json.loads((shared / path.name).read_text('utf8'))
     assembly['name'] = 'Zjcs.Validation.HomeDelegateTaskDetailRuntime'

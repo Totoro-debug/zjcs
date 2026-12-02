@@ -14,16 +14,17 @@
     ".tools/source-packages/current/official-code/client-source/TaskDataUtils.cs": "2fab9ddcece5154a50af8e8d9a1610af174a73a58235fa6dbb0b9c86356b1785",
     ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
     ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
-    "scripts/prepare_home_delegate_task_player.py": "418a3e99d644ca3507cc33f62b3c27c36e5d9300584d1feb4f9c004c86a261d5",
+    "scripts/prepare_home_delegate_task_player.py": "76c24a443e8a06276ab6d13ace57b999df07323768bd768d3f3e5e1e70f64b0a",
     "scripts/official_source.py": "4a717ec4d7a868ed9525f078f70dec1b7bdee700f1fd43361cf6d8347b419e53",
     "unity/Assets/Game/Resources/Home/home-delegate-task-data.json": "a1d9d2a4054e4777001f561b99e4d5b84503de77ab800b53ce2c4c30feba5809",
-    "unity/Assets/Game/Runtime/Offline/HomeTaskUI/OfflineHomeDelegateTaskPlayer.cs": "f87a4a0d3bd36003901bab824e44e505b800cafeb8371c8006ed373d97987b67",
+    "unity/Assets/Game/Runtime/Offline/HomeTaskUI/OfflineHomeDelegateTaskPlayer.cs": "a0fe35d38ddf49079c7371e7fbad69cc1f4f3223f652f17a608bfb1672213b66",
     "unity/Assets/Game/Runtime/Offline/HomeTaskUI/OfflineHomeDelegateTaskPlayer.cs.meta": "4c03231ac776c2221ec214c5ce683753b0c8f84cf27196f466e13c6507dff638",
+    "assets/reference/home-delegate-task-descriptions-source-manifest.json": "e7c6fd27bf6cca16e6d07bb77815e6713653dedaf965e2bb0676239ccb4062d2",
     "unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskSession.cs": "8fa461d4c725de458d4cb1698adee244fd68733dca82c2dc908b8c0b84ecfeab",
     "unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskStatus.cs": "4a5ae1c35ff547a2389080fc1fa6338dba20eb6dba2ea8ee8da10b186cb3a3e3",
     "unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskDailyRecord.cs": "8eda362885d4adb492002cb210ab261dfa48ddb57376a86c1af79f66c3ac3360",
     "unity/Assets/Game/Runtime/Official/HomeTaskUI/IHomeTaskRowServices.cs": "c6b517b5d71ebd2a82900dac9fd200df5ed396268aa569a6e353755f8021f421",
     "unity/Assets/Game/Runtime/Official/HomeTaskUI/IHomeDelegateTaskListServices.cs": "e0674bc8d486e23b9fa4adde8da14932b463ed12b8f694a2d35a024ce024e9db"
   },
-  "scope": "Actual shared-ledger native task instances, original row metadata/publisher derivation, per-instance progress/readiness/reward queries, delegate comparer and coherent committed add/update/remove events. Negative UI identities are a local adapter encoding; saved identities are unchanged. Native navigation/reward/window/submit services and full prefab acceptance remain separate work."
+  "scope": "Actual shared-ledger native task instances, original row metadata/publisher derivation, per-instance progress/readiness/reward queries, delegate comparer and coherent committed add/update/remove events. Native condition descriptions read original text, actual inventory and the committed instance directly. Negative UI identities are a local adapter encoding; saved identities are unchanged. Native navigation/reward/window/submit services and full prefab acceptance remain separate work."
 }

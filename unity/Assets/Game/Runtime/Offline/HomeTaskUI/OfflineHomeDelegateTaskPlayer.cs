@@ -19,7 +19,6 @@ namespace Zjcs.Offline.HomeTaskUI
         void Submit(long instanceId, long count);
         void ShowError(int code);
         void PopulateRewardIcons(long instanceId, int classId, IItemIconManager icons, Transform slot, List<TaskIcon> result);
-        ConditionDescComponent Describe(long instanceId, int classId, string metColor, string notMetColor);
     }
 
     // A native UI projection of the one committed ledger. Positive saved instance
@@ -30,6 +29,7 @@ namespace Zjcs.Offline.HomeTaskUI
         readonly OfflineMainlineProgressSession profile;
         readonly OfflineHomeDelegateTaskSession session;
         readonly OfflineHomeDelegateTaskData data;
+        readonly OfflineHomeDelegateTaskDescriptions descriptions;
         readonly IOfflineHomeDelegateTaskOperations operations;
         readonly Func<DateTime> now;
         readonly Func<long> combatRating;
@@ -54,6 +54,7 @@ namespace Zjcs.Offline.HomeTaskUI
             this.profile = profile ?? throw new ArgumentNullException(nameof(profile));
             this.session = session ?? throw new ArgumentNullException(nameof(session));
             this.data = data ?? throw new ArgumentNullException(nameof(data));
+            descriptions = new OfflineHomeDelegateTaskDescriptions(data, GetItemAmount);
             this.operations = operations ?? throw new ArgumentNullException(nameof(operations));
             this.now = now ?? throw new ArgumentNullException(nameof(now));
             this.combatRating = combatRating ?? throw new ArgumentNullException(nameof(combatRating));
@@ -98,6 +99,7 @@ namespace Zjcs.Offline.HomeTaskUI
         public int CompareTasks(PlayerTask left, PlayerTask right) => CompareDelegateTasks(left, right);
         public int CompareDelegateTasks(PlayerTask left, PlayerTask right) => OfflineHomeDelegateTaskStatus.Compare(Status(left), Status(right));
         public IHomeTaskRowInfo RowInfo(PlayerTask task) => RequireTask(task).Row;
+        public string Description(PlayerTask task) { RequireTask(task); return descriptions.Description(task.TaskClassId); }
         public OfflineHomeDelegateTaskStatus Status(PlayerTask task)
         { var value = RequireTask(task); return new OfflineHomeDelegateTaskStatus(data, value.Instance, GetItemAmount, CanFinishMore, () => RemainingCount); }
         public int RemainingCount { get { EnsureAlive(); return OfflineHomeDelegateTaskDailyRecord.Remaining(ledger.Daily, now(), data.InitialCompleteCount, SameDay); } }
@@ -193,7 +195,7 @@ namespace Zjcs.Offline.HomeTaskUI
             public override bool IsMet(DataHub data) { var (current, target) = GetProgress(data); return current >= target; }
             public override bool IsMet(IHomeTaskPlayer player) { task.RequirePlayer(player); return IsMet((DataHub)null); }
             public override ConditionDescComponent GetDescComponent(DataHub data, object context, string met, string notMet)
-                => task.Owner.operations.Describe(task.Instance.TaskId, task.TaskClassId, met, notMet);
+                => task.Owner.descriptions.Progress(task.TaskClassId, task.Owner.Status(task).Progress().current, met, notMet);
         }
         sealed class Task : PlayerTaskDataWrap
         {

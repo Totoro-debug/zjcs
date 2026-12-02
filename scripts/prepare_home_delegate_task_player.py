@@ -33,6 +33,7 @@ def build():
                      'unity/Assets/Game/Resources/Home/home-delegate-task-data.json',
                      'unity/Assets/Game/Runtime/Offline/HomeTaskUI/OfflineHomeDelegateTaskPlayer.cs',
                      'unity/Assets/Game/Runtime/Offline/HomeTaskUI/OfflineHomeDelegateTaskPlayer.cs.meta',
+                     'assets/reference/home-delegate-task-descriptions-source-manifest.json',
                      'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskSession.cs',
                      'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskStatus.cs',
                      'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskDailyRecord.cs',
@@ -40,7 +41,7 @@ def build():
                      'unity/Assets/Game/Runtime/Official/HomeTaskUI/IHomeDelegateTaskListServices.cs'):
             inputs[path] = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
         return (json.dumps(dict(manifest=apk.version, apk_sha256=apk.source.apk_sha256, inputs=inputs,
-            scope='Actual shared-ledger native task instances, original row metadata/publisher derivation, per-instance progress/readiness/reward queries, delegate comparer and coherent committed add/update/remove events. Negative UI identities are a local adapter encoding; saved identities are unchanged. Native navigation/reward/window/submit services and full prefab acceptance remain separate work.'),
+            scope='Actual shared-ledger native task instances, original row metadata/publisher derivation, per-instance progress/readiness/reward queries, delegate comparer and coherent committed add/update/remove events. Native condition descriptions read original text, actual inventory and the committed instance directly. Negative UI identities are a local adapter encoding; saved identities are unchanged. Native navigation/reward/window/submit services and full prefab acceptance remain separate work.'),
             ensure_ascii=False, indent=2) + '\n').encode('utf-8')
 
 
