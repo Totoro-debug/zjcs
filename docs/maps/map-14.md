@@ -8,6 +8,8 @@
 
 既有对白、背景音乐与实体 Timeline 音频的版本及来源绑定见[当前音频清单](../../assets/reference/official-map/current-existing-map-audio-source-manifest.json)，共用处理约定见[官方来源](../../assets/reference/SOURCES.md)。
 
+已由当前 PCM 承接且无引用的旧 Vorbis 副本按[退役绑定](../../assets/reference/official-map/current-obsolete-map14-audio-source-manifest.json)清理，历史转换凭据保留原身份。
+
 既有路障界面音效的当前播放图与增益见[独立界面音效来源](../../assets/reference/current-standalone-ui-audio-source-manifest.json)，保留原有 WAV、GUID 与导入设置。
 
 交物界面复用的既有 Ogg 音效按[当前共享音频来源](../../assets/reference/official-map/current-handin-shared-audio-source-manifest.json)替换，保留编码格式、声道、采样率、码率及原有资源身份，并同步交物与商城目录中的对应文件哈希。
