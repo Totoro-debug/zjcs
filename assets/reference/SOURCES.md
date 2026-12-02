@@ -56,6 +56,8 @@
 
 [其他既有 Sprite 的当前替换](current-existing-sprites-source-manifest.json)按名称和完整原生渲染标识定位当前对象，沿实际图集引用迁移网格、UV 与物理轮廓。保留路径、GUID、本地编号和相同格式；完整纹理数据一致时保留生成图集的本地加载别名及已知空编辑器字段。仅补齐这些 Sprite 确需的当前图集，不覆盖其他消费者仍使用的旧贴图。尚未处理的 PNG 依赖不属于该绑定范围。
 
+[既有 Sprite 的 PNG 依赖](current-sprite-png-dependencies-source-manifest.json)按当前完整单层纹理替换既有文件，保留尺寸、RGBA8 通道、GUID、路径与导入结构，并同步实际采样参数。旧共享图集拆分、尺寸或 mip 层变化另行处理；哈希相同而路径不同的图片不随本批改写。
+
 [既有 PNG 精灵的当前绑定](current-png-sprites-source-manifest.json)覆盖清单输出中的山之国、幻兽技能、幻想阶梯及创角试炼界面图片。尺寸、颜色通道、GUID 和导入设置保持既有格式；相同像素保留原 PNG 字节。待处理条目不属于此绑定的替换范围。
 
 [既有 PNG 纹理的补充绑定](current-png-textures-source-manifest.json)按原对象编号覆盖清单中的 Texture2D 图片，沿用既有 PNG 通道、尺寸与导入设置。
