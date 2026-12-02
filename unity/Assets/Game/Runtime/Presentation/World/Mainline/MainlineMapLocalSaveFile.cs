@@ -51,7 +51,7 @@ namespace Zjcs.Presentation.World
                 Map10LocalSave parsed = JsonUtility.FromJson<Map10LocalSave>(json);
                 return parsed != null && parsed.schema == 1 && parsed.slotId == slotId
                     && parsed.gridX >= 0 && parsed.gridX < width && parsed.gridY >= 0 && parsed.gridY < height
-                    && ValidVisibility(mapClassId == 13 ? parsed.map13GridVisibility : parsed.gridVisibility, width, height)
+                    && ValidVisibility(EncodedVisibility(parsed, mapClassId), width, height)
                     && (parsed.exploredEntityPlacements == null
                         || parsed.exploredEntityPlacements.All(value => value > 0)
                         && parsed.exploredEntityPlacements.Distinct().Count() == parsed.exploredEntityPlacements.Length)
@@ -85,6 +85,23 @@ namespace Zjcs.Presentation.World
             }
             catch { return false; }
         }
+        internal static byte[] ReadVisibility(Map10LocalSave save, int mapClassId)
+        {
+            string encoded = EncodedVisibility(save, mapClassId);
+            return string.IsNullOrEmpty(encoded) ? null : Convert.FromBase64String(encoded);
+        }
+
+        internal static void WriteVisibility(Map10LocalSave save, int mapClassId, byte[] visibility)
+        {
+            // Map13 predates the shared field. Keep its existing save format.
+            string encoded = Convert.ToBase64String(visibility);
+            if (mapClassId == 13) save.map13GridVisibility = encoded;
+            else save.gridVisibility = encoded;
+        }
+
+        private static string EncodedVisibility(Map10LocalSave save, int mapClassId) =>
+            mapClassId == 13 ? save.map13GridVisibility : save.gridVisibility;
+
         private static bool ValidVisibility(string encoded, int width, int height)
         {
             if (string.IsNullOrEmpty(encoded)) return true;

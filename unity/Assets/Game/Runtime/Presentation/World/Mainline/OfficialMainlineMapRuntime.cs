@@ -531,13 +531,13 @@ namespace Zjcs.Presentation.World
             RefreshEntityActivity();
             InitializeMainlineSharedWorld();
             if (mapClassId == 12) InitializeNativeMap12();
-            else if (mapClassId == 13) InitializeNativeMap13();
-            else if (mapClassId != 14)
+            else if (mapClassId != 13 && mapClassId != 14)
             {
                 if (MapProfile.NativeGroundLabelResource != null) InitializeConfiguredNativeGround();
                 else regions.InitializeFog(terrain.transform);
             }
-            if (mapClassId != 13) InitializeSharedMapVisibility();
+            // Map13's original ground reads visibility as it starts.
+            InitializeSharedMapVisibility(mapClassId == 13 ? (Action)InitializeNativeMap13 : null);
         }
 
         private void CreateWorldCamera()
@@ -674,6 +674,7 @@ namespace Zjcs.Presentation.World
             configuredNativeGround = null;
             mainlineEntityPrefabFactory?.Dispose();
             mainlineEntityPrefabFactory = null;
+            DisposeMapVisibility();
             DisposeNativeMap13();
             miniMap.CloseNativeFullMiniMap();
             hud.CloseNativeWorldFunctions();

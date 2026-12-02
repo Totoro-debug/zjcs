@@ -14,11 +14,11 @@ namespace Zjcs.Presentation.World
         private OfflineMapGridVisibility mapGridVisibility;
         private OfficialMainlineGridFog gridFog;
 
-        private void InitializeSharedMapVisibility()
+        private void InitializeSharedMapVisibility(Action initializeGroundAfterVisibility = null)
         {
             if (MapProfile.GridVisibilityResource == null) return;
-            string encoded = mapClassId == 13 ? localSave.map13GridVisibility : localSave.gridVisibility;
-            RestoreMapVisibility(string.IsNullOrEmpty(encoded) ? null : Convert.FromBase64String(encoded));
+            RestoreMapVisibility(MainlineMapLocalSaveFile.ReadVisibility(localSave, mapClassId));
+            initializeGroundAfterVisibility?.Invoke();
             AttachMapGridFog();
             SaveLocalProgress();
         }
@@ -80,9 +80,7 @@ namespace Zjcs.Presentation.World
             if (mapGridVisibility == null) return;
             mapGridVisibility.MovePlayer(new Pos2d(navigation.currentGrid.X, navigation.currentGrid.Y));
             localSave.exploredEntityPlacements = mapGridVisibility.ExploredEntityIds;
-            string encoded = Convert.ToBase64String(mapGridVisibility.Snapshot());
-            if (mapClassId == 13) localSave.map13GridVisibility = encoded;
-            else localSave.gridVisibility = encoded;
+            MainlineMapLocalSaveFile.WriteVisibility(localSave, mapClassId, mapGridVisibility.Snapshot());
         }
 
         private void DisposeMapVisibility()

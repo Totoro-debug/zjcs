@@ -75,6 +75,7 @@ namespace Zjcs.Editor.Map13Mainline
             SessionState.SetInt(Key+".map",13);
             SessionState.SetBool(Key+".trees",false);
             SessionState.SetBool(Key+".raw-points",false);
+            SessionState.SetBool(Key+".visibility-only",false);
             SessionState.SetBool(Key+".world-owner",false);
             SessionState.SetBool(Key+".hud",false);
             SessionState.SetBool(Key+".shared-worlds",false);
@@ -92,6 +93,11 @@ namespace Zjcs.Editor.Map13Mainline
         }
         public static void RunTrees(){Run();SessionState.SetBool(Key+".trees",true);}
         public static void RunRawRegionPoints(){Run();SessionState.SetBool(Key+".raw-points",true);}
+        public static void RunVisibilityRoundTrip()
+        {
+            Run();
+            SessionState.SetBool(Key+".visibility-only",true);
+        }
         public static void RunMap11()
         {
             Run();SessionState.SetInt(Key+".map",11);
@@ -359,7 +365,8 @@ namespace Zjcs.Editor.Map13Mainline
                 yield return VerifyFormalWorldOwner(runtime,slot,saves,canvas.transform,target);
                 yield break;
             }
-            yield return VerifyMiniMapSnapshot(runtime,slots,slot,"moved");
+            bool visibilityOnly=SessionState.GetBool(Key+".visibility-only",false);
+            if(!visibilityOnly)yield return VerifyMiniMapSnapshot(runtime,slots,slot,"moved");
             ScreenCapture.CaptureScreenshot(Path.Combine(Output,"map"+MapId+"-formal-moved.png"));yield return new WaitForSecondsRealtime(.5f);
             Call(runtime,"CloseMap");yield return null;yield return null;
             runtime=Open(slot,saves,canvas.transform);yield return new WaitForSecondsRealtime(3);
@@ -369,9 +376,20 @@ namespace Zjcs.Editor.Map13Mainline
                 &&after.exploredEntityPlacements.SequenceEqual(Field<OfflineMapGridVisibility>(runtime,"mapGridVisibility").ExploredEntityIds),
                 "Formal entity exploration history changed on cold reopen.");
             CheckFog(runtime);
-            yield return VerifyMiniMapSnapshot(runtime,slots,slot,"restored");
+            if(visibilityOnly)
+            {
+                var reader=new MainlineMapMiniMapSnapshots(OfficialWorldMapAssetCatalog.LoadDefault(),slots,slot);
+                Require(reader.Read(MapId).GridVisibility.SequenceEqual(Field<OfflineMapGridVisibility>(runtime,"mapGridVisibility").Snapshot()),
+                    "Cold minimap visibility differs from the reopened map.");
+            }
+            else yield return VerifyMiniMapSnapshot(runtime,slots,slot,"restored");
             ScreenCapture.CaptureScreenshot(Path.Combine(Output,"map"+MapId+"-formal-restored.png"));yield return new WaitForSecondsRealtime(.5f);
             Call(runtime,"CloseMap");yield return null;yield return null;
+            if(visibilityOnly)
+            {
+                Debug.Log("MAINLINE_FORMAL_VISIBILITY_ROUND_TRIP_PASS map="+MapId);
+                yield break;
+            }
             if(SessionState.GetBool(Key+".trees",false))yield return TreeSteps(slot,saves,canvas.transform,mapSave);
             if(MapId==11||MapId==12)yield return GoddessSteps(slot,saves,canvas.transform);
             if(MapId==11||MapId==12)VerifySnapshotFreshness(slots,slot);

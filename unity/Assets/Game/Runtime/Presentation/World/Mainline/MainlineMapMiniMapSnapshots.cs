@@ -111,8 +111,8 @@ namespace Zjcs.Presentation.World
             var restoredPoints = MainlineMapEntityRestore.RegionPoints(definition, local, entities.Values, tags);
             points = restoredPoints;
             if (pointsOnly) return null;
-            string encoded = mapClassId == 13 ? local.map13GridVisibility : local.gridVisibility;
-            if (string.IsNullOrEmpty(encoded))
+            byte[] fog = MainlineMapLocalSaveFile.ReadVisibility(local, mapClassId);
+            if (fog == null)
                 throw new InvalidDataException("The visited map has no saved exploration visibility.");
             var policy = new OfficialMainlineRegionPolicy(definition, map);
             var presentation = new MainlineMapEntityPresentation(definition, map, local, progress.Save, tags,
@@ -121,7 +121,6 @@ namespace Zjcs.Presentation.World
                         progress.StoryCount(key)), progress.StoryStatus,
                     tag => progress.Save.World.CompletedEntityTags.Contains(tag)
                         || local.mapLogicStates.Any(value => value.Tag == tag && value.State < 0)), readAt);
-            byte[] fog = Convert.FromBase64String(encoded);
             var visibility = GridVisibilityCompressUtils.DoMyUnzip(fog);
             var snapshot = new LocalMiniMapSnapshot
             {
