@@ -160,6 +160,8 @@
 
 [材质依赖别名的当前绑定](current-material-dependency-aliases-source-manifest.json)沿实际当前 PPtr 恢复引用，并复用已安装的当前 Windows 着色器。完整原生纹理字段，或 PNG 的完整单层像素与采样参数相同时，保留既有纹理文件、元数据和加载身份；多个当前对象的对应关系逐项登记。Shader 序列化载体与嵌入纹理的来源分别维护。
 
+[龙之国材质的纹理替换](official-map/current-map14-material-textures-source-manifest.json)沿原安装凭据更新既有水面与扰动纹理的完整当前 mip 数据及采样参数，保留原生序列化格式和加载身份；对应材质的实际引用分别绑定。
+
 [既有原生模块着色器的当前绑定](current-installed-native-shaders-source-manifest.json)使用当前完整 Windows 转换结果，保留加载名称、元数据及已有关键词程序域；程序域变化的条目须连同编译过滤配置更新。伙伴立绘的[材质参数与着色器引用](current-partner-portrait-materials-source-manifest.json)单独绑定当前官方字段，不扩展到未使用的资源。
 
 [地图 GLSL 源码文本](official-map/current-map-shader-source-texts-source-manifest.json)按当前着色器对象、通道及关键词绑定已有文件，仅替换既有文本。保留本地文件名和元数据，实际程序通道及编号以清单中的当前映射为准；跨通道位置调整时，只有完整源码和关键词唯一匹配当前程序才绑定该对应关系。Windows 着色器及编译过滤配置继续沿各自清单维护。

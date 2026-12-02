@@ -1,0 +1,251 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "tools": {
+    "scripts/refresh_current_existing_native_textures.py": "5b803cc95237fc4c1d150942a9e99e99d8d488a31d51552e5c781675ba34dfcf",
+    "scripts/replace_current_texture_assets.py": "aa8154dd760a12f4c125f4596e82815220013ba552c0a1dba8d46ae415540bc4",
+    "scripts/replace_current_native_images.py": "3f77957512f3c36febdb47f5d6e9eb666f7ce36624b3438ae87d92c6278cbafc"
+  },
+  "inputs": {
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    ".tools/source-packages/current/native-conversion/all-assets/inventory.json": "8d7a318d6069f9dc307f8a13322acca8dbb6ac88fdbc3bf4ad72b07863b464b9",
+    ".tools/source-packages/current/native-conversion/all-assets/windows-textures/source-manifest.json": "824cbce0b14a01f988f8307e213d88dc8c0f97879abe7a85ca96e9057b0cac52",
+    "assets/reference/official-map/map14-native-environment-scene-source-manifest.json": "520c75f342fa9e4382573ad503d3a8c541275b3c682517b472b8146fa4a37d04"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/Fx_RaoDon_0011.texture.asset",
+      "previous_sha256": "cb71d62b27b7ddf44cfd0f56e8bbedab3d4110a7e73c28d8d0345a589afffa12",
+      "sha256": "feb4b5de1051292adebc2940ff53a99e398d3d144a60670f81082ffc216fe0b2",
+      "meta_sha256": "2de8af806156cc2cc1416af52cf17859cf5722c3b856db9dccfb16dda714f71b",
+      "source": {
+        "input": "inputs/DefaultPackage/defaultpackage_share_a9196d4cda2cbed2a894ca0c5d75d8ab.bundle",
+        "cab": "CAB-ca6c65081576e1a84d1576304525e12c",
+        "path_id": "8663877693663308862",
+        "type": "Texture2D",
+        "object_sha256": "afb6b6cbcc2bd55527e34623918dcc9be676f169507204c6ed293d85ad3837ca",
+        "name": "Fx_RaoDon_0011",
+        "width": 256,
+        "height": 256,
+        "format": 50,
+        "format_name": "ASTC_RGB_6x6",
+        "mips": 9,
+        "images": 1,
+        "dimension": 2,
+        "stripped": 0
+      },
+      "native_input": {
+        "name": "defaultpackage_share_a9196d4cda2cbed2a894ca0c5d75d8ab.bundle",
+        "hash": "d435b5b11468c124aecb73c350c32dc9",
+        "size": 33694,
+        "record_offset": 3166682,
+        "unity_crc": 3828905153,
+        "file_crc": 3572030035,
+        "encrypted": false,
+        "dependencies": [],
+        "tags": [],
+        "file": "d435b5b11468c124aecb73c350c32dc9.bundle",
+        "package": "DefaultPackage",
+        "source_manifest": "911_156995",
+        "source": {
+          "origin": "apk_zip",
+          "apk_entry": "assets/yoo/DefaultPackage/d435b5b11468c124aecb73c350c32dc9.bundle",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "raw_size": 33694,
+          "raw_sha256": "2515baf2480a369e157ddca802c48757de458a08ab17cfb1259bcd7071ce92cc"
+        },
+        "raw_sha256": "2515baf2480a369e157ddca802c48757de458a08ab17cfb1259bcd7071ce92cc",
+        "decoded_sha256": "2515baf2480a369e157ddca802c48757de458a08ab17cfb1259bcd7071ce92cc",
+        "output": "inputs/DefaultPackage/defaultpackage_share_a9196d4cda2cbed2a894ca0c5d75d8ab.bundle",
+        "format": "UnityFS"
+      },
+      "pixels_sha256": "5c5b44d78b59a32cca016724b6b8b5ec05b7b04f0319197b063a85fed90d35d1",
+      "cached_output": {
+        "path": "Assets/Textures/61/61d276b1f9724e70fdcaad0d7f15023aa362ddff5a9324a2acbe5c364e259180.asset",
+        "bytes": 699981,
+        "sha256": "dd2abc7389840acbf3320c52a51f1cc78e96571303dd96d1df334fbdbf20b0e7"
+      },
+      "historical_sources": [
+        {
+          "receipt": "assets/reference/official-map/map14-native-environment-scene-source-manifest.json",
+          "section": "textures",
+          "identity": "26",
+          "source": {
+            "bundle": "defaultpackage_share_a9196d4cda2cbed2a894ca0c5d75d8ab.bundle",
+            "bundle_hash": "d435b5b11468c124aecb73c350c32dc9",
+            "path_id": "8663877693663308862",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202609271456857/Android/DefaultPackage/d435b5b11468c124aecb73c350c32dc9.bundle",
+            "manifest": "871_156598",
+            "source_manifest": "854_156383",
+            "bundle_size": 33694,
+            "bundle_sha256": "2515baf2480a369e157ddca802c48757de458a08ab17cfb1259bcd7071ce92cc"
+          },
+          "previous_sha256": "55b2d575e3cd6d75d5de45c17108076c9963203fb12a37eb5b15ee3fa3ca4945"
+        }
+      ],
+      "local_file_id": 2800000,
+      "format_comparison": "Identical class, local file ID, field layout and native texture format"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/FX_Shui_0005_1F.texture.asset",
+      "previous_sha256": "558359b4aed9e788f27bcda55c12a06a5981e51a6b26d61f228cacabc95dfe7e",
+      "sha256": "2fbee46daa4d7fa92455b16515f63e11635391a1dc54f8db9cb2928cb063510a",
+      "meta_sha256": "2266a5bac1088adad99356b4d44e4128e95aa138f35a9786ce1bbebfef71d4da",
+      "source": {
+        "input": "inputs/DefaultPackage/defaultpackage_share_fe85dd4d2650afd12ff386f100fdd045.bundle",
+        "cab": "CAB-74c21219da195b1f6bd98d69aaa1ef39",
+        "path_id": "9035815339811091036",
+        "type": "Texture2D",
+        "object_sha256": "dd908c1b7601985c09252c0caee9a89d7b3509bc143cf47fd18d1d37ad40b2d0",
+        "name": "FX_Shui_0005_1F",
+        "width": 512,
+        "height": 512,
+        "format": 50,
+        "format_name": "ASTC_RGB_6x6",
+        "mips": 10,
+        "images": 1,
+        "dimension": 2,
+        "stripped": 0
+      },
+      "native_input": {
+        "name": "defaultpackage_share_fe85dd4d2650afd12ff386f100fdd045.bundle",
+        "hash": "7725e78d2e7357db27096e85cf7e5889",
+        "size": 38449,
+        "record_offset": 3243625,
+        "unity_crc": 2343874239,
+        "file_crc": 307677345,
+        "encrypted": false,
+        "dependencies": [],
+        "tags": [],
+        "file": "7725e78d2e7357db27096e85cf7e5889.bundle",
+        "package": "DefaultPackage",
+        "source_manifest": "911_156995",
+        "source": {
+          "origin": "apk_zip",
+          "apk_entry": "assets/yoo/DefaultPackage/7725e78d2e7357db27096e85cf7e5889.bundle",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "raw_size": 38449,
+          "raw_sha256": "1e47320d476a1157c2e02fbceb58b0f5a69f8a6876e16cf78ca4701d2bec1ee6"
+        },
+        "raw_sha256": "1e47320d476a1157c2e02fbceb58b0f5a69f8a6876e16cf78ca4701d2bec1ee6",
+        "decoded_sha256": "1e47320d476a1157c2e02fbceb58b0f5a69f8a6876e16cf78ca4701d2bec1ee6",
+        "output": "inputs/DefaultPackage/defaultpackage_share_fe85dd4d2650afd12ff386f100fdd045.bundle",
+        "format": "UnityFS"
+      },
+      "pixels_sha256": "79a9fc385b300ed391f231795dfdfe2345c929538b6dbf7212d9b2443c652df0",
+      "cached_output": {
+        "path": "Assets/Textures/90/90b0a483f909a3abc7895cbe4850a3088c86617e6abf6e92ec0740af82414a4a.asset",
+        "bytes": 2797137,
+        "sha256": "fdcd34460e31fb8bdc477bab8a312f1062e8a56f90f0bf2b80333a2bc4f7b424"
+      },
+      "historical_sources": [
+        {
+          "receipt": "assets/reference/official-map/map14-native-environment-scene-source-manifest.json",
+          "section": "textures",
+          "identity": "28",
+          "source": {
+            "bundle": "defaultpackage_share_fe85dd4d2650afd12ff386f100fdd045.bundle",
+            "bundle_hash": "7725e78d2e7357db27096e85cf7e5889",
+            "path_id": "9035815339811091036",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202609271456857/Android/DefaultPackage/7725e78d2e7357db27096e85cf7e5889.bundle",
+            "manifest": "871_156598",
+            "source_manifest": "854_156383",
+            "bundle_size": 38449,
+            "bundle_sha256": "1e47320d476a1157c2e02fbceb58b0f5a69f8a6876e16cf78ca4701d2bec1ee6"
+          },
+          "previous_sha256": "c80250dc4c21c6988437a17df9ec4890330d527dc32d396dda941c7f5f1fb959"
+        }
+      ],
+      "local_file_id": 2800000,
+      "format_comparison": "Identical class, local file ID, field layout and native texture format"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Effect/textures/Fx_RaoDon_0007.texture.asset",
+      "previous_sha256": "7a7930be9655c84854c22ddb65a55729a25f2087269f5f0fc67b1bce47f5ad30",
+      "sha256": "f437bbcb80b5f87f22f9841db623fd0274daec7ceeee32568fcd9d58c53bbc64",
+      "meta_sha256": "bbab3467c26510bb2821d194c162fa967773af0170d63d9cde62915f5525c9aa",
+      "source": {
+        "input": "inputs/DefaultPackage/defaultpackage_share_b7ae86cec1a15ad2a9f27135ed34d7f9.bundle",
+        "cab": "CAB-bc16c0215319c81ef2b300842e416a07",
+        "path_id": "7289097625957184345",
+        "type": "Texture2D",
+        "object_sha256": "a62fedaa003c15af981efd54a07d5a38e420ae5ba32a297b7b8e57b9c12f0626",
+        "name": "Fx_RaoDon_0007",
+        "width": 512,
+        "height": 512,
+        "format": 50,
+        "format_name": "ASTC_RGB_6x6",
+        "mips": 10,
+        "images": 1,
+        "dimension": 2,
+        "stripped": 0
+      },
+      "native_input": {
+        "name": "defaultpackage_share_b7ae86cec1a15ad2a9f27135ed34d7f9.bundle",
+        "hash": "636c6dff2fd925d0a98d733ec1c1965f",
+        "size": 119014,
+        "record_offset": 3045213,
+        "unity_crc": 1327350806,
+        "file_crc": 1739009200,
+        "encrypted": false,
+        "dependencies": [],
+        "tags": [
+          "Payd_Priority",
+          "Payd_Base"
+        ],
+        "file": "636c6dff2fd925d0a98d733ec1c1965f.bundle",
+        "package": "DefaultPackage",
+        "source_manifest": "911_156995",
+        "source": {
+          "origin": "apk_zip",
+          "apk_entry": "assets/yoo/DefaultPackage/636c6dff2fd925d0a98d733ec1c1965f.bundle",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "raw_size": 119014,
+          "raw_sha256": "387766339de6b13c04892bc54e1c63f8865a69dc4f343ac8f14ddeb75c08ca40"
+        },
+        "raw_sha256": "387766339de6b13c04892bc54e1c63f8865a69dc4f343ac8f14ddeb75c08ca40",
+        "decoded_sha256": "387766339de6b13c04892bc54e1c63f8865a69dc4f343ac8f14ddeb75c08ca40",
+        "output": "inputs/DefaultPackage/defaultpackage_share_b7ae86cec1a15ad2a9f27135ed34d7f9.bundle",
+        "format": "UnityFS"
+      },
+      "pixels_sha256": "138c9760cfdfa436cd4598cc2f52f96bf1873862a20a1e96f2b0695d83befc4c",
+      "cached_output": {
+        "path": "Assets/Textures/09/090f8f709f68cab591441df97c1b84535ad24424441f27aca4ab0e8a7c7d66a4.asset",
+        "bytes": 2797136,
+        "sha256": "a0227e34920312d74eba044e6676ae9e1039382d776e742214ff24abb57d2aff"
+      },
+      "historical_sources": [
+        {
+          "receipt": "assets/reference/official-map/map14-native-environment-scene-source-manifest.json",
+          "section": "textures",
+          "identity": "24",
+          "source": {
+            "bundle": "defaultpackage_share_b7ae86cec1a15ad2a9f27135ed34d7f9.bundle",
+            "bundle_hash": "636c6dff2fd925d0a98d733ec1c1965f",
+            "path_id": "7289097625957184345",
+            "origin": "apk_zip",
+            "manifest": "871_156598",
+            "apk_manifest": "854_156383",
+            "apk_sha256": "ea17b42477a2ee097837753cb96c2b71f6926c2fbc673bbff547a52707fcc0b9",
+            "apk_entry": "assets/yoo/DefaultPackage/636c6dff2fd925d0a98d733ec1c1965f.bundle",
+            "raw_size": 119014,
+            "raw_sha256": "387766339de6b13c04892bc54e1c63f8865a69dc4f343ac8f14ddeb75c08ca40"
+          },
+          "previous_sha256": "6c05a9bb94397011b666428c9480b5703aadf0b76d3f0a6db1a88bf7ba463f5d"
+        }
+      ],
+      "local_file_id": 2800000,
+      "format_comparison": "Identical class, local file ID, field layout and native texture format"
+    }
+  ],
+  "pending": [],
+  "operation": "Existing recorded native textures only. Current online objects take precedence over retained latest-APK copies. Preserve GUIDs, local file IDs, complete converted mip data and matching serialization formats. Derived font atlases, unresolved identities and changed formats remain outside this installation. No unused textures converted; no runtime validation for identical formats."
+}
