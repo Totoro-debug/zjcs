@@ -305,7 +305,19 @@ def stage(work, selection_path=None):
                     obj = apk.env.get_cab(current['cab']).objects[int(current['path_id'])]
                     assert obj.type.name == 'Material' and sha(obj.get_raw_data()) == current['object_sha256']
                     native = obj.read_typetree(check_read=True)
-                    assert native['m_Name'] == old['m_Name']
+                    native_name = native['m_Name']
+                    identity_alias = row.get('identity_alias')
+                    if identity_alias:
+                        original = pointer(document(identity_alias['receipt']), identity_alias['pointer'])
+                        loading_name = pointer(document(identity_alias['configuration']), identity_alias['configuration_pointer'])
+                        assert source_key(original) == source_key(apk.provenance(obj))
+                        assert original['fields']['m_Name'] == native_name
+                        assert loading_name == old['m_Name']
+                        # A recorded generated loading name is not an official
+                        # material-name search or a change to its native rules.
+                        native['m_Name'] = loading_name
+                    else:
+                        assert native_name == old['m_Name']
                     bound, guids = [], {}
 
                     def relocate(value, prior=None, field='Material'):
@@ -365,7 +377,8 @@ def stage(work, selection_path=None):
                         pass
                     payloads.append(payload)
                     proofs.append(dict(source=apk.provenance(obj), cab=obj.assets_file.name, object_sha256=sha(obj.get_raw_data()),
-                        references=bound, content_changes=candidate['changes']))
+                        references=bound, content_changes=candidate['changes'], native_name=native_name,
+                        identity_alias=identity_alias))
                 except (AssertionError, ValueError, KeyError, FileNotFoundError) as error:
                     location = traceback.extract_tb(error.__traceback__)[-1]
                     pending.append(dict(path=path, reason=type(error).__name__ + ': ' + str(error),
