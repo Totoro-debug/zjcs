@@ -44,7 +44,7 @@ public class MiniMapOfflineMark : MiniMapMarkBase
 
 	public MiniMapMarkLoEntityInfo EntityWrapInfo { get; private set; }
 
-	public MiniMapOfflineMark(int mapClassId, int loEntId, int entClassId, int state, IMiniMapMarkDataQueries queries)
+	public MiniMapOfflineMark(int mapClassId, int loEntId, int entClassId, int state, IMiniMapMarkDataQueries queries, Pos2d? localGridPosition = null)
 	{
 		Queries = queries;
 		//IL_02c2: Unknown result type (might be due to invalid IL or missing references)
@@ -75,7 +75,7 @@ public class MiniMapOfflineMark : MiniMapMarkBase
 		IMiniMapMarkGrid gridTransform = commonPrefab.GridTransform;
 		if (gridTransform != null)
 		{
-			GridPos = EntityWrapInfo.PosInfo.Pos;
+			GridPos = localGridPosition ?? EntityWrapInfo.PosInfo.Pos;
 			LocalPosition = GetEntityMarkPos(gridTransform, GridPos);
 			mBodyRange = gridTransform.GetBodyRange();
 			return;
@@ -141,49 +141,19 @@ public class MiniMapOfflineMark : MiniMapMarkBase
 
 	protected Vector3 GetEntityMarkPos(IMiniMapMarkGrid gridTsf, Pos2d pos)
 	{
-		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0104: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0109: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0111: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0116: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0127: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0131: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0132: Unknown result type (might be due to invalid IL or missing references)
-		if (gridTsf.Info.BodyRangeInfos.Count == 0)
-		{
-			throw new Exception($"Entity BodyRangeInfos is empty, EntityClassId:{gridTsf.Entity.ClassId}");
-		}
-		Vector3 zero = Vector3.zero;
-		foreach (GridTransformComponentBodyPosInfo bodyRangeInfo in gridTsf.Info.BodyRangeInfos)
-		{
-			zero.x += bodyRangeInfo.Pos.X;
-			zero.y += bodyRangeInfo.Pos.Y;
-		}
-		zero /= (float)gridTsf.Info.BodyRangeInfos.Count;
-		zero.x -= gridTsf.Info.RealCenter.x;
-		zero.y -= gridTsf.Info.RealCenter.y;
-		zero *= 1f;
-		Vector2 val = gridTsf.Info.RealCenter * 1f;
-		return Queries.MapGridToPos(MapClassId, pos) + new Vector3(val.x, val.y, 0f) + zero;
+		Vector3 offset = MiniMapMarkDataUtils.GetBodyCenterOffset(gridTsf);
+		Vector2 center = gridTsf.Info.RealCenter;
+		return Queries.MapGridToPos(MapClassId, pos) + new Vector3(center.x, center.y, 0f) + offset;
 	}
 
-	public static MiniMapOfflineMark Create(IServiceProvider serviceProvider, MiniMapMarkType type, int mapClassId, int loEntId, int entClassId, int state)
+	public static MiniMapOfflineMark Create(IServiceProvider serviceProvider, MiniMapMarkType type, int mapClassId, int loEntId, int entClassId, int state,
+		Pos2d? localGridPosition = null)
 	{
 		return type switch
 		{
-			MiniMapMarkType.Entry => new MiniMapOfflineEntryMark(mapClassId, loEntId, entClassId, state, MiniMapMarkDataUtils.RequiredQueries(serviceProvider)), 
-			MiniMapMarkType.WayPoint => new MiniMapOfflineWayPointMark(mapClassId, loEntId, entClassId, state, MiniMapMarkDataUtils.RequiredQueries(serviceProvider)), 
-			_ => new MiniMapOfflineMark(mapClassId, loEntId, entClassId, state, MiniMapMarkDataUtils.RequiredQueries(serviceProvider)), 
+			MiniMapMarkType.Entry => new MiniMapOfflineEntryMark(mapClassId, loEntId, entClassId, state, MiniMapMarkDataUtils.RequiredQueries(serviceProvider), localGridPosition),
+			MiniMapMarkType.WayPoint => new MiniMapOfflineWayPointMark(mapClassId, loEntId, entClassId, state, MiniMapMarkDataUtils.RequiredQueries(serviceProvider), localGridPosition),
+			_ => new MiniMapOfflineMark(mapClassId, loEntId, entClassId, state, MiniMapMarkDataUtils.RequiredQueries(serviceProvider), localGridPosition),
 		};
 	}
 }

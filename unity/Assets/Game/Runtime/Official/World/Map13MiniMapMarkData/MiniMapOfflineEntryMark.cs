@@ -7,8 +7,8 @@ using Zjcs.Official.World.Map13Entities;
 using Zjcs.Official.World.NativeLabelUI.Framework;
 public class MiniMapOfflineEntryMark : MiniMapOfflineMark
 {
-	public MiniMapOfflineEntryMark(int mapClassId, int loEntId, int entClassId, int state, IMiniMapMarkDataQueries queries)
-		: base(mapClassId, loEntId, entClassId, state, queries)
+	public MiniMapOfflineEntryMark(int mapClassId, int loEntId, int entClassId, int state, IMiniMapMarkDataQueries queries, Pos2d? localGridPosition = null)
+		: base(mapClassId, loEntId, entClassId, state, queries, localGridPosition)
 	{
 	}
 

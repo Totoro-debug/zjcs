@@ -45,7 +45,8 @@ public class OfflineMiniMapMarkManager : MonoBehaviour, IMiniMapMark, IMiniMapMa
 				MiniMapMarkExtendInfo entityExtendParameterInfo = entityExtendParameterInfoParser.GetEntityExtend(data.UseLatestLocalEntityStates ? item.Value.EntityClassId : containerEntityInfo.DefSpawnEntityInfo.ClassId);
 				if ((!data.UseLatestLocalEntityStates && num) || (item.Value.State != entityExtendParameterInfo.CompleteState && item.Value.State >= 0) || !entityExtendParameterInfo.MiniMapMarkHideInEnd)
 				{
-					CreateEntityIconObject(mapClassId, item.Key, item.Value.EntityClassId, item.Value.State, containerEntityInfo.PosInfo.Area);
+					CreateEntityIconObject(mapClassId, item.Key, item.Value.EntityClassId, item.Value.State,
+						containerEntityInfo.PosInfo.Area, item.Value.LocalGridPosition);
 				}
 			}
 		}
@@ -95,7 +96,7 @@ public class OfflineMiniMapMarkManager : MonoBehaviour, IMiniMapMark, IMiniMapMa
 		return mPosMarkUiDict.TryGetValue(pos, out data);
 	}
 
-	protected void CreateEntityIconObject(int mapClassId, int loEntId, int entClassId, int state, int area)
+	protected void CreateEntityIconObject(int mapClassId, int loEntId, int entClassId, int state, int area, Pos2d? localGridPosition = null)
 	{
 		MiniMapMarkMapInfo mapInfo = MarkContext.MarkDataQueries.GetMapInfo(mapClassId);
 		string entityTag = MarkContext.MarkDataQueries.GetEntityTag(mapClassId, loEntId);
@@ -104,7 +105,7 @@ public class OfflineMiniMapMarkManager : MonoBehaviour, IMiniMapMark, IMiniMapMa
 		{
 			MarkContext.InstantiateMarkAsync(markPath, EntitySlot, (MiniMapMarkUIBase markUI) =>
 			{
-				MiniMapOfflineMark mark = MiniMapOfflineMark.Create(ServiceProvider, markUI.MarkType, mapClassId, loEntId, entClassId, state);
+				MiniMapOfflineMark mark = MiniMapOfflineMark.Create(ServiceProvider, markUI.MarkType, mapClassId, loEntId, entClassId, state, localGridPosition);
 				markUI.Init(MiniMap, mark);
 				markUI.MarkAssetPath = markPath;
 				RegistMark(markUI);

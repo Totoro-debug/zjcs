@@ -112,35 +112,8 @@ public class MiniMapEntityMark : MiniMapMarkBase
 	{
 	}
 
-	protected Vector3 GetEntityMarkPos(IMiniMapMarkGrid gridTsf)
-	{
-		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0100: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0101: Unknown result type (might be due to invalid IL or missing references)
-		if (gridTsf.Info.BodyRangeInfos.Count == 0)
-		{
-			throw new Exception($"Entity BodyRangeInfos is empty, EntityClassId:{gridTsf.Entity.ClassId}");
-		}
-		Vector3 zero = Vector3.zero;
-		foreach (GridTransformComponentBodyPosInfo bodyRangeInfo in gridTsf.Info.BodyRangeInfos)
-		{
-			zero.x += bodyRangeInfo.Pos.X;
-			zero.y += bodyRangeInfo.Pos.Y;
-		}
-		zero /= (float)gridTsf.Info.BodyRangeInfos.Count;
-		zero.x -= gridTsf.Info.RealCenter.x;
-		zero.y -= gridTsf.Info.RealCenter.y;
-		zero *= 1f;
-		return gridTsf.GridToPosition(gridTsf.Pos) + zero;
-	}
+	protected Vector3 GetEntityMarkPos(IMiniMapMarkGrid gridTsf) =>
+		gridTsf.GridToPosition(gridTsf.Pos) + MiniMapMarkDataUtils.GetBodyCenterOffset(gridTsf);
 
 	public static MiniMapEntityMark Create(IServiceProvider serviceProvider, MiniMapMarkType type, int mapClassId, int region, IMiniMapMarkEntity entity)
 	{

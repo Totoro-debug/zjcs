@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 namespace Zjcs.Official.World.Map13MiniMap
 {
 using Object=UnityEngine.Object;
@@ -8,6 +9,23 @@ using Zjcs.Official.World.Map13Entities;
 using Zjcs.Official.World.NativeLabelUI.Framework;
 public static class MiniMapMarkDataUtils
 {
+	internal static Vector3 GetBodyCenterOffset(IMiniMapMarkGrid grid)
+	{
+		var body = grid.Info.BodyRangeInfos;
+		if (body.Count == 0)
+			throw new Exception($"Entity BodyRangeInfos is empty, EntityClassId:{grid.Entity.ClassId}");
+		Vector3 center = Vector3.zero;
+		foreach (var cell in body)
+		{
+			center.x += cell.Pos.X;
+			center.y += cell.Pos.Y;
+		}
+		center /= body.Count;
+		center.x -= grid.Info.RealCenter.x;
+		center.y -= grid.Info.RealCenter.y;
+		return center;
+	}
+
 public static IMiniMapMarkDataQueries RequiredQueries(IServiceProvider provider)=>(IMiniMapMarkDataQueries)provider.GetService(typeof(IMiniMapMarkDataQueries))??throw new InvalidOperationException("Original minimap entity queries are unbound.");
 public static string GetMapEntityNameKey(IMiniMapMarkDataQueries queries, IMiniMapMarkEntity ent, int mapClassId)
 	{

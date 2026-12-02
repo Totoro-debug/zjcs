@@ -51,7 +51,7 @@ namespace Zjcs.Editor.Map13MiniMap
                 // Deliberate test states, not replacements for official data.
                 Entities=new List<LocalMiniMapEntity>
                 {
-                    new LocalMiniMapEntity{PlacementId=1,EntityClassId=1001,Region=0,State=1,Explored=true},
+                    new LocalMiniMapEntity{PlacementId=1,EntityClassId=1001,Region=0,State=1,Explored=true,HasGridPosition=true,GridPosition=new Pos2d(3,4)},
                     new LocalMiniMapEntity{PlacementId=2,EntityClassId=1002,Region=0,State=1},
                     new LocalMiniMapEntity{PlacementId=3,EntityClassId=1003,Region=38,State=1},
                     new LocalMiniMapEntity{PlacementId=4,EntityClassId=1004,Region=38,State=3},
@@ -66,6 +66,9 @@ namespace Zjcs.Editor.Map13MiniMap
             for(int i=0;i<4&&response==null;i++)yield return null;
             Require(completions==1&&response!=null&&response.UseLatestLocalEntityStates,"One deferred local completion");
             Require(response.LiteEntityDataDict.Keys.OrderBy(id=>id).SequenceEqual(new[]{1,3,4,5}),"Explored or public entities only; never reveal unexplored private entities");
+            Require(response.LiteEntityDataDict[1].LocalGridPosition == new Pos2d(3,4)
+                && response.LiteEntityDataDict[3].LocalGridPosition == null,
+                "Local offline response preserves a moved position and the optional original-position fallback");
             Require(response.GridVisibilityByte.SequenceEqual(snapshot.GridVisibility)&&response.ActiveRegions.SequenceEqual(new[]{38}),"Cold local read preserves original fog bytes and public regions");
             Require(snapshot.Entities.Single(e=>e.PlacementId==2).Explored==false,"Browsing never marks an entity explored");
 

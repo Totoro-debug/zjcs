@@ -10,6 +10,7 @@ using Zjcs.Offline.World.MainlineMiniMap;
 using Zjcs.Offline.World.Map13Navigation;
 using Zjcs.Official.World;
 using Zjcs.Official.World.Map13GridVisibility;
+using Zjcs.Official.World.NativeTerrain.Common;
 using Entity = Zjcs.Presentation.World.OfficialMainlineMapRuntime.Map10RuntimeEntity;
 
 namespace Zjcs.Presentation.World
@@ -101,13 +102,15 @@ namespace Zjcs.Presentation.World
                 // Inactive world objects have no current marker; public-region
                 // defaults must not resurrect completed or removed entities.
                 if (!result.Active) continue;
-                bool visible = entity.Grid.X >= 0 && entity.Grid.X < width && entity.Grid.Y >= 0 && entity.Grid.Y < height
-                    && visibility.GetPosValue(entity.Grid.X, entity.Grid.Y);
+                bool inGround = entity.Grid.X >= 0 && entity.Grid.X < width && entity.Grid.Y >= 0 && entity.Grid.Y < height;
+                bool visible = inGround && visibility.GetPosValue(entity.Grid.X, entity.Grid.Y);
                 snapshot.Entities.Add(new LocalMiniMapEntity
                 {
                     PlacementId = entity.PlacementId, EntityClassId = entity.EntityClassId,
                     Region = entity.Region, State = result.State,
-                    Explored = explored.Contains(entity.PlacementId) || visible
+                    Explored = explored.Contains(entity.PlacementId) || visible,
+                    HasGridPosition = inGround,
+                    GridPosition = inGround ? new Pos2d(entity.Grid.X, entity.Grid.Y) : default
                 });
             }
             return snapshot;

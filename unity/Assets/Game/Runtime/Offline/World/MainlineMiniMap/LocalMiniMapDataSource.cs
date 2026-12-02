@@ -4,6 +4,7 @@ using System.IO;
 using Cysharp.Threading.Tasks;
 using Zjcs.Official.World.Map13MiniMap;
 using Zjcs.Offline.World.MapGridVisibility;
+using Zjcs.Official.World.NativeTerrain.Common;
 
 namespace Zjcs.Offline.World.MainlineMiniMap
 {
@@ -24,6 +25,8 @@ namespace Zjcs.Offline.World.MainlineMiniMap
     {
         public int PlacementId, EntityClassId, Region, State;
         public bool Explored;
+        public bool HasGridPosition;
+        public Pos2d GridPosition;
     }
 
     public sealed class LocalMiniMapDataSource : IMiniMapOfflineDataSource
@@ -63,7 +66,11 @@ namespace Zjcs.Offline.World.MainlineMiniMap
                     throw new InvalidDataException("Local minimap entity identities must be valid and unique.");
                 if (entity.Explored || regions.Contains(entity.Region))
                     response.LiteEntityDataDict.Add(entity.PlacementId, new PlayerOfflineMiniMapLiteEntityData
-                    { EntityClassId = entity.EntityClassId, State = entity.State });
+                    {
+                        EntityClassId = entity.EntityClassId,
+                        State = entity.State,
+                        LocalGridPosition = entity.HasGridPosition ? entity.GridPosition : (Pos2d?)null
+                    });
             }
             var request = new MiniMapOfflineDataRequest();
             CompleteAfterSubscription(request, response).Forget();
