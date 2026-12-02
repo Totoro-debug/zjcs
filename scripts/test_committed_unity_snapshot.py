@@ -177,6 +177,51 @@ class SnapshotTests(unittest.TestCase):
         snapshot(self.repository, self.workspace)
         self.assertEqual(copied.read_bytes(), payload)
 
+    def test_archive_ignores_lfs_filter_and_keeps_committed_raw_assets(self):
+        asset = self.asset.with_name('Native.asset')
+        asset.write_bytes(b'%YAML 1.1\n--- !u!1 &1\nGameObject: {}\n')
+        (self.repository / '.gitattributes').write_text('*.asset filter=lfs\n')
+        self.git('config', 'filter.lfs.process', '')
+        self.git('config', 'filter.lfs.clean', 'cat')
+        self.git('config', 'filter.lfs.required', 'false')
+        self.commit('raw assets predating LFS attributes')
+        self.git('config', 'filter.lfs.smudge', 'false')
+        self.git('config', 'filter.lfs.required', 'true')
+        root = snapshot(self.repository, self.workspace)
+        self.assertEqual((root / asset.relative_to(self.repository)).read_bytes(), asset.read_bytes())
+        self.assertEqual(self.git('config', 'filter.lfs.smudge'), 'false')
+        self.assertEqual(self.git('config', 'filter.lfs.required'), 'true')
+
+    def test_partial_first_export_reuses_verified_blobs_and_restores_missing_or_corrupt_inputs(self):
+        missing = self.asset.with_name('Missing.cs')
+        missing.write_bytes(b'class Missing {}\n')
+        corrupt = self.asset.with_name('Corrupt.cs')
+        corrupt.write_bytes(b'class Corrupt {}\n')
+        self.commit('partial export inputs')
+        root = snapshot(self.repository, self.workspace)
+        receipt = self.workspace / 'committed-source-snapshot.json'
+        cached = json.loads(receipt.read_bytes())
+        for record in cached['files'].values():
+            record.update(size=-1, mtime_ns=-1)
+        receipt.write_text(json.dumps(cached), 'utf8')
+        original = root / self.asset.relative_to(self.repository)
+        stamp = original.stat().st_mtime_ns
+        (root / missing.relative_to(self.repository)).unlink()
+        (root / corrupt.relative_to(self.repository)).write_bytes(b'corrupt partial output')
+        original_popen = subprocess.Popen
+
+        def start(arguments, *args, **kwargs):
+            if 'archive' in arguments:
+                raise AssertionError('A partial export must not restart the whole archive')
+            return original_popen(arguments, *args, **kwargs)
+
+        with patch('committed_unity_snapshot.subprocess.Popen', side_effect=start):
+            snapshot(self.repository, self.workspace)
+        self.assertEqual(original.stat().st_mtime_ns, stamp)
+        self.assertEqual((root / missing.relative_to(self.repository)).read_bytes(), b'class Missing {}\n')
+        self.assertEqual((root / corrupt.relative_to(self.repository)).read_bytes(), b'class Corrupt {}\n')
+        self.assertTrue(all(record['size'] >= 0 for record in json.loads(receipt.read_bytes())['files'].values()))
+
     def test_links_are_rejected_with_cached_parents(self):
         root = self.workspace
         verified = set()
@@ -247,13 +292,15 @@ class SnapshotTests(unittest.TestCase):
                 snapshot(self.repository, self.workspace)
         self.assertEqual(asset.read_bytes(), payload)
 
-    def test_interrupted_first_export_resumes_with_bulk_archive(self):
+    def test_interrupted_first_export_reuses_verified_bytes_and_preserves_cache(self):
         with patch('committed_unity_snapshot.restore_lfs', side_effect=RuntimeError('interrupted')):
             with self.assertRaisesRegex(RuntimeError, 'interrupted'):
                 snapshot(self.repository, self.workspace)
         cache = self.workspace / 'source/unity/Library/cache'
         cache.parent.mkdir(parents=True, exist_ok=True)
         cache.write_bytes(b'independent import cache')
+        copied = self.workspace / 'source' / self.asset.relative_to(self.repository)
+        stamp = copied.stat().st_mtime_ns
         original_popen = subprocess.Popen
         archives = []
 
@@ -264,7 +311,8 @@ class SnapshotTests(unittest.TestCase):
 
         with patch('committed_unity_snapshot.subprocess.Popen', side_effect=start):
             root = snapshot(self.repository, self.workspace)
-        self.assertEqual(len(archives), 1)
+        self.assertEqual(len(archives), 0)
+        self.assertEqual(copied.stat().st_mtime_ns, stamp)
         self.assertEqual((root / self.asset.relative_to(self.repository)).read_bytes(), b'// original\nclass Test {}\n')
         self.assertEqual(cache.read_bytes(), b'independent import cache')
 

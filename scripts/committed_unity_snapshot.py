@@ -150,7 +150,7 @@ def snapshot(repository, workspace, commit='HEAD'):
     if not previous and root.exists() and any(root.iterdir()):
         raise ValueError('Refusing to replace an unowned source directory')
     old_files = previous['files'] if previous else {}
-    initial_archive = previous is None or all(record['size'] < 0 for record in old_files.values())
+    initial_archive = previous is None
     verified = set()
     # Inspect only build inputs; Library, Temp and isolated saves stay independent.
     for relative in INPUTS:
@@ -170,6 +170,12 @@ def snapshot(repository, workspace, commit='HEAD'):
         path = checked_path(root, name, verified)
         old = old_files.get(name)
         stat = path.stat() if path.is_file() else None
+        # A first export records ownership before reading the archive. Resume
+        # that partial export by verifying completed blobs and fetching only
+        # missing/corrupt inputs. Expanded LFS payloads are checked below against
+        # the committed pointer before they are reused.
+        if old and old['oid'] == oid and old['size'] < 0 and stat and blob_hash(path) == oid:
+            continue
         if old and old['oid'] == oid and stat and stat.st_size == old['size']:
             if stat.st_mtime_ns == old['mtime_ns'] or blob_hash(path) == oid:
                 continue
@@ -182,6 +188,7 @@ def snapshot(repository, workspace, commit='HEAD'):
         # git archive emits exact repository bytes and never consults dirty files.
         roots = [prefix for prefix in INPUTS if prefix in files or any(name.startswith(prefix + '/') for name in files)]
         process = subprocess.Popen(['git', '-c', 'core.autocrlf=false', '-c', 'core.eol=lf',
+                                    '-c', 'filter.lfs.process=', '-c', 'filter.lfs.smudge=', '-c', 'filter.lfs.required=false',
                                     '-C', str(repository), 'archive', '--format=tar', target_commit,
                                     '--', *roots], stdout=subprocess.PIPE)
         try:
