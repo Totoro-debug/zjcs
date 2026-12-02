@@ -25,6 +25,7 @@ namespace Zjcs.Offline.Progression
         public List<OfflineTreasurePlanName> TreasurePlanNames = new List<OfflineTreasurePlanName>();
         public bool TreasureAutoMergeWhenLevelUp = true;
         public long TreasureStrengtheningSandsSpent;
+        public List<OfflineAchievementGroupProgress> TreasureGiftAchievements = new List<OfflineAchievementGroupProgress>();
         public List<OfflinePeriodicCard> PeriodicCards = new List<OfflinePeriodicCard>();
         public List<OfflineLegionMapSkill> LegionMapSkills = new List<OfflineLegionMapSkill>();
         public List<OfflineEquipCabinetSeasonScore> EquipCabinetScores = new List<OfflineEquipCabinetSeasonScore>();
@@ -74,6 +75,7 @@ namespace Zjcs.Offline.Progression
                 progress.TreasureElementLevels = new List<OfflineTreasureElementLevel>();
             if (progress.TreasureSlots == null) progress.TreasureSlots = new OfflineTreasureSlotProgress();
             if (progress.TreasurePlanNames == null) progress.TreasurePlanNames = new List<OfflineTreasurePlanName>();
+            if (progress.TreasureGiftAchievements == null) progress.TreasureGiftAchievements = new List<OfflineAchievementGroupProgress>();
             if (progress.TreasureSlots.BlessRecordFormat == 0 && progress.TreasureSlots.BlessRecords == null)
                 progress.TreasureSlots.BlessRecords = new List<OfflineTreasureSlotBlessRecord>();
             if (progress.TreasureSlots.Format == 0)
@@ -104,6 +106,7 @@ namespace Zjcs.Offline.Progression
                 || progress.Treasures == null || progress.Treasures.Count > 5000
                 || progress.TreasureElementLevels == null || progress.TreasureElementLevels.Count > 100
                 || progress.TreasureStrengtheningSandsSpent < 0
+                || !OfflineAchievementGroupProgress.IsValid(progress.TreasureGiftAchievements)
                 || !OfflineTreasureSlotProgress.IsValid(progress.TreasureSlots)
                 || !OfflineTreasurePlanName.IsValid(progress.TreasurePlanNames)
                 || progress.PeriodicCards == null || progress.PeriodicCards.Count > 100

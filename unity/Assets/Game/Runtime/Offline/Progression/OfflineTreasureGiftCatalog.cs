@@ -43,7 +43,29 @@ namespace Zjcs.Offline.Progression
         private OfflineTreasureGiftCatalog(A.AchievementRawInfo[] rows)
         {
             index=new A.AchievementRawInfoParser(rows,ReadData,CreateKey,Debug.LogError);
+            // The two selected count tasks have monotonic targets. Verify the
+            // original segment edges and each repeated increment before using
+            // a logarithmic lookup over their large, lazily generated groups.
+            foreach (var group in index.GroupSegments) {
+                long previous = -1;
+                foreach (var segment in group.Value) {
+                    if (segment.IsCycle && segment.Datas.Any(data => Target(data) < 0))
+                        throw new FormatException("Treasure gift increments must be nonnegative.");
+                    int inspected = segment.IsCycle ? Math.Min(segment.Count, segment.RawInfos.Count + 1) : segment.Count;
+                    for (int local = 0; local < inspected; local++) {
+                        long target = Get(group.Key, segment.StartIndex + local).Target;
+                        if (target < previous) throw new FormatException("Treasure gift targets are not monotonic.");
+                        previous = target;
+                    }
+                    long end = Get(group.Key, segment.StartIndex + segment.Count - 1).Target;
+                    if (end < previous) throw new FormatException("Treasure gift target overflow.");
+                    previous = end;
+                }
+            }
         }
+        private static long Target(A.IAchievementData data) => data is A.AchievementDataTreasureStarCount star ? star.Count
+            : data is A.AchievementDataTreasureTimeSandCostItem sands ? sands.Count
+            : throw new FormatException("Unknown treasure gift progress data.");
         private static A.AchievementDataKey CreateKey(A.AchievementType type,string parameters)
         {
             if(!string.IsNullOrEmpty(parameters))throw new NotSupportedException("Bind the original parameterized treasure achievement key.");
@@ -61,6 +83,17 @@ namespace Zjcs.Offline.Progression
         public IReadOnlyList<int> Groups(int type)=>index.TryGetGroupIdsByAchievementType((A.AchievementType)type,out var groups)
             ?Array.AsReadOnly(groups.ToArray()):Array.Empty<int>();
         public int Count(int group)=>index.GroupToInfosCountDict.TryGetValue(group,out int count)?count:0;
+        public int Type(int group) => index.TryGetAchievementGroupToKey(group, out var key) ? (int)key.AchievementType : 0;
+        public int MaximumCompletedIndex(int group, long progress)
+        {
+            int low = 0, high = Count(group);
+            while (low < high) {
+                int middle = low + (high - low) / 2;
+                if (Get(group, middle).Target <= progress) low = middle + 1;
+                else high = middle;
+            }
+            return low - 1;
+        }
         public TreasureGiftEntry Get(int group,int position)
         {
             if(position<0||position>=Count(group))return null;

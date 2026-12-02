@@ -1,0 +1,18 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/common-source/Common/PlayerAchievementRecordDataWrap.cs": "43da17b07a73e326d31aa304e803283a6f421c46632eb97a84ff852ed3c4b1ae",
+    ".tools/source-packages/current/official-code/common-source/Common/AchievementRecordData.cs": "6436f73def116bddce8c5b07d85d9a73504a2d020a278cd557c8c2bb05f2aa3a",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "scripts/prepare_achievement_reward_records.py": "5437543ea150f31bd0d351dcbe67d1b61c3b5f56b1d7568d10331bb5b3d1f7fa",
+    "scripts/prepare_pet_score_chest_preview.py": "7297ab967bd85bd956f22f382f9f053ac2365177d0177431474204cae5cf3a6c"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/AchievementRules/OfficialAchievementRewardRecord.cs": "d40785a81295038a1da51513e0dd6c038729e948c4c3c5f368d3420fb7c6e076",
+    "unity/Assets/Game/Runtime/Official/AchievementRules/OfficialAchievementRewardRecord.cs.meta": "2c8f6dc5c864b35deff06cd025cb6dfda81a5b612a6f8f026f44b75e4f94e17d"
+  },
+  "scope": "Original common achievement reward availability, sequential received-index updates and maximum-eligible-index changes. Mongo synchronization is replaced by explicit local save ownership; logging is adapted. No progress, rewards or claims are synthesized."
+}

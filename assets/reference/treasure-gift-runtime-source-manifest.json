@@ -1,0 +1,34 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/common-source/Common/Player.cs": "e96ddc2bb91a1d310f847ff51c93966d119ac3045db9cd191455fbeda3f983f6",
+    ".tools/source-packages/current/official-code/common-source/Common/PlayerAchievement.cs": "66b3691c3ba83feac58ed106911d87a4500298cde1df27dd2fc333ce05276805",
+    ".tools/source-packages/current/official-code/common-source/Common/AchievementRecordData.cs": "6436f73def116bddce8c5b07d85d9a73504a2d020a278cd557c8c2bb05f2aa3a",
+    ".tools/source-packages/current/official-code/common-source/Common/PlayerAchievementRecordDataWrap.cs": "43da17b07a73e326d31aa304e803283a6f421c46632eb97a84ff852ed3c4b1ae",
+    ".tools/source-packages/current/official-code/common-source/Common/AchievementTaskTreasureStarCount.cs": "58be060029e71ec66c3561b1bcf94f4b50ed94d762a7bdb6db72a03ed36e43e5",
+    ".tools/source-packages/current/official-code/common-source/Common/AchievementTaskTreasureTimeSandCostItem.cs": "2813ada185fea81be70fb3415f26576d95c207eadd22222699f7c8c1cf06335f",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "scripts/record_treasure_gift_runtime.py": "bc791f47761fc0271438f34793eb46bed0390633acb0542d4c724b4757428858",
+    "assets/reference/achievement-segments-source-manifest.json": "012668ced9c13696cd0a9ea7aca18e7f7b5b9f1ab3c7894b3196b7ebb680f1aa",
+    "assets/reference/achievement-reward-records-source-manifest.json": "8841b2f51252e59d699a683e80726eb40af29de879c7e350cd2b78b22b4efa4a",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureSlotService.Levels.cs": "310563bc3a84c6abc5648d7b33369099d1b07deb0f9c9f852af2ad74b89162f6",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineInventoryOperations.cs": "f2d540dd5edeb71593beae3d9d67e56d4e0afb1f5ac0de7b89f1e33cac7b9e76",
+    "scripts/fixtures/treasure_gifts_validation.cs": "efe31f91fa188fad9b4aa6140423ce384ff6017448915dc93febff48566fc1c9",
+    "scripts/test_treasure_gifts_runtime.ps1": "75c8c88627717d9fc69beeb975aed886ec070b6d67c02399f656f7feea92f055",
+    "docs/city-and-home/functions/relics.md": "04f776187334d941e544160032eb8acb75734a2f3ba8c7aba77c0a60c5995e5f"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineAchievementGroupProgress.cs": "4d6f7f7e497c7f6764c6b77019015622cf2b50b285819b9f5c55833ff484e2cf",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineAchievementGroupProgress.cs.meta": "510d7cbccfbe7a9af5a8b3c9d82e5f516ce26f37bfcc503335fcb4eaf3115c32",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureGiftService.cs": "cd4c36b34b5ca55d5de60c3d9cc795a402d8133f0ac36f41c52d03071b75fc47",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureGiftService.cs.meta": "c09511d895f4b61a986e950af4dad5af082e187d5af596d9635501aaa18538ab",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureGiftCatalog.cs": "6a94afe487867de7ab0035d5b456a631fd3d37e1d8c5cb0abb177e42549112c0",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureGiftCatalog.cs.meta": "4cc930f5c1d112bb1ea4ad873f10920b14704f30d5d336034c608e7439f356b1",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineCharacterPropertyProgress.cs": "d5096d2e856e62fba24890846e96ec5b53fe8534ff52096c750295f95d890c87",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineCharacterPropertyProgress.cs.meta": "a37c87cf0bdf7d396458e2473c055f12ae925c967568d007b293c69eadf4244c"
+  },
+  "scope": "Actual owned treasure star and confirmed strengthening-sands counters; original generated gift thresholds and sequential reward-record rules. Queries are read-only. Inventory awards, group checkpoints and request receipts commit together; notifications follow the durable save. Native achievement UI and the workbench entrance remain separate owners."
+}
