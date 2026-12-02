@@ -1,5 +1,6 @@
 import hashlib
 import json
+import shutil
 from pathlib import Path
 import unittest
 
@@ -68,6 +69,41 @@ class NativeCacheVerificationTests(unittest.TestCase):
             verify_native_cache(self.cache, [self.prefab], 'other-source')
         with self.assertRaisesRegex(ValueError, 'prefab is missing'):
             verify_native_cache(self.cache, ['Prefabs/Home/Missing.prefab'], 'source-id')
+
+    def test_active_cache_relocation_reconstructs_receipt_without_changing_it(self):
+        cache = self.root / '.tools/source-packages/current/native-cache'
+        shutil.copytree(self.cache, cache)
+        code = json.loads((self.root / 'code-manifest.json').read_bytes())
+        code['input'] = '.tools/source-packages/current/source-id/official-code/Test.cs'
+        original = json.dumps(code).encode()
+        relocated = original.replace(b'current/source-id/', b'current/')
+        code_path = cache.parent / 'code-manifest.json'
+        self.write(code_path, relocated)
+        proof_path = cache / 'native-export-source-manifest.json'
+        proof = json.loads(proof_path.read_bytes()); proof['code_manifest_sha256'] = digest(original)
+        self.write(proof_path, json.dumps(proof).encode())
+        self.assertEqual(verify_native_cache(cache, [self.prefab], 'source-id'), cache)
+        self.assertEqual(code_path.read_bytes(), relocated)
+        self.assertEqual(json.loads(proof_path.read_bytes())['code_manifest_sha256'], digest(original))
+        # A different edit cannot be accepted as a cache-path relocation.
+        self.write(code_path, relocated.replace(b'Test.cs', b'Other.cs'))
+        with self.assertRaisesRegex(ValueError, 'official source inputs'):
+            verify_native_cache(cache, [self.prefab], 'source-id')
+        self.write(code_path, relocated)
+        self.write(cache / 'inputs/Managed/Test.dll', b'changed assembly')
+        with self.assertRaisesRegex(ValueError, 'managed input differs'):
+            verify_native_cache(cache, [self.prefab], 'source-id')
+
+    def test_relocation_alias_is_not_accepted_outside_the_active_cache(self):
+        code = json.loads((self.root / 'code-manifest.json').read_bytes())
+        code['input'] = '.tools/source-packages/current/source-id/official-code/Test.cs'
+        original = json.dumps(code).encode()
+        self.write(self.root / 'code-manifest.json', original.replace(b'current/source-id/', b'current/'))
+        proof_path = self.cache / 'native-export-source-manifest.json'
+        proof = json.loads(proof_path.read_bytes()); proof['code_manifest_sha256'] = digest(original)
+        self.write(proof_path, json.dumps(proof).encode())
+        with self.assertRaisesRegex(ValueError, 'official source inputs'):
+            self.verify()
 
 
 if __name__ == '__main__':

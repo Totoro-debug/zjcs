@@ -121,12 +121,14 @@ class NativeSpineBinding(PartnerCardBinding):
                 sha256=sha(path.read_bytes()), meta_sha256=sha(Path(str(path) + '.meta').read_bytes()))
         # Reused controllers consume the SDK facade; record the selected
         # original inputs as well as the exact previously migrated bodies.
-        original = ROOT / '.tools/source-packages/current' / self.recovery.apk.version / 'official-code/client-source'
+        original = self.recovery.apk.source.prepared_path / 'official-code/client-source'
+        consumed = []
         for name in ('AppearanceSystem/SkeletonBoneController', 'AppearanceSystem/SkeletonBoneOverride',
                      'AppearanceSystem/SkeletonBoneRotOverride', 'AppearanceSystem/OverrideUpdateMode',
                      'AppearanceSystem/OverrideRotMode', 'TransformEulerZLocker', 'SkeletonRendererHighTexturePreview'):
             source = original / (name + '.cs')
-            self.inputs[source.relative_to(ROOT).as_posix()] = sha(source.read_bytes())
+            consumed.append(source)
+        self.inputs.update(self.recovery.apk.source.verify_code_files(consumed))
         atlas_runtime = ROOT / 'assets/reference/current-appearance-atlas-runtime-source-manifest.json'
         if atlas_runtime.exists():
             self.inputs[atlas_runtime.relative_to(ROOT).as_posix()] = sha(atlas_runtime.read_bytes())

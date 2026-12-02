@@ -8,6 +8,20 @@ def _sha(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
+def code_receipt_matches(path, expected, current_manifest):
+    if _sha(path) == expected:
+        return True
+    # The active cache was relocated from current/<version>/ to current/.
+    # Accept only that reversible path substitution when it reconstructs the
+    # complete original receipt hash; managed payloads remain checked below.
+    if path.parent.name != 'current' or path.parent.parent.name != 'source-packages':
+        return False
+    raw = path.read_bytes()
+    prefix = b'.tools/source-packages/current/'
+    restored = raw.replace(prefix, prefix + current_manifest.encode('utf8') + b'/')
+    return hashlib.sha256(restored).hexdigest() == expected
+
+
 def verify_native_cache(cache, prefabs, current_manifest):
     receipt = cache / 'native-export-source-manifest.json'
     export = cache / 'native-export'
@@ -16,7 +30,7 @@ def verify_native_cache(cache, prefabs, current_manifest):
     proof = json.loads(receipt.read_text(encoding='utf8'))
     if (not proof.get('completed') or proof.get('manifest') != current_manifest
             or proof.get('input_manifest_sha256') != _sha(cache / 'source-manifest.json')
-            or proof.get('code_manifest_sha256') != _sha(cache.parent / 'code-manifest.json')):
+            or not code_receipt_matches(cache.parent / 'code-manifest.json', proof.get('code_manifest_sha256'), current_manifest)):
         raise ValueError('Native export does not match its official source inputs: ' + str(cache))
     outputs = {row['path']: row['sha256'] for row in proof['outputs']}
     if len(outputs) != len(proof['outputs']):

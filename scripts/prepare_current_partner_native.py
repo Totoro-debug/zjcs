@@ -93,7 +93,8 @@ class PartnerNativeRecovery:
             manifest = json.loads(export_receipt.read_bytes())
             if manifest['manifest'] != self.apk.version or not manifest['completed']:
                 raise ValueError('Selected native UI export is incomplete')
-            if manifest['code_manifest_sha256'] != digest((allowed / 'code-manifest.json').read_bytes()):
+            from home_native_cache_verification import code_receipt_matches
+            if not code_receipt_matches(allowed / 'code-manifest.json', manifest['code_manifest_sha256'], self.apk.version):
                 raise ValueError('Selected native UI code source differs')
             self.native_verified = {row['path']: row['sha256'] for row in manifest['outputs']}
             self.cached = {}
