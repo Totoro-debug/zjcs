@@ -160,6 +160,9 @@ public static partial class TreasureDetailNativeValidation
         home=HomeFeatureRuntime.BeginWithNativePointer(slot,saveRoot,null,new Pointer());home.TutorialAutoStartEnabled=false;
         for(int i=0;i<12;i++)yield return null;
         profile=home.Profile;
+        if(Environment.GetEnvironmentVariable("ZJCS_HOME_TREASURE_SOURCES")=="1") {
+            yield return CheckSceneSourceBindings(profiles,slot,saveRoot);home.Close();home=null;yield return null;yield break;
+        }
         var windows=Field<OfflineHomeCurrencyWindows>(home.Hud,"nativeCurrencyWindows");
         var common=Field<OfflineHomeCurrencyWindowBindings>(windows,"bindings");
         var info=(IHomePlayerInfoBindings)Field<object>(home.Hud,"nativePlayerServices");

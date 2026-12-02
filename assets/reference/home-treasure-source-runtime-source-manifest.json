@@ -1,0 +1,45 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/common-source/Common/FunctionType.cs": "c677ecc14e0a27e510f944eef0af870dab0a93bde4818faa20a1f7614a06ed3f",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "assets/reference/treasure-item-sources-source-manifest.json": "d7e7b48f42f92064cf440043b4e7a03060e2856ac5e791d2f1facd12b7c21e89",
+    "assets/reference/treasure-source-rules-source-manifest.json": "940f7cee12f486aeba4e90bd20e70ddc7ae39ea847267d903949d79b86e6cd27",
+    "assets/reference/treasure-item-source-bindings-source-manifest.json": "ebc6e5c272fca2df38cd87acdeac213a11f01c52ba267c33c8db79f03e316776",
+    "assets/reference/home-rules-current-source-manifest.json": "e9dfac0a10bec4344642b7b1a8f782ec4f73f34e7abb90d6951c9a02605fd06e",
+    "assets/reference/home-experience-environment-source-manifest.json": "7c1c66d1fcc3226590ad30d64c70802e37fcaafb9360137ad392d7b192e0bc05",
+    "assets/reference/home-experience-growth-source-manifest.json": "9b71957dd7f03167d2934b77b94e018859f2cb78119d3f026133be8105685f4c",
+    "unity/Assets/Game/Runtime/Offline/HomeUI/OfflineCurrentHomeFurniture.cs": "f6bf92e6accd62568d3cf5a42b911d5e992cb86ccaa46264c79bbd97b76e9529",
+    "unity/Assets/Game/Runtime/Offline/HomeUI/OfflineHomeFunctionLimits.cs": "a1caf5a0e11c2beea021dcbb591c39cc55ab337a6175dc7fecd78228255e3ead",
+    "scripts/record_home_treasure_sources.py": "1a345e085d18ad8f2ae84fc7cc96f8e0e79514c29ba9c8fd640a7d660d2e9085",
+    "scripts/fixtures/home_treasure_source_runtime_validation.cs": "30d6c3d5ce199110215753bb7c6e3821c390098ff0658f8d39a2a8d6f728aeeb",
+    "scripts/fixtures/treasure_gacha_condition_reference.cs": "a05121e9f4c884146c6cd00910424c6393798106381266c3b17953a0d7184d46",
+    "scripts/fixtures/treasure_detail_native_validation.cs": "c538db75f06d99bd5cb69973cfd93027b4c38a4865631acc19347c25563690e4",
+    "scripts/test_treasure_detail_native.ps1": "bcb98f0e86569ac6e7bf6521edafcee4199e2ee97b114baa8b89c126f1be07ae",
+    "scripts/test_treasure_slot_levels.ps1": "9136c3ae7ee1864bff5f5f1065a4a6db5783a76c014ca980f5bd22cb2ffbf8de",
+    "docs/character/inventory.md": "49cfed855da60b59915d3bcc5bacd1a442ea0e364f311a4b8c21d28c7795d146"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Presentation/Home/HomeFeatureRuntime.TreasureSources.cs": "05fcbf4102437fa5c5dc8139938c6b169d027352ccd414cba21ee5fde652a788",
+    "unity/Assets/Game/Runtime/Presentation/Home/HomeFeatureRuntime.TreasureSources.cs.meta": "97741d3005c549cb227b32bff88d8ae6065216afdd914725d6860af979d4e205",
+    "unity/Assets/Game/Runtime/Presentation/Home/Zjcs.Presentation.Home.asmdef": "e7a0ddfad3435bbb8836ed153256097e0fc640f74994cd89cb53f1689739642c",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfficialTreasureGachaCatalog.cs": "9cc16c1408f2d4c8a9af50085b3aecfb73f4912134620530acc9f35edbffe2f1",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureGachaPoolConditions.cs": "ce59d11c3fb1a7b18f7642b4ba957fb4a5253bb1b46c31f095046b9b924c27f6",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureGachaPoolConditions.cs.meta": "8c0a234287fc563e6dc0906627f508d25639ed8886204132ff9673e4ce2ec48c",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineTreasureSlotService.Levels.cs": "94fbe91bae909c888a8b9e18e316a86660f43300235c37e60d72d4f36df4d10c"
+  },
+  "local_predicate_reference": {
+    "git_blob": "ffbb7e0c0602dc10248db03a03951ccdaae9b1b4",
+    "scope": "Unchanged pre-extraction local pool methods; explicit local rank-day policy, not a replacement official server implementation."
+  },
+  "scope": "Read-only real-home state owner for treasure item sources. Native whole-workbench composition and destination execution remain separate.",
+  "adaptations": [
+    "Read the current committed profile, the shared furniture ledger and actual goddess-region activations; source reads never reload or write the save.",
+    "Use the current original function-limit service for Arena and the shared original personal-season mapper. A supplied local-season controller takes priority; OfflineArenaSession currently has no such controller.",
+    "Read current source pool/condition records independently of historical gacha data. Both use the extracted existing local pool predicate after proving its extra map gate redundant; reject unsupported conditions and unbound merge-activity boosts.",
+    "Keep the original slot-update precondition at the offline boundary when manual world rank trails personal rank; query snapshots do not advance world rank or change saved blessing history.",
+    "Keep the current original chest setting, whole/fragment pairs, selected navigation records and condition closure in the source catalog. Forward navigation requests and captured messages to required enclosing-scene callbacks."
+  ]
+}

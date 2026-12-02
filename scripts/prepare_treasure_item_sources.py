@@ -17,7 +17,7 @@ from npc_travel_language import language
 
 TABLES = ('item','game_settings','item_source','quick_buy','item_merge','cooking','treasure','treasure_gacha',
     'gacha','chest','stage','reward_rule','random_reward','profession_base','item_map_location','map_region',
-    'arena_season_limited_treasure','trading_post_item')
+    'arena_season_limited_treasure','trading_post_item','navigate','conditions')
 DATA = ROOT/'unity/Assets/Game/Resources/Treasure/treasure-item-sources.json'
 RECEIPT = ROOT/'assets/reference/treasure-item-sources-source-manifest.json'
 RULES = ROOT/'unity/Assets/Game/Runtime/Official/ItemSources'
@@ -142,10 +142,29 @@ def selected_sources(t, code):
         for row in rows:result[row['ItemId']].append(row)
         if name=='ItemSourceNationShopAgent':
             for item in ignored&wanted:result[item]=[]
+    navigate_keys={'ArenaPanel'}
+    for rows in result.values():
+        for row in rows:
+            if source_types[row['Type']]=='Navigate':
+                parameters=json.loads(row['Parameter'].replace("'",'"'))
+                if 'NavigateKey' in parameters:navigate_keys.add(parameters['NavigateKey'])
+    navigate_rows=[row for row in t['navigate'] if row['NavigateKey'] in navigate_keys]
+    if {row['NavigateKey'] for row in navigate_rows}!=navigate_keys:
+        raise ValueError('Migrate missing original item-source navigation keys')
+    condition_rows={row['ClassId']:row for row in t['conditions']}
+    condition_ids=set();pending=[key for row in t['treasure_gacha'] for key in row['Condition'].get('Ids',[]) or []]
+    while pending:
+        key=pending.pop()
+        if key in condition_ids:continue
+        condition_ids.add(key)
+        pending.extend(condition_rows[key]['Condition'].get('Ids',[]) or [])
     return dict(Items=[dict(ItemId=item,Sources=result[item]) for item in sorted(wanted)],
         AgentRows=agents,IgnoreItemIds=sorted(ignored&wanted),
         Regions=[row for row in t['map_region'] if set(row['DropItems'] or [])&wanted],
-        Gachas=t['treasure_gacha'],Arena=t['arena_season_limited_treasure']),dict(
+        Gachas=t['treasure_gacha'],Arena=t['arena_season_limited_treasure'],
+        SourceSettings=dict(ChestGachaItemId=settings['ChestGachaItemId']),NavigateRows=navigate_rows,
+        GachaConditions=[row for row in t['conditions'] if row['ClassId'] in condition_ids],
+        TreasurePairs=[dict(ClassId=row['ClassId'],TreasurePieceId=row['TreasurePieceId']) for row in t['treasure']]),dict(
             excluded_agents={name:dict(selected_matches=sorted(values)) for name,values in excluded.items()},
             element_rules=consumed_rules,element_packages=consumed_random)
 

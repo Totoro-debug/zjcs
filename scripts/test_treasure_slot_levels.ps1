@@ -39,6 +39,10 @@ foreach ($relative in @(
     'Assets/Game/Runtime/Offline/Progression/OfflineTreasureSlotProgress.cs.meta',
     'Assets/Game/Runtime/Offline/Progression/OfflineTreasureSlotService.cs',
     'Assets/Game/Runtime/Offline/Progression/OfflineTreasureSlotService.cs.meta',
+    'Assets/Game/Runtime/Offline/Progression/OfflineCumulativeCounters.cs',
+    'Assets/Game/Runtime/Offline/Progression/OfflineCumulativeCounters.cs.meta',
+    'Assets/Game/Runtime/Official/TreasureCultivation/OfficialTreasureTaskQueries.cs',
+    'Assets/Game/Runtime/Official/TreasureCultivation/OfficialTreasureTaskQueries.cs.meta',
     'Assets/Game/Runtime/Offline/Progression/OfflineCharacterPropertyProgress.cs',
     'Assets/Game/Runtime/Offline/Progression/OfflineCharacterConfiguredPropSource.cs'
 )) {

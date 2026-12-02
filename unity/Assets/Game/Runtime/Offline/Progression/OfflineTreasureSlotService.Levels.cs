@@ -273,7 +273,9 @@ namespace Zjcs.Offline.Progression
                 player.OnAllTreasureBlessUpdate += () => events.Add(() => OnAllTreasureBlessUpdate?.Invoke());
                 player.OnSeasonBlessDataUpdate += season => events.Add(() => OnSeasonBlessDataUpdate?.Invoke(season));
             }
-            player.TryUpdatePlayerTreasureSlotData(player.Rank);
+            // Manual world stages may lag personal rank. The original method rejects
+            // that input without changing slots; keep its precondition at this boundary.
+            if (player.Rank <= player.MyPlanesRank) player.TryUpdatePlayerTreasureSlotData(player.Rank);
             return player;
         }
         private static S.PlayerSeasonRecordPlayerBlessTreasureRecordDataWrap NewBlessRecord(S.Player player)
