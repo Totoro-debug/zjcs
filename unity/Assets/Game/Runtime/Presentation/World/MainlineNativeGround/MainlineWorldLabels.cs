@@ -35,7 +35,7 @@ namespace Zjcs.Presentation.World
         public void Bind(GameObject inactiveRoot) => services.Bind(inactiveRoot);
         public void Refresh() => services.Refresh();
         public void Dispose() => services.Dispose();
-        private sealed class Services : IMap14LabelServices, IMap14LabelPlayer,
+        private sealed class Services : MainlineWorldLabelState<LabelRegionStatus, int>, IMap14LabelServices, IMap14LabelPlayer,
             ILanguageTypeService, ILocalizationTextService, IDisposable
         {
             private readonly Map14LabelData data;
@@ -43,11 +43,9 @@ namespace Zjcs.Presentation.World
             private readonly Dictionary<string, string> texts;
             private readonly MultiLanguageUIService ui;
             private readonly Map14LabelFontInstance font;
-            private readonly LabelRegionStatus[] statuses;
             private readonly MapRegionInfo[] regions;
             private readonly IMapRegionTime regionTime;
             private int rank;
-            private List<int> progress;
 
             public Services(Map14LabelData data, IMainlineWorldLabelState state, TMP_FontAsset sourceFont,
                 Func<int, bool> regionTimeReached, IMapRegionTime regionTime)
@@ -73,13 +71,8 @@ namespace Zjcs.Presentation.World
                 texts = data.texts.ToDictionary(value => value.key, value => value.value);
                 font = new Map14LabelFontInstance(sourceFont);
                 ui = new MultiLanguageUIService(this);
-                Level = state.PlayerLevel;
-                SubRank = state.PlayerSubRank;
-                CombatRating = state.PlayerCombatRating;
-                // Configuration enumeration order need not equal Region (Map14
-                // enumerates 76 before 75). State/progress arrays use Region IDs.
-                statuses = Enumerable.Range(0, data.regions.Length).Select(Status).ToArray();
-                progress = Enumerable.Range(0, data.regions.Length).Select(state.GetRegionProgress).ToList();
+                // Map14 configuration order can differ from its Region index.
+                InitializeLabelState(state, data.regions.Select(row => row.Region), true, Status, value => value);
             }
 
             public void Bind(GameObject instance) => Map14LabelBinding.Bind(instance, this, ui, this, this, font);
@@ -100,47 +93,22 @@ namespace Zjcs.Presentation.World
             public double CalcRemainSecond(DateTime endTime) => (endTime - Now).TotalSeconds;
             public object FormatTimeSpan(TimeSpan span, int format) => new CultureTimeSpanArg(span,
                 (ETimeSpanFormatType)format, new BoundTimeText(this));
-            public int Level { get; private set; }
-            public int SubRank { get; private set; }
-            public long CombatRating { get; private set; }
-            public event Action<int> OnLevelUpdate;
-            public event Action<long, long> OnCombatRatingChanged;
-            public event Action<int, List<int>> OnWorldMapProgressUpdate;
-            public event Action<int, int, LabelRegionStatus, LabelRegionStatus> OnMapStatusUpdate;
             public event Action<int> OnPlanesRankUnlock;
             public event Action<long> OnDebugTimeOffset { add { } remove { } }
             public bool RegionIsActived(int mapClassId, int region) => GetMapRegionStatus(mapClassId, region) == LabelRegionStatus.Public;
-            public LabelRegionStatus GetMapRegionStatus(int mapClassId, int region) => mapClassId != MapClassId || region < 0 || region >= statuses.Length
-                ? LabelRegionStatus.None : statuses[region];
-            public int GetWorldMapRegionProgress(int mapClassId, int region) => mapClassId != MapClassId || region < 0 || region >= statuses.Length
+            public LabelRegionStatus GetMapRegionStatus(int mapClassId, int region) => mapClassId != MapClassId || region < 0 || region >= RegionCount
+                ? LabelRegionStatus.None : SavedRegionStatus(region);
+            public int GetWorldMapRegionProgress(int mapClassId, int region) => mapClassId != MapClassId || region < 0 || region >= RegionCount
                 ? 0 : state.GetRegionProgress(region);
 
-            public void Refresh()
+            public void Refresh() => RefreshLabelState(MapClassId, beforeLevel: RefreshRank);
+
+            private void RefreshRank()
             {
-                SubRank = state.PlayerSubRank;
-                int nextRank = regionTime?.Rank ?? 0;
-                if (nextRank != rank) { rank = nextRank; OnPlanesRankUnlock?.Invoke(rank); }
-                int nextLevel = state.PlayerLevel;
-                if (nextLevel != Level) { Level = nextLevel; OnLevelUpdate?.Invoke(Level); }
-                long nextRating = state.PlayerCombatRating;
-                if (nextRating != CombatRating)
-                {
-                    long previous = CombatRating;
-                    CombatRating = nextRating;
-                    OnCombatRatingChanged?.Invoke(previous, nextRating);
-                }
-                foreach (MapRegionInfo region in data.regions)
-                {
-                    int id = region.Region;
-                    LabelRegionStatus next = Status(id), previous = statuses[id];
-                    if (next == previous) continue;
-                    statuses[id] = next;
-                    OnMapStatusUpdate?.Invoke(MapClassId, id, previous, next);
-                }
-                List<int> nextProgress = Enumerable.Range(0, data.regions.Length).Select(state.GetRegionProgress).ToList();
-                if (progress.SequenceEqual(nextProgress)) return;
-                progress = nextProgress;
-                OnWorldMapProgressUpdate?.Invoke(MapClassId, progress);
+                int next = regionTime?.Rank ?? 0;
+                if (next == rank) return;
+                rank = next;
+                OnPlanesRankUnlock?.Invoke(rank);
             }
 
             private LabelRegionStatus Status(int region) => state.IsPublicRegion(region)

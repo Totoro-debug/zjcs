@@ -10,7 +10,7 @@ using Zjcs.Offline.World.NativeMap12Labels;
 
 namespace Zjcs.Presentation.World.NativeMap12
 {
-    internal sealed class Map12WorldLabels : IMap12LabelServices, IMap12LabelPlayer,
+    internal sealed class Map12WorldLabels : MainlineWorldLabelState<MapRegionStatus, int>, IMap12LabelServices, IMap12LabelPlayer,
         ILanguageTypeService, ILocalizationTextService, IDisposable
     {
         private readonly IMap12NativeWorldState state;
@@ -18,17 +18,13 @@ namespace Zjcs.Presentation.World.NativeMap12
         private readonly Dictionary<string, string> texts;
         private readonly MultiLanguageUIService ui;
         private readonly Map12LabelFontInstance font;
-        private readonly MapRegionStatus[] statuses;
-        private List<int> progress;
         public Map12WorldLabels(IMap12NativeWorldState state, Map12WorldEnvironment environment, TMP_FontAsset sourceFont)
         {
             this.state = state; data = environment.Data;
             texts = data.texts.ToDictionary(t => t.key, t => t.value);
             font = new Map12LabelFontInstance(sourceFont);
             ui = new MultiLanguageUIService(this);
-            Level = state.PlayerLevel; SubRank = state.PlayerSubRank; CombatRating = state.PlayerCombatRating;
-            statuses = data.regions.Select(r => State(r.Region)).ToArray();
-            progress = data.regions.Select(r => state.GetRegionProgress(r.Region)).ToList();
+            InitializeLabelState(state, data.regions.Select(row => row.Region), false, State, value => value);
         }
         public void Bind(GameObject instance) => Map12LabelBinding.Bind(instance, this, ui, this, this, font);
         public void Dispose() { ui.Dispose(); font.Dispose(); }
@@ -47,37 +43,16 @@ namespace Zjcs.Presentation.World.NativeMap12
         public DateTime Now => DateTime.Now;
         public double CalcRemainSecond(DateTime end) => (end - Now).TotalSeconds;
         public object FormatTimeSpan(TimeSpan span, int format) => throw new InvalidOperationException("Map12 has no configured timed region limits.");
-        public int Level { get; private set; }
-        public int SubRank { get; private set; }
-        public long CombatRating { get; private set; }
-        public event Action<int> OnLevelUpdate;
         // These events belong to providers excluded by the verified all-zero
         // timed/server-rank fields in this Map12 world-label configuration.
         public event Action<int> OnPlanesRankUnlock { add { } remove { } }
         public event Action<long> OnDebugTimeOffset { add { } remove { } }
-        public event Action<long, long> OnCombatRatingChanged;
-        public event Action<int, List<int>> OnWorldMapProgressUpdate;
-        public event Action<int, int, MapRegionStatus, MapRegionStatus> OnMapStatusUpdate;
         private MapRegionStatus State(int region) => state.IsPublicRegion(region) ? MapRegionStatus.Public : MapRegionStatus.Private;
         public bool RegionIsActived(int map, int region) => GetMapRegionStatus(map, region) == MapRegionStatus.Public;
         public MapRegionStatus GetMapRegionStatus(int map, int region) => map != 12 || region < 0 || region >= 99 ? MapRegionStatus.None : State(region);
         public int GetWorldMapRegionProgress(int map, int region) => map != 12 || region < 0 || region >= 99 ? 0 : state.GetRegionProgress(region);
-        public void Refresh()
-        {
-            int nextLevel = state.PlayerLevel;
-            if (nextLevel != Level) { Level = nextLevel; OnLevelUpdate?.Invoke(Level); }
-            SubRank = state.PlayerSubRank;
-            long rating = state.PlayerCombatRating;
-            if (CombatRating != rating) { long old = CombatRating; CombatRating = rating; OnCombatRatingChanged?.Invoke(old, rating); }
-            foreach (var region in data.regions)
-            {
-                int id = region.Region; var next = State(id); var old = statuses[id];
-                if (next == old) continue;
-                statuses[id] = next; OnMapStatusUpdate?.Invoke(12, id, old, next);
-            }
-            var nextProgress = data.regions.Select(r => state.GetRegionProgress(r.Region)).ToList();
-            if (!progress.SequenceEqual(nextProgress)) { progress = nextProgress; OnWorldMapProgressUpdate?.Invoke(12, progress); }
-        }
+        public void Refresh() => RefreshLabelState(MapClassId);
+
         public LanguageType CurrentLanguage
         {
             get => LanguageType.zh_CN;

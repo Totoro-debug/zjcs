@@ -16,7 +16,7 @@ namespace Zjcs.Presentation.World
     // Original world/minimap label ports over the shared map's local state.
     // Callers bind inactive original prefabs, refresh state, then dispose after
     // those views release their subscriptions. Source data/assets are borrowed.
-    public sealed class MainlineMapLabelContext : IMap13LabelServices, IMap13LabelPlayer,
+    public sealed class MainlineMapLabelContext : MainlineWorldLabelState<MapRegionStatus, SubRank>, IMap13LabelServices, IMap13LabelPlayer,
         ILanguageTypeService, IDisposable
     {
         private readonly IMainlineWorldLabelState state;
@@ -25,8 +25,6 @@ namespace Zjcs.Presentation.World
         private readonly LocalizationBinaryTextService texts;
         private readonly MultiLanguageUIService ui;
         private readonly Map13LabelFontInstance font;
-        private readonly MapRegionStatus[] statuses;
-        private List<int> progress;
         private int rank;
         private bool disposed;
 
@@ -57,11 +55,7 @@ namespace Zjcs.Presentation.World
                 if (regionTime == null) row.ValidateScope();
                 else row.BindUnlockTime(() => regionTime.IsUnlockTimeReached(row.Region),
                     () => regionTime.GetUnlockTime(row.Region));
-            Level = state.PlayerLevel;
-            SubRank = (SubRank)state.PlayerSubRank;
-            CombatRating = state.PlayerCombatRating;
-            statuses = Enumerable.Range(0, Data.regions.Length).Select(Status).ToArray();
-            progress = Enumerable.Range(0, Data.regions.Length).Select(state.GetRegionProgress).ToList();
+            InitializeLabelState(state, Data.regions.Select(row => row.Region), true, Status, value => (SubRank)value);
             try
             {
                 font = new Map13LabelFontInstance(sourceFont);
@@ -96,42 +90,29 @@ namespace Zjcs.Presentation.World
         public MapRegionInfo GetRegion(int mapClassId, int region) => Data.regions.Single(row => row.ClassId == mapClassId && row.Region == region);
         public DateTime Now => regionTime?.Now ?? DateTime.Now;
         public double CalcRemainSecond(DateTime endTime) => (endTime - Now).TotalSeconds;
-        public int Level { get; private set; }
-        public SubRank SubRank { get; private set; }
-        public long CombatRating { get; private set; }
-        public event Action<int> OnLevelUpdate;
         public event Action<Rank> OnPlanesRankUnlock;
         public event Action<long> OnDebugTimeOffset { add { } remove { } }
-        public event Action<long, long> OnCombatRatingChanged;
-        public event Action<int, List<int>> OnWorldMapProgressUpdate;
-        public event Action<int, int, MapRegionStatus, MapRegionStatus> OnMapStatusUpdate;
         private MapRegionStatus Status(int region) => state.IsPublicRegion(region) ? MapRegionStatus.Public : MapRegionStatus.Private;
         public bool RegionIsActived(int mapClassId, int region) => GetMapRegionStatus(mapClassId, region) == MapRegionStatus.Public;
-        public MapRegionStatus GetMapRegionStatus(int mapClassId, int region) => mapClassId != MapClassId || region < 0 || region >= statuses.Length
+        public MapRegionStatus GetMapRegionStatus(int mapClassId, int region) => mapClassId != MapClassId || region < 0 || region >= RegionCount
             ? MapRegionStatus.None : Status(region);
-        public int GetWorldMapRegionProgress(int mapClassId, int region) => mapClassId != MapClassId || region < 0 || region >= statuses.Length
+        public int GetWorldMapRegionProgress(int mapClassId, int region) => mapClassId != MapClassId || region < 0 || region >= RegionCount
             ? 0 : state.GetRegionProgress(region);
 
         public void Refresh()
         {
             if (disposed) throw new ObjectDisposedException(nameof(MainlineMapLabelContext));
-            // Preserve the original world-label notification order.
-            int nextLevel = state.PlayerLevel;
-            if (nextLevel != Level) { Level = nextLevel; OnLevelUpdate?.Invoke(Level); }
-            SubRank = (SubRank)state.PlayerSubRank;
-            long rating = state.PlayerCombatRating;
-            if (CombatRating != rating) { long previous = CombatRating; CombatRating = rating; OnCombatRatingChanged?.Invoke(previous, rating); }
-            int nextRank = regionTime?.Rank ?? 0;
-            if (nextRank != rank) { rank = nextRank; OnPlanesRankUnlock?.Invoke((Rank)rank); }
-            foreach (var row in Data.regions)
-            {
-                int id = row.Region; var next = Status(id); var previous = statuses[id];
-                if (next == previous) continue;
-                statuses[id] = next; OnMapStatusUpdate?.Invoke(MapClassId, id, previous, next);
-            }
-            var nextProgress = Enumerable.Range(0, Data.regions.Length).Select(state.GetRegionProgress).ToList();
-            if (!progress.SequenceEqual(nextProgress)) { progress = nextProgress; OnWorldMapProgressUpdate?.Invoke(MapClassId, progress); }
+            RefreshLabelState(MapClassId, beforeRegions: RefreshRank);
         }
+
+        private void RefreshRank()
+        {
+            int next = regionTime?.Rank ?? 0;
+            if (next == rank) return;
+            rank = next;
+            OnPlanesRankUnlock?.Invoke((Rank)rank);
+        }
+
         public LanguageType CurrentLanguage
         {
             get => LanguageType.zh_CN;
