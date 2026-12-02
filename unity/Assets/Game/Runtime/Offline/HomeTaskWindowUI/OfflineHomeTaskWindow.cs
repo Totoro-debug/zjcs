@@ -1,9 +1,12 @@
 using System;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
+using Zjcs.Official.WorldUI;
 using Zjcs.Official.HomeHudUI;
 using Zjcs.Official.HomeTaskUI;
 using Zjcs.Official.HomeTaskActivityUI;
+using Zjcs.Official.ActivityBattleUI;
 using Zjcs.Official.HomeTaskHonorUI;
 using Zjcs.Official.HomeTaskCostUI;
 using Zjcs.Official.ProfessionUI;
@@ -68,10 +71,19 @@ namespace Zjcs.Offline.HomeTaskWindowUI
             }, stackingOwner);
         }
 
-        static void BindTree(GameObject root, OfflineHomeTaskWindowContext context, OfflineHomeTaskWindowResources resources,
+        void BindTree(GameObject root, OfflineHomeTaskWindowContext context, OfflineHomeTaskWindowResources resources,
             Func<GameObject, Transform, bool, GameObject> instantiate)
         {
             if (!root || root.activeInHierarchy) throw new ArgumentException("Bind original task controls before activation.");
+            foreach (var text in root.GetComponentsInChildren<WorldMultiLanguageText>(true))
+            {
+                var font = text.GetComponent<TMP_Text>().font;
+                if (!font || !font.sourceFontFile) throw new InvalidOperationException("Bind the original task label font before activation.");
+                text.Localizer = Text;
+                // This recovered font and its authored material share one atlas.
+                // The general HUD's independently recovered default has another.
+                text.FontProvider = () => font;
+            }
             foreach (var loop in root.GetComponentsInChildren<LoopScrollRectMulti>(true)) loop.InstantiatePrefab = instantiate;
             foreach (var panel in root.GetComponentsInChildren<TaskPanel>(true)) panel.Services = context.Panel;
             foreach (var panel in root.GetComponentsInChildren<BaseTaskSubPanel>(true)) panel.Services = context.Panel;
@@ -94,6 +106,7 @@ namespace Zjcs.Offline.HomeTaskWindowUI
             foreach (var activity in root.GetComponentsInChildren<PiggyBankTaskActivityContent>(true)) activity.Services = context.Activities;
             foreach (var activity in root.GetComponentsInChildren<ActivityPiggyBankStarEffectTaskDriver>(true)) activity.Services = context.Activities;
             foreach (var effect in root.GetComponentsInChildren<ActivityPiggyBankStarEffectContent>(true)) effect.ResourceLoader = resources;
+            foreach (var text in root.GetComponentsInChildren<MultiFontTextMaterial>(true)) text.Configure(context.Fonts, resources.ImageLoader);
             foreach (var sound in root.GetComponentsInChildren<UIClickSound>(true)) sound.AkEvent.InstanceHost = context.Sound;
             foreach (var sound in root.GetComponentsInChildren<AkEvent>(true)) sound.data.InstanceHost = context.Sound;
             context.BindSharedControls(root);

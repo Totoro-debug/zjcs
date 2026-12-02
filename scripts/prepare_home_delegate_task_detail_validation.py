@@ -21,9 +21,9 @@ def stage(work, project):
     marker = json.loads((work / '.zjcs-validation.json').read_text('utf-8-sig'))
     if Path(marker['repository']).resolve() != ROOT or marker['format'] != 1:
         raise ValueError('Unexpected validation workspace owner')
-    for name in ('home-delegate-task-detail-runtime', 'home-delegate-task-detail-native'):
+    for name in ('home-delegate-task-detail-runtime', 'home-delegate-task-detail-native', 'home-delegate-task-row-assets'):
         receipt = json.loads((ROOT / f'assets/reference/{name}-source-manifest.json').read_text('utf8'))
-        for relative, expected in receipt['outputs'].items():
+        for relative, expected in {**receipt['outputs'], **receipt.get('runtime_outputs', {})}.items():
             target = project / Path(relative).relative_to('unity')
             if sha(target) != expected:
                 raise ValueError('Copy verified native detail inputs before staging: ' + relative)
@@ -61,6 +61,9 @@ def stage(work, project):
     panel = (ROOT / 'scripts/fixtures/home_task_window_runtime_validation.cs').read_text('utf8')
     start = panel.index('// Controlled empty records')
     (folder / 'HomeTaskWindowRuntimeValidation.cs').write_text(panel[:start] + namespace + panel[start:] + '\n}\n', 'utf8', newline='\n')
+    rows = (ROOT / 'scripts/fixtures/home_delegate_task_rows_profile_validation.cs').read_text('utf8')
+    start = rows.index('// Saved monster instances')
+    (folder / 'HomeDelegateTaskRowsProfileValidation.cs').write_text(rows[:start] + namespace + rows[start:] + '\n}\n', 'utf8', newline='\n')
     path = folder / 'HomeCurrencyWindowsNativeValidation.asmdef'
     assembly = json.loads((shared / path.name).read_text('utf8'))
     assembly['name'] = 'Zjcs.Validation.HomeDelegateTaskDetailRuntime'
@@ -70,7 +73,9 @@ def stage(work, project):
         'Zjcs.Official.PartnerDetailUI',
         'Zjcs.Official.HomeTaskCostUI',
         'Zjcs.Official.HomeTaskActivityUI', 'Zjcs.Official.HomeTaskHonorUI',
+        'Zjcs.Official.Partners',
         'Unity.RenderPipelines.Core.Runtime', 'Unity.RenderPipelines.Universal.Runtime']
+    assembly['references'] = list(dict.fromkeys(assembly['references']))
     path.write_text(json.dumps(assembly, indent=2) + '\n', 'utf8', newline='\n')
     data_path = ROOT / 'unity/Assets/Game/Resources/Home/home-delegate-task-data.json'
     data = json.loads(data_path.read_text('utf8'))

@@ -23,6 +23,7 @@ namespace Zjcs.Offline.HomeTaskWindowUI
         public IHomeTaskActivityServices Activities;
         public Func<int, int> NextEffectRandom;
         public IProfessionSoundHost Sound;
+        public IFontAssetFontService Fonts;
         public OfficialHomeTopBarAssetCatalog CurrencyCatalog;
         public Func<PlayerItemType, int, IDisposable> BindCurrencyPlayer;
         // Existing shared NPC/title/tip-dot/function services bind their native
@@ -33,7 +34,7 @@ namespace Zjcs.Offline.HomeTaskWindowUI
         {
             if (Panel?.Player == null || UsuallyList?.Player == null || DelegateList?.Player == null || HonorList?.Player == null
                 || UsuallyRows?.Player == null || DelegateRows?.Player == null || HonorRows?.Player == null
-                || Cost?.Player == null || Activities == null || NextEffectRandom == null || Sound == null || BindSharedControls == null
+                || Cost?.Player == null || Activities == null || NextEffectRandom == null || Sound == null || Fonts == null || BindSharedControls == null
                 || !CurrencyCatalog || BindCurrencyPlayer == null)
                 throw new InvalidOperationException("Bind every original task-window section and shared control before activation.");
         }

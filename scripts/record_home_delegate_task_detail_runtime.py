@@ -50,6 +50,8 @@ def build():
                  ROOT / 'scripts/fixtures/home_delegate_task_detail_runtime_validation.cs',
                  ROOT / 'scripts/fixtures/home_delegate_task_detail_profile_validation.cs',
                  ROOT / 'scripts/fixtures/home_task_window_runtime_validation.cs',
+                 ROOT / 'scripts/fixtures/home_delegate_task_rows_profile_validation.cs',
+                 ROOT / 'assets/reference/home-delegate-task-row-assets-source-manifest.json',
                  ROOT / 'assets/reference/home-task-window-native-source-manifest.json',
                  ROOT / 'scripts/prepare_home_delegate_task_detail_validation.py',
                  ROOT / 'scripts/test_home_delegate_task_detail_runtime.ps1'):

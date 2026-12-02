@@ -6,6 +6,7 @@
     ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
     ".tools/source-packages/current/official-code/client-source/ClientHandInItemCondition.cs": "1f2ed80d2f8030f80fc167636462d29c2dce2267c206dd70541fb6b97ad35e79",
     ".tools/source-packages/current/official-code/client-source/ClientGameMonsterDestroyCondition.cs": "1f75e524e4bc34c1ff11dee1a9be9646d6cc84cd51094b55cfb7093bbef51391",
+    ".tools/source-packages/current/official-code/client-source/BaseTaskListLiteItem.cs": "be209fbd418e07611dcf13c064e591337dc9fb1cee21ad3f7247b1de35fad26d",
     ".tools/source-packages/current/official-code/common-source/Common/HandInItemCondition.cs": "4c88fdebd6e03dbc23da9de2e9a0743c06646486d75efff8f59f6c18b93c0c62",
     ".tools/source-packages/current/official-code/common-source/Common/GameMonsterDestroyCondition.cs": "751c93ece20fe802e72f18193c6a147bbe35139abd87d0775e21127abf77afa5",
     ".tools/source-packages/current/official-code/common-source/Common/ICondition.cs": "60fa9a7988cc1b976cef01d606f36bacd936d7879949dae145f3674ae5e749cd",
@@ -15,7 +16,7 @@
     ".tools/source-packages/current/official-code/common-source/Common/LanguageUtils.cs": "9247a48d4b6bc6616ca676576ffdc7898e4c74b44aace89fb36f000a910d24b3",
     ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
     ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
-    "scripts/prepare_home_delegate_task_descriptions.py": "d8e1adb99a4601199f383b78b8dfefd16f89f0c5aa4a7f9de48671ac7f4c196b",
+    "scripts/prepare_home_delegate_task_descriptions.py": "5cf08832ee2de809ddbe2d3658548d1788eef9923aaa6b4504fddfac8a66865a",
     "unity/Assets/Game/Resources/Home/home-delegate-task-data.json": "a1d9d2a4054e4777001f561b99e4d5b84503de77ab800b53ce2c4c30feba5809",
     "assets/reference/home-delegate-task-data-source-manifest.json": "7a92bd4ee4245bb70e31870e126245d06294b50223c767f71d38b280d215da66",
     "scripts/npc_travel_language.py": "02c527f1c536fa87004f7b4cf5cb475562bc356fd384725ca43f4b52242cc121",
@@ -42,10 +43,10 @@
     }
   },
   "outputs": {
-    "unity/Assets/Game/Resources/Home/home-delegate-task-texts.json": "952de2643341ff3ad9a78c67864443e4e8b5950e9d4cacd60abe1322bdd92302",
+    "unity/Assets/Game/Resources/Home/home-delegate-task-texts.json": "550227825f530139e08e727145b72aa6fd96b93977063ea7a87db5772b472bef",
     "unity/Assets/Game/Resources/Home/home-delegate-task-texts.json.meta": "4a2b9629945f9bffcc20ffa68d1f3e9b92baece17f02c925fdeb8dacb2c2b31f",
     "unity/Assets/Game/Runtime/Offline/HomeTaskUI/OfflineHomeDelegateTaskDescriptions.cs.meta": "25becd19dced7cc369e951c68a736709308099133a01347507588213340eab3b",
     "unity/Assets/Game/Runtime/Offline/HomeTaskUI/OfflineHomeDelegateTaskDescriptions.cs": "515bb42c48822dc86b39b9fee854586111ec522c18fa541e3b0dfcc450fc9c89"
   },
-  "scope": "Original description/progress/name text for every selected delegate definition; original first-target formatting, inventory display clamp, committed-instance progress, culture arguments and condition color marker. The actual native task player reads these methods directly; no reward generation or transactions."
+  "scope": "Original description/progress/name text for every selected delegate definition and the default native row navigation caption; original first-target formatting, inventory display clamp, committed-instance progress, culture arguments and condition color marker. The actual native task player reads these methods directly; no reward generation or transactions."
 }

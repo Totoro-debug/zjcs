@@ -18,6 +18,7 @@ namespace Zjcs.Offline.HomeTaskWindowUI
         Func<int, int> nextEffectRandom;
         bool disposed;
         public int HeldHandleCount { get; private set; }
+        public IProfessionImageResourceLoader ImageLoader => images ?? throw new InvalidOperationException("Bind a live original task window resource scope.");
 
         public void Configure(OfflineProfessionImageCatalog catalog, Func<int, int> nextEffectRandom = null)
         {

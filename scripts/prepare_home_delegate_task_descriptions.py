@@ -26,7 +26,7 @@ def build():
     proof = json.loads(proof_path.read_text('utf8'))
     if proof['output'] != dict(path=DATA.relative_to(ROOT).as_posix(), sha256=sha(DATA.read_bytes())):
         raise ValueError('Original delegate definitions changed')
-    keys = set()
+    keys = {'condition_Common_jump'}
     for task in data['tasks']:
         keys.update((f'task_{task["ClassId"]}_desc', f'task_{task["ClassId"]}_progress'))
         finish = task['FinishCondition']
@@ -42,6 +42,7 @@ def build():
     code = source.prepared_path / 'official-code'
     inputs = source.verify_code_files([code / name for name in (
         'client-source/ClientHandInItemCondition.cs', 'client-source/ClientGameMonsterDestroyCondition.cs',
+        'client-source/BaseTaskListLiteItem.cs',
         'common-source/Common/HandInItemCondition.cs', 'common-source/Common/GameMonsterDestroyCondition.cs',
         'common-source/Common/ICondition.cs', 'common-source/Common/ConditionTextUtils.cs',
         'common-source/Common/ConditionTextProcessor.cs', 'common-source/Common/TextUnchangedProcessor.cs',
@@ -56,7 +57,7 @@ def build():
     hashes = {path.relative_to(ROOT).as_posix(): sha(raw) for path, raw in outputs.items()}
     hashes[RUNTIME.relative_to(ROOT).as_posix()] = sha(RUNTIME.read_bytes())
     receipt = dict(manifest=source.version, apk_sha256=source.apk_sha256, inputs=inputs, language=provenance, outputs=hashes,
-        scope='Original description/progress/name text for every selected delegate definition; original first-target formatting, inventory display clamp, committed-instance progress, culture arguments and condition color marker. The actual native task player reads these methods directly; no reward generation or transactions.')
+        scope='Original description/progress/name text for every selected delegate definition and the default native row navigation caption; original first-target formatting, inventory display clamp, committed-instance progress, culture arguments and condition color marker. The actual native task player reads these methods directly; no reward generation or transactions.')
     return outputs, (json.dumps(receipt, ensure_ascii=False, indent=2) + '\n').encode('utf8')
 
 

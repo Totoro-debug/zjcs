@@ -30,7 +30,7 @@ try {
     Write-Output "Native delegate detail runtime PID=$($process.Id): $log"
     $deadline = [DateTime]::UtcNow.AddMinutes(15)
     while (-not $process.WaitForExit(10000)) {
-        if ((Test-Path -LiteralPath $log) -and (Select-String -LiteralPath $log -Pattern 'error CS[0-9]+:' -Quiet)) {
+        if ((Test-Path -LiteralPath $log) -and (Select-String -LiteralPath $log -Pattern 'error CS[0-9]+:|Assembly has duplicate references:' -Quiet)) {
             Stop-Process -Id $process.Id -Force
             Get-Content -LiteralPath $log -Tail 25
             throw "Native detail fixture has compiler errors ($log)."

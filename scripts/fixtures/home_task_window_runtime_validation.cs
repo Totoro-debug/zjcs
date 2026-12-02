@@ -94,7 +94,7 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
             DelegateRows = DelegateDetailProbeProxy.Create<IHomeDelegateTaskRowServices>(RowPort),
             HonorRows = DelegateDetailProbeProxy.Create<IHomeTaskHonorRowServices>(RowPort), Cost = cost, Activities = activities,
             NextEffectRandom = maximum => throw new NotSupportedException("No active activity requests presentation random values."),
-            Sound = new TaskWindowSound(this, audio),
+            Sound = new TaskWindowSound(this, audio), Fonts = fonts,
             CurrencyCatalog = topBarAssets,
             BindCurrencyPlayer = (type, id) => {
                 Require(type == PlayerItemType.DelegateTaskCost && id == 117, "source task currency maps to actual commission scroll 117");

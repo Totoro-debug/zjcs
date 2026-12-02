@@ -132,6 +132,7 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
             Require(services.Requests == 2 && services.Navigations == 1 && subscribers == 0 && borrowedIcons == 0, "native detail interactions and owner release finish once");
             yield return CheckSavedDelegateDescriptions(figures, config, fixture);
             yield return CheckTaskPanelWindow();
+            yield return CheckSavedDelegateRows(figures, config, fixture);
             manager.Update();
             Require(textures.LoadedResourceTextureCount == 0, "saved-task native description windows release actual figure textures");
         }
