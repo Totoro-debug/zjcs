@@ -292,3 +292,5 @@
 [伙伴战斗完整骨骼包与副本](battle-animation/current-partner-skeleton-packets-source-manifest.json)通过已有加载器的原始路径定位当前 SkeletonDataAsset，核对完整骨骼二进制、实际图集、全部区域、缩放与压缩包内容，并核对已安装 JSON 和原始文本副本。内容一致时保留载荷、GUID 与消费者兼容标签，实际当前输入另行记录；其他目录字段和渲染依赖不据此标为当前。
 
 [伙伴详情完整骨骼包](current-partner-detail-skeleton-packets-source-manifest.json)仅绑定已有未分段模型：核对历史实际包内对象身份、当前类型与名称、本地数据资产到载荷的 GUID，以及完整骨骼、实际图集区域和缩放。相同时保留包字节及消费者兼容标签，当前来源单独记录；分段动画、已迁移绑定、数据资产其他字段和渲染依赖分别核对。
+
+[伙伴详情其他目录中的骨骼包](current-partner-detail-additional-skeleton-packets-source-manifest.json)沿既有载荷、GUID 与完整当前内容核对；[已有分段骨骼包](current-partner-detail-split-skeleton-packets-source-manifest.json)同时认证历史原始包中的实际共用分段表，按既有载荷中的分段名称解析当前实际输入及字符串池。仅保留完整内容一致的包；新出现且尚未使用的动画不导入，骨骼和图集内容发生变化的包另行迁移。

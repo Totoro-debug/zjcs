@@ -1,0 +1,1715 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "assets/reference/partner-detail-actor-native-source-manifest.json": "b7a3692284d4af192fb464be7820ac8e36d9d360cbbd9542386e7a5e60951f41",
+    "assets/reference/current-partner-detail-skeleton-packets-source-manifest.json": "d2a4df5c536642b61f3e61ede64ae4fe3d9cbb329d9f2f7da7a431276b6952c2",
+    ".tools/skeltojson-1.0.1/skeltojson-1.0.1-py3-none-any.whl": "e6a0c0c5a38c811c7b23074fb22381615edbbc0be42db2cd12468764228e8897",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "unity/Assets/Official/Partners/UI/DetailActors/ActorData/0923674f6c7861ce.asset": "cd4a4ecf7bedf7c5c5ac96222aa697c2659fc0dcd75e9fcc7d1abb257c97a492",
+    "unity/Assets/Official/Partners/UI/DetailActors/ActorData/0923674f6c7861ce.asset.meta": "1ced4fd14d013337ff1c36b95fe658bed9b4a0178266ca5b94c7b158d52b6420",
+    "unity/Assets/Official/Partners/UI/DetailActors/ActorData/0923674f6c7861ce.bytes.meta": "c75359adceb831aa0d2887821f548e700779933debc860a0a4e6feb74e608fcb",
+    "unity/Assets/Official/Partners/UI/DetailActors/ActorData/24fe2059f818ea00.asset": "6fd2bb275b21aa5655f75f2457b2197560d1de46b5f1a076f4e957bf9ce686f6",
+    "unity/Assets/Official/Partners/UI/DetailActors/ActorData/24fe2059f818ea00.asset.meta": "d9e5375e0ea17be40a7de9946a91e77e0ac73620cd3a716464e1465a28de3f47",
+    "unity/Assets/Official/Partners/UI/DetailActors/ActorData/24fe2059f818ea00.bytes.meta": "e65b493d4baa43a3c803e9a88d78932e338e55f4574a17967d74b83b137d42f7",
+    "unity/Assets/Official/Partners/UI/DetailActors/ActorData/52b5f1340d079e35.asset": "ad6d226bae4b5e062a223ecd70a7dda6276e1c33d8ed20db78a2ffdeb80e5cb5",
+    "unity/Assets/Official/Partners/UI/DetailActors/ActorData/52b5f1340d079e35.asset.meta": "5d2b758c74581e4cdf5cdb5ca23292d62aa7cabeec6bfb1305d71f2c00e45f9c",
+    "unity/Assets/Official/Partners/UI/DetailActors/ActorData/52b5f1340d079e35.bytes.meta": "5926a721caea3f52624ccc40a08042595573d59d445bd62ac90b20879495fa47",
+    "unity/Assets/Official/Partners/UI/DetailActors/ActorData/24b55c4643f500fc.asset": "e27cc0772e42957d5162ee271cc1231a1f1ea2662768eb4962496001785f5ca2",
+    "unity/Assets/Official/Partners/UI/DetailActors/ActorData/24b55c4643f500fc.asset.meta": "cbc87908b51429fa25ef973207278463c4b10a38d30b38d982cb74ce5cca584f",
+    "unity/Assets/Official/Partners/UI/DetailActors/ActorData/24b55c4643f500fc.bytes.meta": "f3820a88b7f7f97d9dc5230c3117f2b69ce533ff4c3300936eab4f3d1467ba7c",
+    "unity/Assets/Official/Partners/UI/DetailActors/ActorData/d017f923b73ab2a9.asset": "68fe433a945cfc1f7d741271bb14c4672dae0dd2674403c3dd5c734f5eb43f5f",
+    "unity/Assets/Official/Partners/UI/DetailActors/ActorData/d017f923b73ab2a9.asset.meta": "bd5560a55a9d35c70bb828c7bd998ca68fe80a2eb528968a4dde45724c819da3",
+    "unity/Assets/Official/Partners/UI/DetailActors/ActorData/d017f923b73ab2a9.bytes.meta": "771f062ac8f72d5d0fcfa89abfeccca903e19d209606405711a20886fa13c2a6",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/official-code/global-metadata.dat": "63bd8bf025bd9be326653d33caddba72ccbd51efe00ce9014801058d877d2831",
+    "scripts/bind_current_partner_detail_packets.py": "7785fd2fe08c028e8f9d8d2f8bbc5edaa23cc4b8147a6bf4ee07f34d71a5d407",
+    "scripts/bind_current_monster_skeleton_packets.py": "ebd8247e61ac3b3c4e6e3166fb93cd8479aa67947dd03378f59d51faff28086a",
+    "scripts/current_component_schemas.py": "d424965a22e868c3fdf6c0c5b662ec518f4237374bdbf870ae9c76ba02740573",
+    "scripts/official_unity_schema.py": "5cafca361f53d5fd56ef6259967c7aae7ff3118675bebb9ec941d41389d93d64",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/official_apk.py": "4525f07b1ff359fc52d7c33005833985e4210877bb41219ef03314fcf39571fb",
+    "scripts/convert_official_skeletons.py": "0fb0a8a61ff0d8405789aa8ca79c62a39c193ac9506029fe2e4afb65765c4ca6",
+    "scripts/prepare_native_character_geometry.py": "495ca231d89cfc0f04d3244fd554c018a6b35f7c25694a455c0e085e8ce427f6",
+    "scripts/prepare_current_partner_native.py": "c86142bb09026db20096625a4f366dc36c9dbb4368793e0bbb33609d087675d4",
+    "scripts/official_manifest.py": "1aae5bd86af587511466e17308719c2e6b356be4117942809c7e6ba89e2d7399"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/0923674f6c7861ce.bytes",
+      "previous_sha256": "6bc9bd7fec7519f9b02cb18d5e5d5aac2b967df46b5b0a827e7e64feeb1816d0",
+      "sha256": "6bc9bd7fec7519f9b02cb18d5e5d5aac2b967df46b5b0a827e7e64feeb1816d0",
+      "meta_sha256": "c75359adceb831aa0d2887821f548e700779933debc860a0a4e6feb74e608fcb",
+      "npc_id": 11005,
+      "consumer_manifest": "884_156692",
+      "skeleton_data": {
+        "identity": "cab-98c8bcfb4ffa196863eec0d8c87030fe:2563963426638334316",
+        "fields": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 0,
+            "m_PathID": -6887505452609033796
+          },
+          "m_Name": "npc_11005_backDecoration_SkeletonData",
+          "atlasAssets": [
+            {
+              "m_FileID": 0,
+              "m_PathID": -8913871931640548917
+            }
+          ],
+          "scale": 0.009999999776482582,
+          "skeletonJSON": {
+            "m_FileID": 0,
+            "m_PathID": -3716998573109230917
+          },
+          "isUpgradingBlendModeMaterials": 0,
+          "blendModeMaterials": {
+            "requiresBlendModeMaterials": 0,
+            "applyAdditiveMaterial": 1,
+            "additiveMaterials": [],
+            "multiplyMaterials": [],
+            "screenMaterials": []
+          },
+          "skeletonDataModifiers": [],
+          "fromAnimation": [],
+          "toAnimation": [],
+          "duration": [],
+          "defaultMix": 0.20000000298023224,
+          "controller": {
+            "m_FileID": 0,
+            "m_PathID": -17174505403924143
+          },
+          "zSlots": []
+        }
+      },
+      "skeleton": {
+        "identity": "cab-98c8bcfb4ffa196863eec0d8c87030fe:-3716998573109230917",
+        "payload_sha256": "f96772ef5f15b48bbb66f2e30c025d2e7313b7a7ee2e98650a77c3917776cddd"
+      },
+      "split_animations": null,
+      "atlas": {
+        "identity": "cab-98c8bcfb4ffa196863eec0d8c87030fe:-8913871931640548917",
+        "fields": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 0,
+            "m_PathID": -5525067123657202301
+          },
+          "m_Name": "npc_11005_backDecoration_Atlas",
+          "textureLoadingMode": 0,
+          "onDemandTextureLoader": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "atlasFile": {
+            "m_FileID": 0,
+            "m_PathID": 4668796290161910330
+          },
+          "materials": [
+            {
+              "m_FileID": 0,
+              "m_PathID": -2576341403579737749
+            }
+          ]
+        },
+        "text_identity": "cab-98c8bcfb4ffa196863eec0d8c87030fe:4668796290161910330",
+        "payload_sha256": "4508030b6f749f492bf64faef1fedfd131a657b7e6931996ad1be4e8f1da51ff"
+      },
+      "historical": {
+        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
+        "actor_pointer": "/actor_data/actors/76",
+        "actor": {
+          "npcId": 11005,
+          "source": "cab-98c8bcfb4ffa196863eec0d8c87030fe:2563963426638334316",
+          "scale": 0.009999999776482582,
+          "textureLoader": {
+            "path": "Assets/AppearanceAssets/Npc/npc_11005_backDecoration/npc_11005_backDecoration_TextureLoader_High.asset",
+            "fields": "11005-model-0923674f6c/texture-loader.json"
+          },
+          "npcIds": [
+            11005
+          ],
+          "splitSource": null,
+          "metadata": "11005-model-0923674f6c/metadata.json",
+          "skeleton": "11005-model-0923674f6c/skeleton.json",
+          "binary": "11005-model-0923674f6c/original.skel.bytes",
+          "atlas": "11005-model-0923674f6c/original.atlas.txt",
+          "regions": "11005-model-0923674f6c/regions.json",
+          "materials": "11005-model-0923674f6c/materials.json",
+          "package": "11005-model-0923674f6c/native.bytes",
+          "counts": {
+            "bones": 6,
+            "slots": 4,
+            "skins": 1,
+            "animations": 1,
+            "ik": 0,
+            "transform": 0,
+            "path": 0,
+            "physics": 0
+          },
+          "animationNames": [
+            "idle_01"
+          ]
+        },
+        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~10923674f6c7861ce.bytes"
+      },
+      "wrapper": {
+        "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/0923674f6c7861ce.asset",
+        "sha256": "cd4a4ecf7bedf7c5c5ac96222aa697c2659fc0dcd75e9fcc7d1abb257c97a492",
+        "guid": "d97ecc9b9a22dddd600fafdd7be1a5bd"
+      },
+      "format": "Existing complete version-1 UI packet, selected animation inputs, local GUID and consumer compatibility tag retained"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/24fe2059f818ea00.bytes",
+      "previous_sha256": "6071e0a1974b44fb240e4d66b3e453fa8da473353524e53253d7539b7a550dc2",
+      "sha256": "6071e0a1974b44fb240e4d66b3e453fa8da473353524e53253d7539b7a550dc2",
+      "meta_sha256": "e65b493d4baa43a3c803e9a88d78932e338e55f4574a17967d74b83b137d42f7",
+      "npc_id": 8409,
+      "consumer_manifest": "884_156692",
+      "skeleton_data": {
+        "identity": "cab-fcd4b015df94caf1be0f59bbf1cfd22e:-2119751178995758392",
+        "fields": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 0,
+            "m_PathID": -6887505452609033796
+          },
+          "m_Name": "NPC_illustration_8409_kr_SkeletonData",
+          "atlasAssets": [
+            {
+              "m_FileID": 0,
+              "m_PathID": -8182132392223025251
+            }
+          ],
+          "scale": 0.009999999776482582,
+          "skeletonJSON": {
+            "m_FileID": 0,
+            "m_PathID": 4893723228230579390
+          },
+          "isUpgradingBlendModeMaterials": 0,
+          "blendModeMaterials": {
+            "requiresBlendModeMaterials": 0,
+            "applyAdditiveMaterial": 1,
+            "additiveMaterials": [],
+            "multiplyMaterials": [],
+            "screenMaterials": []
+          },
+          "skeletonDataModifiers": [],
+          "fromAnimation": [],
+          "toAnimation": [],
+          "duration": [],
+          "defaultMix": 0.20000000298023224,
+          "controller": {
+            "m_FileID": 0,
+            "m_PathID": 4347414018947001993
+          },
+          "zSlots": []
+        }
+      },
+      "skeleton": {
+        "identity": "cab-fcd4b015df94caf1be0f59bbf1cfd22e:4893723228230579390",
+        "payload_sha256": "33f60d56f7e0b6027908af4755d52853784435a0920fa7cf395faa1536a27e9c"
+      },
+      "split_animations": null,
+      "atlas": {
+        "identity": "cab-fcd4b015df94caf1be0f59bbf1cfd22e:-8182132392223025251",
+        "fields": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 0,
+            "m_PathID": -5525067123657202301
+          },
+          "m_Name": "NPC_illustration_8409_kr_Atlas",
+          "textureLoadingMode": 0,
+          "onDemandTextureLoader": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "atlasFile": {
+            "m_FileID": 0,
+            "m_PathID": -6210663828014187719
+          },
+          "materials": [
+            {
+              "m_FileID": 0,
+              "m_PathID": -1597936326800947770
+            }
+          ]
+        },
+        "text_identity": "cab-fcd4b015df94caf1be0f59bbf1cfd22e:-6210663828014187719",
+        "payload_sha256": "faefbe05a278618787b647bbb7683e9a922c4bb0d0c62292641eb532f83779a1"
+      },
+      "historical": {
+        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
+        "actor_pointer": "/actor_data/actors/97",
+        "actor": {
+          "npcId": 8409,
+          "source": "cab-fcd4b015df94caf1be0f59bbf1cfd22e:-2119751178995758392",
+          "scale": 0.009999999776482582,
+          "textureLoader": null,
+          "npcIds": [
+            8409
+          ],
+          "splitSource": null,
+          "metadata": "8409-live-extra/metadata.json",
+          "skeleton": "8409-live-extra/skeleton.json",
+          "binary": "8409-live-extra/original.skel.bytes",
+          "atlas": "8409-live-extra/original.atlas.txt",
+          "regions": "8409-live-extra/regions.json",
+          "materials": "8409-live-extra/materials.json",
+          "package": "8409-live-extra/native.bytes",
+          "counts": {
+            "bones": 249,
+            "slots": 100,
+            "skins": 1,
+            "animations": 2,
+            "ik": 2,
+            "transform": 7,
+            "path": 0,
+            "physics": 0
+          },
+          "animationNames": [
+            "click_01",
+            "idle_01"
+          ]
+        },
+        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~124fe2059f818ea00.bytes"
+      },
+      "wrapper": {
+        "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/24fe2059f818ea00.asset",
+        "sha256": "6fd2bb275b21aa5655f75f2457b2197560d1de46b5f1a076f4e957bf9ce686f6",
+        "guid": "3d946f2c56fb50349abe4e6042d65355"
+      },
+      "format": "Existing complete version-1 UI packet, selected animation inputs, local GUID and consumer compatibility tag retained"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/52b5f1340d079e35.bytes",
+      "previous_sha256": "8ded55b98d1ddc798389964586e52c4ce37ba47b8be2308fabdd28cf347ed1cb",
+      "sha256": "8ded55b98d1ddc798389964586e52c4ce37ba47b8be2308fabdd28cf347ed1cb",
+      "meta_sha256": "5926a721caea3f52624ccc40a08042595573d59d445bd62ac90b20879495fa47",
+      "npc_id": 8439,
+      "consumer_manifest": "884_156692",
+      "skeleton_data": {
+        "identity": "cab-9802fe81d23e403b0e6dc398f83077e6:219798094873407394",
+        "fields": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 0,
+            "m_PathID": -6887505452609033796
+          },
+          "m_Name": "NPC_illustration_8439_SkeletonData",
+          "atlasAssets": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 496345972577914417
+            }
+          ],
+          "scale": 0.009999999776482582,
+          "skeletonJSON": {
+            "m_FileID": 0,
+            "m_PathID": 7853246338466360251
+          },
+          "isUpgradingBlendModeMaterials": 0,
+          "blendModeMaterials": {
+            "requiresBlendModeMaterials": 0,
+            "applyAdditiveMaterial": 1,
+            "additiveMaterials": [],
+            "multiplyMaterials": [],
+            "screenMaterials": []
+          },
+          "skeletonDataModifiers": [],
+          "fromAnimation": [],
+          "toAnimation": [],
+          "duration": [],
+          "defaultMix": 0.20000000298023224,
+          "controller": {
+            "m_FileID": 0,
+            "m_PathID": -7397820322997454792
+          },
+          "zSlots": []
+        }
+      },
+      "skeleton": {
+        "identity": "cab-9802fe81d23e403b0e6dc398f83077e6:7853246338466360251",
+        "payload_sha256": "c7a1890e5d885360303655eedd3536fc58e3c24a72f5942b6f09c030331168cc"
+      },
+      "split_animations": null,
+      "atlas": {
+        "identity": "cab-9802fe81d23e403b0e6dc398f83077e6:496345972577914417",
+        "fields": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 0,
+            "m_PathID": -5525067123657202301
+          },
+          "m_Name": "NPC_illustration_8439_Atlas",
+          "textureLoadingMode": 0,
+          "onDemandTextureLoader": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "atlasFile": {
+            "m_FileID": 0,
+            "m_PathID": 218450064530529657
+          },
+          "materials": [
+            {
+              "m_FileID": 0,
+              "m_PathID": -7716556049889186406
+            }
+          ]
+        },
+        "text_identity": "cab-9802fe81d23e403b0e6dc398f83077e6:218450064530529657",
+        "payload_sha256": "4c0ed63e9ea09da092cd7683c088d46988b72ebec1ea45db926b65c58c164d0e"
+      },
+      "historical": {
+        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
+        "actor_pointer": "/actor_data/actors/98",
+        "actor": {
+          "npcId": 8439,
+          "source": "cab-9802fe81d23e403b0e6dc398f83077e6:219798094873407394",
+          "scale": 0.009999999776482582,
+          "textureLoader": null,
+          "npcIds": [
+            8439
+          ],
+          "splitSource": null,
+          "metadata": "8439-live-extra/metadata.json",
+          "skeleton": "8439-live-extra/skeleton.json",
+          "binary": "8439-live-extra/original.skel.bytes",
+          "atlas": "8439-live-extra/original.atlas.txt",
+          "regions": "8439-live-extra/regions.json",
+          "materials": "8439-live-extra/materials.json",
+          "package": "8439-live-extra/native.bytes",
+          "counts": {
+            "bones": 404,
+            "slots": 230,
+            "skins": 1,
+            "animations": 2,
+            "ik": 0,
+            "transform": 15,
+            "path": 0,
+            "physics": 0
+          },
+          "animationNames": [
+            "click_01",
+            "idle_01"
+          ]
+        },
+        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~152b5f1340d079e35.bytes"
+      },
+      "wrapper": {
+        "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/52b5f1340d079e35.asset",
+        "sha256": "ad6d226bae4b5e062a223ecd70a7dda6276e1c33d8ed20db78a2ffdeb80e5cb5",
+        "guid": "d2f5b5e8ad42b6f6828284f5a247cb6e"
+      },
+      "format": "Existing complete version-1 UI packet, selected animation inputs, local GUID and consumer compatibility tag retained"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/24b55c4643f500fc.bytes",
+      "previous_sha256": "8c78c351e7c5b11b5f7a19dbb3de28ba7500ceb306eca21ebed8d116c9e68b57",
+      "sha256": "8c78c351e7c5b11b5f7a19dbb3de28ba7500ceb306eca21ebed8d116c9e68b57",
+      "meta_sha256": "f3820a88b7f7f97d9dc5230c3117f2b69ce533ff4c3300936eab4f3d1467ba7c",
+      "npc_id": 8453,
+      "consumer_manifest": "884_156692",
+      "skeleton_data": {
+        "identity": "cab-4be47b64c26a10c7df71656230fcd2f0:-8898498971548573662",
+        "fields": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 0,
+            "m_PathID": -6887505452609033796
+          },
+          "m_Name": "NPC_illustration_8453_kr_SkeletonData",
+          "atlasAssets": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 2064465951619911844
+            }
+          ],
+          "scale": 0.009999999776482582,
+          "skeletonJSON": {
+            "m_FileID": 0,
+            "m_PathID": -4692200455843741516
+          },
+          "isUpgradingBlendModeMaterials": 0,
+          "blendModeMaterials": {
+            "requiresBlendModeMaterials": 1,
+            "applyAdditiveMaterial": 1,
+            "additiveMaterials": [
+              {
+                "pageName": "NPC_illustration_8453_kr.png",
+                "material": {
+                  "m_FileID": 0,
+                  "m_PathID": -2693682512340897894
+                }
+              }
+            ],
+            "multiplyMaterials": [],
+            "screenMaterials": []
+          },
+          "skeletonDataModifiers": [],
+          "fromAnimation": [],
+          "toAnimation": [],
+          "duration": [],
+          "defaultMix": 0.20000000298023224,
+          "controller": {
+            "m_FileID": 0,
+            "m_PathID": -8308746752090969700
+          },
+          "zSlots": []
+        }
+      },
+      "skeleton": {
+        "identity": "cab-4be47b64c26a10c7df71656230fcd2f0:-4692200455843741516",
+        "payload_sha256": "238c8c1b456be15641ce6d5f75cb164fa91960319bf55f7113f3a4c1aeddbe33"
+      },
+      "split_animations": null,
+      "atlas": {
+        "identity": "cab-4be47b64c26a10c7df71656230fcd2f0:2064465951619911844",
+        "fields": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 0,
+            "m_PathID": -5525067123657202301
+          },
+          "m_Name": "NPC_illustration_8453_kr_Atlas",
+          "textureLoadingMode": 0,
+          "onDemandTextureLoader": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "atlasFile": {
+            "m_FileID": 0,
+            "m_PathID": -8454459681387357944
+          },
+          "materials": [
+            {
+              "m_FileID": 0,
+              "m_PathID": -1972500825946772829
+            }
+          ]
+        },
+        "text_identity": "cab-4be47b64c26a10c7df71656230fcd2f0:-8454459681387357944",
+        "payload_sha256": "4e49689a2f62d3ccec4e58daf59f82a8b68d534353e3f2ddf91f91952245458d"
+      },
+      "historical": {
+        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
+        "actor_pointer": "/actor_data/actors/99",
+        "actor": {
+          "npcId": 8453,
+          "source": "cab-4be47b64c26a10c7df71656230fcd2f0:-8898498971548573662",
+          "scale": 0.009999999776482582,
+          "textureLoader": null,
+          "npcIds": [
+            8453
+          ],
+          "splitSource": null,
+          "metadata": "8453-live-extra/metadata.json",
+          "skeleton": "8453-live-extra/skeleton.json",
+          "binary": "8453-live-extra/original.skel.bytes",
+          "atlas": "8453-live-extra/original.atlas.txt",
+          "regions": "8453-live-extra/regions.json",
+          "materials": "8453-live-extra/materials.json",
+          "package": "8453-live-extra/native.bytes",
+          "counts": {
+            "bones": 487,
+            "slots": 120,
+            "skins": 1,
+            "animations": 2,
+            "ik": 0,
+            "transform": 5,
+            "path": 0,
+            "physics": 0
+          },
+          "animationNames": [
+            "click_01",
+            "idle_01"
+          ]
+        },
+        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~124b55c4643f500fc.bytes"
+      },
+      "wrapper": {
+        "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/24b55c4643f500fc.asset",
+        "sha256": "e27cc0772e42957d5162ee271cc1231a1f1ea2662768eb4962496001785f5ca2",
+        "guid": "def6f61295cee4617ae24ae686585130"
+      },
+      "format": "Existing complete version-1 UI packet, selected animation inputs, local GUID and consumer compatibility tag retained"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/d017f923b73ab2a9.bytes",
+      "previous_sha256": "667d4bf172816ae7e3f354edb456f4355554013205a1a23338da76608cd1a615",
+      "sha256": "667d4bf172816ae7e3f354edb456f4355554013205a1a23338da76608cd1a615",
+      "meta_sha256": "771f062ac8f72d5d0fcfa89abfeccca903e19d209606405711a20886fa13c2a6",
+      "npc_id": 10503,
+      "consumer_manifest": "884_156692",
+      "skeleton_data": {
+        "identity": "cab-125902d537713737561571fc26e92b73:2131435287866879174",
+        "fields": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 0,
+            "m_PathID": -6887505452609033796
+          },
+          "m_Name": "NPC_illustration_10503_SkeletonData",
+          "atlasAssets": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 1682882029252913604
+            }
+          ],
+          "scale": 0.009999999776482582,
+          "skeletonJSON": {
+            "m_FileID": 0,
+            "m_PathID": 6373900064082156795
+          },
+          "isUpgradingBlendModeMaterials": 0,
+          "blendModeMaterials": {
+            "requiresBlendModeMaterials": 0,
+            "applyAdditiveMaterial": 1,
+            "additiveMaterials": [],
+            "multiplyMaterials": [],
+            "screenMaterials": []
+          },
+          "skeletonDataModifiers": [],
+          "fromAnimation": [],
+          "toAnimation": [],
+          "duration": [],
+          "defaultMix": 0.20000000298023224,
+          "controller": {
+            "m_FileID": 0,
+            "m_PathID": -3235265922549158342
+          },
+          "zSlots": []
+        }
+      },
+      "skeleton": {
+        "identity": "cab-125902d537713737561571fc26e92b73:6373900064082156795",
+        "payload_sha256": "8e9862e40342d5e2cab93bc807162ece31c31728d7c0e7377ba2c5217f92cd98"
+      },
+      "split_animations": null,
+      "atlas": {
+        "identity": "cab-125902d537713737561571fc26e92b73:1682882029252913604",
+        "fields": {
+          "m_GameObject": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Enabled": 1,
+          "m_Script": {
+            "m_FileID": 0,
+            "m_PathID": -5525067123657202301
+          },
+          "m_Name": "NPC_illustration_10503_Atlas",
+          "textureLoadingMode": 0,
+          "onDemandTextureLoader": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "atlasFile": {
+            "m_FileID": 0,
+            "m_PathID": -5119048500921378632
+          },
+          "materials": [
+            {
+              "m_FileID": 0,
+              "m_PathID": -1679909876035326325
+            }
+          ]
+        },
+        "text_identity": "cab-125902d537713737561571fc26e92b73:-5119048500921378632",
+        "payload_sha256": "824c18b8457042e1107919a2359c954597736989142b9f04ff5986a8ad7f6d43"
+      },
+      "historical": {
+        "receipt": "assets/reference/partner-detail-actor-native-source-manifest.json",
+        "actor_pointer": "/actor_data/actors/100",
+        "actor": {
+          "npcId": 10503,
+          "source": "cab-125902d537713737561571fc26e92b73:2131435287866879174",
+          "scale": 0.009999999776482582,
+          "textureLoader": null,
+          "npcIds": [
+            10503
+          ],
+          "splitSource": null,
+          "metadata": "10503-live-extra/metadata.json",
+          "skeleton": "10503-live-extra/skeleton.json",
+          "binary": "10503-live-extra/original.skel.bytes",
+          "atlas": "10503-live-extra/original.atlas.txt",
+          "regions": "10503-live-extra/regions.json",
+          "materials": "10503-live-extra/materials.json",
+          "package": "10503-live-extra/native.bytes",
+          "counts": {
+            "bones": 433,
+            "slots": 144,
+            "skins": 1,
+            "animations": 2,
+            "ik": 2,
+            "transform": 5,
+            "path": 0,
+            "physics": 0
+          },
+          "animationNames": [
+            "click_01",
+            "idle_01"
+          ]
+        },
+        "output_pointer": "/installed_output_sha256/unity~1Assets~1Official~1Partners~1UI~1DetailActors~1ActorData~1d017f923b73ab2a9.bytes"
+      },
+      "wrapper": {
+        "path": "unity/Assets/Official/Partners/UI/DetailActors/ActorData/d017f923b73ab2a9.asset",
+        "sha256": "68fe433a945cfc1f7d741271bb14c4672dae0dd2674403c3dd5c734f5eb43f5f",
+        "guid": "dc7ac6b2f6142b8526a8275c7a0d9bd5"
+      },
+      "format": "Existing complete version-1 UI packet, selected animation inputs, local GUID and consumer compatibility tag retained"
+    }
+  ],
+  "sources": {
+    "cab-98c8bcfb4ffa196863eec0d8c87030fe:-3716998573109230917": {
+      "type": "TextAsset",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npc_npc_11005_backdecoration.bundle",
+        "bundle_hash": "096b6d1e715e8855d0c78c435c3e2e3f",
+        "path_id": "-3716998573109230917",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/096b6d1e715e8855d0c78c435c3e2e3f.bundle",
+        "raw_size": 785907,
+        "raw_sha256": "e99275b814cecc59ea9261d6f51a0b70599951537ff4b41b9a7f64fe787e15d3"
+      },
+      "object_sha256": "b250aaa366b61a973631f4a6e16ccb8374d33b25596f7f09aa41475edac6b70b"
+    },
+    "cab-98c8bcfb4ffa196863eec0d8c87030fe:-8913871931640548917": {
+      "type": "MonoBehaviour",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npc_npc_11005_backdecoration.bundle",
+        "bundle_hash": "096b6d1e715e8855d0c78c435c3e2e3f",
+        "path_id": "-8913871931640548917",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/096b6d1e715e8855d0c78c435c3e2e3f.bundle",
+        "raw_size": 785907,
+        "raw_sha256": "e99275b814cecc59ea9261d6f51a0b70599951537ff4b41b9a7f64fe787e15d3"
+      },
+      "object_sha256": "69351b94f81e81fd7df30ce8f11ef2d97081a62ead2bfe7bb82afc3557fe3a48"
+    },
+    "cab-98c8bcfb4ffa196863eec0d8c87030fe:4668796290161910330": {
+      "type": "TextAsset",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npc_npc_11005_backdecoration.bundle",
+        "bundle_hash": "096b6d1e715e8855d0c78c435c3e2e3f",
+        "path_id": "4668796290161910330",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/096b6d1e715e8855d0c78c435c3e2e3f.bundle",
+        "raw_size": 785907,
+        "raw_sha256": "e99275b814cecc59ea9261d6f51a0b70599951537ff4b41b9a7f64fe787e15d3"
+      },
+      "object_sha256": "a42825a6868ce091a9c39641978b47684d731a4ed6a04b15b190a3e4980c5600"
+    },
+    "cab-98c8bcfb4ffa196863eec0d8c87030fe:2563963426638334316": {
+      "type": "MonoBehaviour",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npc_npc_11005_backdecoration.bundle",
+        "bundle_hash": "096b6d1e715e8855d0c78c435c3e2e3f",
+        "path_id": "2563963426638334316",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/096b6d1e715e8855d0c78c435c3e2e3f.bundle",
+        "raw_size": 785907,
+        "raw_sha256": "e99275b814cecc59ea9261d6f51a0b70599951537ff4b41b9a7f64fe787e15d3"
+      },
+      "object_sha256": "e81dd089efd2f55bfeb1b7028e8f5992299499a126df6509d2af012bd32ab251"
+    },
+    "cab-fcd4b015df94caf1be0f59bbf1cfd22e:4893723228230579390": {
+      "type": "TextAsset",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npcportrait_npc_illustration_8409_kr.bundle",
+        "bundle_hash": "1c57ad735f291416080a9d948b58746d",
+        "path_id": "4893723228230579390",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/1c57ad735f291416080a9d948b58746d.bundle",
+        "raw_size": 940586,
+        "raw_sha256": "0c315a3bc5e745d8953468de5034a3cb232ddcfaac2de6db762626d9f063e574"
+      },
+      "object_sha256": "29a846044f8c5669a94a363748d9038b6cc2976ba839ac224eeefb82f9f55b2a"
+    },
+    "cab-fcd4b015df94caf1be0f59bbf1cfd22e:-8182132392223025251": {
+      "type": "MonoBehaviour",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npcportrait_npc_illustration_8409_kr.bundle",
+        "bundle_hash": "1c57ad735f291416080a9d948b58746d",
+        "path_id": "-8182132392223025251",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/1c57ad735f291416080a9d948b58746d.bundle",
+        "raw_size": 940586,
+        "raw_sha256": "0c315a3bc5e745d8953468de5034a3cb232ddcfaac2de6db762626d9f063e574"
+      },
+      "object_sha256": "b67aea0aaee322ff3230825c18d157fc6483ceb1f4b875f34878536013c14cc4"
+    },
+    "cab-fcd4b015df94caf1be0f59bbf1cfd22e:-6210663828014187719": {
+      "type": "TextAsset",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npcportrait_npc_illustration_8409_kr.bundle",
+        "bundle_hash": "1c57ad735f291416080a9d948b58746d",
+        "path_id": "-6210663828014187719",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/1c57ad735f291416080a9d948b58746d.bundle",
+        "raw_size": 940586,
+        "raw_sha256": "0c315a3bc5e745d8953468de5034a3cb232ddcfaac2de6db762626d9f063e574"
+      },
+      "object_sha256": "12740b3e233ee015285a949287d5e0db126dc8e3b2c05ce163fd47d90d35ba37"
+    },
+    "cab-fcd4b015df94caf1be0f59bbf1cfd22e:-2119751178995758392": {
+      "type": "MonoBehaviour",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npcportrait_npc_illustration_8409_kr.bundle",
+        "bundle_hash": "1c57ad735f291416080a9d948b58746d",
+        "path_id": "-2119751178995758392",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/1c57ad735f291416080a9d948b58746d.bundle",
+        "raw_size": 940586,
+        "raw_sha256": "0c315a3bc5e745d8953468de5034a3cb232ddcfaac2de6db762626d9f063e574"
+      },
+      "object_sha256": "dca662491cfa20887651c35be95960a8bfccd52e5fe6d130b3b8b6d04e4438ed"
+    },
+    "cab-9802fe81d23e403b0e6dc398f83077e6:7853246338466360251": {
+      "type": "TextAsset",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npcportrait_npc_illustration_8439.bundle",
+        "bundle_hash": "730a23598b3f3145c427103098b3d14f",
+        "path_id": "7853246338466360251",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/730a23598b3f3145c427103098b3d14f.bundle",
+        "raw_size": 1881663,
+        "raw_sha256": "23c85b4d1560363ac021f3fcbef9683b2535d3253143838a1f4623fd464e4c9a"
+      },
+      "object_sha256": "63d29284f2e775bb47acad6717f1493ae88b52311a9e63b58315cd190041ffb2"
+    },
+    "cab-9802fe81d23e403b0e6dc398f83077e6:496345972577914417": {
+      "type": "MonoBehaviour",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npcportrait_npc_illustration_8439.bundle",
+        "bundle_hash": "730a23598b3f3145c427103098b3d14f",
+        "path_id": "496345972577914417",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/730a23598b3f3145c427103098b3d14f.bundle",
+        "raw_size": 1881663,
+        "raw_sha256": "23c85b4d1560363ac021f3fcbef9683b2535d3253143838a1f4623fd464e4c9a"
+      },
+      "object_sha256": "865c9a207c7a5669ef16d4af6dcda5bd18ea3d92bcfcdf3364ae67b420cdfacf"
+    },
+    "cab-9802fe81d23e403b0e6dc398f83077e6:218450064530529657": {
+      "type": "TextAsset",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npcportrait_npc_illustration_8439.bundle",
+        "bundle_hash": "730a23598b3f3145c427103098b3d14f",
+        "path_id": "218450064530529657",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/730a23598b3f3145c427103098b3d14f.bundle",
+        "raw_size": 1881663,
+        "raw_sha256": "23c85b4d1560363ac021f3fcbef9683b2535d3253143838a1f4623fd464e4c9a"
+      },
+      "object_sha256": "384deeb50a67a72090b49e1b761a31e9ea1527626b61151e1788e0f495e1a9c3"
+    },
+    "cab-9802fe81d23e403b0e6dc398f83077e6:219798094873407394": {
+      "type": "MonoBehaviour",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npcportrait_npc_illustration_8439.bundle",
+        "bundle_hash": "730a23598b3f3145c427103098b3d14f",
+        "path_id": "219798094873407394",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/730a23598b3f3145c427103098b3d14f.bundle",
+        "raw_size": 1881663,
+        "raw_sha256": "23c85b4d1560363ac021f3fcbef9683b2535d3253143838a1f4623fd464e4c9a"
+      },
+      "object_sha256": "4592afd7d1032c972c9ed59d738c15c45d779353ca99ba22d54dd2ea9d468395"
+    },
+    "cab-4be47b64c26a10c7df71656230fcd2f0:-4692200455843741516": {
+      "type": "TextAsset",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npcportrait_npc_illustration_8453_kr.bundle",
+        "bundle_hash": "7b840427b234fff8aa72d413cafbcd94",
+        "path_id": "-4692200455843741516",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/7b840427b234fff8aa72d413cafbcd94.bundle",
+        "raw_size": 1486666,
+        "raw_sha256": "5252a4c6e68147d8f2162abb0a2a79fbd247b8d821661395befa0aa34bae90e5"
+      },
+      "object_sha256": "6a30703e439ff774dbd588b367011fcec6fd199cf7696508dd9aa82838f319bb"
+    },
+    "cab-4be47b64c26a10c7df71656230fcd2f0:2064465951619911844": {
+      "type": "MonoBehaviour",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npcportrait_npc_illustration_8453_kr.bundle",
+        "bundle_hash": "7b840427b234fff8aa72d413cafbcd94",
+        "path_id": "2064465951619911844",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/7b840427b234fff8aa72d413cafbcd94.bundle",
+        "raw_size": 1486666,
+        "raw_sha256": "5252a4c6e68147d8f2162abb0a2a79fbd247b8d821661395befa0aa34bae90e5"
+      },
+      "object_sha256": "93873d575a3105998a5b7be5bb651b5cb6fca9f2ee185dcf6b601ae02353603b"
+    },
+    "cab-4be47b64c26a10c7df71656230fcd2f0:-8454459681387357944": {
+      "type": "TextAsset",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npcportrait_npc_illustration_8453_kr.bundle",
+        "bundle_hash": "7b840427b234fff8aa72d413cafbcd94",
+        "path_id": "-8454459681387357944",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/7b840427b234fff8aa72d413cafbcd94.bundle",
+        "raw_size": 1486666,
+        "raw_sha256": "5252a4c6e68147d8f2162abb0a2a79fbd247b8d821661395befa0aa34bae90e5"
+      },
+      "object_sha256": "af5b0143bc74800aef621a86e2338669e1d7f2dfee098ce8037ce9ec208820e2"
+    },
+    "cab-4be47b64c26a10c7df71656230fcd2f0:-8898498971548573662": {
+      "type": "MonoBehaviour",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npcportrait_npc_illustration_8453_kr.bundle",
+        "bundle_hash": "7b840427b234fff8aa72d413cafbcd94",
+        "path_id": "-8898498971548573662",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/7b840427b234fff8aa72d413cafbcd94.bundle",
+        "raw_size": 1486666,
+        "raw_sha256": "5252a4c6e68147d8f2162abb0a2a79fbd247b8d821661395befa0aa34bae90e5"
+      },
+      "object_sha256": "ec8a7a52b4ee8e7f61f0d597c8166235b93cfe968979cddf5e728635b91155bb"
+    },
+    "cab-125902d537713737561571fc26e92b73:6373900064082156795": {
+      "type": "TextAsset",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npcportrait_npc_illustration_10503.bundle",
+        "bundle_hash": "85ef3fc690ddf4794ba01f05441b3976",
+        "path_id": "6373900064082156795",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/85ef3fc690ddf4794ba01f05441b3976.bundle",
+        "raw_size": 1458414,
+        "raw_sha256": "e8d09bc710ef10a6f0c70d5c906ac9bc1848baa96dc354d62fe01682f60fb059"
+      },
+      "object_sha256": "2a8f75363588f6dabb6b7b767948797ef0077b5729896e04ad4b73b59d6ba1cb"
+    },
+    "cab-125902d537713737561571fc26e92b73:1682882029252913604": {
+      "type": "MonoBehaviour",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npcportrait_npc_illustration_10503.bundle",
+        "bundle_hash": "85ef3fc690ddf4794ba01f05441b3976",
+        "path_id": "1682882029252913604",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/85ef3fc690ddf4794ba01f05441b3976.bundle",
+        "raw_size": 1458414,
+        "raw_sha256": "e8d09bc710ef10a6f0c70d5c906ac9bc1848baa96dc354d62fe01682f60fb059"
+      },
+      "object_sha256": "e6d6d242ed971fa8ac902c9e430f34d8f538ac3a5375afe52e53c6f42a56346a"
+    },
+    "cab-125902d537713737561571fc26e92b73:-5119048500921378632": {
+      "type": "TextAsset",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npcportrait_npc_illustration_10503.bundle",
+        "bundle_hash": "85ef3fc690ddf4794ba01f05441b3976",
+        "path_id": "-5119048500921378632",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/85ef3fc690ddf4794ba01f05441b3976.bundle",
+        "raw_size": 1458414,
+        "raw_sha256": "e8d09bc710ef10a6f0c70d5c906ac9bc1848baa96dc354d62fe01682f60fb059"
+      },
+      "object_sha256": "45064b66109a6241256e701420ad4a1cb7d119c0bc4958b01eb5b05a5abb65f6"
+    },
+    "cab-125902d537713737561571fc26e92b73:2131435287866879174": {
+      "type": "MonoBehaviour",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npcportrait_npc_illustration_10503.bundle",
+        "bundle_hash": "85ef3fc690ddf4794ba01f05441b3976",
+        "path_id": "2131435287866879174",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/85ef3fc690ddf4794ba01f05441b3976.bundle",
+        "raw_size": 1458414,
+        "raw_sha256": "e8d09bc710ef10a6f0c70d5c906ac9bc1848baa96dc354d62fe01682f60fb059"
+      },
+      "object_sha256": "5a0ad7b20842d1c17f9286fe14d77139429bfab8ef8c2f09618ff856ca8c506a"
+    }
+  },
+  "pending": [],
+  "schemas": {
+    "spine-unity:Spine.Unity.SkeletonDataAsset": [
+      {
+        "level": 0,
+        "type": "SkeletonDataAsset",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "atlasAssets",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "PPtr<$AtlasAssetBase>",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "scale",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$TextAsset>",
+        "name": "skeletonJSON",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "isUpgradingBlendModeMaterials",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "BlendModeMaterials",
+        "name": "blendModeMaterials",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "UInt8",
+        "name": "requiresBlendModeMaterials",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "UInt8",
+        "name": "applyAdditiveMaterial",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "additiveMaterials",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "ReplacementMaterial",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "string",
+        "name": "pageName",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "PPtr<$Material>",
+        "name": "material",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "multiplyMaterials",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "ReplacementMaterial",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "string",
+        "name": "pageName",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "PPtr<$Material>",
+        "name": "material",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "screenMaterials",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "ReplacementMaterial",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "string",
+        "name": "pageName",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "PPtr<$Material>",
+        "name": "material",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "skeletonDataModifiers",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "PPtr<$SkeletonDataModifierAsset>",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "fromAnimation",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "string",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "toAnimation",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "string",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "duration",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "defaultMix",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$RuntimeAnimatorController>",
+        "name": "controller",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "zSlots",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "string",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      }
+    ],
+    "spine-unity:Spine.Unity.SpineAtlasAsset": [
+      {
+        "level": 0,
+        "type": "SpineAtlasAsset",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "textureLoadingMode",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$OnDemandTextureLoader>",
+        "name": "onDemandTextureLoader",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$TextAsset>",
+        "name": "atlasFile",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "materials",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "PPtr<$Material>",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ]
+  },
+  "split_animation_scope": false,
+  "additional_wrapper_scope": true,
+  "operation": "Bind only existing partner-detail packets in the selected split/unsplit scope. Follow the historical actual bundle/object identity, check current SkeletonDataAsset type/name and the installed wrapper-to-payload GUID, then consume the entire current skeleton and atlas and compare both full packet blocks plus scale. For split packets, authenticate the actual shared historical table and decode its complete layout; select the split animations present in the complete installed packet and referenced by its wrapper, then consume every selected current binary with the current string pool. Require every selected name to exist exactly once in the current configuration; new unused split entries are not converted. Resolve actual GUIDs through the pinned current catalog plus the selected latest APK catalog. Retain identical payloads, local GUIDs and consumer compatibility tags, with current official provenance recorded separately. Other wrapper fields and rendering dependencies require their own bindings. Same contents/format: no runtime validation or unused resource conversion."
+}
