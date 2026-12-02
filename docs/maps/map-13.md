@@ -22,6 +22,8 @@
 
 既有环境预制体按[当前环境来源](../../assets/reference/official-map/current-map13-environment-prefabs-source-manifest.json)绑定完整原生层级、组件数据和实际使用的外部对象引用；内容和格式相同的资源保留原文件、GUID 与本地编号，不导入未用预制体。外部素材及引用变化项沿各自来源另行处理。
 
+既有界面渐隐动画按[当前完整片段来源](../../assets/reference/official-map/current-map13-fade-clips-source-manifest.json)同步官方曲线、采样率和播放模式，保留原有序列化布局与资源引用身份。
+
 ## 自定义实现
 
 - 通过山之国对应战斗碑后记录本图解锁。剧情跟随者去重保存，离开节点可清空，使用原官方模型。
