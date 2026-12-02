@@ -366,47 +366,36 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ba7f5330c3ed630e2f31d8535cea8c98, type: 3}
-  m_Name:
+  m_Name: ''
   m_EditorClassIdentifier:
   mECViews:
-  - rid: 6993618093336167251
-  - rid: 6993618093336167252
-  - rid: 6993618093336167357
-  - rid: 8887979446731014159
-  - rid: 7749467146328473631
-  - rid: 7749467147186995200
-  - rid: 5019778025360719877
+  - {rid: 6993618093336167251}
+  - {rid: 6993618093336167252}
+  - {rid: 6993618093336167357}
+  - {rid: 8887979446731014159}
+  - {rid: 7749467146328473631}
+  - {rid: 7749467147186995200}
+  - {rid: 5019778025360719877}
   references:
     version: 2
     RefIds:
     - rid: -2
-      type:
-        class:
-        ns:
-        asm:
+      type: {class: '', ns: '', asm: ''}
     - rid: 3503714261404221460
-      type:
-        class: EcMapEntityFadeOutDelayDestoryHandler
-        ns:
-        asm: Assembly-CSharp
+      type: {class: EcMapEntityFadeOutDelayDestoryHandler, ns: '', asm: Assembly-CSharp}
       data:
         FadeOutPlayable: {fileID: 1709254077376921, guid: a62b07a1722be0d478ba17f0bfc92d4f, type: 2}
         WhenMapFront: 1
-        FadeOutTime: 2
+        FadeOutTime: 2.0
     - rid: 5019778025360719877
-      type:
-        class: ECSpineShallowEffectStaticView
-        ns:
-        asm: Assembly-CSharp
+      type: {class: ECSpineShallowEffectStaticView, ns: '', asm: Assembly-CSharp}
       data:
         mTargetTransform: {fileID: 0}
         mMonsterLoader: {fileID: 114313026266067498}
         mAppearanceRendererLite: {fileID: 0}
+        mAutoTransform: 0
     - rid: 6993618093336167251
-      type:
-        class: ECAttachAgentView
-        ns:
-        asm: Assembly-CSharp
+      type: {class: ECAttachAgentView, ns: '', asm: Assembly-CSharp}
       data:
         Configs:
           Values:
@@ -421,10 +410,7 @@ MonoBehaviour:
           - BoneName: CommonEffectSlot
             Bone: {fileID: 4302127217294661}
     - rid: 6993618093336167252
-      type:
-        class: ECWorldStageView
-        ns:
-        asm: Assembly-CSharp
+      type: {class: ECWorldStageView, ns: '', asm: Assembly-CSharp}
       data:
         EntityIcon: {fileID: 0}
         mCanInteractAfterMove: 1
@@ -432,99 +418,66 @@ MonoBehaviour:
           mStateConfigs: []
           mOwner: {fileID: 1730242686860875}
         mWorldStageCfgProviderData:
-          ECWorldStageCfgProvider:
-            rid: 7749467079195754756
+          ECWorldStageCfgProvider: {rid: 7749467079195754756}
     - rid: 6993618093336167357
-      type:
-        class: ECAnimatorView
-        ns:
-        asm: Assembly-CSharp
+      type: {class: ECAnimatorView, ns: '', asm: Assembly-CSharp}
       data:
         mAnimator: {fileID: 0}
     - rid: 7572568988053667843
-      type:
-        class: ECWorldStageInteractionOperationCondition
-        ns:
-        asm: Assembly-CSharp
+      type: {class: ECWorldStageInteractionOperationCondition, ns: '', asm: Assembly-CSharp}
       data:
-        mConditionIds: d20f0000d10f0000
+        mConditionIds:
+        - 4050
+        - 4049
         mNeedAllMeet: 0
         mMeetConditionOper:
-          InteractionOperation:
-            rid: 7572568988053667844
+          InteractionOperation: {rid: 7572568988053667844}
         mNoMeetConditionOper:
-          InteractionOperation:
-            rid: 7572568988053667845
+          InteractionOperation: {rid: 7572568988053667845}
     - rid: 7572568988053667844
-      type:
-        class: ECWorldStageInteractionOperationClick
-        ns:
-        asm: Assembly-CSharp
+      type: {class: ECWorldStageInteractionOperationClick, ns: '', asm: Assembly-CSharp}
       data: {}
     - rid: 7572568988053667845
-      type:
-        class: ECWorldStageInteractionOperationOnlyStory
-        ns:
-        asm: Assembly-CSharp
+      type: {class: ECWorldStageInteractionOperationOnlyStory, ns: '', asm: Assembly-CSharp}
       data:
         mNpcTalkScenario: 6
         StoryEndOperation:
-          InteractionOperation:
-            rid: -2
+          InteractionOperation: {rid: -2}
     - rid: 7749467079195754756
-      type:
-        class: ECWorldStageCfgNormalProvider
-        ns:
-        asm: Assembly-CSharp
+      type: {class: ECWorldStageCfgNormalProvider, ns: '', asm: Assembly-CSharp}
       data:
         mStateCfgs:
-        - myUIName:
+        - myUIName: ''
           myStartPlayable: {fileID: 0}
           myLoopPlayable: {fileID: 0}
           InteractionOperation:
-            InteractionOperation:
-              rid: 7572568988053667843
+            InteractionOperation: {rid: 7572568988053667843}
     - rid: 7749467146328473631
-      type:
-        class: ECPlayableSupporterView
-        ns:
-        asm: Assembly-CSharp
+      type: {class: ECPlayableSupporterView, ns: '', asm: Assembly-CSharp}
       data:
         mIsIgnoreFadeOut: 1
         mAppearPlayable: {fileID: 0}
         mLoopPlayable: {fileID: 0}
         mECPlayableHandlers:
-        - Handler:
-            rid: 7749467146328473632
-        - Handler:
-            rid: 3503714261404221460
+        - Handler: {rid: 7749467146328473632}
+        - Handler: {rid: 3503714261404221460}
     - rid: 7749467146328473632
-      type:
-        class: ECPlayableWorldStageHandler
-        ns:
-        asm: Assembly-CSharp
-      data:
-        mIsNotCutOffInStartPlayable: 0
+      type: {class: ECPlayableWorldStageHandler, ns: '', asm: Assembly-CSharp}
+      data: {mIsNotCutOffInStartPlayable: 0}
     - rid: 7749467147186995200
-      type:
-        class: ECStageBehStageView
-        ns:
-        asm: Assembly-CSharp
+      type: {class: ECStageBehStageView, ns: '', asm: Assembly-CSharp}
       data:
         mAllowTeamNode: {fileID: 0}
         mMonsterLoader: {fileID: 114313026266067498}
         mAwardDialogType: 2
-        mShowDelayTime: 0
+        mShowDelayTime: 0.0
     - rid: 8887979446731014159
-      type:
-        class: ECGridTransformView
-        ns:
-        asm: Assembly-CSharp
+      type: {class: ECGridTransformView, ns: '', asm: Assembly-CSharp}
       data:
         mUpdatePosImmediately: 1
         mSetZ: 1
-        mOffsetZ: 0
-        mOffsetZPerX: 0.001
+        mOffsetZ: 0.0
+        mOffsetZPerX: 0.0010000000474974513
         mFlipTransform: {fileID: 0}
         mClientOverrideEntityDimensionBounds: []
 --- !u!4 &4470112387431263

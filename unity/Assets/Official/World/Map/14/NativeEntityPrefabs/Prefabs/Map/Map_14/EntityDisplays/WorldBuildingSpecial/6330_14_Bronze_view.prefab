@@ -526,86 +526,63 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ba7f5330c3ed630e2f31d8535cea8c98, type: 3}
-  m_Name:
+  m_Name: ''
   m_EditorClassIdentifier:
   mECViews:
-  - rid: 3832649503129731170
-  - rid: 3832649503129731179
-  - rid: 2599924546008252485
-  - rid: 8887979446731014167
-  - rid: 7749467123218645021
+  - {rid: 3832649503129731170}
+  - {rid: 3832649503129731179}
+  - {rid: 2599924546008252485}
+  - {rid: 8887979446731014167}
+  - {rid: 7749467123218645021}
   references:
     version: 2
     RefIds:
     - rid: 2599924546008252485
-      type:
-        class: ECEntityStateUpdateAutoTouchView
-        ns:
-        asm: Assembly-CSharp
-      data:
-        mState: 0
+      type: {class: ECEntityStateUpdateAutoTouchView, ns: '', asm: Assembly-CSharp}
+      data: {mState: 0}
     - rid: 2731383879192543266
-      type:
-        class: ECWorldStageInteractionOperationWindow
-        ns:
-        asm: Assembly-CSharp
+      type: {class: ECWorldStageInteractionOperationWindow, ns: '', asm: Assembly-CSharp}
       data:
         mIsReport: 0
         mSDKEventPanelId: 0
         mWindowName: WorldMap/WorldTouchDialog
         mClickDatas: []
     - rid: 2731383879192543267
-      type:
-        class: ECWorldStageInteractionOperationWindow
-        ns:
-        asm: Assembly-CSharp
+      type: {class: ECWorldStageInteractionOperationWindow, ns: '', asm: Assembly-CSharp}
       data:
         mIsReport: 0
         mSDKEventPanelId: 0
         mWindowName: WorldMap/StageEndTipUI
         mClickDatas: []
     - rid: 3832649503129731170
-      type:
-        class: ECWorldStageView
-        ns:
-        asm: Assembly-CSharp
+      type: {class: ECWorldStageView, ns: '', asm: Assembly-CSharp}
       data:
         EntityIcon: {fileID: 0}
         mCanInteractAfterMove: 1
         StageSwitcher:
           mStateConfigs:
-          - rid: 3832649503129731172
+          - {rid: 3832649503129731172}
           mOwner: {fileID: 1709254077376921}
         mWorldStageCfgProviderData:
-          ECWorldStageCfgProvider:
-            rid: 7749467123218645013
+          ECWorldStageCfgProvider: {rid: 7749467123218645013}
     - rid: 3832649503129731172
-      type:
-        class: StateGameObjectConfig
-        ns:
-        asm: Framework
+      type: {class: StateGameObjectConfig, ns: '', asm: Framework}
       data:
         mStateGameObjectData:
           GoConfig:
-          - State:
-              mValue: 0
+          - State: {mValue: 0}
             GameObjects:
             - {fileID: 1061268324235159}
             - {fileID: 1302127217294661}
-          - State:
-              mValue: 1
+          - State: {mValue: 1}
             GameObjects:
             - {fileID: 1313026266067498}
             - {fileID: 1302127217294661}
-          - State:
-              mValue: 2
+          - State: {mValue: 2}
             GameObjects:
             - {fileID: 1621510681728303}
     - rid: 3832649503129731179
-      type:
-        class: ECAttachAgentView
-        ns:
-        asm: Assembly-CSharp
+      type: {class: ECAttachAgentView, ns: '', asm: Assembly-CSharp}
       data:
         Configs:
           Values:
@@ -664,71 +641,49 @@ MonoBehaviour:
           - BoneName: CommonEffectSlot
             Bone: {fileID: 4571878917323452}
     - rid: 7749467123218645013
-      type:
-        class: ECWorldStageCfgNormalProvider
-        ns:
-        asm: Assembly-CSharp
+      type: {class: ECWorldStageCfgNormalProvider, ns: '', asm: Assembly-CSharp}
       data:
         mStateCfgs:
-        - myUIName:
+        - myUIName: ''
           myStartPlayable: {fileID: 0}
           myLoopPlayable: {fileID: 1709254077376921, guid: a1017338d4779b145a66f9e0a40f0dc7, type: 2}
           InteractionOperation:
-            InteractionOperation:
-              rid: 7749467123218645018
-        - myUIName:
+            InteractionOperation: {rid: 7749467123218645018}
+        - myUIName: ''
           myStartPlayable: {fileID: 0}
           myLoopPlayable: {fileID: 1709254077376921, guid: a1017338d4779b145a66f9e0a40f0dc7, type: 2}
           InteractionOperation:
-            InteractionOperation:
-              rid: 2731383879192543266
-        - myUIName:
+            InteractionOperation: {rid: 2731383879192543266}
+        - myUIName: ''
           myStartPlayable: {fileID: 1709254077376921, guid: 6135d9c2d69e94745b3f033a8368c015, type: 2}
           myLoopPlayable: {fileID: 0}
           InteractionOperation:
-            InteractionOperation:
-              rid: 2731383879192543267
+            InteractionOperation: {rid: 2731383879192543267}
     - rid: 7749467123218645018
-      type:
-        class: ECWorldStageInteractionOperationMiniGame
-        ns:
-        asm: Assembly-CSharp
-      data: {}
+      type: {class: ECWorldStageInteractionOperationMiniGame, ns: '', asm: Assembly-CSharp}
+      data: {mIsSuccessCloseWindow: 0}
     - rid: 7749467123218645021
-      type:
-        class: ECPlayableSupporterView
-        ns:
-        asm: Assembly-CSharp
+      type: {class: ECPlayableSupporterView, ns: '', asm: Assembly-CSharp}
       data:
         mIsIgnoreFadeOut: 0
         mAppearPlayable: {fileID: 0}
         mLoopPlayable: {fileID: 0}
         mECPlayableHandlers:
-        - Handler:
-            rid: 7749467123218645022
+        - Handler: {rid: 7749467123218645022}
     - rid: 7749467123218645022
-      type:
-        class: ECPlayableWorldStageHandler
-        ns:
-        asm: Assembly-CSharp
-      data:
-        mIsNotCutOffInStartPlayable: 0
+      type: {class: ECPlayableWorldStageHandler, ns: '', asm: Assembly-CSharp}
+      data: {mIsNotCutOffInStartPlayable: 0}
     - rid: 8887979446731014167
-      type:
-        class: ECGridTransformView
-        ns:
-        asm: Assembly-CSharp
+      type: {class: ECGridTransformView, ns: '', asm: Assembly-CSharp}
       data:
         mUpdatePosImmediately: 0
         mSetZ: 1
-        mOffsetZ: 0
-        mOffsetZPerX: 0.001
+        mOffsetZ: 0.0
+        mOffsetZPerX: 0.0010000000474974513
         mFlipTransform: {fileID: 0}
         mClientOverrideEntityDimensionBounds:
-        - X: -1
-          Y: -1
-        - X: 1
-          Y: 1
+        - {X: -1, Y: -1}
+        - {X: 1, Y: 1}
 --- !u!4 &4711914853252429
 Transform:
   serializedVersion: 2

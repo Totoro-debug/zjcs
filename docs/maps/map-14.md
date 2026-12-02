@@ -26,6 +26,8 @@
 
 既有环境预制体按[当前环境对象绑定](../../assets/reference/official-map/current-map14-environment-prefabs-source-manifest.json)及[引用表重排绑定](../../assets/reference/official-map/current-map14-reindexed-environment-prefabs-source-manifest.json)核对完整层级、组件字节、托管字段及实际使用的 CAB／对象编号；只因引用表重排而变化的对象恢复历史完整字节核对，移包材质须已安装当前完整数据并保留 prefab 的实际 GUID 绑定。保持既有 prefab 格式、GUID 和本地编号；其他字段、外部素材及运行代码分别迁移。
 
+既有实体 prefab 的部分组件数据按[当前组件字段来源](../../assets/reference/official-map/current-map14-entity-component-fields-source-manifest.json)替换，完整保留当前原生可见性视图条目、涉水参数和执行列表顺序；保持层级、GUID、本地编号、脚本绑定及原有引用容器格式。顶层字段、层级或外部引用变化另行处理，资源数据替换不代表原有运行脚本接入已完成。
+
 ## 自定义实现
 
 - 剧情交物成功保存后才记次数，失败回滚，重复凭证不重复扣除。

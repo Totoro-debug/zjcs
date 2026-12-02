@@ -270,3 +270,5 @@
 [战斗音乐子节点与事件配置](battle-animation/current-bgm-scene-assets-source-manifest.json)按当前原生场景中的实际音乐组件、事件引用及当前表构造器更新，保留既有节点提取边界、脚本绑定、GUID、本地编号和已用场景／配置选择。仅替换已有音乐资源及目录，未使用的新增配置不导入；整张场景、播放媒体与全局监听节点各沿所属来源维护。
 
 [全局音乐与共享监听节点](battle-animation/current-listener-nodes-source-manifest.json)按当前完整原生字段及每个已选场景的实际监听上下文绑定，保留原生子节点提取边界、相机父节点、本地对象编号、脚本和 GUID；监听目录只同步来源版本，媒体与 SDK 代码继续分别管理。
+
+[龙之国实体组件数据](official-map/current-map14-entity-component-fields-source-manifest.json)按当前完整原生字段替换已有 prefab 中的组件记录，保留层级、GUID、本地编号、脚本绑定及原有版本 2 引用容器。动态列表的条目和参数随当前来源更新；顶层字段布局、未知引用及层级变化另行迁移。历史字段与导入凭据从确切 Git 快照恢复，运行脚本接入不据此标为完成。

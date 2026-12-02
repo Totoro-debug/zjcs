@@ -1,4 +1,4 @@
-"""Verify that every selected Map14 prefab root has a byte-verified native export."""
+"""Verify selected Map14 prefabs against historical exports or explicit current replacements."""
 import argparse
 import json
 import hashlib
@@ -10,6 +10,7 @@ MANIFEST = ROOT / "assets/reference/official-map/map14-native-entity-input-sourc
 EXPORT_RECEIPT = ROOT / "assets/reference/official-map/map14-native-entity-export-source-manifest.json"
 EXPORT_ROOT = ROOT / ".tools/map14-entity-native-cache-871_156598/restored"
 PACKAGED_ROOT = ROOT / "unity/Assets/Official/World/Map/14/NativeEntityPrefabs"
+CURRENT_FIELDS = ROOT / "assets/reference/official-map/current-map14-entity-component-fields-source-manifest.json"
 
 
 def main(require_cache=False):
@@ -24,6 +25,14 @@ def main(require_cache=False):
         if row["input"].endswith(".prefab")
     }
     assert len(exported) >= len(prefabs)
+    current = {}
+    if CURRENT_FIELDS.exists():
+        from official_source import OfficialSource
+        active = OfficialSource()
+        replacement = json.loads(CURRENT_FIELDS.read_bytes())
+        assert replacement['manifest'] == active.version and replacement['apk_sha256'] == active.apk_sha256
+        current = {row['path']: row for row in replacement['outputs']}
+        assert len(current) == len(replacement['outputs'])
     for entry in prefabs:
         relative = Path(entry["path"].replace("Assets/Prefabs/", "", 1))
         export_input = Path(".tools/map14-entity-native-cache-871_156598/export/ExportedProject") / entry["path"]
@@ -34,11 +43,20 @@ def main(require_cache=False):
         assert packaged.is_file(), entry["path"]
         # Git can check text assets out with CRLF. The recorded native YAML is
         # LF; compare that exact text without changing fields or expected hashes.
-        assert hashlib.sha256(packaged.read_bytes().replace(b"\r\n", b"\n")).hexdigest() == output["sha256"], entry["path"]
+        replacement = current.get(packaged.relative_to(ROOT).as_posix())
+        if replacement:
+            historical = replacement['historical']['record']
+            assert historical['originalPath'] == entry['path']
+            assert historical['prefab']['sha256'] == output['sha256']
+            assert replacement['source']['bundle'] == entry['source']['bundle']
+            assert hashlib.sha256(packaged.read_bytes()).hexdigest() == replacement['sha256'], entry['path']
+            assert hashlib.sha256(Path(str(packaged) + '.meta').read_bytes()).hexdigest() == replacement['meta_sha256']
+        else:
+            assert hashlib.sha256(packaged.read_bytes().replace(b"\r\n", b"\n")).hexdigest() == output["sha256"], entry["path"]
         if require_cache or restored.exists():
             assert restored.is_file(), entry["path"]
             assert hashlib.sha256(restored.read_bytes().replace(b"\r\n", b"\n")).hexdigest() == output["sha256"], entry["path"]
-    print(f"Map14 native entity prefab export passed: {len(prefabs)} packaged roots match recorded native YAML (LF); cache required={require_cache}")
+    print(f"Map14 native entity prefab source binding passed: {len(prefabs)} roots, {len(current)} explicit current replacements; historical cache required={require_cache}")
 
 
 if __name__ == "__main__":
