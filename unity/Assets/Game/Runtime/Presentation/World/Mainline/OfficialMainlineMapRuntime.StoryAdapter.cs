@@ -267,7 +267,7 @@ namespace Zjcs.Presentation.World
                         ? jump.GotoId : int.TryParse(jump.GoTo, out int targetNode) ? targetNode : StoryNext(node, "Exit");
                     return StoryTransition<Map10RuntimeStory>.Next(nodeId);
                 case "InitiatorActionNode":
-                    bool success = ProcessPuzzleTerminalAction(StoryFields(node).ActionType);
+                    bool success = puzzleModule.ProcessPuzzleTerminalAction(StoryFields(node).ActionType);
                     nodeId = StoryNext(node, success ? "Success" : "Failure");
                     if (nodeId == 0) nodeId = StoryNext(node, "Exit");
                     return StoryTransition<Map10RuntimeStory>.Next(nodeId);

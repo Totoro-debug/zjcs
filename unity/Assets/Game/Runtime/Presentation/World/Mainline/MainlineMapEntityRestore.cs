@@ -1,5 +1,7 @@
 using System;
+using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using Zjcs.Offline.Progression;
 using Zjcs.Offline.World;
@@ -34,8 +36,28 @@ namespace Zjcs.Presentation.World
             return OfficialMapProgressAdapter.CalculateRegionPoints(definition, states, completed);
         }
 
+        internal static MapPuzzleRule[] ReadPuzzleRules(int mapClassId, Map10RuntimeStoryData story) =>
+            mapClassId == 14 ? Map14PuzzleAssets.LoadDefault().Load().Rules : story?.puzzleRules;
+
+        internal static OfflineMapPuzzleSession OpenPuzzles(MapPuzzleRule[] rules, MapPuzzleEntityState[] saved,
+            IReadOnlyDictionary<int, Entity> entities, Func<Map10LocalSave> local)
+        {
+            var session = new OfflineMapPuzzleSession(rules, saved,
+                id => entities.TryGetValue(id, out var entity) ? entity.State : 0,
+                id => IsEntityGroupComplete(id, local(), entities));
+            session.RefreshLocks();
+            return session;
+        }
+
+        internal static bool IsEntityGroupComplete(int id, Map10LocalSave local, IReadOnlyDictionary<int, Entity> entities) =>
+            entities.TryGetValue(id, out var entity) && (local.completedEntityPlacements.Contains(id)
+                || entity.StageIds.Any(local.completedStages.Contains));
+
         internal static HashSet<int> SelectPuzzles(int mapClassId, MapPuzzleRule[] puzzleRules, ISet<int> entities)
         {
+            if (puzzleRules == null || (mapClassId == 11 && puzzleRules.Count(value => value.TerminalLockIds.Length > 0) != 7)
+                || ((mapClassId == 12 || mapClassId == 13) && puzzleRules.Count(value => value.TerminalPuzzleType > 0) != 11))
+                throw new InvalidDataException("Map" + mapClassId + " official puzzle bindings are incomplete.");
             var puzzleEntityIds = new HashSet<int>(puzzleRules.Where(value => value.TerminalPuzzleType > 0
                 || value.HasPushResult || value.HasOverlapDetector || value.LockType > 1
                 || value.EntityClassId == 6503).Select(value => value.PlacementId));

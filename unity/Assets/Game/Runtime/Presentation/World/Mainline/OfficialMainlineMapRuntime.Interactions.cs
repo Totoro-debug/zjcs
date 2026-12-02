@@ -32,7 +32,7 @@ namespace Zjcs.Presentation.World
                 ShowMap15PreparationDialog();
                 return;
             }
-            if (TryPushPuzzleEntity(entity)) return;
+            if (puzzleModule.TryPush(entity)) return;
             if (exploration.InteractExploreEntity(entity)) return;
             if (OfficialMainlineStaminaModule.IsStaminaPoint(entity))
             {
@@ -71,16 +71,7 @@ namespace Zjcs.Presentation.World
             }
             if (TryCollectMap12Chest(entity)) return;
             if (TryMap12BuildingInteraction(entity)) return;
-            if (puzzles != null && entity.EntityClassId == 6503)
-            {
-                if (!puzzles.InteractionEnabled(entity.PlacementId)) return;
-                SavePuzzleMutation(() =>
-                {
-                    puzzles.RunStage(entity.PlacementId, 0);
-                    SynchronizePuzzleEntities();
-                });
-                return;
-            }
+            if (puzzleModule.TryUseStageSwitch(entity)) return;
             if (mapClassId == 10 && entity.PlacementId == 216 && !HasStory("FirstMeetChaos"))
             {
                 if (chaosNpc != null) entityView.RemoveStoryEntity(chaosNpc);
@@ -188,18 +179,14 @@ namespace Zjcs.Presentation.World
         private bool IsEntityLocked(Map10RuntimeEntity entity)
         {
             if (!regions.IsRegionAccessible(entity.Region)) return true;
-            if (puzzles != null && puzzles.Contains(entity.PlacementId) && entity.LockType > 1)
-                return !puzzles.IsUnlocked(entity.PlacementId);
+            if (puzzleModule.Contains(entity.PlacementId) && entity.LockType > 1)
+                return !puzzleModule.RulesSession.IsUnlocked(entity.PlacementId);
             if (entity.LockType <= 0 || entity.LockedByEntityGroups.Length == 0) return false;
             return entity.LockedByEntityGroups.Any(groupId => !IsEntityGroupComplete(groupId));
         }
 
-        private bool IsEntityGroupComplete(int groupId)
-        {
-            if (!mapEntities.TryGetValue(groupId, out Map10RuntimeEntity conditionEntity)) return false;
-            return localSave.completedEntityPlacements.Contains(groupId)
-                || conditionEntity.StageIds.Any(localSave.completedStages.Contains);
-        }
+        private bool IsEntityGroupComplete(int groupId) =>
+            MainlineMapEntityRestore.IsEntityGroupComplete(groupId, localSave, mapEntities);
 
         private void ValidateEntityLockGroups()
         {
@@ -218,9 +205,7 @@ namespace Zjcs.Presentation.World
             foreach (Map10RuntimeEntity entity in mapEntities.Values)
             {
                 int state = entity.State;
-                Map13WaterState waterState = mapClassId == 13 && map13NavigationSession != null
-                    && map13NavigationSession.Water.PlacementIds.Contains(entity.PlacementId)
-                    ? map13NavigationSession.Water.State(entity.PlacementId) : null;
+                Map13WaterState waterState = puzzleModule?.WaterState(entity.PlacementId);
                 if (waterState != null)
                 {
                     if (!entity.Grid.Equals(waterState.Grid))
@@ -231,8 +216,7 @@ namespace Zjcs.Presentation.World
                     entity.Active = waterState.Spawned;
                     entityView.SetEntityGrid(entity.PlacementId, waterState.Grid);
                 }
-                bool spawned = waterState != null ? waterState.Spawned
-                    : IsPuzzleEntity(entity.PlacementId) ? puzzles.IsSpawned(entity.PlacementId) : entity.Active;
+                bool spawned = waterState?.Spawned ?? puzzleModule?.IsSpawned(entity) ?? entity.Active;
                 MainlineMapEntityPresentation.Result result = presentation.Read(entity, state, spawned);
                 miniMap.SetEntityPresentation(entity.PlacementId, result);
                 entityView.SetEntityState(entity.PlacementId, result.State);
@@ -241,7 +225,7 @@ namespace Zjcs.Presentation.World
                     && map13Trees != null && map13Trees.KeepRemovalActive(entity.PlacementId)) active = true;
                 entityView.SetEntityActive(entity.PlacementId, active);
             }
-            SynchronizePuzzleGround();
+            puzzleModule?.SynchronizeGround();
             map12SteleEntities?.Refresh();
             // Remember newly enabled entities before a later interaction removes them.
             if (mapGridVisibility != null)

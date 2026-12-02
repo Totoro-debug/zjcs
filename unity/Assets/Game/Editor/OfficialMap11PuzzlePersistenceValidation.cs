@@ -41,6 +41,8 @@ namespace Zjcs.Editor
             initial.Player.InitialWeaponType = 200;
             initial.Player.Wardrobe.Profession = 1;
             initial.Player.UnlockedMapClassIds.Add(11);
+            initial.Tasks.ClaimedMainlineTaskIds.AddRange(OfficialMainlineTaskCatalog.LoadDefault().OrderedTasks
+                .Where(task => task.classId <= 1040).Select(task => task.classId));
             OfflineInventoryOperations.Grant(initial.Player, 325, 1, DateTimeOffset.UtcNow.ToUnixTimeSeconds());
             File.WriteAllText(slots.GetProgressPath(slot), JsonUtility.ToJson(initial));
             OfficialMainlineMapRuntime runtime = null;
@@ -53,6 +55,7 @@ namespace Zjcs.Editor
                 Require(Count(runtime) == 1 && !Puzzle(runtime).IsUnlocked(2306), "Unpaid interrupted solve must not unlock or consume");
                 Require(!HasIntent(runtime), "Unpaid intent cleared on cold load");
 
+                var originalGrid = (MapGridPoint)Get(runtime, "currentGrid");
                 WriteIntent(runtime, "interrupted-after-payment");
                 var save = (OfflineMainlineProgressSession)Get(runtime, "progressionSave");
                 Require(save.ApplyInventoryTransaction("interrupted-after-payment", progress =>
@@ -65,6 +68,8 @@ namespace Zjcs.Editor
                 Require(Count(runtime) == 0 && Puzzle(runtime).IsUnlocked(2306) && Puzzle(runtime).State(2307) == 1,
                     "Paid interruption must recover original solve without a second deduction");
                 Require(!HasIntent(runtime), "Paid intent cleared after map commit");
+                Require(((MapGridPoint)Get(runtime, "currentGrid")).Equals(originalGrid),
+                    "Paid interruption must restore the saved player position");
                 Release(ref runtime);
                 runtime = Open(root, slot);
                 Require(Count(runtime) == 0 && Puzzle(runtime).IsUnlocked(2306) && !HasIntent(runtime),
@@ -100,6 +105,7 @@ namespace Zjcs.Editor
             Set(runtime, "slotId", slot);
             Set(runtime, "persistentDataPath", root);
             Set(runtime, "mapSavePath", Path.Combine(new ProfileSlotCatalog(root).GetSlotDirectory(slot), "map-11-save.json"));
+            Call(runtime, "InitializeModules");
             Call(runtime, "LoadOfficialData");
             Call(runtime, "InitializeMap");
             Call(runtime, "LoadLocalProgress");
@@ -132,7 +138,7 @@ namespace Zjcs.Editor
         }
         private static long Count(OfficialMainlineMapRuntime runtime) =>
             ((OfflineMainlineProgressSession)Get(runtime, "progressionSave")).Save.Player.Inventory.FirstOrDefault(value => value.ItemId == 325)?.Count ?? 0;
-        private static OfflineMapPuzzleSession Puzzle(OfficialMainlineMapRuntime runtime) => (OfflineMapPuzzleSession)Get(runtime, "puzzles");
+        private static OfflineMapPuzzleSession Puzzle(OfficialMainlineMapRuntime runtime) => (OfflineMapPuzzleSession)Get(runtime, "RulesSession");
         private static void Release(ref OfficialMainlineMapRuntime runtime)
         {
             if (runtime != null) UnityEngine.Object.DestroyImmediate(runtime.gameObject);

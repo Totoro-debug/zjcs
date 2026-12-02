@@ -2,6 +2,8 @@ using System;
 using System.Linq;
 using UnityEngine;
 using Zjcs.Offline.Progression;
+using Zjcs.Presentation.World.NativeMap12;
+using Zjcs.Presentation.World.NativeMap13;
 
 namespace Zjcs.Presentation.World
 {
@@ -22,8 +24,7 @@ namespace Zjcs.Presentation.World
             if (data == null || data.mapClassId != mapClassId || data.regions.Length != MapProfile.RegionCount)
                 throw new InvalidOperationException("Original native ground region data is not bound.");
             var shared = Zjcs.Presentation.World.NativeMap12.OfficialMap12NativeWorldAssets.Load();
-            foreach (Renderer renderer in avatar.GetComponentsInChildren<Renderer>(true)) renderer.sortingLayerName = "Object";
-            worldCamera.transform.position = new Vector3(avatar.transform.position.x, avatar.transform.position.y, map11WorldViewSource.cameraZ);
+            SetNativeWorldPose(map11WorldViewSource.cameraZ);
             var prefab = Resources.Load<GameObject>(MapProfile.NativeGroundPrefabResource);
             if (!prefab) throw new InvalidOperationException("Original configured native ground prefab is not bound.");
             configuredNativeGround = new MainlineNativeGround(mapRoot, prefab, worldCamera,
@@ -31,7 +32,23 @@ namespace Zjcs.Presentation.World
                 region => progressionSave.Save.Player.UnlockedMapClassIds.Contains(mapClassId));
         }
 
-        private sealed class MainlineNativeGroundState : IMainlineWorldGroundState
+        private void SetNativeWorldPose(float cameraZ)
+        {
+            Vector3 position = avatar.transform.position;
+            worldCamera.transform.position = new Vector3(position.x, position.y, cameraZ);
+            // Original world character attachments use the Object sorting layer.
+            foreach (Renderer renderer in avatar.GetComponentsInChildren<Renderer>(true))
+                renderer.sortingLayerName = "Object";
+        }
+
+        private void RefreshPartitionState(MainlinePartitionWorldView view, ref OfflineMainlineSave observed)
+        {
+            if (!view || ReferenceEquals(observed, progressionSave.Save)) return;
+            view.RefreshState();
+            observed = progressionSave.Save;
+        }
+
+        private sealed class MainlineNativeGroundState : IMap12NativeWorldState, IMap13NativeWorldState
         {
             private readonly OfficialMainlineMapRuntime host;
 

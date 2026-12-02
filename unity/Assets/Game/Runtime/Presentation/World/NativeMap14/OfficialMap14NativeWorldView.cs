@@ -1,26 +1,11 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using TMPro;
 using UnityEngine;
-using UnityEngine.Rendering;
-using UnityEngine.Rendering.Universal;
-using Zjcs.Offline.World.NativeEnvironment;
 using Zjcs.Offline.World.NativeMap13;
-using Zjcs.Offline.World.NativeMap14Labels;
-using Zjcs.Offline.World.NativePartition;
 using Zjcs.Offline.World.NativeMap14SharedEntities;
-using Zjcs.Official.World.NativeEnvironment;
 using Zjcs.Official.World.NativeMap14Labels;
-using Zjcs.Official.World.NativeLabelUI;
-using Zjcs.Official.World.NativeLabelUI.Framework;
-using Zjcs.Official.World.NativeTerrain;
-using Zjcs.Official.World.NativeTerrain.Common;
 using Zjcs.Presentation.World.NativeMap12;
-using TerrainRegionStatus = Zjcs.Official.World.NativeTerrain.Common.MapRegionStatus;
-using LabelRegionStatus = Zjcs.Official.World.NativeMap14Labels.MapRegionStatus;
 
 namespace Zjcs.Presentation.World.NativeMap14
 {
@@ -28,18 +13,10 @@ namespace Zjcs.Presentation.World.NativeMap14
     {
     }
 
-    public sealed class OfficialMap14NativeWorldView : MonoBehaviour, IDisposable
+    public sealed class OfficialMap14NativeWorldView : MainlinePartitionWorldView
     {
-        public MapGroundRoot GroundRoot { get; private set; }
-        public bool IsReady { get; private set; }
         public NativeMap14SharedRoot SharedRoot => sharedWorld?.Root;
 
-        private NativeMap13AssetCatalog catalog;
-        private MainlineWorldEnvironment environment;
-        private MainlineWorldLabels labels;
-        private RenderPipelineAsset previousPipeline, previousQuality;
-        private bool pipelineBound, disposed;
-        private UniversalAdditionalCameraData addedCameraData;
         private MainlineSharedWorld sharedWorld;
 
         public static OfficialMap14NativeWorldView Create(Transform parent, Camera camera, IMainlineWorldGroundState state,
@@ -47,55 +24,35 @@ namespace Zjcs.Presentation.World.NativeMap14
         {
             if (world == null || !world.IsReady || world.Data?.MapClassId != 14)
                 throw new ArgumentException("The terrain must borrow its ready original Map14 world.", nameof(world));
-            var host = new GameObject("Map14 original native world");
-            host.SetActive(false);
-            host.transform.SetParent(parent, false);
-            var view = host.AddComponent<OfficialMap14NativeWorldView>();
-            view.sharedWorld = world;
-            try
+            if (camera == null || state == null)
+                throw new ArgumentNullException(camera == null ? nameof(camera) : nameof(state));
+            return Mount<OfficialMap14NativeWorldView>(14, parent, view =>
             {
+                view.sharedWorld = world;
                 view.Initialize(camera, state);
-                host.SetActive(true);
-                view.StartCoroutine(view.LoadInitialPosition());
-                return view;
-            }
-            catch
-            {
-                view.Dispose();
-                Destroy(host);
-                throw;
-            }
+            });
         }
 
         private void Initialize(Camera camera, IMainlineWorldGroundState state)
         {
-            if (QualitySettings.activeColorSpace != ColorSpace.Linear)
-                throw new InvalidOperationException("Map14 original assets require the APK's Linear project color space.");
-            if (camera == null || state == null) throw new ArgumentNullException(camera == null ? nameof(camera) : nameof(state));
+            var shared = OfficialMap12NativeWorldAssets.Load();
+            var terrain = LoadCatalog("native-terrain-catalog", 241);
+            var scene = LoadCatalog("native-scene-catalog", 242);
+            var environmentCatalog = LoadCatalog("native-environment-scene-catalog", 389);
+            var labelCatalog = LoadCatalog("native-region-labels-catalog", 97);
+            InitializePartition(14, camera, shared.Pipeline, terrain, scene, environmentCatalog, labelCatalog,
+                root =>
+                {
+                    var data = ReadLabels();
+                    var environment = new MainlineWorldEnvironment(GroundRoot, shared.EnvironmentData, data, state);
+                    var labels = new MainlineWorldLabels(data, state, shared.Font);
+                    BindWorld(root, environment, environment.Refresh, labels, labels.Bind, labels.Refresh,
+                        bindRootLabels: true);
+                });
+        }
 
-            OfficialMap12NativeWorldAssets shared = OfficialMap12NativeWorldAssets.Load();
-            previousPipeline = GraphicsSettings.defaultRenderPipeline;
-            previousQuality = QualitySettings.renderPipeline;
-            GraphicsSettings.defaultRenderPipeline = shared.Pipeline;
-            QualitySettings.renderPipeline = null;
-            pipelineBound = true;
-            if (camera.GetComponent<UniversalAdditionalCameraData>() == null)
-                addedCameraData = camera.gameObject.AddComponent<UniversalAdditionalCameraData>();
-            camera.GetUniversalAdditionalCameraData().SetRenderer(0);
-
-            NativeMap13AssetCatalog terrain = LoadCatalog("native-terrain-catalog", 241);
-            NativeMap13AssetCatalog scene = LoadCatalog("native-scene-catalog", 242);
-            NativeMap13AssetCatalog environmentCatalog = LoadCatalog("native-environment-scene-catalog", 389);
-            NativeMap13AssetCatalog labelCatalog = LoadCatalog("native-region-labels-catalog", 97);
-            catalog = ScriptableObject.CreateInstance<NativeMap13AssetCatalog>();
-            catalog.hideFlags = HideFlags.DontSave;
-            catalog.Bindings = Merge(terrain, scene, environmentCatalog, labelCatalog);
-
-            GameObject instance = Instantiate(scene.Load<GameObject>(
-                "Assets/Partition/MapGround_14/MapGround_14_bare"), transform, false);
-            GroundRoot = instance.GetComponent<MapGroundRoot>();
-            if (GroundRoot == null) throw new InvalidOperationException("Original Map14 bare prefab has no MapGroundRoot.");
-            PartitionData data = terrain.Load<PartitionData>("Assets/MonoBehaviour/partition_data");
+        private static Map14LabelData ReadLabels()
+        {
             var labelsData = JsonUtility.FromJson<Map14LabelData>(
                 Resources.Load<TextAsset>("Map14/Native/region-label-data")?.text);
             if (labelsData == null || labelsData.manifest != "871_156598" || labelsData.regions == null
@@ -110,26 +67,7 @@ namespace Zjcs.Presentation.World.NativeMap14
                 || labelsData.regions.Select(region => region.Region).Distinct().Count() != labelsData.regions.Length)
                 throw new InvalidDataException("Original Map14 region labels are malformed or not index-aligned.");
 
-            environment = new MainlineWorldEnvironment(GroundRoot, shared.EnvironmentData, labelsData, state);
-            labels = new MainlineWorldLabels(labelsData, state, shared.Font);
-            NativeMap13EnvironmentBinding.Bind(instance, environment);
-            labels.Bind(instance);
-
-            NativeMap13ResourceLoader resources = gameObject.AddComponent<NativeMap13ResourceLoader>();
-            resources.Catalog = catalog;
-            resources.BindInstance = child =>
-            {
-                NativeMap13EnvironmentBinding.Bind(child, environment);
-                labels.Bind(child);
-            };
-
-            var controller = GroundRoot.PartitionController;
-            controller.PartitionData = data;
-            controller.Context = environment;
-            controller.Loader.ResourceLoader = resources;
-            controller.Loader.ServiceProvider = resources;
-            controller.Loader.IsCameraReady = () => camera != null && camera.enabled;
-            controller.Loader.IsOtherGameRunning = () => false;
+            return labelsData;
         }
 
         private static NativeMap13AssetCatalog LoadCatalog(string name, int expectedCount)
@@ -140,87 +78,7 @@ namespace Zjcs.Presentation.World.NativeMap14
             return value;
         }
 
-        private static NativeMap13AssetCatalog.Binding[] Merge(params NativeMap13AssetCatalog[] sources)
-        {
-            var values = new Dictionary<string, NativeMap13AssetCatalog.Binding>(StringComparer.Ordinal);
-            foreach (NativeMap13AssetCatalog source in sources)
-                foreach (NativeMap13AssetCatalog.Binding binding in source.Bindings)
-                {
-                    if (binding == null || binding.Asset == null || string.IsNullOrWhiteSpace(binding.OfficialPath))
-                        throw new InvalidOperationException("Original Map14 native resource binding is malformed.");
-                    if (values.TryGetValue(binding.OfficialPath, out NativeMap13AssetCatalog.Binding previous))
-                    {
-                        if (previous.Asset != binding.Asset)
-                            throw new InvalidOperationException("Different original Map14 assets share a resource path: " + binding.OfficialPath);
-                        continue;
-                    }
-                    values.Add(binding.OfficialPath, binding);
-                }
-            return values.Values.ToArray();
-        }
-
-        private IEnumerator LoadInitialPosition()
-        {
-            yield return GroundRoot.PartitionController.LoadByPlayerPos();
-            IsReady = GroundRoot.PartitionController.Loader.IsPosReady(environment.PlayerWorldPosition);
-        }
-
-        public void RefreshState()
-        {
-            if (disposed || environment == null) return;
-            environment.Refresh();
-            labels.Refresh();
-        }
-
-        public void UnlockRegion(Vector3 worldPosition)
-        {
-            RefreshState();
-            GroundRoot.EnvEffect.UnlockRegion(worldPosition);
-        }
-
-        public void Dispose()
-        {
-            if (disposed) return;
-            disposed = true;
-            IsReady = false;
-            StopAllCoroutines();
-            try { ReleaseSharedRoot(); }
-            finally { ReleaseWorldView(); }
-        }
-
-        private void ReleaseSharedRoot()
-        {
-            // The map host owns the shared scope. Terrain and minimap borrow it.
-            sharedWorld = null;
-        }
-
-        private void ReleaseWorldView()
-        {
-            if (GroundRoot)
-            {
-                if (gameObject.activeInHierarchy)
-                {
-                    var controller = GroundRoot.PartitionController;
-                    controller.StopAllCoroutines();
-                    controller.Loader.ReleaseOfflineAssets();
-                }
-                GroundRoot.gameObject.SetActive(false);
-            }
-            if (pipelineBound)
-            {
-                GraphicsSettings.defaultRenderPipeline = previousPipeline;
-                QualitySettings.renderPipeline = previousQuality;
-                pipelineBound = false;
-            }
-            if (addedCameraData) Destroy(addedCameraData);
-        }
-
-        private void OnDestroy()
-        {
-            Dispose();
-            labels?.Dispose();
-            if (catalog) Destroy(catalog);
-        }
+        // The scene owner retains the official shared world while terrain and minimap borrow it.
+        protected override void ReleaseMap() => sharedWorld = null;
     }
-
 }

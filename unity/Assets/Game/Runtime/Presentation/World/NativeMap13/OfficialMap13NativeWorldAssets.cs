@@ -36,10 +36,7 @@ namespace Zjcs.Presentation.World.NativeMap13
         }
     }
 
-    public interface IMap13NativeWorldState : IMainlineWorldLabelState
+    public interface IMap13NativeWorldState : IMainlineWorldGroundState
     {
-        Vector3 PlayerWorldPosition { get; }
-        int GetRegionGoddessId(int region);
-        void UnlockAllRegionPositions(int region);
     }
 }

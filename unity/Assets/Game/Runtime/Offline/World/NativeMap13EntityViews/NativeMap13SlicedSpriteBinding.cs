@@ -12,7 +12,7 @@ namespace Zjcs.Offline.World.NativeMap13EntityViews
         public void Bind(NativeMap13EntitySpriteLibrary library)
         {
             if (!Renderer) throw new InvalidOperationException("Original sliced renderer target is absent.");
-            var sprite = library.Package(PackageKey).LoadAsset<Sprite>(AssetName);
+            var sprite = library.LoadAsset<Sprite>(PackageKey, AssetName);
             if (!sprite) throw new InvalidOperationException("Original sliced Sprite is absent: " + SourceKey);
             Renderer.BindOriginalSprite(sprite);
         }

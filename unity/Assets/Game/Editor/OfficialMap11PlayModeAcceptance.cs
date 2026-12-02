@@ -305,14 +305,14 @@ namespace Zjcs.Editor
             yield return new WaitForSecondsRealtime(1);
             Capture("puzzle-before");
             yield return ClickEntity(2302);
-            OfflineMapPuzzleSession puzzle = Field<OfflineMapPuzzleSession>("puzzles");
+            OfflineMapPuzzleSession puzzle = Field<OfflineMapPuzzleSession>("RulesSession");
             Require(puzzle.State(2302) == 2 && puzzle.State(2303) == 2 && puzzle.State(2304) == 0 && puzzle.State(2305) == 1,
                 "Native mouse stone touch and ordered linked notifications");
             Capture("puzzle-after");
             UnityEngine.Object.Destroy(runtime.gameObject);
             yield return null;
             OpenMap(canvas);
-            puzzle = Field<OfflineMapPuzzleSession>("puzzles");
+            puzzle = Field<OfflineMapPuzzleSession>("RulesSession");
             Require(puzzle.State(2302) == 2 && puzzle.State(2303) == 2 && puzzle.State(2304) == 0 && puzzle.State(2305) == 1,
                 "Cold puzzle persistence after real input");
             var terminal = map.Definition.Entities.Single(value => value.Id == 2307);
@@ -329,7 +329,7 @@ namespace Zjcs.Editor
             Capture("terminal-options");
             yield return ClickStoryOption(1);
             Require(!Field<bool>("storyRunning") && ItemCount(325) == 1, "Puzzle reset is free");
-            puzzle = Field<OfflineMapPuzzleSession>("puzzles");
+            puzzle = Field<OfflineMapPuzzleSession>("RulesSession");
             Require(puzzle.State(2302) == 1 && puzzle.State(2303) == 1 && puzzle.State(2304) == 2
                 && puzzle.State(2305) == 0, "Native terminal reset restores configured stone states");
             yield return ClickEntity(2307);
@@ -347,7 +347,7 @@ namespace Zjcs.Editor
             UnityEngine.Object.Destroy(runtime.gameObject);
             yield return null;
             OpenMap(canvas);
-            Require(ItemCount(325) == 0 && Field<OfflineMapPuzzleSession>("puzzles").IsUnlocked(2306),
+            Require(ItemCount(325) == 0 && Field<OfflineMapPuzzleSession>("RulesSession").IsUnlocked(2306),
                 "Cold terminal solve and inventory persistence");
             Debug.Log("Map11 acceptance reached restored screenshot.");
             Debug.Log("Map11 native input checks passed: 1803 entities; original HUD initial states; lost goddess locked/ready/active states; one activation; furniture +1%/+1%; nearest standable transfer; cold profile and map position; stone touch, linked states and cold puzzle persistence. Fixture region completion is not a natural progression check. Output: " + Root);

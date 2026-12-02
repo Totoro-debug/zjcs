@@ -246,7 +246,7 @@ namespace Zjcs.Editor
             yield return CheckRenderedOptions("background-terminal-submit");
             Invoke("SelectStoryOption", 0);
             yield return new WaitForSecondsRealtime(.3f);
-            Require(ItemCount(325) == 0 && Field<OfflineMapPuzzleSession>("puzzles").IsUnlocked(2306),
+            Require(ItemCount(325) == 0 && Field<OfflineMapPuzzleSession>("RulesSession").IsUnlocked(2306),
                 "Ticket consumed by successful terminal solve");
 
             // The second terminal has no gift remaining. Follow the original buy branch.

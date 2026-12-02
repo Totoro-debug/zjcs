@@ -27,7 +27,7 @@ namespace Zjcs.Editor
                 RuntimeField<Dictionary<int, int>>("regionPoints")[maximum.Key] = maximum.Value;
             RuntimeCall("RefreshEntityActivity");
 
-            MapGridPoint position = RuntimeField<OfflineMapPuzzleSession>("puzzles").Position(stele.PlacementId);
+            MapGridPoint position = RuntimeField<OfflineMapPuzzleSession>("RulesSession").Position(stele.PlacementId);
             var movement = RuntimeField<OfficialWorldMapSession>("session").Movement;
             MapGridPoint adjacent = new[] { new MapGridPoint(position.X, position.Y - 1),
                 new MapGridPoint(position.X - 1, position.Y), new MapGridPoint(position.X, position.Y + 1),

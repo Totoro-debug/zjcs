@@ -46,7 +46,7 @@ namespace Zjcs.Presentation.World
             if (localSave == null || string.IsNullOrEmpty(mapSavePath)) return;
             localSave.gridX = navigation.currentGrid.X;
             localSave.gridY = navigation.currentGrid.Y;
-            if (puzzles != null) localSave.puzzleStates = puzzles.Save();
+            if (puzzleModule?.RulesSession != null) localSave.puzzleStates = puzzleModule.RulesSession.Save();
             SnapshotMapVisibility();
             if (map13NavigationSession != null) localSave.map13WaterStates = map13NavigationSession.Water.Save();
             LocalJsonSaveFile.Write(mapSavePath, JsonUtility.ToJson(localSave, true), ValidLocalSave);

@@ -617,7 +617,7 @@ namespace Zjcs.Presentation.World
 
         private void SynchronizeMap12BuildingCompletions()
         {
-            if (mapClassId != 12 || puzzles == null || !progressionSave.Save.World.CompletedEntityTags.Contains(MountLiftCompletionTag)) return;
+            if (mapClassId != 12 || puzzleModule?.RulesSession == null || !progressionSave.Save.World.CompletedEntityTags.Contains(MountLiftCompletionTag)) return;
             if (!progressionSave.Save.World.CompletedEntityTags.Contains(MountLiftMainlineTag))
             {
                 ProgressionResult migrated = progressionSave.RecordEntityTagCompleted(
@@ -625,7 +625,7 @@ namespace Zjcs.Presentation.World
                 if (migrated.Status == ProgressionResultStatus.InvalidState)
                     throw new InvalidDataException(migrated.Message);
             }
-            puzzles.SetState(3501, 1);
+            puzzleModule.RulesSession.SetState(3501, 1);
             mapEntities[3501].State = 1;
         }
 

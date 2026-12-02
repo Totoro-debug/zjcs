@@ -72,8 +72,7 @@ namespace Zjcs.Presentation.World
                 throw new InvalidDataException("Saved exploration references another map's entity placement.");
             Map10RuntimeStoryData story = ReadStoryData(map);
             var tags = (story?.mapLogicTags ?? Array.Empty<Map10RuntimeLogicTag>()).ToDictionary(value => value.LogicId);
-            MapPuzzleRule[] rules = mapClassId == 14 ? Map14PuzzleAssets.LoadDefault().Load().Rules
-                : story?.puzzleRules ?? Array.Empty<MapPuzzleRule>();
+            MapPuzzleRule[] rules = MainlineMapEntityRestore.ReadPuzzleRules(mapClassId, story);
             OfficialMap12ChestCatalog chests = null;
             if (mapClassId == 12)
             {
@@ -86,11 +85,7 @@ namespace Zjcs.Presentation.World
             if (map.HasNativeUi)
             {
                 puzzleIds = MainlineMapEntityRestore.SelectPuzzles(mapClassId, rules, new HashSet<int>(entities.Keys));
-                puzzles = new OfflineMapPuzzleSession(rules, local.puzzleStates,
-                    id => entities.TryGetValue(id, out var entity) ? entity.State : 0,
-                    id => entities.TryGetValue(id, out var entity) && (local.completedEntityPlacements.Contains(id)
-                        || entity.StageIds.Any(local.completedStages.Contains)));
-                puzzles.RefreshLocks();
+                puzzles = MainlineMapEntityRestore.OpenPuzzles(rules, local.puzzleStates, entities, () => local);
                 foreach (int id in puzzleIds)
                 {
                     if (!puzzles.Contains(id)) continue;

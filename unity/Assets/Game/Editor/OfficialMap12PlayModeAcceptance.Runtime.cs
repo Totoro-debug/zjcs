@@ -185,7 +185,7 @@ namespace Zjcs.Editor
                 Camera camera = RuntimeField<Camera>("worldCamera");
                 camera.transform.position = RuntimeField<GameObject>("avatar").transform.position + new Vector3(0, 0, -20);
                 yield return new WaitForSecondsRealtime(.5f);
-                OfflineMapPuzzleSession puzzle = RuntimeField<OfflineMapPuzzleSession>("puzzles");
+                OfflineMapPuzzleSession puzzle = RuntimeField<OfflineMapPuzzleSession>("RulesSession");
                 int box = puzzle.Rules.Single(value => value.HasPushResult
                     && puzzle.Position(value.PlacementId).Equals(new MapGridPoint(first.BoxX, first.BoxY))).PlacementId;
                 GameObject target = map12Runtime.GetComponentInChildren<OfficialMap10EntityView>().FindEntityObject(box);
@@ -195,7 +195,7 @@ namespace Zjcs.Editor
                     Vector2? failedPointer = camera.WorldToScreenPoint(target.transform.position);
                     map12Runtime.PointerPressProvider = () => { Vector2? next = failedPointer; failedPointer = null; return next; };
                     yield return new WaitForSecondsRealtime(.5f);
-                    puzzle = RuntimeField<OfflineMapPuzzleSession>("puzzles");
+                    puzzle = RuntimeField<OfflineMapPuzzleSession>("RulesSession");
                     if (!puzzle.Position(box).Equals(new MapGridPoint(first.BoxX, first.BoxY))
                         || !RuntimeField<MapGridPoint>("currentGrid").Equals(adjacent))
                         throw new InvalidDataException("Denied map write did not roll back the actual pointer push.");
@@ -232,7 +232,7 @@ namespace Zjcs.Editor
                                 Vector2? deniedPointer = camera.WorldToScreenPoint(target.transform.position);
                                 map12Runtime.PointerPressProvider = () => { Vector2? next = deniedPointer; deniedPointer = null; return next; };
                                 yield return new WaitForSecondsRealtime(.2f);
-                                puzzle = RuntimeField<OfflineMapPuzzleSession>("puzzles");
+                                puzzle = RuntimeField<OfflineMapPuzzleSession>("RulesSession");
                                 if (!puzzle.Position(box).Equals(new MapGridPoint(action.BoxX, action.BoxY))
                                     || puzzle.State(plan.LockId) != 0
                                     || !File.ReadAllBytes(slots.GetProgressPath(slot)).SequenceEqual(profileBefore))
@@ -240,7 +240,7 @@ namespace Zjcs.Editor
                                         + "; box=" + puzzle.Position(box) + "; lock=" + puzzle.State(plan.LockId)
                                         + "; profileChanged=" + !File.ReadAllBytes(slots.GetProgressPath(slot)).SequenceEqual(profileBefore));
                             }
-                            puzzle = RuntimeField<OfflineMapPuzzleSession>("puzzles");
+                            puzzle = RuntimeField<OfflineMapPuzzleSession>("RulesSession");
                         }
                         bool denyProfile = plan == plans.Plans[0] && action == plan.Actions.Last();
                         byte[] profileBeforeCommit = denyProfile ? File.ReadAllBytes(slots.GetProgressPath(slot)) : null;
@@ -253,7 +253,7 @@ namespace Zjcs.Editor
                             if (!RuntimeField<MapGridPoint>("currentGrid").Equals(new MapGridPoint(action.BoxX, action.BoxY))
                                 || !puzzle.Position(box).Equals(new MapGridPoint(action.BoxX * 2 - action.PlayerX, action.BoxY * 2 - action.PlayerY)))
                                 throw new InvalidDataException("Actual pointer push failed at step " + pushCount + ", box " + box);
-                            if (denyProfile && (!RuntimeField<bool>("puzzleRegionProgressPending")
+                            if (denyProfile && (!RuntimeField<bool>("RegionProgressPending")
                                 || JsonUtility.FromJson<RuntimeSave>(File.ReadAllText(mapPath)).puzzleStates
                                     .Single(value => value.PlacementId == plan.LockId).State != 1))
                                 throw new InvalidDataException("Derived profile write failure rolled back a committed map.");
@@ -261,7 +261,7 @@ namespace Zjcs.Editor
                         if (denyProfile)
                         {
                             yield return new WaitForSecondsRealtime(2.2f);
-                            if (RuntimeField<bool>("puzzleRegionProgressPending")
+                            if (RuntimeField<bool>("RegionProgressPending")
                                 || File.ReadAllBytes(slots.GetProgressPath(slot)).SequenceEqual(profileBeforeCommit))
                                 throw new InvalidDataException("Committed puzzle region progress was not retried after profile write recovery.");
                         }
@@ -279,14 +279,14 @@ namespace Zjcs.Editor
                 map12Runtime = new GameObject("Map12RuntimeColdLoad").AddComponent<OfficialMainlineMapRuntime>();
                 map12Runtime.Begin(12, slot, root, canvas.transform, avatar, name, null);
                 yield return new WaitForSecondsRealtime(.5f);
-                puzzle = RuntimeField<OfflineMapPuzzleSession>("puzzles");
+                puzzle = RuntimeField<OfflineMapPuzzleSession>("RulesSession");
                 if (!RuntimeField<MapGridPoint>("currentGrid").Equals(followed)
                     || solved.Any(value => puzzle.State(value.PlacementId) != value.State
                         || !puzzle.Position(value.PlacementId).Equals(new MapGridPoint(value.GridX, value.GridY))))
                     throw new InvalidDataException("Runtime cold load did not restore pushed coordinates.");
             }
             {
-                OfflineMapPuzzleSession puzzle = RuntimeField<OfflineMapPuzzleSession>("puzzles");
+                OfflineMapPuzzleSession puzzle = RuntimeField<OfflineMapPuzzleSession>("RulesSession");
                 Camera camera;
                 GameObject target;
                 Vector2? pointer;

@@ -16,6 +16,8 @@ using Zjcs.Editor.Combat;
 using Zjcs.Offline.Progression;
 using Zjcs.Offline.State;
 using Zjcs.Offline.World;
+using Zjcs.Offline.World.NativeMap13EntityAssets;
+using Zjcs.Offline.World.NativeMap14EntityAssets;
 using Zjcs.Presentation.CharacterCreation;
 using Zjcs.Presentation.World;
 using Zjcs.Presentation.World.NativeMap13;
@@ -126,6 +128,7 @@ namespace Zjcs.Editor.Map13Mainline
         {
             try
             {
+                VerifySharedSpritePackages();
                 var data=JsonUtility.FromJson<Map10RuntimeStoryData>(Resources.Load<TextAsset>("Map13/stories").text);
                 Require(data.puzzleRules.Length==2690,"Original puzzle placement closure is incomplete.");
                 Require(data.puzzleRules.Count(r=>r.TerminalPuzzleType==6)==6,"Original step-grid terminal count differs.");
@@ -146,6 +149,26 @@ namespace Zjcs.Editor.Map13Mainline
             }
             catch(Exception e){Debug.LogException(e);EditorApplication.Exit(1);}
         }
+        private static void VerifySharedSpritePackages()
+        {
+            var map13 = Resources.Load<NativeMap13EntitySpriteCatalog>("Map13/Native/entity-sprite-catalog");
+            var map14 = Resources.Load<NativeMap14EntitySpriteCatalog>("Map14/Native/entity-sprite-catalog");
+            const string packageKey = "bf5b0b39a2cf1969b55281cf";
+            var common = map13.sprites.Where(sprite => sprite.package == packageKey)
+                .Join(map14.sprites, sprite => sprite.key, sprite => sprite.key,
+                    (left, right) => (Map13: left, Map14: right)).First();
+            using var library13 = new NativeMap13EntitySpriteLibrary(map13);
+            using var library14 = new NativeMap14EntitySpriteLibrary(map14);
+            Sprite original = library13.Require(common.Map13.key);
+            Require(original && library14.Require(common.Map14.key) == original,
+                "Shared sprite packages did not resolve both per-map aliases to one original sprite.");
+            library13.Dispose();
+            Require(original && library14.LoadAsset<Sprite>(packageKey, common.Map14.assetName) == original,
+                "Closing the first map's sprite library released a package still used by another map.");
+            library14.Dispose();
+            Require(!original, "Closing the last sprite library did not release the shared package.");
+        }
+
         [Serializable] private sealed class SavedPuzzles{public MapPuzzleEntityState[] states;}
         private static void Tick()
         {
@@ -475,7 +498,7 @@ namespace Zjcs.Editor.Map13Mainline
         private static KeyValuePair<int,int> MutateOriginalPuzzleState(OfficialMainlineMapRuntime runtime)
         {
             var world=Field<MainlineSharedWorld>(runtime,"mainlineSharedWorld");
-            var puzzles=Field<OfflineMapPuzzleSession>(runtime,"puzzles");
+            var puzzles=((OfflineMapPuzzleSession)OfficialMainlineMapInspection.Get(runtime, "RulesSession"));
             object Get(object owner,string name)=>NativeMap14SharedPrefabs.Get(owner,name);
             var placementOf=world.LoEntityIds.GetType().GetMethod("GetLoEntIdByEntId");
             var stages=new Dictionary<int,object>();
@@ -496,7 +519,7 @@ namespace Zjcs.Editor.Map13Mainline
             {
                 // Explicit logic fixture: existing terminal results, no puzzle UI or item award claim.
                 puzzles.RunStage(terminal.PlacementId,0);
-                Call(runtime,"SynchronizePuzzleEntities");
+                OfficialMainlineMapInspection.Call(runtime, "SynchronizePuzzleEntities");
                 string originalPath=Field<string>(runtime,"mapSavePath");
                 string denied=Path.Combine(Output,"entity-state-write-denied");Directory.CreateDirectory(denied);
                 var pathField=runtime.GetType().GetField("mapSavePath",BindingFlags.Instance|BindingFlags.NonPublic);
@@ -717,7 +740,7 @@ namespace Zjcs.Editor.Map13Mainline
             VerifyFormalOriginalClient(runtime);
             VerifyOriginalEntityStates(runtime);
             VerifyOriginalActivations(runtime);
-            Require(Field<OfflineMapPuzzleSession>(runtime,"puzzles").State(savedState.Key)==savedState.Value,
+            Require(((OfflineMapPuzzleSession)OfficialMainlineMapInspection.Get(runtime, "RulesSession")).State(savedState.Key)==savedState.Value,
                 "Saved terminal state was not restored before the original client started.");
             Require(!ReferenceEquals(world,reopened)&&!ReferenceEquals(root,terrain.SharedRoot)
                 &&ReferenceEquals(reopened.Root,terrain.SharedRoot),

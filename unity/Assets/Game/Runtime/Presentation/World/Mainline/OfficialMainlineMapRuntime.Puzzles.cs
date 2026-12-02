@@ -7,239 +7,362 @@ using Zjcs.Offline.World;
 using Zjcs.Offline.World.Map13Navigation;
 using Zjcs.Official.World;
 using Zjcs.Offline.Progression;
+using Zjcs.Official.World.NativeTerrain.Common;
 
 namespace Zjcs.Presentation.World
 {
     public sealed partial class OfficialMainlineMapRuntime
     {
         private MapPuzzleRule[] puzzleRules;
-        private OfflineMapPuzzleSession puzzles;
-        private HashSet<int> puzzleEntityIds;
-        private bool puzzleMutationActive;
-        private bool puzzleRegionProgressPending;
-        private float puzzleRegionProgressRetryAt;
+        private OfficialMainlinePuzzleModule puzzleModule;
 
         private void InitializePuzzles()
         {
-            if (!MapProfile.HasNativeUi) return;
-            if (puzzleRules == null || (mapClassId == 11 && puzzleRules.Count(value => value.TerminalLockIds.Length > 0) != 7)
-                || ((mapClassId == 12 || mapClassId == 13) && puzzleRules.Count(value => value.TerminalPuzzleType > 0) != 11))
-                throw new InvalidDataException("Map" + mapClassId + " official puzzle bindings are incomplete.");
-            puzzleEntityIds = MainlineMapEntityRestore.SelectPuzzles(mapClassId, puzzleRules,
-                new HashSet<int>(mapEntities.Keys));
-            CreatePuzzleSession(localSave.puzzleStates);
-            if (mapClassId == 12 || mapClassId == 13) entityView.ContainsGridInput = (id, position) =>
+            // A recovered payment can write the map before the avatar is placed.
+            navigation.currentGrid = new MapGridPoint(localSave.gridX, localSave.gridY);
+            puzzleModule = OfficialMainlinePuzzleModule.Create(this);
+            puzzleModule.Initialize();
+        }
+
+        private class OfficialMainlinePuzzleModule : OfficialMainlineModule
+        {
+            private HashSet<int> entityIds;
+            private bool mutationActive;
+            public bool RegionProgressPending { get; private set; }
+            private float regionProgressRetryAt;
+
+            protected OfficialMainlinePuzzleModule(OfficialMainlineMapRuntime host) : base(host) { }
+
+            public static OfficialMainlinePuzzleModule Create(OfficialMainlineMapRuntime host) => host.mapClassId switch
             {
-                OfficialMapNavigationView.WorldToGrid(session.Definition.Navigation,
+                12 => new MountainPuzzleModule(host),
+                13 => new MarshPuzzleModule(host),
+                _ => new OfficialMainlinePuzzleModule(host)
+            };
+
+            public OfflineMapPuzzleSession RulesSession { get; private set; }
+            public virtual bool UsesConfiguredInteractionRange => false;
+
+            public void Initialize()
+            {
+                if (!host.MapProfile.HasNativeUi) return;
+                entityIds = MainlineMapEntityRestore.SelectPuzzles(host.mapClassId, host.puzzleRules,
+                    new HashSet<int>(host.mapEntities.Keys));
+                RestoreSession(host.localSave.puzzleStates);
+                if (UsesConfiguredInteractionRange) host.entityView.ContainsGridInput = ContainsGridInput;
+                RecoverPuzzleOperation();
+                SynchronizePuzzleEntities();
+            }
+
+            private bool ContainsGridInput(int id, Vector2 position)
+            {
+                OfficialMapNavigationView.WorldToGrid(host.session.Definition.Navigation,
                     new OfficialMapVector3 { X = position.x, Y = position.y }, out int x, out int y);
-                return puzzles.Contains(id) && puzzles.ContainsClickableBody(id, new MapGridPoint(x, y));
-            };
-            RecoverPuzzleOperation();
-            SynchronizePuzzleEntities();
-        }
-
-        private void CreatePuzzleSession(MapPuzzleEntityState[] saved)
-        {
-            puzzles = new OfflineMapPuzzleSession(puzzleRules, saved,
-                id => mapEntities.TryGetValue(id, out Map10RuntimeEntity entity) ? entity.State : 0,
-                IsEntityGroupComplete);
-            puzzles.RefreshLocks();
-        }
-
-        private bool IsPuzzleEntity(int id) => puzzles != null && puzzleEntityIds.Contains(id);
-
-        private bool ProcessPuzzleTerminalAction(int actionType)
-        {
-            if (storyContextEntity == null || puzzles == null
-                || !puzzles.Contains(storyContextEntity.PlacementId)
-                || (storyContextEntity.EntityClassId != 6501 && storyContextEntity.EntityClassId != 6502)
-                || actionType < 0 || actionType > (storyContextEntity.EntityClassId == 6501 ? 1 : 0)
-                || puzzles.State(storyContextEntity.PlacementId) != 0) return false;
-
-            if (localSave.hasPendingPuzzleOperation) return SavePuzzleMutation(ApplyPendingPuzzleOperation);
-
-            int id = storyContextEntity.PlacementId;
-            if (actionType == 1)
-            {
-                return SavePuzzleMutation(() =>
-                {
-                    puzzles.RunStage(id, 1);
-                    if (mapClassId == 13) map13NavigationSession.Water.ResetTerminal(id);
-                    SynchronizePuzzleEntities();
-                    if (mapClassId == 12) MoveBesidePuzzleTerminal(id);
-                });
+                return RulesSession.Contains(id) && RulesSession.ContainsClickableBody(id, new MapGridPoint(x, y));
             }
-            if (StoryItemCount(325) < 1) return false;
 
-            // The map intent is durable before inventory changes. The inventory
-            // receipt lets a cold load finish the same solve after an interruption.
-            var operation = new Map11PendingPuzzleOperation
-            {
-                placementId = id, subStateIndex = 0,
-                inventoryReceipt = MapReceiptPrefix + slotId + ":puzzle:" + id + ":" + Guid.NewGuid().ToString("N")
-            };
-            if (!SavePuzzleMutation(() =>
-            {
-                localSave.pendingPuzzleOperation = operation;
-                localSave.hasPendingPuzzleOperation = true;
-            })) return false;
-            ProgressionResult result;
-            try
-            {
-                result = progressionSave.ApplyInventoryTransaction(operation.inventoryReceipt, save =>
-                {
-                    if (!OfflineInventoryOperations.Consume(save.Player, 325, 1,
-                        DateTimeOffset.UtcNow.ToUnixTimeSeconds()).IsApplied)
-                        throw new InvalidOperationException("The confirmed puzzle ticket could not be consumed.");
-                });
-            }
-            catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
-            {
-                SavePuzzleMutation(() => { localSave.pendingPuzzleOperation = null; localSave.hasPendingPuzzleOperation = false; });
-                hud.ShowOfficialNotice("保存失败，请稍后重试");
-                return false;
-            }
-            if (result.Status != ProgressionResultStatus.Applied && result.Status != ProgressionResultStatus.Unchanged)
-            {
-                SavePuzzleMutation(() => { localSave.pendingPuzzleOperation = null; localSave.hasPendingPuzzleOperation = false; });
-                return false;
-            }
-            return SavePuzzleMutation(ApplyPendingPuzzleOperation);
-        }
+            private void RestoreSession(MapPuzzleEntityState[] saved) =>
+                RulesSession = MainlineMapEntityRestore.OpenPuzzles(host.puzzleRules, saved,
+                    host.mapEntities, () => host.localSave);
 
-        private void RecoverPuzzleOperation()
-        {
-            if (!localSave.hasPendingPuzzleOperation) return;
-            SavePuzzleMutation(ApplyPendingPuzzleOperation);
-        }
+            public bool Contains(int id) => RulesSession != null && RulesSession.Contains(id);
+            public bool HasOverlapDetector(int id) =>
+                Contains(id) && host.puzzleRules.First(value => value.PlacementId == id).HasOverlapDetector;
 
-        private void ApplyPendingPuzzleOperation()
-        {
-            Map11PendingPuzzleOperation operation = localSave.pendingPuzzleOperation;
-            if (!localSave.hasPendingPuzzleOperation) return;
-            if (operation == null || !puzzles.Contains(operation.placementId) || operation.subStateIndex != 0
-                || !puzzleRules.Any(value => value.PlacementId == operation.placementId
-                    && (value.TerminalPuzzleType > 0 || value.TerminalLockIds.Length > 0))
-                || string.IsNullOrWhiteSpace(operation.inventoryReceipt))
-                throw new InvalidDataException("The saved puzzle operation is invalid.");
-            if (progressionSave.Save.Player.AppliedInventoryEventIds.Contains(operation.inventoryReceipt))
-            {
-                puzzles.RunStage(operation.placementId, operation.subStateIndex);
-                if (mapClassId == 13) map13NavigationSession.Water.OpenPaidTerminalRoads(operation.placementId);
-            }
-            localSave.pendingPuzzleOperation = null;
-            localSave.hasPendingPuzzleOperation = false;
-            SynchronizePuzzleEntities();
-        }
+            public bool IsSpawned(Map10RuntimeEntity entity) => RulesSession != null && entityIds.Contains(entity.PlacementId)
+                ? RulesSession.IsSpawned(entity.PlacementId) : entity.Active;
 
-        private void SynchronizePuzzleEntities()
-        {
-            bool changed = false;
-            foreach (MapPuzzleRule rule in puzzles.Rules.Where(value => puzzleEntityIds.Contains(value.PlacementId)))
+            public IReadOnlyList<OfficialStageInteractionOffset> InteractionRange(int id) =>
+                Contains(id) ? RulesSession.InteractionRange(id)
+                    : host.puzzleRules?.FirstOrDefault(value => value.PlacementId == id)?.Stage?.InteractiveRange;
+
+            public virtual bool HasInteractionRangeOverride(Map10RuntimeEntity entity, MapGridPoint point) => false;
+            public virtual List<MapGridPoint> FindPath(OfficialMapPathRequest request) => host.session.FindPath(request);
+            public virtual bool IsGridFit(MapGridPoint point) => host.session.Movement.IsFit(point);
+            public virtual Map13WaterState WaterState(int id) => null;
+
+            public bool TryUseStageSwitch(Map10RuntimeEntity entity)
             {
-                changed |= mapEntities[rule.PlacementId].State != puzzles.State(rule.PlacementId);
-                mapEntities[rule.PlacementId].State = puzzles.State(rule.PlacementId);
-                if (mapClassId == 12)
-                {
-                    if (!mapEntities[rule.PlacementId].Grid.Equals(puzzles.Position(rule.PlacementId)))
+                if (RulesSession == null || entity.EntityClassId != 6503) return false;
+                if (RulesSession.InteractionEnabled(entity.PlacementId))
+                    SavePuzzleMutation(() =>
                     {
-                        var position = puzzles.Position(rule.PlacementId);
-                        mapGridVisibility?.SetEntityPosition(rule.PlacementId, new Zjcs.Official.World.NativeTerrain.Common.Pos2d(position.X, position.Y));
-                    }
-                    mapEntities[rule.PlacementId].Grid = puzzles.Position(rule.PlacementId);
-                    entityView.SetEntityGrid(rule.PlacementId, puzzles.Position(rule.PlacementId));
+                        RulesSession.RunStage(entity.PlacementId, 0);
+                        SynchronizePuzzleEntities();
+                    });
+                return true;
+            }
+
+            public bool MovePlayer(MapGridPoint point)
+            {
+                if (UsesConfiguredInteractionRange) return SavePuzzleMutation(() => MoveAndSynchronize(point));
+                MoveAndSynchronize(point);
+                host.SaveLocalProgress();
+                return true;
+            }
+
+            private void MoveAndSynchronize(MapGridPoint point)
+            {
+                MapGridPoint previous = host.navigation.currentGrid;
+                host.navigation.currentGrid = point;
+                if (RulesSession == null) return;
+                RulesSession.CharacterMoved(point, previous);
+                SynchronizePuzzleEntities();
+            }
+
+            public bool ProcessPuzzleTerminalAction(int actionType)
+            {
+                if (host.storyContextEntity == null || RulesSession == null
+                    || !RulesSession.Contains(host.storyContextEntity.PlacementId)
+                    || (host.storyContextEntity.EntityClassId != 6501 && host.storyContextEntity.EntityClassId != 6502)
+                    || actionType < 0 || actionType > (host.storyContextEntity.EntityClassId == 6501 ? 1 : 0)
+                    || RulesSession.State(host.storyContextEntity.PlacementId) != 0) return false;
+
+                if (host.localSave.hasPendingPuzzleOperation) return SavePuzzleMutation(ApplyPendingPuzzleOperation);
+
+                int id = host.storyContextEntity.PlacementId;
+                if (actionType == 1)
+                {
+                    return SavePuzzleMutation(() =>
+                    {
+                        RulesSession.RunStage(id, 1);
+                        ResetAdditionalState(id);
+                        SynchronizePuzzleEntities();
+                        AfterTerminalReset(id);
+                    });
+                }
+                if (host.StoryItemCount(325) < 1) return false;
+
+                // The map intent is durable before inventory changes. The inventory
+                // receipt lets a cold load finish the same solve after an interruption.
+                var operation = new Map11PendingPuzzleOperation
+                {
+                    placementId = id, subStateIndex = 0,
+                    inventoryReceipt = host.MapReceiptPrefix + host.slotId + ":puzzle:" + id + ":" + Guid.NewGuid().ToString("N")
+                };
+                if (!SavePuzzleMutation(() =>
+                {
+                    host.localSave.pendingPuzzleOperation = operation;
+                    host.localSave.hasPendingPuzzleOperation = true;
+                })) return false;
+                ProgressionResult result;
+                try
+                {
+                    result = host.progressionSave.ApplyInventoryTransaction(operation.inventoryReceipt, save =>
+                    {
+                        if (!OfflineInventoryOperations.Consume(save.Player, 325, 1,
+                            DateTimeOffset.UtcNow.ToUnixTimeSeconds()).IsApplied)
+                            throw new InvalidOperationException("The confirmed puzzle ticket could not be consumed.");
+                    });
+                }
+                catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
+                {
+                    SavePuzzleMutation(ClearPendingPuzzleOperation);
+                    host.hud.ShowOfficialNotice("保存失败，请稍后重试");
+                    return false;
+                }
+                if (result.Status != ProgressionResultStatus.Applied && result.Status != ProgressionResultStatus.Unchanged)
+                {
+                    SavePuzzleMutation(ClearPendingPuzzleOperation);
+                    return false;
+                }
+                return SavePuzzleMutation(ApplyPendingPuzzleOperation);
+            }
+
+            private void RecoverPuzzleOperation()
+            {
+                if (!host.localSave.hasPendingPuzzleOperation) return;
+                SavePuzzleMutation(ApplyPendingPuzzleOperation);
+            }
+
+            private void ClearPendingPuzzleOperation()
+            {
+                host.localSave.pendingPuzzleOperation = null;
+                host.localSave.hasPendingPuzzleOperation = false;
+            }
+
+            private void ApplyPendingPuzzleOperation()
+            {
+                Map11PendingPuzzleOperation operation = host.localSave.pendingPuzzleOperation;
+                if (!host.localSave.hasPendingPuzzleOperation) return;
+                if (operation == null || !RulesSession.Contains(operation.placementId) || operation.subStateIndex != 0
+                    || !host.puzzleRules.Any(value => value.PlacementId == operation.placementId
+                        && (value.TerminalPuzzleType > 0 || value.TerminalLockIds.Length > 0))
+                    || string.IsNullOrWhiteSpace(operation.inventoryReceipt))
+                    throw new InvalidDataException("The saved puzzle operation is invalid.");
+                if (host.progressionSave.Save.Player.AppliedInventoryEventIds.Contains(operation.inventoryReceipt))
+                {
+                    RulesSession.RunStage(operation.placementId, operation.subStateIndex);
+                    OpenPaidTerminal(operation.placementId);
+                }
+                ClearPendingPuzzleOperation();
+                SynchronizePuzzleEntities();
+            }
+
+            protected void SynchronizePuzzleEntities()
+            {
+                bool changed = false;
+                foreach (MapPuzzleRule rule in RulesSession.Rules.Where(value => entityIds.Contains(value.PlacementId)))
+                {
+                    changed |= host.mapEntities[rule.PlacementId].State != RulesSession.State(rule.PlacementId);
+                    host.mapEntities[rule.PlacementId].State = RulesSession.State(rule.PlacementId);
+                    SynchronizeEntityPosition(rule.PlacementId);
+                }
+                if (changed)
+                {
+                    host.regions.RefreshRegionProgress(!mutationActive);
+                    if (mutationActive) RegionProgressPending = true;
+                }
+                host.RefreshEntityActivity();
+            }
+
+            protected bool SavePuzzleMutation(Action mutation)
+            {
+                if (host.mapGridVisibility != null) host.localSave.exploredEntityPlacements = host.mapGridVisibility.ExploredEntityIds;
+                string before = JsonUtility.ToJson(host.localSave);
+                MapPuzzleEntityState[] states = RulesSession.Save();
+                Action restoreAdditionalState = CaptureAdditionalStateRollback();
+                MapGridPoint player = host.navigation.currentGrid;
+                byte[] visibilityBefore = host.mapGridVisibility?.Snapshot();
+                bool progressPendingBefore = RegionProgressPending;
+                mutationActive = true;
+                try { mutation(); host.SaveLocalProgress(); }
+                catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
+                {
+                    host.localSave = JsonUtility.FromJson<Map10LocalSave>(before);
+                    RestoreSession(states);
+                    restoreAdditionalState?.Invoke();
+                    host.navigation.SetAvatarPosition(player);
+                    SynchronizePuzzleEntities();
+                    if (visibilityBefore != null) host.RestoreMapVisibility(visibilityBefore);
+                    RegionProgressPending = progressPendingBefore;
+                    if (host.hud.ui != null) host.hud.ShowOfficialNotice("保存失败，请稍后重试");
+                    return false;
+                }
+                finally { mutationActive = false; }
+                FlushRegionProgress();
+                return true;
+            }
+
+            public void FlushRegionProgress()
+            {
+                if (!RegionProgressPending || mutationActive
+                    || Time.unscaledTime < regionProgressRetryAt) return;
+                try
+                {
+                    // The map is authoritative. Never publish derived completion
+                    // before its entity states and player position are durable.
+                    host.regions.RefreshRegionProgress();
+                    RegionProgressPending = false;
+                }
+                catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
+                {
+                    // Keep the committed puzzle. A retry or cold load rebuilds the
+                    // profile's monotonic region totals from those saved states.
+                    regionProgressRetryAt = Time.unscaledTime + 2f;
+                    if (host.hud.ui != null) host.hud.ShowOfficialNotice("保存失败，请稍后重试");
                 }
             }
-            if (changed)
-            {
-                regions.RefreshRegionProgress(!puzzleMutationActive);
-                if (puzzleMutationActive) puzzleRegionProgressPending = true;
-            }
-            RefreshEntityActivity();
+
+            public virtual bool TryPush(Map10RuntimeEntity entity) => false;
+            public virtual void SynchronizeGround() { }
+            protected virtual void SynchronizeEntityPosition(int id) { }
+            protected virtual void ResetAdditionalState(int id) { }
+            protected virtual void AfterTerminalReset(int id) { }
+            protected virtual void OpenPaidTerminal(int id) { }
+            protected virtual Action CaptureAdditionalStateRollback() => null;
+
+            protected bool OwnsEntity(int id) => entityIds.Contains(id);
         }
 
-        private bool TryPushPuzzleEntity(Map10RuntimeEntity entity)
+        private sealed class MountainPuzzleModule : OfficialMainlinePuzzleModule
         {
-            if (mapClassId != 12 || !IsPuzzleEntity(entity.PlacementId)
-                || !puzzleRules.First(value => value.PlacementId == entity.PlacementId).HasPushResult) return false;
-            SavePuzzleMutation(() =>
-            {
-                if (!puzzles.TryPush(entity.PlacementId, navigation.currentGrid, session.Definition.Navigation,
-                    out MapGridPoint after)) return;
-                navigation.SetAvatarPosition(after);
-                SynchronizePuzzleEntities();
-            });
-            return true;
-        }
+            public MountainPuzzleModule(OfficialMainlineMapRuntime host) : base(host) { }
 
-        private bool SavePuzzleMutation(Action mutation)
-        {
-            if (mapGridVisibility != null) localSave.exploredEntityPlacements = mapGridVisibility.ExploredEntityIds;
-            string before = JsonUtility.ToJson(localSave);
-            MapPuzzleEntityState[] states = puzzles.Save();
-            Map13WaterState[] waterStates = map13NavigationSession?.Water.Save();
-            MapGridPoint player = navigation.currentGrid;
-            byte[] map13VisibilityBefore = mapGridVisibility?.Snapshot();
-            bool progressPendingBefore = puzzleRegionProgressPending;
-            puzzleMutationActive = true;
-            try { mutation(); SaveLocalProgress(); }
-            catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
-            {
-                localSave = JsonUtility.FromJson<Map10LocalSave>(before);
-                CreatePuzzleSession(states);
-                if (waterStates != null)
-                    map13NavigationSession = Map13NavigationAssets.LoadDefault().Open(waterStates);
-                navigation.SetAvatarPosition(player);
-                SynchronizePuzzleEntities();
-                if (map13VisibilityBefore != null) RestoreMapVisibility(map13VisibilityBefore);
-                puzzleRegionProgressPending = progressPendingBefore;
-                if (hud.ui != null) hud.ShowOfficialNotice("保存失败，请稍后重试");
-                return false;
-            }
-            finally { puzzleMutationActive = false; }
-            FlushPuzzleRegionProgress();
-            return true;
-        }
+            public override bool UsesConfiguredInteractionRange => true;
 
-        private void FlushPuzzleRegionProgress()
-        {
-            if (!puzzleRegionProgressPending || puzzleMutationActive
-                || Time.unscaledTime < puzzleRegionProgressRetryAt) return;
-            try
+            public override bool TryPush(Map10RuntimeEntity entity)
             {
-                // The map is authoritative. Never publish derived completion
-                // before its entity states and player position are durable.
-                regions.RefreshRegionProgress();
-                puzzleRegionProgressPending = false;
+                if (!OwnsEntity(entity.PlacementId)
+                    || !host.puzzleRules.First(value => value.PlacementId == entity.PlacementId).HasPushResult)
+                    return false;
+                SavePuzzleMutation(() =>
+                {
+                    if (!RulesSession.TryPush(entity.PlacementId, host.navigation.currentGrid,
+                        host.session.Definition.Navigation, out MapGridPoint after)) return;
+                    host.navigation.SetAvatarPosition(after);
+                    SynchronizePuzzleEntities();
+                });
+                return true;
             }
-            catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
+
+            protected override void SynchronizeEntityPosition(int id)
             {
-                // Keep the committed puzzle. A retry or cold load rebuilds the
-                // profile's monotonic region totals from those saved states.
-                puzzleRegionProgressRetryAt = Time.unscaledTime + 2f;
-                if (hud.ui != null) hud.ShowOfficialNotice("保存失败，请稍后重试");
+                MapGridPoint position = RulesSession.Position(id);
+                if (!host.mapEntities[id].Grid.Equals(position))
+                    host.mapGridVisibility?.SetEntityPosition(id, new Pos2d(position.X, position.Y));
+                host.mapEntities[id].Grid = position;
+                host.entityView.SetEntityGrid(id, position);
+            }
+
+            protected override void AfterTerminalReset(int id)
+            {
+                MapGridPoint terminal = host.mapEntities[id].Grid;
+                MapGridPoint[] offsets = { new MapGridPoint(0, -1), new MapGridPoint(-1, 0),
+                    new MapGridPoint(0, 1), new MapGridPoint(1, 0) };
+                MapGridPoint[] candidates = offsets.Select(value => terminal + value)
+                    .Where(host.session.Movement.IsFit).OrderBy(value => Math.Abs(value.X - host.navigation.currentGrid.X)
+                        + Math.Abs(value.Y - host.navigation.currentGrid.Y)).ToArray();
+                if (candidates.Length == 0)
+                    throw new InvalidDataException("Puzzle terminal has no adjacent standable cell: " + id);
+                host.navigation.SetAvatarPosition(candidates[0]);
+            }
+
+            public override void SynchronizeGround()
+            {
+                if (RulesSession == null) return;
+                foreach (MapPuzzleRule rule in host.puzzleRules.Where(value => !OwnsEntity(value.PlacementId)))
+                {
+                    Map10RuntimeEntity entity = host.mapEntities[rule.PlacementId];
+                    RulesSession.SynchronizeExternalEntity(rule.PlacementId, entity.State,
+                        host.entityView.FindEntityObject(rule.PlacementId).activeSelf, entity.Grid);
+                }
+                host.session.SetMovement(RulesSession.CreateGround(host.session.Definition.Navigation,
+                    host.session.Definition.CharacterMover.MoveMask));
             }
         }
 
-        private void MoveBesidePuzzleTerminal(int id)
+        private sealed class MarshPuzzleModule : OfficialMainlinePuzzleModule
         {
-            MapGridPoint terminal = mapEntities[id].Grid;
-            MapGridPoint[] offsets = { new MapGridPoint(0, -1), new MapGridPoint(-1, 0),
-                new MapGridPoint(0, 1), new MapGridPoint(1, 0) };
-            MapGridPoint[] candidates = offsets.Select(value => new MapGridPoint(terminal.X + value.X, terminal.Y + value.Y))
-                .Where(session.Movement.IsFit).OrderBy(value => Math.Abs(value.X - navigation.currentGrid.X)
-                    + Math.Abs(value.Y - navigation.currentGrid.Y)).ToArray();
-            if (candidates.Length == 0) throw new InvalidDataException("Puzzle terminal has no adjacent standable cell: " + id);
-            navigation.SetAvatarPosition(candidates[0]);
-        }
+            public MarshPuzzleModule(OfficialMainlineMapRuntime host) : base(host) { }
 
-        private void SynchronizePuzzleGround()
-        {
-            if (mapClassId != 12 || puzzles == null) return;
-            foreach (MapPuzzleRule rule in puzzleRules.Where(value => !puzzleEntityIds.Contains(value.PlacementId)))
-                puzzles.SynchronizeExternalEntity(rule.PlacementId, mapEntities[rule.PlacementId].State,
-                    entityView.FindEntityObject(rule.PlacementId).activeSelf, mapEntities[rule.PlacementId].Grid);
-            session.SetMovement(puzzles.CreateGround(session.Definition.Navigation, session.Definition.CharacterMover.MoveMask));
+            public override bool UsesConfiguredInteractionRange => true;
+
+            private OfflineMap13NavigationSession WaterNavigation => host.map13NavigationSession ??=
+                Map13NavigationAssets.LoadDefault().Open(host.localSave.map13WaterStates);
+
+            public override bool HasInteractionRangeOverride(Map10RuntimeEntity entity, MapGridPoint point) =>
+                host.HasStoryInteractionRangeOverride(entity, point);
+
+            public override List<MapGridPoint> FindPath(OfficialMapPathRequest request) =>
+                WaterNavigation.FindPlayerPath(request);
+
+            public override bool IsGridFit(MapGridPoint point) =>
+                WaterNavigation.CreateGround(host.session.Definition.CharacterMover.MoveMask).IsFit(point);
+
+            public override Map13WaterState WaterState(int id)
+            {
+                var water = host.map13NavigationSession?.Water;
+                return water != null && water.PlacementIds.Contains(id) ? water.State(id) : null;
+            }
+
+            protected override void ResetAdditionalState(int id) => WaterNavigation.Water.ResetTerminal(id);
+            protected override void OpenPaidTerminal(int id) => WaterNavigation.Water.OpenPaidTerminalRoads(id);
+            protected override Action CaptureAdditionalStateRollback()
+            {
+                Map13WaterState[] saved = WaterNavigation.Water.Save();
+                return () => host.map13NavigationSession = Map13NavigationAssets.LoadDefault().Open(saved);
+            }
         }
     }
 }

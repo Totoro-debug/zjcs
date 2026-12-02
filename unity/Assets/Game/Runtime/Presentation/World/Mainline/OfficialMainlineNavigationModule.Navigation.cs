@@ -66,8 +66,7 @@ namespace Zjcs.Presentation.World
                 if (entity == null || entity.Grid == null || entity.Grid.Length != 2 || host.battleController != null)
                     return;
                 if (!host.mapEntities.TryGetValue(entity.PlacementId, out Map10RuntimeEntity record)) return;
-                if (host.puzzles != null && host.puzzles.Contains(record.PlacementId)
-                    && host.puzzleRules.First(value => value.PlacementId == record.PlacementId).HasOverlapDetector)
+                if (host.puzzleModule.HasOverlapDetector(record.PlacementId))
                 {
                     StartMovement(record.Grid, null);
                     return;
@@ -99,7 +98,7 @@ namespace Zjcs.Presentation.World
             public void StartMovement(MapGridPoint target, Map10RuntimeEntity interact)
             {
                 if (movementPath != null || host.battleController != null) return;
-                bool originalRange = (host.mapClassId == 12 || host.mapClassId == 13) && interact != null;
+                bool originalRange = host.puzzleModule.UsesConfiguredInteractionRange && interact != null;
                 Func<MapGridPoint, bool> canInteract = interact == null ? null
                     : originalRange ? point => InOriginalInteractionRange(interact, point)
                     : point => Manhattan(point, target) <= 1;
@@ -236,34 +235,15 @@ namespace Zjcs.Presentation.World
                     MovementSpeed * deltaTime);
                 if (Vector2.Distance(host.avatar.transform.position, target) < 0.025f)
                 {
-                    MapGridPoint previous = currentGrid;
-                    if (host.mapClassId == 12 || host.mapClassId == 13)
+                    if (!host.puzzleModule.MovePlayer(point))
                     {
-                        if (!host.SavePuzzleMutation(() =>
-                        {
-                            currentGrid = point;
-                            host.puzzles.CharacterMoved(currentGrid, previous);
-                            host.SynchronizePuzzleEntities();
-                        }))
-                        {
-                            movementPath = null;
-                            movementIndex = 0;
-                            pendingInteraction = null;
-                            movementCompletion = null;
-                            return;
-                        }
-                        movementIndex++;
-                        if (movementIndex >= movementPath.Count) FinishMovement();
+                        movementPath = null;
+                        movementIndex = 0;
+                        pendingInteraction = null;
+                        movementCompletion = null;
                         return;
                     }
-                    currentGrid = point;
-                    if (host.puzzles != null)
-                    {
-                        host.puzzles.CharacterMoved(currentGrid, previous);
-                        host.SynchronizePuzzleEntities();
-                    }
                     movementIndex++;
-                    host.SaveLocalProgress();
                     if (movementIndex >= movementPath.Count) FinishMovement();
                 }
             }
@@ -274,10 +254,10 @@ namespace Zjcs.Presentation.World
                     currentGrid = movementPath[movementPath.Count - 1];
                 movementPath = null;
                 movementIndex = 0;
-                if (host.mapClassId != 12 && host.mapClassId != 13) host.SaveLocalProgress();
+                if (!host.puzzleModule.UsesConfiguredInteractionRange) host.SaveLocalProgress();
                 Map10RuntimeEntity selected = pendingInteraction;
                 pendingInteraction = null;
-                if (selected != null && ((host.mapClassId != 12 && host.mapClassId != 13) || InOriginalInteractionRange(selected, currentGrid)))
+                if (selected != null && (!host.puzzleModule.UsesConfiguredInteractionRange || InOriginalInteractionRange(selected, currentGrid)))
                     host.Interact(selected);
                 Action complete = movementCompletion;
                 movementCompletion = null;
@@ -287,11 +267,9 @@ namespace Zjcs.Presentation.World
 
             private bool InOriginalInteractionRange(Map10RuntimeEntity entity, MapGridPoint point)
             {
-                if (host.mapClassId == 13 && host.HasStoryInteractionRangeOverride(entity, point)) return true;
+                if (host.puzzleModule.HasInteractionRangeOverride(entity, point)) return true;
                 // WorldStageComponent.InInteractiveRange uses the configured offsets from GridTransform.Pos.
-                IReadOnlyList<OfficialStageInteractionOffset> range = host.puzzles != null && host.puzzles.Contains(entity.PlacementId)
-                    ? host.puzzles.InteractionRange(entity.PlacementId)
-                    : host.puzzleRules.FirstOrDefault(value => value.PlacementId == entity.PlacementId)?.Stage?.InteractiveRange;
+                var range = host.puzzleModule.InteractionRange(entity.PlacementId);
                 return range != null && range.Any(offset =>
                     point.X == entity.Grid.X + offset.X && point.Y == entity.Grid.Y + offset.Y);
             }

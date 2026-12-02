@@ -57,7 +57,7 @@ namespace Zjcs.Editor
             foreach (var maximum in RuntimeField<Dictionary<int, int>>("regionPointLimits"))
                 RuntimeField<Dictionary<int, int>>("regionPoints")[maximum.Key] = maximum.Value;
             RuntimeCall("RefreshEntityActivity");
-            var puzzle = RuntimeField<OfflineMapPuzzleSession>("puzzles");
+            var puzzle = RuntimeField<OfflineMapPuzzleSession>("RulesSession");
             MapGridPoint at = puzzle.Position(503);
             var range = puzzle.Rules.Single(value => value.PlacementId == 503).Stage.InteractiveRange.Single();
             MapGridPoint stand = new MapGridPoint(at.X + range.X, at.Y + range.Y);
@@ -648,7 +648,7 @@ namespace Zjcs.Editor
             foreach (var maximum in RuntimeField<Dictionary<int, int>>("regionPointLimits"))
                 RuntimeField<Dictionary<int, int>>("regionPoints")[maximum.Key] = maximum.Value;
             RuntimeCall("RefreshEntityActivity");
-            var puzzle = RuntimeField<OfflineMapPuzzleSession>("puzzles");
+            var puzzle = RuntimeField<OfflineMapPuzzleSession>("RulesSession");
             var rule = puzzle.Rules.Single(v => v.PlacementId == 3501);
             MapGridPoint at = puzzle.Position(3501);
             var range = rule.Stage.InteractiveRange.Single();
@@ -758,7 +758,7 @@ namespace Zjcs.Editor
             while (cold.MoveNext()) yield return cold.Current;
             progress = RuntimeField<OfflineMainlineProgressSession>("progressionSave");
             liftTaskProgress = progress.GetTaskProgress(liftTask.finishCondition, out liftProgress, out liftTarget);
-            if (RuntimeField<OfflineMapPuzzleSession>("puzzles").State(3501) != 1
+            if (RuntimeField<OfflineMapPuzzleSession>("RulesSession").State(3501) != 1
                 || !progress.Save.World.CompletedEntityTags.Contains("山壁电梯")
                 || liftTaskProgress.Status != ProgressionResultStatus.Ready || liftProgress != 1 || liftTarget != 1
                 || (progress.Save.Player.Inventory.FirstOrDefault(v => v.ItemId == 1)?.Count ?? 0) != coins + 2490
@@ -791,7 +791,7 @@ namespace Zjcs.Editor
             foreach (var maximum in RuntimeField<Dictionary<int, int>>("regionPointLimits"))
                 RuntimeField<Dictionary<int, int>>("regionPoints")[maximum.Key] = maximum.Value;
             RuntimeCall("RefreshEntityActivity");
-            var puzzle = RuntimeField<OfflineMapPuzzleSession>("puzzles");
+            var puzzle = RuntimeField<OfflineMapPuzzleSession>("RulesSession");
             var rule = puzzle.Rules.Single(v => v.PlacementId == 3501);
             MapGridPoint at = puzzle.Position(3501);
             var range = rule.Stage.InteractiveRange.Single();
@@ -838,7 +838,7 @@ namespace Zjcs.Editor
                 foreach (var maximum in RuntimeField<Dictionary<int, int>>("regionPointLimits"))
                     RuntimeField<Dictionary<int, int>>("regionPoints")[maximum.Key] = maximum.Value;
                 RuntimeCall("RefreshEntityActivity");
-                puzzle = RuntimeField<OfflineMapPuzzleSession>("puzzles");
+                puzzle = RuntimeField<OfflineMapPuzzleSession>("RulesSession");
                 rule = puzzle.Rules.Single(v => v.PlacementId == 503);
                 at = puzzle.Position(503);
                 range = rule.Stage.InteractiveRange.Single();

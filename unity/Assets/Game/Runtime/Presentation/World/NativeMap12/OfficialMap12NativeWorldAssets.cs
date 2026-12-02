@@ -27,15 +27,7 @@ namespace Zjcs.Presentation.World.NativeMap12
         }
     }
 
-    public interface IMap12NativeWorldState
+    public interface IMap12NativeWorldState : IMainlineWorldGroundState
     {
-        Vector3 PlayerWorldPosition { get; }
-        int PlayerLevel { get; }
-        int PlayerSubRank { get; }
-        long PlayerCombatRating { get; }
-        bool IsPublicRegion(int region);
-        int GetRegionProgress(int region);
-        int GetRegionGoddessId(int region);
-        void UnlockAllRegionPositions(int region);
     }
 }

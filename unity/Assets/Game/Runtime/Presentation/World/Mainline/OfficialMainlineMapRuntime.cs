@@ -283,7 +283,7 @@ namespace Zjcs.Presentation.World
         {
             if (session == null || closed) return;
             UpdateMap13FollowerObjects();
-            FlushPuzzleRegionProgress();
+            puzzleModule?.FlushRegionProgress();
             FlushMap12ChestProgress();
             RefreshNativeMap14State();
             fastKillRadar?.Refresh();

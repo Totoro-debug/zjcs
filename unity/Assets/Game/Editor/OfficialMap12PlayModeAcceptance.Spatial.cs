@@ -20,7 +20,7 @@ namespace Zjcs.Editor
                 foreach (var maximum in RuntimeField<Dictionary<int, int>>("regionPointLimits"))
                     RuntimeField<Dictionary<int, int>>("regionPoints")[maximum.Key] = maximum.Value;
                 RuntimeCall("RefreshEntityActivity");
-                var puzzle = RuntimeField<OfflineMapPuzzleSession>("puzzles");
+                var puzzle = RuntimeField<OfflineMapPuzzleSession>("RulesSession");
                 MapGridPoint target = puzzle.Position(item.Id);
                 MapGridPoint stand = puzzle.Rules.Single(value => value.PlacementId == item.Id).Stage.InteractiveRange
                     .Select(value => new MapGridPoint(target.X + value.X, target.Y + value.Y))

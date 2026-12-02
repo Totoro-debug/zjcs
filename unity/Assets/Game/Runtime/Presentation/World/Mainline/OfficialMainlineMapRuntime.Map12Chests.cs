@@ -52,8 +52,8 @@ namespace Zjcs.Presentation.World
 
         private void SynchronizeMap12ClaimedChests()
         {
-            if (mapClassId != 12 || map12Chests == null || puzzles == null) return;
-            MainlineMapEntityRestore.SynchronizeChests(map12Chests, localSave, mapEntities, puzzles);
+            if (mapClassId != 12 || map12Chests == null || puzzleModule?.RulesSession == null) return;
+            MainlineMapEntityRestore.SynchronizeChests(map12Chests, localSave, mapEntities, puzzleModule.RulesSession);
         }
 
         private void FlushMap12ChestProgress()

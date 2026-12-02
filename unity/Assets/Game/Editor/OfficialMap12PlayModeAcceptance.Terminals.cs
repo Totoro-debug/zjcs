@@ -18,7 +18,7 @@ namespace Zjcs.Editor
         {
             foreach (int id in new[] { 746, 5220, 1416, 4631, 6326, 8721 })
             {
-                var puzzle = RuntimeField<OfflineMapPuzzleSession>("puzzles");
+                var puzzle = RuntimeField<OfflineMapPuzzleSession>("RulesSession");
                 MapPuzzleRule terminal = puzzle.Rules.Single(value => value.PlacementId == id);
                 int[] boxes = terminal.TerminalBoxIds.Concat(terminal.TerminalLockIds.SelectMany(lockId =>
                     puzzle.Rules.Single(value => value.PlacementId == lockId).PushBoxIds)).Distinct().ToArray();
@@ -42,7 +42,7 @@ namespace Zjcs.Editor
                         RuntimeCall("SetAvatarPosition", stand);
                         IEnumerator input = ClickTerminalMapEntity(box);
                         while (input.MoveNext()) yield return input.Current;
-                        puzzle = RuntimeField<OfflineMapPuzzleSession>("puzzles");
+                        puzzle = RuntimeField<OfflineMapPuzzleSession>("RulesSession");
                         if (puzzle.Position(box).Equals(position))
                             throw new InvalidDataException("Original map pointer did not move the reset fixture box: " + box);
                         moved = true;
@@ -58,7 +58,7 @@ namespace Zjcs.Editor
                 yield return new WaitForEndOfFrame();
                 SimulateUiClick(reset, reset.GetComponentInParent<Canvas>().worldCamera);
                 yield return new WaitForSecondsRealtime(.3f);
-                puzzle = RuntimeField<OfflineMapPuzzleSession>("puzzles");
+                puzzle = RuntimeField<OfflineMapPuzzleSession>("RulesSession");
                 if (RuntimeField<bool>("storyOptionsWaiting") || RuntimeField<bool>("storyRunning"))
                     throw new InvalidDataException("Original reset did not finish: " + id);
                 foreach (int box in restored)
@@ -87,7 +87,7 @@ namespace Zjcs.Editor
                 yield return new WaitForEndOfFrame();
                 SimulateUiClick(submit, submit.GetComponentInParent<Canvas>().worldCamera);
                 yield return new WaitForSecondsRealtime(.5f);
-                puzzle = RuntimeField<OfflineMapPuzzleSession>("puzzles");
+                puzzle = RuntimeField<OfflineMapPuzzleSession>("RulesSession");
                 if (RuntimeField<bool>("storyRunning") || TerminalTicketCount() != before - 1)
                     throw new InvalidDataException("Original auto-solve did not consume exactly one item 325: " + id);
                 foreach (int removed in terminal.TerminalRemoveIds)
@@ -138,7 +138,7 @@ namespace Zjcs.Editor
             foreach (var maximum in RuntimeField<System.Collections.Generic.Dictionary<int, int>>("regionPointLimits"))
                 RuntimeField<System.Collections.Generic.Dictionary<int, int>>("regionPoints")[maximum.Key] = maximum.Value;
             RuntimeCall("RefreshEntityActivity");
-            MapGridPoint location = RuntimeField<OfflineMapPuzzleSession>("puzzles").Position(id);
+            MapGridPoint location = RuntimeField<OfflineMapPuzzleSession>("RulesSession").Position(id);
             MapGridPoint stand = new[] { new MapGridPoint(location.X, location.Y - 1),
                 new MapGridPoint(location.X - 1, location.Y), new MapGridPoint(location.X, location.Y + 1),
                 new MapGridPoint(location.X + 1, location.Y) }.First(RuntimeField<OfficialWorldMapSession>("session").Movement.IsFit);
@@ -178,7 +178,7 @@ namespace Zjcs.Editor
 
         private static IEnumerator ColdLoadTerminalRuntime(string root, string slot, Transform canvas)
         {
-            var puzzle = RuntimeField<OfflineMapPuzzleSession>("puzzles");
+            var puzzle = RuntimeField<OfflineMapPuzzleSession>("RulesSession");
             var owned = RuntimeField<System.Collections.Generic.HashSet<int>>("puzzleEntityIds");
             MapPuzzleEntityState[] saved = puzzle.Save().Where(value => owned.Contains(value.PlacementId)).ToArray();
             MapGridPoint position = RuntimeField<MapGridPoint>("currentGrid");
@@ -188,7 +188,7 @@ namespace Zjcs.Editor
             map12Runtime = new GameObject("Map12TerminalColdLoad").AddComponent<OfficialMainlineMapRuntime>();
             map12Runtime.Begin(12, slot, root, canvas, avatar, name, null);
             yield return new WaitForSecondsRealtime(.5f);
-            puzzle = RuntimeField<OfflineMapPuzzleSession>("puzzles");
+            puzzle = RuntimeField<OfflineMapPuzzleSession>("RulesSession");
             MapPuzzleEntityState mismatch = saved.FirstOrDefault(value =>
                 puzzle.State(value.PlacementId) != value.State || puzzle.IsSpawned(value.PlacementId) != value.Spawned
                 || puzzle.IsUnlocked(value.PlacementId) != value.IsUnlocked
