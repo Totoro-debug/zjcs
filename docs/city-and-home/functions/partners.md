@@ -197,3 +197,5 @@
 | 10905 | [海伦娜](partners/10905.md) | 部分完成 |
 | 10906 | [黛西&格雷姆](partners/10906.md) | 部分完成 |
 | 10914 | [露希尔](partners/10914.md) | 部分完成 |
+
+既有伙伴战斗骨骼包及其原始骨骼、图集文本、骨骼 JSON 和区域 JSON 按[当前完整内容来源](../../../assets/reference/battle-animation/current-partner-skeleton-packets-source-manifest.json)逐项核对。内容相同时保留载荷、GUID 与消费者兼容标签，当前输入来源单独记录；目录的其他字段和渲染依赖分别维护。

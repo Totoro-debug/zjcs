@@ -24,8 +24,8 @@ HISTORY = 'assets/reference/battle-animation/live-monsters-source-manifest.json'
 BASE = 'unity/Assets/Official/Combat/NativeMonsters/'
 
 
-def unpack(raw):
-    assert raw[:8] == b'ZJCSMNST'
+def unpack(raw, magic=b'ZJCSMNST'):
+    assert raw[:8] == magic
     version, length = struct.unpack_from('<II', raw, 8)
     assert version == 1 and 0 < length < 64
     manifest = raw[16:16 + length].decode('ascii')
