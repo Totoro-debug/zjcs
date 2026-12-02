@@ -715,7 +715,7 @@
     "unity/Assets/Official/StoryUI/Mask/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF Material_2.mat.meta": "9c2c6d1b5d49ef14aa4dd6c37cd47456ea1001393a0e5a8a2d6ecc86815a2e38",
     "unity/Assets/Official/StoryUI/Mask/Converted/ac573a40fda4c096.asset.meta": "5d1d9a04b280434f0e3d06ecb90227a779426ecb282fc8bb760c0a2861d46923",
     "unity/Assets/Official/StoryUI/Mask/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF Material_2.mat": "0f3c58748370935dafdf117ed68174e379c25cb563ef1ada22be26d5a5c065d5",
-    "scripts/refresh_current_existing_sdf_fonts.py": "09d97a545736460dc2fc64cc6855a228b79f79bf6d907b2ef309e9ec39c2ea33",
+    "scripts/refresh_current_existing_sdf_fonts.py": "07ecaf458cd42e088d95104501d8d3c41bd4b4f5f553c4f8fd1f59140b216d5d",
     "scripts/current_component_schemas.py": "d424965a22e868c3fdf6c0c5b662ec518f4237374bdbf870ae9c76ba02740573",
     "scripts/official_unity_schema.py": "5cafca361f53d5fd56ef6259967c7aae7ff3118675bebb9ec941d41389d93d64",
     "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
@@ -724,13 +724,15 @@
     "scripts/refresh_current_weapon_meshes.py": "9a5ba7eaf235aac80ac0bd35623fe18bcc287ee803880e5d209837372ec300be",
     "scripts/replace_current_native_images.py": "3f77957512f3c36febdb47f5d6e9eb666f7ce36624b3438ae87d92c6278cbafc",
     "scripts/replace_current_texture_assets.py": "aa8154dd760a12f4c125f4596e82815220013ba552c0a1dba8d46ae415540bc4",
-    "scripts/refresh_current_existing_sprites.py": "f8b98261b5c197a71d569a53207857e4bd3b18eba16ce66d8da22deb532e2e0c"
+    "scripts/refresh_current_existing_sprites.py": "f8b98261b5c197a71d569a53207857e4bd3b18eba16ce66d8da22deb532e2e0c",
+    "scripts/prepare_partner_card_native.py": "59ce3ec23a9c17427a79305c1cf639d1db2f440bd19496e908ca2aabae9050d1",
+    "scripts/prepare_unity_map13_native_sprite_yaml.py": "14dfe9eb5e89760f862abccda6bfee2ee1a97447454c2d98124e3dff210b763e"
   },
   "outputs": [
     {
       "path": "unity/Assets/Official/Combat/ArenaResult/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic.asset",
       "previous_sha256": "e16f7a5ddee54104e09dc2ebcc75544296ddc96c7193f6f6f2a69ad55b311910",
-      "sha256": "2281fe2500237584c578b6742508007befdbc004a36ae1112eb65bfbec11b48c",
+      "sha256": "a299e8ea768eeec3a2b45390b434f3673749f4b5af15c37830c02405d504bbff",
       "meta_sha256": "315fcb9e7bffff2171d460bfce195a5b899ae4ec33d11d9a9186ad8a782f4a70",
       "source": {
         "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
@@ -799,7 +801,8 @@
       },
       "native_glyphs": 2,
       "native_characters": 2,
-      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained"
+      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained",
+      "serialization": "Shared Unity native YAML emitter; original field values and local/external object identities unchanged; inline PPtrs required by Unity object resolution."
     },
     {
       "path": "unity/Assets/Official/Combat/ArenaResult/Converted/ac573a40fda4c096.asset",
@@ -843,7 +846,7 @@
     {
       "path": "unity/Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic_0.asset",
       "previous_sha256": "3442e6b8a250e7b8fbeeb21da277201e9ed68cc9590a659c71fe6abca252a1dd",
-      "sha256": "44870db30e29c39061374133eaf73f0cb2e969ffe1bd9816457368439ffe363e",
+      "sha256": "7a8eff936f3401a95c7fdb1f0ae7d06a0dab71717ea02c80f8548b79b62d720f",
       "meta_sha256": "dbe2bcd58040580be18f6fa965c5cb24dc4c9f4486b295a3d2894670db17a6c6",
       "source": {
         "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
@@ -912,7 +915,8 @@
       },
       "native_glyphs": 2,
       "native_characters": 2,
-      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained"
+      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained",
+      "serialization": "Shared Unity native YAML emitter; original field values and local/external object identities unchanged; inline PPtrs required by Unity object resolution."
     },
     {
       "path": "unity/Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Converted/ac573a40fda4c096.asset",
@@ -956,7 +960,7 @@
     {
       "path": "unity/Assets/Official/DailyChallenges/UI/Countdown/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic_0.asset",
       "previous_sha256": "b9be50a1a493975da2acf42f39cdc49725b7c2792f6000d91d945cca91c2c557",
-      "sha256": "bf6ea077decd188f69901277840cf03b8d844da7967002ad0af84ba8cdd0373e",
+      "sha256": "fe7ef7f598d22fc7b0b20430111083c8b366cd77260f296177428a0fee68cf3c",
       "meta_sha256": "738ef58ef9c375dd6a29820c552e10f360bf76a5aedee25cdb621088c14e3bea",
       "source": {
         "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
@@ -1025,7 +1029,8 @@
       },
       "native_glyphs": 2,
       "native_characters": 2,
-      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained"
+      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained",
+      "serialization": "Shared Unity native YAML emitter; original field values and local/external object identities unchanged; inline PPtrs required by Unity object resolution."
     },
     {
       "path": "unity/Assets/Official/DailyChallenges/UI/Countdown/Converted/ac573a40fda4c096.asset",
@@ -1069,7 +1074,7 @@
     {
       "path": "unity/Assets/Official/DailyChallenges/UI/Health/TextMesh Pro/Assets/Fonts & Materials/GenJyuuGothic-P-Medium SDF.asset",
       "previous_sha256": "d7fb3dafd9b39781c23233870064765902ba5ab737acbe1b1c77124a97d63ccd",
-      "sha256": "9c3ffd493cbd6d53d9257ec549b5fc2e9baa931658b7dc48c843fdae52a1dcbb",
+      "sha256": "449f64d3bdfdc35866f0673438f140c30cf364c1b18286e5524afbd7e587f551",
       "meta_sha256": "59fd3785c6ffcac398f0cce6638cac9267ac342b91dc233edc9ba1ef01de6610",
       "source": {
         "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
@@ -1112,7 +1117,8 @@
       "local_ttf_binding": null,
       "native_glyphs": 0,
       "native_characters": 0,
-      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained"
+      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained",
+      "serialization": "Shared Unity native YAML emitter; original field values and local/external object identities unchanged; inline PPtrs required by Unity object resolution."
     },
     {
       "path": "unity/Assets/Official/DailyChallenges/UI/Health/Converted/696dd8affc814418.asset",
@@ -1143,7 +1149,7 @@
     {
       "path": "unity/Assets/Official/DailyChallenges/UI/Health/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic.asset",
       "previous_sha256": "c89cb07955487d424aba2c192ffb33e7727a2efad2861905dd96e7582a05e0a0",
-      "sha256": "b4b26a90a6aca69d8e7a3298441acd8156b60fe777322346567f2f9ae15d6e7c",
+      "sha256": "b93a8b361697f46b0f08deab521fd3f3f6ceac63e744a18d74c1c715dce5e214",
       "meta_sha256": "319cc5555ec09ac4458426351c853b30cbb8f144e3ba9228524f70b0f9bd1b50",
       "source": {
         "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
@@ -1212,7 +1218,8 @@
       },
       "native_glyphs": 2,
       "native_characters": 2,
-      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained"
+      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained",
+      "serialization": "Shared Unity native YAML emitter; original field values and local/external object identities unchanged; inline PPtrs required by Unity object resolution."
     },
     {
       "path": "unity/Assets/Official/DailyChallenges/UI/Health/Converted/ac573a40fda4c096.asset",
@@ -1256,7 +1263,7 @@
     {
       "path": "unity/Assets/Official/DailyChallenges/UI/Activity/TextMesh Pro/Assets/Fonts & Materials/GenJyuuGothic-P-Medium SDF.asset",
       "previous_sha256": "1ecaf1b69acf630c63df71e3670e7c4f99e410533dff7f90e1fb35decf7d69b0",
-      "sha256": "cfde2eaea80df2c3c478e0241c89c1c6f75de6f4725f327a2e8be4fd00eaa2bb",
+      "sha256": "d6b54a66f451af5b6ae0a0360440c1f14d4ef1026d03cdb045eee1510f243ff8",
       "meta_sha256": "4d75b73821cd377da3aaf75d79765d15be4e13482e2e3d8696c37fe2b144bdd7",
       "source": {
         "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
@@ -1299,7 +1306,8 @@
       "local_ttf_binding": null,
       "native_glyphs": 0,
       "native_characters": 0,
-      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained"
+      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained",
+      "serialization": "Shared Unity native YAML emitter; original field values and local/external object identities unchanged; inline PPtrs required by Unity object resolution."
     },
     {
       "path": "unity/Assets/Official/DailyChallenges/UI/Activity/Converted/696dd8affc814418.asset",
@@ -1330,7 +1338,7 @@
     {
       "path": "unity/Assets/Official/DailyChallenges/UI/Activity/TextMesh Pro/Assets/Fonts & Materials/MPLUSRounded1c-Medium SDF.asset",
       "previous_sha256": "3604f59e270276532f624128fded2d4080844c56a3a8a5a83094428d9970b529",
-      "sha256": "50a19d522b8e890b77b89fdfea877481a183e2314af13b92a10828c080ed8345",
+      "sha256": "d4aada314a268104b3c1657f35e83e25e200661bdc4c284cf2786f666077a202",
       "meta_sha256": "e841f1bef684895cd48231b949a20afb9bb2418e7f8f5f2a9c133a8493d813be",
       "source": {
         "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
@@ -1373,7 +1381,8 @@
       "local_ttf_binding": null,
       "native_glyphs": 0,
       "native_characters": 0,
-      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained"
+      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained",
+      "serialization": "Shared Unity native YAML emitter; original field values and local/external object identities unchanged; inline PPtrs required by Unity object resolution."
     },
     {
       "path": "unity/Assets/Official/DailyChallenges/UI/Activity/Converted/3d622c0e10f20cde.asset",
@@ -1404,7 +1413,7 @@
     {
       "path": "unity/Assets/Official/DailyChallenges/UI/Activity/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic.asset",
       "previous_sha256": "5eb2b9e4129c835905ad139d87bfb9128633f3500582ca5bc2f1904c48058420",
-      "sha256": "a8893098306a6881fa2523e69961ea0df60d5c3bd772f763994d2c3dc6df82e0",
+      "sha256": "4abc16d5e9238ffb3e11471d3596e4d47973581b680ffef9a9959d1a4a4d576a",
       "meta_sha256": "95139bca23a45b1e4901ba79615a9189fbf704068be55ab7ccddab606364c172",
       "source": {
         "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
@@ -1473,7 +1482,8 @@
       },
       "native_glyphs": 2,
       "native_characters": 2,
-      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained"
+      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained",
+      "serialization": "Shared Unity native YAML emitter; original field values and local/external object identities unchanged; inline PPtrs required by Unity object resolution."
     },
     {
       "path": "unity/Assets/Official/DailyChallenges/UI/Activity/Converted/ac573a40fda4c096.asset",
@@ -1517,7 +1527,7 @@
     {
       "path": "unity/Assets/Official/DailyChallenges/UI/Rank/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic.asset",
       "previous_sha256": "91c30a7534eba0167fbd500d6e47e8b15fb86ccbe44afd7fcc1eade8eaad054b",
-      "sha256": "4f17b9cf9869d06fba6afd43010f9283a574c31b3c395dffc356b9b88d2c12c3",
+      "sha256": "8f9a88b9a19682eccc86b57f3f71586133563471ef77f9815f3edde123a3870b",
       "meta_sha256": "f98b38765a8977a21703ea24dc6b01ea0468d5ee8092d0a875ed3ee8b214d0de",
       "source": {
         "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
@@ -1586,7 +1596,8 @@
       },
       "native_glyphs": 2,
       "native_characters": 2,
-      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained"
+      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained",
+      "serialization": "Shared Unity native YAML emitter; original field values and local/external object identities unchanged; inline PPtrs required by Unity object resolution."
     },
     {
       "path": "unity/Assets/Official/DailyChallenges/UI/Rank/Converted/ac573a40fda4c096.asset",
@@ -1630,7 +1641,7 @@
     {
       "path": "unity/Assets/Official/DailyChallenges/UI/Selector/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic_0.asset",
       "previous_sha256": "264d2baeb53096d3a226ae76dd8562efa8bf7b193d8a1ee17edce4192b812496",
-      "sha256": "d75045bbfffffe79bda29b7925b3c93ff3422c866e65073cb782203e7e6aa247",
+      "sha256": "7abaff7f58773a9fa33912a1bdcb3c7698cf394c2c206ca9f95a6b0b53cc1b95",
       "meta_sha256": "94234f6bcb231278ec0eda73328834909923232cc98062bfc9e37dd3a9947393",
       "source": {
         "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
@@ -1699,7 +1710,8 @@
       },
       "native_glyphs": 2,
       "native_characters": 2,
-      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained"
+      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained",
+      "serialization": "Shared Unity native YAML emitter; original field values and local/external object identities unchanged; inline PPtrs required by Unity object resolution."
     },
     {
       "path": "unity/Assets/Official/DailyChallenges/UI/Selector/Converted/ac573a40fda4c096.asset",
@@ -1743,7 +1755,7 @@
     {
       "path": "unity/Assets/Official/DailyChallenges/UI/Team/TextMesh Pro/Assets/Fonts & Materials/GenJyuuGothic-P-Medium SDF.asset",
       "previous_sha256": "c2838e940f357c270c02c0758cc30fd3acd7b54825e31611b8c1d5f327cdbed3",
-      "sha256": "e2bf47a451a92c3f1a88b88032ebd5c98677d2fdbf298df8f92c976c8411c9b2",
+      "sha256": "eb75705779f8284b25307f2343d35533e1eb649be2594d4c9e4db10660eb9502",
       "meta_sha256": "9f87349606c0e891c13f0a96f449a33b251054044918efc4a0b67f376dcae38a",
       "source": {
         "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
@@ -1786,7 +1798,8 @@
       "local_ttf_binding": null,
       "native_glyphs": 0,
       "native_characters": 0,
-      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained"
+      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained",
+      "serialization": "Shared Unity native YAML emitter; original field values and local/external object identities unchanged; inline PPtrs required by Unity object resolution."
     },
     {
       "path": "unity/Assets/Official/DailyChallenges/UI/Team/Converted/696dd8affc814418.asset",
@@ -1817,7 +1830,7 @@
     {
       "path": "unity/Assets/Official/DailyChallenges/UI/Team/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic_0.asset",
       "previous_sha256": "50164edb8c784980ec7b192fe810c8dac21b6c0d84205bbe343be53877baa67b",
-      "sha256": "2a75f4b03347217b7fea4562454507153ab77666f605aea0e67f42f9758a7ff1",
+      "sha256": "971a8c7a1c755c3fc5cb1ee30325d4caee485df94eb8c1196b0a4ad4635faf88",
       "meta_sha256": "a3d3c73329e0d26d534679eb5340e692a9199e3dbc0a43bade81bfb86f70ff4e",
       "source": {
         "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
@@ -1886,7 +1899,8 @@
       },
       "native_glyphs": 2,
       "native_characters": 2,
-      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained"
+      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained",
+      "serialization": "Shared Unity native YAML emitter; original field values and local/external object identities unchanged; inline PPtrs required by Unity object resolution."
     },
     {
       "path": "unity/Assets/Official/DailyChallenges/UI/Team/Converted/ac573a40fda4c096.asset",
@@ -1930,7 +1944,7 @@
     {
       "path": "unity/Assets/Official/Combat/DemonResult/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic.asset",
       "previous_sha256": "7836504ad48a03fdd22795ad89c1bb2e6a768a0d418b48bb22458aee511c438d",
-      "sha256": "e0c6f23cee4a1fe8fa20dab620b7538e561d3c4363082ed98af634e9c1c9c04f",
+      "sha256": "d859f650f114d76cedbbcab6c24ac704fbdf9675529e5531e5505dcae42870cd",
       "meta_sha256": "082f96e5d6968fe70bd2b9e920afa90f242fabe3485737ec25491315918bf7ee",
       "source": {
         "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
@@ -1999,7 +2013,8 @@
       },
       "native_glyphs": 2,
       "native_characters": 2,
-      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained"
+      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained",
+      "serialization": "Shared Unity native YAML emitter; original field values and local/external object identities unchanged; inline PPtrs required by Unity object resolution."
     },
     {
       "path": "unity/Assets/Official/Combat/DemonResult/Converted/ac573a40fda4c096.asset",
@@ -2043,7 +2058,7 @@
     {
       "path": "unity/Assets/Official/Home/Airship/Native/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic.asset",
       "previous_sha256": "9d1a909793daad3c90de01347816bb1b57b40e6fbeeadc174917d28da977e0c1",
-      "sha256": "a72e88cf58e75c6a7bde685b000a34e27d91c23c0831d7b4f6fcac597eddc2a1",
+      "sha256": "915a94a9af06a597e4b12abf02c80a7f8c6bf92e9e49fdc33c52769e681e5bde",
       "meta_sha256": "31e53016e035c41f5e130cf5163a98a378609024ffa05d4bbba9faa3cae63dbb",
       "source": {
         "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
@@ -2086,7 +2101,8 @@
       "local_ttf_binding": null,
       "native_glyphs": 2,
       "native_characters": 2,
-      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained"
+      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained",
+      "serialization": "Shared Unity native YAML emitter; original field values and local/external object identities unchanged; inline PPtrs required by Unity object resolution."
     },
     {
       "path": "unity/Assets/Official/Home/Airship/Native/Converted/ac573a40fda4c096.asset",
@@ -2130,7 +2146,7 @@
     {
       "path": "unity/Assets/Official/Partners/UI/Card/TextMesh Pro/Assets/Fonts & Materials/MPLUSRounded1c-Medium SDF.asset",
       "previous_sha256": "d8dc5944d3307d7b7d7a7848bb296e34bd59c75e3957ed637e98a2c20762dfee",
-      "sha256": "157c15d6ec2d8b3445083035a06afdae1aeab75035fa52c99f329001e3bd82b8",
+      "sha256": "8ec2715b9615dce31752bd7eb8b5385f73f44c925cddf6db9eb473e9985575af",
       "meta_sha256": "4bec35f86128e7e4389826ae49820fb04e791e6e4d3d7a06fdca6b74cf9edf47",
       "source": {
         "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
@@ -2264,7 +2280,8 @@
       "local_ttf_binding": null,
       "native_glyphs": 0,
       "native_characters": 0,
-      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained"
+      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained",
+      "serialization": "Shared Unity native YAML emitter; original field values and local/external object identities unchanged; inline PPtrs required by Unity object resolution."
     },
     {
       "path": "unity/Assets/Official/Partners/UI/Card/Converted/3d622c0e10f20cde.asset",
@@ -2295,7 +2312,7 @@
     {
       "path": "unity/Assets/Official/Home/Cart/Native/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic.asset",
       "previous_sha256": "49921a10ff90bb13fdcd43a0ef7362338052f87862cddcdcc0e439bec4a9d412",
-      "sha256": "18d853a05f2200e802a45321e83afcdf61f0d8c83a60977478938ef67326f334",
+      "sha256": "555bd9864a92d3c3467c045c015bc5cd1dedb5827eff47be84b61465e2e55fad",
       "meta_sha256": "29f552c13313484687587abdf65d9d3159b21cfead50f8d37fc0d93a3fc72950",
       "source": {
         "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
@@ -2338,7 +2355,8 @@
       "local_ttf_binding": null,
       "native_glyphs": 2,
       "native_characters": 2,
-      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained"
+      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained",
+      "serialization": "Shared Unity native YAML emitter; original field values and local/external object identities unchanged; inline PPtrs required by Unity object resolution."
     },
     {
       "path": "unity/Assets/Official/Home/Cart/Native/Converted/ac573a40fda4c096.asset",
@@ -2382,7 +2400,7 @@
     {
       "path": "unity/Assets/Official/Home/FruitTree/Native/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic.asset",
       "previous_sha256": "81fb6168c5c4590a8abac4a395b7e80c14edab3f7e185379a553215dfc9731c0",
-      "sha256": "bc22a5fa6f3374ef397741dcc359f2cda123c91ae2e4d78fce2f0d2abfc25055",
+      "sha256": "2c0b5ed7768c38e9eb73fdb6d72a217ca4ad12cb25c5eb533ed04f76317b0528",
       "meta_sha256": "e04459aa3531f5b3cbe9a1edd487c2083a99d84aa63aaf915e9eb6e97220b600",
       "source": {
         "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
@@ -2425,7 +2443,8 @@
       "local_ttf_binding": null,
       "native_glyphs": 2,
       "native_characters": 2,
-      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained"
+      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained",
+      "serialization": "Shared Unity native YAML emitter; original field values and local/external object identities unchanged; inline PPtrs required by Unity object resolution."
     },
     {
       "path": "unity/Assets/Official/Home/FruitTree/Native/Converted/ac573a40fda4c096.asset",
@@ -2469,7 +2488,7 @@
     {
       "path": "unity/Assets/Official/Home/FruitTree/Native/TextMesh Pro/Assets/Fonts & Materials/MPLUSRounded1c-Medium SDF.asset",
       "previous_sha256": "0fe94039c15584b2b0c607ee3d0e0aeede88fda0ca6fe5d2498afe0e142028d0",
-      "sha256": "6bc2c5550de173fa9a59587e53db97154a2eff42c45b571bf309d5348588d1e2",
+      "sha256": "4455fc8c03009091cd826e076f4f8fc8180e37b8b43be192e39fc224f4f06ae2",
       "meta_sha256": "827f9fdc32471243826300ac01d58b51fe8960da09c286fc35b661f4dbea2ce0",
       "source": {
         "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
@@ -2512,7 +2531,8 @@
       "local_ttf_binding": null,
       "native_glyphs": 0,
       "native_characters": 0,
-      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained"
+      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained",
+      "serialization": "Shared Unity native YAML emitter; original field values and local/external object identities unchanged; inline PPtrs required by Unity object resolution."
     },
     {
       "path": "unity/Assets/Official/Home/FruitTree/Native/Converted/3d622c0e10f20cde.asset",
@@ -2543,7 +2563,7 @@
     {
       "path": "unity/Assets/Official/Home/UI/LevelUp/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic_0.asset",
       "previous_sha256": "8c9d0d14b336d477a28d941153b20b1ed3e02841210edb8932d013ff8b3ba675",
-      "sha256": "12724a640b2913181acf24905afe8b68bdf276f78d8050884b8ecf05b5c12c68",
+      "sha256": "d8467620b57a8abd97618f3a08f26d7e22a77e94eae8ddd33de81376f7cbbf9d",
       "meta_sha256": "022847ba6ba28a4f1c1a88980688c0e6676118f7f4dd0d3b74a45218ea9e5b2e",
       "source": {
         "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
@@ -2586,7 +2606,8 @@
       "local_ttf_binding": null,
       "native_glyphs": 2,
       "native_characters": 2,
-      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained"
+      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained",
+      "serialization": "Shared Unity native YAML emitter; original field values and local/external object identities unchanged; inline PPtrs required by Unity object resolution."
     },
     {
       "path": "unity/Assets/Official/Home/UI/LevelUp/Converted/ac573a40fda4c096.asset",
@@ -2630,7 +2651,7 @@
     {
       "path": "unity/Assets/Official/Home/UI/OutputDetail/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic.asset",
       "previous_sha256": "10e5541f76eb3a67bb1b301f7ee684d36f8ec51f0ae04415c91512e6cc72d079",
-      "sha256": "3d167df5582907aec9a7e28608c4d34713d2cddc838e1fc7f6416f5c51f900a2",
+      "sha256": "7b99c1b92e618a45b9c1b11ce174cd5859b745af35ba860161564557ea6983fb",
       "meta_sha256": "605540dcfb4f0bcafc08fd7f67a8d21aea0bd1e648d5df09ab4f68c61e2844d9",
       "source": {
         "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
@@ -2680,7 +2701,8 @@
       "local_ttf_binding": null,
       "native_glyphs": 2,
       "native_characters": 2,
-      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained"
+      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained",
+      "serialization": "Shared Unity native YAML emitter; original field values and local/external object identities unchanged; inline PPtrs required by Unity object resolution."
     },
     {
       "path": "unity/Assets/Official/Home/UI/OutputDetail/Converted/ac573a40fda4c096.asset",
@@ -2724,7 +2746,7 @@
     {
       "path": "unity/Assets/Official/Home/StorageBox/Native/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic.asset",
       "previous_sha256": "ba9396e0b6b8bbf7ef96a971e6d58a24afb0f03e39a2272f8c1b40b4647c90f1",
-      "sha256": "febb9d7c9f31033cbbd4dbfc03e38cc6210002b83498250485bdd9fd0f134222",
+      "sha256": "2c36eb5ea0565d9c951c58a3e8e4fc4ab2af4960d25d9ad929bce62dac12475a",
       "meta_sha256": "de72bc3df1f3e9d196e485dcce3565354458991448b94770147aaf869c5474fc",
       "source": {
         "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
@@ -2767,7 +2789,8 @@
       "local_ttf_binding": null,
       "native_glyphs": 2,
       "native_characters": 2,
-      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained"
+      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained",
+      "serialization": "Shared Unity native YAML emitter; original field values and local/external object identities unchanged; inline PPtrs required by Unity object resolution."
     },
     {
       "path": "unity/Assets/Official/Home/StorageBox/Native/Converted/ac573a40fda4c096.asset",
@@ -2811,7 +2834,7 @@
     {
       "path": "unity/Assets/Official/Home/StorageBox/Native/TextMesh Pro/Assets/Fonts & Materials/MPLUSRounded1c-Medium SDF.asset",
       "previous_sha256": "fb9b342cde491fe5270f9bb47d1a2c8a78d7b578325bca15db081583cfc1ec3d",
-      "sha256": "c8348325a5eba87e41f981cc4a9dc91321cd29831878452ef97e9af9fba8829f",
+      "sha256": "4e2b45940b38fb06edf974523a16f70976895037001d665a4fbb0f9764d89d7f",
       "meta_sha256": "5539a65441110384640276e769f7fb2d34247f222c5fa3e66fffd8970d70e4b4",
       "source": {
         "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
@@ -2854,7 +2877,8 @@
       "local_ttf_binding": null,
       "native_glyphs": 0,
       "native_characters": 0,
-      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained"
+      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained",
+      "serialization": "Shared Unity native YAML emitter; original field values and local/external object identities unchanged; inline PPtrs required by Unity object resolution."
     },
     {
       "path": "unity/Assets/Official/Home/StorageBox/Native/Converted/3d622c0e10f20cde.asset",
@@ -2885,7 +2909,7 @@
     {
       "path": "unity/Assets/Official/Home/StoryOptionUI/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic_0.asset",
       "previous_sha256": "f69b3f253e7d054e9fbd04808422915fe96d4a0f3e13f1a52edbf673fecd81e0",
-      "sha256": "588ca9d66e007b4a1adabd3b752718227cd8107b9c5050bd0aed21fb72bc5752",
+      "sha256": "f4288c85cf69adbb892835dee693f365aedf70cd74b21af19bf034799207bd86",
       "meta_sha256": "4dc79957ddd2a2c77be925e096489e3395548e0645b997109cc1df4b931d0121",
       "source": {
         "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
@@ -2928,7 +2952,8 @@
       "local_ttf_binding": null,
       "native_glyphs": 2,
       "native_characters": 2,
-      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained"
+      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained",
+      "serialization": "Shared Unity native YAML emitter; original field values and local/external object identities unchanged; inline PPtrs required by Unity object resolution."
     },
     {
       "path": "unity/Assets/Official/Home/StoryOptionUI/Converted/ac573a40fda4c096.asset",
@@ -2972,7 +2997,7 @@
     {
       "path": "unity/Assets/Official/World/Shared/NativeMiniMapHudCurrent/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic_0.asset",
       "previous_sha256": "833eaedbc8cefc26491d67290bd7e76dcba1da44a6f2f1c191afe3e600ea1d39",
-      "sha256": "9dc61f90f568a111c0343d1e90270af7d6b95879273b45636e60e1f64b76f6d6",
+      "sha256": "2ef036b43034750c02d62fb4cedc6d180b9eda368b9c35d4fd6efadf1fcc61a9",
       "meta_sha256": "49d8b685e1c87411252314411845e7a5e6fa6420954d570e03fa6e86d979e2c8",
       "source": {
         "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
@@ -3015,7 +3040,8 @@
       "local_ttf_binding": null,
       "native_glyphs": 2,
       "native_characters": 2,
-      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained"
+      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained",
+      "serialization": "Shared Unity native YAML emitter; original field values and local/external object identities unchanged; inline PPtrs required by Unity object resolution."
     },
     {
       "path": "unity/Assets/Official/World/Shared/NativeMiniMapHudCurrent/Converted/ac573a40fda4c096.asset",
@@ -3059,7 +3085,7 @@
     {
       "path": "unity/Assets/Official/World/Shared/NativeMiniMapMarkersCurrent/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic_0.asset",
       "previous_sha256": "ce0960dd3cc7ae474bf0a598786c544ea0f92be7d8f2309020a8e45a09165796",
-      "sha256": "5c2625e5ef09c1dffa4caf7572fa47a201c63d49b55a4b923cadef7d63dfa8e0",
+      "sha256": "4aca338901f16a52090328bb51054e2cd5cb81a2ba747e26ce5c42936396989d",
       "meta_sha256": "4bde182c5e7887c756566a88b9539f31da49ac076d3643ac355403373f294b79",
       "source": {
         "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
@@ -3102,7 +3128,8 @@
       "local_ttf_binding": null,
       "native_glyphs": 2,
       "native_characters": 2,
-      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained"
+      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained",
+      "serialization": "Shared Unity native YAML emitter; original field values and local/external object identities unchanged; inline PPtrs required by Unity object resolution."
     },
     {
       "path": "unity/Assets/Official/World/Shared/NativeMiniMapMarkersCurrent/Converted/ac573a40fda4c096.asset",
@@ -3146,7 +3173,7 @@
     {
       "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic_0.asset",
       "previous_sha256": "3a20cbc525eddd256ec40cc179c891b99f5e7135fcf96cd83cf6205330e95016",
-      "sha256": "8a761271426d84d02d7a4de994e56b89386c1c5a2d27f55f3a38228db27c74cf",
+      "sha256": "08bef83b103aea7a24fb2804239118a8f03e43741258910e60d266359b5086db",
       "meta_sha256": "5a9809fad62a651ac98b96fa951cfbd2a82f79408dcaab9139fb62005a061ca2",
       "source": {
         "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
@@ -3189,7 +3216,8 @@
       "local_ttf_binding": null,
       "native_glyphs": 2,
       "native_characters": 2,
-      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained"
+      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained",
+      "serialization": "Shared Unity native YAML emitter; original field values and local/external object identities unchanged; inline PPtrs required by Unity object resolution."
     },
     {
       "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Converted/ac573a40fda4c096.asset",
@@ -3233,7 +3261,7 @@
     {
       "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/TextMesh Pro/Assets/Fonts & Materials/MPLUSRounded1c-Medium SDF.asset",
       "previous_sha256": "2b2250866cea7cb016400a0d9f49891b7019103319d82a157727479c2136ea27",
-      "sha256": "bb93be46a5ce0240ae7f60b57d2f2c95ff11c1dd5d5ede01597193031b3007fe",
+      "sha256": "981984418f45aef2d3e6397892d8b790e5d4ff767726a70046e74f77eca77437",
       "meta_sha256": "17ad5b1481bf25cca76f078755d68d6c487bc8db4ab48d4f9f9438a8a2aa81a9",
       "source": {
         "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
@@ -3276,7 +3304,8 @@
       "local_ttf_binding": null,
       "native_glyphs": 0,
       "native_characters": 0,
-      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained"
+      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained",
+      "serialization": "Shared Unity native YAML emitter; original field values and local/external object identities unchanged; inline PPtrs required by Unity object resolution."
     },
     {
       "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Converted/3d622c0e10f20cde.asset",
@@ -3307,7 +3336,7 @@
     {
       "path": "unity/Assets/Official/World/Map/10/NativeMiniMapRootCurrent/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic_0.asset",
       "previous_sha256": "a7cbc4e6432772c54a2391e8fe27f6321c3078d0ab1561917c6f4cf5a8e38514",
-      "sha256": "157114452af2881e8f3cfd5f4d7d3e7487017d0b06e11987668c36e0674a0d7c",
+      "sha256": "2d56ae63dbb090a13b4b9c48ff2185d28863708f7c03336e4dea76b056dd9fa1",
       "meta_sha256": "cb07edf5be98c9d47efd9989f28b44100fa7d2830eded4105f52cc26e7bb8cc0",
       "source": {
         "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
@@ -3350,7 +3379,8 @@
       "local_ttf_binding": null,
       "native_glyphs": 2,
       "native_characters": 2,
-      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained"
+      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained",
+      "serialization": "Shared Unity native YAML emitter; original field values and local/external object identities unchanged; inline PPtrs required by Unity object resolution."
     },
     {
       "path": "unity/Assets/Official/World/Map/10/NativeMiniMapRootCurrent/Converted/ac573a40fda4c096.asset",
@@ -3394,7 +3424,7 @@
     {
       "path": "unity/Assets/Official/World/Map/11/NativeMiniMapRootCurrent/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic_0.asset",
       "previous_sha256": "3982540252f65ec85d792440740a6df67df881ea201a1dd7a5092b8dda5f2699",
-      "sha256": "0d5542f84452c85cddd3b1af8703da47bffa32f1bc7c427e3f376316c1cd54c4",
+      "sha256": "1d219a14a6e4af2263d07f753908f16ef6d86c75b4f4ffee4e7ab6f05d80076f",
       "meta_sha256": "560f030dddbfe02baf556dca78e5f228288f51b35bbd8ab26918a02798076c17",
       "source": {
         "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
@@ -3437,7 +3467,8 @@
       "local_ttf_binding": null,
       "native_glyphs": 2,
       "native_characters": 2,
-      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained"
+      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained",
+      "serialization": "Shared Unity native YAML emitter; original field values and local/external object identities unchanged; inline PPtrs required by Unity object resolution."
     },
     {
       "path": "unity/Assets/Official/World/Map/11/NativeMiniMapRootCurrent/Converted/ac573a40fda4c096.asset",
@@ -3481,7 +3512,7 @@
     {
       "path": "unity/Assets/Official/World/Map/12/NativeMiniMapRootCurrent/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic_0.asset",
       "previous_sha256": "e1cbcae14b741575659f9f417633602b35ad7bfb5c2cf671d8e1f54037775cd9",
-      "sha256": "292d2e9ed1adc5614afcce17fb2ce1de6b5d2dfb2735fb9c89e810668427807c",
+      "sha256": "684133e10fffc02aca05b0e553ca61fbd8b303552a17bb35b696a0b93dc5a7d0",
       "meta_sha256": "b52b7ebadf6218642b10d66edf6dfa63d3d2bec3559eec42fb5433cb4491cf9d",
       "source": {
         "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
@@ -3524,7 +3555,8 @@
       "local_ttf_binding": null,
       "native_glyphs": 2,
       "native_characters": 2,
-      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained"
+      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained",
+      "serialization": "Shared Unity native YAML emitter; original field values and local/external object identities unchanged; inline PPtrs required by Unity object resolution."
     },
     {
       "path": "unity/Assets/Official/World/Map/12/NativeMiniMapRootCurrent/Converted/ac573a40fda4c096.asset",
@@ -3568,7 +3600,7 @@
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapRootCurrent/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic_0.asset",
       "previous_sha256": "5d76c2f7e411b158351e9e0471dcb7a52892005137ec2dfb7ad0c5cd80db4c08",
-      "sha256": "6f98f87b834dfdcb2d855eb5b2dbea24ffd12110a411facd0c0d9a0bb90a3105",
+      "sha256": "92906232d981071f5b1c10cdd1d57d7eef0f92268be7cb732efe4d24d5e94bfc",
       "meta_sha256": "e899729e0137196779d73885f371d2fa3a405199d270d703a748a476024d6b0a",
       "source": {
         "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
@@ -3611,7 +3643,8 @@
       "local_ttf_binding": null,
       "native_glyphs": 2,
       "native_characters": 2,
-      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained"
+      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained",
+      "serialization": "Shared Unity native YAML emitter; original field values and local/external object identities unchanged; inline PPtrs required by Unity object resolution."
     },
     {
       "path": "unity/Assets/Official/World/Map/13/NativeMiniMapRootCurrent/Converted/ac573a40fda4c096.asset",
@@ -3655,7 +3688,7 @@
     {
       "path": "unity/Assets/Official/World/Map/14/NativeMiniMapRootCurrent/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic_0.asset",
       "previous_sha256": "00d37ae96b848a38463cecf28928c2c447a98e5fb8196a9253fb00da6af2ffb3",
-      "sha256": "1058b8005c6117860ae4c21352d42f9700d3b761f82ec1554e92cc93099db488",
+      "sha256": "bb7743cde014cd1ad3b028a8add500bb890c2411cb117293de6765626fdd9f62",
       "meta_sha256": "e8ef82079846df75d8f998b1939e462bd5f9e89cfdf3f8bf9140b5837a758362",
       "source": {
         "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
@@ -3698,7 +3731,8 @@
       "local_ttf_binding": null,
       "native_glyphs": 2,
       "native_characters": 2,
-      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained"
+      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained",
+      "serialization": "Shared Unity native YAML emitter; original field values and local/external object identities unchanged; inline PPtrs required by Unity object resolution."
     },
     {
       "path": "unity/Assets/Official/World/Map/14/NativeMiniMapRootCurrent/Converted/ac573a40fda4c096.asset",
@@ -3742,7 +3776,7 @@
     {
       "path": "unity/Assets/Official/World/Map/15/NativeCurrent/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic_0.asset",
       "previous_sha256": "8a58f93f83442c55aa160cc279c3b8fbca676a452472d4721810545b4aad983b",
-      "sha256": "0423c534dc60ca0d78e5c8d391e9338a010993223b7d6f2f99590b42aa94642d",
+      "sha256": "c01b302407b37d23d945a815141bb06003005dfdd480e793dfd41042d5d79cde",
       "meta_sha256": "1c448bd3cbbdeecdd07ff5054586ea25279055bae3e75bb1a595dd77fb5f4549",
       "source": {
         "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
@@ -3785,7 +3819,8 @@
       "local_ttf_binding": null,
       "native_glyphs": 2,
       "native_characters": 2,
-      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained"
+      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained",
+      "serialization": "Shared Unity native YAML emitter; original field values and local/external object identities unchanged; inline PPtrs required by Unity object resolution."
     },
     {
       "path": "unity/Assets/Official/World/Map/15/NativeCurrent/Converted/ac573a40fda4c096.asset",
@@ -3829,7 +3864,7 @@
     {
       "path": "unity/Assets/Official/World/Map/16/NativeCurrent/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic_0.asset",
       "previous_sha256": "06d34ba1138e52dbf04e8d23678628562bb2e9999150585591c72e4434c82f67",
-      "sha256": "2a131c315f96427dd839dd2f2ada5aebc26d24cf4d5c4012600156909e0d2191",
+      "sha256": "678b65cada5d5db2050e23df03fda3eb71bbf93cf48ee3b70283e7bfd85beb43",
       "meta_sha256": "4c336a827bf24ea73290c20af0ab3f2ec1efb4a5ca84ffa5579238d538a9b1eb",
       "source": {
         "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
@@ -3872,7 +3907,8 @@
       "local_ttf_binding": null,
       "native_glyphs": 2,
       "native_characters": 2,
-      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained"
+      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained",
+      "serialization": "Shared Unity native YAML emitter; original field values and local/external object identities unchanged; inline PPtrs required by Unity object resolution."
     },
     {
       "path": "unity/Assets/Official/World/Map/16/NativeCurrent/Converted/ac573a40fda4c096.asset",
@@ -3916,7 +3952,7 @@
     {
       "path": "unity/Assets/Official/World/Map/16/NativeMiniMapRootCurrent/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic_0.asset",
       "previous_sha256": "d91b8abfa5230da3e48d3076a3ede5fe293bd7d15772b714b9c6adc0a75f8f33",
-      "sha256": "5f87b3d934cf1d51794c9b6b0911cf4cb2a6a01d9f9cfb86a884eb1753d63145",
+      "sha256": "210fd4446d33c1666ee258f9f9337ac0492e64307a2fd7e7a0cb4415de6bd71b",
       "meta_sha256": "75bec3dda5a9eea08d7b5cbda6c9d376aeadc0b155d04354b5b5650553ea4ac5",
       "source": {
         "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
@@ -3959,7 +3995,8 @@
       "local_ttf_binding": null,
       "native_glyphs": 2,
       "native_characters": 2,
-      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained"
+      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained",
+      "serialization": "Shared Unity native YAML emitter; original field values and local/external object identities unchanged; inline PPtrs required by Unity object resolution."
     },
     {
       "path": "unity/Assets/Official/World/Map/16/NativeMiniMapRootCurrent/Converted/ac573a40fda4c096.asset",
@@ -4003,7 +4040,7 @@
     {
       "path": "unity/Assets/Official/StoryUI/Mask/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic_0.asset",
       "previous_sha256": "84f3c24100a8bd0cfcabe110039b0cc605c2589055ba1d9c0ebc94eddada0462",
-      "sha256": "b3ddfe64e092ad507def88607f68d83d8ff3546d63c8757773c12caedbf7ab3c",
+      "sha256": "d328d1e9b858b302d57aca48bf52fe7463259b495accbb17c261d0e225b2a92a",
       "meta_sha256": "5ff1efd5583f847f225810724d1c9327bbf17addc70164117e367c8c25d009f4",
       "source": {
         "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
@@ -4072,7 +4109,8 @@
       },
       "native_glyphs": 2,
       "native_characters": 2,
-      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained"
+      "format": "Same standalone TMP_FontAsset schema, version, GUID and native-owned Material/atlas instances; complete current initial fields with verified local editor TTF binding retained",
+      "serialization": "Shared Unity native YAML emitter; original field values and local/external object identities unchanged; inline PPtrs required by Unity object resolution."
     },
     {
       "path": "unity/Assets/Official/StoryUI/Mask/Converted/ac573a40fda4c096.asset",

@@ -17,6 +17,7 @@ from current_native_apk import CurrentNativeApk
 from official_apk import ROOT
 from official_source import OfficialSource
 from prepare_current_partner_native import documents
+from prepare_partner_card_native import Dumper
 from refresh_current_existing_sprites import pointer, texture_equivalent
 from refresh_current_weapon_meshes import same_native_fields
 from replace_current_native_images import serialization_format
@@ -220,7 +221,7 @@ def stage(work):
                 pending.append(dict(path=path, reason=str(error)))
                 continue
             font_payload = ('%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\n' +
-                yaml.safe_dump(dict(MonoBehaviour=merged), allow_unicode=True, sort_keys=False, width=1000000)).encode()
+                yaml.dump(dict(MonoBehaviour=merged), Dumper=Dumper, allow_unicode=True, sort_keys=False, width=1000000)).encode()
             if b'\r\n' in before:
                 font_payload = font_payload.replace(b'\n', b'\r\n')
             if serialization_format(before) != serialization_format(font_payload):
@@ -262,7 +263,7 @@ def stage(work):
                 dependency_for=path, format='Same standalone Texture2D serialization layout and native format; complete current atlas fields and mip payload')
         read(apk.native_union_identity['path'])
         assert inputs[apk.native_union_identity['path']] == apk.native_union_identity['sha256']
-    for name in ('scripts/refresh_current_existing_sdf_fonts.py', 'scripts/current_component_schemas.py',
+    for name in ('scripts/refresh_current_existing_sdf_fonts.py', 'scripts/prepare_partner_card_native.py', 'scripts/prepare_unity_map13_native_sprite_yaml.py', 'scripts/current_component_schemas.py',
                  'scripts/official_unity_schema.py', 'scripts/current_native_apk.py', 'scripts/official_apk.py',
                  'scripts/prepare_current_partner_native.py', 'scripts/refresh_current_weapon_meshes.py',
                  'scripts/replace_current_native_images.py', 'scripts/replace_current_texture_assets.py',
