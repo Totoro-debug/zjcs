@@ -7,140 +7,83 @@ Sprite:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Ground_shore05_mask
-  m_Rect:
-    serializedVersion: 2
-    x: 551
-    y: 344.0129
-    width: 168
-    height: 117.98709
-  m_Offset: {x: -84, y: -109.00646}
-  m_Border: {x: 0, y: 0, z: 0, w: 0}
-  m_PixelsToUnits: 168
-  m_Pivot: {x: 0, y: -0.42388463}
+  m_Rect: {x: 0.0, y: 0.0, width: 168.0, height: 168.0, serializedVersion: 2}
+  m_Offset: {x: -84.0, y: -84.0}
+  m_Border: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
+  m_PixelsToUnits: 168.0
+  m_Pivot: {x: 0.0, y: 0.0}
   m_Extrude: 1
   m_IsPolygon: 0
-  m_AtlasName:
-  m_PackingTag:
-  m_RenderDataKey:
-    c6c22a53d7203564ebe0259cc6371ec3: 21300000
-  m_AtlasTags: []
+  m_RenderDataKey: {c6c22a53d7203564ebe0259cc6371ec3: 21300000}
+  m_AtlasTags:
+  - Ground12_Atlas_mask
   m_SpriteAtlas: {fileID: 0}
   m_RD:
-    serializedVersion: 3
     texture: {fileID: 2800000, guid: df825295743f39cdba3b386e696b80e0, type: 2}
     alphaTexture: {fileID: 0}
     secondaryTextures: []
     m_SubMeshes:
-    - serializedVersion: 2
-      firstByte: 0
+    - firstByte: 0
       indexCount: 27
       topology: 0
       baseVertex: 0
       firstVertex: 0
       vertexCount: 11
       localAABB:
-        m_Center: {x: 0, y: 0, z: 0}
-        m_Extent: {x: 0, y: 0, z: 0}
+        m_Center: {x: 0.0, y: 0.0, z: 0.0}
+        m_Extent: {x: 0.0, y: 0.0, z: 0.0}
+      serializedVersion: 2
     m_IndexBuffer: 0a0009000800000008000900070008000000060007000000050006000000040005000000030004000000010003000000020001000000
     m_VertexData:
-      serializedVersion: 3
       m_VertexCount: 11
       m_Channels:
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 3
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 1
-        offset: 0
-        format: 0
-        dimension: 2
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
+      - {stream: 0, offset: 0, format: 0, dimension: 3}
+      - {stream: 0, offset: 0, format: 0, dimension: 0}
+      - {stream: 0, offset: 0, format: 0, dimension: 0}
+      - {stream: 0, offset: 0, format: 0, dimension: 0}
+      - {stream: 1, offset: 0, format: 0, dimension: 2}
+      - {stream: 0, offset: 0, format: 0, dimension: 0}
+      - {stream: 0, offset: 0, format: 0, dimension: 0}
+      - {stream: 0, offset: 0, format: 0, dimension: 0}
+      - {stream: 0, offset: 0, format: 0, dimension: 0}
+      - {stream: 0, offset: 0, format: 0, dimension: 0}
+      - {stream: 0, offset: 0, format: 0, dimension: 0}
+      - {stream: 0, offset: 0, format: 0, dimension: 0}
+      - {stream: 0, offset: 0, format: 0, dimension: 0}
+      - {stream: 0, offset: 0, format: 0, dimension: 0}
       m_DataSize: 232
-      _typelessdata: 0000803f0000803f00000000cff37c3f3dcff33e000000000000803f6edbf63e000000005555753fdbb6ed3e000000006edb363f310cc33e000000007a9e073f0cc3b03e00000000310c433ee8799e3e000000007a9ee73d8661983e000000002549923c8661983e00000000000000000000803f0000000000000000b76d9b3e0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+      serializedVersion: 3
+      _typelessdata: 0000803f0000803f00000000cff37c3f3dcff33e000000000000803f6edbf63e000000005555753fdbb6ed3e000000006edb363f310cc33e000000007a9e073f0cc3b03e00000000310c433ee8799e3e000000007a9ee73d8661983e000000002549923c8661983e00000000000000000000803f0000000000000000b76d9b3e0000000000000000000000000000000000c0333f0000e73e0040333f0000bb3e00c0333f0080bb3e0000323f0000ba3e00c0273f0000b33e0000203f0000b03e00c0113f0000ad3e00800e3f0000ac3e00800a3f0000ac3e00c0093f0000e73e00c0093f0080ac3e
     m_Bindpose: []
-    textureRect:
-      serializedVersion: 2
-      x: 551
-      y: 344.0129
-      width: 168
-      height: 117.98709
-    textureRectOffset: {x: 0, y: 0}
-    atlasRectOffset: {x: 467, y: 210}
+    textureRect: {x: 551.0, y: 344.0129089355469, width: 168.0, height: 117.98709106445312, serializedVersion: 2}
+    textureRectOffset: {x: 0.0, y: 50.01291275024414}
+    atlasRectOffset: {x: 467.0, y: 210.0}
     settingsRaw: 67
-    uvTransform: {x: 168, y: 551, z: 168, w: 294}
-    downscaleMultiplier: 1
+    uvTransform: {x: 168.0, y: 551.0, z: 168.0, w: 294.0}
+    downscaleMultiplier: 1.0
+    serializedVersion: 3
+  m_PhysicsShape: []
+  m_Bones: []
+  m_AtlasName: ''
+  m_PackingTag: ''
+  m_SpriteID: ''
   m_AtlasRD:
     serializedVersion: 3
     texture: {fileID: 0}
     alphaTexture: {fileID: 0}
     secondaryTextures: []
     m_SubMeshes: []
-    m_IndexBuffer:
+    m_IndexBuffer: ''
     m_VertexData:
       serializedVersion: 3
       m_VertexCount: 0
       m_Channels: []
       m_DataSize: 0
-      _typelessdata:
+      _typelessdata: ''
     m_Bindpose: []
-    textureRect:
-      serializedVersion: 2
-      x: 0
-      y: 0
-      width: 0
-      height: 0
+    textureRect: {serializedVersion: 2, x: 0, y: 0, width: 0, height: 0}
     textureRectOffset: {x: 0, y: 0}
     atlasRectOffset: {x: 0, y: 0}
     settingsRaw: 0
     uvTransform: {x: 0, y: 0, z: 0, w: 0}
     downscaleMultiplier: 0
-  m_PhysicsShape: []
-  m_Bones: []
-  m_SpriteID:
