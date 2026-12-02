@@ -190,6 +190,8 @@
 
 [地图默认字体材质](official-map/current-map13-default-font-material-source-manifest.json)按当前数字字体的默认材质内容迁移；多个当前对象只有在完整原始字节一致时才作为同一内容来源组，不虚构历史对象编号映射。复用当前既有着色器并保留本地加载标识。
 
+[升降梯预览材质](official-map/current-map12-preview-materials-source-manifest.json)按当前完整原始材质及其着色器引用绑定，补回历史转换读取旧关键字字符串时遗漏的有效／无效关键字数组，并同步预览生成配置。保留本地材质格式与元数据；该绑定不扩展到预览几何、纹理或对话框来源。
+
 - [风魔之影](battle-rules/wind-shadow-source-manifest.json) · [技能碎片类型](skill-piece-types-source-manifest.json)
 - [召唤模型](battle-animation/live-monsters-source-manifest.json) · [动画绑定](battle-animation/monster-animator-bindings-source-manifest.json) · [控制器](battle-animation/monster-animation-controllers-source-manifest.json) · [附件](battle-animation/monster-attachments-source-manifest.json) · [阴影](battle-animation/monster-additional-shadows-source-manifest.json)
 - [公共状态与模型生命周期](battle-animation/status-model-lifecycle-source-manifest.json)
