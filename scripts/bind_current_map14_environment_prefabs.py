@@ -9,6 +9,8 @@ from pathlib import Path
 import re
 import subprocess
 
+from UnityPy.classes.PPtr import PPtr
+
 from current_component_schemas import CurrentSchemas
 from current_native_apk import CurrentNativeApk
 from official_apk import ROOT, Apk, UnityPy
@@ -61,11 +63,11 @@ def pointers(value, path=''):
             yield from pointers(child, path + '/' + str(index))
 
 
-def bind(work):
+def bind(work, *, selection_name='map14-environment-typed-graph-comparison.json', receipt=RECEIPT, allow_reindex=False):
     source = OfficialSource()
     assert work.resolve().is_relative_to((ROOT / 'output/validation').resolve())
-    assert not (ROOT / RECEIPT).exists()
-    selection = json.loads((work / 'map14-environment-typed-graph-comparison.json').read_bytes())['selected']
+    assert not (ROOT / receipt).exists()
+    selection = json.loads((work / selection_name).read_bytes())['selected']
     dirty = set(subprocess.check_output(['git', 'diff', 'HEAD', '--name-only', '-z'], cwd=ROOT).decode().split('\0'))
     inputs, outputs, pending, snapshots = {}, [], [], []
 
@@ -98,6 +100,7 @@ def bind(work):
     roots = {r['path'].lower(): r for r in environment['roots']}
     installed = {r['path']: (i, r) for i, r in enumerate(binding['imported'])}
     old_fields = {(r['cab'].lower(), str(r['path_id'])): r for r in components['components']}
+    old_cabs = {r['serialized_file'].lower(): r['source'] for r in original['serialized_files']}
     groups = defaultdict(list)
     for row in selection:
         assert roots[row['path'].lower()]['native_path'] == row['native_path']
@@ -114,6 +117,71 @@ def bind(work):
     from refresh_current_weapon_meshes import same_native_fields
 
     with CurrentNativeApk(cache, source.version) as apk:
+        relocated_materials, historical_dependencies = {}, {}
+
+        def relocated_reference(before_owner, after_owner, field, before_pointer, after_pointer):
+            assert allow_reindex and before_pointer['m_PathID'] == after_pointer['m_PathID']
+            old_cab = before_owner.assets_file.externals[before_pointer['m_FileID'] - 1].path.rsplit('/', 1)[-1]
+            current = PPtr(**after_pointer, assetsfile=after_owner.assets_file).deref()
+            assert current.type.name == 'Material', ('Changed reference needs explicit resource migration', field)
+            key = old_cab.lower(), str(current.path_id), current.assets_file.name.lower()
+            if key in relocated_materials:
+                return relocated_materials[key]
+            dependency_name = old_cabs[old_cab.lower()]
+            dependency = old_inputs[dependency_name]
+            raw_path = '.tools/source-packages/cloud/DefaultPackage/' + dependency['raw_md5'] + '.bundle'
+            if dependency_name not in historical_dependencies:
+                raw = read(raw_path)
+                assert sha(raw) == dependency['raw_sha256'] and hashlib.md5(raw).hexdigest() == dependency['raw_md5']
+                env = UnityPy.load(Apk.decode(raw))
+                historical_dependencies[dependency_name] = {(o.assets_file.name.lower(), str(o.path_id)): o for o in env.objects}
+            previous = historical_dependencies[dependency_name][(old_cab.lower(), str(current.path_id))]
+            assert previous.type.name == current.type.name and previous.peek_name() == current.peek_name()
+            from compare_native_pointer_indices import compare
+            try:
+                normalized = compare(previous, current)
+            except AssertionError:
+                normalized = None
+            if normalized is not None:
+                proof = dict(historical_input=dict(path=raw_path, sha256=inputs[raw_path]),
+                    historical_cab=old_cab, historical_object_sha256=sha(previous.get_raw_data()),
+                    current_cab=current.assets_file.name, source=apk.provenance(current),
+                    object_sha256=sha(current.get_raw_data()), type='Material', name=current.peek_name(),
+                    pointer_index_normalization=normalized,
+                    equivalence='Complete material raw bytes and every actual CAB/PID reference unchanged after typed index restoration')
+                relocated_materials[key] = proof
+                return proof
+            matches = []
+            for material_receipt in ('assets/reference/current-material-dependency-aliases-source-manifest.json',
+                                     'assets/reference/current-material-property-maps-source-manifest.json'):
+                material_document = json.loads(read(material_receipt))
+                assert material_document['manifest'] == source.version
+                matches.extend((material_receipt, i, entry, candidate)
+                    for i, entry in enumerate(material_document['outputs']) for candidate in entry.get('sources', [])
+                    if candidate['source'] == apk.provenance(current)
+                    and candidate['cab'].lower() == current.assets_file.name.lower()
+                    and candidate['object_sha256'] == sha(current.get_raw_data()))
+            assert len(matches) == 1, ('Current material installation is ambiguous', old_cab,
+                apk.provenance(current), current.peek_name(), matches)
+            material_receipt, material_index, installed_material, candidate = matches[0]
+            material_path = installed_material['path']
+            material_raw, material_meta = read(material_path), read(material_path + '.meta')
+            assert sha(material_raw) == installed_material['sha256']
+            assert sha(material_meta) == installed_material['meta_sha256']
+            material_guid = re.search(rb'(?m)^guid: ([a-f0-9]{32})', material_meta)[1].decode()
+            assert re.search(rb'(?m)^--- !u!21 &2100000\r?$', material_raw)
+            proof = dict(historical_input=dict(path=raw_path, sha256=inputs[raw_path]),
+                historical_cab=old_cab, historical_object_sha256=sha(previous.get_raw_data()),
+                current_cab=current.assets_file.name, source=apk.provenance(current),
+                object_sha256=sha(current.get_raw_data()), type='Material', name=current.peek_name(),
+                installed_material=dict(path=material_path, sha256=sha(material_raw), meta_sha256=sha(material_meta),
+                    pointer=dict(fileID=2100000, guid=material_guid, type=2), receipt=material_receipt,
+                    record_pointer='/outputs/' + str(material_index)),
+                content_changes=candidate['content_changes'],
+                equivalence='Same material path ID and name; complete current material and dependency bindings already installed by the authenticated current material receipt. Material contents may change independently of the retained prefab hierarchy.')
+            relocated_materials[key] = proof
+            return proof
+
         for name, rows in groups.items():
             old = old_inputs[name]
             old_path = '.tools/source-packages/cloud/DefaultPackage/' + old['raw_md5'] + '.bundle'
@@ -146,10 +214,14 @@ def bind(work):
                 assert old_graph.keys() == new_graph.keys()
                 old_external = [e.path for e in before.assets_file.externals]
                 new_external = [e.path for e in after.assets_file.externals]
-                objects, references, types = {}, [], set()
+                objects, references, types, reindexed = {}, [], set(), {}
                 for pid, obj in new_graph.items():
                     previous = old_graph[pid]
-                    assert previous.type.name == obj.type.name and previous.get_raw_data() == obj.get_raw_data()
+                    assert previous.type.name == obj.type.name
+                    if previous.get_raw_data() != obj.get_raw_data():
+                        assert allow_reindex
+                        from compare_native_pointer_indices import compare
+                        reindexed[pid] = compare(previous, obj, relocated_reference=relocated_reference)
                     objects[pid] = dict(type=obj.type.name, sha256=sha(obj.get_raw_data()))
                     if obj.type.name == 'MonoBehaviour':
                         fields = schemas.read(obj)
@@ -164,12 +236,17 @@ def bind(work):
                         types.add(kind)
                     else:
                         fields = obj.read_typetree(check_read=True)
+                    old_references = dict(pointers(previous.read_typetree(check_read=True))) if pid in reindexed else None
                     for field, value in pointers(fields):
                         file_id, target_id = value['m_FileID'], str(value['m_PathID'])
                         if file_id:
-                            assert old_external[file_id - 1] == new_external[file_id - 1]
+                            old_file_id = old_references[field]['m_FileID'] if old_references is not None else file_id
+                            relocation = None
+                            if old_external[old_file_id - 1] != new_external[file_id - 1]:
+                                relocation = relocated_reference(previous, obj, field,
+                                    dict(m_FileID=old_file_id, m_PathID=value['m_PathID']), value)
                             references.append(dict(owner=pid, field=field, file_id=file_id, path_id=target_id,
-                                                   cab=new_external[file_id - 1]))
+                                                   historical_file_id=old_file_id, cab=new_external[file_id - 1], relocation=relocation))
                         elif target_id not in new_graph:
                             a = previous.assets_file.objects[int(target_id)]
                             b = obj.assets_file.objects[int(target_id)]
@@ -177,18 +254,24 @@ def bind(work):
                             assert a.type.name == b.type.name and a.peek_name() == b.peek_name()
                             references.append(dict(owner=pid, field=field, file_id=0, path_id=target_id,
                                                    type=b.type.name, name=b.peek_name()))
-                assert objects == row['objects']
+                assert 'objects' not in row or objects == row['objects']
                 index, record = installed[path]
                 payload, metadata = read(path), read(path + '.meta')
                 assert sha(payload.replace(b'\r\n', b'\n')) == record['sha256'], path
                 assert sha(metadata.replace(b'\r\n', b'\n')) == record['meta_sha256'], path
                 assert re.search(rb'(?m)^--- !u!1 &-?\d+\r?$', payload)
+                for reference in references:
+                    if (reference.get('relocation') or {}).get('installed_material'):
+                        pointer = reference['relocation']['installed_material']['pointer']
+                        assert re.search(rb'\{fileID: 2100000, guid: ' + pointer['guid'].encode()
+                            + rb', type: 2\}', payload), ('Relocated material is not bound in the installed prefab', path)
                 outputs.append(dict(path=path, previous_sha256=sha(payload), sha256=sha(payload), meta_sha256=sha(metadata),
                     source=apk.provenance(after), object_sha256=sha(after.get_raw_data()), original_path=row['path'],
                     historical=dict(receipt=BINDING, pointer='/imported/' + str(index), binding=record),
                     historical_native_input=dict(path=old_path, sha256=sha(old_raw)), objects=objects, mono_types=sorted(types),
                     historical_external_table=old_external, current_external_table=new_external, references=references,
-                    format='Complete unchanged native hierarchy bytes and typed component fields; all actually referenced CAB/PID identities unchanged; installed prefab and metadata retained'))
+                    reindexed_objects=reindexed,
+                    format='Complete native hierarchy and typed fields unchanged except proven external table index reordering; moved material references require an authenticated installed current material binding. Prefab bytes, GUIDs and local IDs retained'))
                 inputs.pop(path)
             print('Bound existing environment prefabs:', len(outputs), flush=True)
         read(apk.native_union_identity['path'])
@@ -196,7 +279,12 @@ def bind(work):
     for name in ('scripts/bind_current_map14_environment_prefabs.py', 'scripts/current_component_schemas.py',
                  'scripts/official_unity_schema.py', 'scripts/current_native_apk.py', 'scripts/official_apk.py',
                  'scripts/refresh_current_weapon_meshes.py'):
-        read(name)
+        if name == 'scripts/bind_current_map14_environment_prefabs.py':
+            inputs[name] = sha((ROOT / name).read_bytes())
+        else:
+            read(name)
+    if allow_reindex:
+        read('scripts/compare_native_pointer_indices.py')
     for path, digest in inputs.items():
         assert sha((ROOT / path).read_bytes()) == digest, path
     for row in outputs:
@@ -205,12 +293,17 @@ def bind(work):
     assert outputs
     proof = dict(format=1, manifest=source.version, apk_sha256=source.apk_sha256, inputs=inputs,
         historical_snapshots=snapshots, outputs=outputs, pending=pending, schemas=schemas.records,
-        operation='Bind only existing historical Map14 environment prefabs. Compare every GameObject/component/descendant raw byte and the complete currently decoded MonoBehaviour fields against authenticated historical field records. Compare each actually used external CAB/PID and local asset identity; unused external-table additions do not change these references. Recover exact original Git snapshots without rewriting historical receipts. Preserve prefab bytes, metadata, local file IDs and GUIDs. Same content and format: no runtime validation. Changed graphs/references, external asset contents and runtime code remain separate migration scopes.')
-    (ROOT / RECEIPT).write_bytes((json.dumps(proof, ensure_ascii=False, indent=2) + '\n').encode())
+        relocated_materials=list(relocated_materials.values()),
+        operation='Bind only existing historical Map14 environment prefabs. Compare every GameObject/component/descendant raw byte and the complete currently decoded MonoBehaviour fields against authenticated historical field records. When explicitly enabled, restore exact historical raw bytes by changing typed external reference indices only and independently parse the restored bytes to prove no other fields changed. Compare each actually used external CAB/PID and local asset identity; a moved Material requires its authenticated current installation and retained prefab GUID binding. Recover exact original Git snapshots without rewriting historical receipts. Preserve prefab bytes, metadata, local file IDs and GUIDs. Same serialization format: no runtime validation. Other external asset contents, changed graphs and runtime code remain separate migration scopes.')
+    (ROOT / receipt).write_bytes((json.dumps(proof, ensure_ascii=False, indent=2) + '\n').encode())
     print('Bound current Map14 environment prefabs:', len(outputs), 'pending:', len(pending), flush=True)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--work', type=Path, required=True)
-    bind(parser.parse_args().work)
+    parser.add_argument('--selection', default='map14-environment-typed-graph-comparison.json')
+    parser.add_argument('--receipt', default=RECEIPT)
+    parser.add_argument('--allow-reindex', action='store_true')
+    args = parser.parse_args()
+    bind(args.work, selection_name=args.selection, receipt=args.receipt, allow_reindex=args.allow_reindex)

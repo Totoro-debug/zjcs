@@ -212,7 +212,7 @@
 
 [气之国完整对象图未变化的已有预制体](official-map/current-map14-unchanged-prefab-graphs-source-manifest.json)在来源包变化时逐项比较原始与当前层级内所有 GameObject、组件完整字节及有序外部引用表，只沿用完全一致的既有载荷；实际变化的对象图另行迁移。
 
-[龙之国既有环境预制体](official-map/current-map14-environment-prefabs-source-manifest.json)以完整原生层级字节、当前完整托管字段与历史解码记录核对，并逐个比较实际使用的外部 CAB／对象编号。未被这些对象使用的引用表新增项不改变其绑定；历史输入和导入凭据从原始 Git 快照恢复，保留现有 prefab 与元数据。实际变化的对象、外部素材及运行代码分别迁移。
+[龙之国既有环境预制体](official-map/current-map14-environment-prefabs-source-manifest.json)以完整原生层级字节、当前完整托管字段与历史解码记录核对，并逐个比较实际使用的外部 CAB／对象编号。未被这些对象使用的引用表新增项不改变其绑定；历史输入和导入凭据从原始 Git 快照恢复，保留现有 prefab 与元数据。实际变化的对象、外部素材及运行代码分别迁移。 [引用表重排的补充绑定](official-map/current-map14-reindexed-environment-prefabs-source-manifest.json)仅归一类型明确的引用编号，并恢复历史完整对象字节；材质移包时同时绑定已安装的当前材质及原 prefab 中的实际 GUID 引用，不将材质内容变化误记为原始字节相同。
 
 [气之国来源包未变化的已有实体预制体](official-map/current-map14-unchanged-entity-prefabs-source-manifest.json)核对完整官方包字节及既有 prefab／meta 绑定，保留本地序列化载荷和加载标识；来源包已变化的条目继续单独迁移，外部资源与运行代码不随此项认定完成。
 
