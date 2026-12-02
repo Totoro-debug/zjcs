@@ -63,7 +63,14 @@ def pointers(value, path=''):
             yield from pointers(child, path + '/' + str(index))
 
 
-def bind(work, *, selection_name='map14-environment-typed-graph-comparison.json', receipt=RECEIPT, allow_reindex=False):
+def bind(work, *, selection_name=None, receipt=None, allow_reindex=False, map_id=14):
+    assert map_id in (12, 13, 14)
+    prefix = f'assets/reference/official-map/map{map_id}-'
+    SOURCE = prefix + 'native-environment-scene-source-manifest.json'
+    BINDING = prefix + 'native-environment-scene-binding-source-manifest.json'
+    INPUT = prefix + 'native-input-source-manifest.json'
+    selection_name = selection_name or f'map{map_id}-environment-typed-graph-comparison.json'
+    receipt = receipt or f'assets/reference/official-map/current-map{map_id}-environment-prefabs-source-manifest.json'
     source = OfficialSource()
     assert work.resolve().is_relative_to((ROOT / 'output/validation').resolve())
     assert not (ROOT / receipt).exists()
@@ -84,9 +91,9 @@ def bind(work, *, selection_name='map14-environment-typed-graph-comparison.json'
         snapshots.append(snapshot)
         return json.loads(raw)
 
-    original = historical('map14-environment-historical-input-snapshot.json')
-    environment = historical('map14-environment-source-snapshot.json')
-    components = historical('map14-environment-components-snapshot.json')
+    original = historical(f'map{map_id}-environment-historical-input-snapshot.json')
+    environment = historical(f'map{map_id}-environment-source-snapshot.json')
+    components = historical(f'map{map_id}-environment-components-snapshot.json')
     binding = json.loads(read(BINDING))
     assert binding['source_sha256'] == snapshots[1]['sha256']
     assert environment['original_input_manifest'] == dict(path=INPUT, sha256=snapshots[0]['sha256'])
@@ -94,8 +101,13 @@ def bind(work, *, selection_name='map14-environment-typed-graph-comparison.json'
     current_original, current_environment = json.loads(read(INPUT)), json.loads(read(SOURCE))
     for key in ('roots', 'inputs', 'builtins', 'serialized_files'):
         assert original[key] == current_original[key]
-    for key in ('roots', 'outputs', 'original_input_manifest'):
+    for key in ('roots', 'original_input_manifest'):
         assert environment[key] == current_environment[key]
+    historical_outputs = {r['path']: r for r in environment['outputs']}
+    current_outputs = {r['path']: r for r in current_environment['outputs']}
+    for row in selection:
+        path = row['native_path']
+        assert historical_outputs[path] == current_outputs[path], ('Prefab source record changed', path)
     old_inputs = {r['name']: r for r in original['inputs']}
     roots = {r['path'].lower(): r for r in environment['roots']}
     installed = {r['path']: (i, r) for i, r in enumerate(binding['imported'])}
@@ -291,19 +303,20 @@ def bind(work, *, selection_name='map14-environment-typed-graph-comparison.json'
         assert sha((ROOT / row['path']).read_bytes()) == row['sha256']
         assert sha((ROOT / (row['path'] + '.meta')).read_bytes()) == row['meta_sha256']
     assert outputs
-    proof = dict(format=1, manifest=source.version, apk_sha256=source.apk_sha256, inputs=inputs,
+    proof = dict(format=1, map_class_id=map_id, manifest=source.version, apk_sha256=source.apk_sha256, inputs=inputs,
         historical_snapshots=snapshots, outputs=outputs, pending=pending, schemas=schemas.records,
         relocated_materials=list(relocated_materials.values()),
-        operation='Bind only existing historical Map14 environment prefabs. Compare every GameObject/component/descendant raw byte and the complete currently decoded MonoBehaviour fields against authenticated historical field records. When explicitly enabled, restore exact historical raw bytes by changing typed external reference indices only and independently parse the restored bytes to prove no other fields changed. Compare each actually used external CAB/PID and local asset identity; a moved Material requires its authenticated current installation and retained prefab GUID binding. Recover exact original Git snapshots without rewriting historical receipts. Preserve prefab bytes, metadata, local file IDs and GUIDs. Same serialization format: no runtime validation. Other external asset contents, changed graphs and runtime code remain separate migration scopes.')
+        operation=f'Bind only existing historical Map{map_id} environment prefabs. Compare every GameObject/component/descendant raw byte and the complete currently decoded MonoBehaviour fields against authenticated historical field records. When explicitly enabled, restore exact historical raw bytes by changing typed external reference indices only and independently parse the restored bytes to prove no other fields changed. Compare each actually used external CAB/PID and local asset identity; a moved Material requires its authenticated current installation and retained prefab GUID binding. Recover exact original Git snapshots without rewriting historical receipts. Preserve prefab bytes, metadata, local file IDs and GUIDs. Same serialization format: no runtime validation. Other external asset contents, changed graphs and runtime code remain separate migration scopes.')
     (ROOT / receipt).write_bytes((json.dumps(proof, ensure_ascii=False, indent=2) + '\n').encode())
-    print('Bound current Map14 environment prefabs:', len(outputs), 'pending:', len(pending), flush=True)
+    print(f'Bound current Map{map_id} environment prefabs:', len(outputs), 'pending:', len(pending), flush=True)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--work', type=Path, required=True)
-    parser.add_argument('--selection', default='map14-environment-typed-graph-comparison.json')
-    parser.add_argument('--receipt', default=RECEIPT)
+    parser.add_argument('--selection')
+    parser.add_argument('--receipt')
+    parser.add_argument('--map-id', type=int, default=14, choices=(12, 13, 14))
     parser.add_argument('--allow-reindex', action='store_true')
     args = parser.parse_args()
-    bind(args.work, selection_name=args.selection, receipt=args.receipt, allow_reindex=args.allow_reindex)
+    bind(args.work, selection_name=args.selection, receipt=args.receipt, allow_reindex=args.allow_reindex, map_id=args.map_id)

@@ -20,6 +20,8 @@
 
 既有地图道具原生控制器与片段和当前来源逐项一致，保留已有关联数据、Windows 原生动画包及本地加载键；见[道具动画来源](../../assets/reference/official-map/current-map13-prop-animators-source-manifest.json)。相同内容的骨骼原始数据、图集文本及分段动画按[当前文本来源](../../assets/reference/official-map/current-map13-identical-skeleton-texts-source-manifest.json)绑定；已有解码文件仅在与当前完整输入一致时沿用。跟随者复用的 NPC 数据包及其既有原始、解码和分段文件按[共用 NPC 来源](../../assets/reference/official-map/current-shared-npc-skeleton-data-source-manifest.json)同步替换，保留加载身份；新增图集页按[实际依赖绑定](../../assets/reference/official-map/current-npc8402-map-page-source-manifest.json)复用已有当前素材。其他派生资源仍按所属清单迁移。
 
+既有环境预制体按[当前环境来源](../../assets/reference/official-map/current-map13-environment-prefabs-source-manifest.json)绑定完整原生层级、组件数据和实际使用的外部对象引用；内容和格式相同的资源保留原文件、GUID 与本地编号，不导入未用预制体。外部素材及引用变化项沿各自来源另行处理。
+
 ## 自定义实现
 
 - 通过山之国对应战斗碑后记录本图解锁。剧情跟随者去重保存，离开节点可清空，使用原官方模型。

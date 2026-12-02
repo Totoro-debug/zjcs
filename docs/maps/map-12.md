@@ -24,6 +24,8 @@
 
 既有邀请界面动画、控制器和覆盖控制器按[当前动画来源](../../assets/reference/official-map/current-map12-invite-animation-source-manifest.json)同步；保留原序列化格式、GUID、路径及依赖绑定，仅替换内容变化的已有片段。
 
+既有环境预制体按[当前环境来源](../../assets/reference/official-map/current-map12-environment-prefabs-source-manifest.json)绑定完整原生层级、组件数据和实际使用的外部对象引用；内容和格式相同的资源保留原文件、GUID 与本地编号，不导入未用预制体。材质移包的既有引用另见[补充绑定](../../assets/reference/official-map/current-map12-relocated-environment-prefabs-source-manifest.json)，保持 prefab 的实际 GUID 并复用已安装当前材质；其他外部素材沿各自来源处理。
+
 ## 自定义实现
 
 - 私图战斗建筑等级取地区等级加放置偏移，未显式阶位继承地区；怪物沿原公式及阵型偏移计算。固定宝箱相对等级及阶位同样沿地区配置。
