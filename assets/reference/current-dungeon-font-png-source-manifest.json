@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "assets/reference/current-font-owned-material-identities-source-manifest.json": "b91a934864218455ed739cd5ea925f42285de9989d5aa63a340c54b5d59b48e3",
+    "assets/reference/dungeon-ui/884_156692/prefab-binding-source-manifest.json": "82089db3a207c4e687aff43fe58ceb2e292cf8dc82387c0c22fa809c03df4e8f",
+    "unity/Assets/Official/Dungeons/884/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic Atlas_0.png.meta": "8ee4a69f36ed7b06719fe0b648700bb3c5250669a9bbaaba252719dd7f5dd473",
+    "unity/Assets/Official/Dungeons/884/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic_0.asset": "c775159727acc550a82b0ecc2ad98ff788ac29d2643147df18222189b88e8e70",
+    "unity/Assets/Official/Dungeons/884/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF Material_2.mat": "f465cf50b955ba2a9f593f4594bcc53e831682c68fce2eec2bfca9e873f8b69a",
+    "unity/Assets/Official/Dungeons/884/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF Material_2.mat.meta": "3203ceb1c8a55cf38ebfef072640da6123ef8c9f23cd379162c2a9724e8ff30a",
+    ".tools/source-packages/current/native-conversion/all-assets/windows-textures/source-manifest.json": "824cbce0b14a01f988f8307e213d88dc8c0f97879abe7a85ca96e9057b0cac52",
+    ".tools/source-packages/current/native-conversion/all-assets/inventory.json": "8d7a318d6069f9dc307f8a13322acca8dbb6ac88fdbc3bf4ad72b07863b464b9",
+    ".tools/source-packages/current/native-conversion/all-assets/windows-textures/Assets/Textures/ac/ac573a40fda4c096503f63b6fb416a5c988e043d77cf8a59540bbc4e45c652f5.asset": "3c2d4082c52c96edb636f8e4a27bd11616b531b1ed30720d662b2d1d2201f8c9",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "scripts/refresh_current_dungeon_font_png.py": "79a784db4ea1636e74381f04fc5df1dbecaf6af56123c3fc24cdc30f73cf477b"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Dungeons/884/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic Atlas_0.png",
+      "previous_sha256": "4d23cf2fced491598158eb97381f77ef2b587aee5ab1cd1221ad38881c2b0d0f",
+      "sha256": "13120d0b0bb3b9f6af23a80e88a81dcfab4fc11da9da994ea3eb414e1f467563",
+      "meta_sha256": "8ee4a69f36ed7b06719fe0b648700bb3c5250669a9bbaaba252719dd7f5dd473",
+      "source": {
+        "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
+        "bundle_hash": "b1e5db39fe5aaac57bdb73ee09395051",
+        "path_id": "3935595767026349506",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b1e5db39fe5aaac57bdb73ee09395051.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 409847,
+        "bundle_sha256": "e9ae57151af00ec7351d388073647428805b4be8e5535cc2d015563bd4ad69cf"
+      },
+      "cab": "CAB-43221b4d126447a2b398f3477e814a2c",
+      "object_sha256": "5100748872e5a73c20864292b0f19fb862964e3c2c50785768804056276fd4d8",
+      "cached_output": {
+        "path": "Assets/Textures/ac/ac573a40fda4c096503f63b6fb416a5c988e043d77cf8a59540bbc4e45c652f5.asset",
+        "bytes": 8389556,
+        "sha256": "3c2d4082c52c96edb636f8e4a27bd11616b531b1ed30720d662b2d1d2201f8c9"
+      },
+      "pixels_sha256": "9c606b4672d8d9551548cf74215eda08d32a8c65f6abbcc0bf6bf6a6a1da80bf",
+      "historical": {
+        "guid": "f255cca3238f39843ab0b8748b5499ad",
+        "path": "unity/Assets/Official/Dungeons/884/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic Atlas_0.png",
+        "sha256": "4d23cf2fced491598158eb97381f77ef2b587aee5ab1cd1221ad38881c2b0d0f"
+      },
+      "format": "Same 2048x2048 RGBA PNG and existing readable single-mip importer; white RGB plus complete official Alpha8 data; GUID retained"
+    }
+  ],
+  "operation": "Replace only the existing dungeon dynamic-font atlas PNG, identified through its local font and Material references and the actual current native font-owned Material. Retain alpha/glyph coordinates and metadata. Same format: direct replacement without runtime validation."
+}

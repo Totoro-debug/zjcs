@@ -188,6 +188,8 @@
 
 [字体实际材质身份](current-font-owned-material-identities-source-manifest.json)沿当前动态字体对象的原始引用恢复，区分同名静态与动态材质；字体、材质及原始图集的完整对象字节分别核对。相同字段与本地图集依赖的[材质绑定](current-font-owned-materials-source-manifest.json)沿用原字节，冷启动缓存等派生状态另行处理。
 
+[地牢动态字体图集](current-dungeon-font-png-source-manifest.json)按当前字体实际材质引用迁移完整 Alpha8 数据，保留已有 RGBA PNG、字形坐标、导入器及 GUID；相同格式直接替换。
+
 [泽之国字体本地图集](current-map13-font-atlas-source-manifest.json)以当前完整 Alpha8 数据替换已保存的空图集，保持可读写格式、GUID 及字体／材质的本地实例关系；字体、材质、原始图集对象与既有来源逐项核对，源 TTF 同时匹配当前官方数据。[对应材质](current-map13-font-material-source-manifest.json)以当前完整字段及图集引用核对，保留原字节和 GUID。
 
 [既有原生模块着色器的当前绑定](current-installed-native-shaders-source-manifest.json)使用当前完整 Windows 转换结果，保留加载名称、元数据及已有关键词程序域；程序域变化的条目须连同编译过滤配置更新。伙伴立绘的[材质参数与着色器引用](current-partner-portrait-materials-source-manifest.json)单独绑定当前官方字段，不扩展到未使用的资源。
