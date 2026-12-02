@@ -21,6 +21,8 @@
 - 既有立绘材质按当前官方配置更新着色器、关键词及参数，保留原有材质格式和引用身份，见[立绘材质来源](../../../assets/reference/current-partner-portrait-materials-source-manifest.json)；对应原生着色器使用[当前 Windows 载荷](../../../assets/reference/current-installed-native-shaders-source-manifest.json)。
 - 官方重新分配共享包的既有材质和纹理，沿原生对象引用核对来源，保持本地格式与 GUID；见[共享包重排来源](../../../assets/reference/current-relocated-partner-materials-source-manifest.json)。
 
+既有战斗外观的图集、低清纹理加载器及本地纹理目录按[当前绑定来源](../../../assets/reference/battle-animation/current-partner-appearance-bindings-source-manifest.json)逐项核对完整官方字段及实际原生对象／本地 GUID，保留现有绑定格式；纹理、材质、骨骼及共享管理配置分别维护来源。
+
 ## 好感送礼与加成
 
 - 送礼经验使用礼物基础经验与伙伴偏好倍率，默认倍率为 1。超过全局最高好感时，经原确认后保留溢出经验。

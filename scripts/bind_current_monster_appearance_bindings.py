@@ -1,4 +1,4 @@
-"""Bind existing monster atlas/loader wrappers to complete current native data."""
+"""Bind existing monster or partner atlas/loader wrappers to current native data."""
 import json
 from pathlib import Path
 import re
@@ -22,14 +22,14 @@ NATIVE = 'unity/Assets/Official/Combat/NativeMonsters/'
 CORE = {'m_GameObject', 'm_Enabled', 'm_Script', 'm_Name'}
 
 
-def bind():
+def bind(*, partners=False):
     assert not (ROOT / RECEIPT).exists()
     source = OfficialSource()
     dirty = set(subprocess.check_output(['git', 'diff', 'HEAD', '--name-only', '-z']).decode().split('\0'))
     inputs, outputs, native_objects, dependencies = {}, {}, {}, {}
 
     def read(path):
-        assert path not in dirty, ('Concurrent edit', path)
+        assert path == 'scripts/bind_current_monster_appearance_bindings.py' or path not in dirty, ('Concurrent edit', path)
         raw = (ROOT / path).read_bytes()
         digest = sha(raw)
         assert path not in inputs or inputs[path] == digest
@@ -44,8 +44,11 @@ def bind():
         return dict(fileID=file_id, guid=guid(path), type=kind)
 
     historical = json.loads(read(HISTORY))
-    inventory = json.loads(read(NATIVE + 'inventory.json'))
-    models = {r['entityId']: r for r in inventory['models']}
+    inventory = json.loads(read(NATIVE + ('catalog.json' if partners else 'inventory.json')))
+    models = {} if partners else {r['entityId']: r for r in inventory['models']}
+    native_parts = {p['textureLoader']['path']: p for m in inventory.get('fighters', []) for p in [m, *m['parts']]}
+    selected_models = ([dict(p, entityId=m['entityId']) for m in historical['source_extraction']['models'] for p in m['parts']]
+        if partners else historical['source_extraction']['models'])
     schemas = CurrentSchemas()
     with CurrentNativeApk(source.prepared_path / 'native-conversion', source.version) as apk:
         read(apk.native_union_identity['path'])
@@ -87,7 +90,7 @@ def bind():
                 format='Existing wrapper fields, bytes, GUID and local ID retained; complete current native fields and actual bound references compared')
 
         done = set()
-        for model in historical['source_extraction']['models']:
+        for model in selected_models:
             if model['loader'] is None:
                 continue
             name = model['atlas']['m_Name'].removesuffix('_Atlas')
@@ -118,41 +121,56 @@ def bind():
             assert pointer(loader_obj, loader['atlasAsset']).path_id == atlas_obj.path_id
             assert not loader['skeletonDataAsset']['m_PathID']
             metadata = pointer(atlas_obj, atlas['atlasFile'])
-            metadata_path = DEST + 'Bindings/' + name + '.atlas.txt'
+            native_part = native_parts[loader_original] if partners else None
+            metadata_path = NATIVE + native_part['atlas'] if partners else DEST + 'Bindings/' + name + '.atlas.txt'
             assert read(metadata_path) == metadata.read().m_Script.encode('utf-8', 'surrogateescape')
             materials = []
             for value in atlas['materials']:
                 obj = pointer(atlas_obj, value)
-                materials.append(ref(DEST + 'Materials/' + obj.peek_name() + '.mat', 2100000))
+                if partners:
+                    key = obj.assets_file.name + ':' + str(obj.path_id)
+                    filename = historical['source_extraction']['sources'][key]['payload_sha256']
+                else:
+                    filename = obj.peek_name()
+                materials.append(ref(DEST + 'Materials/' + filename + '.mat', 2100000))
             assert materials == model['binding']['Materials']
             wrapper(atlas_path, atlas['m_Name'], 'Offline/ProfessionUI/ProfessionNativeTextureAtlas.cs',
                 dict(sourcePath=original_path, sourceGuid=locations[original_path]['guid'],
                     originalMetadata=ref(metadata_path, 4900000, 3), materials=materials))
-            mappings, targets = [], []
+            mappings, targets = [], {}
             for mapping in loader['placeholderMap']:
                 placeholder = pointer(loader_obj, mapping['placeholderTexture'])
                 key = placeholder.assets_file.name + ':' + str(placeholder.path_id)
                 placeholder_path = historical['placeholder_conversion'][key]['output']
-                target_guid = mapping['targetTextureReference']['AssetReference']['mAssetGuid']
-                assert not mapping['dyeTextureReference']['AssetReference']['mAssetGuid']
-                location = by_guid[target_guid]
-                target = apk.asset(location['bundle'], location['path'])
-                target_key = record(target)
-                target_path = NATIVE + models[model['entityId']]['textures'][target_key]['file']
+                for field in ('targetTextureReference', 'dyeTextureReference'):
+                    target_guid = mapping[field]['AssetReference']['mAssetGuid']
+                    if not target_guid:
+                        continue
+                    assert partners or field == 'targetTextureReference'
+                    location = by_guid[target_guid]
+                    target = apk.asset(location['bundle'], location['path'])
+                    target_key = record(target)
+                    if partners:
+                        runtime_textures = [r for m in json.loads(read(NATIVE + native_part['materials'])) for r in m['runtimeTextures']]
+                        match, = [r for r in runtime_textures if r['guid'] == target_guid and r['placeholder'] == key]
+                        assert match['source'] == target_key and match['path'] == location['path']
+                        target_path, target_kind = NATIVE + match['file'], 3
+                    else:
+                        target_path, target_kind = NATIVE + models[model['entityId']]['textures'][target_key]['file'], 2
+                    targets[target_guid] = dict(Guid=target_guid, Resource='', Texture=ref(target_path, 2800000, target_kind))
                 mappings.append(dict(placeholderTexture=ref(placeholder_path, 2800000),
                     targetTextureReference=mapping['targetTextureReference'], dyeTextureReference=mapping['dyeTextureReference']))
-                targets.append(dict(Guid=target_guid, Resource='', Texture=ref(target_path, 2800000)))
             keep = {key: loader[key] for key in ('maxPlaceholderSize', 'unloadAfterSecondsUnused',
                 'LevelOfResolution', 'PlaceholderPath', 'TargetTexturePath', 'DyeTexturePath')}
             assert set(loader) == CORE | keep.keys() | {'atlasAsset', 'skeletonDataAsset', 'placeholderMap'}
             loader_path = DEST + 'Bindings/' + name + '-loader-low.asset'
             wrapper(loader_path, loader['m_Name'], 'Official/ProfessionUI/YooAssetTextureLoader.cs',
                 dict(**keep, atlasAsset=ref(atlas_path), skeletonDataAsset=dict(fileID=0), placeholderMap=mappings))
-            wrapper(DEST + 'Bindings/' + name + '-textures.asset', name + ' original appearance textures',
+            wrapper(DEST + 'Bindings/' + name + '-textures.asset', name + (' original partner textures' if partners else ' original appearance textures'),
                 'Offline/ProfessionUI/ProfessionNativeWeaponTextureResources.cs', dict(loaderPath=loader_original,
                     loaderGuid=guid(loader_path), loader=ref(loader_path), atlas=ref(atlas_path),
                     managerConfig=ref('unity/Assets/Official/ProfessionUI/WeaponTextureLoader/appearance-asset-manager-config.asset'),
-                    textures=targets, additionalLoaders=[]))
+                    textures=list(targets.values()), additionalLoaders=[]))
         for path in (source.prepared_path / 'native-conversion/changed-inputs/Managed').glob('*.dll'):
             read(path.relative_to(ROOT).as_posix())
         for name in ('code-manifest.json', 'official-code/global-metadata.dat'):
@@ -162,6 +180,8 @@ def bind():
             'scripts/prepare_battle_native_monster_appearance.py', 'scripts/prepare_current_partner_native.py',
             'scripts/refresh_current_weapon_meshes.py'):
         read(path)
+    if partners:
+        read('scripts/prepare_partner_native_battle_appearance.py')
     for path in outputs:
         inputs.pop(path)
     for path, digest in inputs.items():
@@ -169,11 +189,21 @@ def bind():
     for row in outputs.values():
         assert sha((ROOT / row['path']).read_bytes()) == row['sha256']
     result = dict(format=1, manifest=source.version, apk_sha256=source.apk_sha256, inputs=inputs,
+        appearance_kind='partner' if partners else 'monster',
         outputs=list(outputs.values()), native_objects=native_objects, reference_identities=dependencies, schemas=schemas.records,
         operation='Compare complete current native SpineAtlasAsset/YooAssetTextureLoader fields against historical records and verify every existing atlas, loader and texture-catalog wrapper field and actual native reference/local GUID. Retain identical existing wrapper bytes; same format, no runtime validation. Referenced textures, materials, skeletons, manager configuration and runtime code are separate resource scopes.')
     (ROOT / RECEIPT).write_bytes(encode(result))
-    print('Bound current existing monster appearance wrappers:', len(outputs), 'for', len(done), 'appearances', flush=True)
+    print('Bound current existing appearance wrappers:', len(outputs), 'for', len(done), 'appearances', flush=True)
 
 
 if __name__ == '__main__':
-    bind()
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--partners', action='store_true')
+    args = parser.parse_args()
+    if args.partners:
+        HISTORY = 'assets/reference/battle-animation/native-partner-appearance-source-manifest.json'
+        RECEIPT = 'assets/reference/battle-animation/current-partner-appearance-bindings-source-manifest.json'
+        DEST = 'unity/Assets/Official/Combat/NativePartnerAppearance/'
+        NATIVE = 'unity/Assets/Official/Combat/NativePartners/'
+    bind(partners=args.partners)
