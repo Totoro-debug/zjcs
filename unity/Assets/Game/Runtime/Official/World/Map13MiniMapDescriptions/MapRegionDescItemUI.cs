@@ -58,6 +58,7 @@ public class MapRegionDescItemUI : MonoBehaviour
 	private Transform mHighlightTransform;
 
 	public IMap13LabelServices Services { get; set; }
+	private IMap13LabelPlayer subscribedPlayer;
 	private MiniMapDescriptionContext ResourceLoader => mMinimap;
 
 	public void Init(int mapClassId, int region, MiniMapDescriptionContext minimap, List<Pos2d> regionPosList)
@@ -66,6 +67,8 @@ public class MapRegionDescItemUI : MonoBehaviour
 		mRegion = region;
 		mMinimap = minimap;
 		mRegionCfg = minimap.GetRegion(mMapClassId, mRegion);
+		if (isActiveAndEnabled)
+			BindPlayer(Services.Player);
 		mRegionStrengthDisplayUI.Init(mRegionCfg.LabelInfo);
 		mIsMember = Services.IsTeamMember;
 		Refresh(mRegionCfg, regionPosList);
@@ -81,20 +84,26 @@ public class MapRegionDescItemUI : MonoBehaviour
 
 	private void OnEnable()
 	{
-		if (Services.Player != null)
-		{
-			Services.Player.OnWorldMapProgressUpdate += MyMap_OnProgressUpdate;
-			Services.Player.OnMapStatusUpdate += MainPlayer_OnMapStatusUpdate;
-		}
+		BindPlayer(Services.Player);
 		RefreshProgressText();
 	}
 
-	private void OnDisable()
+	private void OnDisable() => BindPlayer(null);
+
+	private void BindPlayer(IMap13LabelPlayer player)
 	{
-		if (Services.Player != null)
+		if (ReferenceEquals(subscribedPlayer, player))
+			return;
+		if (subscribedPlayer != null)
 		{
-			Services.Player.OnMapStatusUpdate -= MainPlayer_OnMapStatusUpdate;
-			Services.Player.OnWorldMapProgressUpdate -= MyMap_OnProgressUpdate;
+			subscribedPlayer.OnMapStatusUpdate -= MainPlayer_OnMapStatusUpdate;
+			StopProgressUpdates();
+		}
+		subscribedPlayer = player;
+		if (subscribedPlayer != null)
+		{
+			subscribedPlayer.OnWorldMapProgressUpdate += MyMap_OnProgressUpdate;
+			subscribedPlayer.OnMapStatusUpdate += MainPlayer_OnMapStatusUpdate;
 		}
 	}
 
@@ -162,7 +171,13 @@ public class MapRegionDescItemUI : MonoBehaviour
 			() => Services.Data.CalcWorldMapRegionProgress(mMapClassId, mRegion,
 				Services.Player.GetWorldMapRegionProgress(mMapClassId, mRegion)),
 			() => Services.Player.RegionIsActived(mMapClassId, mRegion),
-			() => Services.Player.OnWorldMapProgressUpdate -= MyMap_OnProgressUpdate);
+			StopProgressUpdates);
+
+	private void StopProgressUpdates()
+	{
+		if (subscribedPlayer != null)
+			subscribedPlayer.OnWorldMapProgressUpdate -= MyMap_OnProgressUpdate;
+	}
 
 	private void RefreshDisplayByConfig(MiniMapRegionInfo regionInfo, List<Pos2d> regionPosList)
 	{

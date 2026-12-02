@@ -13,7 +13,8 @@ namespace Zjcs.Official.World.Map13MiniMap
 public class MiniMapFullScreenPanel : MonoBehaviour, LoopScrollDataSource, IMiniMapHudFullScreenPanel
 {
 	public MiniMapFullScreenContext Context { get; set; }
-	private const string cMiniMapPathFormat = "Map/Map_{0}/MiniMap/MiniMap_{0}";
+	public Func<int, Transform, MainlineMiniMapRoot> MountVisitedMap { private get; set; }
+	public Action<MainlineMiniMapRoot> ReleaseVisitedMap { private get; set; }
 
 	private const float kTabSwitchCooldownS = 0.5f;
 
@@ -39,8 +40,6 @@ public class MiniMapFullScreenPanel : MonoBehaviour, LoopScrollDataSource, IMini
 	private int mMiniMapSwitchTabGroup;
 
 	private MainlineMiniMapRoot mMiniMap;
-
-	private int mMiniMapRequestVersion;
 
 	private Action<int> mSwitchMiniMap;
 
@@ -106,15 +105,13 @@ public class MiniMapFullScreenPanel : MonoBehaviour, LoopScrollDataSource, IMini
 	private void OnDisable()
 	{
 		((UnityEvent<float>)(object)Slider.onValueChanged).RemoveListener((UnityAction<float>)OnSliderChangeValue);
-		if ((Object)(object)mMiniMap == (Object)null || mMiniMap.MapClassId != Context.CurrentMapClassId)
-		{
-			SwitchMiniMap(Context.CurrentMapClassId);
-		}
-		HideCurrentMiniMap(isDisable: true);
 		MainlineMiniMapRoot minimap = Context.CurrentMiniMap;
-		if ((Object)(object)minimap.NonMaskableManager != (Object)null)
+		HideCurrentMiniMap(isDisable: true);
+		if (minimap != null)
 		{
-			minimap.NonMaskableManager.OnHide(CameraController);
+			minimap.SetActive(true);
+			if (minimap.NonMaskableManager != null)
+				minimap.NonMaskableManager.OnHide(CameraController);
 		}
 		if (Context != null)
 		{
@@ -133,99 +130,48 @@ public class MiniMapFullScreenPanel : MonoBehaviour, LoopScrollDataSource, IMini
 
 	private void SwitchMiniMap(int mapClassId)
 	{
-		RefreshMiniMap(mapClassId);
-		CurrentMapClassId = mapClassId;
-		int num = default;
-		MiniMapSwitchTabItem miniMapSwitchTabItem = default;
-		foreach (KeyValuePair<int, MiniMapSwitchTabItem> item in mMiniMapItemDict)
-		{
-			num = item.Key;
-			miniMapSwitchTabItem = item.Value;
-			miniMapSwitchTabItem.OnMiniMapChange(mapClassId);
-		}
-		OnMiniMapChange?.Invoke(mapClassId);
-	}
+		if (mMiniMap != null && mMiniMap.MapClassId == mapClassId)
+			return;
 
-	private void RefreshMiniMap(int mapClassId)
-	{
-		PanelTitle.SetKey(MiniMapPanelLanguage.GetMapNameKey(mapClassId));
-		if (!IsSameMiniMap(mMiniMap, mapClassId))
+		MainlineMiniMapRoot next = Context.CurrentMiniMap;
+		if (mapClassId != Context.CurrentMapClassId)
 		{
-			HideCurrentMiniMap();
-			ShowMiniMap(mapClassId);
-		}
-		static bool IsSameMiniMap(MainlineMiniMapRoot minimap, int num)
-		{
-			if ((Object)(object)minimap != (Object)null)
+			try
 			{
-				return num == minimap.MapClassId;
+				next = MountVisitedMap(mapClassId, next.transform.parent);
 			}
-			return false;
+			catch (Exception exception)
+			{
+				Debug.LogWarning($"Minimap switch to map {mapClassId} failed: {exception.Message}", this);
+				return;
+			}
+			if (next == null)
+				return;
+			next.transform.position = Context.CurrentMiniMap.transform.position;
 		}
+
+		HideCurrentMiniMap();
+		mMiniMap = next;
+		ShowLoadedMiniMap(next);
+		PanelTitle.SetKey(MiniMapPanelLanguage.GetMapNameKey(mapClassId));
+		CurrentMapClassId = mapClassId;
+		foreach (var item in mMiniMapItemDict.Values)
+			item.OnMiniMapChange(mapClassId);
+		OnMiniMapChange?.Invoke(mapClassId);
 	}
 
 	private void HideCurrentMiniMap(bool isDisable = false)
 	{
-		mMiniMapRequestVersion++;
-		if (!((Object)(object)mMiniMap == (Object)null))
-		{
-			OnHideMiniMap(mMiniMap, isDisable);
-			mMiniMap = null;
-		}
-		void OnHideMiniMap(MainlineMiniMapRoot minimap, bool flag)
-		{
-			minimap.OnHideFullScreenMiniMap(CameraController);
-			minimap.OnWantToCloseFullScreen -= Close;
-			if (minimap.MapClassId != Context.CurrentMapClassId)
-			{
-				Context.ReleaseMiniMap(minimap);
-			}
-			else if (!flag)
-			{
-				((Component)minimap).gameObject.SetActive(false);
-			}
-		}
-	}
-
-	private void ShowMiniMap(int mapClassId)
-	{
-		if (mapClassId == Context.CurrentMapClassId)
-		{
-			ShowLoadedMiniMap(mMiniMap = Context.CurrentMiniMap);
+		var previous = mMiniMap;
+		if (previous == null)
 			return;
-		}
-		int requestVersion = ++mMiniMapRequestVersion;
-		try
-		{
-			Context.InstantiateMiniMapAsync(string.Format("Map/Map_{0}/MiniMap/MiniMap_{0}", mapClassId), ((Component)Context.CurrentMiniMap).transform.parent, (MainlineMiniMapRoot miniMap) =>
-			{
-				OnMiniMapLoaded(miniMap, mapClassId, requestVersion);
-			});
-		}
-		catch (Exception exception)
-		{
-			Debug.LogException(new Exception("Minimap switch to mapClassId[" + mapClassId + "] failed", exception));
-			SwitchMiniMap(Context.CurrentMapClassId);
-		}
-	}
-
-	private void OnMiniMapLoaded(MainlineMiniMapRoot miniMap, int mapClassId, int requestVersion)
-	{
-		//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
-		if ((Object)(object)miniMap == (Object)null)
-		{
-			Debug.LogError("MiniMapFullScreenPanel.OnMiniMapLoaded 加载小地图失败, mapClassId:" + mapClassId);
-		}
-		else if (requestVersion != mMiniMapRequestVersion)
-		{
-			Context.ReleaseMiniMap(miniMap);
-		}
-		else
-		{
-			mMiniMap = miniMap;
-			((Component)miniMap).transform.position = ((Component)Context.CurrentMiniMap).transform.position;
-			ShowLoadedMiniMap(miniMap);
-		}
+		mMiniMap = null;
+		previous.OnHideFullScreenMiniMap(CameraController);
+		previous.OnWantToCloseFullScreen -= Close;
+		if (previous != Context.CurrentMiniMap)
+			ReleaseVisitedMap(previous);
+		else if (!isDisable)
+			previous.SetActive(false);
 	}
 
 	private void ShowLoadedMiniMap(MainlineMiniMapRoot miniMap)

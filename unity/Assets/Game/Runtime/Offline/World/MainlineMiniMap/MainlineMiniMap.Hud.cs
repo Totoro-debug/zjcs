@@ -51,21 +51,32 @@ namespace Zjcs.Offline.World.MainlineMiniMap
                 { small.Context = localState; small.GetMiniMapTexture = () => Texture; }
                 foreach (var area in hud.GetComponentsInChildren<AreaInfoUI>(true)) area.Context = localState;
                 foreach (var branch in hud.GetComponentsInChildren<PublicMapBranchLineBtn>(true)) branch.Context = localState;
-                foreach (var text in hud.GetComponentsInChildren<MultiLanguageText>(true))
-                {
-                    text.GetComponent<TMPro.TMP_Text>().font = bindings.Fonts.GetMultiLanguageFontAsset().FontAsset;
-                    text.BindLanguageServices(bindings.LanguageUI, bindings.Language);
-                    text.LocalizationTextService = bindings.Text;
-                    text.MultiLanguageFontService = bindings.Fonts;
-                }
-                foreach (var controller in hud.GetComponentsInChildren<MultiLanguageTMPControler>(true))
-                { controller.LanguageGroupConfig = bindings.LanguageGroups; controller.LanguageTypeService = bindings.Language; }
-                foreach (var sound in hud.GetComponentsInChildren<WorldButtonSound>(true)) sound.Post = bindings.PlaySound;
+                BindLanguageAndSound(hud, bindings);
                 hud.transform.SetParent(parent, false);
                 hud.SetActive(owner.activeSelf);
             }
             catch { DisposeHud(); throw; }
             finally { Object.Destroy(inactive); }
+        }
+
+        private static void BindLanguageAndSound(GameObject instance, MainlineMiniMapHudBindings bindings)
+        {
+            foreach (var text in instance.GetComponentsInChildren<MultiLanguageText>(true))
+            {
+                text.GetComponent<TMPro.TMP_Text>().font = bindings.Fonts.GetMultiLanguageFontAsset().FontAsset;
+                text.BindLanguageServices(bindings.LanguageUI, bindings.Language);
+                text.LocalizationTextService = bindings.Text;
+                text.MultiLanguageFontService = bindings.Fonts;
+            }
+            foreach (var controller in instance.GetComponentsInChildren<MultiLanguageTMPControler>(true))
+            {
+                controller.LanguageGroupConfig = bindings.LanguageGroups;
+                controller.LanguageTypeService = bindings.Language;
+            }
+            foreach (var sound in instance.GetComponentsInChildren<WorldButtonSound>(true))
+                sound.Post = bindings.PlaySound;
+            foreach (var sound in instance.GetComponentsInChildren<MiniMapPanelClickSound>(true))
+                sound.Post = bindings.PlaySound;
         }
 
         private void DisposeHud()

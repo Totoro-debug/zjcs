@@ -167,6 +167,20 @@ namespace Zjcs.Editor.Map13MiniMap
         private static void Observe(string message,string trace,LogType kind){if(kind==LogType.Error||kind==LogType.Exception||kind==LogType.Assert)errors++;}
         private static void Mode(PlayModeStateChange mode){if(mode==PlayModeStateChange.EnteredPlayMode){routine=Verify();EditorApplication.update+=Advance;}}
         private static void Advance(){try{if(routine.MoveNext())return;Require(errors==0,"Native root runtime errors: "+errors);SessionState.EraseBool(Key);EditorApplication.update-=Advance;EditorApplication.Exit(0);}catch(Exception e){Debug.LogException(e);SessionState.EraseBool(Key);EditorApplication.update-=Advance;EditorApplication.Exit(1);}}
+        private static Dictionary<string, GameObject> LoadRegionalPrefabs(int map)
+        {
+            var catalog = new SerializedObject(Resources.Load<ScriptableObject>($"Map{map}/Native/mini-map-regions"));
+            var entries = catalog.FindProperty("Regions");
+            var prefabs = new Dictionary<string, GameObject>(entries.arraySize);
+            for (int i = 0; i < entries.arraySize; i++)
+            {
+                var entry = entries.GetArrayElementAtIndex(i);
+                prefabs.Add(entry.FindPropertyRelative("OriginalGuid").stringValue,
+                    (GameObject)entry.FindPropertyRelative("Prefab").objectReferenceValue);
+            }
+            return prefabs;
+        }
+
         private static IEnumerator Verify()
         {
             if (Environment.GetCommandLineArgs().Contains("-verify-shared-injection-only"))
@@ -211,7 +225,7 @@ namespace Zjcs.Editor.Map13MiniMap
             var centerInfo=lite.AreaInfos[description.Regions[38].Areas[0]];var center=new Pos2d(centerInfo.TotalPos.X/centerInfo.TotalCount,centerInfo.TotalPos.Y/centerInfo.TotalCount);mask.Position=center;
             var bits=new MapGroundGridBoolData(input.height,input.width);for(int y=center.Y-4;y<=center.Y+4;y++)for(int x=center.X-4;x<=center.X+4;x++)bits.SetPosValue(x,y,true);mask.Agent.Init(bits);
             var state=host.AddComponent<MainlineMiniMapRootStateFixture>();state.Mask=mask;state.Current=16;var queries=new Queries();state.ManagerQueries=queries;state.Area=queries;state.GroundInput=queries;
-            state.RegionalPrefabs=new Dictionary<string,GameObject>();var catalog=new SerializedObject(AssetDatabase.LoadAssetAtPath<ScriptableObject>("Assets/Official/World/Map/13/NativeMiniMapCurrent/Resources/Map13/Native/mini-map-regions.asset"));var entries=catalog.FindProperty("Regions");for(int i=0;i<entries.arraySize;i++){var entry=entries.GetArrayElementAtIndex(i);state.RegionalPrefabs.Add(entry.FindPropertyRelative("OriginalGuid").stringValue,(GameObject)entry.FindPropertyRelative("Prefab").objectReferenceValue);}
+            state.RegionalPrefabs=LoadRegionalPrefabs(13);
             var grid=host.AddComponent<MyGridTransform>();grid.Component=new GridData{Position=center,Lite=lite};var characters=new Characters{MyGridTransform=grid};var data=new Data();var services=new Services();
             var worldData=VerifyWorldData();
             var sharedMaps=VerifySharedMaps();while(sharedMaps.MoveNext())yield return sharedMaps.Current;
@@ -263,7 +277,7 @@ namespace Zjcs.Editor.Map13MiniMap
             var hudRoot=Object.FindObjectOfType<MainlineNativeMiniMapRoot>();
             var liveAgent=(MainlineMiniMapVisibilityAgent)hudRoot.VisibilityAgent;Require(ReferenceEquals(liveAgent.Component,liveVisibility.Component),"World and minimap share one official visibility component");
             var liveTest=VerifyLiveVisibility(hudRoot,liveVisibility,liveAgent,visibility,bodies,description,center);while(liveTest.MoveNext())yield return liveTest.Current;
-            var hudTest=VerifyHud(hudModule,hudRoot,state,labels,(GridData)grid.Component,queries,characters);while(hudTest.MoveNext())yield return hudTest.Current;
+            var hudTest=VerifyHud(hudModule,hudRoot,state,labels,(GridData)grid.Component,queries,characters,bindings);while(hudTest.MoveNext())yield return hudTest.Current;
             hudModule.Dispose();yield return null;Require(characters.Subscribers==0,"Current-map native HUD instance cleanup");liveVisibility.MovePlayer(center);liveVisibility.Dispose();bindings.Visibility=null;Object.Destroy(nonmaskInstance);bindings.NonMaskableManager=null;state.Current=16;
             // A second actual map uses the same factory and its own original
             // geometry/settings. Its unresolved local response policy stays pending.

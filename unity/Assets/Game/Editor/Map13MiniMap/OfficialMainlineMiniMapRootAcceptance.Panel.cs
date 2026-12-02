@@ -9,13 +9,19 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using UnityEngine.Rendering.Universal;
+using Zjcs.Offline.Progression;
+using Zjcs.Offline.World;
 using Zjcs.Official.ProfessionUI;
 using Zjcs.Official.StoryPlayables;
+using Zjcs.Official.World;
+using Zjcs.Official.World.Map13GridVisibility;
 using Zjcs.Official.World.Map13MiniMap;
 using Zjcs.Official.World.Map13MiniMapWindows;
 using Zjcs.Official.World.NativeLabelUI;
 using Zjcs.Offline.World.MainlineMiniMap;
+using Zjcs.Official.World.NativeTerrain.Common;
 using Object=UnityEngine.Object;
+using Map13LabelData=Zjcs.Official.World.NativeMap13Labels.Map13LabelData;
 using Pos2d=Zjcs.Official.World.NativeTerrain.Common.Pos2d;
 using PopupWindow=Zjcs.Official.World.Map13MiniMapWindows.PopupWindow;
 
@@ -29,18 +35,15 @@ namespace Zjcs.Editor.Map13MiniMap
         {
             internal MiniMapPanelResources Catalog;internal MainlineMiniMap Owner;internal GameObject Hud;
             internal int Hides,Shows,Closes;
+            internal long Tick=TimeSpan.TicksPerSecond;
             public override int CurrentMapClassId=>13;
             public override MiniMapPanelMapInfo[] GetAllMapInfos()=>Catalog.Maps;
             public override MiniMapPanelMapInfo GetMapInfo(int map)=>Catalog.Maps.Single(r=>r.ClassId==map);
-            // Only the current map is visited in this fixture. This does not
-            // choose the pending production policy for foreign-map entities.
-            public override bool IsWorldMapVisited(int map)=>map==13;
-            public override long GetTick()=>DateTime.UtcNow.Ticks;
-            public override double CalcElapsedSecond(long tick)=>(DateTime.UtcNow.Ticks-tick)/(double)TimeSpan.TicksPerSecond;
+            public override bool IsWorldMapVisited(int map)=>map is 11 or 12 or 13;
+            public override long GetTick()=>Tick;
+            public override double CalcElapsedSecond(long tick)=>(Tick-tick)/(double)TimeSpan.TicksPerSecond;
             public override void HideWorldUI(){Hides++;Hud.SetActive(false);}
-            public override void ShowWorldUI(){Shows++;Hud.SetActive(true);}
-            public override void InstantiateMiniMapAsync(string path,Transform parent,Action<MainlineMiniMapRoot> callback)=>throw new NotSupportedException("Foreign-map requests are outside this fixture");
-            public override void ReleaseMiniMap(MainlineMiniMapRoot map)=>throw new NotSupportedException();
+            public override void ShowWorldUI(){Shows++;if(Hud)Hud.SetActive(true);}
             public override IMiniMapDescriptionAssetLease<Sprite> LoadSprite(string path)=>new PanelLease(Catalog.Icons[path]);
             public override void CloseWindow(GameObject window){Closes++;Owner.CloseFullScreen();}
             public override void CloseLastWindow()=>CloseWindow(null);
@@ -145,7 +148,7 @@ namespace Zjcs.Editor.Map13MiniMap
             public void ClearAllCharacterPortraitPersistenceData()=>throw new NotSupportedException();
         }
         private static IEnumerator VerifyPanel(MainlineMiniMap module,MainlineNativeMiniMapRoot root,MainlineMiniMapRootStateFixture source,DescriptionLabels labels,GridData grid,IMiniMapCharacterManager characters,
-            MainlineMiniMapHudBindings ui,Canvas canvas,Camera camera,RenderTexture target,MiniMapHudSimulatedMouse mouse,EventSystem events)
+            MainlineMiniMapHudBindings ui,Canvas canvas,Camera camera,RenderTexture target,MiniMapHudSimulatedMouse mouse,EventSystem events,MainlineMiniMapBindings current)
         {
             const string native="Assets/Official/World/Shared/NativeMiniMapPanelCurrent/";
             if(Screen.width!=720||Screen.height!=1280)
@@ -167,6 +170,38 @@ namespace Zjcs.Editor.Map13MiniMap
             var state=new PanelState{Catalog=catalog,Owner=module,Hud=hud};var player=new PanelPlayer();
             var filters=new PanelFilters{Catalog=catalog,Labels=labels,UI=ui};
             var bindings=new MainlineMiniMapPanelBindings{State=state,Direction=new PanelDirection{State=state,Grid=grid,Manager=characters},UI=ui,Filters=filters,FilterState=filters,Player=player,Portraits=player,Windows=state};
+            var previewSource=source.gameObject.AddComponent<MainlineMiniMapRootStateFixture>();
+            previewSource.BoundMap=12;
+            previewSource.Current=13;
+            previewSource.Mask=source.Mask;
+            previewSource.ManagerQueries=source.ManagerQueries;
+            previewSource.Queries=source.Queries;
+            Require(current.WorldData.TryGetMapLiteData(12,out var previewGeometry),"Actual Map12 geometry for the foreign tab");
+            var previewRegions=current.WorldData.GetMapRegionDict(12);
+            previewSource.BoundRegionCount=previewRegions.Count;
+            previewSource.RegionalPrefabs=LoadRegionalPrefabs(12);
+            var previewDefinition=JsonUtility.FromJson<OfficialMapDefinition>(
+                AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/Official/World/Map/12/map12.json").text);
+            previewSource.LabelOverride=new TimedLabelInputs(labels,new Map13LabelData
+            {
+                mapClassId=12,regions=previewRegions.Values.Select(region=>region.LabelInfo).ToArray(),
+                maxProgress=previewDefinition.MaxRegionProgress.OrderBy(region=>region.Region).Select(region=>region.Value).ToArray()
+            });
+            var previewPlayer=new OfflinePlayerProgress();
+            bindings.GetVisitedMapRegionTime=map=>new OfflineCharacterRankRegionTime(previewDefinition,()=>previewPlayer,()=>DateTime.Now);
+            var previewData=new Data{ExpectedMap=12};
+            int failedMounts=0;
+            bindings.VisitedMapData=previewData;
+            bindings.GetVisitedMapState=map=>
+            {
+                if (map==11)
+                {
+                    failedMounts++;
+                    throw new InvalidDataException("Simulated unavailable visited map");
+                }
+                Require(map==12,"Native panel requests the selected original map");
+                return previewSource;
+            };
             // The original shared renderer is an URP overlay camera. World UI
             // uses an overlay canvas above the world-camera stack.
             var renderCamera=new GameObject("OriginalMinimapStackFixture",typeof(Camera)).GetComponent<Camera>();renderCamera.tag="MainCamera";renderCamera.orthographic=true;renderCamera.cullingMask=0;renderCamera.clearFlags=CameraClearFlags.SolidColor;renderCamera.backgroundColor=Color.black;
@@ -175,7 +210,7 @@ namespace Zjcs.Editor.Map13MiniMap
             baseData.cameraStack.Add(root.NonMaskableManager.NonMaskableCamera);
             module.OpenFullScreen(prefab,canvas.transform,bindings);for(int i=0;i<12;i++)yield return null;
             var panel=canvas.GetComponentInChildren<MiniMapFullScreenPanel>();
-            Require(panel&&panel.CurrentMapClassId==13&&panel.ScrollRect.totalCount==1&&!hud.activeSelf&&state.Hides==1,"Public module opens original window and enumerates visited maps in the original group");
+            Require(panel&&panel.CurrentMapClassId==13&&panel.ScrollRect.totalCount==3&&!hud.activeSelf&&state.Hides==1,"Public module opens original window and enumerates visited maps in the original group");
             Require(panel.GetComponent<Zjcs.Official.World.Map13MiniMapWindows.PopupWindow>().State==Zjcs.Official.World.Map13MiniMapWindows.PopupWindow.EState.Show,"Public module uses original popup Show lifecycle");
             Require(grid.Receivers.Count==1,"Original fullscreen player guider replaces hidden HUD subscription");
             var captureFrame=CapturePanelFrame(target,"native-minimap-panel-open.png");while(captureFrame.MoveNext())yield return captureFrame.Current;
@@ -200,9 +235,49 @@ namespace Zjcs.Editor.Map13MiniMap
             int writes=filters.Writes;click=ClickHud(HudField<Button>(filter,"mButton"),mouse,events,camera);while(click.MoveNext())yield return click.Current;
             Require(filters.Writes==writes+1,"Original filter selection reaches local persistence port");
             captureFrame=CapturePanelFrame(target,"native-minimap-fullscreen.png");while(captureFrame.MoveNext())yield return captureFrame.Current;
+            // Drive the original tab button events with a deterministic cooldown clock.
+            var tabs=panel.ScrollRect.GetComponentsInChildren<MiniMapSwitchTabItem>().ToArray();
+            Require(tabs.Length==3,"Visible original tab controls for Maps 11, 12 and 13");
+            void ClickTab(int index)
+            {
+                state.Tick+=TimeSpan.TicksPerSecond;
+                tabs[index].Button.onClick.Invoke();
+            }
+            ClickTab(0);
+            Require(failedMounts==1&&root.IsFullScreen&&panel.CurrentMapClassId==13,"Failed Map11 leaves the current original selection and root visible");
+            var cells=new MapGroundGridBoolData(previewGeometry.MapGroundSize.Y,previewGeometry.MapGroundSize.X);
+            for(int y=0;y<previewGeometry.MapGroundSize.Y;y++)
+                for(int x=0;x<previewGeometry.MapGroundSize.X;x++)
+                    cells.SetPosValue(x,y,true);
+            var savedVisibility=GridVisibilityCompressUtils.DoMyZip(cells);
+            MainlineNativeMiniMapRoot visited=null;
+            IEnumerator OpenMap12()
+            {
+                int requests=previewData.Requests;
+                ClickTab(1);
+                visited=Object.FindObjectsOfType<MainlineNativeMiniMapRoot>().Single(map=>map.MapClassId==12);
+                Require(visited.IsFullScreen&&!root.gameObject.activeSelf&&panel.CurrentMapClassId==12,"Original panel displays the requested foreign root");
+                for(int i=0;i<8&&previewData.Requests==requests;i++)yield return null;
+                Require(previewData.Requests==requests+1,"The foreign root requests its own saved data after initialization");
+                previewData.Pending.Complete(new PlayerOfflineMiniMapDataResponse
+                {
+                    MapClassId=12,GridVisibilityByte=savedVisibility,
+                    ActiveRegions=new List<int>(),
+                    LiteEntityDataDict=new Dictionary<int,PlayerOfflineMiniMapLiteEntityData>(),
+                    ActiveableEntDataDict=new Dictionary<MapWorldActiveableEntityType,List<int>>()
+                },0);
+                Require(visited.GetComponent<OfflineMiniMap>().HaveDataShow.State,"Original foreign map renders its local response");
+            }
+            var openMap12=OpenMap12();while(openMap12.MoveNext())yield return openMap12.Current;
+            for(int i=0;i<8;i++)yield return null;
+            captureFrame=CapturePanelFrame(target,"native-minimap-visited-map12.png");while(captureFrame.MoveNext())yield return captureFrame.Current;
+            ClickTab(2);
+            yield return null;
+            Require(!visited&&root.IsFullScreen&&panel.CurrentMapClassId==13,"Switching back restores the active root and releases the visited instance");
+            openMap12=OpenMap12();while(openMap12.MoveNext())yield return openMap12.Current;
             var close=panel.GetComponentsInChildren<MiniMapPanelCloseWindowBtn>(true).First(c=>c.gameObject.activeInHierarchy).myButton;
             click=ClickHud(close,mouse,events,camera);while(click.MoveNext())yield return click.Current;yield return null;
-            Require(!panel&&hud.activeSelf&&state.Shows==1&&state.Closes==1&&filters.Hooks.Count==0&&grid.Receivers.Count==1,"Simulated original close restores HUD and releases fullscreen subscriptions");
+            Require(!panel&&!visited&&previewData.Requests==2&&root.gameObject.activeSelf&&!root.IsFullScreen&&hud.activeSelf&&state.Shows==1&&state.Closes==1&&filters.Hooks.Count==0&&grid.Receivers.Count==1,"Simulated original close from a foreign map releases both fullscreen subscriptions and the offline root");
             module.OpenFullScreen(prefab,canvas.transform,bindings);for(int i=0;i<4;i++)yield return null;
             module.CloseFullScreen();yield return null;Require(filters.Hooks.Count==0&&state.Shows==2,"Same public module reopens and owns the fullscreen lifecycle");
             baseData.cameraStack.Clear();canvas.renderMode=RenderMode.ScreenSpaceCamera;canvas.worldCamera=camera;camera.enabled=true;camera.tag="MainCamera";Object.Destroy(renderCamera.gameObject);

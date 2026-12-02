@@ -24,6 +24,12 @@ namespace Zjcs.Editor.Map13MiniMap
         private sealed class TimedLabelInputs : IMap13LabelServices, IMap13LabelPlayer
         {
             private readonly DescriptionLabels original;
+            public TimedLabelInputs(DescriptionLabels original, Map13LabelData data)
+            {
+                this.original = original;
+                Data = data;
+            }
+
             public TimedLabelInputs(DescriptionLabels original, OfficialMapDefinition map)
             {
                 this.original = original;

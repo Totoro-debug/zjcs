@@ -91,7 +91,7 @@ namespace Zjcs.Editor.Map13MiniMap
             mouse.Down=true;mouse.Held=true;int frame=Time.frameCount;while(Time.frameCount<frame+2)yield return null;
             mouse.Down=false;mouse.Held=false;mouse.Up=true;frame=Time.frameCount;while(Time.frameCount<frame+2)yield return null;mouse.Up=false;yield return null;
         }
-        private static IEnumerator VerifyHud(MainlineMiniMap module,MainlineNativeMiniMapRoot root,MainlineMiniMapRootStateFixture state,DescriptionLabels labels,GridData grid,Queries queries,IMiniMapCharacterManager characters)
+        private static IEnumerator VerifyHud(MainlineMiniMap module,MainlineNativeMiniMapRoot root,MainlineMiniMapRootStateFixture state,DescriptionLabels labels,GridData grid,Queries queries,IMiniMapCharacterManager characters,MainlineMiniMapBindings current)
         {
             const string native="Assets/Official/World/Shared/NativeMiniMapHudCurrent/";
             var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(native+"Resources/World/Native/mini-map-hud.prefab");Require(prefab,"Complete original shared HUD");
@@ -136,7 +136,7 @@ namespace Zjcs.Editor.Map13MiniMap
             int terrainPixels=0;for(int y=(int)center.y-70;y<(int)center.y+70;y++)for(int x=(int)center.x-70;x<(int)center.x+70;x++){var pixel=image.GetPixel(x,y);if(pixel.g>pixel.r*1.15f&&pixel.g>pixel.b*1.15f)terrainPixels++;}
             Require(terrainPixels>200,"Original circular HUD visibly draws regional terrain through its material and UVs");Object.Destroy(image);
             module.SetActive(false);Require(grid.Receivers.Count==0&&!small.gameObject.activeInHierarchy,"Public module disable hides HUD and releases grid receiver");module.SetActive(true);for(int i=0;i<3;i++)yield return null;Require(grid.Receivers.Count==1&&small.gameObject.activeInHierarchy,"Public module re-enable restores one HUD receiver");
-            var fullscreen=VerifyPanel(module,root,state,labels,grid,characters,hudBindings,c,camera,target,mouse,events);while(fullscreen.MoveNext())yield return fullscreen.Current;
+            var fullscreen=VerifyPanel(module,root,state,labels,grid,characters,hudBindings,c,camera,target,mouse,events,current);while(fullscreen.MoveNext())yield return fullscreen.Current;
             module.Dispose();yield return null;Require(!small&&grid.Receivers.Count==0&&hudState.Subscribers==0,"Public module destruction owns HUD and releases all local subscriptions");
             Object.Destroy(input);Object.Destroy(canvas);
             queries.RegionAt=null;Object.Destroy(camera.gameObject);Object.Destroy(target);fonts.Dispose();texts.Dispose();ui.Dispose();

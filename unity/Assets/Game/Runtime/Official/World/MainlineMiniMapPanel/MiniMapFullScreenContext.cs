@@ -26,8 +26,6 @@ namespace Zjcs.Official.World.Map13MiniMap
         public abstract double CalcElapsedSecond(long tick);
         public abstract void HideWorldUI();
         public abstract void ShowWorldUI();
-        public abstract void InstantiateMiniMapAsync(string path, Transform parent, Action<MainlineMiniMapRoot> callback);
-        public abstract void ReleaseMiniMap(MainlineMiniMapRoot map);
         public abstract IMiniMapDescriptionAssetLease<Sprite> LoadSprite(string path);
         public abstract void CloseWindow(GameObject window);
         public abstract void CloseLastWindow();
