@@ -168,6 +168,8 @@
 
 [Common 图标与龙之国特效材质](current-common-and-map14-materials-source-manifest.json)按当前完整字段及实际依赖绑定；生成材质的本地名称须同时对应历史原生对象记录和生成配置，不能仅凭名称猜测。相同内容保留原字节，属性变化沿用现有材质容器替换。
 
+[依赖路径补充绑定](current-recovered-texture-path-materials-source-manifest.json)覆盖恢复既有纹理路径后的材质替换，继续核对完整载荷、实际引用及纹理内容；未处理的依赖单独保留，不将路径检索遗漏当成官方资源缺失。
+
 [既有原生模块着色器的当前绑定](current-installed-native-shaders-source-manifest.json)使用当前完整 Windows 转换结果，保留加载名称、元数据及已有关键词程序域；程序域变化的条目须连同编译过滤配置更新。伙伴立绘的[材质参数与着色器引用](current-partner-portrait-materials-source-manifest.json)单独绑定当前官方字段，不扩展到未使用的资源。
 
 [地图 GLSL 源码文本](official-map/current-map-shader-source-texts-source-manifest.json)按当前着色器对象、通道及关键词绑定已有文件，仅替换既有文本。保留本地文件名和元数据，实际程序通道及编号以清单中的当前映射为准；跨通道位置调整时，只有完整源码和关键词唯一匹配当前程序才绑定该对应关系。Windows 着色器及编译过滤配置继续沿各自清单维护。
