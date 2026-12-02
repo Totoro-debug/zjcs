@@ -188,6 +188,8 @@
 
 [字体实际材质身份](current-font-owned-material-identities-source-manifest.json)沿当前动态字体对象的原始引用恢复，区分同名静态与动态材质；字体、材质及原始图集的完整对象字节分别核对。相同字段与本地图集依赖的[材质绑定](current-font-owned-materials-source-manifest.json)沿用原字节，冷启动缓存等派生状态另行处理。
 
+[同名内容一致的已有原生纹理](current-unanimous-texture-contents-source-manifest.json)核对所有同名当前对象的完整转换字段、全部 mip 字节和实际 APK／云端输入，沿用匹配的本地载荷与元数据；来源分组保留，不虚构唯一历史对象映射，打包图集别名按实际引用另行定位。
+
 [补充地牢 Sprite](current-additional-dungeon-sprites-source-manifest.json)按当前原生名称、完整渲染键和实际 SpriteAtlas 条目迁移，复用对应 PNG 图集，保留路径、GUID、对象编号及序列化／顶点通道布局。
 
 [地牢既有 Sprite 的 PNG 图集](current-dungeon-sprite-pngs-source-manifest.json)沿当前 SpriteAtlas 的实际渲染条目替换完整像素；保留 RGBA PNG、尺寸、单层 mip、导入器字节及 GUID，Sprite 载荷分别维护。

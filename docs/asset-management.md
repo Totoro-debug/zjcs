@@ -67,7 +67,7 @@ APK 内置资源与在线更新资源分别使用对应的程序集解析；在�
 
 区域光照等派生网格按[原生输入与历史生成凭据](../assets/reference/official-map/current-region-light-meshes-source-manifest.json)绑定当前来源；生成输入完全相同时沿用原输出，保留加载名称及元数据，不因资源包重排重新生成相同网格。
 
-界面、伙伴与家园等既有原生纹理按[补充纹理来源](../assets/reference/current-existing-native-textures-source-manifest.json)维护历史安装身份与当前完整 mip 载荷，保留相同格式下的 GUID 和本地对象编号；精灵、材质及派生字形图集分别维护来源。
+界面、伙伴与家园等既有原生纹理按[补充纹理来源](../assets/reference/current-existing-native-textures-source-manifest.json)维护历史安装身份与当前完整 mip 载荷，保留相同格式下的 GUID 和本地对象编号；精灵、材质及派生字形图集分别维护来源。非自动命名的纹理在[所有同名当前对象的完整内容一致](../assets/reference/current-unanimous-texture-contents-source-manifest.json)时可沿用原载荷，分组记录实际来源；图集别名仍须核对真实引用。
 
 战斗状态、格子实体与角色特效等目录的既有纹理另见[转换载荷绑定](../assets/reference/current-additional-native-textures-source-manifest.json)，沿历史转换与安装输出的同一内容身份恢复来源。
 
