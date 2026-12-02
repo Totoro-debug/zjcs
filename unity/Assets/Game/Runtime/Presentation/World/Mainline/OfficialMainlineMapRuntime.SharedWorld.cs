@@ -88,7 +88,7 @@ namespace Zjcs.Presentation.World
                     return new MainlineSharedEntityState(entity.EntityClassId, state.State, grid.X, grid.Y);
                 });
             if (mainlineSharedState != null)
-                mainlineSharedState.Publish(states, regions.regionPoints, OriginalRegionStatus,
+                mainlineSharedState.Publish(progressionSave.Save, states, regions.regionPoints, OriginalRegionStatus,
                     navigation.currentGrid.X, navigation.currentGrid.Y);
         }
 

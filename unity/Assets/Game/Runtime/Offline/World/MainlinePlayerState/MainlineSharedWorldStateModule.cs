@@ -14,7 +14,6 @@ namespace Zjcs.Offline.World.MainlinePlayerState
     public sealed class MainlineSharedWorldStateModule
     {
         private readonly MainlineSharedWorld world;
-        private readonly OfflineMainlineSave save;
         private readonly int mapClassId;
         private object player;
 
@@ -23,7 +22,7 @@ namespace Zjcs.Offline.World.MainlinePlayerState
             Func<int, IReadOnlyDictionary<int, int>> readRegionPoints)
         {
             this.world = world ?? throw new ArgumentNullException(nameof(world));
-            this.save = save ?? throw new ArgumentNullException(nameof(save));
+            if (save == null) throw new ArgumentNullException(nameof(save));
             if (mapClassId <= 0) throw new ArgumentOutOfRangeException(nameof(mapClassId));
             if (playerId <= 0) throw new ArgumentOutOfRangeException(nameof(playerId));
             if (readRegionPoints == null) throw new ArgumentNullException(nameof(readRegionPoints));
@@ -44,11 +43,12 @@ namespace Zjcs.Offline.World.MainlinePlayerState
         /// fixed: activations, raw region progress, entity state, original
         /// prepare/remove/add/status transitions, then character position.
         /// </summary>
-        public void Publish(IReadOnlyDictionary<int, MainlineSharedEntityState> states,
+        public void Publish(OfflineMainlineSave save, IReadOnlyDictionary<int, MainlineSharedEntityState> states,
             IReadOnlyDictionary<int, int> rawRegionPoints, Func<int, int> regionStatus,
             int characterX, int characterY)
         {
             EnsurePlayer();
+            if (save == null) throw new ArgumentNullException(nameof(save));
             if (states == null) throw new ArgumentNullException(nameof(states));
             if (rawRegionPoints == null) throw new ArgumentNullException(nameof(rawRegionPoints));
             if (regionStatus == null) throw new ArgumentNullException(nameof(regionStatus));

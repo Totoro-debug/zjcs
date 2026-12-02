@@ -637,11 +637,14 @@ namespace Zjcs.Editor.Map13Mainline
             Call(runtime,"RefreshEntityActivity");Call(runtime,"SaveLocalProgress");
             Require(progress.Save.World.Maps.Single(m=>m.MapClassId==MapId).Regions.Single(r=>r.Region==goddess.Region).Progress==10000,
                 "Goddess record fixture did not complete the real raw region points.");
+            var saveBeforeActivation=progress.Save;
             Require(progress.RecordGoddessActivated(MapId,goddess.Region,"activation-fixture:goddess").Status==ProgressionResultStatus.Applied,
                 "Could not persist the explicit goddess activation record.");
             foreach(var witch in witches)
                 Require(progress.RecordWitchActivated(MapId,witch.Id,"activation-fixture:witch:"+witch.Id).Status==ProgressionResultStatus.Applied,
                     "Could not persist the explicit witch activation record.");
+            Require(!ReferenceEquals(saveBeforeActivation,progress.Save),
+                "Local activation writes must replace the profile snapshot before publication.");
             Call(runtime,"RefreshEntityActivity");
             object Get(object owner,string name)=>NativeMap14SharedPrefabs.Get(owner,name);
             var data=(IDictionary)Get(player,"ActiveableEntityDataDict");
@@ -696,7 +699,8 @@ namespace Zjcs.Editor.Map13Mainline
                 finally { pathField.SetValue(runtime,originalPath); }
                 Require(rejected&&beforeEvents==0&&afterEvents==0&&componentEvents==0,"Failed map write published an activation event.");
                 Call(runtime,"SaveLocalProgress");
-                Require(beforeEvents==3&&afterEvents==3&&componentEvents==expectedComponentEvents,"Each new local activation must publish exactly one original event.");
+                Require(beforeEvents==3&&afterEvents==3&&componentEvents==expectedComponentEvents,
+                    $"Expected three pre-events, three post-events and {expectedComponentEvents} component events. Received {beforeEvents}, {afterEvents} and {componentEvents}.");
                 Call(runtime,"SaveLocalProgress");
                 Require(beforeEvents==3&&afterEvents==3&&componentEvents==expectedComponentEvents,"Unchanged save repeated original activation events.");
                 Require(preSnapshots.All(pair=>pair.Key.Cast<int>().SequenceEqual(pair.Value)),
