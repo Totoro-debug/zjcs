@@ -1,0 +1,132 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "generator": {
+    "path": "scripts/bind_current_existing_mesh_payloads.py",
+    "sha256": "7c1ebf4f57bcc4ba95386be0a90278e4571250e6a99ed649ecf4b37fc67c17ae"
+  },
+  "inputs": [
+    {
+      "path": ".tools/source-packages/current/native-conversion/source-manifest.json",
+      "sha256": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76"
+    },
+    {
+      "path": "assets/reference/daily-challenges/activity-rt-prefab-source-manifest.json",
+      "sha256": "951e96789782e989a3e3ba1459c1d309397ad3cb4f2fca8f224234dcede1bd64"
+    },
+    {
+      "path": "assets/reference/demon-result-native-source-manifest.json",
+      "sha256": "ec1c93124b735bd8bf54905a35f5b41a6652e88d63b06ac19691c892494eaf04"
+    },
+    {
+      "path": "scripts/current_native_apk.py",
+      "sha256": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447"
+    },
+    {
+      "path": "scripts/official_apk.py",
+      "sha256": "4525f07b1ff359fc52d7c33005833985e4210877bb41219ef03314fcf39571fb"
+    },
+    {
+      "path": "scripts/official_source.py",
+      "sha256": "4a717ec4d7a868ed9525f078f70dec1b7bdee700f1fd43361cf6d8347b419e53"
+    },
+    {
+      "path": "scripts/refresh_current_weapon_meshes.py",
+      "sha256": "9a5ba7eaf235aac80ac0bd35623fe18bcc287ee803880e5d209837372ec300be"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Combat/DemonResultRtPrefab/Resources/Combat/DemonResultRtPrefab/Payload/Prefabs/Appearance/Monster/3803/Skeleton Prefab Mesh _MonsterModel_3803_RT_.asset",
+      "sha256": "5be211ac4d589755b6a70e7147c1dcb0828d1f1946b87ea4b9caba8fbdec2c1a",
+      "meta_sha256": "cb841bfdd840e13db79302277086c9cb91e13b55109f567bbb6398692a7e0aaa",
+      "local_file_id": 4300000,
+      "historical": [
+        {
+          "receipt": "assets/reference/demon-result-native-source-manifest.json",
+          "section": "inputs",
+          "sha256": "5be211ac4d589755b6a70e7147c1dcb0828d1f1946b87ea4b9caba8fbdec2c1a"
+        }
+      ],
+      "current": {
+        "cab": "cab-4dc121dab32b8ae0b3ec56ee19552d0a",
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_appearance_monster_3803.bundle",
+          "bundle_hash": "1a4b77d1d13b89c54bf46b23d05e43d8",
+          "path_id": "-4923905032124112730",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/1a4b77d1d13b89c54bf46b23d05e43d8.bundle",
+          "raw_size": 102933,
+          "raw_sha256": "0a09447d6f9448129407cf90501a21033da44d62974ab8b9a862d8db79b33a13"
+        },
+        "object_sha256": "5340adaac9cc74beb2f90f7752217b8eae8f85e0ec72c5cce3a5fc6bcb720c4d"
+      },
+      "format": "Existing Unity Mesh class 43 serialization and every native field retained"
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/ActivityRtPrefab/Resources/DailyChallenges/ActivityRtPrefab/Payload/Effect/models/Plane01.asset",
+      "sha256": "61fbad5ef8b1015676eaf5d0d747b0ccdd22d7be97d54fa462e0ea515b77d9bc",
+      "meta_sha256": "57bbdfe90cb5b61d8f091ead08854ccdf9057abb378c31e268a5b1e7facd0cc8",
+      "local_file_id": 4300000,
+      "historical": [
+        {
+          "receipt": "assets/reference/daily-challenges/activity-rt-prefab-source-manifest.json",
+          "section": "outputs",
+          "sha256": "61fbad5ef8b1015676eaf5d0d747b0ccdd22d7be97d54fa462e0ea515b77d9bc"
+        }
+      ],
+      "current": {
+        "cab": "cab-aea353584f0497ade2148105c63849b5",
+        "source": {
+          "bundle": "defaultpackage_share_a5a6025f3f65b6fdbb82919af92ec071.bundle",
+          "bundle_hash": "26707f9e8bf9ee0a6fd299c2646141e5",
+          "path_id": "3405415219815800369",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/26707f9e8bf9ee0a6fd299c2646141e5.bundle",
+          "raw_size": 860,
+          "raw_sha256": "e284a159c426c9782e920edecbb4c13b444485519f679c2320381cf5ebac7ed0"
+        },
+        "object_sha256": "97629539fef74030548d4a1b7268d200a725c5798045a273cbb25084efa960d6"
+      },
+      "format": "Existing Unity Mesh class 43 serialization and every native field retained"
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/ActivityRtPrefab/Resources/DailyChallenges/ActivityRtPrefab/Payload/Prefabs/Appearance/Monster/3706/Skeleton Prefab Mesh _MonsterModel_3706_RT_.asset",
+      "sha256": "f93a47a92ca3395f4e6a8d187d25366f0b4c6d05f241bac35975bb3dcdda6403",
+      "meta_sha256": "a66721df00f58ae02e6b728c3fc88071514c93eba5b218d273452c9c94f18031",
+      "local_file_id": 4300000,
+      "historical": [
+        {
+          "receipt": "assets/reference/daily-challenges/activity-rt-prefab-source-manifest.json",
+          "section": "outputs",
+          "sha256": "f93a47a92ca3395f4e6a8d187d25366f0b4c6d05f241bac35975bb3dcdda6403"
+        }
+      ],
+      "current": {
+        "cab": "cab-df15fa7268dbc923172d317b943b3b0a",
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_appearance_monster_3706.bundle",
+          "bundle_hash": "1f522797dbbf85f98c24199cb02119eb",
+          "path_id": "-6571080276055260808",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/1f522797dbbf85f98c24199cb02119eb.bundle",
+          "raw_size": 141187,
+          "raw_sha256": "1e40571c758a20d9c0b6e5e388f95f54cced198f0d651451f2932531866e29b9"
+        },
+        "object_sha256": "48357e629e764a600d505ec60d84596850107743725dad51064300dbe953b86f"
+      },
+      "format": "Existing Unity Mesh class 43 serialization and every native field retained"
+    }
+  ],
+  "operation": "Bind only existing, historically recorded standalone Mesh payloads whose complete native fields equal a verified current official object. Binary buffers and float32 values are compared in full; YAML null is equivalent only to a proven zero-length native bone, packed or collision buffer. External object references and streamed data are excluded. Equal content is retained with its existing local ID, GUID and bytes; no runtime validation is required. This does not certify consumer prefab identities, generated meshes, changed meshes or the incomplete global exporter. No unused assets are converted or installed."
+}

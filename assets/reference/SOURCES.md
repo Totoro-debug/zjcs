@@ -106,6 +106,8 @@
 
 [其他既有独立网格载荷](current-existing-mesh-payloads-source-manifest.json)按当前官方对象的完整字段绑定，核对全部二进制缓冲和浮点值，并排除外部对象引用与流数据。内容相同则保留已有文件、GUID 和本地编号；该凭据只确认载荷来源，不推断历史对象编号或消费者关系，生成网格及变化网格另行处理。
 
+[空缓冲网格的补充绑定](current-empty-buffer-meshes-source-manifest.json)仅在当前原生骨骼、压缩或碰撞缓冲长度确为零时，将历史 YAML 的 `null` 视为等价空值；其他字段仍完整比较，安装文件及格式保留。
+
 [区域光照生成网格](official-map/current-region-light-meshes-source-manifest.json)从当前预制体的实际层级定位 Light2D，核对形状与衰减等完整灯光字段，并重建历史网格输入哈希。生成输入与既有输出均相同则沿用原网格，不重生成；该范围不包含区域灯光配置的其他内容、动画及渲染器数据。
 
 [武器预制体内独立贴图的当前替换](current-weapon-prefab-textures-source-manifest.json)仅覆盖历史已安装的 Texture2D，使用完整 mip 像素、保留的原生对象编号和名称恢复历史绑定，再接入固定来源的完整转换载荷。移动到无独立地址共享包的对象按当前实际 CAB 和完整对象字节核验；当前材质实际引用的线上对象优先于 APK 保留副本，多个当前副本须完整转换字节一致才共用本地纹理。保留本地格式与加载身份，不导入未用贴图。

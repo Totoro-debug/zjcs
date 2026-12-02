@@ -49,6 +49,8 @@ APK 内置资源与在线更新资源分别使用对应的程序集解析；在�
 
 已有独立网格的完整原生字段与当前官方对象一致时，可按[网格载荷绑定](../assets/reference/current-existing-mesh-payloads-source-manifest.json)沿用原文件；完整字段比较包含二进制缓冲与浮点精度，并排除非空引用及外部流。载荷一致不等于消费者预制体或生成网格也已迁移。
 
+历史网格中的空缓冲 `null` 可按[补充来源](../assets/reference/current-empty-buffer-meshes-source-manifest.json)与当前零长度缓冲对应，保留原文件；非空载荷不适用该归一。
+
 区域光照等派生网格按[原生输入与历史生成凭据](../assets/reference/official-map/current-region-light-meshes-source-manifest.json)绑定当前来源；生成输入完全相同时沿用原输出，保留加载名称及元数据，不因资源包重排重新生成相同网格。
 
 界面、伙伴与家园等既有原生纹理按[补充纹理来源](../assets/reference/current-existing-native-textures-source-manifest.json)维护历史安装身份与当前完整 mip 载荷，保留相同格式下的 GUID 和本地对象编号；精灵、材质及派生字形图集分别维护来源。

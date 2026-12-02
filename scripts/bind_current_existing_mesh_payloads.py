@@ -34,9 +34,25 @@ def self_contained(value):
             self_contained(child)
 
 
-def bind(selection):
+def normalize_empty_buffers(native, exported, path=()):
+    """Accept Unity YAML null only for a proven zero-length native buffer."""
+    allowed = path in (('m_BoneNameHashes',), ('m_BakedConvexCollisionMesh',),
+        ('m_BakedTriangleCollisionMesh',), ('m_VariableBoneCountWeights', 'm_Data'))
+    allowed = allowed or (len(path) == 3 and path[0] == 'm_CompressedMesh' and path[-1] == 'm_Data')
+    if allowed and isinstance(native, (list, bytes, bytearray)) and not native and exported == 'null':
+        return [] if isinstance(native, list) else ''
+    if isinstance(native, dict) and isinstance(exported, dict):
+        return {key: normalize_empty_buffers(native[key], value, path + (key,)) if key in native else value
+            for key, value in exported.items()}
+    if isinstance(native, list) and isinstance(exported, list):
+        return [normalize_empty_buffers(n, e, path) for n, e in zip(native, exported)] if len(native) == len(exported) else exported
+    return exported
+
+
+def bind(selection, receipt=RECEIPT):
     source = OfficialSource()
-    target = ROOT / RECEIPT
+    target = (ROOT / receipt).resolve()
+    assert target.is_relative_to((ROOT / 'assets/reference').resolve()) and target.name.endswith('-source-manifest.json')
     assert not target.exists(), target
     rows = json.loads(selection.read_bytes())
     dirty = set(subprocess.check_output(['git', 'diff', 'HEAD', '--name-only', '-z'], cwd=ROOT).decode().split('\0'))
@@ -80,7 +96,7 @@ def bind(selection):
             assert obj.type.name == 'Mesh'
             fields = obj.read_typetree(check_read=True)
             self_contained(fields)
-            same_native_fields(fields, document['Mesh'])
+            same_native_fields(fields, normalize_empty_buffers(fields, document['Mesh']))
             provenance = apk.provenance(obj)
             outputs.append(dict(path=name, sha256=sha(raw), meta_sha256=sha(meta),
                 local_file_id=document['__id__'], historical=historical,
@@ -101,7 +117,7 @@ def bind(selection):
     result = dict(format=1, manifest=source.version, apk_sha256=source.apk_sha256,
         generator=dict(path='scripts/bind_current_existing_mesh_payloads.py', sha256=sha(Path(__file__).read_bytes())),
         inputs=[dict(path=p, sha256=s) for p, s in sorted(inputs.items())], outputs=outputs,
-        operation='Bind only existing, historically recorded standalone Mesh payloads whose complete native fields equal a verified current official object. Binary buffers and float32 values are compared in full. External object references and streamed data are excluded. Equal content is retained with its existing local ID, GUID and bytes; no runtime validation is required. This does not certify consumer prefab identities, generated meshes, changed meshes or the incomplete global exporter. No unused assets are converted or installed.')
+        operation='Bind only existing, historically recorded standalone Mesh payloads whose complete native fields equal a verified current official object. Binary buffers and float32 values are compared in full; YAML null is equivalent only to a proven zero-length native bone, packed or collision buffer. External object references and streamed data are excluded. Equal content is retained with its existing local ID, GUID and bytes; no runtime validation is required. This does not certify consumer prefab identities, generated meshes, changed meshes or the incomplete global exporter. No unused assets are converted or installed.')
     assert not target.exists(), target
     target.write_bytes((json.dumps(result, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
     print('Recorded current existing Mesh payloads:', len(outputs), flush=True)
@@ -110,4 +126,6 @@ def bind(selection):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--selection', required=True, type=Path)
-    bind(parser.parse_args().selection)
+    parser.add_argument('--receipt', default=RECEIPT)
+    args = parser.parse_args()
+    bind(args.selection, args.receipt)
