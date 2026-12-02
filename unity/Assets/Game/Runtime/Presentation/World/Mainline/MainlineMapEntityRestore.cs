@@ -49,6 +49,27 @@ namespace Zjcs.Presentation.World
             return session;
         }
 
+        internal static bool RestorePuzzleEntities(OfflineMapPuzzleSession puzzles, ISet<int> puzzleIds,
+            IReadOnlyDictionary<int, Entity> entities, bool restorePositions, Action<Entity, MapGridPoint> restorePosition = null)
+        {
+            bool changed = false;
+            foreach (MapPuzzleRule rule in puzzles.Rules)
+            {
+                if (!puzzleIds.Contains(rule.PlacementId)) continue;
+                Entity entity = entities[rule.PlacementId];
+                int state = puzzles.State(rule.PlacementId);
+                changed |= entity.State != state;
+                entity.State = state;
+                if (restorePositions)
+                {
+                    MapGridPoint position = puzzles.Position(rule.PlacementId);
+                    if (restorePosition == null) entity.Grid = position;
+                    else restorePosition(entity, position);
+                }
+            }
+            return changed;
+        }
+
         internal static bool IsEntityGroupComplete(int id, Map10LocalSave local, IReadOnlyDictionary<int, Entity> entities) =>
             entities.TryGetValue(id, out var entity) && (local.completedEntityPlacements.Contains(id)
                 || entity.StageIds.Any(local.completedStages.Contains));

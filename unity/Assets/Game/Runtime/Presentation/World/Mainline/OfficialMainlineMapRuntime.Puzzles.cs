@@ -201,13 +201,8 @@ namespace Zjcs.Presentation.World
 
             protected void SynchronizePuzzleEntities()
             {
-                bool changed = false;
-                foreach (MapPuzzleRule rule in RulesSession.Rules.Where(value => entityIds.Contains(value.PlacementId)))
-                {
-                    changed |= host.mapEntities[rule.PlacementId].State != RulesSession.State(rule.PlacementId);
-                    host.mapEntities[rule.PlacementId].State = RulesSession.State(rule.PlacementId);
-                    SynchronizeEntityPosition(rule.PlacementId);
-                }
+                bool changed = MainlineMapEntityRestore.RestorePuzzleEntities(RulesSession, entityIds, host.mapEntities,
+                    RestoresEntityPositions, PublishEntityPosition);
                 if (changed)
                 {
                     host.regions.RefreshRegionProgress(!mutationActive);
@@ -266,7 +261,8 @@ namespace Zjcs.Presentation.World
 
             public virtual bool TryPush(Map10RuntimeEntity entity) => false;
             public virtual void SynchronizeGround() { }
-            protected virtual void SynchronizeEntityPosition(int id) { }
+            protected virtual bool RestoresEntityPositions => false;
+            protected virtual void PublishEntityPosition(Map10RuntimeEntity entity, MapGridPoint position) { }
             protected virtual void ResetAdditionalState(int id) { }
             protected virtual void AfterTerminalReset(int id) { }
             protected virtual void OpenPaidTerminal(int id) { }
@@ -296,13 +292,14 @@ namespace Zjcs.Presentation.World
                 return true;
             }
 
-            protected override void SynchronizeEntityPosition(int id)
+            protected override bool RestoresEntityPositions => true;
+
+            protected override void PublishEntityPosition(Map10RuntimeEntity entity, MapGridPoint position)
             {
-                MapGridPoint position = RulesSession.Position(id);
-                if (!host.mapEntities[id].Grid.Equals(position))
-                    host.mapGridVisibility?.SetEntityPosition(id, new Pos2d(position.X, position.Y));
-                host.mapEntities[id].Grid = position;
-                host.entityView.SetEntityGrid(id, position);
+                if (!entity.Grid.Equals(position))
+                    host.mapGridVisibility?.SetEntityPosition(entity.PlacementId, new Pos2d(position.X, position.Y));
+                entity.Grid = position;
+                host.entityView.SetEntityGrid(entity.PlacementId, position);
             }
 
             protected override void AfterTerminalReset(int id)

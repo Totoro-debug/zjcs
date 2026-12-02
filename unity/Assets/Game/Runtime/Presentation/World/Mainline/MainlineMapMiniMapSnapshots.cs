@@ -86,12 +86,7 @@ namespace Zjcs.Presentation.World
             {
                 puzzleIds = MainlineMapEntityRestore.SelectPuzzles(mapClassId, rules, new HashSet<int>(entities.Keys));
                 puzzles = MainlineMapEntityRestore.OpenPuzzles(rules, local.puzzleStates, entities, () => local);
-                foreach (int id in puzzleIds)
-                {
-                    if (!puzzles.Contains(id)) continue;
-                    entities[id].State = puzzles.State(id);
-                    if (mapClassId == 12) entities[id].Grid = puzzles.Position(id);
-                }
+                MainlineMapEntityRestore.RestorePuzzleEntities(puzzles, puzzleIds, entities, mapClassId == 12);
             }
             RestoreStatues(mapClassId, entities.Values, local, progress.Save, story);
             if (mapClassId == 12 && puzzles != null)
