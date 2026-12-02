@@ -1,0 +1,35 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/common-source/Common/Tables.cs": "313a976684183e646240e3e8373ad02ed654db60d8f002a4a300c104c0aef2f8",
+    ".tools/source-packages/current/official-code/common-source/Common/TbNpcRegionImageInfo.cs": "5fe923544598c3503f1a33efa4e4424ea72f4d04283244cf5f7d60bc08163aec",
+    ".tools/source-packages/current/official-code/common-source/Common/NpcRegionImageInfo.cs": "bfb479042ca7ac763c5bd2f6efdfb0b0bf8c24326831033acf19e8beed3900e1",
+    ".tools/source-packages/current/official-code/common-source/Common/NpcInfo.cs": "387c584e748963f1870e9861fee043e68fcc741cf52409fcdeffe294007c6a8d",
+    ".tools/source-packages/current/official-code/launch-source/Common/RegionCodeEnum.cs": "80f27e92de15af96d5dd7e36bc300563ecbc2e9ef045486841e03d8516d02253",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    ".tools/source-packages/current/official-code/managed/decoded/Launch.dll": "8c826fe16e65171c236a7ae9bf64680ca0ad703f5d592b5e9a471367e6caf854",
+    "scripts/prepare_current_partner_region_images.py": "bbd14d5703cf91e5b6caed0369f9a3c039639086a940aba3be414e6a80f76bb3",
+    "scripts/official_tables.py": "df2b357649272fd7883707e1f490d6e7e98ff664224f2e3fecabfd50ce894372",
+    "scripts/official_apk.py": "4525f07b1ff359fc52d7c33005833985e4210877bb41219ef03314fcf39571fb",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499"
+  },
+  "source": {
+    "bundle": "defaultpackage_assets_config_luban.bundle",
+    "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+    "path_id": "-5667271297251146296",
+    "origin": "official_cdn",
+    "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+    "manifest": "911_156995",
+    "bundle_size": 2634707,
+    "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+  },
+  "original_payload_sha256": "b3803117ad7024114bfe054a74891bc2ea47c619a41b38077194a21a68dc30d9",
+  "constructor": "TbNpcRegionImageInfo",
+  "outputs": {
+    "unity/Assets/Official/Partners/UI/DetailPresentation/partner-detail-region-images.json": "f8387ffb75287765a68b030bc2a083c23621a4b5051764469f30fb482c79c4fd"
+  },
+  "scope": "Complete original NPC regional image configuration; preserve its resource path/GUID and the shared original region-selection implementation."
+}
