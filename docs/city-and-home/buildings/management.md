@@ -23,6 +23,8 @@
 
 既有家具解锁剧情语音采用[当前音频来源](../../../assets/reference/current-furniture-story-audio-source-manifest.json)，保留原 PCM 格式、GUID 和资源路径；剧情图与界面分别维护其来源。
 
+既有家具固定分层演出音效按[当前完整音频库来源](../../../assets/reference/current-native-layered-audio-source-manifest.json)保留各层、延迟与增益，不以单条媒体替代完整混合音效。
+
 ## 原始描述与完成口径
 
 各建筑页的官方物品说明来自实际取得的所选官方中文表；原文缺失时明确记为未提供，文案与设施作用不符时保留原文并解释，不自行补造。配置、条件引用闭包、控制器与中文表的来源凭据见[建筑原始功能来源](../../../assets/reference/home-buildings/source-manifest.json)，可通过提取工具重新核验；该参考数据不替换已迁移的运行规则。
