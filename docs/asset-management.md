@@ -51,6 +51,8 @@ APK 内置资源与在线更新资源分别使用对应的程序集解析；在�
 
 战斗状态、格子实体与角色特效等目录的既有纹理另见[转换载荷绑定](../assets/reference/current-additional-native-textures-source-manifest.json)，沿历史转换与安装输出的同一内容身份恢复来源。
 
+角色部件等已重定位纹理按[原生 GUID 与隔离映射](../assets/reference/current-actor-native-textures-source-manifest.json)关联当前来源，不能仅凭历史转换路径认定资源尚未安装或已缺失。
+
 既有原生着色器与[当前完整 Windows 转换](../assets/reference/current-cached-shader-payloads-source-manifest.json)一致时，可沿用现有文件；须比较完整程序及 ShaderLab 声明，并核对转换所用的源对象引用。依赖素材仍按各自来源清单维护。
 
 带本地加载别名的着色器按[显式对象绑定](../assets/reference/current-mapped-shaders-source-manifest.json)关联官方对象，保留历史输出及生成器名称映射作为凭据；不能仅按文件名猜测来源或重建整个模块。

@@ -79,7 +79,23 @@ def refresh(selection, work, destination):
             record = rows[old['identity']] if isinstance(rows, dict) else rows[int(old['identity'])]
             if record['source'] != old['source'] or installed(document).get(name) != old['previous_sha256']:
                 raise ValueError('Historical texture selection changed: ' + name)
-            if old.get('binding'):
+            if old.get('installed_guid'):
+                if record.get('guid') != old['original_guid']:
+                    raise ValueError('Historical native texture GUID changed: ' + name)
+                aliases = {}
+                for field in ('guid_aliases', 'isolated_resource_guids', 'isolated_serialization_guids'):
+                    aliases.update({key: value for key, value in document.get(field, {}).items()
+                                    if isinstance(value, str)})
+                mapped, seen = old['original_guid'], set()
+                while mapped in aliases and aliases[mapped] != mapped:
+                    if mapped in seen:
+                        raise ValueError('Cyclic historical texture GUID aliases')
+                    seen.add(mapped)
+                    mapped = aliases[mapped]
+                actual_guid, = re.findall(rb'^guid: ([0-9a-f]{32})\r?$', Path(str(path) + '.meta').read_bytes(), re.M)
+                if mapped != old['installed_guid'] or actual_guid.decode() != mapped:
+                    raise ValueError('Historical isolated texture GUID does not match installation: ' + name)
+            elif old.get('binding'):
                 converted_record = record.get('converted', record.get('output'))
                 if (not isinstance(converted_record, dict)
                         or converted_record.get('path') != old['row_output']
