@@ -2,12 +2,8 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!21 &2100000
 Material:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 8
   m_Name: SkeletonGraphicHeightClip
+  m_Shader: {fileID: 4800000, guid: 3b0cf9e3f0f15c4fa9b3548807882b7b, type: 3}
   m_ValidKeywords:
   - UNITY_UI_ALPHACLIP
   - _CANVAS_GROUP_COMPATIBLE
@@ -21,10 +17,9 @@ Material:
   stringTagMap: []
   disabledShaderPasses: []
   m_SavedProperties:
-    serializedVersion: 3
     m_TexEnvs:
     - _MainTex:
-        m_Texture: {fileID: 2800000, guid: 2b60d482d18f5b9abd1776c5f267508a, type: 2}
+        m_Texture: {fileID: 0}
         m_Scale: {x: 1.0, y: 1.0}
         m_Offset: {x: 0.0, y: 0.0}
     m_Ints: []
@@ -66,5 +61,10 @@ Material:
     - _Flip: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
     - _OutlineColor: {r: 1.0, g: 1.0, b: 0.0, a: 1.0}
     - _RendererColor: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+    serializedVersion: 3
   m_BuildTextureStacks: []
-  m_Shader: {fileID: 4800000, guid: 3b0cf9e3f0f15c4fa9b3548807882b7b, type: 3}
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
