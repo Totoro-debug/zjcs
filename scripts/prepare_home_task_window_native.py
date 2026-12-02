@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
 
 from home_native_assets import write_staged_assets, verify_staged_asset_references
 from home_native_prefab import bind_prefab, register_script, load_mesh, load_controller, namespace_loaded, restore_original_empty_values
@@ -12,6 +13,7 @@ from prepare_current_partner_native import PartnerNativeRecovery, identity
 from prepare_home_task_ui_native import HomeTaskUiBinding
 from prepare_partner_card_native import PartnerCardBinding, guid, sha
 from npc_travel_language import language
+from official_tables import Constructors
 
 BUNDLE = 'defaultpackage_assets_prefabs_ui_task.bundle'
 SCOPE = 'zjcs:home-task-window'
@@ -100,13 +102,13 @@ class HomeTaskWindowBinding(HomeTaskUiBinding):
                 ('WorldStateGameObjectConfig', 'Zjcs.Official.WorldUI', 'Zjcs.Official.WorldUI'),
                 ('WorldStateUIColorConfig', 'Zjcs.Official.WorldUI', 'Zjcs.Official.WorldUI'),
                 ('StateAnimatorConfig', 'Zjcs.Official.PartnersUI', 'Zjcs.Official.PartnersUI'),
-                ('StateMultiLanguageConfig', 'Zjcs.Official.PartnersUI', 'Zjcs.Official.PartnersUI'),
+                ('StateMultiLanguageConfig', 'Zjcs.Official.PartnersUI', 'Zjcs.Official.PartnerDetailUI'),
                 ('StateSpriteAssetProxyConfig', 'Zjcs.Official.HomeHudUI', 'Zjcs.Official.HomeHudUI'),
             }
             if (value['class'], value['ns'], value['asm']) in resolved:
                 return value
         if value == {'class': 'StateMultiLanguageConfig', 'ns': '', 'asm': 'Framework'}:
-            return dict(value, ns='Zjcs.Official.PartnersUI', asm='Zjcs.Official.PartnersUI')
+            return dict(value, ns='Zjcs.Official.PartnersUI', asm='Zjcs.Official.PartnerDetailUI')
         return super().replace(value)
 
     @staticmethod
@@ -133,8 +135,46 @@ class HomeTaskWindowBinding(HomeTaskUiBinding):
             if path.casefold() == row['path'].casefold() and pointer.deref().type.name == kind]
         return obj
 
+    def bind_delegate_currency(self):
+        source = self.recovery.apk.source
+        code = source.prepared_path / 'official-code'
+        constructors = Constructors(code)
+        mapping = {name.rsplit('/', 1)[-1]: kind for kind, name in
+            re.findall(r'new (Tb\w+)\(loader\("([^"]+)"\)\)', constructors.source('Tables'))}
+        tables, proofs = {}, {}
+        for obj in self.recovery.apk.objects('defaultpackage_assets_config_luban.bundle'):
+            if obj.type.name != 'TextAsset': continue
+            name = obj.read().m_Name.rsplit('/', 1)[-1].removesuffix('.g')
+            if name not in ('game_settings', 'item'): continue
+            raw = obj.read().m_Script.encode('utf8', 'surrogateescape')
+            tables[name] = constructors.table(raw, mapping[name])
+            proofs[name] = dict(source=self.recovery.apk.provenance(obj), object_sha256=sha(obj.get_raw_data()),
+                payload_sha256=sha(raw), constructor=mapping[name])
+        item_id = tables['game_settings']['TaskSettings']['DelegateTaskAddCountItemId']
+        item, = [row for row in tables['item'] if row['ClassId'] == item_id]
+        path = 'Assets/Image/' + item['RawIcon']
+        asset, = [row for row in self.manifest_assets if row.get('address', '').casefold() == path.casefold()
+            or row['path'].casefold() == (path + '.png').casefold()]
+        self.bind_dynamic_sprite(asset['guid'])
+        consumed = [code / 'client-source' / name for name in
+            ('PlayerItemUIGetItemIdFactory.cs', 'PlayerItemUIHandlerFactory.cs')]
+        consumed.append(code / 'common-source/Common/PlayerItemType.cs')
+        for name in constructors.sources:
+            candidate = code / 'common-source/Common' / (name + '.cs')
+            if not candidate.is_file() or name in ('Pos2d', 'Vector2', 'Vector3'):
+                candidate = code / 'common-source/Common.LubanGen' / (name + '.cs')
+            if candidate.read_text('utf-8-sig') != constructors.sources[name]:
+                raise ValueError('Record the exact constructor consumed by the table decoder: ' + name)
+            consumed.append(candidate)
+        self.inputs.update(source.verify_code_files(consumed))
+        for path in (code / 'global-metadata.dat', ROOT / 'scripts/official_tables.py'):
+            self.inputs[path.relative_to(ROOT).as_posix()] = sha(path.read_bytes())
+        return dict(type=38, item=item, tables=proofs, **self.dynamic_sprites_by_guid[asset['guid']])
+
     def bind_runtime_resources(self):
         keys, font_names = set(), set()
+        delegate_currency = self.bind_delegate_currency()
+        keys.add('item_' + str(delegate_currency['item']['ClassId']) + '_name')
         def collect(value):
             if isinstance(value, dict):
                 if value.get('myKey'):
@@ -180,7 +220,7 @@ class HomeTaskWindowBinding(HomeTaskUiBinding):
         self.queue.append((Path('home-task-window-texts.json'), hashlib.md5((SCOPE + ':texts').encode()).hexdigest(),
             (json.dumps(dict(manifest=self.recovery.apk.version, texts=[dict(key=key, text=value)
                 for key, value in sorted(texts.items())]), ensure_ascii=False, indent=2) + '\n').encode('utf8')))
-        return dict(materials=materials, sprites=getattr(self, 'dynamic_sprites_by_guid', {}),
+        return dict(materials=materials, sprites=getattr(self, 'dynamic_sprites_by_guid', {}), delegate_currency=delegate_currency,
             prefabs=self.dynamic_prefabs, language_keys=sorted(keys), literal_format_keys=sorted(missing),
             font_material_source_names=sorted(font_names))
 

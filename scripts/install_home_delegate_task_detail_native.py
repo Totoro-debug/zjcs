@@ -38,7 +38,9 @@ def install(work, recheck_installed=False):
     root_fields = asset_header(CATALOG, 'OfflineHomeDelegateTaskDetailAssets')
     root_fields.update(Prefab=record['root'], Texts=dict(fileID=4900000,
         guid=hashlib.md5((SCOPE + ':texts').encode()).hexdigest(), type=3),
-        Resources=dict(fileID=11400000, guid=resource_guid, type=2))
+        Resources=dict(fileID=11400000, guid=resource_guid, type=2),
+        DelegateCostItemId=resources['delegate_currency']['item']['ClassId'],
+        DelegateCostIcon=resources['delegate_currency']['pointer'])
     folder = work / 'assets'
     catalogs = write_staged_assets([
         (Path('OfflineHomeDelegateTaskDetailResources.asset'), resource_guid, {11400000: dict(MonoBehaviour=fields)}),

@@ -12,9 +12,11 @@
 
 委托的[原始描述与条件文字读取](../../assets/reference/home-delegate-task-descriptions-source-manifest.json)已完成，并通过隔离真实存档的原生显示及冷读恢复检查。列表和详情共用实例模型：材料数量按实际库存封顶显示，是否交付仍读取各实例保存的进度；怪物数量按保存进度封顶显示，不改写原始计数。读取文字不生成奖励、不写存档，实际交付与领奖仍待完成。
 
-[完整任务窗口与资源](../../assets/reference/home-task-window-native-source-manifest.json)已按固定来源恢复原生层级、分页和任务行引用、动态特效、字体材质及界面原文，并通过 Unity 导入、组件与对象身份核验。任务功能仍需接入真实窗口宿主和存档事务后运行验证。
+[完整任务窗口与资源](../../assets/reference/home-task-window-native-source-manifest.json)已按固定来源恢复原生层级、分页和任务行引用、动态特效、字体材质及界面原文，并通过 Unity 导入、组件与对象身份核验。任务功能仍需接入真实任务数据和存档事务后运行验证。
 
-完整任务窗口所需的[活动挂槽与飞星计数表现](../../assets/reference/home-task-activity-runtime-source-manifest.json)已按固定来源迁移并通过 Unity 导入与编译；视图读取实际活动记录，不生成活动、分数或奖励。窗口宿主与实际来源导航仍待接入核验。
+完整窗口的[共用宿主](../../assets/reference/home-delegate-task-detail-runtime-source-manifest.json)已完成原生分页、空记录状态、委托次数／卷轴顶栏、嵌套规则弹窗和返回按钮的运行检查；循环列表通过窗口所属工厂，在激活任务行前注入各分页的服务。活动挂槽按原行为预加载特效，分页点击使用原始音效；窗口关闭后释放顶栏绑定、资源句柄和事件订阅，重复打开不累积状态。此处使用受控空记录，正式入口、真实任务行的操作、存档事务和 Windows Player 验证仍未完成，不据此标记任务功能完成。
+
+完整任务窗口所需的[活动挂槽与飞星计数表现](../../assets/reference/home-task-activity-runtime-source-manifest.json)已按固定来源迁移并通过 Unity 导入与编译；视图读取实际活动记录，不生成活动、分数或奖励。实际活动记录与来源导航仍待接入核验。
 
 [称号任务列表与任务行](../../assets/reference/home-task-honor-runtime-source-manifest.json)已迁移并通过 Unity 导入与编译，保留原排序、左右锚点、状态、期限／进度显示及详情／领取请求，并复用原生称号表现；实际任务数据与目标窗口仍待接入，不补造称号任务。
 

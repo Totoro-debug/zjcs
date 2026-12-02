@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Zjcs.Official.HomeHudUI;
 using Zjcs.Official.ProfessionUI;
+using Zjcs.Official.HomeTaskActivityUI;
 using Zjcs.Offline.ProfessionUI;
 
 namespace Zjcs.Offline.HomeTaskWindowUI
@@ -10,16 +11,27 @@ namespace Zjcs.Offline.HomeTaskWindowUI
     // Original state sprites resolve their serialized ContainerSource against
     // this window. Retain handles through the native closing animation; release
     // any still held when its root is destroyed, without a global scene loader.
-    public sealed class OfflineHomeTaskWindowResources : MonoBehaviour, IHomeHudResourceLoader
+    public sealed class OfflineHomeTaskWindowResources : MonoBehaviour, IHomeHudResourceLoader, IHomeTaskActivityEffectResources, IDisposable
     {
         OfflineProfessionImageResourceLoader images;
         readonly List<IDisposable> handles = new List<IDisposable>();
+        Func<int, int> nextEffectRandom;
+        bool disposed;
         public int HeldHandleCount { get; private set; }
 
-        public void Configure(OfflineProfessionImageCatalog catalog)
+        public void Configure(OfflineProfessionImageCatalog catalog, Func<int, int> nextEffectRandom = null)
         {
-            if (images != null) throw new InvalidOperationException("Task window resources are already bound.");
+            if (images != null || disposed) throw new InvalidOperationException("Task window resources are already bound or released.");
             images = new OfflineProfessionImageResourceLoader(catalog);
+            this.nextEffectRandom = nextEffectRandom;
+        }
+
+        // Keep profile/catalog registrations alive through the original hide
+        // animation, just as sprite handles remain owned until root destruction.
+        public void RetainForWindow(IDisposable resource)
+        {
+            if (!this || images == null) throw new InvalidOperationException("Bind a live original task window resource scope.");
+            handles.Add(resource ?? throw new ArgumentNullException(nameof(resource)));
         }
 
         public IHomeHudAssetHandle<T> LoadAssetByGuid<T>(string guid) where T : UnityEngine.Object
@@ -37,10 +49,27 @@ namespace Zjcs.Offline.HomeTaskWindowUI
         }
         public IHomeHudAssetHandle<T> LoadAssetAsyncByGuid<T>(string guid) where T : UnityEngine.Object => LoadAssetByGuid<T>(guid);
 
-        void OnDestroy()
+        IHomeTaskActivityPrefabHandle IHomeTaskActivityEffectResources.LoadPrefabByGuid(string guid)
+            => new ActivityPrefab(LoadAssetByGuid<GameObject>(guid));
+        int IHomeTaskActivityEffectResources.NextRandom(int maximum)
+            => (nextEffectRandom ?? throw new InvalidOperationException("Bind the source presentation random stream."))(maximum);
+
+        sealed class ActivityPrefab : IHomeTaskActivityPrefabHandle
         {
+            readonly IHomeHudAssetHandle<GameObject> handle;
+            public ActivityPrefab(IHomeHudAssetHandle<GameObject> handle) { this.handle = handle; }
+            public GameObject Result => handle.Result;
+            public void Dispose() => handle.Dispose();
+        }
+
+        void OnDestroy() => Dispose();
+        public void Dispose()
+        {
+            if (disposed) return;
+            disposed = true;
             foreach (var handle in handles) handle.Dispose();
             handles.Clear();
+            images = null; nextEffectRandom = null;
         }
 
         sealed class Handle<T> : IHomeHudAssetHandle<T> where T : UnityEngine.Object

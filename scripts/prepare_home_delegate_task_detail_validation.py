@@ -39,9 +39,18 @@ def stage(work, project):
     common = (shared / 'HomeCurrencyWindowsNativeValidation.cs').read_text('utf8')
     common = common.replace('"Zjcs.HomeCurrencyWindowsNativeValidation"', '"Zjcs.HomeDelegateTaskDetail.SharedFixture"')
     common = common.replace('Assets/HomeCurrencyWindowsNativeValidation/', 'Assets/HomeDelegateTaskDetailRuntimeValidation/')
+    # This fixture borrows a currency registered by the task window. Match the
+    # production OfflineHomeCurrencyTopBarHost's owning catalog, rather than the
+    # base currency probe's default resource catalog.
+    icon_lookup = 'Zjcs.Official.HomeHudUI.OfficialHomeTopBarAssetCatalog.LoadDefault().Icon(id)'
+    if common.count(icon_lookup) != 1:
+        raise ValueError('The shared native currency fixture icon boundary changed')
+    common = common.replace(icon_lookup, 'topBarAssets.Icon(id)')
     start = common.index('[InitializeOnLoad]')
     (folder / 'HomeCurrencyWindowsNativeValidation.cs').write_text(common[:start] + namespace + common[start:] + '\n}\n', 'utf8', newline='\n')
     shutil.copyfile(shared / 'fixture.json', folder / 'fixture.json')
+    task_receipt = json.loads((ROOT / 'assets/reference/home-task-window-native-source-manifest.json').read_text('utf8'))
+    (folder / 'task-window-fixture.json').write_text(json.dumps(dict(audio=task_receipt['audio']), ensure_ascii=False, indent=2) + '\n', 'utf8')
     source = ROOT / 'scripts/fixtures/home_delegate_task_detail_runtime_validation.cs'
     detail = source.read_text('utf8')
     start = detail.index('// These controlled')
@@ -49,6 +58,9 @@ def stage(work, project):
     profile = (ROOT / 'scripts/fixtures/home_delegate_task_detail_profile_validation.cs').read_text('utf8')
     start = profile.index('// Actual persisted')
     (folder / 'HomeDelegateTaskDetailProfileValidation.cs').write_text(profile[:start] + namespace + profile[start:] + '\n}\n', 'utf8', newline='\n')
+    panel = (ROOT / 'scripts/fixtures/home_task_window_runtime_validation.cs').read_text('utf8')
+    start = panel.index('// Controlled empty records')
+    (folder / 'HomeTaskWindowRuntimeValidation.cs').write_text(panel[:start] + namespace + panel[start:] + '\n}\n', 'utf8', newline='\n')
     path = folder / 'HomeCurrencyWindowsNativeValidation.asmdef'
     assembly = json.loads((shared / path.name).read_text('utf8'))
     assembly['name'] = 'Zjcs.Validation.HomeDelegateTaskDetailRuntime'
@@ -57,6 +69,7 @@ def stage(work, project):
         'Zjcs.Official.PartnerGiftControllerUI', 'Zjcs.Official.PartnerGiftUI', 'Zjcs.Official.PartnerRosterUI',
         'Zjcs.Official.PartnerDetailUI',
         'Zjcs.Official.HomeTaskCostUI',
+        'Zjcs.Official.HomeTaskActivityUI', 'Zjcs.Official.HomeTaskHonorUI',
         'Unity.RenderPipelines.Core.Runtime', 'Unity.RenderPipelines.Universal.Runtime']
     path.write_text(json.dumps(assembly, indent=2) + '\n', 'utf8', newline='\n')
     data_path = ROOT / 'unity/Assets/Game/Resources/Home/home-delegate-task-data.json'

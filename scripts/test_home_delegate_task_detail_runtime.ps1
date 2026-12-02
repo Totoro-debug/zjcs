@@ -1,6 +1,7 @@
 param(
     [Parameter(Mandatory)][string]$SourceWork,
     [Parameter(Mandatory)][string]$ProjectPath,
+    [switch]$TaskWindowOnly,
     [string]$Editor = 'D:/Tool/Unity/Editor/Unity.exe'
 )
 $ErrorActionPreference = 'Stop'
@@ -19,9 +20,11 @@ $previousWork = $env:ZJCS_VALIDATION_DIR
 try {
     $env:ZJCS_VALIDATION_DIR = $work
     $log = Join-Path $work ('delegate-detail-runtime-' + [guid]::NewGuid().ToString('N') + '.log')
+    $entry = if ($TaskWindowOnly) { 'RunTaskWindow' } else { 'RunDelegateDetail' }
+    $passed = if ($TaskWindowOnly) { 'HOME_TASK_WINDOW_RUNTIME_PASSED' } else { 'HOME_DELEGATE_TASK_DETAIL_RUNTIME_PASSED' }
     $process = Start-UnityOnInternalDisplay -Editor $Editor -ArgumentList @(
         '-muteAudio','-job-worker-count','2','-gc-helper-count','2',
-        '-projectPath',('"'+$project+'"'),'-executeMethod','Zjcs.Validation.HomeDelegateTaskDetail.HomeCurrencyWindowsNativeValidation.RunDelegateDetail',
+        '-projectPath',('"'+$project+'"'),'-executeMethod',('Zjcs.Validation.HomeDelegateTaskDetail.HomeCurrencyWindowsNativeValidation.'+$entry),
         '-logFile',('"'+$log+'"'))
     $process.PriorityClass = 'BelowNormal'
     Write-Output "Native delegate detail runtime PID=$($process.Id): $log"
@@ -37,9 +40,9 @@ try {
             throw "Stopped the owned delegate detail runtime: timeout or low virtual memory ($log)."
         }
     }
-    if ($process.ExitCode -ne 0 -or -not (Select-String -LiteralPath $log -SimpleMatch 'HOME_DELEGATE_TASK_DETAIL_RUNTIME_PASSED' -Quiet)) {
+    if ($process.ExitCode -ne 0 -or -not (Select-String -LiteralPath $log -SimpleMatch $passed -Quiet)) {
         Get-Content -LiteralPath $log -Tail 45
         throw "Native delegate detail runtime failed: $log"
     }
-    Select-String -LiteralPath $log -SimpleMatch 'HOME_DELEGATE_TASK_DETAIL_RUNTIME_PASSED' | ForEach-Object { $_.Line }
+    Select-String -LiteralPath $log -SimpleMatch $passed | ForEach-Object { $_.Line }
 } finally { $env:ZJCS_VALIDATION_DIR = $previousWork }

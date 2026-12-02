@@ -12,6 +12,8 @@ namespace Zjcs.Offline.HomeTaskUI
         public GameObject Prefab;
         public TextAsset Texts;
         public OfflineProfessionImageCatalog Resources;
+        public int DelegateCostItemId;
+        public Sprite DelegateCostIcon;
         [Serializable] sealed class TextData { public TextRow[] texts; }
         [Serializable] sealed class TextRow { public string key, text; }
         Dictionary<string, string> language;
@@ -21,7 +23,7 @@ namespace Zjcs.Offline.HomeTaskUI
             var resources = UnityEngine.Resources.Load<OfflineProfessionImageCatalog>("Home/OfflineHomeTaskWindowResources");
             var result = UnityEngine.Resources.Load<OfflineHomeTaskWindowAssets>("Home/OfflineHomeTaskWindowAssets");
             if (!result || !result.Prefab || !result.Texts || !resources || result.Resources != resources
-                || resources.Entries == null || resources.Entries.Length == 0)
+                || resources.Entries == null || resources.Entries.Length == 0 || result.DelegateCostItemId <= 0 || !result.DelegateCostIcon)
                 throw new InvalidOperationException("Original task window resources are unbound.");
             return result;
         }

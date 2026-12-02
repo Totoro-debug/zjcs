@@ -28,13 +28,22 @@ using Object = UnityEngine.Object;
 public static partial class HomeCurrencyWindowsNativeValidation
 {
     const string DetailKey = "Zjcs.HomeDelegateTaskDetailNativeValidation";
+    const string TaskWindowKey = "Zjcs.HomeTaskWindowNativeValidation";
     internal static bool DelegateDetailOnly => SessionState.GetBool(DetailKey, false);
+    internal static bool TaskWindowOnly => SessionState.GetBool(TaskWindowKey, false);
     public static void RunDelegateDetail() { SessionState.SetBool(DetailKey, true); Run(); }
+    public static void RunTaskWindow() { SessionState.SetBool(TaskWindowKey, true); RunDelegateDetail(); }
     static partial void AdditionalResult(ref string message)
     {
         if (!DelegateDetailOnly) return;
         SessionState.SetBool(DetailKey, false);
-        message = "HOME_DELEGATE_TASK_DETAIL_RUNTIME_PASSED: actual original window/10608 figure/override animation, five native states, task condition and reward controls, pointer callbacks and success-only close, popup order, owner preservation, repeated opening, model handles/texture/subscription release. Actual saved material/duplicate/monster instances drive original descriptions, inventory display and committed scalar progress; cold profile restoration and all source definition text formatting checked. Task transactions, met-NPC friendship and production/Player acceptance remain required.";
+        if (TaskWindowOnly)
+        {
+            SessionState.SetBool(TaskWindowKey, false);
+            message = "HOME_TASK_WINDOW_RUNTIME_PASSED: complete recovered TaskPanel, original pointer tabs, empty-record states, bound commission quota and scroll top bar, nested native rule, owner preservation, reopening, managed state types, window resources and task/activity/function observer release. Controlled records only; production task rows, navigation, transactions and Player acceptance remain required.";
+            return;
+        }
+        message = "HOME_DELEGATE_TASK_DETAIL_RUNTIME_PASSED: actual original window/10608 figure/override animation, five native states, task condition and reward controls, pointer callbacks and success-only close, popup order, owner preservation, repeated opening, model handles/texture/subscription release. Actual saved material/duplicate/monster instances drive original descriptions, inventory display and committed scalar progress; cold profile restoration and all source definition text formatting checked. Complete native TaskPanel empty-record tabs, pooled row injection, commission scroll/quota, nested rule and lifecycle also checked. Task transactions, active production rows, met-NPC friendship and production/Player acceptance remain required.";
     }
 }
 
@@ -51,6 +60,7 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
         var pipeline = UniversalRenderPipelineAsset.Create(ScriptableObject.CreateInstance<Renderer2DData>());
         GraphicsSettings.defaultRenderPipeline = pipeline; QualitySettings.renderPipeline = pipeline;
         cameraUi.transform.position = new Vector3(0, 0, -10);
+        if (HomeCurrencyWindowsNativeValidation.TaskWindowOnly) { yield return CheckTaskPanelWindow(); yield break; }
         var actors = Resources.Load<PartnerNativeDetailActorAssets>("Partners/PartnerNativeDetailActorAssets");
         var presentationAssets = Resources.Load<PartnerNativeDetailPresentationAssets>("Partners/PartnerNativeDetailPresentationAssets");
         var config = new OfflinePartnerDetailConfiguration(OfficialPartnerAssetCatalog.LoadDefault(), OfficialPartnerGiftAssetCatalog.LoadDefault(), presentationAssets.Regions.text);
@@ -121,6 +131,7 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
             active = owner; Click(Field<Button>(owner.GetComponent<Zjcs.Official.HomeCurrencyWindowsUI.QuickBuyDialog>(), "mCancelBtn")); yield return WaitClosed();
             Require(services.Requests == 2 && services.Navigations == 1 && subscribers == 0 && borrowedIcons == 0, "native detail interactions and owner release finish once");
             yield return CheckSavedDelegateDescriptions(figures, config, fixture);
+            yield return CheckTaskPanelWindow();
             manager.Update();
             Require(textures.LoadedResourceTextureCount == 0, "saved-task native description windows release actual figure textures");
         }

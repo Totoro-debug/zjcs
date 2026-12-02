@@ -21,6 +21,9 @@ def build():
     inputs = source.verify_code_files([code / relative for relative in (
         'client-source/DelegateTaskDetailDialog.cs',
         'client-source/DelegateTaskConditionItem.cs',
+        'client-source/TaskPanel.cs', 'client-source/BaseTaskSubPanel.cs',
+        'client-source/TaskPartialList.cs', 'client-source/TaskListLiteItemForHonorTitleTask.cs',
+        'client-source/ActivityPiggyBankStarEffectContent.cs', 'common-source/Common/RandomUtils.cs',
         'client-source/UIUtils.cs', 'client-source/EUIInstantiateFlag.cs',
         'client-source/NpcUtils.cs', 'common-source/Common/ICondition.cs',
         'common-source/Common/PlayerTaskDataUtils.cs')])
@@ -46,6 +49,8 @@ def build():
                  ROOT / 'assets/reference/current-partner-region-images-source-manifest.json',
                  ROOT / 'scripts/fixtures/home_delegate_task_detail_runtime_validation.cs',
                  ROOT / 'scripts/fixtures/home_delegate_task_detail_profile_validation.cs',
+                 ROOT / 'scripts/fixtures/home_task_window_runtime_validation.cs',
+                 ROOT / 'assets/reference/home-task-window-native-source-manifest.json',
                  ROOT / 'scripts/prepare_home_delegate_task_detail_validation.py',
                  ROOT / 'scripts/test_home_delegate_task_detail_runtime.ps1'):
         inputs[path.relative_to(ROOT).as_posix()] = sha(path)
@@ -58,6 +63,8 @@ def build():
               'Native popup ownership binds task/cost controls and window-scoped state-sprite resources before activation; '
               'state-sprite handles remain through closing animation and release on destruction. NPC figures reuse formal model loading, '
               'KeepScale transforms and current animation overrides, holding assets before instantiation. '
+              'The full native TaskPanel binds all sections and pooled row controls before activation; '
+              'its commission-scroll catalog/player registrations live through closing and release with the window. '
               'Actual reward/profile/navigation operations and production entry remain host bindings; '
               'this port does not generate rewards or complete building/Player acceptance.')
     return metadata, (json.dumps(receipt, ensure_ascii=False, indent=2) + '\n').encode('utf8')
