@@ -162,6 +162,8 @@
 
 [龙之国材质的纹理替换](official-map/current-map14-material-textures-source-manifest.json)沿原安装凭据更新既有水面与扰动纹理的完整当前 mip 数据及采样参数，保留原生序列化格式和加载身份；对应材质的实际引用分别绑定。
 
+[伙伴外观占位纹理](current-partner-placeholder-textures-source-manifest.json)沿历史提取对象与占位转换记录恢复来源，替换为当前同一对象的完整载荷与尺寸，保留格式、GUID 和本地编号；不能把占位纹理当成正式高清立绘。
+
 [Common 图标与龙之国特效材质](current-common-and-map14-materials-source-manifest.json)按当前完整字段及实际依赖绑定；生成材质的本地名称须同时对应历史原生对象记录和生成配置，不能仅凭名称猜测。相同内容保留原字节，属性变化沿用现有材质容器替换。
 
 [既有原生模块着色器的当前绑定](current-installed-native-shaders-source-manifest.json)使用当前完整 Windows 转换结果，保留加载名称、元数据及已有关键词程序域；程序域变化的条目须连同编译过滤配置更新。伙伴立绘的[材质参数与着色器引用](current-partner-portrait-materials-source-manifest.json)单独绑定当前官方字段，不扩展到未使用的资源。

@@ -75,8 +75,15 @@ def refresh(selection, work, destination):
         expected_hashes = set()
         for old in historical:
             document = read(ROOT / old['receipt'])
-            rows = document[old['section']]
-            record = rows[old['identity']] if isinstance(rows, dict) else rows[int(old['identity'])]
+            if old.get('record_pointer'):
+                record = document
+                assert old['record_pointer'].startswith('/')
+                for token in old['record_pointer'].split('/')[1:]:
+                    token = token.replace('~1', '/').replace('~0', '~')
+                    record = record[int(token)] if isinstance(record, list) else record[token]
+            else:
+                rows = document[old['section']]
+                record = rows[old['identity']] if isinstance(rows, dict) else rows[int(old['identity'])]
             if record['source'] != old['source'] or installed(document).get(name) != old['previous_sha256']:
                 raise ValueError('Historical texture selection changed: ' + name)
             if old.get('installed_guid'):
