@@ -21,7 +21,6 @@ using Zjcs.Official.World.NativeLabelUI;
 using Zjcs.Offline.World.MainlineMiniMap;
 using Zjcs.Official.World.NativeTerrain.Common;
 using Object=UnityEngine.Object;
-using Map13LabelData=Zjcs.Official.World.NativeMap13Labels.Map13LabelData;
 using Pos2d=Zjcs.Official.World.NativeTerrain.Common.Pos2d;
 using PopupWindow=Zjcs.Official.World.Map13MiniMapWindows.PopupWindow;
 
@@ -182,11 +181,7 @@ namespace Zjcs.Editor.Map13MiniMap
             previewSource.RegionalPrefabs=LoadRegionalPrefabs(12);
             var previewDefinition=JsonUtility.FromJson<OfficialMapDefinition>(
                 AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/Official/World/Map/12/map12.json").text);
-            previewSource.LabelOverride=new TimedLabelInputs(labels,new Map13LabelData
-            {
-                mapClassId=12,regions=previewRegions.Values.Select(region=>region.LabelInfo).ToArray(),
-                maxProgress=previewDefinition.MaxRegionProgress.OrderBy(region=>region.Region).Select(region=>region.Value).ToArray()
-            });
+            previewSource.LabelOverride=new TimedLabelInputs(labels,current.WorldData.CreateLabelData(12,labels.Data.suppressUnlockRank));
             var previewPlayer=new OfflinePlayerProgress();
             bindings.GetVisitedMapRegionTime=map=>new OfflineCharacterRankRegionTime(previewDefinition,()=>previewPlayer,()=>DateTime.Now);
             var previewData=new Data{ExpectedMap=12};

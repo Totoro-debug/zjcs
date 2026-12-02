@@ -108,6 +108,33 @@ namespace Zjcs.Offline.World.MainlineMiniMap
             => transports.TryGetValue(map, out var entries) && entries.TryGetValue(placement, out var row)
                 ? new MiniMapMarkTransportTargetInfo { TargetMapClassId = row.TargetMapClassId, TargetRegion = row.TargetRegion } : null;
 
+        public Map13LabelData CreateLabelData(int map, SubRank suppressUnlockRank)
+        {
+            if (!worlds.TryGetValue(map, out var world))
+                throw new InvalidOperationException($"Original minimap world data for map {map} is not bound.");
+
+            var lite = world.Lite;
+            var size = lite.MapGroundSize;
+            var origin = lite.MapGroundOriginPos;
+            var grid = new int[size.X * size.Y];
+            for (int y = 0; y < size.Y; y++)
+                for (int x = 0; x < size.X; x++)
+                    grid[y * size.X + x] = AreaToRegion(map, lite.PosDataArray[y][x].Area);
+
+            return new Map13LabelData
+            {
+                manifest = world.SourceManifest,
+                mapClassId = map,
+                width = size.X,
+                height = size.Y,
+                origin = new[] { origin.x, origin.y, origin.z },
+                suppressUnlockRank = suppressUnlockRank,
+                regions = world.Regions.Values.Select(row => row.LabelInfo).ToArray(),
+                maxProgress = (int[])world.MaxRegionProgress.Clone(),
+                regionGrid = grid
+            };
+        }
+
         // Original DTOs are mutable. A view must never change another map view's
         // default placement while projecting its latest local position or class.
         private static MiniMapMarkLoEntityInfo CopyPlacement(MiniMapMarkLoEntityInfo row) => new MiniMapMarkLoEntityInfo
@@ -128,6 +155,8 @@ namespace Zjcs.Offline.World.MainlineMiniMap
             public readonly Dictionary<int, MiniMapMarkLoEntityInfo> Placements = new Dictionary<int, MiniMapMarkLoEntityInfo>();
             public readonly IMiniMapGridMover Mover;
             public readonly MapInfo Info;
+            public readonly string SourceManifest;
+            public readonly int[] MaxRegionProgress;
 
             public World(OfficialMapDefinition source)
             {
@@ -162,6 +191,8 @@ namespace Zjcs.Offline.World.MainlineMiniMap
                 if (Regions.Count == 0 || source.MaxRegionProgress == null
                     || !Regions.Keys.OrderBy(id => id).SequenceEqual(source.MaxRegionProgress.Select(row => row.Region).OrderBy(id => id)))
                     throw new InvalidDataException("Original world/minimap regions differ.");
+                SourceManifest = source.SourceManifest;
+                MaxRegionProgress = source.MaxRegionProgress.OrderBy(row => row.Region).Select(row => row.Value).ToArray();
                 if (source.Entities == null)
                     throw new InvalidDataException("Original minimap placements are missing.");
                 foreach (var placement in source.Entities)

@@ -37,10 +37,6 @@ namespace Zjcs.Presentation.World
                 var viewRoot = new GameObject("Map" + host.mapClassId + "MinimapCameraRoot");
                 viewRoot.transform.SetParent(host.transform, false);
                 viewRoot.SetActive(false);
-                if (host.MapProfile.HasNativeUi)
-                    offlineData = MainlineMapMiniMapSnapshots.CreateOfflineDataSource(
-                        OfficialWorldMapAssetCatalog.LoadDefault(),
-                        new ProfileSlotCatalog(host.persistentDataPath), host.slotId);
                 currentMiniMapGeometry = MountGeometry(prefab, viewRoot.transform, host.mapClassId);
                 minimapTexture = new RenderTexture(256, 256, host.MapProfile.HasNativeUi ? 0 : 16, RenderTextureFormat.ARGB32)
                 {
@@ -81,8 +77,6 @@ namespace Zjcs.Presentation.World
                 viewRoot.SetActive(true);
             }
 
-            private LocalMiniMapDataSource offlineData;
-
             private GameObject MountGeometry(GameObject prefab, Transform parent, int mapId)
             {
                 var owner = new GameObject("NativeMiniMap_" + mapId);
@@ -93,9 +87,7 @@ namespace Zjcs.Presentation.World
                     GameObject geometry = Instantiate(prefab, owner.transform, false);
                     foreach (OfflineMiniMap offline in geometry.GetComponentsInChildren<OfflineMiniMap>(true))
                     {
-                        if (offlineData == null)
-                            throw new InvalidOperationException("Map " + mapId + " requires an offline minimap data source.");
-                        offline.DataSource = offlineData;
+                        offline.DataSource = host.miniMapSnapshots.DataSource;
                     }
                     SetLayerRecursively(owner, 30);
                     geometry.SetActive(true);

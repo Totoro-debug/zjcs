@@ -1,5 +1,4 @@
 using System;
-using System.Linq;
 using TMPro;
 using UnityEngine;
 using Zjcs.Offline.World;
@@ -32,22 +31,7 @@ namespace Zjcs.Presentation.World
                 miniMapWorldData = new MainlineMiniMapWorldData(new[] { definition },
                     Resources.Load<TextAsset>("MainlineMiniMap/current-region-displays"),
                     Resources.Load<TextAsset>("MainlineMiniMap/current-entity-data"));
-                if (!miniMapWorldData.TryGetMapLiteData(host.mapClassId, out var lite))
-                    throw new InvalidOperationException("Original minimap world data is not bound.");
-                var data = new Map13LabelData
-                {
-                    manifest = definition.SourceManifest,
-                    mapClassId = host.mapClassId,
-                    width = lite.MapGroundSize.X,
-                    height = lite.MapGroundSize.Y,
-                    origin = new[] { lite.MapGroundOriginPos.x, lite.MapGroundOriginPos.y, lite.MapGroundOriginPos.z },
-                    suppressUnlockRank = (SubRank)miniMapUiData.suppressUnlockRank,
-                    regions = miniMapWorldData.GetMapRegionDict(host.mapClassId).Values.Select(row => row.LabelInfo).ToArray(),
-                    maxProgress = definition.MaxRegionProgress.OrderBy(row => row.Region).Select(row => row.Value).ToArray(),
-                    regionGrid = Enumerable.Range(0, lite.MapGroundSize.Y).SelectMany(y =>
-                        Enumerable.Range(0, lite.MapGroundSize.X).Select(x =>
-                            miniMapWorldData.AreaToRegion(host.mapClassId, lite.PosDataArray[y][x].Area))).ToArray()
-                };
+                var data = miniMapWorldData.CreateLabelData(host.mapClassId, (SubRank)miniMapUiData.suppressUnlockRank);
                 var font = Resources.Load<NativeMap13AssetCatalog>("Map13/Native/native-text-catalog")
                     .Load<TMP_FontAsset>("Assets/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic.asset");
                 resourcePointLabels = new MainlineMapLabelContext(data, new MainlineNativeGroundState(host), host,

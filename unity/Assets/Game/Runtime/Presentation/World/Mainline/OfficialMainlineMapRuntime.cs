@@ -53,6 +53,7 @@ namespace Zjcs.Presentation.World
         private readonly Dictionary<int, Map10RuntimeEntityTemplate> entityTemplates =
             new Dictionary<int, Map10RuntimeEntityTemplate>();
         private OfficialWorldMapSession session;
+        private MainlineMapMiniMapSnapshots miniMapSnapshots;
         private OfflineMainlineProgressSession progressionSave;
         private OfflineCharacterProgressionService progression;
         private Map10LocalSave localSave;
@@ -404,7 +405,9 @@ namespace Zjcs.Presentation.World
             OfficialCharacterAssetCatalog characterAssets = OfficialCharacterAssetCatalog.LoadDefault();
             progression = OfflineCharacterProgressionService.Create(progressionSave, new CharacterProgressionInputs(
                 characterAssets.Load(), OfficialEquipmentAssetCatalog.LoadDefault().Load(), characterAssets.LoadSkillRules()));
-            session = OfficialWorldMapSession.Load(OfficialWorldMapAssetCatalog.LoadDefault(), mapClassId);
+            var worldAssets = OfficialWorldMapAssetCatalog.LoadDefault();
+            session = OfficialWorldMapSession.Load(worldAssets, mapClassId);
+            miniMapSnapshots = new MainlineMapMiniMapSnapshots(worldAssets, slots, slotId);
             if (session.Definition.MaxRegionProgress == null || session.Definition.MaxRegionProgress.Length == 0)
                 throw new InvalidDataException("Official Map" + mapClassId + " region progress definitions are missing.");
             this.regions.LoadRegionConditions();

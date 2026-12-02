@@ -53,11 +53,9 @@ namespace Zjcs.Presentation.World
                 while (mainlineSharedLoad.MoveNext()) yield return mainlineSharedLoad.Current;
                 (mainlineSharedLoad as IDisposable)?.Dispose();
                 mainlineSharedLoad = null;
-                var snapshots = new MainlineMapMiniMapSnapshots(OfficialWorldMapAssetCatalog.LoadDefault(),
-                    new ProfileSlotCatalog(persistentDataPath), slotId);
                 mainlineSharedState = new MainlineSharedWorldStateModule(mainlineSharedWorld,
                     progressionSave.Save, mapClassId, 1,
-                    map => map == mapClassId ? regions.regionPoints : snapshots.ReadRegionPoints(map));
+                    map => map == mapClassId ? regions.regionPoints : miniMapSnapshots.ReadRegionPoints(map));
                 mainlineSharedPlayer = mainlineSharedState.Player;
                 SynchronizeOriginalMapEntities();
                 mainlineSharedState.StartClient(navigation.currentGrid.X, navigation.currentGrid.Y);

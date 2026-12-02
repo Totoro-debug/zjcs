@@ -839,13 +839,14 @@ namespace Zjcs.Editor.Map13Mainline
             string slot,string phase)
         {
             var formalOffline=runtime.GetComponentsInChildren<OfflineMiniMap>(true);
-            // Map14's original complete minimap has not yet been mounted by the
-            // formal host. Still verify its actual local snapshot and fog below.
-            Require((MapId==14||formalOffline.Length>0)&&formalOffline.All(value=>value.DataSource!=null),
+            var reader=Field<MainlineMapMiniMapSnapshots>(runtime,"miniMapSnapshots");
+            var geometry=Field<OfficialWorldMapSession>(runtime,"session").Assets.MiniMapPrefab;
+            int expectedConsumers=geometry ? geometry.GetComponentsInChildren<OfflineMiniMap>(true).Length : 0;
+            Require(reader!=null&&formalOffline.Length>=expectedConsumers
+                &&formalOffline.All(value=>ReferenceEquals(value.DataSource,reader.DataSource)),
                 "Formal map minimap did not receive the shared local snapshot data source.");
             var files=Directory.GetFiles(slots.GetSlotDirectory(slot),"*",SearchOption.AllDirectories)
                 .ToDictionary(path=>path,path=>Convert.ToBase64String(File.ReadAllBytes(path)));
-            var reader=new MainlineMapMiniMapSnapshots(OfficialWorldMapAssetCatalog.LoadDefault(),slots,slot);
             var beforeObjects=UnityEngine.Object.FindObjectsOfType<GameObject>(true).Select(value=>value.GetInstanceID()).OrderBy(id=>id).ToArray();
             var snapshot=reader.Read(MapId);
             var rawPoints=reader.ReadRegionPoints(MapId);
@@ -867,8 +868,7 @@ namespace Zjcs.Editor.Map13Mainline
             var visibility=Field<OfflineMapGridVisibility>(runtime,"mapGridVisibility");
             Require(snapshot.GridVisibility.SequenceEqual(visibility.Snapshot()),"Cold minimap changed original fog bytes.");
             PlayerOfflineMiniMapDataResponse response=null;
-            MainlineMapMiniMapSnapshots.CreateOfflineDataSource(OfficialWorldMapAssetCatalog.LoadDefault(),slots,slot)
-                .Request(MapId).OnComplete+=(value,error)=>
+            reader.DataSource.Request(MapId).OnComplete+=(value,error)=>
             {Require(error==0,"Formal local minimap request failed.");response=value;};
             for(int i=0;i<4&&response==null;i++)yield return null;
             Require(response!=null&&response.UseLatestLocalEntityStates,"Formal world snapshot did not reach original offline response consumption.");

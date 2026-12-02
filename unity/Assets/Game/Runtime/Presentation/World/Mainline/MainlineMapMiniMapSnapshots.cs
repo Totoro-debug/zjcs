@@ -22,6 +22,7 @@ namespace Zjcs.Presentation.World
         private readonly ProfileSlotCatalog slots;
         private readonly string slotId;
         private readonly Func<long> now;
+        public LocalMiniMapDataSource DataSource { get; }
 
         public MainlineMapMiniMapSnapshots(OfficialWorldMapAssetCatalog assets, ProfileSlotCatalog slots,
             string slotId, Func<long> now = null)
@@ -31,6 +32,7 @@ namespace Zjcs.Presentation.World
             if (!slots.Contains(slotId)) throw new DirectoryNotFoundException("The selected profile slot does not exist.");
             this.slotId = slotId;
             this.now = now ?? (() => DateTimeOffset.UtcNow.ToUnixTimeSeconds());
+            DataSource = new LocalMiniMapDataSource(Read);
         }
 
         public LocalMiniMapSnapshot Read(int mapClassId) => ReadCore(mapClassId, false, out _);
@@ -119,8 +121,7 @@ namespace Zjcs.Presentation.World
         public static LocalMiniMapDataSource CreateOfflineDataSource(
             OfficialWorldMapAssetCatalog assets, ProfileSlotCatalog slots, string slotId, Func<long> now = null)
         {
-            var snapshots = new MainlineMapMiniMapSnapshots(assets, slots, slotId, now);
-            return new LocalMiniMapDataSource(snapshots.Read);
+            return new MainlineMapMiniMapSnapshots(assets, slots, slotId, now).DataSource;
         }
 
         private class SnapshotPuzzleRestore
