@@ -35,11 +35,14 @@ def graph(root):
     return objects
 
 
-def bind(*, work=None, used_references=False, recovered_references=False):
+def bind(*, work=None, used_references=False, recovered_references=False, reindexed_fields=False):
     assert not recovered_references or used_references
+    assert not reindexed_fields or (used_references and not recovered_references)
     receipt = 'assets/reference/official-map/current-map14-used-reference-prefab-graphs-source-manifest.json' if used_references else RECEIPT
     if recovered_references:
         receipt = 'assets/reference/official-map/current-map14-recovered-reference-prefab-graphs-source-manifest.json'
+    if reindexed_fields:
+        receipt = 'assets/reference/official-map/current-map14-reindexed-entity-prefab-graphs-source-manifest.json'
     source = OfficialSource()
     assert not (ROOT / receipt).exists()
     inputs = {}
@@ -65,7 +68,8 @@ def bind(*, work=None, used_references=False, recovered_references=False):
     if used_references:
         assert work is not None and work.resolve().is_relative_to((ROOT / 'output/validation').resolve())
         selection = 'map14-recovered-used-reference-comparison.json' if recovered_references else 'map14-unused-reference-table-comparison.json'
-        wanted = {r['original_path'] for r in json.loads((work / selection).read_bytes())['selected']}
+        selected = json.loads((work / ('map14-reindexed-fields-selection.json' if reindexed_fields else selection)).read_bytes())
+        wanted = {r['original_path'] for r in (selected if reindexed_fields else selected['selected'])}
         component_snapshot = json.loads((work / 'map14-entity-components-snapshot.json').read_bytes())
         raw = subprocess.check_output(['git', 'show', component_snapshot['revision'] + ':' + component_snapshot['path']], cwd=ROOT)
         assert sha(raw) == component_snapshot['sha256'] == previous['outputs'][0]['sha256']
@@ -100,7 +104,8 @@ def bind(*, work=None, used_references=False, recovered_references=False):
             before, after = graph(original), graph(current)
             old_external = [r.path for r in original.assets_file.externals]
             new_external = [r.path for r in current.assets_file.externals]
-            if before != after or (old_external != new_external and not used_references):
+            same_structure = before.keys() == after.keys() and all(before[pid]['type'] == after[pid]['type'] for pid in before)
+            if (not same_structure if reindexed_fields else before != after) or (old_external != new_external and not used_references):
                 changed = [pid for pid in set(before) | set(after) if before.get(pid) != after.get(pid)]
                 pending.append(dict(original_path=row['path'], different_objects=len(changed),
                     external_table_changed=old_external != new_external,
@@ -112,19 +117,39 @@ def bind(*, work=None, used_references=False, recovered_references=False):
                 from refresh_current_weapon_meshes import same_native_fields
                 a, b = hierarchy(original), hierarchy(current)
                 for pid, obj in b.items():
+                    def normalize(value, owner):
+                        if isinstance(value, dict):
+                            if value.keys() == {'m_FileID', 'm_PathID'}:
+                                if not value['m_PathID']:
+                                    return {'pointer': None}
+                                cab = owner.assets_file.externals[value['m_FileID'] - 1].path.rsplit('/', 1)[-1] if value['m_FileID'] else owner.assets_file.name
+                                return {'pointer': [cab.lower(), str(value['m_PathID'])]}
+                            return {k: normalize(v, owner) for k, v in value.items()}
+                        if isinstance(value, list):
+                            return [normalize(v, owner) for v in value]
+                        return value
+
                     if obj.type.name == 'MonoBehaviour':
                         saved = fields[(a[pid].assets_file.name.lower(), pid)]
-                        assert saved['payload_sha256'] == sha(obj.get_raw_data())
+                        assert saved['payload_sha256'] == sha(a[pid].get_raw_data())
                         decoded = schemas.read(obj)
-                        same_native_fields(decoded, saved['fields'])
-                        same_native_fields(saved['fields'], decoded)
+                        previous_fields = saved['fields']
                     else:
                         decoded = obj.read_typetree(check_read=True)
+                        previous_fields = a[pid].read_typetree(check_read=True)
+                    left = normalize(previous_fields, a[pid]) if reindexed_fields else previous_fields
+                    right = normalize(decoded, obj) if reindexed_fields else decoded
+                    same_native_fields(left, right)
+                    same_native_fields(right, left)
+                    previous_pointers = dict(pointers(previous_fields))
                     for field, value in pointers(decoded):
                         file_id, path_id = value['m_FileID'], str(value['m_PathID'])
+                        old_value = previous_pointers[field]
+                        old_file_id = old_value['m_FileID']
+                        assert normalize(old_value, a[pid]) == normalize(value, obj), (row['path'], field)
                         if file_id:
-                            assert old_external[file_id - 1] == new_external[file_id - 1], ('Used external identity changes', field)
-                            references.append(dict(owner=pid, field=field, file_id=file_id, path_id=path_id, cab=new_external[file_id - 1]))
+                            assert old_file_id and old_external[old_file_id - 1] == new_external[file_id - 1], ('Used external identity changes', field)
+                            references.append(dict(owner=pid, field=field, previous_file_id=old_file_id, file_id=file_id, path_id=path_id, cab=new_external[file_id - 1]))
                         elif path_id not in b:
                             old, new = a[pid].assets_file.objects[int(path_id)], obj.assets_file.objects[int(path_id)]
                             assert a[pid].assets_file.name.lower() == obj.assets_file.name.lower()
@@ -143,10 +168,11 @@ def bind(*, work=None, used_references=False, recovered_references=False):
             outputs.append(dict(path=target, previous_sha256=sha(payload), sha256=sha(payload), meta_sha256=sha(meta),
                 source=apk.provenance(current), object_sha256=sha(current.get_raw_data()), file_id=file_id,
                 original_path=row['path'], original_selection_pointer='/selection/prefabs/' + str(index),
-                bundle_proof=name, objects=after, external_table=new_external, historical_external_table=old_external,
+                bundle_proof=name, objects=after, previous_objects=before, external_table=new_external, historical_external_table=old_external,
                 used_reference_comparison=used_references, references=references,
+                reindexed_fields=reindexed_fields,
                 historical=dict(receipt=BINDING, pointer='/bindings/' + str(binding_index), binding=record),
-                format='Same complete native hierarchy/raw fields and actual used reference identities; unused external-table differences allowed only with explicit typed reference comparison; prefab bytes, GUIDs and local IDs retained'))
+                format='Same complete typed hierarchy fields after resolving native reference-table indices to actual CAB/PID identities; prefab bytes, GUIDs and local IDs retained' if reindexed_fields else 'Same complete native hierarchy/raw fields and actual used reference identities; unused external-table differences allowed only with explicit typed reference comparison; prefab bytes, GUIDs and local IDs retained'))
             inputs.pop(target)
     own_script = 'scripts/bind_current_unchanged_map14_prefab_graphs.py'
     inputs[own_script] = sha((ROOT / own_script).read_bytes())
@@ -171,7 +197,7 @@ def bind(*, work=None, used_references=False, recovered_references=False):
     result = dict(format=1, manifest=source.version, apk_sha256=source.apk_sha256, inputs=inputs,
         historical_input_snapshot=snapshot, bundles=list(bundles.values()), outputs=outputs, pending=pending,
         historical_component_snapshot=component_snapshot, schemas=schemas.records if schemas else {},
-        operation='Compare every native GameObject/component/descendant raw byte. Normally require the complete ordered external table; explicit used-reference mode additionally decodes every complete current MonoBehaviour field against the exact historical field snapshot and compares each actual CAB/PID or local asset identity, allowing only unused table differences. Retain installed historical prefab bytes, GUIDs and local IDs. Same format: no runtime validation. External asset contents, changed references/graphs and runtime code remain separate scopes.')
+        operation='Compare every native GameObject/component/descendant. Normally require identical raw bytes and the complete ordered external table; used-reference mode decodes complete current MonoBehaviour fields against the exact historical snapshot and compares actual CAB/PID identities. Explicit reindexed-fields mode additionally compares complete old/current builtin and managed fields in both directions after resolving pointer-table indices; all other fields and native object IDs/types must match. Retain installed historical prefab bytes, GUIDs and local IDs. Same format: no runtime validation. External asset contents, changed references/graphs and runtime code remain separate scopes.')
     (ROOT / receipt).write_bytes((json.dumps(result, ensure_ascii=False, indent=2) + '\n').encode())
     print('Retained complete current Map14 prefab graphs:', len(outputs), 'pending:', len(pending), flush=True)
 
@@ -181,6 +207,7 @@ if __name__ == '__main__':
     parser.add_argument('--work', type=Path)
     parser.add_argument('--used-references', action='store_true')
     parser.add_argument('--recovered-references', action='store_true')
+    parser.add_argument('--reindexed-fields', action='store_true')
     args = parser.parse_args()
-    bind(work=args.work, used_references=args.used_references or args.recovered_references,
-         recovered_references=args.recovered_references)
+    bind(work=args.work, used_references=args.used_references or args.recovered_references or args.reindexed_fields,
+         recovered_references=args.recovered_references, reindexed_fields=args.reindexed_fields)
