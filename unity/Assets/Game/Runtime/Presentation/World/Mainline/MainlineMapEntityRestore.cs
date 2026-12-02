@@ -1,5 +1,4 @@
 using System;
-using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -13,6 +12,8 @@ namespace Zjcs.Presentation.World
 {
     internal static class MainlineMapEntityRestore
     {
+        internal const string MountLiftCompletionTag = "map12:building:3501";
+
         internal static OfficialMap10EntityView.EntityRecord ExploreRecord(OfficialWorldExplorationCatalog catalog,
             OfflineExploreEntity entity)
         {
@@ -133,6 +134,16 @@ namespace Zjcs.Presentation.World
                 // Keep claimed puzzle rewards absent through terminal resets.
                 puzzles.SynchronizeExternalEntity(chest.PlacementId, chest.CompleteState, false, entity.Grid);
             }
+        }
+
+        internal static bool HasMountLiftCompletion(OfflineMainlineSave profile) =>
+            profile.World.CompletedEntityTags.Contains(MountLiftCompletionTag);
+
+        internal static void RestoreMountLift(IReadOnlyDictionary<int, Entity> entities, OfflineMapPuzzleSession puzzles)
+        {
+            const int liftPlacement = 3501;
+            puzzles.SetState(liftPlacement, 1);
+            entities[liftPlacement].State = 1;
         }
 
         internal static bool WitchNextState(Map11RuntimeWitchInfo info, Map10LocalSave local, int placement) =>

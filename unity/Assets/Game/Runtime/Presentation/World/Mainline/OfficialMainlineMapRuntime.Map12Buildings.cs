@@ -40,7 +40,7 @@ namespace Zjcs.Presentation.World
         private int map12PrivateDungeonAssistMaxPlayer;
         private string map12PrivateDungeonAssistEntryId;
         private const int Map12PrivateDungeonAssistPlayType = 2;
-        private const string MountLiftCompletionTag = "map12:building:3501";
+        private const string MountLiftCompletionTag = MainlineMapEntityRestore.MountLiftCompletionTag;
         private const string MountLiftMainlineTag = "山壁电梯";
 
         private void LoadMap12BuildingOperations()
@@ -617,7 +617,7 @@ namespace Zjcs.Presentation.World
 
         private void SynchronizeMap12BuildingCompletions()
         {
-            if (mapClassId != 12 || puzzleModule?.RulesSession == null || !progressionSave.Save.World.CompletedEntityTags.Contains(MountLiftCompletionTag)) return;
+            if (mapClassId != 12 || puzzleModule?.RulesSession == null || !MainlineMapEntityRestore.HasMountLiftCompletion(progressionSave.Save)) return;
             if (!progressionSave.Save.World.CompletedEntityTags.Contains(MountLiftMainlineTag))
             {
                 ProgressionResult migrated = progressionSave.RecordEntityTagCompleted(
@@ -625,8 +625,7 @@ namespace Zjcs.Presentation.World
                 if (migrated.Status == ProgressionResultStatus.InvalidState)
                     throw new InvalidDataException(migrated.Message);
             }
-            puzzleModule.RulesSession.SetState(3501, 1);
-            mapEntities[3501].State = 1;
+            MainlineMapEntityRestore.RestoreMountLift(mapEntities, puzzleModule.RulesSession);
         }
 
         // Called before any battle counters or checkpoint removal. A failed

@@ -72,42 +72,8 @@ namespace Zjcs.Presentation.World
                 throw new InvalidDataException("Saved exploration references another map's entity placement.");
             Map10RuntimeStoryData story = ReadStoryData(map);
             var tags = (story?.mapLogicTags ?? Array.Empty<Map10RuntimeLogicTag>()).ToDictionary(value => value.LogicId);
-            MapPuzzleRule[] rules = MainlineMapEntityRestore.ReadPuzzleRules(mapClassId, story);
-            OfficialMap12ChestCatalog chests = null;
-            if (mapClassId == 12)
-            {
-                chests = OfficialMap12ChestCatalog.Load();
-                MainlineMapEntityRestore.RecoverChests(chests, local, progress.Save);
-                MainlineMapEntityRestore.RecoverSteles(OfficialMap12SteleCatalog.Load(), local, progress.Save);
-            }
-            OfflineMapPuzzleSession puzzles = null;
-            var puzzleIds = new HashSet<int>();
-            if (map.HasNativeUi)
-            {
-                puzzleIds = MainlineMapEntityRestore.SelectPuzzles(mapClassId, rules, new HashSet<int>(entities.Keys));
-                puzzles = MainlineMapEntityRestore.OpenPuzzles(rules, local.puzzleStates, entities, () => local);
-                MainlineMapEntityRestore.RestorePuzzleEntities(puzzles, puzzleIds, entities, mapClassId == 12);
-            }
-            RestoreStatues(mapClassId, entities.Values, local, progress.Save, story);
-            if (mapClassId == 12 && puzzles != null)
-            {
-                MainlineMapEntityRestore.SynchronizeChests(chests, local, entities, puzzles);
-                if (progress.Save.World.CompletedEntityTags.Contains("map12:building:3501"))
-                {
-                    puzzles.SetState(3501, 1);
-                    entities[3501].State = 1;
-                }
-            }
-            var water = mapClassId == 13 ? Map13NavigationAssets.LoadDefault().Open(local.map13WaterStates).Water.Save()
-                .ToDictionary(value => value.PlacementId) : new Dictionary<int, Map13WaterState>();
-            foreach (var value in water.Values)
-            {
-                if (!entities.TryGetValue(value.PlacementId, out var entity))
-                    throw new InvalidDataException("Saved water navigation references another map's entity placement.");
-                entity.State = value.State;
-                entity.Grid = value.Grid;
-                entity.Active = value.Spawned;
-            }
+            var puzzles = SnapshotPuzzleRestore.Create(mapClassId);
+            puzzles.Restore(map, local, progress.Save, story, entities);
             var restoredPoints = MainlineMapEntityRestore.RegionPoints(definition, local, entities.Values, tags);
             points = restoredPoints;
             if (pointsOnly) return null;
@@ -131,9 +97,7 @@ namespace Zjcs.Presentation.World
             };
             foreach (Entity entity in entities.Values)
             {
-                bool spawned = water.TryGetValue(entity.PlacementId, out var state) ? state.Spawned
-                    : puzzleIds.Contains(entity.PlacementId) && puzzles != null ? puzzles.IsSpawned(entity.PlacementId) : entity.Active;
-                var result = presentation.Read(entity, entity.State, spawned);
+                var result = presentation.Read(entity, entity.State, puzzles.IsSpawned(entity));
                 // Inactive world objects have no current marker; public-region
                 // defaults must not resurrect completed or removed entities.
                 if (!result.Active) continue;
@@ -154,6 +118,88 @@ namespace Zjcs.Presentation.World
         {
             var snapshots = new MainlineMapMiniMapSnapshots(assets, slots, slotId, now);
             return new LocalMiniMapDataSource(snapshots.Read);
+        }
+
+        private class SnapshotPuzzleRestore
+        {
+            private OfflineMapPuzzleSession session;
+            private ISet<int> puzzleIds;
+
+            internal static SnapshotPuzzleRestore Create(int mapClassId) => mapClassId switch
+            {
+                12 => new MountainSnapshotPuzzleRestore(),
+                13 => new MarshSnapshotPuzzleRestore(),
+                _ => new SnapshotPuzzleRestore()
+            };
+
+            internal void Restore(OfficialMainlineMapProfile map, Map10LocalSave local, OfflineMainlineSave profile,
+                Map10RuntimeStoryData story, Dictionary<int, Entity> entities)
+            {
+                var rules = MainlineMapEntityRestore.ReadPuzzleRules(map.MapClassId, story);
+                RecoverCompletions(local, profile);
+                if (map.HasNativeUi)
+                {
+                    puzzleIds = MainlineMapEntityRestore.SelectPuzzles(map.MapClassId, rules, new HashSet<int>(entities.Keys));
+                    session = MainlineMapEntityRestore.OpenPuzzles(rules, local.puzzleStates, entities, () => local);
+                    MainlineMapEntityRestore.RestorePuzzleEntities(session, puzzleIds, entities, RestoresEntityPositions);
+                }
+                RestoreStatues(map.MapClassId, entities.Values, local, profile, story);
+                RestoreMapEntities(local, profile, entities, session);
+            }
+
+            internal bool IsSpawned(Entity entity) => SpawnOverride(entity)
+                ?? (session != null && puzzleIds.Contains(entity.PlacementId)
+                    ? session.IsSpawned(entity.PlacementId) : entity.Active);
+
+            protected virtual bool RestoresEntityPositions => false;
+            protected virtual void RecoverCompletions(Map10LocalSave local, OfflineMainlineSave profile) { }
+            protected virtual void RestoreMapEntities(Map10LocalSave local, OfflineMainlineSave profile,
+                Dictionary<int, Entity> entities, OfflineMapPuzzleSession puzzles) { }
+            protected virtual bool? SpawnOverride(Entity entity) => null;
+        }
+
+        private sealed class MountainSnapshotPuzzleRestore : SnapshotPuzzleRestore
+        {
+            private OfficialMap12ChestCatalog chests;
+            protected override bool RestoresEntityPositions => true;
+
+            protected override void RecoverCompletions(Map10LocalSave local, OfflineMainlineSave profile)
+            {
+                chests = OfficialMap12ChestCatalog.Load();
+                MainlineMapEntityRestore.RecoverChests(chests, local, profile);
+                MainlineMapEntityRestore.RecoverSteles(OfficialMap12SteleCatalog.Load(), local, profile);
+            }
+
+            protected override void RestoreMapEntities(Map10LocalSave local, OfflineMainlineSave profile,
+                Dictionary<int, Entity> entities, OfflineMapPuzzleSession puzzles)
+            {
+                MainlineMapEntityRestore.SynchronizeChests(chests, local, entities, puzzles);
+                if (MainlineMapEntityRestore.HasMountLiftCompletion(profile))
+                    MainlineMapEntityRestore.RestoreMountLift(entities, puzzles);
+            }
+        }
+
+        private sealed class MarshSnapshotPuzzleRestore : SnapshotPuzzleRestore
+        {
+            private IReadOnlyDictionary<int, Map13WaterState> water;
+
+            protected override void RestoreMapEntities(Map10LocalSave local, OfflineMainlineSave profile,
+                Dictionary<int, Entity> entities, OfflineMapPuzzleSession puzzles)
+            {
+                water = Map13NavigationAssets.LoadDefault().Open(local.map13WaterStates).Water.Save()
+                    .ToDictionary(value => value.PlacementId);
+                foreach (var value in water.Values)
+                {
+                    if (!entities.TryGetValue(value.PlacementId, out var entity))
+                        throw new InvalidDataException("Saved water navigation references another map's entity placement.");
+                    entity.State = value.State;
+                    entity.Grid = value.Grid;
+                    entity.Active = value.Spawned;
+                }
+            }
+
+            protected override bool? SpawnOverride(Entity entity) =>
+                water.TryGetValue(entity.PlacementId, out var value) ? value.Spawned : (bool?)null;
         }
 
         private static Map10RuntimeStoryData ReadStoryData(OfficialMainlineMapProfile map)
