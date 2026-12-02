@@ -16,6 +16,7 @@ namespace Zjcs.Presentation.World
     {
         private sealed partial class OfficialMainlineMiniMapModule
         {
+            private MainlineMiniMapWorldData miniMapWorldData;
             private MainlineMiniMapMarkerCatalog resourceMarkerCatalog;
             private MainlineMapLabelContext resourcePointLabels;
             private LocalMiniMapResourcePointContext resourcePointContext;
@@ -28,10 +29,10 @@ namespace Zjcs.Presentation.World
                     Resources.Load<NativeMap13AssetCatalog>("MainlineMiniMap/current-marker-assets"));
                 EnsureMiniMapFilterState();
                 var definition = host.session.Definition;
-                var world = new MainlineMiniMapWorldData(new[] { definition },
+                miniMapWorldData = new MainlineMiniMapWorldData(new[] { definition },
                     Resources.Load<TextAsset>("MainlineMiniMap/current-region-displays"),
                     Resources.Load<TextAsset>("MainlineMiniMap/current-entity-data"));
-                if (!world.TryGetMapLiteData(host.mapClassId, out var lite))
+                if (!miniMapWorldData.TryGetMapLiteData(host.mapClassId, out var lite))
                     throw new InvalidOperationException("Original minimap world data is not bound.");
                 var data = new Map13LabelData
                 {
@@ -41,11 +42,11 @@ namespace Zjcs.Presentation.World
                     height = lite.MapGroundSize.Y,
                     origin = new[] { lite.MapGroundOriginPos.x, lite.MapGroundOriginPos.y, lite.MapGroundOriginPos.z },
                     suppressUnlockRank = (SubRank)miniMapUiData.suppressUnlockRank,
-                    regions = world.GetMapRegionDict(host.mapClassId).Values.Select(row => row.LabelInfo).ToArray(),
+                    regions = miniMapWorldData.GetMapRegionDict(host.mapClassId).Values.Select(row => row.LabelInfo).ToArray(),
                     maxProgress = definition.MaxRegionProgress.OrderBy(row => row.Region).Select(row => row.Value).ToArray(),
                     regionGrid = Enumerable.Range(0, lite.MapGroundSize.Y).SelectMany(y =>
                         Enumerable.Range(0, lite.MapGroundSize.X).Select(x =>
-                            world.AreaToRegion(host.mapClassId, lite.PosDataArray[y][x].Area))).ToArray()
+                            miniMapWorldData.AreaToRegion(host.mapClassId, lite.PosDataArray[y][x].Area))).ToArray()
                 };
                 var font = Resources.Load<NativeMap13AssetCatalog>("Map13/Native/native-text-catalog")
                     .Load<TMP_FontAsset>("Assets/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic.asset");
@@ -94,6 +95,7 @@ namespace Zjcs.Presentation.World
                 resourcePointLabels?.Dispose();
                 resourcePointLabels = null;
                 resourceMarkerCatalog = null;
+                miniMapWorldData = null;
             }
         }
     }

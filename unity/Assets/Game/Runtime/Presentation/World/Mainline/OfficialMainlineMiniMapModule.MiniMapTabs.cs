@@ -5,6 +5,7 @@ using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Zjcs.Official.World.Map13MiniMap;
 
 namespace Zjcs.Presentation.World
 {
@@ -33,8 +34,10 @@ namespace Zjcs.Presentation.World
                 var assets = Resources.Load<OfficialMap11UiAssets>(host.NativeUiResource("DynamicItems"));
                 var catalog = OfficialWorldMapAssetCatalog.LoadDefault();
                 int group = miniMapUiData.minimapTabs.Single(value => value.mapClassId == host.mapClassId).group;
-                foreach (var map in miniMapUiData.minimapTabs.Where(value => value.group >= 0 && value.group == group
-                    && host.progressionSave.Save.World.Maps.Any(progress => progress.MapClassId == value.mapClassId)))
+                var visitedTabs = MiniMapFullScreenContext.GetVisitedTabs(miniMapUiData.minimapTabs, group,
+                    map => map.mapClassId, map => map.group,
+                    id => host.progressionSave.Save.World.Maps.Any(progress => progress.MapClassId == id));
+                foreach (var map in visitedTabs)
                 {
                     if (!catalog.TryGet(map.mapClassId, out var entry) || entry.MiniMapPrefab == null) continue;
                     GameObject root = Instantiate(template.gameObject, template.parent, false);

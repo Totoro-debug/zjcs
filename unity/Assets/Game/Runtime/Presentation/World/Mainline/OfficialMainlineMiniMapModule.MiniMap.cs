@@ -55,20 +55,20 @@ namespace Zjcs.Presentation.World
             // MiniMapCharacterManager.SetPosition / AreaInfoUI.UpdateContent.
             private void RefreshNativeMiniMap()
             {
-                if (nativeMiniMap == null || host.avatar == null || minimapCamera == null || host.session == null) return;
+                if (nativeMiniMap == null || host.avatar == null || minimapCamera == null || miniMapWorldData == null) return;
                 Vector3 position = host.avatar.transform.position;
                 minimapCamera.transform.position = new Vector3(position.x, position.y, -50);
                 nativeMiniMapCharacter.transform.position = new Vector3(position.x, position.y, 0);
-                if (!OfficialMapNavigationView.TryGetCell(host.session.Definition.Navigation, host.navigation.currentGrid.X, host.navigation.currentGrid.Y,
-                    out int area, out _)) return;
-                var config = host.regions.regionConfigs.Values.FirstOrDefault(value => value.Areas.Contains(area));
-                if (config == null) return;
-                int region = config.Region;
+                var grid = host.navigation.currentGrid;
+                if (grid.X < 0 || grid.Y < 0) return;
+                int region = miniMapWorldData.GridToRegion(host.mapClassId,
+                    new Zjcs.Official.World.NativeTerrain.Common.Pos2d(grid.X, grid.Y));
+                if (region < 0) return;
                 string Text(string key) => miniMapUiData.texts.Single(value => value.key == key).value;
                 string infoFormat = miniMapUiData.panels.Single(value => value.key == "MiniMapMaskedUI").nodes
                     .Single(value => value.path.EndsWith("/Info/RegionInfo", StringComparison.Ordinal)).text_value;
                 miniMapRegionInfo.text = string.Format(CultureInfo.CurrentCulture, infoFormat, Text("region_" + host.mapClassId + "_" + region),
-                    string.Format(CultureInfo.CurrentCulture, Text("map_pos_info"), host.navigation.currentGrid.X, host.navigation.currentGrid.Y));
+                    string.Format(CultureInfo.CurrentCulture, Text("map_pos_info"), grid.X, grid.Y));
                 string progressFormat = miniMapUiData.panels.Single(value => value.key == "MiniMapMaskedUI").nodes
                     .Single(value => value.path.EndsWith("/AreaPrecentText", StringComparison.Ordinal)).text_value;
                 int percent = host.regions.regionPointLimits.TryGetValue(region, out int maximum) && maximum > 0

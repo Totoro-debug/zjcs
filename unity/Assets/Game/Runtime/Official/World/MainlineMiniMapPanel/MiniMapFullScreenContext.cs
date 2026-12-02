@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 namespace Zjcs.Official.World.Map13MiniMap
 {
@@ -12,6 +13,15 @@ namespace Zjcs.Official.World.Map13MiniMap
         public abstract MiniMapPanelMapInfo[] GetAllMapInfos();
         public abstract MiniMapPanelMapInfo GetMapInfo(int map);
         public abstract bool IsWorldMapVisited(int map);
+
+        public static IEnumerable<TMap> GetVisitedTabs<TMap>(IEnumerable<TMap> maps, int currentTabGroup,
+            Func<TMap, int> mapClassId, Func<TMap, int> tabGroup, Func<int, bool> isVisited)
+        {
+            if (currentTabGroup < 0) yield break;
+            foreach (var map in maps)
+                if (tabGroup(map) == currentTabGroup && isVisited(mapClassId(map)))
+                    yield return map;
+        }
         public abstract long GetTick();
         public abstract double CalcElapsedSecond(long tick);
         public abstract void HideWorldUI();

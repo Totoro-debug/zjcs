@@ -70,13 +70,10 @@ public class MiniMapFullScreenPanel : MonoBehaviour, LoopScrollDataSource, IMini
 		RefreshActivedMapClassIdList();
 		void RefreshActivedMapClassIdList()
 		{
-			MiniMapPanelMapInfo[] all = Context.GetAllMapInfos();
-			foreach (MiniMapPanelMapInfo mapInfo in all)
+			foreach (MiniMapPanelMapInfo mapInfo in MiniMapFullScreenContext.GetVisitedTabs(Context.GetAllMapInfos(),
+				mMiniMapSwitchTabGroup, map => map.ClassId, map => map.MiniMapSwitchTabGroup, Context.IsWorldMapVisited))
 			{
-				if (mMiniMapSwitchTabGroup >= 0 && mMiniMapSwitchTabGroup == mapInfo.MiniMapSwitchTabGroup && Context.IsWorldMapVisited(mapInfo.ClassId))
-				{
-					mActivedMapClassIdList.Add(mapInfo.ClassId);
-				}
+				mActivedMapClassIdList.Add(mapInfo.ClassId);
 			}
 			mSwitchMiniMap = OnTabClicked;
 			ScrollRect.dataSource = this;
