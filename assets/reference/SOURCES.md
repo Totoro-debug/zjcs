@@ -8,6 +8,8 @@
 
 按字节哈希的载荷须在 Git 对象中保留清单登记的原始换行字节，不能只依赖检出时的换行转换。
 
+缓存搬迁不改写原收据；可逆路径替换须能重建其完整摘要，程序集、输入与导出载荷仍按原摘要核验。
+
 各版本的输入保持独立，以原有哈希检查完整性和一致性。涉及官方输入的更新以固定来源复核相关配置、资源及依赖，并同步来源凭据。转换使用的 C# 按所选版本的逐文件反编译清单核验，并关联已解密程序集；不以另一版本的代码副本代替当前来源校验。旧版本资源按[素材管理中的模块替换约定](../../docs/asset-management.md#目录与版本管理)清理，溯源保留必要来源凭据。游戏运行时依据资源结构、对象引用及数据身份加载。
 
 召唤物的属性来源核验覆盖固定属性、主人继承、品质系数及完整培养曲线；本地规则包哈希不能代替与官方输入的逐项比对。
@@ -183,6 +185,8 @@
 [小地图材质的内置着色器绑定](current-minimap-material-source-manifest.json)核对当前材质完整字段、历史内置引用及当前官方着色器完整对象字节，并核实项目 Unity 的内置编号与名称；绑定未变时保留已有材质和内置引用。
 
 [多层纹理依赖](current-multi-mip-material-textures-source-manifest.json)与[对应材质](current-multi-mip-materials-source-manifest.json)按当前实际引用安装完整 mip 链，保留材质 GUID 及属性容器，并按[容器变化验证](current-material-mip-validation-source-manifest.json)核对 GPU 数据、当前材质渲染和原生粒子回放。来源与验证范围独立限定，不扩展到完整职业或副本界面。
+
+[字体实际材质身份](current-font-owned-material-identities-source-manifest.json)沿当前动态字体对象的原始引用恢复，区分同名静态与动态材质；字体、材质及原始图集的完整对象字节分别核对。相同字段与本地图集依赖的[材质绑定](current-font-owned-materials-source-manifest.json)沿用原字节，冷启动缓存等派生状态另行处理。
 
 [既有原生模块着色器的当前绑定](current-installed-native-shaders-source-manifest.json)使用当前完整 Windows 转换结果，保留加载名称、元数据及已有关键词程序域；程序域变化的条目须连同编译过滤配置更新。伙伴立绘的[材质参数与着色器引用](current-partner-portrait-materials-source-manifest.json)单独绑定当前官方字段，不扩展到未使用的资源。
 
