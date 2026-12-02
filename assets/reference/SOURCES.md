@@ -276,3 +276,5 @@
 [龙之国引用表增补后的实体绑定](official-map/current-map14-used-reference-prefab-graphs-source-manifest.json)及[历史包恢复后的补充绑定](official-map/current-map14-recovered-reference-prefab-graphs-source-manifest.json)核对完整原生层级字节、当前完整托管字段和逐字段的实际 CAB／对象编号，仅允许未用引用表项变化；保留既有 prefab、GUID 和本地编号，实际播放对象引用变化另行迁移。[引用编号重排的实体及显示预制体](official-map/current-map14-reindexed-entity-prefab-graphs-source-manifest.json)逐项比较完整内置与托管字段，将引用编号还原为实际 CAB／对象编号后保持一致，其余字段不作归一。
 
 [怪物外观图集与纹理加载绑定](battle-animation/current-monster-appearance-bindings-source-manifest.json)及[伙伴外观绑定](battle-animation/current-partner-appearance-bindings-source-manifest.json)逐项比较当前完整原生图集与加载器字段，并核对已有图集、加载器和纹理目录的每个本地字段及实际引用。相同时保留载荷、GUID 和本地编号；纹理、材质、骨骼、共享管理配置及运行代码分别维护来源。
+
+[已有地图界面动画的当前原始片段](official-map/current-map-ui-animation-inputs-source-manifest.json)从确切 Git 快照恢复历史界面输入，并核实所记录的官方原始包；完整字节、完整类型字段及有序外部引用表均相同时保留现有 Unity 动画。弹窗沿现有导入路径绑定，共用动画仅保留已核实的名称适配；无法唯一定位时须全部候选当前输入均一致，不将未知对应记为唯一对象。其他界面数据与运行代码分别维护。
