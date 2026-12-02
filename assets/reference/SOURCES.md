@@ -284,3 +284,5 @@
 [龙之国引用重排后的视图驱动字段](official-map/current-map14-reindexed-view-fields-source-manifest.json)按当前完整托管字段替换已有组件数据，逐项还原引用编号并核对其他完整内置／托管对象。保留层级、脚本、GUID、本地编号及引用容器格式；实际指向新素材的字段须先完成所属素材绑定，不能按编号相近沿用旧对象。
 
 [副本已有导出 PNG](current-exported-dungeon-pngs-source-manifest.json)按历史安装记录中的原始资源路径，在固定来源目录中定位实际 Texture2D，使用当前完整单层像素直接替换尺寸及通道格式一致的已有文件。导出 GUID 与官方目录 GUID 分别记录，保留本地 GUID 和导入配置；尺寸变化及来源未定位的文件另行迁移。
+
+[已有无外部引用的界面动画](current-exported-ui-clips-source-manifest.json)从历史原始资源目录定位当前包内唯一同名片段，核对实际官方输入、完整原生类型字段及对应单项导出。保留序列化格式、播放类型、名称、GUID、本地编号和现有控制器绑定；全量导出未完成状态不据此改变，带外部引用的片段另行迁移。
