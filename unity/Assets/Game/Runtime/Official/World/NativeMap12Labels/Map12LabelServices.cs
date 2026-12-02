@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using Zjcs.Official.World.NativeLabelUI;
 
 namespace Zjcs.Official.World.NativeMap12Labels
 {
@@ -71,13 +72,7 @@ namespace Zjcs.Official.World.NativeMap12Labels
     public static class Map12LabelFormula
     {
         // Original FormulaHandler.GetCombatRatingLevel, including equality at a threshold.
-        public static int GetCombatRatingLevel(long combatRating, IReadOnlyList<long> combatRatingLevelValues)
-        {
-            if (combatRatingLevelValues == null || combatRatingLevelValues.Count == 0) return 0;
-            int i = 0;
-            int count;
-            for (count = combatRatingLevelValues.Count; i < count && combatRating >= combatRatingLevelValues[i]; i++) { }
-            return count - i;
-        }
+        public static int GetCombatRatingLevel(long combatRating, IReadOnlyList<long> combatRatingLevelValues) =>
+            RegionCombatRating.GetLevel(combatRating, combatRatingLevelValues);
     }
 }

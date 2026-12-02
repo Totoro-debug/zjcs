@@ -3,7 +3,8 @@
     {
       "meta_sha256": "84a145f4753f392e2226105307140417572654130dbc49cc596d9fb26c449249",
       "path": "unity/Assets/Game/Runtime/Offline/World/NativeMap12Labels/Zjcs.Offline.World.NativeMap12Labels.asmdef",
-      "sha256": "c2d018605457607e635ad85c53626e1ff0589f2b171f699e378719ae913051e9"
+      "sha256": "9b9ba94731459aaa76f042648f6fdb1afebad4fde65bed5f0daf29b832130a15",
+      "initial_migration_sha256": "c2d018605457607e635ad85c53626e1ff0589f2b171f699e378719ae913051e9"
     },
     {
       "meta_sha256": "a44c9673dc698c8622cdf4995b919593825a3cd8f20e662661af2f683a8e8097",
@@ -13,7 +14,8 @@
     {
       "meta_sha256": "4aac326601cd4789a99118ce735852cbce1815fc5c2a26d26e17bc59b05701bf",
       "path": "unity/Assets/Game/Runtime/Offline/World/NativeMap12Labels/Map12LabelFontInstance.cs",
-      "sha256": "e2f2d02b1902b759c6ee3e7ffc182745e0b3a02a73f2bc274feae5a9e2f874db"
+      "sha256": "a99c1ace34b7129ed0668f08022048acc94b0f923914372f34cb2f97e244c506",
+      "initial_migration_sha256": "e2f2d02b1902b759c6ee3e7ffc182745e0b3a02a73f2bc274feae5a9e2f874db"
     }
   ],
   "additional_original_inputs": [
@@ -214,7 +216,8 @@
     {
       "meta_sha256": "33dbb451ed339e0fd8feab0bf7454c212c156ac08f9b9b06b723d5fc32c91a90",
       "path": "unity/Assets/Game/Runtime/Official/World/NativeMap12Labels/Map12LabelServices.cs",
-      "sha256": "a21e01fb2422359b5463856de8cc395c2f3ca12fc005fc5c10bd71ebd36f3608"
+      "sha256": "1a2e73d07605bf22dcde44186f4fa5a64b650bbdf281521cdddbd9b1ec75ded4",
+      "initial_migration_sha256": "a21e01fb2422359b5463856de8cc395c2f3ca12fc005fc5c10bd71ebd36f3608"
     },
     {
       "meta_sha256": "bb9ba2f5cccc7778deefa0c1e693a08f55a6d1b2728850006803ed65dfb062bc",
@@ -234,12 +237,14 @@
     {
       "meta_sha256": "839e30ebd84bd970e3ee744504487ba11ec227e31e33606fb31fd01c7f8b6d8a",
       "path": "unity/Assets/Game/Runtime/Official/World/NativeMap12Labels/MapRegionLimitStatusRefreshHelper.cs",
-      "sha256": "a67f82e01fdcf18dfd859fe23ba9600bcbe6e3f045e8fa306c2ef9655103214b"
+      "sha256": "efd38cb8e617ff19ae5ddee7a5aab71b0bbbe717e1ecab93f974daea7383556d",
+      "initial_migration_sha256": "a67f82e01fdcf18dfd859fe23ba9600bcbe6e3f045e8fa306c2ef9655103214b"
     },
     {
       "meta_sha256": "6d605b1ab3972519636d152a2cceb72b1a5327e3f2a5445ac976c4cade81ac65",
       "path": "unity/Assets/Game/Runtime/Official/World/NativeMap12Labels/MapRegionLimitStatusRefreshProviderForLevel.cs",
-      "sha256": "ce9e95f94bf12708082a9167a9379456226c01ca69450c2f6f5d623b3992d918"
+      "sha256": "c1f3b2929a4d1ac4eba1ce094cee2dd050a0432509c9434f34486dd939566619",
+      "initial_migration_sha256": "ce9e95f94bf12708082a9167a9379456226c01ca69450c2f6f5d623b3992d918"
     },
     {
       "meta_sha256": "d9ccd3a5bcfb3fd3f7230c34b3281f2a0994c83583d2efaf2deeebfa3c9b6814",
@@ -254,7 +259,8 @@
     {
       "meta_sha256": "bfa32cc6aa491de79204aaadf3c274c364b5198e332fadedb80ea655cde0b25f",
       "path": "unity/Assets/Game/Runtime/Official/World/NativeMap12Labels/MapRegionStrengthDisplayUI.cs",
-      "sha256": "933613ae0aa9d9febb93ff62ba9c1379a1bb17a9857a555247f1e5bda2dd9e08"
+      "sha256": "1804277ae224648761453472b1c438eadc00459b5bc47844ae3f3d06a65a4c51",
+      "initial_migration_sha256": "933613ae0aa9d9febb93ff62ba9c1379a1bb17a9857a555247f1e5bda2dd9e08"
     },
     {
       "meta_sha256": "c9741212500cd9c08ed3dcc41bd02e00d5771d1e9ebafd3ca07ca68338cadab7",
@@ -285,6 +291,16 @@
       "meta_sha256": "d2eb78f5d60286fa4646419fb3049e56cfea92ac022b3f8e633e00770bf6b6cd",
       "path": "unity/Assets/Official/World/Map/12/Resources/Map12/Native/region-label-data.json",
       "sha256": "94149adb0144fd7115e021d80c54faf05292d904f3d7c8105b36d891ae49aebf"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/World/NativeLabelUI/RegionStrengthDisplay.cs",
+      "sha256": "be14d3e99fec3777f8f7fa52fa357a3007f2324d1a91338009b7d7be50750467",
+      "meta_sha256": "91fa00a87a6993150d8af2cd2e8f0389f4f368013669288ddafbeee952efa91a"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/World/NativeLabelUI/RegionLimitRefresh.cs",
+      "sha256": "7b10d8fbe9773e64e2893d53832505af4eb587b18790a4024b3f0df8835a2345",
+      "meta_sha256": "fb3eda66121bb178e17a2bd031bfa4c9231260fef6e5a733365984caae99073e"
     }
   ],
   "scope": {
@@ -317,5 +333,6 @@
       "path": "unity/Assets/Game/Editor/Map12/Zjcs.Editor.Map12.asmdef",
       "sha256": "0bd5318cf8151bfcfeafe43e6ad01684cbca5021e5f9b50d1daa5b300cd6c0ef"
     }
-  ]
+  ],
+  "shared_component_refactor": "Share the installed region strength calculation and lifecycle, level and timed limit refresh, and original label font lifetime. Initial source and asset identity records are retained. Current code SHA-256 permits UTF-8 LF normalization."
 }

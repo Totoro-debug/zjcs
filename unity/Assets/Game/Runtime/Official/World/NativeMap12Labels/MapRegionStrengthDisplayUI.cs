@@ -24,60 +24,40 @@ public class MapRegionStrengthDisplayUI : UIBase
 	private UIColorByLevel mUIColorByLevel;
 
 	private MapRegionInfo mRegionCfg;
+	private readonly RegionStrengthDisplay<MapRegionStrengthDisplayType> display =
+		new RegionStrengthDisplay<MapRegionStrengthDisplayType>();
 
-
-
-	public void Init(MapRegionInfo regionInfo)
-	{
-		InitWrapper(() =>
-		{
-			mRegionCfg = regionInfo;
-		});
-	}
+	public void Init(MapRegionInfo regionInfo) => InitWrapper(() => mRegionCfg = regionInfo);
 
 	protected override void OnEnableAndInited()
 	{
 		base.OnEnableAndInited();
+		display.Enable(BindDescription,
+			() => Services.CalcRankSuppression(Services.Player.SubRank, mRegionCfg.SubRank),
+			mRankSuppressionSwitcher, () => mRegionCfg.StrengthDisplayType, mRegionStrengthDisplaySwitcher,
+			() => Services.Player.CombatRating,
+			handler => { if (Services.Player != null) Services.Player.OnCombatRatingChanged += handler; },
+			handler => { if (Services.Player != null) Services.Player.OnCombatRatingChanged -= handler; },
+			() => mRegionCfg.CombatRatingLevelValues, level => mUIColorByLevel.SetColorByLevel(level));
+	}
+
+	private void BindDescription()
+	{
 		mRegionDescHelper.Services = Services;
 		mRegionDescHelper.Init(mRegionCfg);
-		int num = Services.CalcRankSuppression(Services.Player.SubRank, mRegionCfg.SubRank);
-		mRankSuppressionSwitcher.SetState(num > 0);
-		mRegionStrengthDisplaySwitcher.SetState(mRegionCfg.StrengthDisplayType);
-		if (Services.Player != null)
-		{
-			Services.Player.OnCombatRatingChanged += OnCombatRatingChanged;
-		}
-		Refresh();
 	}
 
 	protected override void OnDestroy()
 	{
+		display.ReleasePlayer();
 		mRegionCfg = null;
 		base.OnDestroy();
 	}
 
 	protected override void OnDisableAndInited()
 	{
-		if (Services.Player != null)
-		{
-			Services.Player.OnCombatRatingChanged -= OnCombatRatingChanged;
-		}
-		mRegionDescHelper.Release();
+		display.Disable(mRegionDescHelper.Release);
 		base.OnDisableAndInited();
-	}
-
-	private void OnCombatRatingChanged(long preCbt, long nowCbt)
-	{
-		Refresh();
-	}
-
-	private void Refresh()
-	{
-		if (mRegionCfg != null)
-		{
-			int combatRatingLevel = Map12LabelFormula.GetCombatRatingLevel(Services.Player.CombatRating, mRegionCfg.CombatRatingLevelValues);
-			mUIColorByLevel.SetColorByLevel(combatRatingLevel);
-		}
 	}
 }
 

@@ -30,6 +30,14 @@ namespace Zjcs.Editor.Map13
             if (tools == null) throw new InvalidDataException("Global project validator is unavailable.");
             tools.GetMethod("Validate", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static).Invoke(null, null);
         }
+        private static bool MatchesCodeHash(string path, string expected)
+        {
+            byte[] raw = File.ReadAllBytes(path);
+            if (Hash(raw) == expected) return true;
+            string normalized = System.Text.Encoding.UTF8.GetString(raw).Replace("\r\n", "\n");
+            return Hash(System.Text.Encoding.UTF8.GetBytes(normalized)) == expected;
+        }
+
         public static void RestoreAndValidate()
         {
             string root = Repository;
@@ -38,7 +46,8 @@ namespace Zjcs.Editor.Map13
             string codePath = Path.Combine(root, "assets/reference/official-map/map13-label-components-code-source-manifest.json");
             var codeSource = JsonUtility.FromJson<Source>(File.ReadAllText(codePath));
             foreach (var output in codeSource.outputs)
-                if (Hash(File.ReadAllBytes(Path.Combine(root, output.path))) != output.sha256 || Hash(File.ReadAllBytes(Path.Combine(root, output.path + ".meta"))) != output.meta_sha256)
+                if (!MatchesCodeHash(Path.Combine(root, output.path), output.sha256)
+                    || !MatchesCodeHash(Path.Combine(root, output.path + ".meta"), output.meta_sha256))
                     throw new InvalidDataException("Migrated original label code/config bytes differ: " + output.path);
             if (source.roots.Length != 88) throw new InvalidDataException("Original region-label partition dependency count differs.");
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);

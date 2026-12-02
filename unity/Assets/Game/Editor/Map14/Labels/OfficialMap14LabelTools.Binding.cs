@@ -23,6 +23,14 @@ namespace Zjcs.Editor.Map14
             public Output catalog;
         }
         private static string Repository => OfficialMap14EnvironmentSceneTools.Repository;
+        private static bool MatchesCodeHash(string path, string expected)
+        {
+            byte[] raw = File.ReadAllBytes(path);
+            if (Hash(raw) == expected) return true;
+            string normalized = System.Text.Encoding.UTF8.GetString(raw).Replace("\r\n", "\n");
+            return Hash(System.Text.Encoding.UTF8.GetBytes(normalized)) == expected;
+        }
+
         public static void RestoreAndValidate()
         {
             string root = Repository;
@@ -32,7 +40,8 @@ namespace Zjcs.Editor.Map14
             var codeSource = JsonUtility.FromJson<Source>(File.ReadAllText(codePath));
             var codeOutputs = codeSource.outputs.Concat(codeSource.adapters ?? Array.Empty<Output>()).ToArray();
             foreach (var output in codeOutputs)
-                if (Hash(File.ReadAllBytes(Path.Combine(root, output.path))) != output.sha256 || Hash(File.ReadAllBytes(Path.Combine(root, output.path + ".meta"))) != output.meta_sha256)
+                if (!MatchesCodeHash(Path.Combine(root, output.path), output.sha256)
+                    || !MatchesCodeHash(Path.Combine(root, output.path + ".meta"), output.meta_sha256))
                     throw new InvalidDataException("Migrated original label code/config bytes differ: " + output.path);
             if (source.roots.Length != 97) throw new InvalidDataException("Original region-label partition dependency count differs.");
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);

@@ -7,19 +7,8 @@ using Zjcs.Official.World.NativeLabelUI.Framework;
 using System.Collections.Generic;
 public static class Map13LabelFormula
 {
-public static int GetCombatRatingLevel(long combatRating, IReadOnlyList<long> combatRatingLevelValues)
-	{
-		if (combatRatingLevelValues == null || combatRatingLevelValues.Count == 0)
-		{
-			return 0;
-		}
-		int i = 0;
-		int count;
-		for (count = combatRatingLevelValues.Count; i < count && combatRating >= combatRatingLevelValues[i]; i++)
-		{
-		}
-		return count - i;
-	}
+public static int GetCombatRatingLevel(long combatRating, IReadOnlyList<long> combatRatingLevelValues) =>
+            RegionCombatRating.GetLevel(combatRating, combatRatingLevelValues);
 public static Rank ToRank(this SubRank subRank)
 	{
 		switch (subRank)
