@@ -20,6 +20,7 @@ using Zjcs.Presentation.OfflineWorld;
 using Zjcs.Official.World;
 using Zjcs.Official.World.Map13EntityRendering;
 using Zjcs.Official.WorldUI;
+using Zjcs.Presentation.World.NativeMap12;
 
 namespace Zjcs.Presentation.World
 {
@@ -365,8 +366,8 @@ namespace Zjcs.Presentation.World
         {
             SlicedFilledRenderService.Current.LateUpdate();
             if (worldCamera == null || avatar == null || closed || map12PrivateDungeonBattleActive) return;
-            RefreshNativeMap12State();
-            RefreshNativeMap13State();
+            map13Trees?.Refresh();
+            RefreshPartitionAfterSave();
             if (UpdateBattleSceneCamera()) return;
             if (storyTimelineCameraActive) return;
             RefreshMap11CameraResolution();
@@ -670,7 +671,7 @@ namespace Zjcs.Presentation.World
             map12PrivateDungeonBattleActive = false;
             map12SteleEntities?.Dispose();
             map12SteleEntities = null;
-            nativeMap12World?.Dispose();
+            DisposePartitionGround<OfficialMap12NativeWorldView>();
             fastKillRadar?.Dispose(); fastKillRadar = null;
             DisposeNativeMap14();
             configuredNativeGround?.Dispose();

@@ -10,6 +10,10 @@ namespace Zjcs.Presentation.World
     public sealed partial class OfficialMainlineMapRuntime
     {
         private MainlineNativeGround configuredNativeGround;
+        private MainlinePartitionWorldView partitionGround;
+        private OfflineMainlineSave partitionObservedSave;
+        private bool refreshPartitionOnSave;
+        private bool revealPartitionOnGoddess;
         private float configuredNativeGroundRefreshAt;
         private void RefreshConfiguredNativeGround()
         {
@@ -41,11 +45,39 @@ namespace Zjcs.Presentation.World
                 renderer.sortingLayerName = "Object";
         }
 
-        private void RefreshPartitionState(MainlinePartitionWorldView view, ref OfflineMainlineSave observed)
+        private void MountPartitionGround(Func<MainlineNativeGroundState, MainlinePartitionWorldView> create,
+            bool refreshOnSave = true, bool revealOnGoddess = true)
         {
-            if (!view || ReferenceEquals(observed, progressionSave.Save)) return;
-            view.RefreshState();
-            observed = progressionSave.Save;
+            if (partitionGround)
+                throw new InvalidOperationException("The current map already owns a partition ground.");
+            partitionGround = create(new MainlineNativeGroundState(this));
+            refreshPartitionOnSave = refreshOnSave;
+            revealPartitionOnGoddess = revealOnGoddess;
+            partitionObservedSave = progressionSave.Save;
+        }
+
+        private void RefreshPartitionAfterSave()
+        {
+            if (!partitionGround || !refreshPartitionOnSave || ReferenceEquals(partitionObservedSave, progressionSave.Save))
+                return;
+            partitionGround.RefreshState();
+            partitionObservedSave = progressionSave.Save;
+        }
+
+        private void UnlockNativeGroundRegion(Vector3 worldPosition)
+        {
+            if (revealPartitionOnGoddess && partitionGround)
+                partitionGround.UnlockRegion(worldPosition);
+            configuredNativeGround?.UnlockRegion(worldPosition);
+        }
+
+        private void DisposePartitionGround<T>() where T : MainlinePartitionWorldView
+        {
+            if (partitionGround is not T view)
+                return;
+            partitionGround = null;
+            partitionObservedSave = null;
+            view.Dispose();
         }
 
         private sealed class MainlineNativeGroundState : IMap12NativeWorldState, IMap13NativeWorldState

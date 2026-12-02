@@ -107,6 +107,11 @@ namespace Zjcs.Editor.Map13Mainline
         }
         public static void RunMap12(){Run();SessionState.SetInt(Key+".map",12);}
         public static void RunMap14(){Run();SessionState.SetInt(Key+".map",14);}
+        public static void RunMap14PartitionLifecycle()
+        {
+            RunMap14();
+            SessionState.SetBool(Key+".visibility-only",true);
+        }
         public static void RunMap14WorldOwner(){RunMap14();SessionState.SetBool(Key+".world-owner",true);}
         public static void RunMap14Hud(){RunMap14WorldOwner();SessionState.SetBool(Key+".hud",true);}
         public static void RunMap11Hud(){RunMap11();SessionState.SetBool(Key+".hud",true);}
@@ -274,24 +279,15 @@ namespace Zjcs.Editor.Map13Mainline
             Require(initializedWardrobe.Status==ProgressionResultStatus.Applied,"Isolated character fixture must use consistent official rank/subrank/level values.");
             var runtime=Open(slot,saves,canvas.transform);
             float deadline=Time.realtimeSinceStartup+120;
-            if(MapId==13)
+            if(MapId is 12 or 13 or 14)
             {
-                var world=Field<OfficialMap13NativeWorldView>(runtime,"nativeMap13World");
-                while(!world.IsReady&&Time.realtimeSinceStartup<deadline)yield return null;
-                Require(world.IsReady,"Formal Map13 original partitions did not become ready.");
-            }
-            if(MapId==12)
-            {
-                var world=Field<OfficialMap12NativeWorldView>(runtime,"nativeMap12World");
-                while(!world.IsReady&&Time.realtimeSinceStartup<deadline)yield return null;
-                Require(world.IsReady,"Formal Map12 original partitions did not become ready.");
+                var world=Field<MainlinePartitionWorldView>(runtime,"partitionGround");
+                while((world==null||!world.IsReady)&&Time.realtimeSinceStartup<deadline)
+                { yield return null;world=Field<MainlinePartitionWorldView>(runtime,"partitionGround"); }
+                Require(world!=null&&world.IsReady,$"Formal Map{MapId} original partitions did not become ready.");
             }
             if(MapId==14)
             {
-                var world=Field<OfficialMap14NativeWorldView>(runtime,"nativeMap14World");
-                while((world==null||!world.IsReady)&&Time.realtimeSinceStartup<deadline)
-                { yield return null;world=Field<OfficialMap14NativeWorldView>(runtime,"nativeMap14World"); }
-                Require(world!=null&&world.IsReady,"Formal Map14 original partitions did not become ready.");
                 var entities=(System.Collections.IDictionary)Field<object>(runtime,"mapEntities");
                 Require(entities.Count==2961&&Field<int>(entities[101],"State")==1,
                     "Formal Map14 lost the original entry stage instead of restoring state 1.");
@@ -368,8 +364,20 @@ namespace Zjcs.Editor.Map13Mainline
             bool visibilityOnly=SessionState.GetBool(Key+".visibility-only",false);
             if(!visibilityOnly)yield return VerifyMiniMapSnapshot(runtime,slots,slot,"moved");
             ScreenCapture.CaptureScreenshot(Path.Combine(Output,"map"+MapId+"-formal-moved.png"));yield return new WaitForSecondsRealtime(.5f);
+            var previousGround=Field<MainlinePartitionWorldView>(runtime,"partitionGround");
             Call(runtime,"CloseMap");yield return null;yield return null;
+            if(previousGround!=null)
+                Require(!previousGround.IsReady,"Closing the map kept the original partition ready.");
             runtime=Open(slot,saves,canvas.transform);yield return new WaitForSecondsRealtime(3);
+            if(MapId is 12 or 13 or 14)
+            {
+                var reopenedGround=Field<MainlinePartitionWorldView>(runtime,"partitionGround");
+                deadline=Time.realtimeSinceStartup+120;
+                while((reopenedGround==null||!reopenedGround.IsReady)&&Time.realtimeSinceStartup<deadline)
+                { yield return null;reopenedGround=Field<MainlinePartitionWorldView>(runtime,"partitionGround"); }
+                Require(reopenedGround!=null&&reopenedGround.IsReady&&!ReferenceEquals(reopenedGround,previousGround),
+                    "Reopening the map retained its prior partition or failed to load.");
+            }
             Require(Field<MapGridPoint>(Field<object>(runtime,"navigation"),"currentGrid").Equals(target),"Formal map position did not survive reopen.");
             var after=JsonUtility.FromJson<VisibilitySave>(File.ReadAllText(mapSave));Require(before.Encoded(MapId)==after.Encoded(MapId),"Formal visibility bytes changed on cold reopen.");
             Require(before.exploredEntityPlacements.SequenceEqual(after.exploredEntityPlacements)
@@ -387,6 +395,15 @@ namespace Zjcs.Editor.Map13Mainline
             Call(runtime,"CloseMap");yield return null;yield return null;
             if(visibilityOnly)
             {
+                if(MapId==14)
+                {
+                    runtime=Open(slot,saves,canvas.transform);
+                    var cancelledWorld=Field<MainlineSharedWorld>(runtime,"mainlineSharedWorld");
+                    Require(Field<MainlinePartitionWorldView>(runtime,"partitionGround")==null,
+                        "The map mounted its terrain before the original world was ready.");
+                    Call(runtime,"CloseMap");yield return null;yield return null;
+                    Require(!cancelledWorld.IsLoaded,"Closing during load retained the original world.");
+                }
                 Debug.Log("MAINLINE_FORMAL_VISIBILITY_ROUND_TRIP_PASS map="+MapId);
                 yield break;
             }
@@ -687,7 +704,7 @@ namespace Zjcs.Editor.Map13Mainline
             }
             // Completion and activation changed inside one polling interval:
             // the shared environment must publish progress before public status.
-            Field<OfficialMap14NativeWorldView>(runtime,"nativeMap14World").RefreshState();
+            Field<OfficialMap14NativeWorldView>(runtime,"partitionGround").RefreshState();
             Call(navigation,"SetAvatarPosition",originalPosition);Call(runtime,"SaveLocalProgress");
             VerifyOriginalActivations(runtime);
             Debug.Log("MAINLINE_FORMAL_ACTIVATION_UPDATE_PASS records=3 original-pre-post=3 write-failure=0 repeated-save=0");
@@ -695,7 +712,7 @@ namespace Zjcs.Editor.Map13Mainline
 
         private static void VerifyOriginalSceneLighting(OfficialMainlineMapRuntime runtime)
         {
-            var terrain=Field<OfficialMap14NativeWorldView>(runtime,"nativeMap14World");
+            var terrain=Field<OfficialMap14NativeWorldView>(runtime,"partitionGround");
             var controllers=terrain.GetComponentsInChildren<MonoBehaviour>(true)
                 .Where(value=>value!=null&&value.GetType().Name=="FollowSceneActiveSelfController").ToArray();
             Require(controllers.Length>0&&controllers.All(value=>value.isActiveAndEnabled
@@ -732,7 +749,7 @@ namespace Zjcs.Editor.Map13Mainline
             Transform ui,MapGridPoint position)
         {
             var world=Field<MainlineSharedWorld>(runtime,"mainlineSharedWorld");
-            var terrain=Field<OfficialMap14NativeWorldView>(runtime,"nativeMap14World");
+            var terrain=Field<OfficialMap14NativeWorldView>(runtime,"partitionGround");
             var root=world.Root;
             VerifyOriginalEntityStates(runtime);
             VerifyFormalOriginalClient(runtime);
@@ -750,9 +767,9 @@ namespace Zjcs.Editor.Map13Mainline
                 &&NativeMap14SharedPrefabs.Get(manager,"Player")==null,"Closing the formal map retained its original world.");
             runtime=Open(slot,saves,ui);
             float deadline=Time.realtimeSinceStartup+120;
-            terrain=Field<OfficialMap14NativeWorldView>(runtime,"nativeMap14World");
+            terrain=Field<OfficialMap14NativeWorldView>(runtime,"partitionGround");
             while((terrain==null||!terrain.IsReady)&&Time.realtimeSinceStartup<deadline)
-            { yield return null;terrain=Field<OfficialMap14NativeWorldView>(runtime,"nativeMap14World"); }
+            { yield return null;terrain=Field<OfficialMap14NativeWorldView>(runtime,"partitionGround"); }
             Require(terrain!=null&&terrain.IsReady,"Formal map owner did not remount its original terrain.");
             var reopened=Field<MainlineSharedWorld>(runtime,"mainlineSharedWorld");
             VerifyFormalOriginalClient(runtime);
@@ -773,7 +790,7 @@ namespace Zjcs.Editor.Map13Mainline
             Call(runtime,"CloseMap");yield return null;yield return null;
             runtime=Open(slot,saves,ui);
             world=Field<MainlineSharedWorld>(runtime,"mainlineSharedWorld");
-            Require(Field<OfficialMap14NativeWorldView>(runtime,"nativeMap14World")==null,
+            Require(Field<MainlinePartitionWorldView>(runtime,"partitionGround")==null,
                 "Formal cancellation did not interrupt original world loading.");
             Call(runtime,"CloseMap");yield return null;yield return null;
             Require(!world.IsLoaded,
@@ -968,7 +985,7 @@ namespace Zjcs.Editor.Map13Mainline
                 json=Regex.Replace(json,"\"gridY\"\\s*:\\s*-?[0-9]+","\"gridY\": "+(placement.position.Y-1));
                 File.WriteAllText(mapSave,json);
                 var runtime=Open(slot,saves,ui);
-                var world=Field<OfficialMap13NativeWorldView>(runtime,"nativeMap13World");
+                var world=Field<OfficialMap13NativeWorldView>(runtime,"partitionGround");
                 float deadline=Time.realtimeSinceStartup+120;while(!world.IsReady&&Time.realtimeSinceStartup<deadline)yield return null;
                 Require(world.IsReady,"Original tree region ground failed to load.");
                 yield return new WaitForSecondsRealtime(4);

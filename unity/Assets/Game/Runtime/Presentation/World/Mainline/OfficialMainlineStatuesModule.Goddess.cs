@@ -161,14 +161,13 @@ namespace Zjcs.Presentation.World
                     else throw new InvalidDataException("Unimplemented official goddess stage result: " + result.CompType);
                 }
                 host.RefreshEntityActivity();
-                host.regions.regionFog?.Refresh(host.navigation.GridToWorld(entity.Grid));
+                var worldPosition = host.navigation.GridToWorld(entity.Grid);
+                host.regions.regionFog?.Refresh(worldPosition);
                 // Original MapEnvEffect.UnlockRegion clears grid cells directly
                 // after starting the region light activation, without waiting
                 // for its fade. Native Map12/13 supply this callback themselves.
                 if (host.regions.regionFog != null) host.mapGridVisibility?.UnlockRegion(entity.Region);
-                host.nativeMap12World?.UnlockRegion(host.navigation.GridToWorld(entity.Grid));
-                host.nativeMap13World?.UnlockRegion(host.navigation.GridToWorld(entity.Grid));
-                host.configuredNativeGround?.UnlockRegion(host.navigation.GridToWorld(entity.Grid));
+                host.UnlockNativeGroundRegion(worldPosition);
                 host.SaveLocalProgress();
             }
 

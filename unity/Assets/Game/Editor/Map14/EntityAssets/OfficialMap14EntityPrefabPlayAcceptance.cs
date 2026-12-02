@@ -92,7 +92,7 @@ namespace Zjcs.Editor.Map14
                 var runtime = new GameObject("Map14 entity prefab formal runtime").AddComponent<OfficialMainlineMapRuntime>();
                 runtime.MapMusicVolume = () => 0; runtime.MapVoiceVolume = () => 0;
                 runtime.Begin(14, slot, saves, canvas.transform, model, name, null);
-                FieldInfo nativeWorldField = typeof(OfficialMainlineMapRuntime).GetField("nativeMap14World", BindingFlags.Instance | BindingFlags.NonPublic);
+                FieldInfo nativeWorldField = typeof(OfficialMainlineMapRuntime).GetField("partitionGround", BindingFlags.Instance | BindingFlags.NonPublic);
                 float readyDeadline = Time.realtimeSinceStartup + 90f;
                 object nativeWorld = null;
                 while (Time.realtimeSinceStartup < readyDeadline)
