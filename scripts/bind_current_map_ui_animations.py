@@ -14,15 +14,16 @@ from refresh_current_battle_bgm_assets import sha, encode
 RECEIPT = 'assets/reference/official-map/current-map-ui-animation-inputs-source-manifest.json'
 
 
-def bind(work):
+def bind(work, *, recovered_inputs=False):
+    receipt_path = RECEIPT.replace('animation-inputs-', 'animation-recovered-inputs-') if recovered_inputs else RECEIPT
     assert work.resolve().is_relative_to((ROOT / 'output/validation').resolve())
-    assert not (ROOT / RECEIPT).exists()
+    assert not (ROOT / receipt_path).exists()
     source = OfficialSource()
     dirty = set(subprocess.check_output(['git', 'diff', 'HEAD', '--name-only', '-z']).decode().split('\0'))
     inputs, snapshots, selected = {}, [], []
 
     def read(path):
-        assert path not in dirty, ('Concurrent edit', path)
+        assert path == 'scripts/bind_current_map_ui_animations.py' or path not in dirty, ('Concurrent edit', path)
         raw = (ROOT / path).read_bytes()
         assert path not in inputs or inputs[path] == sha(raw)
         inputs[path] = sha(raw)
@@ -81,6 +82,12 @@ def bind(work):
                 consumer_name_equivalents=equivalents))
         snapshots.append(snapshot)
 
+    if recovered_inputs:
+        previous = json.loads(read(RECEIPT))
+        assert previous['manifest'] == source.version and previous['apk_sha256'] == source.apk_sha256
+        wanted = {r['path'] for r in previous['pending']}
+        selected = [r for r in selected if r['path'] in wanted]
+
     native, loaded, outputs, pending = {}, {}, [], []
     with CurrentNativeApk(source.prepared_path / 'native-conversion', source.version) as apk:
         read(apk.native_union_identity['path'])
@@ -108,10 +115,34 @@ def bind(work):
                         assert before.read().m_Name == candidate['clip'].get('nativeName', candidate['clip']['name'])
                         assert before.get_raw_data() == after.get_raw_data(), 'Current complete clip bytes differ'
                         external = [e.path for e in after.assets_file.externals]
-                        assert [e.path for e in before.assets_file.externals] == external, 'Current clip external table differs'
-                        assert before.read_typetree(check_read=True) == after.read_typetree(check_read=True)
+                        old_external = [e.path for e in before.assets_file.externals]
+                        fields = before.read_typetree(check_read=True)
+                        assert fields == after.read_typetree(check_read=True)
+                        references = []
+
+                        def used_references(value, field=''):
+                            if isinstance(value, dict):
+                                if value.keys() == {'m_FileID', 'm_PathID'}:
+                                    if value['m_PathID']:
+                                        file_id = value['m_FileID']
+                                        previous_cab = old_external[file_id - 1] if file_id else before.assets_file.name
+                                        current_cab = external[file_id - 1] if file_id else after.assets_file.name
+                                        assert previous_cab == current_cab, ('Current used clip reference differs', field)
+                                        references.append(dict(field=field, cab=current_cab, file_id=file_id, path_id=str(value['m_PathID'])))
+                                else:
+                                    for k, v in value.items():
+                                        used_references(v, field + '/' + k)
+                            elif isinstance(value, list):
+                                for i, v in enumerate(value):
+                                    used_references(v, field + '/' + str(i))
+
+                        if recovered_inputs:
+                            used_references(fields)
+                        else:
+                            assert old_external == external, 'Current clip external table differs'
                         native[key] = dict(unchanged=True, source=apk.provenance(after), historical_source=old,
-                            historical_raw=cache_path, object_sha256=sha(after.get_raw_data()), external_table=external)
+                            historical_raw=cache_path, object_sha256=sha(after.get_raw_data()), external_table=external,
+                            historical_external_table=old_external, used_reference_comparison=recovered_inputs, references=references)
                     except (AssertionError, KeyError, ValueError) as error:
                         native[key] = dict(unchanged=False, historical_source=old, reason=str(error))
                 if not native[key]['unchanged']:
@@ -122,11 +153,11 @@ def bind(work):
                 pending.append(dict(path=row['path'], reason=reason, candidate_inputs=proof_ids))
             else:
                 outputs.append(dict(**row, candidate_inputs=proof_ids,
-                    format='Identical complete original clip data and ordered external references; existing imported clip format, consumer adaptation, bytes, GUID and local ID retained'))
-    finish(inputs, snapshots, native, outputs, pending, source, read)
+                    format='Identical complete original clip data and actual used external references; existing imported clip format, consumer adaptation, bytes, GUID and local ID retained'))
+    finish(inputs, snapshots, native, outputs, pending, source, read, receipt_path)
 
 
-def finish(inputs, snapshots, native, outputs, pending, source, read):
+def finish(inputs, snapshots, native, outputs, pending, source, read, receipt_path):
     for path in ('scripts/bind_current_map_ui_animations.py', 'scripts/current_native_apk.py', 'scripts/official_apk.py',
             'scripts/prepare_current_partner_native.py', 'scripts/prepare_unity_map11_ui.py',
             'unity/Assets/Game/Editor/OfficialMap11UiTools.cs', 'unity/Assets/Game/Editor/OfficialMap11UiTools.Animation.cs'):
@@ -139,12 +170,14 @@ def finish(inputs, snapshots, native, outputs, pending, source, read):
         assert sha((ROOT / path).read_bytes()) == digest, path
     result = dict(format=1, manifest=source.version, apk_sha256=source.apk_sha256, inputs=inputs,
         historical_ui_snapshots=snapshots, native_clips=native, outputs=outputs, pending=pending,
-        operation='Recover the exact historical UI inputs from Git and authenticate their recorded raw official bundles. Compare each complete native AnimationClip byte, full typed fields and ordered external table against the current selected source. Map popup filenames by the existing importer; for generated Native clips require all source-name consumer candidates to pass. Retain existing imported payloads only; preserve original consumer adaptations and reference identities. Same format, no runtime validation. Other UI data and runtime code are separate scopes.')
-    (ROOT / RECEIPT).write_bytes(encode(result))
+        operation='Recover the exact historical UI inputs from Git and authenticate their recorded raw official bundles. Compare each complete native AnimationClip byte, full typed fields and ordered external table against the current selected source. Recovered-input mode allows unused external-table changes only after explicitly comparing every non-null typed pointer CAB/PID. Map popup filenames by the existing importer; for generated Native clips require all source-name consumer candidates to pass. Retain existing imported payloads only; preserve original consumer adaptations and reference identities. Same format, no runtime validation. Other UI data and runtime code are separate scopes.')
+    (ROOT / receipt_path).write_bytes(encode(result))
     print('Retained existing current map UI animations:', len(outputs), 'pending:', len(pending), flush=True)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--work', type=Path, required=True)
-    bind(parser.parse_args().work.resolve())
+    parser.add_argument('--recovered-inputs', action='store_true')
+    args = parser.parse_args()
+    bind(args.work.resolve(), recovered_inputs=args.recovered_inputs)
