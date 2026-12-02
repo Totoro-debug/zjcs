@@ -24,6 +24,8 @@
 
 既有原生实体材质按固定来源更新参数、颜色及共享包引用，保留原生格式、GUID 和本地加载键。见[材质来源](../../assets/reference/official-map/current-map14-entity-materials-source-manifest.json)、[参数替换](../../assets/reference/official-map/current-map-material-properties-additional-source-manifest.json)及[共享包重排](../../assets/reference/official-map/current-repacked-map-materials-source-manifest.json)；分项凭据汇总于[官方来源](../../assets/reference/SOURCES.md)，其他资源仍按所属清单维护。
 
+既有环境预制体按[当前环境对象绑定](../../assets/reference/official-map/current-map14-environment-prefabs-source-manifest.json)核对完整层级、组件字节、托管字段及实际使用的 CAB／对象编号；内容一致时保留原 prefab、GUID 和本地编号。外部素材、实际字段及引用变化的对象分别迁移。
+
 ## 自定义实现
 
 - 剧情交物成功保存后才记次数，失败回滚，重复凭证不重复扣除。
