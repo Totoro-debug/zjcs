@@ -1,7 +1,7 @@
 {
   "manifest": "911_156995",
   "source_sha256": {
-    "scripts/templates/home_conditions/HomeConditionRules.cs": "be102619c99c4dc3892a54d1ad9d5ce6af78956a7e2bf3b30fc201cbe1e53f79",
+    "scripts/templates/home_conditions/HomeConditionRules.cs": "7f9982572b033bb75d06d42580ba8523e39563bef9d5b4ab4305b5a30943824a",
     ".tools/source-packages/current/official-code/common-source/Common/ICondition.cs": "60fa9a7988cc1b976cef01d606f36bacd936d7879949dae145f3674ae5e749cd",
     ".tools/source-packages/current/official-code/common-source/Common/ConditionDataType.cs": "e067894427667bfe5da439df11bef5338c45fa6e3376cdfb307775ecc7ca7921",
     ".tools/source-packages/current/official-code/common-source/Common/ConditionType.cs": "298e4838c9ce9e029f42a2ac5d3dcef06f9e603d4a439421a3592b89c1c01fc5",
@@ -24,6 +24,8 @@
     ".tools/source-packages/current/official-code/common-source/Common/PlayerProfessionFactionCondition.cs": "bbdc25a4f79632e1cdc03418324198387dc20994772e5ea79dcc94c158ff3eeb",
     ".tools/source-packages/current/official-code/common-source/Common/RegionCodeCondition.cs": "4d1f14fd4fd30a44f59d0b6ac7eebcd704bdb990e054c34bd800820c7c0f0e21",
     ".tools/source-packages/current/official-code/common-source/Common/PlanesMergeActivityEnableCondition.cs": "3be4a2b0ff9cfaf377bd571521cee5c0c7613ca6e4204cac618402a905a01171",
+    ".tools/source-packages/current/official-code/common-source/Common/MapGalaxyIsClearedCondition.cs": "fce34eccee9ded3e7e2f40ddc9c472982127d3c4ddfaf4c9954ae325a178e5c8",
+    ".tools/source-packages/current/official-code/common-source/Common/WorldMapProgressCondition.cs": "0fd8b5193fa3ab9685836afd98b57aae9ee39a14f2fbdde45bf3d87e0701225d",
     ".tools/source-packages/current/official-code/common-source/Common/ProfessionBaseInfoParser.cs": "1a8a9a59de2118c92b48a94917846a6b8850260fe867dddf24ae1c2cd53a39a4",
     ".tools/source-packages/current/official-code/common-source/Common/Formula.cs": "3c91df3a23dd30e2646fe608317d595f648282156a28aeafbac9095c221fa5a1",
     ".tools/source-packages/current/official-code/common-source/Common/EnumExt.cs": "18d5c4c77471eaaebc8847307295026e4c15162ae50f0c32468cfe4a941ef680",
@@ -88,18 +90,28 @@
       "public override bool IsMet(DataHub dataHub)": "b8d58acb6010aceda785fd2023a1a26c671c8ad75f32318c115a6e026d4e86b3",
       "public override (long current, long target) GetProgress(DataHub dataHub)": "f29e96debd2ef96d39fb3ad83422cafae1b3f3e196e08913cce2f79a07f00874"
     },
+    "MapGalaxyIsClearedCondition": {
+      "public override bool IsMet(DataHub dataHub)": "d51c135e9a09fb9cf4def1962d1839e57ca6a32d745f8db25374d36ae1cf745e"
+    },
+    "WorldMapProgressCondition": {
+      "public int CodeProgress": "b2fc30f5f72877ac74f73b4364ee61bfcc18b3b82c1b2f64a1ccf8d8db91cef9",
+      "public override bool IsMet(DataHub dataHub)": "78b52d5832cfaf82515713cd961c11ea66e8da4689b79001366e8bafc7b29932",
+      "public override (long current, long target) GetProgress(DataHub dataHub)": "cbd9713bd4d19428f62b042a1beebaab793a0083ba5839e836cd5b2490878cdb",
+      "public long GetValue(DataHub dataHub)": "3ebcabf88a8cf262b73b95c4fff06c1a4cda0ae93bb8237a8cdae14875f684ae"
+    },
     "ProfessionBaseInfoParser": {
       "public bool ExistProfession(Profession pro)": "d02bd5bb90adfe0047d8c1fbc320d777922d1858a6779d4b91f30f577a075357",
       "public bool IsPreProfession(Profession pro, Profession pre, bool recursive = true)": "eeb9046a2901c0dce4307213a0483fab1c1d4637476efa56fd52219a7a6724f5"
     },
     "Formula": {
+      "public static float Int2Float(int val)": "b8045dde646e65dbf1beff81588324d35440e77478cafa072aeaf05f9a9a6362",
       "public static bool Compare<T>(T lhs, string op, T rhs) where T : IComparable<T>, IEquatable<T>": "08bee63598aba5a4622459f23793aa107656bc0e8310570bc8385d48094ca239"
     },
     "EnumExt": {
       "public static Rank ToRank(this SubRank subRank)": "20f7f75309fc4845ec63a491ce83008f4c65dd5d9218868ca5b2c0041d058656"
     }
   },
-  "generator_sha256": "ad2a1c781b980448eebf8005b2e815934c7c9140215d6fadcb8751eb1b0e5a7b",
+  "generator_sha256": "b2aef53a2633e200dc7c9ebbd404a07a1c4ae221cf3d6eead57ba2c46717d2c4",
   "configuration_sha256": "75263bf1eaa4a98deb923ce306c757b842be24df806cd9b4099e727bb285ca0c",
   "closure": {
     "types": [
@@ -168,7 +180,7 @@
     ]
   },
   "outputs": {
-    "HomeConditionRules.cs": "c96a3e8112a349120543ff89cae1586d5b34bc01d9352b23c197f83209a6fcc5"
+    "HomeConditionRules.cs": "1de70fa0c040cbf3b98315ed1fb5d4113fce148479def233fa23f257d283c8b2"
   },
   "adaptations": [
     "Original IsMet/helper/compare methods and enum identities, with diagnostic logging omitted.",
@@ -179,21 +191,11 @@
   ],
   "installed_outputs": {
     "unity/Assets/Game/Runtime/Official/HomeConditions.meta": "dadfa5424eb9159b5367ebffb71b1644078c236e1f39b57f2e5ae3511ef28e88",
-    "unity/Assets/Game/Runtime/Official/HomeConditions/HomeConditionRules.cs": "c96a3e8112a349120543ff89cae1586d5b34bc01d9352b23c197f83209a6fcc5",
+    "unity/Assets/Game/Runtime/Official/HomeConditions/HomeConditionRules.cs": "1de70fa0c040cbf3b98315ed1fb5d4113fce148479def233fa23f257d283c8b2",
     "unity/Assets/Game/Runtime/Official/HomeConditions/HomeConditionRules.cs.meta": "353c3ce2021a27fb86a16a74ef45e627ad2eecc8836870f973a1ee59bbab0776",
     "unity/Assets/Game/Runtime/Official/HomeConditions/Zjcs.Official.HomeConditions.asmdef": "dbd35eaf68cab6303e5b0fa05d4a86a3493d66592ff10989b0570f09c771df31",
     "unity/Assets/Game/Runtime/Official/HomeConditions/Zjcs.Official.HomeConditions.asmdef.meta": "d5aa6a12212b0f7aba960a1c92b6ba27186056a474c57bd83b4c282b9924addf",
     "unity/Assets/Game/Runtime/Offline/HomeUI/OfficialCurrentHomeRuleAssetCatalog.cs": "8d462a1f113879a20742ad57e606210ea28ff3a0a09472dd4bf63b7ed59c2d1d",
     "unity/Assets/Game/Runtime/Offline/HomeUI/OfficialCurrentHomeRuleAssetCatalog.cs.meta": "09ec8321ae5d415915393613939721cca3eb4d8ea7c60823101dda6f05e9530e"
-  },
-  "bindings_sha256": {
-    "unity/Assets/Game/Runtime/Offline/HomeUI/OfficialCurrentHomeRuleAssetCatalog.cs": "8d462a1f113879a20742ad57e606210ea28ff3a0a09472dd4bf63b7ed59c2d1d",
-    "unity/Assets/Game/Runtime/Offline/HomeUI/Zjcs.Offline.HomeUI.asmdef": "eb63f0f1f2a6f7e55b498b3e8e076b11a8c049241f8bbd94dc3f7f05c1438b5a"
-  },
-  "validation_sha256": {
-    "scripts/fixtures/home_condition_validation.cs": "1158a0737bca4edc710289a71da2118d5d6140f25423e42249fb872b0c1792df",
-    "scripts/validate_home_conditions.py": "d67e8f39bf8232424219b45aa390937b29122c8353180fda9153d5cbbd0eefc5",
-    "scripts/prepare_home_conditions_validation.py": "c50f820897b3c34d147df803876bcd298a1e37cc84e9a4fbfb82f038dba76529"
-  },
-  "installer_sha256": "9668a9670ba88a492875d5ec07ea30845905b269284d1d6167574fff48843927"
+  }
 }

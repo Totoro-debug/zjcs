@@ -73,8 +73,21 @@ class PartnerCardBinding:
         if receipt['manifest'] != self.recovery.apk.version or (not receipt['completed'] and not allow_checkpoint):
             raise ValueError('Native conversion receipt differs')
         if allow_checkpoint:
-            if (receipt['input_manifest_sha256'] != sha((self.cache/'source-manifest.json').read_bytes())
-                or receipt['code_manifest_sha256'] != sha((self.cache.parent/'code-manifest.json').read_bytes())):
+            def receipt_matches(path, expected):
+                raw = path.read_bytes()
+                self.inputs[path.relative_to(ROOT).as_posix()] = sha(raw)
+                if sha(raw) == expected:
+                    return True
+                # The active cache relocation may change only receipt path strings.
+                # Require reconstruction of the complete original byte hash.
+                from official_source import CACHE
+                if self.recovery.apk.source.prepared_path == CACHE / 'current':
+                    prefix = (CACHE / 'current').relative_to(ROOT).as_posix() + '/'
+                    restored = raw.replace(prefix.encode(), (prefix + self.recovery.apk.version + '/').encode())
+                    return sha(restored) == expected
+                return False
+            if (not receipt_matches(self.cache/'source-manifest.json', receipt['input_manifest_sha256'])
+                or not receipt_matches(self.cache.parent/'code-manifest.json', receipt['code_manifest_sha256'])):
                 raise ValueError('Selected native checkpoint input identity differs')
             # load() checks each requested asset and metadata against this exact
             # checkpoint. Missing dependencies still fail; this flag does not

@@ -91,7 +91,7 @@ public abstract class FancyScrollView<TItemData, TContext> : MonoBehaviour where
 	protected void AddCell()
 	{
 
-		FancyCell<TItemData, TContext> component = UnityEngine.Object.Instantiate(CellPrefab, cellContainer, false).GetComponent<FancyCell<TItemData, TContext>>();
+			FancyCell<TItemData, TContext> component = InstantiateCell(CellPrefab, cellContainer).GetComponent<FancyCell<TItemData, TContext>>();
 		if ((UnityEngine.Object)(object)component == (UnityEngine.Object)null)
 		{
 			throw new MissingComponentException($"FancyCell<{typeof(TItemData).FullName}, {typeof(TContext).FullName}> component not found in {((UnityEngine.Object)CellPrefab).name}.");
@@ -101,6 +101,12 @@ public abstract class FancyScrollView<TItemData, TContext> : MonoBehaviour where
 		component.SetVisible(visible: false);
 		pool.Add(component);
 	}
+
+        // Original ServiceProviderExtensions.Instantiate injects the scene
+        // container before cell lifecycle callbacks. Existing users keep the
+        // same factory; native scene modules supply their scoped injector.
+        protected virtual GameObject InstantiateCell(GameObject prefab, Transform parent)
+            => UnityEngine.Object.Instantiate(prefab, parent, false);
 
 	private void UpdateCells(float firstPosition, int firstIndex, bool forceRefresh)
 	{

@@ -30,6 +30,16 @@ namespace Zjcs.Official.HomeConditions
         int Profession { get; }
     }
 
+    public interface IHomeGalaxyConditionPlayer : IHomeConditionPlayer
+    {
+        bool IsClearedGalaxy(int mapGroupId);
+    }
+
+    public interface IHomeMapProgressConditionPlayer : IHomeConditionPlayer
+    {
+        int CalculateWorldMapConditionProgress(int mapClassId, int region);
+    }
+
     public sealed class HomeConditionRules
     {
         // Explicit snapshot of the three fields consumed by the original predicate.
@@ -104,6 +114,8 @@ namespace Zjcs.Official.HomeConditions
                 case "RegionCodeCondition": return new RegionCodeCondition(this) {
                     RegionCodes=node["RegionCodes"]==null ? null : ((List<object>)node["RegionCodes"]).Select(value=>(RegionCodeEnum)Convert.ToInt32(value)).ToList(),
                     Not=(bool)node["Not"] };
+                case "WorldMapProgressCondition": return new WorldMapProgressCondition(this) { MapClassId=Number(node,"MapClassId"), Region=Number(node,"Region"), Progress=Number(node,"Progress") };
+                case "MapGalaxyIsClearedCondition": return new MapGalaxyIsClearedCondition(this) { MapGroupId=Number(node,"MapGroupId") };
                 case "PlanesMergeActivityEnableCondition": return new PlanesMergeActivityEnableCondition(this);
                 default: throw new NotSupportedException("Condition outside migrated home closure: "+node["_type"]);
             }
@@ -155,6 +167,10 @@ namespace Zjcs.Official.HomeConditions
             public int GetStoryCount(string key)=>Source.GetStoryCount(key);
             public bool IsAnyGoddessActived()=>Source.IsAnyGoddessActived();
             public int GetStageCount(int id)=>Source.GetStageCount(id);
+            public int CalculateWorldMapConditionProgress(int map, int region)=>(Source as IHomeMapProgressConditionPlayer)?.CalculateWorldMapConditionProgress(map, region)
+                ?? throw new InvalidOperationException("The map progress owner is required by this condition.");
+            public bool IsClearedGalaxy(int id)=>(Source as IHomeGalaxyConditionPlayer)?.IsClearedGalaxy(id)
+                ?? throw new InvalidOperationException("The galaxy data owner is required by this condition.");
         }
 
         private sealed class ItemManager
@@ -185,6 +201,7 @@ namespace Zjcs.Official.HomeConditions
 
         private static class Formula
         {
+            /*INT2FLOAT*/
             /*COMPARE*/
         }
     }

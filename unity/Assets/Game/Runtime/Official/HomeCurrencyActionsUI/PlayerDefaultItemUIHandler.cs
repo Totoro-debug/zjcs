@@ -27,13 +27,18 @@ public class PlayerDefaultItemUIHandler : IPlayerItemUIHandler, IPlayerItemUIWit
 
 	public bool TryGetMaxCountLimit(out long maxLimitCount)
 	{
-		HomeCurrencyActionItemInfo itemInfo = services.GetItemInfo(ItemId);
 		maxLimitCount = 0L;
+		bool playerAvailable = services.PlayerAvailable;
+		if (!playerAvailable)
+		{
+			return false;
+		}
+		HomeCurrencyActionItemInfo itemInfo = services.GetItemInfo(ItemId);
 		if (!itemInfo.HasAutoIncrease)
 		{
 			return false;
 		}
-		maxLimitCount = services.GetAutoIncreaseMaxCount(itemInfo.ClassId);
+		if (!services.TryGetAutoIncreaseMaxCount(itemInfo.ClassId, out maxLimitCount)) return false;
 		return true;
 	}
 }

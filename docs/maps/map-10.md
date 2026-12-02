@@ -66,59 +66,7 @@
 ### Map10Story/BasicGuide
 
 
-#### FirstStory
-
-- 剧情 ID：`FirstStory`。
-- 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：允许<br>满足条件自动运行=否；最多次数=1（-1 为无限）。
-- 剧情相关人物：薇兰（840100）。
-- 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
-- 实现要点：原顺序 Order=0；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`PlayEnterGameTransitionNode`。
-
-#### RepaireFurniture2
-
-- 剧情 ID：`RepaireFurniture2`。
-- 剧情触发条件：直接入口 #16：允许<br>等待入口 #17：允许；条件链：#21 PlayerOnSceneCondition(SceneType=2) → #28 AllNoTipWinClosedCondition() → #19 FinishStoryCondition()；ConditionSatisfied=非(IsStoryState(StoryName="RepaireFurniture2",Status=2))<br>满足条件自动运行=是；最多次数=1（-1 为无限）。
-- 剧情相关人物：绯乐（840200）。
-- 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
-- 实现要点：原顺序 Order=1；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`SetStoryStateNode`、`WaitAllNoTipWindowClosedNode`、`WaitWindowOpenedNode`。
-
-#### InitialWeapon
-
-- 剧情 ID：`InitialWeapon`。
-- 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：非(IsStoryState(StoryName="InitialWeapon",Status=2))；条件链：#34 PlayerOnSceneCondition(SceneType=2) → #42 AllNoTipWinClosedCondition() → #4 FinishStoryCondition()<br>满足条件自动运行=是；最多次数=1（-1 为无限）。
-- 剧情相关人物：绯乐（840200）。
-- 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
-- 实现要点：原顺序 Order=2；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`CanGetFixedRewardNode`、`GetFixAwardNode`、`SetStoryStateNode`、`WaitAllNoTipWindowClosedNode`、`WaitWindowOpenedNode`。
-
-#### FirstWearEquip
-
-- 剧情 ID：`FirstWearEquip`。
-- 剧情触发条件：直接入口 #1：允许<br>等待入口 #2：非(IsStoryState(StoryName="FirstWearEquip",Status=2))；条件链：#12 PlayerOnSceneCondition(SceneType=2) → #13 AllNoTipWinClosedCondition() → #20 EquipPosCanWearCondition(EquipPos=[10],OnlyEmptyPos=1) → #4 FinishStoryCondition()<br>满足条件自动运行=是；最多次数=1（-1 为无限）。
-- 剧情相关人物：无配置对白人物；实体演出对象按剧情图绑定。
-- 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
-- 实现要点：原顺序 Order=3；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`WaitWindowOpenedNode`。
-
-#### FirstEquipSkill
-
-- 剧情 ID：`FirstEquipSkill`。
-- 剧情触发条件：直接入口 #10：And(；Input=HasEmptySkillSlot(SkillType=100,SkillPlanIndex=0)、HasNoWearSkill(SkillType=100,SkillPlanIndex=0))<br>等待入口 #11：非(IsStoryState(StoryName="FirstEquipSkill",Status=2))；条件链：#25 PlayerOnSceneCondition(SceneType=2) → #27 AllNoTipWinClosedCondition() → #36 HasNoWearSkillCondition(SkillTypes=[100,101],SkillPlanIndex=0,OnlySlotEmpty=1) → #13 FinishStoryCondition()<br>满足条件自动运行=是；最多次数=1（-1 为无限）。
-- 剧情相关人物：无配置对白人物；实体演出对象按剧情图绑定。
-- 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
-- 实现要点：原顺序 Order=4；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`SetStoryStateNode`、`WaitAllNoTipWindowClosedNode`。
-
-#### FirstEnterMap
-
-- 剧情 ID：`FirstEnterMap`。
-- 剧情触发条件：直接入口 #5：允许<br>等待入口 #6：非(IsStoryState(StoryName="FirstEnterMap",Status=2))；条件链：#12 PlayerOnSceneCondition(SceneType=2) → #23 AllNoTipWinClosedCondition() → #26 StoryCount{"StoryKey":"FirstEquipSkill","Count":1,"Op":">="} → #8 FinishStoryCondition()<br>满足条件自动运行=是；最多次数=1（-1 为无限）。
-- 剧情相关人物：绯乐（840200）。
-- 剧情解锁的相关功能或玩法：未检出功能限制表的直接剧情依赖或显式解锁节点；间接解锁须结合前置地图、道具及实体交互核对。
-- 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
-- 实现要点：原顺序 Order=5；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`WaitAllNoTipWindowClosedNode`。
+进入初始岛之前的开场、捏脸命名、家园苏醒、修复、武器与战技准备及出发引导，统一归[初始剧情、角色创建与初始岛入口](../character/character-creation.md)。本页从进入初始岛后的 `FirstBattle` 开始管理岛内剧情。
 
 #### FirstBattle
 

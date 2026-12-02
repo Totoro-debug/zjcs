@@ -60,17 +60,20 @@ namespace Zjcs.Offline.HomeUI
     // Reads the current save on every query: profile transactions replace Save.
     // Furniture ownership has a separate local ledger, so expose its original
     // item identity to conditions without adding a second copy to inventory.
-    public sealed class OfflineHomeConditionPlayer : IHomeProfessionConditionPlayer
+    public sealed class OfflineHomeConditionPlayer : IHomeProfessionConditionPlayer, IHomeGalaxyConditionPlayer, IHomeMapProgressConditionPlayer
     {
         private readonly Func<OfflineMainlineSave> save;
         private readonly Func<int, bool> ownsFurniture;
+        private readonly Func<int, bool> galaxyCleared;
+        private readonly Func<int, int, int> mapConditionProgress;
         private readonly Dictionary<int, int> itemTypes, professionRanks, baseLevelLimits;
         private readonly Dictionary<int, int> furnitureTypes;
 
         public OfflineHomeConditionPlayer(OfficialCurrentHomeRuleAssetCatalog configuration,
-            Func<OfflineMainlineSave> save, Func<int, bool> ownsFurniture)
+            Func<OfflineMainlineSave> save, Func<int, bool> ownsFurniture, Func<int, bool> galaxyCleared = null, Func<int, int, int> mapConditionProgress = null)
         {
             if (configuration == null) throw new ArgumentNullException(nameof(configuration));
+            this.galaxyCleared = galaxyCleared; this.mapConditionProgress = mapConditionProgress;
             this.save = save ?? throw new ArgumentNullException(nameof(save));
             this.ownsFurniture = ownsFurniture ?? throw new ArgumentNullException(nameof(ownsFurniture));
             itemTypes = configuration.Rows("item").ToDictionary(row => Number(row, "ClassId"), row => Number(row, "ItemType"));
@@ -128,6 +131,10 @@ namespace Zjcs.Offline.HomeUI
         public bool HasNpc(int npcClassId) => Player.CharacterProperties.NpcFriendships.Any(value => value.NpcClassId == npcClassId);
         public int GetStoryCount(string storyKey) => Player.Stories.FirstOrDefault(value => value.Key == storyKey)?.Count ?? 0;
         public bool IsAnyGoddessActived() => save().World.ActivatedGoddessRegions.Count > 0;
+        public int CalculateWorldMapConditionProgress(int map, int region) => mapConditionProgress?.Invoke(map, region)
+            ?? throw new NotSupportedException("The map progress owner must supply its data.");
+        public bool IsClearedGalaxy(int id) => galaxyCleared?.Invoke(id)
+            ?? throw new NotSupportedException("The galaxy owner must supply its data.");
         public int GetStageCount(int stageId) => save().World.StageWinCounts.FirstOrDefault(value => value.StageId == stageId)?.Count ?? 0;
         private static int Number(IReadOnlyDictionary<string, object> row, string key) => Convert.ToInt32(row[key]);
     }

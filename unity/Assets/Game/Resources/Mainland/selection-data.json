@@ -1,0 +1,5809 @@
+{
+  "Manifest": "911_156995",
+  "FoodId": 115,
+  "FoodIcon": "ItemIcon/Other/item_115",
+  "FoodAssetPath": "Assets/Image/ItemIcon/Other/Common_NoAtlas/item_115.png",
+  "FoodAssetGuid": "40965294d2abc9e43b262834d433ad3e",
+  "FoodHasAutoIncrease": false,
+  "DefaultMapClassId": 10,
+  "DefaultMapOrder": 1,
+  "InitialMapRegions": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "MapSelectUI": {
+    "MinMapScale": 1.0,
+    "MaxMapScale": 3.5,
+    "IslandFocusScale": {
+      "10": 3.5,
+      "11": 2.0,
+      "12": 2.0,
+      "13": 2.0,
+      "14": 2.0,
+      "17": 1.5,
+      "19": 1.5,
+      "21": 1.5,
+      "23": 1.5
+    }
+  },
+  "Worlds": [
+    {
+      "ClassId": 10,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 10,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 1,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 10,
+      "MapTagId": 0,
+      "NextMapClassId": 11
+    },
+    {
+      "ClassId": 11,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 11,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 2,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 11,
+      "MapTagId": 0,
+      "NextMapClassId": 12
+    },
+    {
+      "ClassId": 12,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 12,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 3,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 12,
+      "MapTagId": 0,
+      "NextMapClassId": 13
+    },
+    {
+      "ClassId": 13,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 13,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 11001,
+      "Type": 0,
+      "Order": 4,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 13,
+      "MapTagId": 0,
+      "NextMapClassId": 16
+    },
+    {
+      "ClassId": 14,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 14,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 6,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 14,
+      "MapTagId": 0,
+      "NextMapClassId": 15
+    },
+    {
+      "ClassId": 15,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 15,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 7,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42001
+    },
+    {
+      "ClassId": 16,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 16,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 5,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 16,
+      "MapTagId": 0,
+      "NextMapClassId": 14
+    },
+    {
+      "ClassId": 17,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 17,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 67,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 17,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 18,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 18,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": -1,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 19,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 19,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 120,
+      "GmOnly": false,
+      "ShowNewOnMapUI": false,
+      "MapGroupId": 19,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 21,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 21,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 171,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 21,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 23,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 23,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 207,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 23,
+      "MapTagId": 0,
+      "NextMapClassId": 42238
+    },
+    {
+      "ClassId": 25,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 25,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 211,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 25,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 95,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 95,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": -1,
+      "GmOnly": false,
+      "ShowNewOnMapUI": false,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 96,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 96,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": -1,
+      "GmOnly": false,
+      "ShowNewOnMapUI": false,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 99,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 99,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": -1,
+      "GmOnly": true,
+      "ShowNewOnMapUI": false,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42001,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42001,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 8,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42002
+    },
+    {
+      "ClassId": 42002,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42002,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 9,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42003
+    },
+    {
+      "ClassId": 42003,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42003,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 10,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42004
+    },
+    {
+      "ClassId": 42004,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42004,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 11,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42005
+    },
+    {
+      "ClassId": 42005,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42005,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 12,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42006
+    },
+    {
+      "ClassId": 42006,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42006,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 13,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42007
+    },
+    {
+      "ClassId": 42007,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42007,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 14,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42008
+    },
+    {
+      "ClassId": 42008,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42008,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 15,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42009
+    },
+    {
+      "ClassId": 42009,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42009,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 16,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42010
+    },
+    {
+      "ClassId": 42010,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42010,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 17,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42011
+    },
+    {
+      "ClassId": 42011,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42011,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 18,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42012
+    },
+    {
+      "ClassId": 42012,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42012,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 19,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42013
+    },
+    {
+      "ClassId": 42013,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42013,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 20,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42061
+    },
+    {
+      "ClassId": 42061,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42061,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 21,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42064
+    },
+    {
+      "ClassId": 42064,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42064,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 22,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42014
+    },
+    {
+      "ClassId": 42014,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42014,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 23,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42015
+    },
+    {
+      "ClassId": 42015,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42015,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 24,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42016
+    },
+    {
+      "ClassId": 42016,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42016,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 25,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42017
+    },
+    {
+      "ClassId": 42017,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42017,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 26,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42018
+    },
+    {
+      "ClassId": 42018,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42018,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 27,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42019
+    },
+    {
+      "ClassId": 42019,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42019,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 28,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42020
+    },
+    {
+      "ClassId": 42020,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42020,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 29,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42021
+    },
+    {
+      "ClassId": 42021,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42021,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 30,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42022
+    },
+    {
+      "ClassId": 42022,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42022,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 31,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42023
+    },
+    {
+      "ClassId": 42023,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42023,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 32,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42024
+    },
+    {
+      "ClassId": 42024,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42024,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 33,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42025
+    },
+    {
+      "ClassId": 42025,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42025,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 34,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42026
+    },
+    {
+      "ClassId": 42026,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42026,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 35,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42027
+    },
+    {
+      "ClassId": 42027,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42027,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 36,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42062
+    },
+    {
+      "ClassId": 42062,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42062,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 37,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42065
+    },
+    {
+      "ClassId": 42065,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42065,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 38,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42028
+    },
+    {
+      "ClassId": 42028,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42028,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 39,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42029
+    },
+    {
+      "ClassId": 42029,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42029,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 40,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42030
+    },
+    {
+      "ClassId": 42030,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42030,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 41,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42031
+    },
+    {
+      "ClassId": 42031,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42031,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 42,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42032
+    },
+    {
+      "ClassId": 42032,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42032,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 43,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42033
+    },
+    {
+      "ClassId": 42033,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42033,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 44,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42034
+    },
+    {
+      "ClassId": 42034,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42034,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 45,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42035
+    },
+    {
+      "ClassId": 42035,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42035,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 46,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42036
+    },
+    {
+      "ClassId": 42036,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42036,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 47,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42037
+    },
+    {
+      "ClassId": 42037,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42037,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 48,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42038
+    },
+    {
+      "ClassId": 42038,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42038,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 49,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42039
+    },
+    {
+      "ClassId": 42039,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42039,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 50,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42040
+    },
+    {
+      "ClassId": 42040,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42040,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 51,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42041
+    },
+    {
+      "ClassId": 42041,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42041,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 52,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42063
+    },
+    {
+      "ClassId": 42063,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42063,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 53,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42066
+    },
+    {
+      "ClassId": 42066,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42066,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 54,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42042
+    },
+    {
+      "ClassId": 42042,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42042,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 55,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42043
+    },
+    {
+      "ClassId": 42043,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42043,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 56,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42044
+    },
+    {
+      "ClassId": 42044,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42044,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 57,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42045
+    },
+    {
+      "ClassId": 42045,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42045,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 58,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42046
+    },
+    {
+      "ClassId": 42046,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42046,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 59,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42047
+    },
+    {
+      "ClassId": 42047,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42047,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 60,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42048
+    },
+    {
+      "ClassId": 42048,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42048,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 61,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42049
+    },
+    {
+      "ClassId": 42049,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42049,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 62,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42050
+    },
+    {
+      "ClassId": 42050,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42050,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 63,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42051
+    },
+    {
+      "ClassId": 42051,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42051,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 64,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42052
+    },
+    {
+      "ClassId": 42052,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42052,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 65,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 42053
+    },
+    {
+      "ClassId": 42053,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42053,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 66,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "NextMapClassId": 17
+    },
+    {
+      "ClassId": 42101,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42101,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 68,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42109,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42109,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 69,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42103,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42103,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 70,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42102,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42102,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 71,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42110,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42110,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 72,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42117,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42117,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 73,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42105,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42105,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 74,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42111,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42111,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 75,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42143,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42143,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 76,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42118,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42118,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 77,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42106,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42106,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 78,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42122,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42122,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 79,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42149,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42149,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 80,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42125,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42125,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 81,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42107,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42107,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 82,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42128,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42128,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 83,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42134,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42134,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 84,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42144,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42144,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 85,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42140,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42140,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 86,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42154,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42154,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 87,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42137,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42137,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 88,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42146,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42146,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 89,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42131,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42131,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 90,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42123,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42123,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 91,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42126,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42126,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 92,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42138,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42138,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 93,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42150,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42150,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 94,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42135,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42135,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 95,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42147,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42147,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 96,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42152,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42152,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 97,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42127,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42127,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 98,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42130,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42130,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 99,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42141,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42141,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 100,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42145,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42145,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 101,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42132,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42132,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 102,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42121,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42121,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 103,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42136,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42136,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 104,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42133,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42133,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 105,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42153,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42153,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 106,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42129,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42129,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 107,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42155,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42155,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 108,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42142,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42142,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 109,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42139,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42139,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 110,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42148,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42148,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 111,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42151,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42151,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 112,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42156,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42156,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 113,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42158,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42158,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 114,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42159,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42159,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 115,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42157,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42157,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 116,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42160,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42160,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 117,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42161,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42161,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 118,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42162,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42162,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 119,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42171,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42171,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": -1,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42172,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42172,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": -1,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42173,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42173,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": -1,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42174,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42174,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": -1,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42178,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42178,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": -1,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 20,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 20,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 130,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 42067
+    },
+    {
+      "ClassId": 42067,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42067,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 131,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 42068
+    },
+    {
+      "ClassId": 42068,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42068,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 132,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 42069
+    },
+    {
+      "ClassId": 42069,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42069,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 133,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 42070
+    },
+    {
+      "ClassId": 42070,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42070,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 134,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 42071
+    },
+    {
+      "ClassId": 42071,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42071,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 135,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 42072
+    },
+    {
+      "ClassId": 42072,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42072,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 136,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 42073
+    },
+    {
+      "ClassId": 42073,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42073,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 137,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 42074
+    },
+    {
+      "ClassId": 42074,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42074,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 138,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 42075
+    },
+    {
+      "ClassId": 42075,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42075,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 139,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 42076
+    },
+    {
+      "ClassId": 42076,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42076,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 140,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 42077
+    },
+    {
+      "ClassId": 42077,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42077,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 141,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 42078
+    },
+    {
+      "ClassId": 42078,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42078,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 142,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 42079
+    },
+    {
+      "ClassId": 42079,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42079,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 143,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 42080
+    },
+    {
+      "ClassId": 42080,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42080,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 144,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 42081
+    },
+    {
+      "ClassId": 42081,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42081,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 145,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42088,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42088,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 146,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42089,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42089,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 147,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42090,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42090,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 148,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42091,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42091,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 149,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42092,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42092,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 150,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42093,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42093,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 151,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42094,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42094,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 152,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42095,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42095,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 153,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42096,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42096,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 154,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42097,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42097,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 155,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42098,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42098,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 156,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42099,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42099,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 157,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42181,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42181,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 158,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42182,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42182,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 159,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42183,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42183,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 160,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42184,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42184,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 161,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42185,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42185,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 162,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42186,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42186,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 163,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42187,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42187,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 164,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42188,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42188,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 165,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42189,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42189,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 166,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42190,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42190,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 167,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42191,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42191,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 168,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42192,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42192,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 169,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42193,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42193,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 170,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42201,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42201,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 172,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 22,
+      "MapTagId": 1,
+      "NextMapClassId": 42202
+    },
+    {
+      "ClassId": 42202,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42202,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 174,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 22,
+      "MapTagId": 1,
+      "NextMapClassId": 42203
+    },
+    {
+      "ClassId": 42203,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42203,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 176,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 22,
+      "MapTagId": 1,
+      "NextMapClassId": 42204
+    },
+    {
+      "ClassId": 42204,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42204,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 178,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 22,
+      "MapTagId": 1,
+      "NextMapClassId": 42205
+    },
+    {
+      "ClassId": 42205,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42205,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 180,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 22,
+      "MapTagId": 1,
+      "NextMapClassId": 42206
+    },
+    {
+      "ClassId": 42206,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42206,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 182,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 22,
+      "MapTagId": 1,
+      "NextMapClassId": 42207
+    },
+    {
+      "ClassId": 42207,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42207,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 184,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 22,
+      "MapTagId": 1,
+      "NextMapClassId": 42208
+    },
+    {
+      "ClassId": 42208,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42208,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 186,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 22,
+      "MapTagId": 1,
+      "NextMapClassId": 42209
+    },
+    {
+      "ClassId": 42209,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42209,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 188,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 22,
+      "MapTagId": 1,
+      "NextMapClassId": 42210
+    },
+    {
+      "ClassId": 42210,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42210,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 190,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 22,
+      "MapTagId": 1,
+      "NextMapClassId": 42211
+    },
+    {
+      "ClassId": 42211,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42211,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 192,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 22,
+      "MapTagId": 1,
+      "NextMapClassId": 42212
+    },
+    {
+      "ClassId": 42212,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42212,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 194,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 22,
+      "MapTagId": 1,
+      "NextMapClassId": 42213
+    },
+    {
+      "ClassId": 42213,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42213,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 196,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 22,
+      "MapTagId": 1,
+      "NextMapClassId": 42214
+    },
+    {
+      "ClassId": 42214,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42214,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 198,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 22,
+      "MapTagId": 1,
+      "NextMapClassId": 22
+    },
+    {
+      "ClassId": 42216,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42216,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 172,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 22,
+      "MapTagId": 2,
+      "NextMapClassId": 42217
+    },
+    {
+      "ClassId": 42217,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42217,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 174,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 22,
+      "MapTagId": 2,
+      "NextMapClassId": 42218
+    },
+    {
+      "ClassId": 42218,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42218,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 176,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 22,
+      "MapTagId": 2,
+      "NextMapClassId": 42219
+    },
+    {
+      "ClassId": 42219,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42219,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 178,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 22,
+      "MapTagId": 2,
+      "NextMapClassId": 42220
+    },
+    {
+      "ClassId": 42220,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42220,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 180,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 22,
+      "MapTagId": 2,
+      "NextMapClassId": 42221
+    },
+    {
+      "ClassId": 42221,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42221,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 182,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 22,
+      "MapTagId": 2,
+      "NextMapClassId": 42222
+    },
+    {
+      "ClassId": 42222,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42222,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 184,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 22,
+      "MapTagId": 2,
+      "NextMapClassId": 42223
+    },
+    {
+      "ClassId": 42223,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42223,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 186,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 22,
+      "MapTagId": 2,
+      "NextMapClassId": 42224
+    },
+    {
+      "ClassId": 42224,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42224,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 188,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 22,
+      "MapTagId": 2,
+      "NextMapClassId": 42225
+    },
+    {
+      "ClassId": 42225,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42225,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 190,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 22,
+      "MapTagId": 2,
+      "NextMapClassId": 42226
+    },
+    {
+      "ClassId": 42226,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42226,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 192,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 22,
+      "MapTagId": 2,
+      "NextMapClassId": 42227
+    },
+    {
+      "ClassId": 42227,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42227,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 194,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 22,
+      "MapTagId": 2,
+      "NextMapClassId": 42228
+    },
+    {
+      "ClassId": 42228,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42228,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 196,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 22,
+      "MapTagId": 2,
+      "NextMapClassId": 42229
+    },
+    {
+      "ClassId": 42229,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42229,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 198,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 22,
+      "MapTagId": 2,
+      "NextMapClassId": 22
+    },
+    {
+      "ClassId": 22,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 22,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 200,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 22,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42231,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42231,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 201,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 22,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42232,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42232,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 202,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 22,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42233,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42233,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 203,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 22,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42234,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42234,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 204,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 22,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42235,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42235,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 205,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 22,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42236,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42236,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 206,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 22,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42238,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42238,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 208,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 24,
+      "MapTagId": 0,
+      "NextMapClassId": 42239
+    },
+    {
+      "ClassId": 42239,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42239,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 209,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 24,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 24,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 24,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 210,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    },
+    {
+      "ClassId": 42241,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42241,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 212,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 26,
+      "MapTagId": 0,
+      "NextMapClassId": 42242
+    },
+    {
+      "ClassId": 42242,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42242,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 213,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 26,
+      "MapTagId": 0,
+      "NextMapClassId": 42243
+    },
+    {
+      "ClassId": 42243,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 42243,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 214,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 26,
+      "MapTagId": 0,
+      "NextMapClassId": 26
+    },
+    {
+      "ClassId": 26,
+      "AccessibleCondition": {
+        "Jumpable": null,
+        "MapClassId": 26,
+        "_type": "MapWorldActivedCondition"
+      },
+      "DefEntryId": 101,
+      "Type": 0,
+      "Order": 215,
+      "GmOnly": false,
+      "ShowNewOnMapUI": true,
+      "MapGroupId": 26,
+      "MapTagId": 0,
+      "NextMapClassId": 0
+    }
+  ],
+  "AloneWorlds": [
+    {
+      "AloneMapEntryId": 16,
+      "FinishRewardConditionId": 0
+    },
+    {
+      "AloneMapEntryId": 15,
+      "FinishRewardConditionId": 0
+    },
+    {
+      "AloneMapEntryId": 42101,
+      "FinishRewardConditionId": 121
+    },
+    {
+      "AloneMapEntryId": 20,
+      "FinishRewardConditionId": 124
+    },
+    {
+      "AloneMapEntryId": 22,
+      "FinishRewardConditionId": 126
+    },
+    {
+      "AloneMapEntryId": 24,
+      "FinishRewardConditionId": 1616
+    },
+    {
+      "AloneMapEntryId": 26,
+      "FinishRewardConditionId": 999999999
+    }
+  ],
+  "MapInfos": [
+    {
+      "ClassId": 10,
+      "MapGroupId": 10,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 11,
+      "MapGroupId": 11,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 12,
+      "MapGroupId": 12,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 13,
+      "MapGroupId": 13,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 14,
+      "MapGroupId": 14,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 15,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 16,
+      "MapGroupId": 16,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 17,
+      "MapGroupId": 17,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 18,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 19,
+      "MapGroupId": 19,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 21,
+      "MapGroupId": 21,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 23,
+      "MapGroupId": 23,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 25,
+      "MapGroupId": 25,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42178,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 91,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 3
+    },
+    {
+      "ClassId": 92,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 4
+    },
+    {
+      "ClassId": 93,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 4
+    },
+    {
+      "ClassId": 94,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 3
+    },
+    {
+      "ClassId": 95,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 96,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 97,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 4
+    },
+    {
+      "ClassId": 98,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 3
+    },
+    {
+      "ClassId": 99,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 41099,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 3
+    },
+    {
+      "ClassId": 41001,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41002,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41003,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41004,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41005,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41006,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41011,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41012,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41013,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41014,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41015,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41016,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41021,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41022,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41023,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41024,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41025,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41026,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41031,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41032,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41033,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41034,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41035,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41036,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41041,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41042,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41043,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41044,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41045,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41046,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41107,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41108,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41109,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41110,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41111,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41112,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41113,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41114,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41115,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41116,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41117,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41118,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41119,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41120,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41121,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41122,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41123,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41124,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41125,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41126,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41127,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41128,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41129,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41130,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41131,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41132,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41133,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41134,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41135,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41136,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41207,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41208,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41209,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41210,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41211,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41212,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41213,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41214,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41215,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41216,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41217,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41218,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41307,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41308,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41309,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41310,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41311,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41312,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41313,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41314,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41315,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41316,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41317,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41318,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41319,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41320,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41321,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41322,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41323,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41324,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41325,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41326,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41327,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41328,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41329,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41330,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41507,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41508,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41509,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41510,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41511,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41512,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41513,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41514,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41515,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41516,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41517,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41518,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41519,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41520,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41521,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41522,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41523,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41524,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41601,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41602,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41603,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41604,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41605,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41606,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41607,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41608,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41609,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41610,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41611,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41612,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41613,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41614,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41615,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41616,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41617,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41618,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41619,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41620,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41621,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41622,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41623,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41624,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41625,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41626,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41627,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41628,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41629,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41630,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 1
+    },
+    {
+      "ClassId": 41980,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 5
+    },
+    {
+      "ClassId": 41981,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 5
+    },
+    {
+      "ClassId": 41982,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 5
+    },
+    {
+      "ClassId": 41983,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 5
+    },
+    {
+      "ClassId": 41984,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 5
+    },
+    {
+      "ClassId": 41991,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 5
+    },
+    {
+      "ClassId": 41992,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 5
+    },
+    {
+      "ClassId": 41993,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 5
+    },
+    {
+      "ClassId": 41994,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 5
+    },
+    {
+      "ClassId": 41995,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 5
+    },
+    {
+      "ClassId": 41996,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 5
+    },
+    {
+      "ClassId": 41997,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 5
+    },
+    {
+      "ClassId": 42001,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42002,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42003,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42004,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42005,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42006,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42007,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42008,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42009,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42010,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42011,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42012,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42013,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42061,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42064,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42014,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42015,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42016,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42017,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42018,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42019,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42020,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42021,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42022,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42023,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42024,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42025,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42026,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42027,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42062,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42065,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42028,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42029,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42030,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42031,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42032,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42033,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42034,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42035,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42036,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42037,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42038,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42039,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42040,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42041,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42063,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42066,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42042,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42043,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42044,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42045,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42046,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42047,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42048,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42049,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42050,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42051,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42052,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42053,
+      "MapGroupId": 15,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42101,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42109,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42103,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42102,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42110,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42117,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42105,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42111,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42143,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42118,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42106,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42122,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42149,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42125,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42107,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42128,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42134,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42144,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42140,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42154,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42137,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42146,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42131,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42123,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42126,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42138,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42150,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42135,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42147,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42152,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42127,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42130,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42141,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42145,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42132,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42121,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42136,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42133,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42153,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42129,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42155,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42142,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42139,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42148,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42151,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42156,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42158,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42159,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42157,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42160,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42161,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42162,
+      "MapGroupId": 18,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42171,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42172,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42173,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42174,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 20,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42067,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42068,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42069,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42070,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42071,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42072,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42073,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42074,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42075,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42076,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42077,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42078,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42079,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42080,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42081,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42088,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42089,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42090,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42091,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42092,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42093,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42094,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42095,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42096,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42097,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42098,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42099,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42181,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42182,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42183,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42184,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42185,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42186,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42187,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42188,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42189,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42190,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42191,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42192,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42193,
+      "MapGroupId": 20,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42201,
+      "MapGroupId": 22,
+      "MapTagId": 1,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42202,
+      "MapGroupId": 22,
+      "MapTagId": 1,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42203,
+      "MapGroupId": 22,
+      "MapTagId": 1,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42204,
+      "MapGroupId": 22,
+      "MapTagId": 1,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42205,
+      "MapGroupId": 22,
+      "MapTagId": 1,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42206,
+      "MapGroupId": 22,
+      "MapTagId": 1,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42207,
+      "MapGroupId": 22,
+      "MapTagId": 1,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42208,
+      "MapGroupId": 22,
+      "MapTagId": 1,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42209,
+      "MapGroupId": 22,
+      "MapTagId": 1,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42210,
+      "MapGroupId": 22,
+      "MapTagId": 1,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42211,
+      "MapGroupId": 22,
+      "MapTagId": 1,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42212,
+      "MapGroupId": 22,
+      "MapTagId": 1,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42213,
+      "MapGroupId": 22,
+      "MapTagId": 1,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42214,
+      "MapGroupId": 22,
+      "MapTagId": 1,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42216,
+      "MapGroupId": 22,
+      "MapTagId": 2,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42217,
+      "MapGroupId": 22,
+      "MapTagId": 2,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42218,
+      "MapGroupId": 22,
+      "MapTagId": 2,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42219,
+      "MapGroupId": 22,
+      "MapTagId": 2,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42220,
+      "MapGroupId": 22,
+      "MapTagId": 2,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42221,
+      "MapGroupId": 22,
+      "MapTagId": 2,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42222,
+      "MapGroupId": 22,
+      "MapTagId": 2,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42223,
+      "MapGroupId": 22,
+      "MapTagId": 2,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42224,
+      "MapGroupId": 22,
+      "MapTagId": 2,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42225,
+      "MapGroupId": 22,
+      "MapTagId": 2,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42226,
+      "MapGroupId": 22,
+      "MapTagId": 2,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42227,
+      "MapGroupId": 22,
+      "MapTagId": 2,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42228,
+      "MapGroupId": 22,
+      "MapTagId": 2,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42229,
+      "MapGroupId": 22,
+      "MapTagId": 2,
+      "MapType": 0
+    },
+    {
+      "ClassId": 22,
+      "MapGroupId": 22,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42231,
+      "MapGroupId": 22,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42232,
+      "MapGroupId": 22,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42233,
+      "MapGroupId": 22,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42234,
+      "MapGroupId": 22,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42235,
+      "MapGroupId": 22,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42236,
+      "MapGroupId": 22,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42238,
+      "MapGroupId": 24,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42239,
+      "MapGroupId": 24,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 24,
+      "MapGroupId": 0,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42241,
+      "MapGroupId": 26,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42242,
+      "MapGroupId": 26,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 42243,
+      "MapGroupId": 26,
+      "MapTagId": 0,
+      "MapType": 0
+    },
+    {
+      "ClassId": 26,
+      "MapGroupId": 26,
+      "MapTagId": 0,
+      "MapType": 0
+    }
+  ],
+  "GalaxyAchievementKeys": [
+    {
+      "Group": 80,
+      "MapGroupId": 18
+    },
+    {
+      "Group": 80,
+      "MapGroupId": 18
+    },
+    {
+      "Group": 80,
+      "MapGroupId": 18
+    },
+    {
+      "Group": 80,
+      "MapGroupId": 18
+    },
+    {
+      "Group": 80,
+      "MapGroupId": 18
+    },
+    {
+      "Group": 80,
+      "MapGroupId": 18
+    },
+    {
+      "Group": 80,
+      "MapGroupId": 18
+    },
+    {
+      "Group": 80,
+      "MapGroupId": 18
+    }
+  ],
+  "MapProgressAchievements": []
+}

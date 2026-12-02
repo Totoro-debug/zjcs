@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 73d1312f954855f99cd6cbba7a148413, type: 3}
+  m_Name: '[10][Cnd]检查指定类型的功能是否是新解锁'
+  graph: {fileID: 11400000, guid: a295121e91805d9e90e73c1fdd3a24f4, type: 2}
+  position: {x: 920.0, y: -664.0}
+  ports:
+    keys:
+    - Parents
+    - Childs
+    values:
+    - _fieldName: Parents
+      _node: {fileID: 11400000, guid: 69400d19f7d65d99a203251ea0f96be7, type: 2}
+      _typeQualifiedName: XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: Childs
+        node: {fileID: 11400000, guid: ebead7026033534aad0f99363f82736f, type: 2}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _flowConnectionType: 0
+      _dynamic: 0
+    - _fieldName: Childs
+      _node: {fileID: 11400000, guid: 69400d19f7d65d99a203251ea0f96be7, type: 2}
+      _typeQualifiedName: XNode.Node, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      connections: []
+      _direction: 1
+      _connectionType: 0
+      _typeConstraint: 0
+      _flowConnectionType: 0
+      _dynamic: 0
+  NodeId: -1
+  Mono: ''
+  IsMonoShow: 0
+  Parents: {fileID: 0}
+  Childs: {fileID: 0}
+  IsBan: 0
+  NodeDesc: ''
+  SelectedType: ''
+  NodeName: ''
+  TipDotNodeId: 10
+  TipDotNode: {rid: 2750172498375476084}
+  RuntimeTipDotNode: {rid: -2}
+  PresetData:
+    Priority: 1
+    PresetTipLevel: 4
+    NeedAllShow: 0
+    IsRoot: 0
+    IgnoreLevels: []
+    IsReverse: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: '', ns: '', asm: ''}
+    - rid: 2750172498375476084
+      type: {class: TipDotFunctionTypeHasNewConditionNode, ns: Zjcs.Official.HomeTipDots, asm: Zjcs.Official.HomeTipDots}
+      data:
+        Parents: []
+        Childs: []
+        NodeKey: {GraphName: TeamChallenge, NodeName: c08e524d-5b6d-43a7-9e79-d490496a3b2f}
+        TipDotInfo: {TipLevel: 0, Data: ''}
+        IsShowTip: 0
+        Types:
+        - 40
+        Arg1List: []

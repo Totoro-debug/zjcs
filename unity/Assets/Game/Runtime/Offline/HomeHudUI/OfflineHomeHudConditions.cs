@@ -53,7 +53,7 @@ namespace Zjcs.Offline.HomeHudUI
         public OfflineHomeHudConditions(OfflineMainlineProgressSession profile,
             OfficialCurrentHomeRuleAssetCatalog configuration, PartnerConditionRules partnerRules,
             int taskFirstTraceConditionId, Func<int, bool> ownsFurniture,
-            Func<bool> hasMainMap, Func<bool> openMapChannel)
+            Func<bool> hasMainMap, Func<bool> openMapChannel, Func<int, bool> galaxyCleared = null, Func<int, int, int> mapConditionProgress = null)
         {
             if (profile == null) throw new ArgumentNullException(nameof(profile));
             this.configuration = configuration ? configuration : throw new ArgumentNullException(nameof(configuration));
@@ -64,7 +64,7 @@ namespace Zjcs.Offline.HomeHudUI
             TaskFirstTraceConditionId = taskFirstTraceConditionId;
             conditions = configuration.Rows("conditions").ToDictionary(row => Convert.ToInt32(row["ClassId"]),
                 row => (Dictionary<string, object>)row["Condition"]);
-            player = new OfflineHomeConditionPlayer(configuration, () => profile.Save, ownsFurniture);
+            player = new OfflineHomeConditionPlayer(configuration, () => profile.Save, ownsFurniture, galaxyCleared, mapConditionProgress);
             rules = configuration.CreateConditions(partnerRules, OfflineOpeningPolicy.Evaluate);
             notifications = new HomeConditionNotifications(player, Debug.LogException);
         }

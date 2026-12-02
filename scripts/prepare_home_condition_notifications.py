@@ -6,6 +6,9 @@ from pathlib import Path
 
 from prepare_home_auto_increase_runtime import ROOT, CODE, metadata, sha, method
 from prepare_partner_gift_configuration import normalize, without_logging
+from official_source import OfficialSource
+
+CODE = OfficialSource().prepared_path / "official-code"
 
 
 def build():
@@ -19,12 +22,17 @@ def build():
     def selected(name, signature, diagnostics=0):
         value = method(source(name), signature)
         methods.setdefault(name, {})[signature] = hashlib.sha256(value.encode()).hexdigest()
-        return without_logging(value, diagnostics) if diagnostics else value
+        if diagnostics:
+            value, count = re.subn(r'\t+GLogger\w+InterpolatedStringHandler \w+ = new GLogger\w+InterpolatedStringHandler\([^\n]*\);\n.*?\n\t+Log\.\w+\([^\n]*\);\n', '', value, flags=re.S)
+            value = re.sub(r'^\t+bool enabled;\n', '', value, flags=re.M)
+            if count != diagnostics or any(token in value for token in ('GLogger', 'Log.', 'enabled')):
+                raise ValueError('Unadapted current notification logging: '+signature)
+        return value
 
     source('ConditionType')
     predicate_proof = ROOT/'assets/reference/home-condition-source-manifest.json'
     predicate = json.loads(predicate_proof.read_bytes())
-    assert predicate['manifest'] == '884_156692'
+    assert predicate['manifest'] == OfficialSource().version
     enum_owner = ROOT/'unity/Assets/Game/Runtime/Official/HomeConditions/HomeConditionRules.cs'
     assert sha(enum_owner) == predicate['installed_outputs'][enum_owner.relative_to(ROOT).as_posix()]
     for path in (predicate_proof, enum_owner): inputs[path.relative_to(ROOT).as_posix()] = sha(path)
@@ -53,7 +61,8 @@ namespace Zjcs.Official.HomeConditions
         private readonly Action<Exception> reportException;
         private readonly Action onConditionMapChange;
         private readonly ConditionInfoParser conditionInfoParser = new ConditionInfoParser();
-        private bool mIsInvoking;
+        private int mInvokeDepth;
+        private bool mIsActive=true;
         private Dictionary<ConditionType,Dictionary<Action,int>> mConditionActionMap = new Dictionary<ConditionType,Dictionary<Action,int>>();
         private Dictionary<ConditionType,Dictionary<Action,int>> mPendingRemoveMap = new Dictionary<ConditionType,Dictionary<Action,int>>();
         private Dictionary<ConditionType,Dictionary<Action,int>> mPendingAddMap = new Dictionary<ConditionType,Dictionary<Action,int>>();
@@ -63,23 +72,25 @@ namespace Zjcs.Official.HomeConditions
             this.reportException=reportException??throw new ArgumentNullException(nameof(reportException));
             this.onConditionMapChange=onConditionMapChange;
         }
-        public void Destroy() { mConditionActionMap.Clear(); mPlayer=null; }
+        public void Destroy() { mIsActive=false; mConditionActionMap.Clear(); mPendingAddMap.Clear(); mPendingRemoveMap.Clear(); mPlayer=null; }
 '''+excluded+'\n'
     signatures = (
         'private bool IsExcluded(ConditionType conditionType)',
         'public void Register(ICondition condition, Action action)',
-        'private void Register(ConditionType conditionType, Action action)',
+        'internal bool DoRegister(ICondition condition, Action action)',
+        'private void DoRegister(ConditionType conditionType, Action action)',
         'public void Deregister(ICondition condition, Action action)',
-        'private void Deregister(ConditionType conditionType, Action action)',
+        'internal void DoDeregister(ICondition condition, Action action)',
+        'private void DoDeregister(ConditionType conditionType, Action action)',
         'private void AddToPendingMap(ConditionType conditionType, Action action, Dictionary<ConditionType, Dictionary<Action, int>> map)',
         'public void DeregisterConditionType(ConditionType conditionType)',
         'private void InvokeConditionAction(ConditionType conditionType)',
         'private void PostInvoke()')
     for signature in signatures:
-        value = selected('ConditionHandler', signature, int('InvokeConditionAction' in signature))
+        value = selected('ConditionHandler', signature, (2 if signature.startswith('internal bool DoRegister') else 1 if signature.startswith('internal void DoDeregister') or 'InvokeConditionAction' in signature else 0))
         value = value.replace('ICondition', 'IHomeConditionNotification')
         value = re.sub(r'^[\t ]*ConditionInfoParser conditionInfoParser = Parsers.Instance.ConditionInfoParser;\n', '', value, flags=re.M)
-        value = value.replace('mServerHoursConditionHandler?.OnConditionMapChange();', 'onConditionMapChange?.Invoke();')
+        value = value.replace('OnConditionMapChange?.Invoke();', 'onConditionMapChange?.Invoke();')
         if 'InvokeConditionAction' in signature:
             value, count = re.subn(r'catch \(Exception exception\)\s*\{\s*\}',
                 'catch (Exception exception) { reportException(exception); }', value)
@@ -92,16 +103,24 @@ namespace Zjcs.Official.HomeConditions
         'MPlayer_OnHangUpLevelUp', 'MPlayer_OnHangUpUnlock', 'MPlayer_OnAddNewNpc',
         'MPlayer_OnOpenChest', 'MPlayer_OnTaskAdd', 'MPlayer_OnTaskUpdate',
         'MPlayer_OnTaskRemove', 'MPlayer_OnAddFinishedTask',
-        'MPlayer_OnDemonBattlefieldLayerUpdate', 'MPlayer_OnUpdateBlackboardData')
+        'MPlayer_OnDemonBattlefieldLayerUpdate')
+    raw = source('PlayerConditionChangeSource')
     for name in events:
         signature = re.search(r'private void '+name+r'\([^\n]*\)', raw).group()
-        value = selected('ConditionHandler', signature)
+        value = selected('PlayerConditionChangeSource', signature).replace('mOnConditionChanged?.Invoke', 'InvokeConditionAction')
         body = value[value.index('{')+1:value.rindex('}')]
         assert not re.sub(r'InvokeConditionAction\(ConditionType\.\w+\);|\s+', '', body), name
         value = value.replace(signature, 'public void Notify'+name[len('MPlayer_On'):]+'()')
         text += value+'\n'
+    enum = source('BlackboardDataType')
+    text += enum[enum.index('public enum BlackboardDataType'):]+ '\n'
+    signature = 'private void MPlayer_OnUpdateBlackboardData(BlackboardDataKey key, BlackboardDataWrap data)'
+    value = selected('PlayerConditionChangeSource', signature)
+    value = value.replace(signature, 'public void NotifyUpdateBlackboardData(BlackboardDataType? type=null)')
+    value = value.replace('key != null', 'type.HasValue').replace('key.BlackboardDataType', 'type.Value')
+    text += value.replace('mOnConditionChanged?.Invoke', 'InvokeConditionAction')+'\n'
     signature = 'private void MPlayer_OnActiveableEntUpdate(MapActiveableEntityInfo obj)'
-    value = selected('ConditionHandler', signature)
+    value = selected('PlayerConditionChangeSource', signature).replace('mOnConditionChanged?.Invoke', 'InvokeConditionAction')
     guard = 'obj.ActiveEntType == MapWorldActiveableEntityType.Goddess'
     assert value.count(guard) == 1
     value = value.replace(signature, 'public void NotifyActiveableEntUpdate(bool isGoddess)')
@@ -120,7 +139,7 @@ namespace Zjcs.Official.HomeConditions
         'WorldMapProgressCondition','MapGameTotalCountCondition','MapLogicEntityEndByTagCondition',
         'MapRegionGoddessCondition','TotalOpenChestCondition','DemonBattleLayerPassCondition',
         'TaskSubmitCondition','TaskCompleteCondition','RegionCodeCondition','ServerRankUnlockDaysCondition',
-        'PlanesMergeActivityEnableCondition')
+        'PlanesMergeActivityEnableCondition', 'MapGalaxyIsClearedCondition')
     for name in leaves:
         value = re.search(r'public override ConditionType Type => ConditionType\.(\w+);', source(name)).group(1)
         text += 'case "'+name+'": return ConditionType.'+value+';\n'
@@ -131,7 +150,7 @@ namespace Zjcs.Official.HomeConditions
         encoding='utf8', newline='\n')
     for path in (destination, metadata(destination)):
         outputs[path.relative_to(ROOT).as_posix()] = sha(path)
-    receipt = dict(manifest='884_156692', generator_sha256=sha(Path(__file__)), inputs=inputs,
+    receipt = dict(manifest=OfficialSource().version, generator_sha256=sha(Path(__file__)), inputs=inputs,
         methods=methods, outputs=outputs, adaptations=[
             'Original reference counts, excluded types, composite expansion/distinct order, callback snapshots and pending add/remove order.',
             'Payload-independent selected player callbacks retain their original ordered condition types.',

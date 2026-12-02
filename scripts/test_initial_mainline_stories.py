@@ -9,6 +9,23 @@ SOURCE = ROOT / 'unity/Assets/Official/Home/Source/initial-mainline-stories.json
 
 
 class InitialMainlineSourceTests(unittest.TestCase):
+    def assert_input_identity(self, name, expected):
+        path = ROOT / name
+        prefix = '.tools/source-packages/current/'
+        version = json.loads((ROOT / 'official-source.json').read_bytes())['active']
+        if not path.exists() and name.startswith(prefix + version + '/'):
+            path = ROOT / (prefix + name[len(prefix + version + '/'):])
+        raw = path.read_bytes()
+        digest = hashlib.sha256(raw).hexdigest()
+        if digest != expected and path.suffix == '.json' and (
+                name.startswith(prefix) or name.startswith('assets/reference/')):
+            # Cache relocation rewrote only paths in JSON receipts. The entire
+            # original byte hash must still be reconstructed, including nested
+            # receipt identities; changed assets or implementation never qualify.
+            restored = raw.replace(prefix.encode(), (prefix + version + '/').encode())
+            digest = hashlib.sha256(restored).hexdigest()
+        self.assertEqual(digest, expected, name)
+
     @classmethod
     def setUpClass(cls):
         cls.data = json.loads(SOURCE.read_bytes())
@@ -20,7 +37,7 @@ class InitialMainlineSourceTests(unittest.TestCase):
         self.assertEqual(hashlib.sha256(SOURCE.read_bytes()).hexdigest(), proof['output']['sha256'])
         for path, digest in proof['sources'].items():
             with self.subTest(path=path):
-                self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
+                self.assert_input_identity(path, digest)
 
     def test_graph_and_dialogue_closure(self):
         self.assertEqual(set(self.data['graphs']), set(self.data['serverRecords']))
@@ -63,7 +80,7 @@ class InitialMainlineSourceTests(unittest.TestCase):
         self.assertEqual(hashlib.sha256(actor_path.read_bytes()).hexdigest(), proof['output']['sha256'])
         for path, digest in proof['sources'].items():
             with self.subTest(path=path):
-                self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
+                self.assert_input_identity(path, digest)
         for story in ('FirstStory', 'RepaireFurniture2'):
             for node in self.data['graphs'][story]['nodes'].values():
                 if node['_type'] in ('HomePlayerPlayActionNode', 'HomeNPCPlayActionNode'):
@@ -89,7 +106,7 @@ class InitialMainlineSourceTests(unittest.TestCase):
         self.assertEqual(receipt['manifest'], json.loads((ROOT / 'official-source.json').read_bytes())['active'])
         for path, digest in {**receipt['sources'], **receipt['outputs']}.items():
             with self.subTest(path=path):
-                self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
+                self.assert_input_identity(path, digest)
         models = {name: json.loads((ROOT / 'unity/Assets/Official/Home/Source' / (name + '-source.json')).read_bytes())
                   for name in receipt['models']}
         player = models['PlayerModel_Home']['nodes'][0]
@@ -112,7 +129,7 @@ class InitialMainlineSourceTests(unittest.TestCase):
         self.assertEqual(receipt['manifest'], json.loads((ROOT / 'official-source.json').read_bytes())['active'])
         for path, digest in {**receipt['sources'], **receipt['outputs']}.items():
             with self.subTest(path=path):
-                self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
+                self.assert_input_identity(path, digest)
         self.assertEqual(receipt['selected_files_verified'], len(receipt['outputs']))
         # The shared Home animation catalog also serves furniture and idle
         # actions; onboarding requires these two motions, not an exclusive set.
@@ -131,7 +148,7 @@ class InitialMainlineSourceTests(unittest.TestCase):
         self.assertEqual(receipt['manifest'], json.loads((ROOT / 'official-source.json').read_bytes())['active'])
         for path, digest in {**receipt['inputs'], **receipt['outputs']}.items():
             with self.subTest(path=path):
-                self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
+                self.assert_input_identity(path, digest)
         source = json.loads((ROOT / 'unity/Assets/Official/Home/Source/PlayerModel_Home-source.json').read_bytes())
         root, part_slot = source['nodes']
         self.assertEqual((root['name'], part_slot['name']), ('PlayerModel_Home', 'PartSlot'))
@@ -146,7 +163,7 @@ class InitialMainlineSourceTests(unittest.TestCase):
         self.assertEqual(receipt['source']['manifest'], receipt['manifest'])
         for path, digest in {**receipt['inputs'], **receipt['outputs']}.items():
             with self.subTest(path=path):
-                self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
+                self.assert_input_identity(path, digest)
         self.assertEqual(len(receipt['objects']), 12)
         self.assertEqual({row['type'] for row in receipt['bindings']}, {'Sprite', 'AnimationClip'})
 
@@ -155,7 +172,7 @@ class InitialMainlineSourceTests(unittest.TestCase):
         self.assertEqual(receipt['manifest'], json.loads((ROOT / 'official-source.json').read_bytes())['active'])
         for path, digest in {**receipt['inputs'], **receipt['installed_output_sha256']}.items():
             with self.subTest(path=path):
-                self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
+                self.assert_input_identity(path, digest)
         self.assertEqual(set(receipt['roots']), {'Npc_Portrait_8401'})
         self.assertEqual(len(receipt['sprite_proxy_bindings']), 4)
         self.assertEqual({row['source']['manifest'] for row in receipt['objects'].values()}, {receipt['manifest']})
@@ -165,7 +182,7 @@ class InitialMainlineSourceTests(unittest.TestCase):
         self.assertEqual(receipt['manifest'], json.loads((ROOT / 'official-source.json').read_bytes())['active'])
         for path, digest in {**receipt['inputs'], **receipt['outputs'], **receipt['dependencies'], **receipt['runtime']}.items():
             with self.subTest(path=path):
-                self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
+                self.assert_input_identity(path, digest)
         source = receipt['profession']['fields']
         self.assertEqual(source['m_Name'], 'Profession')
         self.assertEqual(len(source['m_SpriteGlyphTable']), len(source['m_SpriteCharacterTable']))
@@ -181,7 +198,7 @@ class InitialMainlineSourceTests(unittest.TestCase):
         self.assertEqual(receipt['manifest'], json.loads((ROOT / 'official-source.json').read_bytes())['active'])
         for path, digest in {**receipt['inputs'], **receipt['outputs'], **receipt['dependencies']}.items():
             with self.subTest(path=path):
-                self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
+                self.assert_input_identity(path, digest)
         self.assertEqual({row['item']['ClassId'] for row in receipt['bindings']}, {20000, 20500, 10000, 10008})
         for row in receipt['bindings']:
             self.assertEqual(row['manifest_asset']['address'], 'Assets/Image/' + row['item']['RawIcon'])
@@ -192,7 +209,7 @@ class InitialMainlineSourceTests(unittest.TestCase):
         self.assertEqual(receipt['manifest'], json.loads((ROOT / 'official-source.json').read_bytes())['active'])
         for path, digest in {**receipt['inputs'], **receipt['outputs']}.items():
             with self.subTest(path=path):
-                self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
+                self.assert_input_identity(path, digest)
         source = json.loads((ROOT / 'unity/Assets/Game/Resources/StoryUI/initial-character-registrations.json').read_bytes())
         prefabs = {row['Name']: row for row in source['Prefabs']}
         self.assertEqual(set(prefabs), {'PublicBottomBar', 'CharacterPanel', 'CharacterPanelSkillPanel',
@@ -210,7 +227,7 @@ class InitialMainlineSourceTests(unittest.TestCase):
         self.assertEqual(receipt['manifest'], json.loads((ROOT / 'official-source.json').read_bytes())['active'])
         for path, digest in {**receipt['inputs'], **receipt['official_sources'], **receipt['outputs']}.items():
             with self.subTest(path=path):
-                self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
+                self.assert_input_identity(path, digest)
         keys = set()
         def visit(value):
             if isinstance(value, dict):
@@ -231,7 +248,7 @@ class InitialMainlineSourceTests(unittest.TestCase):
         self.assertEqual(proof['manifest'], json.loads((ROOT / 'official-source.json').read_bytes())['active'])
         for path, digest in {**proof['inputs'], **proof['outputs']}.items():
             with self.subTest(path=path):
-                self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
+                self.assert_input_identity(path, digest)
         self.assertEqual(proof['manager']['item_type'], 0)
         self.assertEqual(proof['empty_icon']['identity'], proof['empty_icon']['shared_selection']['originalRoot'])
         binding = json.loads((ROOT / 'unity/Assets/Game/Resources/Character/initial-equipment-icons.json').read_bytes())
@@ -241,7 +258,7 @@ class InitialMainlineSourceTests(unittest.TestCase):
         receipt = json.loads((ROOT / 'assets/reference/character-creation/initial-mainline-runtime-source-manifest.json').read_bytes())
         for path, digest in {**receipt['inputs'], **receipt['outputs']}.items():
             with self.subTest(path=path):
-                self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
+                self.assert_input_identity(path, digest)
         original = receipt['initial_camera']
         camera = json.loads((ROOT / 'unity/Assets/Game/Resources/Home/initial-story-camera.json').read_bytes())
         self.assertEqual(original['source']['manifest'], receipt['manifest'])

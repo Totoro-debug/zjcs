@@ -1,0 +1,612 @@
+{
+  "manifest": "911_156995",
+  "original_sources": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/framework-source/FancyScrollView/Scroller.cs": "ceb9628d8ad768c2a7e5762fc4c0aa72d2a6af7dd8ee7d6c31a2867d78d24f9d",
+    ".tools/source-packages/current/official-code/client-source/ScalableScroll.cs": "d2f95afc3e01c5d64d7f2d6e51602dab6623f37617c63b171841f4e1d79b675a",
+    ".tools/source-packages/current/official-code/client-source/ScalableScrollItem.cs": "d4a379aa6093a6f035cace1df2065b511de21ef179395e783e7263dab52edd49",
+    ".tools/source-packages/current/official-code/client-source/OnGlobalZoomResult.cs": "4ea88e101ac0a5bbd66c5d59d008e37dec0e15e37455d6baf3ec8106aa995272",
+    ".tools/source-packages/current/official-code/client-source/WorldMapCommon.cs": "06889e4947c8f22c2624e872b4ce9ef2e30d60475324ff23d4012744747e918a",
+    ".tools/source-packages/current/official-code/client-source/WorldMapIsland.cs": "63e275235ec50fd605b6eef06b44179b7cf5b67e98cf6a5c5f1f061fb5fd1bb0",
+    ".tools/source-packages/current/official-code/client-source/WorldMapBackgroundAdaptor.cs": "bf8c6e98bf25045685fb03664a2e51604c8704f5689393a1d532329081a11bfe",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/official-code/managed/decoded/Framework.dll": "d6e7c0150c87e4e659ab882444e0be87e38c5cb29e2020c4a19742f2ea23bc13",
+    ".tools/source-packages/current/official-code/framework-source/EasingCore/Ease.cs": "00d72445d5a508a15971f4e6d73a2d5e01308ee3ea536cb1aab9b9ca2dffb92b",
+    ".tools/source-packages/current/official-code/framework-source/EasingCore/Easing.cs": "28d5e4901429fa2a5ec0d3d361874d7e96d74b56fc8facc3a4bac74ab6cc62d0",
+    ".tools/source-packages/current/official-code/framework-source/EasingCore/EasingFunction.cs": "7b344d3599f2de766b3dfd6266d789c01f122e8832eed54bfc16dd7c33cfe273",
+    ".tools/source-packages/current/official-code/framework-source/FancyScrollView/MovementType.cs": "fa3ddede0b69ecdff09381376a89401ff4f619e768c6286f2c219ff8d1a639fc",
+    ".tools/source-packages/current/official-code/framework-source/FancyScrollView/MovementDirection.cs": "ffe622c905b54e3b3dc18993ef8a6463b8f70f2e00359645b9133eea187dff25",
+    ".tools/source-packages/current/official-code/framework-source/FancyScrollView/ScrollDirection.cs": "3b15652197ccb9066069a6685d639f30249ac29da272bd35c94f69f0ef0ab76e",
+    ".tools/source-packages/current/official-code/client-source/AchievementChestAwardBtn.cs": "b841c4b220b951bb80a475874f980680716094f19c6073ce468fdff7c88d6e19",
+    ".tools/source-packages/current/official-code/client-source/AloneWorldMapEntryItemLoopView.cs": "329a09a73fff6d3adf9aa2db19bff39a8407d0d29d277cd599bf7031f45b73c9",
+    ".tools/source-packages/current/official-code/client-source/AloneWorldMapEntryItemLoopViewCell.cs": "b9adc47d2f4c78168621dd6148ae538e9d0e062f61874863b090f92cfdd0cc2c",
+    ".tools/source-packages/current/official-code/client-source/AloneWorldMapEntryUIItem.cs": "599edb332451637e73b348e90c56841d1cc25dbdc596a64b531c3c2d21769b2c",
+    ".tools/source-packages/current/official-code/client-source/AloneWorldMapEntryUIManager.cs": "3ab92b0aedaa5df0cb4244cf64e63f80c7baf08b0d297f9c5654e9422c12d6b3",
+    ".tools/source-packages/current/official-code/client-source/DebugUIHandler.cs": "9fd3d55ca55f910fb98fa2f50779f781759e7e60fdcd3c67df100c4265944075",
+    ".tools/source-packages/current/official-code/client-source/FogMap.cs": "a123959130598c606587741a7d9e122dde01185df4bf9eed563dfc9490193f2e",
+    ".tools/source-packages/current/official-code/client-source/GameMatchMiniPanel.cs": "9a60d45ffb77b794bc6f4819b6ced9e4235ab580317b7c9457d02bf7e13666b8",
+    ".tools/source-packages/current/official-code/client-source/GameMatchMiniSwitchPanel.cs": "f3cdda63230e8137dc309db2e52c8f123e807be09643e7472c2e5462c1b72c3f",
+    ".tools/source-packages/current/official-code/client-source/MainlandPanel.cs": "8019d9bd9db5b4412924b4067ec72d9fefb240b9368b532accce8dff0d90780d",
+    ".tools/source-packages/current/official-code/client-source/TipDotStoryPlayCountConditionNode.cs": "b8a08139cfcbed7463b2a77abe0584daea4516df502f319dacc2d287835619f2",
+    ".tools/source-packages/current/official-code/client-source/TipDotItemCountConditionNode.cs": "5a0f6cdef70b42c35b94a5d86b9efb4177553e0822606f20b9cfba2889a1887f",
+    ".tools/source-packages/current/official-code/client-source/TipDotPlayerConditionCondtionNode.cs": "8f60d7ed47933d960961b5c30bd579f29ab15058d5d4cff68d2f05096d9dd8e0",
+    ".tools/source-packages/current/official-code/client-source/TipDotMapGroupTagComplatedConditionNode.cs": "4d93352207824bc89460f995a594daa9d514d2ab1116fbfd3cfa360372642dd9",
+    ".tools/source-packages/current/official-code/client-source/TipDotMapGroupRecommendCombatRatingConditionNode.cs": "19cef7004615b374c55b0281ef707854151cc98e751af0615de14069c4375d28",
+    ".tools/source-packages/current/official-code/client-source/TipDotMapGalaxyBaseConditionNode.cs": "f63e7055e9ecdd6133f650c3a18c52cfb91616526dfa4af009953af39bf7e7c9",
+    ".tools/source-packages/current/official-code/client-source/TipDotMapGalaxyHasEggConditionNode.cs": "ece7f45ee2a28b72e6ddfa5de645eba27f0b8921d86303b6880b94ae8ab85b29",
+    ".tools/source-packages/current/official-code/client-source/TipDotMapGalaxyHasStoryConditionNode.cs": "d3104b4e33bf06d6a8987dfbc1013aadc27dd08c72f0bd4f7d20d2efc48b0ae1",
+    ".tools/source-packages/current/official-code/client-source/TipDotMapGalaxyCanEnterNextConditionNode.cs": "080dc11389ff83dd05a98d0f2c9f73c5a6e35ecd2161c3f6566496c85e6c2e5e",
+    ".tools/source-packages/current/official-code/client-source/TipDotMapGalaxyAchievementConditionNode.cs": "759067f094a6b9d01243b58e756c71d8d34bc765717cf86d84ccd1f28641dbfa",
+    ".tools/source-packages/current/official-code/client-source/TipDotMapAnyAloneMapStatusIsMetConditionNode.cs": "f7ba0de08ae12b14495bad09d9b4a17524289b3d2157b875a6d6406dd8b4aac0",
+    ".tools/source-packages/current/official-code/client-source/TipDotMapHaveAnyAloneMapClearedConditionNode.cs": "08f8fcd0accc1d4e6a77683b9008a68fb314131f9565505b61bc6a87d330c3d6",
+    ".tools/source-packages/current/official-code/client-source/TipDotSeasonCanSignNode.cs": "ad6880396052aa3b07f08d9733f3c4846bd1d4abbb887c2004584a4d03fb5046",
+    ".tools/source-packages/current/official-code/client-source/TipDotLinkMapGalaxyItemNode.cs": "40525e6ec1cc8363c161567b28e72cd342e9a8403322694ba255d42552901e0a",
+    ".tools/source-packages/current/official-code/client-source/TipDotLinkMapAloneItemNode.cs": "158eda84f1b73bd4889b44cba67d9e094d237f5f6ae9584acde015bae6f2242a",
+    ".tools/source-packages/current/official-code/client-source/MapSelectFogMaskController.cs": "d4406f07b535035fd856b450e634b170c4b46b035125c026be6370773af7fd14",
+    ".tools/source-packages/current/official-code/client-source/MapSelectPanelItem.cs": "223f6b44a9435d5fddd21ca22e9841bc775c65018024b63e100808fc1e098eee",
+    ".tools/source-packages/current/official-code/client-source/OfflineMapObj.cs": "359f195c5e55857e5e0b560294d0c37d9dceac645a7b04989a397143da4c4285",
+    ".tools/source-packages/current/official-code/launch-source/RotateAnimation.cs": "b0ea630e06ca115d0d5234f620bf33995fcd4e145518eda7fdde81098c076b2c",
+    ".tools/source-packages/current/official-code/managed/decoded/Launch.dll": "8c826fe16e65171c236a7ae9bf64680ca0ad703f5d592b5e9a471367e6caf854",
+    ".tools/source-packages/current/official-code/client-source/TipDotLinkMapItemNode.cs": "a2fa982215660cd38426213e5a544e1e4ace0b03351bcfe01d743a262acefd75",
+    ".tools/source-packages/current/official-code/client-source/TipDotMapItemTipCondtionNode.cs": "8b57009d2d2eb8a6813983e03c854cbb972472697048eae3ffe38d27622d8354",
+    ".tools/source-packages/current/official-code/client-source/TipDotTeamChallengeHasSkillTipConditionNode.cs": "b5e26e75e35bb2ba187548dca385edfcf6ef02a9a48f8bc0fc7388eeaf24ff58",
+    ".tools/source-packages/current/official-code/client-source/TipDotTeamChallengeHasTipConditionNode.cs": "3c22d90653dd7b42e045b26f2faa0bc6049638317724ab6cb9ddedabffa7db80",
+    ".tools/source-packages/current/official-code/client-source/WorldMapBase.cs": "b5d1cca78d726e0cab035c322d3da0bcfe064ab2a897d03dad60d3cfa05d89ac",
+    ".tools/source-packages/current/official-code/client-source/WorldMapCutSence.cs": "dd0552a785e90b51fd1474f9fb54be2046300f300ea1a761a00a6395d7c3dfc3",
+    ".tools/source-packages/current/official-code/client-source/WorldMapLoopCell.cs": "dd27caa51410174e364446eacb1e2bad4d7fe920af78a16178851e712fa54035",
+    ".tools/source-packages/current/official-code/client-source/WorldMapLoopView.cs": "62ad5dc0a3ab453a459e6e65736ebde6757784380b46971a4fdb83bb5b7e8994",
+    ".tools/source-packages/current/official-code/client-source/WorldMapPanel.cs": "1a1855ee2a9d128f582e7138479db081f26466ad6b1b7c9c6b4f02081239fab1"
+  },
+  "shared_controls": {
+    "unity/Assets/Game/Runtime/Official/SkillsUI/Ease.cs": {
+      "path": "unity/Assets/Game/Runtime/Official/SkillsUI/Ease.cs",
+      "sha256": "f4c8954d6f68cbb6e41fdcf4724963e0d512637c7fa77a7422ac46ea9ddadc68"
+    },
+    "unity/Assets/Game/Runtime/Official/SkillsUI/Easing.cs": {
+      "path": "unity/Assets/Game/Runtime/Official/SkillsUI/Easing.cs",
+      "sha256": "303cc479a8e4367c17b65b52b9129b2d3503d27719822ddd33ef4e1771cbb3c8"
+    },
+    "unity/Assets/Game/Runtime/Official/SkillsUI/EasingFunction.cs": {
+      "path": "unity/Assets/Game/Runtime/Official/SkillsUI/EasingFunction.cs",
+      "sha256": "0ed6fde1f327110d4887afea9442d84ce7175112aab14708a99ce1b5ccaf59da"
+    },
+    "unity/Assets/Game/Runtime/Official/SkillsUI/MovementType.cs": {
+      "path": "unity/Assets/Game/Runtime/Official/SkillsUI/MovementType.cs",
+      "sha256": "0ddff02291442a147433b851d35e533dbd8291660036b184d64e890099d114c2"
+    },
+    "unity/Assets/Game/Runtime/Official/SkillsUI/MovementDirection.cs": {
+      "path": "unity/Assets/Game/Runtime/Official/SkillsUI/MovementDirection.cs",
+      "sha256": "1871ae667b5ddab48ffd58926924c0c9b582511d5053b2a7698247f9b08bd31a"
+    },
+    "unity/Assets/Game/Runtime/Official/SkillsUI/ScrollDirection.cs": {
+      "path": "unity/Assets/Game/Runtime/Official/SkillsUI/ScrollDirection.cs",
+      "sha256": "42fe50c3b1a90e861d303dfbc7a43cc4c04431d93066fc7216f5cdca6b29584b"
+    }
+  },
+  "runtime_bindings": {
+    "unity/Assets/Game/Runtime/Official/MainlandUI/AchievementChestAwardBtn.cs": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/AchievementChestAwardBtn.cs",
+      "sha256": "289aa344b6daee725d412cf0a4d1744919a0dbabb9591dde3593b600ea0e0b9b"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/AchievementChestAwardBtn.cs.meta": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/AchievementChestAwardBtn.cs.meta",
+      "sha256": "cc80e3575edb01547e1299774fe44db06f8e6ade977c47f5236bbc1a477ac8d1"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/AloneWorldMapEntryItemLoopView.cs": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/AloneWorldMapEntryItemLoopView.cs",
+      "sha256": "6dd219f2105f5e67582eb33b8bdb32ae92d54299cdfb799739b186a4683d52bb"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/AloneWorldMapEntryItemLoopView.cs.meta": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/AloneWorldMapEntryItemLoopView.cs.meta",
+      "sha256": "66882f06ab2e884828dd07d59ee0d096ae27e2b5987d06e464d58f3bb27baad6"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/AloneWorldMapEntryItemLoopViewCell.cs": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/AloneWorldMapEntryItemLoopViewCell.cs",
+      "sha256": "e0d5aa5115aa19b7b785d6e15344619cedf09d14252d16f905d7100048f524e6"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/AloneWorldMapEntryItemLoopViewCell.cs.meta": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/AloneWorldMapEntryItemLoopViewCell.cs.meta",
+      "sha256": "c5584a91df18390ce6ce2ab12fe6a3d5a8266206609769448de112e6fed2b4b2"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/AloneWorldMapEntryUIItem.cs": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/AloneWorldMapEntryUIItem.cs",
+      "sha256": "8b95ed5b0e37a1fede7b7bca71c95dbbdb6612309c14051a5071e2bce9d1acb3"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/AloneWorldMapEntryUIItem.cs.meta": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/AloneWorldMapEntryUIItem.cs.meta",
+      "sha256": "dfdf2f9fccb1ec30b927ad1024f476e669456bfa2c2504eeeb1e6003aec30ca2"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/AloneWorldMapEntryUIManager.cs": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/AloneWorldMapEntryUIManager.cs",
+      "sha256": "2dc1ebebff0036c760f9866b8eb6395c1245da1e0f5203fa3da11554968dd205"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/AloneWorldMapEntryUIManager.cs.meta": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/AloneWorldMapEntryUIManager.cs.meta",
+      "sha256": "8ff27fbf504d6fb65697731b6b6e4863145ee406074244b0f5cbbfc1087335d3"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/DebugUIHandler.cs": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/DebugUIHandler.cs",
+      "sha256": "722243b5c42e25bac983cc77d5ca095014beb773ab7d23bdd719d669ffa905f9"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/DebugUIHandler.cs.meta": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/DebugUIHandler.cs.meta",
+      "sha256": "d5c3b68f8dd4bd69c2f39d8b1b5702e7707179f78e2ba0adcaec380bba39acae"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/FogMap.cs": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/FogMap.cs",
+      "sha256": "dcf781919dd622af7b134fb2f79d93ec3dcc93785d908b5894a2366a22ac04ac"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/FogMap.cs.meta": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/FogMap.cs.meta",
+      "sha256": "5a19a6d8baef155912f8d9738e084c22bdf31e084c1f301d614ef68c2cf58dec"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/GameMatchMiniPanel.cs": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/GameMatchMiniPanel.cs",
+      "sha256": "be3a3e25c0e941c3d45eb0bb9d75b50d583f9d63e26f738a2bc5fb2ef96d4b62"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/GameMatchMiniPanel.cs.meta": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/GameMatchMiniPanel.cs.meta",
+      "sha256": "36892a115cce82d26e4f7304123d00b85fff912762090e417ef19fa75de0a4b4"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/GameMatchMiniSwitchPanel.cs": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/GameMatchMiniSwitchPanel.cs",
+      "sha256": "dd76344e8ea5fa5452813dff9a562b0086068c2c4f995d0f233fc4e1e9b43eba"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/GameMatchMiniSwitchPanel.cs.meta": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/GameMatchMiniSwitchPanel.cs.meta",
+      "sha256": "2b66ae0b614cb48d02a9d9843ec29e2dc280ee4fb1b33293d19e65c0b7da73bd"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/GmGameobjectVisibilitySwitcherByKeySupport.cs": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/GmGameobjectVisibilitySwitcherByKeySupport.cs",
+      "sha256": "427acc69f816ecbfd57f45df757d5b981957ee9691d429d0c649f07d4388741a"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/GmGameobjectVisibilitySwitcherByKeySupport.cs.meta": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/GmGameobjectVisibilitySwitcherByKeySupport.cs.meta",
+      "sha256": "f6aa641b964ff92d8da53dc4eefbddc9a93bafdfdb7256c790071c9adfaa7c4a"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/MainlandAuxiliaryServices.cs": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/MainlandAuxiliaryServices.cs",
+      "sha256": "264779a5ebac869abf9c6db740cd4537e5aadf9f0a256221530070365f8a2a48"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/MainlandAuxiliaryServices.cs.meta": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/MainlandAuxiliaryServices.cs.meta",
+      "sha256": "3fc1fc0d33a45b3f44486d6bead691328486d8e9c80e75a773fe41fcb4891e84"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/MainlandMapServices.cs": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/MainlandMapServices.cs",
+      "sha256": "841d964d9c7045207180372295e004b1f0edcaf01fbc65710c30cb9030ee5dca"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/MainlandMapServices.cs.meta": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/MainlandMapServices.cs.meta",
+      "sha256": "ef1ec5b16749cb2b2be49c6b0c187409cf006a31a1ad6540cf30de862f32c051"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/MainlandNativeAssets.cs": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/MainlandNativeAssets.cs",
+      "sha256": "944701c573cd3a44d63e1e6845625cb427afa711518019e7a0fab7c092fe349a"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/MainlandNativeAssets.cs.meta": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/MainlandNativeAssets.cs.meta",
+      "sha256": "1e13c4fc887fe10c904f7c9ea893ecc1eeaf2a6f1318b7aa32a77141198b4aa6"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/MainlandPanel.cs": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/MainlandPanel.cs",
+      "sha256": "0d0332162f7b780d95b9c187801f8cb027921c1bd4734a14550575d0f187133c"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/MainlandPanel.cs.meta": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/MainlandPanel.cs.meta",
+      "sha256": "dea7fc9325323e43eb4c95f1136c9d9e6a58e93156d85a23508814b1c202e5f1"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/MainlandPanelServices.cs": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/MainlandPanelServices.cs",
+      "sha256": "e128af887745efe8f099aacf0712c45624e5f228a40a7b3649c32d304180ae36"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/MainlandPanelServices.cs.meta": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/MainlandPanelServices.cs.meta",
+      "sha256": "a3063da44bb43cbd059ffd6f7bd1e9e4a4f448f1acb879fe0a41d9aade37234e"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/MainlandTipConditions.cs": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/MainlandTipConditions.cs",
+      "sha256": "4256f1e0d543496002365b9dee15f3fa129bdc8555d51c5c75061469c8199190"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/MainlandTipConditions.cs.meta": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/MainlandTipConditions.cs.meta",
+      "sha256": "4e316aa97a87c184075ca0fd58d3f400a6b4c5e555df35029b0625044666aacb"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/MapSelectFogMaskController.cs": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/MapSelectFogMaskController.cs",
+      "sha256": "cd603c71230bc26e61be1eb5aceb400815e8d5f17c913a5561b2ceb0b6c8f6e2"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/MapSelectFogMaskController.cs.meta": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/MapSelectFogMaskController.cs.meta",
+      "sha256": "00d483a917b3c1726d54eb4088d36ad3607f5cfa23f4b0b4df73c58443cbb296"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/MapSelectPanelItem.cs": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/MapSelectPanelItem.cs",
+      "sha256": "9ae669939c565c740e39deea36c5c0782f6537defd459ebccb9403a984e19ba2"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/MapSelectPanelItem.cs.meta": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/MapSelectPanelItem.cs.meta",
+      "sha256": "2fb4da1c2e816804688b15cd4948d1868cb1f8ffccbd3da2c8618d3a002d8897"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/OfflineMapObj.cs": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/OfflineMapObj.cs",
+      "sha256": "8d1ec4f1ffc2c8551fe6ea4f0d3c088da9949ddb76e72c236ff3bed413950764"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/OfflineMapObj.cs.meta": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/OfflineMapObj.cs.meta",
+      "sha256": "d2d1838700c083b009858c7a14a7227ba20c44d50dee52f12fcaea9afea20ee9"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/RotateAnimation.cs": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/RotateAnimation.cs",
+      "sha256": "188de43cf3a2abf8f14a4ab33b3df44b52e59777a7d8dbde87576a8edeacfba6"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/RotateAnimation.cs.meta": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/RotateAnimation.cs.meta",
+      "sha256": "2834058572f3a320c5706805be5a734f63c6da5bbc809b26e2edc0a0cccad3b8"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/TipDotLinkMapItemNode.cs": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/TipDotLinkMapItemNode.cs",
+      "sha256": "10932da138a9577d78188712da9230eda593dc055a2df9d04d730c34fb4c6d02"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/TipDotLinkMapItemNode.cs.meta": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/TipDotLinkMapItemNode.cs.meta",
+      "sha256": "3c9dcbab4dbedf5fa2cab5922309a4cd73ea9aa38edb226f86ed86aba51b5ede"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/TipDotMapItemTipCondtionNode.cs": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/TipDotMapItemTipCondtionNode.cs",
+      "sha256": "5f95da56f8298325afd571bcdb5d3a544cf957673fea155063e5fb0a0f6351c1"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/TipDotMapItemTipCondtionNode.cs.meta": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/TipDotMapItemTipCondtionNode.cs.meta",
+      "sha256": "524ea2a90b47f15f41363210d5d64481fd123a7c2ef3037a2fc2a5cb5bc1146e"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/TipDotTeamChallengeHasSkillTipConditionNode.cs": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/TipDotTeamChallengeHasSkillTipConditionNode.cs",
+      "sha256": "bb1e90e39f009ff1f23756b0c5c0ecbb89b5a73cee8814e1b957c53547d9d6de"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/TipDotTeamChallengeHasSkillTipConditionNode.cs.meta": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/TipDotTeamChallengeHasSkillTipConditionNode.cs.meta",
+      "sha256": "988ea6880d60a2b947f6cab2ac43681c9db0352804e0944a54e52617aa50ad39"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/TipDotTeamChallengeHasTipConditionNode.cs": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/TipDotTeamChallengeHasTipConditionNode.cs",
+      "sha256": "93a718897f406b098eed4ca7574b1095fcd7a92384e5c4752a7857c6c913ddb4"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/TipDotTeamChallengeHasTipConditionNode.cs.meta": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/TipDotTeamChallengeHasTipConditionNode.cs.meta",
+      "sha256": "cef24da0cecf2569d052adf6db2ff26752e09b7975ee53aca3a741debab63536"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapBase.cs": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapBase.cs",
+      "sha256": "3961c9c38da7aad156c4e689ef0e92236fc23c52525370bbe0c562003912dd5c"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapBase.cs.meta": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapBase.cs.meta",
+      "sha256": "c3fc16621d133abf2f1ef6ba4e9a07f8856dbc4c978b6647ece60f8da66f189c"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapCutSence.cs": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapCutSence.cs",
+      "sha256": "8a558b43b70842f0762ac90ddb0b72a21884cbd594991ca786811ca1a07038eb"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapCutSence.cs.meta": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapCutSence.cs.meta",
+      "sha256": "8f6ecd700cc74e0324c6b27fa381f9ba5953e8f1afa57ae594eb7ac86df7b029"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapLoopCell.cs": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapLoopCell.cs",
+      "sha256": "d4f4168cca025afbec7a8be6d9d1707adbd0b3b70b5c44357e168804a0a5fe88"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapLoopCell.cs.meta": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapLoopCell.cs.meta",
+      "sha256": "1ff3143033851d09cd61cfa81a735a74cd5983ca5d68db6bd2fdf5ed0520e88b"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapLoopView.cs": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapLoopView.cs",
+      "sha256": "7a9e91cc203357dbf4f54da08ef2559e7e629e99f01470b617d07ff1745b3f96"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapLoopView.cs.meta": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapLoopView.cs.meta",
+      "sha256": "a5d099f59ebe5d70881921f53d508e4f5b174cc05535da8f0947cfb87249bccc"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapNavigationEvents.cs": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapNavigationEvents.cs",
+      "sha256": "3b2b6860393d6e6ea1498b2d50cb38a1c1ef7d009107f47884645e4453ee6944"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapNavigationEvents.cs.meta": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapNavigationEvents.cs.meta",
+      "sha256": "657a1072f0308e856e75c9f3c8e634afc15ccb5e31ca20d943a39770c6f4e3cd"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapPanel.cs": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapPanel.cs",
+      "sha256": "cf8d390d8cc119e86824f157660c0f99793da3f8b074fad5de58207b663d79aa"
+    },
+    "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapPanel.cs.meta": {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapPanel.cs.meta",
+      "sha256": "e24f29edc32e211b171b504e7a5b790db3740dff864c82a35a974c855c666a26"
+    }
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/Scroller.cs",
+      "staged": {
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-mainland-controls/staged/unity/Assets/Game/Runtime/Official/MainlandUI/Scroller.cs",
+        "sha256": "6c56420833113d99ca53f25c4f639109ea181e21de3292e85b7e947fa96b19dd"
+      },
+      "previous": {
+        "path": "unity/Assets/Game/Runtime/Official/MainlandUI/Scroller.cs",
+        "sha256": "6c56420833113d99ca53f25c4f639109ea181e21de3292e85b7e947fa96b19dd"
+      }
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/Scroller.cs.meta",
+      "staged": {
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-mainland-controls/staged/unity/Assets/Game/Runtime/Official/MainlandUI/Scroller.cs.meta",
+        "sha256": "1b3b495311ab7253bb2b4ac4087fa077942ba67cf494580ed598018180f1ab52"
+      },
+      "previous": {
+        "path": "unity/Assets/Game/Runtime/Official/MainlandUI/Scroller.cs.meta",
+        "sha256": "1b3b495311ab7253bb2b4ac4087fa077942ba67cf494580ed598018180f1ab52"
+      }
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/ScalableScroll.cs",
+      "staged": {
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-mainland-controls/staged/unity/Assets/Game/Runtime/Official/MainlandUI/ScalableScroll.cs",
+        "sha256": "dd265af5c73ac66e2338e0276e7a8438fe8c58855f1b2862afc49a6cd75c90d7"
+      },
+      "previous": {
+        "path": "unity/Assets/Game/Runtime/Official/MainlandUI/ScalableScroll.cs",
+        "sha256": "dd265af5c73ac66e2338e0276e7a8438fe8c58855f1b2862afc49a6cd75c90d7"
+      }
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/ScalableScroll.cs.meta",
+      "staged": {
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-mainland-controls/staged/unity/Assets/Game/Runtime/Official/MainlandUI/ScalableScroll.cs.meta",
+        "sha256": "a60f870095643dbb66fa3ca69abbfdd66a4460103e7aea2f4fd363ea753c8c5d"
+      },
+      "previous": {
+        "path": "unity/Assets/Game/Runtime/Official/MainlandUI/ScalableScroll.cs.meta",
+        "sha256": "a60f870095643dbb66fa3ca69abbfdd66a4460103e7aea2f4fd363ea753c8c5d"
+      }
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/ScalableScrollItem.cs",
+      "staged": {
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-mainland-controls/staged/unity/Assets/Game/Runtime/Official/MainlandUI/ScalableScrollItem.cs",
+        "sha256": "9f3a791318ad65af15aee882601783e8449e73d04321650db33486e9f3b213e2"
+      },
+      "previous": {
+        "path": "unity/Assets/Game/Runtime/Official/MainlandUI/ScalableScrollItem.cs",
+        "sha256": "9f3a791318ad65af15aee882601783e8449e73d04321650db33486e9f3b213e2"
+      }
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/ScalableScrollItem.cs.meta",
+      "staged": {
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-mainland-controls/staged/unity/Assets/Game/Runtime/Official/MainlandUI/ScalableScrollItem.cs.meta",
+        "sha256": "151f19a66f669bde42a6ef775e0760d61439d16b3b61abdb79a279ce4feda79d"
+      },
+      "previous": {
+        "path": "unity/Assets/Game/Runtime/Official/MainlandUI/ScalableScrollItem.cs.meta",
+        "sha256": "151f19a66f669bde42a6ef775e0760d61439d16b3b61abdb79a279ce4feda79d"
+      }
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/OnGlobalZoomResult.cs",
+      "staged": {
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-mainland-controls/staged/unity/Assets/Game/Runtime/Official/MainlandUI/OnGlobalZoomResult.cs",
+        "sha256": "63563463fad142bead62b2df3824f833803d6f6f7c7214977a10ac63b27b8f64"
+      },
+      "previous": {
+        "path": "unity/Assets/Game/Runtime/Official/MainlandUI/OnGlobalZoomResult.cs",
+        "sha256": "63563463fad142bead62b2df3824f833803d6f6f7c7214977a10ac63b27b8f64"
+      }
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/OnGlobalZoomResult.cs.meta",
+      "staged": {
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-mainland-controls/staged/unity/Assets/Game/Runtime/Official/MainlandUI/OnGlobalZoomResult.cs.meta",
+        "sha256": "cac0ce05ba77945a3a20011b3573a7c9e6b1367d91fbe49f158918e62451a811"
+      },
+      "previous": {
+        "path": "unity/Assets/Game/Runtime/Official/MainlandUI/OnGlobalZoomResult.cs.meta",
+        "sha256": "cac0ce05ba77945a3a20011b3573a7c9e6b1367d91fbe49f158918e62451a811"
+      }
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapCommon.cs",
+      "staged": {
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-mainland-controls/staged/unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapCommon.cs",
+        "sha256": "f05418f0dd32ffbadf9708ca57c47a6b8e803466f87e671d6b413928c074afd2"
+      },
+      "previous": {
+        "path": "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapCommon.cs",
+        "sha256": "f05418f0dd32ffbadf9708ca57c47a6b8e803466f87e671d6b413928c074afd2"
+      }
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapCommon.cs.meta",
+      "staged": {
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-mainland-controls/staged/unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapCommon.cs.meta",
+        "sha256": "aab33362ac797f225f8f12ca56b93523a741c084f24c84d64ff5fc6586d5605e"
+      },
+      "previous": {
+        "path": "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapCommon.cs.meta",
+        "sha256": "aab33362ac797f225f8f12ca56b93523a741c084f24c84d64ff5fc6586d5605e"
+      }
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapIsland.cs",
+      "staged": {
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-mainland-controls/staged/unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapIsland.cs",
+        "sha256": "56f8d94a4df40e51446e21a5734db87d443c1ca2d5124942024d86944d603f69"
+      },
+      "previous": {
+        "path": "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapIsland.cs",
+        "sha256": "56f8d94a4df40e51446e21a5734db87d443c1ca2d5124942024d86944d603f69"
+      }
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapIsland.cs.meta",
+      "staged": {
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-mainland-controls/staged/unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapIsland.cs.meta",
+        "sha256": "8401949c3f25f3da152ce9803a241a231e3fdbd9b413d8497b92db37948cc305"
+      },
+      "previous": {
+        "path": "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapIsland.cs.meta",
+        "sha256": "8401949c3f25f3da152ce9803a241a231e3fdbd9b413d8497b92db37948cc305"
+      }
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapBackgroundAdaptor.cs",
+      "staged": {
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-mainland-controls/staged/unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapBackgroundAdaptor.cs",
+        "sha256": "96de257de71d33d1b9f0582d16a6d14034a420a17961740872c1e07f90aba3e1"
+      },
+      "previous": {
+        "path": "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapBackgroundAdaptor.cs",
+        "sha256": "96de257de71d33d1b9f0582d16a6d14034a420a17961740872c1e07f90aba3e1"
+      }
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapBackgroundAdaptor.cs.meta",
+      "staged": {
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-mainland-controls/staged/unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapBackgroundAdaptor.cs.meta",
+        "sha256": "3c7eb1325ddd039a3f171a78a659d52d981821cfcf220a5b0aad2f3ab9921595"
+      },
+      "previous": {
+        "path": "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapBackgroundAdaptor.cs.meta",
+        "sha256": "3c7eb1325ddd039a3f171a78a659d52d981821cfcf220a5b0aad2f3ab9921595"
+      }
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/IMainlandScalableInput.cs",
+      "staged": {
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-mainland-controls/staged/unity/Assets/Game/Runtime/Official/MainlandUI/IMainlandScalableInput.cs",
+        "sha256": "4c49828f12af4eb7c91fd6dd5194c305a64dcc60f61aabacfff7a08a0517beac"
+      },
+      "previous": {
+        "path": "unity/Assets/Game/Runtime/Official/MainlandUI/IMainlandScalableInput.cs",
+        "sha256": "4c49828f12af4eb7c91fd6dd5194c305a64dcc60f61aabacfff7a08a0517beac"
+      }
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/IMainlandScalableInput.cs.meta",
+      "staged": {
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-mainland-controls/staged/unity/Assets/Game/Runtime/Official/MainlandUI/IMainlandScalableInput.cs.meta",
+        "sha256": "8bb6da008bbfdbd98384e0045b290a12e1f21eb5217fc8deaf01a75ad15a6146"
+      },
+      "previous": {
+        "path": "unity/Assets/Game/Runtime/Official/MainlandUI/IMainlandScalableInput.cs.meta",
+        "sha256": "8bb6da008bbfdbd98384e0045b290a12e1f21eb5217fc8deaf01a75ad15a6146"
+      }
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/Zjcs.Official.MainlandUI.asmdef",
+      "staged": {
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-mainland-controls/staged/unity/Assets/Game/Runtime/Official/MainlandUI/Zjcs.Official.MainlandUI.asmdef",
+        "sha256": "160d5259d4d0c137bb93af892ce5c9c666ac4d4e1d7e76c026c2858398c44bc8"
+      },
+      "previous": {
+        "path": "unity/Assets/Game/Runtime/Official/MainlandUI/Zjcs.Official.MainlandUI.asmdef",
+        "sha256": "160d5259d4d0c137bb93af892ce5c9c666ac4d4e1d7e76c026c2858398c44bc8"
+      }
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/Zjcs.Official.MainlandUI.asmdef.meta",
+      "staged": {
+        "path": "output/validation/official-intro-a97779e6155d4edc8b87cc4b98f75beb/current-mainland-controls/staged/unity/Assets/Game/Runtime/Official/MainlandUI/Zjcs.Official.MainlandUI.asmdef.meta",
+        "sha256": "259c19898cf25696a63d6dffb8fdf168f0c7dd84db5645531098e34865d3c0f9"
+      },
+      "previous": {
+        "path": "unity/Assets/Game/Runtime/Official/MainlandUI/Zjcs.Official.MainlandUI.asmdef.meta",
+        "sha256": "259c19898cf25696a63d6dffb8fdf168f0c7dd84db5645531098e34865d3c0f9"
+      }
+    }
+  ],
+  "generator": {
+    "path": "scripts/prepare_current_mainland_controls.py",
+    "sha256": "24101aa993ab31a5fe0c93f35c3913d3acbf37e0a0778893af3bfc6e124cb1f0"
+  },
+  "adaptations": [
+    "Namespace and existing common FancyScrollView enums/Easing; retain all formulas and serialized defaults.",
+    "Translate decompiler-only primary structs/field accessors/base calls and ref/out API spellings.",
+    "Inject original zoom subscriptions and UI camera; publish original scaling data through a scoped event."
+  ],
+  "installed_outputs": [
+    {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/Scroller.cs",
+      "sha256": "6c56420833113d99ca53f25c4f639109ea181e21de3292e85b7e947fa96b19dd"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/Scroller.cs.meta",
+      "sha256": "1b3b495311ab7253bb2b4ac4087fa077942ba67cf494580ed598018180f1ab52"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/ScalableScroll.cs",
+      "sha256": "dd265af5c73ac66e2338e0276e7a8438fe8c58855f1b2862afc49a6cd75c90d7"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/ScalableScroll.cs.meta",
+      "sha256": "a60f870095643dbb66fa3ca69abbfdd66a4460103e7aea2f4fd363ea753c8c5d"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/ScalableScrollItem.cs",
+      "sha256": "9f3a791318ad65af15aee882601783e8449e73d04321650db33486e9f3b213e2"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/ScalableScrollItem.cs.meta",
+      "sha256": "151f19a66f669bde42a6ef775e0760d61439d16b3b61abdb79a279ce4feda79d"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/OnGlobalZoomResult.cs",
+      "sha256": "63563463fad142bead62b2df3824f833803d6f6f7c7214977a10ac63b27b8f64"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/OnGlobalZoomResult.cs.meta",
+      "sha256": "cac0ce05ba77945a3a20011b3573a7c9e6b1367d91fbe49f158918e62451a811"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapCommon.cs",
+      "sha256": "f05418f0dd32ffbadf9708ca57c47a6b8e803466f87e671d6b413928c074afd2"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapCommon.cs.meta",
+      "sha256": "aab33362ac797f225f8f12ca56b93523a741c084f24c84d64ff5fc6586d5605e"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapIsland.cs",
+      "sha256": "56f8d94a4df40e51446e21a5734db87d443c1ca2d5124942024d86944d603f69"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapIsland.cs.meta",
+      "sha256": "8401949c3f25f3da152ce9803a241a231e3fdbd9b413d8497b92db37948cc305"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapBackgroundAdaptor.cs",
+      "sha256": "96de257de71d33d1b9f0582d16a6d14034a420a17961740872c1e07f90aba3e1"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/WorldMapBackgroundAdaptor.cs.meta",
+      "sha256": "3c7eb1325ddd039a3f171a78a659d52d981821cfcf220a5b0aad2f3ab9921595"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/IMainlandScalableInput.cs",
+      "sha256": "4c49828f12af4eb7c91fd6dd5194c305a64dcc60f61aabacfff7a08a0517beac"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/IMainlandScalableInput.cs.meta",
+      "sha256": "8bb6da008bbfdbd98384e0045b290a12e1f21eb5217fc8deaf01a75ad15a6146"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/Zjcs.Official.MainlandUI.asmdef",
+      "sha256": "160d5259d4d0c137bb93af892ce5c9c666ac4d4e1d7e76c026c2858398c44bc8"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/MainlandUI/Zjcs.Official.MainlandUI.asmdef.meta",
+      "sha256": "259c19898cf25696a63d6dffb8fdf168f0c7dd84db5645531098e34865d3c0f9"
+    }
+  ]
+}

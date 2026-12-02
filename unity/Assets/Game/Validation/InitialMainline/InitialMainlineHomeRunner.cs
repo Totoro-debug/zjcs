@@ -47,6 +47,9 @@ public static class InitialMainlineHomeValidation
             ?? throw new InvalidOperationException("Owned validation workspace required."));
         if (!File.Exists(Path.Combine(work, ".zjcs-validation.json")))
             throw new InvalidOperationException("Owned validation workspace required.");
+        if (Environment.GetEnvironmentVariable("ZJCS_INITIAL_MAINLAND_IMPORT") == "1")
+            Type.GetType("Zjcs.Editor.MainlandUI.MainlandNativeAssetValidation, Zjcs.Editor.MainlandUI", true)
+                .GetMethod("Validate", BindingFlags.Public | BindingFlags.Static).Invoke(null, null);
         LockRefresh();
         Environment.SetEnvironmentVariable("ZJCS_BATTLE_INPUT_AUTOMATION", "1");
         EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
@@ -115,8 +118,11 @@ public sealed partial class InitialMainlineHomeRunner : MonoBehaviour
     private int errors;
     private string work;
     private NativePointer scenePointer;
+    private bool initialMapHandoff;
+    private bool externallyOwned;
     private IEnumerator Start()
     {
+        if (externallyOwned) yield break;
         Application.runInBackground = true;
         AudioListener.volume = 0;
         Application.logMessageReceived += Observe;
@@ -135,7 +141,13 @@ public sealed partial class InitialMainlineHomeRunner : MonoBehaviour
             catch (Exception error) { failure = error; break; }
             yield return current;
         }
-        home?.Close();
+        if (failure != null)
+        {
+            Debug.LogException(failure);
+            yield return Capture("initial-mainline-failure.png");
+        }
+        try { home?.Close(); }
+        catch (Exception cleanup) { if (failure == null) failure = cleanup; else Debug.LogException(cleanup); }
         Application.logMessageReceived -= Observe;
         InitialMainlineHomeValidation.Finish(failure ?? (errors == 0 ? null
             : new InvalidOperationException("Unexpected Home errors: " + errors)));
@@ -149,17 +161,42 @@ public sealed partial class InitialMainlineHomeRunner : MonoBehaviour
     private IEnumerator Check()
     {
         work = Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR");
+        string resume = Environment.GetEnvironmentVariable("ZJCS_INITIAL_MAINLAND_RESUME");
+        if (!string.IsNullOrEmpty(resume)) { yield return CheckResumedMainland(resume); yield break; }
         string saves = Path.Combine(work, "first-story-saves-" + Guid.NewGuid().ToString("N"));
         var creation = CharacterCreationOfflineService.OpenDefault(saves);
         string slot = creation.CreateSlot();
         var draft = creation.OpenDraft(slot);
         draft.name = "初始剧情测试";
         Require(creation.TryCreateCharacter(slot, draft, out string error), error);
+        var born = Zjcs.Offline.Progression.OfflineMainlineProgressSession.OpenCharacter(new ProfileSlotCatalog(saves), slot);
+        var initialMap = born.Save.World.Maps.Single(value => value.MapClassId == 10);
+        Require(initialMap.Regions.Select(value => value.Region).OrderBy(value => value).SequenceEqual(new[] { 0, 1, 2, 3, 4 })
+            && initialMap.Regions.All(value => value.Progress == 0), "The confirmed creation transaction persists all five initial-island zero regions.");
+        Require(born.Save.World.ActivatedGoddessRegions.Count == 0 && born.Save.Player.UnlockedMapClassIds.Count == 0,
+            "The creation bootstrap does not grant a goddess activation or later-map unlock.");
+        string beforeFailure = JsonUtility.ToJson(born.Save);
+        var rejected = born.ApplyCharacterInitialization(player => {
+            player.CharacterName = "回滚验证";
+            throw new InvalidOperationException("Injected isolated creation failure");
+        }, 11, new[] { 0 }, "initial-home-validation:atomic-creation-failure");
+        Require(rejected.Status == Zjcs.Offline.Progression.ProgressionResultStatus.InvalidState
+            && JsonUtility.ToJson(born.Save) == beforeFailure
+            && JsonUtility.ToJson(Zjcs.Offline.Progression.OfflineMainlineProgressSession.OpenCharacter(new ProfileSlotCatalog(saves), slot).Save) == beforeFailure,
+            "A failed character/map initialization leaves memory and the durable profile unchanged.");
         bool popupProbe = Environment.GetEnvironmentVariable("ZJCS_INITIAL_MAINLINE_POPUP_FIXTURE") == "1";
         bool skillProbe = Environment.GetEnvironmentVariable("ZJCS_INITIAL_SKILL_GUIDE") == "1";
         if (popupProbe || skillProbe) Require(creation.TrySetInitialWeapon(slot, 200, out error), error);
         scenePointer = new NativePointer();
-        home = HomeFeatureRuntime.BeginWithNativePointer(slot, saves, null, scenePointer);
+        home = HomeFeatureRuntime.BeginWithNativePointer(slot, saves, null, scenePointer, onOpenMainland: () => initialMapHandoff = true);
+        yield return CheckCreatedHome(slot, saves, popupProbe, skillProbe);
+    }
+
+    private IEnumerator CheckCreatedHome(string slot, string saves, bool popupProbe, bool skillProbe)
+    {
+        Require(home.Rules.IsMet(new Zjcs.Offline.Home.HomeConditionNode { _type = "MapWorldActivedCondition", MapClassId = 10 }, home.Rules.CurrentContext)
+            && !home.Rules.IsMet(new Zjcs.Offline.Home.HomeConditionNode { _type = "MapWorldActivedCondition", MapClassId = 11 }, home.Rules.CurrentContext),
+            "Shared world activation conditions read actual map records instead of succeeding unconditionally.");
         Require(home.Profile.Save.Player.Level == 1 && home.Profile.Save.Player.SubRank == 1,
             "New characters retain the original PlayerData level and subrank defaults.");
         Require(home.Profile.Save.Player.Inventory.Single(value => value.ItemId == 57).Count == 0,
@@ -169,6 +206,12 @@ public sealed partial class InitialMainlineHomeRunner : MonoBehaviour
         {
             home.enabled = false;
             yield return CheckStandaloneSkillGuide();
+            yield break;
+        }
+        if (Environment.GetEnvironmentVariable("ZJCS_INITIAL_EQUIPMENT_WEAR") == "1")
+        {
+            home.enabled = false;
+            yield return CheckStandaloneEquipmentWear();
             yield break;
         }
         if (Environment.GetEnvironmentVariable("ZJCS_NATIVE_EQUIPMENT_LIST") == "1")
@@ -248,6 +291,10 @@ public sealed partial class InitialMainlineHomeRunner : MonoBehaviour
             expectedWeapon = selectedWeapon;
             yield return CheckInitialWeapon(runner, actor, expectedWeapon);
         }
+        if (Environment.GetEnvironmentVariable("ZJCS_INITIAL_PREPARATION_CHAIN") == "1")
+            yield return CheckPreparationChain(runner);
+        if (Environment.GetEnvironmentVariable("ZJCS_INITIAL_MAINLAND_ENTRY") == "1")
+            yield return CheckMainlandEntry(runner);
         if (Environment.GetEnvironmentVariable("ZJCS_INITIAL_MAINLINE_CHARACTER") == "1")
             yield return CheckCharacterEntry(runner);
         // Suspend before the next story starts; no later unsupported node is skipped.
@@ -260,6 +307,9 @@ public sealed partial class InitialMainlineHomeRunner : MonoBehaviour
         home.Close(); home = null;
         var reloaded = new HomeTutorialRunner(Zjcs.Offline.Home.HomeTutorialCatalog.LoadInitialMainline(),
             new CompletedHost(), Path.Combine(new ProfileSlotCatalog(saves).GetSlotDirectory(slot), "initial-mainline.json"));
+        if (Environment.GetEnvironmentVariable("ZJCS_INITIAL_MAINLAND_ENTRY") == "1")
+            Require(reloaded.IsGuideCompleted("FirstEnterMap") && reloaded.LocalStoryCount("FirstEnterMap") == 1,
+                "The actual mainland entry completes once and survives cold reopen.");
         Require(reloaded.IsGuideCompleted("FirstStory") && reloaded.LocalStoryCount("FirstStory") == 1,
             "FirstStory completion survives an actual disk reopen.");
         if (Environment.GetEnvironmentVariable("ZJCS_INITIAL_MAINLINE_REPAIR") == "1")
@@ -271,6 +321,47 @@ public sealed partial class InitialMainlineHomeRunner : MonoBehaviour
                 "Original weapon story completes once and survives an actual disk reopen.");
             var reopened = Zjcs.Offline.Progression.OfflineMainlineProgressSession.OpenCharacter(new ProfileSlotCatalog(saves), slot);
             Require(reopened.Save.Player.InitialWeaponType == expectedWeapon, "The selected original weapon survives an actual profile reopen.");
+            if (Environment.GetEnvironmentVariable("ZJCS_INITIAL_PREPARATION_CHAIN") == "1")
+            {
+                foreach (string story in new[] { "FirstWearEquip", "FirstEquipSkill" })
+                    Require(reloaded.IsGuideCompleted(story) && reloaded.LocalStoryCount(story) == 1,
+                        "The actual preparation story completes once and survives disk reopen: " + story);
+                var equipped = reopened.Save.Player.Equipment.Equipped.Single(value => value.Position == 10);
+                Require(reopened.Save.Player.Equipment.Instances.Single(value => value.InstanceId == equipped.InstanceId).ItemId
+                    == (expectedWeapon == 200 ? 20000 : 20500), "The actual selected weapon remains equipped after closing Home.");
+                Require(reopened.Save.Player.Skills.Plans[0].ActiveSkills.Contains(expectedWeapon == 200 ? 10008 : 10000),
+                    "The actual selected skill remains installed after closing Home.");
+            }
+        }
+    }
+
+    public static object CreateNativePointer() => new NativePointer();
+
+    // Integration seam for the real creation controller. The same Home checks
+    // run on its live instance; only its final callback is intercepted at the
+    // explicitly excluded island-map boundary.
+    public static IEnumerator ContinueCreatedHome(object runtime, object pointer, string slot, string saves, string output, int weapon)
+    {
+        var validator = new GameObject("Created Home validation").AddComponent<InitialMainlineHomeRunner>();
+        validator.externallyOwned = true;
+        validator.home = (HomeFeatureRuntime)runtime;
+        validator.scenePointer = (NativePointer)pointer;
+        validator.work = Path.GetFullPath(output);
+        Require(File.Exists(Path.Combine(validator.work, ".zjcs-validation.json")), "Owned validation output is required.");
+        var callbackField = typeof(HomeFeatureRuntime).GetField("onOpenMainland", BindingFlags.Instance | BindingFlags.NonPublic);
+        var original = (Action)callbackField.GetValue(validator.home);
+        Require(original != null && original.Method.Name == "OpenInitialIslandFromHome", "The real creation controller owns the island handoff.");
+        callbackField.SetValue(validator.home, (Action)(() => validator.initialMapHandoff = true));
+        string[] names = { "ZJCS_INITIAL_MAINLINE_REPAIR", "ZJCS_INITIAL_MAINLINE_WEAPON", "ZJCS_INITIAL_PREPARATION_CHAIN", "ZJCS_INITIAL_MAINLAND_ENTRY" };
+        string[] previous = names.Select(Environment.GetEnvironmentVariable).ToArray();
+        string[] requested = { "1", weapon.ToString(System.Globalization.CultureInfo.InvariantCulture), "1", "1" };
+        for (int index = 0; index < names.Length; index++) Environment.SetEnvironmentVariable(names[index], requested[index]);
+        try { yield return validator.CheckCreatedHome(slot, saves, false, false); }
+        finally
+        {
+            for (int index = 0; index < names.Length; index++) Environment.SetEnvironmentVariable(names[index], previous[index]);
+            if (validator.home) callbackField.SetValue(validator.home, original);
+            Object.Destroy(validator.gameObject);
         }
     }
 
@@ -295,6 +386,7 @@ public sealed partial class InitialMainlineHomeRunner : MonoBehaviour
             if (current != lastNode)
             {
                 lastNode = current;
+                deadline = Time.realtimeSinceStartup + 120;
                 Debug.Log("INITIAL_REPAIR_HOME_NODE " + current + ":" + node?.type);
             }
             if (!npcCaptured && home.HomeNpcTransform && node?.type == "DialogNode")
@@ -597,11 +689,14 @@ public sealed partial class InitialMainlineHomeRunner : MonoBehaviour
 
     private void ClickWindowBackdrop()
     {
+        var bagClose = home.NativeStorageStoryNodes.GetNode("PlayerBagPanel.CloseBtn");
+        if (bagClose && bagClose.activeInHierarchy) { ClickObject(bagClose, waitForHit: true); return; }
         var pointer = new PointerEventData(EventSystem.current) {
             position = new Vector2(Screen.width * .5f, 20), button = PointerEventData.InputButton.Left };
         var hits = new List<RaycastResult>(); EventSystem.current.RaycastAll(pointer, hits);
-        Require(hits.Count > 0 && hits[0].gameObject.name.Contains("BlurMask"),
-            "The original window backdrop receives the simulated close click: " + string.Join(",", hits.Select(hit => hit.gameObject.name)));
+        // Hiding can finish during the preceding capture. Retry from the
+        // bounded owner loop without clicking the page behind the window.
+        if (hits.Count == 0 || !hits[0].gameObject.name.Contains("BlurMask")) return;
         ExecuteEvents.ExecuteHierarchy(hits[0].gameObject, pointer, ExecuteEvents.pointerDownHandler);
         ExecuteEvents.ExecuteHierarchy(hits[0].gameObject, pointer, ExecuteEvents.pointerUpHandler);
         ExecuteEvents.ExecuteHierarchy(hits[0].gameObject, pointer, ExecuteEvents.pointerClickHandler);

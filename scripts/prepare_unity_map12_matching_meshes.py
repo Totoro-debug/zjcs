@@ -37,7 +37,7 @@ def plain(value):
     return value
 
 
-def native_mesh(original):
+def native_mesh(original, *, preserve_compressed=False):
     """Use the existing native Mesh schema, without decoding/repacking geometry."""
     fields = documents(MESH_TEMPLATE.read_text(encoding='utf8'))[4300000][1]
     for key,value in original.items():
@@ -56,10 +56,17 @@ def native_mesh(original):
     for name in ('m_BakedConvexCollisionMesh','m_BakedTriangleCollisionMesh'):
         if original[name]: raise ValueError('Review original matching mesh collision bytes')
         fields[name] = None
-    for vector in fields['m_CompressedMesh'].values():
+    for name,vector in fields['m_CompressedMesh'].items():
         if isinstance(vector,dict):
-            if vector['m_Data']: raise ValueError('Review original compressed matching geometry')
-            vector['m_Data'] = None
+            if vector['m_Data']:
+                if not preserve_compressed: raise ValueError('Review original compressed matching geometry')
+                packed = original['m_CompressedMesh'][name]['m_Data']
+                if not isinstance(packed, (bytes, list)) or any(not isinstance(value, int) or not 0 <= value <= 255 for value in packed):
+                    raise ValueError('Review the original packed mesh byte-array representation')
+                vector['m_Data'] = bytes(packed).hex()
+                # Preserve Unity's packed vectors verbatim. The field-by-field
+                # recovery below also verifies their bytes, ranges and bit sizes.
+            else: vector['m_Data'] = None
     # Cast scalars read by NativeLoader back to standard types before dumping.
     def scalar(value):
         if isinstance(value,dict): return {key:scalar(item) for key,item in value.items()}
@@ -72,7 +79,8 @@ def native_mesh(original):
     restored = documents(text)[4300000][1]
     # Independently reconstruct every source field from the emitted native YAML.
     def recover(expected,actual,path):
-        if isinstance(expected,bytes) or path=='Mesh.m_IndexBuffer':
+        if (isinstance(expected,bytes) or path=='Mesh.m_IndexBuffer'
+            or preserve_compressed and path.startswith('Mesh.m_CompressedMesh.') and path.endswith('.m_Data')):
             decoded = bytes.fromhex(str(actual)) if actual is not None else b''
             if bytes(expected)!=decoded: raise ValueError('Matching mesh byte buffer changed: '+path)
         elif isinstance(expected,dict):

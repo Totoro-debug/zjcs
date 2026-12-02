@@ -1,8 +1,8 @@
 {
   "manifest": "911_156995",
   "inputs": {
-    ".tools/source-packages/current/code-manifest.json": "a47317188c8d1f947b56ff1af73b4cd811a079860799915cf9103603afc200e9",
-    ".tools/source-packages/current/client-decompilation-manifest.json": "d18ccfe361df375cbea9f8e44a40f67e76bf0b0af3e49533376b21d6aa95e9d5",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
     ".tools/source-packages/current/official-code/client-source/PortraitFace.cs": "c4f2122e3904647ba05f395986e0bd281559c3da3a9340abdb7b717ae3872a37",
     ".tools/source-packages/current/official-code/client-source/PortraitFaceData.cs": "20eb15e82c65aaac2581b3a06f63911ef54f2a3dcea1750291f7b89e9720b8c3",
     ".tools/source-packages/current/official-code/client-source/PortraitFaceRegionData.cs": "d773cd3d5004fde999085a0bdcd553de4a175128c3317c0ee77042efc0928324",
@@ -22,9 +22,10 @@
     "unity/Assets/Game/Runtime/Official/HomeStoryPortrait/PortratFaceOffsetData.cs.meta": "5194247f3c42fe573d7de031bfb83d3d091c425adeb61991cedfead2e2c888f6",
     "unity/Assets/Game/Runtime/Official/HomeStoryPortrait/ETalkPortraitDirectionType.cs": "1b3b70b2967074e7d94439d3518e1e9b1a8d2c641ca7793feea05e2d02749704",
     "unity/Assets/Game/Runtime/Official/HomeStoryPortrait/ETalkPortraitDirectionType.cs.meta": "e5e42e631668bb5c43a4126ece2ff90639e7e50a2cc87965605c19bdb9f27980",
-    "scripts/prepare_current_partner_native.py": "8e7b7f8aa20d1560fada4147ec290308f1a52522e0cdf77bcdf8f0c262561aa0",
+    "scripts/prepare_current_partner_native.py": "c86142bb09026db20096625a4f366dc36c9dbb4368793e0bbb33609d087675d4",
     "scripts/official_apk.py": "4525f07b1ff359fc52d7c33005833985e4210877bb41219ef03314fcf39571fb",
     "scripts/official_manifest.py": "1aae5bd86af587511466e17308719c2e6b356be4117942809c7e6ba89e2d7399",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
     ".tools/source-packages/current/native-conversion/native-export-source-manifest.json": "088c5b1f776f1a588b80aa3faf9f1eddf0122b42225ceaac623876d213149dd9",
     ".tools/source-packages/current/native-conversion/all-assets/windows-textures/source-manifest.json": "824cbce0b14a01f988f8307e213d88dc8c0f97879abe7a85ca96e9057b0cac52",
     ".tools/source-packages/current/native-conversion/all-assets/windows-shaders/source-manifest.json": "4089ae3dd571fc347e62a7c04de33efa58d45b8a3f27210e266c76c2dae086e2",
@@ -252,7 +253,7 @@
     "manifest": "911_156995",
     "bundle": "defaultpackage_assets_prefabs_ui_npc.bundle",
     "stage": "Recovered original hierarchy/fields only; runtime script and resource binding pending",
-    "generator_sha256": "8e7b7f8aa20d1560fada4147ec290308f1a52522e0cdf77bcdf8f0c262561aa0",
+    "generator_sha256": "c86142bb09026db20096625a4f366dc36c9dbb4368793e0bbb33609d087675d4",
     "component_cache": {
       "path": ".tools/source-packages/current/native-conversion/component-fields-all/source-manifest.json",
       "sha256": "d98cccda099686a282de1603515520f57751c4459e01a1fd30cf540d49062b77"
@@ -2448,7 +2449,7 @@
   },
   "scope": "Original portrait prefabs and Sprite proxy resources; dialogue panel remains separate.",
   "generator": "scripts/prepare_initial_story_portrait.py",
-  "catalog_before_sha256": "237cf29fa38c6751bc131d115592caeb0864752e7485c992dd8fe8cb70578dd9",
+  "catalog_before_sha256": "d6474ee3dd7dd3a07000a16ef831c75e864cf8466fa6556a8d4ad26c30313710",
   "catalog_after_sha256": "d6474ee3dd7dd3a07000a16ef831c75e864cf8466fa6556a8d4ad26c30313710",
   "installed_output_sha256": {
     "unity/Assets/Official/Home/InitialStoryPortrait/Image/UI/NPC/Npc_Individual/8401/npc_portrait_8401_cry.asset": "baf327036948656ca93dfba50f37267355d018241186f6cfc0c6ed682dceaf97",

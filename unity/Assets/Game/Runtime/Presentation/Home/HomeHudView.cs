@@ -356,6 +356,7 @@ namespace Zjcs.Presentation.Home
         {
             selectedTab = Mathf.Clamp(index, 0, tabNames.Length - 1);
             ApplyTabVisuals();
+            if (selectedTab != 4 && nativeMainland != null) ReleaseInitialMainland();
             if (selectedTab == 0)
             {
                 OpenCharacterPage();
@@ -369,6 +370,7 @@ namespace Zjcs.Presentation.Home
             if (characterRoot != null) characterRoot.SetActive(false);
             if (selectedTab == 4)
             {
+                if (host.InitialNativeEquipmentFlowActive) { OpenInitialMainland(); return; }
                 if (!host.EnterMainland())
                 {
                     selectedTab = 2;
@@ -726,6 +728,7 @@ namespace Zjcs.Presentation.Home
 
         public void Tick()
         {
+            nativeMainland?.Scene?.Tick();
             TickNativePlayerPanel();
             nativeCurrencyPeriodic?.Update(Time.time);
             nativeBedServices?.Tick();
@@ -1245,6 +1248,7 @@ namespace Zjcs.Presentation.Home
 
         public void Dispose()
         {
+            ReleaseInitialMainland();
             ReleaseNativeEquipment();
             homeSkin?.Dispose();
             homeSkin = null;

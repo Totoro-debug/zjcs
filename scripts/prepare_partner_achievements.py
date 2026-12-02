@@ -18,7 +18,8 @@ def main():
     version = json.loads((ROOT / 'official-source.json').read_bytes())['active']
     inputs, methods = {}, {}
     def source(name):
-        p = ROOT / '.tools/source-packages/current' / version / 'official-code/common-source/Common' / (name + '.cs')
+        from official_source import OfficialSource
+        p = OfficialSource(version).prepared_path / 'official-code/common-source/Common' / (name + '.cs')
         inputs[p.relative_to(ROOT).as_posix()] = sha(p)
         return p.read_text('utf-8-sig').replace('\r\n', '\n')
     def selected(name, signature):
@@ -28,10 +29,10 @@ def main():
     template = ROOT / 'scripts/templates/partner_achievements/PartnerFriendshipAchievementRules.cs'
     inputs[template.relative_to(ROOT).as_posix()] = sha(template)
     text = template.read_text('utf8')
-    text = text.replace('/*ENUMS*/', '\n'.join(source(n).split('namespace Common;\n', 1)[1].strip() for n in ('AchievementState', 'AchievementType')))
+    text = text.replace('/*ENUMS*/', '\n'.join(source(n).split('namespace Common;\n', 1)[1].strip() for n in ('AchievementState', 'AchievementType', 'SourceOperate')))
     keys = []
     text = text.replace('/*BASE_KEY_METHODS*/', '\n'.join(selected('AchievementDataKey', sig) for sig in ('public override bool Equals(object obj)', 'public override int GetHashCode()')))
-    for name in ('AchievementDataKeyNormal', 'AchievementDataKeyNpcFriendshipLevel', 'AchievementDataKeyStarGodNpcFriendshipLevel'):
+    for name in ('AchievementDataKeyNormal', 'AchievementDataKeyNpcFriendshipLevel', 'AchievementDataKeyStarGodNpcFriendshipLevel', 'AchievementDataKeyCostItem'):
         value = source(name).split('namespace Common;\n', 1)[1].strip()
         value = re.sub(r'^\s*\[(?:MessagePackObject|Key|IgnoreMember)[^\n]*\]\n', '', value, flags=re.M)
         value = value.replace('public static AchievementDataKey None => Singleton<AchievementDataKeyNormal>.Create(() => new AchievementDataKeyNormal(AchievementType.None));',
@@ -76,7 +77,7 @@ def main():
     rules = ROOT / 'unity/Assets/Official/Partners/partner-rules.json'
     inputs[rules.relative_to(ROOT).as_posix()] = sha(rules)
     rows = [r for r in json.loads(rules.read_bytes())['tables']['achievement'] if r['AchievementType'] in (27, 77)]
-    if len(rows) != 1980 or len({r['Group'] for r in rows}) != 99 or any(r['CycleCount'] or r['CycleIncrementParams'] for r in rows): raise ValueError('Review original independent achievement closure')
+    if len(rows) != 2120 or len({r['Group'] for r in rows}) != 106 or any(r['CycleCount'] or r['CycleIncrementParams'] for r in rows): raise ValueError('Review original independent achievement closure')
     target = ROOT / 'unity/Assets/Game/Runtime/Official/Partners/PartnerFriendshipAchievementRules.cs'
     write(target, text)
     meta = metadata(target)
@@ -87,7 +88,8 @@ def main():
     write(asm, json.dumps(data, indent=2) + '\n')
     for name in ('AchievementRawInfoParser', 'AchievementRecordData', 'AchievementDataNpcFriendshipLevel', 'AchievementDataStarGodNpcFriendshipLevel'):
         source(name)
-    client = ROOT / '.tools/source-packages/current' / version / 'official-code/client-source/AchievementPanelItem.cs'
+    from official_source import OfficialSource
+    client = OfficialSource(version).prepared_path / 'official-code/client-source/AchievementPanelItem.cs'
     inputs[client.relative_to(ROOT).as_posix()] = sha(client)
     outputs = [target, meta, asm, ROOT / 'unity/Assets/Game/Runtime/Offline/Progression/OfflineCharacterPropertyProgress.cs']
     for name in ('OfflinePartnerAchievementRecord', 'OfflinePartnerAchievementService'):
@@ -98,7 +100,7 @@ def main():
         outputs.extend((path, sidecar))
     helpers = ['scripts/prepare_partner_achievement_validation.py', 'scripts/fixtures/partner_achievement_validation.cs']
     proof = dict(manifest=version, inputs=inputs, original_methods=methods, outputs={p.relative_to(ROOT).as_posix(): sha(p) for p in outputs},
-        generator_sha256=sha(Path(__file__)), rows=len(rows), groups=99,
+        generator_sha256=sha(Path(__file__)), rows=len(rows), groups=106,
         validation_helpers={name: sha(ROOT / name) for name in helpers},
         operation=['Retain selected normal/star-god friendship task order, original key equality/hash/opcodes, encoded group/index identity, independent template ordering, record defaults and sequential claim calculation.',
             'Replace Mongo/player/parser dependency access with an explicit in-memory player and selected catalog; preserve all original event and return-code branches.',
@@ -108,7 +110,7 @@ def main():
             'Legacy absent records normalize to an empty list. Generic save validation preserves the original 12-bit group and 20-bit index domains; selected-table checks reject out-of-range saved records at the service boundary.',
             'Formal host refresh triggers, original achievement UI/request binding, production tip ownership and Windows Player verification are not yet connected.'])
     write(ROOT / 'assets/reference/partner-achievement-rules-source-manifest.json', json.dumps(proof, ensure_ascii=False, indent=2) + '\n')
-    print('Prepared original friendship achievement tasks/records/claims: 1980 rows, 99 groups')
+    print('Prepared original friendship achievement tasks/records/claims: 2120 rows, 106 groups')
 
 
 if __name__ == '__main__': main()

@@ -57,6 +57,7 @@ namespace Zjcs.Presentation.CharacterCreation
         private Coroutine pendingSave;
         private Task draftWrite;
         private Zjcs.Presentation.Home.HomeFeatureRuntime homeRuntime;
+        public Zjcs.Official.HomeSceneInput.IHomeSceneClickPointer HomeScenePointer { get; set; }
         private CharacterCreationNativeModelPreview malePreview;
         private CharacterCreationNativeModelPreview femalePreview;
         private Transform maleModelNode;
@@ -1260,8 +1261,8 @@ namespace Zjcs.Presentation.CharacterCreation
 
             try
             {
-                homeRuntime = Zjcs.Presentation.Home.HomeFeatureRuntime.Begin(slotId,
-                    SaveSelectionProbe.ProfileRoot, canvas.transform, OnHomeClosed, OpenInitialIslandFromHome);
+                homeRuntime = Zjcs.Presentation.Home.HomeFeatureRuntime.BeginWithNativePointer(slotId,
+                    SaveSelectionProbe.ProfileRoot, canvas.transform, HomeScenePointer, OnHomeClosed, OpenInitialIslandFromHome);
                 if (screen != null) screen.SetActive(false);
             }
             catch (Exception error)

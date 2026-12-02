@@ -16,7 +16,8 @@ def sha(raw):
 
 def build(work):
     version=json.loads((ROOT/'official-source.json').read_bytes())['active']
-    code=ROOT/'.tools/source-packages/current'/version/'official-code/common-source/Common'
+    from official_source import OfficialSource
+    code=OfficialSource(version).prepared_path/'official-code/common-source/Common'
     inputs, methods={}, {}
 
     def source(name):
@@ -52,10 +53,12 @@ def build(work):
         'CompositeAndCondition':[], 'CompositeOrCondition':[],
         'PlayerProfessionCondition':['Profession'], 'PlayerProfessionFactionCondition':['Profession'],
         'RegionCodeCondition':['RegionCodes','Not'],
-        'PlanesMergeActivityEnableCondition':[],
+        'PlanesMergeActivityEnableCondition':[], 'MapGalaxyIsClearedCondition':['MapGroupId'],
+        'WorldMapProgressCondition':['MapClassId','Region','Progress'],
     }
     extra={
         'HasItemTypeCondition':[('public override (long current, long target) GetProgress(DataHub dataHub)',0),('protected long GetValue(DataHub dataHub)',1)],
+        'WorldMapProgressCondition':[('public override (long current, long target) GetProgress(DataHub dataHub)',0),('public long GetValue(DataHub dataHub)',1)],
         'RankCondition':[('private Rank GetData(DataHub hub)',0)],
         'SubRankCondition':[('protected SubRank GetSubRank(DataHub hub)',1)],
         'MaxProfessionRankCondition':[('private int GetValue(DataHub dataHub)',0)],
@@ -73,16 +76,22 @@ def build(work):
         fields=re.findall(r'^\tpublic (?:int|bool|string|List<int>|List<RegionCodeEnum>|ItemType|Rank|SubRank|Profession) (\w+)(?: = [^;]+)?;',raw,re.M)
         if fields!=expected:raise ValueError('Original condition fields changed: '+name)
         parts=re.findall(r'^\tpublic (?:int|bool|string|List<int>|List<RegionCodeEnum>|ItemType|Rank|SubRank|Profession) \w+(?: = [^;]+)?;',raw,re.M)
+        if name == 'WorldMapProgressCondition':
+            parts.extend(['private int _CodeProgress;', selected(name, 'public int CodeProgress'), 'public int CodeRegion => Region;'])
         parts.append('public '+name+'(HomeConditionRules configuration) : base(configuration) { }')
         parts+=re.findall(r'\tpublic override (?:ConditionType Type|bool IsComposite) => [^;]+;',raw)
         if name!='CompositeCondition':
-            parts.append(selected(name,'public override bool IsMet(DataHub dataHub)',int(name=='StoryCountCondition')))
+            parts.append(selected(name,'public override bool IsMet(DataHub dataHub)',int(name in ('StoryCountCondition','MapGalaxyIsClearedCondition'))))
         for signature,diagnostics in extra.get(name,[]):parts.append(selected(name,signature,diagnostics))
         parent='CompositeCondition' if name in ('CompositeAndCondition','CompositeOrCondition') else 'ICondition'
         declaration='private '+('abstract ' if name=='CompositeCondition' else '')+'class '+name+' : '+parent
         body='\n\n'.join(parts).replace('Parsers.Instance.ConditionInfoParser.GetCondition','configuration.GetCondition')
         body=body.replace('Parsers.Instance.ProfessionBaseInfoParser',
             'configuration.professionBaseInfoParser ?? throw new InvalidOperationException("Selected profession configuration is required.")')
+        if name == 'WorldMapProgressCondition':
+            old = '((CodeRegion >= 0) ? Formula.Instance.CalcWorldMapRegionProgress(mapClassId, CodeRegion, player.GetWorldMapRegionProgress(mapClassId, CodeRegion)) : Formula.Instance.CalcWorldMapProgress(mapClassId, player.GetWorldMapProgresses(mapClassId), player.IsWorldMapAllRegionActived(mapClassId)))'
+            assert body.count(old) == 1
+            body = body.replace(old, 'player.CalculateWorldMapConditionProgress(mapClassId, CodeRegion)')
         body=body.replace('PlanesInfoUtils.MergeActivityData','configuration.mergeActivity?.Invoke()')
         body=body.replace('TimeManager.Instance.GetDateTime()',
             '(configuration.activityClock ?? throw new InvalidOperationException("The merge activity owner must supply its clock."))()')
@@ -101,6 +110,7 @@ private sealed class ProfessionBaseInfoParser
 '''+selected('ProfessionBaseInfoParser','public bool ExistProfession(Profession pro)')+'\n'+selected(
         'ProfessionBaseInfoParser','public bool IsPreProfession(Profession pro, Profession pre, bool recursive = true)')+'\n}'
     text=text.replace('/*PROFESSION_PARSER*/',profession_parser)
+    text=text.replace('/*INT2FLOAT*/',selected('Formula','public static float Int2Float(int val)'))
     text=text.replace('/*COMPARE*/',selected('Formula','public static bool Compare<T>(T lhs, string op, T rhs) where T : IComparable<T>, IEquatable<T>'))
     text=text.replace('/*TO_RANK*/',selected('EnumExt','public static Rank ToRank(this SubRank subRank)',1))
     unbound=[line.strip() for line in text.splitlines()

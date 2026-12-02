@@ -31,6 +31,16 @@ namespace Zjcs.Official.HomeConditions
         int Profession { get; }
     }
 
+    public interface IHomeGalaxyConditionPlayer : IHomeConditionPlayer
+    {
+        bool IsClearedGalaxy(int mapGroupId);
+    }
+
+    public interface IHomeMapProgressConditionPlayer : IHomeConditionPlayer
+    {
+        int CalculateWorldMapConditionProgress(int mapClassId, int region);
+    }
+
     public sealed class HomeConditionRules
     {
         // Explicit snapshot of the three fields consumed by the original predicate.
@@ -105,6 +115,8 @@ namespace Zjcs.Official.HomeConditions
                 case "RegionCodeCondition": return new RegionCodeCondition(this) {
                     RegionCodes=node["RegionCodes"]==null ? null : ((List<object>)node["RegionCodes"]).Select(value=>(RegionCodeEnum)Convert.ToInt32(value)).ToList(),
                     Not=(bool)node["Not"] };
+                case "WorldMapProgressCondition": return new WorldMapProgressCondition(this) { MapClassId=Number(node,"MapClassId"), Region=Number(node,"Region"), Progress=Number(node,"Progress") };
+                case "MapGalaxyIsClearedCondition": return new MapGalaxyIsClearedCondition(this) { MapGroupId=Number(node,"MapGroupId") };
                 case "PlanesMergeActivityEnableCondition": return new PlanesMergeActivityEnableCondition(this);
                 default: throw new NotSupportedException("Condition outside migrated home closure: "+node["_type"]);
             }
@@ -156,6 +168,10 @@ namespace Zjcs.Official.HomeConditions
             public int GetStoryCount(string key)=>Source.GetStoryCount(key);
             public bool IsAnyGoddessActived()=>Source.IsAnyGoddessActived();
             public int GetStageCount(int id)=>Source.GetStageCount(id);
+            public int CalculateWorldMapConditionProgress(int map, int region)=>(Source as IHomeMapProgressConditionPlayer)?.CalculateWorldMapConditionProgress(map, region)
+                ?? throw new InvalidOperationException("The map progress owner is required by this condition.");
+            public bool IsClearedGalaxy(int id)=>(Source as IHomeGalaxyConditionPlayer)?.IsClearedGalaxy(id)
+                ?? throw new InvalidOperationException("The galaxy data owner is required by this condition.");
         }
 
         private sealed class ItemManager
@@ -1282,8 +1298,82 @@ public PlanesMergeActivityEnableCondition(HomeConditionRules configuration) : ba
     }
 }
 
+private class MapGalaxyIsClearedCondition : ICondition
+{
+    public int MapGroupId;
+
+public MapGalaxyIsClearedCondition(HomeConditionRules configuration) : base(configuration) { }
+
+    public override ConditionType Type => ConditionType.MapGalaxyIsCleared;
+
+    public override bool IsMet(DataHub dataHub)
+    {
+        if (dataHub.TryGetPlayer(out var player))
+        {
+            return player.IsClearedGalaxy(MapGroupId);
+        }
+        return false;
+    }
+}
+
+private class WorldMapProgressCondition : ICondition
+{
+    public int MapClassId;
+
+    public int Region;
+
+    public int Progress;
+
+private int _CodeProgress;
+
+    public int CodeProgress
+    {
+        get
+        {
+            if (_CodeProgress <= 0)
+            {
+                _CodeProgress = (int)(Formula.Int2Float(Progress) * 100f);
+            }
+            return _CodeProgress;
+        }
+    }
+
+public int CodeRegion => Region;
+
+public WorldMapProgressCondition(HomeConditionRules configuration) : base(configuration) { }
+
+    public override ConditionType Type => ConditionType.WorldMapProgress;
+
+    public override bool IsMet(DataHub dataHub)
+    {
+        var (num, num2) = GetProgress(dataHub);
+        return num >= num2;
+    }
+
+    public override (long current, long target) GetProgress(DataHub dataHub)
+    {
+        return (current: GetValue(dataHub), target: CodeProgress);
+    }
+
+    public long GetValue(DataHub dataHub)
+    {
+        if (dataHub.TryGetData(ConditionDataType.Player, out object value) && value is Player player)
+        {
+            int mapClassId = MapClassId;
+            int num = 0;
+            num = player.CalculateWorldMapConditionProgress(mapClassId, CodeRegion);
+            return (int)(Formula.Int2Float(num) * 100f);
+        }
+        return 0L;
+    }
+}
+
         private static class Formula
         {
+                public static float Int2Float(int val)
+    {
+        return (float)val / 10000f;
+    }
                 public static bool Compare<T>(T lhs, string op, T rhs) where T : IComparable<T>, IEquatable<T>
     {
         return op switch

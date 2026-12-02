@@ -14,6 +14,8 @@ public interface IHomeCurrencyActionServices
     bool IsPayFunctionLimited { get; }
     HomeCurrencyActionItemInfo GetItemInfo(int itemId);
     long GetAutoIncreaseMaxCount(int itemId);
+    bool PlayerAvailable { get; }
+    bool TryGetAutoIncreaseMaxCount(int itemId, out long maximum);
     void PopupItemDetail(int itemId, long count);
     void PopupQuickBuy(int itemId, long count);
     void PopupPayMoneyChange(long count);

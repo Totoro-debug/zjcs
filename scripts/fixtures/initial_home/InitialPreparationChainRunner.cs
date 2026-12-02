@@ -17,20 +17,31 @@ public sealed partial class InitialMainlineHomeRunner
         var catalog = HomeTutorialCatalog.LoadInitialMainline();
         float deadline = Time.realtimeSinceStartup + 180, nextInput = 0;
         string lastNode = null;
+        var clickedNodes = new System.Collections.Generic.HashSet<string>();
         while (!runner.IsGuideCompleted("FirstEquipSkill") && Time.realtimeSinceStartup < deadline)
         {
             Require(!runner.IsBlocked, runner.LastError);
             var guide = catalog.Guides.FirstOrDefault(value => value.name == runner.ActiveGuideName);
             var node = guide?.nodes.FirstOrDefault(value => value.id == runner.ActiveNodeId);
             string key = runner.ActiveGuideName + ":" + runner.ActiveNodeId;
-            if (lastNode != key) { lastNode = key; Debug.Log("INITIAL_PREPARATION_CHAIN_NODE " + key + ":" + node?.type); }
+            if (lastNode != key)
+            {
+                lastNode = key;
+                deadline = Time.realtimeSinceStartup + 90;
+                Debug.Log("INITIAL_PREPARATION_CHAIN_NODE " + key + ":" + node?.type + ":" + Time.realtimeSinceStartup);
+            }
             if (Time.realtimeSinceStartup >= nextInput)
             {
                 if (node?.type == "WaitTabItemStateNode" || node?.type == "ClickBtnNode")
                 {
                     var target = home.NativeStorageStoryNodes.GetNode(JsonUtility.FromJson<RepairFields>(node.payload).StoryUIKey);
                     var toggle = target ? target.GetComponent<Toggle>() : null;
-                    if (target && (!toggle || !toggle.isOn)) ClickObject(target, waitForHit: true);
+                    if (target && (!toggle || !toggle.isOn) && ClickObject(target, waitForHit: true) && clickedNodes.Add(key))
+                        // A synchronous first character-page load may consume
+                        // the previous phase's clock. Bound the wait after its
+                        // actual click acknowledgement; repeated clicks cannot
+                        // extend a stalled node indefinitely.
+                        deadline = Time.realtimeSinceStartup + 90;
                 }
                 else if (node?.type == "SelectFirstEquipNode")
                 {
@@ -42,7 +53,10 @@ public sealed partial class InitialMainlineHomeRunner
                         while (!first.IsCompleted && Time.realtimeSinceStartup < deadline) yield return null;
                         Require(first.IsCompleted, "The source list presents a first candidate.");
                         yield return Capture("initial-chain-equipment-list.png");
-                        ClickObject(first.GetResult().gameObject, waitForHit: true);
+                        // The source mask spans a row; click its actual icon at the left.
+                        var icon = home.NativeStorageStoryNodes.GetNode("EquipListPanel.FirstItem");
+                        Require(icon && icon.transform.IsChildOf(first.GetResult()), "The first candidate registers its native item icon.");
+                        ClickObject(icon, waitForHit: true);
                     }
                 }
                 else if (node?.type == "WearSkillNode")
@@ -65,6 +79,11 @@ public sealed partial class InitialMainlineHomeRunner
     {
         var panel = UnityEngine.Object.FindObjectOfType<CharacterSkillPanel>();
         Require(panel && panel.IsOpen, "The source preparation story opens the formal skill panel.");
+        // The runner exposes the active node before its native coroutine has
+        // subscribed. Let that coroutine install the original mask/listeners
+        // before sending the first input through the actual EventSystem.
+        yield return null;
+        yield return null;
         float deadline = Time.realtimeSinceStartup + 25;
         bool selected = false;
         while (!selected && Time.realtimeSinceStartup < deadline)
@@ -74,6 +93,8 @@ public sealed partial class InitialMainlineHomeRunner
         }
         Require(selected, "The first displayed reward skill receives the masked process-local input.");
         Debug.Log("INITIAL_CHAIN_SKILL_SELECTED " + Time.realtimeSinceStartup);
+        yield return null;
+        yield return null;
         yield return ClickEquipmentControl("SkillDetailDialogPanel.EquipBtn");
         Debug.Log("INITIAL_CHAIN_SKILL_EQUIP_REQUEST " + Time.realtimeSinceStartup);
         yield return Capture("initial-chain-skill-empty-slot.png");

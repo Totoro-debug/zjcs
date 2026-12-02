@@ -31,6 +31,7 @@ namespace Zjcs.Presentation.Home
             TreasureTips = new OfflineTreasureTipService(profile, OfflineTreasureCatalog.Load(),
                 OfflineTreasureTipCatalog.LoadDefault(), slots);
             treasureTipBinding = new OfflineHomeTreasureTipBinding(homeTipServices, TreasureTips, () => profile.Save.Player);
+            if (NeedsInitialMainlandTips) initialMainlandTips = new InitialMainlandTipServices(this);
         }
 
         private TreasureSlotLevelEnvironment ReadTreasureTipGrowth(OfflinePlayerProgress saved)
@@ -53,6 +54,9 @@ namespace Zjcs.Presentation.Home
 
         private IEnumerable<PartnerTipDotGraphInfo> CreateAdditionalTipDotGraphs()
         {
+            if (initialMainlandTips != null)
+                foreach (var graph in Zjcs.Offline.MainlandUI.OfflineMainlandTipAssets.LoadDefault().Graphs)
+                    yield return new PartnerTipDotGraphInfo { GraphName = graph.name, GraphType = graph.Type, GraphScope = graph.Scope };
             if (bagTipAssets != null)
             {
                 foreach (PartnerTipDotGraphInfo info in bagTipAssets.Definitions())
@@ -67,12 +71,18 @@ namespace Zjcs.Presentation.Home
 
         private TipDotNodeGraph LoadAdditionalTipDotGraph(string graphName)
         {
+            if (initialMainlandTips != null)
+            {
+                var original = Zjcs.Offline.MainlandUI.OfflineMainlandTipAssets.LoadDefault().Graphs.SingleOrDefault(value => value.name == graphName);
+                if (original) return original;
+            }
             if (bagTipAssets != null && graphName == bagTipAssets.GraphName) return bagTipAssets.Graph;
             return homeTipAssets != null ? homeTipAssets.LoadGraph(graphName) : null;
         }
 
         private void BindAdditionalTipDotNode(TipDotNodeBase node)
         {
+            initialMainlandTips?.BindNode(node);
             bagTipServices?.BindNode(node);
             homeTipServices?.BindNode(node);
         }
@@ -91,6 +101,7 @@ namespace Zjcs.Presentation.Home
 
         private void SynchronizeHomeTipDots()
         {
+            initialMainlandTips?.Synchronize();
             bagTipServices?.Synchronize();
             treasureTipBinding?.Synchronize();
             homeTipServices?.Synchronize();
@@ -99,6 +110,7 @@ namespace Zjcs.Presentation.Home
 
         private void DisposeHomeTipDots()
         {
+            initialMainlandTips?.Dispose(); initialMainlandTips = null;
             treasureTipBinding?.Dispose();
             treasureTipBinding = null;
             TreasureTips = null;

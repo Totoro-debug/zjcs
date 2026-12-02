@@ -20,7 +20,8 @@ namespace Zjcs.Official.HomeConditions
         private readonly Action<Exception> reportException;
         private readonly Action onConditionMapChange;
         private readonly ConditionInfoParser conditionInfoParser = new ConditionInfoParser();
-        private bool mIsInvoking;
+        private int mInvokeDepth;
+        private bool mIsActive=true;
         private Dictionary<ConditionType,Dictionary<Action,int>> mConditionActionMap = new Dictionary<ConditionType,Dictionary<Action,int>>();
         private Dictionary<ConditionType,Dictionary<Action,int>> mPendingRemoveMap = new Dictionary<ConditionType,Dictionary<Action,int>>();
         private Dictionary<ConditionType,Dictionary<Action,int>> mPendingAddMap = new Dictionary<ConditionType,Dictionary<Action,int>>();
@@ -30,7 +31,7 @@ namespace Zjcs.Official.HomeConditions
             this.reportException=reportException??throw new ArgumentNullException(nameof(reportException));
             this.onConditionMapChange=onConditionMapChange;
         }
-        public void Destroy() { mConditionActionMap.Clear(); mPlayer=null; }
+        public void Destroy() { mIsActive=false; mConditionActionMap.Clear(); mPendingAddMap.Clear(); mPendingRemoveMap.Clear(); mPlayer=null; }
     public readonly HashSet<ConditionType> Excluded = new HashSet<ConditionType>
     {
         ConditionType.None,
@@ -44,30 +45,43 @@ namespace Zjcs.Official.HomeConditions
 
     public void Register(IHomeConditionNotification condition, Action action)
     {
+        DoRegister(condition, action);
+    }
+
+    internal bool DoRegister(IHomeConditionNotification condition, Action action)
+    {
+        if (!mIsActive)
+        {
+            return false;
+        }
+        if (condition == null)
+        {
+            return false;
+        }
         ConditionType type = condition.Type;
         if (IsExcluded(type))
         {
-            return;
+            return false;
         }
         if (condition.IsComposite)
         {
             List<IHomeConditionNotification> list = new List<IHomeConditionNotification>();
             conditionInfoParser.Expand(condition, list);
             conditionInfoParser.Distinct(list);
+            bool flag = false;
             for (int i = 0; i < list.Count; i++)
             {
-                Register(list[i], action);
+                flag |= DoRegister(list[i], action);
             }
+            return flag;
         }
-        else
-        {
-            Register(type, action);
-        }
+        DoRegister(type, action);
+        return true;
     }
 
-    private void Register(ConditionType conditionType, Action action)
+    private void DoRegister(ConditionType conditionType, Action action)
     {
-        if (mIsInvoking)
+        if (mInvokeDepth > 0)
         {
             AddToPendingMap(conditionType, action, mPendingAddMap);
             return;
@@ -77,7 +91,6 @@ namespace Zjcs.Official.HomeConditions
             value = new Dictionary<Action, int>();
             mConditionActionMap.Add(conditionType, value);
         }
-        onConditionMapChange?.Invoke();
         if (!value.TryGetValue(action, out var value2))
         {
             value2 = 0;
@@ -85,60 +98,67 @@ namespace Zjcs.Official.HomeConditions
         }
         value2++;
         value[action] = value2;
+        onConditionMapChange?.Invoke();
     }
 
     public void Deregister(IHomeConditionNotification condition, Action action)
     {
-        if (mConditionActionMap.Count == 0 && mPlayer == null)
-        {
-            return;
-        }
-        ConditionType type = condition.Type;
-        if (IsExcluded(type))
-        {
-            return;
-        }
-        if (condition.IsComposite)
-        {
-            List<IHomeConditionNotification> list = new List<IHomeConditionNotification>();
-            conditionInfoParser.Expand(condition, list);
-            conditionInfoParser.Distinct(list);
-            for (int i = 0; i < list.Count; i++)
-            {
-                Deregister(list[i], action);
-            }
-        }
-        else
-        {
-            Deregister(type, action);
-        }
+        DoDeregister(condition, action);
     }
 
-    private void Deregister(ConditionType conditionType, Action action)
+    internal void DoDeregister(IHomeConditionNotification condition, Action action)
     {
-        if (mIsInvoking)
+        if (condition == null)
         {
-            AddToPendingMap(conditionType, action, mPendingRemoveMap);
         }
         else
         {
-            if (!mConditionActionMap.TryGetValue(conditionType, out var value))
+            if (mConditionActionMap.Count == 0)
             {
                 return;
             }
-            onConditionMapChange?.Invoke();
-            if (value.TryGetValue(action, out var value2))
+            ConditionType type = condition.Type;
+            if (IsExcluded(type))
             {
-                value2--;
-                if (value2 <= 0)
+                return;
+            }
+            if (condition.IsComposite)
+            {
+                List<IHomeConditionNotification> list = new List<IHomeConditionNotification>();
+                conditionInfoParser.Expand(condition, list);
+                conditionInfoParser.Distinct(list);
+                for (int i = 0; i < list.Count; i++)
                 {
-                    value.Remove(action);
-                }
-                else
-                {
-                    value[action] = value2;
+                    DoDeregister(list[i], action);
                 }
             }
+            else
+            {
+                DoDeregister(type, action);
+            }
+        }
+    }
+
+    private void DoDeregister(ConditionType conditionType, Action action)
+    {
+        Dictionary<Action, int> value;
+        int value2;
+        if (mInvokeDepth > 0)
+        {
+            AddToPendingMap(conditionType, action, mPendingRemoveMap);
+        }
+        else if (mConditionActionMap.TryGetValue(conditionType, out value) && value.TryGetValue(action, out value2))
+        {
+            value2--;
+            if (value2 <= 0)
+            {
+                value.Remove(action);
+            }
+            else
+            {
+                value[action] = value2;
+            }
+            onConditionMapChange?.Invoke();
         }
     }
 
@@ -158,6 +178,7 @@ namespace Zjcs.Official.HomeConditions
     public void DeregisterConditionType(ConditionType conditionType)
     {
         mConditionActionMap.Remove(conditionType);
+        onConditionMapChange?.Invoke();
     }
 
     private void InvokeConditionAction(ConditionType conditionType)
@@ -166,18 +187,27 @@ namespace Zjcs.Official.HomeConditions
         {
             return;
         }
-        mIsInvoking = true;
-        Action[] array = value.Keys.ToArray();
-        foreach (Action action in array)
+        mInvokeDepth++;
+        try
         {
-            try
+            Action[] array = value.Keys.ToArray();
+            foreach (Action action in array)
             {
-                action();
+                try
+                {
+                    action();
+                }
+                catch (Exception exception) { reportException(exception); }
             }
-            catch (Exception exception) { reportException(exception); }
         }
-        mIsInvoking = false;
-        PostInvoke();
+        finally
+        {
+            mInvokeDepth--;
+        }
+        if (mInvokeDepth == 0)
+        {
+            PostInvoke();
+        }
     }
 
     private void PostInvoke()
@@ -190,7 +220,7 @@ namespace Zjcs.Official.HomeConditions
                 Action key2 = item2.Key;
                 for (int i = 0; i < item2.Value; i++)
                 {
-                    Register(key, key2);
+                    DoRegister(key, key2);
                 }
             }
         }
@@ -203,7 +233,7 @@ namespace Zjcs.Official.HomeConditions
                 Action key4 = item4.Key;
                 for (int j = 0; j < item4.Value; j++)
                 {
-                    Deregister(key3, key4);
+                    DoDeregister(key3, key4);
                 }
             }
         }
@@ -345,12 +375,109 @@ namespace Zjcs.Official.HomeConditions
         InvokeConditionAction(ConditionType.DemonBattleLayerPass);
     }
 
-    public void NotifyUpdateBlackboardData()
+public enum BlackboardDataType
+{
+    None,
+    CostItem,
+    GetItem,
+    GetItemType,
+    SkillScoreCount,
+    OpenElementChestCount,
+    StageWinCount,
+    JoinSecretAreaDayCount,
+    JoinJointStrikeDayCount,
+    ShopScoreCount,
+    PreciousChestScoreCount,
+    TreasureLevelCount,
+    TreasureStarCount,
+    GemMergeCount,
+    EquipSplitCount,
+    VoidFissureAwardCount,
+    MaxCombatRating,
+    SkillGachaScoreCount,
+    MapExploreData,
+    EquipLevel,
+    GameEndResult,
+    BattleStatus,
+    SkillRankUpTimes,
+    MaxSkillRank,
+    DailyDungeonGetRewardCount,
+    LegionBossBattleCount,
+    PlayerData,
+    ChatReadData,
+    TeamChallengeJoin,
+    TeamChallengeGuess,
+    MapLogicEntityEnd,
+    MapGameTotalCount,
+    GetItemFromSource,
+    ShopBuyCount,
+    TaskCompleteTimes,
+    FurnitureTotalLevel,
+    SkillGacha,
+    VoidFissureWinCount,
+    DailyDungeonWinCount,
+    EquipSplitTimes,
+    DailyDungeonDifficultyCount,
+    FriendGachaScoreCount,
+    SkillSeniorGachaScoreCount,
+    SkillSeniorGacha,
+    FriendGacha,
+    PetGachaScoreCount,
+    MopUpBreak,
+    SkillMaxLevel,
+    PetMaxLevel,
+    PetMaxAbility,
+    PetMaxExpCost,
+    PetGroupMaxCombatRating,
+    ArenaChallengeCount,
+    PerciousChestGacha,
+    WeeklyVoidFissureAwardCount,
+    WeeklySecretAreaAwardCount,
+    GameDestroyMonsterKind,
+    TradingPostBuyItemCount,
+    TradingPostListItemCount,
+    HolyBeastTrialCount,
+    DailyDungeonPrivateMapReward,
+    ActivityAboutToCloseMailRecived,
+    LegionFightJoinBattleCount,
+    LegionFightJoinCount,
+    TreasureTimeSandCostItem,
+    DailyDungeonBattleCount,
+    ShopBuyCountById,
+    ChallengeStageCount,
+    ExploreTimes,
+    MopUpCount,
+    SecretAreaRewardAccept,
+    NpcAdventureTravelFinishedCount,
+    NpcAdventureStartTravelCount,
+    EnterChallengeStageCount,
+    HomeVisitShopBuyCount,
+    LegionDonateCount,
+    SkillEnhancedGachaScoreCount
+}
+
+    public void NotifyUpdateBlackboardData(BlackboardDataType? type=null)
     {
         InvokeConditionAction(ConditionType.MapEntityEnd);
         InvokeConditionAction(ConditionType.MapLogicEntityEnd);
         InvokeConditionAction(ConditionType.MapGameTotalCount);
         InvokeConditionAction(ConditionType.MapLogicEntityEndByTag);
+        if (type.HasValue)
+        {
+            switch (type.Value)
+            {
+            case BlackboardDataType.MopUpCount:
+                InvokeConditionAction(ConditionType.MopUpCount);
+                break;
+            case BlackboardDataType.ShopBuyCountById:
+            case BlackboardDataType.HomeVisitShopBuyCount:
+                InvokeConditionAction(ConditionType.ShopBuyCount);
+                break;
+            case BlackboardDataType.SecretAreaRewardAccept:
+                InvokeConditionAction(ConditionType.SecretAreaRewardAccept);
+                break;
+            }
+        }
     }
 
     public void NotifyActiveableEntUpdate(bool isGoddess)
@@ -441,6 +568,7 @@ case "TaskCompleteCondition": return ConditionType.TaskComplete;
 case "RegionCodeCondition": return ConditionType.RegionCode;
 case "ServerRankUnlockDaysCondition": return ConditionType.ServerRankUnlockDays;
 case "PlanesMergeActivityEnableCondition": return ConditionType.PlanesMergeActivityEnable;
+case "MapGalaxyIsClearedCondition": return ConditionType.MapGalaxyIsCleared;
 default: throw new NotSupportedException("Condition outside migrated notification closure: "+name);
 }
 }

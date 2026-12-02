@@ -57,6 +57,13 @@ namespace Zjcs.Offline.HomeCurrencyUI
             var info = quantities.GetItemInfo(itemId);
             return new HomeCurrencyActionItemInfo { ClassId = itemId, HasAutoIncrease = info.HasAutoIncrease };
         }
+        public bool PlayerAvailable => profile.Save.Player != null;
+        public bool TryGetAutoIncreaseMaxCount(int itemId, out long maximum)
+        {
+            var parameter = profile.Save.Player?.Inventory.FirstOrDefault(row => row.ItemId == itemId)?.AutoIncrease;
+            maximum = parameter?.MaxCount ?? 0;
+            return parameter != null;
+        }
         public long GetAutoIncreaseMaxCount(int itemId)
         {
             var item = profile.Save.Player.Inventory.FirstOrDefault(row => row.ItemId == itemId);

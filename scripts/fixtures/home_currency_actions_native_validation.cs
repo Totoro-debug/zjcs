@@ -165,6 +165,8 @@ public sealed class HomeCurrencyActionsNativeRunner:MonoBehaviour,IPlayerItemUIH
     public bool IsMet(IHomeCurrencyPurchaseCondition condition)=>((Condition)condition).Met;
     public bool IsPayFunctionLimited=>payLimited;
     public HomeCurrencyActionItemInfo GetItemInfo(int id)=>new HomeCurrencyActionItemInfo{ClassId=id,HasAutoIncrease=id==57};
+    public bool PlayerAvailable=>true;
+    public bool TryGetAutoIncreaseMaxCount(int id,out long result){result=GetAutoIncreaseMaxCount(id);return true;}
     public long GetAutoIncreaseMaxCount(int id){Require(id==57,"auto-increase limit reads original item class ID");limitReads++;return maximum;}
     public void PopupItemDetail(int id,long count){Require(count==0,"original detail initial count");descriptionItem=id;}
     public void PopupQuickBuy(int id,long count){Require(count==0,"original quick buy initial count");addItem=id;}
