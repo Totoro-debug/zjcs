@@ -153,7 +153,8 @@ class NativeTeamSprites:
         vd.update(serializedVersion=3, m_DataSize=len(vertex_bytes), _typelessdata=bytes(vertex_bytes).hex())
         native = source_header()
         native.update(fields(original))
-        native['m_RD']['texture'] = dict(fileID=2800000, guid=texture_output['guid'], type=2)
+        texture_pointer_type = 3 if texture_output['path'].lower().endswith('.png') else 2
+        native['m_RD']['texture'] = dict(fileID=2800000, guid=texture_output['guid'], type=texture_pointer_type)
         output = self.write('Sprite', obj, native)
         output.update(texture=texture_output['identity'], atlas=atlas_source,
             expected=dict(name=sprite.m_Name, path=output['path'].removeprefix('unity/'),
