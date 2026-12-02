@@ -2,19 +2,23 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!213 &21300000
 Sprite:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
   m_Name: Knob
-  m_Rect: {serializedVersion: 2, x: 12.0, y: 12.0, width: 40.0, height: 40.0}
+  m_Rect: {x: 12.0, y: 12.0, width: 40.0, height: 40.0, serializedVersion: 2}
   m_Offset: {x: 0.0, y: 0.0}
   m_Border: {x: 0.0, y: 0.0, z: 0.0, w: 0.0}
   m_PixelsToUnits: 200.0
   m_Pivot: {x: 0.5, y: 0.5}
   m_Extrude: 1
-  m_IsPolygon: false
-  m_RenderDataKey: {ff2b9ab907b55ad988087829d53232bc: 21300000}
+  m_IsPolygon: 0
+  m_RenderDataKey: {0000000000000000f000000000000000: 10913}
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
-    texture: {fileID: 2800000, guid: 0cf31926d01c5694f962ea19da5ae6e4, type: 3}
+    texture: {fileID: 2800000, guid: 79889483fa115ef7aa7ca081e73de728, type: 2}
     alphaTexture: {fileID: 0}
     secondaryTextures: []
     m_SubMeshes:
@@ -27,6 +31,7 @@ Sprite:
       localAABB:
         m_Center: {x: 0.0, y: 0.0, z: 0.0}
         m_Extent: {x: 0.0, y: 0.0, z: 0.0}
+      serializedVersion: 2
     m_IndexBuffer: 080007000500060005000700040005000600010005000400030001000400000001000300020001000000
     m_VertexData:
       m_VertexCount: 9
@@ -46,14 +51,16 @@ Sprite:
       - {stream: 0, offset: 0, format: 0, dimension: 0}
       - {stream: 0, offset: 0, format: 0, dimension: 0}
       m_DataSize: 184
-      _typelessdata: cdcccc3dcdcc4c3d000000005c8fc23dcdccccbd00000000cdcccc3d7b14aebd000000007b14ae3dcdcccc3d00000000cdcc4cbdcdcccc3d000000000ad7a3bdcdccccbd000000005c8fc2bd295c8f3d00000000cdccccbd8fc2f53c00000000cdccccbdae4761bd0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+      serializedVersion: 3
+      _typelessdata: cdcccc3dcdcc4c3d000000005c8fc23dcdccccbd00000000cdcccc3d7b14aebd000000007b14ae3dcdcccc3d00000000cdcc4cbdcdcccc3d000000000ad7a3bdcdccccbd000000005c8fc2bd295c8f3d00000000cdccccbd8fc2f53c00000000cdccccbdae4761bd00000000000000000000503f0000283f00004c3f0000403e0000503f0000703e0000443f0000503f0000b03e0000503f0000803e0000403e0000503e0000383f0000403e0000183f0000403e0000a83e
     m_Bindpose: []
-    textureRect: {x: 12.026750564575195, y: 12.026750564575195, width: 39.946495056152344, height: 39.946495056152344}
+    textureRect: {x: 12.026750564575195, y: 12.026750564575195, width: 39.946495056152344, height: 39.946495056152344, serializedVersion: 2}
     textureRectOffset: {x: 0.026750564575195312, y: 0.026750564575195312}
     atlasRectOffset: {x: -1.0, y: -1.0}
     settingsRaw: 64
     uvTransform: {x: 200.0, y: 32.0, z: 200.0, w: 32.0}
     downscaleMultiplier: 1.0
+    serializedVersion: 3
   m_PhysicsShape:
   - - {x: -0.04999999701976776, y: 0.09999999403953552}
     - {x: -0.09999999403953552, y: 0.044999998062849045}

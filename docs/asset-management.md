@@ -67,6 +67,8 @@ PNG 依赖改用完整原生纹理时，按[容器变化来源及验证](../asse
 
 Unity 生成的 Sprite 载体按[历史生成身份与当前对象](../assets/reference/official-map/current-map12-target-sprite-carriers-source-manifest.json)恢复来源；当前原生对象及完整逻辑图片均相同时沿用原载荷，不能以载体的空渲染标识或名称替代来源匹配。
 
+带生成别名的 Sprite 按[原始对象绑定及布局验证](../assets/reference/current-aliased-sprites-source-manifest.json)替换；保留历史载体身份，核对实际当前对象和图集引用。相同顶点通道不代表整个 Sprite 序列化布局相同，布局变化仍须验证。
+
 既有原生着色器与[当前完整 Windows 转换](../assets/reference/current-cached-shader-payloads-source-manifest.json)一致时，可沿用现有文件；须比较完整程序及 ShaderLab 声明，并核对转换所用的源对象引用。依赖素材仍按各自来源清单维护。
 
 带本地加载别名的着色器按[显式对象绑定](../assets/reference/current-mapped-shaders-source-manifest.json)关联官方对象，保留历史输出及生成器名称映射作为凭据；不能仅按文件名猜测来源或重建整个模块。

@@ -57,7 +57,9 @@ def prepare(work, staged, reuse=False):
         fields = next(iter(documents(asset.read_bytes()).values()))['Texture2D']
         expected.append(dict(path=row['path'].removeprefix('unity/'), pixels_sha256=original['pixels_sha256'],
             format=int(fields['m_TextureFormat']), width=int(fields['m_Width']), height=int(fields['m_Height']),
-            readable=bool(int(fields['m_IsReadable'])), mips=original['mips'],
+            readable=bool(int(fields['m_IsReadable'])), mips=[dict(level=mip['level'], width=mip['width'], height=mip['height'],
+                rgba_size=mip['rgba_size'] if 'rgba_size' in mip else mip['native_size'],
+                rgba_sha256=mip['rgba_sha256'] if 'rgba_sha256' in mip else mip['native_sha256']) for mip in original['mips']],
             settings={key: float(value) if key == 'm_MipBias' else int(value)
                 for key, value in fields['m_TextureSettings'].items() if key != 'serializedVersion'}))
     fixture = dict(sprites=[r['expected'] for r in plan['sprites']], textures=expected)

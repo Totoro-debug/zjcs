@@ -11,6 +11,7 @@ from pathlib import Path
 import re
 import subprocess
 import struct
+import traceback
 import uuid
 
 import yaml
@@ -101,7 +102,7 @@ def texture_equivalent(before, after):
     return canonical(old) == canonical(new)
 
 
-def stage(selection, history, texture_paths, work, *, allow_png_container_change=False):
+def stage(selection, history, texture_paths, work, *, allow_png_container_change=False, allow_sprite_format_change=False):
     generator_sha256 = sha(Path(__file__).read_bytes())
     work = work.resolve()
     assert work.is_relative_to((ROOT / 'output/validation').resolve()) and work.is_dir()
@@ -269,14 +270,20 @@ def stage(selection, history, texture_paths, work, *, allow_png_container_change
                         comparison_old[key] = data[key]
                 if 'm_AtlasRD' in old and 'm_AtlasRD' not in data:
                     atlas = old['m_AtlasRD']
-                    assert not atlas['texture']['fileID'] and not atlas['alphaTexture']['fileID']
-                    assert not atlas['m_SubMeshes'] and int(atlas['m_VertexData']['m_VertexCount']) == 0
-                    data['m_AtlasRD'] = typed_editor_defaults(atlas)
-                    comparison_old['m_AtlasRD'] = data['m_AtlasRD']
+                    if target.get('source_identity') and atlas == old['m_RD']:
+                        data['m_AtlasRD'] = deepcopy(data['m_RD'])
+                    else:
+                        assert not atlas['texture']['fileID'] and not atlas['alphaTexture']['fileID']
+                        assert not atlas['m_SubMeshes'] and int(atlas['m_VertexData']['m_VertexCount']) == 0
+                        data['m_AtlasRD'] = typed_editor_defaults(atlas)
+                        comparison_old['m_AtlasRD'] = data['m_AtlasRD']
                 raw = ('%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &' + str(target['file_id']) + '\n'
                     + yaml.dump(dict(Sprite=data), Dumper=Dumper, sort_keys=False, allow_unicode=True, width=1000000)).encode()
                 if serialization_format(previous) != serialization_format(raw) or vertex_format(old) != vertex_format(data):
-                    raise ValueError('Sprite serialization or vertex attribute format changes; module validation required')
+                    if not allow_sprite_format_change:
+                        raise ValueError('Sprite serialization or vertex attribute format changes; module validation required')
+                    target['validation_required'] = True
+                    target['sprite_format_changed'] = True
                 try:
                     same_native_fields(data, comparison_old)
                     raw = previous
@@ -289,7 +296,8 @@ def stage(selection, history, texture_paths, work, *, allow_png_container_change
                     object_sha256=sha(obj.get_raw_data()), render_key=target['render_key'],
                     local_file_id=target['file_id'], historical=target['historical'],
                     validation_required=target.get('validation_required', False),
-                    format='Identical Sprite serialization and native vertex attribute layout; direct replacement')
+                    format='Changed Sprite serialization/vertex attribute layout; runtime validation required' if target.get('sprite_format_changed')
+                        else 'Identical Sprite serialization and native vertex attribute layout; direct replacement')
 
         images = Images()
         sprite_records = []
@@ -313,16 +321,33 @@ def stage(selection, history, texture_paths, work, *, allow_png_container_change
             choices = row['current']
             assert len(choices) == 1
             current = choices[0]
-            assert data['m_Name'] == current['name'] and render_key == current['render_key']
-            assert int(data['m_RenderDataKey'][render_key]) == current['render_local_id']
+            identity = row.get('source_identity')
+            if identity:
+                original = pointer(read(ROOT / identity['receipt']), identity['pointer'])
+                assert original == identity['record']
+                original_source = original.get('source', original)
+                assert original_source['bundle'] == current['source']['bundle']
+                assert original_source['path_id'] == current['path_id']
+                original_hash = original[identity['hash_field']]
+                assert data['m_Name'] == current['name'] or data['m_Name'] == 'Sprite_' + original_hash[:16]
+            else:
+                assert data['m_Name'] == current['name'] and render_key == current['render_key']
+                assert int(data['m_RenderDataKey'][render_key]) == current['render_local_id']
             images.target = dict(path=path, raw=raw, data=data, guid=guid(meta), file_id=document['__id__'],
-                render_key=render_key, historical=prior['historical'], meta_sha256=sha(meta))
+                render_key=current['render_key'], historical=prior['historical'], meta_sha256=sha(meta), source_identity=identity)
             try:
                 apk.load(canonical_bundle_name(apk.cabs[current['cab']], apk.index))
                 obj = apk.env.get_cab(current['cab']).objects[int(current['path_id'])]
                 assert obj.type.name == 'Sprite' and sha(obj.get_raw_data()) == current['object_sha256']
+                actual = obj.read_typetree(check_read=True)
+                native_key, native_local_id = actual['m_RenderDataKey']
+                assert ''.join(f"{native_key['data[' + str(i) + ']']:08x}"[::-1] for i in range(4)) == current['render_key']
+                assert actual['m_Name'] == current['name'] and native_local_id == current['render_local_id']
                 images.sprites.clear()
                 record = images.sprite(obj)
+                if identity:
+                    record['source_identity'] = identity
+                    record['previous_render_key'] = render_key
                 # Atlas native bytes contain binary fields; texture and atlas
                 # pointers are resolved by the converter, not dependency ordinals.
                 if record.get('atlas'):
@@ -332,7 +357,9 @@ def stage(selection, history, texture_paths, work, *, allow_png_container_change
                 sprite_records.append(record)
             except (ValueError, AssertionError, KeyError) as error:
                 images.outputs.pop(ROOT / path, None)
-                pending.append(dict(path=path, reason=str(error), source=current))
+                location = traceback.extract_tb(error.__traceback__)[-1]
+                pending.append(dict(path=path, reason=type(error).__name__ + ': ' + str(error),
+                    location=dict(file=Path(location.filename).name, line=location.lineno), source=current))
             if ordinal % 100 == 0:
                 print('Staged existing Sprites:', ordinal, '/', len(selected['selected']), 'accepted', len(sprite_records), 'pending', len(pending), flush=True)
             if len(apk.loaded) > 100:
@@ -371,7 +398,7 @@ def stage(selection, history, texture_paths, work, *, allow_png_container_change
         inputs=inputs, outputs=outputs, sprites=sprite_records, textures=retained_textures, pending=pending,
         validation=dict(required=any(r.get('validation_required') for r in sprite_records),
             status='pending' if any(r.get('validation_required') for r in sprite_records) else 'not-required'),
-        operation='Existing, historically recorded Sprites only. Match native name and complete render-data key, preferring current online objects; follow actual current atlas/texture pointers and reuse verified complete mip conversions. Preserve Sprite paths, GUIDs, local IDs, serialization and vertex attribute layouts. Only actual missing dependencies of accepted existing Sprites are added. Existing shared textures are not overwritten. Same formats require no runtime validation. Explicitly staged PNG container changes retain independent expected geometry and require successful runtime validation before installation. Other unresolved dependencies remain pending. No unused resources are converted.')
+        operation='Existing, historically recorded Sprites only. Match native name and complete render-data key, preferring current online objects; follow actual current atlas/texture pointers and reuse verified complete mip conversions. Preserve Sprite paths, GUIDs and local IDs. Keep serialization and vertex attribute layouts for direct replacements; explicitly staged layout changes require successful runtime validation before installation. Only actual missing dependencies of accepted existing Sprites are added. Existing shared textures are not overwritten. Same formats require no runtime validation. Explicitly staged PNG container changes retain independent expected geometry and require successful runtime validation before installation. Other unresolved dependencies remain pending. No unused resources are converted.')
     (work / 'sprite-plan.json').write_bytes((json.dumps(plan, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
     print('Staged', len(sprite_records), 'existing Sprites,', len(retained_textures), 'texture bindings; pending', len(pending), flush=True)
 
@@ -412,6 +439,7 @@ if __name__ == '__main__':
     parser.add_argument('--work', required=True, type=Path)
     parser.add_argument('--install', type=Path)
     parser.add_argument('--allow-png-container-change', action='store_true', help='Stage actual current native dependencies; runtime validation is mandatory before installation')
+    parser.add_argument('--allow-sprite-format-change', action='store_true', help='Stage changed Sprite layouts; runtime validation is mandatory before installation')
     args = parser.parse_args()
     install(args.work.resolve(), args.install.resolve()) if args.install else stage(args.selection, args.history, args.texture_paths, args.work,
-        allow_png_container_change=args.allow_png_container_change)
+        allow_png_container_change=args.allow_png_container_change, allow_sprite_format_change=args.allow_sprite_format_change)

@@ -64,6 +64,8 @@
 
 [队伍目标 Sprite 载体](official-map/current-map12-target-sprite-carriers-source-manifest.json)保留与历史生成凭据一致的载荷和元数据；其当前原生 Sprite 对象与完整逻辑图片均须相同。Unity 生成载体的空渲染标识不能用于猜测官方对象，变化项另行处理。
 
+[生成别名 Sprite 的当前替换](current-aliased-sprites-source-manifest.json)沿历史生成记录恢复时间轴、元素反馈、结算、布阵、召唤头像和地图图片的原生对象身份，分别保存旧载体与当前渲染标识。序列化布局或纹理容器变化须经实际 Unity 导入、几何、完整 GPU mip 和渲染检查，不能因 YAML 同为 Sprite 就当作相同格式。
+
 [既有 PNG 精灵的当前绑定](current-png-sprites-source-manifest.json)覆盖清单输出中的山之国、幻兽技能、幻想阶梯及创角试炼界面图片。尺寸、颜色通道、GUID 和导入设置保持既有格式；相同像素保留原 PNG 字节。待处理条目不属于此绑定的替换范围。
 
 [既有 PNG 纹理的补充绑定](current-png-textures-source-manifest.json)按原对象编号覆盖清单中的 Texture2D 图片，沿用既有 PNG 通道、尺寸与导入设置。
