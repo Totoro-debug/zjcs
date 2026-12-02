@@ -55,6 +55,8 @@ APK 内置资源与在线更新资源分别使用对应的程序集解析；在�
 
 材质依赖重排时按[实际引用与完整纹理内容](../assets/reference/current-material-dependency-aliases-source-manifest.json)恢复本地别名，复用已安装的当前着色器。依赖对象编号相同不足以证明引用正确；保留的纹理须匹配完整 mip 数据或完整 PNG 单层像素及采样设置，嵌入对象另行绑定。
 
+材质的 PNG 依赖改用原生纹理保留官方多层 mip 时，按[容器变化验证](../assets/reference/current-material-mip-validation-source-manifest.json)检查完整 GPU mip 数据、采样参数、当前材质渲染和实际原生粒子生命周期；验证用发射时点须来自原生延迟、寿命及实际观测，捕获期间暂停模拟。该验证范围不代表完整界面流程。
+
 已有独立网格的完整原生字段与当前官方对象一致时，可按[网格载荷绑定](../assets/reference/current-existing-mesh-payloads-source-manifest.json)沿用原文件；完整字段比较包含二进制缓冲与浮点精度，并排除非空引用及外部流。载荷一致不等于消费者预制体或生成网格也已迁移。
 
 网格格式比较包含顶点属性、通道偏移和步长；YAML 字段布局相同仍可能存在顶点格式变化。此类替换按[陷阱网格来源与验证](../assets/reference/battle-animation/current-grid-trap-mesh-source-manifest.json)核对实际 Unity 导入及受影响的演出、渲染与回收。

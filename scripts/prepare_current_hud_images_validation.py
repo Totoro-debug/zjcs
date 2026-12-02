@@ -12,8 +12,9 @@ from prepare_current_round_ui_validation import stage
 
 def copy_asset_closure(project, pending, staged=None):
     staged = staged or {}
+    roots = [name for name in ('unity/Assets','unity/Packages','unity/Library/PackageCache') if (ROOT/name).is_dir()]
     metas = subprocess.check_output(['rg','--no-heading','--with-filename',r'^guid: [a-f0-9]{32}\r?$',
-        'unity/Assets','unity/Packages','unity/Library/PackageCache','-g','*.meta'],cwd=ROOT,text=True,encoding='utf-8').splitlines()
+        *roots,'-g','*.meta'],cwd=ROOT,text=True,encoding='utf-8').splitlines()
     index = {}
     for row in metas:
         name,key = row.rsplit(':guid: ',1)

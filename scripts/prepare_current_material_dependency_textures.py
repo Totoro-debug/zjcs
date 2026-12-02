@@ -32,7 +32,7 @@ def prepare(work, selection, destination):
     inputs, documents = {}, {}
 
     def read(path):
-        assert path not in dirty, path
+        assert path not in dirty or path == Path(__file__).relative_to(ROOT).as_posix(), path
         raw = (ROOT / path).read_bytes()
         inputs[path] = sha(raw)
         return raw
@@ -101,6 +101,13 @@ def prepare(work, selection, destination):
             texture_meta = ('fileFormatVersion: 2\nguid: ' + guid + '\nNativeFormatImporter:\n  externalObjects: {}\n  mainObjectFileID: 2800000\n  userData: \n  assetBundleName: \n  assetBundleVariant: \n').encode()
             consumer = dict(path=mat_path, field=row['field'], source=apk.provenance(obj),
                 previous_pointer=material(raw)['m_SavedProperties']['m_TexEnvs'][property_name]['m_Texture'])
+            if row.get('previous_png'):
+                png = row['previous_png']
+                assert png.endswith('.png') and (ROOT / png).is_file()
+                png_meta = read(png + '.meta')
+                assert re.search(rb'(?m)^guid: ([a-f0-9]{32})', png_meta)[1].decode() == consumer['previous_pointer']['guid']
+                read(png)
+                consumer['previous_png'] = png
             if path in outputs:
                 assert prepared[path] == (payload, texture_meta) and outputs[path]['source'] == origin
                 outputs[path]['consumers'].append(consumer)
@@ -121,7 +128,8 @@ def prepare(work, selection, destination):
     collision = subprocess.run(['rg', '-l', '--glob', '*.meta', pattern, 'unity/Assets'], cwd=ROOT, stdout=subprocess.PIPE)
     assert collision.returncode == 1, collision.stdout.decode('utf-8')
     result = dict(format=1, manifest=source.version, apk_sha256=source.apk_sha256, inputs=inputs, outputs=list(outputs.values()),
-        operation='Install only missing texture dependencies actually referenced by the selected existing native Materials. Preserve the existing high-resolution summon texture and Unity built-in resources; install the distinct current placeholder and complete particle mip chain in the established native Texture2D format. No unused texture selection or conversion; current Material references are installed separately.')
+        validation_required=any('previous_png' in c for row in outputs.values() for c in row['consumers']),
+        operation='Install only missing texture dependencies actually referenced by the selected existing native Materials, retaining complete official mip chains in the established native Texture2D format. Existing other texture consumers keep their source files. PNG-to-native container changes require a separate import/GPU/consumer validation receipt before completion. No unused texture selection or conversion; current Material references are installed separately.')
     for path, (payload, meta) in prepared.items():
         assert not (ROOT / path).exists() and not (ROOT / (path + '.meta')).exists()
         (ROOT / path).write_bytes(payload)

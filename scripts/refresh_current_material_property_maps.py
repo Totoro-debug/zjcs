@@ -117,7 +117,7 @@ def material_format(raw):
     return (value['serializedVersion'], value['m_SavedProperties'].get('serializedVersion'), shape(value))
 
 
-def stage(work, selection_path=None):
+def stage(work, selection_path=None, dependency_receipts=()):
     work = work.resolve()
     assert work.is_relative_to((ROOT / 'output/validation').resolve()) and work.is_dir()
     source = OfficialSource()
@@ -125,9 +125,11 @@ def stage(work, selection_path=None):
     history = {r['path']: r for r in json.loads((work / 'existing-material-history-selection.json').read_bytes())['selected']}
     dirty = set(subprocess.check_output(['git', 'diff', 'HEAD', '--name-only', '-z'], cwd=ROOT).decode().split('\0'))
     inputs, docs, checked, dependency_classes, raw_cache = {}, {}, {}, {}, {}
+    owned_receipts = {path.resolve().relative_to(ROOT).as_posix() for path in dependency_receipts}
+    assert all(path.startswith('assets/reference/') and path.endswith('-source-manifest.json') for path in owned_receipts)
 
     def read(name):
-        assert name not in dirty, ('Concurrent source edit', name)
+        assert name not in dirty or name in owned_receipts, ('Concurrent source edit', name)
         if name in raw_cache:
             return raw_cache[name]
         raw = (ROOT / name).read_bytes()
@@ -218,6 +220,7 @@ def stage(work, selection_path=None):
     bank = {}
     receipts = [p for p in subprocess.check_output(['git', 'ls-files', '-z', 'assets/reference']).decode().split('\0')
         if p.endswith('source-manifest.json') and '/current-' in p and p not in dirty]
+    receipts = sorted(set(receipts) | owned_receipts)
     for name in receipts:
         raw = (ROOT / name).read_bytes()
         try:
@@ -444,5 +447,6 @@ if __name__ == '__main__':
     parser.add_argument('--work', required=True, type=Path)
     parser.add_argument('--install', type=Path)
     parser.add_argument('--selection', type=Path, help='JSON array of existing material/current-object selections')
+    parser.add_argument('--dependency-receipt', action='append', type=Path, default=[], help='Explicit current dependency receipt prepared by this resource transaction')
     args = parser.parse_args()
-    install(args.work, args.install) if args.install else stage(args.work, args.selection)
+    install(args.work, args.install) if args.install else stage(args.work, args.selection, args.dependency_receipt)
