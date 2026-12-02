@@ -13,8 +13,13 @@ namespace Zjcs.Editor
 {
     public static partial class OfficialMap11PlayModeAcceptance
     {
-        public static void RunUiBackground()
+        public static void RunUiBackground() => RunUiBackground(false);
+
+        public static void RunMiniMapTabsBackground() => RunUiBackground(true);
+
+        private static void RunUiBackground(bool miniMapOnly)
         {
+            SessionState.SetBool(Key + ".miniMapOnly", miniMapOnly);
             SessionState.SetBool(Key + ".ui", true);
             SessionState.SetBool(Key + ".background", true);
             try { RunCore(); }
@@ -41,25 +46,14 @@ namespace Zjcs.Editor
             yield return null;
         }
 
-        private static IEnumerator VerifyUiPresentation()
+        private static IEnumerator VerifyMiniMapTabsAndFilters()
         {
-            yield return new WaitForSecondsRealtime(1);
-            OfficialWorldUiRenderer renderer = Field<OfficialWorldUiRenderer>("ui");
-            GameObject hud = renderer.Find("WorldCanvas", "/WorldCanvas");
-            Rect hudRect = ScreenRect(hud);
-            Transform inlineFunctions = hud.transform.Find("Content/Content/WorldPanel/Anim/Right/FunctionEntryGroup/FunctionEntryFunc/Content/Panel");
-            Require(Mathf.Approximately(inlineFunctions.localScale.x, 0) && Mathf.Approximately(inlineFunctions.localScale.y, 0),
-                "Original folded Animator pose hides the unused inline panel");
-            yield return CaptureUiFrame("ui-hud");
-            string result = "HUD rect=" + hudRect + "; scale=" + hud.transform.lossyScale;
-            Debug.Log("Map11 UI geometry: " + result);
-            Require(hudRect.width >= Screen.width * .99f && hudRect.height >= Screen.height * .99f,
-                "Official WorldCanvas must cover the viewport: " + result);
             Invoke("ToggleExpandedMinimap");
             yield return new WaitForSecondsRealtime(.5f);
             Require(Field<GameObject>("fullMiniMapPanel") != null, "Official full minimap prefab opens");
             var tabs = Field<IDictionary>("nativeMiniMapTabs");
             Require(tabs.Count == 1 && tabs.Contains(11) && !tabs.Contains(10), "Unvisited maps have no native tab");
+            VerifyMiniMapGeometryLayers("currentMiniMapGeometry");
             yield return CaptureUiFrame("ui-minimap-full");
             Invoke("SetMiniMapFilterExpanded", true);
             yield return null;
@@ -95,6 +89,7 @@ namespace Zjcs.Editor
             Require(Field<int>("fullMiniMapClassId") == 10 && Field<GameObject>("browsedMiniMapGeometry").activeInHierarchy
                 && !Field<GameObject>("currentMiniMapGeometry").activeSelf && !Field<GameObject>("nativeMiniMapCharacter").activeSelf,
                 "Native tab switches geometry and hides current-map character");
+            VerifyMiniMapGeometryLayers("browsedMiniMapGeometry");
             Require(Field<GameObject>("avatar").transform.position == avatarPosition && progress.Save.World.Maps.Count == mapCount,
                 "Browsing never teleports the character or adds map records");
             Capture("ui-minimap-map10");
@@ -109,6 +104,41 @@ namespace Zjcs.Editor
             yield return null;
             Require(Field<GameObject>("browsedMiniMapGeometry") == null && Field<GameObject>("currentMiniMapGeometry").activeSelf
                 && Field<GameObject>("nativeMiniMapCharacter").activeSelf, "Closing another map restores the circular map scene");
+        }
+
+        private static void VerifyMiniMapGeometryLayers(string geometryField)
+        {
+            var geometry = Field<GameObject>(geometryField);
+            var renderers = geometry.GetComponentsInChildren<Renderer>();
+            int cullingMask = Field<Camera>("fullMiniMapCamera").cullingMask;
+            Require(renderers.Length > 0 && renderers.All(renderer => (cullingMask & (1 << renderer.gameObject.layer)) != 0),
+                "All mounted minimap geometry must be visible to the minimap camera");
+        }
+
+        private static IEnumerator VerifyUiPresentation()
+        {
+            if (SessionState.GetBool(Key + ".miniMapOnly", false))
+            {
+                yield return new WaitForSecondsRealtime(1);
+                yield return VerifyMiniMapTabsAndFilters();
+                Debug.Log("Map11 minimap tab switching and filter persistence passed.");
+                FinishUiValidation();
+                yield break;
+            }
+
+            yield return new WaitForSecondsRealtime(1);
+            OfficialWorldUiRenderer renderer = Field<OfficialWorldUiRenderer>("ui");
+            GameObject hud = renderer.Find("WorldCanvas", "/WorldCanvas");
+            Rect hudRect = ScreenRect(hud);
+            Transform inlineFunctions = hud.transform.Find("Content/Content/WorldPanel/Anim/Right/FunctionEntryGroup/FunctionEntryFunc/Content/Panel");
+            Require(Mathf.Approximately(inlineFunctions.localScale.x, 0) && Mathf.Approximately(inlineFunctions.localScale.y, 0),
+                "Original folded Animator pose hides the unused inline panel");
+            yield return CaptureUiFrame("ui-hud");
+            string result = "HUD rect=" + hudRect + "; scale=" + hud.transform.lossyScale;
+            Debug.Log("Map11 UI geometry: " + result);
+            Require(hudRect.width >= Screen.width * .99f && hudRect.height >= Screen.height * .99f,
+                "Official WorldCanvas must cover the viewport: " + result);
+            yield return VerifyMiniMapTabsAndFilters();
             // Supply isolated region access to exercise the original exit mark's
             // three stage states without completing or opening the next map.
             var points = Field<IDictionary>("regionPoints");
@@ -186,6 +216,11 @@ namespace Zjcs.Editor
             Require(!rightMask.enabled, "Original disabled right-portrait mask must remain disabled");
             yield return CaptureUiFrame("ui-dialogue-two-speakers");
             Debug.Log("Map11 UI presentation validation passed. Scripted callbacks and rendered frames; no native input. Output: " + Root);
+            FinishUiValidation();
+        }
+
+        private static void FinishUiValidation()
+        {
             Invoke("DisposeRuntime");
             SessionState.SetInt(Key + ".result", 0);
             EditorApplication.isPlaying = false;

@@ -60,7 +60,7 @@ namespace Zjcs.Presentation.World
                 throw new InvalidDataException("Official minimap catalog is malformed for map " + expectedMapClassId + ".");
             TextAsset geometry = Resources.Load<TextAsset>(catalog.geometryResource);
             if (geometry == null) throw new InvalidDataException("Official Map10 minimap geometry is missing: " + catalog.geometryResource);
-            generatedRoot = new GameObject("Official Map10 minimap geometry").transform;
+            generatedRoot = new GameObject("Official Map10 minimap geometry") { layer = gameObject.layer }.transform;
             generatedRoot.SetParent(transform, false);
             try
             {
@@ -129,7 +129,7 @@ namespace Zjcs.Presentation.World
                 material.mainTexture = texture;
                 material.renderQueue = (int)RenderQueue.Transparent;
                 generatedMaterials.Add(material);
-                var batch = new GameObject("Minimap " + BatchCount.ToString("D2"));
+                var batch = new GameObject("Minimap " + BatchCount.ToString("D2")) { layer = generatedRoot.gameObject.layer };
                 batch.transform.SetParent(generatedRoot, false);
                 batch.AddComponent<MeshFilter>().sharedMesh = mesh;
                 MeshRenderer renderer = batch.AddComponent<MeshRenderer>();

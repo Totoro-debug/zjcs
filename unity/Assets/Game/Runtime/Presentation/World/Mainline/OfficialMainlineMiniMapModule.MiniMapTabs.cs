@@ -15,6 +15,7 @@ namespace Zjcs.Presentation.World
             private int fullMiniMapClassId;
             private GameObject currentMiniMapGeometry, browsedMiniMapGeometry;
             private Action<float> fullMiniMapZoom;
+            private Bounds currentMiniMapBounds;
             private readonly Dictionary<int, GameObject> nativeMiniMapTabs = new Dictionary<int, GameObject>();
             private OfficialMap11MiniMapSettings FullMiniMapSettings => miniMapUiData.minimapTabs
                 .Single(value => value.mapClassId == (fullMiniMapClassId > 0 ? fullMiniMapClassId : host.mapClassId)).settings;
@@ -25,7 +26,7 @@ namespace Zjcs.Presentation.World
             private void InitializeNativeMiniMapTabs()
             {
                 nativeMiniMapTabs.Clear();
-                currentMiniMapGeometry = minimapCamera.transform.parent.GetComponentInChildren<OfficialMap10MiniMapView>(true).gameObject;
+                currentMiniMapBounds = ReadGeometryBounds(currentMiniMapGeometry, host.mapClassId);
                 var source = miniMapUiData.components.Single(value => value.panel == "MiniMapFullScreenPanel"
                     && value.type == "MiniMapSwitchTabItem");
                 Transform template = FullMiniMapObject(source.path);
@@ -57,30 +58,29 @@ namespace Zjcs.Presentation.World
             private void SwitchNativeFullMiniMap(int id)
             {
                 if (fullMiniMapPanel == null || !nativeMiniMapTabs.ContainsKey(id)) return;
-                if (browsedMiniMapGeometry != null)
-                {
-                    browsedMiniMapGeometry.SetActive(false);
-                    Destroy(browsedMiniMapGeometry);
-                    browsedMiniMapGeometry = null;
-                }
-                fullMiniMapClassId = id;
                 bool current = id == host.mapClassId;
+                GameObject incoming = null;
+                Bounds bounds;
+                try
+                {
+                    bounds = currentMiniMapBounds;
+                    if (!current)
+                    {
+                        var assets = OfficialWorldMapAssetCatalog.LoadDefault().LoadMap(id);
+                        incoming = MountGeometry(assets.MiniMapPrefab, minimapCamera.transform.parent, id);
+                        bounds = ReadGeometryBounds(incoming, id);
+                    }
+                }
+                catch
+                {
+                    ReleaseBrowsedGeometry(incoming);
+                    throw;
+                }
+                ReleaseBrowsedGeometry(browsedMiniMapGeometry);
+                browsedMiniMapGeometry = incoming;
+                fullMiniMapClassId = id;
                 currentMiniMapGeometry.SetActive(current);
                 nativeMiniMapCharacter.SetActive(current);
-                GameObject geometry = currentMiniMapGeometry;
-                if (!current)
-                {
-                    var assets = OfficialWorldMapAssetCatalog.LoadDefault().LoadMap(id);
-                    browsedMiniMapGeometry = Instantiate(assets.MiniMapPrefab, minimapCamera.transform.parent, false);
-                    browsedMiniMapGeometry.name = "NativeMiniMap_Browse_" + id;
-                    browsedMiniMapGeometry.SetActive(true);
-                    SetLayerRecursively(browsedMiniMapGeometry, 30);
-                    geometry = browsedMiniMapGeometry;
-                }
-                var renderers = geometry.GetComponentsInChildren<Renderer>();
-                if (renderers.Length == 0) throw new InvalidDataException("Official minimap geometry has no renderers: " + id);
-                Bounds bounds = renderers[0].bounds;
-                foreach (var renderer in renderers.Skip(1)) bounds.Encapsulate(renderer.bounds);
                 bounds.Expand(FullMiniMapSettings.BoundExtendSize * 2f);
                 fullMiniMapInput.Data.BorderBounds = bounds;
                 var camera = FullMiniMapSettings.CameraControllerSetting;
@@ -103,13 +103,25 @@ namespace Zjcs.Presentation.World
                 RefreshNativeMiniMapMarks();
             }
 
+            private static Bounds ReadGeometryBounds(GameObject geometry, int mapId)
+            {
+                var renderers = geometry.GetComponentsInChildren<Renderer>();
+                if (renderers.Length == 0) throw new InvalidDataException("Official minimap geometry has no renderers: " + mapId);
+                Bounds bounds = renderers[0].bounds;
+                foreach (var renderer in renderers.Skip(1)) bounds.Encapsulate(renderer.bounds);
+                return bounds;
+            }
+
+            private static void ReleaseBrowsedGeometry(GameObject geometry)
+            {
+                if (geometry == null) return;
+                geometry.SetActive(false);
+                Destroy(geometry);
+            }
+
             private void RestoreCurrentNativeMiniMap()
             {
-                if (browsedMiniMapGeometry != null)
-                {
-                    browsedMiniMapGeometry.SetActive(false);
-                    Destroy(browsedMiniMapGeometry);
-                }
+                ReleaseBrowsedGeometry(browsedMiniMapGeometry);
                 browsedMiniMapGeometry = null;
                 if (currentMiniMapGeometry != null) currentMiniMapGeometry.SetActive(true);
                 if (nativeMiniMapCharacter != null) nativeMiniMapCharacter.SetActive(true);

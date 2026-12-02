@@ -34,20 +34,14 @@ namespace Zjcs.Presentation.World
                 // adapter has not yet bound its separate minimap geometry.
                 if (prefab == null && !host.MapProfile.RequiresMiniMapPrefab) return;
                 if (prefab == null) throw new InvalidOperationException("Official Map" + host.mapClassId + " minimap prefab is missing.");
-                var viewRoot = new GameObject("Map10MinimapCameraRoot");
+                var viewRoot = new GameObject("Map" + host.mapClassId + "MinimapCameraRoot");
                 viewRoot.transform.SetParent(host.transform, false);
                 viewRoot.SetActive(false);
-                GameObject map = Instantiate(prefab, viewRoot.transform, false);
-                map.name = "NativeMiniMap_10";
-                SetLayerRecursively(map, 30);
                 if (host.MapProfile.HasNativeUi)
-                {
-                    LocalMiniMapDataSource offlineData = MainlineMapMiniMapSnapshots.CreateOfflineDataSource(
+                    offlineData = MainlineMapMiniMapSnapshots.CreateOfflineDataSource(
                         OfficialWorldMapAssetCatalog.LoadDefault(),
                         new ProfileSlotCatalog(host.persistentDataPath), host.slotId);
-                    foreach (OfflineMiniMap offline in map.GetComponentsInChildren<OfflineMiniMap>(true))
-                        offline.DataSource = offlineData;
-                }
+                currentMiniMapGeometry = MountGeometry(prefab, viewRoot.transform, host.mapClassId);
                 minimapTexture = new RenderTexture(256, 256, host.MapProfile.HasNativeUi ? 0 : 16, RenderTextureFormat.ARGB32)
                 {
                     name = "Map10OfficialMinimap",
@@ -85,6 +79,34 @@ namespace Zjcs.Presentation.World
                 rect.anchoredPosition = new Vector2(-18f, -20f);
                 rect.sizeDelta = new Vector2(156f, 156f);
                 viewRoot.SetActive(true);
+            }
+
+            private LocalMiniMapDataSource offlineData;
+
+            private GameObject MountGeometry(GameObject prefab, Transform parent, int mapId)
+            {
+                var owner = new GameObject("NativeMiniMap_" + mapId);
+                owner.SetActive(false);
+                owner.transform.SetParent(parent, false);
+                try
+                {
+                    GameObject geometry = Instantiate(prefab, owner.transform, false);
+                    foreach (OfflineMiniMap offline in geometry.GetComponentsInChildren<OfflineMiniMap>(true))
+                    {
+                        if (offlineData == null)
+                            throw new InvalidOperationException("Map " + mapId + " requires an offline minimap data source.");
+                        offline.DataSource = offlineData;
+                    }
+                    SetLayerRecursively(owner, 30);
+                    geometry.SetActive(true);
+                    owner.SetActive(true);
+                    return owner;
+                }
+                catch
+                {
+                    Destroy(owner);
+                    throw;
+                }
             }
 
             public void ToggleExpandedMinimap()
