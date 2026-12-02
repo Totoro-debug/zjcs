@@ -74,6 +74,8 @@
 
 [既有 PNG 纹理的补充绑定](current-png-textures-source-manifest.json)按原对象编号覆盖清单中的 Texture2D 图片，沿用既有 PNG 通道、尺寸与导入设置。
 
+[山之国怪物头像](official-map/current-map12-monster-portraits-source-manifest.json)按已有 IconId、历史安装哈希及原生 Sprite 编号核对最新 APK 中保留的完整像素；相同内容继续沿用既有 PNG、元数据和目录引用，不将历史 APK 身份改写成当前来源。
+
 [既有界面 PNG 的补充绑定](current-ui-png-images-source-manifest.json)覆盖清单中的原始路径式图片记录；配套目录中的 PNG 哈希及相关字段由[图片配置绑定](current-png-bindings-source-manifest.json)维护，保留既有表结构和模块中不属于图片替换的字段。
 
 [其他既有 PNG 的当前绑定](current-remaining-pngs-source-manifest.json)同时保留历史输出哈希与实际安装载荷哈希；历史哈希不同的已提交图片作为独立输入快照，不改写原来源凭据。对应目录的同步见[补充图片配置绑定](current-remaining-png-bindings-source-manifest.json)。

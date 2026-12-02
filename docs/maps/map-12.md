@@ -18,6 +18,8 @@
 
 既有界面图片的补充来源见[界面 PNG 绑定](../../assets/reference/current-ui-png-images-source-manifest.json)，源目录和运行目录中的图片哈希、边框按[配套配置绑定](../../assets/reference/current-png-bindings-source-manifest.json)同步。
 
+既有怪物头像按[当前头像来源](../../assets/reference/official-map/current-map12-monster-portraits-source-manifest.json)沿官方 IconId 与原生对象编号绑定，保留相同像素的 PNG、元数据及已有目录引用；不扩展头像选择范围。
+
 既有共用 NPC 骨骼、图集文本和本地数据包采用[当前 NPC 数据来源](../../assets/reference/official-map/current-shared-npc-skeleton-data-source-manifest.json)，保留原数据包格式、GUID 和加载路径。分段动画按当前字符串表解码，仅转换已有选择范围；渲染器与预制体绑定继续保留各自来源身份。
 
 既有邀请界面动画、控制器和覆盖控制器按[当前动画来源](../../assets/reference/official-map/current-map12-invite-animation-source-manifest.json)同步；保留原序列化格式、GUID、路径及依赖绑定，仅替换内容变化的已有片段。

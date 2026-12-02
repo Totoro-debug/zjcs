@@ -42,6 +42,11 @@ def sprite_records(value, label=''):
                 output = output.get('path', '')
             if isinstance(output, str) and output.endswith('.png'):
                 yield output, value
+            elif isinstance(value.get('iconId'), int):
+                # The portrait generator records the official icon identity
+                # separately from its G_<IconId>.png installed output.
+                name = 'G_' + str(value['iconId'])
+                yield name + '.png', dict(value, name=name)
         for key, child in value.items():
             if isinstance(child, (dict, list)):
                 yield from sprite_records(child, key)
@@ -50,7 +55,7 @@ def sprite_records(value, label=''):
             yield from sprite_records(child, label)
 
 
-def replace(work, destination, selected, *, accept_committed_inputs=False):
+def replace(work, destination, selected, *, accept_committed_inputs=False, current_union=False, receipt_paths=None):
     work = work.resolve()
     if work == validation_root() or not work.is_relative_to(validation_root()):
         raise ValueError('Use an isolated validation directory')
@@ -59,9 +64,17 @@ def replace(work, destination, selected, *, accept_committed_inputs=False):
     work.mkdir(parents=True, exist_ok=True)
     source = OfficialSource()
     names = subprocess.check_output(['rg', '--files', 'assets/reference', 'unity/Assets/Official', '-g', '*source-manifest.json'], cwd=ROOT).decode('utf8').splitlines()
+    if receipt_paths is not None:
+        allowed = {p.resolve().relative_to(ROOT).as_posix() for p in receipt_paths}
+        names = [name for name in names if Path(name).as_posix() in allowed]
+        if {Path(name).as_posix() for name in names} != allowed:
+            raise ValueError('Selected source receipt is absent')
+    dirty = set(subprocess.check_output(['git', 'diff', 'HEAD', '--name-only', '-z'], cwd=ROOT).decode('utf8').split('\0'))
     documents, known = {}, {}
     for name in names:
         path = ROOT / name
+        if path.relative_to(ROOT).as_posix() in dirty:
+            continue
         raw = path.read_bytes()
         try:
             document = json.loads(raw)
@@ -73,10 +86,17 @@ def replace(work, destination, selected, *, accept_committed_inputs=False):
         for target, digest in output_records(document.get('outputs', {})):
             if target in selected:
                 known.setdefault(target, set()).add(digest)
-    dirty = set(subprocess.check_output(['git', 'diff', 'HEAD', '--name-only', '-z'], cwd=ROOT).decode('utf8').split('\0'))
     tracked = set(subprocess.check_output(['git', 'ls-files', '-z', '--', 'unity/Assets'], cwd=ROOT).decode('utf8').split('\0')) if accept_committed_inputs else set()
     plans, inputs, pending, bundles, images = {}, {}, [], {}, {}
-    with Apk.current() as apk:
+    if current_union:
+        from current_native_apk import CurrentNativeApk
+        reader = CurrentNativeApk(source.prepared_path / 'native-conversion', source.version)
+    else:
+        reader = Apk.current()
+    with reader as apk:
+        if current_union:
+            identity = apk.native_union_identity
+            inputs[identity['path']] = identity['sha256']
         for receipt, (digest, document) in documents.items():
             local = dict(output_records(document.get('outputs', {})))
             for suffix, row in sprite_records(document):
@@ -111,6 +131,9 @@ def replace(work, destination, selected, *, accept_committed_inputs=False):
                     continue
                 original = row['source']
                 bundle, number = original['bundle'], str(original['path_id'])
+                if bundle not in apk.index:
+                    pending.append(dict(path=name, reason='Current image bundle identity requires recovery'))
+                    continue
                 if bundle not in bundles:
                     bundles[bundle] = {str(obj.path_id): obj for obj in apk.objects(bundle)}
                 obj = bundles[bundle].get(number)
@@ -182,8 +205,11 @@ if __name__ == '__main__':
     parser.add_argument('--only-paths', type=Path, required=True)
     parser.add_argument('--accept-committed-inputs', action='store_true',
                         help='Use unchanged committed PNGs as explicit input snapshots when retired output hashes differ')
+    parser.add_argument('--current-union', action='store_true', help='Include retained bundles from the selected latest APK')
+    parser.add_argument('--receipt', type=Path, action='append', help='Restrict historical identity discovery to these receipts')
     args = parser.parse_args()
     selected = json.loads(args.only_paths.read_bytes())
     if not isinstance(selected, list) or not all(isinstance(path, str) for path in selected):
         parser.error('--only-paths must contain a JSON array of paths')
-    replace(args.work, args.activate, set(selected), accept_committed_inputs=args.accept_committed_inputs)
+    replace(args.work, args.activate, set(selected), accept_committed_inputs=args.accept_committed_inputs,
+            current_union=args.current_union, receipt_paths=args.receipt)
