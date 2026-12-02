@@ -10,9 +10,10 @@ from official_apk import ROOT
 from prepare_current_round_ui_validation import stage
 
 
-def copy_asset_closure(project, pending, staged=None):
+def copy_asset_closure(project, pending, staged=None, package_roots=()):
     staged = staged or {}
     roots = [name for name in ('unity/Assets','unity/Packages','unity/Library/PackageCache') if (ROOT/name).is_dir()]
+    roots.extend(str(Path(path).resolve()) for path in package_roots if Path(path).is_dir())
     metas = subprocess.check_output(['rg','--no-heading','--with-filename',r'^guid: [a-f0-9]{32}\r?$',
         *roots,'-g','*.meta'],cwd=ROOT,text=True,encoding='utf-8').splitlines()
     index = {}

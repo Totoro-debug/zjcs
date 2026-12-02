@@ -188,6 +188,8 @@
 
 [字体实际材质身份](current-font-owned-material-identities-source-manifest.json)沿当前动态字体对象的原始引用恢复，区分同名静态与动态材质；字体、材质及原始图集的完整对象字节分别核对。相同字段与本地图集依赖的[材质绑定](current-font-owned-materials-source-manifest.json)沿用原字节，冷启动缓存等派生状态另行处理。
 
+[GenJyuu 字体的原生空图集](current-genjyuu-font-atlas-source-manifest.json)沿当前字体实际引用恢复不存在的 PNG 载荷所对应的原始 0×0 Alpha8 对象，保留 GUID 并接入已有 TMP 字体脚本；[当前材质](current-genjyuu-font-material-source-manifest.json)继续绑定同一图集。[容器变化验证](current-genjyuu-font-validation-source-manifest.json)覆盖实际导入、公共字体服务、当前 TTF 字形渲染及动态缓存生命周期，TTF 仅用于隔离验证。
+
 [既有原始 TextAsset 载荷](current-existing-raw-textassets-source-manifest.json)核对当前原生对象的完整脚本字节与历史安装记录；匹配名称的当前候选必须内容一致，保留相同原始文件与元数据，不虚构唯一历史对象映射。
 
 [气之国完整对象图未变化的已有预制体](official-map/current-map14-unchanged-prefab-graphs-source-manifest.json)在来源包变化时逐项比较原始与当前层级内所有 GameObject、组件完整字节及有序外部引用表，只沿用完全一致的既有载荷；实际变化的对象图另行迁移。

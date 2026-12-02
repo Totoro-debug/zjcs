@@ -51,7 +51,7 @@ APK 内置资源与在线更新资源分别使用对应的程序集解析；在�
 
 [生成的默认材质](../assets/reference/current-generated-default-materials-source-manifest.json)没有属性、关键字、渲染队列、标签或通道覆盖时，完整核对空实例载荷及当前官方着色器绑定，保留原文件并继承当前着色器默认值；这类实例不对应独立的官方原生 Material 对象。
 
-字体材质按[字体对象的实际引用](../assets/reference/current-font-owned-material-identities-source-manifest.json)定位，同名静态与动态材质分别处理。动态字体的本地图集实例关系须保留；当前原始输入一致时，冷启动缓存等派生状态仍按原生成与绑定凭据核对。
+字体材质按[字体对象的实际引用](../assets/reference/current-font-owned-material-identities-source-manifest.json)定位，同名静态与动态材质分别处理。动态字体的本地图集实例关系须保留；当前原始输入一致时，冷启动缓存等派生状态仍按原生成与绑定凭据核对。官方空图集须按实际原生对象恢复；由缺失 PNG 引用恢复为原生纹理时，按[字体容器验证](../assets/reference/current-genjyuu-font-validation-source-manifest.json)检查导入、公共字体服务的字形生成、渲染及缓存清空重建。
 
 材质参数与关键字按[当前属性表替换](../assets/reference/current-material-property-maps-source-manifest.json)维护。格式比较保留 Material 版本、顶层字段、属性表版本及字典／数组容器；动态参数名、标签名和数组长度属于内容。替换后仍须完整对应当前字段及实际依赖，不能只追加新参数而保留已失效内容。
 
