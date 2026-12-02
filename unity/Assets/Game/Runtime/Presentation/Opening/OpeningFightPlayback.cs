@@ -52,6 +52,7 @@ namespace Zjcs.Presentation.Opening
         }
 
         public bool SkipRequested => skipRequested;
+        public bool FastForwardRequestedByInput { get; private set; }
         public bool Finished { get; private set; }
         public int Round { get; private set; }
         public int SpawnedUnits => units.Count;
@@ -62,6 +63,7 @@ namespace Zjcs.Presentation.Opening
 
         public void RequestFastForward()
         {
+            FastForwardRequestedByInput = true;
             skipRequested = true;
         }
 

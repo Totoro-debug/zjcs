@@ -8,6 +8,8 @@ using UnityEngine.UI;
 using UnityEngine.Rendering.Universal;
 using Zjcs.Official.MainlandUI;
 using Zjcs.Official.ProfessionUI;
+using Zjcs.Official.WorldUI;
+using Zjcs.Official.HomeStoryDialog;
 using Zjcs.Offline.Home;
 using Zjcs.Presentation.Home;
 
@@ -22,7 +24,7 @@ public sealed partial class InitialMainlineHomeRunner
         var oldStack = output.cameraStack.ToArray();
         var catalog = HomeTutorialCatalog.LoadInitialMainline();
         float deadline = Time.realtimeSinceStartup + 180, nextInput = 0;
-        string last = null; bool captured = false, clickedEntry = false;
+        string last = null; bool captured = false, clickedEntry = false, departureCaptured = false;
         while ((!runner.IsGuideCompleted("FirstEnterMap") || !initialMapHandoff) && Time.realtimeSinceStartup < deadline)
         {
             Require(!runner.IsBlocked, runner.LastError);
@@ -34,9 +36,15 @@ public sealed partial class InitialMainlineHomeRunner
             {
                 if (node?.type == "DialogNode")
                 {
-                    var next = home.Hud.CanvasTransform.GetComponentsInChildren<Button>()
+                    if (!departureCaptured) {
+                        yield return null; yield return null;
+                        yield return Capture("initial-mainland-departure-dialogue.png");
+                        departureCaptured = true;
+                    }
+                    var next = home.Hud.CanvasTransform.GetComponentsInChildren<OptionTalkDialogPanel>()
+                        .SelectMany(value => value.GetComponentsInChildren<Button>())
                         .FirstOrDefault(value => value.isActiveAndEnabled && value.interactable && value.name == "NextBtn");
-                    if (next) ClickObject(next.gameObject, waitForHit: true);
+                    if (next) ClickObject(next.gameObject, findExposedPoint: true, waitForHit: true);
                 }
                 else if (node?.type == "WaitTabItemStateNode")
                 {
@@ -89,8 +97,16 @@ public sealed partial class InitialMainlineHomeRunner
         Require(home.Profile.Save.World.Maps.Single(map => map.MapClassId == 10).Regions.All(region => region.Progress == 0)
             && home.Profile.Save.World.ActivatedGoddessRegions.Count == 0 && home.Profile.Save.Player.UnlockedMapClassIds.Count == 0,
             "The entry handoff has not executed any island map exploration, goddess or unlock action.");
-        home.Hud.SelectTab(2, false);
-        yield return null;
+        var homeTab = frame.GetComponentsInChildren<Toggle>().Single(value =>
+            value.name == "UnlockObj" && value.transform.parent.name == "Home");
+        float closeDeadline = Time.realtimeSinceStartup + 15;
+        bool closedByPointer = false;
+        while (!closedByPointer && Time.realtimeSinceStartup < closeDeadline)
+        {
+            closedByPointer = ClickObject(homeTab.gameObject, findExposedPoint: true, waitForHit: true);
+            yield return null;
+        }
+        Require(closedByPointer, "The native public Home tab receives the real pointer above the mainland page.");
         Require(frame.renderMode == oldMode && frame.worldCamera == oldCamera && output.cameraStack.SequenceEqual(oldStack),
             "Closing the native mainland page restores the original Home frame and camera stack.");
         Debug.Log("INITIAL_MAINLAND_ENTRY_PASSED: native page, real camera/fog, masked pointer entry, durable story and camera restoration at the pre-island boundary.");

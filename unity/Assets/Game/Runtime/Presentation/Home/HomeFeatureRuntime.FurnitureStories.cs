@@ -433,7 +433,7 @@ namespace Zjcs.Presentation.Home
                     Canvas hudCanvas = home.hud?.Canvas;
                     if (hudCanvas == null) throw new InvalidOperationException("Home canvas is unavailable for story dialog.");
                     dialogWindow = new HomeStoryDialogWindow(hudCanvas, dialogAssets, portraitAssets,
-                        optionAssets, settings, home.catalog.Font, this, PostUiSound);
+                        optionAssets, settings, home.catalog.Font, this, PostUiSound, home.hud.StoryWindowCanvases);
                     dialogNodeRunner = new HomeFurnitureStoryDialogNode(home, dialogWindow);
                 }
                 else if (dialogNodeRunner == null)

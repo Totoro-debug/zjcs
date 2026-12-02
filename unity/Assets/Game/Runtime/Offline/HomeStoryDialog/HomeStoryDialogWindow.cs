@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Common;
 using TMPro;
 using UnityEngine;
@@ -16,6 +17,7 @@ namespace Zjcs.Offline.HomeStoryDialog
     public sealed class HomeStoryDialogWindow : IDisposable, IHomeStoryDialogEnvironment
     {
         private readonly Canvas canvas;
+        private readonly Func<IEnumerable<Canvas>> windowCanvases;
         private readonly HomeStoryDialogAssets assets;
         private readonly HomeStoryPortraitAssets portraits;
         private readonly IHomeStoryDialogEnvironment environment;
@@ -30,8 +32,10 @@ namespace Zjcs.Offline.HomeStoryDialog
 
         public HomeStoryDialogWindow(Canvas canvas, HomeStoryDialogAssets assets,
             HomeStoryPortraitAssets portraits, HomeStoryOptionAssets options, HomeStorySettings settings,
-            TMP_FontAsset font, IHomeStoryDialogEnvironment environment, Action<AudioClip, GameObject> postSound)
+            TMP_FontAsset font, IHomeStoryDialogEnvironment environment, Action<AudioClip, GameObject> postSound,
+            Func<IEnumerable<Canvas>> windowCanvases = null)
         {
+            this.windowCanvases = windowCanvases;
             this.canvas = canvas ? canvas : throw new ArgumentNullException(nameof(canvas));
             this.assets = assets ? assets : throw new ArgumentNullException(nameof(assets));
             this.portraits = portraits ? portraits : throw new ArgumentNullException(nameof(portraits));
@@ -39,6 +43,22 @@ namespace Zjcs.Offline.HomeStoryDialog
             this.environment = environment ?? throw new ArgumentNullException(nameof(environment));
             this.postSound = postSound ?? throw new ArgumentNullException(nameof(postSound));
             Services = new HomeStoryDialogServices(assets, portraits, options, settings, font, this);
+        }
+
+        private IEnumerable<Canvas> DefaultWindowCanvases()
+        {
+            yield return canvas;
+            foreach (var window in canvas.GetComponentsInChildren<WorldPopupWindow>()) yield return window.Canvas;
+        }
+
+        private void RefreshSortingOrder()
+        {
+            int order = canvas.sortingOrder;
+            foreach (var current in windowCanvases?.Invoke() ?? DefaultWindowCanvases())
+                if (current && current.isActiveAndEnabled && (current.isRootCanvas || current.overrideSorting)
+                    && !current.transform.IsChildOf(root.transform))
+                    order = Math.Max(order, current.sortingOrder);
+            root.GetComponent<WorldPopupWindow>().SetCanvasSortingOrder(order + 10);
         }
 
         public void Open(Action<OptionTalkDialogPanel> initialize)
@@ -49,6 +69,7 @@ namespace Zjcs.Offline.HomeStoryDialog
             {
                 if (closing) throw new InvalidOperationException("The original story dialogue is still closing.");
                 initialize(root.GetComponent<OptionTalkDialogPanel>());
+                RefreshSortingOrder();
                 return;
             }
             var staging = new GameObject("HomeStoryDialogStaging", typeof(RectTransform));
@@ -73,11 +94,7 @@ namespace Zjcs.Offline.HomeStoryDialog
                 var panel = root.GetComponent<OptionTalkDialogPanel>();
                 if (!popup || !panel) throw new InvalidOperationException("The original dialogue controllers are missing.");
                 initialize(panel);
-                int order = canvas.sortingOrder;
-                foreach (var current in canvas.GetComponentsInChildren<Canvas>())
-                    if (current.overrideSorting && !current.transform.IsChildOf(root.transform))
-                        order = Math.Max(order, current.sortingOrder);
-                popup.SetCanvasSortingOrder(order + 10);
+                RefreshSortingOrder();
                 mask = Object.Instantiate(assets.InvisibleMask, staging.transform, false);
                 mask.SetActive(false);
                 mask.transform.SetParent(canvas.transform, false);

@@ -195,6 +195,9 @@ public sealed partial class InitialMainlineHomeRunner : MonoBehaviour
 
     private IEnumerator CheckCreatedHome(string slot, string saves, bool popupProbe, bool skillProbe)
     {
+        Require(!home.Hud.CharacterPageOpen && (int)typeof(HomeHudView)
+            .GetField("selectedTab", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(home.Hud) == 2,
+            "A newly created character enters the Home scene with the Home tab selected; the character page is initially closed.");
         Require(home.Rules.IsMet(new Zjcs.Offline.Home.HomeConditionNode { _type = "MapWorldActivedCondition", MapClassId = 10 }, home.Rules.CurrentContext)
             && !home.Rules.IsMet(new Zjcs.Offline.Home.HomeConditionNode { _type = "MapWorldActivedCondition", MapClassId = 11 }, home.Rules.CurrentContext),
             "Shared world activation conditions read actual map records instead of succeeding unconditionally.");
@@ -305,7 +308,11 @@ public sealed partial class InitialMainlineHomeRunner : MonoBehaviour
             "Original FirstStory count/state complete once.");
         Require(home.Profile.Save.Player.Wardrobe.Profession == 0 && home.Profile.Save.Player.InitialWeaponType == expectedWeapon,
             "The source dialogue selects only its weapon and retains the original unpromoted profession.");
+        object furnitureResources = NativeFurnitureResources(home);
         home.Close(); home = null;
+        // Deferred native instance/resource releases must finish before success.
+        for (int frame = 0; frame < 10; frame++) yield return null;
+        RequireFurnitureResourcesReleased(furnitureResources);
         var reloaded = new HomeTutorialRunner(Zjcs.Offline.Home.HomeTutorialCatalog.LoadInitialMainline(),
             new CompletedHost(), Path.Combine(new ProfileSlotCatalog(saves).GetSlotDirectory(slot), "initial-mainline.json"));
         if (Environment.GetEnvironmentVariable("ZJCS_INITIAL_MAINLAND_ENTRY") == "1")
@@ -334,6 +341,23 @@ public sealed partial class InitialMainlineHomeRunner : MonoBehaviour
                     "The actual selected skill remains installed after closing Home.");
             }
         }
+    }
+
+    private static object NativeFurnitureResources(HomeFeatureRuntime runtime)
+    {
+        const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+        object owner = typeof(HomeFeatureRuntime).GetField("storage", flags).GetValue(runtime);
+        return owner.GetType().GetField("textures", flags).GetValue(owner);
+    }
+
+    private static void RequireFurnitureResourcesReleased(object owner)
+    {
+        var type = owner.GetType();
+        Require((bool)type.GetField("disposed", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(owner)
+            && (int)type.GetProperty("OpenAssetHandles").GetValue(owner) == 0
+            && (int)type.GetProperty("OpenTextureHandles").GetValue(owner) == 0,
+            "Home releases its native furniture catalog after every real asset/texture handle returns, including the replacement-page portrait capture.");
+        Debug.Log("INITIAL_FURNITURE_RELEASE_PASSED: all native asset/texture handles returned and the resource catalog disposed.");
     }
 
     public static object CreateNativePointer() => new NativePointer();

@@ -55,7 +55,13 @@ public sealed partial class InitialMainlineHomeRunner
                         yield return Capture("initial-chain-equipment-list.png");
                         // The source mask spans a row; click its actual icon at the left.
                         var icon = home.NativeStorageStoryNodes.GetNode("EquipListPanel.FirstItem");
-                        Require(icon && icon.transform.IsChildOf(first.GetResult()), "The first candidate registers its native item icon.");
+                        while ((!icon || !icon.activeInHierarchy) && Time.realtimeSinceStartup < deadline)
+                        {
+                            yield return null;
+                            icon = home.NativeStorageStoryNodes.GetNode("EquipListPanel.FirstItem");
+                        }
+                        Require(icon && icon.activeInHierarchy && icon.transform.IsChildOf(list.transform),
+                            "The source first-candidate node registers its actual native item icon in the equipment list.");
                         ClickObject(icon, waitForHit: true);
                     }
                 }
@@ -79,9 +85,9 @@ public sealed partial class InitialMainlineHomeRunner
     {
         var panel = UnityEngine.Object.FindObjectOfType<CharacterSkillPanel>();
         Require(panel && panel.IsOpen, "The source preparation story opens the formal skill panel.");
-        // The runner exposes the active node before its native coroutine has
-        // subscribed. Let that coroutine install the original mask/listeners
-        // before sending the first input through the actual EventSystem.
+        // WearSkillNode delays one frame before showing the selection mask
+        // and resetting its detail flag. Let that phase finish before sending
+        // the first input through the actual EventSystem.
         yield return null;
         yield return null;
         float deadline = Time.realtimeSinceStartup + 25;

@@ -25,13 +25,24 @@ public sealed partial class InitialMainlineHomeRunner
         var persisted = new HomeTutorialRunner(Zjcs.Offline.Home.HomeTutorialCatalog.LoadInitialMainline(), new CompletedHost(), storyPath);
         foreach (string story in new[] { "FirstStory", "RepaireFurniture2", "InitialWeapon", "FirstWearEquip", "FirstEquipSkill" })
             Require(persisted.IsGuideCompleted(story) && persisted.LocalStoryCount(story) == 1, "Resume real completed preparation: " + story);
-        Require(!persisted.IsGuideCompleted("FirstEnterMap"), "The source profile has not skipped or completed the entry guide.");
+        bool closeOnly = Environment.GetEnvironmentVariable("ZJCS_INITIAL_HOME_CLOSE_ONLY") == "1";
+        Require(closeOnly == persisted.IsGuideCompleted("FirstEnterMap"), "Resume a real completed entry only for the cold Home close check.");
         scenePointer = new NativePointer();
         home = HomeFeatureRuntime.BeginWithNativePointer("slot-1", saves, null, scenePointer, onOpenMainland: () => initialMapHandoff = true);
         if (!UnityEngine.Object.FindObjectOfType<AudioListener>()) home.Scene.Camera.gameObject.AddComponent<AudioListener>();
+        Require(!home.Hud.CharacterPageOpen, "A cold reopened Home defaults to its Home scene.");
+        if (Environment.GetEnvironmentVariable("ZJCS_INITIAL_MAINLAND_CHARACTER_PAGE") == "1") home.Hud.SelectTab(0, false);
         var runner = (HomeTutorialRunner)typeof(HomeFeatureRuntime).GetField("initialTutorialRunner", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(home);
-        yield return CheckMainlandEntry(runner);
+        if (!closeOnly) yield return CheckMainlandEntry(runner);
+        else {
+            yield return null; yield return null;
+            yield return Capture(Environment.GetEnvironmentVariable("ZJCS_INITIAL_MAINLAND_CHARACTER_PAGE") == "1"
+                ? "initial-cold-character.png" : "initial-cold-home.png");
+        }
+        object furnitureResources = NativeFurnitureResources(home);
         home.Close(); home = null;
+        for (int frame = 0; frame < 10; frame++) yield return null;
+        RequireFurnitureResourcesReleased(furnitureResources);
         persisted = new HomeTutorialRunner(Zjcs.Offline.Home.HomeTutorialCatalog.LoadInitialMainline(), new CompletedHost(), storyPath);
         Require(persisted.IsGuideCompleted("FirstEnterMap") && persisted.LocalStoryCount("FirstEnterMap") == 1,
             "The resumed native entry survives cold reopen exactly once.");

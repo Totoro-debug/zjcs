@@ -44,8 +44,8 @@ namespace Zjcs.Presentation.Home
         internal void SetStandardHomeHudVisible(bool visible)
         {
             if (homePanel != null) homePanel.SetActive(visible);
-            if (bottomRenderer != null && !string.IsNullOrEmpty(bottomRenderer.RootName))
-                bottomRenderer.Find("/" + bottomRenderer.RootName)?.SetActive(visible);
+            standardHomeHudVisible = visible;
+            UpdateBottomBarVisibility();
             // The original menu button owns its close animation and lifecycle.
         }
 

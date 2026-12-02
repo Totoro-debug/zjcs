@@ -36,7 +36,7 @@
 | --- | --- |
 | [人物属性、经验、位阶与衣柜](character/character.md) | 未完成 |
 | [人物装扮索引、套装与公共规则](wardrobe/README.md) | 详见装扮索引 |
-| [初始剧情、角色创建与初始岛入口](character/character-creation.md) | 未完成 |
+| [初始剧情、角色创建与初始岛入口](character/character-creation.md) | 已完成（入岛前） |
 | [职业、晋升与自由转职](character/professions.md) | 未完成 |
 | [装备、强化、继承与星石](character/equipment.md) | 未完成 |
 | [装备系列、词条与套装加成](equipment/README.md) | 详见装备目录 |

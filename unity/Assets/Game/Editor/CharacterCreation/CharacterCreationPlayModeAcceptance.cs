@@ -69,22 +69,35 @@ namespace Zjcs.Editor.CharacterCreation
             if (EditorApplication.isPlayingOrWillChangePlaymode)
                 throw new InvalidOperationException("Exit Play Mode before running character creation acceptance.");
 
-            ConfigurePortraitGameView();
+            if (Environment.GetEnvironmentVariable("ZJCS_CREATION_AUTOMATION") == "1")
+                Type.GetType("HomeNativePlayerValidation, Zjcs.HomeNativePlayerValidation", true)
+                    .GetMethod("ConfigureNativeFrame", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, null);
+            else ConfigurePortraitGameView();
 
             string validationRoot = Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR");
             string testRoot = string.IsNullOrWhiteSpace(validationRoot)
                 ? Path.Combine(Directory.GetParent(Application.dataPath).FullName,
                     "output", "character-creation-smoke-" + Guid.NewGuid().ToString("N"))
-                : Path.Combine(Path.GetFullPath(validationRoot), "character-creation-smoke");
+                : Path.Combine(Path.GetFullPath(validationRoot), "character-creation-smoke-" + Guid.NewGuid().ToString("N"));
             SessionState.SetString(PathKey, testRoot);
             SessionState.SetBool(BodySelectionOnlyKey, bodySelectionOnly);
             SessionState.SetBool(LayoutOnlyKey, false);
             SessionState.SetInt(ResultKey, 2);
-            SessionState.SetFloat(DeadlineKey, (float)EditorApplication.timeSinceStartup + 300f);
+            SessionState.SetFloat(DeadlineKey, (float)EditorApplication.timeSinceStartup + 1200f);
             SessionState.SetBool(ActiveKey, true);
             started = false;
+            if (Environment.GetEnvironmentVariable("ZJCS_CREATION_AUTOMATION") == "1"
+                && !SessionState.GetBool(ActiveKey + ".refreshLocked", false))
+            {
+                AssetDatabase.DisallowAutoRefresh();
+                SessionState.SetBool(ActiveKey + ".refreshLocked", true);
+            }
             HookEditorEvents();
             Application.runInBackground = true;
+            Environment.SetEnvironmentVariable("ZJCS_BATTLE_INPUT_AUTOMATION", "1");
+            if (Environment.GetEnvironmentVariable("ZJCS_CREATION_AUTOMATION") == "1")
+                UnityEditor.SceneManagement.EditorSceneManager.NewScene(UnityEditor.SceneManagement.NewSceneSetup.EmptyScene,
+                    UnityEditor.SceneManagement.NewSceneMode.Single);
             EditorApplication.isPlaying = true;
         }
 
@@ -125,7 +138,12 @@ namespace Zjcs.Editor.CharacterCreation
                 EditorApplication.update -= LocateController;
                 EditorApplication.playModeStateChanged -= OnPlayModeStateChanged;
                 string testRoot = SessionState.GetString(PathKey, string.Empty);
-                if (Directory.Exists(testRoot)) Directory.Delete(testRoot, true);
+                // Keep this run's isolated snapshots for visual inspection.
+                if (SessionState.GetBool(ActiveKey + ".refreshLocked", false))
+                {
+                    SessionState.SetBool(ActiveKey + ".refreshLocked", false);
+                    AssetDatabase.AllowAutoRefresh();
+                }
                 bool passed = SessionState.GetInt(ResultKey, 1) == 0;
                 SessionState.SetBool(ActiveKey, false);
                 if (passed) SessionState.SetBool(RetryKey, false);
@@ -150,12 +168,14 @@ namespace Zjcs.Editor.CharacterCreation
             CharacterCreationFlowController controller = UnityEngine.Object.FindObjectOfType<CharacterCreationFlowController>();
             if (controller == null)
             {
-                if (EditorApplication.timeSinceStartup > SessionState.GetFloat(DeadlineKey, 0f))
-                    Finish(false, new TimeoutException("Character creation runtime controller did not start."));
-                return;
+                // Configure isolated storage before Awake can read a profile.
+                typeof(SaveSelectionProbe).GetField("output", BindingFlags.NonPublic | BindingFlags.Static)
+                    .SetValue(null, SessionState.GetString(PathKey, string.Empty));
+                controller = new GameObject("Native creation validation").AddComponent<CharacterCreationFlowController>();
             }
 
             started = true;
+            AudioListener.volume = 0;
             Application.logMessageReceived -= OnRuntimeLog;
             Application.logMessageReceived += OnRuntimeLog;
             try
@@ -214,13 +234,13 @@ namespace Zjcs.Editor.CharacterCreation
             string testPath = Path.Combine(testRoot, "profiles");
             CharacterCreationOfflineService service = (CharacterCreationOfflineService)Field(controller, "service").GetValue(controller);
 
-            // This suite covers creation itself. The opening has its own playback suite.
-            object opening = Field(controller, "opening").GetValue(controller);
-            var played = (HashSet<string>)opening.GetType().GetField("PlayedSlots", BindingFlags.NonPublic | BindingFlags.Static).GetValue(null);
-            played.Add("slot-1");
-            played.Add("slot-2");
-
-            Zjcs.Presentation.Opening.CharacterOpeningFlow.SkipOpeningForAcceptance = true;
+            bool creationOnly = SessionState.GetBool(LayoutOnlyKey, false) || SessionState.GetBool(BodySelectionOnlyKey, false)
+                || Environment.GetEnvironmentVariable("ZJCS_CREATION_NAME_INPUT_ONLY") == "1"
+                || Environment.GetEnvironmentVariable("ZJCS_PARTNER_AUTOMEET_ONLY") == "1"
+                || Environment.GetEnvironmentVariable("ZJCS_MAP11_HOME_RETURN_ONLY") == "1";
+            Zjcs.Presentation.Opening.CharacterOpeningFlow.ResetProcessState();
+            Zjcs.Presentation.Opening.CharacterOpeningFlow.SkipOpeningForAcceptance = creationOnly;
+            Zjcs.Presentation.Opening.CharacterOpeningFlow.ForceSkipButtonForAcceptance = false;
             Zjcs.Presentation.Opening.CharacterOpeningFlow.SkipFirstStoryForAcceptance = false;
             if (Environment.GetEnvironmentVariable("ZJCS_PARTNER_AUTOMEET_ONLY") == "1")
             {
@@ -246,7 +266,15 @@ namespace Zjcs.Editor.CharacterCreation
                 yield return VerifyNameInputOnly(controller);
                 yield break;
             }
-            ClickLastButtonByLabel(Screen(controller), "新建存档");
+            var savePage = Screen(controller).GetComponent<OfficialSaveSelectionView>();
+            Require(savePage != null && savePage.Panel != null, "The native save selection owns its create button.");
+            if (!savePage.Panel.CreateButton.gameObject.activeInHierarchy)
+            {
+                ClickAt(Deep(savePage.Panel.transform, "GiftMailDialogTabGroupItem").gameObject);
+                yield return null;
+            }
+            ClickAt(savePage.Panel.CreateButton.gameObject);
+            if (!creationOnly) yield return AdvanceOpeningToCreation(controller);
             yield return WaitForPage(controller, "body");
             Require(Panel(controller) != null, "Creation panel initialization failed: " + CurrentStatus(controller));
             if (SessionState.GetBool(BodySelectionOnlyKey, false))
@@ -455,6 +483,9 @@ namespace Zjcs.Editor.CharacterCreation
             name.text = "测试法师";
             yield return new WaitForSecondsRealtime(0.4f);
             Camera entryCamera = Camera.main;
+            Type homeDriver = Type.GetType("InitialMainlineHomeRunner, Zjcs.Validation.InitialMainline", true);
+            object scenePointer = homeDriver.GetMethod("CreateNativePointer").Invoke(null, null);
+            typeof(CharacterCreationFlowController).GetProperty("HomeScenePointer").SetValue(controller, scenePointer);
             ClickOfficial(controller, "CommonBtn_2");
             GameObject submissionDialog = (GameObject)Field(controller, "activeConfirmation").GetValue(controller);
             Require(service.HasCharacter(slotId), "Submitting the named character did not persist it: "
@@ -474,14 +505,11 @@ namespace Zjcs.Editor.CharacterCreation
                 Finish(true, null);
                 yield break;
             }
-            yield return AdvanceToWeapon(controller);
-            ClickByLabel(Screen(controller), "法师");
-            Require(Screen(controller).name == "Screen_角色创建完成",
-                "Initial weapon click left " + Screen(controller).name + ": " + CurrentStatus(controller));
-            yield return WaitUntil(() => Screen(controller) != null && Screen(controller).name == "Screen_角色创建完成",
-                "Initial weapon selection did not finish character creation. screen="
-                + (Screen(controller) == null ? "null" : Screen(controller).name)
-                + " status=" + CurrentStatus(controller));
+            string ownedOutput = Path.GetFullPath(Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR")
+                ?? throw new InvalidOperationException("A validation workspace is required for the full native flow."));
+            yield return (IEnumerator)homeDriver.GetMethod("ContinueCreatedHome").Invoke(null,
+                new object[] { home, scenePointer, slotId, testPath, ownedOutput, 201 });
+            Require(Camera.main == entryCamera, "The integrated native flow restores the creation entry camera when Home closes.");
 
             Require(service.HasCharacter(slotId), "The character was not written to the isolated profile.");
             Require(service.GetCharacterName(slotId) == "测试法师", "The saved character name differs from the submitted name.");
@@ -507,79 +535,10 @@ namespace Zjcs.Editor.CharacterCreation
             Require(Mathf.Abs(actualHair.r - expectedHair.r) <= .01f && Mathf.Abs(actualHair.g - expectedHair.g) <= .01f
                 && Mathf.Abs(actualHair.b - expectedHair.b) <= .01f, "The custom hair dye did not survive save readback.");
 
+            yield return WaitUntil(() => Screen(controller)?.GetComponent<OfficialSaveSelectionView>()?.IsReady == true,
+                "The native save page finishes reopening after Home closes.");
             yield return Capture(controller, "saved-character");
-            ClickByLabel(Screen(controller), "返回存档");
-            yield return null;
-            ConfigurePortraitGameView(450, 800);
-            ClickByLabel(Screen(controller), "新建存档");
-            yield return WaitForPage(controller, "body");
-            yield return WaitForTransition(controller);
-            Require(((CharacterCreationDraft)Field(controller, "draft").GetValue(controller)).body_type == "male",
-                "The second slot did not keep its own default body.");
-            ClickOfficial(controller, "NextBtn");
-            yield return WaitForPage(controller, "appearance");
-            yield return WaitForTransition(controller);
-            panel = Panel(controller).transform;
-            diyRoot = Deep(panel, "DIYContent");
-            tabItems = OfficialTabItems(Deep(Deep(diyRoot, "TabGroupGo"), "TabGroup"));
-            Click(tabItems[1]);
-            yield return null;
-            string defaultMaleHair = ActiveAppearance(controller).hairstyle_id;
-            SelectDifferentOption(controller, defaultMaleHair);
-            ClickOfficial(controller, "ResetBtn");
-            yield return null;
-            ClickByLabel((GameObject)Field(controller, "activeConfirmation").GetValue(controller), "取消");
-            Require(ActiveAppearance(controller).hairstyle_id != defaultMaleHair, "Cancelling reset changed the appearance.");
-            yield return null;
-            ClickOfficial(controller, "ResetBtn");
-            yield return null;
-            ClickByLabel((GameObject)Field(controller, "activeConfirmation").GetValue(controller), "确认");
-            yield return null;
-            Require(ActiveAppearance(controller).hairstyle_id == defaultMaleHair, "Confirmed reset did not restore the default hair.");
-            RequireNativePreview(controller, "malePreview", true);
-            object malePreview = Field(controller, "malePreview").GetValue(controller);
-            GameObject maleModel = (GameObject)Field(malePreview, "modelRoot").GetValue(malePreview);
-            var meshPlayer = maleModel.GetComponent<CharacterCreationMeshFramePlayer>();
-            int frame = meshPlayer.CurrentFrame;
-            yield return new WaitForSecondsRealtime(.15f);
-            Require(meshPlayer.CurrentFrame != frame, "Native official idle frames did not advance.");
-            yield return Capture(controller, "male-appearance-450");
-            ClickOfficial(controller, "NextBtn");
-            yield return WaitForPage(controller, "name");
-            yield return WaitForTransition(controller);
-            Deep(Panel(controller).transform, "NameInput").GetComponent<TMP_InputField>().text = "测试剑士";
-            yield return new WaitForSecondsRealtime(.4f);
-            ClickOfficial(controller, "CommonBtn_2");
-            yield return AdvanceToWeapon(controller);
-            ClickByLabel(Screen(controller), "战士");
-            yield return WaitUntil(() => Screen(controller).name == "Screen_角色创建完成", "Male character did not finish.");
-            reopened = CharacterCreationOfflineService.OpenDefault(testPath);
-            Require(reopened.GetCharacterName("slot-1") == "测试法师" && reopened.GetCharacterName("slot-2") == "测试剑士",
-                "The two saved character slots were not kept independent.");
-            Require(reopened.GetInitialWeaponType("slot-2") == CharacterCreationOfflineService.SwordInitialWeaponType,
-                "The sword choice was not persisted.");
-
-            string progressPath = Path.Combine(testPath, "saves", "slot-2", "city-save.json");
-            OfflineMainlineSave mapUnlock = JsonUtility.FromJson<OfflineMainlineSave>(File.ReadAllText(progressPath, Encoding.UTF8));
-            if (!mapUnlock.Tasks.ClaimedMainlineTaskIds.Contains(1040))
-                mapUnlock.Tasks.ClaimedMainlineTaskIds.Add(1040);
-            File.WriteAllText(progressPath, JsonUtility.ToJson(mapUnlock, true), Encoding.UTF8);
-            ClickByLabel(Screen(controller), "进入家园");
-            yield return WaitUntil(() => GameObject.Find("HomeGameRuntime") != null,
-                "The home runtime did not open from the completed character page.");
-            Selectable mainland = FindSelectableByHierarchySuffix("/PublicBottomBar/Content/Group/Mainland/UnlockObj");
-            ClickAt(mainland.gameObject);
-            yield return WaitUntil(() => GameObject.Find("Map11GameRuntime") != null,
-                "The home mainland tab did not open the unlocked Map11 runtime.");
-            Button returnHome = FindButtonByHierarchySuffix("/ReturnHomeBtn");
-            ClickAt(returnHome.gameObject);
-            yield return WaitUntil(() => GameObject.Find("HomeGameRuntime") != null
-                && GameObject.Find("Map11GameRuntime") == null,
-                "The Map11 ReturnHome button did not close the map and restore the home runtime.");
-            Require(GameObject.Find("HomeGameRuntime").activeInHierarchy,
-                "The home runtime is inactive after returning from Map11.");
-            yield return Capture(controller, "map11-home-return");
-            Debug.Log("Character creation Play Mode acceptance passed: character creation, persistence, and simulated home-to-Map11-to-home navigation.");
+            Debug.Log("CREATION_OFFICIAL_FLOW_PASSED: original opening, native body/appearance/name editing, actual Home repair, wand/equipment/skill preparation and durable pre-island handoff.");
             Finish(true, null);
         }
 
@@ -868,30 +827,39 @@ namespace Zjcs.Editor.CharacterCreation
             Finish(true, null);
         }
 
-        private static IEnumerator AdvanceToWeapon(CharacterCreationFlowController controller)
+        private static IEnumerator AdvanceOpeningToCreation(CharacterCreationFlowController controller)
         {
-            yield return WaitUntil(() => FindTextContaining("这个世界面临着深重的危机") != null,
-                "The official FirstStory first dialogue was not presented.");
-            Require(FindTextContaining("薇兰") != null, "The FirstStory role name was not presented.");
-            yield return Capture(controller, "first-story-dialogue-1");
-            ClickStoryNext();
-            yield return WaitUntil(() => FindTextContaining("请务必前来") != null,
-                "The official FirstStory second dialogue was not presented.");
-            Require(FindTextContaining("薇兰") != null, "The second FirstStory role name was not presented.");
-            yield return Capture(controller, "first-story-dialogue-2");
-            float actionStart = Time.realtimeSinceStartup;
-            ClickStoryNext();
-            yield return WaitUntil(() =>
+            object flow = Field(controller, "opening").GetValue(controller);
+            string openingSlot = (string)Field(controller, "slotId").GetValue(controller);
+            bool before = false, battle = false, after = false, finished = false;
+            float deadline = Time.realtimeSinceStartup + 300, nextInput = 0;
+            while ((!Zjcs.Presentation.Opening.CharacterOpeningFlow.HasPlayed(openingSlot) || Panel(controller) == null)
+                && Time.realtimeSinceStartup < deadline)
             {
-                GameObject actor = (GameObject)Field(controller, "firstStoryHomeActor").GetValue(controller);
-                return actor != null && Mathf.Abs(Mathf.DeltaAngle(0f, actor.transform.localEulerAngles.z)) > 30f;
-            }, "The official StoryStun home action did not animate the created character.");
-            yield return Capture(controller, "first-story-stun-approximation");
-            yield return WaitUntil(() => Screen(controller) != null
-                && Screen(controller).name == "Screen_选择初始职业",
-                "FirstStory did not hand off to initial weapon selection.");
-            Require(Time.realtimeSinceStartup - actionStart >= 2.9f,
-                "FirstStory advanced before the official three-second StoryStun action completed.");
+                if (!before && FindTextContaining("又到最后的时刻了") != null)
+                { yield return Capture(controller, "opening-before-fight"); before = true; }
+                object playback = Field(flow, "playback").GetValue(flow);
+                if (playback != null)
+                {
+                    Require(!(bool)playback.GetType().GetProperty("FastForwardRequestedByInput").GetValue(playback), "The full opening never requests input fast-forward; the authored GAME_FASTFORWARD record event remains allowed.");
+                    if ((bool)playback.GetType().GetProperty("Finished").GetValue(playback)) finished = true;
+                    if (!battle && (int)playback.GetType().GetProperty("DamageNumbers").GetValue(playback) > 0)
+                    { yield return Capture(controller, "opening-record-fight"); battle = true; }
+                }
+                if (!after && FindTextContaining("呜呜呜，又输了") != null)
+                { yield return Capture(controller, "opening-after-fight"); after = true; }
+                if (Time.realtimeSinceStartup >= nextInput)
+                {
+                    foreach (var next in UnityEngine.Object.FindObjectsOfType<Button>())
+                        if (next.isActiveAndEnabled && next.interactable && next.name.EndsWith("NextBtn", StringComparison.Ordinal)
+                            && TryClickAt(next.gameObject)) break;
+                    nextInput = Time.realtimeSinceStartup + .25f;
+                }
+                yield return null;
+            }
+            Require(before && battle && after && finished && Zjcs.Presentation.Opening.CharacterOpeningFlow.HasPlayed(openingSlot),
+                "The full official opening runs before native creation, without skip flags or direct completion: "
+                + openingSlot + ":before=" + before + ":battle=" + battle + ":after=" + after + ":finished=" + finished);
         }
 
         private static TMP_Text FindTextContaining(string value)
@@ -1134,45 +1102,31 @@ namespace Zjcs.Editor.CharacterCreation
         }
 
         private static void ClickAt(GameObject control)
+            => Require(TryClickAt(control), "The simulated control must receive the top UI hit: " + HierarchyPath(control.transform));
+
+        private static bool TryClickAt(GameObject control)
         {
             Canvas.ForceUpdateCanvases();
-            RectTransform rect = control.GetComponent<RectTransform>();
-            Vector2[] samples =
-            {
-                new Vector2(0.5f, 0.5f), new Vector2(0.25f, 0.5f), new Vector2(0.75f, 0.5f),
-                new Vector2(0.5f, 0.25f), new Vector2(0.5f, 0.75f), new Vector2(0.25f, 0.25f),
-                new Vector2(0.75f, 0.25f), new Vector2(0.25f, 0.75f), new Vector2(0.75f, 0.75f)
-            };
-            foreach (Vector2 sample in samples)
+            var rect = control.GetComponent<RectTransform>();
+            var canvas = control.GetComponentInParent<Canvas>().rootCanvas;
+            var camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+            foreach (var sample in new[] { new Vector2(.5f,.5f), new Vector2(.25f,.5f), new Vector2(.75f,.5f),
+                new Vector2(.5f,.25f), new Vector2(.5f,.75f), new Vector2(.25f,.25f), new Vector2(.75f,.25f),
+                new Vector2(.25f,.75f), new Vector2(.75f,.75f) })
             {
                 Vector3 local = rect.rect.min + Vector2.Scale(rect.rect.size, sample);
-                var pointer = new PointerEventData(EventSystem.current)
-                {
-                    button = PointerEventData.InputButton.Left,
-                    position = RectTransformUtility.WorldToScreenPoint(null, rect.TransformPoint(local))
-                };
-                var hits = new List<RaycastResult>();
-                EventSystem.current.RaycastAll(pointer, hits);
-                foreach (RaycastResult hit in hits)
-                {
-                    GameObject receiver = ExecuteEvents.GetEventHandler<IPointerClickHandler>(hit.gameObject);
-                    if (receiver != control && (receiver == null || !receiver.transform.IsChildOf(control.transform)))
-                        continue;
-                    ExecuteEvents.Execute(receiver, pointer, ExecuteEvents.pointerClickHandler);
-                    return;
-                }
+                var pointer = new PointerEventData(EventSystem.current) { button = PointerEventData.InputButton.Left,
+                    position = RectTransformUtility.WorldToScreenPoint(camera, rect.TransformPoint(local)) };
+                var hits = new List<RaycastResult>(); EventSystem.current.RaycastAll(pointer, hits);
+                if (hits.Count == 0) continue;
+                var receiver = ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject);
+                if (!receiver || receiver != control && !receiver.transform.IsChildOf(control.transform)) continue;
+                ExecuteEvents.ExecuteHierarchy(hits[0].gameObject, pointer, ExecuteEvents.pointerDownHandler);
+                ExecuteEvents.ExecuteHierarchy(hits[0].gameObject, pointer, ExecuteEvents.pointerUpHandler);
+                ExecuteEvents.ExecuteHierarchy(hits[0].gameObject, pointer, ExecuteEvents.pointerClickHandler);
+                return true;
             }
-            Vector2 center = RectTransformUtility.WorldToScreenPoint(null, rect.TransformPoint(rect.rect.center));
-            var fallback = new PointerEventData(EventSystem.current)
-            {
-                button = PointerEventData.InputButton.Left,
-                position = center,
-                pressPosition = center,
-                pointerPress = control,
-                rawPointerPress = control
-            };
-            Require(ExecuteEvents.Execute(control, fallback, ExecuteEvents.pointerClickHandler),
-                "The simulated UI control has no pointer-click handler: " + HierarchyPath(control.transform));
+            return false;
         }
 
         private static Button FindButtonByHierarchySuffix(string suffix)

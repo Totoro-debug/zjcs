@@ -62,6 +62,8 @@ namespace Zjcs.Presentation.Home
         private TextMeshProUGUI toast;
         private GameObject noticeRoot;
         private int selectedTab;
+        private Canvas nativeBottomBarCanvas;
+        private bool standardHomeHudVisible = true;
         private GameObject activeDialog;
         private HomeUiRenderer activeDialogRenderer;
         private string activePanelKey;
@@ -91,6 +93,22 @@ namespace Zjcs.Presentation.Home
 
         public Transform CanvasTransform => canvas == null ? null : canvas.transform;
         internal Canvas Canvas => canvas;
+        internal IEnumerable<Canvas> StoryWindowCanvases()
+        {
+            if (canvas)
+            {
+                yield return canvas;
+                if (nativeBottomBarCanvas) yield return nativeBottomBarCanvas;
+                foreach (var window in canvas.GetComponentsInChildren<WorldPopupWindow>()) yield return window.Canvas;
+                foreach (var mask in canvas.GetComponentsInChildren<Zjcs.Presentation.World.NativeStoryMaskHost>())
+                    foreach (var layer in mask.GetComponentsInChildren<Canvas>()) yield return layer;
+            }
+            if (characterRoot && characterRoot.activeInHierarchy)
+            {
+                yield return characterRoot.GetComponent<Canvas>();
+                foreach (var window in characterRoot.GetComponentsInChildren<WorldPopupWindow>()) yield return window.Canvas;
+            }
+        }
         internal Transform HomeSceneUiParent => homePanel.transform.Find("Content");
 
         internal WorldPopupWindow LastModalPopupWindowIgnoringTips(bool panelsAndDialogsOnly = false)
@@ -242,6 +260,11 @@ namespace Zjcs.Presentation.Home
             bottomRenderer = Renderer();
             GameObject bar = bottomRenderer.Create("bottom_bar", nativePublicSlot,
                 (path, node) => BindHudButton(path, node, OnBottomButton));
+            nativeBottomBarCanvas = bar.GetComponent<Canvas>();
+            if (!nativeBottomBarCanvas) nativeBottomBarCanvas = bar.AddComponent<Canvas>();
+            nativeBottomBarCanvas.overrideSorting = true;
+            nativeBottomBarCanvas.sortingOrder = canvas.sortingOrder + 1;
+            if (!bar.GetComponent<GraphicRaycaster>()) bar.AddComponent<GraphicRaycaster>();
             RectTransform rect = (RectTransform)bar.transform;
             rect.anchorMin = new Vector2(0.5f, 0);
             rect.anchorMax = new Vector2(0.5f, 0);
@@ -435,6 +458,9 @@ namespace Zjcs.Presentation.Home
             characterRuntime.NavigationRequested += OnCharacterNavigationRequested;
             characterRuntime.DamageTestRequested -= OnSkillDamageTestRequested;
             characterRuntime.DamageTestRequested += OnSkillDamageTestRequested;
+            if (nativeBottomBarCanvas)
+                nativeBottomBarCanvas.sortingOrder = Mathf.Max(canvas.sortingOrder,
+                    characterRoot.GetComponent<Canvas>().sortingOrder) + 1;
             characterRoot.SetActive(true);
             if (homePanel != null) homePanel.SetActive(false);
             try
@@ -726,8 +752,20 @@ namespace Zjcs.Presentation.Home
 
         private void Invoke(Action action, float delay) => noticeDeadline = Time.unscaledTime + delay;
 
+        private void UpdateBottomBarVisibility()
+        {
+            if (bottomRenderer == null || string.IsNullOrEmpty(bottomRenderer.RootName)) return;
+            var root = bottomRenderer.Find("/" + bottomRenderer.RootName);
+            var skill = StorySkillPanel;
+            bool visible = standardHomeHudVisible && !(CharacterPageOpen && skill && skill.IsOpen);
+            if (root && root.activeSelf != visible) root.SetActive(visible);
+        }
+
         public void Tick()
         {
+            UpdateBottomBarVisibility();
+            if (nativeBottomBarCanvas && nativeBottomBarCanvas.worldCamera != canvas.worldCamera)
+                nativeBottomBarCanvas.worldCamera = canvas.worldCamera;
             nativeMainland?.Scene?.Tick();
             TickNativePlayerPanel();
             nativeCurrencyPeriodic?.Update(Time.time);
