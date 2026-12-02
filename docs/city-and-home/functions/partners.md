@@ -204,4 +204,6 @@
 
 [其他目录中的骨骼包绑定](../../../assets/reference/current-partner-detail-additional-skeleton-packets-source-manifest.json)沿相同完整内容约定处理。已有分段骨骼包按[实际共用分段表来源](../../../assets/reference/current-partner-detail-split-skeleton-packets-source-manifest.json)定位历史及当前原始对象，完整解析现有包已使用的动画与当前字符串池；新增未使用的片段不转换，完整骨骼或图集内容有变化的包另行替换。
 
-骨骼包内容变化时，按[当前载荷替换来源](../../../assets/reference/current-partner-detail-updated-packets-source-manifest.json)区分格式与内容：包版本、Spine 版本、完整字段及类型结构、附件类型、图集页面和混合参数绑定一致时直接替换，保留本地 GUID、包头身份与消费者兼容标签。新字段、附件类型或页面绑定变化沿所属格式验证与依赖迁移路径处理，仍只转换已有包已用的分段动画。
+骨骼包内容变化时，按[当前载荷替换来源](../../../assets/reference/current-partner-detail-selected-packets-source-manifest.json)区分格式与内容：包版本、Spine 版本、完整字段及类型结构、附件类型、图集页面和混合参数绑定一致时直接替换，保留本地 GUID、包头身份与消费者兼容标签。新字段、附件类型或页面绑定变化沿所属格式验证与依赖迁移路径处理，仍只转换已有包已用的分段动画。
+
+分段动画沿原始提取选择，只合并既有包已用且属于所选 NPC 前缀的片段；基础动画取当前原始骨骼，共用表中的同名基础片段不覆盖个体骨骼的动画。

@@ -295,4 +295,6 @@
 
 [伙伴详情其他目录中的骨骼包](current-partner-detail-additional-skeleton-packets-source-manifest.json)沿既有载荷、GUID 与完整当前内容核对；[已有分段骨骼包](current-partner-detail-split-skeleton-packets-source-manifest.json)同时认证历史原始包中的实际共用分段表，按既有载荷中的分段名称解析当前实际输入及字符串池。仅保留完整内容一致的包；新出现且尚未使用的动画不导入，骨骼和图集内容发生变化的包另行迁移。
 
-[伙伴详情已有骨骼包的当前载荷](current-partner-detail-updated-packets-source-manifest.json)从当前完整原始骨骼、图集及既有分段动画构造，逐项比较包版本、Spine 版本、字段及类型结构和附件类型，并核对现有图集页面、混合参数及本地 GUID。格式相同时直接替换完整载荷，保留原包头身份与消费者兼容标签；新格式和未完成的依赖绑定另行验证，未使用的新增分段资源不转换。
+[伙伴详情已有骨骼包的当前载荷](current-partner-detail-selected-packets-source-manifest.json)从当前完整原始骨骼、图集及既有分段动画构造，逐项比较包版本、Spine 版本、字段及类型结构和附件类型，并核对现有图集页面、混合参数及本地 GUID。格式相同时直接替换完整载荷，保留原包头身份与消费者兼容标签；新格式和未完成的依赖绑定另行验证，未使用的新增分段资源不转换。
+
+伙伴详情的分段选择保留原始 NPC 前缀和既有包中的已用片段范围。原始骨骼的基础动画直接来自当前实际骨骼，共用分段表里同名的其他骨骼基础动画不得覆盖；历史已安装载荷需从已认证的确切 Git 快照恢复后核对。

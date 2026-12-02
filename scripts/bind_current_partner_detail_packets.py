@@ -27,7 +27,7 @@ PACKETS = 'unity/Assets/Official/Partners/UI/DetailActors/ActorData/'
 
 
 def bind(work, *, split_animations=False, additional_bindings=False,
-        actor_selection=None, packet_observer=None, receipt_override=None):
+        actor_selection=None, packet_observer=None, receipt_override=None, packet_baselines=None):
     assert work.resolve().is_relative_to((ROOT / 'output/validation').resolve())
     receipt_path = (RECEIPT.replace('detail-skeleton', 'detail-split-skeleton') if split_animations else RECEIPT)
     if additional_bindings:
@@ -112,6 +112,10 @@ def bind(work, *, split_animations=False, additional_bindings=False,
             assert wrapper['npcId'] == actor['npcId']
             path = PACKETS + Path(wrapper_path).stem + '.bytes'
             raw, meta = read(path), read(path + '.meta')
+            current_raw = raw
+            if packet_baselines is not None and path in packet_baselines:
+                assert packet_observer is not None
+                raw = packet_baselines[path]
             guid = re.search(rb'(?m)^guid: ([a-f0-9]{32})', meta)[1].decode()
             assert wrapper['payload'] == dict(fileID=4900000, guid=guid, type=3)
             assert sha(raw) == historical['installed_output_sha256'][path]
@@ -165,7 +169,12 @@ def bind(work, *, split_animations=False, additional_bindings=False,
                 animation_inputs = []
                 selected_names = []
                 old_content_names = {r['ContentName'] for r in old_split_fields['ListAnimationContent']}
-                wanted_names = set(old_blocks[0]['animations']) & old_content_names
+                # The original recovery merges only the selected NPC-prefixed
+                # split entries. A shared table can also contain names that
+                # already belong to an individual rig's base skeleton (e.g.
+                # 200/idle_01); replacing those with the shared rig is invalid.
+                wanted_names = {name for name in set(old_blocks[0]['animations']) & old_content_names
+                    if any(name.startswith('npc_' + str(npc_id) + '/') for npc_id in actor['npcIds'])}
                 assert wanted_names <= set(wrapper['splitAnimationNames'])
                 for content in split_fields['ListAnimationContent']:
                     name = content['ContentName']
@@ -203,13 +212,14 @@ def bind(work, *, split_animations=False, additional_bindings=False,
             assert npc_id == actor['npcId'] and scale == actor['scale'] == fields['scale']
             if packet_observer is not None:
                 packet_observer(dict(path=path, raw=raw, meta=meta, actor_index=index, actor=actor,
+                    current_raw=current_raw,
                     wrapper_path=wrapper_path, wrapper=wrapper, consumer_manifest=consumer_manifest,
                     npc_id=npc_id, scale=scale, blocks=blocks, skeleton=skeleton, regions=regions,
                     skeleton_data=dict(identity=record(obj), fields=fields),
                     skeleton_source=dict(identity=record(binary_obj), payload_sha256=sha(binary)),
                     atlas_source=dict(identity=record(atlas_obj), fields=atlas,
                         text_identity=record(text_obj), payload_sha256=sha(text)), split_animations=split_proof))
-            if blocks != [skeleton, regions]:
+            if blocks != [skeleton, regions] or raw != current_raw:
                 pending.append(dict(path=path, actor=index, npc_id=npc_id, reason='Complete current skeleton or atlas-region contents differ'))
                 inputs.pop(path)
                 continue
