@@ -66,6 +66,7 @@ namespace Zjcs.Offline.TreasureUI
             foreach(var dot in root.GetComponentsInChildren<TreasureCanMergeRedDotItem>(true))
             {dot.Configure(pieces);((ProfessionPlayerUIBase)dot).Configure(common);}
             foreach(var list in root.GetComponentsInChildren<MultiLayerItemPanel>(true))list.InstantiateItem=Instantiate;
+            foreach(var scroll in root.GetComponentsInChildren<LoopScrollRect>(true))scroll.DefaultPrefabSource.InstantiatePrefab=Instantiate;
             foreach(var scroll in root.GetComponentsInChildren<LoopScrollRectMulti>(true))scroll.InstantiatePrefab=Instantiate;
             foreach(var click in root.GetComponentsInChildren<UIClickSound>(true))click.AkEvent.InstanceHost=sound;
         }

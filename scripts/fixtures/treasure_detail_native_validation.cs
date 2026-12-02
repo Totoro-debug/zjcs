@@ -280,6 +280,8 @@ public static partial class TreasureDetailNativeValidation
             yield return CheckPieceDialogs(profile,profiles,slot,rules,tables,config,tips,slots,icons,windows,common,context,ordinary,saveFile);
         if(Environment.GetEnvironmentVariable("ZJCS_TREASURE_FAMILY")=="1")
             yield return CheckNativeFamily(profile,profiles,slot,rules,tables,player,properties,config,tips,slots,icons,windows,common,context,ordinary,saveFile);
+        if(Environment.GetEnvironmentVariable("ZJCS_TREASURE_COLLECTION")=="1")
+            yield return CheckNativeCollection(profile,profiles,slot,rules,tips,slots,icons,config,windows,common,saveFile);
         icons.Dispose();Object.Destroy(sound.gameObject);home.Close();home=null;yield return null;
     }
     [Serializable] private sealed class LanguageRow { public string key,text; }

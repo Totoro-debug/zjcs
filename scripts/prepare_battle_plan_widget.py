@@ -123,12 +123,8 @@ public class Validator { public int Maximum; public int GetCharacterMaxCount()=>
         token=hashlib.md5(('zjcs:battle-plan:'+folder.relative_to(ROOT).as_posix()).encode()).hexdigest()
         outputs[Path(str(folder)+'.meta')]=('fileFormatVersion: 2\nguid: '+token+'\nfolderAsset: yes\nDefaultImporter:\n  externalObjects: {}\n').encode()
     local=ROOT/'unity/Assets/Game/Runtime/Offline/TreasureUI'
-    outputs[local/'Zjcs.Offline.TreasureUI.asmdef']=(json.dumps(dict(name='Zjcs.Offline.TreasureUI',references=[
-        'Zjcs.Offline.Progression','Zjcs.Offline.State','Zjcs.Offline.CharacterCreation','Zjcs.Official.TreasureCultivation',
-        'Zjcs.Official.TreasureIconUI','Zjcs.Official.TreasureSlotsUI','Zjcs.Official.HomeMainUiControls','Zjcs.Official.HomeHudUI',
-        'Zjcs.Official.BattlePlanRules','Zjcs.Official.BattlePlanUI','Zjcs.Official.ProfessionUI','Zjcs.Official.SkillRules',
-        'Zjcs.Official.WorldUI','Zjcs.Official.World.NativeLabelUI','Zjcs.Official.TreasureDetailUI','Zjcs.Official.TreasurePromoteUI',
-        'Zjcs.Official.ItemDetailUI','Zjcs.Offline.ProfessionUI','Zjcs.Offline.PartnersUI','Zjcs.Offline.HomeCurrencyUI','Zjcs.Offline.HomeUI','Unity.ugui','Unity.TextMeshPro']),indent=2)+'\n').encode()
+    # The complete treasure runtime owns its shared assembly dependencies.
+    # Regenerating this widget must preserve later collection/window modules.
     folder_token=hashlib.md5(('zjcs:battle-plan:'+local.relative_to(ROOT).as_posix()).encode()).hexdigest()
     outputs[Path(str(local)+'.meta')]=('fileFormatVersion: 2\nguid: '+folder_token+'\nfolderAsset: yes\nDefaultImporter:\n  externalObjects: {}\n').encode()
     for path in list(outputs):
@@ -141,7 +137,8 @@ public class Validator { public int Maximum; public int GetCharacterMaxCount()=>
         'Offline/TreasureUI/OfflineTreasurePlanWidget.cs',
         'Offline/TreasureUI/OfflineTreasurePlanActions.cs',
         'Offline/TreasureUI/OfflineTreasurePlanRequests.cs',
-        'Offline/Progression/OfflineCharacterPropertyProgress.cs','Offline/Progression/Zjcs.Offline.Progression.asmdef')]
+        'Offline/Progression/OfflineCharacterPropertyProgress.cs','Offline/Progression/Zjcs.Offline.Progression.asmdef',
+        'Offline/TreasureUI/Zjcs.Offline.TreasureUI.asmdef')]
     for path in runtime[:4]:
         token=hashlib.md5(('zjcs:battle-plan:'+path.relative_to(ROOT).as_posix()).encode()).hexdigest()
         outputs[Path(str(path)+'.meta')]=('fileFormatVersion: 2\nguid: '+token+'\nMonoImporter:\n  externalObjects: {}\n').encode()

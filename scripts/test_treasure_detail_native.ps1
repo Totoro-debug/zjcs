@@ -3,10 +3,12 @@ param(
     [string]$PreparedWork='',
     [switch]$Piece,
     [switch]$Family,
+    [switch]$Collection,
     [string]$Editor='D:/Tool/Unity/Editor/Unity.exe',
     [string]$Python='D:/miniconda3/envs/comm/python.exe'
 )
 $ErrorActionPreference='Stop'
+if($Collection){$Family=[switch]::new($true)}
 if($Family){$Piece=[switch]::new($true)}
 $repository=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $project=[IO.Path]::GetFullPath($ProjectPath)
@@ -31,6 +33,7 @@ if($LASTEXITCODE -ne 0){throw 'Original detail data differs.'}
 $wanted=@{}
 $receipts=@('treasure-suit-ui','treasure-detail-controls','treasure-detail-configuration','treasure-detail-native')
 if($Family){$receipts+=@('treasure-promote-controls','treasure-promote-native')}
+if($Collection){$receipts+=@('treasure-window-native','treasure-element-native','treasure-panel-native','treasure-slots-native','treasure-page-native','home-treasure-runtime-assets')}
 if($Piece){
     & $Python (Join-Path $PSScriptRoot 'prepare_treasure_piece_controls.py') --check
     if($LASTEXITCODE -ne 0){throw 'Original fragment controls differ.'}
@@ -44,6 +47,12 @@ $native=Get-Content -LiteralPath (Join-Path $repository 'assets/reference/treasu
 foreach($folder in @('Official/TreasureDetailUI','Official/TreasurePromoteUI','Official/ItemDetailUI','Offline/TreasureUI')){
     foreach($file in Get-ChildItem -LiteralPath (Join-Path $repository ('unity/Assets/Game/Runtime/'+$folder)) -File -Recurse){
         $key=$file.FullName.Substring($repository.Length+1).Replace('\','/');$wanted[$key]=(Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+    }
+}
+foreach($file in @('Presentation/Home/OfflineHomeTreasureAssets.cs','Offline/HomeTaskUI/OfflineHomeAchievementRewardIcons.cs')){
+    foreach($suffix in @('','.meta')){
+        $key='unity/Assets/Game/Runtime/'+$file+$suffix
+        $wanted[$key]=(Get-FileHash -LiteralPath (Join-Path $repository $key) -Algorithm SHA256).Hash.ToLowerInvariant()
     }
 }
 foreach($file in @('Official/WorldUI/WorldNativeGradientData.cs','Official/ProfessionUI/ProfessionPlayerPropItem.cs','Official/ProfessionUI/ProfessionImageResourceBridge.cs',
@@ -136,10 +145,14 @@ $fixture=Join-Path $project 'Assets/Editor/TreasureDetailNativeValidation'
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/treasure_detail_native_validation.cs') -Destination (Join-Path $fixture 'TreasureDetailNativeValidation.cs') -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/treasure_piece_native_validation.cs') -Destination (Join-Path $fixture 'TreasurePieceNativeValidation.cs') -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/treasure_family_native_validation.cs') -Destination (Join-Path $fixture 'TreasureFamilyNativeValidation.cs') -Force
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/treasure_collection_native_validation.cs') -Destination (Join-Path $fixture 'TreasureCollectionNativeValidation.cs') -Force
 @{name='TreasureDetailNativeValidation';includePlatforms=@('Editor');references=@(
     'Launch','Zjcs.Editor','Zjcs.Presentation.Home','Zjcs.Offline.Home','Zjcs.Offline.HomeUI',
     'Zjcs.Offline.HomeCurrencyUI','Zjcs.Offline.HomeExperienceUI','Zjcs.Offline.HomeHudUI','Zjcs.Offline.PartnersUI',
-    'Zjcs.Offline.ProfessionUI','Zjcs.Offline.TreasureUI','Zjcs.Offline.Progression','Zjcs.Offline.State','Zjcs.Offline.CharacterCreation',
+    'Zjcs.Offline.ProfessionUI','Zjcs.Offline.TreasureUI','Zjcs.Offline.Progression','Zjcs.Offline.State','Zjcs.Offline.CharacterCreation','Zjcs.Offline.HomeTaskUI',
+    'Zjcs.Official.TreasurePanelUI','Zjcs.Official.TreasureSlots','Zjcs.Official.ItemFilterListUI',
+    'Zjcs.Official.HomeTaskUI','Zjcs.Official.TreasurePanelData','Zjcs.Official.BattlePlanUI',
+    'Zjcs.Official.HomePetGachaUI',
     'Zjcs.Official.ProfessionUI','Zjcs.Official.TreasureUI','Zjcs.Official.TreasureIconUI','Zjcs.Official.TreasureDetailUI','Zjcs.Official.TreasurePromoteUI','Zjcs.Official.TreasureSlotsUI',
     'Zjcs.Official.TreasureCultivation','Zjcs.Official.ItemDetailUI','Zjcs.Official.HomeCurrencyWindowsUI',
     'Zjcs.Official.HomePlayerInfoUI','Zjcs.Official.HomeHudUI','Zjcs.Official.HomeExperienceRules','Zjcs.Official.HomeSceneInput','Zjcs.Official.HomeMainUiControls',
@@ -148,20 +161,23 @@ Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/treasure_family_native
 $wanted['scripts/fixtures/treasure_detail_native_validation.cs']=(Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'fixtures/treasure_detail_native_validation.cs') -Algorithm SHA256).Hash.ToLowerInvariant()
 $wanted['scripts/fixtures/treasure_piece_native_validation.cs']=(Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'fixtures/treasure_piece_native_validation.cs') -Algorithm SHA256).Hash.ToLowerInvariant()
 $wanted['scripts/fixtures/treasure_family_native_validation.cs']=(Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'fixtures/treasure_family_native_validation.cs') -Algorithm SHA256).Hash.ToLowerInvariant()
+$wanted['scripts/fixtures/treasure_collection_native_validation.cs']=(Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'fixtures/treasure_collection_native_validation.cs') -Algorithm SHA256).Hash.ToLowerInvariant()
 $wanted|ConvertTo-Json|Set-Content -LiteralPath (Join-Path $work 'staged-source.json') -Encoding utf8
 . (Join-Path $PSScriptRoot 'unity_internal_display.ps1')
 $oldProject=$env:ZJCS_TREASURE_DETAIL_PROJECT;$oldOutput=$env:ZJCS_TREASURE_DETAIL_OUTPUT;$oldAutomation=$env:ZJCS_BATTLE_INPUT_AUTOMATION
 $oldPiece=$env:ZJCS_TREASURE_PIECE
 $oldFamily=$env:ZJCS_TREASURE_FAMILY
+$oldCollection=$env:ZJCS_TREASURE_COLLECTION
 try{
     $env:ZJCS_TREASURE_DETAIL_PROJECT=$project;$env:ZJCS_TREASURE_DETAIL_OUTPUT=$work;$env:ZJCS_BATTLE_INPUT_AUTOMATION='1'
     $env:ZJCS_TREASURE_PIECE=if($Piece){'1'}else{'0'}
     $env:ZJCS_TREASURE_FAMILY=if($Family){'1'}else{'0'}
+    $env:ZJCS_TREASURE_COLLECTION=if($Collection){'1'}else{'0'}
     $log=Join-Path $work 'unity.log'
     $process=Start-UnityOnInternalDisplay -Editor $Editor -ArgumentList @('-muteAudio','-job-worker-count','2','-gc-helper-count','2',
         '-projectPath',('"'+$project+'"'),'-executeMethod','TreasureDetailNativeValidation.Run','-logFile',('"'+$log+'"'))
     $process.PriorityClass='BelowNormal'
-}finally{$env:ZJCS_TREASURE_DETAIL_PROJECT=$oldProject;$env:ZJCS_TREASURE_DETAIL_OUTPUT=$oldOutput;$env:ZJCS_BATTLE_INPUT_AUTOMATION=$oldAutomation;$env:ZJCS_TREASURE_PIECE=$oldPiece;$env:ZJCS_TREASURE_FAMILY=$oldFamily}
+}finally{$env:ZJCS_TREASURE_DETAIL_PROJECT=$oldProject;$env:ZJCS_TREASURE_DETAIL_OUTPUT=$oldOutput;$env:ZJCS_BATTLE_INPUT_AUTOMATION=$oldAutomation;$env:ZJCS_TREASURE_PIECE=$oldPiece;$env:ZJCS_TREASURE_FAMILY=$oldFamily;$env:ZJCS_TREASURE_COLLECTION=$oldCollection}
 Write-Output ('Treasure detail PID '+$process.Id+', output: '+$work)
 $timer=[Diagnostics.Stopwatch]::StartNew()
 while(-not $process.WaitForExit(10000)){

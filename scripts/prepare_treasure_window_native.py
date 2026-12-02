@@ -128,6 +128,7 @@ def prepare():
         fields.update(Sprites=[dict(Guid=row['guid'],Sprite=row['pointer']) for row in sprites],
             Texts=[dict(Key=key,Value=value) for key,value in sorted(texts.items())])
         binding.queue.append((Path('OfflineTreasureWindowAssets.asset'),hashlib.md5((SCOPE+':catalog').encode()).hexdigest(),{11400000:dict(MonoBehaviour=fields)}))
+        binding.finalize_asset_guids()
         staged=work/'assets';outputs=write_staged_assets(binding.queue,staged)
         prior=json.loads(RECEIPT.read_bytes()) if RECEIPT.exists() else {}
         installed=install_staged_assets(work,staged,outputs,DEST,'treasure-window-native',previous_outputs=prior.get('outputs'))

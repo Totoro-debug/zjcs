@@ -1,0 +1,974 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "scripts/prepare_current_partner_native.py": "c86142bb09026db20096625a4f366dc36c9dbb4368793e0bbb33609d087675d4",
+    "scripts/official_apk.py": "4525f07b1ff359fc52d7c33005833985e4210877bb41219ef03314fcf39571fb",
+    "scripts/official_manifest.py": "1aae5bd86af587511466e17308719c2e6b356be4117942809c7e6ba89e2d7399",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/native-conversion/native-export-source-manifest.json": "088c5b1f776f1a588b80aa3faf9f1eddf0122b42225ceaac623876d213149dd9",
+    ".tools/source-packages/current/native-conversion/all-assets/windows-textures/source-manifest.json": "824cbce0b14a01f988f8307e213d88dc8c0f97879abe7a85ca96e9057b0cac52",
+    ".tools/source-packages/current/native-conversion/all-assets/windows-shaders/source-manifest.json": "4089ae3dd571fc347e62a7c04de33efa58d45b8a3f27210e266c76c2dae086e2",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Image/ItemIcon/Gift/Gift_Atlas/item_1102.asset": "885024f4704ec6092b4b9d1c0f61fae61abe7f6a23e4e2b67e9f49c0fa357959",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Image/ItemIcon/Gift/Gift_Atlas/item_1104.asset": "f76ea9c49f98a895e387459d6b732a68b6da4811dfac9261cc8b0c718929f7c5",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Image/ItemIcon/Gift/Gift_Atlas/item_1112.asset": "00a1c5191d1175906451473905a30055c657c3d49f17c47035483ee8bd15e736",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Image/ItemIcon/Gift/Gift_Atlas/item_1114.asset": "9aaff7d51487825467cba9c2ba7b3f86a38ddeb4c7cc9808adea9650766f2464",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Image/ItemIcon/Gift/Gift_Atlas/item_1122.asset": "124e0102d4dc6be815fed73990473bb6a651e067c7f4290afc0e9ff3daa6748b",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Image/ItemIcon/Gift/Gift_Atlas/item_1124.asset": "ac33a052bc3c43b0a51b9098ab3865fe106272397b9cda7e451c9700ef4cfbf0",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Image/ItemIcon/Gift/Gift_Atlas/item_1132.asset": "e34ce49ee793bb312104955fe6eda2bc64367b2578edb4a403d35307384b9cef",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Image/ItemIcon/Gift/Gift_Atlas/item_1135.asset": "86ca699e11d23748fc3cf896e4810124d3e1408c37eff1805d81a63d3ec53205",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Image/ItemIcon/Materials/Public_NoAtlas/item_41301.asset": "5b40de5c2a339904709d76f157ee04e4187394a129ca781c6dca522b0a243f56",
+    "wwisebnk_assets_launch_config_binary_language_zh_cn_text_g_bytes.rawfile": {
+      "origin": "apk_zip",
+      "apk_entry": "assets/yoo/WwiseBnk/495eff606d09ccff377d3b54ba4c1bc4.rawfile",
+      "manifest": "911_156995",
+      "apk_manifest": "895_156822",
+      "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+      "raw_size": 5556,
+      "raw_sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365",
+      "sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365"
+    },
+    "wwisebnk_assets_config_binary_language_zh_cn_text_g_bytes.rawfile": {
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/WwiseBnk/70b7320eb60b7ed662804cf712d4ea53.rawfile",
+      "manifest": "911_156995",
+      "size": 5862572,
+      "sha256": "2c702b912d9a7c18125af79c25a3aa9d28ffe120c1c12a44da80acf570f22e2f"
+    },
+    "assets/reference/treasure-window-native-source-manifest.json": "e01a25ca8095e2acde5f1fcde079c89672d7e6254809a2714fdbcf0eee6d0089",
+    "unity/Assets/Game/Resources/Treasure/NativeWindow/Audio/Main_Cursor_Normal.wav": "5924b1dbe481566a9b0dc0d40ef24c5e01dadc53a6dd88f178de0ca1bfcc759e",
+    "unity/Assets/Game/Resources/Treasure/NativeWindow/Audio/Main_Cursor_Normal.wav.meta": "e87449f4da87a45a0100a2fb17f92dbd2a0b091a7f61204f1b8def9239381d55",
+    "unity/Assets/Official/Partners/UI/Panel/Audio/Main_Tag.wav": "99bdf2db7f7db2cbd4c80a13237906fe8cf86591b05d2fe3a68c9c6867785e9b",
+    "unity/Assets/Official/Partners/UI/Panel/Audio/Main_Tag.wav.meta": "d4d24953fc899f285fb4f3579214e7f40b8e276f53642b3026b430a077ecc726",
+    "unity/Assets/Official/Partners/UI/Achievements/Audio/Main_Cursor_Fail.wav": "36291f63203645a0629d2139fa236d3458005fd21a67e49a996bb0a19c8032bd",
+    "unity/Assets/Official/Partners/UI/Achievements/Audio/Main_Cursor_Fail.wav.meta": "f94ffbb824c78db9c1b8c68350f9ac198cbca626d37ee7ee82d4f8d55c08e677",
+    "unity/Assets/Official/Partners/UI/Input/Audio/Main_Cursor_Back.wav": "2ad53c943b98c5d0d6d8d0e83a96667b8f13835a6869f321d6ee8e001b522194",
+    "unity/Assets/Official/Partners/UI/Input/Audio/Main_Cursor_Back.wav.meta": "bfba9a13f14a913378c0e6b0676b79b4412528eb37daf16c12c51351c9522ec5",
+    "assets/reference/treasure-promote-native-source-manifest.json": "1a9a94cd2ad28962c08d402059b3c1ba3559c642bc723911de281e1cdd4b75ff",
+    "unity/Assets/Game/Resources/Treasure/NativePromote/Audio/Main_Upgrade.wav": "46bfcfdbfec0f0c0a472035cd571f7e25e5e0b3e9d112e85b18c3ac1424da5bb",
+    "unity/Assets/Game/Resources/Treasure/NativePromote/Audio/Main_Upgrade.wav.meta": "8239e5e77191a27ef6df1a20f3459425445f0cbccb3443e4159a93f13c14b6e7",
+    "unity/Assets/Official/Partners/UI/Card/Audio/Main_Cursor_Normal.wav": "5924b1dbe481566a9b0dc0d40ef24c5e01dadc53a6dd88f178de0ca1bfcc759e",
+    "unity/Assets/Official/Partners/UI/Card/Audio/Main_Cursor_Normal.wav.meta": "8f9ab35bdabe4e299e08971087abe7052acd77da183cb640c1e58a84a1893ba7",
+    "assets/reference/treasure-detail-native-source-manifest.json": "0990c3357f886930fcf9fb25c365de2be1b8fb2b5815718fe4ace0c83fdf8079",
+    "unity/Assets/Game/Resources/Treasure/NativeDetail/Audio/Main_Cursor_Normal.wav": "5924b1dbe481566a9b0dc0d40ef24c5e01dadc53a6dd88f178de0ca1bfcc759e",
+    "unity/Assets/Game/Resources/Treasure/NativeDetail/Audio/Main_Cursor_Normal.wav.meta": "93636d7b00c91fb3cc7103431df3811cb13217a06c0babffb817db154354dd15",
+    "assets/reference/treasure-piece-native-source-manifest.json": "22143edaf81e8e84a2bdba619ee27fb5f2836cc069a8c6c79e30de1c4446cefe",
+    "unity/Assets/Game/Resources/Treasure/NativePiece/Audio/Main_Cursor_Normal.wav": "5924b1dbe481566a9b0dc0d40ef24c5e01dadc53a6dd88f178de0ca1bfcc759e",
+    "unity/Assets/Game/Resources/Treasure/NativePiece/Audio/Main_Cursor_Normal.wav.meta": "355c1d314b9516d71f75a2b3ec71161d28cd29b216eae6f8317b8154c36daaf9",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/common-source/Common/Tables.cs": "313a976684183e646240e3e8373ad02ed654db60d8f002a4a300c104c0aef2f8",
+    ".tools/source-packages/current/official-code/common-source/Common/TbItemInfo.cs": "45527afad5dfc59ad9a71e78d3ab1bab5701c0fc621c8d918f61c3bffdc947e3",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemInfo.cs": "c3b71fe9b9ca0f4bbe7cf8913c1b3db52a9b06a7cf6e91a0842ec130fceb7227",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemEffect.cs": "bad642dadc92e47e31a231691b3739dfe066f9cda973432decf492b637c19ea6",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemEffectWrapItem.cs": "b411505be181c04a3c47d309866e28621588fc9f8aaff1a761ff4181f4fe8fc5",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemEffectAutoIncrease.cs": "a13e64a337dac83fd309fc312f58adba1a0f955fc043e97f13b611c661557a8c",
+    ".tools/source-packages/current/official-code/common-source/Common/TbTreasureSuitInfo.cs": "c88702b14176a0483be71d00ae73b46e6568ae319a811bec33dd78d3c40a32b6",
+    ".tools/source-packages/current/official-code/common-source/Common/TreasureSuitInfo.cs": "5bfd1870a37b396d3110588d38ab5f0201dd619d847543639cb03c1836e157a6",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemPartInfo.cs": "685012dc0b4db06adf6b1b5f4d37e04ac1197b2391763694badfdbf1ae278cea",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "scripts/prepare_home_treasure_runtime_assets.py": "5bea8e48d2f31f50c14d699fbe1b1aee29d9f3c199b5e5043cc21d8034f33f59",
+    "unity/Assets/Game/Runtime/Presentation/Home/OfflineHomeTreasureAssets.cs": "a837bd034a55fdcde6bae5af32ee75285921f685b295a5a70aea0675922b958a",
+    "unity/Assets/Game/Runtime/Presentation/Home/OfflineHomeTreasureAssets.cs.meta": "ea39116b5950f3ead47c9c0d5b3de33309d58adf088051baa455899db058d3ca",
+    "unity/Assets/Game/Runtime/Offline/ProfessionUI/OfflineProfessionImageCatalog.cs": "96b0f859ff834b5bdf6e8ff8312e7ed9332550571a09eb5c52228ebf3ccfe915",
+    "unity/Assets/Game/Runtime/Offline/ProfessionUI/OfflineProfessionAudioCatalog.cs": "211c800f4d0ee051a7787674511b48b03636adf22513d68854948eb5f4619c4d",
+    "assets/reference/achievement-segments-source-manifest.json": "012668ced9c13696cd0a9ea7aca18e7f7b5b9f1ab3c7894b3196b7ebb680f1aa",
+    "unity/Assets/Game/Resources/Treasure/treasure-gifts.json": "917f9e0d369434ea8f78c18e5ed28bd39256b5d9465b911f809c331712453ae2",
+    "unity/Assets/Official/Home/UI/TaskItems/task-item-data.json": "352010bb76018b3118726c53324d61f0d2fe3ffcbab158b7585372fe405d3574",
+    "assets/reference/home-delegate-task-item-assets-source-manifest.json": "e3cdf074908dfc9af43b66df6e1adbdbb34336fef09055647ce174ba2ff07513",
+    "scripts/prepare_home_delegate_task_item_assets.py": "9e6c86eb461a6173f15d07ab3e2facfb38361a4cfea9607ff7c97b20b4c9539a",
+    "scripts/official_tables.py": "df2b357649272fd7883707e1f490d6e7e98ff664224f2e3fecabfd50ce894372"
+  },
+  "outputs": {
+    "unity/Assets/Game/Resources/Treasure/NativeHome/Image/ItemIcon/Gift/Gift_Atlas/item_1102.asset": "203e1b84a75e4eaf400a11db1543490e8063e67d7ba1ae8fc73787fbe7d199ad",
+    "unity/Assets/Game/Resources/Treasure/NativeHome/Image/ItemIcon/Gift/Gift_Atlas/item_1102.asset.meta": "9a8d6f93650ae8f3ef0983c676003bcfac8a2937f603c3e08f539efffc31cf31",
+    "unity/Assets/Game/Resources/Treasure/NativeHome/Image/ItemIcon/Gift/Gift_Atlas.meta": "86ba63a5cc9f0a1f4353308a2aedd0ba71a7a6e9088dc0229c111288e4b3430f",
+    "unity/Assets/Game/Resources/Treasure/NativeHome/Image/ItemIcon/Gift.meta": "5936b5dc015f3f5a63bd18da1a76b50a4f4d78acad6ae512cb5f27407563957d",
+    "unity/Assets/Game/Resources/Treasure/NativeHome/Image/ItemIcon.meta": "72e24340507311e3f99748442241adf310bcbee76d326605727803bf47ea335b",
+    "unity/Assets/Game/Resources/Treasure/NativeHome/Image.meta": "97d2fc52b39934be32e708df6027410caf013c04da730170c53b75a30e17542e",
+    "unity/Assets/Game/Resources/Treasure/NativeHome.meta": "8be7d4e3fea7261a0afac1b7ce381e97f97c00be07325d764d7748ca4b0a634c",
+    "unity/Assets/Game/Resources/Treasure/NativeHome/Image/ItemIcon/Gift/Gift_Atlas/item_1104.asset": "cac8685b3b6e255cc78f10478c6271eccd598bd61e0b562c59ef92f944a89c92",
+    "unity/Assets/Game/Resources/Treasure/NativeHome/Image/ItemIcon/Gift/Gift_Atlas/item_1104.asset.meta": "524da06ab33478aa6b8dd2a432c93484e416a9da1ead472645b05e31ff1d8c37",
+    "unity/Assets/Game/Resources/Treasure/NativeHome/Image/ItemIcon/Gift/Gift_Atlas/item_1112.asset": "3a483b9b0988516cf22b695dc0aa5b7fcb05791ed4662c41fc577ce06a3f7b85",
+    "unity/Assets/Game/Resources/Treasure/NativeHome/Image/ItemIcon/Gift/Gift_Atlas/item_1112.asset.meta": "f6e47e1c540f948162dbb10c85eeb3f6ee5d7bb92aeec2b1648fc4700c03eb8b",
+    "unity/Assets/Game/Resources/Treasure/NativeHome/Image/ItemIcon/Gift/Gift_Atlas/item_1114.asset": "1e1103f463f9207869dfce9124f4d718d0b2ed29072f85773c87114270873d15",
+    "unity/Assets/Game/Resources/Treasure/NativeHome/Image/ItemIcon/Gift/Gift_Atlas/item_1114.asset.meta": "44f60194c86e764f41902614201fa4fc47d1ff9f671045916c144a047fa00069",
+    "unity/Assets/Game/Resources/Treasure/NativeHome/Image/ItemIcon/Gift/Gift_Atlas/item_1122.asset": "ab4a5cd407e281edea810d88a60eddae551f70d48f2e744d001221fccb31243d",
+    "unity/Assets/Game/Resources/Treasure/NativeHome/Image/ItemIcon/Gift/Gift_Atlas/item_1122.asset.meta": "4fcf5e3548c6bfdbe119364925a5018826f56e1b78682eb445f4103987cc1203",
+    "unity/Assets/Game/Resources/Treasure/NativeHome/Image/ItemIcon/Gift/Gift_Atlas/item_1124.asset": "4bfcc07de4669e63b027268275016f83d9380aec5d67b15bc13267382dba39d9",
+    "unity/Assets/Game/Resources/Treasure/NativeHome/Image/ItemIcon/Gift/Gift_Atlas/item_1124.asset.meta": "e9e4df27edfce98e899c3dfd521a9dba1287a3816403524b3c53f3082128917c",
+    "unity/Assets/Game/Resources/Treasure/NativeHome/Image/ItemIcon/Gift/Gift_Atlas/item_1132.asset": "32774ba77f6a05ff0df3696f4b92fa838a21ee0ea69e9285a29bbf33e4cc2e76",
+    "unity/Assets/Game/Resources/Treasure/NativeHome/Image/ItemIcon/Gift/Gift_Atlas/item_1132.asset.meta": "d8ece3b6182af534f75b31c99aa21e879193396aa856751ef73c749087a92ffd",
+    "unity/Assets/Game/Resources/Treasure/NativeHome/Image/ItemIcon/Gift/Gift_Atlas/item_1135.asset": "6ff048827b5a742a141bec87bcabef564ea395299224ec3cc036c0d6c9a97228",
+    "unity/Assets/Game/Resources/Treasure/NativeHome/Image/ItemIcon/Gift/Gift_Atlas/item_1135.asset.meta": "cf5e15f866197781ed0f3a7c070596c0c3b184032fe92794ece8c01cfaaf02af",
+    "unity/Assets/Game/Resources/Treasure/NativeHome/Image/ItemIcon/Materials/Public_NoAtlas/item_41301.asset": "99d95404c2fba141e10027e1029519db8814ddd882699d5cf5617a40795347bb",
+    "unity/Assets/Game/Resources/Treasure/NativeHome/Image/ItemIcon/Materials/Public_NoAtlas/item_41301.asset.meta": "7e478d296fbbebb83b4b2448763ff8074d6a2326247305e048ca747713d324c2",
+    "unity/Assets/Game/Resources/Treasure/NativeHome/Image/ItemIcon/Materials/Public_NoAtlas.meta": "26453ae8ff205188643f0758bd937be3a463b5594547cf817884ac057779bd1f",
+    "unity/Assets/Game/Resources/Treasure/NativeHome/Image/ItemIcon/Materials.meta": "c695d72e9b7b1eef51b9382e6bb9fabf42c60dbe457b1d89f377e5e4e8eebf35",
+    "unity/Assets/Game/Resources/Treasure/NativeHome/OriginalHomeTreasureGiftImages.asset": "11535936c03ed814b48441010667b22fd25523ba0453f7acd9b791c584b05e62",
+    "unity/Assets/Game/Resources/Treasure/NativeHome/OriginalHomeTreasureGiftImages.asset.meta": "c1bc6a333122989397f3532d28b21f42872f97b2675765f2b3c2f31f72a8bc02",
+    "unity/Assets/Game/Resources/Treasure/NativeHome/OriginalHomeTreasureAudio.asset": "ebba8558a606c89cfd3112906bf0041601f0db1ab2b40ffbe18dd372490f54de",
+    "unity/Assets/Game/Resources/Treasure/NativeHome/OriginalHomeTreasureAudio.asset.meta": "5949a0156ad01cbbc9fc51318474001077162d8dcf0b5c9b6211fcd3a3ec341b",
+    "unity/Assets/Game/Resources/Treasure/NativeHome/gift-item-data.json": "792fdf054e5c9484eb3f0a7da3387b2f24142ea50ac8bf336ca25d2f9499b26a",
+    "unity/Assets/Game/Resources/Treasure/NativeHome/gift-item-data.json.meta": "42d652d1db09b83871799a7d58af0ceaf6d8a754b9f3177cc77a533e89caa438",
+    "unity/Assets/Game/Resources/Treasure/NativeHome/OfflineHomeTreasureAssets.asset": "112d04d469414ca6f6ae2a2d5d774c863533ef3ba93b652b12ed77c8bcd44c84",
+    "unity/Assets/Game/Resources/Treasure/NativeHome/OfflineHomeTreasureAssets.asset.meta": "d5068565eff67f9c796a14d34908330770c44ed4ae2daa866ffda2bf77db73a0",
+    "unity/Assets/Game/Resources/Treasure/NativeHome/Converted/7a43d51425b986a0.asset": "be5bf58896a96fed2168f44b4060051dd95b6a57f050471b889533f5054539b3",
+    "unity/Assets/Game/Resources/Treasure/NativeHome/Converted/7a43d51425b986a0.asset.meta": "319775e824fc0bf89428010a8356767dabdaa6dff3148ee76e27b624ad4f968a",
+    "unity/Assets/Game/Resources/Treasure/NativeHome/Converted.meta": "5451123a64ab2f466703863096d38f681e4253bc0ff8310bd1aa9d19aa2dd031",
+    "unity/Assets/Game/Resources/Treasure/NativeHome/Converted/c251ee287a09ba73.asset": "83a0a3eb99bbe3199ea5d619cba2b3919cb2dd4024c3ee862fd0bc1599178ccf",
+    "unity/Assets/Game/Resources/Treasure/NativeHome/Converted/c251ee287a09ba73.asset.meta": "28cf9fffd44e852fc652ec438980b1212826b256084977c9ecdf25ede876ce3e"
+  },
+  "item_table": {
+    "source": {
+      "bundle": "defaultpackage_assets_config_luban.bundle",
+      "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+      "path_id": "3644532119292667704",
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+      "manifest": "911_156995",
+      "bundle_size": 2634707,
+      "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+    },
+    "payload_sha256": "0f777902783fc584a8043fc14a2df8fe0f07bbb3fcd3887e564657c2f17e285d"
+  },
+  "suit_table": {
+    "source": {
+      "bundle": "defaultpackage_assets_config_luban.bundle",
+      "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+      "path_id": "-2551715952852499895",
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+      "manifest": "911_156995",
+      "bundle_size": 2634707,
+      "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+    },
+    "payload_sha256": "007631442392a89bfc7dd58251be0598a52ff0be9d0dd5e702b3c3fa9de9c778"
+  },
+  "sprites": {
+    "1bc38c9d32b6de148a0b6b48e1c56f90": {
+      "pointer": {
+        "fileID": 21300000,
+        "guid": "53a96357dee115f21b29a6f4baf059d9",
+        "type": 2
+      },
+      "manifest_asset": {
+        "address": "Assets/Image/ItemIcon/Gift/item_1102",
+        "path": "Assets/Image/ItemIcon/Gift/Gift_Atlas/item_1102.png",
+        "guid": "1bc38c9d32b6de148a0b6b48e1c56f90",
+        "tags": [],
+        "bundle": "defaultpackage_assets_image_itemicon_gift_gift_atlas.bundle"
+      },
+      "original": "cab-86423d56492be79fc694d9f588a39cfa:3506288555110437349",
+      "original_sha256": "2f0bad7b207b28ddf0721575bb9040530168514553fea35e5dff8cb00d65680e",
+      "source": {
+        "bundle": "defaultpackage_assets_image_itemicon_gift_gift_atlas.bundle",
+        "bundle_hash": "bcb56eb05329d2be2e7f124e7ad0edf4",
+        "path_id": "3506288555110437349",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/bcb56eb05329d2be2e7f124e7ad0edf4.bundle",
+        "raw_size": 507869,
+        "raw_sha256": "0125e98a2a7b0d3bb66f843ba2b3a3890e894f6e19e0e474d85f5147bec44a83"
+      }
+    },
+    "dcb49c9902755fa4e8d2824d9908c81f": {
+      "pointer": {
+        "fileID": 21300000,
+        "guid": "1ca8d1e5eda86ac729a108134cbdb022",
+        "type": 2
+      },
+      "manifest_asset": {
+        "address": "Assets/Image/ItemIcon/Gift/item_1104",
+        "path": "Assets/Image/ItemIcon/Gift/Gift_Atlas/item_1104.png",
+        "guid": "dcb49c9902755fa4e8d2824d9908c81f",
+        "tags": [],
+        "bundle": "defaultpackage_assets_image_itemicon_gift_gift_atlas.bundle"
+      },
+      "original": "cab-86423d56492be79fc694d9f588a39cfa:4017961681705992421",
+      "original_sha256": "a76e545070f0c228cae8389e445b391e41cb29328150d498ee7683bfe0153d2d",
+      "source": {
+        "bundle": "defaultpackage_assets_image_itemicon_gift_gift_atlas.bundle",
+        "bundle_hash": "bcb56eb05329d2be2e7f124e7ad0edf4",
+        "path_id": "4017961681705992421",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/bcb56eb05329d2be2e7f124e7ad0edf4.bundle",
+        "raw_size": 507869,
+        "raw_sha256": "0125e98a2a7b0d3bb66f843ba2b3a3890e894f6e19e0e474d85f5147bec44a83"
+      }
+    },
+    "91c2bef444a9fc84a837a7f4950a1948": {
+      "pointer": {
+        "fileID": 21300000,
+        "guid": "c623160894da4d44ffc4e9351442ea7f",
+        "type": 2
+      },
+      "manifest_asset": {
+        "address": "Assets/Image/ItemIcon/Gift/item_1112",
+        "path": "Assets/Image/ItemIcon/Gift/Gift_Atlas/item_1112.png",
+        "guid": "91c2bef444a9fc84a837a7f4950a1948",
+        "tags": [],
+        "bundle": "defaultpackage_assets_image_itemicon_gift_gift_atlas.bundle"
+      },
+      "original": "cab-86423d56492be79fc694d9f588a39cfa:-2094873392377354182",
+      "original_sha256": "c91edade611b290fac59e0c5472f92fb7d1015ef09993702a41326024c98f982",
+      "source": {
+        "bundle": "defaultpackage_assets_image_itemicon_gift_gift_atlas.bundle",
+        "bundle_hash": "bcb56eb05329d2be2e7f124e7ad0edf4",
+        "path_id": "-2094873392377354182",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/bcb56eb05329d2be2e7f124e7ad0edf4.bundle",
+        "raw_size": 507869,
+        "raw_sha256": "0125e98a2a7b0d3bb66f843ba2b3a3890e894f6e19e0e474d85f5147bec44a83"
+      }
+    },
+    "9883cded67f186441947b6838bf09e78": {
+      "pointer": {
+        "fileID": 21300000,
+        "guid": "7a674c2b29ade25b4a1ef481697fff84",
+        "type": 2
+      },
+      "manifest_asset": {
+        "address": "Assets/Image/ItemIcon/Gift/item_1114",
+        "path": "Assets/Image/ItemIcon/Gift/Gift_Atlas/item_1114.png",
+        "guid": "9883cded67f186441947b6838bf09e78",
+        "tags": [],
+        "bundle": "defaultpackage_assets_image_itemicon_gift_gift_atlas.bundle"
+      },
+      "original": "cab-86423d56492be79fc694d9f588a39cfa:-3157925348761085497",
+      "original_sha256": "7887d7e66227eeb95003a2173a2474966e61dbe2edd6e81c88cc5d6514650c2d",
+      "source": {
+        "bundle": "defaultpackage_assets_image_itemicon_gift_gift_atlas.bundle",
+        "bundle_hash": "bcb56eb05329d2be2e7f124e7ad0edf4",
+        "path_id": "-3157925348761085497",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/bcb56eb05329d2be2e7f124e7ad0edf4.bundle",
+        "raw_size": 507869,
+        "raw_sha256": "0125e98a2a7b0d3bb66f843ba2b3a3890e894f6e19e0e474d85f5147bec44a83"
+      }
+    },
+    "79a2dd5816af07841a5b9b9b371860ca": {
+      "pointer": {
+        "fileID": 21300000,
+        "guid": "9a50d08a1280a73b151cde741c7538f6",
+        "type": 2
+      },
+      "manifest_asset": {
+        "address": "Assets/Image/ItemIcon/Gift/item_1122",
+        "path": "Assets/Image/ItemIcon/Gift/Gift_Atlas/item_1122.png",
+        "guid": "79a2dd5816af07841a5b9b9b371860ca",
+        "tags": [],
+        "bundle": "defaultpackage_assets_image_itemicon_gift_gift_atlas.bundle"
+      },
+      "original": "cab-86423d56492be79fc694d9f588a39cfa:8091687238401779708",
+      "original_sha256": "ba540d16069b7ced719c2e077d612f3e40064d0e3825d07ab8a28a8db59d9f57",
+      "source": {
+        "bundle": "defaultpackage_assets_image_itemicon_gift_gift_atlas.bundle",
+        "bundle_hash": "bcb56eb05329d2be2e7f124e7ad0edf4",
+        "path_id": "8091687238401779708",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/bcb56eb05329d2be2e7f124e7ad0edf4.bundle",
+        "raw_size": 507869,
+        "raw_sha256": "0125e98a2a7b0d3bb66f843ba2b3a3890e894f6e19e0e474d85f5147bec44a83"
+      }
+    },
+    "eb73c5d99dee37e438bd313125e2410a": {
+      "pointer": {
+        "fileID": 21300000,
+        "guid": "d7e443c1940530d9e04b8ed55fbdea73",
+        "type": 2
+      },
+      "manifest_asset": {
+        "address": "Assets/Image/ItemIcon/Gift/item_1124",
+        "path": "Assets/Image/ItemIcon/Gift/Gift_Atlas/item_1124.png",
+        "guid": "eb73c5d99dee37e438bd313125e2410a",
+        "tags": [],
+        "bundle": "defaultpackage_assets_image_itemicon_gift_gift_atlas.bundle"
+      },
+      "original": "cab-86423d56492be79fc694d9f588a39cfa:3881731623929502072",
+      "original_sha256": "ecb5dae3d7b5e426fee76973e1f59466b735fb6914b4903d263d27adc7bd4618",
+      "source": {
+        "bundle": "defaultpackage_assets_image_itemicon_gift_gift_atlas.bundle",
+        "bundle_hash": "bcb56eb05329d2be2e7f124e7ad0edf4",
+        "path_id": "3881731623929502072",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/bcb56eb05329d2be2e7f124e7ad0edf4.bundle",
+        "raw_size": 507869,
+        "raw_sha256": "0125e98a2a7b0d3bb66f843ba2b3a3890e894f6e19e0e474d85f5147bec44a83"
+      }
+    },
+    "766be8fb00d69564e99940f8de8d0aa2": {
+      "pointer": {
+        "fileID": 21300000,
+        "guid": "36e37dd7abcb104911d0579f54f76604",
+        "type": 2
+      },
+      "manifest_asset": {
+        "address": "Assets/Image/ItemIcon/Gift/item_1132",
+        "path": "Assets/Image/ItemIcon/Gift/Gift_Atlas/item_1132.png",
+        "guid": "766be8fb00d69564e99940f8de8d0aa2",
+        "tags": [],
+        "bundle": "defaultpackage_assets_image_itemicon_gift_gift_atlas.bundle"
+      },
+      "original": "cab-86423d56492be79fc694d9f588a39cfa:-2981778035933730470",
+      "original_sha256": "52aa1ea3697bbe5ee27858e5246f7606d2df8f1d48b860b609c5d6733969860f",
+      "source": {
+        "bundle": "defaultpackage_assets_image_itemicon_gift_gift_atlas.bundle",
+        "bundle_hash": "bcb56eb05329d2be2e7f124e7ad0edf4",
+        "path_id": "-2981778035933730470",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/bcb56eb05329d2be2e7f124e7ad0edf4.bundle",
+        "raw_size": 507869,
+        "raw_sha256": "0125e98a2a7b0d3bb66f843ba2b3a3890e894f6e19e0e474d85f5147bec44a83"
+      }
+    },
+    "4ded56b9fc9757d428f5c2e542a84561": {
+      "pointer": {
+        "fileID": 21300000,
+        "guid": "789cd688bff225b9e86ae0f1c92b69c8",
+        "type": 2
+      },
+      "manifest_asset": {
+        "address": "Assets/Image/ItemIcon/Gift/item_1135",
+        "path": "Assets/Image/ItemIcon/Gift/Gift_Atlas/item_1135.png",
+        "guid": "4ded56b9fc9757d428f5c2e542a84561",
+        "tags": [],
+        "bundle": "defaultpackage_assets_image_itemicon_gift_gift_atlas.bundle"
+      },
+      "original": "cab-86423d56492be79fc694d9f588a39cfa:-7308771604590610635",
+      "original_sha256": "c89bfaf6612184b3d48255f682d150c7f340e9cecda95590f84d17f250158bf9",
+      "source": {
+        "bundle": "defaultpackage_assets_image_itemicon_gift_gift_atlas.bundle",
+        "bundle_hash": "bcb56eb05329d2be2e7f124e7ad0edf4",
+        "path_id": "-7308771604590610635",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/bcb56eb05329d2be2e7f124e7ad0edf4.bundle",
+        "raw_size": 507869,
+        "raw_sha256": "0125e98a2a7b0d3bb66f843ba2b3a3890e894f6e19e0e474d85f5147bec44a83"
+      }
+    },
+    "cb72ff79d556ff3449a63274f81031ac": {
+      "pointer": {
+        "fileID": 21300000,
+        "guid": "878404cdce1588fbbadf9a325d2cf8e3",
+        "type": 2
+      },
+      "manifest_asset": {
+        "address": "Assets/Image/ItemIcon/Materials/item_41301",
+        "path": "Assets/Image/ItemIcon/Materials/Public_NoAtlas/item_41301.png",
+        "guid": "cb72ff79d556ff3449a63274f81031ac",
+        "tags": [
+          "Payd_Priority"
+        ],
+        "bundle": "defaultpackage_assets_image_itemicon_materials_public_noatlas.bundle"
+      },
+      "original": "cab-c2f7fdf449f109a79532348b6fe94235:7323605638040136259",
+      "original_sha256": "d81137bb90e18af000fc29af1b5a671c015591e4f6bce93b48a65e87ed0ad1b2",
+      "source": {
+        "bundle": "defaultpackage_assets_image_itemicon_materials_public_noatlas.bundle",
+        "bundle_hash": "e9d920b114d4b6e29119b6fda545133a",
+        "path_id": "7323605638040136259",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/e9d920b114d4b6e29119b6fda545133a.bundle",
+        "raw_size": 518666,
+        "raw_sha256": "3647b913bce201e5a81b404da748b3131c185a9c8d1e2ebb6859cfb38e3a9822"
+      }
+    }
+  },
+  "objects": {
+    "cab-86423d56492be79fc694d9f588a39cfa:8360499070370784206": {
+      "source": {
+        "bundle": "defaultpackage_assets_image_itemicon_gift_gift_atlas.bundle",
+        "bundle_hash": "bcb56eb05329d2be2e7f124e7ad0edf4",
+        "path_id": "8360499070370784206",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/bcb56eb05329d2be2e7f124e7ad0edf4.bundle",
+        "raw_size": 507869,
+        "raw_sha256": "0125e98a2a7b0d3bb66f843ba2b3a3890e894f6e19e0e474d85f5147bec44a83"
+      },
+      "type": "SpriteAtlas",
+      "original_sha256": "1de9bd0a1f76707d7b9362f048f7992a3eb50688d1ab7f72bc83c2dff1ae51a2",
+      "usage": "Packed sprite render data"
+    },
+    "cab-86423d56492be79fc694d9f588a39cfa:3506288555110437349": {
+      "source": {
+        "bundle": "defaultpackage_assets_image_itemicon_gift_gift_atlas.bundle",
+        "bundle_hash": "bcb56eb05329d2be2e7f124e7ad0edf4",
+        "path_id": "3506288555110437349",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/bcb56eb05329d2be2e7f124e7ad0edf4.bundle",
+        "raw_size": 507869,
+        "raw_sha256": "0125e98a2a7b0d3bb66f843ba2b3a3890e894f6e19e0e474d85f5147bec44a83"
+      },
+      "type": "Sprite",
+      "original_sha256": "2f0bad7b207b28ddf0721575bb9040530168514553fea35e5dff8cb00d65680e",
+      "native_path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Image/ItemIcon/Gift/Gift_Atlas/item_1102.asset",
+      "output": "Image/ItemIcon/Gift/Gift_Atlas/item_1102.asset",
+      "guid": "53a96357dee115f21b29a6f4baf059d9",
+      "geometry": {
+        "vertices": 11,
+        "index_bytes": 54,
+        "index_sha256": "f0dd8f69505d26dfb24aaa6bcc0c7b869d32b20e618759e5da33151dc34c6b09"
+      }
+    },
+    "cab-86423d56492be79fc694d9f588a39cfa:4017961681705992421": {
+      "source": {
+        "bundle": "defaultpackage_assets_image_itemicon_gift_gift_atlas.bundle",
+        "bundle_hash": "bcb56eb05329d2be2e7f124e7ad0edf4",
+        "path_id": "4017961681705992421",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/bcb56eb05329d2be2e7f124e7ad0edf4.bundle",
+        "raw_size": 507869,
+        "raw_sha256": "0125e98a2a7b0d3bb66f843ba2b3a3890e894f6e19e0e474d85f5147bec44a83"
+      },
+      "type": "Sprite",
+      "original_sha256": "a76e545070f0c228cae8389e445b391e41cb29328150d498ee7683bfe0153d2d",
+      "native_path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Image/ItemIcon/Gift/Gift_Atlas/item_1104.asset",
+      "output": "Image/ItemIcon/Gift/Gift_Atlas/item_1104.asset",
+      "guid": "1ca8d1e5eda86ac729a108134cbdb022",
+      "geometry": {
+        "vertices": 11,
+        "index_bytes": 54,
+        "index_sha256": "860735827690f57caf8657e620af81ff4fd525f418a3591176b81939f7ea1670"
+      }
+    },
+    "cab-86423d56492be79fc694d9f588a39cfa:-2094873392377354182": {
+      "source": {
+        "bundle": "defaultpackage_assets_image_itemicon_gift_gift_atlas.bundle",
+        "bundle_hash": "bcb56eb05329d2be2e7f124e7ad0edf4",
+        "path_id": "-2094873392377354182",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/bcb56eb05329d2be2e7f124e7ad0edf4.bundle",
+        "raw_size": 507869,
+        "raw_sha256": "0125e98a2a7b0d3bb66f843ba2b3a3890e894f6e19e0e474d85f5147bec44a83"
+      },
+      "type": "Sprite",
+      "original_sha256": "c91edade611b290fac59e0c5472f92fb7d1015ef09993702a41326024c98f982",
+      "native_path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Image/ItemIcon/Gift/Gift_Atlas/item_1112.asset",
+      "output": "Image/ItemIcon/Gift/Gift_Atlas/item_1112.asset",
+      "guid": "c623160894da4d44ffc4e9351442ea7f",
+      "geometry": {
+        "vertices": 9,
+        "index_bytes": 42,
+        "index_sha256": "9cad4d1119246cc28bdf9641cf911eb793529ecdcc4b67995f6f5c3caeba8e90"
+      }
+    },
+    "cab-86423d56492be79fc694d9f588a39cfa:-3157925348761085497": {
+      "source": {
+        "bundle": "defaultpackage_assets_image_itemicon_gift_gift_atlas.bundle",
+        "bundle_hash": "bcb56eb05329d2be2e7f124e7ad0edf4",
+        "path_id": "-3157925348761085497",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/bcb56eb05329d2be2e7f124e7ad0edf4.bundle",
+        "raw_size": 507869,
+        "raw_sha256": "0125e98a2a7b0d3bb66f843ba2b3a3890e894f6e19e0e474d85f5147bec44a83"
+      },
+      "type": "Sprite",
+      "original_sha256": "7887d7e66227eeb95003a2173a2474966e61dbe2edd6e81c88cc5d6514650c2d",
+      "native_path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Image/ItemIcon/Gift/Gift_Atlas/item_1114.asset",
+      "output": "Image/ItemIcon/Gift/Gift_Atlas/item_1114.asset",
+      "guid": "7a674c2b29ade25b4a1ef481697fff84",
+      "geometry": {
+        "vertices": 8,
+        "index_bytes": 36,
+        "index_sha256": "56cb1d23abd65681f2d523219b8f9e3c8cd422a107f2066f5943b447e42316fd"
+      }
+    },
+    "cab-86423d56492be79fc694d9f588a39cfa:8091687238401779708": {
+      "source": {
+        "bundle": "defaultpackage_assets_image_itemicon_gift_gift_atlas.bundle",
+        "bundle_hash": "bcb56eb05329d2be2e7f124e7ad0edf4",
+        "path_id": "8091687238401779708",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/bcb56eb05329d2be2e7f124e7ad0edf4.bundle",
+        "raw_size": 507869,
+        "raw_sha256": "0125e98a2a7b0d3bb66f843ba2b3a3890e894f6e19e0e474d85f5147bec44a83"
+      },
+      "type": "Sprite",
+      "original_sha256": "ba540d16069b7ced719c2e077d612f3e40064d0e3825d07ab8a28a8db59d9f57",
+      "native_path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Image/ItemIcon/Gift/Gift_Atlas/item_1122.asset",
+      "output": "Image/ItemIcon/Gift/Gift_Atlas/item_1122.asset",
+      "guid": "9a50d08a1280a73b151cde741c7538f6",
+      "geometry": {
+        "vertices": 12,
+        "index_bytes": 60,
+        "index_sha256": "109daa1a4d275ccdc7877ce6a979d2bfba8ff8ee2586bfb8bb8d4efab6100e20"
+      }
+    },
+    "cab-86423d56492be79fc694d9f588a39cfa:3881731623929502072": {
+      "source": {
+        "bundle": "defaultpackage_assets_image_itemicon_gift_gift_atlas.bundle",
+        "bundle_hash": "bcb56eb05329d2be2e7f124e7ad0edf4",
+        "path_id": "3881731623929502072",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/bcb56eb05329d2be2e7f124e7ad0edf4.bundle",
+        "raw_size": 507869,
+        "raw_sha256": "0125e98a2a7b0d3bb66f843ba2b3a3890e894f6e19e0e474d85f5147bec44a83"
+      },
+      "type": "Sprite",
+      "original_sha256": "ecb5dae3d7b5e426fee76973e1f59466b735fb6914b4903d263d27adc7bd4618",
+      "native_path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Image/ItemIcon/Gift/Gift_Atlas/item_1124.asset",
+      "output": "Image/ItemIcon/Gift/Gift_Atlas/item_1124.asset",
+      "guid": "d7e443c1940530d9e04b8ed55fbdea73",
+      "geometry": {
+        "vertices": 9,
+        "index_bytes": 42,
+        "index_sha256": "d7210aafd0a30150af65a385af8d7c750dfa63b483522bde22c2a7d01533abc9"
+      }
+    },
+    "cab-86423d56492be79fc694d9f588a39cfa:-2981778035933730470": {
+      "source": {
+        "bundle": "defaultpackage_assets_image_itemicon_gift_gift_atlas.bundle",
+        "bundle_hash": "bcb56eb05329d2be2e7f124e7ad0edf4",
+        "path_id": "-2981778035933730470",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/bcb56eb05329d2be2e7f124e7ad0edf4.bundle",
+        "raw_size": 507869,
+        "raw_sha256": "0125e98a2a7b0d3bb66f843ba2b3a3890e894f6e19e0e474d85f5147bec44a83"
+      },
+      "type": "Sprite",
+      "original_sha256": "52aa1ea3697bbe5ee27858e5246f7606d2df8f1d48b860b609c5d6733969860f",
+      "native_path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Image/ItemIcon/Gift/Gift_Atlas/item_1132.asset",
+      "output": "Image/ItemIcon/Gift/Gift_Atlas/item_1132.asset",
+      "guid": "36e37dd7abcb104911d0579f54f76604",
+      "geometry": {
+        "vertices": 38,
+        "index_bytes": 264,
+        "index_sha256": "b28bc398b2499a09ae3af32a294010f65158d7a6c5a0ef1f49109d66a08d7a02"
+      }
+    },
+    "cab-86423d56492be79fc694d9f588a39cfa:-7308771604590610635": {
+      "source": {
+        "bundle": "defaultpackage_assets_image_itemicon_gift_gift_atlas.bundle",
+        "bundle_hash": "bcb56eb05329d2be2e7f124e7ad0edf4",
+        "path_id": "-7308771604590610635",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/bcb56eb05329d2be2e7f124e7ad0edf4.bundle",
+        "raw_size": 507869,
+        "raw_sha256": "0125e98a2a7b0d3bb66f843ba2b3a3890e894f6e19e0e474d85f5147bec44a83"
+      },
+      "type": "Sprite",
+      "original_sha256": "c89bfaf6612184b3d48255f682d150c7f340e9cecda95590f84d17f250158bf9",
+      "native_path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Image/ItemIcon/Gift/Gift_Atlas/item_1135.asset",
+      "output": "Image/ItemIcon/Gift/Gift_Atlas/item_1135.asset",
+      "guid": "789cd688bff225b9e86ae0f1c92b69c8",
+      "geometry": {
+        "vertices": 14,
+        "index_bytes": 72,
+        "index_sha256": "bcb76dfdf06ee027977e991ba99647bcd13704a5b30d2e803bb739c4cb72079b"
+      }
+    },
+    "cab-c2f7fdf449f109a79532348b6fe94235:7323605638040136259": {
+      "source": {
+        "bundle": "defaultpackage_assets_image_itemicon_materials_public_noatlas.bundle",
+        "bundle_hash": "e9d920b114d4b6e29119b6fda545133a",
+        "path_id": "7323605638040136259",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/e9d920b114d4b6e29119b6fda545133a.bundle",
+        "raw_size": 518666,
+        "raw_sha256": "3647b913bce201e5a81b404da748b3131c185a9c8d1e2ebb6859cfb38e3a9822"
+      },
+      "type": "Sprite",
+      "original_sha256": "d81137bb90e18af000fc29af1b5a671c015591e4f6bce93b48a65e87ed0ad1b2",
+      "native_path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Image/ItemIcon/Materials/Public_NoAtlas/item_41301.asset",
+      "output": "Image/ItemIcon/Materials/Public_NoAtlas/item_41301.asset",
+      "guid": "878404cdce1588fbbadf9a325d2cf8e3",
+      "geometry": {
+        "vertices": 9,
+        "index_bytes": 42,
+        "index_sha256": "837b4c3e0474a7a40046b7967cacd52998158c797ba2c1605090d2348c53c2df"
+      }
+    },
+    "cab-86423d56492be79fc694d9f588a39cfa:-2937713946318986290": {
+      "source": {
+        "bundle": "defaultpackage_assets_image_itemicon_gift_gift_atlas.bundle",
+        "bundle_hash": "bcb56eb05329d2be2e7f124e7ad0edf4",
+        "path_id": "-2937713946318986290",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/bcb56eb05329d2be2e7f124e7ad0edf4.bundle",
+        "raw_size": 507869,
+        "raw_sha256": "0125e98a2a7b0d3bb66f843ba2b3a3890e894f6e19e0e474d85f5147bec44a83"
+      },
+      "type": "Texture2D",
+      "original_sha256": "f531c7845202147c9ef75ae248ba29d4d0ac3ac8a79f0ff1c0cd00c1d59ed50b",
+      "native_path": null,
+      "output": "Converted/7a43d51425b986a0.asset",
+      "guid": "de83c4569a0428031054d4137e5181da",
+      "geometry": null
+    },
+    "cab-c2f7fdf449f109a79532348b6fe94235:-8649291252390942141": {
+      "source": {
+        "bundle": "defaultpackage_assets_image_itemicon_materials_public_noatlas.bundle",
+        "bundle_hash": "e9d920b114d4b6e29119b6fda545133a",
+        "path_id": "-8649291252390942141",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/e9d920b114d4b6e29119b6fda545133a.bundle",
+        "raw_size": 518666,
+        "raw_sha256": "3647b913bce201e5a81b404da748b3131c185a9c8d1e2ebb6859cfb38e3a9822"
+      },
+      "type": "Texture2D",
+      "original_sha256": "0be2cad3927ccb72c91727769c5550e00a6a91daa9b610ae04df366cbf560f84",
+      "native_path": null,
+      "output": "Converted/c251ee287a09ba73.asset",
+      "guid": "8cb41e23273c1a0d4543daf749acc433",
+      "geometry": null
+    }
+  },
+  "audio": {
+    "3772241779": {
+      "event": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": -1230300647802800322
+        },
+        "m_Name": "ED37F1E2-92F1-446F-B68B-92DB8BAEF7A3",
+        "objectName": "Main_Cursor_Normal",
+        "id": 3772241779,
+        "guid": "ED37F1E2-92F1-446F-B68B-92DB8BAEF7A3"
+      },
+      "original_sha256": "aa98c17ed13ff350c43219d39320b67f9927ab0ac8c844b798e80bdda51f3dfe",
+      "source": {
+        "bundle": "defaultpackage_assets_wwise_scriptableobjects_event.bundle",
+        "bundle_hash": "9d184a0c4a15fca51eceb792d2fed996",
+        "path_id": "5924382417553736613",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9d184a0c4a15fca51eceb792d2fed996.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 455694,
+        "bundle_sha256": "051082508b72becd0c80b686831ed676e0b78cff04cfb52154b4add34679823c"
+      },
+      "bank": {
+        "id": 3844515483,
+        "language": 0,
+        "path": "Audio/Banks/wwisebnk_assets_wwisedata_android_minimum_pck.rawfile/3844515483-0.bnk",
+        "sha256": "61bec0770ec1e7ab7f9c8b123e5c5b675eb804fd335de5a080420e6c3a16e858"
+      },
+      "package": "wwisebnk_assets_wwisedata_android_minimum_pck.rawfile",
+      "txtp": "../banks/3844515483.bnk #s2 #i  #v -6.0dB  ##80286812.wem\n\n\n\n# AUTOGENERATED WITH WWISER v20260808\n#\n# 3844515483-0022-event.txtp\n# - banks/3844515483.bnk\n#\n# PATH\n#   CAkEvent[22] 3772241779\n#\n#     CAkActionPlay[21] 1026573382\n#\n#       CAkSound[1] 983794440\n#       * StreamType: 0x00 [Data/bnk]\n#\n#         Source 80286812\n#         * ulPluginID: 0x00040001 [VORBIS]\n#\n",
+      "gain_db": -6.0,
+      "media_id": 80286812,
+      "media_source": null,
+      "pcm": {
+        "channels": 2,
+        "rate": 48000,
+        "frames": 7200,
+        "sample_width": 2
+      },
+      "output": "Audio/Main_Cursor_Normal.wav",
+      "output_sha256": "5924b1dbe481566a9b0dc0d40ef24c5e01dadc53a6dd88f178de0ca1bfcc759e",
+      "pointer": {
+        "fileID": 8300000,
+        "guid": "f588140055d6b3edeaa2cb406d5a7a37",
+        "type": 3
+      },
+      "tools": {
+        ".tools\\wwiser\\wwiser.py": "6a12fb9ba8ae3dc0724bfdcbf1ab1657e39e9c60e6bea091275cf044e3267323",
+        ".tools\\vgmstream\\vgmstream-cli.exe": "10fb0691538d3133f0115a071f89775fc99f32210b7e5991cfc3c2869247e4b2"
+      }
+    },
+    "680474747": {
+      "event": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": -1230300647802800322
+        },
+        "m_Name": "164C4624-F19E-4DA6-9ECA-4C36A1C1A09F",
+        "objectName": "Main_Tag",
+        "id": 680474747,
+        "guid": "164C4624-F19E-4DA6-9ECA-4C36A1C1A09F"
+      },
+      "original_sha256": "a29af6c60b91b02f3970b0dd3fbff08fae7a626ba15271af6fe1d2bd0b399e68",
+      "source": {
+        "bundle": "defaultpackage_assets_wwise_scriptableobjects_event.bundle",
+        "bundle_hash": "9d184a0c4a15fca51eceb792d2fed996",
+        "path_id": "1117341224407773269",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9d184a0c4a15fca51eceb792d2fed996.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 455694,
+        "bundle_sha256": "051082508b72becd0c80b686831ed676e0b78cff04cfb52154b4add34679823c"
+      },
+      "bank": {
+        "id": 3844515483,
+        "language": 0,
+        "path": "Audio/Banks/wwisebnk_assets_wwisedata_android_minimum_pck.rawfile/3844515483-0.bnk",
+        "sha256": "61bec0770ec1e7ab7f9c8b123e5c5b675eb804fd335de5a080420e6c3a16e858"
+      },
+      "package": "wwisebnk_assets_wwisedata_android_minimum_pck.rawfile",
+      "txtp": "../banks/3844515483.bnk #s1 #i  #v -6.0dB  ##69663821.wem\n\n\n\n# AUTOGENERATED WITH WWISER v20260808\n#\n# 3844515483-0012-event.txtp\n# - banks/3844515483.bnk\n#\n# PATH\n#   CAkEvent[12] 680474747\n#\n#     CAkActionPlay[11] 693682386\n#\n#       CAkSound[6] 532446941\n#       * StreamType: 0x00 [Data/bnk]\n#\n#         Source 69663821\n#         * ulPluginID: 0x00040001 [VORBIS]\n#\n",
+      "gain_db": -6.0,
+      "media_id": 69663821,
+      "media_source": null,
+      "pcm": {
+        "channels": 2,
+        "rate": 48000,
+        "frames": 16800,
+        "sample_width": 2
+      },
+      "output": "Audio/Main_Tag.wav",
+      "output_sha256": "99bdf2db7f7db2cbd4c80a13237906fe8cf86591b05d2fe3a68c9c6867785e9b",
+      "pointer": {
+        "fileID": 8300000,
+        "guid": "0a9a5ca2b1b81d0951244180997957f0",
+        "type": 3
+      },
+      "tools": {
+        ".tools\\wwiser\\wwiser.py": "6a12fb9ba8ae3dc0724bfdcbf1ab1657e39e9c60e6bea091275cf044e3267323",
+        ".tools\\vgmstream\\vgmstream-cli.exe": "10fb0691538d3133f0115a071f89775fc99f32210b7e5991cfc3c2869247e4b2"
+      }
+    },
+    "2458796094": {
+      "event": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": -1230300647802800322
+        },
+        "m_Name": "A85F9B10-CB5B-4DFD-A322-9C85365FC72D",
+        "objectName": "Main_Cursor_Fail",
+        "id": 2458796094,
+        "guid": "A85F9B10-CB5B-4DFD-A322-9C85365FC72D"
+      },
+      "original_sha256": "1fff22d965dd612267456f50c85ea8cb08447b5b0801a99da3f76b72d8bbec41",
+      "source": {
+        "bundle": "defaultpackage_assets_wwise_scriptableobjects_event.bundle",
+        "bundle_hash": "9d184a0c4a15fca51eceb792d2fed996",
+        "path_id": "5529093449930264262",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9d184a0c4a15fca51eceb792d2fed996.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 455694,
+        "bundle_sha256": "051082508b72becd0c80b686831ed676e0b78cff04cfb52154b4add34679823c"
+      },
+      "bank": {
+        "id": 3844515483,
+        "language": 0,
+        "path": "Audio/Banks/wwisebnk_assets_wwisedata_android_minimum_pck.rawfile/3844515483-0.bnk",
+        "sha256": "61bec0770ec1e7ab7f9c8b123e5c5b675eb804fd335de5a080420e6c3a16e858"
+      },
+      "package": "wwisebnk_assets_wwisedata_android_minimum_pck.rawfile",
+      "txtp": "../banks/3844515483.bnk #s4 #i  #v -8.0dB  ##768850253.wem\n\n\n\n# AUTOGENERATED WITH WWISER v20260808\n#\n# 3844515483-0014-event.txtp\n# - banks/3844515483.bnk\n#\n# PATH\n#   CAkEvent[14] 2458796094\n#\n#     CAkActionPlay[13] 918004023\n#\n#       CAkSound[3] 308932270\n#       * StreamType: 0x00 [Data/bnk]\n#\n#         Source 768850253\n#         * ulPluginID: 0x00040001 [VORBIS]\n#\n",
+      "gain_db": -8.0,
+      "media_id": 768850253,
+      "media_source": null,
+      "pcm": {
+        "channels": 2,
+        "rate": 48000,
+        "frames": 19200,
+        "sample_width": 2
+      },
+      "output": "Audio/Main_Cursor_Fail.wav",
+      "output_sha256": "36291f63203645a0629d2139fa236d3458005fd21a67e49a996bb0a19c8032bd",
+      "pointer": {
+        "fileID": 8300000,
+        "guid": "5ad1b24acfcdbb6ffacc6ff67df4453a",
+        "type": 3
+      },
+      "tools": {
+        ".tools\\wwiser\\wwiser.py": "6a12fb9ba8ae3dc0724bfdcbf1ab1657e39e9c60e6bea091275cf044e3267323",
+        ".tools\\vgmstream\\vgmstream-cli.exe": "10fb0691538d3133f0115a071f89775fc99f32210b7e5991cfc3c2869247e4b2"
+      }
+    },
+    "3686182067": {
+      "event": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": -1230300647802800322
+        },
+        "m_Name": "1844E599-1636-4634-BE47-E7702A2D75D8",
+        "objectName": "Main_Cursor_Back",
+        "id": 3686182067,
+        "guid": "1844E599-1636-4634-BE47-E7702A2D75D8"
+      },
+      "original_sha256": "4a35be6a38de212d2250e20e5b3ac1702e4ca86e9fffd2adb2387c1f5da875c5",
+      "source": {
+        "bundle": "defaultpackage_assets_wwise_scriptableobjects_event.bundle",
+        "bundle_hash": "9d184a0c4a15fca51eceb792d2fed996",
+        "path_id": "-3184072659325268223",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9d184a0c4a15fca51eceb792d2fed996.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 455694,
+        "bundle_sha256": "051082508b72becd0c80b686831ed676e0b78cff04cfb52154b4add34679823c"
+      },
+      "bank": {
+        "id": 3844515483,
+        "language": 0,
+        "path": "Audio/Banks/wwisebnk_assets_wwisedata_android_minimum_pck.rawfile/3844515483-0.bnk",
+        "sha256": "61bec0770ec1e7ab7f9c8b123e5c5b675eb804fd335de5a080420e6c3a16e858"
+      },
+      "package": "wwisebnk_assets_wwisedata_android_minimum_pck.rawfile",
+      "txtp": "../banks/3844515483.bnk #s3 #i  #v -16.0dB  ##351351401.wem\n\n\n\n# AUTOGENERATED WITH WWISER v20260808\n#\n# 3844515483-0020-event.txtp\n# - banks/3844515483.bnk\n#\n# PATH\n#   CAkEvent[20] 3686182067\n#\n#     CAkActionPlay[19] 572065703\n#\n#       CAkSound[0] 444692093\n#       * StreamType: 0x00 [Data/bnk]\n#\n#         Source 351351401\n#         * ulPluginID: 0x00040001 [VORBIS]\n#\n",
+      "gain_db": -16.0,
+      "media_id": 351351401,
+      "media_source": null,
+      "pcm": {
+        "channels": 2,
+        "rate": 48000,
+        "frames": 21600,
+        "sample_width": 2
+      },
+      "output": "Audio/Main_Cursor_Back.wav",
+      "output_sha256": "2ad53c943b98c5d0d6d8d0e83a96667b8f13835a6869f321d6ee8e001b522194",
+      "pointer": {
+        "fileID": 8300000,
+        "guid": "043f1724fc36e6889dc752d46ef20e9e",
+        "type": 3
+      },
+      "tools": {
+        ".tools\\wwiser\\wwiser.py": "6a12fb9ba8ae3dc0724bfdcbf1ab1657e39e9c60e6bea091275cf044e3267323",
+        ".tools\\vgmstream\\vgmstream-cli.exe": "10fb0691538d3133f0115a071f89775fc99f32210b7e5991cfc3c2869247e4b2"
+      }
+    },
+    "847651395": {
+      "event": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": -1230300647802800322
+        },
+        "m_Name": "9B104E93-926C-474B-8ECF-66D30CA68770",
+        "objectName": "Main_Upgrade",
+        "id": 847651395,
+        "guid": "9B104E93-926C-474B-8ECF-66D30CA68770"
+      },
+      "original_sha256": "af3aa4f7829112013cbb3d549be13d4c188e26fea6771d3660f10b569dd1955e",
+      "source": {
+        "bundle": "defaultpackage_assets_wwise_scriptableobjects_event.bundle",
+        "bundle_hash": "9d184a0c4a15fca51eceb792d2fed996",
+        "path_id": "5755625002946499091",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9d184a0c4a15fca51eceb792d2fed996.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 455694,
+        "bundle_sha256": "051082508b72becd0c80b686831ed676e0b78cff04cfb52154b4add34679823c"
+      },
+      "bank": {
+        "id": 775127471,
+        "language": 0,
+        "path": "Audio/Banks/wwisebnk_assets_wwisedata_android_ui_sfx_01_pck.rawfile/775127471-0.bnk",
+        "sha256": "017c49f1fb8454ba733a45f7e87852fc7543783a81654fd6a0f55bb9f61fa3a1"
+      },
+      "package": "wwisebnk_assets_wwisedata_android_ui_sfx_01_pck.rawfile",
+      "txtp": "../banks/775127471.bnk #s138 #i  #v -6.0dB  ##869920187.wem\n\n\n\n# AUTOGENERATED WITH WWISER v20260808\n#\n# 775127471-0527-event.txtp\n# - banks/775127471.bnk\n#\n# PATH\n#   CAkEvent[527] 847651395\n#\n#     CAkActionPlay[526] 418291463\n#\n#       CAkSound[299] 252115727\n#       * StreamType: 0x00 [Data/bnk]\n#\n#         Source 869920187\n#         * ulPluginID: 0x00040001 [VORBIS]\n#\n",
+      "gain_db": -6.0,
+      "media_id": 869920187,
+      "media_source": null,
+      "pcm": {
+        "channels": 2,
+        "rate": 44100,
+        "frames": 44100,
+        "sample_width": 2
+      },
+      "output": "Audio/Main_Upgrade.wav",
+      "output_sha256": "46bfcfdbfec0f0c0a472035cd571f7e25e5e0b3e9d112e85b18c3ac1424da5bb",
+      "pointer": {
+        "fileID": 8300000,
+        "guid": "06ec78cc6098b99c221ab19dddaf3a5d",
+        "type": 3
+      },
+      "tools": {
+        ".tools\\wwiser\\wwiser.py": "6a12fb9ba8ae3dc0724bfdcbf1ab1657e39e9c60e6bea091275cf044e3267323",
+        ".tools\\vgmstream\\vgmstream-cli.exe": "10fb0691538d3133f0115a071f89775fc99f32210b7e5991cfc3c2869247e4b2"
+      }
+    }
+  },
+  "existing_audio": {
+    "f588140055d6b3edeaa2cb406d5a7a37": "unity/Assets/Game/Resources/Treasure/NativeWindow/Audio/Main_Cursor_Normal.wav",
+    "0a9a5ca2b1b81d0951244180997957f0": "unity/Assets/Official/Partners/UI/Panel/Audio/Main_Tag.wav",
+    "5ad1b24acfcdbb6ffacc6ff67df4453a": "unity/Assets/Official/Partners/UI/Achievements/Audio/Main_Cursor_Fail.wav",
+    "043f1724fc36e6889dc752d46ef20e9e": "unity/Assets/Official/Partners/UI/Input/Audio/Main_Cursor_Back.wav",
+    "06ec78cc6098b99c221ab19dddaf3a5d": "unity/Assets/Game/Resources/Treasure/NativePromote/Audio/Main_Upgrade.wav"
+  },
+  "reference_closure": {
+    "assets": 20,
+    "yaml_assets": 14,
+    "references": 29
+  },
+  "scope": "Current treasure-gift item definitions and their actual native sprites; existing verified original audio events for the main, detail, fragment and cultivation windows. Item templates, quality and attachments remain the shared current city item owner."
+}

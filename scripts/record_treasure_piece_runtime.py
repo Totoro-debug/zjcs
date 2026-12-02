@@ -22,6 +22,7 @@ def build():
         'scripts/fixtures/treasure_detail_native_validation.cs',
         'scripts/fixtures/treasure_piece_native_validation.cs',
         'scripts/fixtures/treasure_family_native_validation.cs',
+        'scripts/fixtures/treasure_collection_native_validation.cs',
     ):
         inputs[relative] = digest(ROOT / relative)
     outputs = {}

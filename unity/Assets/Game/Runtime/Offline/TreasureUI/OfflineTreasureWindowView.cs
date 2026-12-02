@@ -22,6 +22,8 @@ namespace Zjcs.Offline.TreasureUI
         public ITreasureSetServices Sets;
         public ITreasurePieceServices Pieces;
         public IAchievementTypePanelServices Achievements;
+        public Zjcs.Official.HomePetGachaUI.IHomeAchievementRedDotServices AchievementTips;
+        public Zjcs.Official.HomeHudUI.IHomePlayerUiServices Player;
         public IProfessionItemIconContext Items;
         public IItemIconAttachmentManager Attachments;
         public IProfessionUpgradeBindings Common;
@@ -53,7 +55,7 @@ namespace Zjcs.Offline.TreasureUI
         {
             if(context!=null)throw new InvalidOperationException("The original treasure window is already open.");
             if(value==null||value.Windows==null||value.Window==null||value.CollectionTips==null||value.Slots==null||
-                value.Lists==null||value.Sets==null||value.Pieces==null||value.Achievements==null||value.Items==null||
+                value.Lists==null||value.Sets==null||value.Pieces==null||value.Achievements==null||value.AchievementTips==null||value.Player==null||value.Items==null||
                 value.Attachments==null||value.Common==null||value.Moderation==null||value.Images==null||
                 value.Sound==null||!value.Font||value.CreateElements==null||value.Localize==null||
                 value.BindNativeTree==null||value.PostSound==null)
@@ -85,6 +87,8 @@ namespace Zjcs.Offline.TreasureUI
                         if(actor is ITreasureElementTabActor page)page.ConfigureElement(elements);
                     }
                     foreach(var achievement in root.GetComponentsInChildren<AchievementPanelWithTypes>(true))achievement.Configure(value.Achievements);
+                    foreach(var dot in root.GetComponentsInChildren<Zjcs.Official.HomePetGachaUI.AchievementRedDotItem>(true))dot.AchievementServices=value.AchievementTips;
+                    foreach(var ui in root.GetComponentsInChildren<Zjcs.Official.HomeHudUI.HomePlayerUIBase>(true))ui.PlayerServices=value.Player;
                     foreach(var debug in root.GetComponentsInChildren<ProfessionDebugUIHandler>(true))debug.Configure(this);
                     foreach(var effect in root.GetComponentsInChildren<AkEvent>(true))effect.data.InstanceHost=value.Sound;
                     if(!Panel||!Collection||!Window)throw new InvalidOperationException("Original treasure window controllers are unbound.");

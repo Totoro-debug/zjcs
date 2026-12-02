@@ -413,7 +413,7 @@ class PartnerCardBinding:
                         type='SpriteAtlas', original_sha256=sha(atlas.get_raw_data()), usage='Packed sprite render data')
             target = path.relative_to(self.native)
         target_guid = self.asset_guid(source_guid)
-        pointer = dict(fileID=file_id, guid=target_guid, type=2 if target.suffix in ('.asset', '.mat', '.anim', '.controller') else 3)
+        pointer = dict(fileID=file_id, guid=target_guid, type=2 if target.suffix.lower() in ('.asset', '.mat', '.anim', '.controller', '.overridecontroller') else 3)
         self.redirects[source_guid] = pointer
         self.proof[key] = dict(source=self.recovery.apk.provenance(obj), type=obj.type.name,
             original_sha256=sha(obj.get_raw_data()), native_path=path.relative_to(ROOT).as_posix() if path else None,

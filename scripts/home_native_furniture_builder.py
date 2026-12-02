@@ -157,6 +157,18 @@ class HomeNativeFurnitureBinding(NativeSpineBinding):
             return [self._apply_guid_rewrites(item) for item in value]
         return value
 
+    def finalize_asset_guids(self):
+        # A recursive ScriptableObject can return a cached pointer before its
+        # queue entry exists. Apply the completed mapping after all recursion.
+        self.queue = [
+            (target, self.guid_rewrites.get(token, token),
+             self._apply_guid_rewrites(data) if isinstance(data, dict) else data)
+            for target, token, data in self.queue
+        ]
+        for proof in self.proof.values():
+            if isinstance(proof, dict) and isinstance(proof.get('guid'), str) and proof['guid'] in self.guid_rewrites:
+                proof['guid'] = self.guid_rewrites[proof['guid']]
+
     def original_asset(self, obj):
         result = super().original_asset(obj)
         if isinstance(result, dict) and isinstance(result.get('guid'), str):
@@ -292,17 +304,7 @@ class HomeNativeFurnitureBinding(NativeSpineBinding):
             )
 
         self.resolve_all()
-        self.queue = [
-            (
-                target,
-                self.guid_rewrites.get(token, token),
-                self._apply_guid_rewrites(data) if isinstance(data, dict) else data,
-            )
-            for target, token, data in self.queue
-        ]
-        for proof in self.proof.values():
-            if isinstance(proof, dict) and isinstance(proof.get('guid'), str) and proof['guid'] in self.guid_rewrites:
-                proof['guid'] = self.guid_rewrites[proof['guid']]
+        self.finalize_asset_guids()
         prefab_queue = [
             (target, token, self._apply_guid_rewrites(data))
             for target, token, data in prefab_queue
