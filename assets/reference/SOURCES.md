@@ -24,6 +24,8 @@
 
 [战斗等目录的补充纹理](current-additional-native-textures-source-manifest.json)通过历史转换载荷哈希与实际安装输出关联原生对象，再接入固定来源的完整 mip 载荷；相同名字须同时匹配对象编号与来源，保留各目录独立的加载身份。
 
+[恢复历史对象身份的纹理替换](current-recovered-native-textures-source-manifest.json)从历史嵌套来源和安装输出恢复原生包、对象编号及名称，迁移当前完整字段与 mip 数据；保持既有序列化格式、纹理格式、元数据和加载标识。安装内容已偏离历史凭据的文件须先恢复后续变更关系。
+
 [角色纹理的安装映射](current-actor-native-textures-source-manifest.json)沿历史原生 GUID 与模块隔离映射恢复安装对象，再关联当前纹理及完整 mip 载荷；资源移动到加载目录后，仍保留各模块的既有 GUID 和路径。
 
 [既有地图音频的当前绑定](official-map/current-existing-map-audio-source-manifest.json)保留历史转换凭据，并与固定来源的完整原始音频包逐字节关联。原始包内容一致时沿用已有转换文件及导入设置，仅同步音频配置版本；不重编码、不扩展音频选择范围，也不据此改写剧情、路由或代码的历史来源。

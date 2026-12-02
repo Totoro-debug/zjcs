@@ -71,6 +71,8 @@ APK 内置资源与在线更新资源分别使用对应的程序集解析；在�
 
 战斗状态、格子实体与角色特效等目录的既有纹理另见[转换载荷绑定](../assets/reference/current-additional-native-textures-source-manifest.json)，沿历史转换与安装输出的同一内容身份恢复来源。
 
+历史来源嵌套在转换记录中的纹理按[原生对象身份恢复凭据](../assets/reference/current-recovered-native-textures-source-manifest.json)关联当前完整载荷；保留既有格式、元数据和加载标识。历史输出与安装内容不一致时继续追溯，不直接覆盖未知变更。
+
 角色部件等已重定位纹理按[原生 GUID 与隔离映射](../assets/reference/current-actor-native-textures-source-manifest.json)关联当前来源，不能仅凭历史转换路径认定资源尚未安装或已缺失。
 
 已有 Sprite 按[原生渲染标识与当前图集引用](../assets/reference/current-existing-sprites-source-manifest.json)替换完整载荷，保留原 GUID、路径和对象编号。相同格式直接替换；当前图集与其他消费者仍需的旧图集分别绑定，只补齐已有 Sprite 的实际依赖。
