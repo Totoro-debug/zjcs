@@ -20,6 +20,8 @@
 
 [既有地图音频的当前绑定](official-map/current-existing-map-audio-source-manifest.json)保留历史转换凭据，并与固定来源的完整原始音频包逐字节关联。原始包内容一致时沿用已有转换文件及导入设置，仅同步音频配置版本；不重编码、不扩展音频选择范围，也不据此改写剧情、路由或代码的历史来源。
 
+[地图 10 既有音频](official-map/current-map10-audio-source-manifest.json)按现有事件目录解析当前官方动作、声音对象与完整媒体，保留各文件既有 WAV 或 Vorbis 格式、GUID 和路径；目录只同步音频来源版本，演出与混音规则分别维护来源。
+
 [既有原生界面音效的当前绑定](current-existing-native-audio-source-manifest.json)按历史转换及实际安装映射关联固定来源的事件音频库与完整媒体字节，保留模块隔离后的 GUID 和导入设置。音频库变化时，从当前播放图恢复媒体选择与增益，再关联实际解码结果；解码字节一致时沿用既有文件。清单仅覆盖音效载荷，不改写所属界面的层级、脚本或其他资源来源。
 
 [家具解锁剧情语音](current-furniture-story-audio-source-manifest.json)按固定来源的完整音频包关联历史 PCM 转换，音频目录配置同步版本标识；范围保持为已安装语音，不扩展剧情选择。

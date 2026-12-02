@@ -6,6 +6,8 @@
 
 共用地图迁移及活动保存规则见[世界地图](world-map.md)，开放范围见[离线政策](../common/offline-access.md)。
 
+既有背景音乐、对白与演出音效按[当前音频来源](../../assets/reference/official-map/current-map10-audio-source-manifest.json)接入 `911_156995`，保留各文件现有 WAV 或 Ogg 格式、GUID 与路径，只处理已使用的音频范围。
+
 ## 自定义实现
 
 公共状态及单机规则见[世界地图](world-map.md)。缺少可移植官方 shader 时按原纹理与材质参数恢复 Windows 表现，须实际核验，不将近似效果视为官方完全还原。
