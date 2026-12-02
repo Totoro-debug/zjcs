@@ -178,6 +178,8 @@
 
 已有的 [TMP Sprite 着色器](current-tmp-sprite-shader-source-manifest.json)使用当前完整 Windows 程序替换项目随包版本，保留原加载名称、GUID、CG 程序容器及四种全局关键字组合；TMP 图标材质及图集另行绑定。
 
+[Common 图标图集](current-common-sprite-textures-source-manifest.json)按当前完整单层像素替换已有 PNG，并同步官方采样包裹参数与来源／运行目录图片哈希。保留 PNG 和导入器格式、GUID 及其他设置；图标字形表不据此标为已迁移。
+
 [伙伴共享包重排绑定](current-relocated-partner-materials-source-manifest.json)沿当前官方消费者的实际 CAB 引用恢复移动后的材质及纹理对象。材质全部字段、引用身份及纹理完整 mip 载荷一致时保留原 GUID 和安装字节，不按旧 bundle 路径直接判定资源缺失。
 
 [泽之国](official-map/current-map13-entity-materials-source-manifest.json)与[龙之国](official-map/current-map14-entity-materials-source-manifest.json)的实体材质当前绑定核对完整运行字段及逐字段的 CAB、对象编号和类型，沿用相同材质的本地格式与引用。清单中的属性或依赖变化条目另行替换，纹理和着色器载荷不据此标为完成。
