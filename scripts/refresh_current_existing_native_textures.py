@@ -79,6 +79,12 @@ def refresh(selection, work, destination):
             record = rows[old['identity']] if isinstance(rows, dict) else rows[int(old['identity'])]
             if record['source'] != old['source'] or installed(document).get(name) != old['previous_sha256']:
                 raise ValueError('Historical texture selection changed: ' + name)
+            if old.get('binding'):
+                converted_record = record.get('converted', record.get('output'))
+                if (not isinstance(converted_record, dict)
+                        or converted_record.get('path') != old['row_output']
+                        or converted_record.get('sha256') != old['previous_sha256']):
+                    raise ValueError('Historical converted payload does not bind the installed texture: ' + name)
             identities.add((old['source']['bundle'], str(old['source']['path_id'])))
             expected_hashes.add(old['previous_sha256'])
         if len(identities) != 1:
