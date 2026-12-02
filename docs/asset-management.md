@@ -97,11 +97,13 @@ Unity 生成的 Sprite 载体按[历史生成身份与当前对象](../assets/re
 
 既有战斗 PCM 样本按[当前战斗音频来源](../assets/reference/battle-animation/current-existing-battle-audio-source-manifest.json)维护媒体与事件身份；战斗声音包及混音规则继续使用各自来源凭据。
 
+既有 Wwise 事件、开关和分组引用按[当前完整引用字段](../assets/reference/current-wwise-reference-assets-source-manifest.json)维护身份，核对官方内在 GUID、数值、分组指针及脚本类型；相同内容和格式保留原文件，音频与运行代码继续各自迁移。
+
 既有原生动画按[当前动画来源](../assets/reference/current-native-animation-assets-source-manifest.json)保留格式、GUID 和加载键。相同原始内容须核对实际对象引用；场景内编号变化时，须证明差异仅为已解析的对象引用编号，并核对当前脚本类型与本地 GUID。变化片段可按已用对象独立导出。编译后仅留哈希的曲线路径，须由当前控制器及其 Animator 所属层级恢复实际名称，不把转换器占位名称当作官方层级。
 
-## Spine 角色动画迁移决策
-
 独立的原生 MonoBehaviour 与 AnimationClip 可按[完整对象与外部引用表](../assets/reference/current-unchanged-native-objects-source-manifest.json)绑定当前来源：原始字节、引用表和历史安装输出均一致时保留现有文件；嵌入对象、外部素材内容和运行代码继续单独迁移。
+
+## Spine 角色动画迁移决策
 
 角色动画沿用[角色创建中的免费原生迁移方案](character/character-creation.md#spine-迁移决策)，共享调用方引用同一决定。
 
