@@ -80,7 +80,7 @@ namespace Zjcs.Editor.Map14
             var text = Resources.Load<TextAsset>("Map14/Audio/" + name);
             Require(text != null, name + " mapping resource");
             var mapping = JsonUtility.FromJson<Mapping>(text.text);
-            Require(mapping.manifest == "871_156598" && mapping.mapClassId == 14, name + " pinned version");
+            Require(mapping.manifest == "911_156995" && mapping.mapClassId == 14, name + " pinned version");
             return mapping;
         }
         private static IEnumerator Steps()

@@ -41,7 +41,7 @@ namespace Zjcs.Presentation.World
             string map = "Map" + mapClassId;
             TextAsset mapping = Resources.Load<TextAsset>(map + "/Audio/bgm");
             config = mapping == null ? null : JsonUtility.FromJson<Config>(mapping.text);
-            string expectedManifest = mapClassId == 11 ? "854_156383" : "871_156598";
+            const string expectedManifest = "911_156995";
             string expectedClip = mapClassId == 14 ? map + "/Audio/Map14BgmPcm" : map + "/Audio/" + map + "Bgm";
             if (config == null || config.manifest != expectedManifest || config.mapClassId != mapClassId
                 || config.bgmId != mapClassId || !config.loop || config.clip != expectedClip

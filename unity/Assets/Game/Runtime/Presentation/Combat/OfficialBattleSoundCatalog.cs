@@ -39,7 +39,7 @@ namespace Zjcs.Presentation.Combat
             var asset = Resources.Load<TextAsset>("Combat/Audio/movement");
             if (asset == null) throw new InvalidOperationException("Original movement sound bindings are missing.");
             var data = JsonUtility.FromJson<Data>(asset.text);
-            if (data == null || data.manifest != "884_156692" || data.skills == null || data.actions == null || data.events == null)
+            if (data == null || data.manifest != "911_156995" || data.skills == null || data.actions == null || data.events == null)
                 throw new InvalidOperationException("Original movement sound bindings have the wrong source.");
             foreach (var entry in data.events) events.Add(entry.id, entry);
             foreach (var record in data.skills) { Validate(record.cues); skills.Add(record.id, record.cues); }

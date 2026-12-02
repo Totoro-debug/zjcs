@@ -21,7 +21,7 @@ namespace Zjcs.Editor
         [Serializable] private sealed class Receipt
         {
             public int mapClassId = 12;
-            public string manifest = "871_156598";
+            public string manifest = "911_156995";
             public FileRecord[] sources, adapters;
             public Clip[] clips;
         }
@@ -32,17 +32,18 @@ namespace Zjcs.Editor
             string root = Path.GetFullPath("..");
             FileRecord Record(string path) => new FileRecord { path = path, sha256 = Hash(Path.Combine(root, path)),
                 meta_sha256 = File.Exists(Path.Combine(root, path + ".meta")) ? Hash(Path.Combine(root, path + ".meta")) : null };
-            var sources = new[] { "assets/reference/official-map/map12-audio-source-manifest.json",
-                "assets/reference/official-map/map12-dialogue-audio-source-manifest.json" };
+            var sources = new[] { "assets/reference/official-map/current-existing-map-audio-source-manifest.json" };
             var records = sources.SelectMany(path =>
             {
                 var source = JsonUtility.FromJson<Source>(File.ReadAllText(Path.Combine(root, path)));
                 if (Hash(Path.Combine(root, source.generator.path)) != source.generator.sha256)
                     throw new InvalidDataException("Original audio generator changed: " + path);
-                foreach (var output in source.outputs)
+                var selected = source.outputs.Where(output => output.path.StartsWith(
+                    "unity/Assets/Official/World/Map/12/Resources/Map12/Audio/", StringComparison.Ordinal)).ToArray();
+                foreach (var output in selected)
                     if (Hash(Path.Combine(root, output.path)) != output.sha256)
                         throw new InvalidDataException("Original audio payload changed: " + output.path);
-                return source.outputs;
+                return selected;
             }).ToArray();
             var clips = records.Where(r => r.path.EndsWith(".ogg", StringComparison.Ordinal)).Select(record =>
             {
