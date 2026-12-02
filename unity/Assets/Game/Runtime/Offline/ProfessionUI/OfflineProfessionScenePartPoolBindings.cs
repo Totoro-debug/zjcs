@@ -22,6 +22,11 @@ namespace Zjcs.Offline.ProfessionUI
         private readonly IProfessionNativeSceneWeaponPoseProducer poses;
         private readonly Func<bool> usePool;
         private readonly Dictionary<GameObject, ProfessionNativeSceneWeapon> instances = new Dictionary<GameObject, ProfessionNativeSceneWeapon>();
+        private readonly List<GameObject> pendingDestruction = new List<GameObject>();
+        public bool HasPendingDestruction
+        {
+            get { pendingDestruction.RemoveAll(value => !value); return pendingDestruction.Count != 0; }
+        }
         public bool UsePool => usePool();
         public int LiveInstanceCount => instances.Count;
         public OfflineProfessionScenePartPoolBindings(ProfessionNativeSceneWeaponCatalog catalog,
@@ -57,7 +62,10 @@ namespace Zjcs.Offline.ProfessionUI
         public void PrepareReturn(GameObject instance) => instances[instance].Detach();
         public void Destroy(GameObject instance, bool tryUnloadAllAssets)
         {
-            var value = instances[instance]; instances.Remove(instance); value.Release(tryUnloadAllAssets);
+            var value = instances[instance]; instances.Remove(instance);
+            pendingDestruction.RemoveAll(item => !item);
+            pendingDestruction.Add(instance);
+            value.Release(tryUnloadAllAssets);
         }
     }
 }

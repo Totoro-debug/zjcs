@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 using Zjcs.Offline.Progression;
 using Zjcs.Official.ProfessionUI;
@@ -22,6 +23,7 @@ namespace Zjcs.Offline.ProfessionUI
         private readonly AppearanceAssetManager manager;
         private readonly OfflineProfessionAppearancePartBindings parts;
         private readonly CharacterPartEntryProvider pool;
+        private readonly OfflineProfessionScenePartPoolBindings poolBindings;
         private readonly IDisposable textureRoutes;
         private int updatedFrame = -1;
         private bool disposed;
@@ -45,7 +47,8 @@ namespace Zjcs.Offline.ProfessionUI
                 textureRoutes = new OfflineProfessionBattleSceneTextures(characters, bodyTextures, weaponTextures, materials).Register();
                 parts = new OfflineProfessionAppearancePartBindings(config, tables.SpineSkinInfoParser,
                     Required<OfflineProfessionImageCatalog>("Combat/PlayerEffects/catalog"));
-                pool = new CharacterPartEntryProvider(new OfflineProfessionScenePartPoolBindings(weapons, materials, parts, () => true));
+                poolBindings = new OfflineProfessionScenePartPoolBindings(weapons, materials, parts, () => true);
+                pool = new CharacterPartEntryProvider(poolBindings);
             }
             catch { Dispose(); throw; }
         }
@@ -96,6 +99,20 @@ namespace Zjcs.Offline.ProfessionUI
             foreach (var player in new List<Player>(players)) player.Dispose();
             foreach (var player in new List<HomePlayer>(homePlayers)) player.Dispose();
             pool?.Dispose();
+            if (poolBindings != null && poolBindings.HasPendingDestruction) ReleaseAfterNativeParts().Forget();
+            else ReleaseServices();
+        }
+
+        private async UniTask ReleaseAfterNativeParts()
+        {
+            // Object.Destroy defers AppearanceRendererLite.OnDestroy. Keep the
+            // original manager valid until those owners return their requests.
+            while (poolBindings.HasPendingDestruction) await UniTask.NextFrame();
+            ReleaseServices();
+        }
+
+        private void ReleaseServices()
+        {
             manager?.Dispose();
             textureRoutes?.Dispose();
             bodyTextures?.Dispose();

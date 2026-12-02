@@ -161,6 +161,7 @@ public sealed partial class InitialMainlineHomeRunner : MonoBehaviour
     private IEnumerator Check()
     {
         work = Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR");
+        if (Environment.GetEnvironmentVariable("ZJCS_INITIAL_PLAYER_LIFETIME") == "1") { yield return CheckSharedPlayerLifetime(); yield break; }
         string resume = Environment.GetEnvironmentVariable("ZJCS_INITIAL_MAINLAND_RESUME");
         if (!string.IsNullOrEmpty(resume)) { yield return CheckResumedMainland(resume); yield break; }
         string saves = Path.Combine(work, "first-story-saves-" + Guid.NewGuid().ToString("N"));
