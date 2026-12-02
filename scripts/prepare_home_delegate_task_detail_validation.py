@@ -21,7 +21,7 @@ def stage(work, project):
     marker = json.loads((work / '.zjcs-validation.json').read_text('utf-8-sig'))
     if Path(marker['repository']).resolve() != ROOT or marker['format'] != 1:
         raise ValueError('Unexpected validation workspace owner')
-    for name in ('home-delegate-task-detail-runtime', 'home-delegate-task-detail-native', 'home-delegate-task-row-assets'):
+    for name in ('home-delegate-task-detail-runtime', 'home-delegate-task-detail-native', 'home-delegate-task-row-assets', 'home-delegate-task-item-assets', 'home-task-item-runtime'):
         receipt = json.loads((ROOT / f'assets/reference/{name}-source-manifest.json').read_text('utf8'))
         for relative, expected in {**receipt['outputs'], **receipt.get('runtime_outputs', {})}.items():
             target = project / Path(relative).relative_to('unity')
@@ -46,6 +46,13 @@ def stage(work, project):
     if common.count(icon_lookup) != 1:
         raise ValueError('The shared native currency fixture icon boundary changed')
     common = common.replace(icon_lookup, 'topBarAssets.Icon(id)')
+    for before, after in (
+        ('Config=>assets.iconConfig;', 'Config=>delegateItemAssets?delegateItemAssets.IconConfig:assets.iconConfig;'),
+        ('new IconInfo(assets.ItemRow(id));public object Compact', '(delegateItemAssets?delegateItemAssets.Item(id):legacyTaskItemData!=null?new IconInfo(legacyTaskItemData.CopyItemRow(id)):new IconInfo(assets.ItemRow(id)));public object Compact'),
+        ('throw new InvalidOperationException("Unexpected frame sound branch");', 'CheckEmptyPieceSoundSwitch(value,emitter);'),
+        ('Require(count==0,"original details initial count");', 'Require(count==(delegateItemAssets?delegateExpectedRequiredCount:0),"original details initial count");')):
+        if common.count(before) != 1: raise ValueError('Shared native item context changed: ' + before)
+        common = common.replace(before, after)
     start = common.index('[InitializeOnLoad]')
     (folder / 'HomeCurrencyWindowsNativeValidation.cs').write_text(common[:start] + namespace + common[start:] + '\n}\n', 'utf8', newline='\n')
     shutil.copyfile(shared / 'fixture.json', folder / 'fixture.json')
@@ -64,6 +71,9 @@ def stage(work, project):
     rows = (ROOT / 'scripts/fixtures/home_delegate_task_rows_profile_validation.cs').read_text('utf8')
     start = rows.index('// Saved monster instances')
     (folder / 'HomeDelegateTaskRowsProfileValidation.cs').write_text(rows[:start] + namespace + rows[start:] + '\n}\n', 'utf8', newline='\n')
+    items = (ROOT / 'scripts/fixtures/home_delegate_task_items_validation.cs').read_text('utf8')
+    start = items.index('// Native item resources')
+    (folder / 'HomeDelegateTaskItemsValidation.cs').write_text(items[:start] + namespace + items[start:] + '\n}\n', 'utf8', newline='\n')
     path = folder / 'HomeCurrencyWindowsNativeValidation.asmdef'
     assembly = json.loads((shared / path.name).read_text('utf8'))
     assembly['name'] = 'Zjcs.Validation.HomeDelegateTaskDetailRuntime'

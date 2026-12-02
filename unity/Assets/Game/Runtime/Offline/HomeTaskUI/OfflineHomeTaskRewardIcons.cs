@@ -20,28 +20,35 @@ namespace Zjcs.Offline.HomeTaskUI
     public sealed class OfflineHomeTaskRewardIcons : TaskUI.IItemIconManager, IDisposable
     {
         readonly GameObject root;
-        readonly GameObjectPool<ItemIcon> pool;
+        readonly GameObjectPool<ItemIcon> pool, piecePool;
         readonly ItemIconAttachmentManager attachments;
         readonly IDisposable registration;
         readonly OfflineHomeMainlineTaskData tasks;
+        readonly OfflineHomeTaskItemAssets itemAssets;
+        readonly Dictionary<GameObjectPool<ItemIcon>, RectTransform> defaultTransforms = new Dictionary<GameObjectPool<ItemIcon>, RectTransform>();
+        readonly Dictionary<TaskUI.ItemIcon, GameObjectPool<ItemIcon>> borrowed = new Dictionary<TaskUI.ItemIcon, GameObjectPool<ItemIcon>>();
         readonly List<IDisposable> instanceBindings = new List<IDisposable>();
         readonly AttachmentLanguage language;
-        RectTransform defaultTransform;
         bool disposed;
 
         public OfflineHomeTaskRewardIcons(Transform parent, IProfessionItemIconContext context,
             FontAssetFontService fonts, Action<AudioClip, GameObject> postSound,
-            OfflineHomeMainlineTaskData tasks = null, OfflineHomeCurrencyAssets assets = null)
+            OfflineHomeMainlineTaskData tasks = null, OfflineHomeCurrencyAssets assets = null,
+            OfflineHomeTaskItemAssets itemAssets = null, IProfessionSoundHost sound = null)
         {
             if (!parent || context == null || fonts == null || postSound == null)
                 throw new ArgumentException("Original task icon services must be bound before activation.");
             this.tasks = tasks ?? OfflineHomeMainlineTaskData.LoadDefault();
+            this.itemAssets = itemAssets;
+            if (itemAssets && context.Config != itemAssets.IconConfig)
+                throw new ArgumentException("Bind the current original task item quality configuration.", nameof(context));
+            if (itemAssets && sound == null) throw new ArgumentNullException(nameof(sound));
             assets = assets ?? OfflineHomeCurrencyAssets.LoadDefault();
-            var rewards = Resources.Load<OfflineProfessionImageCatalog>("Home/OfflineHomeTaskRewardImages");
-            if (!rewards || rewards.Entries?.Length != 7)
+            var rewards = itemAssets ? itemAssets.Images : Resources.Load<OfflineProfessionImageCatalog>("Home/OfflineHomeTaskRewardImages");
+            if (!rewards || rewards.Entries == null || (itemAssets ? rewards.Entries.Length == 0 : rewards.Entries.Length != 7))
                 throw new InvalidOperationException("Original mainline reward images are unbound.");
-            var rewardAttachments = Resources.Load<OfflineProfessionImageCatalog>("Home/OfflineHomeTaskRewardAttachments");
-            if (!rewardAttachments || rewardAttachments.Entries?.Length != 2)
+            var rewardAttachments = itemAssets ? itemAssets.Images : Resources.Load<OfflineProfessionImageCatalog>("Home/OfflineHomeTaskRewardAttachments");
+            if (!rewardAttachments || rewardAttachments.Entries == null || (!itemAssets && rewardAttachments.Entries.Length != 2))
                 throw new InvalidOperationException("Original mainline reward attachments are unbound.");
             language = new AttachmentLanguage(Resources.Load<TextAsset>("Home/home-task-attachment-language"));
             var merged = ScriptableObject.CreateInstance<OfflineProfessionImageCatalog>();
@@ -50,22 +57,28 @@ namespace Zjcs.Offline.HomeTaskUI
             OfflineProfessionImageResourceLoader images;
             try { images = new OfflineProfessionImageResourceLoader(merged); }
             finally { Object.Destroy(merged); }
-            attachments = new ItemIconAttachmentManager(images, () => assets.attachmentConfig, new GAction());
+            attachments = new ItemIconAttachmentManager(images, () => itemAssets ? itemAssets.AttachmentConfig : assets.attachmentConfig, new GAction());
             root = new GameObject("HomeTaskRewardIconPools", typeof(RectTransform));
             root.transform.SetParent(parent, false);
             OfflineUiBindings binding = null;
             binding = new OfflineUiBindings {
-                Localize = key => this.tasks.Texts.ContainsKey(key) ? this.tasks.Text(key) : language.Text(key, assets.Text),
+                Localize = Text,
                 Font = () => OfflineHomeHudAssets.LoadDefault().defaultFont,
                 Images = _ => images,
                 Pool = (scope, prefab, slot, keepWorld) => Create(prefab, slot, keepWorld)
             };
             registration = OfflineUiBindingModule.Register(root.transform, binding);
-            pool = new GameObjectPool<ItemIcon>(root.transform, (slot, _, active) => {
-                var icon = Create(assets.itemIconPrefab, slot, false);
-                if (active) icon.SetActive(true);
-                return icon;
-            }, "HomeTaskItemIconDefault");
+            pool = MakePool(itemAssets ? itemAssets.DefaultPrefab : assets.itemIconPrefab, "HomeTaskItemIconDefault");
+            if (itemAssets) piecePool = MakePool(itemAssets.PiecePrefab, "HomeTaskItemIconPiece");
+
+            string Text(string key) => itemAssets && itemAssets.ContainsText(key) ? itemAssets.Text(key)
+                : this.tasks.Texts.ContainsKey(key) ? this.tasks.Text(key) : language.Text(key, assets.Text);
+            GameObjectPool<ItemIcon> MakePool(GameObject prefab, string name)
+                => new GameObjectPool<ItemIcon>(root.transform, (slot, _, active) => {
+                    var icon = Create(prefab, slot, false);
+                    if (active) icon.SetActive(true);
+                    return icon;
+                }, name);
 
             GameObject Create(GameObject prefab, Transform slot, bool keepWorld)
             {
@@ -78,19 +91,30 @@ namespace Zjcs.Offline.HomeTaskUI
                     instanceBindings.Add(OfflineUiBindingModule.Register(instance.transform, binding));
                     foreach (var text in instance.GetComponentsInChildren<TMP_Text>(true))
                         if (text.font) fonts.SetupFont(text.font);
-                    foreach (var text in instance.GetComponentsInChildren<WorldMultiLanguageText>(true))
-                        text.Localizer = key => this.tasks.Texts.ContainsKey(key) ? this.tasks.Text(key) : language.Text(key, assets.Text);
+                    foreach (var text in instance.GetComponentsInChildren<WorldMultiLanguageText>(true)) {
+                        text.Localizer = Text;
+                        var originalFont = text.GetComponent<TMP_Text>()?.font;
+                        if (originalFont) text.FontProvider = () => originalFont;
+                    }
                     foreach (var icon in instance.GetComponentsInChildren<ItemIcon>(true)) {
                         icon.Bind(context);
-                        var bridge = icon.gameObject.AddComponent<OfflineHomeTaskRewardIcon>();
-                        bridge.Bind(icon);
+                        if (icon.gameObject == instance) {
+                            var bridge = icon.gameObject.AddComponent<OfflineHomeTaskRewardIcon>();
+                            bridge.Bind(icon);
+                        }
                     }
+                    foreach (var piece in instance.GetComponentsInChildren<ItemIconItemPiece>(true))
+                        piece.Services = new PieceServices(itemAssets, context.Player);
                     foreach (var attachment in instance.GetComponentsInChildren<ItemIconAttachment>(true)) attachment.Bind(attachments);
                     foreach (var controller in instance.GetComponentsInChildren<TaskUI.MultiLanguageTransformControler>(true)) {
                         controller.LanguageTypeService = language;
                         controller.GetLanguageGroup = language.Group;
                     }
-                    foreach (var sound in instance.GetComponentsInChildren<WorldButtonSound>(true)) sound.Post = postSound;
+                    foreach (var buttonSound in instance.GetComponentsInChildren<WorldButtonSound>(true)) buttonSound.Post = postSound;
+                    if (sound != null) {
+                        foreach (var click in instance.GetComponentsInChildren<UIClickSound>(true)) click.AkEvent.InstanceHost = sound;
+                        foreach (var effect in instance.GetComponentsInChildren<AkEvent>(true)) effect.data.InstanceHost = sound;
+                    }
                     foreach (var progress in instance.GetComponentsInChildren<WorldItemProgress>(true))
                         progress.Compact = value => CultureNumberArg.Compact(value).ToString();
                     instance.transform.SetParent(slot, keepWorld);
@@ -104,18 +128,23 @@ namespace Zjcs.Offline.HomeTaskUI
         {
             if (disposed) throw new ObjectDisposedException(nameof(OfflineHomeTaskRewardIcons));
             RefreshLanguage();
-            tasks.CopyItemRow(classId); // Refuse items outside the verified default-pool scope.
-            var icon = pool.Borrow(parent);
+            GameObjectPool<ItemIcon> owner;
+            if (itemAssets) owner = itemAssets.Prefab(classId) == itemAssets.PiecePrefab ? piecePool : pool;
+            else { tasks.CopyItemRow(classId); owner = pool; }
+            var icon = owner.Borrow(parent);
             icon.SetUIGray(false);
             var rect = icon.GetComponent<RectTransform>();
-            if (defaultTransform) Copy(rect, defaultTransform);
+            if (defaultTransforms.TryGetValue(owner, out var defaultTransform)) Copy(rect, defaultTransform);
             else {
                 defaultTransform = new GameObject("TaskIconDefaultTransform", typeof(RectTransform)).GetComponent<RectTransform>();
                 defaultTransform.SetParent(root.transform, false);
                 Copy(defaultTransform, rect);
+                defaultTransforms.Add(owner, defaultTransform);
             }
             icon.Init(classId);
-            return icon.GetComponent<OfflineHomeTaskRewardIcon>();
+            var bridge = icon.GetComponent<OfflineHomeTaskRewardIcon>();
+            borrowed.Add(bridge, owner);
+            return bridge;
         }
 
         // Selected UIUtils.CopyRectTransform, preserving assignment order.
@@ -129,8 +158,18 @@ namespace Zjcs.Offline.HomeTaskUI
         public void RecycleIcon(TaskUI.ItemIcon icon)
         {
             if (disposed) throw new ObjectDisposedException(nameof(OfflineHomeTaskRewardIcons));
-            if (!(icon is OfflineHomeTaskRewardIcon bridge)) throw new ArgumentException("Foreign task icon.", nameof(icon));
-            pool.Return(bridge.Native);
+            if (!(icon is OfflineHomeTaskRewardIcon bridge) || !borrowed.TryGetValue(icon, out var owner))
+                throw new ArgumentException("An active icon borrowed from this task owner is required.", nameof(icon));
+            owner.Return(bridge.Native); borrowed.Remove(icon);
+        }
+        sealed class PieceServices : IProfessionItemPieceIconServices
+        {
+            readonly OfflineHomeTaskItemAssets assets;
+            readonly IProfessionItemPlayer player;
+            public PieceServices(OfflineHomeTaskItemAssets assets, IProfessionItemPlayer player)
+            { this.assets = assets ? assets : throw new ArgumentNullException(nameof(assets)); this.player = player ?? throw new ArgumentNullException(nameof(player)); }
+            public int? PieceMergeCount(int id) => assets.PieceMergeCount(id);
+            public bool CanMergeItemPiece(int id) => assets.CanMergeItemPiece(id, player.GetItemAmount);
         }
         // The enclosing language owner also calls this after a language change.
         public void RefreshLanguage()
@@ -166,7 +205,7 @@ namespace Zjcs.Offline.HomeTaskUI
         {
             if (disposed) return;
             disposed = true;
-            pool.Destory(); attachments.Dispose();
+            pool.Destory(); piecePool?.Destory(); borrowed.Clear(); defaultTransforms.Clear(); attachments.Dispose();
             foreach (var binding in instanceBindings) binding.Dispose();
             instanceBindings.Clear(); registration.Dispose(); Object.Destroy(root);
         }

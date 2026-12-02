@@ -58,6 +58,8 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
         var instance = new OfflineHomeDelegateTaskRefresh.Instance { TaskId = 1, TaskClassId = definition.ClassId,
             TaskState = OfflineDelegateTaskState.Processing, CreateTime = now };
         OfflineTaskParameters.Write(instance.AdditionParams, "Int64", targetCount - 1); state.Tasks.Add(instance);
+        instance.AdditionParams["RandomRewardTaskParam"] =
+            "{\"Reward\":{\"1\":1500,\"18\":150,\"42000\":3},\"RewardWithProbability\":{\"42000\":7,\"8200\":4}}";
         int region = world.AreaToRegion(19, 15);
         Require(region >= 0, "original target area resolves to its actual region");
         Require(profile.ApplyInventoryTransaction("native-delegate-row-fixture", save => {
@@ -91,7 +93,12 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
         }
         var empty = DelegateDetailProbeProxy.Create<TaskUI.IHomeTaskListServices>((method, args) => method.Name switch {
             "get_Player" => player, "get_Tasks" => Array.Empty<TaskUI.PlayerTask>(), _ => throw new NotSupportedException(method.Name) });
-        var icons = DelegateDetailProbeProxy.Create<TaskUI.IItemIconManager>((method, args) => throw new NotSupportedException("The saved monster fixture has no material/reward icons."));
+        delegateItemAssets = OfflineHomeTaskItemAssets.LoadDefault();
+        var audio = JObject.Parse(UnityEditor.AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/HomeDelegateTaskDetailRuntimeValidation/task-window-fixture.json").text);
+        using var icons = new OfflineHomeTaskRewardIcons(canvas.transform, this, fonts, Post, assets: assets,
+            itemAssets: delegateItemAssets, sound: new TaskWindowSound(this, audio));
+        var rewardPresenter = new OfflineHomeDelegateTaskRewardPresenter(player, delegateItemAssets);
+        detailServices.ItemAssets = delegateItemAssets; detailServices.ItemIcons = icons;
         var rows = DelegateDetailProbeProxy.Create<TaskUI.IHomeDelegateTaskRowServices>((method, args) => {
             switch (method.Name)
             {
@@ -107,7 +114,8 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
                 case "TryPreviewLimit": args[1] = false; return false;
                 case "TryJumpKey": args[1] = null; return false;
                 case "SubscribeCondition": registrations++; return new TaskWindowLease(() => registrations--);
-                case "PopulateRewardIcons": Require(!player.Status((TaskUI.PlayerTask)args[0]).HasReward(), "read empty persisted rewards without generating a preview"); return null;
+                case "PopulateRewardIcons": rewardPresenter.Populate((TaskUI.PlayerTask)args[0], icons, (Transform)args[1],
+                    (List<TaskUI.ItemIcon>)args[2], (int)args[3]); return null;
                 case "NpcInfo": return rowAssets.NpcInfo((int)args[0]);
                 case "HasMetNpc": return gifts.GetNpcByClassId((int)args[0]) != null;
                 case "NpcMeetProgress":
@@ -141,7 +149,6 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
             return EventPort(method);
         });
         var disabled = DelegateDetailProbeProxy.Create<IProfessionFunctionDisabledServices>((method, args) => method.Name == "CheckFunctionDisabled" ? false : EventPort(method));
-        var audio = JObject.Parse(UnityEditor.AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/HomeDelegateTaskDetailRuntimeValidation/task-window-fixture.json").text);
         var context = new OfflineHomeTaskWindowContext { Panel = panel, UsuallyList = empty, HonorList = empty, DelegateList = player,
             UsuallyRows = rows, DelegateRows = rows, HonorRows = DelegateDetailProbeProxy.Create<IHomeTaskHonorRowServices>((method, args) => method.Name == "get_Player" ? player : throw new NotSupportedException(method.Name)),
             Cost = cost, Activities = activities, CurrencyCatalog = topBarAssets,
@@ -167,9 +174,19 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
             }
             CaptureDelegateDetail("home-delegate-saved-row-" + iteration + ".png");
             Require(row.GoalProgress.mLeftCountText.Text == "3" && row.GoalProgress.mRightCountText.Text == "4", "native goal progress reads the saved scalar in its original separate labels");
+            var rewards = RowField<List<TaskUI.ItemIcon>>(row, "myItemIcons").Cast<OfflineHomeTaskRewardIcon>().ToArray();
+            Require(rewards.Select(icon => icon.myInfo.ClassId).SequenceEqual(new[] { 18, 1, 42000 })
+                && rewards[2].Native.myText.Text == "3", "actual native row sorts saved rewards and excludes saved probability counts");
             Click(RowField<Button>(row, "mJumpBtn")); yield return null;
             Click(RowField<Button>(row, "mDetailBtn")); yield return Open(detailRoot);
             Require(windows.WindowCount == 2 && taskRoot.activeInHierarchy, "actual row detail request preserves its full task-panel owner");
+            var detailRewards = Field<Transform>(detailRoot.GetComponent<Zjcs.Official.HomeDelegateTaskDetailUI.DelegateTaskDetailDialog>(), "mAwardSlot")
+                .GetComponentsInChildren<ItemIcon>();
+            Require(detailRewards.Select(icon => icon.myInfo.ClassId).SequenceEqual(new[] { 18, 1, 8200, 42000 })
+                && detailRewards.Single(icon => icon.myInfo.ClassId == 42000).myText.Text == "10"
+                && detailRewards.Single(icon => icon.myInfo.ClassId == 8200).myText.Text == "4",
+                "original detail displays the complete saved reward total, independently of the list's probability filter");
+            CaptureDelegateDetail("home-delegate-saved-rewards-detail-" + iteration + ".png");
             var mask = canvas.GetComponentsInChildren<WorldWindowBlurMask>().Single(value => value.AttachWindow == popup);
             yield return new WaitForSeconds(.55f); Click(mask.Button, new Vector2(5, 5)); yield return WaitClosed();
             active = taskRoot; popup = taskRoot.GetComponent<WorldPopupWindow>();
@@ -182,6 +199,7 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
         var reopened = OfflineMainlineProgressSession.OpenCharacter(slots, slot);
         using var restored = new OfflineHomeDelegateTaskPlayer(reopened, DescriptionSession(reopened, data), data, new DescriptionOperations(), () => now, () => 0, () => TaskUI.SubRank.Norank, failures.Add);
         Require(restored.Status(restored.GetTaskData(-1)).Progress().current == 3 && world.IsPublicRegion(reopened.Save.World, 19, region), "native row browsing preserves actual task and region cold restoration");
+        icons.Dispose(); delegateItemAssets = null;
     }
 
     static T RowField<T>(TaskUI.BaseTaskListLiteItem row, string name) => (T)typeof(TaskUI.BaseTaskListLiteItem).GetField(name, BindingFlags.Instance | BindingFlags.NonPublic).GetValue(row);

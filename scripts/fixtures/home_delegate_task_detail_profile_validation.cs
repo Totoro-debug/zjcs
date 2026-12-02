@@ -178,6 +178,8 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
     {
         readonly DetailPorts shared; readonly OfflineHomeDelegateTaskData data;
         public readonly OfflineHomeDelegateTaskPlayer Player; public TaskUI.PlayerTask Current;
+        public OfflineHomeTaskItemAssets ItemAssets;
+        public OfflineHomeTaskRewardIcons ItemIcons;
         public SavedDescriptionServices(DetailPorts shared, OfflineHomeDelegateTaskPlayer player, OfflineHomeDelegateTaskData data, OfflinePartnerGiftPlayer gifts)
         {
             this.shared = shared; Player = player; this.data = data;
@@ -205,9 +207,11 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
         public bool IsHandInCondition(TaskUI.ICondition condition) => Current.IsHandInItemsTask();
         public void HandIn(TaskUI.PlayerTask task, Action success) => throw new NotSupportedException();
         public void Submit(TaskUI.PlayerTask task, long count, Action success) => throw new NotSupportedException();
-        public IReadOnlyList<(int Key, long Value)> SortedRewards(TaskUI.PlayerTask task) => Array.Empty<(int, long)>();
-        public ItemIcon GetRewardIcon(int id, Transform parent) => throw new NotSupportedException();
-        public void RecycleRewardIcon(ItemIcon icon) => throw new NotSupportedException();
+        public IReadOnlyList<(int Key, long Value)> SortedRewards(TaskUI.PlayerTask task) => ItemAssets
+            ? ItemAssets.SortRewards(Player.RewardCounts(task, true)).Select(row => (row.Key, row.Value)).ToArray()
+            : Array.Empty<(int, long)>();
+        public ItemIcon GetRewardIcon(int id, Transform parent) => ((OfflineHomeTaskRewardIcon)ItemIcons.GetIcon(id, parent)).Native;
+        public void RecycleRewardIcon(ItemIcon icon) => ItemIcons.RecycleIcon(icon.GetComponent<OfflineHomeTaskRewardIcon>());
         public void Close(GameObject root) => shared.Close(root);
     }
 }

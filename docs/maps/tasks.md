@@ -8,11 +8,13 @@
 
 维护主线、委托、日常／每周和活动任务进度。
 
-委托的[定义／规则原文](../../assets/reference/home-delegate-task-data-source-manifest.json)、资格与[材料来源](../../assets/reference/home-delegate-task-sources-source-manifest.json)、每日刷新及共用存档刷新事务已完成；实例进度读取、排序与奖励预览已接入，库存就绪不代替交付进度。[原生分页](../../assets/reference/home-task-panel-runtime-source-manifest.json)、[循环列表](../../assets/reference/home-task-list-runtime-source-manifest.json)、[共用任务行](../../assets/reference/home-task-row-runtime-source-manifest.json)、[分类／好感度控件](../../assets/reference/home-task-widgets-runtime-source-manifest.json)、[委托行](../../assets/reference/home-delegate-task-row-runtime-source-manifest.json)及[委托列表](../../assets/reference/home-delegate-task-list-runtime-source-manifest.json)已迁移并通过播放模式交互检查；[存档到原生任务模型](../../assets/reference/home-delegate-task-player-source-manifest.json)已验证同类实例独立恢复，以及提交后刷新时的增删改事件。当前入口仍为占位实现，窗口／导航／奖励宿主、进度累计、实际交付和领取尚未完成。
+委托的[定义／规则原文](../../assets/reference/home-delegate-task-data-source-manifest.json)、资格与[材料来源](../../assets/reference/home-delegate-task-sources-source-manifest.json)、每日刷新及共用存档刷新事务已完成；实例进度读取、排序与奖励预览已接入，库存就绪不代替交付进度。[原生分页](../../assets/reference/home-task-panel-runtime-source-manifest.json)、[循环列表](../../assets/reference/home-task-list-runtime-source-manifest.json)、[共用任务行](../../assets/reference/home-task-row-runtime-source-manifest.json)、[分类／好感度控件](../../assets/reference/home-task-widgets-runtime-source-manifest.json)、[委托行](../../assets/reference/home-delegate-task-row-runtime-source-manifest.json)及[委托列表](../../assets/reference/home-delegate-task-list-runtime-source-manifest.json)已迁移并通过播放模式交互检查；[存档到原生任务模型](../../assets/reference/home-delegate-task-player-source-manifest.json)已验证同类实例独立恢复，以及提交后刷新时的增删改事件。当前入口仍为占位实现，正式入口、导航、进度累计、实际交付和领取尚未完成。
 
 委托的[原始描述与条件文字读取](../../assets/reference/home-delegate-task-descriptions-source-manifest.json)已完成，并通过隔离真实存档的原生显示及冷读恢复检查。列表和详情共用实例模型：材料数量按实际库存封顶显示，是否交付仍读取各实例保存的进度；怪物数量按保存进度封顶显示，不改写原始计数。读取文字不生成奖励、不写存档，实际交付与领奖仍待完成。
 
-实例奖励读取复用原始 `GetTotalReward` 的同物品累加规则，普通图标按原始筛选排除已保存的概率奖励，完整奖励读取保留该部分；不以当前等级的规则预览替代实例保存值。重复任务各自读取奖励，返回独立只读数量快照。奖励图标池、正式入口和实际结算仍待接入。
+实例奖励读取复用原始 `GetTotalReward` 的同物品累加规则，普通图标按原始筛选排除已保存的概率奖励，详情保留完整奖励；不以当前等级的规则预览替代实例保存值。重复任务各自读取奖励，返回独立只读数量快照。列表和详情的奖励排序、数量显示、关闭／重开及冷读恢复已通过隔离真实存档运行检查，正式入口和实际结算仍待接入。
+
+目标材料和奖励物品的[当前来源目录](../../assets/reference/home-delegate-task-item-assets-source-manifest.json)与[共用原生图标池](../../assets/reference/home-task-item-runtime-source-manifest.json)已接入，按原始配置选择默认／通用物品碎片预制件，并保留原始精灵、品质背景、附加标记和字体。各物品已通过实际渲染、指针分派、对象池复用和释放检查；碎片数量变化刷新原始进度与合成提示，原有主线图标同步回归。图标点击的物品详情端口仍受控，完整原生物品详情与来源导航不据此标记完成。
 
 [完整任务窗口与资源](../../assets/reference/home-task-window-native-source-manifest.json)已按固定来源恢复原生层级、分页和任务行引用、动态特效、字体材质及界面原文，并通过 Unity 导入、组件与对象身份核验。任务功能仍需接入真实任务数据和存档事务后运行验证。
 

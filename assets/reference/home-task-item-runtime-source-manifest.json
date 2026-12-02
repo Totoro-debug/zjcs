@@ -1,0 +1,32 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/ItemIconManager.cs": "24894a89c84c26923a1285f363133709fa7ee9f659d5e3dd0b1346ddc9109ebc",
+    ".tools/source-packages/current/official-code/client-source/TaskDataUtils.cs": "2fab9ddcece5154a50af8e8d9a1610af174a73a58235fa6dbb0b9c86356b1785",
+    ".tools/source-packages/current/official-code/client-source/UIUtils.cs": "b6a88b20df5a8222afafd086f2ae949a5dc661380901bfed6f92449802f57fcf",
+    ".tools/source-packages/current/official-code/client-source/ItemIconItemPiece.cs": "068ebec11b8bb5b57739ddc359da920742866363525df0f490821e2da4fcab12",
+    ".tools/source-packages/current/official-code/client-source/AwardUtils.cs": "caf09dc647c3abe0054fcc1886d5979272bd6b3027b884ad5c102f76ef414eac",
+    ".tools/source-packages/current/official-code/common-source/Common/PlayerTaskDataUtils.cs": "fabdb2728bb22cae8eaa8d66bc387d246f9433b32cd0f27fafb9afd5d29e1019",
+    ".tools/source-packages/current/official-code/common-source/RewardPreviewItemComparer.cs": "47fdd0ebc80fa85b25fde4b448c807b3db7d2d62ea4b9e04515456b0c37b8e12",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "scripts/record_home_task_item_runtime.py": "573b551231e1e34622f9d99c6c1edd6bb75586c8b208e436e4413836731fc5c1",
+    "assets/reference/home-delegate-task-item-assets-source-manifest.json": "e3cdf074908dfc9af43b66df6e1adbdbb34336fef09055647ce174ba2ff07513",
+    "assets/reference/home-task-reward-images-source-manifest.json": "872c7ea21795be6098a95c2de11c013538915f30c74355c50445f596d2ce3262",
+    "unity/Assets/Game/Runtime/Offline/HomeTaskUI/OfflineHomeTaskItemAssets.cs": "26df5bb333296eb46565ea669fa71ba95049a840427cda739a6d5c9150f47009",
+    "unity/Assets/Game/Runtime/Offline/HomeTaskUI/OfflineHomeDelegateTaskPlayer.cs": "235b46b72e68f858a804ed60817a94df3bfab3e9adc2548b52e5c3721d0b2df0",
+    "unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskStatus.cs": "8fac64dea3cf1a7e1267f60709e654b403a9df68e13ff33e9610921296f3ba6f",
+    "scripts/fixtures/home_delegate_task_items_validation.cs": "3db8fe524b006fd1bd28e7455c7d8dafd365125470bf5f492c62def2dcb8f5d1",
+    "scripts/fixtures/home_delegate_task_rows_profile_validation.cs": "78abe6c06ae43c16e77e29cc38fb2b1329023414db01af5241aa2581a34a9884"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Offline/HomeTaskUI/OfflineHomeTaskRewardIcons.cs": "b9c1a860c1ac6f94a2f2a2be892a3f081ccc02d2ec6d768326f9119825bf1d15",
+    "unity/Assets/Game/Runtime/Offline/HomeTaskUI/OfflineHomeTaskRewardIcons.cs.meta": "e61b37d052614ccdfc2db93ca821a8a9b75939a0c9eaff5010296dffd3b1ebf1",
+    "unity/Assets/Game/Runtime/Offline/HomeTaskUI/OfflineHomeDelegateTaskRewardPresenter.cs": "1956831836523ac7dc17afba6289af834551046faf59b682b706bcf24836812e",
+    "unity/Assets/Game/Runtime/Offline/HomeTaskUI/OfflineHomeDelegateTaskRewardPresenter.cs.meta": "a411c9776d31a3b7b3d7f48e8332df608f5d628b7ae318c2af4663945fd65d89"
+  },
+  "scope": "Shared native task default/piece icon pools retain original prefab selection, transforms, fonts, attachment resources, pointer sounds and owner lifetime. Legacy mainline selection remains explicit; delegate icons read current item definitions and saved ordinary rewards, preserving original sorting/filtering. This does not generate or settle rewards or bind the formal task entrance."
+}

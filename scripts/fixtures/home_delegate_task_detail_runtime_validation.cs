@@ -133,6 +133,7 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
             yield return CheckSavedDelegateDescriptions(figures, config, fixture);
             yield return CheckTaskPanelWindow();
             yield return CheckSavedDelegateRows(figures, config, fixture);
+            yield return CheckDelegateTaskItems();
             manager.Update();
             Require(textures.LoadedResourceTextureCount == 0, "saved-task native description windows release actual figure textures");
         }
