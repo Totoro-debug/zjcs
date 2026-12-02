@@ -26,12 +26,17 @@ DATA = 'unity/Assets/Official/Partners/Resources/PartnerDetailActors/ActorData/'
 PACKETS = 'unity/Assets/Official/Partners/UI/DetailActors/ActorData/'
 
 
-def bind(work, *, split_animations=False, additional_bindings=False):
+def bind(work, *, split_animations=False, additional_bindings=False,
+        actor_selection=None, packet_observer=None, receipt_override=None):
     assert work.resolve().is_relative_to((ROOT / 'output/validation').resolve())
     receipt_path = (RECEIPT.replace('detail-skeleton', 'detail-split-skeleton') if split_animations else RECEIPT)
     if additional_bindings:
         assert not split_animations
         receipt_path = RECEIPT.replace('detail-skeleton', 'detail-additional-skeleton')
+    if receipt_override is not None:
+        receipt_target = (ROOT / receipt_override).resolve()
+        assert receipt_target.is_relative_to(work.resolve())
+        receipt_path = receipt_target.relative_to(ROOT).as_posix()
     assert not (ROOT / receipt_path).exists()
     source, schemas = OfficialSource(), CurrentSchemas()
     Reader, BinaryInput = reader_type()
@@ -86,6 +91,8 @@ def bind(work, *, split_animations=False, additional_bindings=False):
             return obj
 
         for index, actor in enumerate(data['actors']):
+            if actor_selection is not None and index not in actor_selection:
+                continue
             if selected_actors is not None and index not in selected_actors:
                 continue
             if bool(actor['splitSource']) != split_animations:
@@ -194,6 +201,14 @@ def bind(work, *, split_animations=False, additional_bindings=False):
             consumer_manifest, npc_id, scale, blocks = unpack(raw, b'ZJCSPNUI')
             assert consumer_manifest == data['manifest'] == historical['manifest']
             assert npc_id == actor['npcId'] and scale == actor['scale'] == fields['scale']
+            if packet_observer is not None:
+                packet_observer(dict(path=path, raw=raw, meta=meta, actor_index=index, actor=actor,
+                    wrapper_path=wrapper_path, wrapper=wrapper, consumer_manifest=consumer_manifest,
+                    npc_id=npc_id, scale=scale, blocks=blocks, skeleton=skeleton, regions=regions,
+                    skeleton_data=dict(identity=record(obj), fields=fields),
+                    skeleton_source=dict(identity=record(binary_obj), payload_sha256=sha(binary)),
+                    atlas_source=dict(identity=record(atlas_obj), fields=atlas,
+                        text_identity=record(text_obj), payload_sha256=sha(text)), split_animations=split_proof))
             if blocks != [skeleton, regions]:
                 pending.append(dict(path=path, actor=index, npc_id=npc_id, reason='Complete current skeleton or atlas-region contents differ'))
                 inputs.pop(path)
@@ -218,7 +233,7 @@ def bind(work, *, split_animations=False, additional_bindings=False):
             'scripts/official_apk.py', 'scripts/convert_official_skeletons.py', 'scripts/prepare_native_character_geometry.py',
             'scripts/prepare_current_partner_native.py', 'scripts/official_manifest.py'):
         read(path)
-    assert outputs
+    assert outputs or packet_observer is not None
     for path, digest in inputs.items():
         assert sha((ROOT / path).read_bytes()) == digest, path
     for row in outputs:
@@ -230,6 +245,7 @@ def bind(work, *, split_animations=False, additional_bindings=False):
         operation='Bind only existing partner-detail packets in the selected split/unsplit scope. Follow the historical actual bundle/object identity, check current SkeletonDataAsset type/name and the installed wrapper-to-payload GUID, then consume the entire current skeleton and atlas and compare both full packet blocks plus scale. For split packets, authenticate the actual shared historical table and decode its complete layout; select the split animations present in the complete installed packet and referenced by its wrapper, then consume every selected current binary with the current string pool. Require every selected name to exist exactly once in the current configuration; new unused split entries are not converted. Resolve actual GUIDs through the pinned current catalog plus the selected latest APK catalog. Retain identical payloads, local GUIDs and consumer compatibility tags, with current official provenance recorded separately. Other wrapper fields and rendering dependencies require their own bindings. Same contents/format: no runtime validation or unused resource conversion.')
     (ROOT / receipt_path).write_bytes(encode(result))
     print('Bound complete existing partner-detail packets:', len(outputs), 'pending:', len(pending), flush=True)
+    return result
 
 
 if __name__ == '__main__':
