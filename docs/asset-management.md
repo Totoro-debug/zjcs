@@ -47,6 +47,8 @@ APK 内置资源与在线更新资源分别使用对应的程序集解析；在�
 
 官方对象完整字节相同且无外部引用时，可按[独立对象来源绑定](../assets/reference/current-inline-native-objects-source-manifest.json)沿用已有原生转换结果，保留文件与元数据。网格的外部流数据、对象引用及内容变化另行处理，不能只比较主对象就认定依赖也已迁移。
 
+界面、伙伴与家园等既有原生纹理按[补充纹理来源](../assets/reference/current-existing-native-textures-source-manifest.json)维护历史安装身份与当前完整 mip 载荷，保留相同格式下的 GUID 和本地对象编号；精灵、材质及派生字形图集分别维护来源。
+
 既有原生着色器与[当前完整 Windows 转换](../assets/reference/current-cached-shader-payloads-source-manifest.json)一致时，可沿用现有文件；须比较完整程序及 ShaderLab 声明，并核对转换所用的源对象引用。依赖素材仍按各自来源清单维护。
 
 带本地加载别名的着色器按[显式对象绑定](../assets/reference/current-mapped-shaders-source-manifest.json)关联官方对象，保留历史输出及生成器名称映射作为凭据；不能仅按文件名猜测来源或重建整个模块。

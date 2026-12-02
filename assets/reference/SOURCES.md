@@ -18,6 +18,8 @@
 
 ## 必要来源凭据
 
+[既有原生纹理的补充绑定](current-existing-native-textures-source-manifest.json)沿历史安装映射解析固定来源中的 Texture2D，关联当前完整 mip 转换载荷；优先当前在线对象，保留本地 GUID、对象编号及相同序列化格式。字形派生图集和身份尚未恢复的纹理按各自来源继续处理。
+
 [既有地图音频的当前绑定](official-map/current-existing-map-audio-source-manifest.json)保留历史转换凭据，并与固定来源的完整原始音频包逐字节关联。原始包内容一致时沿用已有转换文件及导入设置，仅同步音频配置版本；不重编码、不扩展音频选择范围，也不据此改写剧情、路由或代码的历史来源。
 
 [地图 10 既有音频](official-map/current-map10-audio-source-manifest.json)按现有事件目录解析当前官方动作、声音对象与完整媒体，保留各文件既有 WAV 或 Vorbis 格式、GUID 和路径；目录只同步音频来源版本，演出与混音规则分别维护来源。
