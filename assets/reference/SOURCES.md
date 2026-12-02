@@ -298,3 +298,7 @@
 [伙伴详情已有骨骼包的当前载荷](current-partner-detail-selected-packets-source-manifest.json)从当前完整原始骨骼、图集及既有分段动画构造，逐项比较包版本、Spine 版本、字段及类型结构和附件类型，并核对现有图集页面、混合参数及本地 GUID。格式相同时直接替换完整载荷，保留原包头身份与消费者兼容标签；新格式和未完成的依赖绑定另行验证，未使用的新增分段资源不转换。
 
 伙伴详情的分段选择保留原始 NPC 前缀和既有包中的已用片段范围。原始骨骼的基础动画直接来自当前实际骨骼，共用分段表里同名的其他骨骼基础动画不得覆盖；历史已安装载荷需从已认证的确切 Git 快照恢复后核对。
+
+[伙伴详情共用模型的格式迁移](current-partner-detail-format-changes-source-manifest.json)保留既有包身份及本地 GUID，只纳入已有模型已用的分段输入；变更格式的载荷通过原始模型、实际图集纹理、动画与约束、网格及纹理释放验证后替换。共用物理参数规则见[伙伴详情说明](../../docs/city-and-home/functions/partners.md)。
+
+[活动怪物图标完整骨骼来源](daily-challenges/current-activity-monster-skeleton-packets-source-manifest.json)核对现有包的全部骨骼、图集区域、缩放及本地载荷绑定，内容相同则保留包字节与消费者兼容标签；不转换未使用资源。

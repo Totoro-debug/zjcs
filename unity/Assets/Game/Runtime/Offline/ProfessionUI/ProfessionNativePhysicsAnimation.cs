@@ -23,9 +23,9 @@ namespace Zjcs.Offline.ProfessionUI
         }
 
         private readonly ProfessionNativeSkeletonData data;
-        private readonly Dictionary<string, ProfessionNativeCurve> mixes = new Dictionary<string, ProfessionNativeCurve>(StringComparer.Ordinal);
+        private readonly Dictionary<string, Dictionary<string, ProfessionNativeCurve>> channels = new Dictionary<string, Dictionary<string, ProfessionNativeCurve>>(StringComparer.Ordinal);
         public string Name { get; }
-        public int TrackCount => mixes.Count;
+        public int TrackCount => channels.Values.Sum(value => value.Count);
 
         public static ProfessionNativePhysicsAnimation CreateSetup(ProfessionNativeSkeletonData data)
             => new ProfessionNativePhysicsAnimation(data);
@@ -45,7 +45,8 @@ namespace Zjcs.Offline.ProfessionUI
                     throw new NotSupportedException("Bind original physics timeline target: " + constraint.Key);
                 foreach (var channel in Map(constraint.Value))
                 {
-                    if (channel.Key != "mix") throw new NotSupportedException("Bind original physics channel: " + channel.Key);
+                    if (channel.Key != "mix" && channel.Key != "damping" && channel.Key != "mass" && channel.Key != "inertia")
+                        throw new NotSupportedException("Bind original physics channel: " + channel.Key);
                     var rows = ((List<object>)channel.Value).Select(Map).ToArray();
                     var keys = new ProfessionNativeCurve.Key[rows.Length];
                     for (int i = 0; i < rows.Length; i++)
@@ -71,14 +72,16 @@ namespace Zjcs.Offline.ProfessionUI
                         }
                         keys[i] = key;
                     }
-                    mixes.Add(constraint.Key, new ProfessionNativeCurve(keys));
+                    if (!channels.TryGetValue(constraint.Key, out var tracks))
+                        channels.Add(constraint.Key, tracks = new Dictionary<string, ProfessionNativeCurve>(StringComparer.Ordinal));
+                    tracks.Add(channel.Key, new ProfessionNativeCurve(keys));
                 }
             }
         }
 
         // Inspection of one source constraint, independently of skin selection.
         internal void UseOriginalBezierSegments()
-        { foreach (var curve in mixes.Values) curve.UseOriginalBezierSegments(); }
+        { foreach (var tracks in channels.Values) foreach (var curve in tracks.Values) curve.UseOriginalBezierSegments(); }
 
         public State Sample(string constraint, float time)
         {
@@ -122,8 +125,7 @@ namespace Zjcs.Offline.ProfessionUI
                     throw new ArgumentException("Bind original physics states from this skeleton.", nameof(states));
             if (weight == 0) return;
             foreach (var state in states)
-                if (mixes.TryGetValue(state.Name, out var curve) && curve.TryEvaluate(time, out float value))
-                    state.Mix += (value - state.Mix) * weight;
+                ApplyChannels(state, time, weight);
         }
 
         private State Sample(int index, float time)
@@ -142,8 +144,27 @@ namespace Zjcs.Offline.ProfessionUI
                 InertiaGlobal = Bool(row, "inertiaGlobal"), StrengthGlobal = Bool(row, "strengthGlobal"), DampingGlobal = Bool(row, "dampingGlobal"),
                 MassGlobal = Bool(row, "massGlobal"), WindGlobal = Bool(row, "windGlobal"), GravityGlobal = Bool(row, "gravityGlobal"),
                 MixGlobal = Bool(row, "mixGlobal"), OriginalFields = row };
-            if (mixes.TryGetValue(state.Name, out var curve) && curve.TryEvaluate(time, out float mix)) state.Mix = mix;
+            ApplyChannels(state, time, 1);
             return state;
+        }
+
+        private void ApplyChannels(State state, float time, float weight)
+        {
+            if (!channels.TryGetValue(state.Name, out var tracks)) return;
+            foreach (var track in tracks)
+            {
+                if (!track.Value.TryEvaluate(time, out float value)) continue;
+                // Spine PhysicsConstraintTimeline replaces absolute parameters.
+                // Mass is interpolated as mass, then stored as its reciprocal.
+                switch (track.Key)
+                {
+                    case "mix": state.Mix += (value - state.Mix) * weight; break;
+                    case "damping": state.Damping += (value - state.Damping) * weight; break;
+                    case "inertia": state.Inertia += (value - state.Inertia) * weight; break;
+                    case "mass": state.MassInverse = weight == 1 ? 1 / value
+                        : 1 / (1 / state.MassInverse + (value - 1 / state.MassInverse) * weight); break;
+                }
+            }
         }
 
         private static void ValidateTime(float time)
