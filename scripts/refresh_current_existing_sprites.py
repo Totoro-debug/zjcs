@@ -101,7 +101,7 @@ def texture_equivalent(before, after):
     return canonical(old) == canonical(new)
 
 
-def stage(selection, history, texture_paths, work):
+def stage(selection, history, texture_paths, work, *, allow_png_container_change=False):
     generator_sha256 = sha(Path(__file__).read_bytes())
     work = work.resolve()
     assert work.is_relative_to((ROOT / 'output/validation').resolve()) and work.is_dir()
@@ -165,11 +165,25 @@ def stage(selection, history, texture_paths, work):
                 self.required = {}
                 self.texture_records = {}
 
+            def required_texture(self, payload, operation):
+                name = DEPENDENCIES + sha(payload)[:32] + '.asset'
+                metadata = ('fileFormatVersion: 2\nguid: ' + uuid.uuid5(uuid.NAMESPACE_URL,
+                    'zjcs/current-existing-sprite-texture/' + name).hex
+                    + '\nNativeFormatImporter:\n  externalObjects: {}\n  mainObjectFileID: 2800000\n').encode()
+                if (ROOT / name).exists():
+                    current, current_meta = existing(name)
+                    assert current == payload and current_meta == metadata
+                else:
+                    assert not (ROOT / (name + '.meta')).exists()
+                    self.required[name], self.required[name + '.meta'] = payload, metadata
+                return name, payload, metadata, operation
+
             def texture(self, obj):
                 identity = (obj.assets_file.name.lower(), str(obj.path_id))
                 old_guid = self.target['data']['m_RD']['texture']['guid']
                 key = identity + (old_guid,)
                 if key in self.textures:
+                    self.target['validation_required'] = self.textures[key].get('format_changed', False)
                     return self.textures[key]
                 record = bank[identity]
                 assert sha(obj.get_raw_data()) == record['source']['object_sha256']
@@ -178,6 +192,7 @@ def stage(selection, history, texture_paths, work):
                 old_path, = old_textures[old_guid]
                 old_raw, old_meta = existing(old_path)
                 chosen = None
+                format_changed = False
                 # Existing PNG dependencies can be retained only when their
                 # complete single mip and rendering sampler equal this source.
                 if old_path.endswith('.png'):
@@ -202,7 +217,10 @@ def stage(selection, history, texture_paths, work):
                             and image.tobytes() == pixels):
                         chosen = (old_path, old_raw, old_meta, 'Retain existing PNG with identical complete mip and sampler')
                     else:
-                        raise ValueError('Current PNG texture dependency requires its own replacement/format validation: ' + old_path)
+                        if not allow_png_container_change:
+                            raise ValueError('Current PNG texture dependency requires its own replacement/format validation: ' + old_path)
+                        chosen = self.required_texture(raw, 'Replace the existing Sprite PNG dependency with its actual current complete native texture; container change requires runtime validation')
+                        format_changed = True
                 else:
                     compatible = retain_version_layout(old_raw, retain_editor_defaults(old_raw, raw))
                     old_header = re.search(rb'(?m)^--- !u!28 &(-?\d+)', old_raw)
@@ -228,22 +246,13 @@ def stage(selection, history, texture_paths, work):
                     if chosen is None:
                         # Add only an atlas actually reached by this existing
                         # Sprite; shared old atlases remain for other consumers.
-                        name = DEPENDENCIES + sha(compatible)[:32] + '.asset'
-                        metadata = ('fileFormatVersion: 2\nguid: ' + uuid.uuid5(uuid.NAMESPACE_URL,
-                            'zjcs/current-existing-sprite-texture/' + name).hex
-                            + '\nNativeFormatImporter:\n  externalObjects: {}\n  mainObjectFileID: 2800000\n').encode()
-                        if (ROOT / name).exists():
-                            installed_raw, installed_meta = existing(name)
-                            assert installed_raw == compatible and installed_meta == metadata
-                        else:
-                            assert not (ROOT / (name + '.meta')).exists()
-                            self.required[name] = compatible
-                            self.required[name + '.meta'] = metadata
-                        chosen = (name, compatible, metadata, 'Current atlas dependency of an existing Sprite; use verified conversion only')
+                        chosen = self.required_texture(compatible, 'Current atlas dependency of an existing Sprite; use verified conversion only')
                 path, payload, metadata, operation = chosen
                 texture_record = dict(path=path, sha256=sha(payload), meta_sha256=sha(metadata), guid=guid(metadata),
                     identity=obj.assets_file.name + ':' + str(obj.path_id), source=provenance,
-                    object_sha256=sha(obj.get_raw_data()), cached_output=output, operation=operation)
+                    object_sha256=sha(obj.get_raw_data()), cached_output=output, operation=operation,
+                    format_changed=format_changed, previous_dependency=old_path)
+                self.target['validation_required'] = format_changed
                 self.texture_records[(path, identity)] = texture_record
                 self.textures[key] = texture_record
                 return texture_record
@@ -279,6 +288,7 @@ def stage(selection, history, texture_paths, work):
                     meta_sha256=target['meta_sha256'], guid=target['guid'], source=apk.provenance(obj),
                     object_sha256=sha(obj.get_raw_data()), render_key=target['render_key'],
                     local_file_id=target['file_id'], historical=target['historical'],
+                    validation_required=target.get('validation_required', False),
                     format='Identical Sprite serialization and native vertex attribute layout; direct replacement')
 
         images = Images()
@@ -317,7 +327,8 @@ def stage(selection, history, texture_paths, work):
                 # pointers are resolved by the converter, not dependency ordinals.
                 if record.get('atlas'):
                     record['atlas'].pop('render_data', None)
-                record.pop('expected', None)
+                if not record.get('validation_required'):
+                    record.pop('expected', None)
                 sprite_records.append(record)
             except (ValueError, AssertionError, KeyError) as error:
                 images.outputs.pop(ROOT / path, None)
@@ -358,7 +369,9 @@ def stage(selection, history, texture_paths, work):
             'scripts/replace_current_native_images.py', 'scripts/replace_current_texture_assets.py',
             'scripts/refresh_current_weapon_meshes.py', 'scripts/current_native_apk.py')},
         inputs=inputs, outputs=outputs, sprites=sprite_records, textures=retained_textures, pending=pending,
-        operation='Existing, historically recorded Sprites only. Match native name and complete render-data key, preferring current online objects; follow actual current atlas/texture pointers and reuse verified complete mip conversions. Preserve Sprite paths, GUIDs, local IDs, serialization and vertex attribute layouts. Only actual missing dependencies of accepted existing Sprites are added. Existing shared textures are not overwritten. Same formats require no runtime validation; changed formats and unresolved PNG dependencies remain pending. No unused resources are converted.')
+        validation=dict(required=any(r.get('validation_required') for r in sprite_records),
+            status='pending' if any(r.get('validation_required') for r in sprite_records) else 'not-required'),
+        operation='Existing, historically recorded Sprites only. Match native name and complete render-data key, preferring current online objects; follow actual current atlas/texture pointers and reuse verified complete mip conversions. Preserve Sprite paths, GUIDs, local IDs, serialization and vertex attribute layouts. Only actual missing dependencies of accepted existing Sprites are added. Existing shared textures are not overwritten. Same formats require no runtime validation. Explicitly staged PNG container changes retain independent expected geometry and require successful runtime validation before installation. Other unresolved dependencies remain pending. No unused resources are converted.')
     (work / 'sprite-plan.json').write_bytes((json.dumps(plan, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
     print('Staged', len(sprite_records), 'existing Sprites,', len(retained_textures), 'texture bindings; pending', len(pending), flush=True)
 
@@ -371,6 +384,7 @@ def install(work, destination):
     plan = json.loads((work / 'sprite-plan.json').read_bytes())
     source = OfficialSource()
     assert plan['manifest'] == source.version and plan['apk_sha256'] == source.apk_sha256
+    assert not plan.get('validation', {}).get('required') or plan['validation']['status'] == 'passed', 'Validate changed texture containers before installation'
     for name, digest in {**plan['inputs'], **plan['tools']}.items():
         assert sha((ROOT / name).read_bytes()) == digest, name
     for row in plan['outputs']:
@@ -397,5 +411,7 @@ if __name__ == '__main__':
     parser.add_argument('--texture-paths', type=Path)
     parser.add_argument('--work', required=True, type=Path)
     parser.add_argument('--install', type=Path)
+    parser.add_argument('--allow-png-container-change', action='store_true', help='Stage actual current native dependencies; runtime validation is mandatory before installation')
     args = parser.parse_args()
-    install(args.work.resolve(), args.install.resolve()) if args.install else stage(args.selection, args.history, args.texture_paths, args.work)
+    install(args.work.resolve(), args.install.resolve()) if args.install else stage(args.selection, args.history, args.texture_paths, args.work,
+        allow_png_container_change=args.allow_png_container_change)

@@ -60,6 +60,8 @@
 
 [PNG 依赖对应的 Sprite](current-png-backed-sprites-source-manifest.json)继续使用已更新的原 PNG 及 GUID，迁移当前网格、UV 与物理轮廓，不新增纹理容器。旧共享图集拆分的引用仍须分别恢复，不能以更新其中一组 Sprite 为由覆盖共用贴图。
 
+[PNG 依赖容器变化的 Sprite](current-changed-sprite-containers-source-manifest.json)分别绑定当前完整原生纹理，覆盖共享图集拆分、尺寸与 mip 层变化；只补齐已有 Sprite 实际引用的依赖。容器变化经 Unity 实际导入、完整 GPU mip 数据、原生几何及渲染检查后安装，保留其他消费者仍需的原 PNG。
+
 [既有 PNG 精灵的当前绑定](current-png-sprites-source-manifest.json)覆盖清单输出中的山之国、幻兽技能、幻想阶梯及创角试炼界面图片。尺寸、颜色通道、GUID 和导入设置保持既有格式；相同像素保留原 PNG 字节。待处理条目不属于此绑定的替换范围。
 
 [既有 PNG 纹理的补充绑定](current-png-textures-source-manifest.json)按原对象编号覆盖清单中的 Texture2D 图片，沿用既有 PNG 通道、尺寸与导入设置。

@@ -63,6 +63,8 @@ APK 内置资源与在线更新资源分别使用对应的程序集解析；在�
 
 已有 Sprite 按[原生渲染标识与当前图集引用](../assets/reference/current-existing-sprites-source-manifest.json)替换完整载荷，保留原 GUID、路径和对象编号。相同格式直接替换；当前图集与其他消费者仍需的旧图集分别绑定，只补齐已有 Sprite 的实际依赖。
 
+PNG 依赖改用完整原生纹理时，按[容器变化来源及验证](../assets/reference/current-changed-sprite-containers-source-manifest.json)检查实际导入、完整 mip 数据、几何、UV、物理轮廓和渲染后安装；共享图集拆分时保留其他消费者仍需的原 PNG。
+
 既有原生着色器与[当前完整 Windows 转换](../assets/reference/current-cached-shader-payloads-source-manifest.json)一致时，可沿用现有文件；须比较完整程序及 ShaderLab 声明，并核对转换所用的源对象引用。依赖素材仍按各自来源清单维护。
 
 带本地加载别名的着色器按[显式对象绑定](../assets/reference/current-mapped-shaders-source-manifest.json)关联官方对象，保留历史输出及生成器名称映射作为凭据；不能仅按文件名猜测来源或重建整个模块。
