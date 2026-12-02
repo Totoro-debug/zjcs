@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Rendering;
-using UnityEngine.Rendering.Universal;
 using Zjcs.Offline.World.NativeEnvironment;
 using Zjcs.Offline.World.NativeMap13;
 using Zjcs.Offline.World.NativePartition;
@@ -20,12 +19,8 @@ namespace Zjcs.Presentation.World
         public bool IsReady { get; private set; }
         private NativeMap13AssetCatalog catalog;
         private IPartitionWorldContext<MapRegionStatus> context;
-        private Action refreshEnvironment;
-        private Action refreshLabels;
-        private IDisposable labels;
-        private RenderPipelineAsset previousPipeline, previousQuality;
-        private UniversalAdditionalCameraData addedCameraData;
-        private bool pipelineBound, disposed;
+        private MainlineGroundPresentation presentation;
+        private bool disposed;
 
         protected static T Mount<T>(int mapId, Transform parent, Action<T> initialize) where T : MainlinePartitionWorldView
         {
@@ -52,16 +47,7 @@ namespace Zjcs.Presentation.World
             NativeMap13AssetCatalog terrain, NativeMap13AssetCatalog scene, NativeMap13AssetCatalog environment,
             NativeMap13AssetCatalog labelCatalog, Action<GameObject> bindMap)
         {
-            if (QualitySettings.activeColorSpace != ColorSpace.Linear)
-                throw new InvalidOperationException("Original native ground requires the APK's Linear project color space.");
-            previousPipeline = GraphicsSettings.defaultRenderPipeline;
-            previousQuality = QualitySettings.renderPipeline;
-            GraphicsSettings.defaultRenderPipeline = pipeline;
-            QualitySettings.renderPipeline = null;
-            pipelineBound = true;
-            if (!camera.GetComponent<UniversalAdditionalCameraData>())
-                addedCameraData = camera.gameObject.AddComponent<UniversalAdditionalCameraData>();
-            camera.GetUniversalAdditionalCameraData().SetRenderer(0);
+            presentation = new MainlineGroundPresentation(camera, pipeline);
 
             catalog = ScriptableObject.CreateInstance<NativeMap13AssetCatalog>();
             catalog.hideFlags = HideFlags.DontSave;
@@ -88,19 +74,11 @@ namespace Zjcs.Presentation.World
             where T : IPartitionWorldContext<MapRegionStatus>, IMapEnvironmentServices<MapGroundRoot, MapEnvData>
         {
             context = environment;
-            this.refreshEnvironment = refreshEnvironment;
-            this.refreshLabels = refreshLabels;
-            this.labels = labels;
-            NativeMap13EnvironmentBinding.Bind(root, environment);
-            if (bindRootLabels) bindLabels(root);
+            presentation.Bind(root, environment, refreshEnvironment, labels, bindLabels, refreshLabels, bindRootLabels);
 
             var resources = gameObject.AddComponent<NativeMap13ResourceLoader>();
             resources.Catalog = catalog;
-            resources.BindInstance = child =>
-            {
-                NativeMap13EnvironmentBinding.Bind(child, environment);
-                bindLabels(child);
-            };
+            resources.BindInstance = presentation.BindPartition;
         }
 
         private static NativeMap13AssetCatalog.Binding[] Merge(params NativeMap13AssetCatalog[] sources)
@@ -130,15 +108,13 @@ namespace Zjcs.Presentation.World
 
         public void RefreshState()
         {
-            if (disposed) return;
-            refreshEnvironment?.Invoke();
-            refreshLabels?.Invoke();
+            if (!disposed) presentation.Refresh();
         }
 
         public void UnlockRegion(Vector3 worldPosition)
         {
-            RefreshState();
-            GroundRoot.EnvEffect.UnlockRegion(worldPosition);
+            if (disposed) throw new ObjectDisposedException(GetType().Name);
+            presentation.UnlockRegion(GroundRoot, worldPosition);
         }
 
         public void Dispose()
@@ -155,30 +131,27 @@ namespace Zjcs.Presentation.World
 
         private void ReleaseWorldView()
         {
-            if (GroundRoot)
+            try
             {
-                if (gameObject.activeInHierarchy)
+                if (GroundRoot)
                 {
-                    var controller = GroundRoot.PartitionController;
-                    controller.StopAllCoroutines();
-                    controller.Loader.ReleaseOfflineAssets();
+                    if (gameObject.activeInHierarchy)
+                    {
+                        var controller = GroundRoot.PartitionController;
+                        controller.StopAllCoroutines();
+                        controller.Loader.ReleaseOfflineAssets();
+                    }
+                    GroundRoot.gameObject.SetActive(false);
                 }
-                GroundRoot.gameObject.SetActive(false);
             }
-            if (pipelineBound)
-            {
-                GraphicsSettings.defaultRenderPipeline = previousPipeline;
-                QualitySettings.renderPipeline = previousQuality;
-                pipelineBound = false;
-            }
-            if (addedCameraData) Destroy(addedCameraData);
+            finally { presentation?.ReleaseRendering(); }
         }
 
         protected void OnDestroy()
         {
             Dispose();
-            labels?.Dispose();
-            if (catalog) Destroy(catalog);
+            try { presentation?.Dispose(); }
+            finally { if (catalog) Destroy(catalog); }
         }
     }
 }

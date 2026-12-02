@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "operation": "Extract the existing original-component binding into one shared labels/environment module. Preserve bind-before-Awake, original status/progress events, region data and renderer pipeline ownership. Partitioned Map14 reuses the same services; non-partitioned prefabs use MainlineNativeGround. Map15's confirmed local unlocked-map state supplies the time-reached port; the original time-before-level branch is retained. Unbound timed/rank scopes fail closed; no server dates are invented.",
+  "operation": "Share bind-before-Awake, render pipeline ownership, environment and label refresh, and original region reveal across partitioned and non-partitioned native worlds. Preserve original status/progress events and region data. Map15's confirmed local unlocked-map state supplies the time-reached port; the original time-before-level branch is retained. Unbound timed/rank scopes fail closed; no server dates are invented.",
   "predecessor": {
     "commit": "fa3fa56ebc05f52d698d5266f040caaa4a25b8f7",
     "path": "unity/Assets/Game/Runtime/Presentation/World/NativeMap14/OfficialMap14NativeWorldView.cs",
@@ -110,6 +110,14 @@
       "sha256": "95b042bd3f220d7c761a6e8c32969aad8b2aae15d09f68e24383f15bbae117cb"
     },
     {
+      "path": "unity/Assets/Game/Runtime/Presentation/World/MainlineNativeGround/MainlineGroundPresentation.cs",
+      "sha256": "ebedd5b81fc0806662c8d611d7931d318088d3d95cb7b75fcb5d48dcd2057313"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/World/MainlineNativeGround/MainlineGroundPresentation.cs.meta",
+      "sha256": "96b2a9d3a2fd15eb801fdb463bc8c066340d9a407ce7aac18a018045563f6c61"
+    },
+    {
       "path": "unity/Assets/Game/Runtime/Presentation/World/MainlineNativeGround/MainlineGroundSkeletonData.cs",
       "sha256": "fb69c6f5a78ad4d99237f87b001b8cbd153bd342915de71d0f8aa73c6fcf7b46"
     },
@@ -127,11 +135,19 @@
     },
     {
       "path": "unity/Assets/Game/Runtime/Presentation/World/MainlineNativeGround/MainlineNativeGround.cs",
-      "sha256": "bbab9e2432a0445e4a75faba5ddce635b014f5e96912b21b9106cc9e0aeb1763"
+      "sha256": "9dd7b0074194eb617621fe9b8e5274735a0a0d20b6f007769389c9357cf92cf9"
     },
     {
       "path": "unity/Assets/Game/Runtime/Presentation/World/MainlineNativeGround/MainlineNativeGround.cs.meta",
       "sha256": "05203cd5989d9d63841f67a36e1760c028c520aa06f226971b6c0177b8030c31"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/World/MainlineNativeGround/MainlinePartitionWorldView.cs",
+      "sha256": "1b037ef266afe5e8141eb61cd9afd95786e78da0ca48a3c4b1bd302c6bf7f350"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/World/MainlineNativeGround/MainlinePartitionWorldView.cs.meta",
+      "sha256": "fd789ef6f9b07e025bd440b989658ec844b6618d0402c56cdba63a72398a8c08"
     },
     {
       "path": "unity/Assets/Game/Runtime/Presentation/World/MainlineNativeGround/MainlineWorldEnvironment.cs",
@@ -308,6 +324,6 @@
   ],
   "tool": {
     "path": "scripts/record_mainline_native_ground_sources.py",
-    "sha256": "7497c671fb6acfe83b20d8981bf3acb1de1f1b2d3a9026375e7dcc46db9a84b3"
+    "sha256": "e114cb06cdeba13d473ce2c5aaddbc4957cea0e347d88dd83b417865ad23228a"
   }
 }
