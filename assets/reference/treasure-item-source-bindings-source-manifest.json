@@ -1,0 +1,38 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/ClientItemSourcePreciousChestGachaHandler.cs": "4c757c95d3912db4679656cfb90310515a59956e8979c69efd98951badd48742",
+    ".tools/source-packages/current/official-code/client-source/ClientItemSourceElementChestGachaHandler.cs": "eebe2f83b0baf568b58af72ae23f84914ed0939941f80d73f7b98fcccb8ea7d5",
+    ".tools/source-packages/current/official-code/client-source/ClientItemSourceWorldExploreTreasureHandler.cs": "376141aeaf6fdb05f2a9824a244e47f600c2a1a71978d64a6834adc79e909c8e",
+    ".tools/source-packages/current/official-code/client-source/ClientItemSourceArenaSeasonLimitedTreasureHandler.cs": "49c693d99d90b7664f9e5e909b6188819526bdc34a96f5048c7cc6cf33ea8e87",
+    ".tools/source-packages/current/official-code/client-source/ClientItemSourceNavigateHandler.cs": "ef6655570e07d70fd75497648cd5c81f41530f7cb1f60dce2c887c5d77612fad",
+    ".tools/source-packages/current/official-code/client-source/ItemSourceItem.cs": "110877cf4aa10a9bc6d79fee43103ca28f3b616fd6e12e871c40f1b8dc53f60c",
+    ".tools/source-packages/current/official-code/client-source/NavigateUtils.cs": "377363531a81cbe2b8d28c23064522ca01712797d436f85a8e3f92e1da289dd3",
+    ".tools/source-packages/current/official-code/common-source/Common/ENavigateType.cs": "cfd8bbde3859084530255217629f02e42b97a40afba9602215a071fac3126c17",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemSourceDataWrap.cs": "8d02587d4204b0a2f9f9d2f99198bd65c67cabfd38760bec4a3af9db556cad00",
+    ".tools/source-packages/current/official-code/common-source/Common/JsonUtils.cs": "fdde550acb853f6494e4c98c9565fe95ce76de32e5410fe740331baf5cc49e14",
+    ".tools/source-packages/current/official-code/common-source/Common/TreasureGachaInfoParser.cs": "2fe09f7da562203b4cdb0c55ecee3e4b878a8adf6f080681992c69d1e0f22a81",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "scripts/record_treasure_item_source_bindings.py": "62f152acd3e48a90309fa6c5db09186ba45b63085ddf0aac1b59af37a934c016",
+    "scripts/prepare_treasure_source_ui_reference.py": "c6dea9714c8f3b51eff4141d1d1c8607380285cd5b62b272c2aa0b4a6973c2be",
+    "scripts/fixtures/treasure_source_ui_reference_ports.cs": "a713795614c045b1544dcf7fd97ebf9675691ff791605fb064d7ab58dddbd932",
+    "scripts/fixtures/treasure_source_ui_validation.cs": "09f635f648bb4cdfb64ec8a5d8a7e2040d038f6de1c3e5cb78c6d15799b485d0",
+    "scripts/test_treasure_item_source_bindings.ps1": "77aa762cec404e2d472bbeab7e6b1ef46585f7b5311bd30c01abffc4a6ab59e2",
+    "docs/character/inventory.md": "2aee13932cca53f070236777750239f327946778d2a55bb6d8324a5c22e2edbf"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Offline/TreasureUI/OfflineTreasureItemSourceBindings.cs": "5e03081ea99b7acb368212a03df87654198082de6ebe54f04d604224188398a2",
+    "unity/Assets/Game/Runtime/Offline/TreasureUI/OfflineTreasureItemSourceBindings.cs.meta": "80a741759bb54390fa20fdaefa8af09063d4efe4017db1aef3a1332fde4ff1be",
+    "unity/Assets/Game/Runtime/Offline/TreasureUI/Zjcs.Offline.TreasureUI.asmdef": "4ee0a7cfec1f31df8def75e6ed48057d02aff100dbaa1e9396b538e25ae7269e"
+  },
+  "scope": "Native row data, client descriptions, captured limit feedback and original navigation requests. The scene must bind live state and execute actual destinations before the feature is complete.",
+  "adaptations": [
+    "Reuse the original common source limit handlers and season cache.",
+    "Project the five selected client handlers into existing ItemDetailSource callbacks; preserve sort iteration, condition-before-membership evaluation, piece conversion, element, region, key checks and operator identity.",
+    "Agent lookups are resolved by the verified immutable source catalog. Unsupported source types reject instead of inventing fallback routes.",
+    "Native item-source rows receive translated region/season arguments; navigation reads live pools on click, while limit feedback retains the original initialization snapshot."
+  ]
+}
