@@ -59,7 +59,11 @@ namespace Zjcs.Editor
             SessionState.SetBool(Key + ".privateDungeonEntry", true);
             RunCore(false, false, 12, true);
         }
-        public static void RunRuntimeTerminals()
+        public static void RunRuntimeTerminals() => RunRuntimeTerminals(validateProject: true);
+
+        public static void RunRuntimeTerminalsOnly() => RunRuntimeTerminals(validateProject: false);
+
+        private static void RunRuntimeTerminals(bool validateProject)
         {
             try
             {
@@ -67,7 +71,7 @@ namespace Zjcs.Editor
                 OfficialMap12PuzzleValidation.Validate();
                 SessionState.SetBool(Key + ".runtimeTerminals", true);
                 SessionState.SetBool(Key + ".runtimeSpatial", false);
-                RunCore(false, false, 12, true);
+                RunCore(false, false, 12, true, validateProject: validateProject);
             }
             catch (Exception error) { Debug.LogException(error); EditorApplication.Exit(1); }
         }
@@ -100,7 +104,8 @@ namespace Zjcs.Editor
 
         private static void RunCore(bool verifyUi, bool import = true, int uiMapClassId = 12, bool verifyRuntime = false,
             bool verifyDialogueInput = false, bool verifyAudio = false, bool verifyChests = false, bool verifyNativeWorld = false,
-            bool verifyBuildingUi = false, bool verifyBuildingPrelude = false, bool verifyBuildingBattle = false, bool verifySteleUi = false)
+            bool verifyBuildingUi = false, bool verifyBuildingPrelude = false, bool verifyBuildingBattle = false,
+            bool verifySteleUi = false, bool validateProject = true)
         {
             try
             {
@@ -111,7 +116,7 @@ namespace Zjcs.Editor
                 if (verifyUi && import) OfficialMap11UiTools.ImportForMap(12);
                 if (uiMapClassId == 13) ValidateMap13UiPrefabs();
                 else if (uiMapClassId == 14) ValidateMap14UiPrefabs();
-                else ProjectTools.Validate();
+                else if (validateProject) ProjectTools.Validate();
                 SessionState.SetBool(Key + ".ui", verifyUi);
                 SessionState.SetBool(Key + ".runtime", verifyRuntime);
                 SessionState.SetBool(Key + ".dialogueInput", verifyDialogueInput);

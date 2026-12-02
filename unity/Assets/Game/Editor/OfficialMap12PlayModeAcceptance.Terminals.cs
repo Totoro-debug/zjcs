@@ -179,8 +179,8 @@ namespace Zjcs.Editor
         private static IEnumerator ColdLoadTerminalRuntime(string root, string slot, Transform canvas)
         {
             var puzzle = RuntimeField<OfflineMapPuzzleSession>("RulesSession");
-            var owned = RuntimeField<System.Collections.Generic.HashSet<int>>("puzzleEntityIds");
-            MapPuzzleEntityState[] saved = puzzle.Save().Where(value => owned.Contains(value.PlacementId)).ToArray();
+            MapPuzzleEntityState[] saved = puzzle.Save()
+                .Where(value => (bool)RuntimeCall("OwnsEntity", value.PlacementId)).ToArray();
             MapGridPoint position = RuntimeField<MapGridPoint>("currentGrid");
             RuntimeCall("CloseMap");
             yield return null;
