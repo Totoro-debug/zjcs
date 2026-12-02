@@ -28,6 +28,8 @@
 
 既有实体 prefab 的部分组件数据按[当前组件字段来源](../../assets/reference/official-map/current-map14-entity-component-fields-source-manifest.json)替换，完整保留当前原生可见性视图条目、涉水参数和执行列表顺序；保持层级、GUID、本地编号、脚本绑定及原有引用容器格式。顶层字段、层级或外部引用变化另行处理，资源数据替换不代表原有运行脚本接入已完成。
 
+整包引用表变化但实体数据未变化的既有 prefab，按[实际引用补充绑定](../../assets/reference/official-map/current-map14-used-reference-prefab-graphs-source-manifest.json)逐字段核对当前 CAB 与对象编号；未用表项增补不触发资源改写，实际播放对象变化另行处理。
+
 ## 自定义实现
 
 - 剧情交物成功保存后才记次数，失败回滚，重复凭证不重复扣除。

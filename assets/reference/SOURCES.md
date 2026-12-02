@@ -272,3 +272,5 @@
 [全局音乐与共享监听节点](battle-animation/current-listener-nodes-source-manifest.json)按当前完整原生字段及每个已选场景的实际监听上下文绑定，保留原生子节点提取边界、相机父节点、本地对象编号、脚本和 GUID；监听目录只同步来源版本，媒体与 SDK 代码继续分别管理。
 
 [龙之国实体组件数据](official-map/current-map14-entity-component-fields-source-manifest.json)按当前完整原生字段替换已有 prefab 中的组件记录，保留层级、GUID、本地编号、脚本绑定及原有版本 2 引用容器。动态列表的条目和参数随当前来源更新；顶层字段布局、未知引用及层级变化另行迁移。历史字段与导入凭据从确切 Git 快照恢复，运行脚本接入不据此标为完成。
+
+[龙之国引用表增补后的实体绑定](official-map/current-map14-used-reference-prefab-graphs-source-manifest.json)核对完整原生层级字节、当前完整托管字段和逐字段的实际 CAB／对象编号，仅允许未用引用表项变化；保留既有 prefab、GUID 和本地编号，实际播放对象引用变化另行迁移。
