@@ -24,7 +24,7 @@ public class MapRegionLimitStatusRefreshHelper
 
 	private MapRegionInfo mMapRegionInfo;
 
-	private IMapRegionLimitStatusRefreshProvider mRefreshProvider;
+	private readonly RegionLimitRefresh<MapRegionLimitType> refresh = new RegionLimitRefresh<MapRegionLimitType>();
 
 	public Action<MapRegionLimitType> OnStatusUpdate { get; set; } = delegate { };
 
@@ -37,36 +37,31 @@ public class MapRegionLimitStatusRefreshHelper
 		}
 	}
 
-	public void Stop()
-	{
-		if (mRefreshProvider != null)
-		{
-			mRefreshProvider.Dispose();
-			mRefreshProvider = null;
-		}
-	}
+	public void Stop() => refresh.Stop();
 
 	private void RefreshStatus()
 	{
-		MapRegionLimitType mapRegionLimitType = mMapRegionInfo.IsLimitedByType(Services.Player.Level);
-		IMapRegionLimitStatusRefreshProvider mapRegionLimitStatusRefreshProvider = mRefreshProvider;
-		if (mapRegionLimitStatusRefreshProvider == null || mapRegionLimitStatusRefreshProvider.RegionLimitType != mapRegionLimitType)
+		refresh.Refresh(mMapRegionInfo.IsLimitedByType(Services.Player.Level), PublishLimit, CreateProvider);
+	}
+
+	private void PublishLimit(MapRegionLimitType limit)
+	{
+		mRegionLimitType = limit;
+		OnStatusUpdate.Invoke(mRegionLimitType);
+		mRegionLimitSwitcher.SetState(limit);
+	}
+
+	private (IDisposable Provider, Action Start) CreateProvider(MapRegionLimitType limit)
+	{
+		switch (limit)
 		{
-			mRegionLimitType = mapRegionLimitType;
-			OnStatusUpdate.Invoke(mRegionLimitType);
-			mRegionLimitSwitcher.SetState(mapRegionLimitType);
-			mRefreshProvider?.Dispose();
-			switch (mRegionLimitType)
-			{
 			case MapRegionLimitType.RegionUnlockTime:
 				throw new InvalidOperationException("Map12 original region tables contain no timed limits.");
-				break;
 			case MapRegionLimitType.Level:
-				((MapRegionLimitStatusRefreshProviderForLevel)(mRefreshProvider = new MapRegionLimitStatusRefreshProviderForLevel { Services = Services })).Init(mMapRegionInfo, mMultiLanguage, (Action)RefreshStatus);
-				break;
-			case MapRegionLimitType.None:
-				break;
-			}
+				var level = new MapRegionLimitStatusRefreshProviderForLevel { Services = Services };
+				return (level, () => level.Init(mMapRegionInfo, mMultiLanguage, RefreshStatus));
+			default:
+				return default;
 		}
 	}
 }

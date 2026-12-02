@@ -1,45 +1,22 @@
-// Selected official Map14 world-label implementation; see source receipt.
+using System;
+using Zjcs.Official.World.NativeLabelUI;
+
 namespace Zjcs.Official.World.NativeMap14Labels
 {
-using Object = UnityEngine.Object;
-using Zjcs.Official.World.NativeLabelUI;
-using System;
+    public class MapRegionLimitStatusRefreshProviderForLevel : IMapRegionLimitStatusRefreshProvider
+    {
+        private readonly RegionLevelRefresh refresh = new RegionLevelRefresh();
+        public IMap14LabelServices Services { get; set; }
+        public MapRegionLimitType RegionLimitType => MapRegionLimitType.Level;
 
-public class MapRegionLimitStatusRefreshProviderForLevel : IMapRegionLimitStatusRefreshProvider, IDisposable
-{
-	public IMap14LabelServices Services { get; set; }
+        public void Init(MapRegionInfo region, MultiLanguageText text, Action onRefresh) =>
+            refresh.Start(() => region.LimitLevel, text, onRefresh,
+                handler => Services.Player.OnLevelUpdate += handler,
+                handler =>
+                {
+                    if (Services.Player != null) Services.Player.OnLevelUpdate -= handler;
+                });
 
-	private MapRegionInfo mMapRegionInfo;
-
-	private MultiLanguageText mMultiLanguage;
-
-	private Action mOnRefresh;
-
-	public MapRegionLimitType RegionLimitType => MapRegionLimitType.Level;
-
-	public void Init(MapRegionInfo mapRegionInfo, MultiLanguageText multiLanguage, Action onRefresh)
-	{
-		mMapRegionInfo = mapRegionInfo;
-		mMultiLanguage = multiLanguage;
-		mOnRefresh = onRefresh;
-		Services.Player.OnLevelUpdate += Player_OnLevelUpdate;
-		Player_OnLevelUpdate(Services.Player.Level);
-	}
-
-	void IDisposable.Dispose()
-	{
-		mOnRefresh = null;
-		if (Services.Player != null)
-		{
-			Services.Player.OnLevelUpdate -= Player_OnLevelUpdate;
-		}
-	}
-
-	private void Player_OnLevelUpdate(int level)
-	{
-		mMultiLanguage.Format(mMapRegionInfo.LimitLevel);
-		mOnRefresh?.Invoke();
-	}
-}
-
+        void IDisposable.Dispose() => refresh.Dispose();
+    }
 }
