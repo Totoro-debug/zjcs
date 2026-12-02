@@ -272,7 +272,26 @@ def stage(work, selection_path=None):
             assert sha(raw) == previous['previous_sha256'] and sha(meta) == previous['meta_sha256']
             for original in previous['historical']:
                 assert pointer(document(original['receipt']), original['pointer']) == original['sha256']
-                assert original['sha256'] in (sha(raw), sha(raw.replace(b'\r\n', b'\n')))
+                if original['sha256'] not in (sha(raw), sha(raw.replace(b'\r\n', b'\n'))):
+                    transition = previous['transition']
+                    binding = pointer(document(transition['receipt']), transition['pointer'])
+                    assert binding == transition['record']
+                    assert binding['after'] in (sha(raw), sha(raw.replace(b'\r\n', b'\n')))
+                    for revision, field in ((transition['git_parent'], 'before'), (transition['git_commit'], 'after')):
+                        snapshot = subprocess.check_output(['git', 'show', revision + ':' + path], cwd=ROOT)
+                        assert sha(snapshot) == transition['git_' + field + '_sha256']
+                        mode = transition['snapshot_newlines'][field]
+                        if mode in ('LF', 'CRLF'):
+                            snapshot = snapshot.replace(b'\r\n', b'\n')
+                            if mode == 'CRLF':
+                                snapshot = snapshot.replace(b'\n', b'\r\n')
+                        else:
+                            assert mode == 'original'
+                        assert sha(snapshot) == binding[field]
+                        if field == 'before':
+                            assert original['sha256'] in (sha(snapshot), sha(snapshot.replace(b'\r\n', b'\n')))
+                    generator = transition['generator']
+                    assert sha(read(generator['path'])) == generator['sha256']
             old = material(raw)
             old_layout = original_material(raw)
             candidates = row['candidates']
@@ -360,7 +379,8 @@ def stage(work, selection_path=None):
             output.parent.mkdir(parents=True, exist_ok=True)
             output.write_bytes(payloads[0])
             outputs.append(dict(path=path, previous_sha256=sha(raw), sha256=sha(payloads[0]), meta_sha256=sha(meta),
-                historical=previous['historical'], sources=proofs, format='Material class 21, version 8; existing property-map/array containers and version 3 retained'))
+                historical=previous['historical'], history_transition=previous.get('transition'), sources=proofs,
+                format='Material class 21, version 8; existing property-map/array containers and version 3 retained'))
         inputs[apk.native_union_identity['path']] = apk.native_union_identity['sha256']
     for name in ('scripts/refresh_current_material_property_maps.py', 'scripts/bind_current_material_fields.py',
                  'scripts/bind_current_weapon_materials.py', 'scripts/current_native_apk.py', 'scripts/prepare_unity_profession_reward_sprites.py',

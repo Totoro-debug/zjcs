@@ -180,7 +180,7 @@
 
 [地图材质颜色替换](official-map/current-map-material-colors-source-manifest.json)覆盖当前官方颜色值变化，保留既有颜色容器、其他字段及引用。历史原始字段表继续保留原来源，当前替换值由独立清单绑定。
 
-[共享纹理去重后的地图材质绑定](official-map/current-map13-deduplicated-materials-source-manifest.json)同时核对当前完整字段、原始引用和已记录的 GUID 去重关系；原始输出与后续去重哈希分别保留，不将有凭据的共享引用改动误判为未知修改。
+[泽之国](official-map/current-map13-deduplicated-materials-source-manifest.json)与[龙之国去重后的材质绑定](official-map/current-map14-deduplicated-materials-source-manifest.json)同时核对当前完整字段、原始引用和已记录的 GUID 去重关系；原始输出与后续去重哈希分别保留，不将有凭据的共享引用改动误判为未知修改。历史换行约定通过实际 Git 快照核对，去重差异须仅包含已登记的纹理 GUID 替换。
 
 [重打包地图材质的当前替换](official-map/current-repacked-map-materials-source-manifest.json)优先绑定所选在线资源中的同编号、同名对象，移动后的纹理引用须同时匹配当前别名表、实际安装载荷及官方原始像素。保留本地 GUID 与材质容器格式，并更新实际变化的参数；APK 保留副本与在线对象分开记录。
 
