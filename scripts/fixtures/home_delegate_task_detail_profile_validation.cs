@@ -119,6 +119,31 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
         }
         Require(File.ReadAllText(path) == saved && failures.Count == 0 && shared.LiveHandles == 0 && shared.Observers == 0,
             "all selected descriptions format from actual source text without profile writes or leaked native owners");
+        next = session.Read();
+        next.Tasks.Single(value => value.TaskId == 1).AdditionParams["RandomRewardTaskParam"] =
+            "{\"Reward\":{\"1\":1500,\"18\":150},\"RewardWithProbability\":{\"1\":7,\"8200\":4}}";
+        next.Tasks.Single(value => value.TaskId == 2).AdditionParams["RandomRewardTaskParam"] =
+            "{\"Reward\":{\"1\":2400},\"RewardWithProbability\":null}";
+        long goldBefore = profile.InventoryCount(1);
+        Require(profile.ApplyInventoryTransaction("native-delegate-saved-rewards-fixture", save =>
+            save.Tasks.DelegateStateJson = OfflineHomeDelegateTaskRefresh.Write(next, data)).IsApplied,
+            "seed isolated persisted reward parameters without granting inventory or choosing a generation policy");
+        player.RefreshTasks(); saved = File.ReadAllText(path);
+        Require(player.RewardCounts(material, false)[1] == 1500 && player.RewardCounts(material, true)[1] == 1507
+            && !player.RewardCounts(material, false).ContainsKey(8200)
+            && player.RewardCounts(duplicate, false)[1] == 2400,
+            "duplicate definitions expose their own committed ordinary/probability reward parameters");
+        reopened = OfflineMainlineProgressSession.OpenCharacter(slots, slot);
+        using var rewardRestored = new OfflineHomeDelegateTaskPlayer(reopened, DescriptionSession(reopened, data), data,
+            new DescriptionOperations(), () => now, () => 0, () => TaskUI.SubRank.Norank, failures.Add);
+        Require(rewardRestored.RewardCounts(rewardRestored.GetTaskData(-1), true)[8200] == 4
+            && rewardRestored.RewardCounts(rewardRestored.GetTaskData(-2), false)[1] == 2400
+            && profile.InventoryCount(1) == goldBefore && File.ReadAllText(path) == saved,
+            "actual profile cold restoration retains reward identity and browsing neither grants nor rewrites rewards");
+        bool foreignRejected = false;
+        try { player.RewardCounts(rewardRestored.GetTaskData(-1), false); }
+        catch (ArgumentException) { foreignRejected = true; }
+        Require(foreignRejected, "reward queries require the current instance owned by their actual leaf player");
     }
 
     static OfflineHomeDelegateTaskSession DescriptionSession(OfflineMainlineProgressSession profile, OfflineHomeDelegateTaskData data)

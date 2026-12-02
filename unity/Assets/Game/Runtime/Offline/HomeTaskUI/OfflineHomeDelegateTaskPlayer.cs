@@ -100,6 +100,8 @@ namespace Zjcs.Offline.HomeTaskUI
         public int CompareDelegateTasks(PlayerTask left, PlayerTask right) => OfflineHomeDelegateTaskStatus.Compare(Status(left), Status(right));
         public IHomeTaskRowInfo RowInfo(PlayerTask task) => RequireTask(task).Row;
         public string Description(PlayerTask task) { RequireTask(task); return descriptions.Description(task.TaskClassId); }
+        public IReadOnlyDictionary<int, long> RewardCounts(PlayerTask task, bool includeProbabilityRewards)
+            => Status(task).RewardCounts(includeProbabilityRewards);
         public OfflineHomeDelegateTaskStatus Status(PlayerTask task)
         { var value = RequireTask(task); return new OfflineHomeDelegateTaskStatus(data, value.Instance, GetItemAmount, CanFinishMore, () => RemainingCount); }
         public int RemainingCount { get { EnsureAlive(); return OfflineHomeDelegateTaskDailyRecord.Remaining(ledger.Daily, now(), data.InitialCompleteCount, SameDay); } }

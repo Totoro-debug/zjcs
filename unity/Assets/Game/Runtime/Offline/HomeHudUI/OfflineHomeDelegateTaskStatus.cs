@@ -87,6 +87,29 @@ namespace Zjcs.Offline.HomeHudUI
             return (value?.Reward?.Count ?? 0) > 0 || (value?.RewardWithProbability?.Count ?? 0) > 0;
         }
 
+        // PlayerTaskDataUtils.GetTotalReward: fixed and persisted random counts
+        // add by item ID. TaskDataUtils excludes RandomRewardProbability when
+        // drawing ordinary reward icons; those saved counts are still part of
+        // the total reward. Neither path evaluates a reward rule or draws RNG.
+        public IReadOnlyDictionary<int, long> RewardCounts(bool includeProbabilityRewards)
+        {
+            var result = ((JObject)row["Reward"]).Properties().ToDictionary(
+                item => int.Parse(item.Name, CultureInfo.InvariantCulture), item => (long)item.Value);
+            OfflineTaskParameters.TryRead<RandomRewardTaskParam>(instance.AdditionParams, "RandomRewardTaskParam", out var value);
+            Merge(value?.Reward);
+            if (includeProbabilityRewards) Merge(value?.RewardWithProbability);
+            return new ReadOnlyDictionary<int, long>(result);
+
+            void Merge(Dictionary<int, long> rewards)
+            {
+                if (rewards == null) return;
+                foreach (var item in rewards) {
+                    result.TryGetValue(item.Key, out long previous);
+                    result[item.Key] = unchecked(previous + item.Value);
+                }
+            }
+        }
+
         public bool CanGetReward() => IsCompleted && HasReward() && canFinishMore();
 
         public bool NeedRedDot()

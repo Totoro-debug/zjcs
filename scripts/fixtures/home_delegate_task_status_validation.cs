@@ -44,6 +44,30 @@ public static class DelegateStatusCheck
             "A completed state uses the reward action rather than another hand-in");
         instance.AdditionParams["RandomRewardTaskParam"] = "{\"Reward\":{\"1\":1500},\"RewardWithProbability\":null}";
         Require(handIn.HasReward() && handIn.CanGetReward() && handIn.NeedRedDot(), "A saved original reward parameter enables reward presentation");
+        Require(handIn.RewardCounts(false)[1] == 1500 && handIn.RewardCounts(true)[1] == 1500,
+            "Native reward counts read the actual saved random reward instead of current-level preview rules");
+        string rewardCheckpoint = JsonConvert.SerializeObject(instance);
+        var displayed = handIn.RewardCounts(false);
+        instance.AdditionParams["RandomRewardTaskParam"] = "{\"Reward\":{\"1\":9007199254740993,\"18\":150},\"RewardWithProbability\":{\"1\":7,\"8200\":4}}";
+        var total = handIn.RewardCounts(true);
+        Require(total[1] == 9007199254741000L && total[18] == 150 && total[8200] == 4,
+            "Actual saved ordinary and probability rewards merge duplicate IDs with exact 64-bit counts");
+        var visible = handIn.RewardCounts(false);
+        Require(visible[1] == 9007199254740993L && visible[18] == 150 && !visible.ContainsKey(8200)
+            && displayed[1] == 1500,
+            "Original icon filtering excludes saved probability rewards and previous read snapshots stay independent");
+        Throws<NotSupportedException>(() => ((IDictionary<int,long>)visible).Add(2, 1));
+        var restoredReward = JsonConvert.DeserializeObject<OfflineHomeDelegateTaskRefresh.Instance>(JsonConvert.SerializeObject(instance));
+        Require(bind(restoredReward).RewardCounts(true).OrderBy(pair => pair.Key).SequenceEqual(total.OrderBy(pair => pair.Key)),
+            "Actual delegate JSON restores all merged reward counts without rolling or scaling them");
+        string beforeRewardRead = JsonConvert.SerializeObject(instance);
+        handIn.RewardCounts(false); handIn.RewardCounts(true);
+        Require(JsonConvert.SerializeObject(instance) == beforeRewardRead,
+            "Reward display and total reads leave the persisted instance parameters untouched");
+        instance.AdditionParams["RandomRewardTaskParam"] = null;
+        Require(handIn.RewardCounts(false).Count == 0 && handIn.RewardCounts(true).Count == 0,
+            "Absent saved rewards do not fall back to a rule preview");
+        instance.AdditionParams = JsonConvert.DeserializeObject<OfflineHomeDelegateTaskRefresh.Instance>(rewardCheckpoint).AdditionParams;
         quota = false;
         Require(!handIn.CanGetReward() && !handIn.CanFinish() && !handIn.NeedRedDot(), "Completion alone cannot bypass the submission quota");
         quota = true;
