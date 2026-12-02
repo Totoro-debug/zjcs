@@ -1,0 +1,517 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "generator": {
+    "path": "scripts/bind_current_map12_target_sprite_carriers.py",
+    "sha256": "a557bd5c94c06a95b3b9fe1055edacc630ce980cb2b28cb8514fd8aa3372e67a"
+  },
+  "inputs": {
+    "assets/reference/official-map/map12-team-target-sprites-source-manifest.json": "907c2b143a5e5e98f7e841d3dd29bf8d9fcbb2b713c812ce547da4b9e1085f70",
+    "assets/reference/official-map/map12-team-target-prefabs-source-manifest.json": "81b58b606ce7640e6c9f0dd13c33286aff68ad92e7f1c34499be79e337febe58",
+    "unity/Assets/Official/World/Map/12/Source/team-target-sprite-geometry.json": "18c8c415d406f7c3de313fcd49b039007223d1ce6c458694d623ceecfad40034",
+    "unity/Assets/Official/World/Map/12/Source/team-target-sprite-templates.json": "471f3ca7ef376214d29b3e552e30801251cc4a8ad9d360bb745e885748ee65fa",
+    "scripts/prepare_unity_map12_team_target_sprites.py": "89982efbf33b230fc05331ced8c55f42b647926b169a8fb7ddc78435f7e2eab5",
+    "unity/Assets/Official/World/Map/12/Source/native-team-ui-prefabs.json": "ef54582f790fcfe364e1105da388dbd6707bfac0a2c9a7954efd681662090aaa",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "unity/Assets/Official/World/Map/12/UI/Team/Sprites/ImgBg_TargetGo-5be374afe0.png": "697dfab50cae385ddace77a53b13a9b9ed1a39f1002619b682c5817d9cd855ca",
+    "unity/Assets/Official/World/Map/12/UI/Team/Sprites/ImgBg_TargetGo-5be374afe0.png.meta": "8e69a03abe08a15fdbfd4f65cb91b4367cc77304b89caecaa12492b0de48de85",
+    "unity/Assets/Official/World/Map/12/UI/Team/Sprites/ImgBg_TargetGo-5be374afe0.sprite.asset": "485b8349eda5f33b07b5888e21ae96ca46ffbef118b47d949e43fc68d944313a",
+    "unity/Assets/Official/World/Map/12/UI/Team/Sprites/ImgBg_TargetGo-5be374afe0.sprite.asset.meta": "d3aad0507680481ad8581a8d01f15ccb99f30e63d53ea71dccd4046dcc2d96c2",
+    "unity/Assets/Official/World/Map/12/UI/Team/Sprites/Imgfillet_32-63c27ef6fd.png": "4b5618fb467cc43bce7e4320cd701399749c033d0ca6b2bfb371e33e50901ae0",
+    "unity/Assets/Official/World/Map/12/UI/Team/Sprites/Imgfillet_32-63c27ef6fd.png.meta": "6d2fe339cec65447fb44997f91fb1d160232a8dfaa9369f57ec1d3301c5a84af",
+    "unity/Assets/Official/World/Map/12/UI/Team/Sprites/Imgfillet_32-63c27ef6fd.sprite.asset": "8dd635cc6b04f3b131efad4d19388cd0d2e150e59a35989bcb7d6e8f6ba8ab2a",
+    "unity/Assets/Official/World/Map/12/UI/Team/Sprites/Imgfillet_32-63c27ef6fd.sprite.asset.meta": "36369cc1056354732cd792378ce5071ab74b7ea05917bba04fec9b75f6d92eb1",
+    "unity/Assets/Official/World/Map/12/UI/Team/Sprites/ImgBg_TargetGo_Panel-ab8eccddf3.png": "6404166c58ea06c296f78d30de8f46e552b302d4c48a28caaa19be6c5b5ed288",
+    "unity/Assets/Official/World/Map/12/UI/Team/Sprites/ImgBg_TargetGo_Panel-ab8eccddf3.png.meta": "c54320da74187ed15120e7120953040853480edb143c688935b5b250b5b8bcad",
+    "unity/Assets/Official/World/Map/12/UI/Team/Sprites/ImgBg_TargetGo_Panel-ab8eccddf3.sprite.asset": "e7484c7b02a197a010d7572658688c0fdd0d5fbfea8b10a9c79b759d63758889",
+    "unity/Assets/Official/World/Map/12/UI/Team/Sprites/ImgBg_TargetGo_Panel-ab8eccddf3.sprite.asset.meta": "73129d43e08cd3ee8fd431dd546a8c633042d912f53cb14ba9fd466b58006086",
+    "unity/Assets/Official/World/Map/12/UI/Team/Sprites/ImgBg_TargetGo_Panel_Son-a4530d9e6c.png": "26adb50f7cd63d750f8c334415e1c463949c558245542928f3a8e100f726c4e3",
+    "unity/Assets/Official/World/Map/12/UI/Team/Sprites/ImgBg_TargetGo_Panel_Son-a4530d9e6c.png.meta": "7cda2bc29f47f18454ee7d70bf551941ad21470b4298df26d213d9ffcb0ab2b8",
+    "unity/Assets/Official/World/Map/12/UI/Team/Sprites/ImgBg_TargetGo_Panel_Son-a4530d9e6c.sprite.asset": "f04699aa2c6956053f40a2f870694354c37e195a95d816374b3704e79ba06fe2",
+    "unity/Assets/Official/World/Map/12/UI/Team/Sprites/ImgBg_TargetGo_Panel_Son-a4530d9e6c.sprite.asset.meta": "b3a62b1d9745864111d73f8801712c728977feaac529f2197a5bd250164d62b6",
+    "unity/Assets/Official/World/Map/12/UI/Sprites/BtnCheck_Nor-2bb9ad0ab5.png": "cb68de58b91c709785f1e6b589bd016b7834d73347bb2d9f7059be55d7a83e25",
+    "unity/Assets/Official/World/Map/12/UI/Sprites/BtnCheck_Nor-2bb9ad0ab5.png.meta": "95109bb2efb3c354ab14d730ea653815824a6bc7388ff8d21ab209ada9880c4d",
+    "unity/Assets/Official/World/Map/12/UI/Team/Sprites/BtnCheck_Nor-3b5c5a72eb.sprite.asset": "55f3a63005ddbaf1fa86ffed8fa88e54b8068706ea01ba2c8bd13e11a539778f",
+    "unity/Assets/Official/World/Map/12/UI/Team/Sprites/BtnCheck_Nor-3b5c5a72eb.sprite.asset.meta": "4a115ba93a351ef6e0065776bd6aeb15e6247266df667ea1d31bfe1d5e8d29be",
+    "unity/Assets/Official/World/Map/12/UI/Sprites/ImgLine-273bb8cd8c.png": "42c5b4ddf82eb29a0e46ca15226d7ef30734a2707dd008b16b4339faf4afe940",
+    "unity/Assets/Official/World/Map/12/UI/Sprites/ImgLine-273bb8cd8c.png.meta": "8db94d92e480c2b4651bb7dd7c7be2475ff5faae75f2c93a6be675e06d54d6e8",
+    "unity/Assets/Official/World/Map/12/UI/Team/Sprites/ImgLine-3dc3678e90.sprite.asset": "78601169a5ff8a79c3919a221d1a2db3183fac95e55a1174a200deea6a17831c",
+    "unity/Assets/Official/World/Map/12/UI/Team/Sprites/ImgLine-3dc3678e90.sprite.asset.meta": "b84a9ff2f2c3c0f4d9677effb883a8e5160b1e7eda9b992012cd261752d9e6c8",
+    "unity/Assets/Official/World/Map/12/UI/Sprites/ImgBg_CountText-31498f0e88.png": "cdd760ebc6e9fe943695d2e549b7b0e52688cafd2e3ca75cb30d0542fd55b41c",
+    "unity/Assets/Official/World/Map/12/UI/Sprites/ImgBg_CountText-31498f0e88.png.meta": "978457c9206e503b10bc3859981f97c6d6bc90530f441725a7a973e3d6f89b06",
+    "unity/Assets/Official/World/Map/12/UI/Team/Sprites/ImgBg_CountText-43bcc7f5cb.sprite.asset": "ba2e46c604113dc869b5a58434f98d091e51f575522a8511b253d04c6f8d825b",
+    "unity/Assets/Official/World/Map/12/UI/Team/Sprites/ImgBg_CountText-43bcc7f5cb.sprite.asset.meta": "c71c736c31a3fdae5c72c9416efe1d11165a3b76b019660ebce469add574a065",
+    "unity/Assets/Official/World/Map/12/UI/Sprites/C_none-d73d644cfd.png": "b1053f89bb82a79f8d33fe961fb79364943688d6fa733b1de98be88f04359cbb",
+    "unity/Assets/Official/World/Map/12/UI/Sprites/C_none-d73d644cfd.png.meta": "3375e75bb8065ee2fe97d58d378859281ead8585c572b6d871bcd0a41fdabc89",
+    "unity/Assets/Official/World/Map/12/UI/Team/Sprites/C_none-fa3e084e40.sprite.asset": "249aaccb31e76d4b44a8cf2bbfd36f072316f13b0098db132168a3dca80e79d9",
+    "unity/Assets/Official/World/Map/12/UI/Team/Sprites/C_none-fa3e084e40.sprite.asset.meta": "6a1442835e274930571dbab232edeb9f90a8f8206db50eaaeee1830c6b76d646",
+    "unity/Assets/Official/World/Map/12/UI/Sprites/BtnCheck_Sel-4f63d09337.png": "8712bcaf3c9bc15e863ec35de11cdd17593f84160451c4a60a72635f6fd1baa9",
+    "unity/Assets/Official/World/Map/12/UI/Sprites/BtnCheck_Sel-4f63d09337.png.meta": "23ed5b83fc093d934e63e47c25ea754dec1106e93f5babb4d99020660862cbe9",
+    "unity/Assets/Official/World/Map/12/UI/Team/Sprites/BtnCheck_Sel-cbe9e7c698.sprite.asset": "2f87584d75788c0a16810d73da3cd091a6c43210e83dbdc5f583202f55ddc3ac",
+    "unity/Assets/Official/World/Map/12/UI/Team/Sprites/BtnCheck_Sel-cbe9e7c698.sprite.asset.meta": "4331518085a62adaa7c046244fb2f6b0761e071eb2788ad75d6c753e0f01bdf9"
+  },
+  "bundles": {
+    "defaultpackage_assets_image_ui_team.bundle": {
+      "bundle_hash": "719c72a7c1405990073f8c11de1d8ef5",
+      "raw_sha256": "36f45f45bee8ba1bf82d1d533c62c60b9e5279c1ef5d2bdac8f7017dfe1607f2",
+      "identical_historical_bundle": true
+    },
+    "defaultpackage_assets_image_ui_common.bundle": {
+      "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+      "raw_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117",
+      "identical_historical_bundle": false
+    }
+  },
+  "original_objects": [
+    {
+      "path": "unity/Assets/Official/World/Map/12/UI/Team/Sprites/ImgBg_TargetGo-5be374afe0.sprite.asset",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_team.bundle",
+        "bundle_hash": "719c72a7c1405990073f8c11de1d8ef5",
+        "path_id": "-656463066948925728",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/719c72a7c1405990073f8c11de1d8ef5.bundle",
+        "raw_size": 994301,
+        "raw_sha256": "36f45f45bee8ba1bf82d1d533c62c60b9e5279c1ef5d2bdac8f7017dfe1607f2"
+      },
+      "object_sha256": "4d07aef7ed6f880f90683901efdd20edc8338b4defa7c9586cb6ef385862bd65",
+      "historical_reference": {
+        "convertedFileId": "21300000",
+        "convertedPath": "Image/UI/Team/Team_Atlas/ImgBg_TargetGo.asset",
+        "convertedSha256": "989c9a0878091c4676f41c397e5a5dbb5b5d5eddbcb962b4efb488cd3adff712",
+        "identity": "CAB-7fa3e4d733d06b0df9889be9fe60604a:-656463066948925728",
+        "payload_sha256": "4d07aef7ed6f880f90683901efdd20edc8338b4defa7c9586cb6ef385862bd65",
+        "source": {
+          "apk_entry": "assets/yoo/DefaultPackage/719c72a7c1405990073f8c11de1d8ef5.bundle",
+          "apk_manifest": "854_156383",
+          "apk_sha256": "ea17b42477a2ee097837753cb96c2b71f6926c2fbc673bbff547a52707fcc0b9",
+          "bundle": "defaultpackage_assets_image_ui_team.bundle",
+          "bundle_hash": "719c72a7c1405990073f8c11de1d8ef5",
+          "manifest": "871_156598",
+          "origin": "apk_zip",
+          "path_id": "-656463066948925728",
+          "raw_sha256": "36f45f45bee8ba1bf82d1d533c62c60b9e5279c1ef5d2bdac8f7017dfe1607f2",
+          "raw_size": 994301
+        }
+      },
+      "texture": {
+        "path": "unity/Assets/Official/World/Map/12/UI/Team/Sprites/ImgBg_TargetGo-5be374afe0.png",
+        "sha256": "697dfab50cae385ddace77a53b13a9b9ed1a39f1002619b682c5817d9cd855ca",
+        "meta_sha256": "8e69a03abe08a15fdbfd4f65cb91b4367cc77304b89caecaa12492b0de48de85",
+        "pixels_sha256": "2e641824349c06b5ddc7ba340660b3b42468d77cd56e4700be825d65e0057366",
+        "mode": "RGBA",
+        "width": 77,
+        "height": 64
+      }
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/UI/Team/Sprites/Imgfillet_32-63c27ef6fd.sprite.asset",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_team.bundle",
+        "bundle_hash": "719c72a7c1405990073f8c11de1d8ef5",
+        "path_id": "1273835629995371793",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/719c72a7c1405990073f8c11de1d8ef5.bundle",
+        "raw_size": 994301,
+        "raw_sha256": "36f45f45bee8ba1bf82d1d533c62c60b9e5279c1ef5d2bdac8f7017dfe1607f2"
+      },
+      "object_sha256": "78f36983bf65f430bf35732e4a8901a35d2f4224b055a2582536033ac524cff4",
+      "historical_reference": {
+        "convertedFileId": "21300000",
+        "convertedPath": "Image/UI/Team/Team_Atlas/Imgfillet_32.asset",
+        "convertedSha256": "f6265577ba267c7195be5933d25c664d57501ee64a8a64e5caca5433bb40ebdf",
+        "identity": "CAB-7fa3e4d733d06b0df9889be9fe60604a:1273835629995371793",
+        "payload_sha256": "78f36983bf65f430bf35732e4a8901a35d2f4224b055a2582536033ac524cff4",
+        "source": {
+          "apk_entry": "assets/yoo/DefaultPackage/719c72a7c1405990073f8c11de1d8ef5.bundle",
+          "apk_manifest": "854_156383",
+          "apk_sha256": "ea17b42477a2ee097837753cb96c2b71f6926c2fbc673bbff547a52707fcc0b9",
+          "bundle": "defaultpackage_assets_image_ui_team.bundle",
+          "bundle_hash": "719c72a7c1405990073f8c11de1d8ef5",
+          "manifest": "871_156598",
+          "origin": "apk_zip",
+          "path_id": "1273835629995371793",
+          "raw_sha256": "36f45f45bee8ba1bf82d1d533c62c60b9e5279c1ef5d2bdac8f7017dfe1607f2",
+          "raw_size": 994301
+        }
+      },
+      "texture": {
+        "path": "unity/Assets/Official/World/Map/12/UI/Team/Sprites/Imgfillet_32-63c27ef6fd.png",
+        "sha256": "4b5618fb467cc43bce7e4320cd701399749c033d0ca6b2bfb371e33e50901ae0",
+        "meta_sha256": "6d2fe339cec65447fb44997f91fb1d160232a8dfaa9369f57ec1d3301c5a84af",
+        "pixels_sha256": "69df24ff3fcc0eb1edd7629bd359cd8b1c81cb345ebaf00383e01f8dbbf9a1a4",
+        "mode": "RGBA",
+        "width": 78,
+        "height": 66
+      }
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/UI/Team/Sprites/ImgBg_TargetGo_Panel-ab8eccddf3.sprite.asset",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_team.bundle",
+        "bundle_hash": "719c72a7c1405990073f8c11de1d8ef5",
+        "path_id": "6684626020852184040",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/719c72a7c1405990073f8c11de1d8ef5.bundle",
+        "raw_size": 994301,
+        "raw_sha256": "36f45f45bee8ba1bf82d1d533c62c60b9e5279c1ef5d2bdac8f7017dfe1607f2"
+      },
+      "object_sha256": "d275ca2bc9f36f7ae7957f8516e9664101169ddfbe6e333a4c4ae7fbcf24a8da",
+      "historical_reference": {
+        "convertedFileId": "21300000",
+        "convertedPath": "Image/UI/Team/Team_Atlas/ImgBg_TargetGo_Panel.asset",
+        "convertedSha256": "595e6f03c7a954aed8733cfc56882d290b0dc703962600f58707f02a26e1f317",
+        "identity": "CAB-7fa3e4d733d06b0df9889be9fe60604a:6684626020852184040",
+        "payload_sha256": "d275ca2bc9f36f7ae7957f8516e9664101169ddfbe6e333a4c4ae7fbcf24a8da",
+        "source": {
+          "apk_entry": "assets/yoo/DefaultPackage/719c72a7c1405990073f8c11de1d8ef5.bundle",
+          "apk_manifest": "854_156383",
+          "apk_sha256": "ea17b42477a2ee097837753cb96c2b71f6926c2fbc673bbff547a52707fcc0b9",
+          "bundle": "defaultpackage_assets_image_ui_team.bundle",
+          "bundle_hash": "719c72a7c1405990073f8c11de1d8ef5",
+          "manifest": "871_156598",
+          "origin": "apk_zip",
+          "path_id": "6684626020852184040",
+          "raw_sha256": "36f45f45bee8ba1bf82d1d533c62c60b9e5279c1ef5d2bdac8f7017dfe1607f2",
+          "raw_size": 994301
+        }
+      },
+      "texture": {
+        "path": "unity/Assets/Official/World/Map/12/UI/Team/Sprites/ImgBg_TargetGo_Panel-ab8eccddf3.png",
+        "sha256": "6404166c58ea06c296f78d30de8f46e552b302d4c48a28caaa19be6c5b5ed288",
+        "meta_sha256": "c54320da74187ed15120e7120953040853480edb143c688935b5b250b5b8bcad",
+        "pixels_sha256": "23e1fd35028c636c84dc3e38a2572460de4a1bee872d8c319f371ea9faadebfd",
+        "mode": "RGBA",
+        "width": 110,
+        "height": 106
+      }
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/UI/Team/Sprites/ImgBg_TargetGo_Panel_Son-a4530d9e6c.sprite.asset",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_team.bundle",
+        "bundle_hash": "719c72a7c1405990073f8c11de1d8ef5",
+        "path_id": "7145729243750086681",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/719c72a7c1405990073f8c11de1d8ef5.bundle",
+        "raw_size": 994301,
+        "raw_sha256": "36f45f45bee8ba1bf82d1d533c62c60b9e5279c1ef5d2bdac8f7017dfe1607f2"
+      },
+      "object_sha256": "b73bd405e3db026a3c500df9f119438c3f3b703eb5eff25154bcf674885e3fa9",
+      "historical_reference": {
+        "convertedFileId": "21300000",
+        "convertedPath": "Image/UI/Team/Team_Atlas/ImgBg_TargetGo_Panel_Son.asset",
+        "convertedSha256": "d3e3f12e85514076f5b77d3a9509eb0a04ced3f471a8369b309607401cfe061e",
+        "identity": "CAB-7fa3e4d733d06b0df9889be9fe60604a:7145729243750086681",
+        "payload_sha256": "b73bd405e3db026a3c500df9f119438c3f3b703eb5eff25154bcf674885e3fa9",
+        "source": {
+          "apk_entry": "assets/yoo/DefaultPackage/719c72a7c1405990073f8c11de1d8ef5.bundle",
+          "apk_manifest": "854_156383",
+          "apk_sha256": "ea17b42477a2ee097837753cb96c2b71f6926c2fbc673bbff547a52707fcc0b9",
+          "bundle": "defaultpackage_assets_image_ui_team.bundle",
+          "bundle_hash": "719c72a7c1405990073f8c11de1d8ef5",
+          "manifest": "871_156598",
+          "origin": "apk_zip",
+          "path_id": "7145729243750086681",
+          "raw_sha256": "36f45f45bee8ba1bf82d1d533c62c60b9e5279c1ef5d2bdac8f7017dfe1607f2",
+          "raw_size": 994301
+        }
+      },
+      "texture": {
+        "path": "unity/Assets/Official/World/Map/12/UI/Team/Sprites/ImgBg_TargetGo_Panel_Son-a4530d9e6c.png",
+        "sha256": "26adb50f7cd63d750f8c334415e1c463949c558245542928f3a8e100f726c4e3",
+        "meta_sha256": "7cda2bc29f47f18454ee7d70bf551941ad21470b4298df26d213d9ffcb0ab2b8",
+        "pixels_sha256": "2eb268c9dd60755b0f205ee00e9866023734d8591bdc4e4acd0356f0a03ec9f6",
+        "mode": "RGBA",
+        "width": 38,
+        "height": 31
+      }
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/UI/Team/Sprites/BtnCheck_Nor-3b5c5a72eb.sprite.asset",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "-1985464818016463037",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "b6ab4d68c225d187c4c76f74e6da07814a247aad301598a61729e307a2304902",
+      "historical_reference": {
+        "convertedFileId": "21300000",
+        "convertedPath": "Image/UI/Common/Common_Atlas/BtnCheck_Nor.asset",
+        "convertedSha256": "a0cd85ce2bb29a2596f61344900b5134f20ff0e68858722de8749d1c04c2023f",
+        "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:-1985464818016463037",
+        "payload_sha256": "b6ab4d68c225d187c4c76f74e6da07814a247aad301598a61729e307a2304902",
+        "source": {
+          "apk_entry": "assets/yoo/DefaultPackage/56625bf3a050a757882ec6e93d9fdeaa.bundle",
+          "apk_manifest": "854_156383",
+          "apk_sha256": "ea17b42477a2ee097837753cb96c2b71f6926c2fbc673bbff547a52707fcc0b9",
+          "bundle": "defaultpackage_assets_image_ui_common.bundle",
+          "bundle_hash": "56625bf3a050a757882ec6e93d9fdeaa",
+          "manifest": "871_156598",
+          "origin": "apk_zip",
+          "path_id": "-1985464818016463037",
+          "raw_sha256": "73b84ad1d8fe9fef4861b5c02e10e4566301e3da3e18430f704e00dc303867c1",
+          "raw_size": 1344739
+        }
+      },
+      "texture": {
+        "path": "unity/Assets/Official/World/Map/12/UI/Sprites/BtnCheck_Nor-2bb9ad0ab5.png",
+        "sha256": "cb68de58b91c709785f1e6b589bd016b7834d73347bb2d9f7059be55d7a83e25",
+        "meta_sha256": "95109bb2efb3c354ab14d730ea653815824a6bc7388ff8d21ab209ada9880c4d",
+        "pixels_sha256": "7daffed56d462195dbfbf821e1633f65cb25355322794d90ead4c8218accb8d3",
+        "mode": "RGBA",
+        "width": 48,
+        "height": 48
+      }
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/UI/Team/Sprites/ImgLine-3dc3678e90.sprite.asset",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "-275994116814867042",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "8f9c31eec109ff3e39836c335f77d3cc5bff3824c0dadabdbceacf5799236604",
+      "historical_reference": {
+        "convertedFileId": "21300000",
+        "convertedPath": "Image/UI/Common/Common_Atlas/ImgLine.asset",
+        "convertedSha256": "ea7c8a6fcd39988c9ce0f71f3532eaeb5b2b691180011241942569867dca38c6",
+        "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:-275994116814867042",
+        "payload_sha256": "8f9c31eec109ff3e39836c335f77d3cc5bff3824c0dadabdbceacf5799236604",
+        "source": {
+          "apk_entry": "assets/yoo/DefaultPackage/56625bf3a050a757882ec6e93d9fdeaa.bundle",
+          "apk_manifest": "854_156383",
+          "apk_sha256": "ea17b42477a2ee097837753cb96c2b71f6926c2fbc673bbff547a52707fcc0b9",
+          "bundle": "defaultpackage_assets_image_ui_common.bundle",
+          "bundle_hash": "56625bf3a050a757882ec6e93d9fdeaa",
+          "manifest": "871_156598",
+          "origin": "apk_zip",
+          "path_id": "-275994116814867042",
+          "raw_sha256": "73b84ad1d8fe9fef4861b5c02e10e4566301e3da3e18430f704e00dc303867c1",
+          "raw_size": 1344739
+        }
+      },
+      "texture": {
+        "path": "unity/Assets/Official/World/Map/12/UI/Sprites/ImgLine-273bb8cd8c.png",
+        "sha256": "42c5b4ddf82eb29a0e46ca15226d7ef30734a2707dd008b16b4339faf4afe940",
+        "meta_sha256": "8db94d92e480c2b4651bb7dd7c7be2475ff5faae75f2c93a6be675e06d54d6e8",
+        "pixels_sha256": "8bc00146379dff72aa48571f9417eeaf11c4e8bf2404b8f3c4427516ebc42f34",
+        "mode": "RGBA",
+        "width": 415,
+        "height": 43
+      }
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/UI/Team/Sprites/ImgBg_CountText-43bcc7f5cb.sprite.asset",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "-4098904705157139906",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "1ebbb0a948aa924ea7ef9e7f07b606962a84cc6985e0526b83cadc79d143a148",
+      "historical_reference": {
+        "convertedFileId": "21300000",
+        "convertedPath": "Image/UI/Common/Common_Atlas/ImgBg_CountText.asset",
+        "convertedSha256": "33eae93e50251692b20ed00cf9ece18d49c4e26d44f39fd9db4e32bc85683749",
+        "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:-4098904705157139906",
+        "payload_sha256": "1ebbb0a948aa924ea7ef9e7f07b606962a84cc6985e0526b83cadc79d143a148",
+        "source": {
+          "apk_entry": "assets/yoo/DefaultPackage/56625bf3a050a757882ec6e93d9fdeaa.bundle",
+          "apk_manifest": "854_156383",
+          "apk_sha256": "ea17b42477a2ee097837753cb96c2b71f6926c2fbc673bbff547a52707fcc0b9",
+          "bundle": "defaultpackage_assets_image_ui_common.bundle",
+          "bundle_hash": "56625bf3a050a757882ec6e93d9fdeaa",
+          "manifest": "871_156598",
+          "origin": "apk_zip",
+          "path_id": "-4098904705157139906",
+          "raw_sha256": "73b84ad1d8fe9fef4861b5c02e10e4566301e3da3e18430f704e00dc303867c1",
+          "raw_size": 1344739
+        }
+      },
+      "texture": {
+        "path": "unity/Assets/Official/World/Map/12/UI/Sprites/ImgBg_CountText-31498f0e88.png",
+        "sha256": "cdd760ebc6e9fe943695d2e549b7b0e52688cafd2e3ca75cb30d0542fd55b41c",
+        "meta_sha256": "978457c9206e503b10bc3859981f97c6d6bc90530f441725a7a973e3d6f89b06",
+        "pixels_sha256": "94a10f153188bf67256b7375f8bbfc657a695ff0927bc405807fb1eaf7c71fc3",
+        "mode": "RGBA",
+        "width": 55,
+        "height": 39
+      }
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/UI/Team/Sprites/C_none-fa3e084e40.sprite.asset",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "-6201727972171027686",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "73f8e0b4f17d8d9838fad0f678437b3e0ed26585c7e2525ce6ac4bd90ab90699",
+      "historical_reference": {
+        "convertedFileId": "21300000",
+        "convertedPath": "Image/UI/Common/Common_Atlas/C_none.asset",
+        "convertedSha256": "6c2d96680a85e60e78d3cd6bb0fca4334388c4e49ffed9df0a5c0080608d4e85",
+        "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:-6201727972171027686",
+        "payload_sha256": "73f8e0b4f17d8d9838fad0f678437b3e0ed26585c7e2525ce6ac4bd90ab90699",
+        "source": {
+          "apk_entry": "assets/yoo/DefaultPackage/56625bf3a050a757882ec6e93d9fdeaa.bundle",
+          "apk_manifest": "854_156383",
+          "apk_sha256": "ea17b42477a2ee097837753cb96c2b71f6926c2fbc673bbff547a52707fcc0b9",
+          "bundle": "defaultpackage_assets_image_ui_common.bundle",
+          "bundle_hash": "56625bf3a050a757882ec6e93d9fdeaa",
+          "manifest": "871_156598",
+          "origin": "apk_zip",
+          "path_id": "-6201727972171027686",
+          "raw_sha256": "73b84ad1d8fe9fef4861b5c02e10e4566301e3da3e18430f704e00dc303867c1",
+          "raw_size": 1344739
+        }
+      },
+      "texture": {
+        "path": "unity/Assets/Official/World/Map/12/UI/Sprites/C_none-d73d644cfd.png",
+        "sha256": "b1053f89bb82a79f8d33fe961fb79364943688d6fa733b1de98be88f04359cbb",
+        "meta_sha256": "3375e75bb8065ee2fe97d58d378859281ead8585c572b6d871bcd0a41fdabc89",
+        "pixels_sha256": "5f4ecdb7b71c3e403983fe405cddcdc2f2576b655fdb3e80d94a6f7c32e58bc2",
+        "mode": "RGBA",
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/UI/Team/Sprites/BtnCheck_Sel-cbe9e7c698.sprite.asset",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "5262215441426734615",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "30371ae802cabfd52f0cb4031b30d5b07d5932477e4c42aba14adb5d2c8b8edf",
+      "historical_reference": {
+        "convertedFileId": "21300000",
+        "convertedPath": "Image/UI/Common/Common_Atlas/BtnCheck_Sel.asset",
+        "convertedSha256": "a549fa33fd0138227dc6ca3a5591bd6449744eacb85f261cc98036b63c58933d",
+        "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:5262215441426734615",
+        "payload_sha256": "30371ae802cabfd52f0cb4031b30d5b07d5932477e4c42aba14adb5d2c8b8edf",
+        "source": {
+          "apk_entry": "assets/yoo/DefaultPackage/56625bf3a050a757882ec6e93d9fdeaa.bundle",
+          "apk_manifest": "854_156383",
+          "apk_sha256": "ea17b42477a2ee097837753cb96c2b71f6926c2fbc673bbff547a52707fcc0b9",
+          "bundle": "defaultpackage_assets_image_ui_common.bundle",
+          "bundle_hash": "56625bf3a050a757882ec6e93d9fdeaa",
+          "manifest": "871_156598",
+          "origin": "apk_zip",
+          "path_id": "5262215441426734615",
+          "raw_sha256": "73b84ad1d8fe9fef4861b5c02e10e4566301e3da3e18430f704e00dc303867c1",
+          "raw_size": 1344739
+        }
+      },
+      "texture": {
+        "path": "unity/Assets/Official/World/Map/12/UI/Sprites/BtnCheck_Sel-4f63d09337.png",
+        "sha256": "8712bcaf3c9bc15e863ec35de11cdd17593f84160451c4a60a72635f6fd1baa9",
+        "meta_sha256": "23ed5b83fc093d934e63e47c25ea754dec1106e93f5babb4d99020660862cbe9",
+        "pixels_sha256": "e4eb6bcbe220f7daae5988cffe554e0f7ea99562071d8c141171e10674a325e8",
+        "mode": "RGBA",
+        "width": 48,
+        "height": 48
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/World/Map/12/UI/Team/Sprites/ImgBg_TargetGo-5be374afe0.sprite.asset",
+      "sha256": "485b8349eda5f33b07b5888e21ae96ca46ffbef118b47d949e43fc68d944313a",
+      "meta_sha256": "d3aad0507680481ad8581a8d01f15ccb99f30e63d53ea71dccd4046dcc2d96c2",
+      "format": "Historical Unity-generated Sprite carrier, geometry, UV, logical texture and metadata retained"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/UI/Team/Sprites/Imgfillet_32-63c27ef6fd.sprite.asset",
+      "sha256": "8dd635cc6b04f3b131efad4d19388cd0d2e150e59a35989bcb7d6e8f6ba8ab2a",
+      "meta_sha256": "36369cc1056354732cd792378ce5071ab74b7ea05917bba04fec9b75f6d92eb1",
+      "format": "Historical Unity-generated Sprite carrier, geometry, UV, logical texture and metadata retained"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/UI/Team/Sprites/ImgBg_TargetGo_Panel-ab8eccddf3.sprite.asset",
+      "sha256": "e7484c7b02a197a010d7572658688c0fdd0d5fbfea8b10a9c79b759d63758889",
+      "meta_sha256": "73129d43e08cd3ee8fd431dd546a8c633042d912f53cb14ba9fd466b58006086",
+      "format": "Historical Unity-generated Sprite carrier, geometry, UV, logical texture and metadata retained"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/UI/Team/Sprites/ImgBg_TargetGo_Panel_Son-a4530d9e6c.sprite.asset",
+      "sha256": "f04699aa2c6956053f40a2f870694354c37e195a95d816374b3704e79ba06fe2",
+      "meta_sha256": "b3a62b1d9745864111d73f8801712c728977feaac529f2197a5bd250164d62b6",
+      "format": "Historical Unity-generated Sprite carrier, geometry, UV, logical texture and metadata retained"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/UI/Team/Sprites/BtnCheck_Nor-3b5c5a72eb.sprite.asset",
+      "sha256": "55f3a63005ddbaf1fa86ffed8fa88e54b8068706ea01ba2c8bd13e11a539778f",
+      "meta_sha256": "4a115ba93a351ef6e0065776bd6aeb15e6247266df667ea1d31bfe1d5e8d29be",
+      "format": "Historical Unity-generated Sprite carrier, geometry, UV, logical texture and metadata retained"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/UI/Team/Sprites/ImgLine-3dc3678e90.sprite.asset",
+      "sha256": "78601169a5ff8a79c3919a221d1a2db3183fac95e55a1174a200deea6a17831c",
+      "meta_sha256": "b84a9ff2f2c3c0f4d9677effb883a8e5160b1e7eda9b992012cd261752d9e6c8",
+      "format": "Historical Unity-generated Sprite carrier, geometry, UV, logical texture and metadata retained"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/UI/Team/Sprites/ImgBg_CountText-43bcc7f5cb.sprite.asset",
+      "sha256": "ba2e46c604113dc869b5a58434f98d091e51f575522a8511b253d04c6f8d825b",
+      "meta_sha256": "c71c736c31a3fdae5c72c9416efe1d11165a3b76b019660ebce469add574a065",
+      "format": "Historical Unity-generated Sprite carrier, geometry, UV, logical texture and metadata retained"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/UI/Team/Sprites/C_none-fa3e084e40.sprite.asset",
+      "sha256": "249aaccb31e76d4b44a8cf2bbfd36f072316f13b0098db132168a3dca80e79d9",
+      "meta_sha256": "6a1442835e274930571dbab232edeb9f90a8f8206db50eaaeee1830c6b76d646",
+      "format": "Historical Unity-generated Sprite carrier, geometry, UV, logical texture and metadata retained"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/UI/Team/Sprites/BtnCheck_Sel-cbe9e7c698.sprite.asset",
+      "sha256": "2f87584d75788c0a16810d73da3cd091a6c43210e83dbdc5f583202f55ddc3ac",
+      "meta_sha256": "4331518085a62adaa7c046244fb2f6b0761e071eb2788ad75d6c753e0f01bdf9",
+      "format": "Historical Unity-generated Sprite carrier, geometry, UV, logical texture and metadata retained"
+    }
+  ],
+  "pending": [
+    {
+      "path": "unity/Assets/Official/World/Map/12/UI/Team/Sprites/ImgArrow-c6743d23bd.sprite.asset",
+      "reason": "Current native Sprite payload differs; inspect before replacement"
+    }
+  ],
+  "operation": "Bind only existing Map12 target Sprite carriers with byte-identical current native Sprite objects and identical complete logical PNG pixels resolved through current atlas references. Geometry inputs, original generator/templates, installed carrier payloads and metadata still match their historical receipt. Preserve identical assets and formats without runtime validation or unused resource conversion. Pending outputs, target prefabs, fonts, code and the whole Team UI module are not certified."
+}

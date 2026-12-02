@@ -65,6 +65,8 @@ APK 内置资源与在线更新资源分别使用对应的程序集解析；在�
 
 PNG 依赖改用完整原生纹理时，按[容器变化来源及验证](../assets/reference/current-changed-sprite-containers-source-manifest.json)检查实际导入、完整 mip 数据、几何、UV、物理轮廓和渲染后安装；共享图集拆分时保留其他消费者仍需的原 PNG。
 
+Unity 生成的 Sprite 载体按[历史生成身份与当前对象](../assets/reference/official-map/current-map12-target-sprite-carriers-source-manifest.json)恢复来源；当前原生对象及完整逻辑图片均相同时沿用原载荷，不能以载体的空渲染标识或名称替代来源匹配。
+
 既有原生着色器与[当前完整 Windows 转换](../assets/reference/current-cached-shader-payloads-source-manifest.json)一致时，可沿用现有文件；须比较完整程序及 ShaderLab 声明，并核对转换所用的源对象引用。依赖素材仍按各自来源清单维护。
 
 带本地加载别名的着色器按[显式对象绑定](../assets/reference/current-mapped-shaders-source-manifest.json)关联官方对象，保留历史输出及生成器名称映射作为凭据；不能仅按文件名猜测来源或重建整个模块。
