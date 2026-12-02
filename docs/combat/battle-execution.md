@@ -88,6 +88,8 @@
 
 既有战斗音乐节点与事件配置按[当前音乐资源来源](../../assets/reference/battle-animation/current-bgm-scene-assets-source-manifest.json)替换，目录中的场景选择及资源路径保持既有范围，音乐切换与主题条件使用当前官方表值；沿用原生音乐子节点的提取边界和既有 Wwise 绑定，不附带转换未用场景或配置。
 
+全局音乐节点和所有已选场景共用的默认监听节点按[当前监听来源](../../assets/reference/battle-animation/current-listener-nodes-source-manifest.json)绑定；保留独立／默认监听设置、相机局部位置和原有挂载关系，监听目录同步当前来源版本。
+
 ### 检查点
 
 - 逻辑已结束而演出交接未完成的检查点，恢复后首个未暂停更新先交战报再交完成，不重复规则步骤。普通战斗仍等待最后演出结束。

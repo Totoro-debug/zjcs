@@ -268,3 +268,5 @@
 - [反射装甲规则](battle-rules/reflection-armor-source-manifest.json) · [补充状态实体](battle-animation/additional-status-assets-source-manifest.json) · [原生技能图](battle-animation/skill-native-graph-assets-source-manifest.json)
 
 [战斗音乐子节点与事件配置](battle-animation/current-bgm-scene-assets-source-manifest.json)按当前原生场景中的实际音乐组件、事件引用及当前表构造器更新，保留既有节点提取边界、脚本绑定、GUID、本地编号和已用场景／配置选择。仅替换已有音乐资源及目录，未使用的新增配置不导入；整张场景、播放媒体与全局监听节点各沿所属来源维护。
+
+[全局音乐与共享监听节点](battle-animation/current-listener-nodes-source-manifest.json)按当前完整原生字段及每个已选场景的实际监听上下文绑定，保留原生子节点提取边界、相机父节点、本地对象编号、脚本和 GUID；监听目录只同步来源版本，媒体与 SDK 代码继续分别管理。
