@@ -1,0 +1,42 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/AchievementContentHandler.cs": "4afe916540d8a3dfd083b1fb17fad68e7fdda8ab6d48f6380e5e16c81206409e",
+    ".tools/source-packages/current/official-code/client-source/AchievementPanelWithTypes.cs": "293f18cf44904adc7a3be67714ac799f8ed6f066ca123265b202d7d2f9f89ae4",
+    ".tools/source-packages/current/official-code/common-source/Common/AchievementTaskTreasureStarCount.cs": "58be060029e71ec66c3561b1bcf94f4b50ed94d762a7bdb6db72a03ed36e43e5",
+    ".tools/source-packages/current/official-code/common-source/Common/AchievementTaskTreasureTimeSandCostItem.cs": "2813ada185fea81be70fb3415f26576d95c207eadd22222699f7c8c1cf06335f",
+    ".tools/source-packages/current/official-code/common-source/Common/BlackboardDataType.cs": "970b3fd7dbb26a2fb3d0388fc427ff38ac6131e0a293c2df618bc755fbff9f4f",
+    ".tools/source-packages/current/official-code/common-source/Common/BlackboardDataKey.cs": "cdd661f8b71b2a29fc4e0709d755887ef8fc1915b087168221adaca05cfc4b66",
+    ".tools/source-packages/current/official-code/common-source/Common/BlackboardDataKeyTreasureTimeSandCostItem.cs": "5ba4aafc8e46c513682733624c166305d3189d9ca46c819b8e247fda8658c5d2",
+    ".tools/source-packages/current/official-code/common-source/Common/AchievementDataKey.cs": "533c436096be7c9d19e25ac242693bc56c5e1870d62fc3f935319c33b6371139",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "scripts/record_treasure_gift_panel_source.py": "38248eeac09dfa5025ddd1a38af3d1092678bd74a97ea2473bb0b14b732d1ae8",
+    "assets/reference/pet-score-reward-source-manifest.json": "2bef46d317a323319f2f4bf867aa4ae088cf2fc06cd38267e1bd080d0dacde6c",
+    "assets/reference/treasure-window-native-source-manifest.json": "bd1ecde6593f99df0afe4b74fa229150bec4e8ea14b785c9c2b1a9a31f58ac93",
+    "unity/Assets/Game/Resources/Treasure/NativeWindow/TreasurePanel.prefab": "ed137336c44e020b57362da69f2846e104d0b9e11d6b2246a8b8f7df1c6bf5d1",
+    "assets/reference/treasure-gift-runtime-source-manifest.json": "97239847d70c18d9061216b9ccf6f132b0cd3b03e34d70fd9ab526b9a5f6a497",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/AchievementPanelData.cs": "6d42dffddb12bac9b4973e0e1d22e6d429fb7f519afbfe03bc8b6629b522aedf",
+    "unity/Assets/Game/Runtime/Official/TreasurePanelUI/ITreasureWindowServices.cs": "c3246b4f3c04633ccc5629d4022da51c1180b3590670b006531f553c7c515b01",
+    "scripts/test_treasure_gifts_runtime.ps1": "406b3f898902c231dd7e7eb18e066cc1a19c76096c5dca4697e34fb13b270a34",
+    "scripts/fixtures/treasure_gift_panel_source_validation.cs": "96a79ac51051959d9795c4a894ddd203f3a4ff79ce09dc0084e560d92c183e6d",
+    "docs/city-and-home/functions/relics.md": "10e13909b5d75489f506e3d07e8bd3bd38bc4ae3fd0be149706ac51ccbf47303"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Offline/TreasureUI/OfflineTreasureAchievementPanelSource.cs": "0092c48e496d6d88e10266a7487f7d4e146e69068deead229590ccba6f2881aa",
+    "unity/Assets/Game/Runtime/Offline/TreasureUI/OfflineTreasureAchievementPanelSource.cs.meta": "820eb0cf2df77d17a96f5a98759fe17042e0fe821e4b4959824fcab962703541"
+  },
+  "shared_configuration": {
+    "unity/Assets/Game/Resources/PetGacha/score-reward-ui.json": "cf0d3b95d33035e4accc6e40d8c89ba60c1437328398d38bb8b4d3b45e9c9884",
+    "unity/Assets/Game/Resources/PetGacha/score-reward-ui.json.meta": "258494e960463b81cd84006a96aae686cf384b6da078d4b02e10b7358587e3b0"
+  },
+  "native_tab_keys": [
+    71,
+    15,
+    0
+  ],
+  "scope": "Original treasure-star and strengthening-sands keys, text keys, lazy group readers, live counters and durable claim callbacks for the shared regular achievement panel. Availability and icon ownership are explicit parent services. This is the UI data adapter; the workbench entrance and actual native page rendering remain separate validation scopes."
+}
