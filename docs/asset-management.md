@@ -53,6 +53,8 @@ APK 内置资源与在线更新资源分别使用对应的程序集解析；在�
 
 字体材质按[字体对象的实际引用](../assets/reference/current-font-owned-material-identities-source-manifest.json)定位，同名静态与动态材质分别处理。动态字体的本地图集实例关系须保留；当前原始输入一致时，冷启动缓存等派生状态仍按原生成与绑定凭据核对。官方空图集须按实际原生对象恢复；由缺失 PNG 引用恢复为原生纹理时，按[字体容器验证](../assets/reference/current-genjyuu-font-validation-source-manifest.json)检查导入、公共字体服务的字形生成、渲染及缓存清空重建。
 
+已有 TTF 文件按[当前原始字体绑定](../assets/reference/current-existing-ttf-fonts-source-manifest.json)维护，核对官方字体配置与完整 Font 数据；沿用相同文件格式及加载标识，不额外导入未使用字体。SDF 数据与本地字形缓存继续分别处理。
+
 材质参数与关键字按[当前属性表替换](../assets/reference/current-material-property-maps-source-manifest.json)维护。格式比较保留 Material 版本、顶层字段、属性表版本及字典／数组容器；动态参数名、标签名和数组长度属于内容。替换后仍须完整对应当前字段及实际依赖，不能只追加新参数而保留已失效内容。
 
 材质依赖重排时按[实际引用与完整纹理内容](../assets/reference/current-material-dependency-aliases-source-manifest.json)恢复本地别名，复用已安装的当前着色器。依赖对象编号相同不足以证明引用正确；保留的纹理须匹配完整 mip 数据或完整 PNG 单层像素及采样设置，嵌入对象另行绑定。
