@@ -26,6 +26,8 @@
 
 [既有 TTF 字体](current-existing-ttf-fonts-source-manifest.json)按当前字体配置的原始路径、长度和 MD5 核对完整原生 Font 数据；保留既有容器格式、元数据及加载 GUID。SDF 字体、动态图集和本地字形缓存分别维护来源，不因原始字体相同而自动认定其完成替换。
 
+[既有 SDF 字体及图集](current-existing-sdf-fonts-source-manifest.json)迁移当前完整初始字段、字形表和图集像素，保留字体版本、序列化布局、纹理格式及字体／材质的本地图集实例关系。已有 TTF 引用须与当前配置及完整字体字节一致后沿用；格式变化与正在修改的资源另行处理。
+
 [既有原生纹理的补充绑定](current-existing-native-textures-source-manifest.json)沿历史安装映射解析固定来源中的 Texture2D，关联当前完整 mip 转换载荷；优先当前在线对象，保留本地 GUID、对象编号及相同序列化格式。字形派生图集和身份尚未恢复的纹理按各自来源继续处理。
 
 [战斗等目录的补充纹理](current-additional-native-textures-source-manifest.json)通过历史转换载荷哈希与实际安装输出关联原生对象，再接入固定来源的完整 mip 载荷；相同名字须同时匹配对象编号与来源，保留各目录独立的加载身份。

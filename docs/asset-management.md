@@ -55,6 +55,8 @@ APK 内置资源与在线更新资源分别使用对应的程序集解析；在�
 
 已有 TTF 文件按[当前原始字体绑定](../assets/reference/current-existing-ttf-fonts-source-manifest.json)维护，核对官方字体配置与完整 Font 数据；沿用相同文件格式及加载标识，不额外导入未使用字体。SDF 数据与本地字形缓存继续分别处理。
 
+既有独立 SDF 字体按[当前完整字体与图集载荷](../assets/reference/current-existing-sdf-fonts-source-manifest.json)迁移初始字段及字形表，沿用经当前完整 TTF 字节核实的本地引用。字体与材质须继续指向同一本地图集实例；相同序列化布局和纹理格式直接替换，含嵌入对象及已有扩展字形缓存的字体分别处理。
+
 材质参数与关键字按[当前属性表替换](../assets/reference/current-material-property-maps-source-manifest.json)维护。格式比较保留 Material 版本、顶层字段、属性表版本及字典／数组容器；动态参数名、标签名和数组长度属于内容。替换后仍须完整对应当前字段及实际依赖，不能只追加新参数而保留已失效内容。
 
 材质依赖重排时按[实际引用与完整纹理内容](../assets/reference/current-material-dependency-aliases-source-manifest.json)恢复本地别名，复用已安装的当前着色器。依赖对象编号相同不足以证明引用正确；保留的纹理须匹配完整 mip 数据或完整 PNG 单层像素及采样设置，嵌入对象另行绑定。
