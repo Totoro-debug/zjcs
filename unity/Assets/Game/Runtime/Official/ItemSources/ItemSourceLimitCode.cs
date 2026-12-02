@@ -1,0 +1,35 @@
+namespace Zjcs.Official.ItemSources {
+public enum ItemSourceLimitCode
+{
+	None = 0,
+	SourceNotExist = 1,
+	ShopBuy = 10,
+	FurnitureHangUp = 11,
+	FantasyLadder = 12,
+	DailyDungeon = 13,
+	NormalMaterial = 14,
+	WorldExploreTreasure = 15,
+	ChestGacha = 16,
+	Gacha = 17,
+	StageSecretArea = 18,
+	Stage = 19,
+	PetGacha = 20,
+	DelegateTask = 21,
+	QuickBuyConfigError = 22,
+	QuickBuyConditionNotMet = 23,
+	FunctionLimitLegion = 24,
+	LegionNotJoin = 25,
+	LegionMapBuildingNotExist = 26,
+	TradingPostBuyConfigError = 27,
+	TradingPostIsFunctionLimit = 28,
+	TradingPostBuyItemRankLimit = 29,
+	ArenaSeasonLimitedTreasure = 30,
+	ArenaFunctionLimit = 31,
+	MapResource = 50,
+	MapResourceDropLocked = 51,
+	MapRegionUnlock = 52,
+	HasNotBagualu = 100,
+	ItemMerge = 101,
+	Cooking = 102
+}
+}
