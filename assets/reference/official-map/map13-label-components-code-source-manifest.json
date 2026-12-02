@@ -888,8 +888,9 @@
     },
     {
       "path": "unity/Assets/Game/Runtime/Official/World/NativeMap13Labels/MapUIBase.cs",
-      "sha256": "46031a28a73256a97a7e79bd08bd9e1a4912b150c62cc6c484f8a975b7b35485",
-      "meta_sha256": "6801996ab849ff644db42b941a830031e8aaf959366a33508fcd0f472ea9f3e5"
+      "sha256": "5f89d99e166df24f9276f631aa16b787f92eef83413ce3d6cce51596ae2a5b88",
+      "meta_sha256": "6801996ab849ff644db42b941a830031e8aaf959366a33508fcd0f472ea9f3e5",
+      "initial_migration_sha256": "46031a28a73256a97a7e79bd08bd9e1a4912b150c62cc6c484f8a975b7b35485"
     },
     {
       "path": "unity/Assets/Game/Runtime/Official/World/NativeMap13Labels/MonoDictionary.cs",
@@ -914,8 +915,9 @@
     },
     {
       "path": "unity/Assets/Game/Runtime/Official/World/NativeMap13Labels/UIBase.cs",
-      "sha256": "0a4740857df7bab6b99a325aedd0451290e99cff0bd9337136eed8c096cb7707",
-      "meta_sha256": "96d61a2500a72d4b97b5179631bf2f1d150f5464480d9dd29736c1e2db1b2d28"
+      "sha256": "bc0489042d18c3af7e54a934a5f4c63f327a416960d6039933fe536605bf5f77",
+      "meta_sha256": "96d61a2500a72d4b97b5179631bf2f1d150f5464480d9dd29736c1e2db1b2d28",
+      "initial_migration_sha256": "0a4740857df7bab6b99a325aedd0451290e99cff0bd9337136eed8c096cb7707"
     },
     {
       "path": "unity/Assets/Game/Runtime/Official/World/NativeMap13Labels/UIColorByLevel.cs",
@@ -957,6 +959,11 @@
       "path": "unity/Assets/Game/Runtime/Official/World/NativeMap13Labels/MapRegionLimitStatusRefreshForRankUnlockTime.cs",
       "sha256": "a780ffa1fee10ab193658737a73502bd45895f3da74bf7292ba685615cc11710",
       "meta_sha256": "8e378703bf98d1e8e3ad50b743b81f38921b77dc077dba2f8f28887a3133dccd"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/World/NativeLabelUI/RegionLabelLifecycle.cs",
+      "sha256": "ba35ad1805257a27ba1fcff9d1c19024aa5cc7e229f4a2bbf1199f68e03cb161",
+      "meta_sha256": "ad07b00cf052f11ea7058e0887e073e76a1d37fd650ee13abae605e30617c9a4"
     }
   ],
   "generator": {
@@ -978,5 +985,5 @@
   "limitations": [
     "This is the original world-label code/data scope. Native prefab binding and actual Play Mode verification are recorded separately; formal world/player state and map gameplay remain unbound."
   ],
-  "shared_component_refactor": "Share the installed region strength calculation and lifecycle, level and timed limit refresh, and original label font lifetime. Initial source and asset identity records are retained. Current code SHA-256 permits UTF-8 LF normalization."
+  "shared_component_refactor": "Share the installed region strength calculation and lifecycle, level and timed limit refresh, and original label font lifetime and map initialization lifecycle. Initial source and asset identity records are retained. Current code SHA-256 permits UTF-8 LF normalization."
 }
