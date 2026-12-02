@@ -35,8 +35,11 @@ def graph(root):
     return objects
 
 
-def bind(*, work=None, used_references=False):
+def bind(*, work=None, used_references=False, recovered_references=False):
+    assert not recovered_references or used_references
     receipt = 'assets/reference/official-map/current-map14-used-reference-prefab-graphs-source-manifest.json' if used_references else RECEIPT
+    if recovered_references:
+        receipt = 'assets/reference/official-map/current-map14-recovered-reference-prefab-graphs-source-manifest.json'
     source = OfficialSource()
     assert not (ROOT / receipt).exists()
     inputs = {}
@@ -61,7 +64,8 @@ def bind(*, work=None, used_references=False):
     wanted, fields, component_snapshot, schemas = None, {}, None, None
     if used_references:
         assert work is not None and work.resolve().is_relative_to((ROOT / 'output/validation').resolve())
-        wanted = {r['original_path'] for r in json.loads((work / 'map14-unused-reference-table-comparison.json').read_bytes())['selected']}
+        selection = 'map14-recovered-used-reference-comparison.json' if recovered_references else 'map14-unused-reference-table-comparison.json'
+        wanted = {r['original_path'] for r in json.loads((work / selection).read_bytes())['selected']}
         component_snapshot = json.loads((work / 'map14-entity-components-snapshot.json').read_bytes())
         raw = subprocess.check_output(['git', 'show', component_snapshot['revision'] + ':' + component_snapshot['path']], cwd=ROOT)
         assert sha(raw) == component_snapshot['sha256'] == previous['outputs'][0]['sha256']
@@ -176,5 +180,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--work', type=Path)
     parser.add_argument('--used-references', action='store_true')
+    parser.add_argument('--recovered-references', action='store_true')
     args = parser.parse_args()
-    bind(work=args.work, used_references=args.used_references)
+    bind(work=args.work, used_references=args.used_references or args.recovered_references,
+         recovered_references=args.recovered_references)
