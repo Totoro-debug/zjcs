@@ -1,0 +1,125 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    ".tools/source-packages/current/native-conversion/all-assets/windows-textures/source-manifest.json": "824cbce0b14a01f988f8307e213d88dc8c0f97879abe7a85ca96e9057b0cac52",
+    ".tools/source-packages/current/native-conversion/all-assets/inventory.json": "8d7a318d6069f9dc307f8a13322acca8dbb6ac88fdbc3bf4ad72b07863b464b9",
+    "assets/reference/battle-hud/element-feedback-source-manifest.json": "71c24f1ccba4dba162a0e5f427cd2eca6f7a0d076589a27251f8cb1789e0c619",
+    "assets/reference/battle-hud/report-graphics-source-manifest.json": "9dad9d48a62f0accbf88195d060d9aa31efe08fa6efdf265813efde79126a7fd",
+    "assets/reference/battle-hud/world-tips-source-manifest.json": "711c136075dccbf84a66b90444b7945bf9763948c88e29e0c36d71cd919985ee",
+    "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/WorldTextMeshPro.shader": "2c02e044aeb5c3e9d9bf309d65b1e79c768d4c337b137d9b4fdb4c32940981a5",
+    "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/WorldTextMeshPro.shader.meta": "a0ae1858e47e3351292330493dd3d671c97846a1cf32af9aed1d44796b8b4bc4",
+    "assets/reference/current-existing-shaders-coverage-source-manifest.json": "7792c56fab207617f0dc36d87a1dc559f27067b5ca53e47351d5aeed2ff78d2b",
+    ".tools/source-packages/current/native-conversion/all-assets/windows-textures/Assets/Textures/ac/ac573a40fda4c096503f63b6fb416a5c988e043d77cf8a59540bbc4e45c652f5.asset": "3c2d4082c52c96edb636f8e4a27bd11616b531b1ed30720d662b2d1d2201f8c9",
+    "unity/Assets/Official/Combat/ElementFeedback/Resources/Combat/ElementFeedback/Font_993fe9f48bba80bc.asset": "dbc7b0a472a9914bf92035a09b2cc4c7e4a4dbc211179e9a959d21164078157e",
+    "unity/Assets/Official/Combat/ElementFeedback/Resources/Combat/ElementFeedback/Font_993fe9f48bba80bc.asset.meta": "e7156dc00b6a205320ad264e20af141a7573f4206f464006b528a5b2bcfa91fd",
+    "assets/reference/current-element-font-cache-source-manifest.json": "0fda5bc6e3cdb21a3aa1ad12aa793f57a29ff26a06b6ce7fbfa2a4da2d4ae312",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "scripts/refresh_current_material_property_maps.py": "eab391daedffd817f714e430f1b9e804d4a707d0b1f271b234c317cad9553e44",
+    "scripts/bind_current_material_fields.py": "38c9f292c20ded14a66a6c6b2212b4fe42957abe98e609b6ba4b693078d99ca0",
+    "scripts/bind_current_weapon_materials.py": "93f9242a92fc6a08e5c5cffd724271613d781d6a2a4b6a75e7f77e52f9152998",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/prepare_unity_profession_reward_sprites.py": "a8acb5dced661effb281da83c8318af5aa5a944f2f32c2df616b8b84ed857f5a",
+    "scripts/refresh_current_existing_sprites.py": "f8b98261b5c197a71d569a53207857e4bd3b18eba16ce66d8da22deb532e2e0c"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Combat/ElementFeedback/Resources/Combat/ElementFeedback/Material_57b7f2adeb457a8f.mat",
+      "previous_sha256": "afe38731d0a8ffadf9f75a3c303aef80da6c661d05c4c27d0d1e2390738b6431",
+      "sha256": "b813a19fbc8183776cba3a9f697a3b1bc89e602103f2b572028148f7eb1914f2",
+      "meta_sha256": "f14bf7fdbb9069e753f33131e12f3f32876eedae4cd56db3a5f57ad5263374eb",
+      "historical": [
+        {
+          "receipt": "assets/reference/battle-hud/element-feedback-source-manifest.json",
+          "pointer": "/outputs/8/sha256",
+          "sha256": "afe38731d0a8ffadf9f75a3c303aef80da6c661d05c4c27d0d1e2390738b6431"
+        },
+        {
+          "receipt": "assets/reference/battle-hud/report-graphics-source-manifest.json",
+          "pointer": "/reused/Material_57b7f2adeb457a8f/sha256",
+          "sha256": "afe38731d0a8ffadf9f75a3c303aef80da6c661d05c4c27d0d1e2390738b6431"
+        },
+        {
+          "receipt": "assets/reference/battle-hud/world-tips-source-manifest.json",
+          "pointer": "/shared_assets/1/sha256",
+          "sha256": "afe38731d0a8ffadf9f75a3c303aef80da6c661d05c4c27d0d1e2390738b6431"
+        }
+      ],
+      "history_transition": null,
+      "sources": [
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
+            "bundle_hash": "b1e5db39fe5aaac57bdb73ee09395051",
+            "path_id": "8668477128756491714",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b1e5db39fe5aaac57bdb73ee09395051.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 409847,
+            "bundle_sha256": "e9ae57151af00ec7351d388073647428805b4be8e5535cc2d015563bd4ad69cf"
+          },
+          "cab": "CAB-43221b4d126447a2b398f3477e814a2c",
+          "object_sha256": "57b7f2adeb457a8f4f3b3842127ac1bdf497f87992d883bbfee812a4525383be",
+          "references": [
+            {
+              "field": "Material/m_Shader",
+              "pointer": {
+                "fileID": 4800000,
+                "guid": "1e1310dfdbc54ed47b3d1856e0a53768",
+                "type": 3
+              },
+              "path": "unity/Assets/Game/Runtime/Presentation/Combat/Shaders/WorldTextMeshPro.shader",
+              "source": {
+                "bundle": "defaultpackage_unityshaders.bundle",
+                "bundle_hash": "3b6a3003933ca56077e80f8d2dd1f456",
+                "path_id": "-4286560471751938018",
+                "origin": "official_cdn",
+                "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/3b6a3003933ca56077e80f8d2dd1f456.bundle",
+                "manifest": "911_156995",
+                "bundle_size": 2934299,
+                "bundle_sha256": "84cbf86ce11fb98716818e563fd01b4c3989e7b5f713a4621af20c7c2603fd2d"
+              },
+              "receipt": "assets/reference/current-existing-shaders-coverage-source-manifest.json",
+              "record_pointer": "/outputs/75",
+              "retained_texture": false,
+              "class_id": 48,
+              "local_cache": null
+            },
+            {
+              "field": "Material/m_SavedProperties/m_TexEnvs/_MainTex/m_Texture",
+              "pointer": {
+                "fileID": -6416914285906356140,
+                "guid": "1ca459b6ac59fa9488274903b5111782",
+                "type": 2
+              },
+              "path": "unity/Assets/Official/Combat/ElementFeedback/Resources/Combat/ElementFeedback/Font_993fe9f48bba80bc.asset",
+              "source": {
+                "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
+                "bundle_hash": "b1e5db39fe5aaac57bdb73ee09395051",
+                "path_id": "3935595767026349506",
+                "origin": "official_cdn",
+                "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b1e5db39fe5aaac57bdb73ee09395051.bundle",
+                "manifest": "911_156995",
+                "bundle_size": 409847,
+                "bundle_sha256": "e9ae57151af00ec7351d388073647428805b4be8e5535cc2d015563bd4ad69cf"
+              },
+              "receipt": "assets/reference/current-element-font-cache-source-manifest.json",
+              "record_pointer": "/bindings/0",
+              "retained_texture": false,
+              "class_id": 28,
+              "local_cache": "Existing dynamic-font prewarming retained: official Font, owned Material and initial atlas objects are byte-identical; source TTF matches current native data; original glyph records and their padded pixels are retained. Extra generated glyphs are local cache data, not official atlas pixels."
+            }
+          ],
+          "content_changes": [],
+          "native_name": "FZY4K SDF Material",
+          "identity_alias": null
+        }
+      ],
+      "format": "Material class 21, version 8; existing property-map/array containers and version 3 retained"
+    }
+  ],
+  "pending": [],
+  "textures": [],
+  "operation": "Replace only existing Material contents from verified current native objects. Resolve actual current Shader/Texture pointers to already installed current dependencies. Keep Material class/version, root field layout, property-container spelling, GUIDs and metadata. Shader parameter names and keyword array lengths are resource contents, not new serialization formats. No unused resource conversion or same-format runtime validation. Unresolved dependencies and actual format changes remain pending."
+}

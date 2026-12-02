@@ -241,27 +241,36 @@ def stage(work, selection_path=None, dependency_receipts=()):
             if not digest or not meta:
                 continue
             bank.setdefault(source_key(identity), []).append(dict(path=path, sha256=digest, meta_sha256=meta,
-                receipt=name, receipt_sha256=receipt_digest, pointer=ptr, source=identity))
+                receipt=name, receipt_sha256=receipt_digest, pointer=ptr, source=identity,
+                file_id=row.get('file_id'), embedded=row.get('embedded', False),
+                local_cache=row.get('local_cache')))
 
     def installed(entry, expected_class):
         path = entry['path']
-        if path not in checked:
+        key = (path, entry.get('file_id'))
+        if key not in checked:
             raw, meta = read(path), read(path + '.meta')
             assert sha(raw) == entry['sha256'] and sha(meta) == entry['meta_sha256'], path
             guid = re.search(rb'(?m)^guid: ([a-f0-9]{32})', meta)[1].decode()
             headers = re.findall(rb'(?m)^--- !u!(\d+) &(-?\d+)', raw)
-            assert len(headers) <= 1, ('Embedded dependency requires a separate object binding', path)
-            header = headers[0] if headers else None
+            if entry.get('embedded'):
+                assert expected_class == 28 and isinstance(entry.get('file_id'), int)
+                selected = [header for header in headers if int(header[1]) == entry['file_id']]
+                assert len(selected) == 1 and int(selected[0][0]) == 28, ('Embedded Texture2D identity differs', path)
+                header = selected[0]
+            else:
+                assert len(headers) <= 1, ('Embedded dependency requires a separate object binding', path)
+                header = headers[0] if headers else None
             file_id = int(header[1]) if header else 4800000 if path.endswith(('.shader', '.shadergraph')) else 2800000 if path.endswith('.png') else None
             assert file_id is not None, ('Unmapped dependency format', path)
-            dependency_classes[path] = int(header[0]) if header else 48 if path.endswith(('.shader', '.shadergraph')) else 28
-            checked[path] = dict(fileID=file_id, guid=guid, type=3 if path.endswith(('.shader', '.shadergraph', '.png')) else 2)
-        assert dependency_classes[path] == expected_class, ('Dependency class differs from current object', path)
+            dependency_classes[key] = int(header[0]) if header else 48 if path.endswith(('.shader', '.shadergraph')) else 28
+            checked[key] = dict(fileID=file_id, guid=guid, type=3 if path.endswith(('.shader', '.shadergraph', '.png')) else 2)
+        assert dependency_classes[key] == expected_class, ('Dependency class differs from current object', path)
         if not entry.get('alias'):
             receipt = entry['receipt']
             assert sha(read(receipt)) == entry['receipt_sha256']
             assert pointer(document(receipt), entry['pointer'])['source'] == entry['source']
-        return checked[path]
+        return checked[key]
 
     outputs, pending = [], []
     with CurrentNativeApk(source.prepared_path / 'native-conversion', source.version) as apk:
@@ -343,7 +352,8 @@ def stage(work, selection_path=None, dependency_receipts=()):
                                 guids[result['guid']] = dict(source=origin)
                                 bound.append(dict(field=field, pointer=result, path=entry['path'], source=origin,
                                     receipt=entry.get('receipt'), record_pointer=entry.get('pointer'),
-                                    retained_texture=bool(entry.get('alias')), class_id=int(target.type)))
+                                    retained_texture=bool(entry.get('alias')), class_id=int(target.type),
+                                    local_cache=entry.get('local_cache')))
                                 return result
                             return {k: relocate(c, prior.get(k) if isinstance(prior, dict) else None, field + '/' + k) for k, c in value.items()}
                         if isinstance(value, (list, tuple)):

@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "assets/reference/current-font-owned-material-identities-source-manifest.json": "b91a934864218455ed739cd5ea925f42285de9989d5aa63a340c54b5d59b48e3",
+    "assets/reference/battle-hud/element-feedback-source-manifest.json": "71c24f1ccba4dba162a0e5f427cd2eca6f7a0d076589a27251f8cb1789e0c619",
+    "unity/Assets/Official/Combat/ElementFeedback/Resources/Combat/ElementFeedback/element-feedback.json": "6adbace0e0fc9a0c2af53cf3c20827c389158253e73bd0ef0f263801d003224a",
+    "unity/Assets/Official/Combat/ElementFeedback/Resources/Combat/ElementFeedback/Font_993fe9f48bba80bc.asset": "dbc7b0a472a9914bf92035a09b2cc4c7e4a4dbc211179e9a959d21164078157e",
+    "unity/Assets/Official/Combat/ElementFeedback/Resources/Combat/ElementFeedback/Font_993fe9f48bba80bc.asset.meta": "e7156dc00b6a205320ad264e20af141a7573f4206f464006b528a5b2bcfa91fd",
+    "unity/Assets/Official/Combat/ElementFeedback/Resources/Combat/ElementFeedback/Material_57b7f2adeb457a8f.mat.meta": "f14bf7fdbb9069e753f33131e12f3f32876eedae4cd56db3a5f57ad5263374eb",
+    "unity/Assets/Official/Commerce/Art/fonts/FZY4K.ttf": "90023872dffe6a58503de655bd0631bf3334ce3b6b72cc75a6625b685c94c386",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "unity/Assets/Game/Editor/Combat/OfficialBattleElementFeedbackAssetTools.cs": "3e5d6882ffafa85cbf4f910956dfdf6d34d5d3e93fdbfc2148aa23c4ee5a9125",
+    "scripts/recover_current_element_font_cache.py": "17d3edfe3aa7ff552eb6a79a603bc394e98491877d93f843d75c2fcbc6b78a9e"
+  },
+  "bindings": [
+    {
+      "path": "unity/Assets/Official/Combat/ElementFeedback/Resources/Combat/ElementFeedback/Font_993fe9f48bba80bc.asset",
+      "sha256": "dbc7b0a472a9914bf92035a09b2cc4c7e4a4dbc211179e9a959d21164078157e",
+      "meta_sha256": "e7156dc00b6a205320ad264e20af141a7573f4206f464006b528a5b2bcfa91fd",
+      "source": {
+        "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
+        "bundle_hash": "b1e5db39fe5aaac57bdb73ee09395051",
+        "path_id": "3935595767026349506",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b1e5db39fe5aaac57bdb73ee09395051.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 409847,
+        "bundle_sha256": "e9ae57151af00ec7351d388073647428805b4be8e5535cc2d015563bd4ad69cf"
+      },
+      "embedded": true,
+      "file_id": -6416914285906356140,
+      "class_id": 28,
+      "local_cache": "Existing dynamic-font prewarming retained: official Font, owned Material and initial atlas objects are byte-identical; source TTF matches current native data; original glyph records and their padded pixels are retained. Extra generated glyphs are local cache data, not official atlas pixels."
+    }
+  ],
+  "operation": "Recover the exact embedded Texture2D loading identity for the existing battle font cache. Keep the already generated cache and its owner-font instance. This is a dependency adaptation proof, not replacement or certification of the whole font asset."
+}
