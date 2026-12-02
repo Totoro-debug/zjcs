@@ -172,6 +172,8 @@
 
 [界面 ColorShift 着色器](current-ui-color-shift-shader-source-manifest.json)用当前完整 Windows 转换替换历史手工适配，保留本地加载名称、GUID、CG 程序容器和原有四种关键字组合；同格式直接替换，材质字段及依赖另行绑定。
 
+地图界面已有的 [ColorShift 材质](current-ui-color-shift-materials-source-manifest.json)沿当前原生对象更新完整参数及实际引用，复用上述当前着色器，保留既有 Material 格式、GUID 和属性容器。
+
 [伙伴共享包重排绑定](current-relocated-partner-materials-source-manifest.json)沿当前官方消费者的实际 CAB 引用恢复移动后的材质及纹理对象。材质全部字段、引用身份及纹理完整 mip 载荷一致时保留原 GUID 和安装字节，不按旧 bundle 路径直接判定资源缺失。
 
 [泽之国](official-map/current-map13-entity-materials-source-manifest.json)与[龙之国](official-map/current-map14-entity-materials-source-manifest.json)的实体材质当前绑定核对完整运行字段及逐字段的 CAB、对象编号和类型，沿用相同材质的本地格式与引用。清单中的属性或依赖变化条目另行替换，纹理和着色器载荷不据此标为完成。
