@@ -47,6 +47,8 @@ APK 内置资源与在线更新资源分别使用对应的程序集解析；在�
 
 官方对象完整字节相同且无外部引用时，可按[独立对象来源绑定](../assets/reference/current-inline-native-objects-source-manifest.json)沿用已有原生转换结果，保留文件与元数据。网格的外部流数据、对象引用及内容变化另行处理，不能只比较主对象就认定依赖也已迁移。
 
+已有独立网格的完整原生字段与当前官方对象一致时，可按[网格载荷绑定](../assets/reference/current-existing-mesh-payloads-source-manifest.json)沿用原文件；完整字段比较包含二进制缓冲与浮点精度，并排除非空引用及外部流。载荷一致不等于消费者预制体或生成网格也已迁移。
+
 界面、伙伴与家园等既有原生纹理按[补充纹理来源](../assets/reference/current-existing-native-textures-source-manifest.json)维护历史安装身份与当前完整 mip 载荷，保留相同格式下的 GUID 和本地对象编号；精灵、材质及派生字形图集分别维护来源。
 
 战斗状态、格子实体与角色特效等目录的既有纹理另见[转换载荷绑定](../assets/reference/current-additional-native-textures-source-manifest.json)，沿历史转换与安装输出的同一内容身份恢复来源。
