@@ -101,6 +101,8 @@ Unity 生成的 Sprite 载体按[历史生成身份与当前对象](../assets/re
 
 ## Spine 角色动画迁移决策
 
+独立的原生 MonoBehaviour 与 AnimationClip 可按[完整对象与外部引用表](../assets/reference/current-unchanged-native-objects-source-manifest.json)绑定当前来源：原始字节、引用表和历史安装输出均一致时保留现有文件；嵌入对象、外部素材内容和运行代码继续单独迁移。
+
 角色动画沿用[角色创建中的免费原生迁移方案](character/character-creation.md#spine-迁移决策)，共享调用方引用同一决定。
 
 ## Windows 发布

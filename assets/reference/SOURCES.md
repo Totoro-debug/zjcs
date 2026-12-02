@@ -20,6 +20,8 @@
 
 ## 必要来源凭据
 
+[完整原生对象未变化的独立资源](current-unchanged-native-objects-source-manifest.json)逐字节比较历史与当前对象，并核对有序外部引用表及实际安装输出；一致时保留原载荷、GUID 和本地编号。外部素材内容、运行代码及含嵌入对象的载体分别维护来源。
+
 [既有原生纹理的补充绑定](current-existing-native-textures-source-manifest.json)沿历史安装映射解析固定来源中的 Texture2D，关联当前完整 mip 转换载荷；优先当前在线对象，保留本地 GUID、对象编号及相同序列化格式。字形派生图集和身份尚未恢复的纹理按各自来源继续处理。
 
 [战斗等目录的补充纹理](current-additional-native-textures-source-manifest.json)通过历史转换载荷哈希与实际安装输出关联原生对象，再接入固定来源的完整 mip 载荷；相同名字须同时匹配对象编号与来源，保留各目录独立的加载身份。
