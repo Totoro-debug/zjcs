@@ -1,6 +1,7 @@
 param(
     [Parameter(Mandatory)][string]$ProjectPath,
     [string]$PreparedWork='',
+    [switch]$Piece,
     [string]$Editor='D:/Tool/Unity/Editor/Unity.exe',
     [string]$Python='D:/miniconda3/envs/comm/python.exe'
 )
@@ -26,12 +27,18 @@ if($LASTEXITCODE -ne 0){throw 'Original detail controls differ.'}
 & $Python (Join-Path $PSScriptRoot 'prepare_treasure_detail_configuration.py') --check
 if($LASTEXITCODE -ne 0){throw 'Original detail data differs.'}
 $wanted=@{}
-foreach($name in @('treasure-suit-ui','treasure-detail-controls','treasure-detail-configuration','treasure-detail-native')){
+$receipts=@('treasure-suit-ui','treasure-detail-controls','treasure-detail-configuration','treasure-detail-native')
+if($Piece){
+    & $Python (Join-Path $PSScriptRoot 'prepare_treasure_piece_controls.py') --check
+    if($LASTEXITCODE -ne 0){throw 'Original fragment controls differ.'}
+    $receipts+=@('treasure-piece-controls','treasure-piece-native')
+}
+foreach($name in $receipts){
     $receipt=Get-Content -LiteralPath (Join-Path $repository ('assets/reference/'+$name+'-source-manifest.json')) -Raw|ConvertFrom-Json
     foreach($entry in $receipt.outputs.PSObject.Properties){if($entry.Name.StartsWith('unity/')){$wanted[$entry.Name]=$entry.Value}}
 }
 $native=Get-Content -LiteralPath (Join-Path $repository 'assets/reference/treasure-detail-native-source-manifest.json') -Raw|ConvertFrom-Json
-foreach($folder in @('Official/TreasureDetailUI','Official/ItemDetailUI','Offline/TreasureUI')){
+foreach($folder in @('Official/TreasureDetailUI','Official/TreasurePromoteUI','Official/ItemDetailUI','Offline/TreasureUI')){
     foreach($file in Get-ChildItem -LiteralPath (Join-Path $repository ('unity/Assets/Game/Runtime/'+$folder)) -File -Recurse){
         $key=$file.FullName.Substring($repository.Length+1).Replace('\','/');$wanted[$key]=(Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
     }
@@ -59,46 +66,84 @@ foreach($script in $native.native_scripts.PSObject.Properties){
 }
 $wanted|ConvertTo-Json|Set-Content -LiteralPath (Join-Path $work 'stage-request.json') -Encoding utf8
 @'
-import hashlib,json,pathlib,shutil,sys
+import hashlib,json,pathlib,shutil,subprocess,sys
 repository,project,work=map(pathlib.Path,sys.argv[1:])
+sys.path.insert(0,str(repository/'scripts'))
+from official_source import OfficialSource
+from official_bundle_reader import OfficialBundleReader
 def digest(path):
     with path.open('rb') as stream:return hashlib.file_digest(stream,'sha256').hexdigest()
-native=json.loads((repository/'assets/reference/treasure-detail-native-source-manifest.json').read_bytes())
-for name,expected in native['inputs'].items():
-    if digest(repository/name)!=expected:raise ValueError('Consumed original detail input differs: '+name)
+historical={}
+def original_blob(name,expected):
+    commits=subprocess.check_output(['git','log','--format=%H','-n','120','--',name],cwd=repository,text=True).splitlines()
+    for commit in commits:
+        raw=subprocess.check_output(['git','cat-file','blob',commit+':'+name],cwd=repository)
+        if hashlib.sha256(raw).hexdigest()==expected:
+            historical[name]=dict(commit=commit,sha256=expected)
+            return raw
+    raise ValueError('Original extraction input unavailable in Git: '+name)
+for receipt_name in ('treasure-detail-native','treasure-piece-native'):
+    receipt_path=repository/('assets/reference/'+receipt_name+'-source-manifest.json')
+    if receipt_name=='treasure-piece-native' and not receipt_path.exists():continue
+    native=json.loads(receipt_path.read_bytes())
+    for name,expected in native['inputs'].items():
+        if isinstance(expected,dict):
+            with OfficialBundleReader(OfficialSource()) as reader:
+                item=reader.read('WwiseBnk',name)
+            actual=dict(item.provenance,sha256=hashlib.sha256(item.data).hexdigest())
+            if actual!=expected:raise ValueError('Original native language bundle differs: '+name)
+            continue
+        if digest(repository/name)==expected:continue
+        # Preserve the extraction's original input receipt. Only tracked historical
+        # tooling can be recovered from Git; official input/cache bytes must match.
+        if receipt_name!='treasure-detail-native' or name.startswith('.tools/'):
+            raise ValueError('Consumed original native input differs: '+name)
+        original_blob(name,expected)
 for name,expected in json.loads((work/'stage-request.json').read_text('utf-8-sig')).items():
     source=(repository/name).resolve();target=(project/name.removeprefix('unity/')).resolve()
     if not name.startswith('unity/') or not source.is_relative_to(repository.resolve()) or not target.is_relative_to(project.resolve()):
         raise ValueError('Stage only source assets into the explicit independent project: '+name)
-    if digest(source)!=expected:raise ValueError('Source differs: '+name)
-    if not target.exists() or digest(target)!=expected:
+    if digest(source)!=expected:
+        # Test the receipt's exact native output without changing another
+        # session's worktree asset (Unity may clear a dynamic font atlas).
+        if name not in json.loads((repository/'assets/reference/treasure-detail-native-source-manifest.json').read_bytes())['outputs']:
+            raise ValueError('Source differs: '+name)
+        raw=original_blob(name,expected)
+        target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(raw)
+    elif not target.exists() or digest(target)!=expected:
         target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,target)
     if digest(target)!=expected:raise ValueError('Source changed during staging: '+name)
+(work/'historical-native-inputs.json').write_text(json.dumps(historical,indent=2)+'\n','utf8')
 '@ | & $Python - $repository $project $work
 if($LASTEXITCODE -ne 0){throw 'Exact source staging failed.'}
 Copy-Item -LiteralPath (Join-Path $repository 'assets/reference/treasure-detail-native-source-manifest.json') -Destination (Join-Path $work 'native.json') -Force
 $fixture=Join-Path $project 'Assets/Editor/TreasureDetailNativeValidation'
 [void](New-Item -ItemType Directory -Path $fixture -Force)
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/treasure_detail_native_validation.cs') -Destination (Join-Path $fixture 'TreasureDetailNativeValidation.cs') -Force
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/treasure_piece_native_validation.cs') -Destination (Join-Path $fixture 'TreasurePieceNativeValidation.cs') -Force
 @{name='TreasureDetailNativeValidation';includePlatforms=@('Editor');references=@(
     'Launch','Zjcs.Editor','Zjcs.Presentation.Home','Zjcs.Offline.Home','Zjcs.Offline.HomeUI',
     'Zjcs.Offline.HomeCurrencyUI','Zjcs.Offline.HomeExperienceUI','Zjcs.Offline.HomeHudUI','Zjcs.Offline.PartnersUI',
     'Zjcs.Offline.ProfessionUI','Zjcs.Offline.TreasureUI','Zjcs.Offline.Progression','Zjcs.Offline.State','Zjcs.Offline.CharacterCreation',
-    'Zjcs.Official.ProfessionUI','Zjcs.Official.TreasureUI','Zjcs.Official.TreasureIconUI','Zjcs.Official.TreasureDetailUI',
+    'Zjcs.Official.ProfessionUI','Zjcs.Official.TreasureUI','Zjcs.Official.TreasureIconUI','Zjcs.Official.TreasureDetailUI','Zjcs.Official.TreasurePromoteUI',
     'Zjcs.Official.TreasureCultivation','Zjcs.Official.ItemDetailUI','Zjcs.Official.HomeCurrencyWindowsUI',
     'Zjcs.Official.HomePlayerInfoUI','Zjcs.Official.HomeHudUI','Zjcs.Official.HomeExperienceRules','Zjcs.Official.HomeSceneInput','Zjcs.Official.HomeMainUiControls',
     'Zjcs.Official.WorldUI','Zjcs.Official.World.NativeLabelUI','Unity.ugui','Unity.TextMeshPro','Unity.Newtonsoft.Json'
 )}|ConvertTo-Json|Set-Content -LiteralPath (Join-Path $fixture 'TreasureDetailNativeValidation.asmdef') -Encoding utf8
 $wanted['scripts/fixtures/treasure_detail_native_validation.cs']=(Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'fixtures/treasure_detail_native_validation.cs') -Algorithm SHA256).Hash.ToLowerInvariant()
+$wanted['scripts/fixtures/treasure_piece_native_validation.cs']=(Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'fixtures/treasure_piece_native_validation.cs') -Algorithm SHA256).Hash.ToLowerInvariant()
 $wanted|ConvertTo-Json|Set-Content -LiteralPath (Join-Path $work 'staged-source.json') -Encoding utf8
 . (Join-Path $PSScriptRoot 'unity_internal_display.ps1')
 $oldProject=$env:ZJCS_TREASURE_DETAIL_PROJECT;$oldOutput=$env:ZJCS_TREASURE_DETAIL_OUTPUT;$oldAutomation=$env:ZJCS_BATTLE_INPUT_AUTOMATION
+$oldPiece=$env:ZJCS_TREASURE_PIECE
 try{
     $env:ZJCS_TREASURE_DETAIL_PROJECT=$project;$env:ZJCS_TREASURE_DETAIL_OUTPUT=$work;$env:ZJCS_BATTLE_INPUT_AUTOMATION='1'
+    $env:ZJCS_TREASURE_PIECE=if($Piece){'1'}else{'0'}
     $log=Join-Path $work 'unity.log'
-    $process=Start-UnityOnInternalDisplay -Editor $Editor -ArgumentList @('-noaudio','-job-worker-count','2','-gc-helper-count','2',
+    $process=Start-UnityOnInternalDisplay -Editor $Editor -ArgumentList @('-muteAudio','-job-worker-count','2','-gc-helper-count','2',
         '-projectPath',('"'+$project+'"'),'-executeMethod','TreasureDetailNativeValidation.Run','-logFile',('"'+$log+'"'))
-}finally{$env:ZJCS_TREASURE_DETAIL_PROJECT=$oldProject;$env:ZJCS_TREASURE_DETAIL_OUTPUT=$oldOutput;$env:ZJCS_BATTLE_INPUT_AUTOMATION=$oldAutomation}
+    $process.PriorityClass='BelowNormal'
+}finally{$env:ZJCS_TREASURE_DETAIL_PROJECT=$oldProject;$env:ZJCS_TREASURE_DETAIL_OUTPUT=$oldOutput;$env:ZJCS_BATTLE_INPUT_AUTOMATION=$oldAutomation;$env:ZJCS_TREASURE_PIECE=$oldPiece}
 Write-Output ('Treasure detail PID '+$process.Id+', output: '+$work)
 $timer=[Diagnostics.Stopwatch]::StartNew()
 while(-not $process.WaitForExit(10000)){

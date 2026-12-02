@@ -1,0 +1,33 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/TreasurePieceDialog.cs": "b0cae146d20e7bfa12af608c2efdd4e6308af7fdbe027d40fbc73dfc1691321f",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    "assets/reference/treasure-piece-controls-source-manifest.json": "13d8ba0f85cd72d7d24e50e62579e7f79e2062ead43dc6fbe41a600f92650f02",
+    "assets/reference/treasure-piece-native-source-manifest.json": "22143edaf81e8e84a2bdba619ee27fb5f2836cc069a8c6c79e30de1c4446cefe",
+    "assets/reference/treasure-detail-controls-source-manifest.json": "4675e92f580890c414dcccd4e34333ee5ec780b290c10e69aec58563d896c210",
+    "assets/reference/treasure-detail-configuration-source-manifest.json": "760a9bc26af4e397dd390e29156bd302d44293e891ba5db966d4d3c0bffb9d9c",
+    "scripts/record_treasure_piece_runtime.py": "0a84e814e7362de9586b90eb7bccafaa6cba3f8ff5035b4d53d11f9b86d62277",
+    "scripts/test_treasure_detail_native.ps1": "2fe710cafede37cd7d309e4925f00c33f2a4c1e679be755975542010acafa431",
+    "scripts/fixtures/treasure_detail_native_validation.cs": "3f0fd74a7da0e88acd313cbe94462cb8396413b1e399aae6236d5068755ae89d",
+    "scripts/fixtures/treasure_piece_native_validation.cs": "a8b17789d71ce0193375b88cb4ee2aca803325b446194ce9bc112ab4eebdafd7"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/TreasurePromoteUI/TreasurePieceDialog.cs": "0e12b5fac52f88e5f0519ec08b1af1eb20c8a073562e87a9065895023df002e6",
+    "unity/Assets/Game/Runtime/Official/TreasurePromoteUI/TreasurePieceDialog.cs.meta": "dedd9164605a5ce7f837ab46f76ecc03f0a67bec30a7ffd12ea7decc1288ba39",
+    "unity/Assets/Game/Runtime/Official/TreasurePromoteUI/Zjcs.Official.TreasurePromoteUI.asmdef": "fd6bd70c5f042a650404b80cef13c1ee32d409eccf2ab5e84a2b7b7861ff81dc",
+    "unity/Assets/Game/Runtime/Official/TreasurePromoteUI/Zjcs.Official.TreasurePromoteUI.asmdef.meta": "28f62862479b53d99fe8cf9c657df38fc0e943a6b3959a27f0872d28bc0d6cc5",
+    "unity/Assets/Game/Runtime/Offline/TreasureUI/OfflineTreasurePieceDialogServices.cs": "1eb4511202773a8a196716da27c8e87a4f54a4ca7eca6078825592d026d16139",
+    "unity/Assets/Game/Runtime/Offline/TreasureUI/OfflineTreasurePieceDialogServices.cs.meta": "e0f9232e5503b5edd1d6947da5782b7185afb617e5ee46a1b468f9031d580b61",
+    "unity/Assets/Game/Runtime/Offline/TreasureUI/OfflineTreasureDetailConfiguration.cs": "00b50362bcd06ce4931fbeccb884fed15cfcd076b14ab2a2e778ec2e11e4b8d5",
+    "unity/Assets/Game/Runtime/Offline/TreasureUI/OfflineTreasureDetailConfiguration.cs.meta": "d95b7ad4d1e0904d32db5ee1298dae6328fdd5ea5b0dd209c3d1a4da2a8cac14",
+    "unity/Assets/Game/Runtime/Offline/TreasureUI/OfflineTreasureItemDetailBindings.cs": "5041ee4f5d71325b2f3765d51308b9ded8053162729f80a79d19152797bf8b3d",
+    "unity/Assets/Game/Runtime/Offline/TreasureUI/OfflineTreasureItemDetailBindings.cs.meta": "5a3fadaac0af5b4af3f015dc7884edf6428120fee1bc785138ca4387116660f5",
+    "unity/Assets/Game/Runtime/Offline/TreasureUI/OfflineTreasureDetailWindowView.cs": "2eec7a3406a47cfadab16dbfd13a5ebf94501c17f5881a8d8c47bbd0f248a99a",
+    "unity/Assets/Game/Runtime/Offline/TreasureUI/OfflineTreasureDetailWindowView.cs.meta": "6fc596960100e97ab889288aa0a50ea61b0f25e72cebc78453d51358bc0e2a7e"
+  },
+  "scope": "Original fragment preview, merge/rank/max state selection, live inventory progress, training navigation and native popup lifecycle. Both detail modes bind their actual output-addition definition and common player services before activation. Actual fragment merge uses the existing durable cultivation transaction and successful-close callback; the shared post-activation owner performs next-frame slot setup. Building entry, actual parent/child cultivation windows and full collection/source navigation remain separate integration scopes."
+}

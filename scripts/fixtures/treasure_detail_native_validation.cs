@@ -33,7 +33,7 @@ using Zjcs.Presentation.Home;
 using Object=UnityEngine.Object;
 
 [InitializeOnLoad]
-public static class TreasureDetailNativeValidation
+public static partial class TreasureDetailNativeValidation
 {
     private const string Active="Zjcs.TreasureDetailNative.Active";
     private static int checks,errors;
@@ -167,7 +167,8 @@ public static class TreasureDetailNativeValidation
             ()=>tables.GetMaxTreasureBaseLevel(profile.Save.Player.SubRank),
             (go,gray)=>home.PartnerGiftBindings.SetUIGray(home.PartnerGiftBindings.GrayConfig,go,gray),
             result=>throw new InvalidOperationException("Unexpected detail slot failure: "+result.Message),_=>false);
-        var player=new OfflineTreasurePropertyPlayer(profile,slots,_=>throw new InvalidOperationException("Owned fixture task parameters must supply their actual saved hit count."));
+        var player=new OfflineTreasurePropertyPlayer(profile,slots,info=>info.Effect is TreasureEffectNone?(long?)null:
+            throw new InvalidOperationException("Owned fixture task parameters must supply their actual saved hit count."));
         var images=new OfflineProfessionImageResourceLoader(assets.Images);
         var textRows=config.Texts.Select(row=>new{key=row.Key,text=row.Value}).Concat(assets.Suit.Texts.Select(row=>new{key=row.Key,text=row.Value}))
             .GroupBy(row=>row.key).Select(group=>group.First()).ToArray();
@@ -187,14 +188,14 @@ public static class TreasureDetailNativeValidation
         OfflineTreasureDetailWindowView view=openView();
         OfflineTreasureDetailServices current=null;
         Func<OfflineTreasureDetailWindowView,OfflineTreasureDetailWindowContext> context=owner=>new OfflineTreasureDetailWindowContext{
-            Configuration=config,Properties=properties,Images=images,Windows=windows,Sound=sound,Sharing=new Share(),Font=OfflineHomeHudAssets.LoadDefault().defaultFont,
+            Configuration=config,Properties=properties,Images=images,Windows=windows,Sound=sound,Common=home.PartnerGiftBindings,Sharing=new Share(),Font=OfflineHomeHudAssets.LoadDefault().defaultFont,
             ItemDetails=new OfflineTreasureItemDetailBindings(config,tips.Cultivation,home.PartnerGiftBindings,images,
                 _=>Array.Empty<ItemDetailSource>(),(prefab,parent)=>owner.Instantiate(prefab,parent),windows.Close),
             PostSound=common.PostSound,
             PopupTreasure=(id,flag)=>navigation.Add((id,flag,false)),PopupPiece=(id,flag)=>navigation.Add((id,flag,true)),
             CreateServices=suits=>current=new OfflineTreasureDetailServices(tables,player,icons,tips.Cultivation,slots,rules,config,suits,
                 ()=>0,()=>info.PlanesRank,rank=>string.Format(config.TextValue("ui_blessing_player_level_tip_2"),info.GetSeasonNameByRank(rank)),
-                windows.Close,(parent,item,complete)=>{promoteCount++;Require(item.Id==ordinary,"Original training request retains actual item identity.");complete();},
+                windows.Close,(parent,item,complete)=>{promoteCount++;Require(item.Id==ordinary,"Original training request retains actual item identity.");complete?.Invoke();},
                 code=>throw new InvalidOperationException("Unexpected original activation error: "+code),
                 result=>throw new InvalidOperationException("Unexpected local activation failure: "+result.Message)),
             BindNativeTree=root=>{
@@ -273,6 +274,8 @@ public static class TreasureDetailNativeValidation
         var cold=OfflineMainlineProgressSession.OpenCharacter(profiles,slot);
         Require(cold.Save.Player.CharacterProperties.Treasures.Single(row=>row.ClassId==ordinary).Active,"Cold role reopen restores native activation.");
         Require(before.SequenceEqual(File.ReadAllBytes(saveFile)),"Training navigation, task viewing and full-window close/reopen never rewrite the saved role.");
+        if(Environment.GetEnvironmentVariable("ZJCS_TREASURE_PIECE")=="1")
+            yield return CheckPieceDialogs(profile,profiles,slot,rules,tables,config,tips,slots,icons,windows,common,context,ordinary,saveFile);
         icons.Dispose();Object.Destroy(sound.gameObject);home.Close();home=null;yield return null;
     }
     [Serializable] private sealed class LanguageRow { public string key,text; }

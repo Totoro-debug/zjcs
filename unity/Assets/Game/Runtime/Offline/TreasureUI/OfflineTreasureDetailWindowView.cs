@@ -8,6 +8,7 @@ using Zjcs.Offline.HomeCurrencyUI;
 using Zjcs.Official.ItemDetailUI;
 using Zjcs.Official.ProfessionUI;
 using Zjcs.Official.TreasureDetailUI;
+using Zjcs.Official.TreasurePromoteUI;
 using Zjcs.Official.TreasureProperties;
 using Zjcs.Official.WorldUI;
 using Zjcs.Official.World.NativeLabelUI.Framework;
@@ -23,6 +24,8 @@ namespace Zjcs.Offline.TreasureUI
         public IItemDetailBindings ItemDetails;
         public OfflineHomeCurrencyWindows Windows;
         public IProfessionSoundHost Sound;
+        public IProfessionUpgradeBindings Common;
+        public ITreasurePieceDialogServices Pieces;
         public ITreasureItemShareServices Sharing;
         public TMP_FontAsset Font;
         public Action<GameObject> BindNativeTree;
@@ -34,50 +37,77 @@ namespace Zjcs.Offline.TreasureUI
     {
         private OfflineTreasureDetailWindowContext context;
         private ITreasureDetailServices services;
+        [Serializable] private sealed class PieceTextEntry { public string Key,Value; }
+        [Serializable] private sealed class PieceTextData { public PieceTextEntry[] Texts; }
+        private readonly Dictionary<string,string> pieceTexts=new Dictionary<string,string>();
+        private bool pieceMode;
+        private ItemDetailDefinition definition;
         private GameObject staging,content;
         private IDisposable uiBinding,propertyBinding;
         public TreasureDetailDialog Panel=>content?content.GetComponent<TreasureDetailDialog>():null;
+        public TreasurePieceDialog PiecePanel=>content?content.GetComponent<TreasurePieceDialog>():null;
         public WorldPopupWindow Window=>content?content.GetComponent<WorldPopupWindow>():null;
         public GameObject Content=>content;
         public IProfessionImageResourceLoader Resources=>context.Images;
         public LanguageType Language=>LanguageType.zh_CN;
         public void Open(OfflineTreasureDetailWindowContext value,int itemId,bool canOperation=false,bool canShowReplace=false)
         {
-            Prepare(value,()=>{Panel.Init(itemId);Panel.SetCanOperation(canOperation);Panel.SetCanShowReplace(canShowReplace);});
+            Prepare(value,itemId,()=>{Panel.Init(itemId);Panel.SetCanOperation(canOperation);Panel.SetCanShowReplace(canShowReplace);});
         }
         public void Open(OfflineTreasureDetailWindowContext value,SnapshotTreasure snapshot,bool canOperation=false)
         {
-            Prepare(value,()=>Panel.Init(snapshot,canOperation));
+            Prepare(value,snapshot.ItemId,()=>Panel.Init(snapshot,canOperation));
         }
-        private void Prepare(OfflineTreasureDetailWindowContext value,Action initialize)
+        public void OpenPiece(OfflineTreasureDetailWindowContext value,int pieceId,bool showButtons=false,long required=0)
+        {
+            if(value?.Pieces==null)throw new ArgumentException("Bind the original fragment dialog transaction owner.");
+            Prepare(value,pieceId,()=>{PiecePanel.Init(pieceId,required);if(showButtons)PiecePanel.ShowBtns();},true);
+        }
+        public void OpenPiece(OfflineTreasureDetailWindowContext value,IProfessionItemData item,bool showButtons=false,long required=0)
+        {
+            if(value?.Pieces==null||item==null)throw new ArgumentException("Bind the original owned fragment and transaction owner.");
+            Prepare(value,item.Id,()=>{PiecePanel.Init(item,required);if(showButtons)PiecePanel.ShowBtns();},true);
+        }
+        private void Prepare(OfflineTreasureDetailWindowContext value,int itemId,Action initialize,bool piece=false)
         {
             if(context!=null)throw new InvalidOperationException("Original treasure detail is already open.");
             if(value==null||value.CreateServices==null||value.Configuration==null||value.Properties==null||value.Images==null||
-                value.ItemDetails==null||value.Windows==null||value.Sound==null||value.Sharing==null||!value.Font||value.BindNativeTree==null||
+                value.ItemDetails==null||value.Windows==null||value.Sound==null||value.Common==null||value.Sharing==null||!value.Font||value.BindNativeTree==null||
                 value.PostSound==null||value.PopupTreasure==null||value.PopupPiece==null)
                 throw new ArgumentException("Bind all original treasure detail owners before opening.");
             context=value;
+            pieceMode=piece;
             try
             {
+                definition=value.ItemDetails.Detail(itemId)??throw new InvalidOperationException("Original detail item definition is unbound.");
                 var assets=OfflineTreasureDetailAssets.LoadDefault();
+                var prefab=assets.Prefab;
+                if(pieceMode) {
+                    prefab=UnityEngine.Resources.Load<GameObject>("Treasure/NativePiece/TreasurePieceDialog");
+                    var text=UnityEngine.Resources.Load<TextAsset>("Treasure/NativePiece/piece-texts");
+                    if(!prefab||!text)throw new InvalidOperationException("Complete original fragment dialog assets are unavailable.");
+                    foreach(var row in JsonUtility.FromJson<PieceTextData>(text.text).Texts)pieceTexts.Add(row.Key,row.Value);
+                }
                 staging=new GameObject("Inactive original treasure detail injection",typeof(RectTransform));staging.SetActive(false);
                 staging.transform.SetParent(transform,false);
                 propertyBinding=new OfflineProfessionPropertyScope(value.Properties);
                 services=value.CreateServices(this)??throw new InvalidOperationException("Original detail services are unbound.");
                 value.Windows.WindowClosed+=OnWindowClosed;
-                value.Windows.Popup(assets.Prefab,Localize,root=>{
+                value.Windows.Popup(prefab,Localize,root=>{
                     content=root;
                     uiBinding=OfflineUiBindingModule.Register(root.transform,new OfflineUiBindings{
                         Localize=Localize,Font=()=>value.Font,Images=_=>value.Images,
                         Pool=(scope,prefab,parent,keepWorld)=>InstantiateAndBind(prefab,parent,keepWorld,false)});
                     BindTree(root);
-                    if(!Panel||!Window)throw new InvalidOperationException("Complete original treasure detail controller/window is unbound.");
+                    if(!(pieceMode?(bool)PiecePanel:(bool)Panel)||!Window)throw new InvalidOperationException("Complete original treasure detail controller/window is unbound.");
                 },root=>initialize());
             }
             catch{Release();throw;}
         }
         private string Localize(string key)
         {
+            if(pieceTexts.TryGetValue(key,out string pieceText))
+                return new WorldTextReplacer(context.Configuration.TextValue).ReplaceText(pieceText);
             string text=context.Configuration.TextValue(key);
             return text==key?OfflineTreasureSuitAssets.LoadDefault().Text(key):text;
         }
@@ -85,6 +115,8 @@ namespace Zjcs.Offline.TreasureUI
         {
             if(root.activeInHierarchy)throw new InvalidOperationException("Bind original detail services before activation.");
             context.BindNativeTree(root);
+            foreach(var player in root.GetComponentsInChildren<ProfessionPlayerUIBase>(true))player.Configure(context.Common);
+            foreach(var addition in root.GetComponentsInChildren<OutputAdditionDetailButton>(true))addition.BindNoOutputGroup(definition);
             foreach(var text in root.GetComponentsInChildren<TMP_Text>(true))text.font=context.Font;
             foreach(var text in root.GetComponentsInChildren<WorldMultiLanguageText>(true))
             {text.Localizer=Localize;text.FontProvider=()=>context.Font;}
@@ -100,6 +132,8 @@ namespace Zjcs.Offline.TreasureUI
             foreach(var sound in root.GetComponentsInChildren<WorldButtonSound>(true))sound.Post=context.PostSound;
             foreach(var sound in root.GetComponentsInChildren<WorldPopupWindowSound>(true))sound.Post=context.PostSound;
             foreach(var detail in root.GetComponentsInChildren<TreasureDetailDialog>(true))detail.Configure(services);
+            foreach(var fragment in root.GetComponentsInChildren<TreasurePieceDialog>(true))fragment.Configure(services,context.Pieces);
+            foreach(var tip in root.GetComponentsInChildren<TreasureCanMergeRedDotItem>(true))tip.Configure(context.Pieces);
         }
         private GameObject InstantiateAndBind(GameObject prefab,Transform parent,bool worldPositionStays,bool reset,bool activate=true)
         {
@@ -134,6 +168,7 @@ namespace Zjcs.Offline.TreasureUI
             context.Windows.WindowClosed-=OnWindowClosed;
             uiBinding?.Dispose();uiBinding=null;propertyBinding?.Dispose();propertyBinding=null;
             if(staging)Destroy(staging);staging=content=null;services=null;context=null;
+            pieceTexts.Clear();pieceMode=false;definition=null;
         }
         private void OnDestroy(){if(context!=null&&content)context.Windows.Close(content);Release();}
     }

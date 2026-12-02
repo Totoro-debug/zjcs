@@ -34,7 +34,7 @@ namespace Zjcs.Offline.TreasureUI
             return new ItemDetailDefinition{Info=info,NameKey="item_"+itemId+"_name",TypeKey=info.TypeKey,
                 DescriptionKey=info.DescriptionKey,FunctionDescriptionKey=info.FunctionDescriptionKey,
                 DescriptionArguments=new object[]{treasure!=0?new CultureTextArg("item_"+treasure+"_name"):null},
-                ShowPlayerItemCount=info.ShowPlayerItemCount};
+                ShowPlayerItemCount=info.ShowPlayerItemCount,HasOutputAdditionGroup=info.HasOutputAdditionGroup};
         }
         public bool ContainsText(string key)=>configuration.ContainsText(key);
         public Sprite LoadSprite(string address)

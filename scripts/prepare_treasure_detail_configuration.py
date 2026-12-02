@@ -34,7 +34,10 @@ def prepare(check=False):
         rules=json.loads((ROOT/'unity/Assets/Game/Resources/Treasure/treasure-rules.json').read_bytes())
         levels=json.loads((ROOT/'unity/Assets/Game/Resources/Treasure/treasure-slot-levels.json').read_bytes())
         treasure_ids={row['ClassId'] for row in tables['treasure']}
+        output_group_items=set(map(int,tables['game_settings']['OutputAdditionSetting']['ItemOutputGroupTypeDict']))
         wanted=treasure_ids|{row['TreasurePieceId'] for row in tables['treasure']}
+        if wanted & output_group_items:
+            raise ValueError('Bind the original treasure output-addition group before exporting its detail window')
         wanted.update(row['ItemId'] for rule in rules['UpgradeMaterials'] for row in rule['Materials'])
         wanted.update(row['ItemId'] for rule in rules['LevelUpMaterials'] for row in rule['Materials'])
         wanted.update(int(key) for row in levels['LevelCosts'] for key in row['Materials'])
@@ -49,6 +52,7 @@ def prepare(check=False):
             if row['ClassId'] not in wanted:continue
             name=type_names[row['ItemType']];limited=treasure_by_item.get(row['ClassId'],{}).get('IsLimited',False)
             item={k:row[k] for k in ('ClassId','Quality','ElementType','ItemType','RawIcon','IconEffect','CanOverlap','ShowPlayerItemCount')}
+            item['HasOutputAdditionGroup']=row['ClassId'] in output_group_items
             item.update(TypeKey='ItemType.'+('Limited' if limited and name in ('Treasure','TreasurePiece') else '')+name,
                 DescriptionKey='treasure_piece_desc' if name=='TreasurePiece' else 'item_'+str(row['ClassId'])+'_desc',
                 FunctionDescriptionKey='item_'+str(row['ClassId'])+'_func_desc')
@@ -78,7 +82,7 @@ def prepare(check=False):
         keys.update('PropType.'+names[prop] for prop in prop_types)
         keys.update(row['Unit'] for row in props if row['Unit'])
         # YAML can parse numeric text keys as numbers. Read every authored key from the original component bytes.
-        original=ROOT/'.tools/source-packages/current'/source.version/'home-treasure-ui-native/native-export/ExportedProject/Assets/Prefabs/UI/ItemDetail/TreasureDetailDialog.prefab'
+        original=source.prepared_path/'home-treasure-ui-native/native-export/ExportedProject/Assets/Prefabs/UI/ItemDetail/TreasureDetailDialog.prefab'
         managed=source.prepared_path/'home-treasure-ui-native/inputs/Managed'
         schemas=CurrentSchemas(managed_directory=managed);labels=[]
         bundle='defaultpackage_assets_prefabs_ui_itemdetail.bundle'
@@ -115,6 +119,7 @@ def prepare(check=False):
         paths=[constructors.source_root/(name+'.cs') for name,text in constructors.sources.items()
             if text and (constructors.source_root/(name+'.cs')).is_file()]
         paths += [code/'common-source/Common'/(name+'.cs') for name in ('ItemType','Quality','PropType','LanguageUtils','TreasureInfoParser')]
+        paths.append(code/'client-source/ItemDetailDialogAddition.cs')
         inputs=source.verify_code_files(paths)
         for path in (Path(__file__),ROOT/'scripts/npc_travel_language.py',original,
             ROOT/'unity/Assets/Game/Resources/Treasure/treasure-properties.json',ROOT/'unity/Assets/Game/Resources/Treasure/treasure-rules.json',

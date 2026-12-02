@@ -1,0 +1,18 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/TreasurePieceDialog.cs": "b0cae146d20e7bfa12af608c2efdd4e6308af7fdbe027d40fbc73dfc1691321f",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    "scripts/prepare_treasure_piece_controls.py": "8f8225b8d841991937931f6c7d232729ba29084c989831714f28e9b7f78ee23c",
+    "scripts/prepare_treasure_detail_controls.py": "4e8f01122ff99d53ade9f78c8047cb2f8a6696a25eb87b9acee7eb362d3a5a7f",
+    "scripts/prepare_pet_score_chest_preview.py": "7297ab967bd85bd956f22f382f9f053ac2365177d0177431474204cae5cf3a6c"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/TreasurePromoteUI/TreasurePieceDialog.cs": "0e12b5fac52f88e5f0519ec08b1af1eb20c8a073562e87a9065895023df002e6",
+    "unity/Assets/Game/Runtime/Official/TreasurePromoteUI/TreasurePieceDialog.cs.meta": "dedd9164605a5ce7f837ab46f76ecc03f0a67bec30a7ffd12ea7decc1288ba39"
+  },
+  "scope": "Original fragment dialog initialization, dummy property preview, merge/rank/max/hidden states, progress bars, currency display, inventory subscription and native button order. Parser/player access uses existing local projections; merge and training requests use explicit durable transaction/window owners. Diagnostics are adapted."
+}

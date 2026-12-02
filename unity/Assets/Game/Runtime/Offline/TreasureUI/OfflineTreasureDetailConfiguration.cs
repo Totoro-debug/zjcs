@@ -13,7 +13,7 @@ namespace Zjcs.Offline.TreasureUI
         {
             public int ClassId,Quality,ElementType,ItemType;
             public string RawIcon,IconEffect,TypeKey,DescriptionKey,FunctionDescriptionKey;
-            public bool CanOverlap,ShowPlayerItemCount;
+            public bool CanOverlap,ShowPlayerItemCount,HasOutputAdditionGroup;
             int IProfessionItemInfo.ClassId=>ClassId;
             Quality IProfessionItemInfo.Quality=>(Quality)Quality;
             public string Icon=>RawIcon;
