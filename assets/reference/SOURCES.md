@@ -266,3 +266,5 @@
 - [竞技场结算图片与图集](current-arena-result-images-source-manifest.json)：覆盖历史结算来源中的图片载荷身份，保留原生资源的 GUID 和加载入口；其他结算资源仍沿用各自来源凭据。
 - [魔物结算图片与图集](current-demon-result-images-source-manifest.json)：当前 Sprite 依赖重新打包的图集时独立绑定，其他模块仍使用的旧图集按共享依赖约定保留。
 - [反射装甲规则](battle-rules/reflection-armor-source-manifest.json) · [补充状态实体](battle-animation/additional-status-assets-source-manifest.json) · [原生技能图](battle-animation/skill-native-graph-assets-source-manifest.json)
+
+[战斗音乐子节点与事件配置](battle-animation/current-bgm-scene-assets-source-manifest.json)按当前原生场景中的实际音乐组件、事件引用及当前表构造器更新，保留既有节点提取边界、脚本绑定、GUID、本地编号和已用场景／配置选择。仅替换已有音乐资源及目录，未使用的新增配置不导入；整张场景、播放媒体与全局监听节点各沿所属来源维护。
