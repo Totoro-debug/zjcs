@@ -112,6 +112,8 @@
 
 丘之国已有的[升降梯预览生成网格](official-map/current-map12-preview-meshes-source-manifest.json)沿当前完整原始模型包及历史生成凭据维护来源；[匹配圆环网格](official-map/current-map12-matching-mesh-source-manifest.json)按完整原生字段绑定，空缓冲沿上述约定处理。两者均保留现有载荷、格式与元数据，不据此改写所属界面或配置的整体来源。
 
+[陷阱粒子网格](battle-animation/current-grid-trap-mesh-source-manifest.json)沿当前实际消费者引用替换完整载荷，保留本地 GUID 与加载路径。顶点通道和步长变化按格式变化项处理，核对 Unity 导入后的完整顶点、法线、UV 与索引，并运行原生陷阱演出、检查实际渲染及对象池回收；其他陷阱资源仍按各自来源维护。
+
 [武器预制体内独立贴图的当前替换](current-weapon-prefab-textures-source-manifest.json)仅覆盖历史已安装的 Texture2D，使用完整 mip 像素、保留的原生对象编号和名称恢复历史绑定，再接入固定来源的完整转换载荷。移动到无独立地址共享包的对象按当前实际 CAB 和完整对象字节核验；当前材质实际引用的线上对象优先于 APK 保留副本，多个当前副本须完整转换字节一致才共用本地纹理。保留本地格式与加载身份，不导入未用贴图。
 
 [武器加载器与高清材质的当前绑定](current-weapon-materials-source-manifest.json)逐字段比较当前原生材质及实际着色器、纹理对象身份；同值材质保留既有文件和 GUID，比较时仅归一已知编辑器空字段与属性映射写法。此范围不包含预制体目录内其他特效材质，其依赖载荷仍由各自凭据限定。
