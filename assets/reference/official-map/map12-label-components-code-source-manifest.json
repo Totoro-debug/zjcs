@@ -222,12 +222,14 @@
     {
       "meta_sha256": "bb9ba2f5cccc7778deefa0c1e693a08f55a6d1b2728850006803ed65dfb062bc",
       "path": "unity/Assets/Game/Runtime/Official/World/NativeMap12Labels/MapRegionDescHelper.cs",
-      "sha256": "30994e344e129c220078c42026eefc48782784433960ed38ad98d29f107c9048"
+      "sha256": "a1afada1cbf8417336cc20a9462919273d1426c3526c4f877037f0a2bdfcac1e",
+      "initial_migration_sha256": "30994e344e129c220078c42026eefc48782784433960ed38ad98d29f107c9048"
     },
     {
       "meta_sha256": "2be509fc3b9665af1b8439f838418736eb9f9f7e8e13099e0492496a689e9e7e",
       "path": "unity/Assets/Game/Runtime/Official/World/NativeMap12Labels/MapRegionDescItemUI.cs",
-      "sha256": "f84487c6af44f0e41d79d61ce6948a8e3f05798bd6061cfaaf80652cca157c62"
+      "sha256": "5a65e3211d27884e69c5f6bd30a3a6e898457616faae9ce5686541675bff12c1",
+      "initial_migration_sha256": "f84487c6af44f0e41d79d61ce6948a8e3f05798bd6061cfaaf80652cca157c62"
     },
     {
       "meta_sha256": "2884ed952470645ef2b9614a2902d8ac3072e48e551cb9be287e7d00c895c5f6",
@@ -308,6 +310,11 @@
       "path": "unity/Assets/Game/Runtime/Official/World/NativeLabelUI/RegionLabelLifecycle.cs",
       "sha256": "ba35ad1805257a27ba1fcff9d1c19024aa5cc7e229f4a2bbf1199f68e03cb161",
       "meta_sha256": "ad07b00cf052f11ea7058e0887e073e76a1d37fd650ee13abae605e30617c9a4"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/World/NativeLabelUI/RegionDescription.cs",
+      "sha256": "47f56e92ddfa4c5233b75b7f70031058774a648754568b6d5746bdd122e020d2",
+      "meta_sha256": "e1c980aace037542dfedf8dd473f47ccd32dd936fcc776f3b71de43009431e0a"
     }
   ],
   "scope": {
@@ -341,5 +348,5 @@
       "sha256": "0bd5318cf8151bfcfeafe43e6ad01684cbca5021e5f9b50d1daa5b300cd6c0ef"
     }
   ],
-  "shared_component_refactor": "Share the installed region strength calculation and lifecycle, level and timed limit refresh, and original label font lifetime and map initialization lifecycle. Initial source and asset identity records are retained. Current code SHA-256 permits UTF-8 LF normalization."
+  "shared_component_refactor": "Share the installed region strength calculation and lifecycle, level and timed limit refresh, and original label font lifetime and map initialization lifecycle and region description refresh. Initial source and asset identity records are retained. Current code SHA-256 permits UTF-8 LF normalization."
 }

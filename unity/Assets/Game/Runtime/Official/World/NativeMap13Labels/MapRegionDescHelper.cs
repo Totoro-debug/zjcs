@@ -27,77 +27,36 @@ public class MapRegionDescHelper
 	[SerializeField]
 	private MapRegionLimitStatusRefreshHelper mLimitStatusRefreshHelper;
 
-	private MapRegionInfo mMapRegionInfo;
+	private readonly RegionDescription description = new RegionDescription();
 
-	public void Init(MapRegionInfo mapRegionInfo)
+	public void Init(MapRegionInfo region)
 	{
 		mLimitStatusRefreshHelper.Services = Services;
-		mMapRegionInfo = mapRegionInfo;
-		Services.Player.OnMapStatusUpdate += MainPlayer_OnMapStatusUpdate;
-		Services.Player.OnPlanesRankUnlock += new Action<Rank>(OnPlanesRankUnlock);
-		if (mMapRegionInfo.IsLimited(Services.Player.Level))
-		{
-			mLimitStatusRefreshHelper.OnStatusUpdate += new Action<MapRegionLimitType>(OnStatusUpdate);
-		}
-		mLimitStatusRefreshHelper.Start(mMapRegionInfo);
-		Refresh();
+		var player = Services.Player;
+		description.Start(region.ClassId, region.Region,
+			() => player.RegionIsActived(region.ClassId, region.Region), region.ExistLimit,
+			() => region.IsLimited(player.Level), state => mRegionStrengthDisplaySwitcher.SetState((MapRegionDescType)state),
+			() => mLimitStatusRefreshHelper.Start(region), mLimitStatusRefreshHelper.Stop,
+			() =>
+			{
+				player.OnMapStatusUpdate += OnMapStatusUpdate;
+				player.OnPlanesRankUnlock += OnPlanesRankUnlock;
+			},
+			() =>
+			{
+				player.OnMapStatusUpdate -= OnMapStatusUpdate;
+				player.OnPlanesRankUnlock -= OnPlanesRankUnlock;
+			},
+			() => mLimitStatusRefreshHelper.OnStatusUpdate += OnStatusUpdate, UnsubscribeLimit);
 	}
 
-	public void Release()
-	{
-		if (Services.Player != null)
-		{
-			Services.Player.OnMapStatusUpdate -= MainPlayer_OnMapStatusUpdate;
-			Services.Player.OnPlanesRankUnlock -= new Action<Rank>(OnPlanesRankUnlock);
-		}
-		mLimitStatusRefreshHelper.OnStatusUpdate -= new Action<MapRegionLimitType>(OnStatusUpdate);
-		mLimitStatusRefreshHelper.Stop();
-		mMapRegionInfo = null;
-	}
+	public void Release() => description.Release();
 
-	private void OnStatusUpdate(MapRegionLimitType limitType)
-	{
-		if (!mMapRegionInfo.IsLimited(Services.Player.Level))
-		{
-			mLimitStatusRefreshHelper.OnStatusUpdate -= new Action<MapRegionLimitType>(OnStatusUpdate);
-		}
-		Refresh();
-	}
-
-	private void OnPlanesRankUnlock(Rank rank)
-	{
-		Refresh();
-	}
-
-	private void MainPlayer_OnMapStatusUpdate(int mapClassId, int region, MapRegionStatus preStatus, MapRegionStatus status)
-	{
-		if (mMapRegionInfo != null && mMapRegionInfo.ClassId == mapClassId && mMapRegionInfo.Region == region)
-		{
-			Refresh();
-		}
-	}
-
-	private void Refresh()
-	{
-		mRegionStrengthDisplaySwitcher.SetState(GetRegionDescType());
-	}
-
-	private MapRegionDescType GetRegionDescType()
-	{
-		if (Services.Player.RegionIsActived(mMapRegionInfo.ClassId, mMapRegionInfo.Region))
-		{
-			return MapRegionDescType.Public;
-		}
-		if (!mMapRegionInfo.ExistLimit())
-		{
-			return MapRegionDescType.PrivateNoLimit;
-		}
-		if (mMapRegionInfo.IsLimited(Services.Player.Level))
-		{
-			return MapRegionDescType.PrivateLimitNotMet;
-		}
-		return MapRegionDescType.PrivateLimitIsMet;
-	}
+	private void UnsubscribeLimit() => mLimitStatusRefreshHelper.OnStatusUpdate -= OnStatusUpdate;
+	private void OnStatusUpdate(MapRegionLimitType limit) => description.OnLimitChanged(UnsubscribeLimit);
+	private void OnPlanesRankUnlock(Rank rank) => description.Refresh();
+	private void OnMapStatusUpdate(int mapId, int region, MapRegionStatus previous, MapRegionStatus current) =>
+		description.OnMapStatusChanged(mapId, region);
 }
 
 }

@@ -245,13 +245,15 @@
     },
     {
       "path": "unity/Assets/Game/Runtime/Official/World/NativeMap14Labels/MapRegionDescHelper.cs",
-      "sha256": "dfa6088c2cf35dfa07354e2466db334a4fc82d25fda65392f6d4501782fed15a",
-      "meta_sha256": "859430fc522a3f18a0a7b0624ff1930f89eaf29ae71968f94d0e6502a6536212"
+      "sha256": "9ef3060a147b34d0070a787b4f88095ac00cc16b9ab635d1e69a8e4023e75c09",
+      "meta_sha256": "859430fc522a3f18a0a7b0624ff1930f89eaf29ae71968f94d0e6502a6536212",
+      "initial_migration_sha256": "dfa6088c2cf35dfa07354e2466db334a4fc82d25fda65392f6d4501782fed15a"
     },
     {
       "path": "unity/Assets/Game/Runtime/Official/World/NativeMap14Labels/MapRegionDescItemUI.cs",
-      "sha256": "b006fbce2d04d3365c4dda55ab68e671114373a913d329876076cbb863332196",
-      "meta_sha256": "9e488c99b22e81323b935b0eb505ce741c0692fc70b9eb7f037faabe54fa4c95"
+      "sha256": "deea7f24083b3cdea87d1f781726eff16d4ed9e23cf7e6b9e454a9eeb0ecdcef",
+      "meta_sha256": "9e488c99b22e81323b935b0eb505ce741c0692fc70b9eb7f037faabe54fa4c95",
+      "initial_migration_sha256": "b006fbce2d04d3365c4dda55ab68e671114373a913d329876076cbb863332196"
     },
     {
       "path": "unity/Assets/Game/Runtime/Official/World/NativeMap14Labels/MapRegionDescSupportUI.cs",
@@ -338,6 +340,11 @@
       "path": "unity/Assets/Game/Runtime/Official/World/NativeLabelUI/RegionLabelLifecycle.cs",
       "sha256": "ba35ad1805257a27ba1fcff9d1c19024aa5cc7e229f4a2bbf1199f68e03cb161",
       "meta_sha256": "ad07b00cf052f11ea7058e0887e073e76a1d37fd650ee13abae605e30617c9a4"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/World/NativeLabelUI/RegionDescription.cs",
+      "sha256": "47f56e92ddfa4c5233b75b7f70031058774a648754568b6d5746bdd122e020d2",
+      "meta_sha256": "e1c980aace037542dfedf8dd473f47ccd32dd936fcc776f3b71de43009431e0a"
     }
   ],
   "adapters": [
@@ -390,5 +397,5 @@
   "limitations": [
     "Formal local player/save services, normal progression and published Windows Player remain required; complete custom TMP engine equivalence is not established."
   ],
-  "shared_component_refactor": "Share the installed region strength calculation and lifecycle, level and timed limit refresh, and original label font lifetime and map initialization lifecycle. Initial source and asset identity records are retained. Current code SHA-256 permits UTF-8 LF normalization."
+  "shared_component_refactor": "Share the installed region strength calculation and lifecycle, level and timed limit refresh, and original label font lifetime and map initialization lifecycle and region description refresh. Initial source and asset identity records are retained. Current code SHA-256 permits UTF-8 LF normalization."
 }
