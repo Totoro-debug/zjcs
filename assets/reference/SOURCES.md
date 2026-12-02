@@ -170,6 +170,8 @@
 
 [依赖路径补充绑定](current-recovered-texture-path-materials-source-manifest.json)覆盖恢复既有纹理路径后的材质替换，继续核对完整载荷、实际引用及纹理内容；未处理的依赖单独保留，不将路径检索遗漏当成官方资源缺失。
 
+[材质的单层 PNG 依赖](current-material-png-dependencies-source-manifest.json)沿当前材质实际引用替换已有图片的完整像素与采样参数，并同步已有运行配置的图片哈希及纹理设置。保留 PNG、导入器格式和 GUID；多层 mip 不截断成单层，字体图集另行处理。
+
 [既有原生模块着色器的当前绑定](current-installed-native-shaders-source-manifest.json)使用当前完整 Windows 转换结果，保留加载名称、元数据及已有关键词程序域；程序域变化的条目须连同编译过滤配置更新。伙伴立绘的[材质参数与着色器引用](current-partner-portrait-materials-source-manifest.json)单独绑定当前官方字段，不扩展到未使用的资源。
 
 [地图 GLSL 源码文本](official-map/current-map-shader-source-texts-source-manifest.json)按当前着色器对象、通道及关键词绑定已有文件，仅替换既有文本。保留本地文件名和元数据，实际程序通道及编号以清单中的当前映射为准；跨通道位置调整时，只有完整源码和关键词唯一匹配当前程序才绑定该对应关系。Windows 着色器及编译过滤配置继续沿各自清单维护。
