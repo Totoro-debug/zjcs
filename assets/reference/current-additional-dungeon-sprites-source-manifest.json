@@ -1,0 +1,1933 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "tools": {
+    "scripts/refresh_current_existing_sprites.py": "f8b98261b5c197a71d569a53207857e4bd3b18eba16ce66d8da22deb532e2e0c",
+    "scripts/prepare_unity_map12_team_panel_sprites.py": "fd2346b94c04249231f8a6e3845cd807c7df9b46702ee2257150f49823b584ff",
+    "scripts/prepare_unity_profession_skill_icons.py": "f21317e891f05525fd42b4749a001504ac8acc9a09f09c6f4e52cf2c66cb0b13",
+    "scripts/replace_current_native_images.py": "3f77957512f3c36febdb47f5d6e9eb666f7ce36624b3438ae87d92c6278cbafc",
+    "scripts/replace_current_texture_assets.py": "aa8154dd760a12f4c125f4596e82815220013ba552c0a1dba8d46ae415540bc4",
+    "scripts/refresh_current_weapon_meshes.py": "9a5ba7eaf235aac80ac0bd35623fe18bcc287ee803880e5d209837372ec300be",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447"
+  },
+  "inputs": {
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    ".tools/source-packages/current/native-conversion/all-assets/inventory.json": "8d7a318d6069f9dc307f8a13322acca8dbb6ac88fdbc3bf4ad72b07863b464b9",
+    ".tools/source-packages/current/native-conversion/all-assets/windows-textures/source-manifest.json": "824cbce0b14a01f988f8307e213d88dc8c0f97879abe7a85ca96e9057b0cac52",
+    "assets/reference/current-existing-native-textures-source-manifest.json": "c2dfdba1168a239c7e4d44567c9d7ba5c1ce1301163755b0f075aca6756192e9",
+    "assets/reference/current-additional-native-textures-source-manifest.json": "8cc131db499add773d297737baa88ff2fd4858058a9aeab0c38870dff7fd8fbb",
+    "assets/reference/current-actor-native-textures-source-manifest.json": "46bc6150f0039e55c8b98893848fa604defbcd25c46060d1a7a6492ad7fd59dc",
+    "assets/reference/dungeon-ui/884_156692/source-manifest.json": "1e6b469f4f5323969bc577a5e6b176c0dbf7a76d0af08d486da1ce81f1994a6f",
+    "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-2048x2048-ASTC 6x6-Arena_Atlas-a768ac17.png": "49ddef748ecbfe7dc39fcdf21c07417a44b0877cd95692683f0333f40a553bef",
+    "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-2048x2048-ASTC 6x6-Arena_Atlas-a768ac17.png.meta": "8740645c1c31f8067dd87ee472447966cbba2d460c3d97bd674e592a7f163cb6",
+    "assets/reference/dungeon-ui/884_156692/daily-dungeon-result-ui-source-manifest.json": "29ff4e115531ad575f700d970379cd141d1257bc4f4a4dade9465e9b3d554066",
+    "assets/reference/npc-adventure-ui/884_156692/source-manifest.json": "7a211fd0e853101fd78445193b05c4bcf433c18ecb8aebd53806c50542958f98",
+    "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-1024x2048-ASTC 6x6-BG_Atlas-8f980eda_0.png": "d6b8f078bab9aee818e873a0ce3d623efdf0b93ee994ba8c87063b72285da90e",
+    "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-1024x2048-ASTC 6x6-BG_Atlas-8f980eda_0.png.meta": "9c9f58261aa9d38aa8434769a8d9565b5613c9c956f7543b8dde90a8f136867e",
+    "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-1024x1024-ASTC 6x6-GameRoom_Atlas-865ed5a4.png": "4b8453d3907ac1323ca9ff6245873fd7add568092d064f2b342f5e52f6de25f0",
+    "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-1024x1024-ASTC 6x6-GameRoom_Atlas-865ed5a4.png.meta": "f9c6ed91f2a9e0a0f5411154d23df9aade6f67582375a5d3379741a126ce3d39",
+    "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-1024x1024-ASTC 6x6-GameMatch_Atlas-794a559a.png": "cadfab28bee986f771ecd57ac0cf7f729e872a9d4d17c15c016b1d103598ca6a",
+    "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-1024x1024-ASTC 6x6-GameMatch_Atlas-794a559a.png.meta": "d6ac351a1f82884b70348e368fa31b567dbabbfe40d6fec7173e157498eb8322",
+    "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-2048x2048-ASTC 6x6-NPCFavor_Atlas-fd960f21.png": "7e7887679f1fba5f421941f6bbc59f22001c513b4df41cef9062486a3a31f8b9",
+    "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-2048x2048-ASTC 6x6-NPCFavor_Atlas-fd960f21.png.meta": "d8073e77a75814ca21fd8381440cfd08ddaa1fc0e1a434dbdfecfcf6c177a1c8",
+    "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-2048x2048-ASTC 6x6-Store_Atlas-0bacecdb.png": "7e8a3c1f8d3a2fcf322ae75427a1bda6ad34a203db17532c595d4e774e3e2b3c",
+    "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-2048x2048-ASTC 6x6-Store_Atlas-0bacecdb.png.meta": "94d6103df60c39933c7533260d0f166b85cb6d2bb05e1b8c3074380c380a08e8",
+    "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-1024x1024-ASTC 6x6-Task_Atlas-ee0eb949.png": "c518ad330ad39ef73c10a551dd587bdee5d7a9e89ca53758b8dd2e186c390f46",
+    "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-1024x1024-ASTC 6x6-Task_Atlas-ee0eb949.png.meta": "544cc0fcbf88088fa2be05a96654a7e3c0a20aec69e4a9e67e73ef34c1a98e68"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/BgChallengeWindow.asset",
+      "previous_sha256": "b68387feb808c0bd8f19a410ae6c45d62bb20e4a91c9b97f1315122547eccbd3",
+      "sha256": "364b4587570965e796481aaba4f3e7e984adeaa8a6edb6d296ac3e1629bb4434",
+      "meta_sha256": "cc9f97700a519893a2840591c3a22f4c695bdb88ab85118ae4b4f712cab0e28c"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/ImgBgTopAward.asset",
+      "previous_sha256": "6335ef04989d7d65dcb288328ae04d25188f736b686256557c145558e470b042",
+      "sha256": "b4f2536738676b36947ae37b7b93213d79ecd72557a97ec8d7c0920427a27d76",
+      "meta_sha256": "70e5cff37b70607d09aefb3209830b2f4fb4b4ff2af96f5378f49bf4d0a8b5d0"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/IconBattle_Def.asset",
+      "previous_sha256": "ea6a1c95a4e802c9f3321a38e39b9fb1130467638a94683ab51d8e89766268d2",
+      "sha256": "f5d010a289c16e5218b6e60e27fdbaa058e59797c041b62577bc56f46c040dc8",
+      "meta_sha256": "b6e29f52acc78db4c7fe33d1aebc72373e7ca522735d48e1221933bdc84b9df8"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/ImgBattle_Lose.asset",
+      "previous_sha256": "f9946543d7e0a5447066f509d155534a11df028312d68614bd99b7d5c6c85790",
+      "sha256": "44a5738031282c79887deb4282ddc24b5b25ccabda6c5082cdf7444913aa1f2d",
+      "meta_sha256": "685414c7ff917b504d42d10639e79386ecf6a0547fb0189d0752ffe43564406f"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/BgChoose.asset",
+      "previous_sha256": "abb2006958f980c12585deb7a74682edee6f69f47665048eadd2e0ea3bc39f93",
+      "sha256": "836d7c8d46d0a06a6ed193070f16301518626a7e21255ea3665f1541f1fb1b56",
+      "meta_sha256": "dfdeb534ec12d168e89c91de5a43de0170f1fce2fe01155182db21e6a63debcf"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/BgArenaSeason.asset",
+      "previous_sha256": "75a90f582f2aa1d47a7cf4fda734101f0cf8c87dc0df51c2803d010b0baaa3b0",
+      "sha256": "711e79a7851e99ab0beddbb06c9ba62eef711aed8522635285ce66bede5b641e",
+      "meta_sha256": "aafca55399e5f31659c0945c4b40501c9fb0c6ae5e35ad83137b4fef5abf1089"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/ImgRankingStar.asset",
+      "previous_sha256": "8caccea910b584d888605fddde61937317d36802754dc82cdd0720ec80b827b4",
+      "sha256": "2c5ebf14d09c3843f6379769350ce85d21ea0a78f312d7c9ecb4a0b7180f6775",
+      "meta_sha256": "2ac6099534f71053e06f9841876f881b35fa6c276f6dea6e9ba6676f34e7d9eb"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/ImgPlayerArena.asset",
+      "previous_sha256": "00d2ba0a7ce04b9811852a9a9e580d4f05dba81c142aa4a48785c5de51c61c15",
+      "sha256": "40e1aa5d2f8cec62cea2ef096e98dc0ad77cd8a941c1549050c6de9a6eb0c2d8",
+      "meta_sha256": "172a4b54ccc65a578075cd2c3aaed96871d79d812f52a80a4698b54e899ba48f"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/ImgBgArena_Pet.asset",
+      "previous_sha256": "ec20f0f129892caa42ff966f2d9baa610646bd912b2296dc1e5ae9c4714487fb",
+      "sha256": "e9922f924e9f1d1e54313d690163c158a0b425928de6991b3e41013e1853f855",
+      "meta_sha256": "acff5032aa4171fa60cb048fa5e8076fea842c7df155317dc838e4c5362eec0e"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/ImgLineArena.asset",
+      "previous_sha256": "60026ea6dd0fa1c9245f5c11100f0d1898f52ada8fd82b8ba46fa08f3029ea54",
+      "sha256": "52d19b77316c380a3a126ef2dd90b20e5ec4b6236667d767a0cd3fa4ea7ae1e3",
+      "meta_sha256": "3242e44a1ceb047354a454c4521ea7e96b14ec266737bea69806938e833f0c07"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/ImgFightArena_Lose.asset",
+      "previous_sha256": "01c403752213692ddebeed6abb65edd9eac440ac5fae705f8adb8dc3a2e5f433",
+      "sha256": "187cb37054bb18a9b38f41613906d811ffecaa26678c08f11ab1128c431159b2",
+      "meta_sha256": "ea479980a1a4e6f53e9868fa80732bb218813e3d7f6db760cacaaeb7af7370a7"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/ImgFightArena_Win.asset",
+      "previous_sha256": "2a2a63959356c0a48014a3f2053ee099f78b61fdb2d25ab900a0d9185b2189da",
+      "sha256": "8d97eb16ff50b8c374591372960d7358c0c12a84d481dfe1c94f021573d66139",
+      "meta_sha256": "c2c37fafbd49eeee04c068b15f584ade886bcbc92036c4fc8cae1c5924c199d1"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/BG/BG_Atlas/ImgBg_PopUpsTitle_0.asset",
+      "previous_sha256": "87339f8d8bf039b1a13255b3efbba8264e7a3abd49503085360d58996fe619fe",
+      "sha256": "045042f3baa72d7ef913cee366e1e505f4e21ee0b67840c8a330310b0ec00df7",
+      "meta_sha256": "4a4987792d2e7bfb2bd015df89ac972c8c58c0668c21286a52b264a5c94879d3"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Game/GameRoom_Atlas/ImgTab.asset",
+      "previous_sha256": "4973521e58561c8159e39f4432f0d4ecfde7684346ed96bc903b85bd305c3653",
+      "sha256": "c27aeef85149e44066e4fecb3eae2d7136b72729e6b44e61c6495f2b34fdd5ce",
+      "meta_sha256": "c0ce406b2377616b86efb1da7b4d404feca13fbee34e88cdbdabc97c72fc98f5"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Game/GameRoom_Atlas/IconBattle_Dot.asset",
+      "previous_sha256": "edb501f2d35aa719bde071f110ebff4b9650f633626b4725207a4bfed6d322b7",
+      "sha256": "0ddb333428f6bc00aaf80dab13727916ade936e86090455caad44b85a0b990c7",
+      "meta_sha256": "13e4be0755683d3dd9fdc160e8995b0486fefaabbcd75603563efb54ece31216"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Game/GameRoom_Atlas/IconBattle_Buff.asset",
+      "previous_sha256": "a6952cc3c661fd6ca5b2337e90cada625ba3c4d92801252773591a3d0253d78d",
+      "sha256": "361c732b354fd82e81020914c9c4fb878de2ba58e908f4c58f0b91599b9d036f",
+      "meta_sha256": "c3ba8deeff2142baa47715a8c23e5484d35109e85d480e71ae6d15898dc2e0b7"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Game/GameRoom_Atlas/ImgSub_R1.asset",
+      "previous_sha256": "89d32da608a6d1dac7f6cf66f38307298cd8364072ee48d51ad11b55e1e3b971",
+      "sha256": "79e48ef56712a702cb3f9cd29c9e5eaf8b09faefa467ca63a3cdf1acb88a2d8e",
+      "meta_sha256": "d080e6615a952b903a1a19202f0590ffff81c066ae9b65a3c0fb20eed4b39847"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Game/GameRoom_Atlas/ImgBg_CombatValue.asset",
+      "previous_sha256": "47c8d725c35d9c6166be1ae0a7ccad0df6548f4dd14e2c931b43c198c98563ec",
+      "sha256": "c5bebee181bb21b33cbe0f47bc2a2b6fcb5bd398efdeb481b8ef96fa23b77ee6",
+      "meta_sha256": "6ac8760e8bca7ca93764ca417915a4352efe2516b61517d3800644f4b92eeac3"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Game/GameRoom_Atlas/ImgBg_Battle.asset",
+      "previous_sha256": "3ad0cf6cc396a252ac1f8c1c8cdc27e43cc25eed51ff606ef34f5aa09ff0be9b",
+      "sha256": "3b3b52f5942cacdac164d2cc582b80c799e4a19db87a42c6d8585a96a440f657",
+      "meta_sha256": "62644c67e7e44151a3c8edd47cf0d89a4a3e8618a5046a6e4603595bc084f503"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Game/GameRoom_Atlas/IconBattle_Hps.asset",
+      "previous_sha256": "22f37dddef49e6dcb67f17b648679324e8c577a15c71ad9fbc21dea1fded42bb",
+      "sha256": "e3cbb18f5995420ad61ac806259520cdcf85192d1bc39ce709d3d3894a734ece",
+      "meta_sha256": "632e2e387f10dc89d52a79ecc184ef06f04b7e35843cbe0c6cefd20f6dad36c6"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Game/GameRoom_Atlas/ImgBg_MapSmall.asset",
+      "previous_sha256": "d19eccfad4858e7474ec333e322813b5031588ca21c4d765ffbbe5260bd2d100",
+      "sha256": "4794c239c71dae7f6a3ee221606d8f9a72351f75f7db16e61c8b0063cfa22426",
+      "meta_sha256": "a4344e0875ae73fcfab7579443c81eca749b939f704b6b61a1cb0c4672ad8247"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Game/GameRoom_Atlas/ImgBg_MapSmall1.asset",
+      "previous_sha256": "a6fe3d4ab48e20ec39adbdb2b39a554062b40e1fecbd63a806653db81d25390d",
+      "sha256": "03dfd1ad3745552aa2b7f7f4a0311a971c86aef57473c1671531de7d5fe17126",
+      "meta_sha256": "72e40d1fd2e45c5461f06126ea8e48bc495e91b007ec588e66ba4030e43b7d05"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/GameMatch/GameMatch_Atlas/ImgOffline.asset",
+      "previous_sha256": "74010194c494b03ce8fffc2a7f643ad3d7a0467482fec2d359bb5e39a76d9051",
+      "sha256": "7417e3eb687db63f00a2f7284b1a852a76273b73cece732833b8a87a9900c333",
+      "meta_sha256": "882400be7b9f72712bd907fb120d43597a85835aa0834a7fa51febebabb453d0"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/GameMatch/GameMatch_Atlas/BgImgMatch_Note.asset",
+      "previous_sha256": "b9bacdafe06f27e9203f24bf61f9d74ad9721e9402ff826a5e9f079869a7e847",
+      "sha256": "a8632946ca09be33067eff891e06a4d7bea6436f7e121513e4ea5e4e97881aa6",
+      "meta_sha256": "bf72d7be23d243a887e91bca5a4e874af79b3859e5b31974a472a92e07dcc6c0"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/NPCFavor/NPCFavor_Atlas/ImgBg_NPCLove1.asset",
+      "previous_sha256": "089b3b8c2ebfa71d08df0182f7ce6c5b84f8ca92a2d83f323215c0f0fa17915b",
+      "sha256": "9a4b476dd9f3e489df6604a81f80f12b4b7e0f5530745c6f562b241f32c7abcf",
+      "meta_sha256": "be8864dd7ac8534fafe934022f050cbfb7f15de81f5e65d882550de185dfb650"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/NPCFavor/NPCFavor_Atlas/ImgBg_NPCLove.asset",
+      "previous_sha256": "42c9749256b7144a041b3940f5e77c52003c445c49c4be2bec1efdc8aad73ab3",
+      "sha256": "6c6cd0b802b862a4f6b518c806990f8c8ca0d54a3a8b4064c0ca62be85fdbf67",
+      "meta_sha256": "1af28a158beacb0991608fd19e467c02cf3d6441d1024d9a6f57e3a1d2e7b4a2"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/NPCFavor/NPCFavor_Atlas/ImgBg_NPCLoveMax.asset",
+      "previous_sha256": "d954d6ef2fbc275ec37ba843d9dcfcd67aae7a444edca0793706d255f9efe865",
+      "sha256": "62c45bddb8ee74ee6895aadadbbfc15ae013055abb2645ae85e736c8e8a60934",
+      "meta_sha256": "a3ab9a341e63d804bbbbeef6acad95ba87ba307c6e812843c0a548cbdc8508be"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Store/Store_Atlas/ImgStore_Sellout.asset",
+      "previous_sha256": "125e3768eac878aa1fc7aed0b1f91e41a9e8bc61955ed85a7e0251bae4564915",
+      "sha256": "a866bcc1e5fc5ff7892bce1b3b8dc13da771750ccf860da39f0c34d57efde7b1",
+      "meta_sha256": "3038b7cee983efad964d7c0544dfe8f85f218ef3a6b00b59cb2a6fddf8c28ec4"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Store/Store_Atlas/BtnStore.asset",
+      "previous_sha256": "ad6daedb4cbbfe697dbbb368d673536ec9653e221a27be24b00755b0faca27c2",
+      "sha256": "1e6b667b8325d42f3326dc3ab618fe4318e5dc6fcdbeae88f89ced3554732a38",
+      "meta_sha256": "d9578ec288d6533f94aa947baa83214974e9536fc156fc43b35baa86119056ef"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Store/Store_Atlas/ImgDiscount.asset",
+      "previous_sha256": "024b06fb590e145affe1f7d2eb27be64a9f062925dd28bcf7c5a2889c3e1d0dc",
+      "sha256": "49de80a5423b0d5d68a368d6ae4e037180cdf564c79729e81d24d27ac4d97d44",
+      "meta_sha256": "40819f2e10107b97a2ff79be2cdeb78f52489841a879094610b802f3cb91790a"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Store/Store_Atlas/ImgBg_Store.asset",
+      "previous_sha256": "9dd7b9c3404a1d89fe1aad6ccba8bbac55fa042673f23f8f82401f83c6cbeb1b",
+      "sha256": "e05022b8b91a29db14c546b5b24407d1882a108b63a4a1d570925c14668f4e2b",
+      "meta_sha256": "64d92169e5fdc49447592517a6c4249a2fc87b59fcb172a68495e626f29a90f0"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Task/Task_Atlas/ImgNPCUpgrade.asset",
+      "previous_sha256": "f6f2e69f055f78b03e173869d161bd2ffd62406ce86318e08b3145839a60e683",
+      "sha256": "699d57a2814aa3261196f495745b50a3db4b6b100d766eafdf2581302c701f35",
+      "meta_sha256": "46ddd7914759af139922f399c0a72fe4d5a8d62a168295f251282b7c9d61b241"
+    }
+  ],
+  "sprites": [
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/BgChallengeWindow.asset",
+      "previous_sha256": "b68387feb808c0bd8f19a410ae6c45d62bb20e4a91c9b97f1315122547eccbd3",
+      "sha256": "364b4587570965e796481aaba4f3e7e984adeaa8a6edb6d296ac3e1629bb4434",
+      "meta_sha256": "cc9f97700a519893a2840591c3a22f4c695bdb88ab85118ae4b4f712cab0e28c",
+      "guid": "43c96d96c84549b4e930278f2716cc99",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_arena.bundle",
+        "bundle_hash": "8a3ef76f583bf1215f01c458c4dae4d9",
+        "path_id": "-8865020787988030361",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/8a3ef76f583bf1215f01c458c4dae4d9.bundle",
+        "raw_size": 1212165,
+        "raw_sha256": "c4708a6c866d55b22e259c040206ade6436b0d19151c05ddf04b5fa234f42b4a"
+      },
+      "object_sha256": "1a8ec07b92509c5742a65b2e57ebbe545a8e1050bc949022cc915009f0eeb44e",
+      "render_key": "0ca6c4fd200014344ac368c43695164f",
+      "local_file_id": 21300000,
+      "historical": [
+        {
+          "receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+          "pointer": "/outputs/426/sha256",
+          "sha256": "b68387feb808c0bd8f19a410ae6c45d62bb20e4a91c9b97f1315122547eccbd3"
+        }
+      ],
+      "validation_required": false,
+      "format": "Identical Sprite serialization and native vertex attribute layout; direct replacement",
+      "texture": "CAB-2f6d1ab1ddc770854826f9c73bad25e8:-1044679226053543407",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_arena.bundle",
+          "bundle_hash": "8a3ef76f583bf1215f01c458c4dae4d9",
+          "path_id": "-5960510478731888111",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/8a3ef76f583bf1215f01c458c4dae4d9.bundle",
+          "raw_size": 1212165,
+          "raw_sha256": "c4708a6c866d55b22e259c040206ade6436b0d19151c05ddf04b5fa234f42b4a"
+        },
+        "object_sha256": "10d89dda9340258688efc26c40842c0d2fb49d0d6e280509d9f14d785aa1dfcc"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/ImgBgTopAward.asset",
+      "previous_sha256": "6335ef04989d7d65dcb288328ae04d25188f736b686256557c145558e470b042",
+      "sha256": "b4f2536738676b36947ae37b7b93213d79ecd72557a97ec8d7c0920427a27d76",
+      "meta_sha256": "70e5cff37b70607d09aefb3209830b2f4fb4b4ff2af96f5378f49bf4d0a8b5d0",
+      "guid": "80cdd0acc96fa1f4badf33b1690dcfaf",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_arena.bundle",
+        "bundle_hash": "8a3ef76f583bf1215f01c458c4dae4d9",
+        "path_id": "-7774705967991947822",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/8a3ef76f583bf1215f01c458c4dae4d9.bundle",
+        "raw_size": 1212165,
+        "raw_sha256": "c4708a6c866d55b22e259c040206ade6436b0d19151c05ddf04b5fa234f42b4a"
+      },
+      "object_sha256": "9e0ef9d1c440938a7c3f16c2527a4469ede16f3b919661c14b262c22c74bd9ef",
+      "render_key": "a75db755c81c82342a25286787331b11",
+      "local_file_id": 21300000,
+      "historical": [
+        {
+          "receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+          "pointer": "/outputs/441/sha256",
+          "sha256": "6335ef04989d7d65dcb288328ae04d25188f736b686256557c145558e470b042"
+        }
+      ],
+      "validation_required": false,
+      "format": "Identical Sprite serialization and native vertex attribute layout; direct replacement",
+      "texture": "CAB-2f6d1ab1ddc770854826f9c73bad25e8:-1044679226053543407",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_arena.bundle",
+          "bundle_hash": "8a3ef76f583bf1215f01c458c4dae4d9",
+          "path_id": "-5960510478731888111",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/8a3ef76f583bf1215f01c458c4dae4d9.bundle",
+          "raw_size": 1212165,
+          "raw_sha256": "c4708a6c866d55b22e259c040206ade6436b0d19151c05ddf04b5fa234f42b4a"
+        },
+        "object_sha256": "10d89dda9340258688efc26c40842c0d2fb49d0d6e280509d9f14d785aa1dfcc"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/IconBattle_Def.asset",
+      "previous_sha256": "ea6a1c95a4e802c9f3321a38e39b9fb1130467638a94683ab51d8e89766268d2",
+      "sha256": "f5d010a289c16e5218b6e60e27fdbaa058e59797c041b62577bc56f46c040dc8",
+      "meta_sha256": "b6e29f52acc78db4c7fe33d1aebc72373e7ca522735d48e1221933bdc84b9df8",
+      "guid": "4c00eb876d8a26d469a8affbb6af56df",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_arena.bundle",
+        "bundle_hash": "8a3ef76f583bf1215f01c458c4dae4d9",
+        "path_id": "-5963468401178187340",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/8a3ef76f583bf1215f01c458c4dae4d9.bundle",
+        "raw_size": 1212165,
+        "raw_sha256": "c4708a6c866d55b22e259c040206ade6436b0d19151c05ddf04b5fa234f42b4a"
+      },
+      "object_sha256": "8aa1b1546dd9c1afe3a1a328a8bd196ef64da542bf91110e92d7c2a517a6ad00",
+      "render_key": "6c94cfe79067cab49bee07a527ba4503",
+      "local_file_id": 21300000,
+      "historical": [
+        {
+          "receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+          "pointer": "/outputs/435/sha256",
+          "sha256": "ea6a1c95a4e802c9f3321a38e39b9fb1130467638a94683ab51d8e89766268d2"
+        }
+      ],
+      "validation_required": false,
+      "format": "Identical Sprite serialization and native vertex attribute layout; direct replacement",
+      "texture": "CAB-2f6d1ab1ddc770854826f9c73bad25e8:-1044679226053543407",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_arena.bundle",
+          "bundle_hash": "8a3ef76f583bf1215f01c458c4dae4d9",
+          "path_id": "-5960510478731888111",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/8a3ef76f583bf1215f01c458c4dae4d9.bundle",
+          "raw_size": 1212165,
+          "raw_sha256": "c4708a6c866d55b22e259c040206ade6436b0d19151c05ddf04b5fa234f42b4a"
+        },
+        "object_sha256": "10d89dda9340258688efc26c40842c0d2fb49d0d6e280509d9f14d785aa1dfcc"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/ImgBattle_Lose.asset",
+      "previous_sha256": "f9946543d7e0a5447066f509d155534a11df028312d68614bd99b7d5c6c85790",
+      "sha256": "44a5738031282c79887deb4282ddc24b5b25ccabda6c5082cdf7444913aa1f2d",
+      "meta_sha256": "685414c7ff917b504d42d10639e79386ecf6a0547fb0189d0752ffe43564406f",
+      "guid": "c10eb6461a4669745b7c69fa16a891b3",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_arena.bundle",
+        "bundle_hash": "8a3ef76f583bf1215f01c458c4dae4d9",
+        "path_id": "-3928756715708605602",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/8a3ef76f583bf1215f01c458c4dae4d9.bundle",
+        "raw_size": 1212165,
+        "raw_sha256": "c4708a6c866d55b22e259c040206ade6436b0d19151c05ddf04b5fa234f42b4a"
+      },
+      "object_sha256": "7393320fb1290a0ae99457b2daa3169ce1f9297d88a56bf5a56655d074a89bc9",
+      "render_key": "e9fd60bf437b11540b5a2e714d66b12b",
+      "local_file_id": 21300000,
+      "historical": [
+        {
+          "receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+          "pointer": "/outputs/439/sha256",
+          "sha256": "f9946543d7e0a5447066f509d155534a11df028312d68614bd99b7d5c6c85790"
+        }
+      ],
+      "validation_required": false,
+      "format": "Identical Sprite serialization and native vertex attribute layout; direct replacement",
+      "texture": "CAB-2f6d1ab1ddc770854826f9c73bad25e8:-1044679226053543407",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_arena.bundle",
+          "bundle_hash": "8a3ef76f583bf1215f01c458c4dae4d9",
+          "path_id": "-5960510478731888111",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/8a3ef76f583bf1215f01c458c4dae4d9.bundle",
+          "raw_size": 1212165,
+          "raw_sha256": "c4708a6c866d55b22e259c040206ade6436b0d19151c05ddf04b5fa234f42b4a"
+        },
+        "object_sha256": "10d89dda9340258688efc26c40842c0d2fb49d0d6e280509d9f14d785aa1dfcc"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/BgChoose.asset",
+      "previous_sha256": "abb2006958f980c12585deb7a74682edee6f69f47665048eadd2e0ea3bc39f93",
+      "sha256": "836d7c8d46d0a06a6ed193070f16301518626a7e21255ea3665f1541f1fb1b56",
+      "meta_sha256": "dfdeb534ec12d168e89c91de5a43de0170f1fce2fe01155182db21e6a63debcf",
+      "guid": "82206e7fdc6aac643aba145ae1cd2c1e",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_arena.bundle",
+        "bundle_hash": "8a3ef76f583bf1215f01c458c4dae4d9",
+        "path_id": "-3802628888233710330",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/8a3ef76f583bf1215f01c458c4dae4d9.bundle",
+        "raw_size": 1212165,
+        "raw_sha256": "c4708a6c866d55b22e259c040206ade6436b0d19151c05ddf04b5fa234f42b4a"
+      },
+      "object_sha256": "9e8264307682f94bd83066b4e60cf99892987d68f0c13520e1b24542b8984bd1",
+      "render_key": "5eb1843781032d44b93a9b145c15e00b",
+      "local_file_id": 21300000,
+      "historical": [
+        {
+          "receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+          "pointer": "/outputs/427/sha256",
+          "sha256": "abb2006958f980c12585deb7a74682edee6f69f47665048eadd2e0ea3bc39f93"
+        }
+      ],
+      "validation_required": false,
+      "format": "Identical Sprite serialization and native vertex attribute layout; direct replacement",
+      "texture": "CAB-2f6d1ab1ddc770854826f9c73bad25e8:-1044679226053543407",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_arena.bundle",
+          "bundle_hash": "8a3ef76f583bf1215f01c458c4dae4d9",
+          "path_id": "-5960510478731888111",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/8a3ef76f583bf1215f01c458c4dae4d9.bundle",
+          "raw_size": 1212165,
+          "raw_sha256": "c4708a6c866d55b22e259c040206ade6436b0d19151c05ddf04b5fa234f42b4a"
+        },
+        "object_sha256": "10d89dda9340258688efc26c40842c0d2fb49d0d6e280509d9f14d785aa1dfcc"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/BgArenaSeason.asset",
+      "previous_sha256": "75a90f582f2aa1d47a7cf4fda734101f0cf8c87dc0df51c2803d010b0baaa3b0",
+      "sha256": "711e79a7851e99ab0beddbb06c9ba62eef711aed8522635285ce66bede5b641e",
+      "meta_sha256": "aafca55399e5f31659c0945c4b40501c9fb0c6ae5e35ad83137b4fef5abf1089",
+      "guid": "79b9d572cb3c7304c8b63b70cbe5d643",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_arena.bundle",
+        "bundle_hash": "8a3ef76f583bf1215f01c458c4dae4d9",
+        "path_id": "-2152650130270574056",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/8a3ef76f583bf1215f01c458c4dae4d9.bundle",
+        "raw_size": 1212165,
+        "raw_sha256": "c4708a6c866d55b22e259c040206ade6436b0d19151c05ddf04b5fa234f42b4a"
+      },
+      "object_sha256": "0eaf5d947a7e5d792e08ca63521f6e39eacbfc48266c352616b0f6edf5a0f070",
+      "render_key": "c13531bdd5d030f4ab9fbe8e6d6ba41d",
+      "local_file_id": 21300000,
+      "historical": [
+        {
+          "receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+          "pointer": "/outputs/425/sha256",
+          "sha256": "75a90f582f2aa1d47a7cf4fda734101f0cf8c87dc0df51c2803d010b0baaa3b0"
+        }
+      ],
+      "validation_required": false,
+      "format": "Identical Sprite serialization and native vertex attribute layout; direct replacement",
+      "texture": "CAB-2f6d1ab1ddc770854826f9c73bad25e8:-1044679226053543407",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_arena.bundle",
+          "bundle_hash": "8a3ef76f583bf1215f01c458c4dae4d9",
+          "path_id": "-5960510478731888111",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/8a3ef76f583bf1215f01c458c4dae4d9.bundle",
+          "raw_size": 1212165,
+          "raw_sha256": "c4708a6c866d55b22e259c040206ade6436b0d19151c05ddf04b5fa234f42b4a"
+        },
+        "object_sha256": "10d89dda9340258688efc26c40842c0d2fb49d0d6e280509d9f14d785aa1dfcc"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/ImgRankingStar.asset",
+      "previous_sha256": "8caccea910b584d888605fddde61937317d36802754dc82cdd0720ec80b827b4",
+      "sha256": "2c5ebf14d09c3843f6379769350ce85d21ea0a78f312d7c9ecb4a0b7180f6775",
+      "meta_sha256": "2ac6099534f71053e06f9841876f881b35fa6c276f6dea6e9ba6676f34e7d9eb",
+      "guid": "bf7c3aaeefda4b94eaaf9115781756ba",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_arena.bundle",
+        "bundle_hash": "8a3ef76f583bf1215f01c458c4dae4d9",
+        "path_id": "-1533523822682331635",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/8a3ef76f583bf1215f01c458c4dae4d9.bundle",
+        "raw_size": 1212165,
+        "raw_sha256": "c4708a6c866d55b22e259c040206ade6436b0d19151c05ddf04b5fa234f42b4a"
+      },
+      "object_sha256": "f5120074923e42e8fe878f72584280dc3c1b2719167f598b7853347e37d5f710",
+      "render_key": "7899049d3109a2c4d9f3098563b49fa7",
+      "local_file_id": 21300000,
+      "historical": [
+        {
+          "receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+          "pointer": "/outputs/449/sha256",
+          "sha256": "8caccea910b584d888605fddde61937317d36802754dc82cdd0720ec80b827b4"
+        }
+      ],
+      "validation_required": false,
+      "format": "Identical Sprite serialization and native vertex attribute layout; direct replacement",
+      "texture": "CAB-2f6d1ab1ddc770854826f9c73bad25e8:-1044679226053543407",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_arena.bundle",
+          "bundle_hash": "8a3ef76f583bf1215f01c458c4dae4d9",
+          "path_id": "-5960510478731888111",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/8a3ef76f583bf1215f01c458c4dae4d9.bundle",
+          "raw_size": 1212165,
+          "raw_sha256": "c4708a6c866d55b22e259c040206ade6436b0d19151c05ddf04b5fa234f42b4a"
+        },
+        "object_sha256": "10d89dda9340258688efc26c40842c0d2fb49d0d6e280509d9f14d785aa1dfcc"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/ImgPlayerArena.asset",
+      "previous_sha256": "00d2ba0a7ce04b9811852a9a9e580d4f05dba81c142aa4a48785c5de51c61c15",
+      "sha256": "40e1aa5d2f8cec62cea2ef096e98dc0ad77cd8a941c1549050c6de9a6eb0c2d8",
+      "meta_sha256": "172a4b54ccc65a578075cd2c3aaed96871d79d812f52a80a4698b54e899ba48f",
+      "guid": "3398aa3bfdb33394aafe6f600ecf92d3",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_arena.bundle",
+        "bundle_hash": "8a3ef76f583bf1215f01c458c4dae4d9",
+        "path_id": "1870913508521521376",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/8a3ef76f583bf1215f01c458c4dae4d9.bundle",
+        "raw_size": 1212165,
+        "raw_sha256": "c4708a6c866d55b22e259c040206ade6436b0d19151c05ddf04b5fa234f42b4a"
+      },
+      "object_sha256": "433885168c5a7ea2bb9dc752ddd8836a380d2a93c467cf842a12d387967f8d37",
+      "render_key": "1135c443ea735d44d8df9b3b16970ab7",
+      "local_file_id": 21300000,
+      "historical": [
+        {
+          "receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+          "pointer": "/outputs/448/sha256",
+          "sha256": "00d2ba0a7ce04b9811852a9a9e580d4f05dba81c142aa4a48785c5de51c61c15"
+        }
+      ],
+      "validation_required": false,
+      "format": "Identical Sprite serialization and native vertex attribute layout; direct replacement",
+      "texture": "CAB-2f6d1ab1ddc770854826f9c73bad25e8:-1044679226053543407",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_arena.bundle",
+          "bundle_hash": "8a3ef76f583bf1215f01c458c4dae4d9",
+          "path_id": "-5960510478731888111",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/8a3ef76f583bf1215f01c458c4dae4d9.bundle",
+          "raw_size": 1212165,
+          "raw_sha256": "c4708a6c866d55b22e259c040206ade6436b0d19151c05ddf04b5fa234f42b4a"
+        },
+        "object_sha256": "10d89dda9340258688efc26c40842c0d2fb49d0d6e280509d9f14d785aa1dfcc"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/ImgBgArena_Pet.asset",
+      "previous_sha256": "ec20f0f129892caa42ff966f2d9baa610646bd912b2296dc1e5ae9c4714487fb",
+      "sha256": "e9922f924e9f1d1e54313d690163c158a0b425928de6991b3e41013e1853f855",
+      "meta_sha256": "acff5032aa4171fa60cb048fa5e8076fea842c7df155317dc838e4c5362eec0e",
+      "guid": "198c712a81f5df440998671551e37bf9",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_arena.bundle",
+        "bundle_hash": "8a3ef76f583bf1215f01c458c4dae4d9",
+        "path_id": "2771489210724662603",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/8a3ef76f583bf1215f01c458c4dae4d9.bundle",
+        "raw_size": 1212165,
+        "raw_sha256": "c4708a6c866d55b22e259c040206ade6436b0d19151c05ddf04b5fa234f42b4a"
+      },
+      "object_sha256": "01b918a866b4e349345c500a0b7e6651230f43e96d9c29c8123ab50d47d8e04e",
+      "render_key": "0e5fa2c5b9514f74ea015a3a3cd932e4",
+      "local_file_id": 21300000,
+      "historical": [
+        {
+          "receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+          "pointer": "/outputs/440/sha256",
+          "sha256": "ec20f0f129892caa42ff966f2d9baa610646bd912b2296dc1e5ae9c4714487fb"
+        }
+      ],
+      "validation_required": false,
+      "format": "Identical Sprite serialization and native vertex attribute layout; direct replacement",
+      "texture": "CAB-2f6d1ab1ddc770854826f9c73bad25e8:-1044679226053543407",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_arena.bundle",
+          "bundle_hash": "8a3ef76f583bf1215f01c458c4dae4d9",
+          "path_id": "-5960510478731888111",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/8a3ef76f583bf1215f01c458c4dae4d9.bundle",
+          "raw_size": 1212165,
+          "raw_sha256": "c4708a6c866d55b22e259c040206ade6436b0d19151c05ddf04b5fa234f42b4a"
+        },
+        "object_sha256": "10d89dda9340258688efc26c40842c0d2fb49d0d6e280509d9f14d785aa1dfcc"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/ImgLineArena.asset",
+      "previous_sha256": "60026ea6dd0fa1c9245f5c11100f0d1898f52ada8fd82b8ba46fa08f3029ea54",
+      "sha256": "52d19b77316c380a3a126ef2dd90b20e5ec4b6236667d767a0cd3fa4ea7ae1e3",
+      "meta_sha256": "3242e44a1ceb047354a454c4521ea7e96b14ec266737bea69806938e833f0c07",
+      "guid": "09c50479114d3ba4aa4e395d2d6a72a1",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_arena.bundle",
+        "bundle_hash": "8a3ef76f583bf1215f01c458c4dae4d9",
+        "path_id": "7343302675238119710",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/8a3ef76f583bf1215f01c458c4dae4d9.bundle",
+        "raw_size": 1212165,
+        "raw_sha256": "c4708a6c866d55b22e259c040206ade6436b0d19151c05ddf04b5fa234f42b4a"
+      },
+      "object_sha256": "1f30eda62893b234c06e6fb61fd307a3b5b201a4ff1ed9fa82d15d877e3df2ee",
+      "render_key": "eb2547bbb2ac4fa42af27b0e5c3fb462",
+      "local_file_id": 21300000,
+      "historical": [
+        {
+          "receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+          "pointer": "/outputs/447/sha256",
+          "sha256": "60026ea6dd0fa1c9245f5c11100f0d1898f52ada8fd82b8ba46fa08f3029ea54"
+        }
+      ],
+      "validation_required": false,
+      "format": "Identical Sprite serialization and native vertex attribute layout; direct replacement",
+      "texture": "CAB-2f6d1ab1ddc770854826f9c73bad25e8:-1044679226053543407",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_arena.bundle",
+          "bundle_hash": "8a3ef76f583bf1215f01c458c4dae4d9",
+          "path_id": "-5960510478731888111",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/8a3ef76f583bf1215f01c458c4dae4d9.bundle",
+          "raw_size": 1212165,
+          "raw_sha256": "c4708a6c866d55b22e259c040206ade6436b0d19151c05ddf04b5fa234f42b4a"
+        },
+        "object_sha256": "10d89dda9340258688efc26c40842c0d2fb49d0d6e280509d9f14d785aa1dfcc"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/ImgFightArena_Lose.asset",
+      "previous_sha256": "01c403752213692ddebeed6abb65edd9eac440ac5fae705f8adb8dc3a2e5f433",
+      "sha256": "187cb37054bb18a9b38f41613906d811ffecaa26678c08f11ab1128c431159b2",
+      "meta_sha256": "ea479980a1a4e6f53e9868fa80732bb218813e3d7f6db760cacaaeb7af7370a7",
+      "guid": "99ab6ffcdfce8ff4cbbcf39ee794ccc0",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_arena.bundle",
+        "bundle_hash": "8a3ef76f583bf1215f01c458c4dae4d9",
+        "path_id": "8025921077882941207",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/8a3ef76f583bf1215f01c458c4dae4d9.bundle",
+        "raw_size": 1212165,
+        "raw_sha256": "c4708a6c866d55b22e259c040206ade6436b0d19151c05ddf04b5fa234f42b4a"
+      },
+      "object_sha256": "e90caf88fe441d7a8eedb1ed3c84847682d2c037e47b39ef0525720a4b34ad2a",
+      "render_key": "6cb5b297034fc3b488075b9523741d10",
+      "local_file_id": 21300000,
+      "historical": [
+        {
+          "receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+          "pointer": "/outputs/442/sha256",
+          "sha256": "01c403752213692ddebeed6abb65edd9eac440ac5fae705f8adb8dc3a2e5f433"
+        }
+      ],
+      "validation_required": false,
+      "format": "Identical Sprite serialization and native vertex attribute layout; direct replacement",
+      "texture": "CAB-2f6d1ab1ddc770854826f9c73bad25e8:-1044679226053543407",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_arena.bundle",
+          "bundle_hash": "8a3ef76f583bf1215f01c458c4dae4d9",
+          "path_id": "-5960510478731888111",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/8a3ef76f583bf1215f01c458c4dae4d9.bundle",
+          "raw_size": 1212165,
+          "raw_sha256": "c4708a6c866d55b22e259c040206ade6436b0d19151c05ddf04b5fa234f42b4a"
+        },
+        "object_sha256": "10d89dda9340258688efc26c40842c0d2fb49d0d6e280509d9f14d785aa1dfcc"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Arena/Arena_Atlas/ImgFightArena_Win.asset",
+      "previous_sha256": "2a2a63959356c0a48014a3f2053ee099f78b61fdb2d25ab900a0d9185b2189da",
+      "sha256": "8d97eb16ff50b8c374591372960d7358c0c12a84d481dfe1c94f021573d66139",
+      "meta_sha256": "c2c37fafbd49eeee04c068b15f584ade886bcbc92036c4fc8cae1c5924c199d1",
+      "guid": "46aaf282d1e4a7e4794bde322b28ad02",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_arena.bundle",
+        "bundle_hash": "8a3ef76f583bf1215f01c458c4dae4d9",
+        "path_id": "8991169932905089862",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/8a3ef76f583bf1215f01c458c4dae4d9.bundle",
+        "raw_size": 1212165,
+        "raw_sha256": "c4708a6c866d55b22e259c040206ade6436b0d19151c05ddf04b5fa234f42b4a"
+      },
+      "object_sha256": "d7ad002190699999b34609bdfdc1e9f7965382488c918576b1c423da0e11cf37",
+      "render_key": "f4d5aff2a7476bd4a8ad6a020b77583b",
+      "local_file_id": 21300000,
+      "historical": [
+        {
+          "receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+          "pointer": "/outputs/443/sha256",
+          "sha256": "2a2a63959356c0a48014a3f2053ee099f78b61fdb2d25ab900a0d9185b2189da"
+        }
+      ],
+      "validation_required": false,
+      "format": "Identical Sprite serialization and native vertex attribute layout; direct replacement",
+      "texture": "CAB-2f6d1ab1ddc770854826f9c73bad25e8:-1044679226053543407",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_arena.bundle",
+          "bundle_hash": "8a3ef76f583bf1215f01c458c4dae4d9",
+          "path_id": "-5960510478731888111",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/8a3ef76f583bf1215f01c458c4dae4d9.bundle",
+          "raw_size": 1212165,
+          "raw_sha256": "c4708a6c866d55b22e259c040206ade6436b0d19151c05ddf04b5fa234f42b4a"
+        },
+        "object_sha256": "10d89dda9340258688efc26c40842c0d2fb49d0d6e280509d9f14d785aa1dfcc"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/BG/BG_Atlas/ImgBg_PopUpsTitle_0.asset",
+      "previous_sha256": "87339f8d8bf039b1a13255b3efbba8264e7a3abd49503085360d58996fe619fe",
+      "sha256": "045042f3baa72d7ef913cee366e1e505f4e21ee0b67840c8a330310b0ec00df7",
+      "meta_sha256": "4a4987792d2e7bfb2bd015df89ac972c8c58c0668c21286a52b264a5c94879d3",
+      "guid": "90b96337ec48c86439ac253e5025e51a",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_bg.bundle",
+        "bundle_hash": "ebf075c3c199d188f64fd2efe7542c32",
+        "path_id": "2517012644294285091",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/ebf075c3c199d188f64fd2efe7542c32.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 4472053,
+        "bundle_sha256": "8ab1ec50196715cdd52ea05e87c9bab1aee6129ca152ed163c4105aed0793e81"
+      },
+      "object_sha256": "73eb1bc615a8c7636700fc84ed53e5cc32b012a09d450a37f9b212bf9bf33677",
+      "render_key": "f617b72b99f17154bac84cd0f73b7899",
+      "local_file_id": 21300000,
+      "historical": [
+        {
+          "receipt": "assets/reference/dungeon-ui/884_156692/daily-dungeon-result-ui-source-manifest.json",
+          "pointer": "/outputs/360/sha256",
+          "sha256": "87339f8d8bf039b1a13255b3efbba8264e7a3abd49503085360d58996fe619fe"
+        },
+        {
+          "receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+          "pointer": "/outputs/459/sha256",
+          "sha256": "87339f8d8bf039b1a13255b3efbba8264e7a3abd49503085360d58996fe619fe"
+        },
+        {
+          "receipt": "assets/reference/npc-adventure-ui/884_156692/source-manifest.json",
+          "pointer": "/outputs/8/sha256",
+          "sha256": "87339f8d8bf039b1a13255b3efbba8264e7a3abd49503085360d58996fe619fe"
+        }
+      ],
+      "validation_required": false,
+      "format": "Identical Sprite serialization and native vertex attribute layout; direct replacement",
+      "texture": "CAB-919f7bfeb57d2ef24dceebf11e1b4624:-7905913111627402023",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_bg.bundle",
+          "bundle_hash": "ebf075c3c199d188f64fd2efe7542c32",
+          "path_id": "-8915195432347274023",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/ebf075c3c199d188f64fd2efe7542c32.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 4472053,
+          "bundle_sha256": "8ab1ec50196715cdd52ea05e87c9bab1aee6129ca152ed163c4105aed0793e81"
+        },
+        "object_sha256": "6bc0fbdd2380774d73e0567f055f2178c3e84b50d59500cca99e1d6faa483c8b"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Game/GameRoom_Atlas/ImgTab.asset",
+      "previous_sha256": "4973521e58561c8159e39f4432f0d4ecfde7684346ed96bc903b85bd305c3653",
+      "sha256": "c27aeef85149e44066e4fecb3eae2d7136b72729e6b44e61c6495f2b34fdd5ce",
+      "meta_sha256": "c0ce406b2377616b86efb1da7b4d404feca13fbee34e88cdbdabc97c72fc98f5",
+      "guid": "8ceb3482feb6cd34784effb23eb98547",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_game.bundle",
+        "bundle_hash": "bff6cee5399419c3e7b7cdd5d1d7d051",
+        "path_id": "-9189885836625047234",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/bff6cee5399419c3e7b7cdd5d1d7d051.bundle",
+        "raw_size": 589349,
+        "raw_sha256": "421595d6414dbee3c736583a0ab27c2741edf3893334b4b7769a0b245c1ec625"
+      },
+      "object_sha256": "52018ceb7026e6c9981ce3d1a8f6068877b6bb98969e9ee85752857317ddaf4d",
+      "render_key": "6ca7f522492dece4f989fcb5c90ddf88",
+      "local_file_id": 21300000,
+      "historical": [
+        {
+          "receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+          "pointer": "/outputs/591/sha256",
+          "sha256": "4973521e58561c8159e39f4432f0d4ecfde7684346ed96bc903b85bd305c3653"
+        }
+      ],
+      "validation_required": false,
+      "format": "Identical Sprite serialization and native vertex attribute layout; direct replacement",
+      "texture": "CAB-1c39c726b931a96a738348bad4b8625f:-2325065383948627135",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_game.bundle",
+          "bundle_hash": "bff6cee5399419c3e7b7cdd5d1d7d051",
+          "path_id": "3785010174880731969",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/bff6cee5399419c3e7b7cdd5d1d7d051.bundle",
+          "raw_size": 589349,
+          "raw_sha256": "421595d6414dbee3c736583a0ab27c2741edf3893334b4b7769a0b245c1ec625"
+        },
+        "object_sha256": "47dd620619a3d2f739c60fd35303a2a9aab368edb653fe2b1c4dbca8b135646c"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Game/GameRoom_Atlas/IconBattle_Dot.asset",
+      "previous_sha256": "edb501f2d35aa719bde071f110ebff4b9650f633626b4725207a4bfed6d322b7",
+      "sha256": "0ddb333428f6bc00aaf80dab13727916ade936e86090455caad44b85a0b990c7",
+      "meta_sha256": "13e4be0755683d3dd9fdc160e8995b0486fefaabbcd75603563efb54ece31216",
+      "guid": "56a966d93bfa21143add357c3ead32b2",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_game.bundle",
+        "bundle_hash": "bff6cee5399419c3e7b7cdd5d1d7d051",
+        "path_id": "-4763277196173541957",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/bff6cee5399419c3e7b7cdd5d1d7d051.bundle",
+        "raw_size": 589349,
+        "raw_sha256": "421595d6414dbee3c736583a0ab27c2741edf3893334b4b7769a0b245c1ec625"
+      },
+      "object_sha256": "6eed3a62e15713e87ac82d5285ba83aa49b3e5ac2d2085d840ef9c5d13ee8476",
+      "render_key": "16d960965ffb8e140927bc77abebe884",
+      "local_file_id": 21300000,
+      "historical": [
+        {
+          "receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+          "pointer": "/outputs/577/sha256",
+          "sha256": "edb501f2d35aa719bde071f110ebff4b9650f633626b4725207a4bfed6d322b7"
+        }
+      ],
+      "validation_required": false,
+      "format": "Identical Sprite serialization and native vertex attribute layout; direct replacement",
+      "texture": "CAB-1c39c726b931a96a738348bad4b8625f:-2325065383948627135",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_game.bundle",
+          "bundle_hash": "bff6cee5399419c3e7b7cdd5d1d7d051",
+          "path_id": "3785010174880731969",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/bff6cee5399419c3e7b7cdd5d1d7d051.bundle",
+          "raw_size": 589349,
+          "raw_sha256": "421595d6414dbee3c736583a0ab27c2741edf3893334b4b7769a0b245c1ec625"
+        },
+        "object_sha256": "47dd620619a3d2f739c60fd35303a2a9aab368edb653fe2b1c4dbca8b135646c"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Game/GameRoom_Atlas/IconBattle_Buff.asset",
+      "previous_sha256": "a6952cc3c661fd6ca5b2337e90cada625ba3c4d92801252773591a3d0253d78d",
+      "sha256": "361c732b354fd82e81020914c9c4fb878de2ba58e908f4c58f0b91599b9d036f",
+      "meta_sha256": "c3ba8deeff2142baa47715a8c23e5484d35109e85d480e71ae6d15898dc2e0b7",
+      "guid": "4097cc57e531ec44ca094283c236868b",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_game.bundle",
+        "bundle_hash": "bff6cee5399419c3e7b7cdd5d1d7d051",
+        "path_id": "942684953239758770",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/bff6cee5399419c3e7b7cdd5d1d7d051.bundle",
+        "raw_size": 589349,
+        "raw_sha256": "421595d6414dbee3c736583a0ab27c2741edf3893334b4b7769a0b245c1ec625"
+      },
+      "object_sha256": "13d9e0e6d8d4010783c84b0f186a5022b8192890b03d3a5294d65a3493be833f",
+      "render_key": "8a9c003a00094b845bea09c185e3d7f5",
+      "local_file_id": 21300000,
+      "historical": [
+        {
+          "receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+          "pointer": "/outputs/576/sha256",
+          "sha256": "a6952cc3c661fd6ca5b2337e90cada625ba3c4d92801252773591a3d0253d78d"
+        }
+      ],
+      "validation_required": false,
+      "format": "Identical Sprite serialization and native vertex attribute layout; direct replacement",
+      "texture": "CAB-1c39c726b931a96a738348bad4b8625f:-2325065383948627135",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_game.bundle",
+          "bundle_hash": "bff6cee5399419c3e7b7cdd5d1d7d051",
+          "path_id": "3785010174880731969",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/bff6cee5399419c3e7b7cdd5d1d7d051.bundle",
+          "raw_size": 589349,
+          "raw_sha256": "421595d6414dbee3c736583a0ab27c2741edf3893334b4b7769a0b245c1ec625"
+        },
+        "object_sha256": "47dd620619a3d2f739c60fd35303a2a9aab368edb653fe2b1c4dbca8b135646c"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Game/GameRoom_Atlas/ImgSub_R1.asset",
+      "previous_sha256": "89d32da608a6d1dac7f6cf66f38307298cd8364072ee48d51ad11b55e1e3b971",
+      "sha256": "79e48ef56712a702cb3f9cd29c9e5eaf8b09faefa467ca63a3cdf1acb88a2d8e",
+      "meta_sha256": "d080e6615a952b903a1a19202f0590ffff81c066ae9b65a3c0fb20eed4b39847",
+      "guid": "944f0fee55f966f48adaa3c535739838",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_game.bundle",
+        "bundle_hash": "bff6cee5399419c3e7b7cdd5d1d7d051",
+        "path_id": "1623633988555122566",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/bff6cee5399419c3e7b7cdd5d1d7d051.bundle",
+        "raw_size": 589349,
+        "raw_sha256": "421595d6414dbee3c736583a0ab27c2741edf3893334b4b7769a0b245c1ec625"
+      },
+      "object_sha256": "c8ab52660fe3bc2b70e8994a801020e03faca089750547c88305b0a3c1736b96",
+      "render_key": "57d8b60a94642cd41b4c6823bf5ba6c8",
+      "local_file_id": 21300000,
+      "historical": [
+        {
+          "receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+          "pointer": "/outputs/590/sha256",
+          "sha256": "89d32da608a6d1dac7f6cf66f38307298cd8364072ee48d51ad11b55e1e3b971"
+        }
+      ],
+      "validation_required": false,
+      "format": "Identical Sprite serialization and native vertex attribute layout; direct replacement",
+      "texture": "CAB-1c39c726b931a96a738348bad4b8625f:-2325065383948627135",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_game.bundle",
+          "bundle_hash": "bff6cee5399419c3e7b7cdd5d1d7d051",
+          "path_id": "3785010174880731969",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/bff6cee5399419c3e7b7cdd5d1d7d051.bundle",
+          "raw_size": 589349,
+          "raw_sha256": "421595d6414dbee3c736583a0ab27c2741edf3893334b4b7769a0b245c1ec625"
+        },
+        "object_sha256": "47dd620619a3d2f739c60fd35303a2a9aab368edb653fe2b1c4dbca8b135646c"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Game/GameRoom_Atlas/ImgBg_CombatValue.asset",
+      "previous_sha256": "47c8d725c35d9c6166be1ae0a7ccad0df6548f4dd14e2c931b43c198c98563ec",
+      "sha256": "c5bebee181bb21b33cbe0f47bc2a2b6fcb5bd398efdeb481b8ef96fa23b77ee6",
+      "meta_sha256": "6ac8760e8bca7ca93764ca417915a4352efe2516b61517d3800644f4b92eeac3",
+      "guid": "9cde376877c44c742b892369877a8b1d",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_game.bundle",
+        "bundle_hash": "bff6cee5399419c3e7b7cdd5d1d7d051",
+        "path_id": "3598464730567749642",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/bff6cee5399419c3e7b7cdd5d1d7d051.bundle",
+        "raw_size": 589349,
+        "raw_sha256": "421595d6414dbee3c736583a0ab27c2741edf3893334b4b7769a0b245c1ec625"
+      },
+      "object_sha256": "cb821fac328d30a7270461a201f907a9370c3b861551ab07fdf6508b39c3f969",
+      "render_key": "eabaac246d9b23147a3ecfe351de840e",
+      "local_file_id": 21300000,
+      "historical": [
+        {
+          "receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+          "pointer": "/outputs/582/sha256",
+          "sha256": "47c8d725c35d9c6166be1ae0a7ccad0df6548f4dd14e2c931b43c198c98563ec"
+        }
+      ],
+      "validation_required": false,
+      "format": "Identical Sprite serialization and native vertex attribute layout; direct replacement",
+      "texture": "CAB-1c39c726b931a96a738348bad4b8625f:-2325065383948627135",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_game.bundle",
+          "bundle_hash": "bff6cee5399419c3e7b7cdd5d1d7d051",
+          "path_id": "3785010174880731969",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/bff6cee5399419c3e7b7cdd5d1d7d051.bundle",
+          "raw_size": 589349,
+          "raw_sha256": "421595d6414dbee3c736583a0ab27c2741edf3893334b4b7769a0b245c1ec625"
+        },
+        "object_sha256": "47dd620619a3d2f739c60fd35303a2a9aab368edb653fe2b1c4dbca8b135646c"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Game/GameRoom_Atlas/ImgBg_Battle.asset",
+      "previous_sha256": "3ad0cf6cc396a252ac1f8c1c8cdc27e43cc25eed51ff606ef34f5aa09ff0be9b",
+      "sha256": "3b3b52f5942cacdac164d2cc582b80c799e4a19db87a42c6d8585a96a440f657",
+      "meta_sha256": "62644c67e7e44151a3c8edd47cf0d89a4a3e8618a5046a6e4603595bc084f503",
+      "guid": "8221a41d4bfaa3047877b7beab7aa8d7",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_game.bundle",
+        "bundle_hash": "bff6cee5399419c3e7b7cdd5d1d7d051",
+        "path_id": "6313316061186471889",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/bff6cee5399419c3e7b7cdd5d1d7d051.bundle",
+        "raw_size": 589349,
+        "raw_sha256": "421595d6414dbee3c736583a0ab27c2741edf3893334b4b7769a0b245c1ec625"
+      },
+      "object_sha256": "800184826e716139d7d1762095b2e3c407f6172d11bb258483513946f417cd2c",
+      "render_key": "4d876aaeff1aee84d861b8ed5e5800a5",
+      "local_file_id": 21300000,
+      "historical": [
+        {
+          "receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+          "pointer": "/outputs/581/sha256",
+          "sha256": "3ad0cf6cc396a252ac1f8c1c8cdc27e43cc25eed51ff606ef34f5aa09ff0be9b"
+        }
+      ],
+      "validation_required": false,
+      "format": "Identical Sprite serialization and native vertex attribute layout; direct replacement",
+      "texture": "CAB-1c39c726b931a96a738348bad4b8625f:-2325065383948627135",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_game.bundle",
+          "bundle_hash": "bff6cee5399419c3e7b7cdd5d1d7d051",
+          "path_id": "3785010174880731969",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/bff6cee5399419c3e7b7cdd5d1d7d051.bundle",
+          "raw_size": 589349,
+          "raw_sha256": "421595d6414dbee3c736583a0ab27c2741edf3893334b4b7769a0b245c1ec625"
+        },
+        "object_sha256": "47dd620619a3d2f739c60fd35303a2a9aab368edb653fe2b1c4dbca8b135646c"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Game/GameRoom_Atlas/IconBattle_Hps.asset",
+      "previous_sha256": "22f37dddef49e6dcb67f17b648679324e8c577a15c71ad9fbc21dea1fded42bb",
+      "sha256": "e3cbb18f5995420ad61ac806259520cdcf85192d1bc39ce709d3d3894a734ece",
+      "meta_sha256": "632e2e387f10dc89d52a79ecc184ef06f04b7e35843cbe0c6cefd20f6dad36c6",
+      "guid": "0224b8df1289a9c4a802f231903e1f83",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_game.bundle",
+        "bundle_hash": "bff6cee5399419c3e7b7cdd5d1d7d051",
+        "path_id": "6829368987019431908",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/bff6cee5399419c3e7b7cdd5d1d7d051.bundle",
+        "raw_size": 589349,
+        "raw_sha256": "421595d6414dbee3c736583a0ab27c2741edf3893334b4b7769a0b245c1ec625"
+      },
+      "object_sha256": "80064d71886ee595ecb02d0feebaf1a6e10fb398b9a022172b2c22a3939b7e2c",
+      "render_key": "bf70df95f448e7946a06982786bc0c16",
+      "local_file_id": 21300000,
+      "historical": [
+        {
+          "receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+          "pointer": "/outputs/578/sha256",
+          "sha256": "22f37dddef49e6dcb67f17b648679324e8c577a15c71ad9fbc21dea1fded42bb"
+        }
+      ],
+      "validation_required": false,
+      "format": "Identical Sprite serialization and native vertex attribute layout; direct replacement",
+      "texture": "CAB-1c39c726b931a96a738348bad4b8625f:-2325065383948627135",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_game.bundle",
+          "bundle_hash": "bff6cee5399419c3e7b7cdd5d1d7d051",
+          "path_id": "3785010174880731969",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/bff6cee5399419c3e7b7cdd5d1d7d051.bundle",
+          "raw_size": 589349,
+          "raw_sha256": "421595d6414dbee3c736583a0ab27c2741edf3893334b4b7769a0b245c1ec625"
+        },
+        "object_sha256": "47dd620619a3d2f739c60fd35303a2a9aab368edb653fe2b1c4dbca8b135646c"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Game/GameRoom_Atlas/ImgBg_MapSmall.asset",
+      "previous_sha256": "d19eccfad4858e7474ec333e322813b5031588ca21c4d765ffbbe5260bd2d100",
+      "sha256": "4794c239c71dae7f6a3ee221606d8f9a72351f75f7db16e61c8b0063cfa22426",
+      "meta_sha256": "a4344e0875ae73fcfab7579443c81eca749b939f704b6b61a1cb0c4672ad8247",
+      "guid": "ecbba2c12d68ba347b10796bdd796365",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_game.bundle",
+        "bundle_hash": "bff6cee5399419c3e7b7cdd5d1d7d051",
+        "path_id": "8546161304882781677",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/bff6cee5399419c3e7b7cdd5d1d7d051.bundle",
+        "raw_size": 589349,
+        "raw_sha256": "421595d6414dbee3c736583a0ab27c2741edf3893334b4b7769a0b245c1ec625"
+      },
+      "object_sha256": "daa007993885c2611e6f83360420aee18dd392339605eed4050c9949f4b2de87",
+      "render_key": "ebd2cfa23a3c00540b46f9458d6ad95d",
+      "local_file_id": 21300000,
+      "historical": [
+        {
+          "receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+          "pointer": "/outputs/583/sha256",
+          "sha256": "d19eccfad4858e7474ec333e322813b5031588ca21c4d765ffbbe5260bd2d100"
+        }
+      ],
+      "validation_required": false,
+      "format": "Identical Sprite serialization and native vertex attribute layout; direct replacement",
+      "texture": "CAB-1c39c726b931a96a738348bad4b8625f:-2325065383948627135",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_game.bundle",
+          "bundle_hash": "bff6cee5399419c3e7b7cdd5d1d7d051",
+          "path_id": "3785010174880731969",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/bff6cee5399419c3e7b7cdd5d1d7d051.bundle",
+          "raw_size": 589349,
+          "raw_sha256": "421595d6414dbee3c736583a0ab27c2741edf3893334b4b7769a0b245c1ec625"
+        },
+        "object_sha256": "47dd620619a3d2f739c60fd35303a2a9aab368edb653fe2b1c4dbca8b135646c"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Game/GameRoom_Atlas/ImgBg_MapSmall1.asset",
+      "previous_sha256": "a6fe3d4ab48e20ec39adbdb2b39a554062b40e1fecbd63a806653db81d25390d",
+      "sha256": "03dfd1ad3745552aa2b7f7f4a0311a971c86aef57473c1671531de7d5fe17126",
+      "meta_sha256": "72e40d1fd2e45c5461f06126ea8e48bc495e91b007ec588e66ba4030e43b7d05",
+      "guid": "d24316976b3778940bcd761dc9059e0f",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_game.bundle",
+        "bundle_hash": "bff6cee5399419c3e7b7cdd5d1d7d051",
+        "path_id": "8861509349627895582",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/bff6cee5399419c3e7b7cdd5d1d7d051.bundle",
+        "raw_size": 589349,
+        "raw_sha256": "421595d6414dbee3c736583a0ab27c2741edf3893334b4b7769a0b245c1ec625"
+      },
+      "object_sha256": "ba59b791b697fb06b706c0921d89725e39b2ff2b6662bca55189f5d1a63a06fd",
+      "render_key": "24b4fb164d8a7a24f81a7d883326f703",
+      "local_file_id": 21300000,
+      "historical": [
+        {
+          "receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+          "pointer": "/outputs/584/sha256",
+          "sha256": "a6fe3d4ab48e20ec39adbdb2b39a554062b40e1fecbd63a806653db81d25390d"
+        }
+      ],
+      "validation_required": false,
+      "format": "Identical Sprite serialization and native vertex attribute layout; direct replacement",
+      "texture": "CAB-1c39c726b931a96a738348bad4b8625f:-2325065383948627135",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_game.bundle",
+          "bundle_hash": "bff6cee5399419c3e7b7cdd5d1d7d051",
+          "path_id": "3785010174880731969",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/bff6cee5399419c3e7b7cdd5d1d7d051.bundle",
+          "raw_size": 589349,
+          "raw_sha256": "421595d6414dbee3c736583a0ab27c2741edf3893334b4b7769a0b245c1ec625"
+        },
+        "object_sha256": "47dd620619a3d2f739c60fd35303a2a9aab368edb653fe2b1c4dbca8b135646c"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/GameMatch/GameMatch_Atlas/ImgOffline.asset",
+      "previous_sha256": "74010194c494b03ce8fffc2a7f643ad3d7a0467482fec2d359bb5e39a76d9051",
+      "sha256": "7417e3eb687db63f00a2f7284b1a852a76273b73cece732833b8a87a9900c333",
+      "meta_sha256": "882400be7b9f72712bd907fb120d43597a85835aa0834a7fa51febebabb453d0",
+      "guid": "a5bfecc322e88f64790e901c7f5473c1",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_gamematch.bundle",
+        "bundle_hash": "fbdc479cd8bc17d5d965f63e559936ff",
+        "path_id": "-9061101981360760266",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/fbdc479cd8bc17d5d965f63e559936ff.bundle",
+        "raw_size": 150065,
+        "raw_sha256": "3845b6df7771d615c633a1eb7e1585423d8fbc72167168b13caf07e1a4a8dd61"
+      },
+      "object_sha256": "0455ac90e69428cd326ca7c340f1fdf4a34c8700c55f716917ca900286e3d22f",
+      "render_key": "8fa7bf63f5b58cd4383ebbbebd81f409",
+      "local_file_id": 21300000,
+      "historical": [
+        {
+          "receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+          "pointer": "/outputs/601/sha256",
+          "sha256": "74010194c494b03ce8fffc2a7f643ad3d7a0467482fec2d359bb5e39a76d9051"
+        }
+      ],
+      "validation_required": false,
+      "format": "Identical Sprite serialization and native vertex attribute layout; direct replacement",
+      "texture": "CAB-c1ed94144d2c341d1e1e1f8f2b84f6d4:3342297624080991350",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_gamematch.bundle",
+          "bundle_hash": "fbdc479cd8bc17d5d965f63e559936ff",
+          "path_id": "6655437108277134454",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/fbdc479cd8bc17d5d965f63e559936ff.bundle",
+          "raw_size": 150065,
+          "raw_sha256": "3845b6df7771d615c633a1eb7e1585423d8fbc72167168b13caf07e1a4a8dd61"
+        },
+        "object_sha256": "f7a261050c3a8dcfc60a2ca9a152f206d864b66c7cc6c538ec13f0789b5979bb"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/GameMatch/GameMatch_Atlas/BgImgMatch_Note.asset",
+      "previous_sha256": "b9bacdafe06f27e9203f24bf61f9d74ad9721e9402ff826a5e9f079869a7e847",
+      "sha256": "a8632946ca09be33067eff891e06a4d7bea6436f7e121513e4ea5e4e97881aa6",
+      "meta_sha256": "bf72d7be23d243a887e91bca5a4e874af79b3859e5b31974a472a92e07dcc6c0",
+      "guid": "60bd2ec534fd8c54abc3799b330b44aa",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_gamematch.bundle",
+        "bundle_hash": "fbdc479cd8bc17d5d965f63e559936ff",
+        "path_id": "-6028666533973575899",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/fbdc479cd8bc17d5d965f63e559936ff.bundle",
+        "raw_size": 150065,
+        "raw_sha256": "3845b6df7771d615c633a1eb7e1585423d8fbc72167168b13caf07e1a4a8dd61"
+      },
+      "object_sha256": "1a47c67cef952079e0c75a7345bbf30faf76e6ed0356e31222ccd5616f1c9005",
+      "render_key": "16ad80fa6117b654eb9e0968316e487a",
+      "local_file_id": 21300000,
+      "historical": [
+        {
+          "receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+          "pointer": "/outputs/595/sha256",
+          "sha256": "b9bacdafe06f27e9203f24bf61f9d74ad9721e9402ff826a5e9f079869a7e847"
+        }
+      ],
+      "validation_required": false,
+      "format": "Identical Sprite serialization and native vertex attribute layout; direct replacement",
+      "texture": "CAB-c1ed94144d2c341d1e1e1f8f2b84f6d4:3342297624080991350",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_gamematch.bundle",
+          "bundle_hash": "fbdc479cd8bc17d5d965f63e559936ff",
+          "path_id": "6655437108277134454",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/fbdc479cd8bc17d5d965f63e559936ff.bundle",
+          "raw_size": 150065,
+          "raw_sha256": "3845b6df7771d615c633a1eb7e1585423d8fbc72167168b13caf07e1a4a8dd61"
+        },
+        "object_sha256": "f7a261050c3a8dcfc60a2ca9a152f206d864b66c7cc6c538ec13f0789b5979bb"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/NPCFavor/NPCFavor_Atlas/ImgBg_NPCLove1.asset",
+      "previous_sha256": "089b3b8c2ebfa71d08df0182f7ce6c5b84f8ca92a2d83f323215c0f0fa17915b",
+      "sha256": "9a4b476dd9f3e489df6604a81f80f12b4b7e0f5530745c6f562b241f32c7abcf",
+      "meta_sha256": "be8864dd7ac8534fafe934022f050cbfb7f15de81f5e65d882550de185dfb650",
+      "guid": "64d27973d5a045147b81859a83b4689a",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_npcfavor.bundle",
+        "bundle_hash": "b59b30f6b2edbd68bfd92f7ec2083e3a",
+        "path_id": "-1507405717015331612",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b59b30f6b2edbd68bfd92f7ec2083e3a.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1140547,
+        "bundle_sha256": "7bfe5d5b2667f7ede6c3e8a820f582c398bb49ee1ed1ad489c8dcc19dc11b5ee"
+      },
+      "object_sha256": "7ed15507ff8ae6d83450bcc4c155fc20614999f527d0b438e321e0d4ddd60146",
+      "render_key": "7cbe09de308c9fc4d8438fbdd7b2c9ef",
+      "local_file_id": 21300000,
+      "historical": [
+        {
+          "receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+          "pointer": "/outputs/641/sha256",
+          "sha256": "089b3b8c2ebfa71d08df0182f7ce6c5b84f8ca92a2d83f323215c0f0fa17915b"
+        }
+      ],
+      "validation_required": false,
+      "format": "Identical Sprite serialization and native vertex attribute layout; direct replacement",
+      "texture": "CAB-6f830ebf76212abbc7cd3f5d25d84b54:-4775101118079885209",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_npcfavor.bundle",
+          "bundle_hash": "b59b30f6b2edbd68bfd92f7ec2083e3a",
+          "path_id": "-7392947830906085273",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b59b30f6b2edbd68bfd92f7ec2083e3a.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 1140547,
+          "bundle_sha256": "7bfe5d5b2667f7ede6c3e8a820f582c398bb49ee1ed1ad489c8dcc19dc11b5ee"
+        },
+        "object_sha256": "263beea2fe0dec96c7ee072b8d0886e14629d6458eb866e6a73ea372aba21a53"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/NPCFavor/NPCFavor_Atlas/ImgBg_NPCLove.asset",
+      "previous_sha256": "42c9749256b7144a041b3940f5e77c52003c445c49c4be2bec1efdc8aad73ab3",
+      "sha256": "6c6cd0b802b862a4f6b518c806990f8c8ca0d54a3a8b4064c0ca62be85fdbf67",
+      "meta_sha256": "1af28a158beacb0991608fd19e467c02cf3d6441d1024d9a6f57e3a1d2e7b4a2",
+      "guid": "098bc044b5445334c98503b4017a0acf",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_npcfavor.bundle",
+        "bundle_hash": "b59b30f6b2edbd68bfd92f7ec2083e3a",
+        "path_id": "1757658604010959594",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b59b30f6b2edbd68bfd92f7ec2083e3a.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1140547,
+        "bundle_sha256": "7bfe5d5b2667f7ede6c3e8a820f582c398bb49ee1ed1ad489c8dcc19dc11b5ee"
+      },
+      "object_sha256": "344c0a848a214a607c2a1b1a39538ae3a80c2f0de7b8ec9c5ec21f49a18d3f80",
+      "render_key": "b9b397eb2fc7139438af08aead227dbe",
+      "local_file_id": 21300000,
+      "historical": [
+        {
+          "receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+          "pointer": "/outputs/640/sha256",
+          "sha256": "42c9749256b7144a041b3940f5e77c52003c445c49c4be2bec1efdc8aad73ab3"
+        }
+      ],
+      "validation_required": false,
+      "format": "Identical Sprite serialization and native vertex attribute layout; direct replacement",
+      "texture": "CAB-6f830ebf76212abbc7cd3f5d25d84b54:-4775101118079885209",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_npcfavor.bundle",
+          "bundle_hash": "b59b30f6b2edbd68bfd92f7ec2083e3a",
+          "path_id": "-7392947830906085273",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b59b30f6b2edbd68bfd92f7ec2083e3a.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 1140547,
+          "bundle_sha256": "7bfe5d5b2667f7ede6c3e8a820f582c398bb49ee1ed1ad489c8dcc19dc11b5ee"
+        },
+        "object_sha256": "263beea2fe0dec96c7ee072b8d0886e14629d6458eb866e6a73ea372aba21a53"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/NPCFavor/NPCFavor_Atlas/ImgBg_NPCLoveMax.asset",
+      "previous_sha256": "d954d6ef2fbc275ec37ba843d9dcfcd67aae7a444edca0793706d255f9efe865",
+      "sha256": "62c45bddb8ee74ee6895aadadbbfc15ae013055abb2645ae85e736c8e8a60934",
+      "meta_sha256": "a3ab9a341e63d804bbbbeef6acad95ba87ba307c6e812843c0a548cbdc8508be",
+      "guid": "e08f7d1a2a5dd5d469f391ff078c0bd9",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_npcfavor.bundle",
+        "bundle_hash": "b59b30f6b2edbd68bfd92f7ec2083e3a",
+        "path_id": "6343399266625921618",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b59b30f6b2edbd68bfd92f7ec2083e3a.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1140547,
+        "bundle_sha256": "7bfe5d5b2667f7ede6c3e8a820f582c398bb49ee1ed1ad489c8dcc19dc11b5ee"
+      },
+      "object_sha256": "8b7a4d3925e817167742114f23cfcbe45b41376417aadc62ea79bcabae8c157a",
+      "render_key": "e6c11f7d052198240b04a640d9374b0b",
+      "local_file_id": 21300000,
+      "historical": [
+        {
+          "receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+          "pointer": "/outputs/642/sha256",
+          "sha256": "d954d6ef2fbc275ec37ba843d9dcfcd67aae7a444edca0793706d255f9efe865"
+        }
+      ],
+      "validation_required": false,
+      "format": "Identical Sprite serialization and native vertex attribute layout; direct replacement",
+      "texture": "CAB-6f830ebf76212abbc7cd3f5d25d84b54:-4775101118079885209",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_npcfavor.bundle",
+          "bundle_hash": "b59b30f6b2edbd68bfd92f7ec2083e3a",
+          "path_id": "-7392947830906085273",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b59b30f6b2edbd68bfd92f7ec2083e3a.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 1140547,
+          "bundle_sha256": "7bfe5d5b2667f7ede6c3e8a820f582c398bb49ee1ed1ad489c8dcc19dc11b5ee"
+        },
+        "object_sha256": "263beea2fe0dec96c7ee072b8d0886e14629d6458eb866e6a73ea372aba21a53"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Store/Store_Atlas/ImgStore_Sellout.asset",
+      "previous_sha256": "125e3768eac878aa1fc7aed0b1f91e41a9e8bc61955ed85a7e0251bae4564915",
+      "sha256": "a866bcc1e5fc5ff7892bce1b3b8dc13da771750ccf860da39f0c34d57efde7b1",
+      "meta_sha256": "3038b7cee983efad964d7c0544dfe8f85f218ef3a6b00b59cb2a6fddf8c28ec4",
+      "guid": "0f634d753b186ae4483be6ccbf269dc7",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_store.bundle",
+        "bundle_hash": "543c69dc667fa19b657d60afbfb3a3c2",
+        "path_id": "-8445236884513356158",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/543c69dc667fa19b657d60afbfb3a3c2.bundle",
+        "raw_size": 597364,
+        "raw_sha256": "c1da73fe485718bf997f1e0e1ba88ce30436683de780d1bd58a579239bbd3690"
+      },
+      "object_sha256": "be31078b84637ef5f16f3f6a19427d61e2b3ad20f3566d95bce9314783d67da8",
+      "render_key": "8762fc6c738bd2e4183f7c956a994c2f",
+      "local_file_id": 21300000,
+      "historical": [
+        {
+          "receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+          "pointer": "/outputs/726/sha256",
+          "sha256": "125e3768eac878aa1fc7aed0b1f91e41a9e8bc61955ed85a7e0251bae4564915"
+        }
+      ],
+      "validation_required": false,
+      "format": "Identical Sprite serialization and native vertex attribute layout; direct replacement",
+      "texture": "CAB-baacdc8d38e009c9372e150778ce8cef:-1556904729909615831",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_store.bundle",
+          "bundle_hash": "543c69dc667fa19b657d60afbfb3a3c2",
+          "path_id": "-2741120200092310743",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/543c69dc667fa19b657d60afbfb3a3c2.bundle",
+          "raw_size": 597364,
+          "raw_sha256": "c1da73fe485718bf997f1e0e1ba88ce30436683de780d1bd58a579239bbd3690"
+        },
+        "object_sha256": "e9e5f32768b6da47deeff71b92499cddbaf3ba16f9d8f12eebe6cf973d6cc05f"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Store/Store_Atlas/BtnStore.asset",
+      "previous_sha256": "ad6daedb4cbbfe697dbbb368d673536ec9653e221a27be24b00755b0faca27c2",
+      "sha256": "1e6b667b8325d42f3326dc3ab618fe4318e5dc6fcdbeae88f89ced3554732a38",
+      "meta_sha256": "d9578ec288d6533f94aa947baa83214974e9536fc156fc43b35baa86119056ef",
+      "guid": "86ac17d45f9eb6345824ec0ee501412e",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_store.bundle",
+        "bundle_hash": "543c69dc667fa19b657d60afbfb3a3c2",
+        "path_id": "-8362686646538102140",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/543c69dc667fa19b657d60afbfb3a3c2.bundle",
+        "raw_size": 597364,
+        "raw_sha256": "c1da73fe485718bf997f1e0e1ba88ce30436683de780d1bd58a579239bbd3690"
+      },
+      "object_sha256": "d50dd9464c6be4cd35c2fcbcdeb5f56b81a5d233c78e3cab1f975b3c879fd3af",
+      "render_key": "706cc18ac643c3946ac660af28b72868",
+      "local_file_id": 21300000,
+      "historical": [
+        {
+          "receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+          "pointer": "/outputs/722/sha256",
+          "sha256": "ad6daedb4cbbfe697dbbb368d673536ec9653e221a27be24b00755b0faca27c2"
+        }
+      ],
+      "validation_required": false,
+      "format": "Identical Sprite serialization and native vertex attribute layout; direct replacement",
+      "texture": "CAB-baacdc8d38e009c9372e150778ce8cef:-1556904729909615831",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_store.bundle",
+          "bundle_hash": "543c69dc667fa19b657d60afbfb3a3c2",
+          "path_id": "-2741120200092310743",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/543c69dc667fa19b657d60afbfb3a3c2.bundle",
+          "raw_size": 597364,
+          "raw_sha256": "c1da73fe485718bf997f1e0e1ba88ce30436683de780d1bd58a579239bbd3690"
+        },
+        "object_sha256": "e9e5f32768b6da47deeff71b92499cddbaf3ba16f9d8f12eebe6cf973d6cc05f"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Store/Store_Atlas/ImgDiscount.asset",
+      "previous_sha256": "024b06fb590e145affe1f7d2eb27be64a9f062925dd28bcf7c5a2889c3e1d0dc",
+      "sha256": "49de80a5423b0d5d68a368d6ae4e037180cdf564c79729e81d24d27ac4d97d44",
+      "meta_sha256": "40819f2e10107b97a2ff79be2cdeb78f52489841a879094610b802f3cb91790a",
+      "guid": "b3847c7fb69ffb34dbe5f99108c2ea3c",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_store.bundle",
+        "bundle_hash": "543c69dc667fa19b657d60afbfb3a3c2",
+        "path_id": "4359461875424777218",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/543c69dc667fa19b657d60afbfb3a3c2.bundle",
+        "raw_size": 597364,
+        "raw_sha256": "c1da73fe485718bf997f1e0e1ba88ce30436683de780d1bd58a579239bbd3690"
+      },
+      "object_sha256": "8d73b7feb322bbb326e0ad713d48399cb68d36f4605b8b2eb803b586d1dc8c56",
+      "render_key": "1e60fb0c0ac9276428d1dcbcc81efc95",
+      "local_file_id": 21300000,
+      "historical": [
+        {
+          "receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+          "pointer": "/outputs/724/sha256",
+          "sha256": "024b06fb590e145affe1f7d2eb27be64a9f062925dd28bcf7c5a2889c3e1d0dc"
+        }
+      ],
+      "validation_required": false,
+      "format": "Identical Sprite serialization and native vertex attribute layout; direct replacement",
+      "texture": "CAB-baacdc8d38e009c9372e150778ce8cef:-1556904729909615831",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_store.bundle",
+          "bundle_hash": "543c69dc667fa19b657d60afbfb3a3c2",
+          "path_id": "-2741120200092310743",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/543c69dc667fa19b657d60afbfb3a3c2.bundle",
+          "raw_size": 597364,
+          "raw_sha256": "c1da73fe485718bf997f1e0e1ba88ce30436683de780d1bd58a579239bbd3690"
+        },
+        "object_sha256": "e9e5f32768b6da47deeff71b92499cddbaf3ba16f9d8f12eebe6cf973d6cc05f"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Store/Store_Atlas/ImgBg_Store.asset",
+      "previous_sha256": "9dd7b9c3404a1d89fe1aad6ccba8bbac55fa042673f23f8f82401f83c6cbeb1b",
+      "sha256": "e05022b8b91a29db14c546b5b24407d1882a108b63a4a1d570925c14668f4e2b",
+      "meta_sha256": "64d92169e5fdc49447592517a6c4249a2fc87b59fcb172a68495e626f29a90f0",
+      "guid": "9d260d82ed2424248abafa0ecd2ca847",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_store.bundle",
+        "bundle_hash": "543c69dc667fa19b657d60afbfb3a3c2",
+        "path_id": "8962957801714380353",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/543c69dc667fa19b657d60afbfb3a3c2.bundle",
+        "raw_size": 597364,
+        "raw_sha256": "c1da73fe485718bf997f1e0e1ba88ce30436683de780d1bd58a579239bbd3690"
+      },
+      "object_sha256": "3a2f17eec0072789ff6fe58772128a34b1f17863fcdbccbfdc7a84e86d32df11",
+      "render_key": "2c66f63ad4e86af4bac53db36b285437",
+      "local_file_id": 21300000,
+      "historical": [
+        {
+          "receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+          "pointer": "/outputs/723/sha256",
+          "sha256": "9dd7b9c3404a1d89fe1aad6ccba8bbac55fa042673f23f8f82401f83c6cbeb1b"
+        }
+      ],
+      "validation_required": false,
+      "format": "Identical Sprite serialization and native vertex attribute layout; direct replacement",
+      "texture": "CAB-baacdc8d38e009c9372e150778ce8cef:-1556904729909615831",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_store.bundle",
+          "bundle_hash": "543c69dc667fa19b657d60afbfb3a3c2",
+          "path_id": "-2741120200092310743",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/543c69dc667fa19b657d60afbfb3a3c2.bundle",
+          "raw_size": 597364,
+          "raw_sha256": "c1da73fe485718bf997f1e0e1ba88ce30436683de780d1bd58a579239bbd3690"
+        },
+        "object_sha256": "e9e5f32768b6da47deeff71b92499cddbaf3ba16f9d8f12eebe6cf973d6cc05f"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Task/Task_Atlas/ImgNPCUpgrade.asset",
+      "previous_sha256": "f6f2e69f055f78b03e173869d161bd2ffd62406ce86318e08b3145839a60e683",
+      "sha256": "699d57a2814aa3261196f495745b50a3db4b6b100d766eafdf2581302c701f35",
+      "meta_sha256": "46ddd7914759af139922f399c0a72fe4d5a8d62a168295f251282b7c9d61b241",
+      "guid": "a020e813c3ebd6440b8963474c4297e7",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_task.bundle",
+        "bundle_hash": "63d5ce3b03de9c5fbfbdb324aa41c059",
+        "path_id": "-2685570517113319088",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/63d5ce3b03de9c5fbfbdb324aa41c059.bundle",
+        "raw_size": 165389,
+        "raw_sha256": "37785e455e16f5b02bd20b7ecce49a8e70794af4be63985813e51aff0f8cda9e"
+      },
+      "object_sha256": "e5fb9e1070462992b78d2f249f2ebb867c6764d0cacc9b2bd6ef4484e37814d0",
+      "render_key": "39422fb8bc22b7b408fbec5f86474317",
+      "local_file_id": 21300000,
+      "historical": [
+        {
+          "receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+          "pointer": "/outputs/730/sha256",
+          "sha256": "f6f2e69f055f78b03e173869d161bd2ffd62406ce86318e08b3145839a60e683"
+        }
+      ],
+      "validation_required": false,
+      "format": "Identical Sprite serialization and native vertex attribute layout; direct replacement",
+      "texture": "CAB-45f844f4165f708c712f8593529db77f:-2557311671816888268",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_task.bundle",
+          "bundle_hash": "63d5ce3b03de9c5fbfbdb324aa41c059",
+          "path_id": "-1199136462385782732",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/63d5ce3b03de9c5fbfbdb324aa41c059.bundle",
+          "raw_size": 165389,
+          "raw_sha256": "37785e455e16f5b02bd20b7ecce49a8e70794af4be63985813e51aff0f8cda9e"
+        },
+        "object_sha256": "4529d355e86c82d9a4de1bd35fc19e2af7dad95e5ae82e531f54c697481bb4da"
+      }
+    }
+  ],
+  "textures": [
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-2048x2048-ASTC 6x6-Arena_Atlas-a768ac17.png",
+      "sha256": "49ddef748ecbfe7dc39fcdf21c07417a44b0877cd95692683f0333f40a553bef",
+      "meta_sha256": "8740645c1c31f8067dd87ee472447966cbba2d460c3d97bd674e592a7f163cb6",
+      "guid": "a8aa11ed0fe1b1145a9fa4e5f6c48eeb",
+      "identity": "CAB-2f6d1ab1ddc770854826f9c73bad25e8:-1044679226053543407",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_arena.bundle",
+        "bundle_hash": "8a3ef76f583bf1215f01c458c4dae4d9",
+        "path_id": "-1044679226053543407",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/8a3ef76f583bf1215f01c458c4dae4d9.bundle",
+        "raw_size": 1212165,
+        "raw_sha256": "c4708a6c866d55b22e259c040206ade6436b0d19151c05ddf04b5fa234f42b4a"
+      },
+      "object_sha256": "139f736950854a8cbf3aa5955ecf49c55cf0fc2bc1279183283cb16f455ae618",
+      "cached_output": {
+        "path": "Assets/Textures/9f/9f1b64e8c2734adfb768bb28d064092fd214f6f5ae678048c3a888c9e4e3f4d5.asset",
+        "bytes": 33555404,
+        "sha256": "16f218a0fc1e8fa09c7f2b74fc3f8cf66de60acc4ec72807cf433534d99f2aa7"
+      },
+      "operation": "Retain existing PNG with identical complete mip and sampler",
+      "format_changed": false,
+      "previous_dependency": "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-2048x2048-ASTC 6x6-Arena_Atlas-a768ac17.png"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-1024x2048-ASTC 6x6-BG_Atlas-8f980eda_0.png",
+      "sha256": "d6b8f078bab9aee818e873a0ce3d623efdf0b93ee994ba8c87063b72285da90e",
+      "meta_sha256": "9c9f58261aa9d38aa8434769a8d9565b5613c9c956f7543b8dde90a8f136867e",
+      "guid": "fd681b24d31abc0419633e801ac44263",
+      "identity": "CAB-919f7bfeb57d2ef24dceebf11e1b4624:-7905913111627402023",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_bg.bundle",
+        "bundle_hash": "ebf075c3c199d188f64fd2efe7542c32",
+        "path_id": "-7905913111627402023",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/ebf075c3c199d188f64fd2efe7542c32.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 4472053,
+        "bundle_sha256": "8ab1ec50196715cdd52ea05e87c9bab1aee6129ca152ed163c4105aed0793e81"
+      },
+      "object_sha256": "453a5363fbd2dfa271d2282bcfcdeb6d40b42573a0c669ffb5a67ce22a8a4945",
+      "cached_output": {
+        "path": "Assets/Textures/2d/2d18f5c143cd7b366cc58b21e7da6eb6fff633837de675806d4d03fd2ddd0322.asset",
+        "bytes": 16778183,
+        "sha256": "fd0d1870dc5eff67c294d06895dc4cea3b46425b0da13bfb5acf6667c3c78158"
+      },
+      "operation": "Retain existing PNG with identical complete mip and sampler",
+      "format_changed": false,
+      "previous_dependency": "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-1024x2048-ASTC 6x6-BG_Atlas-8f980eda_0.png"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-1024x1024-ASTC 6x6-GameRoom_Atlas-865ed5a4.png",
+      "sha256": "4b8453d3907ac1323ca9ff6245873fd7add568092d064f2b342f5e52f6de25f0",
+      "meta_sha256": "f9c6ed91f2a9e0a0f5411154d23df9aade6f67582375a5d3379741a126ce3d39",
+      "guid": "572f42fe2cb54ad46b092f614f0550b9",
+      "identity": "CAB-1c39c726b931a96a738348bad4b8625f:-2325065383948627135",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_game.bundle",
+        "bundle_hash": "bff6cee5399419c3e7b7cdd5d1d7d051",
+        "path_id": "-2325065383948627135",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/bff6cee5399419c3e7b7cdd5d1d7d051.bundle",
+        "raw_size": 589349,
+        "raw_sha256": "421595d6414dbee3c736583a0ab27c2741edf3893334b4b7769a0b245c1ec625"
+      },
+      "object_sha256": "c5d935d014bf898a17892aac543caa46678c3b3550678d2710c327989d6deb55",
+      "cached_output": {
+        "path": "Assets/Textures/61/61b99269acfb5356b42e64b8414b1491a9bec33c54f4b80817347a798511f093.asset",
+        "bytes": 8389581,
+        "sha256": "c8ca98a8e45d926c5ad4fde6b477b10adbae4640151ca1f3c5ae217b6c1e359f"
+      },
+      "operation": "Retain existing PNG with identical complete mip and sampler",
+      "format_changed": false,
+      "previous_dependency": "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-1024x1024-ASTC 6x6-GameRoom_Atlas-865ed5a4.png"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-1024x1024-ASTC 6x6-GameMatch_Atlas-794a559a.png",
+      "sha256": "cadfab28bee986f771ecd57ac0cf7f729e872a9d4d17c15c016b1d103598ca6a",
+      "meta_sha256": "d6ac351a1f82884b70348e368fa31b567dbabbfe40d6fec7173e157498eb8322",
+      "guid": "e56f4be7d87926b43924ecb4aa14492c",
+      "identity": "CAB-c1ed94144d2c341d1e1e1f8f2b84f6d4:3342297624080991350",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_gamematch.bundle",
+        "bundle_hash": "fbdc479cd8bc17d5d965f63e559936ff",
+        "path_id": "3342297624080991350",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/fbdc479cd8bc17d5d965f63e559936ff.bundle",
+        "raw_size": 150065,
+        "raw_sha256": "3845b6df7771d615c633a1eb7e1585423d8fbc72167168b13caf07e1a4a8dd61"
+      },
+      "object_sha256": "8aab1dcb41475ad2368805184679705ebbe0d413e23149f816879bd60abcb7db",
+      "cached_output": {
+        "path": "Assets/Textures/9f/9f6b92387aa303ac85cc3916d96aec729b97337c996e989e179f5dbfece7579c.asset",
+        "bytes": 8389582,
+        "sha256": "5fa369046280d9acb9f3bacdf24f9d6a59d4e45c0cc7abda440dff94247df53d"
+      },
+      "operation": "Retain existing PNG with identical complete mip and sampler",
+      "format_changed": false,
+      "previous_dependency": "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-1024x1024-ASTC 6x6-GameMatch_Atlas-794a559a.png"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-2048x2048-ASTC 6x6-NPCFavor_Atlas-fd960f21.png",
+      "sha256": "7e7887679f1fba5f421941f6bbc59f22001c513b4df41cef9062486a3a31f8b9",
+      "meta_sha256": "d8073e77a75814ca21fd8381440cfd08ddaa1fc0e1a434dbdfecfcf6c177a1c8",
+      "guid": "6b790fd8e4b95db47819db0cf6a9fc17",
+      "identity": "CAB-6f830ebf76212abbc7cd3f5d25d84b54:-4775101118079885209",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_npcfavor.bundle",
+        "bundle_hash": "b59b30f6b2edbd68bfd92f7ec2083e3a",
+        "path_id": "-4775101118079885209",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b59b30f6b2edbd68bfd92f7ec2083e3a.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1140547,
+        "bundle_sha256": "7bfe5d5b2667f7ede6c3e8a820f582c398bb49ee1ed1ad489c8dcc19dc11b5ee"
+      },
+      "object_sha256": "706492efdb20592876a15cfff846867e599a330639d9b9390bdaee3a32266286",
+      "cached_output": {
+        "path": "Assets/Textures/40/409f5b7a08357feeb81a5541369c82c38921c3398041f840a72feb135830d3e4.asset",
+        "bytes": 33555407,
+        "sha256": "ba073d2fb742fce4b5cba84499a9d45415835a83754a604443169b70b273edb7"
+      },
+      "operation": "Retain existing PNG with identical complete mip and sampler",
+      "format_changed": false,
+      "previous_dependency": "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-2048x2048-ASTC 6x6-NPCFavor_Atlas-fd960f21.png"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-2048x2048-ASTC 6x6-Store_Atlas-0bacecdb.png",
+      "sha256": "7e8a3c1f8d3a2fcf322ae75427a1bda6ad34a203db17532c595d4e774e3e2b3c",
+      "meta_sha256": "94d6103df60c39933c7533260d0f166b85cb6d2bb05e1b8c3074380c380a08e8",
+      "guid": "683681bcbd444f74cb622d8cee56978e",
+      "identity": "CAB-baacdc8d38e009c9372e150778ce8cef:-1556904729909615831",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_store.bundle",
+        "bundle_hash": "543c69dc667fa19b657d60afbfb3a3c2",
+        "path_id": "-1556904729909615831",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/543c69dc667fa19b657d60afbfb3a3c2.bundle",
+        "raw_size": 597364,
+        "raw_sha256": "c1da73fe485718bf997f1e0e1ba88ce30436683de780d1bd58a579239bbd3690"
+      },
+      "object_sha256": "5f41b0bc1ea981555853cfa7819a891602569a700422a9e41a35573febe8fcc4",
+      "cached_output": {
+        "path": "Assets/Textures/69/69532880c4ff14c412831dc7ea6a381a33b0ee33db3ce9b01b8aeb089bd3b550.asset",
+        "bytes": 33555404,
+        "sha256": "3180f692d15b7aaeb422de7902eff3050c82caf532fb91d99716e3035d127b1e"
+      },
+      "operation": "Retain existing PNG with identical complete mip and sampler",
+      "format_changed": false,
+      "previous_dependency": "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-2048x2048-ASTC 6x6-Store_Atlas-0bacecdb.png"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-1024x1024-ASTC 6x6-Task_Atlas-ee0eb949.png",
+      "sha256": "c518ad330ad39ef73c10a551dd587bdee5d7a9e89ca53758b8dd2e186c390f46",
+      "meta_sha256": "544cc0fcbf88088fa2be05a96654a7e3c0a20aec69e4a9e67e73ef34c1a98e68",
+      "guid": "d77135ef7cb74d44ba9e500446e78183",
+      "identity": "CAB-45f844f4165f708c712f8593529db77f:-2557311671816888268",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_task.bundle",
+        "bundle_hash": "63d5ce3b03de9c5fbfbdb324aa41c059",
+        "path_id": "-2557311671816888268",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/63d5ce3b03de9c5fbfbdb324aa41c059.bundle",
+        "raw_size": 165389,
+        "raw_sha256": "37785e455e16f5b02bd20b7ecce49a8e70794af4be63985813e51aff0f8cda9e"
+      },
+      "object_sha256": "6ce88cf12ec9524e62cfcbaf97cffc045e5159b3855cb027c67a604a80af81e1",
+      "cached_output": {
+        "path": "Assets/Textures/40/40db85210728a2909d549a2fcabfe4b0c85a73abc031322ad0f9387440100e0c.asset",
+        "bytes": 8389577,
+        "sha256": "af777130ba0e8686da99a2a3fa6001ef261d010493b98ba31fbde20e09b97918"
+      },
+      "operation": "Retain existing PNG with identical complete mip and sampler",
+      "format_changed": false,
+      "previous_dependency": "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-1024x1024-ASTC 6x6-Task_Atlas-ee0eb949.png"
+    }
+  ],
+  "pending": [],
+  "validation": {
+    "required": false,
+    "status": "not-required"
+  },
+  "operation": "Existing, historically recorded Sprites only. Match native name and complete render-data key, preferring current online objects; follow actual current atlas/texture pointers and reuse verified complete mip conversions. Preserve Sprite paths, GUIDs and local IDs. Keep serialization and vertex attribute layouts for direct replacements; explicitly staged layout changes require successful runtime validation before installation. Only actual missing dependencies of accepted existing Sprites are added. Existing shared textures are not overwritten. Same formats require no runtime validation. Explicitly staged PNG container changes retain independent expected geometry and require successful runtime validation before installation. Other unresolved dependencies remain pending. No unused resources are converted."
+}
