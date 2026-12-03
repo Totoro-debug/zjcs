@@ -74,6 +74,33 @@ def prepare(work, workspace, previous_work=None):
     if (editor / 'CurrentFirstPromotionStatusBatch.cs').exists():
         assert previous is not None
     cases, overlays, originals = [], {}, {}
+    dependency_overlays = {}
+    shared_dependency_overlays = {}
+    for dependency in plan.get('dependencies', []):
+        path = dependency['path']
+        assert dependency['previous_sha256'] is None and path not in snapshot['files']
+        assert not (ROOT / path).exists() and not (ROOT / (path + '.meta')).exists()
+        for suffix, digest in (('', dependency['sha256']), ('.meta', dependency['meta_sha256'])):
+            target = source / (path + suffix)
+            staged = ROOT / (dependency['staged'] + suffix)
+            raw = staged.read_bytes()
+            assert sha(raw) == digest
+            if target.exists():
+                assert sha(target.read_bytes()) == digest or (previous is not None and
+                    sha(target.read_bytes()) == previous.get('dependency_overlays', {}).get(path + suffix))
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(raw)
+            dependency_overlays[path + suffix] = digest
+        for binding in dependency.get('bindings', []):
+            for suffix, digest in (('', binding['sha256']), ('.meta', binding['meta_sha256'])):
+                path = binding['path'] + suffix
+                raw = (ROOT / path).read_bytes()
+                assert sha(raw) == digest == plan['inputs'][path]
+                target = source / path
+                assert target.exists() and path in snapshot['files']
+                before = target.read_bytes()
+                target.write_bytes(raw)
+                shared_dependency_overlays[path] = dict(previous_sha256=sha(before), sha256=digest)
     runtime_overlays = {}
     for path, digest in plan['inputs'].items():
         if path.startswith('unity/Assets/Game/Runtime/') and path.endswith(('.cs', '.cs.meta')):
@@ -93,6 +120,29 @@ def prepare(work, workspace, previous_work=None):
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(raw)
             runtime_overlays[path] = sha(target.read_bytes())
+    retained_runtime_receipts = []
+    retained_input_hashes = {}
+    for receipt_path in ('assets/reference/battle-animation/current-first-promotion-shield-status-views-source-manifest.json',):
+        receipt_file = ROOT / receipt_path
+        if not receipt_file.exists():
+            continue
+        receipt_raw = receipt_file.read_bytes()
+        retained = json.loads(receipt_raw)
+        assert retained['manifest'] == plan['manifest'] and retained['validation']['completed']
+        assert retained['validation']['exit']['exit_code'] == 0
+        retained_paths = []
+        for path, digest in retained['validation']['overlay'].get('runtime_overlays', {}).items():
+            if path in runtime_overlays:
+                continue
+            target = source / path
+            assert target.exists() and sha(target.read_bytes()) == digest, path
+            expected_main = retained['inputs'][path]
+            assert sha((ROOT / path).read_bytes()) == expected_main, path
+            runtime_overlays[path] = digest
+            retained_input_hashes[path] = expected_main
+            retained_paths.append(path)
+        retained_runtime_receipts.append(dict(path=receipt_path, sha256=sha(receipt_raw), runtime_inputs=retained_paths))
+        retained_input_hashes[receipt_path] = sha(receipt_raw)
     for ordinal, row in enumerate(plan['outputs']):
         path = row['path']
         raw, before = (ROOT / path).read_bytes(), (source / path).read_bytes()
@@ -245,15 +295,22 @@ def prepare(work, workspace, previous_work=None):
         references=sorted(selected | external | {'Unity.RenderPipelines.Universal.Runtime',
             'Unity.RenderPipelines.Core.Runtime', 'Unity.RenderPipelines.Core.Editor'}))))
     overlays[definition.relative_to(source).as_posix()] = sha(definition.read_bytes())
-    (check / 'input.json').write_bytes(encode(dict(plan_sha256=sha(plan_raw), cases=cases)))
+    (check / 'input.json').write_bytes(encode(dict(plan_sha256=sha(plan_raw), cases=cases,
+        dependencies=[dict(path=r['path'].removeprefix('unity/'), sha256=r['sha256'],
+            meta_sha256=r['meta_sha256'], complete_objects=r['complete_objects'],
+            activation=r['activation'], renderer_enabled=r['renderer_enabled']) for r in plan.get('dependencies', [])])))
     receipt = dict(workspace=workspace.relative_to(ROOT).as_posix(), check=check.relative_to(ROOT).as_posix(),
         plan_sha256=sha(plan_raw), snapshot_commit=snapshot['commit'], originals=originals, overlays=overlays,
         runtime_overlays=runtime_overlays,
+        dependency_overlays=dependency_overlays,
+        shared_dependency_overlays=shared_dependency_overlays,
+        retained_runtime_receipts=retained_runtime_receipts,
         input_sha256=sha((check / 'input.json').read_bytes()),
         runtime_assembly_inputs={modules[name].relative_to(source).as_posix(): sha(modules[name].read_bytes()) for name in selected},
         inputs={p: sha((ROOT / p).read_bytes()) for p in (original_path, coordinator_path, sampler_path, animation_path, shield_path,
             'scripts/prepare_current_first_promotion_status_validation.py', 'scripts/validation_assemblies.py', catalog_path)},
         adaptations='Reuse the existing original status view/real playable-manager fixture with each staged prefab and class ID. Retain missing-component, declared-playable, nonempty rendering, forbid/restart and unload assertions. Keep the supplied owner active, matching normal gameplay; original attach-to-owner code can move effects outside the manager slot, so inspect both roots. Sample actual particle/sprite/mesh rendering across authored nested sequence delays, without restarting emitters. Use owned output paths and the supported URP camera render request; check exact staged asset and complete deserialized managed-reference types. Shared source snapshot and previous authenticated runtime overlays remain in use.')
+    receipt['inputs'].update(retained_input_hashes)
     if previous:
         receipt['previous_attempt'] = previous_check.relative_to(ROOT).as_posix()
     (check / 'overlay.json').write_bytes(encode(receipt))
@@ -282,6 +339,10 @@ def finish(work, check):
         assert sha((source / path).read_bytes()) == digest
     for path, digest in overlay.get('runtime_overlays', {}).items():
         assert sha((source / path).read_bytes()) == digest
+    for path, digest in overlay.get('dependency_overlays', {}).items():
+        assert sha((source / path).read_bytes()) == digest
+    for path, row in overlay.get('shared_dependency_overlays', {}).items():
+        assert sha((source / path).read_bytes()) == row['sha256']
     snapshot = json.loads((workspace / 'committed-source-snapshot.json').read_bytes())
     prior = json.loads((workspace / 'partner-packet-validation-overlay.json').read_bytes())
     checked = 0

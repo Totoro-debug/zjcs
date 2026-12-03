@@ -8,6 +8,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using Zjcs.Official.EntityViews;
+using Zjcs.Official.BattleStatusPlayables;
 
 public static class CurrentFirstPromotionStatusBatch
 {
@@ -34,6 +35,31 @@ public static class CurrentFirstPromotionStatusBatch
             !Path.GetFullPath(Application.dataPath).StartsWith(owner + Path.DirectorySeparatorChar))
             throw new InvalidOperationException("Owned isolated status validation project required");
         EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+        foreach (var dependency in Input["dependencies"] ?? new JArray())
+        {
+            string path = (string)dependency["path"];
+            string full = Path.Combine(Path.GetDirectoryName(Application.dataPath), path);
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            if (!prefab || prefab.name != Path.GetFileNameWithoutExtension(path)
+                || Sha(ReadBytes(full)) != (string)dependency["sha256"]
+                || Sha(ReadBytes(full + ".meta")) != (string)dependency["meta_sha256"])
+                throw new InvalidOperationException("Changed current required status dependency " + path);
+            var nodes = prefab.GetComponentsInChildren<Transform>(true);
+            if (nodes.Any(t => GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(t.gameObject) != 0)
+                || nodes.Length + nodes.Sum(t => t.GetComponents<Component>().Length) != (int)dependency["complete_objects"])
+                throw new InvalidOperationException("Incomplete current dependency component hierarchy " + path);
+            foreach (var expected in dependency["activation"])
+            {
+                var node = nodes.Single(t => LocalId(t.gameObject) == (long)expected["file_id"]);
+                if (node.name != (string)expected["name"] || node.gameObject.activeSelf != ((int)expected["active"] != 0)
+                    || node.gameObject.layer != (int)expected["layer"])
+                    throw new InvalidOperationException("Current native node flags did not deserialize " + node.name);
+            }
+            var renderers = prefab.GetComponentsInChildren<ParticleSystemRenderer>(true);
+            foreach (var expected in dependency["renderer_enabled"])
+                if (renderers.Single(r => LocalId(r) == (long)expected["file_id"]).enabled != ((int)expected["enabled"] != 0))
+                    throw new InvalidOperationException("Current native renderer flag did not deserialize " + path);
+        }
         SessionState.SetBool(Active, true);
         SessionState.SetInt(Index, 0);
         Checked.Clear(); errors = 0; finished = false;
@@ -45,8 +71,8 @@ public static class CurrentFirstPromotionStatusBatch
         string path = AssetDatabase.GetAssetPath(prefab);
         if (path != (string)row["path"]) throw new InvalidOperationException("Incorrect staged prefab " + id);
         string fullPath = Path.Combine(Path.GetDirectoryName(Application.dataPath), path);
-        if (Sha(File.ReadAllBytes(fullPath)) != (string)row["sha256"] ||
-            Sha(File.ReadAllBytes(fullPath + ".meta")) != (string)row["meta_sha256"])
+        if (Sha(ReadBytes(fullPath)) != (string)row["sha256"] ||
+            Sha(ReadBytes(fullPath + ".meta")) != (string)row["meta_sha256"])
             throw new InvalidOperationException("Changed staged prefab or GUID metadata " + id);
         var drivers = prefab.GetComponentsInChildren<ECViewDriver>(true);
         if (drivers.Length != 1 || drivers[0].name != id + "_view")
@@ -63,6 +89,15 @@ public static class CurrentFirstPromotionStatusBatch
         var expected = row["types"].Values<string>().OrderBy(x => x).ToArray();
         if (!types.Values.OrderBy(x => x).SequenceEqual(expected))
             throw new InvalidOperationException("Current managed registry types " + id + ": " + string.Join(",", types.Values));
+        if (id == 24210)
+        {
+            var declared = new HashSet<GameObject>();
+            drivers[0].GetView<ECFightStatusPlayableView>().TryGetPlayables(ref declared);
+            var dependencies = Input["dependencies"] ?? new JArray();
+            if (dependencies.Count() != 1 || declared.Count != 1
+                || AssetDatabase.GetAssetPath(declared.Single()) != (string)dependencies.Single()["path"])
+                throw new InvalidOperationException("24210 did not bind its actual current playable dependency");
+        }
         Checked.Add(id);
         Debug.Log("CURRENT_FIRST_PROMOTION_STATUS_BEGIN " + id);
     }
@@ -108,5 +143,17 @@ public static class CurrentFirstPromotionStatusBatch
     {
         using (var hash = SHA256.Create())
             return BitConverter.ToString(hash.ComputeHash(raw)).Replace("-", "").ToLowerInvariant();
+    }
+    static byte[] ReadBytes(string path)
+    {
+        if (Application.platform == RuntimePlatform.WindowsEditor && !path.StartsWith(@"\\?\"))
+            path = @"\\?\" + Path.GetFullPath(path).Replace('/', '\\');
+        return File.ReadAllBytes(path);
+    }
+    static long LocalId(UnityEngine.Object value)
+    {
+        if (!AssetDatabase.TryGetGUIDAndLocalFileIdentifier(value, out string guid, out long id))
+            throw new InvalidOperationException("Current dependency lost its serialized object identity");
+        return id;
     }
 }

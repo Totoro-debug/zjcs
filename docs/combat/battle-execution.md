@@ -94,6 +94,8 @@
 
 护盾耗尽表现使用当前原生事件视图时，旧组件停止订阅重复的播放回调；余量判定、替换播放和释放时是否停止沿官方事件及处理器配置执行。[护盾状态视图来源](../../assets/reference/battle-animation/current-first-promotion-shield-status-views-source-manifest.json)
 
+状态的原生特效引用移到独立图时，只补齐已有状态所需的当前图，保留原共享图及其他引用；材质、网格和脚本绑定按实际对象及现有来源逐项匹配。[状态引用迁移来源](../../assets/reference/battle-animation/current-first-promotion-rebound-status-view-source-manifest.json)
+
 ### 检查点
 
 - 逻辑已结束而演出交接未完成的检查点，恢复后首个未暂停更新先交战报再交完成，不重复规则步骤。普通战斗仍等待最后演出结束。

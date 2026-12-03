@@ -30,7 +30,7 @@ def empty(value):
     return all(empty(v) for v in value) if isinstance(value, list) else value in (None, '', False, 0)
 
 
-def stage(work, selected=None):
+def stage(work, selected=None, replacements=None):
     assert work.resolve().is_relative_to((ROOT / 'output/validation').resolve())
     plan_path = work / 'current-first-promotion-status-view-plan.json'
     assert not plan_path.exists()
@@ -99,6 +99,7 @@ def stage(work, selected=None):
                     for name in ('MyFightStatusShieldPersistent', 'MyFightStatusShieldBase'):
                         read((source.prepared_path / 'official-code/client-source' / (name + '.cs')).relative_to(ROOT).as_posix())
             old_fields, current_fields, obsolete_fields, mismatches = {}, {}, {}, []
+            reference_changes = {}
             parent_pid = str(transform.read().m_Father.m_PathID)
             for pid, obj in a.items():
                 new_obj = b[pid]
@@ -123,7 +124,14 @@ def stage(work, selected=None):
                 if pid == parent_pid:
                     comparable = deepcopy(comparable)
                     comparable['m_Children'].append(dict(m_FileID=0, m_PathID=transform.path_id))
-                if normalize(comparable, obj) != normalize(new, new_obj):
+                left, right = normalize(comparable, obj), normalize(new, new_obj)
+                replacement = (replacements or {}).get(entity)
+                if replacement and obj.type.name == 'MonoBehaviour' and name == replacement['class']:
+                    field = replacement['field']
+                    assert left[field] == replacement['before'] and right[field] == replacement['after']
+                    left[field] = right[field]
+                    reference_changes[pid] = replacement
+                if left != right:
                     mismatches.append(pid)
             if mismatches:
                 pending.append(dict(path=path, reason='Other native component fields or references changed', objects=mismatches))
@@ -175,6 +183,10 @@ def stage(work, selected=None):
 
             for pid, obj in a.items():
                 learn(old_fields[pid], docs[local[pid]][obj.type.name], obj)
+            for change in reference_changes.values():
+                key = tuple(change['after']['pointer'])
+                assert key not in aliases
+                aliases[key] = deepcopy(change['local_pointer'])
             for pid in added:
                 assert int(pid) not in docs
                 local[pid] = int(pid)
@@ -195,6 +207,8 @@ def stage(work, selected=None):
                 namespace = CurrentBattleEntityViews.namespace_for(row['type']['class'])
                 row['type']['ns'] = row['type']['asm'] = namespace
             updated = deepcopy(docs)
+            for pid, change in reference_changes.items():
+                updated[local[pid]]['MonoBehaviour'][change['field']] = deepcopy(change['local_pointer'])
             updated[local[parent_pid]]['Transform']['m_Children'].append(dict(fileID=local[str(transform.path_id)]))
             for pid, names in obsolete_fields.items():
                 for name in names:
@@ -221,7 +235,7 @@ def stage(work, selected=None):
                 mECViews=deepcopy(driver_fields['mECViews']), references=registry)
             assert set(driver_fields) == {'m_GameObject', 'm_Enabled', 'm_Script', 'm_Name', 'mECViews', 'references'}
             updated[local[str(driver.path_id)]] = dict(MonoBehaviour=mono)
-            changed = {local[parent_pid]} | {local[p] for p in obsolete_fields}
+            changed = {local[parent_pid]} | {local[p] for p in obsolete_fields} | {local[p] for p in reference_changes}
             newline = b'\r\n' if b'\r\n' in raw else b'\n'
 
             def block(file_id):
@@ -248,6 +262,7 @@ def stage(work, selected=None):
                 added={pid: dict(type=o.type.name, file_id=local[pid], sha256=sha(o.get_raw_data())) for pid, o in added.items()},
                 native_driver=dict(source=apk.provenance(driver), sha256=sha(driver.get_raw_data()), fields=driver_fields),
                 obsolete_empty_fields=obsolete_fields,
+                replaced_references=reference_changes,
                 format='Current original child hierarchy and complete managed view registry; existing IDs/GUIDs and native dependency aliases retained. Actual formal battle lifecycle/rendering validation required.'))
             inputs.pop(path)
             if len(outputs) % 20 == 0:
