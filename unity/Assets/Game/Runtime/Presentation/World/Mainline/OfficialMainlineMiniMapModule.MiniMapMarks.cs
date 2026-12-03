@@ -17,11 +17,13 @@ namespace Zjcs.Presentation.World
                 public (Transform Content, Vector3 OriginalScale, float DefaultThreshold)[] SizeSupports;
             }
             private readonly Dictionary<int, NativeMiniMapMark> nativeMiniMapMarks = new Dictionary<int, NativeMiniMapMark>();
+            private NativeMiniMapMarkPool markPool;
 
             // MiniMapMarkManager.CreateMark / MiniMapEntityMark.GetEntityMarkPos.
             public void RefreshNativeMiniMapMarks()
             {
                 if (miniMapUiData?.minimapMarkBindings == null || minimapCamera == null) return;
+                markPool ??= new NativeMiniMapMarkPool(this);
                 foreach (var binding in miniMapUiData.minimapMarkBindings)
                 {
                     var entity = host.mapEntities[binding.placementId];
@@ -33,32 +35,74 @@ namespace Zjcs.Presentation.World
                     bool active = presentation.Active && !(binding.hideInEnd && completed)
                         && (!host.regions.IsPublicRegion(entity.Region)
                             || resourceMarkerCatalog.GetExtend(entity.EntityClassId)?.MiniMapMarkShowInPublic == true);
+                    if (!active)
+                    {
+                        if (nativeMiniMapMarks.Remove(entity.PlacementId, out var inactiveMark))
+                            markPool.Return(binding.key, inactiveMark);
+                        continue;
+                    }
                     if (!nativeMiniMapMarks.TryGetValue(entity.PlacementId, out var mark))
                     {
-                        if (!active) continue;
-                        var root = Instantiate(Resources.Load<GameObject>(host.NativeUiResource("") + binding.key), minimapCamera.transform.parent, false);
-                        root.name = binding.key + "_" + binding.placementId;
-                        SetLayerRecursively(root, 30);
-                        mark = BindNativeMiniMapMark(root, binding.key);
+                        mark = markPool.Borrow(binding.key, minimapCamera.transform.parent);
+                        mark.Root.name = binding.key + "_" + binding.placementId;
                         nativeMiniMapMarks.Add(entity.PlacementId, mark);
                     }
                     Vector3 position = host.navigation.GridToWorld(entity.Grid);
                     mark.Root.transform.localPosition = new Vector3(position.x + binding.offset.x, position.y + binding.offset.y, 0);
                     bool selected = !miniMapFilters.TryGetValue(binding.key, out bool filter) || filter;
-                    mark.Root.SetActive(active && selected && (fullMiniMapPanel == null || fullMiniMapClassId == host.mapClassId));
+                    mark.Root.SetActive(selected && (fullMiniMapPanel == null || fullMiniMapClassId == host.mapClassId));
                     foreach (var support in mark.StateSupports)
                     {
                         support.Switcher.SetState(support.Type switch
                         {
                             "MiniMapActiveSwitcherSupport" => completed ? 1 : 0,
                             "MiniMapWorldStageSwitcherSupport" => state,
-                            "MiniMapActiveByNPCVisibleSupporter" => active ? 1 : 0,
+                            "MiniMapActiveByNPCVisibleSupporter" => 1,
                             _ => 0
                         });
                     }
                 }
                 RefreshNativeMiniMapMarkScale();
                 RefreshNativeResourcePoints();
+            }
+
+            private void DisposeNativeMiniMapMarks()
+            {
+                foreach (var mark in nativeMiniMapMarks.Values)
+                {
+                    if (mark.Root == null) continue;
+                    mark.Root.SetActive(false);
+                    Destroy(mark.Root);
+                }
+                nativeMiniMapMarks.Clear();
+                markPool?.Clear();
+                markPool = null;
+            }
+
+            private sealed class NativeMiniMapMarkPool : MiniMapMarkPool<NativeMiniMapMark>
+            {
+                private readonly OfficialMainlineMiniMapModule module;
+
+                public NativeMiniMapMarkPool(OfficialMainlineMiniMapModule module) => this.module = module;
+
+                protected override GameObject GetRoot(NativeMiniMapMark mark) => mark.Root;
+
+                protected override NativeMiniMapMark CreateMark(string path, Transform parent)
+                {
+                    var prefab = Resources.Load<GameObject>(module.host.NativeUiResource("") + path);
+                    var root = Instantiate(prefab, parent, false);
+                    root.SetActive(false);
+                    try
+                    {
+                        SetLayerRecursively(root, 30);
+                        return module.BindNativeMiniMapMark(root, path);
+                    }
+                    catch
+                    {
+                        Destroy(root);
+                        throw;
+                    }
+                }
             }
 
             private NativeMiniMapMark BindNativeMiniMapMark(GameObject root, string key)

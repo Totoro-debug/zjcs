@@ -155,6 +155,14 @@ namespace Zjcs.Editor
             var constructor = originalPresentation.GetType().GetConstructor(
                 System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic,
                 null, new[] { typeof(int), typeof(bool) }, null);
+            Invoke("SetEntityPresentation", 6001, constructor.Invoke(new object[] { 0, false }));
+            Invoke("RefreshNativeMiniMapMarks");
+            Require(!Field<IDictionary>("nativeMiniMapMarks").Contains(6001) && !markRoot.activeSelf,
+                "An inactive entity releases its minimap marker to the pool");
+            Invoke("SetEntityPresentation", 6001, originalPresentation);
+            Invoke("RefreshNativeMiniMapMarks");
+            Require(ReferenceEquals(Field<IDictionary>("nativeMiniMapMarks")[6001], mark) && markRoot.activeSelf,
+                "Reactivated entities borrow the original marker with its current visibility");
             Invoke("ToggleExpandedMinimap");
             var markCamera = Field<Camera>("fullMiniMapCamera");
             markCamera.transform.position = new Vector3(markRoot.transform.position.x, markRoot.transform.position.y, 0);
