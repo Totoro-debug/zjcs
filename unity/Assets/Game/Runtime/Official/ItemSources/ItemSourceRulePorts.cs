@@ -49,6 +49,12 @@ namespace Zjcs.Official.ItemSources
                 new ItemSourcePreciousChestGachaHandler(tables),new ItemSourceElementChestGachaHandler(tables),
                 new ItemSourceWorldExploreTreasureHandler(tables),new ItemSourceArenaSeasonLimitedTreasureHandler(tables),
                 new ItemSourceNavigateHandler(tables) }) handlers.Add(handler.SourceType,handler);
+            if (tables is IItemSourceOrdinaryTables ordinary)
+                foreach (var handler in new ItemSourceHandler[] {
+                    new ItemSourceQuickBuyHandler(ordinary), new ItemSourceFurnitureHangUpHandler(ordinary),
+                    new ItemSourceDelegateTaskHandler(ordinary), new ItemSourceNormalMaterialHandler(ordinary),
+                    new ItemSourceItemMergeHandler(ordinary), new ItemSourceFantasyLadderHandler(ordinary),
+                    new ItemSourceMapResourceHandler(ordinary) }) handlers.Add(handler.SourceType, handler);
         }
         public bool IsSourceLimited(ItemSourceData data,IItemSourcePlayer player,out ItemSourceUnLockDescInfo reason)
         {
@@ -57,6 +63,14 @@ namespace Zjcs.Official.ItemSources
             if (!handlers.TryGetValue(data.SourceType,out var handler))
                 throw new KeyNotFoundException("Bind the original source handler before exposing " + data.SourceType);
             return handler.IsSourceLimited(data,player,out reason);
+        }
+        public bool CanGet(ItemSourceData data, IItemSourcePlayer player, int safeNum)
+        {
+            if (data == null) throw new ArgumentNullException(nameof(data));
+            if (player == null) throw new ArgumentNullException(nameof(player));
+            if (!handlers.TryGetValue(data.SourceType, out var handler))
+                throw new KeyNotFoundException("Bind the original source handler before exposing " + data.SourceType);
+            return handler.CanGet(data, player, safeNum);
         }
     }
     internal static class CollectionExtensions

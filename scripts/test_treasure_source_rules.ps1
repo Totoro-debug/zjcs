@@ -45,6 +45,15 @@ foreach($relative in @(
     Copy-Item -LiteralPath (Join-Path $repository $relative) -Destination (Join-Path $project $relative.Substring(6)) -Force
     $inputs[$relative]=(Get-FileHash -LiteralPath (Join-Path $repository $relative)).Hash.ToLowerInvariant()
 }
+# The shared registry also references the optional ordinary-source handlers.
+foreach($file in Get-ChildItem -LiteralPath (Join-Path $repository 'unity/Assets/Game/Runtime/Official/ItemSources') -File){
+    $relative=$file.FullName.Substring($repository.Length+1).Replace('\','/')
+    $target=Join-Path $project $relative.Substring(6)
+    $hash=(Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+    Copy-Item -LiteralPath $file.FullName -Destination $target -Force
+    if((Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash.ToLowerInvariant() -ne $hash){throw 'Source changed during staging.'}
+    $inputs[$relative]=$hash
+}
 $fixture=Join-Path $project 'Assets/Editor/TreasureSourceRuleValidation'
 [void](New-Item -ItemType Directory -Path $fixture -Force)
 Copy-Item -LiteralPath (Join-Path $work 'OriginalTreasureSourceRules.cs') -Destination $fixture -Force
