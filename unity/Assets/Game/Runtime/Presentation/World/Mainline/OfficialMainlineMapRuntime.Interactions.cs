@@ -24,119 +24,171 @@ namespace Zjcs.Presentation.World
 {
     public sealed partial class OfficialMainlineMapRuntime
     {
+        private EntityInteractionFlow interactionFlow;
+
         private void Interact(Map10RuntimeEntity entity)
         {
-            if (TryInteractRoadblock(entity)) return;
-            if (mapClassId == 14 && entity.PlacementId == 103)
+            interactionFlow ??= EntityInteractionFlow.Create(this);
+            interactionFlow.Execute(entity);
+        }
+
+        private class EntityInteractionFlow
+        {
+            protected readonly OfficialMainlineMapRuntime Host;
+
+            protected EntityInteractionFlow(OfficialMainlineMapRuntime host) => Host = host;
+
+            public static EntityInteractionFlow Create(OfficialMainlineMapRuntime host) => host.mapClassId switch
             {
-                ShowMap15PreparationDialog();
-                return;
-            }
-            if (puzzleModule.TryPush(entity)) return;
-            if (exploration.InteractExploreEntity(entity)) return;
-            if (OfficialMainlineStaminaModule.IsStaminaPoint(entity))
+                10 => new OpeningIslandInteraction(host),
+                12 => new MountainInteraction(host),
+                14 => new DragonInteraction(host),
+                _ => new EntityInteractionFlow(host)
+            };
+
+            public void Execute(Map10RuntimeEntity entity)
             {
-                if (entity.EntityClassId == 5011)
+                if (TryBeforeCommonInteraction(entity)) return;
+                if (Host.puzzleModule.TryPush(entity)) return;
+                if (Host.exploration.InteractExploreEntity(entity)) return;
+                if (OfficialMainlineStaminaModule.IsStaminaPoint(entity))
                 {
-                    if (stamina.StaminaCanStart(entity)) ShowStageDialog(entity, null);
-                }
-                else stamina.CollectStaminaPoint(entity);
-                return;
-            }
-            if (entity.TypeId == 223)
-            {
-                statues.InteractHero(entity);
-                return;
-            }
-            if (localSave.completedEntityPlacements.Contains(entity.PlacementId)) return;
-            if (MapProfile.HasNativeUi && entity.EntityClassId == 6620)
-            {
-                statues.InteractWitch(entity);
-                return;
-            }
-            if (MapProfile.HasNativeUi && entity.TypeId == 202)
-            {
-                statues.ShowGoddessDialog(entity);
-                return;
-            }
-            if (IsEntityLocked(entity))
-            {
-                hud.ShowOfficialNotice("前方有魔物阻挡");
-                return;
-            }
-            if (IsMap12StelePresentation(entity))
-            {
-                ShowMap12SteleDialog(entity);
-                return;
-            }
-            if (TryCollectMap12Chest(entity)) return;
-            if (TryMap12BuildingInteraction(entity)) return;
-            if (puzzleModule.TryUseStageSwitch(entity)) return;
-            if (mapClassId == 10 && entity.PlacementId == 216 && !HasStory("FirstMeetChaos"))
-            {
-                if (chaosNpc != null) entityView.RemoveStoryEntity(chaosNpc);
-                MapGridPoint npcGrid = navigation.FindAdjacentStoryGrid();
-                chaosNpc = entityView.SpawnStoryEntity(8402,
-                    "Map/Common/EntityDisplaysWorldNPC/WorldNPC_Common/8402_view",
-                    new Vector2(npcGrid.X, npcGrid.Y));
-                PlayStory("FirstMeetChaos", 0, () => ShowStageDialog(entity, () =>
-                {
-                    entityView.RemoveStoryEntity(chaosNpc);
-                    chaosNpc = null;
-                    CompleteStory("FirstMeetChaos");
-                    SaveLocalProgress();
-                }));
-                return;
-            }
-            if (entity.TypeId == 503)
-            {
-                CompleteEntity(entity);
-                hud.ShowOfficialNotice("已探索");
-                return;
-            }
-            if (entity.AwardItems.Length > 0)
-            {
-                CollectEntityAwards(entity);
-                return;
-            }
-            int scenario = entity.EntityClassId == 6501 || entity.EntityClassId == 6502
-                ? (entity.State == 0 ? 1 : 6)
-                : entity.TypeId == 4 ? 1 : entity.TypeId == 103 ? 6 : 0;
-            Map10RuntimeMapTalkEntry talk = scenario > 0 ? ResolveMapTalk(entity, scenario) : null;
-            if (talk != null && !string.IsNullOrEmpty(talk.TalkId))
-            {
-                StartStoryGraph(talk.TalkId, entity, () =>
-                {
-                    if (entity.StageIds.Any(value => value > 0)) ShowStageDialog(entity, null);
-                });
-                return;
-            }
-            if (talk != null && talk.DialogId > 0)
-            {
-                PlayMapTalkDialog(talk, entity);
-                return;
-            }
-            int stageId = ResolveEntityStageId(entity);
-            if (stageId <= 0)
-            {
-                hud.ShowOfficialNotice("该实体暂无可执行的本地交互");
-                return;
-            }
-            if (stageId == 1001 && !HasStory("FirstBattle"))
-            {
-                if (!localSave.firstBattleIntroShown)
-                {
-                    StartFirstBattleIntroduction();
+                    if (entity.EntityClassId == 5011)
+                    {
+                        if (Host.stamina.StaminaCanStart(entity)) Host.ShowStageDialog(entity, null);
+                    }
+                    else Host.stamina.CollectStaminaPoint(entity);
                     return;
                 }
-                ShowStageDialog(entity, () => PlayStory("FirstBattle", 2, () =>
+                if (entity.TypeId == 223)
+                {
+                    Host.statues.InteractHero(entity);
+                    return;
+                }
+                if (Host.localSave.completedEntityPlacements.Contains(entity.PlacementId)) return;
+                if (Host.MapProfile.HasNativeUi && entity.EntityClassId == 6620)
+                {
+                    Host.statues.InteractWitch(entity);
+                    return;
+                }
+                if (Host.MapProfile.HasNativeUi && entity.TypeId == 202)
+                {
+                    Host.statues.ShowGoddessDialog(entity);
+                    return;
+                }
+                if (Host.IsEntityLocked(entity))
+                {
+                    Host.hud.ShowOfficialNotice("前方有魔物阻挡");
+                    return;
+                }
+                if (TryAfterLockCheck(entity)) return;
+                if (Host.puzzleModule.TryUseStageSwitch(entity)) return;
+                if (TryAfterStageSwitch(entity)) return;
+                if (entity.TypeId == 503)
+                {
+                    Host.CompleteEntity(entity);
+                    Host.hud.ShowOfficialNotice("已探索");
+                    return;
+                }
+                if (entity.AwardItems.Length > 0)
+                {
+                    Host.CollectEntityAwards(entity);
+                    return;
+                }
+                int scenario = entity.EntityClassId == 6501 || entity.EntityClassId == 6502
+                    ? (entity.State == 0 ? 1 : 6)
+                    : entity.TypeId == 4 ? 1 : entity.TypeId == 103 ? 6 : 0;
+                Map10RuntimeMapTalkEntry talk = scenario > 0 ? Host.ResolveMapTalk(entity, scenario) : null;
+                if (talk != null && !string.IsNullOrEmpty(talk.TalkId))
+                {
+                    Host.StartStoryGraph(talk.TalkId, entity, () =>
                     {
-                        CompleteStory("FirstBattle");
-                        SaveLocalProgress();
-                    }));
-                return;
+                        if (entity.StageIds.Any(value => value > 0)) Host.ShowStageDialog(entity, null);
+                    });
+                    return;
+                }
+                if (talk != null && talk.DialogId > 0)
+                {
+                    Host.PlayMapTalkDialog(talk, entity);
+                    return;
+                }
+                int stageId = Host.ResolveEntityStageId(entity);
+                if (stageId <= 0)
+                {
+                    Host.hud.ShowOfficialNotice("该实体暂无可执行的本地交互");
+                    return;
+                }
+                if (stageId == 1001 && !Host.HasStory("FirstBattle"))
+                {
+                    if (!Host.localSave.firstBattleIntroShown)
+                    {
+                        Host.StartFirstBattleIntroduction();
+                        return;
+                    }
+                    Host.ShowStageDialog(entity, () => Host.PlayStory("FirstBattle", 2, () =>
+                        {
+                            Host.CompleteStory("FirstBattle");
+                            Host.SaveLocalProgress();
+                        }));
+                    return;
+                }
+                Host.ShowStageDialog(entity, null);
             }
-            ShowStageDialog(entity, null);
+
+            protected virtual bool TryBeforeCommonInteraction(Map10RuntimeEntity entity) => false;
+            protected virtual bool TryAfterLockCheck(Map10RuntimeEntity entity) => false;
+            protected virtual bool TryAfterStageSwitch(Map10RuntimeEntity entity) => false;
+        }
+
+        private sealed class OpeningIslandInteraction : EntityInteractionFlow
+        {
+            public OpeningIslandInteraction(OfficialMainlineMapRuntime host) : base(host) { }
+
+            protected override bool TryAfterStageSwitch(Map10RuntimeEntity entity)
+            {
+                if (entity.PlacementId != 216 || Host.HasStory("FirstMeetChaos")) return false;
+                if (Host.chaosNpc != null) Host.entityView.RemoveStoryEntity(Host.chaosNpc);
+                MapGridPoint npcGrid = Host.navigation.FindAdjacentStoryGrid();
+                Host.chaosNpc = Host.entityView.SpawnStoryEntity(8402,
+                    "Map/Common/EntityDisplaysWorldNPC/WorldNPC_Common/8402_view",
+                    new Vector2(npcGrid.X, npcGrid.Y));
+                Host.PlayStory("FirstMeetChaos", 0, () => Host.ShowStageDialog(entity, () =>
+                {
+                    Host.entityView.RemoveStoryEntity(Host.chaosNpc);
+                    Host.chaosNpc = null;
+                    Host.CompleteStory("FirstMeetChaos");
+                    Host.SaveLocalProgress();
+                }));
+                return true;
+            }
+        }
+
+        private sealed class MountainInteraction : EntityInteractionFlow
+        {
+            public MountainInteraction(OfficialMainlineMapRuntime host) : base(host) { }
+
+            protected override bool TryAfterLockCheck(Map10RuntimeEntity entity)
+            {
+                if (Host.IsMap12StelePresentation(entity))
+                {
+                    Host.ShowMap12SteleDialog(entity);
+                    return true;
+                }
+                return Host.TryCollectMap12Chest(entity) || Host.TryMap12BuildingInteraction(entity);
+            }
+        }
+
+        private sealed class DragonInteraction : EntityInteractionFlow
+        {
+            public DragonInteraction(OfficialMainlineMapRuntime host) : base(host) { }
+
+            protected override bool TryBeforeCommonInteraction(Map10RuntimeEntity entity)
+            {
+                if (Host.TryInteractRoadblock(entity)) return true;
+                if (entity.PlacementId != 103) return false;
+                Host.ShowMap15PreparationDialog();
+                return true;
+            }
         }
 
         private void CompleteEntity(Map10RuntimeEntity entity)

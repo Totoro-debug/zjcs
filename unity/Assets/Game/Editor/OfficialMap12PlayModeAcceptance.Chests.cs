@@ -14,12 +14,16 @@ namespace Zjcs.Editor
 {
     public static partial class OfficialMap12PlayModeAcceptance
     {
-        public static void RunRuntimeChests()
+        public static void RunRuntimeChests() => RunRuntimeChests(validateProject: true);
+
+        public static void RunRuntimeChestsOnly() => RunRuntimeChests(validateProject: false);
+
+        private static void RunRuntimeChests(bool validateProject)
         {
             SessionState.SetBool(Key + ".runtimeTerminals", false);
             SessionState.SetBool(Key + ".runtimeSpatial", false);
             SessionState.SetBool(Key + ".runtimeDialogue", false);
-            RunCore(false, false, 12, true, verifyChests: true);
+            RunCore(false, false, 12, true, verifyChests: true, validateProject: validateProject);
         }
 
         public static void ImportAndRunRuntimeChests()
