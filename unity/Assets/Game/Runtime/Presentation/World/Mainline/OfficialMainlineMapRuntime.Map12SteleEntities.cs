@@ -22,11 +22,9 @@ namespace Zjcs.Presentation.World
             // The existing mainline interaction layer still owns popup routing.
             // The dedicated stele window operation is not invoked by this visual factory.
             map12SteleEntities.Initialize(origin, GetMap12StelePeriodicityCount, GetMap12SteleWorldState, _ => null);
-            entityView.NativeVisualFactory = (info, owner) => map12SteleEntities.TryCreate(
-                info.PlacementId, info.EntityClassId, new Vector2Int(info.Grid[0], info.Grid[1]),
-                info.Direction, info.State, owner);
-            entityView.NativeGridSetter = (placement, grid) => map12SteleEntities.TrySetGrid(placement,
-                new Vector2Int(grid.X, grid.Y));
+            BindNativeEntityView((info, grid, owner) => map12SteleEntities.TryCreate(
+                info.PlacementId, info.EntityClassId, grid, info.Direction, info.State, owner),
+                map12SteleEntities.TrySetGrid);
         }
 
         private int GetMap12StelePeriodicityCount(int groupId)

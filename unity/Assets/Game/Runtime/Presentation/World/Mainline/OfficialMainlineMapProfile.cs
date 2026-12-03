@@ -22,7 +22,7 @@ namespace Zjcs.Presentation.World
                     unlockTaskId: 1040, lockedEntryMessage: "完成并领取 Map10 主线任务 1040 后才能进入森之国。"),
                 [12] = new OfficialMainlineMapProfile(12, 155, 49, "Map12/UI/",
                     new[] { 1211, 1212, 1213, 1218, 1219, 1221, 1222, 1223, 4108, 4110, 4113 }, true, 98, 99,
-                    defaultEntryPlacementId: 101,
+                    defaultEntryPlacementId: 101, entityCatalogName: "native-catalog",
                     visibilityResource: "World/Mainline/Visibility/Map12/visibility",
                     bodiesResource: "World/Mainline/Visibility/Map12/bodies", fogResource: "World/Mainline/Fog/Map12",
                     interactionResource: "Map12/interactions", interactionManifest: "884_156692", localChannelCount: 1,
@@ -82,6 +82,7 @@ namespace Zjcs.Presentation.World
         public string NativeGroundLabelResource { get; }
         public string NativeGroundPrefabResource { get; }
         public string EntityPrefabCatalogResource { get; }
+        internal string EntityCatalogResource { get; }
         public string EntityPrefabManifest { get; }
         public string BattleDataManifest { get; }
         public string StoryDataManifest { get; }
@@ -97,7 +98,7 @@ namespace Zjcs.Presentation.World
             string nativeGroundPrefabResource = null, int localChannelCount = 1,
             string entityPrefabCatalogResource = null, string entityPrefabManifest = null,
             string battleDataManifest = "854_156383", string storyDataManifest = null,
-            int unlockTaskId = 0, string lockedEntryMessage = null)
+            int unlockTaskId = 0, string lockedEntryMessage = null, string entityCatalogName = "catalog")
         {
             MapClassId = id;
             StageCount = stages;
@@ -130,6 +131,7 @@ namespace Zjcs.Presentation.World
             if (string.IsNullOrWhiteSpace(entityPrefabCatalogResource) != string.IsNullOrWhiteSpace(entityPrefabManifest))
                 throw new ArgumentException("Entity prefab resource and source manifest must be configured together.");
             EntityPrefabCatalogResource = entityPrefabCatalogResource;
+            EntityCatalogResource = Resource("Entities/" + entityCatalogName);
             EntityPrefabManifest = entityPrefabManifest;
             BattleDataManifest = string.IsNullOrWhiteSpace(battleDataManifest)
                 ? throw new ArgumentException("A battle source manifest is required.", nameof(battleDataManifest))

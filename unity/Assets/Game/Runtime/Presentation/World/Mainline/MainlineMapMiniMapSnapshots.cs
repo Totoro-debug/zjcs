@@ -57,8 +57,7 @@ namespace Zjcs.Presentation.World
             Map10LocalSave local = MainlineMapLocalSaveFile.Read(Path.Combine(slots.GetSlotDirectory(slotId),
                 "map-" + mapClassId + "-save.json"), slotId, mapClassId, width, height);
             if (local == null) throw new InvalidDataException("The visited map has no local world save.");
-            var entities = OfficialMap10EntityView.ReadEntityInfos(Resources.Load<TextAsset>(map.Resource(
-                mapClassId == 12 ? "Entities/native-catalog" : "Entities/catalog")), mapClassId)
+            var entities = OfficialMap10EntityView.ReadEntityInfos(MainlineMapEntityRestore.LoadEntityCatalog(map), mapClassId)
                 .ToDictionary(value => value.PlacementId, value => new Entity(value));
             long readAt = now();
             var generated = progress.Save.World.Exploration.Entities.Where(value => map.HasNativeUi

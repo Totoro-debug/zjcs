@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using UnityEngine;
 using Zjcs.Offline.Progression;
 using Zjcs.Offline.World;
 using Zjcs.Official.World;
@@ -13,6 +14,14 @@ namespace Zjcs.Presentation.World
     internal static class MainlineMapEntityRestore
     {
         internal const string MountLiftCompletionTag = "map12:building:3501";
+
+        internal static TextAsset LoadEntityCatalog(OfficialMainlineMapProfile profile)
+        {
+            var asset = Resources.Load<TextAsset>(profile.EntityCatalogResource);
+            if (asset == null)
+                throw new InvalidDataException($"Official Map{profile.MapClassId} entity data is missing.");
+            return asset;
+        }
 
         internal static OfficialMap10EntityView.EntityRecord ExploreRecord(OfficialWorldExplorationCatalog catalog,
             OfflineExploreEntity entity)

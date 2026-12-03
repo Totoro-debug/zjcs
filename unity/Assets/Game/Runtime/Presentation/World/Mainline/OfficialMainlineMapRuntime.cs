@@ -423,35 +423,7 @@ namespace Zjcs.Presentation.World
             entityObject.transform.SetParent(mapRoot, false);
             entityRoot = entityObject.transform;
             entityView = entityObject.AddComponent<OfficialMap10EntityView>();
-            string entityResource = MapResource(mapClassId == 12 ? "Entities/native-catalog" : "Entities/catalog");
-            TextAsset entityData = Resources.Load<TextAsset>(entityResource);
-            if (entityData == null) throw new InvalidOperationException("Official Map" + mapClassId + " entity data is missing.");
-            Vector2 mapOrigin = new Vector2(session.Definition.Navigation.Origin.X,
-                session.Definition.Navigation.Origin.Y);
-            if (mapClassId == 14)
-            {
-                // Map14's EC catalog contains logical configuration prefabs.
-                // Its display prefabs are mounted after the shared entities start.
-                entityView.NativeVisualFactory = (info, host) => true;
-            }
-            else if (!string.IsNullOrWhiteSpace(MapProfile.EntityPrefabCatalogResource))
-            {
-                var prefabAsset = Resources.Load<ScriptableObject>(MapProfile.EntityPrefabCatalogResource);
-                var prefabProvider = prefabAsset as IMainlineEntityPrefabProvider;
-                if (!prefabAsset || prefabProvider == null || prefabProvider.MapClassId != mapClassId
-                    || prefabProvider.SourceManifest != MapProfile.EntityPrefabManifest)
-                    throw new InvalidDataException("Original Map" + mapClassId + " entity prefab catalog is missing or stale.");
-                mainlineEntityPrefabFactory = new MainlineEntityPrefabVisualFactory(prefabProvider, mapClassId);
-                entityView.NativeVisualFactory = (info, host) =>
-                {
-                    mainlineEntityPrefabFactory.Create(info.EntityClassId, host.transform);
-                    return true;
-                };
-            }
-            if (mapClassId == 12) InitializeMap12SteleEntities(mapOrigin);
-            if (mapClassId == 13) InitializeMap13TreeEntities(mapOrigin);
-            entityView.Initialize(entityData, entityRoot, mapOrigin, worldCamera, mapClassId);
-            entityView.EntitySelected += navigation.OnEntitySelected;
+            MapEntityMount.Create(this).Initialize();
             mapEntities.Clear();
             foreach (OfficialMap10EntityInfo info in entityView.EntityInfos)
             {
