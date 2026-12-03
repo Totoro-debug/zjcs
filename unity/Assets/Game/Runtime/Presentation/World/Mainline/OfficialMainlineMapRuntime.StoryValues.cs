@@ -152,6 +152,10 @@ namespace Zjcs.Presentation.World
         private long StoryItemCount(int itemId) => progressionSave.Save.Player.Inventory
             .FirstOrDefault(value => value.ItemId == itemId)?.Count ?? 0;
 
+        private bool IsPlayerInStoryMap(int targetMap, int targetRegion) =>
+            session != null && avatar != null && mapClassId == targetMap
+            && (targetRegion == -1 || mapLifecycle.IsInStoryRegion(targetRegion));
+
         private bool EvaluateStoryBoolean(Map10RuntimeStory story, Map10RuntimeStoryNode input, int depth = 0)
         {
             if (input == null || depth > 64) throw new InvalidDataException("Invalid official story condition graph.");
@@ -200,13 +204,7 @@ namespace Zjcs.Presentation.World
                         && OfficialStoryTriggerIsSet(activeTriggers, trigger.Key);
                 case "IsInTargetMapNode":
                     StoryBooleanFields targetMap = JsonUtility.FromJson<StoryBooleanFields>(input.sourceJson);
-                    if (session == null || avatar == null || mapClassId != targetMap.MapClassId) return false;
-                    if (targetMap.RegionId == -1) return true;
-                    if (mapClassId == 14) return QueryMap14StoryRegion(avatar.transform.position) == targetMap.RegionId;
-                    return regions.regionConfigs.TryGetValue(targetMap.RegionId, out OfficialMainlineRegionConfig region)
-                        && Zjcs.Offline.World.OfficialMapNavigationView.TryGetCell(session.Definition.Navigation,
-                            navigation.currentGrid.X, navigation.currentGrid.Y, out int area, out int ground)
-                        && region.Areas.Contains(area);
+                    return IsPlayerInStoryMap(targetMap.MapClassId, targetMap.RegionId);
                 case "QueryPlayerContainsItemNode":
                     return StoryFields(input).ItemConfigs.All(value => StoryItemCount(value.ItemId) >= value.ItemCount);
                 case "CanGetFixedRewardNode": return CanGetFixedStoryReward(input.fixedRewardId);
@@ -226,16 +224,7 @@ namespace Zjcs.Presentation.World
                     return currentState == entityState.State;
                 case "PlayerOnMapConditionNode":
                     StoryBooleanFields playerMap = JsonUtility.FromJson<StoryBooleanFields>(input.sourceJson);
-                    if (session == null || avatar == null || battleController != null
-                        || mapClassId != playerMap.MapClassId) return false;
-                    if (playerMap.RegionId == -1) return true;
-                    if (mapClassId == 14)
-                        return QueryMap14StoryRegion(avatar.transform.position) == playerMap.RegionId;
-                    return regions.regionConfigs.TryGetValue(playerMap.RegionId,
-                            out OfficialMainlineRegionConfig playerRegion)
-                        && Zjcs.Offline.World.OfficialMapNavigationView.TryGetCell(session.Definition.Navigation,
-                            navigation.currentGrid.X, navigation.currentGrid.Y, out int playerArea, out int playerGround)
-                        && playerRegion.Areas.Contains(playerArea);
+                    return battleController == null && IsPlayerInStoryMap(playerMap.MapClassId, playerMap.RegionId);
                 case "PlayerOnSceneConditionNode":
                     StoryBooleanFields playerScene = JsonUtility.FromJson<StoryBooleanFields>(input.sourceJson);
                     return (mapClassId == 13 || mapClassId == 14) && session != null && battleController == null

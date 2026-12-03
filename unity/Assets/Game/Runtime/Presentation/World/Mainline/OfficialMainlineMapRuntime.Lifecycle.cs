@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 
 namespace Zjcs.Presentation.World
@@ -26,6 +27,11 @@ namespace Zjcs.Presentation.World
             public virtual bool HasExclusiveBattle => false;
             public virtual bool HasInteractionOverlay => false;
             public virtual bool TryCloseInteractionOverlay() => false;
+            public virtual bool IsInStoryRegion(int regionId) =>
+                Host.regions.regionConfigs.TryGetValue(regionId, out OfficialMainlineRegionConfig region)
+                && Zjcs.Offline.World.OfficialMapNavigationView.TryGetCell(Host.session.Definition.Navigation,
+                    Host.navigation.currentGrid.X, Host.navigation.currentGrid.Y, out int area, out _)
+                && region.Areas.Contains(area);
             public virtual void MountEnvironment() { }
             public virtual void RestoreEntityOverrides() { }
             public virtual void RefreshFollowers() { }
@@ -141,6 +147,8 @@ namespace Zjcs.Presentation.World
             }
 
             public override void RestoreEntityOverrides() => Host.ApplyCompletedRoadblockOverlays();
+            public override bool IsInStoryRegion(int regionId) =>
+                Host.QueryMap14StoryRegion(Host.avatar.transform.position) == regionId;
             public override void UpdateMapState() => Host.RefreshNativeMap14State();
             public override void DisposeInteractions() => Host.DisposeRoadblockDialog();
         }

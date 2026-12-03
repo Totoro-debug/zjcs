@@ -20,6 +20,8 @@ namespace Zjcs.Editor
         private static int map12PrivateAssistExpectedNpcId;
 
         public static void RunBuildingPrelude() => RunCore(false, false, 12, true, verifyBuildingPrelude: true);
+        public static void RunBuildingPreludeOnly() =>
+            RunCore(false, false, 12, true, verifyBuildingPrelude: true, validateProject: false);
         public static void RunBuildingBattle() => RunCore(false, false, 12, true, verifyBuildingBattle: true);
 
         private static IEnumerator VerifyPrivateDungeonEntrySteps(string root, string slot, Transform canvas, string output)

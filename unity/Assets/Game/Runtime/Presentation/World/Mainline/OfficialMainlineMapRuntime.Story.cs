@@ -106,6 +106,27 @@ namespace Zjcs.Presentation.World
             return FindMapTalk(entityId, scenario, string.Empty, ref stopTagFallback);
         }
 
+        private bool TryPlayEntityTalk(Map10RuntimeEntity entity, int scenario, Action completed = null,
+            bool offerStage = true)
+        {
+            var talk = ResolveMapTalk(entity, scenario);
+            if (talk == null) return false;
+            if (!string.IsNullOrEmpty(talk.TalkId))
+            {
+                Action afterStory = completed;
+                if (afterStory == null && offerStage)
+                    afterStory = () =>
+                    {
+                        if (entity.StageIds.Any(value => value > 0)) ShowStageDialog(entity, null);
+                    };
+                StartStoryGraph(talk.TalkId, entity, afterStory);
+                return true;
+            }
+            if (talk.DialogId <= 0) return false;
+            PlayMapTalkDialog(talk, entity, completed, offerStage);
+            return true;
+        }
+
         private Map10RuntimeMapTalkEntry FindMapTalk(string entityId, int scenario, string tag,
             ref bool stopTagFallback)
         {

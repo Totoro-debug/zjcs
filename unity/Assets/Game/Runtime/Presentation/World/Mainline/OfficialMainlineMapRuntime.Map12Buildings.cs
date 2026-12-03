@@ -106,10 +106,8 @@ namespace Zjcs.Presentation.World
             }
             public void PlayStory(int scenario, Action completed)
             {
-                var talk = host.ResolveMapTalk(entity, scenario);
-                if (talk == null) { completed?.Invoke(); return; }
-                if (!string.IsNullOrEmpty(talk.TalkId)) host.StartStoryGraph(talk.TalkId, entity, completed);
-                else host.PlayMapTalkDialog(talk, entity, completed, false);
+                if (!host.TryPlayEntityTalk(entity, scenario, completed, offerStage: false))
+                    completed?.Invoke();
             }
             public void OpenWindow(string name, bool report, int panelId, Action<int> click)
             {

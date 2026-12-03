@@ -98,20 +98,7 @@ namespace Zjcs.Presentation.World
                 int scenario = entity.EntityClassId == 6501 || entity.EntityClassId == 6502
                     ? (entity.State == 0 ? 1 : 6)
                     : entity.TypeId == 4 ? 1 : entity.TypeId == 103 ? 6 : 0;
-                Map10RuntimeMapTalkEntry talk = scenario > 0 ? Host.ResolveMapTalk(entity, scenario) : null;
-                if (talk != null && !string.IsNullOrEmpty(talk.TalkId))
-                {
-                    Host.StartStoryGraph(talk.TalkId, entity, () =>
-                    {
-                        if (entity.StageIds.Any(value => value > 0)) Host.ShowStageDialog(entity, null);
-                    });
-                    return;
-                }
-                if (talk != null && talk.DialogId > 0)
-                {
-                    Host.PlayMapTalkDialog(talk, entity);
-                    return;
-                }
+                if (scenario > 0 && Host.TryPlayEntityTalk(entity, scenario)) return;
                 int stageId = Host.ResolveEntityStageId(entity);
                 if (stageId <= 0)
                 {
