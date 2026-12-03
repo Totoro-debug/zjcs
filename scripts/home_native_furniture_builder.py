@@ -413,7 +413,7 @@ def install_furniture_bundle(*, cache_name: str, bundle: str, prefabs: tuple[str
                              extra_scripts: dict[str, Path] | None = None,
                              ensure_cache: bool = False) -> dict:
     source = OfficialSource()
-    cache = ROOT / '.tools/source-packages/current' / source.version / cache_name
+    cache = source.prepared_path / cache_name
     if ensure_cache and not (cache / 'native-export-source-manifest.json').is_file():
         prepare_native_cache(cache, [bundle])
 

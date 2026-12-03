@@ -16,7 +16,8 @@ def digest(data):
 
 def extract():
     apk = Apk.current()
-    constructors = Constructors(ROOT / '.tools/source-packages/current' / apk.version / 'official-code')
+    code_root = apk.source.prepared_path / 'official-code'
+    constructors = Constructors(code_root)
     tables_source = constructors.source('Tables')
     mapping = dict((name, kind) for kind, name in
                    re.findall(r'new (Tb\w+)\(loader\("([^"]+)"\)\)', tables_source))
@@ -52,10 +53,25 @@ def extract():
     data['function_limit'] = selected
     source_names = ('Tables', 'TbActivityAirshipBannerInfo', 'ActivityAirshipBannerInfo',
                     'ActivityAirshipBannerInfoParser', 'TbFunctionLimitInfo', 'FunctionLimitInfo',
-                    'TipDotFunctionUnlockConditionNode', 'AirShipBanner', 'FunctionType')
+                    'FunctionType')
     provenance = {name: digest(constructors.source(name).encode('utf8')) for name in source_names}
+    if any(not constructors.source(name) for name in source_names):
+        raise ValueError('Original airship table source is unavailable')
+    consumed = []
+    for name, text in constructors.sources.items():
+        if not text:
+            continue
+        path = code_root / 'common-source/Common' / (name + '.cs')
+        if not path.is_file() or name in ('Pos2d', 'Vector2', 'Vector3'):
+            path = code_root / 'common-source/Common.LubanGen' / (name + '.cs')
+        consumed.append(path)
+    for name in ('TipDotFunctionUnlockConditionNode', 'AirShipBanner'):
+        path = code_root / 'client-source' / (name + '.cs')
+        provenance[name] = digest(path.read_text(encoding='utf-8-sig').encode('utf8'))
+        consumed.append(path)
+    verified_code = apk.source.verify_code_files(consumed)
     return {'official_manifest': apk.version, 'sources': sources,
-            'source_code_sha256': provenance, 'tables': data}
+            'source_code_sha256': provenance, 'verified_code_inputs': verified_code, 'tables': data}
 
 
 def main():

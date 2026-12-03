@@ -48,7 +48,7 @@ class AirshipActivityBannerBinding(builder.HomeNativeFurnitureBinding):
 
 
 def prepare():
-    cache = ROOT / '.tools/source-packages/current' / OfficialSource().version / 'home-airship-banner-native'
+    cache = OfficialSource().prepared_path / 'home-airship-banner-native'
     if (cache / 'native-export-source-manifest.json').exists() or (cache / 'native-export').exists():
         return verify_native_cache(cache, PREFABS, OfficialSource().version)
     prepare_native_cache(cache, [BUNDLE, *LANGUAGE_BUNDLES])
