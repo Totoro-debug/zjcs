@@ -349,7 +349,7 @@ namespace Zjcs.Presentation.World
                     nodeId = StoryNext(node, "Exit");
                     return StoryTransition<Map10RuntimeStory>.Next(nodeId);
                 case "AddMapExclusiveNpcAroundPlayerNode":
-                    MapGridPoint nearPlayer = FindAdjacentStoryGrid();
+                    MapGridPoint nearPlayer = navigation.FindAdjacentStoryGrid();
                     AddStoryEntity(node, new Vector2(nearPlayer.X, nearPlayer.Y));
                     nodeId = StoryNext(node, "Exit");
                     return StoryTransition<Map10RuntimeStory>.Next(nodeId);

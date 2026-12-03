@@ -107,16 +107,9 @@ namespace Zjcs.Presentation.World
                     host.Interact(interact);
                     return;
                 }
-                List<MapGridPoint> path = host.FindMainlinePath(new OfficialMapPathRequest
-                {
-                    Start = currentGrid,
-                    End = target,
-                    PreciseTarget = interact == null || originalRange,
-                    // The official world character (3001/3002) occupies its own grid cell.
-                    BodyOffsets = new[] { new MapGridPoint(0, 0) },
-                    PreferDistance = interact == null || originalRange ? 0 : 1,
-                    CanEnd = canInteract
-                });
+                bool preciseTarget = interact == null || originalRange;
+                List<MapGridPoint> path = FindPath(currentGrid, target, preciseTarget,
+                    preciseTarget ? 0 : 1, canInteract);
                 if (path == null)
                 {
                     movementCompletion = null;
@@ -174,6 +167,44 @@ namespace Zjcs.Presentation.World
                 storyTransferActive = false;
             }
 
+            private static readonly IReadOnlyList<MapGridPoint> SingleCellBody =
+                Array.AsReadOnly(new[] { new MapGridPoint(0, 0) });
+
+            public List<MapGridPoint> FindPath(MapGridPoint start, MapGridPoint target,
+                bool preciseTarget = true, int preferDistance = 0, Func<MapGridPoint, bool> canEnd = null)
+                => FindGridPath(host.puzzleModule.FindPath, start, target, preciseTarget, preferDistance, canEnd);
+
+            private static List<MapGridPoint> FindGridPath(Func<OfficialMapPathRequest, List<MapGridPoint>> find,
+                MapGridPoint start, MapGridPoint target, bool preciseTarget = true, int preferDistance = 0,
+                Func<MapGridPoint, bool> canEnd = null)
+            {
+                return find(new OfficialMapPathRequest
+                {
+                    Start = start,
+                    End = target,
+                    PreciseTarget = preciseTarget,
+                    BodyOffsets = SingleCellBody,
+                    PreferDistance = preferDistance,
+                    CanEnd = canEnd
+                });
+            }
+
+            public MapGridPoint FindAdjacentStoryGrid()
+            {
+                MapGridPoint[] offsets =
+                {
+                    new MapGridPoint(0, 1), new MapGridPoint(1, 0),
+                    new MapGridPoint(0, -1), new MapGridPoint(-1, 0)
+                };
+                foreach (var offset in offsets)
+                {
+                    var candidate = currentGrid + offset;
+                    var path = FindGridPath(host.session.FindPath, currentGrid, candidate);
+                    if (path != null && path.Count > 0) return candidate;
+                }
+                throw new InvalidOperationException($"Map{host.mapClassId} has no free adjacent cell for the official story NPC.");
+            }
+
             public void StartStoryTransfer(Map10RuntimeEntity target, int direction, Action complete)
             {
                 if (target == null || movementPath != null || host.battleController != null)
@@ -191,7 +222,7 @@ namespace Zjcs.Presentation.World
                         new MapGridPoint(0, 1), new MapGridPoint(1, 0)
                     };
                     MapGridPoint? adjacent = directions.Select(offset => destination + offset)
-                        .Where(host.IsMainlineGridFit).Select(point => (MapGridPoint?)point).FirstOrDefault();
+                        .Where(host.puzzleModule.IsGridFit).Select(point => (MapGridPoint?)point).FirstOrDefault();
                     if (!adjacent.HasValue)
                     {
                         complete?.Invoke();
@@ -199,14 +230,7 @@ namespace Zjcs.Presentation.World
                     }
                     path = new List<MapGridPoint> { currentGrid, adjacent.Value };
                 }
-                else path = host.FindMainlinePath(new OfficialMapPathRequest
-                {
-                    Start = currentGrid,
-                    End = destination,
-                    PreferDistance = 1,
-                    PreciseTarget = true,
-                    BodyOffsets = new[] { new MapGridPoint(0, 0) }
-                });
+                else path = FindPath(currentGrid, destination, preferDistance: 1);
                 if (path == null || path.Count < 2)
                 {
                     complete?.Invoke();

@@ -457,13 +457,8 @@ namespace Zjcs.Presentation.World
             OfficialMapNavigationView.WorldToGrid(session.Definition.Navigation,
                 new OfficialMapVector3 { X = entity.transform.position.x, Y = entity.transform.position.y },
                 out int startX, out int startY);
-            List<MapGridPoint> path = FindMainlinePath(new OfficialMapPathRequest
-            {
-                Start = new MapGridPoint(startX, startY),
-                End = new MapGridPoint(destinationX, destinationY),
-                PreciseTarget = true,
-                BodyOffsets = new[] { new MapGridPoint(0, 0) }
-            });
+            List<MapGridPoint> path = navigation.FindPath(new MapGridPoint(startX, startY),
+                new MapGridPoint(destinationX, destinationY));
             if (path == null || path.Count == 0)
             {
                 AbortStoryGraph();
@@ -491,14 +486,7 @@ namespace Zjcs.Presentation.World
             GameObject actor = entityView.FindEntityObject(operate.PlacementId);
             if (actor == null || session == null)
                 throw new InvalidDataException("Official story map entity move target is not loaded.");
-            List<MapGridPoint> path = FindMainlinePath(new OfficialMapPathRequest
-            {
-                Start = operate.Grid,
-                End = interact.Grid,
-                PreferDistance = 1,
-                PreciseTarget = true,
-                BodyOffsets = new[] { new MapGridPoint(0, 0) }
-            });
+            List<MapGridPoint> path = navigation.FindPath(operate.Grid, interact.Grid, preferDistance: 1);
             if (path == null || path.Count == 0)
             {
                 if (storyRunning) resume(nextNodeId);

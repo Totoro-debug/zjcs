@@ -211,7 +211,7 @@ namespace Zjcs.Presentation.World
             if (node.NpcEntityClassId != 8402)
                 throw new InvalidDataException("Unsupported official Map10 dialog NPC class: " + node.NpcEntityClassId);
             if (nativeDialogNpc != null) entityView.RemoveStoryEntity(nativeDialogNpc);
-            MapGridPoint grid = FindAdjacentStoryGrid();
+            MapGridPoint grid = navigation.FindAdjacentStoryGrid();
             nativeDialogNpc = entityView.SpawnStoryEntity(node.NpcEntityClassId,
                 "Map/Common/EntityDisplaysWorldNPC/WorldNPC_Common/8402_view", new Vector2(grid.X, grid.Y));
             entityView.PlayStoryEntityAnimation(nativeDialogNpc, "appear_01");

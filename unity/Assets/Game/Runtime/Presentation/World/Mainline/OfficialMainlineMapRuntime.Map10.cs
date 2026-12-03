@@ -43,28 +43,5 @@ namespace Zjcs.Presentation.World
             });
         }
 
-        private MapGridPoint FindAdjacentStoryGrid()
-        {
-            MapGridPoint[] candidates =
-            {
-                new MapGridPoint(navigation.currentGrid.X, navigation.currentGrid.Y + 1),
-                new MapGridPoint(navigation.currentGrid.X + 1, navigation.currentGrid.Y),
-                new MapGridPoint(navigation.currentGrid.X, navigation.currentGrid.Y - 1),
-                new MapGridPoint(navigation.currentGrid.X - 1, navigation.currentGrid.Y)
-            };
-            foreach (MapGridPoint candidate in candidates)
-            {
-                if (Manhattan(navigation.currentGrid, candidate) != 1) continue;
-                List<MapGridPoint> path = session.FindPath(new OfficialMapPathRequest
-                {
-                    Start = navigation.currentGrid,
-                    End = candidate,
-                    PreciseTarget = true,
-                    BodyOffsets = new[] { new MapGridPoint(0, 0) }
-                });
-                if (path != null && path.Count > 0) return candidate;
-            }
-            throw new InvalidOperationException("Map10 has no free adjacent cell for the official story NPC.");
-        }
     }
 }

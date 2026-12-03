@@ -75,7 +75,7 @@ namespace Zjcs.Presentation.World
             if (mapClassId == 10 && entity.PlacementId == 216 && !HasStory("FirstMeetChaos"))
             {
                 if (chaosNpc != null) entityView.RemoveStoryEntity(chaosNpc);
-                MapGridPoint npcGrid = FindAdjacentStoryGrid();
+                MapGridPoint npcGrid = navigation.FindAdjacentStoryGrid();
                 chaosNpc = entityView.SpawnStoryEntity(8402,
                     "Map/Common/EntityDisplaysWorldNPC/WorldNPC_Common/8402_view",
                     new Vector2(npcGrid.X, npcGrid.Y));

@@ -335,17 +335,14 @@ namespace Zjcs.Presentation.World
 
             public override bool UsesConfiguredInteractionRange => true;
 
-            private OfflineMap13NavigationSession WaterNavigation => host.map13NavigationSession ??=
-                Map13NavigationAssets.LoadDefault().Open(host.localSave.map13WaterStates);
-
             public override bool HasInteractionRangeOverride(Map10RuntimeEntity entity, MapGridPoint point) =>
                 host.HasStoryInteractionRangeOverride(entity, point);
 
             public override List<MapGridPoint> FindPath(OfficialMapPathRequest request) =>
-                WaterNavigation.FindPlayerPath(request);
+                host.Map13WaterNavigation.FindPlayerPath(request);
 
             public override bool IsGridFit(MapGridPoint point) =>
-                WaterNavigation.CreateGround(host.session.Definition.CharacterMover.MoveMask).IsFit(point);
+                host.Map13WaterNavigation.CreateGround(host.session.Definition.CharacterMover.MoveMask).IsFit(point);
 
             public override Map13WaterState WaterState(int id)
             {
@@ -353,11 +350,11 @@ namespace Zjcs.Presentation.World
                 return water != null && water.PlacementIds.Contains(id) ? water.State(id) : null;
             }
 
-            protected override void ResetAdditionalState(int id) => WaterNavigation.Water.ResetTerminal(id);
-            protected override void OpenPaidTerminal(int id) => WaterNavigation.Water.OpenPaidTerminalRoads(id);
+            protected override void ResetAdditionalState(int id) => host.Map13WaterNavigation.Water.ResetTerminal(id);
+            protected override void OpenPaidTerminal(int id) => host.Map13WaterNavigation.Water.OpenPaidTerminalRoads(id);
             protected override Action CaptureAdditionalStateRollback()
             {
-                Map13WaterState[] saved = WaterNavigation.Water.Save();
+                Map13WaterState[] saved = host.Map13WaterNavigation.Water.Save();
                 return () => host.map13NavigationSession = Map13NavigationAssets.LoadDefault().Open(saved);
             }
         }

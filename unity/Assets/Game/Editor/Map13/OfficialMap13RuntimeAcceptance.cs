@@ -220,8 +220,7 @@ namespace Zjcs.Editor.Map13
             FieldInfo gridField = navigationType.GetField("currentGrid", BindingFlags.Instance | BindingFlags.Public);
             FieldInfo pathField = navigationType.GetField("movementPath", BindingFlags.Instance | BindingFlags.Public);
             MethodInfo startMovement = navigationType.GetMethod("StartMovement", BindingFlags.Instance | BindingFlags.Public);
-            MethodInfo findPath = typeof(OfficialMainlineMapRuntime).GetMethod("FindMainlinePath",
-                BindingFlags.Instance | BindingFlags.NonPublic);
+            MethodInfo findPath = navigationType.GetMethod("FindPath", BindingFlags.Instance | BindingFlags.Public);
             object navigationSession = typeof(OfficialMainlineMapRuntime)
                 .GetField("map13NavigationSession", BindingFlags.Instance | BindingFlags.NonPublic)?.GetValue(runtime);
             if (gridField == null || pathField == null || startMovement == null || findPath == null || navigationSession == null)
@@ -254,7 +253,8 @@ namespace Zjcs.Editor.Map13
                             Start = start, End = target, PreciseTarget = true,
                             BodyOffsets = new[] { new MapGridPoint(0, 0) }
                         };
-                        expected = (System.Collections.Generic.List<MapGridPoint>)findPath.Invoke(runtime, new object[] { request });
+                        expected = (System.Collections.Generic.List<MapGridPoint>)findPath.Invoke(navigation,
+                            new object[] { request.Start, request.End, request.PreciseTarget, request.PreferDistance, request.CanEnd });
                         if (expected == null || expected.Count < 2) expected = null;
                     }
             if (expected == null) throw new InvalidDataException("No nearby reachable Map13 grid exists for movement verification.");
