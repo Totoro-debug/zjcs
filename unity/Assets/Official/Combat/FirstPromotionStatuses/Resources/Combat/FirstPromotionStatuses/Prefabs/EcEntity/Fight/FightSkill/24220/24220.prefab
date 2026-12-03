@@ -32,9 +32,10 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: -8675520145372222842}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &114724804207875695
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -126,3 +127,85 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d4581ec33de59e7b875a39a97eb8367, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+--- !u!1 &2096912111776164486
+GameObject:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Component:
+  - component: {fileID: -8675520145372222842}
+  - component: {fileID: 5843323562742311558}
+  m_Layer: 0
+  m_Name: 24220_view
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &-8675520145372222842
+Transform:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2096912111776164486}
+  m_LocalRotation: {x: -0.0, y: -0.0, z: -0.0, w: 1.0}
+  m_LocalPosition: {x: 0.0, y: 0.0, z: 0.0}
+  m_LocalScale: {x: 1.0, y: 1.0, z: 1.0}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4730242686860875}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5843323562742311558
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2096912111776164486}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b6c8d9caa63a035e2484ff8197e78dc, type: 3}
+  m_Name: ''
+  m_EditorClassIdentifier:
+  mECViews:
+  - {rid: 7308968681047065447}
+  references:
+    version: 2
+    RefIds:
+    - rid: 7308968681047065447
+      type: {class: ECFightStatusPlayableView, ns: Zjcs.Official.BattleStatusPlayables, asm: Zjcs.Official.BattleStatusPlayables}
+      data:
+        mPlayablePrefab: {fileID: 1709254077376921, guid: 26a17b0320f755a2971c0e3f18e8d2d8, type: 2}
+        mStackedPlayable: {fileID: 0}
+        mStackPlayableMap:
+        - StackCount: 1
+          MaxStackCount: 0
+          PlayablePrefab: {fileID: 1709254077376921, guid: 7856d50f8b0d5323b4923e97e2bdb8f1, type: 2}
+          BeginPlayable: {fileID: 0}
+          EndPlayable: {fileID: 0}
+        - StackCount: 2
+          MaxStackCount: 0
+          PlayablePrefab: {fileID: 1709254077376921, guid: 7154e6a75e51517b94d0a5259fa1c81e, type: 2}
+          BeginPlayable: {fileID: 0}
+          EndPlayable: {fileID: 0}
+        - StackCount: 3
+          MaxStackCount: 0
+          PlayablePrefab: {fileID: 1709254077376921, guid: 16178d66d245517aa7197aa5c9fef3ef, type: 2}
+          BeginPlayable: {fileID: 0}
+          EndPlayable: {fileID: 0}
+        - StackCount: 4
+          MaxStackCount: 0
+          PlayablePrefab: {fileID: 1709254077376921, guid: a269a0edcab35c2b8ee26d61c63ee1a5, type: 2}
+          BeginPlayable: {fileID: 0}
+          EndPlayable: {fileID: 0}
+        - StackCount: 5
+          MaxStackCount: 0
+          PlayablePrefab: {fileID: 1709254077376921, guid: 564177b37425595b88a05451dbee6339, type: 2}
+          BeginPlayable: {fileID: 0}
+          EndPlayable: {fileID: 0}
+        mStackPlayable: {fileID: 0}
+        mMasterCastPlayable: {fileID: 0}

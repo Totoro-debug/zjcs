@@ -34,9 +34,10 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: -5587325240918472473}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &114724804207875695
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -127,3 +128,60 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efe48181036e550cbd7b2a6ba1ec5d56, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+--- !u!1 &3539550397631039719
+GameObject:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Component:
+  - component: {fileID: -5587325240918472473}
+  - component: {fileID: -3299785846369941273}
+  m_Layer: 0
+  m_Name: 10772_view
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &-5587325240918472473
+Transform:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3539550397631039719}
+  m_LocalRotation: {x: -0.0, y: -0.0, z: -0.0, w: 1.0}
+  m_LocalPosition: {x: 0.0, y: 0.0, z: 0.0}
+  m_LocalScale: {x: 1.0, y: 1.0, z: 1.0}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4730242686860875}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &-3299785846369941273
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3539550397631039719}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b6c8d9caa63a035e2484ff8197e78dc, type: 3}
+  m_Name: ''
+  m_EditorClassIdentifier:
+  mECViews:
+  - {rid: 7308968681027403890}
+  references:
+    version: 2
+    RefIds:
+    - rid: 7308968681027403890
+      type: {class: ECFightStatusPlayableView, ns: Zjcs.Official.BattleStatusPlayables, asm: Zjcs.Official.BattleStatusPlayables}
+      data:
+        mPlayablePrefab: {fileID: 1709254077376921, guid: 57edc93957a555a2a81203a192bb522b, type: 2}
+        mStackedPlayable: {fileID: 0}
+        mStackPlayableMap: []
+        mStackPlayable: {fileID: 0}
+        mMasterCastPlayable: {fileID: 0}
