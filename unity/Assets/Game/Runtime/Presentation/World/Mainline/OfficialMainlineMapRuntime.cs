@@ -274,25 +274,12 @@ namespace Zjcs.Presentation.World
             dialoguePortraits?.Tick(Time.unscaledDeltaTime);
             optionDialoguePortraits?.Tick(Time.unscaledDeltaTime);
             miniMap.UpdateMiniMapFilter();
-            if (KeyDownProvider?.Invoke(KeyCode.Escape) ?? Input.GetKeyDown(KeyCode.Escape))
+            bool escapePressed = KeyDownProvider?.Invoke(KeyCode.Escape) ?? Input.GetKeyDown(KeyCode.Escape);
+            if (escapePressed)
             {
                 if (mapLifecycle.HasExclusiveBattle) return;
-                if (exploration.exploreWindows.Count != 0) exploration.CloseExploreUi();
-                else if (hud.worldFunctions != null) hud.CloseNativeWorldFunctions();
-                else if (miniMap.fullMiniMapPanel != null) miniMap.CloseNativeFullMiniMap();
-                else if (hud.quickBuyDialog != null) hud.quickBuyDialog.Cancel();
-                else if (statues.witchDialog != null) statues.RequestWitchDialogClose();
-                else if (dialogueWaiting) RequestDialogueAdvance();
-                else if (storyRunning) { }
-                else if (battleController != null) LeaveBattle();
-                else if (roadblockAssistView != null) CloseRoadblockAssistPicker();
-                else if (roadblockDialogView != null) CloseRoadblockDialog();
-                else if (mainlineAssistView != null) CloseMainlineAssistPicker();
-                else if (statues.goddessDialog != null) statues.goddessDialog.Close();
-                else if (selectedStageEntity != null) CloseStageDialog();
-                else if (map12PrivateDungeonDialog != null) CloseMap12PrivateDungeonDialog();
-                else if (map12BuildingDialog != null) CloseMap12BuildingDialog();
-                else CloseMap();
+                HandleMapEscape();
+                if (closed) return;
             }
 
             if (mapLifecycle.HasExclusiveBattle) return;
@@ -338,7 +325,23 @@ namespace Zjcs.Presentation.World
                 return;
             }
 
-            navigation.ProcessMapPointerPress();
+            navigation.ProcessMapPointerPress(escapePressed || mapLifecycle.HasInteractionOverlay || mainlineAssistView != null);
+        }
+
+        private void HandleMapEscape()
+        {
+            if (exploration.exploreWindows.Count != 0) exploration.CloseExploreUi();
+            else if (hud.worldFunctions != null) hud.CloseNativeWorldFunctions();
+            else if (miniMap.fullMiniMapPanel != null) miniMap.CloseNativeFullMiniMap();
+            else if (hud.quickBuyDialog != null) hud.quickBuyDialog.Cancel();
+            else if (statues.witchDialog != null) statues.RequestWitchDialogClose();
+            else if (dialogueWaiting) RequestDialogueAdvance();
+            else if (storyRunning) return;
+            else if (battleController != null) LeaveBattle();
+            else if (mainlineAssistView != null) CloseMainlineAssistPicker();
+            else if (statues.goddessDialog != null) statues.goddessDialog.Close();
+            else if (selectedStageEntity != null) CloseStageDialog();
+            else if (!mapLifecycle.TryCloseInteractionOverlay()) CloseMap();
         }
 
         private void LateUpdate()

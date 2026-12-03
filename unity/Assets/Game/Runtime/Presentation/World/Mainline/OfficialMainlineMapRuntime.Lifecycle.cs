@@ -24,6 +24,8 @@ namespace Zjcs.Presentation.World
             public virtual bool RequiresActiveScene => false;
             public virtual bool UsesNativeCameraDepth => Host.MapProfile.NativeGroundLabelResource != null;
             public virtual bool HasExclusiveBattle => false;
+            public virtual bool HasInteractionOverlay => false;
+            public virtual bool TryCloseInteractionOverlay() => false;
             public virtual void MountEnvironment() { }
             public virtual void RestoreEntityOverrides() { }
             public virtual void RefreshFollowers() { }
@@ -75,6 +77,23 @@ namespace Zjcs.Presentation.World
             public MountainLifecycle(OfficialMainlineMapRuntime host) : base(host) { }
 
             public override bool HasExclusiveBattle => Host.map12PrivateDungeonBattleActive;
+            public override bool HasInteractionOverlay => Host.map12SteleNpcPicker != null
+                || Host.map12SteleDialog != null || Host.map12PrivateDungeonAssistView != null
+                || Host.map12PrivateDungeonRouteDialog != null || Host.map12PrivateDungeonDialog != null
+                || Host.map12BuildingDialog != null;
+
+            public override bool TryCloseInteractionOverlay()
+            {
+                if (Host.map12SteleNpcPicker != null) Host.CloseMap12SteleNpcPicker();
+                else if (Host.map12SteleDialog != null) Host.CloseMap12SteleDialog();
+                else if (Host.map12PrivateDungeonAssistView != null) Host.CloseMap12PrivateDungeonAssistPicker();
+                else if (Host.map12PrivateDungeonRouteDialog != null) Host.CloseMap12PrivateDungeonRoute();
+                else if (Host.map12PrivateDungeonDialog != null) Host.CloseMap12PrivateDungeonDialog();
+                else if (Host.map12BuildingDialog != null) Host.CloseMap12BuildingDialog();
+                else return false;
+                return true;
+            }
+
             public override void UpdateMapState() => Host.FlushMap12ChestProgress();
 
             public override void DisposeInteractions()
@@ -82,6 +101,7 @@ namespace Zjcs.Presentation.World
                 Host.CloseMap12PrivateDungeonAssistPicker();
                 Host.map12SteleNpcPicker?.Dispose();
                 Host.map12SteleNpcPicker = null;
+                Host.CloseMap12PrivateDungeonRoute();
                 if (Host.map12BuildingDialog != null) Destroy(Host.map12BuildingDialog);
                 Host.map12BuildingDialog = null;
                 if (Host.map12PrivateDungeonDialog != null) Destroy(Host.map12PrivateDungeonDialog);
@@ -107,6 +127,18 @@ namespace Zjcs.Presentation.World
         private sealed class DragonLifecycle : NativeSceneLifecycle
         {
             public DragonLifecycle(OfficialMainlineMapRuntime host) : base(host) { }
+
+            public override bool HasInteractionOverlay => Host.roadblockAssistView != null
+                || Host.roadblockDialogView != null || Host.map15PreparationDialog != null;
+
+            public override bool TryCloseInteractionOverlay()
+            {
+                if (Host.roadblockAssistView != null) Host.CloseRoadblockAssistPicker();
+                else if (Host.roadblockDialogView != null) Host.CloseRoadblockDialog();
+                else if (Host.map15PreparationDialog != null) Host.CloseMap15PreparationDialog();
+                else return false;
+                return true;
+            }
 
             public override void RestoreEntityOverrides() => Host.ApplyCompletedRoadblockOverlays();
             public override void UpdateMapState() => Host.RefreshNativeMap14State();

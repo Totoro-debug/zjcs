@@ -840,6 +840,18 @@ namespace Zjcs.Presentation.World
                 Require(picker != null && picker.activeInHierarchy,
                     "Simulated pointer opens the original partner invitation list");
                 yield return WaitForRoadblockPopup(picker);
+                if (index == 0)
+                {
+                    escape = true;
+                    yield return new WaitForSecondsRealtime(.5f);
+                    Require(runtime != null && SceneRoot("BattleAssistSelection") == null && dialog.activeInHierarchy,
+                        "Simulated Escape closes the partner invitation and leaves the roadblock open");
+                    yield return Click(inviteButton);
+                    picker = SceneRoot("BattleAssistSelection");
+                    Require(picker != null && picker.activeInHierarchy,
+                        "Simulated pointer reopens the roadblock partner invitation after Escape");
+                    yield return WaitForRoadblockPopup(picker);
+                }
                 yield return Capture("map-14-roadblock-partners-" + (index + 1));
                 int selectedNpc = 0;
                 yield return SelectRoadblockCandidate(picker, value => selectedNpc = value);

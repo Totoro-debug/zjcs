@@ -30,11 +30,11 @@ namespace Zjcs.Presentation.World
             // through UI occlusion, official entity picking and the same pathfinder.
             public Func<Vector2?> PointerPressProvider { private get; set; }
 
-            public void ProcessMapPointerPress()
+            public void ProcessMapPointerPress(bool blocked)
             {
                 Vector2? press = PointerPressProvider != null ? PointerPressProvider()
                     : Input.GetMouseButtonDown(0) ? (Vector2?)Input.mousePosition : null;
-                if (!press.HasValue) return;
+                if (!press.HasValue || blocked) return;
                 if (EventSystem.current != null)
                 {
                     if (PointerPressProvider == null && EventSystem.current.IsPointerOverGameObject()) return;

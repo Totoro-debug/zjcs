@@ -149,6 +149,43 @@ namespace Zjcs.Editor
                 throw new InvalidDataException("The selected local NPC was not assembled as an official ally in the actual stele battle checkpoint.");
             ScreenCapture.CaptureScreenshot(Path.Combine(output, "stele-assist-selected.png"));
             Debug.Log("Map12 runtime stele passed original map click, native dialog raycast, NPC invitation selection/save, confirmation, and official battle checkpoint assembly for NPC " + npcId + ".");
+
+            yield return new WaitForEndOfFrame();
+            SimulateUiClick(stageUi.mTeamBtn, stageUi.mTeamBtn.GetComponentInParent<Canvas>().worldCamera);
+            yield return new WaitForSecondsRealtime(.7f);
+            if (RuntimeField<OfficialBattleAssistSelectionView>("map12SteleNpcPicker") == null)
+                throw new InvalidDataException("The stele invitation did not reopen for the Escape regression.");
+            MapGridPoint beforeOverlayClick = map12Runtime.ReadState().PlayerGrid;
+            pointer = camera.WorldToScreenPoint(target.transform.position);
+            map12Runtime.PointerPressProvider = () =>
+            {
+                Vector2? next = pointer;
+                pointer = null;
+                return next;
+            };
+            yield return null;
+            if (pointer.HasValue || !map12Runtime.ReadState().PlayerGrid.Equals(beforeOverlayClick)
+                || RuntimeField<IReadOnlyList<MapGridPoint>>("movementPath") != null)
+                throw new InvalidDataException("The stele invitation did not consume the blocked map pointer.");
+            map12Runtime.PointerPressProvider = () => null;
+
+            bool escape = true;
+            map12Runtime.KeyDownProvider = key =>
+            {
+                if (key != KeyCode.Escape || !escape) return false;
+                escape = false;
+                return true;
+            };
+            yield return new WaitForSecondsRealtime(.7f);
+            if (map12Runtime == null || !map12Runtime.IsOpen || RuntimeField<GameObject>("map12SteleDialog") != dialog
+                || RuntimeField<OfficialBattleAssistSelectionView>("map12SteleNpcPicker") != null)
+                throw new InvalidDataException("Escape did not close only the topmost stele invitation.");
+            escape = true;
+            yield return new WaitForSecondsRealtime(.7f);
+            if (map12Runtime == null || !map12Runtime.IsOpen || RuntimeField<GameObject>("map12SteleDialog") != null)
+                throw new InvalidDataException("Escape did not close the stele dialog and keep the map open.");
+            map12Runtime.KeyDownProvider = null;
+            Debug.Log("Map12 stele passed Escape for both overlay layers and blocked map pointer processing while open.");
         }
 
         private static string Map12SteleNpcRowName(Toggle toggle)
