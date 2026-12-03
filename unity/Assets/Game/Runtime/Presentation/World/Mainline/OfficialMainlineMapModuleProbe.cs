@@ -979,7 +979,8 @@ namespace Zjcs.Presentation.World
                     if (toggle == null || !toggle.isActiveAndEnabled || !toggle.interactable || toggle.isOn
                         || !row.name.StartsWith("Npc_", StringComparison.Ordinal)
                         || !int.TryParse(row.name.Substring(4), out int npcId)) continue;
-                    yield return Click(toggle);
+                    if (!TryGetToggleClickPosition(toggle, out var position)) continue;
+                    yield return Click(toggle, position);
                     selected(npcId);
                     yield break;
                 }
@@ -1511,14 +1512,35 @@ namespace Zjcs.Presentation.World
             yield return new WaitForSecondsRealtime(.3f);
         }
 
-        private static IEnumerator Click(Toggle toggle)
+        private static bool TryGetToggleClickPosition(Toggle toggle, out Vector2 position)
+        {
+            Canvas.ForceUpdateCanvases();
+            var graphic = toggle.GetComponent<NoDrawingRayCast>();
+            if (graphic != null)
+            {
+                RectTransform rect = graphic.rectTransform;
+                Canvas canvas = graphic.canvas;
+                Camera camera = canvas == null || canvas.renderMode == RenderMode.ScreenSpaceOverlay
+                    ? null : canvas.worldCamera;
+                foreach (Vector2 sample in new[] { new Vector2(.5f, .5f), new Vector2(.1f, .5f),
+                    new Vector2(.9f, .5f), new Vector2(.5f, .2f), new Vector2(.5f, .8f) })
+                {
+                    position = RectTransformUtility.WorldToScreenPoint(camera,
+                        rect.TransformPoint(rect.rect.min + Vector2.Scale(rect.rect.size, sample)));
+                    var hits = Hits(position);
+                    if (hits.Count > 0 && ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject) == toggle.gameObject)
+                        return true;
+                }
+            }
+            position = default;
+            return false;
+        }
+
+        private static IEnumerator Click(Toggle toggle, Vector2 position)
         {
             Require(toggle != null && toggle.isActiveAndEnabled && toggle.IsInteractable(),
                 "Pointer target is active and interactable: " + (toggle == null ? "missing" : toggle.name));
             Canvas.ForceUpdateCanvases();
-            RectTransform rect = (RectTransform)toggle.transform;
-            Vector2 position = RectTransformUtility.WorldToScreenPoint(null,
-                rect.TransformPoint(rect.rect.center));
             var hits = Hits(position);
             GameObject target = hits.Count > 0
                 ? ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject) : null;

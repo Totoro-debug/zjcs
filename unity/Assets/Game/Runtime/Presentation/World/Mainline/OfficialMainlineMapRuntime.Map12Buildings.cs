@@ -448,15 +448,9 @@ namespace Zjcs.Presentation.World
                 Map12PrivateDungeonAssistCandidates(map12PrivateDungeonAssistEntryId, out int maxPlayer);
             OfficialBattleAssistSelectionView.Candidate candidate = current.FirstOrDefault(value => value.Id == npcId);
             if (candidate == null || !candidate.Available) return;
-            var selection = map12PrivateDungeonAssistProgress
-                .Selected(Map12PrivateDungeonAssistPlayType, map12PrivateDungeonAssistEntryId).ToList();
-            if (selected)
-            {
-                if (!selection.Contains(npcId)) selection.Add(npcId);
-            }
-            else selection.Remove(npcId);
-            if (!map12PrivateDungeonAssistProgress.SetSelection(Map12PrivateDungeonAssistPlayType,
-                    map12PrivateDungeonAssistEntryId, selection, maxPlayer))
+            var change = ChangeAssistSelection(map12PrivateDungeonAssistProgress, Map12PrivateDungeonAssistPlayType,
+                map12PrivateDungeonAssistEntryId, candidate, selected, maxPlayer);
+            if (change != AssistSelectionChange.Saved)
                 throw new InvalidOperationException("素材秘境助战选择无法保存。");
             current = Map12PrivateDungeonAssistCandidates(map12PrivateDungeonAssistEntryId, out maxPlayer);
             map12PrivateDungeonAssistMaxPlayer = maxPlayer;

@@ -275,27 +275,10 @@ namespace Zjcs.Presentation.World
                 BuildRoadblockAssistCandidates(out int maximum);
             OfficialBattleAssistSelectionView.Candidate candidate = candidates.SingleOrDefault(
                 value => value.Id == npcId);
-            if (candidate == null) return;
-            List<int> next = mainlineAssistProgress.Selected(RoadblockAssistPlayType,
-                roadblockAssistEntryId).ToList();
-            if (selected && !next.Contains(npcId))
-            {
-                if (!candidate.Available) return;
-                if (next.Count >= maximum)
-                {
-                    hud.ShowOfficialNotice("最多选择 " + maximum + " 名助战伙伴");
-                    return;
-                }
-                next.Add(npcId);
-            }
-            else if (!selected)
-            {
-                next.Remove(npcId);
-            }
-
-            if (!mainlineAssistProgress.SetSelection(RoadblockAssistPlayType,
-                roadblockAssistEntryId, next, maximum))
-                return;
+            var change = ChangeAssistSelection(mainlineAssistProgress, RoadblockAssistPlayType,
+                roadblockAssistEntryId, candidate, selected, maximum);
+            if (change == AssistSelectionChange.LimitReached) ShowAssistSelectionLimit(maximum);
+            if (change != AssistSelectionChange.Saved) return;
             roadblockAssistView.Refresh(BuildRoadblockAssistCandidates(out maximum), maximum);
             RefreshRoadblockDialog();
         }

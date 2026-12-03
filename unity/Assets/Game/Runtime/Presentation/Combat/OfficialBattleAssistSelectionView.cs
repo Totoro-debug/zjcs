@@ -224,7 +224,9 @@ namespace Zjcs.Presentation.Combat
             Toggle toggle = row.transform.Find("Content/NormalGo/Option2")?.GetComponent<Toggle>();
             if (toggle == null || toggle.targetGraphic == null)
                 throw new InvalidOperationException("Original invitation row selection reference is missing.");
-            foreach (Graphic graphic in row.GetComponentsInChildren<Graphic>(true)) graphic.raycastTarget = graphic == toggle.targetGraphic;
+            foreach (Graphic graphic in row.GetComponentsInChildren<Graphic>(true))
+                if (graphic.gameObject != toggle.gameObject && graphic != toggle.targetGraphic)
+                    graphic.raycastTarget = false;
             toggle.SetIsOnWithoutNotify(value.Selected);
             toggle.enabled = true; toggle.interactable = value.Available || value.Selected;
             toggle.onValueChanged.RemoveAllListeners(); toggle.onValueChanged.AddListener(selected => select(value.Id, selected));

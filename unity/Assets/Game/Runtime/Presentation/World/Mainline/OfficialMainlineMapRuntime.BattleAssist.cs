@@ -33,43 +33,11 @@ namespace Zjcs.Presentation.World
             mainlineAssistProgress ??= OfflineNpcAssistanceProgress.Open(
                 new ProfileSlotCatalog(persistentDataPath), slotId);
             mainlineAssistCatalog ??= OfficialCombatAssetCatalog.LoadDefault().LoadNpcAssistance();
-            OfficialBattleModelCatalog models = OfficialBattleModelCatalog.LoadDefault();
-            OfficialBattleNpcPortraitCatalog portraits = OfficialBattleNpcPortraitCatalog.Load();
-            FightOfficialNpcInviteRule invite = mainlineAssistCatalog.InviteRule(MainlineAssistPlayType);
-            int maximum = Math.Max(0, Math.Min(3, invite.MaxPlayer));
             mainlineAssistEntryId = MainlineAssistKey(entity.PlacementId, stage.Id);
-            var friendships = (progressionSave.Save.Player.CharacterProperties.NpcFriendships
-                    ?? new List<OfflineNpcFriendship>())
-                .Where(value => value != null && value.NpcClassId > 0)
-                .ToDictionary(value => value.NpcClassId, value => value.Level);
-            int[] existing = mainlineAssistProgress.Selected(MainlineAssistPlayType,
-                mainlineAssistEntryId).ToArray();
-            long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-            IReadOnlyList<OfflineNpcAssistCandidate> candidates = OfflineNpcAssistanceCandidates.Build(
-                mainlineAssistCatalog, OfflineNpcAssistCandidateMode.TeamInvite,
-                MainlineAssistPlayType, progression.Player.Level, friendships,
-                progressionSave.StoryCount, npcId => models.HasNpcBattleAnimations(npcId),
-                (npcId, cycle, timestamp) => mainlineAssistProgress.AssistCount(
-                    MainlineAssistPlayType, npcId, cycle, timestamp), existing, maximum, now, true);
-            var rows = candidates.Select(candidate => new OfficialBattleAssistSelectionView.Candidate
-            {
-                Id = candidate.NpcClassId,
-                Name = MainlineAssistName(candidate.NpcClassId),
-                Portrait = portraits.Find(candidate.NpcClassId),
-                Available = candidate.Available,
-                Selected = candidate.Selected,
-                FriendshipLevel = candidate.FriendshipLevel,
-                FriendshipBlocked = candidate.FriendshipBlocked,
-                Reason = MainlineAssistReason(candidate)
-            }).ToList();
-            IReadOnlyList<int> retained = OfflineNpcAssistanceCandidates.SelectedIds(candidates);
-            if (!existing.SequenceEqual(retained))
-                mainlineAssistProgress.SetSelection(MainlineAssistPlayType,
-                    mainlineAssistEntryId, retained, maximum);
-
-            mainlineAssistStart = () => BeginBattle(entity, stage, roster, scene, completed, null);
             try
             {
+                var rows = BuildMainlineAssistCandidates(out int maximum, retainSelection: true);
+                mainlineAssistStart = () => BeginBattle(entity, stage, roster, scene, completed, null);
                 mainlineAssistView = new OfficialBattleAssistSelectionView(hud.ui.OverlayRoot,
                     rows, maximum, SelectMainlineAssistCandidate,
                     ConfirmMainlineAssistSelection, CloseMainlineAssistPicker);
@@ -87,26 +55,36 @@ namespace Zjcs.Presentation.World
             if (mainlineAssistProgress == null || string.IsNullOrEmpty(mainlineAssistEntryId)) return;
             var rows = BuildMainlineAssistCandidates(out int maximum);
             OfficialBattleAssistSelectionView.Candidate candidate = rows.Single(value => value.Id == npcId);
-            List<int> next = mainlineAssistProgress.Selected(MainlineAssistPlayType,
-                mainlineAssistEntryId).ToList();
-            if (selected && !next.Contains(npcId))
-            {
-                if (!candidate.Available) return;
-                if (next.Count >= maximum)
-                {
-                    hud.ShowOfficialNotice("最多选择 " + maximum + " 名助战伙伴");
-                    return;
-                }
-                next.Add(npcId);
-            }
-            else if (!selected) next.Remove(npcId);
-            mainlineAssistProgress.SetSelection(MainlineAssistPlayType, mainlineAssistEntryId,
-                next, maximum);
-            mainlineAssistView?.Refresh(BuildMainlineAssistCandidates(out maximum), maximum);
+            var change = ChangeAssistSelection(mainlineAssistProgress, MainlineAssistPlayType,
+                mainlineAssistEntryId, candidate, selected, maximum);
+            if (change == AssistSelectionChange.LimitReached) ShowAssistSelectionLimit(maximum);
+            else if (change != AssistSelectionChange.Skipped)
+                mainlineAssistView?.Refresh(BuildMainlineAssistCandidates(out maximum), maximum);
         }
 
+        private enum AssistSelectionChange { Skipped, Saved, LimitReached, Rejected }
+
+        private static AssistSelectionChange ChangeAssistSelection(OfflineNpcAssistanceProgress progress, int playType,
+            string entryId, OfficialBattleAssistSelectionView.Candidate candidate, bool selected, int maximum)
+        {
+            if (candidate == null) return AssistSelectionChange.Skipped;
+            List<int> next = progress.Selected(playType, entryId).ToList();
+            if (selected && !next.Contains(candidate.Id))
+            {
+                if (!candidate.Available) return AssistSelectionChange.Skipped;
+                if (next.Count >= maximum) return AssistSelectionChange.LimitReached;
+                next.Add(candidate.Id);
+            }
+            else if (!selected) next.Remove(candidate.Id);
+
+            return progress.SetSelection(playType, entryId, next, maximum)
+                ? AssistSelectionChange.Saved : AssistSelectionChange.Rejected;
+        }
+
+        private void ShowAssistSelectionLimit(int maximum) => hud.ShowOfficialNotice("最多选择 " + maximum + " 名助战伙伴");
+
         private List<OfficialBattleAssistSelectionView.Candidate> BuildMainlineAssistCandidates(
-            out int maximum)
+            out int maximum, bool retainSelection = false)
         {
             if (mainlineAssistCatalog == null || mainlineAssistProgress == null
                 || string.IsNullOrEmpty(mainlineAssistEntryId))
@@ -128,6 +106,12 @@ namespace Zjcs.Presentation.World
                 (npcId, cycle, timestamp) => mainlineAssistProgress.AssistCount(
                     MainlineAssistPlayType, npcId, cycle, timestamp), existing, maximum,
                 DateTimeOffset.UtcNow.ToUnixTimeSeconds(), true);
+            if (retainSelection)
+            {
+                IReadOnlyList<int> retained = OfflineNpcAssistanceCandidates.SelectedIds(candidates);
+                if (!existing.SequenceEqual(retained))
+                    mainlineAssistProgress.SetSelection(MainlineAssistPlayType, mainlineAssistEntryId, retained, maximum);
+            }
             return candidates.Select(candidate => new OfficialBattleAssistSelectionView.Candidate
             {
                 Id = candidate.NpcClassId,
