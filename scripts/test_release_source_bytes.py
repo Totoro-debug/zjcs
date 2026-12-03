@@ -42,6 +42,13 @@ class ReleaseSourceBytesTests(unittest.TestCase):
             'source_path': 'Assets/Official/Combat/HUD/panels.json', 'source_sha256': self.digest(original),
             'output_path': 'Assets/Official/Combat/HUD/panels-runtime.json', 'output_sha256': self.digest(self.hud_bytes)})
 
+        self.lookup_path = 'unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization/formatter-map.json'
+        self.lookup_bytes = b'{"type":"Common.GridTransformComponent"}\r\n'
+        self.write(self.lookup_path, self.lookup_bytes.replace(b'\r\n', b'\n'))
+        self.write_json('unity/Assets/Official/World/Map/14/SharedSerialization/Resources/Map14/SharedSerialization/catalog.json', {
+            'LookupResource': 'Map14/SharedSerialization/formatter-map',
+            'LookupSha256': self.digest(self.lookup_bytes)})
+
     @staticmethod
     def digest(raw):
         return hashlib.sha256(raw).hexdigest()
@@ -69,6 +76,19 @@ class ReleaseSourceBytesTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Source bytes cannot be recovered'):
             prepare(self.source)
         self.assertEqual((self.source / self.quality_path).read_bytes(), changed)
+
+    def test_shared_map_lookup_recovers_exact_bytes_and_can_be_rechecked(self):
+        prepare(self.source)
+        self.assertEqual((self.source / self.lookup_path).read_bytes(), self.lookup_bytes)
+        prepare(self.source)
+        self.assertEqual((self.source / self.lookup_path).read_bytes(), self.lookup_bytes)
+
+    def test_changed_shared_map_lookup_is_rejected(self):
+        changed = self.lookup_bytes.replace(b'GridTransformComponent', b'UnknownComponent')
+        self.write(self.lookup_path, changed)
+        with self.assertRaisesRegex(ValueError, 'Source bytes cannot be recovered'):
+            prepare(self.source)
+        self.assertEqual((self.source / self.lookup_path).read_bytes(), changed)
 
     def test_changed_hud_content_is_rejected_without_rewriting_it(self):
         changed = self.hud_bytes.replace(b'[1,2]', b'[1,3]')

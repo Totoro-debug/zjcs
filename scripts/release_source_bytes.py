@@ -51,6 +51,9 @@ def prepare(source):
     for row in ui['inputs']:
         add(row['path'], row['sha256'], row['bytes'])
         add(row['path'] + '.meta', row['meta_sha256'])
+    shared_resources = 'Assets/Official/World/Map/14/SharedSerialization/Resources/'
+    shared = json.loads((project / (shared_resources + 'Map14/SharedSerialization/catalog.json')).read_bytes())
+    add(shared_resources + shared['LookupResource'] + '.json', shared['LookupSha256'])
     changed = sum(restore(*record) for record in expected)
     receipt = source.parent / 'committed-source-snapshot.json'
     if receipt.exists():
