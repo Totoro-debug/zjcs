@@ -209,3 +209,5 @@
 分段动画沿原始提取选择，只合并既有包已用且属于所选 NPC 前缀的片段；基础动画取当前原始骨骼，共用表中的同名基础片段不覆盖个体骨骼的动画。
 
 变更格式的共用模型骨骼包按[当前格式迁移来源](../../../assets/reference/current-partner-detail-format-changes-source-manifest.json)替换，沿既有模型及原图集绑定验证实际加载、动画、约束、渲染和纹理释放；新增未使用的分段动画与图集纹理不转换。共用物理通道保留混合、阻尼、惯性及质量的原始参数替换；质量按原值混合后取倒数，不对质量倒数直接插值。
+
+详情模型的既有预制体按[当前完整相同输入](../../../assets/reference/current-identical-partner-detail-prefabs-source-manifest.json)保留相同的节点投影、渲染初始化和资源身份，处理约定见[官方来源](../../../assets/reference/SOURCES.md)。输入变化的预制体与其他外观依赖分别迁移。

@@ -318,3 +318,5 @@
 [地图 13 既有原生区域预制体](official-map/current-identical-map13-native-regions-source-manifest.json)核对完整当前输入包及实际原生 Tilemap 层级，保留与历史输出一致的预制体和已记录 GUID；底层图片、瓦片及材质来源分别维护。
 
 [已有区域标签预制体的相同输入](official-map/current-identical-region-label-prefabs-source-manifest.json)按历史转换的完整输入包与当前包逐项核对，历史清单改变时从确切 Git 快照认证原始输入。包内容相同则保留原标签投影、节点身份及本地 GUID，变化包中的标签字段另行迁移。
+
+[已有伙伴详情预制体的相同输入](current-identical-partner-detail-prefabs-source-manifest.json)按完整当前官方包与历史转换输入核对，并核实原始根对象、完整层级及现有预制体和元数据。输入相同则保留原生节点投影、渲染初始化绑定、本地身份及载荷；变化包中的层级、骨骼、材质、纹理与运行时代码分别迁移，不导入未使用的模型。
