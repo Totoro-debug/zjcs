@@ -336,3 +336,5 @@
 [一转已有特效的当前转换来源](battle-animation/current-first-promotion-existing-playables-source-manifest.json)逐项核对当前完整资源包、导出文件和类型描述文件，沿用现有粒子坐标、贴图动画及网格转换，保留本地节点编号、脚本和资源 GUID。相同格式且映射后载荷一致时保留原字节并登记当前来源；生成网格按完整字段对应既有资源。未解析的引用及尚未确认格式的条目仍保留历史载荷，只处理已有特效的实际依赖。
 
 [一转已有特效的当前切片与网格](battle-animation/current-first-promotion-sprite-playables-source-manifest.json)接入当前导出图实际引用的切片及生成网格，纹理复用已迁移资源；只加入已替换特效所需的依赖，不转换其他资源。原有对象层级、组件与字段格式及序列化版本保留，切片、粒子尺寸曲线和材质引用按同一当前转换产物配套替换。尚未绑定的裁切纹理和来源条目保留历史载荷。
+
+[一转剩余已有特效的当前依赖闭包](battle-animation/current-first-promotion-remaining-playables-source-manifest.json)从已迁移状态中的真实引用绑定空中连击图，核对完整当前层级及脚本身份；裁切纹理、配套材质、切片和网格仅沿已有特效的实际引用递归接入。裁切图保留当前导出的 PNG 与同版本原生导入器，重绑现有 Windows 着色器和已迁移纹理，保留原预制体路径及本地身份。材质属性表、引用值及数组长度作为数据更新，字段结构和序列化版本变化继续要求验证。

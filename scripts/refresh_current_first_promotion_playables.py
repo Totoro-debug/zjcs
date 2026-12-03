@@ -30,6 +30,11 @@ def same_unity_format(before, after, location=''):
         if 'fileID' in before and 'fileID' in after:
             assert set(before) <= {'fileID','guid','type'} and set(after) <= {'fileID','guid','type'}, location
             return
+        if any(location.endswith('/m_SavedProperties/'+name) for name in ('m_Colors','m_Floats','m_Ints','m_TexEnvs')):
+            if before and after:
+                for value in after.values():
+                    same_unity_format(next(iter(before.values())), value, location+'/*')
+            return
         if location.endswith('/m_RenderDataKey'):
             assert len(before) == len(after) == 1, location
             assert all(re.fullmatch('[a-f0-9]{32}', key) for key in (*before, *after)), location
@@ -44,6 +49,11 @@ def same_unity_format(before, after, location=''):
             for value in after:
                 same_unity_format(before[0], value, location+'/*')
     else:
+        if (before is None or after is None) and not isinstance(before,(dict,list)) and not isinstance(after,(dict,list)):
+            # Empty engine text/blob values have a null YAML scalar; the engine
+            # field type and serialization version still define their format.
+            if any('/'+kind+'/' in location for kind in ('AnimationClip','Shader','Sprite','Mesh','Material')):
+                return
         if location.endswith(('/m_IndexBuffer','/_typelessdata')):
             assert all(re.fullmatch('[a-fA-F0-9]*',str(v)) for v in (before,after)), location
             return
@@ -58,6 +68,7 @@ def refresh(work, install=False, receipt=RECEIPT, sprites=False):
     dirty = set(subprocess.check_output(['git', 'diff', 'HEAD', '--name-only', '-z']).decode().split('\0'))
     inputs = {}
     dirty.discard('scripts/refresh_current_first_promotion_playables.py')
+    dirty.discard('scripts/current_first_promotion_dependency_closure.py')
 
     def read(path):
         path = Path(path).relative_to(ROOT).as_posix() if Path(path).is_absolute() else Path(path).as_posix()
@@ -69,6 +80,8 @@ def refresh(work, install=False, receipt=RECEIPT, sprites=False):
     history = json.loads(read(HISTORY))
     old_outputs = {r['path']: r['sha256'] for r in history['outputs']}
     current_prefabs = set()
+    prior_dependencies = []
+    status_receipt = None
     for name in ('current-first-promotion-status-view-hierarchies', 'current-first-promotion-shield-status-views', 'current-first-promotion-rebound-status-view'):
         proof = json.loads(read('assets/reference/battle-animation/' + name + '-source-manifest.json'))
         assert proof['manifest'] == source.version and proof['validation']['completed']
@@ -85,6 +98,16 @@ def refresh(work, install=False, receipt=RECEIPT, sprites=False):
             current_prefabs.add(row['path'])
         selected = [p for p in selected if p not in current_prefabs]
         assert len(selected) == 12
+        sprite_receipt = 'assets/reference/battle-animation/current-first-promotion-sprite-playables-source-manifest.json'
+        if receipt != sprite_receipt and (ROOT/sprite_receipt).exists():
+            prior_sprite = json.loads(read(sprite_receipt))
+            assert prior_sprite['manifest'] == source.version
+            for row in prior_sprite['outputs']:
+                assert sha(read(row['path'])) == row['sha256']
+                current_prefabs.add(row['path'])
+            prior_dependencies = prior_sprite['required_dependencies']
+            selected = [p for p in selected if p not in current_prefabs]
+            assert len(selected) == 5
     cache = source.prepared_path / 'native-conversion'
     export = cache / 'native-export'
     assets = export / 'ExportedProject/Assets'
@@ -130,6 +153,13 @@ def refresh(work, install=False, receipt=RECEIPT, sprites=False):
         replacements[original] = local
         paths[original] = target.as_posix()
         targets[src] = target.as_posix()
+    for row in prior_dependencies:
+        assert sha(read(row['path'])) == row['sha256'] and sha(read(row['path']+'.meta')) == row['meta_sha256']
+        src = ROOT/row['converted']['path']
+        assert sha(converted(src)) == row['converted']['sha256']
+        original = GUID.search(converted(Path(str(src)+'.meta')).decode('utf-8-sig'))[1]
+        replacements[original] = GUID.search(read(row['path']+'.meta').decode('utf-8-sig'))[1]
+        paths[original] = row['path']; targets[src] = row['path']
     scripts = {}
     for row in history['application']:
         target = row['migrated']['path']
@@ -233,6 +263,10 @@ def refresh(work, install=False, receipt=RECEIPT, sprites=False):
                 converted=dict(path=src.relative_to(ROOT).as_posix(),sha256=sha(raw)),format_template=dict(path=sprite_template,sha256=sha(template_raw)),
                 dependencies=[dict(path=paths[g],sha256=sha(read(paths[g])),meta_sha256=sha(read(paths[g]+'.meta'))) for g in sorted(sprite_guids-BUILTINS)])
             replacements[guid] = local_guid; paths[guid] = target
+    if sprites and len(selected) == 5:
+        from current_first_promotion_dependency_closure import bind as bind_remainder
+        bind_remainder(assets,texts,replacements,paths,required_meshes,read,converted,PREFIX,same_unity_format)
+        read('scripts/current_first_promotion_dependency_closure.py')
     print('Mesh bindings:', len(required_meshes), 'new required,', len(replacements), 'total', flush=True)
     def dependency(guid):
         if guid in required_meshes:
@@ -252,13 +286,27 @@ def refresh(work, install=False, receipt=RECEIPT, sprites=False):
             src = assets / path.removeprefix(PREFIX)
             native_meta = converted(Path(str(src) + '.meta')).decode('utf-8-sig')
             bundle_match = re.search(r'(?m)^  assetBundleName: ([^\r\n]+)', native_meta)
+            source_reference = None
             if bundle_match is None:
-                pending.append(dict(path=path, reason='Current exporter metadata has no bundle identity; bind through its current owner reference first.'))
-                continue
-            bundle = bundle_match[1].strip() + '.bundle'
-            roots = [o for o in apk.objects(bundle) if o.type.name == 'GameObject' and o.read().m_Name == src.stem]
-            assert len(roots) == 1, (path, len(roots))
-            root = roots[0]
+                assert src.stem == 'playable_AirCombo', src
+                from current_component_schemas import CurrentSchemas
+                from UnityPy.classes.PPtr import PPtr
+                owner_proof = 'assets/reference/battle-animation/current-first-promotion-status-view-hierarchies-source-manifest.json'
+                row = next(r for r in json.loads(read(owner_proof))['outputs'] if r['id']==24269)
+                assert sha(read(row['path'])) == row['sha256']
+                owner = next(o for o in apk.objects(row['source']['bundle']) if str(o.path_id)=='3601914122074454369')
+                fields = CurrentSchemas().read(owner)
+                root = PPtr(**fields['myPlayablePrefab'],assetsfile=owner.assets_file).deref()
+                assert root.type.name=='GameObject' and root.read().m_Name==src.stem
+                local_guid = GUID.search(read(path+'.meta').decode('utf-8-sig'))[1]
+                local_documents = documents(read(row['path']).decode('utf-8-sig'))
+                assert any(body.get('MonoBehaviour',{}).get('myPlayablePrefab',{}).get('guid')==local_guid for body in local_documents.values())
+                source_reference = dict(receipt=owner_proof,owner=apk.provenance(owner),owner_sha256=sha(owner.get_raw_data()),field='myPlayablePrefab',local_guid=local_guid)
+            else:
+                bundle = bundle_match[1].strip() + '.bundle'
+                roots = [o for o in apk.objects(bundle) if o.type.name == 'GameObject' and o.read().m_Name == src.stem]
+                assert len(roots) == 1, (path, len(roots))
+                root = roots[0]
             script_ids = sorted(set(int(v) for v in SCRIPT.findall(text)))
             assert set(script_ids) <= scripts.keys(), (path, script_ids)
             text = SCRIPT.sub(lambda m: 'm_Script: {fileID: 11500000, guid: ' + scripts[int(m[1])] + ', type: 3}', text)
@@ -314,12 +362,16 @@ def refresh(work, install=False, receipt=RECEIPT, sprites=False):
                 converted=dict(path=src.relative_to(ROOT).as_posix(), sha256=sha(converted(src))),
                 source=apk.provenance(root), object_sha256=sha(root.get_raw_data()),
                 source_meta=dict(path=Path(str(src) + '.meta').relative_to(ROOT).as_posix(), sha256=sha(converted(Path(str(src) + '.meta')))),
-                local_ids=ids, script_ids=script_ids, dependencies=[dependency(g) for g in sorted(needed & paths.keys()) if g in GUID.findall(SCRIPT.sub('', texts[path]))],
+                source_reference=source_reference, local_ids=ids, script_ids=script_ids, dependencies=[dependency(g) for g in sorted(needed & paths.keys()) if g in GUID.findall(SCRIPT.sub('', texts[path]))],
                 format='Same complete Unity object IDs, class/field schemas and serialization versions; current converted particle/sprite adaptation retained. Variable curve-key counts retain the same curve format.', staged=dest.relative_to(ROOT).as_posix()))
             inputs.pop(path)
             print('Staged', ordinal, '/', len(selected), src.stem, flush=True)
         read(apk.native_union_identity['path'])
     used_paths = {r['path'] for row in outputs for r in row['dependencies']}
+    while True:
+        expanded = used_paths | {d['path'] for row in required_meshes.values() if row['path'] in used_paths for d in row.get('dependencies',[])}
+        if expanded == used_paths: break
+        used_paths = expanded
     required = []
     for mesh in required_meshes.values():
         if mesh['path'] not in used_paths:
