@@ -85,6 +85,9 @@ public static partial class HomeDelegateTaskRuntimeValidation
             var initial = session.Read();
             Require(initial.Tasks.Count == 10 && Inventory(profile) == inventory,
                 "Task creation saves instances and randomness without granting inventory");
+            Require(initial.Tasks.All(task => task.AdditionParams.ContainsKey("RandomRewardTaskParam")
+                && new OfflineHomeDelegateTaskStatus(data, task, _ => 0, () => true, () => 4).RewardCounts(true).Count > 0),
+                "The real refresh transaction saves generated rewards for every instance before publishing its notification");
             var coldProfile = OfflineMainlineProgressSession.OpenCharacter(slots, "slot-1");
             var cold = new OfflineHomeDelegateTaskSession(coldProfile, data, _ => true, context);
             Require(OfflineHomeDelegateTaskRefresh.Write(cold.Read(), data) == OfflineHomeDelegateTaskRefresh.Write(initial, data),
@@ -95,6 +98,23 @@ public static partial class HomeDelegateTaskRuntimeValidation
                 "Repeated opening causes no extra commit or notification");
             Require(cold.Refresh(now.AddDays(-1)).Status == ProgressionResultStatus.Unchanged
                 && File.ReadAllBytes(path).SequenceEqual(before), "Clock rollback cannot refresh an older day in the profile");
+            string rewardsBeforeLevelChange = coldProfile.Save.Tasks.DelegateStateJson;
+            int oldLevel = coldProfile.Save.Player.Level;
+            long oldExperience = coldProfile.Save.Player.Experience;
+            var levels = OfficialCharacterAssetCatalog.LoadDefault().Load().CumulativeLevelExperience;
+            int laterLevel = oldLevel + 1;
+            Require(laterLevel < levels.Count && coldProfile.ApplyCharacterMutation(player => {
+                player.Level = laterLevel; player.Experience = levels[laterLevel];
+            }, "delegate-validation:level:" + Guid.NewGuid().ToString("N")).IsApplied,
+                "Change the actual isolated character level after generating task rewards");
+            Require(cold.Refresh(now.AddHours(2)).Status == ProgressionResultStatus.Unchanged
+                && coldProfile.Save.Tasks.DelegateStateJson == rewardsBeforeLevelChange
+                && OfflineMainlineProgressSession.OpenCharacter(slots, "slot-1").Save.Tasks.DelegateStateJson == rewardsBeforeLevelChange,
+                "A later level and cold reopening preserve the exact saved rewards and random checkpoint");
+            Require(coldProfile.ApplyCharacterMutation(player => {
+                player.Level = oldLevel; player.Experience = oldExperience;
+            }, "delegate-validation:restore-level:" + Guid.NewGuid().ToString("N")).IsApplied,
+                "Restore the isolated actor after testing the reward snapshot policy");
             Require(coldProfile.ApplyInventoryTransaction("delegate-validation:other:" + Guid.NewGuid().ToString("N"), save => {
                 var item = save.Player.Inventory.First(stack => stack.Count > 0); item.Count = checked(item.Count + 7);
             }).IsApplied, "An independent feature commits its own inventory change");

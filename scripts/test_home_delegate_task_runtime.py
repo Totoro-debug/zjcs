@@ -51,6 +51,8 @@ def main():
         'scripts/fixtures/home_delegate_task_status_validation.cs',
         'unity/Assets/Game/Runtime/Offline/Progression/OfflineRewardDropPreview.cs',
         'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskRewardPreview.cs',
+        'unity/Assets/Game/Runtime/Offline/HomeHudUI/OfflineHomeDelegateTaskRewards.cs',
+        'scripts/fixtures/home_delegate_task_reward_snapshot_validation.cs',
         'scripts/fixtures/home_delegate_task_reward_preview_validation.cs',
         'unity/Assets/Game/Runtime/Offline/Progression/OfflineRefreshClock.cs',
         'unity/Assets/Game/Runtime/Offline/Progression/OfflineTransactionRandom.cs',

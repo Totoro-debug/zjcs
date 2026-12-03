@@ -92,6 +92,7 @@ public static class DelegateCheck
         checks += DelegateRefreshCheck.Run(actual);
         checks += DelegateStatusCheck.Run(actual);
         checks += DelegateRewardPreviewCheck.Run(actual);
+        checks += DelegateRewardSnapshotCheck.Run(actual);
         CheckDailyRecord();
         CheckAcquisition(data, actual);
         Console.WriteLine("HOME_DELEGATE_TASK_DATA_RUNTIME_PASSED " + checks);

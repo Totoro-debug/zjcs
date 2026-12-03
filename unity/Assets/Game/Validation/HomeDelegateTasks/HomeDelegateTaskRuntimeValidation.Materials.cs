@@ -13,7 +13,8 @@ public static partial class HomeDelegateTaskRuntimeValidation
     {
         var world = new OfflineHomeDelegateTaskWorldData(taskJson);
         var materials = new OfflineHomeDelegateTaskMaterialSources(sourceJson, world);
-        string home = Resources.Load<TextAsset>("Home/home-rules-current").text;
+        var boundHome = OfficialCurrentHomeRuleAssetCatalog.LoadDefault();
+        string home = boundHome.configuration.text;
         materials.VerifyHomeRules(home);
         Require(materials.MapFunctionType == 13 && world.MapOrder(11) == 2 && world.MapOrder(12) == 3,
             "Original material sources bind the selected home rules and map order");
@@ -88,9 +89,8 @@ public static partial class HomeDelegateTaskRuntimeValidation
 
         var configuration = ScriptableObject.CreateInstance<OfficialCurrentHomeRuleAssetCatalog>();
         try {
-            configuration.configuration = Resources.Load<TextAsset>("Home/home-rules-current");
-            var partners = OfficialPartnerCatalog.Parse(Resources.Load<TextAsset>("Partners/partner-rules").text,
-                Resources.Load<TextAsset>("Partners/partner-properties").text);
+            configuration.configuration = boundHome.configuration;
+            var partners = OfficialPartnerAssetCatalog.LoadDefault();
             var eligibility = new OfflineHomeDelegateTaskEligibility(configuration, partners, _ => false, world, materials);
             model.Player.SubRank = 1; model.Player.Level = 999;
             int cap = configuration.Rows("system_level_limit").Where(row => Convert.ToInt32(row["PlayerBlessLevel"]) == 0

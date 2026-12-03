@@ -13,6 +13,7 @@ namespace Zjcs.Offline.HomeHudUI
         readonly Func<OfflineMainlineSave, bool> unlocked;
         readonly Func<OfflineMainlineSave, OfflineHomeDelegateTaskConditionContext> conditionContext;
         readonly Func<long> initialSeed;
+        readonly OfflineHomeDelegateTaskRewards rewards;
 
         public OfflineHomeDelegateTaskSession(OfflineMainlineProgressSession profile, OfflineHomeDelegateTaskData data,
             Func<OfflineMainlineSave, bool> unlocked,
@@ -24,6 +25,7 @@ namespace Zjcs.Offline.HomeHudUI
             this.unlocked = unlocked ?? throw new ArgumentNullException(nameof(unlocked));
             this.conditionContext = conditionContext ?? throw new ArgumentNullException(nameof(conditionContext));
             this.initialSeed = initialSeed ?? NewSeed;
+            rewards = new OfflineHomeDelegateTaskRewards(data);
         }
 
         public OfflineHomeDelegateTaskRefresh.State Read()
@@ -49,6 +51,7 @@ namespace Zjcs.Offline.HomeHudUI
                 var candidate = OfflineHomeDelegateTaskRefresh.Prepare(Read(next), data, localNow,
                     OfflineRefreshClock.DayStart, conditions.IsMet, initialSeed);
                 if (candidate == null) throw new InvalidOperationException("The delegate refresh checkpoint changed.");
+                rewards.Initialize(candidate, next.Player.Level, next.Player.SubRank);
                 next.Tasks.DelegateStateJson = OfflineHomeDelegateTaskRefresh.Write(candidate, data);
             });
         }
