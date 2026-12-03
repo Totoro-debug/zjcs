@@ -239,7 +239,7 @@ namespace Zjcs.Presentation.World
                 && (gameFastType == 2 || gameFastType == 3))
             {
                 if (TryStartStaminaBattle(entity))
-                    SettleBattleResult(entity, stageId, null, true, completed, false);
+                    Settlement.Complete(entity, stageId, null, true, completed, false);
                 return;
             }
             if (resume == null && ShouldOfferMainlineAssist(entity, completed))
@@ -620,101 +620,10 @@ namespace Zjcs.Presentation.World
             {
                 // Invalid duels have no settlement: never run loss, resource, attempt or reward
                 // consumers. Mode-specific reservations must likewise use Outcome.CanSettle.
-                CancelMainlineBattleAssist(checkpoint.StageId);
-                ClearActiveBattle();
-                if (map14StoryStageBattle) map14StoryStageWon = false;
-                Action invalidCompleted = DestroyBattleSession();
-                SaveLocalProgress();
-                invalidCompleted?.Invoke();
+                Settlement.DiscardInvalid(checkpoint.StageId);
                 return;
             }
-            SettleBattleResult(entity, checkpoint.StageId, outcome, false, callback, true);
-        }
-
-        private void SettleBattleResult(Map10RuntimeEntity entity, int stageId, FightBattleOutcome outcome,
-            bool forceWin, Action callback, bool finishAssist)
-        {
-            bool storyBattle = callback != null;
-            bool won = forceWin || outcome != null && outcome.Won;
-            if (map14StoryStageBattle) map14StoryStageWon = won;
-            if (won && !storyBattle && !map14StoryStageBattle && !SettleMainlineMonsterVictory(entity, stageId)) return;
-            if (!SettleMap12MountLiftBattle(entity, stageId, won)) return;
-            if (!SettleMap12SteleBattle(entity, stageId, won)) return;
-            stamina.FinishStaminaBattle(entity, won);
-            if (entity != null)
-            {
-                if (localSave.battleResults == null) localSave.battleResults = Array.Empty<Map10RuntimeBattleResult>();
-                localSave.battleResults = localSave.battleResults.Concat(new[]
-                {
-                    new Map10RuntimeBattleResult
-                    {
-                        placementId = entity.PlacementId,
-                        stageId = stageId,
-                        reason = outcome == null ? 0 : outcome.Reason,
-                        won = won,
-                        round = outcome == null ? 0 : outcome.Round,
-                        playerHp = outcome == null ? 0 : outcome.PlayerHp,
-                        enemyHp = outcome == null ? 0 : outcome.EnemyHp
-                    }
-                }).ToArray();
-            }
-
-            bool cleared = map14StoryStageBattle ? won : won || (mapClassId == 10 && storyBattle);
-            if (cleared && entity != null && !map14StoryStageBattle)
-            {
-                string receipt = MapReceiptPrefix + slotId + ":battle:" + entity.PlacementId + ":" + stageId
-                    + ":" + (localSave.battleResults == null ? 0 : localSave.battleResults.Length);
-                if (!localSave.receipts.Contains(receipt))
-                {
-                    ProgressionResult recorded = progressionSave.RecordMapBattle(mapClassId, entity.Region, 0, receipt);
-                    if (recorded.Status == ProgressionResultStatus.InvalidState)
-                        throw new InvalidOperationException(recorded.Message);
-                    localSave.receipts = localSave.receipts.Concat(new[] { receipt }).ToArray();
-                }
-                if (won)
-                {
-                    string winReceipt = FindMap12Stele(entity) != null
-                        ? OfficialMap12SteleCatalog.WinReceipt(entity.PlacementId)
-                        : MapReceiptPrefix + slotId + ":stage-win:" + stageId + ":"
-                            + localSave.battleResults.Length;
-                    ProgressionResult win = progressionSave.RecordStageWin(stageId, winReceipt);
-                    if (win.Status == ProgressionResultStatus.InvalidState)
-                        throw new InvalidOperationException(win.Message);
-                    if (mapClassId == 12 && entity.PlacementId == 8101 && entity.ChangeMapClassId == 13)
-                    {
-                        string activateReceipt = MapReceiptPrefix + slotId + ":map-active:" + entity.PlacementId
-                            + ":" + stageId;
-                        ProgressionResult activated = progressionSave.ApplyMapActivationResult(
-                            entity.ChangeMapClassId, won, activateReceipt);
-                        if (activated.Status == ProgressionResultStatus.InvalidState)
-                            throw new InvalidOperationException(activated.Message);
-                    }
-                }
-                bool oneTimeStage = !stages.TryGetValue(stageId, out Map10RuntimeStage stage)
-                    || stage.Repeat >= 0 || entity.PeriodicityGroupIds.Length > 0;
-                if (entity.EntityClassId == 6620)
-                {
-                    entity.State = 1;
-                    entityView.SetEntityState(entity.PlacementId, 1);
-                    statues.witchSpawnPending = null;
-                }
-                else if (oneTimeStage && !OfficialMainlineStaminaModule.IsStaminaPoint(entity))
-                {
-                    if (!localSave.completedStages.Contains(stageId))
-                        localSave.completedStages = localSave.completedStages.Concat(new[] { stageId }).ToArray();
-                    foreach (int groupId in entity.PeriodicityGroupIds)
-                        if (!localSave.completedPeriodicityGroups.Contains(groupId))
-                            localSave.completedPeriodicityGroups = localSave.completedPeriodicityGroups.Concat(new[] { groupId }).ToArray();
-                    CompleteEntity(entity);
-                }
-            }
-
-            if (finishAssist) FinishMainlineBattleAssist(stageId);
-            ClearActiveBattle();
-            Action completed = DestroyBattleSession();
-            SaveLocalProgress();
-            if (!cleared) hud.ShowOfficialNotice("战斗失败");
-            (completed ?? callback)?.Invoke();
+            Settlement.Complete(entity, checkpoint.StageId, outcome, false, callback, true);
         }
 
         private void LeaveBattle()
