@@ -1,151 +1,64 @@
-// Migrated official Map13 world-label call path; see source receipt.
-namespace Zjcs.Official.World.NativeMap13Labels
-{
-using Object = UnityEngine.Object;
+using System;
+using UnityEngine;
 using Zjcs.Official.World.NativeLabelUI;
 using Zjcs.Official.World.NativeLabelUI.Framework;
-using System;
-using System.Collections;
-using UnityEngine;
 
-public class ShowRemainTimeInfo : UIBase
+namespace Zjcs.Official.World.NativeMap13Labels
 {
-	[SerializeField]
-	public MultiLanguageText mRemainTimeText;
+    public class ShowRemainTimeInfo : UIBase
+    {
+        [SerializeField] public MultiLanguageText mRemainTimeText;
+        private RegionCountdown countdown;
+        private string customKey;
+        private ETimeSpanFormatType format;
+        private RegionCountdown Countdown => countdown ??= new RegionCountdown(this,
+            () => Services.Now, end => Services.CalcRemainSecond(end), RefreshText,
+            visible => mRemainTimeText.gameObject.SetActive(visible));
 
-	private DateTime mEndTime;
+        public void Init(DateTime endTime, float refreshInterval = 1f, string customKey = null,
+            ETimeSpanFormatType timeSpanFormat = ETimeSpanFormatType.Normal, Action callBack = null)
+        {
+            InitWrapper(() =>
+            {
+                this.customKey = customKey;
+                format = timeSpanFormat;
+                Countdown.Initialize(endTime, refreshInterval, callBack);
+            });
+        }
 
-	private float mRefreshInterval;
+        public void StartTimer() => Countdown.StartTimer();
+        public void Stop(bool inactiveText = true) => Countdown.Stop(inactiveText);
+        public void SetCustomText(string textKey, params object[] args) =>
+            Countdown.SetCustomText(() => mRemainTimeText.SetKey(textKey, args));
 
-	private WaitForSeconds mWaitForSeconds;
+        private void RefreshText(TimeSpan value)
+        {
+            object argument = new CultureTimeSpanArg(value, format, new BoundTimeText(mRemainTimeText.LocalizationTextService));
+            if (customKey != null) mRemainTimeText.SetKey(customKey, argument);
+            else mRemainTimeText.Format(argument);
+        }
 
-	private string mCustomKey;
+        protected override void OnEnableAndInited()
+        {
+            base.OnEnableAndInited();
+            var player = Services.Player;
+            Countdown.Enable(handler => player.OnDebugTimeOffset += handler,
+                handler => player.OnDebugTimeOffset -= handler);
+        }
 
-	private ETimeSpanFormatType mFormat;
+        protected override void OnDisableAndInited()
+        {
+            base.OnDisableAndInited();
+            Countdown.Disable();
+        }
 
-	private Action mCallBack;
-
-	private bool mStop;
-
-	public void Init(DateTime endTime, float refreshInterval = 1f, string customKey = null, ETimeSpanFormatType timeSpanFormat = ETimeSpanFormatType.Normal, Action callBack = null)
-	{
-		InitWrapper(() =>
-		{
-			mEndTime = endTime;
-			mRefreshInterval = refreshInterval;
-			mStop = false;
-			mCustomKey = customKey;
-			mFormat = timeSpanFormat;
-			mCallBack = callBack;
-		});
-	}
-
-	public void StartTimer()
-	{
-		((MonoBehaviour)this).StopAllCoroutines();
-		if (((Behaviour)this).isActiveAndEnabled)
-		{
-			((MonoBehaviour)this).StartCoroutine(StartTimerImpl());
-		}
-	}
-
-	private IEnumerator StartTimerImpl()
-	{
-		if (mWaitForSeconds == null)
-		{
-			mWaitForSeconds = new WaitForSeconds(mRefreshInterval);
-		}
-		while (!(Services.Now > mEndTime))
-		{
-			int num = Mathf.FloorToInt((float)Services.CalcRemainSecond(mEndTime));
-			RefreshText(TimeSpan.FromSeconds(num));
-			yield return mWaitForSeconds;
-		}
-		RefreshText(new TimeSpan(0L));
-		mCallBack?.Invoke();
-	}
-
-	private void RefreshText(TimeSpan timeSpan)
-	{
-		if (!mStop)
-		{
-			RefrshTimeText(timeSpan);
-		}
-	}
-
-	private void RefrshTimeText(TimeSpan timeSpan)
-	{
-		object obj = new CultureTimeSpanArg(timeSpan, mFormat, new BoundTimeText(mRemainTimeText.LocalizationTextService));
-		if (mCustomKey != null)
-		{
-			mRemainTimeText.SetKey(mCustomKey, obj);
-		}
-		else
-		{
-			mRemainTimeText.Format(obj);
-		}
-	}
-
-	public void SetCustomText(string textKey, params object[] args)
-	{
-		Stop();
-		((Component)mRemainTimeText).gameObject.SetActive(true);
-		mRemainTimeText.SetKey(textKey, args);
-	}
-
-	public void Stop(bool inactiveText = true)
-	{
-		mStop = true;
-		((MonoBehaviour)this).StopAllCoroutines();
-		if (inactiveText)
-		{
-			((Component)mRemainTimeText).gameObject.SetActive(false);
-		}
-	}
-
-	protected override void OnEnableAndInited()
-	{
-		base.OnEnableAndInited();
-		Services.Player.OnDebugTimeOffset += OnDebugTimeOffset;
-		if (!mStop)
-		{
-			((Component)mRemainTimeText).gameObject.SetActive(true);
-		}
-		if (Services.Now >= mEndTime)
-		{
-			RefreshText(new TimeSpan(0L));
-		}
-		else
-		{
-			StartTimer();
-		}
-	}
-
-	protected override void OnDisableAndInited()
-	{
-		base.OnDisableAndInited();
-		((MonoBehaviour)this).StopAllCoroutines();
-		if (Services.Player != null)
-		{
-			Services.Player.OnDebugTimeOffset -= OnDebugTimeOffset;
-		}
-	}
-
-	private void OnDebugTimeOffset(long tick)
-	{
-		if (!mStop)
-		{
-			StartTimer();
-		}
-	}
-	private sealed class BoundTimeText : ICultureTextFormatter
-	{
-		private readonly ILocalizationTextService text;
-		public BoundTimeText(ILocalizationTextService text) { this.text = text; }
-		public LanguageType LanguageType => text.CurrentLanguage;
-		public string GetText(string key) => text.GetText(key, LanguageType);
-		public string GetTextFormatted(string key, params object[] args) => text.GetTextFormated(key, LanguageType, args);
-	}
-}
-
+        private sealed class BoundTimeText : ICultureTextFormatter
+        {
+            private readonly ILocalizationTextService text;
+            public BoundTimeText(ILocalizationTextService text) { this.text = text; }
+            public LanguageType LanguageType => text.CurrentLanguage;
+            public string GetText(string key) => text.GetText(key, LanguageType);
+            public string GetTextFormatted(string key, params object[] args) => text.GetTextFormated(key, LanguageType, args);
+        }
+    }
 }

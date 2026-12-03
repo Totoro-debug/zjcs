@@ -1,56 +1,55 @@
 using System;
-using System.Collections;
 using UnityEngine;
 using Zjcs.Official.World.NativeLabelUI;
 
 namespace Zjcs.Official.World.NativeMap14Labels
 {
-    // Original ShowRemainTimeInfo. Map14's table scope never initializes this timer.
     public class ShowRemainTimeInfo : UIBase
     {
         [SerializeField] public MultiLanguageText mRemainTimeText;
-        private DateTime mEndTime;
-        private float mRefreshInterval;
-        private WaitForSeconds mWaitForSeconds;
-        private string mCustomKey;
-        private int mFormat;
-        private Action mCallBack;
-        private bool mStop;
-        public void Init(DateTime endTime, float refreshInterval = 1f, string customKey = null, int timeSpanFormat = 0, Action callBack = null)
+        private RegionCountdown countdown;
+        private string customKey;
+        private int format;
+        private RegionCountdown Countdown => countdown ??= new RegionCountdown(this,
+            () => Services.Now, end => Services.CalcRemainSecond(end), RefreshText,
+            visible => mRemainTimeText.gameObject.SetActive(visible));
+
+        public void Init(DateTime endTime, float refreshInterval = 1f, string customKey = null,
+            int timeSpanFormat = 0, Action callBack = null)
         {
-            InitWrapper(() => { mEndTime = endTime; mRefreshInterval = refreshInterval; mStop = false; mCustomKey = customKey; mFormat = timeSpanFormat; mCallBack = callBack; });
-        }
-        public void StartTimer() { StopAllCoroutines(); if (isActiveAndEnabled) StartCoroutine(StartTimerImpl()); }
-        private IEnumerator StartTimerImpl()
-        {
-            if (mWaitForSeconds == null) mWaitForSeconds = new WaitForSeconds(mRefreshInterval);
-            while (!(Services.Now > mEndTime))
+            InitWrapper(() =>
             {
-                int num = Mathf.FloorToInt((float)Services.CalcRemainSecond(mEndTime));
-                RefreshText(TimeSpan.FromSeconds(num));
-                yield return mWaitForSeconds;
-            }
-            RefreshText(new TimeSpan(0L)); mCallBack?.Invoke();
+                this.customKey = customKey;
+                format = timeSpanFormat;
+                Countdown.Initialize(endTime, refreshInterval, callBack);
+            });
         }
-        private void RefreshText(TimeSpan timeSpan) { if (!mStop) RefrshTimeText(timeSpan); }
-        private void RefrshTimeText(TimeSpan timeSpan)
+
+        public void StartTimer() => Countdown.StartTimer();
+        public void Stop(bool inactiveText = true) => Countdown.Stop(inactiveText);
+        public void SetCustomText(string textKey, params object[] args) =>
+            Countdown.SetCustomText(() => mRemainTimeText.SetKey(textKey, args));
+
+        private void RefreshText(TimeSpan value)
         {
-            object arg = Services.FormatTimeSpan(timeSpan, mFormat);
-            if (mCustomKey != null) mRemainTimeText.SetKey(mCustomKey, arg); else mRemainTimeText.Format(arg);
+            object argument = Services.FormatTimeSpan(value, format);
+            if (customKey != null) mRemainTimeText.SetKey(customKey, argument);
+            else mRemainTimeText.Format(argument);
         }
-        public void SetCustomText(string textKey, params object[] args) { Stop(); mRemainTimeText.gameObject.SetActive(true); mRemainTimeText.SetKey(textKey, args); }
-        public void Stop(bool inactiveText = true) { mStop = true; StopAllCoroutines(); if (inactiveText) mRemainTimeText.gameObject.SetActive(false); }
+
         protected override void OnEnableAndInited()
         {
-            base.OnEnableAndInited(); Services.Player.OnDebugTimeOffset += OnDebugTimeOffset;
-            if (!mStop) mRemainTimeText.gameObject.SetActive(true);
-            if (Services.Now >= mEndTime) RefreshText(new TimeSpan(0L)); else StartTimer();
+            base.OnEnableAndInited();
+            var player = Services.Player;
+            Countdown.Enable(handler => player.OnDebugTimeOffset += handler,
+                handler => player.OnDebugTimeOffset -= handler);
         }
+
         protected override void OnDisableAndInited()
         {
-            base.OnDisableAndInited(); StopAllCoroutines();
-            if (Services.Player != null) Services.Player.OnDebugTimeOffset -= OnDebugTimeOffset;
+            base.OnDisableAndInited();
+            Countdown.Disable();
         }
-        private void OnDebugTimeOffset(long tick) { if (!mStop) StartTimer(); }
+
     }
 }
