@@ -8,7 +8,7 @@
 
 维护幻想阶梯和历程回响的闯关、自动推关与待领取结果。
 
-既有 PNG 界面精灵按官方对象身份接入当前来源，保留原有尺寸、颜色通道和加载路径；具体范围见[PNG 精灵绑定](../../assets/reference/current-png-sprites-source-manifest.json)的本模块输出，其他资源仍沿各自来源维护。
+既有 PNG 界面精灵按官方对象身份接入当前来源，保留原有尺寸、颜色通道和加载路径；具体范围见[PNG 精灵绑定](../../assets/reference/current-png-sprites-source-manifest.json)与[当前界面实际引用](../../assets/reference/tower-push/current-ui-sprites-source-manifest.json)的本模块输出。动态组件沿独立预制体核对组件类型、完整子路径与精灵身份；裁切后图片坐标中的锚点保持既有约定。图片来源不覆盖面板其他字段的来源。
 
 光效图片的官方尺寸变化同步到既有配置中的尺寸、裁剪和锚点字段，图片 URI、GUID 及导入设置保持原入口；见[光效图片与元数据来源](../../assets/reference/tower-push/current-light-sprite-source-manifest.json)。
 
