@@ -308,3 +308,5 @@
 [地图既有 Windows 精灵资源包](official-map/current-identical-map-sprite-bundles-source-manifest.json)仅在当前官方完整输入包的 MD5、SHA256 和大小与历史转换输入一致时保留原 Windows 载荷，包含原始对象与全部纹理流字节的核对。原有类型树、对象身份、纹理 mip、加载别名及本地 GUID 保持原绑定；输入变化的包与目录、实体消费图另行迁移，不转换未使用的资源。
 
 [变化包中的既有精灵图片范围](official-map/current-identical-map-sprite-closures-source-manifest.json)逐项核对已有 Sprite／Atlas 的完整原生内容、纹理元数据及每层压缩源 mip，并核实原始地址名到对象的绑定。同一地址可同时对应纹理和 Sprite 子资产，按地址与对象身份共同识别；既有内容相同则保留 Windows 载荷，不转换源包中新出现的其他图片。
+
+[地图已有精灵图集的当前内容](official-map/current-map-sprite-atlas-content-source-manifest.json)仅替换既有 Windows 包内已用精灵对应的官方图集矩形、UV 绑定与完整纹理 mip。替换前逐类核对完整原生类型树、已有精灵字段、纹理尺寸、mip、采样及对象身份；保留本地别名、GUID 和消费者兼容标签，并同步所属目录的包哈希。图集新添且未有本地载荷的精灵及其图集记录不导入，包内引用须完整闭合。
