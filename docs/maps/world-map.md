@@ -10,6 +10,8 @@
 
 已使用的地图界面动画按[当前官方片段来源](../../assets/reference/official-map/current-map-ui-animation-inputs-source-manifest.json)核对完整原生数据及有序外部引用表及[历史包恢复后的补充绑定](../../assets/reference/official-map/current-map-ui-animation-recovered-inputs-source-manifest.json)；相同片段保留现有导入格式、消费者名称适配、GUID 和本地编号。其他界面资源及运行代码分别维护。
 
+既有小地图标记与资源点预制体按[当前原生层级来源](../../assets/reference/official-map/current-minimap-marker-resource-graphs-source-manifest.json)维护完整对象、实际引用和托管字段布局；内容相同则保留原载荷。入口标记的官方状态条目按当前配置接入既有节点，保持注册表类型与字段格式。标记选择表、管理器、依赖素材和运行代码分别维护来源。
+
 ## 自定义实现
 
 - 浏览其他已到访地图时显示曾探索到的实体及公开地区实体。原生小地图按本地最新状态处理隐藏、图标和标记坐标，并复用实体占格中心计算。白雾与女神像公开范围沿用已有记录。
