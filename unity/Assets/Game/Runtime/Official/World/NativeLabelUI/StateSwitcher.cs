@@ -18,6 +18,12 @@ public class StateSwitcher<T> where T : struct, IConvertible
 
 	public T State { get; protected set; }
 
+	public static StateSwitcher<T> FromBindings(GameObject owner, IEnumerable<IStateConfig> configs)
+	{
+		return new StateSwitcher<T> { mOwner = owner, mStateConfigs = new List<IStateConfig>(configs) };
+	}
+
+
 	public void SetState(T state)
 	{
 		if (state is int state2)

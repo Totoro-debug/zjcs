@@ -138,13 +138,54 @@ namespace Zjcs.Editor
                 "All mounted minimap geometry must be visible to the minimap camera");
         }
 
+        private static IEnumerator VerifyMiniMapStageMarkers()
+        {
+            // Supply isolated region access to exercise the original exit mark's
+            // three stage states without completing or opening the next map.
+            var points = Field<IDictionary>("regionPoints");
+            var savedPoints = new System.Collections.Generic.Dictionary<int, int>();
+            foreach (DictionaryEntry row in points) savedPoints.Add((int)row.Key, (int)row.Value);
+            foreach (DictionaryEntry row in Field<IDictionary>("regionPointLimits")) points[row.Key] = row.Value;
+            Invoke("RefreshEntityActivity");
+            var mark = Field<IDictionary>("nativeMiniMapMarks")[6001];
+            Require(mark != null, "Exit mark created from original region binding");
+            var markRoot = (GameObject)mark.GetType().GetField("Root").GetValue(mark);
+            var presentations = Field<IDictionary>("entityPresentations");
+            object originalPresentation = presentations[6001];
+            var constructor = originalPresentation.GetType().GetConstructor(
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic,
+                null, new[] { typeof(int), typeof(bool) }, null);
+            Invoke("ToggleExpandedMinimap");
+            var markCamera = Field<Camera>("fullMiniMapCamera");
+            markCamera.transform.position = new Vector3(markRoot.transform.position.x, markRoot.transform.position.y, 0);
+            for (int state = 0; state <= 2; state++)
+            {
+                Invoke("SetEntityPresentation", 6001, constructor.Invoke(new object[] { state, true }));
+                Invoke("RefreshNativeMiniMapMarks");
+                Require(markRoot.transform.Find("IconOFF").gameObject.activeSelf == (state == 0)
+                    && markRoot.transform.Find("IconON").gameObject.activeSelf == (state > 0),
+                    "World-stage mark shows exactly the original state branch: " + state);
+                if (state < 2)
+                {
+                    Capture("ui-minimap-stage-" + state);
+                    yield return new WaitForEndOfFrame();
+                    yield return null;
+                }
+            }
+            Invoke("CloseNativeFullMiniMap");
+            Invoke("SetEntityPresentation", 6001, originalPresentation);
+            foreach (var pair in savedPoints) points[pair.Key] = pair.Value;
+            Invoke("RefreshEntityActivity");
+        }
+
         private static IEnumerator VerifyUiPresentation()
         {
             if (SessionState.GetBool(Key + ".miniMapOnly", false))
             {
                 yield return new WaitForSecondsRealtime(1);
                 yield return VerifyMiniMapTabsAndFilters();
-                Debug.Log("Map11 minimap tab switching and filter persistence passed.");
+                yield return VerifyMiniMapStageMarkers();
+                Debug.Log("Map11 minimap tab switching, filter persistence and marker states passed.");
                 FinishUiValidation();
                 yield break;
             }
@@ -162,40 +203,7 @@ namespace Zjcs.Editor
             Require(hudRect.width >= Screen.width * .99f && hudRect.height >= Screen.height * .99f,
                 "Official WorldCanvas must cover the viewport: " + result);
             yield return VerifyMiniMapTabsAndFilters();
-            // Supply isolated region access to exercise the original exit mark's
-            // three stage states without completing or opening the next map.
-            var points = Field<IDictionary>("regionPoints");
-            var savedPoints = new System.Collections.Generic.Dictionary<int, int>();
-            foreach (DictionaryEntry row in points) savedPoints.Add((int)row.Key, (int)row.Value);
-            foreach (DictionaryEntry row in Field<IDictionary>("regionPointLimits")) points[row.Key] = row.Value;
-            Invoke("RefreshEntityActivity");
-            var mark = Field<IDictionary>("nativeMiniMapMarks")[6001];
-            Require(mark != null, "Exit mark created from original region binding");
-            var markRoot = (GameObject)mark.GetType().GetField("Root").GetValue(mark);
-            var stageEntity = Field<IDictionary>("mapEntities")[6001];
-            var stateField = stageEntity.GetType().GetField("State");
-            int originalState = (int)stateField.GetValue(stageEntity);
-            Invoke("ToggleExpandedMinimap");
-            var markCamera = Field<Camera>("fullMiniMapCamera");
-            markCamera.transform.position = new Vector3(markRoot.transform.position.x, markRoot.transform.position.y, 0);
-            for (int state = 0; state <= 2; state++)
-            {
-                stateField.SetValue(stageEntity, state);
-                Invoke("RefreshNativeMiniMapMarks");
-                Require(markRoot.transform.Find("IconOFF").gameObject.activeSelf == (state == 0)
-                    && markRoot.transform.Find("IconON").gameObject.activeSelf == (state > 0),
-                    "World-stage mark shows exactly the original state branch: " + state);
-                if (state < 2)
-                {
-                    Capture("ui-minimap-stage-" + state);
-                    yield return new WaitForEndOfFrame();
-                    yield return null;
-                }
-            }
-            Invoke("CloseNativeFullMiniMap");
-            stateField.SetValue(stageEntity, originalState);
-            foreach (var pair in savedPoints) points[pair.Key] = pair.Value;
-            Invoke("RefreshEntityActivity");
+            yield return VerifyMiniMapStageMarkers();
             Invoke("OpenNativeWorldFunctions");
             yield return null;
             yield return CaptureUiFrame("ui-functions");

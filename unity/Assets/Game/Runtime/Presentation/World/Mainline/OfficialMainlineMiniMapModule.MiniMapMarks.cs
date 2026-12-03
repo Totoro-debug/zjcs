@@ -1,8 +1,8 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using Zjcs.Official.World.Map13MiniMap;
+using Zjcs.Official.World.NativeLabelUI;
 
 namespace Zjcs.Presentation.World
 {
@@ -13,10 +13,8 @@ namespace Zjcs.Presentation.World
             private sealed class NativeMiniMapMark
             {
                 public GameObject Root;
-                public OfficialMap11MiniMapBinding Binding;
-                public OfficialMap11UiComponent[] Supports;
-                public Transform[] ScaleContents;
-                public Vector3[] OriginalScales;
+                public (string Type, StateSwitcher<int> Switcher)[] StateSupports;
+                public (Transform Content, Vector3 OriginalScale, float DefaultThreshold)[] SizeSupports;
             }
             private readonly Dictionary<int, NativeMiniMapMark> nativeMiniMapMarks = new Dictionary<int, NativeMiniMapMark>();
 
@@ -41,47 +39,44 @@ namespace Zjcs.Presentation.World
                         var root = Instantiate(Resources.Load<GameObject>(host.NativeUiResource("") + binding.key), minimapCamera.transform.parent, false);
                         root.name = binding.key + "_" + binding.placementId;
                         SetLayerRecursively(root, 30);
-                        var supports = miniMapUiData.components.Where(value => value.panel == binding.key
-                            && value.type != "NativeAnimation").ToArray();
-                        mark = new NativeMiniMapMark { Root = root, Binding = binding, Supports = supports };
-                        Transform Find(string path) => MiniMapMarkObject(mark, path);
-                        mark.ScaleContents = supports.Where(value => value.type == "MinimapMarkKeepSizeObjSupport")
-                            .Select(value => Find(value.fields.mMyContent)).ToArray();
-                        mark.OriginalScales = mark.ScaleContents.Select(value => value.localScale).ToArray();
+                        mark = BindNativeMiniMapMark(root, binding.key);
                         nativeMiniMapMarks.Add(entity.PlacementId, mark);
                     }
                     Vector3 position = host.navigation.GridToWorld(entity.Grid);
                     mark.Root.transform.localPosition = new Vector3(position.x + binding.offset.x, position.y + binding.offset.y, 0);
                     bool selected = !miniMapFilters.TryGetValue(binding.key, out bool filter) || filter;
                     mark.Root.SetActive(active && selected && (fullMiniMapPanel == null || fullMiniMapClassId == host.mapClassId));
-                    foreach (var support in mark.Supports)
+                    foreach (var support in mark.StateSupports)
                     {
-                        if (support.type == "MiniMapActiveSwitcherSupport") ApplyMiniMapMarkState(mark, support.fields, completed ? 1 : 0);
-                        else if (support.type == "MiniMapWorldStageSwitcherSupport") ApplyMiniMapMarkState(mark, support.fields, state);
-                        else if (support.type == "MiniMapActiveByNPCVisibleSupporter") ApplyMiniMapMarkState(mark, support.fields, active ? 1 : 0);
-                        else if (support.type == "MapEntityTipDotNodeLinker") ApplyMiniMapMarkState(mark, support.fields, 0);
+                        support.Switcher.SetState(support.Type switch
+                        {
+                            "MiniMapActiveSwitcherSupport" => completed ? 1 : 0,
+                            "MiniMapWorldStageSwitcherSupport" => state,
+                            "MiniMapActiveByNPCVisibleSupporter" => active ? 1 : 0,
+                            _ => 0
+                        });
                     }
                 }
                 RefreshNativeMiniMapMarkScale();
                 RefreshNativeResourcePoints();
             }
 
-            private Transform MiniMapMarkObject(NativeMiniMapMark mark, string path)
+            private NativeMiniMapMark BindNativeMiniMapMark(GameObject root, string key)
             {
-                string prefix = "/" + mark.Binding.key;
-                return path == prefix ? mark.Root.transform : mark.Root.transform.Find(path.Substring(prefix.Length + 1));
-            }
+                string prefix = "/" + key;
+                Transform Find(string path) => path == prefix ? root.transform : root.transform.Find(path.Substring(prefix.Length + 1));
+                var supports = miniMapUiData.components.Where(value => value.panel == key).ToArray();
+                var states = supports.Where(value => value.type is "MiniMapActiveSwitcherSupport" or
+                    "MiniMapWorldStageSwitcherSupport" or "MiniMapActiveByNPCVisibleSupporter" or "MapEntityTipDotNodeLinker")
+                    .Select(value => (value.type, OfficialMainlineUiCatalog.BindObjectStates(root, value.fields, Find))).ToArray();
+                var sizes = supports.Where(value => value.type == "MinimapMarkKeepSizeObjSupport")
+                    .Select(value =>
+                    {
+                        Transform content = Find(value.fields.mMyContent);
+                        return (content, content.localScale, value.fields.mDefaultZoomThreshold);
+                    }).ToArray();
 
-            private void ApplyMiniMapMarkState(NativeMiniMapMark mark, OfficialMap11UiComponentFields fields, int state)
-            {
-                foreach (var reference in fields.references?.RefIds ?? Array.Empty<OfficialMap11ManagedReference>())
-                {
-                    var rows = reference.data.mStateGameObjectData?.GoConfig;
-                    if (rows == null) continue;
-                    var enabled = rows.Where(value => value.State.mValue == state).SelectMany(value => value.GameObjects).ToArray();
-                    foreach (string path in rows.SelectMany(value => value.GameObjects).Distinct())
-                        MiniMapMarkObject(mark, path).gameObject.SetActive(enabled.Contains(path));
-                }
+                return new NativeMiniMapMark { Root = root, StateSupports = states, SizeSupports = sizes };
             }
 
             // MiniMapKeepSizeHandler.GetScale / MinimapKeepSizeObjHelper.Zoom.
@@ -89,19 +84,18 @@ namespace Zjcs.Presentation.World
             {
                 foreach (var mark in nativeMiniMapMarks.Values)
                 {
-                    int index = 0;
-                    foreach (var support in mark.Supports.Where(value => value.type == "MinimapMarkKeepSizeObjSupport"))
+                    foreach (var support in mark.SizeSupports)
                     {
-                        Vector3 scale = mark.OriginalScales[index];
+                        Vector3 scale = support.OriginalScale;
                         if (fullMiniMapController != null)
                         {
                             float threshold = FullMiniMapSettings.MarkZoomThreshold > 0
-                                ? FullMiniMapSettings.MarkZoomThreshold : support.fields.mDefaultZoomThreshold;
+                                ? FullMiniMapSettings.MarkZoomThreshold : support.DefaultThreshold;
                             if (MiniMapKeepSizeHandler.TryGetMarkScale(fullMiniMapController.MiniMapCamera.orthographicSize,
                                 fullMiniMapController.mySizeMin, fullMiniMapController.mySizeMax, threshold, out float zoomScale))
                                 scale = Vector3.one * zoomScale;
                         }
-                        mark.ScaleContents[index++].localScale = scale;
+                        support.Content.localScale = scale;
                     }
                 }
             }

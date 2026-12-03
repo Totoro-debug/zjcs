@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using Zjcs.Offline.State;
 using Zjcs.Official.World.Map13MiniMap;
+using Zjcs.Official.World.NativeLabelUI;
 
 namespace Zjcs.Presentation.World
 {
@@ -17,7 +18,7 @@ namespace Zjcs.Presentation.World
             private readonly Dictionary<string, bool> miniMapFilters = new Dictionary<string, bool>();
             private readonly Dictionary<string, GameObject> miniMapFilterItems = new Dictionary<string, GameObject>();
             private GameObject miniMapFilterEntry, miniMapFilterDropdown;
-            private OfficialMap11UiComponentFields miniMapFilterFields;
+            private StateSwitcher<int> miniMapFilterSelection;
             private MainlineMiniMapFilterPersistentState miniMapFilterState;
 
             private Transform FullMiniMapObject(string path) => path == "/MiniMapFullScreenPanel" ? fullMiniMapPanel.transform
@@ -26,8 +27,9 @@ namespace Zjcs.Presentation.World
             // MiniMapMarkUIFilter.OnEnable / RefreshEntryItems / RefreshFilterItems.
             private void InitializeMiniMapFilter()
             {
-                miniMapFilterFields = miniMapUiData.components.Single(value => value.panel == "MiniMapFullScreenPanel"
+                var miniMapFilterFields = miniMapUiData.components.Single(value => value.panel == "MiniMapFullScreenPanel"
                     && value.type == "MiniMapMarkUIFilter").fields;
+                miniMapFilterSelection = OfficialMainlineUiCatalog.BindObjectStates(fullMiniMapPanel, miniMapFilterFields, FullMiniMapObject);
                 miniMapFilterEntry = FullMiniMapObject(miniMapFilterFields.mEntry).gameObject;
                 miniMapFilterDropdown = FullMiniMapObject(miniMapFilterFields.mFilter).gameObject;
                 miniMapFilterItems.Clear();
@@ -98,15 +100,7 @@ namespace Zjcs.Presentation.World
                     foreach (string path in transition.myActiveObj) Find(path).gameObject.SetActive(selected);
                     foreach (string path in transition.myDeactiveObj) Find(path).gameObject.SetActive(!selected);
                 }
-                int selection = (int)CurrentMiniMapSelectionType();
-                foreach (var reference in miniMapFilterFields.references.RefIds)
-                {
-                    var rows = reference.data.mStateGameObjectData?.GoConfig;
-                    if (rows == null) continue;
-                    var active = rows.Where(value => value.State.mValue == selection).SelectMany(value => value.GameObjects).ToArray();
-                    foreach (string path in rows.SelectMany(value => value.GameObjects).Distinct())
-                        FullMiniMapObject(path).gameObject.SetActive(active.Contains(path));
-                }
+                miniMapFilterSelection.SetState((int)CurrentMiniMapSelectionType());
                 RefreshNativeMiniMapMarks();
             }
 

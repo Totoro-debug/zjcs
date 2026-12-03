@@ -12,6 +12,11 @@ public class StateGameObjectConfig : IStateConfig
 	[SerializeField]
 	private StateGameObjectData mStateGameObjectData;
 
+	public static StateGameObjectConfig FromBindings(StateGameObjectData data)
+	{
+		return new StateGameObjectConfig { mStateGameObjectData = data };
+	}
+
 	public void SetState(StateConfigValue state)
 	{
 		List<GameObject> list = null;

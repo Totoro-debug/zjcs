@@ -5,6 +5,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Zjcs.Official.World.Map13MiniMap;
+using Zjcs.Official.World.NativeLabelUI;
 
 namespace Zjcs.Presentation.World
 {
@@ -16,6 +17,7 @@ namespace Zjcs.Presentation.World
             private int fullMiniMapClassId => fullMiniMapSelection?.SelectedMapClassId ?? 0;
             private GameObject currentMiniMapGeometry;
             private readonly Dictionary<int, GameObject> nativeMiniMapTabs = new Dictionary<int, GameObject>();
+            private readonly Dictionary<int, StateSwitcher<int>> miniMapTabStates = new Dictionary<int, StateSwitcher<int>>();
             private OfficialMap11MiniMapSettings FullMiniMapSettings => miniMapUiData.minimapTabs
                 .Single(value => value.mapClassId == (fullMiniMapClassId > 0 ? fullMiniMapClassId : host.mapClassId)).settings;
 
@@ -25,6 +27,7 @@ namespace Zjcs.Presentation.World
             private void InitializeNativeMiniMapTabs()
             {
                 nativeMiniMapTabs.Clear();
+                miniMapTabStates.Clear();
                 fullMiniMapSelection = new GeometryMapSelection(this);
                 var source = miniMapUiData.components.Single(value => value.panel == "MiniMapFullScreenPanel"
                     && value.type == "MiniMapSwitchTabItem");
@@ -46,6 +49,7 @@ namespace Zjcs.Presentation.World
                     Find(source.fields.MapNameText).GetComponent<TMP_Text>().text = MiniMapName(map.mapClassId);
                     Find(source.fields.Button).GetComponent<Button>().onClick.AddListener(() => SwitchNativeFullMiniMap(map.mapClassId));
                     nativeMiniMapTabs.Add(map.mapClassId, root);
+                    miniMapTabStates.Add(map.mapClassId, OfficialMainlineUiCatalog.BindObjectStates(root, source.fields, Find));
                 }
                 template.gameObject.SetActive(false);
             }
@@ -75,17 +79,8 @@ namespace Zjcs.Presentation.World
                 fullMiniMapController.ClampPosition();
                 var title = miniMapUiData.components.Single(value => value.panel == "MiniMapFullScreenPanel" && value.type == "PanelTitle").fields;
                 FullMiniMapObject(title.TitleTxt).GetComponent<TMP_Text>().text = MiniMapName(id);
-                var source = miniMapUiData.components.Single(value => value.panel == "MiniMapFullScreenPanel" && value.type == "MiniMapSwitchTabItem");
-                foreach (var tab in nativeMiniMapTabs)
-                    foreach (var reference in source.fields.references.RefIds)
-                    {
-                        var rows = reference.data.mStateGameObjectData?.GoConfig;
-                        if (rows == null) continue;
-                        var active = rows.Where(value => value.State.mValue == (tab.Key == id ? 1 : 0))
-                            .SelectMany(value => value.GameObjects).ToArray();
-                        foreach (string path in rows.SelectMany(value => value.GameObjects).Distinct())
-                            TabObject(tab.Value, source.path, path).gameObject.SetActive(active.Contains(path));
-                    }
+                foreach (var tab in miniMapTabStates)
+                    tab.Value.SetState(tab.Key == id ? 1 : 0);
                 RefreshNativeMiniMapMarks();
             }
 
@@ -110,6 +105,8 @@ namespace Zjcs.Presentation.World
                 fullMiniMapSelection?.Close();
                 fullMiniMapSelection = null;
                 nativeMiniMapTabs.Clear();
+                miniMapTabStates.Clear();
+                miniMapFilterSelection = null;
                 if (miniMapUiData != null) RefreshNativeMiniMapMarks();
             }
 

@@ -121,15 +121,8 @@ namespace Zjcs.Presentation.World
                 slider.onValueChanged.AddListener(fullMiniMapController.SetZoomRate);
                 InitializeNativeMiniMapTabs();
                 SwitchNativeFullMiniMap(host.mapClassId);
-                foreach (var reference in fields.references.RefIds)
-                {
-                    var rows = reference.data.mStateGameObjectData?.GoConfig;
-                    if (rows == null) continue;
-                    var active = rows.Where(value => value.State.mValue == miniMapUiData.minimapSettings.ShowMapSwitch)
-                        .SelectMany(value => value.GameObjects).ToArray();
-                    foreach (string path in rows.SelectMany(value => value.GameObjects).Distinct())
-                        Find(path).gameObject.SetActive(active.Contains(path));
-                }
+                OfficialMainlineUiCatalog.BindObjectStates(fullMiniMapPanel, fields, Find)
+                    .SetState(miniMapUiData.minimapSettings.ShowMapSwitch);
                 InitializeMiniMapFilter();
                 Find("/MiniMapFullScreenPanel/Content/CloseBtn_dark").GetComponent<Button>().onClick.AddListener(CloseNativeFullMiniMap);
                 fullMiniMapPanel.SetActive(true);
