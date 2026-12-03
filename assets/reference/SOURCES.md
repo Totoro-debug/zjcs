@@ -334,3 +334,5 @@
 [一转状态的当前独立特效引用](battle-animation/current-first-promotion-rebound-status-view-source-manifest.json)仅补齐既有状态更换引用后必需的原生图；从完整当前对象字段转换，保留节点身份及实际材质、网格和脚本绑定，并保留旧共享图。Unity 文本中的布尔字段使用整数编码，实际检查节点激活、渲染开关、完整层级与原生画面。已有状态视图全部完成来源核对后，状态目录统一记录当前版本；其余资源沿各自清单继续迁移。
 
 [一转已有特效的当前转换来源](battle-animation/current-first-promotion-existing-playables-source-manifest.json)逐项核对当前完整资源包、导出文件和类型描述文件，沿用现有粒子坐标、贴图动画及网格转换，保留本地节点编号、脚本和资源 GUID。相同格式且映射后载荷一致时保留原字节并登记当前来源；生成网格按完整字段对应既有资源。未解析的引用及尚未确认格式的条目仍保留历史载荷，只处理已有特效的实际依赖。
+
+[一转已有特效的当前切片与网格](battle-animation/current-first-promotion-sprite-playables-source-manifest.json)接入当前导出图实际引用的切片及生成网格，纹理复用已迁移资源；只加入已替换特效所需的依赖，不转换其他资源。原有对象层级、组件与字段格式及序列化版本保留，切片、粒子尺寸曲线和材质引用按同一当前转换产物配套替换。尚未绑定的裁切纹理和来源条目保留历史载荷。

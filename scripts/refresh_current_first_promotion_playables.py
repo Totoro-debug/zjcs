@@ -23,12 +23,41 @@ SCRIPT = re.compile(r'm_Script: \{fileID: (-?\d+), guid: [a-f0-9]{32}, type: \d+
 BUILTINS = {'0000000000000000e000000000000000', '0000000000000000f000000000000000'}
 
 
-def refresh(work, install=False):
+def same_unity_format(before, after, location=''):
+    # A null/non-null PPtr and variable array lengths are values in the same
+    # Unity field format. GUID keys inside Sprite RenderDataKey are map data.
+    if isinstance(before, dict) and isinstance(after, dict):
+        if 'fileID' in before and 'fileID' in after:
+            assert set(before) <= {'fileID','guid','type'} and set(after) <= {'fileID','guid','type'}, location
+            return
+        if location.endswith('/m_RenderDataKey'):
+            assert len(before) == len(after) == 1, location
+            assert all(re.fullmatch('[a-f0-9]{32}', key) for key in (*before, *after)), location
+            return
+        assert before.keys() == after.keys(), ('field schema', location)
+        for key in before:
+            if key == 'serializedVersion':
+                assert before[key] == after[key], ('serialization version', location)
+            same_unity_format(before[key], after[key], location+'/'+str(key))
+    elif isinstance(before, list) and isinstance(after, list):
+        if before and after:
+            for value in after:
+                same_unity_format(before[0], value, location+'/*')
+    else:
+        if location.endswith(('/m_IndexBuffer','/_typelessdata')):
+            assert all(re.fullmatch('[a-fA-F0-9]*',str(v)) for v in (before,after)), location
+            return
+        assert (isinstance(before,(int,float)) and isinstance(after,(int,float))) or type(before)==type(after) or (before in (None,'') and after in (None,'')), ('scalar format',location,type(before).__name__,type(after).__name__)
+
+
+def refresh(work, install=False, receipt=RECEIPT, sprites=False):
     assert work.resolve().is_relative_to((ROOT / 'output/validation').resolve())
-    assert not (ROOT / RECEIPT).exists()
+    assert receipt.startswith('assets/reference/battle-animation/') and receipt.endswith('-source-manifest.json')
+    assert not (ROOT / receipt).exists()
     source = OfficialSource()
     dirty = set(subprocess.check_output(['git', 'diff', 'HEAD', '--name-only', '-z']).decode().split('\0'))
     inputs = {}
+    dirty.discard('scripts/refresh_current_first_promotion_playables.py')
 
     def read(path):
         path = Path(path).relative_to(ROOT).as_posix() if Path(path).is_absolute() else Path(path).as_posix()
@@ -48,6 +77,14 @@ def refresh(work, install=False):
             current_prefabs.add(row['path'])
     selected = [p for p in old_outputs if p.endswith('.prefab') and p not in current_prefabs]
     assert len(selected) == 45
+    if receipt != RECEIPT:
+        prior = json.loads(read(RECEIPT))
+        assert prior['manifest'] == source.version
+        for row in prior['outputs']:
+            assert sha(read(row['path'])) == row['sha256']
+            current_prefabs.add(row['path'])
+        selected = [p for p in selected if p not in current_prefabs]
+        assert len(selected) == 12
     cache = source.prepared_path / 'native-conversion'
     export = cache / 'native-export'
     assets = export / 'ExportedProject/Assets'
@@ -162,6 +199,40 @@ def refresh(work, install=False):
                 converted(Path(filename))
                 replacements[guid.strip()] = GUID.search(read(target + '.meta').decode('utf-8-sig'))[1]
                 paths[guid.strip()] = target
+    if sprites:
+        sprite_template = 'unity/Assets/Official/Combat/HeavenlyRainGraphs/Resources/Combat/HeavenlyRainGraphs/Effect/textures/Fx_WuTi_279_F 1.asset'
+        template_raw = read(sprite_template)
+        assert re.search(rb'(?m)^--- !u!213 ', template_raw)
+        template = next(iter(documents(template_raw.decode('utf-8-sig')).values()))
+        for line in scan.stdout.splitlines():
+            filename, guid = line.rsplit(':guid: ', 1)
+            guid = guid.strip()
+            if guid in replacements:
+                continue
+            src = Path(filename[:-5]); raw = converted(src)
+            if not re.search(rb'(?m)^--- !u!213 ', raw):
+                continue
+            converted(Path(filename))
+            text = raw.decode('utf-8-sig')
+            sprite_guids = set(GUID.findall(text))
+            if not sprite_guids <= replacements.keys() | BUILTINS:
+                print('Sprite needs a current texture binding:', src.name, sorted(sprite_guids-replacements.keys()-BUILTINS), flush=True)
+                continue
+            text = GUID.sub(lambda m:'guid: '+replacements.get(m[1],m[1]), text)
+            texture_guids = {v for k,v in replacements.items() if paths[k].endswith('.texture.asset')}
+            text = re.sub(r'\{fileID: 2800000, guid: ([a-f0-9]{32}), type: 3\}', lambda m:m[0].replace('type: 3','type: 2') if m[1] in texture_guids else m[0], text)
+            parsed = documents(text)
+            assert len(parsed) == 1
+            same_unity_format(template, next(iter(parsed.values())))
+            target = PREFIX + src.relative_to(assets).as_posix()
+            assert not (ROOT/target).exists(), target
+            local_guid = uuid.uuid5(uuid.NAMESPACE_URL,'zjcs/profession/character-resource/'+target).hex
+            payload = text.replace('\r\n','\n').encode()
+            meta = ('fileFormatVersion: 2\nguid: '+local_guid+'\nNativeFormatImporter:\n  externalObjects: {}\n  mainObjectFileID: 21300000\n  userData:\n  assetBundleName:\n  assetBundleVariant:\n').encode()
+            required_meshes[guid] = dict(path=target,sha256=sha(payload),payload=payload,meta=meta,meta_sha256=sha(meta),guid=local_guid,
+                converted=dict(path=src.relative_to(ROOT).as_posix(),sha256=sha(raw)),format_template=dict(path=sprite_template,sha256=sha(template_raw)),
+                dependencies=[dict(path=paths[g],sha256=sha(read(paths[g])),meta_sha256=sha(read(paths[g]+'.meta'))) for g in sorted(sprite_guids-BUILTINS)])
+            replacements[guid] = local_guid; paths[guid] = target
     print('Mesh bindings:', len(required_meshes), 'new required,', len(replacements), 'total', flush=True)
     def dependency(guid):
         if guid in required_meshes:
@@ -228,7 +299,7 @@ def refresh(work, install=False):
                     assert any(Path(r['migrated']['path']).stem == native_script.m_ClassName for r in aliases), (path, pid, native_script.m_ClassName)
             assert before.keys() == after.keys(), path
             try:
-                same_format(before, after)
+                same_unity_format(before, after)
             except AssertionError as error:
                 pending.append(dict(path=path, format_change=str(error)))
                 continue
@@ -276,7 +347,7 @@ def refresh(work, install=False):
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes((work/'staged'/row['path']).read_bytes())
             Path(str(target)+'.meta').write_bytes((work/'staged'/(row['path']+'.meta')).read_bytes())
-        (ROOT/RECEIPT).write_bytes(encode(plan))
+        (ROOT/receipt).write_bytes(encode(plan))
     print('Complete:', len(outputs), 'pending:', len(pending), 'installed:', install, flush=True)
 
 
@@ -284,5 +355,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--work', type=Path, required=True)
     parser.add_argument('--install', action='store_true')
+    parser.add_argument('--receipt', default=RECEIPT)
+    parser.add_argument('--required-sprites', action='store_true')
     args = parser.parse_args()
-    refresh(args.work.resolve(), args.install)
+    refresh(args.work.resolve(), args.install, args.receipt, args.required_sprites)
