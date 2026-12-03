@@ -72,7 +72,8 @@ try {
     if ($process.ExitCode -ne 0 -or -not $result.passed) { throw "Airship failed: $($result.error) ($work)" }
     $scope = if ($FunctionalOnly) { 'functional' } else { 'all' }
     if ($result.scope -ne $scope) { throw "Unexpected Airship verification scope: $($result.scope)" }
-    $frames = if ($FunctionalOnly) { @('04-airship-functional') } else { @('01-airship-notice','02-airship-unlock','03-airship-unlock-restored','04-airship-functional') }
+    $frames = @('04-airship-functional','05-native-message-over-repair','06-native-message-reused')
+    if (-not $FunctionalOnly) { $frames += @('01-airship-notice','02-airship-unlock','03-airship-unlock-restored') }
     foreach ($name in $frames) {
         if (-not (Test-Path -LiteralPath (Join-Path $work ($name + '.png')))) { throw "Missing Airship rendering: $name" }
     }

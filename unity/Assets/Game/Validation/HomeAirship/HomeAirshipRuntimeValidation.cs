@@ -14,6 +14,7 @@ using Zjcs.Official.HomeFurniture;
 using Zjcs.Official.HomeSceneInput;
 using Zjcs.Official.HomeUI;
 using Zjcs.Official.ProfessionUI;
+using Zjcs.Official.SystemMessages;
 using Zjcs.Official.WorldUI;
 using Zjcs.Presentation.Home;
 using Zjcs.Validation.HomeCommon;
@@ -285,9 +286,62 @@ public static class HomeAirshipRuntimeValidation
             .First(value => value && value.enabled && value.gameObject.activeInHierarchy);
         pointer.Click(touch.bounds.center);
         Require(Field<TMPro.TMP_Text>(home.Hud, "toast").text == "交易所与拍卖已按离线范围关闭", "Native click displays the confirmed offline trade policy");
+        var message = Object.FindObjectOfType<SystemMsgPanel>();
+        Require(message && Object.FindObjectsOfType<SystemMsgPanel>(true).Length == 1 && !GameObject.Find("HomeToast"),
+            "Home uses one original system-message panel and creates no reconstructed toast");
+        var template = Resources.Load<GameObject>("UI/SystemMessages/SystemMsgPanel").GetComponent<SystemMsgPanel>();
+        Require(message.ShowStayTime == template.ShowStayTime && message.GetComponent<Canvas>().sortingOrder == template.GetComponent<Canvas>().sortingOrder,
+            "Native system message retains its source stay time and canvas order");
+        var animator = message.GetComponentInChildren<Animator>(true);
+        yield return Until(() => animator.GetCurrentAnimatorStateInfo(0).IsName("Show"), "The actual native message controller enters Show");
+        yield return new WaitForSeconds(.25f);
         yield return Capture("04-airship-functional");
         yield return Frames(3);
         Require(!home.Hud.AnyModalOpen, "Offline trade click creates no placeholder trade window");
+        yield return CheckNativeMessageWindows(message, animator);
         Require(errors == 0, "No Unity errors during actual Home flow");
+    }
+
+    private static IEnumerator CheckNativeMessageWindows(SystemMsgPanel message, Animator animator)
+    {
+        home.Hud.ShowNotice("原生系统消息覆盖层验证");
+        ClickBed();
+        yield return Until(() => Shown<FurnitureRepairDialog>(), "A real Bed repair window opens beneath the message overlay");
+        int firstOrder = Object.FindObjectOfType<FurnitureRepairDialog>().GetComponent<WorldPopupWindow>().Canvas.sortingOrder;
+        Require(firstOrder < message.GetComponent<Canvas>().sortingOrder, "Opening a native repair window excludes the fixed system-message layer");
+        home.Hud.ShowNotice("后续消息替换前一条");
+        Require(message.MsgText.Text == "后续消息替换前一条", "A later Home message replaces the previous native coroutine");
+        yield return Until(() => animator.GetCurrentAnimatorStateInfo(0).IsName("Show"), "The replacement uses the original Show state");
+        yield return new WaitForSeconds(.25f);
+        yield return Capture("05-native-message-over-repair");
+        CloseWindow<FurnitureRepairDialog>();
+        yield return Until(() => !home.Hud.AnyModalOpen, "The native system-message overlay does not intercept the repair mask input");
+        ClickBed();
+        yield return Until(() => Shown<FurnitureRepairDialog>(), "A later native repair window opens after the message was used");
+        Require(Object.FindObjectOfType<FurnitureRepairDialog>().GetComponent<WorldPopupWindow>().Canvas.sortingOrder == firstOrder,
+            "Reopening a window does not grow its order past the fixed overlay");
+        home.Hud.ShowNotice("原生消息仍在窗口上方");
+        yield return Until(() => animator.GetCurrentAnimatorStateInfo(0).IsName("Show"), "A repeated native message remains usable with a modal open");
+        yield return new WaitForSeconds(.25f);
+        yield return Capture("06-native-message-reused");
+        yield return Until(() => animator.GetCurrentAnimatorStateInfo(0).IsName("Hide"), "The native scaled stay time selects its own Hide state");
+        message.gameObject.SetActive(false);
+        home.Hud.ShowNotice("恢复后的原生提示");
+        Require(message.gameObject.activeInHierarchy && message.MsgText.Text == "恢复后的原生提示", "Home reactivation reconnects the original broadcast subscription");
+        CloseWindow<FurnitureRepairDialog>();
+        yield return Until(() => !home.Hud.AnyModalOpen, "Dismiss the second native repair window through real UI input");
+    }
+
+    private static void ClickBed()
+    {
+        var bed = home.NativeFurnitureInstance(EFurniture.Bed).GetComponent<FurnitureBase>();
+        Require(bed.GetState() == FurnitureBase.EFurnitureState.CanRepair, "The isolated Bed is eligible for its real repair window");
+        var collider = Field<List<GameObject>>(bed, "mTouchList").Select(value => value.GetComponent<Collider>())
+            .First(value => value && value.enabled && value.gameObject.activeInHierarchy);
+        var position = home.Scene.Position;
+        position.x = collider.bounds.center.x; position.y = collider.bounds.center.y;
+        home.Scene.Camera.transform.position = home.Scene.Clamp(position);
+        Physics.SyncTransforms();
+        pointer.Click(collider.bounds.center);
     }
 }

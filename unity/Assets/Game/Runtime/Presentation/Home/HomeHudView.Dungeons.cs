@@ -1881,10 +1881,9 @@ namespace Zjcs.Presentation.Home
             int sortingOrder = canvas.sortingOrder;
             foreach (Canvas existing in canvas.GetComponentsInChildren<Canvas>(true))
             {
-                // The portrait border reserves the maximum signed canvas order;
-                // it does not participate in the window stack.
+                // Fixed overlays retain their native order outside the window stack.
                 if (existing != modalCanvas && existing.overrideSorting
-                    && existing.sortingOrder < short.MaxValue)
+                    && Zjcs.Offline.PartnersUI.OfflineUiWindowLayers.ParticipatesInWindowStack(existing))
                     sortingOrder = Math.Max(sortingOrder, existing.sortingOrder);
             }
             modalCanvas.overrideSorting = true;

@@ -590,7 +590,8 @@ namespace Zjcs.Presentation.Home
                 root.transform.SetParent(canvas.transform, false);
                 int order = canvas.sortingOrder;
                 foreach (Canvas current in canvas.GetComponentsInChildren<Canvas>())
-                    if (current.overrideSorting && !current.transform.IsChildOf(root.transform))
+                    if (current.overrideSorting && OfflineUiWindowLayers.ParticipatesInWindowStack(current)
+                        && !current.transform.IsChildOf(root.transform))
                         order = Math.Max(order, current.sortingOrder);
                 partnerFriendshipMask = UnityEngine.Object.Instantiate(assets.BlurMaskPrefab, staging.transform, false);
                 partnerFriendshipMask.name = "OfficialPartnerFriendshipMask";
@@ -715,7 +716,8 @@ namespace Zjcs.Presentation.Home
                 root.SetActive(true);
                 int order = canvas.sortingOrder;
                 foreach (Canvas current in canvas.GetComponentsInChildren<Canvas>())
-                    if (current.overrideSorting && !current.transform.IsChildOf(root.transform))
+                    if (current.overrideSorting && OfflineUiWindowLayers.ParticipatesInWindowStack(current)
+                        && !current.transform.IsChildOf(root.transform))
                         order = Math.Max(order, current.sortingOrder);
                 popup.SetCanvasSortingOrder(order + 10);
                 partnerPromptMask = UnityEngine.Object.Instantiate(OfficialPartnerPromptAssetCatalog.LoadDefault().MaskPrefab,
@@ -766,7 +768,8 @@ namespace Zjcs.Presentation.Home
                 // WindowMaskBase attaches the native mask at window order - 1.
                 int order = canvas.sortingOrder;
                 foreach (Canvas current in canvas.GetComponentsInChildren<Canvas>())
-                    if (current.overrideSorting && !current.transform.IsChildOf(root.transform))
+                    if (current.overrideSorting && OfflineUiWindowLayers.ParticipatesInWindowStack(current)
+                        && !current.transform.IsChildOf(root.transform))
                         order = Math.Max(order, current.sortingOrder);
                 popup.SetCanvasSortingOrder(order + 10);
                 partnerPromptMask = UnityEngine.Object.Instantiate(assets.MaskPrefab, canvas.transform, false);

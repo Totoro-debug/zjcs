@@ -61,7 +61,8 @@ namespace Zjcs.Presentation.Home
                     popup.WindowName = "EnterGameStoryTransitionPanel";
                     int order = home.hud.Canvas.sortingOrder;
                     foreach (Canvas canvas in home.hud.Canvas.GetComponentsInChildren<Canvas>())
-                        if (canvas.overrideSorting && !canvas.transform.IsChildOf(initialTransition.transform))
+                        if (canvas.overrideSorting && Zjcs.Offline.PartnersUI.OfflineUiWindowLayers.ParticipatesInWindowStack(canvas)
+                            && !canvas.transform.IsChildOf(initialTransition.transform))
                             order = Math.Max(order, canvas.sortingOrder);
                     popup.SetCanvasSortingOrder(order + 10);
                     // The original popup initialization callback removes the color

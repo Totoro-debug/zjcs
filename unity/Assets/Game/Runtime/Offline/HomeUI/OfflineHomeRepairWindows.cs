@@ -111,7 +111,8 @@ namespace Zjcs.Offline.HomeUI
                 popup.SetMaskClickAction(() => Close(window.Root));
                 int order = canvas.sortingOrder;
                 foreach (var current in canvas.GetComponentsInChildren<Canvas>())
-                    if (current.overrideSorting && !current.transform.IsChildOf(window.Root.transform))
+                    if (current.overrideSorting && OfflineUiWindowLayers.ParticipatesInWindowStack(current)
+                        && !current.transform.IsChildOf(window.Root.transform))
                         order = Math.Max(order, current.sortingOrder);
                 popup.SetCanvasSortingOrder(order + 10);
                 window.Mask = UnityEngine.Object.Instantiate(maskPrefab, staging.transform, false);

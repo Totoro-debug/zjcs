@@ -169,6 +169,7 @@ namespace Zjcs.Presentation.Home
             return total;
         }
         private int NextOrder() => popupParent.GetComponentsInChildren<Canvas>(true)
+            .Where(OfflineUiWindowLayers.ParticipatesInWindowStack)
             .Select(value => value.sortingOrder).DefaultIfEmpty(0).Max() + 10;
         private string Localize(string key) => texts.TryGetValue(key, out var text) ? text : key;
         public GameObject InstantiateUi(GameObject prefab, Transform parent) => InstantiateBound(prefab, parent, true);

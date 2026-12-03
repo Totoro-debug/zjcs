@@ -186,6 +186,7 @@ namespace Zjcs.Presentation.Home
                 Players = Array.Empty<BattleResultPlayer>()
             });
             popup.SetCanvasSortingOrder(parent.GetComponentsInChildren<Canvas>(true)
+                .Where(OfflineUiWindowLayers.ParticipatesInWindowStack)
                 .Select(item => item.sortingOrder).DefaultIfEmpty(0).Max() + 10);
             popup.Show(); mask.AttachToWindow(popup);
         }

@@ -276,27 +276,7 @@ namespace Zjcs.Presentation.Home
 
         private void BuildToast()
         {
-            noticeRoot = new GameObject("HomeToast", typeof(RectTransform));
-            noticeRoot.transform.SetParent(canvas.transform, false);
-            RectTransform rect = (RectTransform)noticeRoot.transform;
-            rect.anchorMin = new Vector2(0.5f, 0);
-            rect.anchorMax = new Vector2(0.5f, 0);
-            rect.pivot = new Vector2(0.5f, 0);
-            rect.anchoredPosition = new Vector2(0, 210);
-            rect.sizeDelta = new Vector2(760, 90);
-            Image background = noticeRoot.AddComponent<Image>();
-            background.color = new Color(0, 0, 0, 0.72f);
-            background.raycastTarget = false;
-            toast = CreateLabel(noticeRoot.transform, "ToastText", 26, new Vector2(16, -10),
-                TextAlignmentOptions.Center);
-            RectTransform textRect = (RectTransform)toast.transform;
-            textRect.anchorMin = Vector2.zero;
-            textRect.anchorMax = Vector2.one;
-            textRect.offsetMin = new Vector2(12, 8);
-            textRect.offsetMax = new Vector2(-12, -8);
-            toast.enableWordWrapping = true;
-            toast.raycastTarget = false;
-            noticeRoot.SetActive(false);
+            EnsureNativeSystemMessages();
         }
 
         private static Transform Find(Transform root, string name)
@@ -437,7 +417,6 @@ namespace Zjcs.Presentation.Home
         private void OpenCharacterPage()
         {
             if (noticeRoot != null) noticeRoot.SetActive(false);
-            CancelInvoke();
             if (characterRoot == null)
             {
                 // A nested Canvas ignores its own CanvasScaler. Keep the official
@@ -738,19 +717,8 @@ namespace Zjcs.Presentation.Home
         private void Notify(string message)
         {
             if (SkillDamageTestRunning || CharacterPageOpen) return;
-            if (toast == null) return;
-            toast.text = message ?? string.Empty;
-            noticeRoot.SetActive(true);
-            noticeRoot.transform.SetAsLastSibling();
-            CancelInvoke();
-            Invoke(() => { if (noticeRoot != null) noticeRoot.SetActive(false); }, 2.4f);
+            ShowNativeSystemMessage(message ?? string.Empty);
         }
-
-        private float noticeDeadline;
-
-        private void CancelInvoke() => noticeDeadline = 0f;
-
-        private void Invoke(Action action, float delay) => noticeDeadline = Time.unscaledTime + delay;
 
         private void UpdateBottomBarVisibility()
         {
@@ -780,11 +748,6 @@ namespace Zjcs.Presentation.Home
             TickPetIntroduction();
             TickTreasureGachaPreview();
             TickNpcTravel();
-            if (noticeDeadline > 0f && Time.unscaledTime >= noticeDeadline)
-            {
-                noticeDeadline = 0f;
-                if (noticeRoot != null) noticeRoot.SetActive(false);
-            }
             if (Input.GetKeyDown(KeyCode.Escape)) TryHandleBack();
         }
 
