@@ -51,9 +51,9 @@ class SourceAbsenceTests(unittest.TestCase):
         variants = (
             (dict(IdList=[self.item_id]), None, None),
             (dict(ItemTypes=[110]), None, None),
-            (dict(RandomItemRangeSelector=dict(_type='RandomItemRangeTreasureGachaSelector')),
-                'treasure_gacha', dict(ChestGachaItems=[self.item_id])),
-            (dict(RandomItemRangeSelector=dict(_type='RandomItemRangeTreasureGachaSelector')),
+            (dict(RandomItemRangeSelector=dict(_type='RandomItemRangeTreasureGachaSelector', DefaultGachaIds=[])),
+                'treasure_gacha', dict(ChestGachaId=1, ChestGachaItems=[self.item_id])),
+            (dict(RandomItemRangeSelector=dict(_type='RandomItemRangeTreasureGachaSelector', DefaultGachaIds=[])),
                 'treasure', dict(ClassId=60500, TreasurePieceId=self.item_id)),
             (dict(RandomItemRangeSelector=dict(_type='RandomItemRangeProfessionSkillSelector')),
                 'profession_base', dict(Skills=[self.item_id])),
@@ -104,7 +104,7 @@ class VerifiedSourceRowsTests(unittest.TestCase):
 
     def result(self):
         return verified_source_rows(self.tables, {self.item_id}, self.settings, {110: 'RandomReward', 99: 'Material'},
-            {20: 'QuickBuy', 4: 'MapResource'}, {95: 'OpenElementChestCount'})[0]['Rows']
+            {20: 'QuickBuy', 4: 'MapResource', 6: 'ItemMerge'}, {95: 'OpenElementChestCount'})[0]['Rows']
 
     def stage(self, awards, **changes):
         self.tables['stage'] = [dict(dict(Repeat=-1, Reset=0, UserStart=True, Awards=awards), **changes)]
@@ -126,7 +126,7 @@ class VerifiedSourceRowsTests(unittest.TestCase):
         self.stage([10], UserStart=False)
         self.assertEqual(2, len(self.result()))
         self.stage([10], Repeat=1, Reset=1)
-        with self.assertRaisesRegex(ValueError, 'additional original income source agents'):
+        with self.assertRaisesRegex(ValueError, 'additional original item source agents'):
             self.result()
 
     def test_stage_random_range_and_skill_piece_conversion_are_not_omitted(self):
@@ -135,7 +135,7 @@ class VerifiedSourceRowsTests(unittest.TestCase):
         self.tables['reward_rule'] = [dict(Id=10, IdList=[50000])]
         self.settings['SkillPieceTypes'] = [231]
         self.stage([10])
-        with self.assertRaisesRegex(ValueError, 'additional original income source agents'):
+        with self.assertRaisesRegex(ValueError, 'additional original item source agents'):
             self.result()
 
     def test_element_chests_use_the_first_rule_and_expand_its_package(self):
@@ -146,20 +146,19 @@ class VerifiedSourceRowsTests(unittest.TestCase):
         self.tables['reward_rule'] = [dict(Id=10, IdList=[]), dict(Id=11, IdList=[50000])]
         self.assertEqual(2, len(self.result()))
         self.tables['reward_rule'][0]['IdList'] = [50000]
-        with self.assertRaisesRegex(ValueError, 'additional original income source agents'):
+        with self.assertRaisesRegex(ValueError, 'additional original item source agents'):
             self.result()
 
     def test_ignored_early_agents_do_not_require_a_source_owner(self):
         self.tables['item_merge'] = [dict(ProductId=self.item_id)]
-        with self.assertRaisesRegex(ValueError, 'additional original income source agents'):
-            self.result()
+        self.assertEqual([12, 19, 6], [row['Type'] for row in self.result()])
         self.settings['IgnoreSourceItemIdList'] = [self.item_id]
         self.assertEqual([], self.result())
 
     def test_late_trading_source_survives_the_ignore_boundary(self):
         self.settings['IgnoreSourceItemIdList'] = [self.item_id]
         self.tables['trading_post_item'] = [dict(ClassId=self.item_id, ShowItemSource=True)]
-        with self.assertRaisesRegex(ValueError, 'additional original income source agents'):
+        with self.assertRaisesRegex(ValueError, 'additional original item source agents'):
             self.result()
 
     def test_missing_reward_inputs_cannot_silently_prove_absence(self):
