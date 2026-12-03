@@ -1739,3 +1739,5 @@
 既有 Windows 精灵包按[完整输入相同的来源](../../assets/reference/official-map/current-identical-map-sprite-bundles-source-manifest.json)及[已有图片内容相同的来源](../../assets/reference/official-map/current-identical-map-sprite-closures-source-manifest.json)保留原转换载荷，处理约定见[官方来源](../../assets/reference/SOURCES.md)。其他包与目录绑定分别维护。
 
 拾取物与世界界面的已有图集包按[当前图集内容](../../assets/reference/official-map/current-map-sprite-atlas-content-source-manifest.json)替换官方图集区域与纹理，并同步现有资源目录的包哈希；处理约定见[官方来源](../../assets/reference/SOURCES.md)。
+
+共用界面的已有图片包按[当前共用图片来源](../../assets/reference/official-map/current-map-common-sprite-closures-source-manifest.json)替换并同步目录哈希，保留已有本地加载身份；原始路径迁移与最新 APK 图片依赖沿[官方来源约定](../../assets/reference/SOURCES.md)核对。
