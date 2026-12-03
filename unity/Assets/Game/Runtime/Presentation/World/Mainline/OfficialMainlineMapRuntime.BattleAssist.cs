@@ -20,6 +20,11 @@ namespace Zjcs.Presentation.World
         private OfficialBattleAssistSelectionView mainlineAssistView;
         private string mainlineAssistEntryId;
         private Action mainlineAssistStart;
+        private OfficialBattleNpcPortraitCatalog mapAssistPortraits;
+        private Dictionary<string, string> mapAssistNames;
+
+        [Serializable] private sealed class AssistNames { public string manifest; public AssistName[] texts; }
+        [Serializable] private sealed class AssistName { public string key, value; }
 
         private bool ShouldOfferMainlineAssist(Map10RuntimeEntity entity, Action completed)
         {
@@ -90,7 +95,6 @@ namespace Zjcs.Presentation.World
                 || string.IsNullOrEmpty(mainlineAssistEntryId))
                 throw new InvalidOperationException("Mainline NPC assistance is not initialized.");
             OfficialBattleModelCatalog models = OfficialBattleModelCatalog.LoadDefault();
-            OfficialBattleNpcPortraitCatalog portraits = OfficialBattleNpcPortraitCatalog.Load();
             var candidates = EvaluateMapAssistCandidates(mainlineAssistCatalog, mainlineAssistProgress,
                 OfflineNpcAssistCandidateMode.TeamInvite, MainlineAssistPlayType, mainlineAssistEntryId,
                 progression.Player.Level, models.HasNpcBattleAnimations, DateTimeOffset.UtcNow.ToUnixTimeSeconds(),
@@ -98,18 +102,25 @@ namespace Zjcs.Presentation.World
             if (retainSelection)
                 PruneMapAssistSelection(mainlineAssistProgress, MainlineAssistPlayType,
                     mainlineAssistEntryId, candidates, maximum);
-            return candidates.Select(candidate => new OfficialBattleAssistSelectionView.Candidate
+            return candidates.Select(candidate => BuildMapAssistRow(mainlineAssistCatalog, candidate)).ToList();
+        }
+
+        private OfficialBattleAssistSelectionView.Candidate BuildMapAssistRow(FightOfficialNpcAssistanceCatalog catalog,
+            OfflineNpcAssistCandidate candidate, Sprite portrait = null) =>
+            new OfficialBattleAssistSelectionView.Candidate
             {
                 Id = candidate.NpcClassId,
-                Name = MainlineAssistName(candidate.NpcClassId),
-                Portrait = portraits.Find(candidate.NpcClassId),
+                Name = MapAssistName(catalog, candidate.NpcClassId),
+                Portrait = portrait ?? MapAssistPortrait(candidate.NpcClassId),
                 Available = candidate.Available,
                 Selected = candidate.Selected,
                 FriendshipLevel = candidate.FriendshipLevel,
                 FriendshipBlocked = candidate.FriendshipBlocked,
                 Reason = MainlineAssistReason(candidate)
-            }).ToList();
-        }
+            };
+
+        private Sprite MapAssistPortrait(int npcId) =>
+            (mapAssistPortraits ??= OfficialBattleNpcPortraitCatalog.Load()).Find(npcId);
 
         private IReadOnlyList<OfflineNpcAssistCandidate> EvaluateMapAssistCandidates(
             FightOfficialNpcAssistanceCatalog catalog, OfflineNpcAssistanceProgress assistProgress,
@@ -171,12 +182,20 @@ namespace Zjcs.Presentation.World
             }
         }
 
-        private string MainlineAssistName(int npcClassId)
+        private string MapAssistName(FightOfficialNpcAssistanceCatalog catalog, int npcClassId)
         {
-            string key = mainlineAssistCatalog.NpcNameKey(npcClassId);
-            string localized = WorldMultiLanguageText.Localize?.Invoke(key);
-            return string.IsNullOrWhiteSpace(localized) || localized == key
-                ? "伙伴 " + npcClassId.ToString() : localized;
+            if (mapAssistNames == null)
+            {
+                TextAsset asset = Resources.Load<TextAsset>("World/Mainline/assist-names");
+                var source = asset == null ? null : JsonUtility.FromJson<AssistNames>(asset.text);
+                if (source?.manifest != "911_156995" || source.texts == null)
+                    throw new InvalidDataException("Official mainline assistance names are missing.");
+                mapAssistNames = source.texts.ToDictionary(value => value.key, value => value.value, StringComparer.Ordinal);
+            }
+            string key = catalog.NpcNameKey(npcClassId);
+            if (!mapAssistNames.TryGetValue(key, out string name) || string.IsNullOrWhiteSpace(name))
+                throw new InvalidDataException("Official mainline assistance name is missing: " + key);
+            return name;
         }
 
         private string MainlineAssistKey(int placementId, int stageId) =>

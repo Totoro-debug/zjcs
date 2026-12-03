@@ -21,7 +21,6 @@ namespace Zjcs.Presentation.World
         private OfflineNpcAssistanceProgress map12NpcProgress;
         private FightOfficialNpcAssistanceCatalog map12NpcCatalog;
         private Map12SteleDialogServices map12SteleDialogServices;
-        private Dictionary<string, string> map12NpcAssistanceNames;
 
         private void ShowMap12SteleDialog(Map10RuntimeEntity entity)
         {
@@ -82,18 +81,11 @@ namespace Zjcs.Presentation.World
             if (map12SteleNpcPicker != null) return;
             map12NpcProgress ??= OfflineNpcAssistanceProgress.Open(new ProfileSlotCatalog(persistentDataPath), slotId);
             map12NpcCatalog ??= OfficialCombatAssetCatalog.LoadDefault().LoadNpcAssistance();
-            TextAsset names = Resources.Load<TextAsset>("Map12/Team/npc-assistance-texts");
-            var namesCatalog = names == null ? null : JsonUtility.FromJson<Map12TeamInviteTextCatalog>(names.text);
-            if (namesCatalog?.texts == null)
-                throw new InvalidOperationException("Original NPC assistance names are missing.");
-            map12NpcAssistanceNames ??= namesCatalog.texts.ToDictionary(value => value.key, value => value.value,
-                StringComparer.Ordinal);
-            var portraits = OfficialBattleNpcPortraitCatalog.Load();
             int maximum = Math.Max(0, map12Steles.Data.TeamMaxPlayer - 1);
             string entryId = Map12SteleAssistKey(stele.PlacementId);
             map12SteleNpcPicker = new OfficialBattleAssistSelectionView(hud.ui.OverlayRoot,
-                Map12SteleAssistCandidates(entryId, maximum, portraits, retainSelection: true), maximum,
-                (npcId, selected) => SelectMap12SteleAssist(entryId, maximum, portraits, npcId, selected),
+                Map12SteleAssistCandidates(entryId, maximum, retainSelection: true), maximum,
+                (npcId, selected) => SelectMap12SteleAssist(entryId, maximum, npcId, selected),
                 () =>
                 {
                     CloseMap12SteleNpcPicker();
@@ -108,7 +100,7 @@ namespace Zjcs.Presentation.World
         }
 
         private List<OfficialBattleAssistSelectionView.Candidate> Map12SteleAssistCandidates(string entryId,
-            int maximum, OfficialBattleNpcPortraitCatalog portraits, bool retainSelection = false)
+            int maximum, bool retainSelection = false)
         {
             int playType = WorldBattleSteleTeamTarget.TargetCatalog;
             var candidates = OfflineNpcAssistanceCandidates.Build(map12NpcCatalog,
@@ -120,33 +112,23 @@ namespace Zjcs.Presentation.World
 
             return candidates.Select(candidate =>
             {
-                string key = map12NpcCatalog.NpcNameKey(candidate.NpcClassId);
-                return new OfficialBattleAssistSelectionView.Candidate
-                {
-                    Id = candidate.NpcClassId,
-                    Name = map12NpcAssistanceNames.TryGetValue(key, out string name) ? name : key,
-                    Portrait = portraits.Find(candidate.NpcClassId),
-                    UseNameWhenPortraitMissing = true,
-                    Available = candidate.Available,
-                    Selected = candidate.Selected,
-                    FriendshipLevel = candidate.FriendshipLevel,
-                    FriendshipBlocked = candidate.FriendshipBlocked,
-                    Reason = candidate.ModelAvailable ? MainlineAssistReason(candidate) : "本地战斗模型未安装"
-                };
+                var row = BuildMapAssistRow(map12NpcCatalog, candidate);
+                row.UseNameWhenPortraitMissing = true;
+                if (!candidate.ModelAvailable) row.Reason = "本地战斗模型未安装";
+                return row;
             }).ToList();
         }
 
-        private void SelectMap12SteleAssist(string entryId, int maximum, OfficialBattleNpcPortraitCatalog portraits,
-            int npcId, bool selected)
+        private void SelectMap12SteleAssist(string entryId, int maximum, int npcId, bool selected)
         {
             if (map12SteleNpcPicker == null) return;
-            var rows = Map12SteleAssistCandidates(entryId, maximum, portraits);
+            var rows = Map12SteleAssistCandidates(entryId, maximum);
             var candidate = rows.Single(value => value.Id == npcId);
             var change = ChangeAssistSelection(map12NpcProgress, WorldBattleSteleTeamTarget.TargetCatalog,
                 entryId, candidate, selected, maximum);
             if (change == AssistSelectionChange.LimitReached) ShowAssistSelectionLimit(maximum);
             map12SteleNpcPicker.Refresh(change == AssistSelectionChange.Saved
-                ? Map12SteleAssistCandidates(entryId, maximum, portraits) : rows, maximum);
+                ? Map12SteleAssistCandidates(entryId, maximum) : rows, maximum);
         }
 
         private void CloseMap12SteleNpcPicker()
@@ -157,20 +139,6 @@ namespace Zjcs.Presentation.World
         }
 
         private static string Map12SteleAssistKey(int placementId) => "map12-stele:" + placementId;
-
-        [Serializable]
-        private sealed class Map12TeamInviteTextCatalog
-        {
-            public string manifest;
-            public Map12TeamInviteText[] texts;
-        }
-
-        [Serializable]
-        private sealed class Map12TeamInviteText
-        {
-            public string key;
-            public string value;
-        }
 
         private sealed class Map12SteleDialogServices : IWorldBattleSteleServices, IPlayerPlayServices,
             IPlayerPlayStateSource

@@ -32,7 +32,6 @@ namespace Zjcs.Presentation.World
         private OfficialBattleModelCatalog map12PrivateDungeonBattleModels;
         private OfficialNpcTravelCatalog map12PrivateDungeonTravelCatalog;
         private object map12PrivateDungeonHomeAssets;
-        private MethodInfo map12PrivateDungeonHomeLocalizedText;
         private MethodInfo map12PrivateDungeonHomeFindDynamicSprite;
         private MethodInfo map12PrivateDungeonHomeRelease;
         private OfficialBattleAssistSelectionView map12PrivateDungeonAssistView;
@@ -392,21 +391,12 @@ namespace Zjcs.Presentation.World
             {
                 int npcId = candidate.NpcClassId;
                 NpcTravelNpc travelNpc = map12PrivateDungeonTravelCatalog.Npc(npcId);
-                rows.Add(new OfficialBattleAssistSelectionView.Candidate
-                {
-                    Id = npcId,
-                    Name = Map12PrivateDungeonLocalizedText(
-                        map12PrivateDungeonAssistCatalog.NpcNameKey(npcId), "伙伴 " + npcId),
-                    Portrait = Map12PrivateDungeonFindDynamicSprite(
-                        Map12PrivateDungeonNpcIconKey(travelNpc)),
-                    Available = candidate.Available,
-                    Selected = candidate.Selected,
-                    FriendshipLevel = candidate.FriendshipLevel,
-                    FriendshipBlocked = candidate.FriendshipBlocked,
-                    Reason = !candidate.Available && candidate.ConditionMet
-                        && candidate.BlockReason == OfflineNpcAssistBlockReason.Condition
-                        ? "今日助战次数已用完" : MainlineAssistReason(candidate)
-                });
+                var row = BuildMapAssistRow(map12PrivateDungeonAssistCatalog, candidate,
+                    Map12PrivateDungeonFindDynamicSprite(Map12PrivateDungeonNpcIconKey(travelNpc)));
+                if (!candidate.Available && candidate.ConditionMet
+                    && candidate.BlockReason == OfflineNpcAssistBlockReason.Condition)
+                    row.Reason = "今日助战次数已用完";
+                rows.Add(row);
             }
             if (!PruneMapAssistSelection(map12PrivateDungeonAssistProgress, Map12PrivateDungeonAssistPlayType,
                 entryId, candidates, maxPlayer))
@@ -452,22 +442,12 @@ namespace Zjcs.Presentation.World
             Type catalogType = Type.GetType(
                 "Zjcs.Presentation.Home.HomeAssetCatalog, Zjcs.Presentation.Home", true);
             MethodInfo loadDefault = catalogType.GetMethod("LoadDefault", BindingFlags.Public | BindingFlags.Static);
-            map12PrivateDungeonHomeLocalizedText ??= catalogType.GetMethod("LocalizedText",
-                new[] { typeof(string), typeof(string) });
             map12PrivateDungeonHomeFindDynamicSprite ??= catalogType.GetMethod("FindDynamicSprite",
                 new[] { typeof(string) });
             map12PrivateDungeonHomeRelease ??= catalogType.GetMethod("Release", Type.EmptyTypes);
-            if (loadDefault == null || map12PrivateDungeonHomeLocalizedText == null
-                || map12PrivateDungeonHomeFindDynamicSprite == null || map12PrivateDungeonHomeRelease == null)
+            if (loadDefault == null || map12PrivateDungeonHomeFindDynamicSprite == null || map12PrivateDungeonHomeRelease == null)
                 throw new MissingMethodException("Official home asset catalog API is unavailable.");
             map12PrivateDungeonHomeAssets = loadDefault.Invoke(null, null);
-        }
-
-        private string Map12PrivateDungeonLocalizedText(string key, string fallback)
-        {
-            EnsureMap12PrivateDungeonHomeAssets();
-            return (string)map12PrivateDungeonHomeLocalizedText.Invoke(
-                map12PrivateDungeonHomeAssets, new object[] { key, fallback });
         }
 
         private Sprite Map12PrivateDungeonFindDynamicSprite(string key)

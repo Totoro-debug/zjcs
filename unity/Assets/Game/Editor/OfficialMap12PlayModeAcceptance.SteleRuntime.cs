@@ -64,7 +64,8 @@ namespace Zjcs.Editor
             {
                 TextMeshProUGUI name = row.GetComponentsInChildren<TextMeshProUGUI>(true)
                     .FirstOrDefault(value => value.gameObject.name == "NameTxt");
-                if (name == null || string.IsNullOrWhiteSpace(name.text) || name.text == "六个字的名字")
+                if (name == null || string.IsNullOrWhiteSpace(name.text) || name.text == "六个字的名字"
+                    || name.text.StartsWith("ui_npc_name_", StringComparison.Ordinal))
                     throw new InvalidDataException("Original NPC assistance name was not bound to its row: " + row.name);
                 Graphic portrait = row.GetComponentsInChildren<Graphic>(true)
                     .FirstOrDefault(value => value.gameObject.name == "HeadImg");
@@ -94,7 +95,7 @@ namespace Zjcs.Editor
             if (pickerScroll == null) throw new InvalidDataException("Original NPC invitation loop scroll is missing.");
             object npcCatalog = RuntimeField<object>("map12NpcCatalog");
             string npcNameKey = (string)npcCatalog.GetType().GetMethod("NpcNameKey").Invoke(npcCatalog, new object[] { 11015 });
-            string expectedNpcName = RuntimeField<Dictionary<string, string>>("map12NpcAssistanceNames")[npcNameKey];
+            string expectedNpcName = (string)RuntimeCall("MapAssistName", npcCatalog, 11015);
             if (string.IsNullOrWhiteSpace(expectedNpcName) || expectedNpcName == npcNameKey)
                 throw new InvalidDataException("The official name is missing for NPC 11015.");
             Canvas.ForceUpdateCanvases();

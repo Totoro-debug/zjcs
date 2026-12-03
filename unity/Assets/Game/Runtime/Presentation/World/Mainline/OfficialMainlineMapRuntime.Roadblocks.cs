@@ -27,7 +27,6 @@ namespace Zjcs.Presentation.World
         private OfficialMainlineRoadblockRule roadblockRule;
         private Map10RuntimeEntity roadblockEntity;
         private string roadblockAssistEntryId;
-        private OfficialBattleNpcPortraitCatalog roadblockPortraits;
         private bool roadblockSourceValidated;
         private IProfessionPropertyBindings roadblockPropertyBindings;
         private readonly Dictionary<int, Dictionary<int, long>> roadblockNpcPropertyCache =
@@ -119,7 +118,6 @@ namespace Zjcs.Presentation.World
             mainlineAssistProgress ??= OfflineNpcAssistanceProgress.Open(
                 new ProfileSlotCatalog(persistentDataPath), slotId);
             mainlineAssistCatalog ??= OfficialCombatAssetCatalog.LoadDefault().LoadNpcAssistance();
-            roadblockPortraits ??= OfficialBattleNpcPortraitCatalog.Load();
             roadblockNpcPropertyCache.Clear();
             roadblockEntity = entity;
             roadblockRule = rule;
@@ -148,9 +146,9 @@ namespace Zjcs.Presentation.World
             roadblockDialogView.Refresh(title, description,
                 "ui_roadblock_stage_team_prop_describe", propName, threshold, current,
                 RoadblockPropertyValue(roadblockRule.PropertyType, playerValue),
-                selected, RoadblockName, id => RoadblockPropertyValue(
+                selected, id => MapAssistName(mainlineAssistCatalog, id), id => RoadblockPropertyValue(
                     roadblockRule.PropertyType, RoadblockNpcProperty(id, roadblockRule.PropertyType)),
-                id => roadblockPortraits.Find(id),
+                MapAssistPortrait,
                 (float)total >= (float)roadblockRule.PropertyStandard);
         }
 
@@ -181,7 +179,6 @@ namespace Zjcs.Presentation.World
             PruneMapAssistSelection(mainlineAssistProgress, RoadblockAssistPlayType,
                 roadblockAssistEntryId, candidates, maximum);
 
-            roadblockPortraits ??= OfficialBattleNpcPortraitCatalog.Load();
             var prop = (TeamUi.PropType)roadblockRule.PropertyType;
             var rows = candidates.ToDictionary(value => (long)value.NpcClassId, value =>
                 new TeamUi.TeamInvitePlayerInfoData
@@ -199,20 +196,13 @@ namespace Zjcs.Presentation.World
             return candidates
                 .OrderBy(value => (long)value.NpcClassId,
                     Comparer<long>.Create(comparer.RobotElementPropTypeComparer))
-                .Select(candidate => new OfficialBattleAssistSelectionView.Candidate
+                .Select(candidate =>
                 {
-                    Id = candidate.NpcClassId,
-                    Name = RoadblockName(candidate.NpcClassId),
-                    Portrait = roadblockPortraits.Find(candidate.NpcClassId),
-                    Available = candidate.Available,
-                    Selected = candidate.Selected,
-                    FriendshipLevel = candidate.FriendshipLevel,
-                    FriendshipBlocked = candidate.FriendshipBlocked,
-                    PropertyAmount = rows[candidate.NpcClassId].PropTypes[prop],
-                    PropertyValue = RoadblockPropertyValue(roadblockRule.PropertyType,
-                        rows[candidate.NpcClassId].PropTypes[prop]),
-                    PropertyIcon = RoadblockPropertyIcon(roadblockRule.PropertyType),
-                    Reason = MainlineAssistReason(candidate)
+                    var row = BuildMapAssistRow(mainlineAssistCatalog, candidate);
+                    row.PropertyAmount = rows[candidate.NpcClassId].PropTypes[prop];
+                    row.PropertyValue = RoadblockPropertyValue(roadblockRule.PropertyType, row.PropertyAmount);
+                    row.PropertyIcon = RoadblockPropertyIcon(roadblockRule.PropertyType);
+                    return row;
                 }).ToList();
         }
 
@@ -363,15 +353,6 @@ namespace Zjcs.Presentation.World
             return properties.TryGetValue(propertyType, out long value) ? value : 0L;
         }
 
-        private string RoadblockName(int npcId)
-        {
-            string key = mainlineAssistCatalog.NpcNameKey(npcId);
-            if (!OfficialRoadblockUiData.Load().TryLocalize(key, out string localized)
-                || string.IsNullOrWhiteSpace(localized))
-                throw new InvalidDataException("Original roadblock NPC name is missing: " + key);
-            return localized;
-        }
-
         private string RoadblockPropertyName(int propertyType)
         {
             string key = "PropType." + ((ProfessionPropertyType)propertyType).ToString();
@@ -479,7 +460,6 @@ namespace Zjcs.Presentation.World
             roadblockEntity = null;
             roadblockAssistEntryId = null;
             roadblockNpcPropertyCache.Clear();
-            roadblockPortraits = null;
         }
     }
 }
