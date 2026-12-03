@@ -235,7 +235,10 @@ namespace Zjcs.Editor.Map13MiniMap
             var module=MainlineMiniMap.Create(prefab,null,bindings);for(int i=0;i<4;i++)yield return null;
             Require(data.Requests==1,"Complete original prefab requests offline data after injection");
             var root=Object.FindObjectOfType<MainlineNativeMiniMapRoot>();VerifyWorldDataBinding(root,bindings);var offline=root.GetComponent<OfflineMiniMap>();Require(!offline.HaveDataShow.State,"Original prefab content hidden while pending");
-            data.Pending.Complete(new PlayerOfflineMiniMapDataResponse{MapClassId=13,UseLatestLocalEntityStates=true,GridVisibilityByte=GridVisibilityCompressUtils.DoMyZip(bits),ActiveRegions=new List<int>{38},LiteEntityDataDict=new Dictionary<int,PlayerOfflineMiniMapLiteEntityData>(),ActiveableEntDataDict=new Dictionary<MapWorldActiveableEntityType,List<int>>()},0);
+            var response = new PlayerOfflineMiniMapDataResponse{MapClassId=13,UseLatestLocalEntityStates=true,GridVisibilityByte=GridVisibilityCompressUtils.DoMyZip(bits),ActiveRegions=new List<int>{38},LiteEntityDataDict=new Dictionary<int,PlayerOfflineMiniMapLiteEntityData>(),ActiveableEntDataDict=new Dictionary<MapWorldActiveableEntityType,List<int>>()};
+            data.Pending.Complete(new PlayerOfflineMiniMapDataResponse { MapClassId = 16 }, 0);
+            Require(!offline.HaveDataShow.State, "A foreign snapshot leaves the current preview pending");
+            data.Pending.Complete(response, 0);
             for(int i=0;i<5;i++)yield return null;Require(offline.HaveDataShow.State,"Original prefab response activates bound content");
             Require(root.ViewRangeHandler!=null&&root.GetComponentsInChildren<MiniMapPrivateRegionMaskManager>(true).Length==1,"Original root owns range and actual regional hierarchy");
             var miniTexture=module.Texture;var originalSize=new SerializedObject(prefab.GetComponent<MainlineNativeMiniMapRoot>().Character).FindProperty("mMiniMapUiTextureSize").vector2IntValue;
@@ -259,7 +262,17 @@ namespace Zjcs.Editor.Map13MiniMap
             File.WriteAllBytes(Path.Combine(Workspace,"native-minimap-root-offline.png"),image.EncodeToPNG());Object.Destroy(image);
             root.FireToCloseFullScreen();module.HideFullScreen(controller);Require(show==1&&hide==1&&close==1&&!root.IsFullScreen,"Original close/hide dispatch order");
             module.SetActive(false);module.SetActive(true);yield return null;Require(data.Requests==2&&!offline.HaveDataShow.State,"Full native instance re-entry requests and hides");
+            var superseded = data.Pending;
+            module.SetActive(false);
+            module.SetActive(true);
+            yield return null;
+            Require(data.Requests == 3 && !offline.HaveDataShow.State, "Reopening requests a fresh snapshot");
+            superseded.Complete(response, 0);
+            Require(!offline.HaveDataShow.State, "An older request cannot reveal a reopened preview");
+            var closedRequest = data.Pending;
             module.Dispose();module.Dispose();yield return null;Require(characters.Subscribers==0&&!miniTexture,"Complete native hierarchy releases character subscriptions and owned texture");
+            closedRequest.Complete(response, 0);
+            Require(!offline.HaveDataShow.State, "An outstanding response cannot repaint a closed preview");
             state.Current=13;
             host.AddComponent<MyEntity>();host.AddComponent<MyTransform>().Position=lite.GridToPos(center);
             var resourceAssets=Resources.Load<MiniMapResourcePointAssets>("Map13/Native/current-resource-point-assets");Require(resourceAssets,"Current original resource-point catalog");
@@ -290,7 +303,7 @@ namespace Zjcs.Editor.Map13MiniMap
             Require(islandPrefab&&islandPrefab.GetComponent<MainlineNativeMiniMapRoot>().MapClassId==16,"Second complete original prefab");
             var islandResources=Resources.Load<MiniMapResourcePointAssets>("Map16/Native/current-resource-point-assets");
             var islandModule=MainlineMiniMap.Create(islandPrefab,null,bindings,islandResources);for(int i=0;i<4;i++)yield return null;
-            var islandRoot=Object.FindObjectOfType<MainlineNativeMiniMapRoot>();VerifyWorldDataBinding(islandRoot,bindings);Require(data.Requests==3&&islandRoot.MapClassId==16&&!islandRoot.GetComponent<OfflineMiniMap>().HaveDataShow.State,"Island identity and pending offline lifecycle");
+            var islandRoot=Object.FindObjectOfType<MainlineNativeMiniMapRoot>();VerifyWorldDataBinding(islandRoot,bindings);Require(data.Requests==4&&islandRoot.MapClassId==16&&!islandRoot.GetComponent<OfflineMiniMap>().HaveDataShow.State,"Island identity and pending offline lifecycle");
             islandModule.Dispose();yield return null;Require(characters.Subscribers==0,"Island native instance releases subscriptions");
             var timed=VerifyRegionTime(islandPrefab,bindings,state,labels,islandInput);
             while(timed.MoveNext())yield return timed.Current;
