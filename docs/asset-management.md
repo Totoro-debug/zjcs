@@ -107,6 +107,8 @@ Unity 生成的 Sprite 载体按[历史生成身份与当前对象](../assets/re
 
 独立的原生 MonoBehaviour 与 AnimationClip 可按[完整对象与外部引用表](../assets/reference/current-unchanged-native-objects-source-manifest.json)绑定当前来源：原始字节、引用表和历史安装输出均一致时保留现有文件；嵌入对象、外部素材内容和运行代码继续单独迁移。
 
+既有区域标签预制体按[完整层级与实际引用](../assets/reference/official-map/current-region-label-native-graphs-source-manifest.json)补充绑定：完整原生对象字节相同，且变化的外部表条目均未被实际 PPtr 使用时，可保留既有文件与格式。整数、名称和数组长度中的相同字节不能当成对象引用；无法从完整字节排除的条目须按完整原生字段解码判定。依赖素材的内容仍分别维护来源。
+
 ## Spine 角色动画迁移决策
 
 角色动画沿用[角色创建中的免费原生迁移方案](character/character-creation.md#spine-迁移决策)，共享调用方引用同一决定。
