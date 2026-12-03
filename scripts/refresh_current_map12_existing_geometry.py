@@ -64,7 +64,8 @@ class Projection:
         self.used_pngs[row['path']] = dict(current_native=key, receipt=row['receipt'], sha256=row['sha256'], meta_sha256=row['meta_sha256'])
         return 'res://assets/official/sprites/' + Path(row['path']).name, row
 
-    def model(self, model_path, selected, include_spine):
+    def model(self, model_path, selected, include_spine, active_overrides=None):
+        active_overrides = active_overrides or {}
         parts = ('Prefabs/' + model_path).split('/')
         names = ['defaultpackage_assets_' + '_'.join(parts[:n]).lower() + '.bundle' for n in range(len(parts) - 1, 0, -1)]
         bundle = next(name for name in names if name in self.apk.index)
@@ -73,15 +74,15 @@ class Projection:
         self.record(root)
         batches = []
 
-        def batch(points, uv, colors, indices, renderer, sources, spine):
+        def batch(points, uv, colors, indices, renderer, sources, spine, origin_z):
             assert len(points) == len(uv) == len(colors) and len(indices) % 3 == 0
             assert points.shape[1] == 3 and uv.shape[1] == 2
             assert np.isfinite(points).all() and np.isfinite(uv).all() and np.isfinite(colors).all()
-            assert np.all(points[:, 2].astype(np.float32) == np.float32(points[0, 2])), 'Resolve nonplanar geometry depth projection'
+            assert spine or np.all(points[:, 2].astype(np.float32) == np.float32(points[0, 2])), 'Resolve nonplanar geometry depth projection'
             low, high = points[:, :2].min(axis=0), points[:, :2].max(axis=0)
             texture = sources.pop('texture')
             metadata = dict(texture=texture, layer=renderer.m_SortingLayer, order=renderer.m_SortingOrder,
-                depth=float(points[0, 2]), bounds=[*low.tolist(), *(high - low).tolist()])
+                depth=float(origin_z), bounds=[*low.tolist(), *(high - low).tolist()])
             batches.append(dict(metadata=metadata, positions=points[:, :2].flatten().tolist(), uvs=uv.flatten().tolist(),
                 colors=colors.flatten().tolist(), indices=list(indices), spine=spine, sources=sources))
 
@@ -93,7 +94,7 @@ class Projection:
             transform_key = self.record(transform_obj)
             value = transform_obj.read()
             matrix = parent @ transform(value)
-            active = parent_active and bool(go.m_IsActive)
+            active = parent_active and bool(active_overrides.get(go_key, go.m_IsActive))
             if active:
                 kinds = []
                 for c in components:
@@ -154,7 +155,7 @@ class Projection:
                     color = renderer.m_Color
                     colors = np.tile([color.r, color.g, color.b, color.a], (len(local), 1))
                     batch(points, uv, colors, indices, renderer,
-                        dict(texture=texture, game_object=go_key, transform=transform_key, renderer=renderer_key, sprite=sprite_key), False)
+                        dict(texture=texture, game_object=go_key, transform=transform_key, renderer=renderer_key, sprite=sprite_key), False, matrix[2, 3])
                 filters = [c for c in components if c.type.name == 'MeshFilter' and c.read().m_Mesh.path_id]
                 renderers = [c for c in components if c.type.name == 'MeshRenderer']
                 if filters and (include_spine or not spine):
@@ -187,7 +188,7 @@ class Projection:
                             indices = [i + base for t in triangles for i in t]
                             batch(points, uv, colors, indices, renderer,
                                 dict(texture=texture, game_object=go_key, transform=transform_key, renderer=renderer_key,
-                                    mesh=mesh_key, material=material_key, unorm8=mesh.m_VertexData.m_Channels[3].format == 2), spine)
+                                    mesh=mesh_key, material=material_key, unorm8=mesh.m_VertexData.m_Channels[3].format == 2), spine, matrix[2, 3])
             for child in value.m_Children:
                 visit(child.read().m_GameObject.deref(), matrix, active)
 

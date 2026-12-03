@@ -30,6 +30,8 @@
 
 既有静态模型几何按[当前几何来源](../../assets/reference/official-map/current-map12-static-model-geometry-source-manifest.json)更新实际激活层级中的精灵、网格、变换及排序数据，保持原数据包字段、坐标约定和已有图片绑定。源目录与运行目录的几何计数、文件身份和必要图片引用配套同步；状态切换、Spine 帧数据及其他实体字段分别维护来源。
 
+既有状态模型几何见[当前状态几何来源](../../assets/reference/official-map/current-map12-state-model-geometry-source-manifest.json)。状态对象取自当前原生组件的托管引用，按官方配置顺序保留首个匹配状态的选择、非选中对象关闭和选中对象开启行为；仅更新已有模型及状态的数据包和配套目录，保持原格式与坐标约定，Spine 动画继续单独处理。
+
 ## 自定义实现
 
 - 私图战斗建筑等级取地区等级加放置偏移，未显式阶位继承地区；怪物沿原公式及阵型偏移计算。固定宝箱相对等级及阶位同样沿地区配置。
