@@ -9,12 +9,120 @@ namespace Zjcs.Presentation.World
 {
     public sealed partial class OfficialMainlineMapRuntime
     {
+        private GroundLifecycle groundLifecycle;
         private MainlineNativeGround configuredNativeGround;
         private MainlinePartitionWorldView partitionGround;
         private OfflineMainlineSave partitionObservedSave;
         private bool refreshPartitionOnSave;
         private bool revealPartitionOnGoddess;
         private float configuredNativeGroundRefreshAt;
+
+        private class GroundLifecycle
+        {
+            protected readonly OfficialMainlineMapRuntime Host;
+
+            protected GroundLifecycle(OfficialMainlineMapRuntime host) => Host = host;
+
+            public static GroundLifecycle Create(OfficialMainlineMapRuntime host) => host.mapClassId switch
+            {
+                12 => new MountainGroundLifecycle(host),
+                13 => new MarshGroundLifecycle(host),
+                14 => new DragonGroundLifecycle(host),
+                _ when host.MapProfile.NativeGroundLabelResource != null => new ConfiguredGroundLifecycle(host),
+                _ => new GroundLifecycle(host)
+            };
+
+            public GameObject CreateGroundPrefab(GameObject prefab)
+            {
+                if (!UsesGroundPrefab) return null;
+                var terrain = Instantiate(prefab, Host.mapRoot, false);
+                terrain.name = "Map" + Host.mapClassId + "Terrain";
+                return terrain;
+            }
+
+            public void Initialize(GameObject terrain)
+            {
+                MountBeforeVisibility(terrain);
+                Host.InitializeSharedMapVisibility(MountAfterVisibility);
+            }
+
+            public void SharedWorldReady() => MountAfterSharedWorld();
+
+            public void Dispose()
+            {
+                ReleaseBeforeRadar();
+                Host.fastKillRadar?.Dispose();
+                Host.fastKillRadar = null;
+                ReleaseBeforeVisibility();
+                Host.mainlineEntityPrefabFactory?.Dispose();
+                Host.mainlineEntityPrefabFactory = null;
+                Host.DisposeMapVisibility();
+                ReleaseMapVisuals();
+                Host.CleanMainlineStoryPlayables();
+                Host.mainlineStoryPlayableScope?.Dispose();
+                Host.mainlineStoryPlayableScope = null;
+                ReleaseAfterVisibility();
+            }
+
+            protected virtual bool UsesGroundPrefab => true;
+            protected virtual void MountBeforeVisibility(GameObject terrain) => Host.regions.InitializeFog(terrain.transform);
+            protected virtual void MountAfterVisibility() { }
+            protected virtual void MountAfterSharedWorld() { }
+            protected virtual void ReleaseBeforeRadar() { }
+            protected virtual void ReleaseBeforeVisibility() { }
+            protected virtual void ReleaseMapVisuals() { }
+            protected virtual void ReleaseAfterVisibility() { }
+        }
+
+        private abstract class NativeGroundLifecycle : GroundLifecycle
+        {
+            protected NativeGroundLifecycle(OfficialMainlineMapRuntime host) : base(host) { }
+            protected override bool UsesGroundPrefab => false;
+            protected override void MountBeforeVisibility(GameObject terrain) { }
+        }
+
+        private sealed class MountainGroundLifecycle : NativeGroundLifecycle
+        {
+            public MountainGroundLifecycle(OfficialMainlineMapRuntime host) : base(host) { }
+            protected override void MountBeforeVisibility(GameObject terrain) => Host.InitializeNativeMap12();
+            protected override void ReleaseBeforeRadar() => Host.DisposePartitionGround<OfficialMap12NativeWorldView>();
+        }
+
+        private sealed class MarshGroundLifecycle : NativeGroundLifecycle
+        {
+            public MarshGroundLifecycle(OfficialMainlineMapRuntime host) : base(host) { }
+            protected override void MountAfterVisibility() => Host.InitializeNativeMap13();
+            protected override void ReleaseMapVisuals()
+            {
+                Host.map13Trees?.Dispose();
+                Host.map13Trees = null;
+            }
+
+            protected override void ReleaseAfterVisibility()
+            {
+                Host.DisposePartitionGround<OfficialMap13NativeWorldView>();
+                Host.map13NavigationSession = null;
+            }
+        }
+
+        private sealed class DragonGroundLifecycle : NativeGroundLifecycle
+        {
+            public DragonGroundLifecycle(OfficialMainlineMapRuntime host) : base(host) { }
+            protected override void MountAfterSharedWorld() => Host.InitializeNativeMap14();
+            protected override void ReleaseBeforeVisibility() => Host.DisposeNativeMap14();
+        }
+
+        private sealed class ConfiguredGroundLifecycle : NativeGroundLifecycle
+        {
+            public ConfiguredGroundLifecycle(OfficialMainlineMapRuntime host) : base(host) { }
+            protected override void MountBeforeVisibility(GameObject terrain) => Host.InitializeConfiguredNativeGround();
+            protected override void ReleaseBeforeVisibility()
+            {
+                Host.configuredNativeGround?.Dispose();
+                Host.configuredNativeGround = null;
+            }
+        }
+
         private void RefreshConfiguredNativeGround()
         {
             if (configuredNativeGround == null || Time.unscaledTime < configuredNativeGroundRefreshAt) return;

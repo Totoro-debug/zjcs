@@ -59,7 +59,7 @@ namespace Zjcs.Presentation.World
                 mainlineSharedPlayer = mainlineSharedState.Player;
                 SynchronizeOriginalMapEntities();
                 mainlineSharedState.StartClient(navigation.currentGrid.X, navigation.currentGrid.Y);
-                if (mapClassId == 14) InitializeNativeMap14();
+                groundLifecycle.SharedWorldReady();
                 fastKillRadar = new MainlineFastKillRadar(this);
                 completed = true;
             }

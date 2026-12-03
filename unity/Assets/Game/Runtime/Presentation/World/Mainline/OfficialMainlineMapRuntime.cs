@@ -20,7 +20,6 @@ using Zjcs.Presentation.OfflineWorld;
 using Zjcs.Official.World;
 using Zjcs.Official.World.Map13EntityRendering;
 using Zjcs.Official.WorldUI;
-using Zjcs.Presentation.World.NativeMap12;
 
 namespace Zjcs.Presentation.World
 {
@@ -157,6 +156,7 @@ namespace Zjcs.Presentation.World
             if (characterModel == null) throw new ArgumentNullException(nameof(characterModel));
 
             mapClassId = selectedMapClassId;
+            groundLifecycle = GroundLifecycle.Create(this);
             slotId = selectedSlotId;
             persistentDataPath = Path.GetFullPath(savesRoot);
             mapSavePath = Path.Combine(new ProfileSlotCatalog(persistentDataPath).GetSlotDirectory(slotId),
@@ -407,12 +407,7 @@ namespace Zjcs.Presentation.World
             OfficialMapVector3 origin = session.Definition.Navigation.Origin;
             mapGridProjection = new PlanarGridProjection(mapRoot, new Vector3(origin.X, origin.Y, origin.Z));
             WorldMapAssets assets = session.Assets;
-            GameObject terrain = null;
-            if (mapClassId != 12 && mapClassId != 13 && mapClassId != 14 && MapProfile.NativeGroundLabelResource == null)
-            {
-                terrain = Instantiate(assets.GroundPrefab, mapRoot, false);
-                terrain.name = "Map" + mapClassId + "Terrain";
-            }
+            GameObject terrain = groundLifecycle.CreateGroundPrefab(assets.GroundPrefab);
 
             if (mapClassId == 10)
             {
@@ -507,14 +502,7 @@ namespace Zjcs.Presentation.World
             SaveLocalProgress();
             RefreshEntityActivity();
             InitializeMainlineSharedWorld();
-            if (mapClassId == 12) InitializeNativeMap12();
-            else if (mapClassId != 13 && mapClassId != 14)
-            {
-                if (MapProfile.NativeGroundLabelResource != null) InitializeConfiguredNativeGround();
-                else regions.InitializeFog(terrain.transform);
-            }
-            // Map13's original ground reads visibility as it starts.
-            InitializeSharedMapVisibility(mapClassId == 13 ? (Action)InitializeNativeMap13 : null);
+            groundLifecycle.Initialize(terrain);
         }
 
         private void CreateWorldCamera()
@@ -644,15 +632,7 @@ namespace Zjcs.Presentation.World
             map12PrivateDungeonBattleActive = false;
             map12SteleEntities?.Dispose();
             map12SteleEntities = null;
-            DisposePartitionGround<OfficialMap12NativeWorldView>();
-            fastKillRadar?.Dispose(); fastKillRadar = null;
-            DisposeNativeMap14();
-            configuredNativeGround?.Dispose();
-            configuredNativeGround = null;
-            mainlineEntityPrefabFactory?.Dispose();
-            mainlineEntityPrefabFactory = null;
-            DisposeMapVisibility();
-            DisposeNativeMap13();
+            groundLifecycle?.Dispose();
             miniMap.CloseNativeFullMiniMap();
             hud.CloseNativeWorldFunctions();
             hud.DisposePortrait();

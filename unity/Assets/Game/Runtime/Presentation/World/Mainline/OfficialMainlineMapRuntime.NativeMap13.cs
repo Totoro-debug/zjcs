@@ -14,13 +14,5 @@ namespace Zjcs.Presentation.World
             SetNativeWorldPose(map11WorldViewSource.cameraZ);
             MountPartitionGround(state => OfficialMap13NativeWorldView.Create(mapRoot, worldCamera, state));
         }
-        private void DisposeNativeMap13()
-        {
-            map13Trees?.Dispose();map13Trees=null;
-            CleanMainlineStoryPlayables();
-            mainlineStoryPlayableScope?.Dispose();mainlineStoryPlayableScope=null;
-            DisposePartitionGround<OfficialMap13NativeWorldView>();
-            map13NavigationSession=null;
-        }
     }
 }
