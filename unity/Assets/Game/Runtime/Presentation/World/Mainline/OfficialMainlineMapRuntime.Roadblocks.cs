@@ -174,24 +174,12 @@ namespace Zjcs.Presentation.World
                 throw new InvalidOperationException("Map14 roadblock assistance is not initialized.");
 
             FightOfficialNpcInviteRule invite = mainlineAssistCatalog.InviteRule(RoadblockAssistPlayType);
-            maximum = Math.Max(0, Math.Min(3, invite.MaxPlayer));
-            var friendships = (progressionSave.Save.Player.CharacterProperties.NpcFriendships
-                    ?? new List<OfflineNpcFriendship>())
-                .Where(value => value != null && value.NpcClassId > 0)
-                .ToDictionary(value => value.NpcClassId, value => value.Level);
-            int[] existing = mainlineAssistProgress.Selected(RoadblockAssistPlayType,
-                roadblockAssistEntryId).ToArray();
             long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-            IReadOnlyList<OfflineNpcAssistCandidate> candidates = OfflineNpcAssistanceCandidates.Build(
-                mainlineAssistCatalog, OfflineNpcAssistCandidateMode.TeamInvite,
-                RoadblockAssistPlayType, progression.Player.Level, friendships,
-                progressionSave.StoryCount, null,
-                (npcId, cycle, timestamp) => mainlineAssistProgress.AssistCount(
-                    RoadblockAssistPlayType, npcId, cycle, timestamp), existing, maximum, now, true);
-            int[] retained = OfflineNpcAssistanceCandidates.SelectedIds(candidates).ToArray();
-            if (!existing.SequenceEqual(retained))
-                mainlineAssistProgress.SetSelection(RoadblockAssistPlayType,
-                    roadblockAssistEntryId, retained, maximum);
+            var candidates = EvaluateMapAssistCandidates(mainlineAssistCatalog, mainlineAssistProgress,
+                OfflineNpcAssistCandidateMode.TeamInvite, RoadblockAssistPlayType, roadblockAssistEntryId,
+                progression.Player.Level, null, now, out maximum);
+            PruneMapAssistSelection(mainlineAssistProgress, RoadblockAssistPlayType,
+                roadblockAssistEntryId, candidates, maximum);
 
             roadblockPortraits ??= OfficialBattleNpcPortraitCatalog.Load();
             var prop = (TeamUi.PropType)roadblockRule.PropertyType;

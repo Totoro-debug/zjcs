@@ -383,38 +383,14 @@ namespace Zjcs.Presentation.World
             map12PrivateDungeonBattleModels ??= OfficialBattleModelCatalog.LoadDefault();
             map12PrivateDungeonTravelCatalog ??= OfficialNpcTravelCatalog.LoadDefault();
             EnsureMap12PrivateDungeonHomeAssets();
-            IReadOnlyList<int> candidates = map12PrivateDungeonAssistCatalog.FightAssistNpcClassIds();
-            var friendships = (progressionSave.Save.Player.CharacterProperties.NpcFriendships
-                    ?? new List<OfflineNpcFriendship>())
-                .Where(value => value != null && value.NpcClassId > 0)
-                .ToDictionary(value => value.NpcClassId, value => value.Level);
-            FightOfficialNpcInviteRule invite =
-                map12PrivateDungeonAssistCatalog.InviteRule(Map12PrivateDungeonAssistPlayType);
-            NpcAssistRefreshCycle cycle = (NpcAssistRefreshCycle)invite.RefreshCycle;
-            long now = DateTimeOffset.Now.ToUnixTimeSeconds();
-            maxPlayer = Math.Max(0, Math.Min(3, invite.MaxPlayer));
-            int[] existing = map12PrivateDungeonAssistProgress
-                .Selected(Map12PrivateDungeonAssistPlayType, entryId).ToArray();
-            var retained = new List<int>();
+            var candidates = EvaluateMapAssistCandidates(map12PrivateDungeonAssistCatalog, map12PrivateDungeonAssistProgress,
+                OfflineNpcAssistCandidateMode.FightAssist, Map12PrivateDungeonAssistPlayType, entryId,
+                progressionSave.Save.Player.Level, map12PrivateDungeonBattleModels.HasNpcBattleAnimations,
+                DateTimeOffset.Now.ToUnixTimeSeconds(), out maxPlayer);
             var rows = new List<OfficialBattleAssistSelectionView.Candidate>(candidates.Count);
-            int selectedCount = 0;
-            foreach (int npcId in candidates)
+            foreach (var candidate in candidates)
             {
-                bool meetsCondition = map12PrivateDungeonAssistCatalog.AssistConditionMet(npcId,
-                    progressionSave.Save.Player.Level, friendships, progressionSave.StoryCount);
-                bool encountered = friendships.ContainsKey(npcId);
-                bool modelAvailable = map12PrivateDungeonBattleModels.HasNpcBattleAnimations(npcId);
-                bool available = modelAvailable
-                    && map12PrivateDungeonAssistCatalog.CanInviteNpc(npcId, encountered, meetsCondition)
-                    && (invite.OneNpcMaxInviteCount <= 0
-                        || map12PrivateDungeonAssistProgress.AssistCount(Map12PrivateDungeonAssistPlayType,
-                            npcId, cycle, now) < invite.OneNpcMaxInviteCount);
-                bool selected = existing.Contains(npcId) && available && selectedCount < maxPlayer;
-                if (selected)
-                {
-                    selectedCount++;
-                    retained.Add(npcId);
-                }
+                int npcId = candidate.NpcClassId;
                 NpcTravelNpc travelNpc = map12PrivateDungeonTravelCatalog.Npc(npcId);
                 rows.Add(new OfficialBattleAssistSelectionView.Candidate
                 {
@@ -423,21 +399,17 @@ namespace Zjcs.Presentation.World
                         map12PrivateDungeonAssistCatalog.NpcNameKey(npcId), "伙伴 " + npcId),
                     Portrait = Map12PrivateDungeonFindDynamicSprite(
                         Map12PrivateDungeonNpcIconKey(travelNpc)),
-                    Available = available,
-                    Selected = selected,
-                    FriendshipLevel = friendships.TryGetValue(npcId, out int friendshipLevel)
-                        ? friendshipLevel : 1,
-                    FriendshipBlocked = !encountered
-                        && map12PrivateDungeonAssistCatalog.RequiresEncounter(npcId),
-                    Reason = !modelAvailable ? "本地战斗动画未安装"
-                        : !encountered && map12PrivateDungeonAssistCatalog.RequiresEncounter(npcId)
-                            ? "尚未相识" : !meetsCondition ? "未满足助战条件"
-                            : !available ? "今日助战次数已用完" : string.Empty
+                    Available = candidate.Available,
+                    Selected = candidate.Selected,
+                    FriendshipLevel = candidate.FriendshipLevel,
+                    FriendshipBlocked = candidate.FriendshipBlocked,
+                    Reason = !candidate.Available && candidate.ConditionMet
+                        && candidate.BlockReason == OfflineNpcAssistBlockReason.Condition
+                        ? "今日助战次数已用完" : MainlineAssistReason(candidate)
                 });
             }
-            if (!existing.SequenceEqual(retained)
-                && !map12PrivateDungeonAssistProgress.SetSelection(Map12PrivateDungeonAssistPlayType,
-                    entryId, retained, maxPlayer))
+            if (!PruneMapAssistSelection(map12PrivateDungeonAssistProgress, Map12PrivateDungeonAssistPlayType,
+                entryId, candidates, maxPlayer))
                 throw new InvalidOperationException("素材秘境助战选择无法保存。");
             return rows;
         }

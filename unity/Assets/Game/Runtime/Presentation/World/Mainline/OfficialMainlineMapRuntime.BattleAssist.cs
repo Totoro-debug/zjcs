@@ -91,27 +91,13 @@ namespace Zjcs.Presentation.World
                 throw new InvalidOperationException("Mainline NPC assistance is not initialized.");
             OfficialBattleModelCatalog models = OfficialBattleModelCatalog.LoadDefault();
             OfficialBattleNpcPortraitCatalog portraits = OfficialBattleNpcPortraitCatalog.Load();
-            FightOfficialNpcInviteRule invite = mainlineAssistCatalog.InviteRule(MainlineAssistPlayType);
-            maximum = Math.Max(0, Math.Min(3, invite.MaxPlayer));
-            var friendships = (progressionSave.Save.Player.CharacterProperties.NpcFriendships
-                    ?? new List<OfflineNpcFriendship>())
-                .Where(value => value != null && value.NpcClassId > 0)
-                .ToDictionary(value => value.NpcClassId, value => value.Level);
-            int[] existing = mainlineAssistProgress.Selected(MainlineAssistPlayType,
-                mainlineAssistEntryId).ToArray();
-            IReadOnlyList<OfflineNpcAssistCandidate> candidates = OfflineNpcAssistanceCandidates.Build(
-                mainlineAssistCatalog, OfflineNpcAssistCandidateMode.TeamInvite,
-                MainlineAssistPlayType, progression.Player.Level, friendships,
-                progressionSave.StoryCount, npcId => models.HasNpcBattleAnimations(npcId),
-                (npcId, cycle, timestamp) => mainlineAssistProgress.AssistCount(
-                    MainlineAssistPlayType, npcId, cycle, timestamp), existing, maximum,
-                DateTimeOffset.UtcNow.ToUnixTimeSeconds(), true);
+            var candidates = EvaluateMapAssistCandidates(mainlineAssistCatalog, mainlineAssistProgress,
+                OfflineNpcAssistCandidateMode.TeamInvite, MainlineAssistPlayType, mainlineAssistEntryId,
+                progression.Player.Level, models.HasNpcBattleAnimations, DateTimeOffset.UtcNow.ToUnixTimeSeconds(),
+                out maximum);
             if (retainSelection)
-            {
-                IReadOnlyList<int> retained = OfflineNpcAssistanceCandidates.SelectedIds(candidates);
-                if (!existing.SequenceEqual(retained))
-                    mainlineAssistProgress.SetSelection(MainlineAssistPlayType, mainlineAssistEntryId, retained, maximum);
-            }
+                PruneMapAssistSelection(mainlineAssistProgress, MainlineAssistPlayType,
+                    mainlineAssistEntryId, candidates, maximum);
             return candidates.Select(candidate => new OfficialBattleAssistSelectionView.Candidate
             {
                 Id = candidate.NpcClassId,
@@ -124,6 +110,31 @@ namespace Zjcs.Presentation.World
                 Reason = MainlineAssistReason(candidate)
             }).ToList();
         }
+
+        private IReadOnlyList<OfflineNpcAssistCandidate> EvaluateMapAssistCandidates(
+            FightOfficialNpcAssistanceCatalog catalog, OfflineNpcAssistanceProgress assistProgress,
+            OfflineNpcAssistCandidateMode mode, int playType, string entryId, int playerLevel,
+            Func<int, bool> hasBattleModel, long now, out int maximum)
+        {
+            maximum = Math.Max(0, Math.Min(3, catalog.InviteRule(playType).MaxPlayer));
+            return OfflineNpcAssistanceCandidates.Build(catalog, mode, playType,
+                playerLevel, MapAssistFriendships(), progressionSave.StoryCount, hasBattleModel,
+                (npcId, cycle, timestamp) => assistProgress.AssistCount(playType, npcId, cycle, timestamp),
+                assistProgress.Selected(playType, entryId), maximum, now, true);
+        }
+
+        private static bool PruneMapAssistSelection(OfflineNpcAssistanceProgress progress, int playType,
+            string entryId, IReadOnlyList<OfflineNpcAssistCandidate> candidates, int maximum)
+        {
+            var retained = OfflineNpcAssistanceCandidates.SelectedIds(candidates);
+            return progress.Selected(playType, entryId).SequenceEqual(retained)
+                || progress.SetSelection(playType, entryId, retained, maximum);
+        }
+
+        private Dictionary<int, int> MapAssistFriendships() =>
+            (progressionSave.Save.Player.CharacterProperties.NpcFriendships ?? new List<OfflineNpcFriendship>())
+                .Where(value => value != null && value.NpcClassId > 0)
+                .ToDictionary(value => value.NpcClassId, value => value.Level);
 
         private void ConfirmMainlineAssistSelection()
         {
@@ -207,14 +218,10 @@ namespace Zjcs.Presentation.World
             if (selected == null || selected.Count == 0) return;
             FightOfficialNpcInviteRule invite = mainlineAssistCatalog.InviteRule(MainlineAssistPlayType);
             int maximum = Math.Max(0, Math.Min(3, invite.MaxPlayer));
-            var friendships = (progressionSave.Save.Player.CharacterProperties.NpcFriendships
-                    ?? new List<OfflineNpcFriendship>())
-                .Where(value => value != null && value.NpcClassId > 0)
-                .ToDictionary(value => value.NpcClassId, value => value.Level);
             OfficialBattleModelCatalog models = OfficialBattleModelCatalog.LoadDefault();
             IReadOnlyList<OfflineNpcAssistCandidate> candidates = OfflineNpcAssistanceCandidates.Build(
                 mainlineAssistCatalog, OfflineNpcAssistCandidateMode.TeamInvite,
-                MainlineAssistPlayType, progression.Player.Level, friendships,
+                MainlineAssistPlayType, progression.Player.Level, MapAssistFriendships(),
                 progressionSave.StoryCount, npcId => models.HasNpcBattleAnimations(npcId),
                 null, selected, maximum, DateTimeOffset.UtcNow.ToUnixTimeSeconds(), false);
             var available = new HashSet<int>(candidates.Where(value => value.Available)
