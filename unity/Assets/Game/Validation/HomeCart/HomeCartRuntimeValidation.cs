@@ -42,6 +42,7 @@ public static partial class HomeCartRuntimeValidation
     private static int checksCount;
     private static int soundChecks;
     private static HomeFeatureRuntime home;
+    private static bool IncomeSourcesProbe => Environment.GetEnvironmentVariable("ZJCS_HOME_INCOME_SOURCES_ONLY") == "1";
     private static bool IncomeDetailProbe => Environment.GetEnvironmentVariable("ZJCS_HOME_INCOME_DETAIL_ONLY") == "1";
 
     #if UNITY_EDITOR
@@ -160,7 +161,7 @@ public static partial class HomeCartRuntimeValidation
         Application.logMessageReceived -= OnLog;
         if (error == null)
         {
-            Debug.Log(IncomeDetailProbe ? "HOME_INCOME_ITEM_DETAILS_PASSED" : !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("ZJCS_CART_PROBE_SAVE_ROOT"))
+            Debug.Log(IncomeSourcesProbe ? "HOME_INCOME_ITEM_SOURCES_PASSED" : IncomeDetailProbe ? "HOME_INCOME_ITEM_DETAILS_PASSED" : !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("ZJCS_CART_PROBE_SAVE_ROOT"))
                 ? "HOME_CART_DETAILS_PASSED: native detail positioning and every Cart resource unlock/cold reload."
                 : "HOME_CART_RUNTIME_PASSED: outdoor Cart slot & HomeDayNight, all 6 skin/weather prefabs + skin 4266 icon, TipDots (FurnitureCart/HangUpItem/HomeTab), Unlock + 3600s extra reward, ItemDetail + outside pointer dismiss, HangUpLevelUpPanel + 1x/10x upgrade + Map 12 Function 175 + OutputAddition + BlessingRule <link=1000>, CartRule + EquipPreview, AwardPanel + quick collect + QuickReceive Function 164 + persistence verified.");
         }
@@ -169,7 +170,7 @@ public static partial class HomeCartRuntimeValidation
             Debug.LogException(error);
         }
         File.WriteAllText(Path.Combine(Work, "cart-result.json"), JsonUtility.ToJson(new Result {
-            passed = error == null, error = error?.ToString(), checks = checksCount, scope = IncomeDetailProbe ? "income-details" : string.IsNullOrEmpty(Environment.GetEnvironmentVariable("ZJCS_CART_PROBE_SAVE_ROOT")) ? "all" : "details" }, true));
+            passed = error == null, error = error?.ToString(), checks = checksCount, scope = IncomeSourcesProbe ? "income-sources" : IncomeDetailProbe ? "income-details" : string.IsNullOrEmpty(Environment.GetEnvironmentVariable("ZJCS_CART_PROBE_SAVE_ROOT")) ? "all" : "details" }, true));
 #if UNITY_EDITOR
         EditorApplication.Exit(error == null ? 0 : 1);
 #else
@@ -465,10 +466,10 @@ public static partial class HomeCartRuntimeValidation
         string repository = Path.GetFullPath(Environment.GetEnvironmentVariable("ZJCS_REPOSITORY_ROOT"));
         Require(root.StartsWith(Path.Combine(repository, "output", "validation") + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase),
             "Detail probe uses only an isolated validation save");
-        if (IncomeDetailProbe) {
+        if (IncomeDetailProbe || IncomeSourcesProbe) {
             var fixture = OfflineMainlineProgressSession.OpenCharacter(new ProfileSlotCatalog(root), "slot-1");
             var progression = OfficialCharacterAssetCatalog.LoadDefault().Load();
-                int level = Math.Max(3, Math.Min(44, fixture.Save.Player.Level));
+            int level = Math.Max(3, Math.Min(44, fixture.Save.Player.Level));
             Require(fixture.ApplyCharacterMutation(player => {
                 player.Level = level; player.Experience = progression.CumulativeLevelExperience[level];
             }, "income-detail-test:below-cap:" + Guid.NewGuid().ToString("N")).IsApplied,
@@ -476,6 +477,7 @@ public static partial class HomeCartRuntimeValidation
         }
         var pointer = new NativePointer();
         home = OpenHome("slot-1", root, pointer);
+        if (IncomeSourcesProbe) { yield return CheckIncomeSources(); yield break; }
         if (IncomeDetailProbe) { yield return CheckBedIncomeItemDetails(); yield break; }
         yield return WaitFrames(6); FocusCart(home);
         home.SetHangUpQuickReceiveState(EFurniture.Cart, false);
@@ -571,9 +573,11 @@ public static partial class HomeCartRuntimeValidation
             Require(detail.ItemImage.sprite && detail.QualityBg.sprite
                 && detail.QualityText.Text == expectedTexts["Quality." + detail.ItemInfo.Quality],
                 "Income detail binds the native reward icon, quality background and exact quality text: " + itemId);
-            if (itemId == detailIds[0])
+            if (itemId == detailIds[0]) {
                 Require(new[] { 1, 1500, 41300, 41400, 42000, 42001, 42200 }.All(id => !rewardCatalog.IncomeDetails.CanOpen(id)),
                     "Items with original sources remain gated until their full source owner is bound");
+                if (IncomeSourcesProbe) CheckIncomeSourceReadiness(rewardCatalog);
+            }
             Require(detail.ItemCountGo.activeSelf == detail.ItemInfo.CanOverlap && !detail.ItemSourceObj.activeSelf,
                 "Original reward detail preserves its stack-count branch and verified empty source list");
             Require(detail.GetComponent<WorldPopupWindow>().Canvas.sortingOrder > cartAwards.GetComponent<WorldPopupWindow>().Canvas.sortingOrder,
