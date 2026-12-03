@@ -1648,3 +1648,5 @@
 既有小地图地面与区域预制体按[当前完整输入来源](../../assets/reference/official-map/current-identical-minimap-region-prefabs-source-manifest.json)保留相同内容及原有资源身份，处理约定见[官方来源](../../assets/reference/SOURCES.md)。
 
 早期原生区域预制体按[当前区域输入](../../assets/reference/official-map/current-identical-map13-native-regions-source-manifest.json)、区域标签按[当前标签输入](../../assets/reference/official-map/current-identical-region-label-prefabs-source-manifest.json)保留相同内容及原有资源身份，处理约定见[官方来源](../../assets/reference/SOURCES.md)。
+
+既有界面预制体中，完整官方输入未变化的部分按[当前界面输入](../../assets/reference/official-map/current-identical-map-ui-prefabs-source-manifest.json)保留原内容和本地身份，处理约定见[官方来源](../../assets/reference/SOURCES.md)。

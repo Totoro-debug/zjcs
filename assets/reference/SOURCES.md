@@ -320,3 +320,5 @@
 [已有区域标签预制体的相同输入](official-map/current-identical-region-label-prefabs-source-manifest.json)按历史转换的完整输入包与当前包逐项核对，历史清单改变时从确切 Git 快照认证原始输入。包内容相同则保留原标签投影、节点身份及本地 GUID，变化包中的标签字段另行迁移。
 
 [已有伙伴详情预制体的相同输入](current-identical-partner-detail-prefabs-source-manifest.json)按完整当前官方包与历史转换输入核对，并核实原始根对象、完整层级及现有预制体和元数据。输入相同则保留原生节点投影、渲染初始化绑定、本地身份及载荷；变化包中的层级、骨骼、材质、纹理与运行时代码分别迁移，不导入未使用的模型。
+
+[地图已有界面预制体的相同输入](official-map/current-identical-map-ui-prefabs-source-manifest.json)按当前完整官方包、原始容器路径和对象编号，以及历史安装的预制体与元数据逐项核对。输入相同时保留既有组件投影、GUID 与载荷；变化的预制体及字体、材质、纹理依赖沿各自来源另行迁移，不转换未使用的界面。

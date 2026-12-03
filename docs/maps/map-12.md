@@ -1412,3 +1412,5 @@
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`SubgraphRunNode`。
 
 既有小地图地面与区域预制体按[当前完整输入来源](../../assets/reference/official-map/current-identical-minimap-region-prefabs-source-manifest.json)保留相同内容及原有资源身份，处理约定见[官方来源](../../assets/reference/SOURCES.md)。
+
+既有界面预制体中，完整官方输入未变化的部分按[当前界面输入](../../assets/reference/official-map/current-identical-map-ui-prefabs-source-manifest.json)保留原内容和本地身份，处理约定见[官方来源](../../assets/reference/SOURCES.md)。
