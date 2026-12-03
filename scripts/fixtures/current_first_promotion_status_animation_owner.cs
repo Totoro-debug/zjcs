@@ -9,8 +9,8 @@ using Zjcs.Offline.State;
 using Zjcs.Official.ProfessionUI;
 using Zjcs.Presentation.Character;
 
-// Only animation-only status 24269 uses a native player. Other status captures
-// retain an empty owner so a visible body cannot hide a broken effect.
+// Animation-only 24269 and skeleton-following 24299 use the native player.
+// Other captures retain an empty owner; 24299 excludes body renderer samples.
 public sealed class CurrentFirstPromotionStatusAnimationOwner : IDisposable
 {
     readonly OfflineProfessionBattlePlayerResources resources;

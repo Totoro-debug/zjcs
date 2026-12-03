@@ -15,15 +15,26 @@ public class MyFightStatusShieldPersistent : MyFightStatusShieldBase<BattleStatu
 {
 	public IMyPlayableManager mMyPlayableManager { get; set; }
 
+		private bool mLegacySubscribed;
+
 	public override void OnStart(bool newEntity)
 	{
 		base.OnStart(newEntity);
+			// Current official components leave runout to the EC event view.
+			// Keep the historical callback only for unmigrated prefabs.
+			var driver = GetComponentInChildren<ECViewDriver>(true);
+			if (driver && driver.GetView<ECStatusShieldPersistentUpdateEventSourceView>() != null) return;
 		Component.OnUpdateRemainData += new Action<EcEntityIdentifier, long, long>(OnUpdateRemainData);
+			mLegacySubscribed = true;
 	}
 
 	public override void OnEnd(object userData)
 	{
-		Component.OnUpdateRemainData -= new Action<EcEntityIdentifier, long, long>(OnUpdateRemainData);
+			if (mLegacySubscribed)
+			{
+				Component.OnUpdateRemainData -= new Action<EcEntityIdentifier, long, long>(OnUpdateRemainData);
+				mLegacySubscribed = false;
+			}
 		base.OnEnd(userData);
 	}
 

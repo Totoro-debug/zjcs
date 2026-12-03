@@ -30,7 +30,7 @@ def empty(value):
     return all(empty(v) for v in value) if isinstance(value, list) else value in (None, '', False, 0)
 
 
-def stage(work):
+def stage(work, selected=None):
     assert work.resolve().is_relative_to((ROOT / 'output/validation').resolve())
     plan_path = work / 'current-first-promotion-status-view-plan.json'
     assert not plan_path.exists()
@@ -38,8 +38,11 @@ def stage(work):
     dirty = set(subprocess.check_output(['git', 'diff', 'HEAD', '--name-only', '-z']).decode().split('\0'))
     inputs, outputs, pending, old_bundles = {}, [], [], {}
 
+    own_tools = {'scripts/stage_current_first_promotion_status_views.py', 'scripts/current_battle_entity_views.py',
+        'unity/Assets/Game/Runtime/Official/BattleGridItemEntities/MyFightStatusShieldPersistent.cs'}
+
     def read(path):
-        assert path not in dirty, path
+        assert path not in dirty or path in own_tools, path
         raw = (ROOT / path).read_bytes()
         inputs[path] = sha(raw)
         return raw
@@ -53,6 +56,8 @@ def stage(work):
     with CurrentNativeApk(source.prepared_path / 'native-conversion', source.version) as apk:
         for record in history['originals']:
             entity, origin = record['id'], record['source']
+            if selected is not None and entity not in selected:
+                continue
             path, = [p for p in installed if p.endswith('/' + str(entity) + '.prefab')]
             native_input = '.tools/source-packages/cloud/DefaultPackage/' + origin['bundle_hash'] + '.bundle'
             if origin['bundle'] not in old_bundles:
@@ -78,6 +83,21 @@ def stage(work):
             except ValueError as error:
                 pending.append(dict(path=path, reason=str(error)))
                 continue
+            if selected is not None:
+                for entry in driver_fields['references']['RefIds']:
+                    name = entry['type']['class']
+                    namespace = CurrentBattleEntityViews.namespace_for(name).split('.')[-1]
+                    runtime = 'unity/Assets/Game/Runtime/Official/' + namespace + '/' + name + '.cs'
+                    read(runtime)
+                    read(runtime + '.meta')
+                    read((source.prepared_path / 'official-code/client-source' / (name + '.cs')).relative_to(ROOT).as_posix())
+                for name in ('ShieldRemainDataUpdateArgs', 'PlayPlayableByIndexData'):
+                    read((source.prepared_path / 'official-code/client-source' / (name + '.cs')).relative_to(ROOT).as_posix())
+                if entity in (24175, 24435):
+                    legacy = 'unity/Assets/Game/Runtime/Official/BattleGridItemEntities/MyFightStatusShieldPersistent.cs'
+                    read(legacy); read(legacy + '.meta')
+                    for name in ('MyFightStatusShieldPersistent', 'MyFightStatusShieldBase'):
+                        read((source.prepared_path / 'official-code/client-source' / (name + '.cs')).relative_to(ROOT).as_posix())
             old_fields, current_fields, obsolete_fields, mismatches = {}, {}, {}, []
             parent_pid = str(transform.read().m_Father.m_PathID)
             for pid, obj in a.items():
@@ -247,6 +267,8 @@ def stage(work):
     for name, digest in inputs.items():
         assert sha((ROOT / name).read_bytes()) == digest, name
     assert outputs
+    if selected is not None:
+        assert {r['id'] for r in outputs} | {int(Path(r['path']).stem) for r in pending} == selected
     plan_path.write_bytes(encode(dict(format=1, manifest=source.version, apk_sha256=source.apk_sha256, inputs=inputs,
         outputs=outputs, pending=pending, schemas=schemas.records, historical_compatible_schemas=old_schemas.records,
         validation_required=True, installed=False,
@@ -257,4 +279,6 @@ def stage(work):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--work', required=True, type=Path)
-    stage(parser.parse_args().work.resolve())
+    parser.add_argument('--ids', type=int, nargs='+', help='Stage only these existing historical status entries.')
+    args = parser.parse_args()
+    stage(args.work.resolve(), set(args.ids) if args.ids else None)

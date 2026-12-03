@@ -32,9 +32,10 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: -5684009997679262551}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &114724804207875695
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -103,3 +104,76 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   RunOutPlayable: {fileID: 1709254077376921, guid: dd702fb1e82851c8a53fcb52ec42355a, type: 2}
   RunOutStopOnDestory: 0
+--- !u!1 &-2204096855623400279
+GameObject:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Component:
+  - component: {fileID: -5684009997679262551}
+  - component: {fileID: 5126685447455573161}
+  m_Layer: 0
+  m_Name: 24435_view
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &-5684009997679262551
+Transform:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: -2204096855623400279}
+  m_LocalRotation: {x: -0.0, y: -0.0, z: -0.0, w: 1.0}
+  m_LocalPosition: {x: 0.0, y: 0.0, z: 0.0}
+  m_LocalScale: {x: 1.0, y: 1.0, z: 1.0}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4730242686860875}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5126685447455573161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: -2204096855623400279}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b6c8d9caa63a035e2484ff8197e78dc, type: 3}
+  m_Name: ''
+  m_EditorClassIdentifier:
+  mECViews:
+  - {rid: 7308968681059909691}
+  - {rid: 7308968816652058857}
+  references:
+    version: 2
+    RefIds:
+    - rid: 7308968681059909691
+      type: {class: ECFightStatusPlayableView, ns: Zjcs.Official.BattleStatusPlayables, asm: Zjcs.Official.BattleStatusPlayables}
+      data:
+        mPlayablePrefab: {fileID: 0}
+        mStackedPlayable: {fileID: 0}
+        mStackPlayableMap: []
+        mStackPlayable: {fileID: 0}
+        mMasterCastPlayable: {fileID: 0}
+    - rid: 7308968816652058857
+      type: {class: ECStatusShieldPersistentUpdateEventSourceView, ns: Zjcs.Official.BattleGridItemEntities, asm: Zjcs.Official.BattleGridItemEntities}
+      data:
+        mHandlers:
+        - {rid: 7308968816652058858}
+    - rid: 7308968816652058858
+      type: {class: PlayPlayableByIndexHandler, ns: Zjcs.Official.BattleSkillPlayables, asm: Zjcs.Official.BattleSkillPlayables}
+      data:
+        mConverter: {rid: 7308968816652058859}
+        mPlayables:
+        - {fileID: 1709254077376921, guid: dd702fb1e82851c8a53fcb52ec42355a, type: 2}
+        mStopOnRelease: 0
+    - rid: 7308968816652058859
+      type: {class: ShieldRemainDataUpdateArgsToRunOutPlayableConverter, ns: Zjcs.Official.BattleGridItemEntities, asm: Zjcs.Official.BattleGridItemEntities}
+      data: {}

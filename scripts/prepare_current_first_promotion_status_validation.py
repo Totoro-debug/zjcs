@@ -13,7 +13,7 @@ from validation_assemblies import resolve_runtime_modules
 PLAN = 'current-first-promotion-status-view-plan.json'
 
 
-def prepare(work, workspace):
+def prepare(work, workspace, previous_work=None):
     assert workspace.parent.resolve() == (ROOT / 'output/validation').resolve()
     marker = json.loads((workspace / '.zjcs-validation.json').read_text('utf-8-sig'))
     assert marker['ownerThreadId'] == '01a2310b-1688-7a31-a516-b738124c7d53'
@@ -25,6 +25,9 @@ def prepare(work, workspace):
             assert project not in ' '.join(process.info['cmdline'] or []).replace('\\', '/').lower(), 'Owned Unity project is running'
     previous = None
     pointer_path = work / 'first-promotion-status-validation-workspace.json'
+    if not pointer_path.exists() and previous_work is not None:
+        assert previous_work.resolve().is_relative_to((ROOT / 'output/validation').resolve())
+        pointer_path = previous_work / pointer_path.name
     if pointer_path.exists():
         pointer = json.loads(pointer_path.read_bytes())
         assert Path(pointer['workspace']).resolve() == workspace
@@ -33,13 +36,13 @@ def prepare(work, workspace):
         previous = json.loads((previous_check / 'overlay.json').read_bytes())
         if (previous_check / 'exit.json').exists():
             actual_exit = json.loads((previous_check / 'exit.json').read_text('utf-8-sig'))
-            assert actual_exit['exit_code'] == 1
+            assert actual_exit['exit_code'] in (0, 1)
     snapshot = json.loads((workspace / 'committed-source-snapshot.json').read_bytes())
     assert all((source / p).is_file() for p in snapshot['files'])
     plan_raw = (work / PLAN).read_bytes()
     plan = json.loads(plan_raw)
     assert plan['validation_required'] and not plan['installed']
-    if previous:
+    if previous and previous_work is None:
         assert previous['plan_sha256'] == sha(plan_raw)
     for path, digest in plan['inputs'].items():
         assert sha((ROOT / path).read_bytes()) == digest, path
@@ -47,7 +50,13 @@ def prepare(work, workspace):
     check.mkdir()
     catalog_path = 'unity/Assets/Game/Resources/Combat/first-promotion-statuses.json'
     catalog_raw = (ROOT / catalog_path).read_bytes()
-    assert (source / catalog_path).read_bytes().replace(b'\r\n', b'\n') == catalog_raw.replace(b'\r\n', b'\n')
+    source_catalog = json.loads((source / catalog_path).read_bytes())
+    main_catalog = json.loads(catalog_raw)
+    def runtime_catalog(catalog):
+        return dict(manifest=catalog['manifest'], graphs=[dict(id=r['id'], resource=r['resource']) for r in catalog['graphs']])
+    assert runtime_catalog(source_catalog) == runtime_catalog(main_catalog)
+    assert all(set(r) <= {'id', 'resource', 'viewManifest'} for r in main_catalog['graphs'])
+    (source / catalog_path).write_bytes(catalog_raw)
     catalog = {row['id']: row for row in json.loads(catalog_raw)['graphs']}
     original_path = 'scripts/fixtures/current_conqueror_graph_validation.cs'
     original = (ROOT / original_path).read_text('utf-8-sig')
@@ -65,6 +74,25 @@ def prepare(work, workspace):
     if (editor / 'CurrentFirstPromotionStatusBatch.cs').exists():
         assert previous is not None
     cases, overlays, originals = [], {}, {}
+    runtime_overlays = {}
+    for path, digest in plan['inputs'].items():
+        if path.startswith('unity/Assets/Game/Runtime/') and path.endswith(('.cs', '.cs.meta')):
+            target = source / path
+            raw = (ROOT / path).read_bytes()
+            assert sha(raw) == digest
+            if target.exists():
+                before_runtime = target.read_bytes()
+                if before_runtime.replace(b'\r\n', b'\n') != raw.replace(b'\r\n', b'\n'):
+                    assert path == 'unity/Assets/Game/Runtime/Official/BattleGridItemEntities/MyFightStatusShieldPersistent.cs'
+                    def blob(data):
+                        return hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest()
+                    assert snapshot['files'][path]['oid'] in (blob(before_runtime), blob(before_runtime.replace(b'\r\n', b'\n')))
+                    target.write_bytes(raw)
+            else:
+                assert path not in snapshot['files']
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(raw)
+            runtime_overlays[path] = sha(target.read_bytes())
     for ordinal, row in enumerate(plan['outputs']):
         path = row['path']
         raw, before = (ROOT / path).read_bytes(), (source / path).read_bytes()
@@ -116,6 +144,27 @@ def prepare(work, workspace):
                 'using var animationOwner = new CurrentFirstPromotionStatusAnimationOwner(work);\n'
                 '            var unit=animationOwner.Root;\n'
                 '            for(int warm=0;warm<10;warm++)yield return null;')
+        if row['id'] in (24175, 24435):
+            fixture = fixture.replace('public readonly State State = new State();',
+                'public readonly State State = new State();\n'
+                '        public readonly CurrentFirstPromotionShieldProbe.ShieldData Shield = new CurrentFirstPromotionShieldProbe.ShieldData();')
+            fixture = fixture.replace('State is T value ? value : default;',
+                'State is T value ? value : Shield is T shield ? shield : default;')
+            fixture = fixture.replace('public IServiceProvider ServiceProvider => null;',
+                'public IServiceProvider Services;\n        public IServiceProvider ServiceProvider => Services;')
+            fixture = fixture.replace('if(ExpectVisuals&&declared.Count==0)throw new Exception("Current status lost its playable references");',
+                'if(declared.Count!=0)throw new Exception("Original shield primary view should be empty");')
+            # The primary view is intentionally empty. These playables belong
+            # to the actual shield event source, not its primary view.
+            fixture = fixture.replace('shell.OnStart(true);((IECView)view).Load(data,false);',
+                'shell.OnStart(true);((IECView)view).Load(data,false);\n'
+                '                using var shieldProbe=new CurrentFirstPromotionShieldProbe(driver,data.Shield,unit,scope);\n'
+                '                shieldProbe.Load(new Bridge{GameObject=driver.gameObject,Driver=driver,Services=shieldProbe},data,ref declared);\n'
+                '                if(declared.Count==0)throw new Exception("Current shield lost its event playable");\n'
+                '                shieldProbe.StartAndCheck();')
+            fixture = fixture.replace('if(ExpectVisuals&&started<=before)throw new Exception("Unforbid did not restart the current view");',
+                'if(started!=before)throw new Exception("Empty primary shield view gained a restart playable");\n'
+                '                shieldProbe.UnloadAndCheck();')
         old = 'for(int i=0;i<30;i++){scope.Tick(0.02f);scope.LateTick();yield return null;}'
         assert fixture.count(old) == 1
         fixture = fixture.replace(old,
@@ -180,6 +229,12 @@ def prepare(work, workspace):
         assert previous and sha(animation_target.read_bytes()) == previous['overlays'][animation_target.relative_to(source).as_posix()]
     animation_target.write_bytes((ROOT / animation_path).read_bytes())
     overlays[animation_target.relative_to(source).as_posix()] = sha(animation_target.read_bytes())
+    shield_path = 'scripts/fixtures/current_first_promotion_shield_probe.cs'
+    shield_target = editor / 'CurrentFirstPromotionShieldProbe.cs'
+    if shield_target.exists():
+        assert previous and sha(shield_target.read_bytes()) == previous['overlays'][shield_target.relative_to(source).as_posix()]
+    shield_target.write_bytes((ROOT / shield_path).read_bytes())
+    overlays[shield_target.relative_to(source).as_posix()] = sha(shield_target.read_bytes())
     modules, selected, external = resolve_runtime_modules(source / 'unity/Assets/Game/Runtime', (
         'Zjcs.Official.BattleStatusPlayables', 'Zjcs.Official.BattleGridItemEntities',
         'Zjcs.Official.EntityViews', 'Zjcs.Offline.BattleNativePlayables',
@@ -193,9 +248,10 @@ def prepare(work, workspace):
     (check / 'input.json').write_bytes(encode(dict(plan_sha256=sha(plan_raw), cases=cases)))
     receipt = dict(workspace=workspace.relative_to(ROOT).as_posix(), check=check.relative_to(ROOT).as_posix(),
         plan_sha256=sha(plan_raw), snapshot_commit=snapshot['commit'], originals=originals, overlays=overlays,
+        runtime_overlays=runtime_overlays,
         input_sha256=sha((check / 'input.json').read_bytes()),
         runtime_assembly_inputs={modules[name].relative_to(source).as_posix(): sha(modules[name].read_bytes()) for name in selected},
-        inputs={p: sha((ROOT / p).read_bytes()) for p in (original_path, coordinator_path, sampler_path, animation_path,
+        inputs={p: sha((ROOT / p).read_bytes()) for p in (original_path, coordinator_path, sampler_path, animation_path, shield_path,
             'scripts/prepare_current_first_promotion_status_validation.py', 'scripts/validation_assemblies.py', catalog_path)},
         adaptations='Reuse the existing original status view/real playable-manager fixture with each staged prefab and class ID. Retain missing-component, declared-playable, nonempty rendering, forbid/restart and unload assertions. Keep the supplied owner active, matching normal gameplay; original attach-to-owner code can move effects outside the manager slot, so inspect both roots. Sample actual particle/sprite/mesh rendering across authored nested sequence delays, without restarting emitters. Use owned output paths and the supported URP camera render request; check exact staged asset and complete deserialized managed-reference types. Shared source snapshot and previous authenticated runtime overlays remain in use.')
     if previous:
@@ -224,6 +280,8 @@ def finish(work, check):
         assert sha((source / path).read_bytes()) == digest
     for path, digest in overlay['runtime_assembly_inputs'].items():
         assert sha((source / path).read_bytes()) == digest
+    for path, digest in overlay.get('runtime_overlays', {}).items():
+        assert sha((source / path).read_bytes()) == digest
     snapshot = json.loads((workspace / 'committed-source-snapshot.json').read_bytes())
     prior = json.loads((workspace / 'partner-packet-validation-overlay.json').read_bytes())
     checked = 0
@@ -231,7 +289,9 @@ def finish(work, check):
         if not path.startswith(('unity/Assets/Game/', 'unity/Assets/Spine/')) or not path.endswith('.cs'):
             continue
         raw = (source / path).read_bytes()
-        if path in prior['runtime_inputs']:
+        if path in overlay.get('runtime_overlays', {}):
+            assert sha(raw) == overlay['runtime_overlays'][path]
+        elif path in prior['runtime_inputs']:
             assert sha(raw) == prior['runtime_inputs'][path]['sha256']
         else:
             def blob(data):
@@ -264,9 +324,10 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--work', required=True, type=Path)
     parser.add_argument('--workspace', type=Path)
+    parser.add_argument('--previous-work', type=Path, help='Authenticate and reuse a previous terminal status validation in the same owned workspace.')
     parser.add_argument('--check', type=Path)
     args = parser.parse_args()
     if args.check:
         finish(args.work.resolve(), args.check.resolve())
     else:
-        prepare(args.work.resolve(), args.workspace.resolve())
+        prepare(args.work.resolve(), args.workspace.resolve(), args.previous_work.resolve() if args.previous_work else None)

@@ -53,10 +53,15 @@ class CurrentBattleEntityViews:
     AUXILIARY_VIEWS = {'ECPlayableOverrideView', 'ECPlayableSupporterView'}
     HOST_TYPES = {'SkillPlayableOverrideHost'}
     EVENT_TYPES = {'ECStatusInvokedEventSourceView', 'PlayPlayableWithSourceAndTargetHandler',
-                   'StatusInvokedArgsToPlayPlayableWithSourceAndTargetDataConverter'}
+                   'StatusInvokedArgsToPlayPlayableWithSourceAndTargetDataConverter',
+                   'ECStatusShieldPersistentUpdateEventSourceView', 'PlayPlayableByIndexHandler',
+                   'ShieldRemainDataUpdateArgsToRunOutPlayableConverter'}
 
     @staticmethod
     def namespace_for(name):
+        if name in {'ECStatusShieldPersistentUpdateEventSourceView',
+                    'ShieldRemainDataUpdateArgsToRunOutPlayableConverter'}:
+            return 'Zjcs.Official.BattleGridItemEntities'
         if name in {'ECFightStatusPlayableView', 'ECStatusInvokedEventSourceView',
                     'StatusInvokedArgsToPlayPlayableWithSourceAndTargetDataConverter'}:
             return 'Zjcs.Official.BattleStatusPlayables'
@@ -187,7 +192,7 @@ class CurrentBattleEntityViews:
                     visit(child)
 
         for reference in original['mECViews']:
-            if reference.get('rid') not in by_id or by_id[reference['rid']]['type']['class'] not in cls.TYPES | cls.AUXILIARY_VIEWS | {'ECStatusInvokedEventSourceView'}:
+            if reference.get('rid') not in by_id or by_id[reference['rid']]['type']['class'] not in cls.TYPES | cls.AUXILIARY_VIEWS | {'ECStatusInvokedEventSourceView', 'ECStatusShieldPersistentUpdateEventSourceView'}:
                 raise ValueError('A current view driver references a non-view record')
             visit(reference)
         if reached != by_id.keys():

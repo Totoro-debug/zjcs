@@ -92,6 +92,8 @@
 
 一转已有状态的当前层级复用正式 EC 状态视图，保留原节点身份和已用依赖；浮空动画使用真实角色控制器，骨骼跟随特效接入角色原生骨骼。目录按条目标记已迁移视图的来源，未迁移条目继续保留原来源。[当前状态层级来源](../../assets/reference/battle-animation/current-first-promotion-status-view-hierarchies-source-manifest.json)
 
+护盾耗尽表现使用当前原生事件视图时，旧组件停止订阅重复的播放回调；余量判定、替换播放和释放时是否停止沿官方事件及处理器配置执行。[护盾状态视图来源](../../assets/reference/battle-animation/current-first-promotion-shield-status-views-source-manifest.json)
+
 ### 检查点
 
 - 逻辑已结束而演出交接未完成的检查点，恢复后首个未暂停更新先交战报再交完成，不重复规则步骤。普通战斗仍等待最后演出结束。

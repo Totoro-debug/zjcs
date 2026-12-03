@@ -328,3 +328,5 @@
 [伙伴详情预制体的当前组件层级](current-partner-detail-prefab-components-source-manifest.json)仅移除当前完整原生层级已删除的旧 Bloom 组件及其所属组件表项，完整核对所有保留组件字段和引用，保留本地节点编号、GUID 与显式渲染初始化绑定。层级格式变化须通过原加载器的实际渲染、动画、立绘点击、纹理释放及画面检查后安装；测试选择沿官方 NPC 到模型的映射，原始错误请求路径只作溯源。
 
 [一转已有状态的当前视图层级](battle-animation/current-first-promotion-status-view-hierarchies-source-manifest.json)按完整原始包、保留字段及实际依赖逐项核对，加入当前原生视图子节点和完整托管引用，仅删除官方已移除的空字段；现有节点编号、GUID 和已用资源范围保留。格式变化通过实际状态生命周期、原生渲染与角色动画检查后安装；目录逐项标记当前视图来源，尚未迁移的事件类型和引用另行处理。
+
+[一转护盾状态的当前事件视图](battle-animation/current-first-promotion-shield-status-views-source-manifest.json)补齐当前官方余量事件源、精确零值转换器和按索引播放处理器，复用已有结算数据与实体查找端口；当前视图接管时关闭旧组件的重复订阅，未迁移预制体保留历史分支。实际检查原生事件注册、重复播放顺序、释放配置、卸载解绑和既有耗尽特效，只安装已选状态及其已用依赖。

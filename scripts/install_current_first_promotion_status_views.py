@@ -9,10 +9,12 @@ from refresh_current_battle_bgm_assets import encode, sha
 RECEIPT = 'assets/reference/battle-animation/current-first-promotion-status-view-hierarchies-source-manifest.json'
 
 
-def install(work, validation_path):
+def install(work, validation_path, receipt_path=RECEIPT):
     assert work.resolve().is_relative_to((ROOT / 'output/validation').resolve())
     assert validation_path.resolve().is_relative_to(work.resolve())
-    assert not (ROOT / RECEIPT).exists()
+    assert Path(receipt_path).parent.as_posix() == 'assets/reference/battle-animation'
+    assert Path(receipt_path).name.endswith('-source-manifest.json')
+    assert not (ROOT / receipt_path).exists()
     plan_raw = (work / 'current-first-promotion-status-view-plan.json').read_bytes()
     plan = json.loads(plan_raw)
     validation = json.loads(validation_path.read_bytes())
@@ -66,10 +68,12 @@ def install(work, validation_path):
         outputs=outputs, pending=plan['pending'], schemas=plan['schemas'],
         historical_compatible_schemas=plan['historical_compatible_schemas'], validation_required=True,
         validation=validation, catalog=catalog_output,
+        runtime_ports=[dict(path=p, sha256=digest) for p, digest in inputs.items()
+            if p.startswith('unity/Assets/Game/Runtime/') and p.endswith('.cs')],
         operation='Replace only existing first-promotion status prefab hierarchies with the exact current original child view and complete managed registry. Preserve existing document IDs, GUIDs, legacy components and actual local dependency aliases, except officially removed empty fields. Require actual staged-prefab managed-reference deserialization, production view/native playable execution, forbid/restart, unload and native renderer captures before installation. Unsupported event types and changed dependency objects remain separate pending scopes; no unused asset converted.')
     for path, payload in payloads.items():
         (ROOT / path).write_bytes(payload)
-    (ROOT / RECEIPT).write_bytes(encode(receipt))
+    (ROOT / receipt_path).write_bytes(encode(receipt))
     print('Installed actual-validated current status hierarchies:', len(outputs), flush=True)
 
 
@@ -77,5 +81,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--work', required=True, type=Path)
     parser.add_argument('--validation', required=True, type=Path)
+    parser.add_argument('--receipt', default=RECEIPT, help='New battle-animation source receipt; existing receipts are never overwritten.')
     args = parser.parse_args()
-    install(args.work.resolve(), args.validation.resolve())
+    install(args.work.resolve(), args.validation.resolve(), args.receipt)
