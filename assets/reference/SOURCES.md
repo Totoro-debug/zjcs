@@ -322,3 +322,7 @@
 [已有伙伴详情预制体的相同输入](current-identical-partner-detail-prefabs-source-manifest.json)按完整当前官方包与历史转换输入核对，并核实原始根对象、完整层级及现有预制体和元数据。输入相同则保留原生节点投影、渲染初始化绑定、本地身份及载荷；变化包中的层级、骨骼、材质、纹理与运行时代码分别迁移，不导入未使用的模型。
 
 [地图已有界面预制体的相同输入](official-map/current-identical-map-ui-prefabs-source-manifest.json)按当前完整官方包、原始容器路径和对象编号，以及历史安装的预制体与元数据逐项核对。输入相同时保留既有组件投影、GUID 与载荷；变化的预制体及字体、材质、纹理依赖沿各自来源另行迁移，不转换未使用的界面。
+
+[伙伴详情预制体的移包材质绑定](current-relocated-partner-prefab-materials-source-manifest.json)完整核对当前与历史原生层级和字段，将已迁移材质的旧、新官方对象分别对应到既有本地 GUID。引用包变化而现有本地材质和预制体绑定已正确时保留预制体载荷；实际引用按 CAB 与对象编号核对，即使组件原始字节相同也不跳过。
+
+[伙伴详情预制体的当前组件层级](current-partner-detail-prefab-components-source-manifest.json)仅移除当前完整原生层级已删除的旧 Bloom 组件及其所属组件表项，完整核对所有保留组件字段和引用，保留本地节点编号、GUID 与显式渲染初始化绑定。层级格式变化须通过原加载器的实际渲染、动画、立绘点击、纹理释放及画面检查后安装；测试选择沿官方 NPC 到模型的映射，原始错误请求路径只作溯源。

@@ -112,7 +112,7 @@ public sealed class PartnerAllDetailActorRenderRunner : MonoBehaviour
                 int id = (int)row["npcId"];
                 if (!Selected(id, "model")) continue;
                 Debug.Log("PARTNER_ALL_MODEL_BEGIN " + id);
-                string path = ((string)(row["requested_path"] ?? row["path"])).Replace("Assets/Prefabs/", "").Replace(".prefab", "");
+                string path = ((string)row["path"]).Replace("Assets/Prefabs/", "").Replace(".prefab", "");
                 var model = InstantiateInactive(assets.LoadPrefab(path), canvas.transform);
                 textures.BindTree(model); model.SetActive(true);
                 yield return null; yield return new WaitForSeconds(.15f);
