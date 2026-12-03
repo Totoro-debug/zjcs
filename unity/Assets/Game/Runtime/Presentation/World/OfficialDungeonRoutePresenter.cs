@@ -51,6 +51,14 @@ namespace Zjcs.Presentation.World
 
         private void OnDestroy() => windows?.Dispose();
 
+        private void RefreshAfterOpening(WorldPopupWindow popup)
+        {
+            popup.OnShow -= RefreshAfterOpening;
+            // The opening clip can give the route viewport its first usable size.
+            if (module?.ActiveRun != null && window.Scroll.content.childCount == 0)
+                Render();
+        }
+
         public static void Refresh(GameObject root, DailyDungeonModule module,
             Action<int> selectRoom, Action close)
         {
@@ -85,6 +93,12 @@ namespace Zjcs.Presentation.World
             presenter.module = module;
             presenter.selectRoom = selectRoom;
             presenter.Render();
+            if (root.TryGetComponent(out WorldPopupWindow popup)
+                && (popup.State == WorldPopupWindow.EState.None || popup.State == WorldPopupWindow.EState.Showing))
+            {
+                popup.OnShow -= presenter.RefreshAfterOpening;
+                popup.OnShow += presenter.RefreshAfterOpening;
+            }
         }
 
         private void Render()
