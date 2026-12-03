@@ -20,7 +20,7 @@ namespace Zjcs.Offline.ProfessionUI
             string manifest = ReadString(reader);
             int originalNpc = reader.ReadInt32();
             float scale = reader.ReadSingle();
-            if (manifest != "884_156692" || originalNpc != npcId || !(scale > 0) || float.IsInfinity(scale))
+            if (manifest != "911_156995" || originalNpc != npcId || !(scale > 0) || float.IsInfinity(scale))
                 throw new InvalidDataException("Original partner portrait identity or scale differs.");
             string skeleton = ReadBlock(reader, out string skeletonHash);
             string atlas = ReadBlock(reader, out string atlasHash);

@@ -48,7 +48,7 @@ public static class PartnerNativePortraitsValidation
             foreach (var page in resource.Pages)
                 Require(resource.TextureForPage(page.Name) == page.Texture && page.Texture.mipmapCount == 1,
                     "actual native texture/page identity and original mip count");
-            Require(data.Manifest == "884_156692" && data.Sex == "partner-portrait:" + id, "portrait identity");
+            Require(data.Manifest == "911_156995" && data.Sex == "partner-portrait:" + id, "portrait identity");
             Reject(() => ProfessionNativeSkeletonData.LoadPartnerPortrait(bytes, id + 1));
             byte[] broken = (byte[])bytes.Clone(); broken[broken.Length - 16] ^= 1;
             Reject(() => ProfessionNativeSkeletonData.LoadPartnerPortrait(broken, id));

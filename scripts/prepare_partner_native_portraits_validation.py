@@ -14,7 +14,7 @@ def main():
     parser = argparse.ArgumentParser(__doc__)
     parser.add_argument('--project', required=True, type=Path)
     project = require_temporary_unity_project(parser.parse_args().project)
-    validation_directory()
+    work = validation_directory()
     for relative in (
         'Assets/Game/Runtime/Offline/ProfessionUI/ProfessionNativeSkeletonData.PartnerPortrait.cs',
         'Assets/Game/Runtime/Offline/ProfessionUI/ProfessionNativeSkeletonData.PartnerPortrait.cs.meta',
@@ -40,14 +40,23 @@ def main():
     shutil.copy2(ROOT/'scripts/fixtures/partner_native_portraits_validation.cs',editor/'PartnerNativePortraitsValidation.cs')
     if (project/'Assets/PartnerCurrentValidation/Portrait/SkeletonGraphicDefault.mat').is_file():
         shutil.copy2(ROOT/'scripts/fixtures/partner_portrait_graphics_validation.cs',editor/'PartnerPortraitGraphicsValidation.cs')
-    receipt=ROOT/'assets/reference/partner-portrait-assets-source-manifest.json'
-    if receipt.is_file():
-        for relative,expected in json.loads(receipt.read_bytes())['installed_output_sha256'].items():
-            raw=(ROOT/relative).read_bytes()
-            if hashlib.sha256(raw).hexdigest()!=expected:raise ValueError('Installed portrait changed: '+relative)
-            target=project/Path(relative).relative_to('unity')
+    receipt=ROOT/'assets/reference/current-partner-portrait-resources-source-manifest.json'
+    proof=json.loads(receipt.read_bytes())
+    if proof['manifest']!=json.loads((ROOT/'official-source.json').read_bytes())['active']:
+        raise ValueError('Portrait verification must use the installed current source')
+    for row in proof['outputs']+proof['runtime_adapters']:
+        relative=row.get('path',row.get('installed_path'))
+        expected=row.get('sha256',row.get('installed_sha256'))
+        for name,digest in ((relative,expected),(relative+'.meta',row['meta_sha256'])):
+            raw=(ROOT/name).read_bytes()
+            if hashlib.sha256(raw).hexdigest()!=digest:raise ValueError('Installed portrait changed: '+name)
+            target=project/Path(name).relative_to('unity')
             target.parent.mkdir(parents=True,exist_ok=True)
             if not target.is_file() or target.read_bytes()!=raw:target.write_bytes(raw)
+    for portrait in proof['portraits']:
+        target=work/'native-portraits'/str(portrait['npc_id'])/'portrait.bytes'
+        target.parent.mkdir(parents=True,exist_ok=True)
+        target.write_bytes((ROOT/portrait['package']).read_bytes())
     print('Prepared original portrait packages/native geometry validation in',project)
 
 

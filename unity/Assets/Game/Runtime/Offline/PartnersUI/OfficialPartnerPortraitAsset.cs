@@ -37,7 +37,7 @@ namespace Zjcs.Offline.PartnersUI
         {
             if (id <= 0) throw new ArgumentOutOfRangeException(nameof(id));
             var value = Resources.Load<OfficialPartnerPortraitAsset>("Partners/Portraits/Npc" + id);
-            if (value == null || value.manifest != "884_156692" || value.npcId != id || value.data == null ||
+            if (value == null || value.manifest != "911_156995" || value.npcId != id || value.data == null ||
                 value.originalConfiguration == null || value.pages == null || value.pages.Length == 0)
                 throw new InvalidOperationException("Original current partner portrait is unavailable: " + id);
             foreach (var page in value.pages)

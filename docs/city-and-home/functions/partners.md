@@ -23,6 +23,8 @@
 
 既有战斗外观的图集、低清纹理加载器及本地纹理目录按[当前绑定来源](../../../assets/reference/battle-animation/current-partner-appearance-bindings-source-manifest.json)逐项核对完整官方字段及实际原生对象／本地 GUID，保留现有绑定格式；纹理、材质、骨骼及共享管理配置分别维护来源。
 
+既有独立动态立绘数据包按[当前资源来源](../../../assets/reference/current-partner-portrait-resources-source-manifest.json)同步骨骼、图集、材质配置及加载身份，继续使用原生纹理和已有延迟加载入口；只处理已安装的伙伴选择。
+
 ## 好感送礼与加成
 
 - 送礼经验使用礼物基础经验与伙伴偏好倍率，默认倍率为 1。超过全局最高好感时，经原确认后保留溢出经验。

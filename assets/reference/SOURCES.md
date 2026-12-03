@@ -372,3 +372,5 @@
 [既有 NPC 战斗回退模型的当前来源](current-npc-fighter-resources-source-manifest.json)沿当前原生组件、控制器和拆分动画 GUID 选择已有模型，保留官方皮肤及时间线字节，以既有 Spine 4.2.28 格式重新组装。贴图保留 PNG 通道格式、路径和原有导入设置，图集页尺寸与 Unity 材质顺序配套更新；仅加入当前保留皮肤实际引用的必要贴图及材质。原有 Windows 着色器、离线烘焙加载适配和局部模型目录分别登记，不覆盖其他战斗模型的历史来源，也不转换未使用的 NPC。
 
 [森之国与山之国既有对话立绘的当前来源](official-map/current-map11-map12-dialogue-portraits-source-manifest.json)沿原生 `PortraitFace` 主图及表情代理 GUID，明确选择 PNG 地址下的 Sprite 子资源，并沿实际图集与纹理引用恢复透明边距。保持 RGBA PNG、锚点、像素密度和原有导入器，像素相同则保留原字节；立绘布局、表情偏移和实际尺寸单独同步。右侧专用图仅作为已有表情的必要依赖接入现有 `rightResource` 字段，不转换其他角色或表情；配置中的剧情、音频和对话框来源独立维护。
+
+[既有伙伴动态立绘数据包的当前来源](current-partner-portrait-resources-source-manifest.json)沿当前数据资产、图集、材质与纹理的实际引用绑定已安装选择；相同原生载荷保留既有 Windows 纹理和资源身份。骨骼与图集继续使用既有数据包结构及 Spine 4.2.28 数据格式，版本标识在数据包和延迟加载入口中配套同步；材质配置写入当前完整属性表与着色器描述。Android 编译着色器载荷不作为 Windows 立绘数据包的替代资源，不扩展未使用的伙伴、皮肤或动画。
