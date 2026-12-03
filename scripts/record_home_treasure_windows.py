@@ -43,12 +43,13 @@ def build():
                  'treasure-promote-native', 'treasure-element-native', 'treasure-panel-native',
                  'treasure-slots-native', 'treasure-page-native', 'home-treasure-runtime-assets',
                  'treasure-task-queries', 'treasure-task-progress', 'home-treasure-source-runtime', 'property-tooltip-runtime', 'workbench-item-details', 'home-income-item-details',
-                 'pet-item-detail-native', 'home-income-item-detail-images', 'home-rules-current'):
+                 'pet-item-detail-native', 'home-income-item-detail-images', 'home-rules-current', 'workbench-map-sources'):
         path = 'assets/reference/' + name + '-source-manifest.json'
         inputs[path] = sha(path)
     for name in ('scripts/record_home_treasure_windows.py', 'scripts/test_treasure_detail_native.ps1',
                  'scripts/fixtures/home_treasure_workbench_validation.cs',
                  'scripts/fixtures/home_ordinary_item_detail_validation.cs',
+                 'scripts/fixtures/home_workbench_map_hint_validation.cs',
                  'docs/city-and-home/functions/relics/materials-and-gifts.md',
                  'unity/Assets/Official/Partners/UI/FriendshipWindow/PartnerScreenBlur.shader',
                  'unity/Assets/Game/Runtime/Presentation/World/Shaders/ScreenBlur.shader',
@@ -60,7 +61,7 @@ def build():
         inputs=inputs,
         outputs={RUNTIME + name: sha(RUNTIME + name) for name in OUTPUTS},
         scope='Formal city workbench entry and shared native collection/detail/fragment/cultivation window ownership. '
-              'Shared ordinary detail binding and verified source-free material/reward dialogs. Ordinary items with sources, remaining source destinations, continuous unlock validation and Windows Player validation remain incomplete.',
+              'Shared ordinary detail binding, verified source-free material/reward dialogs and native available-source hints backed by actual map state. Ordinary items with sources, remaining source destinations, continuous unlock validation and Windows Player validation remain incomplete.',
         adaptations=[
             'Use the city profile, existing cultivation/slot transactions, lifetime task queries, actual red-dot graphs and popup host.',
             'Extend the existing localization owner with verified native window words; do not replace the application language service.',

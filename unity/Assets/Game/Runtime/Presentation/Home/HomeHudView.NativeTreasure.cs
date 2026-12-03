@@ -68,6 +68,7 @@ namespace Zjcs.Presentation.Home
             readonly IProfessionPropertyBindings properties;
             readonly IHomePlayerInfoBindings info;
             readonly OfflineItemSourceCatalog sourceCatalog;
+            readonly OfflineItemSourceMapTables sourceMaps;
             readonly Func<string, object[], string> previousFormatter, formatter;
             bool disposing, released;
             float nextSync;
@@ -86,6 +87,7 @@ namespace Zjcs.Presentation.Home
                     rewardAssets = assets.CreateRewardItems(out rewardData, out rewardImages);
                     var plans = OfflineBattlePlanUiCatalog.LoadDefault();
                     sourceCatalog = OfflineItemSourceCatalog.LoadTreasures();
+                    sourceMaps = home.CreateWorkbenchMapSources();
                     words = new OfflineTreasureDetailConfiguration(detail.Configuration).Texts.ToDictionary(row => row.Key, row => row.Value);
                     foreach (var row in detail.Suit.Texts) words[row.Key] = row.Value;
                     foreach (var row in promote.Texts) words[row.Key] = row.Value;
@@ -115,7 +117,7 @@ namespace Zjcs.Presentation.Home
                     icons = new OfflineTreasureIconServices(profile, tips, slots, ReadItem, home.PartnerGiftBindings.TipDotSystem,
                         () => tables.GetMaxTreasureBaseLevel(profile.Save.Player.SubRank),
                         ((IPartnerTreasureIconServices)ui).SetUIGray, Failed,
-                        location => ((IProfessionItemPlayer)home.PartnerGiftBindings).CanGetItemFromMapLocation(location));
+                        location => sourceMaps.CanGetItemFromMapLocation((Zjcs.Official.ItemSources.ItemSourceMapLocationData)location));
                     sources = home.CreateTreasureItemSourceBindings(NavigateSource,
                         (key, args) => Message(home.HomeLocalization.GetTextFormated(key, home.HomeLocalization.CurrentLanguage, args)));
                     attachments = new OfflineTreasurePanelAttachments(home.PartnerGiftBindings.AttachmentManager);
@@ -196,15 +198,19 @@ namespace Zjcs.Presentation.Home
                     (item, owner, required, ready) => PopupItem(item, owner, required, ready)) {
                         ItemNameKey = id => "item_" + id + "_name",
                         Gray = ((IPartnerTreasureIconServices)ui).SetUIGray,
+                        LocationInfos = id => itemDetails != null && itemDetails.ItemIds.Contains(id)
+                            ? sourceMaps.GetLocationInfos(id) : home.PartnerGiftBindings.GetLocationInfos(id),
                         SourceData = id => sourceCatalog.ItemIds.Contains(id)
-                            ? sourceCatalog.GetSources(id).Select(row => (IProfessionItemSource)new IconSource(row)).ToArray() : null
+                            ? sourceCatalog.GetSources(id).Select(row => (IProfessionItemSource)new IconSource(row)).ToArray()
+                            : itemDetails != null && itemDetails.ItemIds.Contains(id)
+                                ? itemDetails.SourceRows(id).Select(row => (IProfessionItemSource)new IconSource(id, (ItemSourceType)row.Type)).ToArray() : null
                     };
             sealed class IconSource : IProfessionItemSource
             {
-                readonly OfflineItemSourceCatalog.Entry entry;
-                public IconSource(OfflineItemSourceCatalog.Entry entry) => this.entry = entry;
-                public ItemSourceType SourceType => (ItemSourceType)(int)entry.Type;
-                public int ItemId => entry.ItemId;
+                public IconSource(OfflineItemSourceCatalog.Entry entry) : this(entry.ItemId, (ItemSourceType)(int)entry.Type) { }
+                public IconSource(int itemId, ItemSourceType sourceType) { ItemId = itemId; SourceType = sourceType; }
+                public ItemSourceType SourceType { get; }
+                public int ItemId { get; }
             }
             void PopupItem(IProfessionItemInfo item, IWindowOperator owner, long required, Action<GameObject> ready)
             {

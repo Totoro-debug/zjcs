@@ -17,6 +17,7 @@ namespace Zjcs.Offline.ProfessionUI
         public Action<GameObject, bool> Gray { get; set; }
         public Func<int, IReadOnlyList<IProfessionItemSource>> SourceData { get; set; }
         public Func<int, string> ItemNameKey { get; set; }
+        public Func<int, object> LocationInfos { get; set; }
         public ItemIconConfig Config { get; }
         public IProfessionItemPlayer Player { get; }
         public UnityEngine.Object GrayConfig => common.GrayConfig;
@@ -47,7 +48,7 @@ namespace Zjcs.Offline.ProfessionUI
             sources = SourceData(itemId); return sources != null;
         }
         public bool CanMerge(int itemId, bool recursion) => common.CanMerge(itemId, recursion);
-        public object GetLocationInfos(int itemId) => common.GetLocationInfos(itemId);
+        public object GetLocationInfos(int itemId) => LocationInfos != null ? LocationInfos(itemId) : common.GetLocationInfos(itemId);
         public void SetUIGray(UnityEngine.Object config, GameObject target, bool gray) { if (Gray != null) Gray(target, gray); else common.SetUIGray(config, target, gray); }
         public void SetSoundSwitch(ProfessionItemSoundSwitch value, GameObject emitter) => common.SetSoundSwitch(value, emitter);
         public GameObject Instantiate(GameObject prefab, Transform parent, EUIInstantiateFlag flag = EUIInstantiateFlag.All)

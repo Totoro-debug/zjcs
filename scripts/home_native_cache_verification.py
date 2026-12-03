@@ -1,6 +1,7 @@
 """Verify every input and output in a native home asset conversion cache."""
 import hashlib
 import json
+import re
 
 
 def _sha(path):
@@ -20,6 +21,25 @@ def code_receipt_matches(path, expected, current_manifest):
     prefix = b'.tools/source-packages/current/'
     restored = raw.replace(prefix, prefix + current_manifest.encode('utf8') + b'/')
     return hashlib.sha256(restored).hexdigest() == expected
+
+
+def resolve_missing_code_input(path, expected):
+    """Resolve a retired version-prefixed path only to identical active code."""
+    if path.exists():
+        return None
+    from official_source import OfficialSource
+    source = OfficialSource()
+    for ancestor in path.parents:
+        if (ancestor.name != 'official-code' or not re.fullmatch(r'\d+_\d+', ancestor.parent.name)
+                or ancestor.parent.parent.name != 'current'
+                or ancestor.parent.parent.parent.name != 'source-packages'):
+            continue
+        candidate = ancestor.parent.parent / 'official-code' / path.relative_to(ancestor)
+        if (candidate.resolve().is_relative_to((source.prepared_path / 'official-code').resolve())
+                and candidate.is_file() and _sha(candidate) == expected):
+            source.verify_code_files([candidate])
+            return candidate
+    return None
 
 
 def verify_native_cache(cache, prefabs, current_manifest):

@@ -5,13 +5,16 @@ namespace Zjcs.Official.ItemSources
 {
     // Explicit boundaries of the original ordinary-source handlers. Implementers
     // supply the real profile and parsers; these ports never decide availability.
-    public interface IItemSourceOrdinaryPlayer : IItemSourcePlayer
+    public interface IItemSourceMapPlayer
     {
-        int Level { get; }
-        int SubRank { get; }
         bool IsFunctionLimit(ItemSourceFunctionType type, int key = 0);
         bool IsMapAccessible(int mapClassId);
         bool TryGetMapRegionVisibilityList(int mapClassId, out List<ItemSourceMapRegionStatus> visibility);
+    }
+    public interface IItemSourceOrdinaryPlayer : IItemSourcePlayer, IItemSourceMapPlayer
+    {
+        int Level { get; }
+        int SubRank { get; }
     }
     public interface IItemSourceDescribedCondition : IItemSourceCondition
     {

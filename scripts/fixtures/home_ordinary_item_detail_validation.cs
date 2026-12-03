@@ -69,6 +69,7 @@ public static partial class TreasureDetailNativeValidation
                 .Invoke(bindings, new object[] { id });
             Require(rows.Count == row["Rows"].Count(), "Keep every configured source while its route is pending: " + id);
         }
+        yield return CheckWorkbenchMapHints(owner, collection.Panel.transform, profiles, slot);
         Require(home.Profile.ApplyInventoryTransaction("ordinary-details:counts", next => {
             foreach (int id in ids) {
                 var stack = next.Player.Inventory.FirstOrDefault(row => row.ItemId == id);

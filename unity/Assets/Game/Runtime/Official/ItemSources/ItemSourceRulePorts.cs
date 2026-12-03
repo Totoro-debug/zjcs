@@ -26,7 +26,7 @@ namespace Zjcs.Official.ItemSources
         void ReportError(string method);
     }
     public sealed class ItemSourceFurnitureInfo { public int ClassId; }
-    public sealed class ItemSourceRegionInfo { public int ClassId, Region; }
+    public sealed class ItemSourceRegionInfo { public int ClassId, Region, Order; }
     public sealed class ItemSourceTreasureInfo { public int ClassId, TreasurePieceId; }
     public sealed class ArenaSeasonLimitedTreasureInfo
     {

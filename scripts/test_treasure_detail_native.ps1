@@ -57,7 +57,7 @@ foreach($suffix in @('','.meta')){
     $wanted[$key]=(Get-FileHash -LiteralPath (Join-Path $repository $key) -Algorithm SHA256).Hash.ToLowerInvariant()
 }
 $native=Get-Content -LiteralPath (Join-Path $repository 'assets/reference/treasure-detail-native-source-manifest.json') -Raw|ConvertFrom-Json
-foreach($folder in @('Official/TreasureDetailUI','Official/TreasurePromoteUI','Official/ItemDetailUI','Offline/TreasureUI','Official/MainlandUI','Offline/MainlandUI','Official/PropertyTooltipUI','Offline/PropertyTooltipUI')){
+foreach($folder in @('Official/TreasureDetailUI','Official/TreasurePromoteUI','Official/ItemDetailUI','Official/ItemSources','Offline/TreasureUI','Official/MainlandUI','Offline/MainlandUI','Official/PropertyTooltipUI','Offline/PropertyTooltipUI')){
     foreach($file in Get-ChildItem -LiteralPath (Join-Path $repository ('unity/Assets/Game/Runtime/'+$folder)) -File -Recurse){
         $key=$file.FullName.Substring($repository.Length+1).Replace('\','/');$wanted[$key]=(Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
     }
@@ -76,6 +76,7 @@ foreach($file in @('Official/PartnersUI/Detail/PartnerAdventureUiUtils.cs','Offi
     'Offline/HomeHudUI/OfflineHomeHudConditions.cs','Official/HomeCamera/UIBloomManager.cs','Official/SkillsUI/FancyScrollView.cs',
     'Offline/Progression/OfflineTreasureTaskCatalog.cs','Offline/ProfessionUI/OfflineProfessionSoundHost.cs',
     'Presentation/Home/HomeFeatureRuntime.cs','Presentation/Home/HomeHudView.cs','Presentation/Home/HomeHudView.NativeTreasure.cs',
+    'Presentation/Home/HomeFeatureRuntime.ItemSourceMaps.cs','Offline/Progression/OfflineItemSourceMapTables.cs',
     'Offline/PartnersUI/OfflinePartnerLocalizationService.cs','Offline/PartnersUI/OfflinePartnerGiftRuntimeBindings.cs',
     'Offline/Progression/OfflineCumulativeCounters.cs','Offline/Progression/OfflineTreasureTaskProgress.cs',
     'Offline/Progression/OfflineCharacterPropertyProgress.cs','Offline/Progression/OfflineInventoryOperations.cs',
@@ -93,6 +94,10 @@ foreach($file in @('Official/PartnersUI/Detail/PartnerAdventureUiUtils.cs','Offi
 }
 foreach($name in @('treasure-task-data.json','treasure-task-data.json.meta')){
     $key='unity/Assets/Game/Resources/Treasure/'+$name
+    $wanted[$key]=(Get-FileHash -LiteralPath (Join-Path $repository $key) -Algorithm SHA256).Hash.ToLowerInvariant()
+}
+foreach($suffix in @('','.meta')){
+    $key='unity/Assets/Game/Resources/Treasure/workbench-map-sources.json'+$suffix
     $wanted[$key]=(Get-FileHash -LiteralPath (Join-Path $repository $key) -Algorithm SHA256).Hash.ToLowerInvariant()
 }
 $used=@{}
@@ -117,17 +122,22 @@ sys.path.insert(0,str(repository/'scripts'))
 from official_source import OfficialSource
 from official_apk import Apk
 from official_bundle_reader import OfficialBundleReader
-from home_native_cache_verification import code_receipt_matches
+from home_native_cache_verification import code_receipt_matches,resolve_missing_code_input
 def digest(path):
     with path.open('rb') as stream:return hashlib.file_digest(stream,'sha256').hexdigest()
 historical={}
-def original_blob(name,expected):
+def original_blob(name,expected,allow_text_line_endings=False):
     commits=subprocess.check_output(['git','log','--format=%H','-n','120','--',name],cwd=repository,text=True).splitlines()
     for commit in commits:
         raw=subprocess.check_output(['git','cat-file','blob',commit+':'+name],cwd=repository)
-        if hashlib.sha256(raw).hexdigest()==expected:
-            historical[name]=dict(commit=commit,sha256=expected)
-            return raw
+        variants=[('git_blob',raw)]
+        if allow_text_line_endings and pathlib.PurePosixPath(name).suffix in ('.py','.ps1','.cs','.md','.json','.asmdef'):
+            lf=raw.replace(b'\r\n',b'\n')
+            variants.extend((('LF',lf),('CRLF',lf.replace(b'\n',b'\r\n'))))
+        for normalization,value in variants:
+            if hashlib.sha256(value).hexdigest()==expected:
+                historical[name]=dict(commit=commit,sha256=expected,normalization=normalization)
+                return value
     raise ValueError('Original extraction input unavailable in Git: '+name)
 native_outputs={}
 for receipt_name in json.loads((work/'stage-receipts.json').read_text('utf-8-sig')):
@@ -154,15 +164,21 @@ for receipt_name in json.loads((work/'stage-receipts.json').read_text('utf-8-sig
             actual=dict(item.provenance,sha256=hashlib.sha256(item.data).hexdigest())
             if actual!=expected:raise ValueError('Original native language bundle differs: '+name)
             continue
-        if digest(repository/name)==expected:continue
+        input_path=repository/name
+        if not input_path.is_file() and name.startswith('.tools/'):
+            resolved=resolve_missing_code_input(input_path,expected)
+            if resolved is not None:
+                historical[name]=dict(resolved_path=resolved.relative_to(repository).as_posix(),sha256=expected,source_manifest=OfficialSource().version)
+                continue
+        if input_path.is_file() and digest(input_path)==expected:continue
         # Preserve the extraction's original input receipt. Only tracked historical
         # tooling can be recovered from Git; official input/cache bytes must match.
         if name.startswith('.tools/'):
             if code_receipt_matches(repository/name,expected,native['manifest']):continue
             raise ValueError('Consumed original native input differs: '+name)
-        if receipt_name in ('treasure-piece-native','property-tooltip-native'):
+        if receipt_name in ('treasure-piece-native','property-tooltip-native') and not (name.startswith('scripts/') and name.endswith('.py')):
             raise ValueError('Consumed original native input differs: '+name)
-        original_blob(name,expected)
+        original_blob(name,expected,allow_text_line_endings=True)
 for name,expected in json.loads((work/'stage-request.json').read_text('utf-8-sig')).items():
     source=(repository/name).resolve();target=(project/name.removeprefix('unity/')).resolve()
     if not name.startswith('unity/') or not source.is_relative_to(repository.resolve()) or not target.is_relative_to(project.resolve()):
@@ -192,6 +208,7 @@ Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_treasure_source_r
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_treasure_workbench_validation.cs') -Destination (Join-Path $fixture 'HomeTreasureWorkbenchValidation.cs') -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/treasure_collection_native_validation.cs') -Destination (Join-Path $fixture 'TreasureCollectionNativeValidation.cs') -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_ordinary_item_detail_validation.cs') -Destination (Join-Path $fixture 'HomeOrdinaryItemDetailValidation.cs') -Force
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_workbench_map_hint_validation.cs') -Destination (Join-Path $fixture 'HomeWorkbenchMapHintValidation.cs') -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_property_tooltip_validation.cs') -Destination (Join-Path $fixture 'HomePropertyTooltipValidation.cs') -Force
 @{name='TreasureDetailNativeValidation';includePlatforms=@('Editor');references=@(
     'Zjcs.Offline.PropertyTooltipUI','Zjcs.Official.PropertyTooltipUI','Zjcs.Official.HomePlayerPanelUI','Zjcs.Official.SkillsUI','Launch','Zjcs.Editor','Zjcs.Presentation.Home','Zjcs.Offline.Home','Zjcs.Offline.HomeUI',
@@ -213,6 +230,7 @@ $wanted['scripts/fixtures/home_treasure_workbench_validation.cs']=(Get-FileHash 
 $wanted['scripts/fixtures/treasure_collection_native_validation.cs']=(Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'fixtures/treasure_collection_native_validation.cs') -Algorithm SHA256).Hash.ToLowerInvariant()
 $wanted['scripts/fixtures/home_property_tooltip_validation.cs']=(Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_property_tooltip_validation.cs') -Algorithm SHA256).Hash.ToLowerInvariant()
 $wanted['scripts/fixtures/home_ordinary_item_detail_validation.cs']=(Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_ordinary_item_detail_validation.cs') -Algorithm SHA256).Hash.ToLowerInvariant()
+$wanted['scripts/fixtures/home_workbench_map_hint_validation.cs']=(Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_workbench_map_hint_validation.cs') -Algorithm SHA256).Hash.ToLowerInvariant()
 $wanted|ConvertTo-Json|Set-Content -LiteralPath (Join-Path $work 'staged-source.json') -Encoding utf8
 . (Join-Path $PSScriptRoot 'unity_internal_display.ps1')
 $oldProject=$env:ZJCS_TREASURE_DETAIL_PROJECT;$oldOutput=$env:ZJCS_TREASURE_DETAIL_OUTPUT;$oldAutomation=$env:ZJCS_BATTLE_INPUT_AUTOMATION
