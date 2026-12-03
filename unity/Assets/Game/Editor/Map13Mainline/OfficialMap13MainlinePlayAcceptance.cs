@@ -853,8 +853,42 @@ namespace Zjcs.Editor.Map13Mainline
             Require(visibility.RegionPositions(goddess.Region).All(visibility.IsVisible),"Activated region visibility did not survive cold reopen.");
             CheckFog(runtime);
             yield return VerifyMiniMapSnapshot(runtime,new ProfileSlotCatalog(saves),slot,"public-region");
+            navigation=Field<object>(runtime,"navigation");
+            session=Field<OfficialWorldMapSession>(runtime,"session");
+            var entryId=(int)Call(runtime,"GetDefaultEntryId");
+            var entry=session.Definition.Entities.Single(entity=>entity.Id==entryId);
+            Call(navigation,"SetAvatarPosition",new MapGridPoint(entry.Grid[0],entry.Grid[1]));
+            Require(Math.Abs(entry.Grid[0]-point.X)+Math.Abs(entry.Grid[1]-point.Y)>1,
+                "The transfer fixture must start outside the goddess's adjacent cells.");
+            var ground=session.Definition.Navigation;
+            var expected=session.Movement.IsFit(point) ? point :
+                (from y in Enumerable.Range(0,ground.Height)
+                 from x in Enumerable.Range(0,ground.Width)
+                 let candidate=new MapGridPoint(x,y)
+                 where session.Movement.IsFit(candidate)
+                 orderby (x-point.X)*(x-point.X)+(y-point.Y)*(y-point.Y),y,x
+                 select candidate).First();
+            statues=Field<object>(runtime,"statues");
+            var entities=(IDictionary)Field<object>(runtime,"mapEntities");
+            Call(statues,"ShowGoddessDialog",entities[goddess.Id]);
+            dialog=Field<Zjcs.Official.WorldUI.GoddessTouchDialog>(statues,"goddessDialog");
+            yield return new WaitForSecondsRealtime(.5f);
+            Require(dialog&&dialog.mTransferBtn.gameObject.activeInHierarchy,"Activated goddess did not offer its original transfer button.");
+            dialog.mTransferBtn.onClick.Invoke();
+            Require(Field<MapGridPoint>(navigation,"currentGrid").Equals(expected),
+                "Goddess transfer did not land on the nearest standable cell in row and column order.");
+            var avatar=Field<GameObject>(runtime,"avatar");
+            Require(avatar.transform.position==(Vector3)Call(navigation,"GridToWorld",expected),
+                "The visible avatar did not move to the saved transfer destination.");
+            yield return new WaitForSecondsRealtime(2);
+            ScreenCapture.CaptureScreenshot(Path.Combine(Output,"map"+MapId+"-goddess-transfer.png"));
+            yield return new WaitForSecondsRealtime(.5f);
             Call(runtime,"CloseMap");yield return null;yield return null;
-            Debug.Log("Map"+MapId+" original goddess input passed: explicit region completion fixture, simulated map/button clicks, immediate grid unlock and cold restore.");
+            runtime=Open(slot,saves,ui);
+            Require(Field<MapGridPoint>(Field<object>(runtime,"navigation"),"currentGrid").Equals(expected),
+                "Entering after a goddess transfer did not restore the saved destination.");
+            Call(runtime,"CloseMap");yield return null;yield return null;
+            Debug.Log("Map"+MapId+" original goddess input passed: simulated activation, immediate grid unlock, original transfer button and cold destination restore.");
         }
         private static IEnumerator VerifyMiniMapSnapshot(OfficialMainlineMapRuntime runtime,ProfileSlotCatalog slots,
             string slot,string phase)

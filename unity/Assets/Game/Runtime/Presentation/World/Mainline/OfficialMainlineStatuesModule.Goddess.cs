@@ -174,31 +174,7 @@ namespace Zjcs.Presentation.World
             private void TransferToGoddess(Map10RuntimeEntity entity)
             {
                 if (entity.EntityClassId == 6011 && Manhattan(host.navigation.currentGrid, entity.Grid) <= 1) return;
-                // Confirmed offline rule: the original RPC contains only an entity id. Prefer its
-                // own tile, otherwise select the nearest standable tile; ties use row then column.
-                MapGridPoint target = entity.Grid;
-                if (!host.session.Movement.IsFit(target))
-                {
-                    long nearest = long.MaxValue;
-                    for (int y = 0; y < host.session.Definition.Navigation.Height; y++)
-                    for (int x = 0; x < host.session.Definition.Navigation.Width; x++)
-                    {
-                        var point = new MapGridPoint(x, y);
-                        long dx = x - entity.Grid.X, dy = y - entity.Grid.Y;
-                        long distance = dx * dx + dy * dy;
-                        if (distance >= nearest || !host.session.Movement.IsFit(point)) continue;
-                        target = point;
-                        nearest = distance;
-                    }
-                    if (nearest == long.MaxValue)
-                        throw new InvalidDataException("Map11 has no standable goddess transfer destination.");
-                }
-                host.navigation.movementPath = null;
-                host.navigation.pendingInteraction = null;
-                host.navigation.movementCompletion = null;
-                host.navigation.currentGrid = target;
-                host.navigation.SetAvatarPosition(host.navigation.currentGrid);
-                host.SaveLocalProgress();
+                host.navigation.TransferToStandableGrid(entity.Grid);
             }
 
             public void CloseGoddessDialog()

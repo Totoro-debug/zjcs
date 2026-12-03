@@ -298,11 +298,49 @@ namespace Zjcs.Presentation.World
                     point.X == entity.Grid.X + offset.X && point.Y == entity.Grid.Y + offset.Y);
             }
 
-            private void StartMovementToCurrentGrid()
+            public void RestoreEntry()
             {
-                SetAvatarPosition(currentGrid);
-                host.localSave.gridX = currentGrid.X;
-                host.localSave.gridY = currentGrid.Y;
+                var target = new MapGridPoint(host.localSave.gridX, host.localSave.gridY);
+                if (host.localSaveCreated && host.MapProfile.DefaultEntryPlacementId > 0)
+                {
+                    int entryId = host.GetDefaultEntryId();
+                    if (!host.mapEntities.TryGetValue(entryId, out var entry))
+                        throw new InvalidDataException($"Official Map{host.mapClassId} default entry placement is missing: {entryId}");
+                    target = entry.Grid;
+                }
+                SetAvatarPosition(target);
+            }
+
+            public void RestoreSavedPosition() =>
+                SetAvatarPosition(new MapGridPoint(host.localSave.gridX, host.localSave.gridY));
+
+            public void TransferToStandableGrid(MapGridPoint destination)
+            {
+                // The local transfer receives a placement ID. Ties use row
+                // order and then column order across the map movement grid.
+                var movement = host.session.Movement;
+                var target = destination;
+                if (!movement.IsFit(destination))
+                {
+                    var ground = host.session.Definition.Navigation;
+                    long nearest = long.MaxValue;
+                    for (int y = 0; y < ground.Height; y++)
+                    for (int x = 0; x < ground.Width; x++)
+                    {
+                        long dx = x - (long)destination.X;
+                        long dy = y - (long)destination.Y;
+                        long distance = dx * dx + dy * dy;
+                        var point = new MapGridPoint(x, y);
+                        if (distance >= nearest || !movement.IsFit(point)) continue;
+                        target = point;
+                        nearest = distance;
+                    }
+                    if (nearest == long.MaxValue)
+                        throw new InvalidDataException($"Map{host.mapClassId} has no standable transfer destination.");
+                }
+                StopMovement();
+                SetAvatarPosition(target);
+                host.SaveLocalProgress();
             }
 
             public void SetAvatarPosition(MapGridPoint point)

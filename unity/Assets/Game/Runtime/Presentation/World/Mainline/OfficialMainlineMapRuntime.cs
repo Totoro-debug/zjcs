@@ -190,8 +190,7 @@ namespace Zjcs.Presentation.World
                 regions.RefreshRegionProgress();
                 InitializeView();
                 InitializeMapAudio();
-                navigation.currentGrid = new MapGridPoint(localSave.gridX, localSave.gridY);
-                navigation.SetAvatarPosition(navigation.currentGrid);
+                navigation.RestoreSavedPosition();
                 if (mapClassId == 13) RefreshMap13FollowerObjects();
                 hud.UpdateWorldLabels();
                 if (mapClassId == 10 && !HasStory("FirstEnterMap")) PlayStory("FirstEnterMap", 0, () =>
@@ -511,16 +510,7 @@ namespace Zjcs.Presentation.World
             avatar.transform.SetParent(mapRoot, false);
             avatar.name = "Map" + mapClassId + "Player_" + slotId;
             if (mapClassId == 13) RefreshMap13FollowerObjects();
-            if (localSaveCreated && MapProfile.DefaultEntryPlacementId > 0)
-            {
-                int entryId = GetDefaultEntryId();
-                if (!mapEntities.TryGetValue(entryId, out Map10RuntimeEntity entry))
-                    throw new InvalidDataException("Official Map11 default entry placement is missing: " + entryId);
-                localSave.gridX = entry.Grid.X;
-                localSave.gridY = entry.Grid.Y;
-            }
-            navigation.currentGrid = new MapGridPoint(localSave.gridX, localSave.gridY);
-            navigation.SetAvatarPosition(navigation.currentGrid);
+            navigation.RestoreEntry();
             progressionSave.Save.Player.UnlockedMapClassIds ??= new List<int>();
             if (!progressionSave.Save.Player.UnlockedMapClassIds.Contains(mapClassId))
             {
