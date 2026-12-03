@@ -314,3 +314,7 @@
 [地图共用界面的当前图片范围](official-map/current-map-common-sprite-closures-source-manifest.json)保留已有对象、加载根及别名，原始路径迁移以官方资产 GUID 和实际对象共同核对。在线目录中已无入口、但仍存在于所选最新 APK 的既有图片，沿该 APK 的原始路径及 GUID 绑定；所需图集与纹理按来源分配独立本地依赖身份，避免与当前在线对象混用。仅投影已有精灵及必要依赖，未用的新精灵不导入；完整原生类布局及既有纹理格式、尺寸、mip 一致时直接替换，并同步目录哈希。
 
 [小地图地面与区域预制体的当前输入](official-map/current-identical-minimap-region-prefabs-source-manifest.json)核对完整官方输入包的 MD5、SHA256、大小及实际层级对象，并完整解析当前内建和托管字段。输入和已有输出相同时保留原预制体、根节点适配及本地 GUID；瓦片、纹理、材质与运行时代码分别沿各自来源迁移，不扩展未使用的区域资源。
+
+[地图 13 既有原生区域预制体](official-map/current-identical-map13-native-regions-source-manifest.json)核对完整当前输入包及实际原生 Tilemap 层级，保留与历史输出一致的预制体和已记录 GUID；底层图片、瓦片及材质来源分别维护。
+
+[已有区域标签预制体的相同输入](official-map/current-identical-region-label-prefabs-source-manifest.json)按历史转换的完整输入包与当前包逐项核对，历史清单改变时从确切 Git 快照认证原始输入。包内容相同则保留原标签投影、节点身份及本地 GUID，变化包中的标签字段另行迁移。

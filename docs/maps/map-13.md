@@ -1646,3 +1646,5 @@
 共用界面的已有图片包按[当前共用图片来源](../../assets/reference/official-map/current-map-common-sprite-closures-source-manifest.json)替换并同步目录哈希，保留已有本地加载身份；原始路径迁移与最新 APK 图片依赖沿[官方来源约定](../../assets/reference/SOURCES.md)核对。
 
 既有小地图地面与区域预制体按[当前完整输入来源](../../assets/reference/official-map/current-identical-minimap-region-prefabs-source-manifest.json)保留相同内容及原有资源身份，处理约定见[官方来源](../../assets/reference/SOURCES.md)。
+
+早期原生区域预制体按[当前区域输入](../../assets/reference/official-map/current-identical-map13-native-regions-source-manifest.json)、区域标签按[当前标签输入](../../assets/reference/official-map/current-identical-region-label-prefabs-source-manifest.json)保留相同内容及原有资源身份，处理约定见[官方来源](../../assets/reference/SOURCES.md)。
