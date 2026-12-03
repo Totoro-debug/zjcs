@@ -1,131 +1,45 @@
-// Selected official Map14 world-label implementation; see source receipt.
+using UnityEngine;
+using Zjcs.Official.World.NativeLabelUI;
+
 namespace Zjcs.Official.World.NativeMap14Labels
 {
-using Object = UnityEngine.Object;
-using Zjcs.Official.World.NativeLabelUI;
-using System;
-using System.Collections.Generic;
-using UnityEngine;
+    // Retain the original MonoScript binding and adapt the map's label services.
+    public class MapRegionDescItemUI : WorldRegionDescriptionView
+    {
+        public IMap14LabelServices Services { get; set; }
 
-public class MapRegionDescItemUI : MonoBehaviour
-{
-	public IMap14LabelServices Services { get; set; }
+        [Header("区域强度表现")]
+        [SerializeField] private MapRegionStrengthDisplayUI mRegionStrengthDisplayUI;
 
-	[Header("区域名字")]
-	[SerializeField]
-	private List<MultiLanguageText> mRegionNameTexts;
+        private MapRegionInfo mRegionCfg;
+        protected override int? ConfiguredRegion => mRegionCfg?.Region;
+        protected override bool IsTeamMember => Services.IsTeamMember;
+        protected override string RegionNameKey => Services.GetRegionNameKey(mRegionCfg.ClassId, mRegionCfg.Region);
+        protected override int RegionLevel => mRegionCfg.Level;
+        protected override object CompactCombatRating() => Services.CompactNumber(mRegionCfg.CombatRating);
 
-	[Header("区域探索度")]
-	[SerializeField]
-	private List<MultiLanguageText> mProgressTexts;
+        protected override void ConfigureRegion()
+        {
+            mRegionCfg = Services.GetRegion(mMapClassId, mRegion);
+            mRegionStrengthDisplayUI.Init(mRegionCfg);
+        }
 
-	[Header("区域等级")]
-	[SerializeField]
-	public MultiLanguageText mRegionLevelText;
+        protected override void SubscribePlayer()
+        {
+            IMap14LabelPlayer player = Services.Player;
+            if (player == null) return;
+            BindPlayer<MapRegionStatus>(handler => player.OnWorldMapProgressUpdate += handler,
+                handler => player.OnWorldMapProgressUpdate -= handler,
+                handler => player.OnMapStatusUpdate += handler,
+                handler => player.OnMapStatusUpdate -= handler);
+        }
 
-	[Header("区域推荐战力")]
-	[SerializeField]
-	private MultiLanguageText mRegionCombatRatingText;
+        protected override int ReadProgress() => Services.CalcWorldMapRegionProgress(mMapClassId, mRegion,
+            Services.Player.GetWorldMapRegionProgress(mMapClassId, mRegion));
 
-	[Header("区域强度表现")]
-	[SerializeField]
-	private MapRegionStrengthDisplayUI mRegionStrengthDisplayUI;
+        protected override bool IsPublicRegion() => Services.Player.RegionIsActived(mMapClassId, mRegion);
 
-	[Header("区域名以外显示内容的节点")]
-	[SerializeField]
-	private GameObject mExtendSlot;
-
-	[Header("区域强调类物件的挂载父节点，不缩放")]
-	[SerializeField]
-	private Transform mHighlightSlotWithoutScale;
-
-	private int mMapClassId;
-
-	private int mRegion = -1;
-
-	private MapRegionInfo mRegionCfg;
-
-	private bool mIsMember;
-
-
-
-
-
-
-
-
-
-
-
-	public void Init(int mapClassId, int region)
-	{
-		mMapClassId = mapClassId;
-		mRegion = region;
-		mRegionCfg = Services.GetRegion(mMapClassId, mRegion);
-		mRegionStrengthDisplayUI.Init(mRegionCfg);
-		mIsMember = Services.IsTeamMember;
-		Refresh(mRegionCfg);
-		RefreshProgressText();
-		RefreshExtendShow();
-
-	}
-
-	private void OnEnable()
-	{
-		if (Services.Player != null)
-		{
-			Services.Player.OnWorldMapProgressUpdate += MyMap_OnProgressUpdate;
-			Services.Player.OnMapStatusUpdate += MainPlayer_OnMapStatusUpdate;
-		}
-		RefreshProgressText();
-	}
-
-	private void OnDisable()
-	{
-		if (Services.Player != null)
-		{
-			Services.Player.OnMapStatusUpdate -= MainPlayer_OnMapStatusUpdate;
-			Services.Player.OnWorldMapProgressUpdate -= MyMap_OnProgressUpdate;
-		}
-	}
-
-
-
-	private void MyMap_OnProgressUpdate(int mapClassId, List<int> regionProgresses)
-	{
-		if (mapClassId == mMapClassId)
-		{
-			RefreshProgressText();
-		}
-	}
-
-	private void MainPlayer_OnMapStatusUpdate(int mapClassId, int region, MapRegionStatus preStatus, MapRegionStatus status)
-	{
-		if (mMapClassId == mapClassId && mRegionCfg != null && mRegionCfg.Region == region)
-		{
-			RefreshExtendShow();
-		}
-	}
-
-
-
-
-
-	private void Refresh(MapRegionInfo regionInfo) =>
-		RegionDescriptionText.SetHeader(mRegionNameTexts, Services.GetRegionNameKey(regionInfo.ClassId, regionInfo.Region),
-			mRegionLevelText, regionInfo.Level, mRegionCombatRatingText, () => Services.CompactNumber(regionInfo.CombatRating));
-
-	private void RefreshExtendShow() =>
-		RegionDescriptionText.RefreshDetails(mExtendSlot, mIsMember,
-			() => Services.Player.GetMapRegionStatus(mRegionCfg.ClassId, mRegionCfg.Region) == MapRegionStatus.Private);
-
-	private void RefreshProgressText() =>
-		RegionDescriptionText.RefreshProgress(mProgressTexts,
-			() => Services.CalcWorldMapRegionProgress(mMapClassId, mRegion,
-				Services.Player.GetWorldMapRegionProgress(mMapClassId, mRegion)),
-			() => Services.Player.RegionIsActived(mMapClassId, mRegion),
-			() => Services.Player.OnWorldMapProgressUpdate -= MyMap_OnProgressUpdate);
-
-}
-
+        protected override bool IsPrivateRegion() =>
+            Services.Player.GetMapRegionStatus(mRegionCfg.ClassId, mRegionCfg.Region) == MapRegionStatus.Private;
+    }
 }
