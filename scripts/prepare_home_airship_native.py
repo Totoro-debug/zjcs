@@ -25,6 +25,12 @@ BANNER = ROOT / 'unity/Assets/Game/Runtime/Official/HomeFurniture/AirShipBanner.
 CUSTOM_MATERIALS = ROOT / 'unity/Assets/Spine/Runtime/spine-unity/Components/SkeletonRendererCustomMaterials/SkeletonRendererCustomMaterials.cs'
 SLOT_COLOR = ROOT / 'unity/Assets/Game/Runtime/Official/HomeFurniture/SkeletonSlotColor.cs'
 RENDER_MESH = ROOT / 'unity/Assets/Game/Runtime/Official/HomeFurniture/RenderExistingMesh.cs'
+EXTRA_SCRIPTS = {
+    'AirshipFurniture': CONTROLLER, 'HomeScrollTextBord': SCROLL, 'AirShipBanner': BANNER,
+    'Spine.Unity.SkeletonRendererCustomMaterials': CUSTOM_MATERIALS,
+    'AppearanceSystem.SpineExt.SkeletonSlotColor': SLOT_COLOR,
+    'Spine.Extension.RenderExistingMesh': RENDER_MESH,
+}
 
 
 class AirshipFurnitureBinding(furniture_builder.HomeNativeFurnitureBinding):
@@ -80,10 +86,7 @@ def install():
         cache_name='home-airship-native', bundle=BUNDLE, prefabs=PREFABS,
         dest=DEST, receipt_path=RECEIPT, guid_prefix='zjcs:home-airship-native:',
         install_prefix='native-airship-building', script_path=Path(__file__),
-        extra_scripts={'AirshipFurniture': CONTROLLER, 'HomeScrollTextBord': SCROLL, 'AirShipBanner': BANNER,
-                       'Spine.Unity.SkeletonRendererCustomMaterials': CUSTOM_MATERIALS,
-                       'AppearanceSystem.SpineExt.SkeletonSlotColor': SLOT_COLOR,
-                       'Spine.Extension.RenderExistingMesh': RENDER_MESH},
+        extra_scripts=EXTRA_SCRIPTS,
         scope='Original airship scene prefabs and dependencies, including weather and Yellow Duck variants.',
         )
         source = OfficialSource().prepared_path / 'official-code/client-source'

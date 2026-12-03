@@ -13,7 +13,8 @@ def sha(raw):
 
 
 def stage_furniture(work, *, cache_name, bundle, prefabs, destination, previous_receipt,
-                    guid_prefix, receipt_name, generator, binding_factory=HomeNativeFurnitureBinding):
+                    guid_prefix, receipt_name, generator, binding_factory=HomeNativeFurnitureBinding,
+                    binding_inputs=()):
     work = work.absolute()
     root = (ROOT / 'output/validation').resolve()
     if work.parent != root or work.is_symlink() or work.is_junction():
@@ -37,7 +38,7 @@ def stage_furniture(work, *, cache_name, bundle, prefabs, destination, previous_
         for relative, expected in outputs.items():
             if sha((folder / relative).read_bytes()) != expected:
                 raise ValueError('A staged native building output changed: ' + relative)
-        for path in (Path(__file__), generator):
+        for path in (Path(__file__), generator, *binding_inputs):
             binding.inputs[path.relative_to(ROOT).as_posix()] = sha(path.read_bytes())
         result = dict(manifest=source.version, apk_sha256=source.apk_sha256,
             generator_sha256=sha(generator.read_bytes()),

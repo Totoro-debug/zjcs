@@ -12,6 +12,13 @@ public static class AirshipImportProbe
     {
         try
         {
+            Check();
+            EditorApplication.Exit(0);
+        }
+        catch (Exception e) { Debug.LogException(e); EditorApplication.Exit(1); }
+    }
+    public static void Check()
+    {
             string[] names = { "Airship", "AirshipSnow", "Airship_YellowDuck", "Airship_YellowDuckSnow" };
             foreach (string name in names)
             {
@@ -37,8 +44,5 @@ public static class AirshipImportProbe
                     Require(skeleton.skeletonDataAsset, name + " skeleton data");
                 Debug.Log("AIRSHIP_IMPORT_PROBE " + name + " passed");
             }
-            EditorApplication.Exit(0);
-        }
-        catch (Exception e) { Debug.LogException(e); EditorApplication.Exit(1); }
     }
 }

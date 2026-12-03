@@ -21,6 +21,7 @@ public static class AirshipVisualProbe
     static AirshipVisualProbe() { EditorApplication.playModeStateChanged += Change; }
     public static void Run()
     {
+        AirshipImportProbe.Check();
         SessionState.SetBool(Key, true);
         EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         EditorApplication.EnterPlaymode();
@@ -109,6 +110,18 @@ public class AirshipVisualRunner : MonoBehaviour
         public DateTime GetDailyResetTimeFromDate(DateTime time) => time; public void RefreshDailyDialogues(bool invokeByPlayer) { }
     }
     private IEnumerator Start()
+    {
+        var steps = Steps();
+        while (true)
+        {
+            bool more;
+            try { more = steps.MoveNext(); }
+            catch (Exception error) { AirshipVisualProbe.Finish(error); yield break; }
+            if (!more) yield break;
+            yield return steps.Current;
+        }
+    }
+    private IEnumerator Steps()
     {
         Application.runInBackground = true;
         AudioListener.volume = 0;
@@ -213,6 +226,7 @@ public class AirshipVisualRunner : MonoBehaviour
             input.Dispose();
         }
         Application.logMessageReceived -= Observe;
+        if (errors == 0) Debug.Log("AIRSHIP_NATIVE_RENDER_PASSED: 4 variants");
         AirshipVisualProbe.Finish(errors == 0 ? null : new Exception("Unexpected Unity errors: " + errors));
     }
 }

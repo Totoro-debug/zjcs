@@ -30,7 +30,33 @@ def remap(value, mapping):
     return value
 
 
-def prepare_replacement(work, *, destination, receipt, stage_name, label):
+def previous_outputs(previous, source, receipts):
+    expected = dict(previous['outputs'])
+    inputs = {}
+    for receipt in receipts:
+        raw = receipt.read_bytes()
+        proof = json.loads(raw)
+        if proof.get('manifest') != source.version or proof.get('apk_sha256') != source.apk_sha256:
+            raise ValueError('Building dependency receipt belongs to another official source: ' + str(receipt))
+        used = False
+        for row in proof['outputs']:
+            name = row['path']
+            if name not in expected or row['sha256'] == expected[name]:
+                continue
+            if row.get('previous_sha256') != expected[name]:
+                raise ValueError('Building dependency receipt does not continue the installed output: ' + name)
+            if sha((ROOT / name).read_bytes()) != row['sha256']:
+                raise ValueError('Current building dependency changed: ' + name)
+            if row.get('meta_sha256') and sha((ROOT / (name + '.meta')).read_bytes()) != row['meta_sha256']:
+                raise ValueError('Current building dependency importer changed: ' + name)
+            expected[name] = row['sha256']
+            used = True
+        if used:
+            inputs[receipt.relative_to(ROOT).as_posix()] = sha(raw)
+    return expected, inputs
+
+
+def prepare_replacement(work, *, destination, receipt, stage_name, label, dependency_receipts=()):
     work = work.absolute()
     if work.parent != (ROOT / 'output/validation').resolve() or work.is_symlink() or work.is_junction():
         raise ValueError('Use an owned repository validation workspace')
@@ -45,7 +71,8 @@ def prepare_replacement(work, *, destination, receipt, stage_name, label):
     if sha(previous_raw) != staged['previous_receipt']['sha256']:
         raise ValueError('Installed building receipt changed after staging')
     previous = json.loads(previous_raw)
-    for relative, expected in previous['outputs'].items():
+    installed_outputs, dependency_inputs = previous_outputs(previous, source, dependency_receipts)
+    for relative, expected in installed_outputs.items():
         if sha((ROOT / relative).read_bytes()) != expected:
             raise ValueError('Preserve a changed building output: ' + relative)
     for relative, expected in staged['inputs'].items():
@@ -78,11 +105,12 @@ def prepare_replacement(work, *, destination, receipt, stage_name, label):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(raw)
         target = destination / relative
-        if target.exists() and target.read_bytes() != raw and sha(target.read_bytes()) != previous['outputs'].get(target.relative_to(ROOT).as_posix()):
+        if target.exists() and target.read_bytes() != raw and sha(target.read_bytes()) != installed_outputs.get(target.relative_to(ROOT).as_posix()):
             raise ValueError('Preserve an unowned building replacement: ' + relative)
         outputs[relative] = sha(raw)
     return dict(work=work, destination=destination, receipt=receipt, previous_raw=previous_raw,
-        previous=previous, staged=staged, mapped=mapped, mapping=mapping, outputs=outputs, label=label)
+        previous=previous, installed_outputs=installed_outputs, dependency_inputs=dependency_inputs,
+        staged=staged, mapped=mapped, mapping=mapping, outputs=outputs, label=label)
 
 
 def install_replacement(plan, *, generator):
@@ -90,10 +118,15 @@ def install_replacement(plan, *, generator):
     receipt = plan['receipt']
     if receipt.read_bytes() != plan['previous_raw']:
         raise ValueError('Installed building receipt changed before replacement')
+    dependency_inputs = plan.get('dependency_inputs', {})
+    for relative, expected in dependency_inputs.items():
+        if sha((ROOT / relative).read_bytes()) != expected:
+            raise ValueError('Building dependency receipt changed before replacement: ' + relative)
+    installed_outputs = plan.get('installed_outputs', previous['outputs'])
     snapshots = []
     # A hash receipt alone is not a backup. Complete and verify every byte copy
     # before install_staged_assets can write a runtime asset.
-    for relative, expected in {**previous['outputs'],
+    for relative, expected in {**installed_outputs,
             receipt.relative_to(ROOT).as_posix(): sha(plan['previous_raw'])}.items():
         path = ROOT / relative
         backup = work / 'previous-assets' / relative
@@ -105,9 +138,9 @@ def install_replacement(plan, *, generator):
             raise ValueError('Building rollback copy failed: ' + relative)
         snapshots.append(dict(path=relative, sha256=expected))
     installed = install_staged_assets(work, plan['mapped'], plan['outputs'], plan['destination'],
-        'native-' + plan['label'].lower() + '-building', previous_outputs=previous['outputs'])
+        'native-' + plan['label'].lower() + '-building', previous_outputs=installed_outputs)
     prefabs = remap(staged['prefabs'], plan['mapping'])
-    result = dict(manifest=staged['manifest'], inputs=staged['inputs'],
+    result = dict(manifest=staged['manifest'], inputs={**staged['inputs'], **dependency_inputs},
         selection=staged['selections'][prefabs[0]['name']], selections=staged['selections'],
         recovery=staged['recovery'], native_scripts=staged['native_scripts'],
         resources=remap(staged['resources'], plan['mapping']), audio=staged['audio'],
@@ -117,7 +150,7 @@ def install_replacement(plan, *, generator):
             guid_rewrites=plan['mapping'], generator_sha256=sha(generator.read_bytes()),
             shared_generator_sha256=sha(Path(__file__).read_bytes()),
             staged_generator_sha256=staged['generator_sha256']),
-        retained_previous_outputs={path: digest for path, digest in previous['outputs'].items() if path not in installed})
+        retained_previous_outputs={path: digest for path, digest in installed_outputs.items() if path not in installed})
     receipt.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', 'utf8', newline='\n')
     print('Installed selected building:', len(prefabs), 'skins;', len(installed), 'files', flush=True)
     return result

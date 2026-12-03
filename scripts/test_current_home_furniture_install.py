@@ -3,6 +3,7 @@ from pathlib import Path
 import shutil
 import tempfile
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import current_home_furniture_install as installer
@@ -64,6 +65,64 @@ class FurnitureRollbackTests(unittest.TestCase):
 
     def test_failed_backup_keeps_runtime_assets_and_receipt_untouched(self):
         self.run_plan(True)
+
+
+class FurnitureDependencyTests(unittest.TestCase):
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory(prefix='furniture-dependencies-', dir=validation_root())
+        self.addCleanup(self.directory.cleanup)
+        self.root = Path(self.directory.name)
+        self.root_patch = patch.object(installer, 'ROOT', self.root)
+        self.root_patch.start()
+        self.addCleanup(self.root_patch.stop)
+        self.path = 'unity/Assets/building/image.asset'
+        asset = self.root / self.path
+        asset.parent.mkdir(parents=True)
+        asset.write_bytes(b'current verified sprite')
+        Path(str(asset) + '.meta').write_bytes(b'stable importer')
+        self.previous = dict(outputs={self.path: installer.sha(b'historical sprite')})
+        self.source = SimpleNamespace(version='current', apk_sha256='apk')
+        self.row = dict(path=self.path, previous_sha256=self.previous['outputs'][self.path],
+            sha256=installer.sha(asset.read_bytes()), meta_sha256=installer.sha(b'stable importer'))
+        self.receipt = self.root / 'assets/reference/current-sprites.json'
+        self.receipt.parent.mkdir(parents=True)
+
+    def resolve(self, **identity):
+        self.receipt.write_text(json.dumps(dict(manifest='current', apk_sha256='apk',
+            outputs=[self.row], **identity)))
+        return installer.previous_outputs(self.previous, self.source, [self.receipt])
+
+    def test_accepts_exact_source_upgrade_and_keeps_its_receipt(self):
+        expected, inputs = self.resolve()
+        self.assertEqual(expected[self.path], self.row['sha256'])
+        self.assertEqual(inputs, {'assets/reference/current-sprites.json': installer.sha(self.receipt.read_bytes())})
+        self.assertEqual(self.previous['outputs'][self.path], installer.sha(b'historical sprite'))
+
+    def test_rejects_unrelated_previous_output(self):
+        self.row['previous_sha256'] = installer.sha(b'other building')
+        with self.assertRaisesRegex(ValueError, 'does not continue'):
+            self.resolve()
+
+    def test_rejects_modified_current_output(self):
+        (self.root / self.path).write_bytes(b'unsaved edits')
+        with self.assertRaisesRegex(ValueError, 'dependency changed'):
+            self.resolve()
+
+    def test_rejects_modified_current_importer(self):
+        (self.root / (self.path + '.meta')).write_bytes(b'changed identity')
+        with self.assertRaisesRegex(ValueError, 'importer changed'):
+            self.resolve()
+
+    def test_rejects_receipt_from_another_source(self):
+        self.source.version = 'different'
+        with self.assertRaisesRegex(ValueError, 'another official source'):
+            self.resolve()
+
+    def test_ignores_outputs_owned_by_another_building(self):
+        self.row['path'] = 'unity/Assets/other-building/image.asset'
+        expected, inputs = self.resolve()
+        self.assertEqual(expected, self.previous['outputs'])
+        self.assertFalse(inputs)
 
 
 if __name__ == '__main__':
