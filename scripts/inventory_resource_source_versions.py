@@ -99,14 +99,33 @@ def inventory(work):
             row['proofs'] = matching;covered.append(row)
         else:
             row['current_output_records'] = current.get(path,[]);remaining.append(row)
-    result = dict(manifest=version,head=head,generator_sha256=sha(Path(__file__).read_bytes()),
+    end_head = subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip()
+    changes = set(subprocess.check_output(['git','diff',head,end_head,'--name-only','-z'],cwd=ROOT).decode().split('\0'))-{''}
+    changes.update(set(subprocess.check_output(['git','diff','HEAD','--name-only','-z'],cwd=ROOT).decode().split('\0'))-{''})
+    changed_receipts = {p for p in changes if p.startswith('assets/reference/') and p.endswith('.json')}
+    # Other chats may commit unrelated work while the file hashes are read.
+    # Keep the stable selection; never retain coverage from a changed receipt
+    # or select a resource whose payload/importer changed during the snapshot.
+    def stable(rows):
+        kept = []
+        for row in rows:
+            origins = row['historical']+row.get('proofs',[])+row.get('current_output_records',[])
+            if row['path'] in changes or row['path']+'.meta' in changes or any(r['receipt'] in changed_receipts for r in origins):
+                row['reason'] = 'Resource, importer or source receipt changed during selection'
+                concurrent.append(row)
+            else:
+                kept.append(row)
+        return kept
+    covered, remaining, missing = stable(covered), stable(remaining), stable(missing)
+    result = dict(manifest=version,started_head=head,head=end_head,generator_sha256=sha(Path(__file__).read_bytes()),
         receipts=proofs,historical_resources=len(older),covered=covered,remaining=remaining,
         concurrent=concurrent,missing=missing,unversioned_records=unversioned,
         remaining_types=dict(Counter(Path(r['path']).suffix.lower() for r in remaining)),
+        changed_during_selection=sorted(changes),
         limits=['Historical recorded Unity outputs only; unrecorded assets require a separate provenance audit.',
                 'Matching current outputs prove file identity, not successful runtime validation for a changed format.',
-                'Dirty receipts, dirty resources and assets no longer tracked are excluded from replacement selection.'])
-    assert subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip()==head, 'HEAD advanced; rerun selection'
+                'Dirty receipts, dirty resources and assets no longer tracked are excluded from replacement selection.',
+                'New receipts committed during selection are not added to this captured set; rerun before a completion audit.'])
     work.mkdir(parents=True,exist_ok=True)
     (work/'resource-source-selection.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n','utf-8')
     print('Historical:',len(older),'current:',len(covered),'remaining:',len(remaining),'concurrent:',len(concurrent),'missing:',len(missing),flush=True)
