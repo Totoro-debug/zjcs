@@ -73,6 +73,18 @@ namespace Zjcs.Editor.Progression
                 Require(OfficialMainlineMapRuntime.ResolveHomeReturnMap(session.Save) == 12,
                     "Route home to the highest unlocked map whose runtime entry is ready");
                 session.Save.Player.UnlockedMapClassIds.Remove(12);
+                foreach (int mapId in new[] { 12, 13, 15 })
+                {
+                    var profile = OfficialMainlineMapProfile.Get(mapId);
+                    Require(profile.GetEntryLockMessage(session.Save) != null && !profile.CanReturnFromHome(session.Save),
+                        "A locked progression map must be unavailable through both entry paths: " + mapId);
+                    session.Save.Player.UnlockedMapClassIds.Add(mapId);
+                    Require(profile.GetEntryLockMessage(session.Save) == null && profile.CanReturnFromHome(session.Save),
+                        "A recorded progression unlock must open both entry paths: " + mapId);
+                    session.Save.Player.UnlockedMapClassIds.Remove(mapId);
+                }
+                Require(dragonProfile.GetEntryLockMessage(session.Save) == null && !dragonProfile.CanReturnFromHome(session.Save),
+                    "Map14's explicit entry is available before its unlock is recorded for home return");
                 Require(session.InitializeMap(10, new[] { 0, 1, 2, 3, 4 }).IsApplied,
                     "Initialize the five official Map10 regions");
                 string activationSlot = slots.CreateSlot();
@@ -198,8 +210,14 @@ namespace Zjcs.Editor.Progression
                     "Skip the 14-day delay above Silver while retaining the 300-second minimum");
                 Require(OfficialMainlineMapRuntime.ResolveHomeReturnMap(session.Save) == 10,
                     "Keep Map11 closed until Map10 task 1040 is claimed");
+                var forestProfile = OfficialMainlineMapProfile.Get(11);
+                session.Save.Player.UnlockedMapClassIds.Add(11);
+                Require(forestProfile.GetEntryLockMessage(session.Save) != null && !forestProfile.CanReturnFromHome(session.Save),
+                    "A standalone map unlock flag cannot substitute for the claimed Map11 task");
+                session.Save.Player.UnlockedMapClassIds.Remove(11);
                 session.Save.Tasks.ClaimedMainlineTaskIds.Add(1040);
-                Require(OfficialMainlineMapRuntime.ResolveHomeReturnMap(session.Save) == 11,
+                Require(OfficialMainlineMapRuntime.ResolveHomeReturnMap(session.Save) == 11
+                    && forestProfile.GetEntryLockMessage(session.Save) == null,
                     "Open Map11 after Map10 task 1040 is claimed");
                 session.Save.Tasks.ClaimedMainlineTaskIds.Remove(1040);
 

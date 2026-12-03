@@ -133,21 +133,10 @@ namespace Zjcs.Presentation.World
         {
             if (save == null) throw new ArgumentNullException(nameof(save));
             for (int mapClassId = 15; mapClassId >= 11; mapClassId--)
-            {
-                OfficialMainlineMapProfile profile = OfficialMainlineMapProfile.Get(mapClassId);
-                if (!profile.IsRuntimeEntryReady) continue;
-                if (mapClassId == 11)
-                {
-                    if (HasClaimedMap11Unlock(save)) return 11;
-                    continue;
-                }
-                if (save.Player?.UnlockedMapClassIds?.Contains(mapClassId) == true) return mapClassId;
-            }
+                if (OfficialMainlineMapProfile.Get(mapClassId).CanReturnFromHome(save))
+                    return mapClassId;
             return 10;
         }
-
-        private static bool HasClaimedMap11Unlock(OfflineMainlineSave save) =>
-            save?.Tasks?.ClaimedMainlineTaskIds?.Contains(1040) == true;
 
         public void Begin(string selectedSlotId, string savesRoot, Transform targetUiParent,
             GameObject characterModel, string displayName, Action onClose)
@@ -392,14 +381,8 @@ namespace Zjcs.Presentation.World
             ProgressionResult preparation = progressionSave.RefreshMap15Preparation();
             if (preparation.Status == ProgressionResultStatus.InvalidState)
                 throw new InvalidOperationException(preparation.Message);
-            if (mapClassId == 11 && !HasClaimedMap11Unlock(progressionSave.Save))
-                throw new InvalidOperationException("完成并领取 Map10 主线任务 1040 后才能进入森之国。");
-            if (mapClassId == 12 && progressionSave.Save.Player.UnlockedMapClassIds?.Contains(12) != true)
-                throw new InvalidOperationException("激活森之国方尖碑后才能进入山之国。");
-            if (mapClassId == 13 && progressionSave.Save.Player.UnlockedMapClassIds?.Contains(13) != true)
-                throw new InvalidOperationException("完成山之国方尖碑后才能进入泽之国。");
-            if (mapClassId == 15 && progressionSave.Save.Player.UnlockedMapClassIds?.Contains(15) != true)
-                throw new InvalidOperationException("通天塔入口尚未解锁，请先在入口处发起 14 天准备倒计时。");
+            string lockedEntry = MapProfile.GetEntryLockMessage(progressionSave.Save);
+            if (lockedEntry != null) throw new InvalidOperationException(lockedEntry);
             if (!progressionSave.Save.Player.CharacterCreated || progressionSave.Save.Player.InitialWeaponType == 0)
                 throw new InvalidOperationException("Finish character creation and weapon selection before entering Map" + mapClassId + ".");
             OfficialCharacterAssetCatalog characterAssets = OfficialCharacterAssetCatalog.LoadDefault();

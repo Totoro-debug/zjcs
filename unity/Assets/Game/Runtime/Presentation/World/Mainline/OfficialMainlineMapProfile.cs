@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using Zjcs.Offline.Progression;
 
 namespace Zjcs.Presentation.World
 {
@@ -17,19 +18,21 @@ namespace Zjcs.Presentation.World
                 [11] = new OfficialMainlineMapProfile(11, 130, 44, "Map11/UI/",
                     new[] { 1205, 1206, 1207, 1208, 4003, 4065, 4066, 4445 }, true, 73, defaultEntryPlacementId: 101,
                     visibilityResource: "World/Mainline/Visibility/Map11/visibility",
-                    bodiesResource: "World/Mainline/Visibility/Map11/bodies", fogResource: "World/Mainline/Fog/Map11", localChannelCount: 1),
+                    bodiesResource: "World/Mainline/Visibility/Map11/bodies", fogResource: "World/Mainline/Fog/Map11", localChannelCount: 1,
+                    unlockTaskId: 1040, lockedEntryMessage: "完成并领取 Map10 主线任务 1040 后才能进入森之国。"),
                 [12] = new OfficialMainlineMapProfile(12, 155, 49, "Map12/UI/",
                     new[] { 1211, 1212, 1213, 1218, 1219, 1221, 1222, 1223, 4108, 4110, 4113 }, true, 98, 99,
                     defaultEntryPlacementId: 101,
                     visibilityResource: "World/Mainline/Visibility/Map12/visibility",
                     bodiesResource: "World/Mainline/Visibility/Map12/bodies", fogResource: "World/Mainline/Fog/Map12",
-                    interactionResource: "Map12/interactions", interactionManifest: "884_156692", localChannelCount: 1),
+                    interactionResource: "Map12/interactions", interactionManifest: "884_156692", localChannelCount: 1,
+                    lockedEntryMessage: "激活森之国方尖碑后才能进入山之国。"),
                 [13] = new OfficialMainlineMapProfile(13, 158, 74, "Map13/UI/",
                     new[] { 1224, 1225, 1226, 1227, 1228, 1229, 1230, 1231, 4139, 4153, 4157, 4160, 4163 }, true, regionCount: 106, defaultEntryPlacementId: 11001,
                     visibilityResource: "Map13/grid-visibility", bodiesResource: "Map13/grid-entities",
                     fogResource: "World/Mainline/Fog/Map13",
                     interactionResource: "Map13/interactions", interactionManifest: "884_156692", localChannelCount: 1,
-                    storyDataManifest: "871_156598"),
+                    storyDataManifest: "871_156598", lockedEntryMessage: "完成山之国方尖碑后才能进入泽之国。"),
                 [14] = new OfficialMainlineMapProfile(14, 217, 85, "Map14/UI/",
                     new[] { 1255, 1256, 1257, 1258, 1259, 1260, 1261, 1262, 4209, 4210, 4211, 4212, 4213, 4228, 4229, 4236 },
                     true, 0, 111, 101,
@@ -46,7 +49,8 @@ namespace Zjcs.Presentation.World
                     bodiesResource: "World/Mainline/Visibility/Map15/bodies", requiresMiniMapPrefab: false,
                     playerViewResource: "Map15/BaseGround/player-view", nativeGroundLabelResource: "Map15/Native/region-label-data",
                     nativeGroundPrefabResource: "Map15/Native/current-ground", localChannelCount: 1,
-                    storyDataManifest: "871_156598"), // Original root has no cloud; MiniMapPath is empty.
+                    storyDataManifest: "871_156598",
+                    lockedEntryMessage: "通天塔入口尚未解锁，请先在入口处发起 14 天准备倒计时。"), // Original root has no cloud; MiniMapPath is empty.
                 [16] = new OfficialMainlineMapProfile(16, 70, 6, null,
                     Array.Empty<int>(), false, regionCount: 43, defaultEntryPlacementId: 101,
                     visibilityResource: "World/Mainline/Visibility/Map16/visibility",
@@ -82,6 +86,8 @@ namespace Zjcs.Presentation.World
         public string BattleDataManifest { get; }
         public string StoryDataManifest { get; }
         public MainlineMapFeatures Capabilities { get; }
+        private readonly int unlockTaskId;
+        private readonly string lockedEntryMessage;
 
         private OfficialMainlineMapProfile(int id, int stages, int stories, string nativeUiRoot, int[] conditions,
             bool runtimeEntryReady, int regionShadowCount = 0, int regionCount = 0, int defaultEntryPlacementId = 0,
@@ -90,7 +96,8 @@ namespace Zjcs.Presentation.World
             bool requiresMiniMapPrefab = true, string playerViewResource = null, string nativeGroundLabelResource = null,
             string nativeGroundPrefabResource = null, int localChannelCount = 1,
             string entityPrefabCatalogResource = null, string entityPrefabManifest = null,
-            string battleDataManifest = "854_156383", string storyDataManifest = null)
+            string battleDataManifest = "854_156383", string storyDataManifest = null,
+            int unlockTaskId = 0, string lockedEntryMessage = null)
         {
             MapClassId = id;
             StageCount = stages;
@@ -98,6 +105,8 @@ namespace Zjcs.Presentation.World
             NativeUiRoot = nativeUiRoot;
             RegionShadowCount = regionShadowCount;
             IsRuntimeEntryReady = runtimeEntryReady;
+            this.unlockTaskId = unlockTaskId;
+            this.lockedEntryMessage = lockedEntryMessage;
             RegionCount = regionCount;
             DefaultEntryPlacementId = defaultEntryPlacementId;
             RequiredAccessConditions = Array.AsReadOnly(conditions);
@@ -129,6 +138,19 @@ namespace Zjcs.Presentation.World
         }
 
         public string Resource(string path) => "Map" + MapClassId + "/" + path;
+
+        public bool CanReturnFromHome(OfflineMainlineSave save) =>
+            IsRuntimeEntryReady && HasProgressionUnlock(save);
+
+        public string GetEntryLockMessage(OfflineMainlineSave save)
+        {
+            if (lockedEntryMessage == null || HasProgressionUnlock(save)) return null;
+            return lockedEntryMessage;
+        }
+
+        private bool HasProgressionUnlock(OfflineMainlineSave save) => unlockTaskId > 0
+            ? save?.Tasks?.ClaimedMainlineTaskIds?.Contains(unlockTaskId) == true
+            : save?.Player?.UnlockedMapClassIds?.Contains(MapClassId) == true;
 
         public string NativeUi(string path) => HasNativeUi ? NativeUiRoot + path
             : throw new InvalidOperationException("Native world UI has not been migrated for Map" + MapClassId);
