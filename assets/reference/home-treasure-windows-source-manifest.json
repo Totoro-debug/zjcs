@@ -1,6 +1,10 @@
 {
   "manifest": "911_156995",
   "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/ScreenBlurPass.cs": "bdaf823e1871d04fa12568325799aee686b9ef8e3bb8b15fcaf8e71c16d1bf16",
+    ".tools/source-packages/current/official-code/managed/decoded/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09",
     "assets/reference/treasure-window-native-source-manifest.json": "e01a25ca8095e2acde5f1fcde079c89672d7e6254809a2714fdbcf0eee6d0089",
     "assets/reference/treasure-detail-native-source-manifest.json": "0990c3357f886930fcf9fb25c365de2be1b8fb2b5815718fe4ace0c83fdf8079",
     "assets/reference/treasure-piece-native-source-manifest.json": "22143edaf81e8e84a2bdba619ee27fb5f2836cc069a8c6c79e30de1c4446cefe",
@@ -13,17 +17,36 @@
     "assets/reference/treasure-task-queries-source-manifest.json": "b548e4b2250379ac3463980369241d9301b3c6817a18c14fc69565871977d6d7",
     "assets/reference/treasure-task-progress-source-manifest.json": "75d77972590aa9276b594cefb00de9614a3c658d98adb48d98d2b4d51a7a3069",
     "assets/reference/home-treasure-source-runtime-source-manifest.json": "66c2a13cd6339822292b76c9be27a7d4dde285dd354e8c10ada1a49acfaa41cc",
-    "assets/reference/property-tooltip-runtime-source-manifest.json": "d3179b20d02442d7e314e4bc784865601abecca25556f3c53d1b940462ca4e87",
-    "scripts/record_home_treasure_windows.py": "78e6474922ecadc6d15477d0a6ab0348cf022c47752b4d6e0bda6b4730f02f9e",
-    "scripts/test_treasure_detail_native.ps1": "28813e34a189b22d3fffc57ab189722086f01f79f9d0ebfb38fe75d56dd876d8",
+    "assets/reference/property-tooltip-runtime-source-manifest.json": "550b47129671ab7c6489f4a5338fce735eb0349058a3c293c01dd1527f0c95d5",
+    "assets/reference/workbench-item-details-source-manifest.json": "cefb1cc4022c145750bf728d771f6cabc835c9efca12e7886cfb6b5d10950801",
+    "assets/reference/home-income-item-details-source-manifest.json": "0727d8c5937fcf90f93c02680c7c2ea14ed725f1e4eb58ab53f4209a11c84f17",
+    "assets/reference/pet-item-detail-native-source-manifest.json": "471512e909606d629ef14c6dc846adb5a4b9812efe284e8579c76263a2e5d502",
+    "assets/reference/home-income-item-detail-images-source-manifest.json": "dd472f14bce670d2fe9ad34b9e10122fde0d19fbb8bf68e3fda2ca01dc2cdde9",
+    "assets/reference/home-rules-current-source-manifest.json": "e9dfac0a10bec4344642b7b1a8f782ec4f73f34e7abb90d6951c9a02605fd06e",
+    "scripts/record_home_treasure_windows.py": "caa56eaf9e8d1a37a0cfa5a9a7e29a48965caff1015cfad7bc6096d74637f396",
+    "scripts/test_treasure_detail_native.ps1": "91a5a52ef92e124008af1e3e640d2548fcef09237ad3f70bbdd1f9fab0e4eeae",
     "scripts/fixtures/home_treasure_workbench_validation.cs": "20191f94d14bbcc669ecdf270cf5ec86f80632a6b1b61ca325330639432a4784",
-    "scripts/fixtures/treasure_detail_native_validation.cs": "964b8a206e70f9da0ff3bead172858eab5a8614a25c2c76ed55d9860953186f5",
-    "docs/city-and-home/buildings/workbench.md": "b09a747af4afcc29fcdeae00a3ab8fcad78e7d3881f4e31554b1dea3b39e3cfd",
-    "docs/city-and-home/functions/relics.md": "8684358a25d9a7a19b0e7648169b99d3d28a94017c10f5f51763637cab78c60d"
+    "scripts/fixtures/home_ordinary_item_detail_validation.cs": "1d1b74297f348433f7b457d4c3b87c9e9d04a4281dd0e876752b41c4b5bcd3c8",
+    "docs/city-and-home/functions/relics/materials-and-gifts.md": "93a885280c56729cf415ceb09a4abbee675a6adcb740f781c1481990d5f8a940",
+    "unity/Assets/Official/Partners/UI/FriendshipWindow/PartnerScreenBlur.shader": "1cb92fe6366d91c40849d245005f315762b363267dc3cc19bfd0b2bb9fc154ea",
+    "unity/Assets/Game/Runtime/Presentation/World/Shaders/ScreenBlur.shader": "0fb146f3a90afb66bc949e615388a2f3fbfd1cb442e3d0ce02929b3613b79909",
+    "scripts/fixtures/treasure_detail_native_validation.cs": "4210c9973532bf9e9e3c04bf58ba84ca6fffdd166b8672fc43a4e38f7e089295",
+    "docs/city-and-home/buildings/workbench.md": "c21d66ae86e1dc3ebefd1b4061cf97c6e09449b1089c629d094066293811681b",
+    "docs/city-and-home/functions/relics.md": "f9940cdebc817bc5b6765b7b50781d6d4299deece7ce2acaf908d2dc76054a07"
   },
   "outputs": {
-    "unity/Assets/Game/Runtime/Presentation/Home/HomeHudView.NativeTreasure.cs": "78b1b2fd677ee459aa827d513a6d301bbeea47c90b487b3aa4f34de1fb9982a0",
+    "unity/Assets/Game/Runtime/Presentation/Home/HomeHudView.NativeTreasure.cs": "59699a42d565bcb9376eda2344db063605ca792f4a97c392e7a4700a1da33be0",
     "unity/Assets/Game/Runtime/Presentation/Home/HomeHudView.NativeTreasure.cs.meta": "46f88ca584cf9145a5ce8901ac798ea048608d5d9569caae76cf92e23e85ce5c",
+    "unity/Assets/Game/Runtime/Official/WorldUI/WorldWindowBlurMask.cs": "7f966b02f9ae0f6a991f7fce86d1a8dffe495f8fca6eb1f0bc6f36cb75ba84aa",
+    "unity/Assets/Game/Runtime/Presentation/Home/PartnerWindowBlurCapture.cs": "9ddc9141ae668550845508e4bbbe6ae551fdeb64ccaf004946cec7d20de6d71c",
+    "unity/Assets/Game/Runtime/Presentation/World/OfficialDungeonPopupMask.cs": "ef12d00e9903936aa1a6b4064594b7d8c9e2174a9a9262463630ac20cc45b1fc",
+    "unity/Assets/Game/Runtime/Presentation/Home/OfflineNativeItemDetails.cs": "27e6bd4308f97deffca5b339d618d28b646537326773a56008afac1521e4c55f",
+    "unity/Assets/Game/Runtime/Presentation/Home/OfflineNativeItemDetails.cs.meta": "8c4700e07d6d64727dcf983bc646128e75c6b065465301200bfa428260c3d675",
+    "unity/Assets/Game/Runtime/Presentation/Home/OfflineNativeItemDetailWindows.cs": "17e0b881ca7ec7b1d4064c28c77d01390dfaa0669c2e987f85ffdee2b73bbbe5",
+    "unity/Assets/Game/Runtime/Presentation/Home/OfflineNativeItemDetailWindows.cs.meta": "9ebe8b6bfae5c465cf619e426066cd6e266abc2f23c036b837cad6bd56944588",
+    "unity/Assets/Game/Runtime/Presentation/Home/OfflineHomeIncomeItemDetails.cs": "28fb048536bd39ee4fb87969607ab17ed6ef2ec094017afe65f91f17e81a1d2c",
+    "unity/Assets/Game/Runtime/Presentation/Home/HomeHudView.NativePlayer.cs": "98fa59bcdc44e60363726ce9f9380dfd236343c56ba7736d7af4dbdccc0dcf12",
+    "unity/Assets/Game/Runtime/Offline/HomePlayerHealthUI/OfflineHomePlayerHealthConfiguration.cs": "123bf0ba01521cb7ab25312c934fd5a4034b2719d96ac267163f8408f1b3a465",
     "unity/Assets/Game/Runtime/Presentation/Home/HomeFeatureRuntime.cs": "965e7db32abaca339020536e60ab27a5a865ffceb3817e5c9f79fc8bdb4f0a5f",
     "unity/Assets/Game/Runtime/Presentation/Home/HomeFeatureRuntime.TreasureSources.cs": "f34db51dc5b46ff38c8ce51e01d0aff9b2e53f88107cc8e2a153a51970a5636a",
     "unity/Assets/Game/Runtime/Presentation/Home/HomeHudView.cs": "aefa943575fa76bd48279657ea207ab1b30602e6cc4e077b1b5076ff49bcf3a0",
@@ -36,12 +59,15 @@
     "unity/Assets/Game/Runtime/Offline/TreasureUI/OfflineTreasureWindowView.cs": "e786c7fe4cb715534b59ade63034ba510aa66c7ffbaeca1d40e619aed1f1b858",
     "unity/Assets/Game/Runtime/Offline/TreasureUI/OfflineTreasureWindowGroup.cs": "ccab99fc8f4b8db6feec4f1d3e7deab733ecf366b7ed02b31d5012198d7dea27"
   },
-  "scope": "Formal city workbench entry and shared native collection/detail/fragment/cultivation window ownership. Generic material/reward details, remaining source destinations, continuous unlock validation and Windows Player validation remain incomplete.",
+  "scope": "Formal city workbench entry and shared native collection/detail/fragment/cultivation window ownership. Shared ordinary detail binding and verified source-free material/reward dialogs. Ordinary items with sources, remaining source destinations, continuous unlock validation and Windows Player validation remain incomplete.",
   "adaptations": [
     "Use the city profile, existing cultivation/slot transactions, lifetime task queries, actual red-dot graphs and popup host.",
     "Extend the existing localization owner with verified native window words; do not replace the application language service.",
     "Keep shared icon pools, attachments and services alive until the original collection and every nested family window finish releasing.",
     "Allow an explicit window sound owner without replacing the application sound host; synchronize visible windows from committed state.",
-    "Forward source limits through the real message owner; unsupported destination windows remain explicitly unfinished."
+    "Forward source limits through the real message owner; unsupported destination windows remain explicitly unfinished.",
+    "Require an owner for every ordinary source row; do not erase pending sources to open a dialog.",
+    "Wait for overlay frame capture before showing the original popup and blur mask; supply the original Blitter identity UV scale/bias to the shared blur shader.",
+    "Extend historical health-HUD item classification with verified current item types for previously unknown IDs."
   ]
 }

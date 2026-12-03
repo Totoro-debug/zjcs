@@ -161,6 +161,7 @@ namespace Zjcs.Presentation.Home
             private readonly OfflineHomeStatusConfiguration statusRules;
             private readonly OfflineHomeNoBlessConfiguration noBless;
             private readonly OfflinePartnerLocalizationService language;
+            private readonly Dictionary<int, int> currentItemTypes;
             // This owner belongs only to the home scene. Map scenes have their
             // own live map collections; saved map progress is never used here.
             private readonly int[] homeMaps = Array.Empty<int>();
@@ -173,6 +174,8 @@ namespace Zjcs.Presentation.Home
                 statusRules = OfflineHomeStatusConfiguration.LoadDefault();
                 noBless = OfflineHomeNoBlessConfiguration.LoadDefault();
                 Health = OfflineHomePlayerHealthConfiguration.LoadDefault();
+                currentItemTypes = Zjcs.Offline.HomeUI.OfficialCurrentHomeRuleAssetCatalog.LoadDefault().Rows("item")
+                    .ToDictionary(row => Convert.ToInt32(row["ClassId"]), row => Convert.ToInt32(row["ItemType"]));
                 language = new OfflinePartnerLocalizationService(assets.localizedTexts,
                     OfficialHomePlayerInfoAssetCatalog.LoadDefault().LocalizedTexts);
                 worldRank = view.host.Profile.Save.Player.CharacterProperties.TreasurePlaneRank;
@@ -201,7 +204,8 @@ namespace Zjcs.Presentation.Home
             public float PlayerHpRedDotThreshold => Health.playerHpRedDotThreshold;
             public IHomePanelResourceLoader Resources => this;
             public DateTime GetDateTime() => DateTime.UtcNow;
-            public HomePanelItemInfo GetItemInfo(int id) => Health.GetItemInfo(id);
+            public HomePanelItemInfo GetItemInfo(int id) => Health.GetItemInfo(id,
+                currentItemTypes.TryGetValue(id, out int type) ? type : (int?)null);
             public HomePanelEntryInfo GetEntry(int id) => statusRules.Entries.TryGetValue(id, out var row)
                 ? new HomePanelEntryInfo { Icon = (string)row["Icon"], Bg = (string)row["Bg"] } : null;
             public string GetSeasonLevelUnEffectDesc(int rank) => TextFormatted("ui_blessing_player_level_tip_2", GetSeasonNameByRank(rank));

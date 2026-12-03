@@ -11,6 +11,12 @@ namespace Zjcs.Official.WorldUI
         void TakeAShot(RenderTexture target);
         void ReleaseRenderTexture(RenderTexture target);
     }
+    // Overlay canvases finish their screenshot at frame end. Their local port
+    // must acknowledge completion before the original popup and mask activate.
+    public interface IWorldWindowFrameCapture
+    {
+        IEnumerator TakeAShotAsync(RenderTexture target);
+    }
 
     // Original WindowBlurMask. The Windows host supplies the frame capture service.
     public sealed class WorldWindowBlurMask : WorldWindowMask
@@ -31,8 +37,12 @@ namespace Zjcs.Official.WorldUI
             }
             if (!reopenWindowInTop)
             {
-                BlurManager.TakeAShot(value);
-                yield return null;
+                if (BlurManager is IWorldWindowFrameCapture asynchronous)
+                    yield return asynchronous.TakeAShotAsync(value);
+                else {
+                    BlurManager.TakeAShot(value);
+                    yield return null;
+                }
             }
             else Graphics.Blit(mImage.texture, value);
         }

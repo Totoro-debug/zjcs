@@ -60,6 +60,8 @@ namespace Zjcs.Presentation.Home
             readonly OfflineProfessionSoundHost sound;
             readonly OfflineTreasureWindowView collection;
             readonly OfflineTreasureWindowGroup family;
+            readonly OfflineNativeItemDetailWindows itemWindows;
+            readonly OfflineNativeItemDetails itemDetails;
             readonly OfflineTreasureWindowContext context;
             readonly OfflineTreasureItemSourceBindings sources;
             readonly Dictionary<string, string> words;
@@ -121,6 +123,11 @@ namespace Zjcs.Presentation.Home
                     collection.Released += TryRelease;
                     family = new OfflineTreasureWindowGroup(home, ui.nativeCurrencyWindows, Detail, Promote);
                     family.Changed += TryRelease;
+                    itemWindows = new OfflineNativeItemDetailWindows(ui.nativeCurrencyWindows);
+                    itemWindows.Changed += TryRelease;
+                    itemDetails = new OfflineNativeItemDetails("Treasure/workbench-item-details",
+                        Items(itemWindows.Instantiate, ReadItem), images, itemWindows.Instantiate,
+                        ui.nativeCurrencyWindows.Close, Text);
                     var items = Items((prefab, parent) => collection.Instantiate(prefab, parent), ReadItem);
                     var rewards = Items((prefab, parent) => collection.Instantiate(prefab, parent), rewardAssets.Item);
                     rewardPool = new OfflineHomeTaskRewardIcons(ui.canvas.transform, rewards, ui.nativeCurrencyFonts,
@@ -173,7 +180,9 @@ namespace Zjcs.Presentation.Home
             void Error(int code) => Message(Text(code.ToString()));
             void Failed(ProgressionResult result) => Message(result.Message);
             void CultivationFailed(TreasureCultivationResult result) => Message(result.Message);
-            IProfessionItemInfo ReadItem(int id) => (IProfessionItemInfo)config.GetItem(id) ?? home.PartnerGiftBindings.GetItemInfo(id);
+            IProfessionItemInfo ReadItem(int id) => (IProfessionItemInfo)config.GetItem(id)
+                ?? (itemDetails != null && itemDetails.ItemIds.Contains(id) ? itemDetails.Detail(id).Info
+                    : home.PartnerGiftBindings.GetItemInfo(id));
             void Bind(GameObject root)
             {
                 home.PartnerTipDots.BindNativeTree(root); home.BindHomeTipNativeTree(root);
@@ -183,8 +192,8 @@ namespace Zjcs.Presentation.Home
             OfflineSceneItemIconContext Items(Func<GameObject, Transform, GameObject> instantiate, Func<int, IProfessionItemInfo> read)
                 => new OfflineSceneItemIconContext(home.PartnerGiftBindings, rewardAssets.IconConfig, icons, read,
                     (prefab, parent, flags) => instantiate(prefab, parent),
-                    (item, owner, required, ready) => PopupItem(item.Info, required, ready),
-                    (item, owner, required, ready) => PopupItem(item, required, ready)) {
+                    (item, owner, required, ready) => PopupItem(item.Info, owner, required, ready),
+                    (item, owner, required, ready) => PopupItem(item, owner, required, ready)) {
                         ItemNameKey = id => "item_" + id + "_name",
                         Gray = ((IPartnerTreasureIconServices)ui).SetUIGray,
                         SourceData = id => sourceCatalog.ItemIds.Contains(id)
@@ -197,11 +206,12 @@ namespace Zjcs.Presentation.Home
                 public ItemSourceType SourceType => (ItemSourceType)(int)entry.Type;
                 public int ItemId => entry.ItemId;
             }
-            void PopupItem(IProfessionItemInfo item, long required, Action<GameObject> ready)
+            void PopupItem(IProfessionItemInfo item, IWindowOperator owner, long required, Action<GameObject> ready)
             {
                 var definition = config.GetItem(item.ClassId);
                 if (definition?.ItemType == 306) family.OpenPiece(item.ClassId, false, required, ready);
                 else if (definition?.ItemType == 305) family.OpenDetail(item.ClassId, initialized: ready);
+                else if (itemWindows.TryOpen(itemDetails, item.ClassId, owner, required, ready)) { }
                 else Message("暂无法查看该物品详情");
             }
             OfflineTreasureDetailWindowContext Detail(OfflineTreasureDetailWindowView view)
@@ -265,24 +275,25 @@ namespace Zjcs.Presentation.Home
                 icons.Synchronize(); giftTips.Synchronize();
                 if (!collection.Content) collection.Open(context);
             }
-            public void Close() { collection.Close(); family.CloseAll(); }
+            public void Close() { collection.Close(); family.CloseAll(); itemWindows.CloseAll(); }
             public void Tick()
             {
-                if (disposing || (!collection.Content && family.Count == 0) || Time.unscaledTime < nextSync) return;
+                if (disposing || (!collection.Content && family.Count == 0 && itemWindows.Count == 0) || Time.unscaledTime < nextSync) return;
                 nextSync = Time.unscaledTime + .2f;
                 icons.Synchronize(); giftTips.Synchronize();
             }
             public bool CanShare => false;
             public bool IsLocalItem(IProfessionItemData item) => item != null && ReferenceEquals(icons.GetItemById(item.Id), item);
             public void ShareItem(IProfessionItemData item, int snapshotType) => throw new NotSupportedException("World chat is disabled by the offline policy.");
-            public void Dispose() { if (disposing) return; disposing = true; collection?.Close(); family?.Dispose(); TryRelease(); }
+            public void Dispose() { if (disposing) return; disposing = true; collection?.Close(); family?.Dispose(); itemWindows?.Dispose(); TryRelease(); }
             void TryRelease()
             {
-                if (!disposing || released || (collection && collection.Content) || (family?.Count ?? 0) != 0) return;
+                if (!disposing || released || (collection && collection.Content) || (family?.Count ?? 0) != 0 || (itemWindows?.Count ?? 0) != 0) return;
                 released = true;
                 if (ReferenceEquals(ItemFilterListText.Formatter, formatter)) ItemFilterListText.Formatter = previousFormatter;
                 if (collection) collection.Released -= TryRelease;
                 if (family != null) family.Changed -= TryRelease;
+                if (itemWindows != null) itemWindows.Changed -= TryRelease;
                 giftTips?.Dispose(); slotServices?.Dispose(); lists?.Dispose(); pieces?.Dispose(); pieceDialogs?.Dispose();
                 rewardPool?.Dispose(); iconFactory?.Dispose(); attachments?.Dispose(); icons?.Dispose();
                 Object.Destroy(collection); Object.Destroy(sound); Object.Destroy(imageCatalog);

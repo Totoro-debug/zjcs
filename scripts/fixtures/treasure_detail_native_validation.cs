@@ -44,6 +44,10 @@ public static partial class TreasureDetailNativeValidation
     {
         private IEnumerator Start()
         {
+            // Play-mode layout restoration happens after the launcher's initial
+            // sizing. Select the existing Game tab again without OS activation.
+            typeof(Zjcs.Editor.Home.HomeAcceptanceLauncher).GetMethod("ConfigurePortraitGameView",BindingFlags.Static|BindingFlags.NonPublic)
+                .Invoke(null,new object[]{675,1463});
             var stack=new Stack<IEnumerator>();stack.Push(Steps());
             while(stack.Count>0){var steps=stack.Peek();bool next;try{next=steps.MoveNext();}catch(Exception error){Finish(error);yield break;}
                 if(!next){stack.Pop();continue;}if(steps.Current is IEnumerator nested)stack.Push(nested);else yield return steps.Current;}
@@ -112,6 +116,11 @@ public static partial class TreasureDetailNativeValidation
     }
     private static IEnumerator Capture(string name)
     {
+        // Play-mode layout restoration can select another dock tab. Reuse the
+        // existing no-focus display helper before waiting for an actual frame.
+        typeof(Zjcs.Editor.Home.HomeAcceptanceLauncher).GetMethod("ConfigurePortraitGameView",BindingFlags.Static|BindingFlags.NonPublic)
+            .Invoke(null,new object[]{675,1463});
+        EditorApplication.QueuePlayerLoopUpdate();
         yield return new WaitForEndOfFrame();var texture=new Texture2D(Screen.width,Screen.height,TextureFormat.RGBA32,false);
         texture.ReadPixels(new Rect(0,0,Screen.width,Screen.height),0,0);texture.Apply();
         Require(texture.GetRawTextureData().Where((v,i)=>i%4<3).Distinct().Count()>32,"Actual full original window renders with the source main city.");
@@ -160,6 +169,9 @@ public static partial class TreasureDetailNativeValidation
         home=HomeFeatureRuntime.BeginWithNativePointer(slot,saveRoot,null,new Pointer());home.TutorialAutoStartEnabled=false;
         for(int i=0;i<12;i++)yield return null;
         profile=home.Profile;
+        if(Environment.GetEnvironmentVariable("ZJCS_HOME_ORDINARY_DETAILS")=="1") {
+            yield return CheckOrdinaryItemDetails(profiles,slot);yield break;
+        }
         if(Environment.GetEnvironmentVariable("ZJCS_HOME_PROPERTY_TOOLTIPS")=="1") {
             yield return CheckPropertyTooltips(profiles,slot,ordinary);yield break;
         }

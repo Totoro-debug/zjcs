@@ -163,6 +163,9 @@ namespace Zjcs.Presentation.World
             {
                 material.SetVector("_BlurDir", direction);
                 material.SetVector("_GlobalMipBias", Vector2.zero);
+                // BlitCameraTexture supplies this to the original procedural
+                // shader; Graphics.Blit only sets its legacy _MainTex values.
+                material.SetVector("_BlitScaleBias", new Vector4(1, 1, 0, 0));
                 material.SetTexture("_BlitTexture", from);
                 material.SetVector("_BlitTexture_TexelSize", new Vector4(1f / from.width, 1f / from.height, from.width, from.height));
                 Graphics.Blit(from, to, material, 0);

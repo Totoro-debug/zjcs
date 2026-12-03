@@ -9,7 +9,7 @@ namespace Zjcs.Presentation.Home
 {
     // Windows overlay-canvas capture for the original BlurManager service port.
     // Resolution, shader expressions and down/up pass order remain official.
-    public sealed class PartnerWindowBlurCapture : MonoBehaviour, IWorldWindowBlurManager
+    public sealed class PartnerWindowBlurCapture : MonoBehaviour, IWorldWindowBlurManager, IWorldWindowFrameCapture
     {
         private readonly List<RenderTexture> textures = new List<RenderTexture>();
         private Material material;
@@ -30,9 +30,9 @@ namespace Zjcs.Presentation.Home
             return texture;
         }
 
-        public void TakeAShot(RenderTexture target) => StartCoroutine(Capture(target));
+        public void TakeAShot(RenderTexture target) => StartCoroutine(TakeAShotAsync(target));
 
-        private IEnumerator Capture(RenderTexture target)
+        public IEnumerator TakeAShotAsync(RenderTexture target)
         {
             yield return new WaitForEndOfFrame();
             if (!textures.Contains(target)) yield break;

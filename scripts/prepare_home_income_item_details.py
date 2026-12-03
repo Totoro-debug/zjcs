@@ -207,6 +207,7 @@ def build(runtime_snapshots=None):
         raw = encode(payload)
         runtime_inputs = [ROOT / path for path in (
             'unity/Assets/Game/Runtime/Presentation/Home/OfflineHomeIncomeItemDetails.cs',
+            'unity/Assets/Game/Runtime/Presentation/Home/OfflineNativeItemDetails.cs',
             'unity/Assets/Game/Runtime/Presentation/Home/HomeHudView.IncomeItemDetails.cs',
             'unity/Assets/Game/Runtime/Presentation/Home/HomeHudView.SystemMessages.cs',
             'assets/reference/battle-hud/current-system-message-source-manifest.json',

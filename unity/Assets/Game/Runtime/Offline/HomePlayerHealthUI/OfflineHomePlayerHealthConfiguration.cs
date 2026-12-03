@@ -20,11 +20,14 @@ namespace Zjcs.Offline.HomePlayerHealthUI
         private Dictionary<int,int> types;
         private Dictionary<int,CookingInfo> food;
 
-        public HomePanelItemInfo GetItemInfo(int itemId)
+        public HomePanelItemInfo GetItemInfo(int itemId, int? additionalOriginalType = null)
         {
             if (types == null) types = itemTypes.ToDictionary(row => row.id, row => row.type);
             if (food == null) food = cooking.ToDictionary(row => row.Id);
-            if (!types.TryGetValue(itemId, out int type)) throw new InvalidDataException("Unknown selected original HUD item: " + itemId);
+            if (!types.TryGetValue(itemId, out int type)) {
+                if (!additionalOriginalType.HasValue) throw new InvalidDataException("Unknown selected original HUD item: " + itemId);
+                type = additionalOriginalType.Value;
+            }
             if (type != cookingItemType) return new HomePanelItemInfo { ItemType = HomePanelItemType.Other };
             return new HomePanelItemInfo { ItemType = HomePanelItemType.Cooking,
                 PartInfo = food.TryGetValue(itemId, out var info) ? new HomePanelCookingInfo { Type = (Zjcs.Official.HomePlayerPanelUI.CookingType)(int)info.Type } : null };
