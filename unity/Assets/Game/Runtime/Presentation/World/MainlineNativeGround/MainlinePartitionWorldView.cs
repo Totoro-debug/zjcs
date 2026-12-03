@@ -8,6 +8,7 @@ using Zjcs.Offline.World.NativeEnvironment;
 using Zjcs.Offline.World.NativeMap13;
 using Zjcs.Offline.World.NativePartition;
 using Zjcs.Official.World.NativeEnvironment;
+using Zjcs.Official.World.NativeLabelUI;
 using Zjcs.Official.World.NativeTerrain;
 using Zjcs.Official.World.NativeTerrain.Common;
 
@@ -69,12 +70,14 @@ namespace Zjcs.Presentation.World
             controller.Loader.IsOtherGameRunning = () => false;
         }
 
-        protected void BindWorld<T>(GameObject root, T environment, Action refreshEnvironment,
-            IDisposable labels, Action<GameObject> bindLabels, Action refreshLabels, bool bindRootLabels)
-            where T : IPartitionWorldContext<MapRegionStatus>, IMapEnvironmentServices<MapGroundRoot, MapEnvData>
+        protected void BindWorld(GameObject root, MapEnvData config, IMainlineWorldGroundState state,
+            MainlineRegionGridData data, IEnumerable<int> regionIds, Func<IMainlineGroundLabels> createLabels,
+            bool progressBeforeActivation, bool bindRootLabels = true)
         {
+            var environment = new MainlineWorldEnvironment(GroundRoot, config, state, data, regionIds,
+                progressBeforeActivation);
             context = environment;
-            presentation.Bind(root, environment, refreshEnvironment, labels, bindLabels, refreshLabels, bindRootLabels);
+            presentation.Bind(root, environment, createLabels(), bindRootLabels);
 
             var resources = gameObject.AddComponent<NativeMap13ResourceLoader>();
             resources.Catalog = catalog;

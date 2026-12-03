@@ -17,7 +17,7 @@ namespace Zjcs.Presentation.World
     // Callers bind inactive original prefabs, refresh state, then dispose after
     // those views release their subscriptions. Source data/assets are borrowed.
     public sealed class MainlineMapLabelContext : MainlineWorldLabelState<MapRegionStatus, SubRank>, IMap13LabelServices, IMap13LabelPlayer,
-        ILanguageTypeService, IDisposable
+        ILanguageTypeService, IMainlineGroundLabels
     {
         private readonly IMainlineWorldLabelState state;
         private readonly object map;
@@ -32,14 +32,8 @@ namespace Zjcs.Presentation.World
             CombatRatingConfig colors, TMP_FontAsset sourceFont, ILocalRawFileLoader languageFiles,
             IMapRegionTime regionTime = null)
         {
-            if (source == null || source.mapClassId <= 0 || source.width <= 0 || source.height <= 0
-                || source.origin == null || source.origin.Length != 3 || source.regionGrid == null
-                || source.regionGrid.Length != source.width * source.height || source.regions == null
-                || source.maxProgress == null || source.maxProgress.Length != source.regions.Length
-                || source.regions.Any(row => row == null || row.ClassId != source.mapClassId
-                    || row.Region < 0 || row.Region >= source.regions.Length)
-                || source.regions.Select(row => row.Region).Distinct().Count() != source.regions.Length)
-                throw new InvalidDataException("Original label map identities or dimensions are malformed.");
+            if (source == null) throw new ArgumentNullException(nameof(source));
+            int[] regionIds = source.ReadRegions(source.regions, row => row.ClassId, row => row.Region);
             this.state = state ?? throw new ArgumentNullException(nameof(state));
             this.map = map ?? throw new ArgumentNullException(nameof(map));
             Colors = colors ? colors : throw new ArgumentNullException(nameof(colors));
@@ -55,7 +49,7 @@ namespace Zjcs.Presentation.World
                 if (regionTime == null) row.ValidateScope();
                 else row.BindUnlockTime(() => regionTime.IsUnlockTimeReached(row.Region),
                     () => regionTime.GetUnlockTime(row.Region));
-            InitializeLabelState(state, Data.regions.Select(row => row.Region), true, Status, value => (SubRank)value);
+            InitializeLabelState(state, regionIds, true, Status, value => (SubRank)value);
             try
             {
                 font = new Map13LabelFontInstance(sourceFont);

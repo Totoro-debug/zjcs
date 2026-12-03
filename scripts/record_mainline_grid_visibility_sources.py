@@ -60,7 +60,8 @@ def build():
         "OfficialMainlineMapRuntime.Map13Trees.cs", "OfficialMainlineStatuesModule.Goddess.cs")]
     outputs += ["unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.NativeMap12.cs",
         "unity/Assets/Game/Runtime/Presentation/World/NativeMap12/OfficialMap12NativeWorldAssets.cs",
-        "unity/Assets/Game/Runtime/Presentation/World/NativeMap12/Map12WorldEnvironment.cs"]
+        "unity/Assets/Game/Runtime/Official/World/NativeLabelUI/MainlineRegionGridData.cs",
+        "unity/Assets/Game/Runtime/Presentation/World/MainlineNativeGround/MainlineWorldEnvironment.cs"]
     outputs += ["unity/Assets/Game/Runtime/Presentation/World/OfficialMap10RuntimeData.cs",
         "unity/Assets/Game/Editor/Map13Mainline/OfficialMap13MainlinePlayAcceptance.cs",
         "unity/Assets/Game/Editor/Map13Mainline/Zjcs.Editor.Map13Mainline.asmdef"]

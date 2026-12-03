@@ -32,9 +32,10 @@ namespace Zjcs.Presentation.World
                 GameObject instance = UnityEngine.Object.Instantiate(prefab, root.transform, false);
                 ground = instance.GetComponent<MapGroundRoot>();
                 if (!ground) throw new InvalidOperationException("The original native prefab has no MapGroundRoot.");
-                var environment = new MainlineWorldEnvironment(ground, environmentData, data, state);
+                var environment = new MainlineWorldEnvironment(ground, environmentData, state,
+                    data, data.ReadRegions(data.regions, row => row.ClassId, row => row.Region), progressBeforeActivation: true);
                 var labels = new MainlineWorldLabels(data, state, font, regionTimeReached, regionTime);
-                presentation.Bind(instance, environment, environment.Refresh, labels, labels.Bind, labels.Refresh);
+                presentation.Bind(instance, environment, labels);
                 root.SetActive(true);
             }
             catch { Dispose(); throw; }

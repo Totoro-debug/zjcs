@@ -2,6 +2,8 @@ using System;
 using System.Linq;
 using UnityEngine;
 using Zjcs.Offline.Progression;
+using Zjcs.Official.World.NativeLabelUI;
+using Zjcs.Official.World.NativeMap14Labels;
 using Zjcs.Presentation.World.NativeMap12;
 using Zjcs.Presentation.World.NativeMap13;
 
@@ -131,10 +133,8 @@ namespace Zjcs.Presentation.World
         }
         private void InitializeConfiguredNativeGround()
         {
-            var source = Resources.Load<TextAsset>(MapProfile.NativeGroundLabelResource);
-            var data = source ? JsonUtility.FromJson<Zjcs.Official.World.NativeMap14Labels.Map14LabelData>(source.text) : null;
-            if (data == null || data.mapClassId != mapClassId || data.regions.Length != MapProfile.RegionCount)
-                throw new InvalidOperationException("Original native ground region data is not bound.");
+            var data = MainlineRegionGridData.Load<Map14LabelData>(MapProfile.NativeGroundLabelResource,
+                mapClassId, expectedRegions: MapProfile.RegionCount);
             var shared = Zjcs.Presentation.World.NativeMap12.OfficialMap12NativeWorldAssets.Load();
             SetNativeWorldPose(map11WorldViewSource.cameraZ);
             var prefab = Resources.Load<GameObject>(MapProfile.NativeGroundPrefabResource);

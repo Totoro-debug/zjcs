@@ -23,7 +23,7 @@ namespace Zjcs.Presentation.World
     }
 
     /// <summary>Original world labels behind one map-data/player-state Interface.</summary>
-    public sealed class MainlineWorldLabels : IDisposable
+    public sealed class MainlineWorldLabels : IMainlineGroundLabels
     {
         private readonly Services services;
         public MainlineWorldLabels(Map14LabelData data, IMainlineWorldLabelState state, TMP_FontAsset font,
@@ -50,12 +50,7 @@ namespace Zjcs.Presentation.World
             public Services(Map14LabelData data, IMainlineWorldLabelState state, TMP_FontAsset sourceFont,
                 Func<int, bool> regionTimeReached, IMapRegionTime regionTime)
             {
-                if (data.mapClassId <= 0 || data.width <= 0 || data.height <= 0 || data.origin == null
-                    || data.origin.Length != 3 || data.regionGrid == null || data.regionGrid.Length != data.width * data.height
-                    || data.regions == null || data.maxProgress == null || data.maxProgress.Length != data.regions.Length
-                    || data.regions.Any(region => region == null || region.ClassId != data.mapClassId || region.Region < 0 || region.Region >= data.regions.Length)
-                    || data.regions.Select(region => region.Region).Distinct().Count() != data.regions.Length)
-                    throw new InvalidDataException("Original world-label region identities or dimensions are malformed.");
+                int[] regionIds = data.ReadRegions(data.regions, row => row.ClassId, row => row.Region);
                 this.data = data;
                 this.state = state;
                 this.regionTime = regionTime;
@@ -72,7 +67,7 @@ namespace Zjcs.Presentation.World
                 font = new Map14LabelFontInstance(sourceFont);
                 ui = new MultiLanguageUIService(this);
                 // Map14 configuration order can differ from its Region index.
-                InitializeLabelState(state, data.regions.Select(row => row.Region), true, Status, value => value);
+                InitializeLabelState(state, regionIds, true, Status, value => value);
             }
 
             public void Bind(GameObject instance) => Map14LabelBinding.Bind(instance, this, ui, this, this, font);

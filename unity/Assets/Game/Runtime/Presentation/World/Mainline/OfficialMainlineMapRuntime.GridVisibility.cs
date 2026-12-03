@@ -4,6 +4,7 @@ using System.Linq;
 using UnityEngine;
 using Zjcs.Offline.World;
 using Zjcs.Offline.World.MapGridVisibility;
+using Zjcs.Official.World.NativeLabelUI;
 using Zjcs.Official.World.NativeMap13Labels;
 using Zjcs.Official.World.NativeTerrain.Common;
 
@@ -45,8 +46,8 @@ namespace Zjcs.Presentation.World
                 // Preserve the legacy Map13 source and save contract.
                 if (config.manifest != "871_156598" || config.viewRange != 5 || config.regions?.Length != 106)
                     throw new InvalidDataException("Original Map13 visibility configuration is unbound.");
-                var labels = JsonUtility.FromJson<Map13LabelData>(Resources.Load<TextAsset>("Map13/Native/region-label-data").text);
-                regionAt = p => p.X < 0 || p.Y < 0 || p.X >= labels.width || p.Y >= labels.height ? -1 : labels.regionGrid[p.Y * labels.width + p.X];
+                var labels = MainlineRegionGridData.Load<Map13LabelData>("Map13/Native/region-label-data", 13, "871_156598", 106);
+                regionAt = p => labels.QueryRegion(p.X, p.Y);
             }
             else
             {

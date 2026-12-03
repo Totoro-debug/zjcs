@@ -11,16 +11,16 @@ using Zjcs.Offline.World.NativeMap12Labels;
 namespace Zjcs.Presentation.World.NativeMap12
 {
     internal sealed class Map12WorldLabels : MainlineWorldLabelState<MapRegionStatus, int>, IMap12LabelServices, IMap12LabelPlayer,
-        ILanguageTypeService, ILocalizationTextService, IDisposable
+        ILanguageTypeService, ILocalizationTextService, IMainlineGroundLabels
     {
         private readonly IMap12NativeWorldState state;
         private readonly Map12LabelData data;
         private readonly Dictionary<string, string> texts;
         private readonly MultiLanguageUIService ui;
         private readonly Map12LabelFontInstance font;
-        public Map12WorldLabels(IMap12NativeWorldState state, Map12WorldEnvironment environment, TMP_FontAsset sourceFont)
+        public Map12WorldLabels(IMap12NativeWorldState state, Map12LabelData source, TMP_FontAsset sourceFont)
         {
-            this.state = state; data = environment.Data;
+            this.state = state; data = source;
             texts = data.texts.ToDictionary(t => t.key, t => t.value);
             font = new Map12LabelFontInstance(sourceFont);
             ui = new MultiLanguageUIService(this);

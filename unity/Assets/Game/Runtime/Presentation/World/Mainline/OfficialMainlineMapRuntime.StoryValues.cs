@@ -5,13 +5,14 @@ using System.IO;
 using System.Linq;
 using UnityEngine;
 using Zjcs.Offline.World;
+using Zjcs.Official.World.NativeLabelUI;
 
 namespace Zjcs.Presentation.World
 {
     public sealed partial class OfficialMainlineMapRuntime
     {
         private Dictionary<int, string> dialogueOverrides;
-        private StoryMap14RegionLabels map14StoryRegionLabels;
+        private MainlineRegionGridData map14StoryRegionLabels;
         private bool dialogueVoiceSuppressed;
 
         [Serializable] private sealed class StoryValueFields
@@ -36,22 +37,6 @@ namespace Zjcs.Presentation.World
         {
             public string LoEntityTag;
             public int MapClassId, LoEntityId, IsFastTransfer, Direction;
-        }
-        [Serializable] private sealed class StoryMap14RegionLabels
-        {
-            public int mapClassId, width, height;
-            public float[] origin;
-            public int[] regionGrid;
-
-            public int QueryRegion(Vector3 position)
-            {
-                if (mapClassId != 14 || origin == null || origin.Length < 2 || regionGrid == null
-                    || regionGrid.Length != width * height)
-                    throw new InvalidDataException("Official Map14 region label grid is malformed.");
-                int x = (int)(position.x - origin[0] + 0.5f);
-                int y = (int)(position.y - origin[1] + 0.5f);
-                return x < 0 || x >= width || y < 0 || y >= height ? -1 : regionGrid[y * width + x];
-            }
         }
         [Serializable] private sealed class StorySerializableValue
         {
@@ -130,18 +115,13 @@ namespace Zjcs.Presentation.World
             return true;
         }
 
-        private StoryMap14RegionLabels Map14StoryRegionLabels()
+        private MainlineRegionGridData Map14StoryRegionLabels()
         {
             if (map14StoryRegionLabels != null) return map14StoryRegionLabels;
-            TextAsset labels = Resources.Load<TextAsset>("Map14/Native/region-label-data");
-            if (labels == null) throw new InvalidDataException("Official Map14 region labels are missing.");
-            map14StoryRegionLabels = JsonUtility.FromJson<StoryMap14RegionLabels>(labels.text);
-            if (map14StoryRegionLabels == null || map14StoryRegionLabels.mapClassId != 14
-                || map14StoryRegionLabels.width != 280 || map14StoryRegionLabels.height != 280
-                || map14StoryRegionLabels.regionGrid == null
-                || map14StoryRegionLabels.regionGrid.Length != map14StoryRegionLabels.width * map14StoryRegionLabels.height)
+            var data = MainlineRegionGridData.Load<MainlineRegionGridData>("Map14/Native/region-label-data", 14);
+            if (data.width != 280 || data.height != 280)
                 throw new InvalidDataException("Official Map14 region label grid does not match its pinned map.");
-            return map14StoryRegionLabels;
+            return map14StoryRegionLabels = data;
         }
 
         private int QueryMap14StoryRegion(Vector3 position) => Map14StoryRegionLabels().QueryRegion(position);

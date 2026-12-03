@@ -5,6 +5,7 @@ using System.Linq;
 using UnityEngine;
 using Zjcs.Combat.Official;
 using Zjcs.Official.PlayerPlay;
+using Zjcs.Official.World.NativeLabelUI;
 using Zjcs.Official.World.NativeMap12Labels;
 using Zjcs.Official.WorldUI;
 using Zjcs.Offline.Progression;
@@ -26,11 +27,11 @@ namespace Zjcs.Presentation.World
         {
             if (map12SteleDialog != null) return;
             OfficialMap12Stele stele = FindMap12Stele(entity);
-            Map12LabelData labels = JsonUtility.FromJson<Map12LabelData>(
-                Resources.Load<TextAsset>("Map12/Native/region-label-data").text);
+            Map12LabelData labels = MainlineRegionGridData.Load<Map12LabelData>(
+                "Map12/Native/region-label-data", 12, "871_156598", 99);
             OfficialMap11UiAssets assets = Resources.Load<OfficialMap11UiAssets>(NativeUiResource("DynamicItems"));
             GameObject prefab = Resources.Load<GameObject>(NativeUiResource("BattleSteleWorldStageDialog"));
-            if (labels == null || assets == null || prefab == null)
+            if (assets == null || prefab == null)
                 throw new InvalidOperationException("Original Map12 battle stele dialog bindings are missing.");
 
             var root = Instantiate(prefab, hud.ui.OverlayRoot, false);

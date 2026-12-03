@@ -1,9 +1,8 @@
 using System;
-using System.IO;
-using System.Linq;
 using UnityEngine;
 using Zjcs.Offline.World.NativeMap13;
 using Zjcs.Offline.World.NativeMap14SharedEntities;
+using Zjcs.Official.World.NativeLabelUI;
 using Zjcs.Official.World.NativeMap14Labels;
 using Zjcs.Presentation.World.NativeMap12;
 
@@ -43,31 +42,10 @@ namespace Zjcs.Presentation.World.NativeMap14
             InitializePartition(14, camera, shared.Pipeline, terrain, scene, environmentCatalog, labelCatalog,
                 root =>
                 {
-                    var data = ReadLabels();
-                    var environment = new MainlineWorldEnvironment(GroundRoot, shared.EnvironmentData, data, state);
-                    var labels = new MainlineWorldLabels(data, state, shared.Font);
-                    BindWorld(root, environment, environment.Refresh, labels, labels.Bind, labels.Refresh,
-                        bindRootLabels: true);
+                    var data = MainlineRegionGridData.Load<Map14LabelData>("Map14/Native/region-label-data", 14, "871_156598", 111);
+                    BindWorld(root, shared.EnvironmentData, state, data, data.ReadRegions(data.regions, row => row.ClassId, row => row.Region),
+                        () => new MainlineWorldLabels(data, state, shared.Font), progressBeforeActivation: true);
                 });
-        }
-
-        private static Map14LabelData ReadLabels()
-        {
-            var labelsData = JsonUtility.FromJson<Map14LabelData>(
-                Resources.Load<TextAsset>("Map14/Native/region-label-data")?.text);
-            if (labelsData == null || labelsData.manifest != "871_156598" || labelsData.regions == null
-                || labelsData.regions.Length != 111)
-                throw new InvalidOperationException("Official Map14 region label data is not bound.");
-            if (labelsData.width <= 0 || labelsData.height <= 0 || labelsData.origin == null
-                || labelsData.origin.Length != 3 || labelsData.regionGrid == null
-                || labelsData.regionGrid.Length != labelsData.width * labelsData.height
-                || labelsData.maxProgress == null || labelsData.maxProgress.Length != labelsData.regions.Length
-                || labelsData.regions.Any(region => region == null || region.ClassId != 14
-                    || region.Region < 0 || region.Region >= labelsData.regions.Length)
-                || labelsData.regions.Select(region => region.Region).Distinct().Count() != labelsData.regions.Length)
-                throw new InvalidDataException("Original Map14 region labels are malformed or not index-aligned.");
-
-            return labelsData;
         }
 
         private static NativeMap13AssetCatalog LoadCatalog(string name, int expectedCount)

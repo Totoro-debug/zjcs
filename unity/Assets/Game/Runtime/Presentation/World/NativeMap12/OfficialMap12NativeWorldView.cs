@@ -1,4 +1,6 @@
 using UnityEngine;
+using Zjcs.Official.World.NativeLabelUI;
+using Zjcs.Official.World.NativeMap12Labels;
 
 namespace Zjcs.Presentation.World.NativeMap12
 {
@@ -13,9 +15,9 @@ namespace Zjcs.Presentation.World.NativeMap12
             InitializePartition(12, camera, assets.Pipeline, assets.Terrain, assets.Scene, assets.Environment, assets.Labels,
                 root =>
                 {
-                    var environment = new Map12WorldEnvironment(GroundRoot, assets.EnvironmentData, state);
-                    var labels = new Map12WorldLabels(state, environment, assets.Font);
-                    BindWorld(root, environment, environment.Refresh, labels, labels.Bind, labels.Refresh,
+                    var data = MainlineRegionGridData.Load<Map12LabelData>("Map12/Native/region-label-data", 12, "871_156598", 99);
+                    BindWorld(root, assets.EnvironmentData, state, data, data.ReadRegions(data.regions, row => row.ClassId, row => row.Region),
+                        () => new Map12WorldLabels(state, data, assets.Font), progressBeforeActivation: false,
                         bindRootLabels: false);
                     gameObject.AddComponent<OfficialMap12WaterView>().Initialize(root);
                 });

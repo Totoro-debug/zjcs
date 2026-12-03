@@ -2,22 +2,25 @@ using System;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
-using Zjcs.Offline.World.NativeEnvironment;
 using Zjcs.Offline.World.NativeMap13;
 using Zjcs.Official.World.NativeEnvironment;
 
 namespace Zjcs.Presentation.World
 {
+    public interface IMainlineGroundLabels : IDisposable
+    {
+        void Bind(GameObject inactiveRoot);
+        void Refresh();
+    }
+
     internal sealed class MainlineGroundPresentation : IDisposable
     {
         private readonly RenderPipelineAsset pipeline;
         private readonly RenderPipelineAsset previousPipeline;
         private readonly RenderPipelineAsset previousQuality;
         private UniversalAdditionalCameraData addedCameraData;
-        private IMapEnvironmentServices<MapGroundRoot, MapEnvData> environment;
-        private IDisposable labels;
-        private Action<GameObject> bindLabels;
-        private Action refreshEnvironment, refreshLabels;
+        private MainlineWorldEnvironment environment;
+        private IMainlineGroundLabels labels;
         private bool renderingReleased;
 
         public MainlineGroundPresentation(Camera camera, RenderPipelineAsset pipeline)
@@ -45,15 +48,11 @@ namespace Zjcs.Presentation.World
             }
         }
 
-        public void Bind(GameObject root, IMapEnvironmentServices<MapGroundRoot, MapEnvData> environment,
-            Action refreshEnvironment, IDisposable labels, Action<GameObject> bindLabels, Action refreshLabels,
-            bool bindRootLabels = true)
+        public void Bind(GameObject root, MainlineWorldEnvironment environment,
+            IMainlineGroundLabels labels, bool bindRootLabels = true)
         {
             this.environment = environment;
-            this.refreshEnvironment = refreshEnvironment;
             this.labels = labels;
-            this.bindLabels = bindLabels;
-            this.refreshLabels = refreshLabels;
             BindInstance(root, bindRootLabels);
         }
 
@@ -62,13 +61,13 @@ namespace Zjcs.Presentation.World
         private void BindInstance(GameObject instance, bool includeLabels)
         {
             NativeMap13EnvironmentBinding.Bind(instance, environment);
-            if (includeLabels) bindLabels(instance);
+            if (includeLabels) labels.Bind(instance);
         }
 
         public void Refresh()
         {
-            refreshEnvironment?.Invoke();
-            refreshLabels?.Invoke();
+            environment?.Refresh();
+            labels?.Refresh();
         }
 
         public void UnlockRegion(MapGroundRoot ground, Vector3 worldPosition)
