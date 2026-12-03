@@ -293,9 +293,7 @@ namespace Zjcs.Presentation.World
             Sprite fallbackPortrait = hud.uiCatalog.FindSprite("res://assets/official/sprites/C_none-fa3e084e40.png");
             if (fallbackPortrait == null) throw new InvalidOperationException("Official Map10 fallback battle portrait is missing.");
             OfficialCombatSkillIconCatalog skillIcons = OfficialCombatSkillIconCatalog.TryLoadDefault();
-            OfficialBattleMonsterPortraitCatalog monsterPortraits = mapClassId == 12
-                ? Resources.Load<OfficialBattleMonsterPortraitCatalog>(MapResource("monster-portraits"))
-                : OfficialBattleMonsterPortraitCatalog.TryLoadDefault();
+            OfficialBattleMonsterPortraitCatalog monsterPortraits = Preparation.LoadMonsterPortraits();
             Func<int, Sprite> skillIconResolver = itemId =>
             {
                 Sprite icon = skillIcons == null ? null : skillIcons.Find(itemId);
@@ -327,11 +325,7 @@ namespace Zjcs.Presentation.World
                     Options = OfficialMapBattleSessionOptionsBuilder.Create(stage,
                         !stage.JoinInMiddle, changePositionCenterX: playerEntry.X,
                         changePositionCenterY: playerEntry.Y),
-                    NativeNpcFactory = unit => mapClassId == 12 && unit != null && unit.Id != 1
-                        && OfficialMap12NpcBattleModelView.HasBinding(unit.MonsterId)
-                        ? new OfficialMap12NpcBattleModelView(unit.MonsterId, battleRoot,
-                            "Map12BattleNpc_" + unit.Id)
-                        : null
+                    NativeNpcFactory = Preparation.CreateNativeNpc
                 });
             }
             catch
@@ -499,29 +493,16 @@ namespace Zjcs.Presentation.World
                 progression.Catalog, combatCatalog, skillItems);
 
             int nextUnitId = 2;
-            bool mountLift = mapClassId == 12 && entity?.PlacementId == 3501 && stage.Id == 102;
-            var stele = FindMap12Stele(entity);
-            OfficialMap12Building building = null;
-            (int level, int subRank) buildingLevel = default;
-            if (mountLift)
-            {
-                LoadMap12BuildingOperations();
-                building = map12Buildings.Buildings.Single(v => v.PlacementId == entity.PlacementId);
-                buildingLevel = Map12BuildingLevel(building);
-            }
+            var scaling = Preparation.MonsterScaling(entity, stage);
             foreach (Map10RuntimeWave sourceWave in roster.Waves.OrderBy(value => value.Index))
             {
                 var wave = new FightBattleWaveState { Index = sourceWave.Index, Spawned = sourceWave.Index == 0 };
                 foreach (Map10RuntimeMonster source in sourceWave.Units)
                 {
-                    int monsterLevel = mountLift ? Mathf.RoundToInt(buildingLevel.level + building.StageLevelAdd + source.LevelOffset)
-                        : stele != null ? Mathf.RoundToInt(stele.RegionLevel + source.LevelOffset)
-                        : stage.AwardUsePlayerLevelAndSubRank
-                        ? Mathf.RoundToInt(progression.Player.Level + source.LevelOffset)
-                        : Mathf.RoundToInt(source.Level);
-                    int monsterSubRank = mountLift ? buildingLevel.subRank : stele != null ? stele.RegionSubRank : stage.AwardUsePlayerLevelAndSubRank
-                        ? progression.Player.SubRank : source.SubRank;
-                    Dictionary<int, long> properties = mountLift || stele != null || stage.AwardUsePlayerLevelAndSubRank
+                    int monsterLevel = Mathf.RoundToInt(scaling.HasValue
+                        ? scaling.Value.level + source.LevelOffset : source.Level);
+                    int monsterSubRank = scaling?.subRank ?? source.SubRank;
+                    Dictionary<int, long> properties = scaling.HasValue
                         ? new Dictionary<int, long>(combatCatalog.CalculateMonsterProps(source.MonsterId,
                             source.MonsterGroupNo, monsterLevel, monsterSubRank))
                         : source.Properties.ToDictionary(value => value.Id, value => value.Value);
@@ -535,13 +516,7 @@ namespace Zjcs.Presentation.World
                 }
                 checkpoint.Waves.Add(wave);
             }
-            if (stele != null)
-                AddMap12SteleNpcUnits(checkpoint, scene,
-                    scene.FightComponent.FactionInfoList.First(value => value.Faction == 0), moveMask, stele);
-            else if (selectedAssistNpcIds != null && selectedAssistNpcIds.Count > 0)
-                AddMainlineAssistNpcUnits(checkpoint, scene,
-                    scene.FightComponent.FactionInfoList.First(value => value.Faction == 0),
-                    moveMask, selectedAssistNpcIds);
+            Preparation.AddAssistUnits(entity, checkpoint, scene, faction, moveMask, selectedAssistNpcIds);
             return checkpoint;
         }
 

@@ -156,7 +156,7 @@ namespace Zjcs.Editor
             Map10RuntimeRoster roster = RuntimeField<Dictionary<int, Map10RuntimeRoster>>("rosters")[stele.StageId];
             Map10RuntimeBattleScene scene = RuntimeField<Dictionary<int, Map10RuntimeBattleScene>>("battleScenes")[stage.GameId];
             object entity = RuntimeField<System.Collections.IDictionary>("mapEntities")[stele.PlacementId];
-            var checkpoint = (FightBattleCheckpoint)RuntimeCall("BuildCheckpoint", entity, stage, roster, scene);
+            var checkpoint = (FightBattleCheckpoint)RuntimeCall("BuildCheckpoint", entity, stage, roster, scene, null);
             FightBattleUnitState npc = checkpoint.Units.SingleOrDefault(value => value.NpcClassId == npcId);
             if (npc == null || npc.Side != 1 || npc.MasterId != 1 || npc.Id <= 1)
                 throw new InvalidDataException("The selected local NPC was not assembled as an official ally in the actual stele battle checkpoint.");

@@ -79,12 +79,16 @@ namespace Zjcs.Editor
             }
             catch (Exception error) { Debug.LogException(error); EditorApplication.Exit(1); }
         }
-        public static void RunSteleRuntime()
+        public static void RunSteleRuntime() => RunSteleRuntime(validateProject: true);
+
+        public static void RunSteleRuntimeOnly() => RunSteleRuntime(validateProject: false);
+
+        private static void RunSteleRuntime(bool validateProject)
         {
             SessionState.SetBool(Key + ".runtimeStele", true);
             SessionState.SetBool(Key + ".runtimeTerminals", false);
             SessionState.SetBool(Key + ".runtimeSpatial", false);
-            RunCore(false, false, 12, true);
+            RunCore(false, false, 12, true, validateProject: validateProject);
         }
         public static void RunRuntimeSpatial()
         {

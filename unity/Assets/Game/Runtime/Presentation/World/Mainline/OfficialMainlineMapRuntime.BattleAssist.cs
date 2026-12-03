@@ -23,7 +23,7 @@ namespace Zjcs.Presentation.World
 
         private bool ShouldOfferMainlineAssist(Map10RuntimeEntity entity, Action completed)
         {
-            return completed == null && entity != null && FindMap12Stele(entity) == null;
+            return completed == null && entity != null && Preparation.UsesStandardAssist(entity);
         }
 
         private void OpenMainlineBattleAssistPicker(Map10RuntimeEntity entity, Map10RuntimeStage stage,
@@ -186,7 +186,7 @@ namespace Zjcs.Presentation.World
         private int[] ResolveMainlineAssistSelection(Map10RuntimeEntity entity,
             Map10RuntimeStage stage, FightBattleCheckpoint resume, bool allowAssist)
         {
-            if (!allowAssist || entity == null || FindMap12Stele(entity) != null)
+            if (!allowAssist || entity == null || !Preparation.UsesStandardAssist(entity))
                 return Array.Empty<int>();
             mainlineAssistProgress ??= OfflineNpcAssistanceProgress.Open(
                 new ProfileSlotCatalog(persistentDataPath), slotId);
@@ -266,8 +266,16 @@ namespace Zjcs.Presentation.World
             IReadOnlyList<int> selected)
         {
             if (selected == null || selected.Count == 0) return;
+            AddAssistNpcUnits(checkpoint, scene, playerFaction, moveMask, selected, mainlineAssistCatalog,
+                "主线战斗场景没有玩家入口位置。", "主线战斗场景没有足够的伙伴入口位置。");
+        }
+
+        private void AddAssistNpcUnits(FightBattleCheckpoint checkpoint, Map10RuntimeBattleScene scene,
+            Map10RuntimeFactionInfo playerFaction, int moveMask, IReadOnlyList<int> selected,
+            FightOfficialNpcAssistanceCatalog catalog, string missingEntry, string insufficientPositions)
+        {
             if (playerFaction?.EntryPosList == null || playerFaction.EntryPosList.Length == 0)
-                throw new InvalidDataException("主线战斗场景没有玩家入口位置。");
+                throw new InvalidDataException(missingEntry);
             Map10RuntimePoint entry = playerFaction.EntryPosList[0];
             var occupied = new HashSet<FightGridPoint>(checkpoint.Units.Select(value =>
                 new FightGridPoint(value.X, value.Y)));
@@ -279,16 +287,15 @@ namespace Zjcs.Presentation.World
                 .Where(value => checkpoint.Grid.CanStand(value, moveMask, occupied))
                 .Take(selected.Count).ToArray();
             if (positions.Length != selected.Count)
-                throw new InvalidDataException("主线战斗场景没有足够的伙伴入口位置。");
+                throw new InvalidDataException(insufficientPositions);
             for (int index = 0; index < selected.Count; index++)
             {
                 FightGridPoint position = positions[index];
-                FightBattleUnitState unit = mainlineAssistCatalog.CreateTeamInviteUnit(
+                FightBattleUnitState unit = catalog.CreateTeamInviteUnit(
                     checkpoint.Units.Count + 1, 1, Math.Max(1, progression.Player.Level),
                     Math.Max(0, progression.Player.Rank), Math.Max(0, progression.Player.SubRank),
                     position.X, position.Y, moveMask, selected[index]);
                 checkpoint.Units.Add(unit);
-                occupied.Add(position);
             }
         }
 

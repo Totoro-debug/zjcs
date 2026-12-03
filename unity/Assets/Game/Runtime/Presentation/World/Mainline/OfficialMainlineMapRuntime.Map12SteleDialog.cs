@@ -551,14 +551,10 @@ namespace Zjcs.Presentation.World
             int maximum = Math.Max(0, map12Steles.Data.TeamMaxPlayer - 1);
             if (selected.Count > maximum) throw new InvalidOperationException("Map12 stele NPC roster exceeds the original team capacity.");
             if (selected.Count == 0) return;
-            var friendships = (progressionSave.Save.Player.CharacterProperties.NpcFriendships
-                    ?? new List<OfflineNpcFriendship>())
-                .Where(value => value != null && value.NpcClassId > 0)
-                .ToDictionary(value => value.NpcClassId, value => value.Level);
             IReadOnlyList<OfflineNpcAssistCandidate> candidateRows =
                 OfflineNpcAssistanceCandidates.Build(map12NpcCatalog,
                     OfflineNpcAssistCandidateMode.TeamInvite, 0, progression.Player.Level,
-                    friendships, progressionSave.StoryCount,
+                    MapAssistFriendships(), progressionSave.StoryCount,
                     npcId => OfficialMap12NpcBattleModelView.HasBinding(npcId), null, selected,
                     maximum, DateTimeOffset.UtcNow.ToUnixTimeSeconds(), false);
             var candidateById = candidateRows.ToDictionary(value => value.NpcClassId);
@@ -568,29 +564,9 @@ namespace Zjcs.Presentation.World
                     || !candidate.Available)
                     throw new InvalidOperationException("Selected Map12 stele NPC no longer meets the original assistance conditions: " + npcId);
             }
-            if (playerFaction.EntryPosList == null || playerFaction.EntryPosList.Length == 0)
-                throw new InvalidDataException("Original Map12 stele scene has no player entry position.");
-            Map10RuntimePoint entry = playerFaction.EntryPosList[0];
-            var occupied = new HashSet<FightGridPoint>(checkpoint.Units.Select(unit => new FightGridPoint(unit.X, unit.Y)));
-            var positions = (scene.FightGridGroundComponent.PosInfos ?? Array.Empty<Map10RuntimeBattleCell>())
-                .Where(cell => cell != null && cell.Height < 999)
-                .Select(cell => new FightGridPoint(cell.Pos.X, cell.Pos.Y))
-                .Distinct()
-                .OrderBy(point => Math.Abs(point.X - entry.X) + Math.Abs(point.Y - entry.Y))
-                .ThenBy(point => point.Y).ThenBy(point => point.X)
-                .Where(point => checkpoint.Grid.CanStand(point, moveMask, occupied))
-                .Take(selected.Count).ToArray();
-            if (positions.Length != selected.Count)
-                throw new InvalidDataException("Original Map12 stele scene has too few NPC entry positions.");
-            for (int index = 0; index < selected.Count; index++)
-            {
-                FightGridPoint position = positions[index];
-                FightBattleUnitState npc = map12NpcCatalog.CreateTeamInviteUnit(checkpoint.Units.Count + 1, 1,
-                    Math.Max(1, progression.Player.Level), Math.Max(0, progression.Player.Rank),
-                    Math.Max(0, progression.Player.SubRank), position.X, position.Y, moveMask, selected[index]);
-                checkpoint.Units.Add(npc);
-                occupied.Add(position);
-            }
+            AddAssistNpcUnits(checkpoint, scene, playerFaction, moveMask, selected, map12NpcCatalog,
+                "Original Map12 stele scene has no player entry position.",
+                "Original Map12 stele scene has too few NPC entry positions.");
         }
     }
 }
