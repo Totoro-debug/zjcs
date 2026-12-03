@@ -4,7 +4,6 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.UI;
 using Zjcs.Official.World;
 using Zjcs.Official.WorldUI;
 using Zjcs.Offline.Progression;
@@ -19,9 +18,7 @@ namespace Zjcs.Presentation.World
             public GoddessTouchDialog goddessDialog;
             private GameObject goddessCanvas;
 
-            public bool IsGoddessActivated(Map10RuntimeEntity entity) =>
-                host.progressionSave.Save.World.ActivatedGoddessRegions.Any(value =>
-                    value.MapClassId == host.mapClassId && value.Region == entity.Region);
+            public bool IsGoddessActivated(Map10RuntimeEntity entity) => host.regions.IsPublicRegion(entity.Region);
 
             private bool IsGoddessRegionFull(Map10RuntimeEntity entity) =>
                 host.progressionSave.Save.World.Maps.First(value => value.MapClassId == host.mapClassId)
@@ -34,17 +31,7 @@ namespace Zjcs.Presentation.World
                 string key = lost ? "LostGoddessTouchDialog" : "GoddessTouchDialog";
                 GameObject prefab = Resources.Load<GameObject>(host.NativeUiResource("") + key);
                 if (prefab == null) throw new InvalidDataException("Official goddess prefab is missing: " + key);
-                goddessCanvas = new GameObject("Map11GoddessUI", typeof(RectTransform), typeof(Canvas),
-                    typeof(CanvasScaler), typeof(GraphicRaycaster));
-                goddessCanvas.transform.SetParent(host.uiParent, false);
-                Canvas canvas = goddessCanvas.GetComponent<Canvas>();
-                canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-                canvas.overrideSorting = true;
-                canvas.sortingOrder = 120;
-                CanvasScaler scaler = goddessCanvas.GetComponent<CanvasScaler>();
-                scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-                scaler.referenceResolution = new Vector2(1080, 1920);
-                scaler.matchWidthOrHeight = 0.5f;
+                goddessCanvas = OfficialWorldUiRenderer.CreateDialogCanvas(host.uiParent, "Map11GoddessUI", 120);
                 goddessDialog = Instantiate(prefab, goddessCanvas.transform, false).GetComponent<GoddessTouchDialog>();
                 OfflineRegionProgress region = host.progressionSave.Save.World.Maps.First(value => value.MapClassId == host.mapClassId)
                     .Regions.First(value => value.Region == entity.Region);

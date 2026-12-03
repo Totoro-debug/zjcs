@@ -31,18 +31,7 @@ namespace Zjcs.Presentation.World
             {
                 host.NativeUi.Text("explore_confirm");
                 if (exploreCanvas == null)
-                {
-                    exploreCanvas = new GameObject("Official exploration UI", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
-                    exploreCanvas.transform.SetParent(host.uiParent, false);
-                    var rect = (RectTransform)exploreCanvas.transform;
-                    rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one;
-                    rect.sizeDelta = Vector2.zero; rect.anchoredPosition = Vector2.zero;
-                    var canvas = exploreCanvas.GetComponent<Canvas>();
-                    canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.overrideSorting = true; canvas.sortingOrder = 120;
-                    var scaler = exploreCanvas.GetComponent<CanvasScaler>();
-                    scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-                    scaler.referenceResolution = new Vector2(1080, 1920); scaler.matchWidthOrHeight = .5f;
-                }
+                    exploreCanvas = OfficialWorldUiRenderer.CreateDialogCanvas(host.uiParent, "Official exploration UI", 120, stretch: true);
                 var window = new OfficialMap11WitchWindow(key, exploreCanvas.transform, host.NativeUi.Data, host.MapProfile.NativeUiRoot);
                 exploreWindows.Add(window);
                 window.Root.SetActive(false);

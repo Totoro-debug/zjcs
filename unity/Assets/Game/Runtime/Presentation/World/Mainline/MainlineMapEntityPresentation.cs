@@ -32,8 +32,10 @@ namespace Zjcs.Presentation.World
             this.now = now;
         }
 
-        internal bool IsPublic(int region) => profile.World.ActivatedGoddessRegions
-            .Any(value => value.MapClassId == map.MapClassId && value.Region == region);
+        internal bool IsPublic(int region) => IsPublic(profile, map.MapClassId, region);
+
+        internal static bool IsPublic(OfflineMainlineSave profile, int mapClassId, int region) =>
+            profile.World.ActivatedGoddessRegions.Any(value => value.MapClassId == mapClassId && value.Region == region);
 
         internal static string HeroReceipt(int mapClassId, int placement) => "hero-activation:" + mapClassId + ":" + placement;
 

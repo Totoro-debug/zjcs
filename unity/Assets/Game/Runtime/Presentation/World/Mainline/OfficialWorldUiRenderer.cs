@@ -27,6 +27,30 @@ namespace Zjcs.Presentation.World
             this.catalog = catalog != null ? catalog : throw new ArgumentNullException(nameof(catalog));
         }
 
+        internal static GameObject CreateDialogCanvas(Transform parent, string name, int sortingOrder, bool stretch = false)
+        {
+            var root = new GameObject(name, typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler),
+                typeof(GraphicRaycaster));
+            root.transform.SetParent(parent, false);
+            if (stretch)
+            {
+                var rect = (RectTransform)root.transform;
+                rect.anchorMin = Vector2.zero;
+                rect.anchorMax = Vector2.one;
+                rect.sizeDelta = Vector2.zero;
+                rect.anchoredPosition = Vector2.zero;
+            }
+            var canvas = root.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.overrideSorting = true;
+            canvas.sortingOrder = sortingOrder;
+            var scaler = root.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1080, 1920);
+            scaler.matchWidthOrHeight = .5f;
+            return root;
+        }
+
         public GameObject Mount(Transform parent, Action<string, GameObject> bind = null, int mapClassId = 10,
             OfficialMap11UiData nativeCatalog = null)
         {

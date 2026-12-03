@@ -4,7 +4,6 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.UI;
 using Zjcs.Offline.Progression;
 
 namespace Zjcs.Presentation.World
@@ -42,8 +41,8 @@ namespace Zjcs.Presentation.World
                 }
             }
 
-            private int WitchActivationIndex(Map10RuntimeEntity entity) => host.progressionSave.Save.World.ActivatedWitches
-                .FindIndex(value => value.MapClassId == host.mapClassId && value.PlacementId == entity.PlacementId);
+            private int WitchActivationIndex(Map10RuntimeEntity entity) =>
+                MainlineMapEntityRestore.WitchActivationIndex(host.progressionSave.Save, host.mapClassId, entity.PlacementId);
 
             public void InteractWitch(Map10RuntimeEntity entity)
             {
@@ -77,18 +76,7 @@ namespace Zjcs.Presentation.World
                 host.NativeUi.Text("entity_6620_name"); // Load and validate the same pinned UI catalog.
                 witchDialog?.Destroy();
                 if (witchCanvas == null)
-                {
-                    witchCanvas = new GameObject("Map11WitchUI", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
-                    witchCanvas.transform.SetParent(host.uiParent, false);
-                    Canvas canvas = witchCanvas.GetComponent<Canvas>();
-                    canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-                    canvas.overrideSorting = true;
-                    canvas.sortingOrder = 120;
-                    CanvasScaler scaler = witchCanvas.GetComponent<CanvasScaler>();
-                    scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-                    scaler.referenceResolution = new Vector2(1080, 1920);
-                    scaler.matchWidthOrHeight = 0.5f;
-                }
+                    witchCanvas = OfficialWorldUiRenderer.CreateDialogCanvas(host.uiParent, "Map11WitchUI", 120);
                 witchDialog = new OfficialMap11WitchWindow(key, witchCanvas.transform, host.NativeUi.Data, host.MapProfile.NativeUiRoot, entityClassId);
                 return witchDialog;
             }

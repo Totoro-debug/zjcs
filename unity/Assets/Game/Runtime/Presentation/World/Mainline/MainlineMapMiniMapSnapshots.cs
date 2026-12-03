@@ -223,17 +223,12 @@ namespace Zjcs.Presentation.World
             {
                 if (mapClassId == 11 && entity.EntityClassId == 6620)
                 {
-                    int index = profile.World.ActivatedWitches.FindIndex(value =>
-                        value.MapClassId == mapClassId && value.PlacementId == entity.PlacementId);
+                    int index = MainlineMapEntityRestore.WitchActivationIndex(profile, mapClassId, entity.PlacementId);
                     if (index >= 0 && MainlineMapEntityRestore.WitchNextState(
                         story.witchInfos.Single(value => value.ActiveCount == index), local, entity.PlacementId)) entity.State = 1;
                 }
-                if (entity.TypeId == 223 && MainlineMapEntityPresentation.HeroActivated(profile, mapClassId, entity.PlacementId)
-                    && !local.completedEntityPlacements.Contains(entity.PlacementId))
-                    local.completedEntityPlacements = local.completedEntityPlacements.Concat(new[] { entity.PlacementId }).ToArray();
                 if (entity.TypeId == 223)
-                    entity.State = MainlineMapEntityPresentation.HeroState(profile, mapClassId, entity.PlacementId,
-                        profile.World.ActivatedGoddessRegions.Any(value => value.MapClassId == mapClassId && value.Region == entity.Region));
+                    MainlineMapEntityRestore.RestoreHero(entity, local, profile, mapClassId);
             }
         }
     }

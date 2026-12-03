@@ -3,7 +3,6 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.UI;
 using Zjcs.Offline.Progression;
 using Zjcs.Official.WorldUI;
 using Zjcs.Presentation.Commerce;
@@ -60,17 +59,7 @@ namespace Zjcs.Presentation.World
                 long award = checked(buyCount * row.BaseCount);
                 long price = checked(buyCount * row.PriceList[0]);
                 OfficialMap11UiAssets assets = Resources.Load<OfficialMap11UiAssets>(host.NativeUiResource("DynamicItems"));
-                quickBuyCanvas = new GameObject("Map11QuickBuyUI", typeof(RectTransform), typeof(Canvas),
-                    typeof(CanvasScaler), typeof(GraphicRaycaster));
-                quickBuyCanvas.transform.SetParent(host.uiParent, false);
-                Canvas canvas = quickBuyCanvas.GetComponent<Canvas>();
-                canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-                canvas.overrideSorting = true;
-                canvas.sortingOrder = 130;
-                CanvasScaler scaler = quickBuyCanvas.GetComponent<CanvasScaler>();
-                scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-                scaler.referenceResolution = new Vector2(1080, 1920);
-                scaler.matchWidthOrHeight = 0.5f;
+                quickBuyCanvas = OfficialWorldUiRenderer.CreateDialogCanvas(host.uiParent, "Map11QuickBuyUI", 130);
                 quickBuyDialog = Instantiate(Resources.Load<GameObject>(host.NativeUiResource("CostItemConfirmDialog")),
                     quickBuyCanvas.transform, false).GetComponent<WorldCostItemConfirmDialog>();
                 int next = 0;

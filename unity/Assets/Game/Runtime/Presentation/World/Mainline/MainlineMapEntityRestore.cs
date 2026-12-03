@@ -157,5 +157,17 @@ namespace Zjcs.Presentation.World
 
         internal static bool WitchNextState(Map11RuntimeWitchInfo info, Map10LocalSave local, int placement) =>
             info.IsNextState || local.battleResults.Any(value => value.placementId == placement && value.stageId == 20001 && value.won);
+
+        internal static int WitchActivationIndex(OfflineMainlineSave profile, int mapClassId, int placement) =>
+            profile.World.ActivatedWitches.FindIndex(value => value.MapClassId == mapClassId && value.PlacementId == placement);
+
+        internal static void RestoreHero(Entity entity, Map10LocalSave local, OfflineMainlineSave profile, int mapClassId)
+        {
+            bool isPublic = MainlineMapEntityPresentation.IsPublic(profile, mapClassId, entity.Region);
+            entity.State = MainlineMapEntityPresentation.HeroState(profile, mapClassId, entity.PlacementId, isPublic);
+            if (MainlineMapEntityPresentation.HeroActivated(profile, mapClassId, entity.PlacementId)
+                && !local.completedEntityPlacements.Contains(entity.PlacementId))
+                local.completedEntityPlacements = local.completedEntityPlacements.Concat(new[] { entity.PlacementId }).ToArray();
+        }
     }
 }

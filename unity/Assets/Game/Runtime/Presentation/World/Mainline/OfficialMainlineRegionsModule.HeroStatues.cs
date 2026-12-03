@@ -13,8 +13,8 @@ namespace Zjcs.Presentation.World
     {
         private sealed partial class OfficialMainlineRegionsModule
         {
-            public bool IsPublicRegion(int region) => host.progressionSave.Save.World.ActivatedGoddessRegions.Any(value =>
-                value.MapClassId == host.mapClassId && value.Region == region);
+            public bool IsPublicRegion(int region) =>
+                MainlineMapEntityPresentation.IsPublic(host.progressionSave.Save, host.mapClassId, region);
         }
     }
 }

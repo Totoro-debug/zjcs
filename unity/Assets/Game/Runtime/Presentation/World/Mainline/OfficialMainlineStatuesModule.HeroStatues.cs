@@ -20,12 +20,7 @@ namespace Zjcs.Presentation.World
             public void RecoverHeroStates()
             {
                 foreach (Map10RuntimeEntity entity in host.mapEntities.Values.Where(value => value.TypeId == 223))
-                {
-                    entity.State = MainlineMapEntityPresentation.HeroState(host.progressionSave.Save,
-                        host.mapClassId, entity.PlacementId, host.regions.IsPublicRegion(entity.Region));
-                    if (HeroActivated(entity) && !host.localSave.completedEntityPlacements.Contains(entity.PlacementId))
-                        host.localSave.completedEntityPlacements = host.localSave.completedEntityPlacements.Concat(new[] { entity.PlacementId }).ToArray();
-                }
+                    MainlineMapEntityRestore.RestoreHero(entity, host.localSave, host.progressionSave.Save, host.mapClassId);
             }
 
             private Map11RuntimeWitchResult[] HeroEffects(Map10RuntimeEntity entity, Map11RuntimeStageResultRef[] references)

@@ -4,7 +4,6 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.UI;
 using Zjcs.Offline.Progression;
 using Zjcs.Presentation.Inventory;
 
@@ -73,17 +72,7 @@ namespace Zjcs.Presentation.World
 
             GameObject prefab = Resources.Load<GameObject>(HandInResourceRoot + "/DialogHandInItemDialog");
             if (prefab == null) throw new InvalidDataException("Official mainline hand-in dialog prefab is missing.");
-            handInDialogRoot = new GameObject("MainlineHandInUI", typeof(RectTransform), typeof(Canvas),
-                typeof(CanvasScaler), typeof(GraphicRaycaster));
-            handInDialogRoot.transform.SetParent(uiParent, false);
-            Canvas canvas = handInDialogRoot.GetComponent<Canvas>();
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.overrideSorting = true;
-            canvas.sortingOrder = 130;
-            CanvasScaler scaler = handInDialogRoot.GetComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1080, 1920);
-            scaler.matchWidthOrHeight = .5f;
+            handInDialogRoot = OfficialWorldUiRenderer.CreateDialogCanvas(uiParent, "MainlineHandInUI", 130);
             GameObject owner = handInDialogRoot;
             handInDialog = Instantiate(prefab, owner.transform, false).GetComponent<OfficialMap14HandInDialogView>();
             if (handInDialog == null) throw new InvalidDataException("Offline hand-in dialog adapter is missing from the official prefab.");
