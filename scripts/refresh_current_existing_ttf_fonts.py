@@ -20,11 +20,17 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def refresh(work):
+def refresh(work, receipt_path=None):
     source = OfficialSource()
     assert work.resolve().is_relative_to((ROOT / 'output/validation').resolve())
-    assert not (ROOT / RECEIPT).exists()
-    inventory = json.loads((work / 'whole-repository-old-resource-selection.json').read_bytes())
+    receipt_path = (receipt_path or ROOT / RECEIPT).resolve()
+    assert receipt_path.is_relative_to((ROOT / 'assets/reference').resolve())
+    assert not receipt_path.exists()
+    selection = work / 'resource-source-selection.json'
+    if not selection.exists():
+        selection = work / 'whole-repository-old-resource-selection.json'
+    inventory = json.loads(selection.read_bytes())
+    assert inventory['manifest'] == source.version
     selected = [r for r in inventory['remaining'] if Path(r['path']).suffix.lower() == '.ttf']
     dirty = set(subprocess.check_output(['git', 'diff', 'HEAD', '--name-only', '-z'], cwd=ROOT).decode().split('\0'))
     inputs, outputs, pending, replacements = {}, [], [], []
@@ -90,11 +96,13 @@ def refresh(work):
             (ROOT / path).write_bytes(payload)
     proof = dict(format=1, manifest=source.version, apk_sha256=source.apk_sha256, inputs=inputs, outputs=outputs, pending=pending,
         operation='Replace only historically installed TTF files with complete current native Font data. Verify the actual selected FontAssetFontConfig path, byte length and MD5. Preserve the existing container signature, metadata and loading GUID; identical bytes are retained. Same format: no runtime validation. No unused font is added or converted; SDF assets, dynamic caches and runtime code retain separate source scopes.')
-    (ROOT / RECEIPT).write_bytes((json.dumps(proof, ensure_ascii=False, indent=2) + '\n').encode())
+    receipt_path.write_bytes((json.dumps(proof, ensure_ascii=False, indent=2) + '\n').encode())
     print('Current existing TTF files:', len(outputs), 'changed:', sum(r['previous_sha256'] != r['sha256'] for r in outputs), 'pending:', len(pending), flush=True)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--work', type=Path, required=True)
-    refresh(parser.parse_args().work)
+    parser.add_argument('--receipt', type=Path, help='Separate receipt for previously unbound installed copies')
+    args = parser.parse_args()
+    refresh(args.work, args.receipt)

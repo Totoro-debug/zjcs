@@ -53,7 +53,7 @@ APK 内置资源与在线更新资源分别使用对应的程序集解析；在�
 
 字体材质按[字体对象的实际引用](../assets/reference/current-font-owned-material-identities-source-manifest.json)定位，同名静态与动态材质分别处理。动态字体的本地图集实例关系须保留；当前原始输入一致时，冷启动缓存等派生状态仍按原生成与绑定凭据核对。官方空图集须按实际原生对象恢复；由缺失 PNG 引用恢复为原生纹理时，按[字体容器验证](../assets/reference/current-genjyuu-font-validation-source-manifest.json)检查导入、公共字体服务的字形生成、渲染及缓存清空重建。
 
-已有 TTF 文件按[当前原始字体绑定](../assets/reference/current-existing-ttf-fonts-source-manifest.json)维护，核对官方字体配置与完整 Font 数据；沿用相同文件格式及加载标识，不额外导入未使用字体。SDF 数据与本地字形缓存继续分别处理。
+已有 TTF 文件按[当前原始字体绑定](../assets/reference/current-existing-ttf-fonts-source-manifest.json)维护，核对官方字体配置与完整 Font 数据；沿用相同文件格式及加载标识，不额外导入未使用字体。同名字体在其他模块的既有副本须逐路径绑定，不能用一份字体的来源凭据认证全部副本。SDF 数据与本地字形缓存继续分别处理。
 
 既有独立 SDF 字体按[当前完整字体与图集载荷](../assets/reference/current-existing-sdf-fonts-source-manifest.json)迁移初始字段及字形表，沿用经当前完整 TTF 字节核实的本地引用。字体与材质须继续指向同一本地图集实例；对象引用沿用 Unity 可识别的序列化形式，并核对实际导入类型及依赖绑定；相同序列化布局和纹理格式直接替换，含嵌入对象及已有扩展字形缓存的字体分别处理。
 
