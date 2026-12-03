@@ -10,7 +10,7 @@
 
 已使用的地图界面动画按[当前官方片段来源](../../assets/reference/official-map/current-map-ui-animation-inputs-source-manifest.json)核对完整原生数据及有序外部引用表及[历史包恢复后的补充绑定](../../assets/reference/official-map/current-map-ui-animation-recovered-inputs-source-manifest.json)；相同片段保留现有导入格式、消费者名称适配、GUID 和本地编号。其他界面资源及运行代码分别维护。
 
-既有小地图标记与资源点预制体按[当前原生层级来源](../../assets/reference/official-map/current-minimap-marker-resource-graphs-source-manifest.json)维护完整对象、实际引用和托管字段布局；内容相同则保留原载荷。入口标记的官方状态条目按当前配置接入既有节点，保持注册表类型与字段格式。[根节点与管理器](../../assets/reference/official-map/current-minimap-root-manager-graphs-source-manifest.json)保留既有界面适配，按当前官方层级移除已删除的组件并同步粒子参数；[资源点配置](../../assets/reference/official-map/current-minimap-resource-configuration-source-manifest.json)沿已有管理器选择更新当前表数据，保持字段格式、图标选择和加载标识。依赖素材和运行代码分别维护来源。
+既有小地图标记与资源点预制体按[当前原生层级来源](../../assets/reference/official-map/current-minimap-marker-resource-graphs-source-manifest.json)维护完整对象、实际引用和托管字段布局；内容相同则保留原载荷。入口标记的官方状态条目按当前配置接入既有节点，保持注册表类型与字段格式。[根节点与管理器](../../assets/reference/official-map/current-minimap-root-manager-graphs-source-manifest.json)保留既有界面适配，按当前官方层级移除已删除的组件并同步粒子参数；[区域与依赖预制体](../../assets/reference/official-map/current-minimap-region-dependency-graphs-source-manifest.json)分别核对完整层级。[资源点配置](../../assets/reference/official-map/current-minimap-resource-configuration-source-manifest.json)沿已有管理器选择更新当前表数据，保持字段格式、图标选择和加载标识。依赖素材和运行代码分别维护来源。
 
 ## 自定义实现
 
