@@ -332,3 +332,5 @@
 [一转护盾状态的当前事件视图](battle-animation/current-first-promotion-shield-status-views-source-manifest.json)补齐当前官方余量事件源、精确零值转换器和按索引播放处理器，复用已有结算数据与实体查找端口；当前视图接管时关闭旧组件的重复订阅，未迁移预制体保留历史分支。实际检查原生事件注册、重复播放顺序、释放配置、卸载解绑和既有耗尽特效，只安装已选状态及其已用依赖。
 
 [一转状态的当前独立特效引用](battle-animation/current-first-promotion-rebound-status-view-source-manifest.json)仅补齐既有状态更换引用后必需的原生图；从完整当前对象字段转换，保留节点身份及实际材质、网格和脚本绑定，并保留旧共享图。Unity 文本中的布尔字段使用整数编码，实际检查节点激活、渲染开关、完整层级与原生画面。已有状态视图全部完成来源核对后，状态目录统一记录当前版本；其余资源沿各自清单继续迁移。
+
+[一转已有特效的当前转换来源](battle-animation/current-first-promotion-existing-playables-source-manifest.json)逐项核对当前完整资源包、导出文件和类型描述文件，沿用现有粒子坐标、贴图动画及网格转换，保留本地节点编号、脚本和资源 GUID。相同格式且映射后载荷一致时保留原字节并登记当前来源；生成网格按完整字段对应既有资源。未解析的引用及尚未确认格式的条目仍保留历史载荷，只处理已有特效的实际依赖。

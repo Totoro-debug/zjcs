@@ -113,3 +113,5 @@
 ## 验证范围
 
 一般战斗的开战、移动、暂停、施法、受击、状态动作和模型切换已核验部分编辑器流程。完整换装、过渡帧混合和 Windows Player 流程按所属玩法及职业页继续核验。[工程验证](../common/unity-project.md#验证约定)
+
+一转已有特效按[当前转换来源](../../assets/reference/battle-animation/current-first-promotion-existing-playables-source-manifest.json)复用原生导出与项目既有适配，保留粒子坐标、贴图动画、节点和脚本绑定。格式及完整载荷相同的条目保留原字节，加载目录与路径不变；引用或格式尚未确认的条目继续沿独立来源迁移。
