@@ -302,3 +302,5 @@
 [伙伴详情共用模型的格式迁移](current-partner-detail-format-changes-source-manifest.json)保留既有包身份及本地 GUID，只纳入已有模型已用的分段输入；变更格式的载荷通过原始模型、实际图集纹理、动画与约束、网格及纹理释放验证后替换。共用物理参数规则见[伙伴详情说明](../../docs/city-and-home/functions/partners.md)。
 
 [活动怪物图标完整骨骼来源](daily-challenges/current-activity-monster-skeleton-packets-source-manifest.json)核对现有包的全部骨骼、图集区域、缩放及本地载荷绑定，内容相同则保留包字节与消费者兼容标签；不转换未使用资源。
+
+[已有 GLSL 归档文本的当前内容](current-existing-identical-glsl-texts-source-manifest.json)按完整文本核对当前官方着色器程序，先选择实际图形 API、通道及可执行记录，再认证完整程序字节。内容相同时保留原文本、换行、路径及元数据；旧归档文件名和程序编号不作为当前通道或关键词身份，运行用 Windows 着色器与材质引用继续沿各自来源维护。
