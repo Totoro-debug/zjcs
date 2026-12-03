@@ -57,6 +57,19 @@ namespace Zjcs.Official.World.NativeLabelUI
             releaseMapSubscription = null;
         }
 
+        public static void InitializeDescriptionAtPosition(ref bool initialized, MonoBehaviour owner,
+            Func<Vector3, int> queryRegion, Action<int> initialize)
+        {
+            int region = queryRegion(owner.transform.position);
+            if (region == -1)
+                Debug.LogError("prefab[" + owner.name + "]超出地图范围", owner.gameObject);
+            else if (!initialized)
+            {
+                initialize(region);
+                initialized = true;
+            }
+        }
+
         private static void Invoke(Action callback, Action<Exception> report)
         {
             try { callback(); }

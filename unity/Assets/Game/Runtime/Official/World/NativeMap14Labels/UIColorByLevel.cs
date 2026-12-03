@@ -1,52 +1,18 @@
-// Selected official Map14 world-label implementation; see source receipt.
+// Original Map14 component identity; color application uses the common template.
+using UnityEngine;
+using Zjcs.Official.World.NativeLabelUI;
+
 namespace Zjcs.Official.World.NativeMap14Labels
 {
-using Object = UnityEngine.Object;
-using Zjcs.Official.World.NativeLabelUI;
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.UI;
+    public class UIColorByLevel : RegionLevelColor
+    {
+        public IMap14LabelServices Services { get; set; }
+        [Header("颜色类型"), SerializeField] private CombatRateingColorType mCombatRateColorType;
 
-public class UIColorByLevel : MonoBehaviour
-{
-	public IMap14LabelServices Services { get; set; }
-
-	[Header("颜色类型")]
-	[SerializeField]
-	private CombatRateingColorType mCombatRateColorType;
-
-	[Header("变色对象")]
-	[SerializeField]
-	private List<Graphic> mGraphics;
-
-	[Header("变色对象")]
-	[SerializeField]
-	private List<TextMeshProColorProxy> mTmpMediators;
-
-	[SerializeField]
-	private List<SpriteRenderer> mSprites;
-
-
-
-	public void SetColorByLevel(int level)
-	{
-
-
-
-		Services.TryGetLevelColor(mCombatRateColorType, level, out var color);
-		foreach (Graphic mGraphic in mGraphics)
-		{
-			mGraphic.color = color;
-		}
-		foreach (TextMeshProColorProxy mTmpMediator in mTmpMediators)
-		{
-			mTmpMediator.SetColor(color);
-		}
-		foreach (SpriteRenderer mSprite in mSprites)
-		{
-			mSprite.color = color;
-		}
-	}
-}
-
+        protected override Color GetLevelColor(int level)
+        {
+            Services.TryGetLevelColor(mCombatRateColorType, level, out var color);
+            return color;
+        }
+    }
 }
