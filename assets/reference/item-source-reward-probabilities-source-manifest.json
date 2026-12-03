@@ -1,0 +1,32 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/common-source/Common/RewardRuleInfoParser.cs": "a5a5b571b7ec6b7f799e00505ef5c1f4655f0eed1d0d492b674a9a013ebe56b7",
+    ".tools/source-packages/current/official-code/common-source/Common/WeightRandomSelector.cs": "42865fb9e0c32d2b1cffee6c32e53f38e5dbb8aa85fbba407314759db7c70e97",
+    ".tools/source-packages/current/official-code/common-source/Common/MutableWeightRandomSelector.cs": "974c43c1b7bd01ab41006c0d2213fe9fe8ecdf278cd1a3a670e7be29c65b837a",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemInfoManager.cs": "f0291e702066a5598954f84294179eab5d2157eb5ffee09917742c78a23b62b4",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemType.cs": "8a1a33483ed28de00b9bc37dd60899ae0cb2fa7d7bd821b42f6e43cdcb3dbcaf",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "scripts/prepare_item_source_reward_probabilities.py": "22fd9bb7ccafe592d226cb044b93e9ba4fad3da3f4424cd71c74fdb26f0fb46e",
+    "scripts/prepare_item_source_reward_reference.py": "e0124d7dabca8a46bd2a375ee2df1ee932676e406c785db45def02078259a62b",
+    "scripts/test_item_source_reward_probabilities.ps1": "88c7e37d8c2b3d355ccda884c2924823a8b259132e7a059f613845ecf757c969",
+    "scripts/fixtures/item_source_reward_probabilities_validation.cs": "e9d497cf8d34e51078a10a669d9350b44eaa5802b627cad36991adb8bef29919",
+    "scripts/fixtures/item_source_reward_reference_ports.cs": "bb8a75431f6c371cce35e84af665a1b865839e142440a0c0d1d86ccb7958ebb1",
+    "unity/Assets/Game/Runtime/Official/ItemSources/ItemSourceRewardPorts.cs": "e1651c4dd13c94e7c750173b039b7d315ee4a3821b8439308aa5bd18a030162f",
+    "scripts/prepare_treasure_properties.py": "106a84417410c29a275baa7b5ae0554711c290f5fc18585d124d60d43cd7b620",
+    "scripts/prepare_pet_score_chest_preview.py": "7297ab967bd85bd956f22f382f9f053ac2365177d0177431474204cae5cf3a6c",
+    "docs/character/inventory.md": "1b6a8420008fcd6961cef123a2ef960a628c232c4b7b1b23034913b84fdff311"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/ItemSources/ItemSourceRewardProbabilities.cs": "7194a4d3b757d66c24055b2f61cd14b8c67e77b06dd43773b3f61a2c7b6ebce5",
+    "unity/Assets/Game/Runtime/Official/ItemSources/ItemSourceRewardProbabilities.cs.meta": "15b2876a022d7eba9881c05ebb611b235559acf3666cb3df0582fb6af045cda2",
+    "unity/Assets/Game/Runtime/Official/ItemSources/ItemSourceRewardPorts.cs.meta": "bf3f531c437078e3f23e9b1c5ca45847e7ace35c6c74f23adc4d7fff65d7ec40"
+  },
+  "scope": "Original reward probability aggregation, reverse filter removal and mutable weight selector arithmetic for item-source queries. Callers provide actual rule selection and package construction; this is not a drop quantity, draw or destination gameplay implementation.",
+  "adaptations": [
+    "Explicit table and data-hub boundaries replace global parsers; original branches and float/int operations remain.",
+    "Only selector methods reached by the probability query are included. Diagnostics are routed to the caller."
+  ]
+}
