@@ -12,9 +12,9 @@
 
 既有小地图标记与资源点预制体按[当前原生层级来源](../../assets/reference/official-map/current-minimap-marker-resource-graphs-source-manifest.json)维护完整对象、实际引用和托管字段布局；内容相同则保留原载荷。入口标记的官方状态条目按当前配置接入既有节点，保持注册表类型与字段格式。[根节点与管理器](../../assets/reference/official-map/current-minimap-root-manager-graphs-source-manifest.json)保留既有界面适配，按当前官方层级移除已删除的组件并同步粒子参数；[区域与依赖预制体](../../assets/reference/official-map/current-minimap-region-dependency-graphs-source-manifest.json)分别核对完整层级。[资源点配置](../../assets/reference/official-map/current-minimap-resource-configuration-source-manifest.json)沿已有管理器选择更新当前表数据，保持字段格式、图标选择和加载标识。依赖素材和运行代码分别维护来源。
 
-## 自定义实现
+已接入的[原生小地图瓦片](../../assets/reference/official-map/current-minimap-tiles-source-manifest.json)沿[当前设置](../../assets/reference/official-map/current-minimap-settings-source-manifest.json)的真实引用定位，保持颜色、矩阵、碰撞配置和内置脚本身份；精灵复用已替换的当前资源。设置只维护已安装的配置编号与地图选择，不扩展尚未使用的地图及瓦片依赖。
 
-已接入的[原生小地图瓦片](../../assets/reference/official-map/current-minimap-tiles-source-manifest.json)沿当前设置的真实引用定位，保持颜色、矩阵、碰撞配置和内置脚本身份；精灵复用已替换的当前资源，不扩展未使用的瓦片。
+## 自定义实现
 
 - 浏览其他已到访地图时显示曾探索到的实体及公开地区实体。原生小地图按本地最新状态处理隐藏、图标和标记坐标，并复用实体占格中心计算。白雾与女神像公开范围沿用已有记录。
 - 每图固定一个本地分线，隐藏分线按钮，保留原公共／私人地区与玩法。

@@ -362,3 +362,5 @@
 [小地图区域与依赖预制体](official-map/current-minimap-region-dependency-graphs-source-manifest.json)沿已安装的区域、连接线和地区说明节点分别核对完整历史包、当前原生层级及实际引用；引用表重排按类型恢复旧字节，保留内容与格式一致的本地投影、GUID 和节点编号。依赖的素材与配置继续单独维护来源。
 
 [已安装的小地图瓦片](official-map/current-minimap-tiles-source-manifest.json)通过当前设置对象的真实 Tile 引用定位，逐字段对应原生值、Unity 内置脚本及已迁移精灵的完整对象哈希；保留矩阵字段转换、本地 GUID、对象编号和元数据。数值与现有载荷一致时直接保留，不扩展当前设置中尚未安装的瓦片、精灵或纹理；设置对象自身的配置来源单独维护。
+
+[既有小地图设置](official-map/current-minimap-settings-source-manifest.json)完整比较当前原生字段在已安装配置编号和地图选择下的投影，并沿真实引用核对瓦片、脚本和虚线预制体；相同投影保留原字节及整数列表编码。虚线预制体的完整当前包与历史输入一致时直接保留。当前新增地图选择及其未安装瓦片不在替换范围内。
