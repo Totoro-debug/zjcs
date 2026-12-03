@@ -119,3 +119,5 @@
 已有特效改用当前切片图时，粒子尺寸曲线、网格与切片引用按[同一当前转换来源](../../assets/reference/battle-animation/current-first-promotion-sprite-playables-source-manifest.json)配套更新，保留节点及脚本身份，切片纹理复用已迁移资源；仅补齐这些已有特效实际需要的依赖。
 
 已有特效的裁切纹理与配套材质按[当前实际依赖](../../assets/reference/battle-animation/current-first-promotion-remaining-playables-source-manifest.json)一起接入；只保留这些特效引用到的依赖，复用既有 Windows 着色器。无独立包标签的空中连击图从浮空状态的原生引用绑定，不按同名对象推测来源。
+
+已有特效的动画和控制器按[当前实际引用](../../assets/reference/battle-animation/current-first-promotion-typed-assets-source-manifest.json)绑定，沿状态机找到实际动画；导出时重名文件编号变化不改变项目原有资源路径。
