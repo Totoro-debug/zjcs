@@ -1639,4 +1639,4 @@
 - 是否完成：否（尚无本条完整游玩及存档恢复验证依据）。
 - 实现要点：原顺序 Order=10000；不可跳过；禁止战斗中运行；禁止队友运行。 重点节点：`WaitAllNoTipWindowClosedNode`、`WaitWindowOpenedNode`。
 
-既有 Windows 精灵包的完整输入与当前来源相同时，按[精灵包来源](../../assets/reference/official-map/current-identical-map-sprite-bundles-source-manifest.json)保留原转换载荷，处理约定见[官方来源](../../assets/reference/SOURCES.md)。其他包与目录绑定分别维护。
+既有 Windows 精灵包按[完整输入相同的来源](../../assets/reference/official-map/current-identical-map-sprite-bundles-source-manifest.json)及[已有图片内容相同的来源](../../assets/reference/official-map/current-identical-map-sprite-closures-source-manifest.json)保留原转换载荷，处理约定见[官方来源](../../assets/reference/SOURCES.md)。其他包与目录绑定分别维护。

@@ -306,3 +306,5 @@
 [已有 GLSL 归档文本的当前内容](current-existing-identical-glsl-texts-source-manifest.json)按完整文本核对当前官方着色器程序，先选择实际图形 API、通道及可执行记录，再认证完整程序字节。内容相同时保留原文本、换行、路径及元数据；旧归档文件名和程序编号不作为当前通道或关键词身份，运行用 Windows 着色器与材质引用继续沿各自来源维护。
 
 [地图既有 Windows 精灵资源包](official-map/current-identical-map-sprite-bundles-source-manifest.json)仅在当前官方完整输入包的 MD5、SHA256 和大小与历史转换输入一致时保留原 Windows 载荷，包含原始对象与全部纹理流字节的核对。原有类型树、对象身份、纹理 mip、加载别名及本地 GUID 保持原绑定；输入变化的包与目录、实体消费图另行迁移，不转换未使用的资源。
+
+[变化包中的既有精灵图片范围](official-map/current-identical-map-sprite-closures-source-manifest.json)逐项核对已有 Sprite／Atlas 的完整原生内容、纹理元数据及每层压缩源 mip，并核实原始地址名到对象的绑定。同一地址可同时对应纹理和 Sprite 子资产，按地址与对象身份共同识别；既有内容相同则保留 Windows 载荷，不转换源包中新出现的其他图片。
