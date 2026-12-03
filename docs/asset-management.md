@@ -109,6 +109,8 @@ Unity 生成的 Sprite 载体按[历史生成身份与当前对象](../assets/re
 
 既有区域标签预制体按[完整层级与实际引用](../assets/reference/official-map/current-region-label-native-graphs-source-manifest.json)补充绑定：完整原生对象字节相同，且变化的外部表条目均未被实际 PPtr 使用时，可保留既有文件与格式。整数、名称和数组长度中的相同字节不能当成对象引用；无法从完整字节排除的条目须按完整原生字段解码判定。依赖素材的内容仍分别维护来源。
 
+已用引用仅因原生表编号重排而变化时，按[区域标签引用重排](../assets/reference/official-map/current-reindexed-region-labels-source-manifest.json)恢复历史完整字节并核对实际目标。移入共享包的材质须有当前安装凭据，且预制体实际使用其本地 GUID；原生表编号不直接写入本地 GUID 引用，既有预制体可沿用相同格式。
+
 ## Spine 角色动画迁移决策
 
 角色动画沿用[角色创建中的免费原生迁移方案](character/character-creation.md#spine-迁移决策)，共享调用方引用同一决定。

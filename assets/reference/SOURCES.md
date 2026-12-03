@@ -323,6 +323,8 @@
 
 [区域标签的完整层级绑定](official-map/current-region-label-native-graphs-source-manifest.json)补充处理包已变化而层级对象字节未变的既有预制体。外部表变化须排除所有实际 PPtr 对变化条目的引用；原始字节无法排除时，按完整原生字段解码核对。保留既有载荷与加载身份，依赖素材和实际变化的对象分别迁移。
 
+[区域标签的引用重排绑定](official-map/current-reindexed-region-labels-source-manifest.json)补齐上述选择中的剩余预制体：逐字段恢复历史 PPtr 编号后，完整原生字节与历史输入一致；移入共享包的材质须核对实际当前对象及已有本地材质安装，并确认预制体引用该材质 GUID。沿用现有预制体格式、载荷及加载身份，不扩大资源选择范围。
+
 [已有伙伴详情预制体的相同输入](current-identical-partner-detail-prefabs-source-manifest.json)按完整当前官方包与历史转换输入核对，并核实原始根对象、完整层级及现有预制体和元数据。输入相同则保留原生节点投影、渲染初始化绑定、本地身份及载荷；变化包中的层级、骨骼、材质、纹理与运行时代码分别迁移，不导入未使用的模型。
 
 [地图已有界面预制体的相同输入](official-map/current-identical-map-ui-prefabs-source-manifest.json)按当前完整官方包、原始容器路径和对象编号，以及历史安装的预制体与元数据逐项核对。输入相同时保留既有组件投影、GUID 与载荷；变化的预制体及字体、材质、纹理依赖沿各自来源另行迁移，不转换未使用的界面。
