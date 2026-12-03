@@ -32,7 +32,7 @@
 | [小推车](buildings/cart.md) | 部分完成 |
 | [命运之树·结缘](buildings/pet-tree.md) | 部分完成 |
 | [命运星象](buildings/astrological.md) | 部分完成 |
-| [飞艇](buildings/airship.md) | 未完成 |
+| [飞艇](buildings/airship.md) | 部分完成 |
 
 ## 功能
 

@@ -101,7 +101,8 @@ namespace Zjcs.Presentation.Home
                 EFurniture.StorageBox,
                 EFurniture.DiningTable,
                 EFurniture.Cart,
-                EFurniture.Desk
+                EFurniture.Desk,
+                EFurniture.Airship
             };
 
             private sealed class HangUpAwardMessage : IHomeHangUpAwardMessage
@@ -116,6 +117,7 @@ namespace Zjcs.Presentation.Home
             {
                 public EFurniture Type;
                 public GameObject Instance;
+                public int CreatedFrame;
                 public readonly List<AnimationClipPlayable> Clips = new List<AnimationClipPlayable>();
                 public PlayableGraph Timeline;
             }
@@ -130,6 +132,9 @@ namespace Zjcs.Presentation.Home
                 public IHomeFurnitureCondition Condition;
                 public bool LastMet;
                 public Action Callback;
+                public HomeConditionNode RepairNotice;
+                public int FurnitureType;
+                public bool LastNoticeMet;
             }
 
             private sealed class ActionDisposable : IDisposable
@@ -143,6 +148,7 @@ namespace Zjcs.Presentation.Home
             {
                 private readonly NativeFurniture owner;
                 internal readonly HomeConditionNode Node;
+                internal HomeFurnitureRecord Qualification;
 
                 internal HomeConditionAdapter(NativeFurniture owner, HomeConditionNode node)
                 {
@@ -247,6 +253,7 @@ namespace Zjcs.Presentation.Home
             private GameObject anchor;
             private GameObject fruitTreeInstance;
             private Transform fruitTreeSlot;
+            private HomeNativeSceneSlots outdoorSlots;
             private AudioSource clickSound;
             private OfflineProfessionImageResourceLoader npcIconLoader;
             private Dictionary<int, string> npcIconPaths;
@@ -272,6 +279,10 @@ namespace Zjcs.Presentation.Home
             internal GameObject GetInstance(EFurniture type)
                 => type == EFurniture.FruitTree ? fruitTreeInstance
                     : entities.TryGetValue(type, out EntityState state) ? state.Instance : null;
+
+            internal bool IsFurnitureStarted(EFurniture type)
+                => entities.TryGetValue(type, out EntityState state) && state.Instance && state.Instance.activeInHierarchy
+                    && Time.frameCount > state.CreatedFrame;
 
             internal bool TryGetFurnitureMaskTarget(int furnitureType, out GameObject target)
             {
@@ -353,10 +364,16 @@ namespace Zjcs.Presentation.Home
                 clickSound = anchor.AddComponent<AudioSource>();
                 clickSound.playOnAwake = false;
                 HomeAudioSettings.Register(clickSound, HomeAudioChannel.Sound);
+                outdoorSlots = HomeNativeSceneSlots.Create(anchor.transform);
 
                 var slotDict = new Dictionary<EFurniture, Transform>();
                 foreach (EFurniture type in SupportedFurniture)
                 {
+                    if (type == EFurniture.Airship)
+                    {
+                        slotDict[type] = outdoorSlots.Find("AirshipSlot");
+                        continue;
+                    }
                     if (type == EFurniture.Cart)
                     {
                         var cartSlot = new GameObject("Cart").transform;
@@ -388,7 +405,7 @@ namespace Zjcs.Presentation.Home
                 using var handle = loader.LoadPrefab(location);
                 if (!handle.Result)
                     throw new InvalidOperationException("The original native fruit-tree prefab is missing: " + location);
-                fruitTreeSlot = HomeNativeSceneSlots.Create(anchor.transform).Find("FruitTreeSlot");
+                fruitTreeSlot = outdoorSlots.Find("FruitTreeSlot");
                 fruitTreeInstance = factory.Instantiate(handle.Result, fruitTreeSlot, false);
                 fruitTreeInstance.name = "NativeFruitTree";
                 home.scene.BindNativeFruitTree(fruitTreeInstance);
@@ -518,7 +535,17 @@ namespace Zjcs.Presentation.Home
                 foreach (ConditionSubscription entry in conditionSubscriptions.ToArray())
                 {
                     bool met = entry.Condition == null || entry.Condition.IsMet();
-                    if (met == entry.LastMet) continue;
+                    // Some native layouts hide HomeNotice in the Locked state.
+                    // Observe its qualification here so the original state
+                    // callback can enable it without restarting repair effects.
+                    bool noticeChanged = false;
+                    if (entry.RepairNotice != null && !home.HasFurnitureForSkin(entry.FurnitureType))
+                    {
+                        bool noticeMet = home.rules.IsMet(entry.RepairNotice, home.context);
+                        noticeChanged = noticeMet != entry.LastNoticeMet;
+                        entry.LastNoticeMet = noticeMet;
+                    }
+                    if (met == entry.LastMet && !noticeChanged) continue;
                     entry.LastMet = met;
                     entry.Callback?.Invoke();
                 }
@@ -537,6 +564,7 @@ namespace Zjcs.Presentation.Home
 
             private void Install(GameObject root)
             {
+                InstallAirship(root);
                 foreach (var ui in root.GetComponentsInChildren<HomePlayerUIBase>(true))
                     ui.PlayerServices = this;
                 var achievementHints = root.GetComponentsInChildren<Zjcs.Official.HomePetGachaUI.AchievementRedDotItem>(true);
@@ -690,6 +718,7 @@ namespace Zjcs.Presentation.Home
                     foreach (var clip in state.Clips) clip.SetTime(dayPhase * clip.GetAnimationClip().length);
                     state.Timeline.Evaluate();
                 }
+                RefreshAirshipActivityAvailability();
             }
 
             internal IDisposable RegisterAnimator(Animator animator)
@@ -785,7 +814,7 @@ namespace Zjcs.Presentation.Home
                 FurnitureBase furniture = go.GetComponent<FurnitureBase>();
                 if (!furniture)
                     throw new InvalidOperationException("Native furniture prefab has no FurnitureBase controller: " + go.name);
-                var state = new EntityState { Type = furniture.Furniture, Instance = go };
+                var state = new EntityState { Type = furniture.Furniture, Instance = go, CreatedFrame = Time.frameCount };
                 entities[state.Type] = state;
                 instances[go] = state;
                 SetupTimeline(state);
@@ -819,7 +848,8 @@ namespace Zjcs.Presentation.Home
             public IDisposable Subscribe(Action<HomeViewMode> action) => viewModes.Subscribe(action);
             public IDisposable Subscribe(Action<ActionEventData> action) => actions.Subscribe(action);
             public bool HasFurniture(EFurniture furniture) => home.HasFurnitureForSkin((int)furniture);
-            public bool CheckFunctionDisabled(EFurniture furniture) => home.hud.IsClosedByNetworkPolicy((int)furniture);
+            public bool CheckFunctionDisabled(EFurniture furniture) => furniture != EFurniture.Airship
+                && home.hud.IsClosedByNetworkPolicy((int)furniture);
             public void PopupPlayerBag() => home.hud.ShowStorage();
             public void PopupTreasurePanel() => home.OpenTreasurePanelFromHome();
             public void PopupRepair(EFurniture furniture, bool isBuild) => home.hud.ShowRepair((int)furniture, isBuild);
@@ -906,7 +936,7 @@ namespace Zjcs.Presentation.Home
                 return new FurnitureInfo
                 {
                     RepairNoticeCondition = new HomeConditionAdapter(this, row?.repairNotice),
-                    UnlockCondition = new HomeConditionAdapter(this, row?.unlock),
+                    UnlockCondition = new HomeConditionAdapter(this, row?.unlock) { Qualification = row },
                     RepairStoryName = row?.repairStory ?? string.Empty
                 };
             }
@@ -923,6 +953,12 @@ namespace Zjcs.Presentation.Home
                     LastMet = condition == null || condition.IsMet(),
                     Callback = action
                 };
+                if (condition is HomeConditionAdapter adapter && adapter.Qualification != null)
+                {
+                    entry.RepairNotice = adapter.Qualification.repairNotice;
+                    entry.FurnitureType = adapter.Qualification.type;
+                    entry.LastNoticeMet = home.rules.IsMet(entry.RepairNotice, home.context);
+                }
                 conditionSubscriptions.Add(entry);
                 return new ActionDisposable(() => conditionSubscriptions.Remove(entry));
             }

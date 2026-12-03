@@ -5,6 +5,8 @@ using UnityEngine;
 using Zjcs.Offline.HomeTipDots;
 using Zjcs.Offline.Progression;
 using Zjcs.Offline.HomeExperienceUI;
+using Zjcs.Offline.HomeAirship;
+using Zjcs.Offline.HomeUI;
 using Zjcs.Official.HomeExperienceRules;
 using Zjcs.Official.HomeMainUiControls;
 using Zjcs.Official.PartnersUI;
@@ -17,12 +19,16 @@ namespace Zjcs.Presentation.Home
         private OfflineHomeTipDotAssets homeTipAssets;
         private OfflineHomeTipDotServices homeTipServices;
         private OfflineHomeTreasureTipBinding treasureTipBinding;
+        private OfflineHomeFunctionUnlockTips furnitureFunctionTips;
         public OfflineTreasureTipService TreasureTips { get; private set; }
 
         public OfflineHomeTipDotServices HomeTipServices => homeTipServices;
 
         private void InitializeHomeTipDots()
         {
+            var functionLimits = new OfflineHomeFunctionLimits(OfficialCurrentHomeRuleAssetCatalog.LoadDefault(),
+                partnerCatalog.Conditions, () => furnitureConditionPlayer, Zjcs.Offline.State.OfflineOpeningPolicy.Evaluate);
+            furnitureFunctionTips = new OfflineHomeFunctionUnlockTips((type, key0, key1) => !functionLimits.IsLimited(type, key0, key1));
             homeTipAssets = OfflineHomeTipDotAssets.LoadDefault();
             homeTipServices = new OfflineHomeTipDotServices(() => profile.Save, session, rules,
                 null, () => BlessingLevel, () => context);
@@ -54,6 +60,8 @@ namespace Zjcs.Presentation.Home
 
         private IEnumerable<PartnerTipDotGraphInfo> CreateAdditionalTipDotGraphs()
         {
+            var trade = OfflineHomeAirshipAssets.LoadDefault().TradeGraph;
+            yield return new PartnerTipDotGraphInfo { GraphName = trade.name, GraphType = trade.Type, GraphScope = trade.Scope };
             if (initialMainlandTips != null)
                 foreach (var graph in Zjcs.Offline.MainlandUI.OfflineMainlandTipAssets.LoadDefault().Graphs)
                     yield return new PartnerTipDotGraphInfo { GraphName = graph.name, GraphType = graph.Type, GraphScope = graph.Scope };
@@ -71,6 +79,8 @@ namespace Zjcs.Presentation.Home
 
         private TipDotNodeGraph LoadAdditionalTipDotGraph(string graphName)
         {
+            var trade = OfflineHomeAirshipAssets.LoadDefault().TradeGraph;
+            if (graphName == trade.name) return trade;
             if (initialMainlandTips != null)
             {
                 var original = Zjcs.Offline.MainlandUI.OfflineMainlandTipAssets.LoadDefault().Graphs.SingleOrDefault(value => value.name == graphName);
@@ -82,6 +92,8 @@ namespace Zjcs.Presentation.Home
 
         private void BindAdditionalTipDotNode(TipDotNodeBase node)
         {
+            if (node is Zjcs.Official.HomeFurniture.TipDotFunctionUnlockConditionNode function)
+                function.Services = furnitureFunctionTips;
             initialMainlandTips?.BindNode(node);
             bagTipServices?.BindNode(node);
             homeTipServices?.BindNode(node);
@@ -101,6 +113,7 @@ namespace Zjcs.Presentation.Home
 
         private void SynchronizeHomeTipDots()
         {
+            furnitureFunctionTips?.Synchronize();
             initialMainlandTips?.Synchronize();
             bagTipServices?.Synchronize();
             treasureTipBinding?.Synchronize();

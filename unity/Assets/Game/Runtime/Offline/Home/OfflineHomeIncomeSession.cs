@@ -44,6 +44,7 @@ namespace Zjcs.Offline.Home
     {
         public int Type;
         public bool Owned;
+        public bool UnlockNoticePending;
     }
 
     [Serializable]
@@ -1087,7 +1088,8 @@ namespace Zjcs.Offline.Home
                     || entry.Serial <= 0 || entry.Serial > save.GrantSerial || !serials.Add(entry.Serial)) return false;
             var furnitureTypes = new HashSet<int>();
             foreach (OfflineHomeFurnitureEntry entry in save.Furniture)
-                if (entry == null || entry.Type < 0 || entry.Type > 13 || !furnitureTypes.Add(entry.Type)) return false;
+                if (entry == null || entry.Type < 0 || entry.Type > 13 || !furnitureTypes.Add(entry.Type)
+                    || entry.UnlockNoticePending && !entry.Owned) return false;
             var ownedHangUps = new HashSet<int>();
             foreach (OfflineHomeHangUpEntry entry in save.HangUps)
                 if (entry == null || entry.HangUpId <= 0 || !ownedHangUps.Add(entry.HangUpId)

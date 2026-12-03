@@ -19,9 +19,9 @@ namespace Zjcs.Offline.HomeAirship
         void ReleaseBanners();
     }
 
-    public sealed class OfflineHomeAirshipServices : IAirshipFurnitureServices, IAirShipBannerServices
+    public class OfflineHomeAirshipFurnitureServices : IAirshipFurnitureServices
     {
-        private sealed class Subscription : IDisposable
+        protected sealed class Subscription : IDisposable
         {
             private Action release;
             public Subscription(Action release) { this.release = release; }
@@ -35,19 +35,14 @@ namespace Zjcs.Offline.HomeAirship
             public void Dispose() { Sprite = null; }
         }
 
-        private readonly IHomeFurniturePlayer player;
         private readonly IHomeWeaponAnimationBindings animations;
-        private readonly IOfflineAirshipActivitySource activities;
         private readonly Sprite unrepairedBackground, repairedBackground;
         private readonly Action openTrade;
 
-        public OfflineHomeAirshipServices(IHomeFurniturePlayer player, IHomeWeaponAnimationBindings animations,
-            IOfflineAirshipActivitySource activities, Sprite unrepairedBackground, Sprite repairedBackground,
-            Action openTrade)
+        public OfflineHomeAirshipFurnitureServices(IHomeWeaponAnimationBindings animations,
+            Sprite unrepairedBackground, Sprite repairedBackground, Action openTrade)
         {
-            this.player = player ?? throw new ArgumentNullException(nameof(player));
             this.animations = animations ?? throw new ArgumentNullException(nameof(animations));
-            this.activities = activities ?? throw new ArgumentNullException(nameof(activities));
             this.unrepairedBackground = unrepairedBackground ? unrepairedBackground : throw new ArgumentNullException(nameof(unrepairedBackground));
             this.repairedBackground = repairedBackground ? repairedBackground : throw new ArgumentNullException(nameof(repairedBackground));
             this.openTrade = openTrade ?? throw new ArgumentNullException(nameof(openTrade));
@@ -65,6 +60,20 @@ namespace Zjcs.Offline.HomeAirship
         public void PlayAnimation(SkeletonAnimation skeleton, string animation, bool loop)
             => HomeWeaponAnimation.PlayAnimation(animations, skeleton, animation, loop);
         public void OpenTradePanel() => openTrade();
+    }
+
+    public sealed class OfflineHomeAirshipServices : OfflineHomeAirshipFurnitureServices, IAirShipBannerServices
+    {
+        private readonly IHomeFurniturePlayer player;
+        private readonly IOfflineAirshipActivitySource activities;
+
+        public OfflineHomeAirshipServices(IHomeFurniturePlayer player, IHomeWeaponAnimationBindings animations,
+            IOfflineAirshipActivitySource activities, Sprite unrepairedBackground, Sprite repairedBackground,
+            Action openTrade) : base(animations, unrepairedBackground, repairedBackground, openTrade)
+        {
+            this.player = player ?? throw new ArgumentNullException(nameof(player));
+            this.activities = activities ?? throw new ArgumentNullException(nameof(activities));
+        }
 
         public bool HasAirship => player.HasFurniture(EFurniture.Airship);
         public IDisposable SubscribeRepair(Action callback)

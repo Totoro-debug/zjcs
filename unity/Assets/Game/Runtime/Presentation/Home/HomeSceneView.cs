@@ -703,7 +703,7 @@ namespace Zjcs.Presentation.Home
         void ApplyNativeFurnitureVisibility(int type, GameObject instance)
         {
             if (!instance) return;
-            bool useNative = type == 4 || type == 10 || !replacedHouse;
+            bool useNative = type == 4 || type == 10 || type == 13 || !replacedHouse;
             instance.SetActive(useNative);
             if (type == 4 && extractedFruitTreeRoot) extractedFruitTreeRoot.SetActive(!useNative);
             SetObjectsActive(furnitureBaseObjects, type, !useNative && !replacedFurniture.Contains(type));

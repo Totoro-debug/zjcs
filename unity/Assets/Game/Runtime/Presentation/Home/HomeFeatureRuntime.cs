@@ -1576,24 +1576,29 @@ namespace Zjcs.Presentation.Home
             }
             if (repaired)
             {
-                RefreshIncomeCatalog();
-                SynchronizeHomeTipDots();
-                partnerTipDots?.NotifyRepairFurniture(type);
-                if (type == 0 || type == 1 || type == 2 || type == 3 || type == 5 || type == 7
-                    || type == 8 || type == 9 || type == 10 || type == 12)
-                {
-                    try { scene.BeginFurnitureRepairEffect(type); }
-                    catch (Exception error) { Debug.LogError("Original furniture repair effect failed: " + error); }
-                }
-                ApplyFurnitureStates();
-                DrainHomeInventory();
-                SynchronizeHomeTipDots();
-                storage?.NotifyRepaired((Zjcs.Official.HomeUI.EFurniture)type);
-                hud.RefreshAll();
-                FurnitureRepairedForTutorial?.Invoke(type);
-                hangUpHud?.Source.NotifyRepaired((Zjcs.Official.HomeUI.EFurniture)type);
+                CompleteFurnitureRepair(type);
             }
             return repaired;
+        }
+
+        private void CompleteFurnitureRepair(int type)
+        {
+            RefreshIncomeCatalog();
+            SynchronizeHomeTipDots();
+            partnerTipDots?.NotifyRepairFurniture(type);
+            if (type == 0 || type == 1 || type == 2 || type == 3 || type == 5 || type == 7
+                || type == 8 || type == 9 || type == 10 || type == 12)
+            {
+                try { scene.BeginFurnitureRepairEffect(type); }
+                catch (Exception error) { Debug.LogError("Original furniture repair effect failed: " + error); }
+            }
+            ApplyFurnitureStates();
+            DrainHomeInventory();
+            SynchronizeHomeTipDots();
+            storage?.NotifyRepaired((Zjcs.Official.HomeUI.EFurniture)type);
+            hud.RefreshAll();
+            FurnitureRepairedForTutorial?.Invoke(type);
+            hangUpHud?.Source.NotifyRepaired((Zjcs.Official.HomeUI.EFurniture)type);
         }
 
         public void OnFruitTreeRepairDialogClosed(int type)
@@ -2044,6 +2049,7 @@ namespace Zjcs.Presentation.Home
             // The damage-test scene owns input and presentation until its battle ends.
             // Home income catches up from its existing timestamp on return.
             if (activeBattlePresentations > 0 || hud != null && hud.SkillDamageTestRunning) return;
+            RefreshAutomaticFurniture(Zjcs.Official.HomeUI.EFurniture.Airship);
             nativeSceneInput?.Tick();
             nativeSceneInput?.LateTick();
             input?.Update();
@@ -2194,6 +2200,8 @@ namespace Zjcs.Presentation.Home
             }
             partnerTipDots?.Dispose();
             partnerTipDots = null;
+            furnitureFunctionTips?.Dispose();
+            furnitureFunctionTips = null;
             partnerConversations = null;
             partnerDialogueProxy = null;
             bagTipServices?.Dispose();

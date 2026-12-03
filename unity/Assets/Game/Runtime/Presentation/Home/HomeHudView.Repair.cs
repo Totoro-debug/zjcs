@@ -15,8 +15,9 @@ namespace Zjcs.Presentation.Home
         internal FurnitureRepairDialog ActiveRepairDialog => repairWindows?.RepairDialog;
 
         internal void ShowRepair(int type, bool isBuild) => ShowNativeRepair(type, isBuild);
+        internal void ShowAutomaticFurnitureUnlocked(int type) => ShowNativeRepair(type, notificationOnly: true);
 
-        private void ShowNativeRepair(int type, bool isBuild = false)
+        private void ShowNativeRepair(int type, bool isBuild = false, bool notificationOnly = false)
         {
             if (host.Rules.FurnitureOf(type) == null) return;
             CloseDialog();
@@ -34,9 +35,14 @@ namespace Zjcs.Presentation.Home
             };
             repairWindows.WindowClosed += (furniture, notification) =>
             {
-                if (notification) host.OnFruitTreeRepairDialogClosed((int)furniture);
+                if (notification)
+                {
+                    host.OnAutomaticFurnitureUnlockClosed((int)furniture);
+                    host.OnFruitTreeRepairDialogClosed((int)furniture);
+                }
             };
-            repairWindows.ShowRepair((EFurniture)type, isBuild);
+            if (notificationOnly) repairWindows.ShowRepairedNotify((EFurniture)type);
+            else repairWindows.ShowRepair((EFurniture)type, isBuild);
         }
 
         bool IOfflineHomeRepairState.HasRepairCost(EFurniture furniture)

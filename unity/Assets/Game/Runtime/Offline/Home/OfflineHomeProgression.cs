@@ -55,7 +55,7 @@ namespace Zjcs.Offline.Home
         /// <summary>FurnitureBase.DoRepair → FurnitureRepairDialog confirmation.</summary>
         public bool RepairFurniture(OfflineHomeIncomeSession session, int type, HomeConditionContext context,
             Func<int, long> itemCount, Func<IReadOnlyList<HomeCostEntry>, bool> consume,
-            Action<IReadOnlyList<HomeCostEntry>> refund, string receipt)
+            Action<IReadOnlyList<HomeCostEntry>> refund, string receipt, bool unlockNoticePending = false)
         {
             if (session == null) throw new ArgumentNullException(nameof(session));
             if (FurnitureState(session, type, context) != HomeFurnitureState.CanRepair) return false;
@@ -75,12 +75,32 @@ namespace Zjcs.Offline.Home
                         save.Furniture.Add(entry);
                     }
                     entry.Owned = true;
+                    entry.UnlockNoticePending |= unlockNoticePending;
                 }))
             {
                 if (costs.Length > 0) refund?.Invoke(costs);
                 return false;
             }
             return true;
+        }
+
+        public bool TryAutoRepairFurniture(OfflineHomeIncomeSession session, int type,
+            HomeConditionContext context, string receipt)
+        {
+            HomeFurnitureRecord record = rules.FurnitureOf(type);
+            if (record?.autoRepair == null || record.autoRepair._type == "NoneCondition"
+                || !rules.IsMet(record.autoRepair, context)
+                || FurnitureState(session, type, context) != HomeFurnitureState.CanRepair) return false;
+            if ((record.repairCost ?? Array.Empty<HomeCostEntry>()).Any(cost => cost != null && cost.count > 0)
+                || (record.additionalRepair?.Length ?? 0) > 0)
+                throw new NotSupportedException("Automatic furniture costs or additional repairs require their own committed owner.");
+            return RepairFurniture(session, type, context, null, null, null, receipt, true);
+        }
+
+        public bool AcknowledgeFurnitureUnlock(OfflineHomeIncomeSession session, int type, string receipt)
+        {
+            if (!session.Furniture.Any(value => value.Type == type && value.Owned && value.UnlockNoticePending)) return false;
+            return session.Mutate(receipt, save => save.Furniture.Single(value => value.Type == type).UnlockNoticePending = false);
         }
 
         public bool UnlockHangUp(OfflineHomeIncomeSession session, int hangUpId, HomeConditionContext context,
