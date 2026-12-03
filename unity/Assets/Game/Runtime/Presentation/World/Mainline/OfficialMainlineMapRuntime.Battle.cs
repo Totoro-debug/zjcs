@@ -639,6 +639,7 @@ namespace Zjcs.Presentation.World
                 battleController.DisposeSession();
                 Destroy(battleController.gameObject);
                 battleController = null;
+                storyBattleResultWait?.OnGameChanged(false);
             }
             if (battleRoot != null) Destroy(battleRoot.gameObject);
             battleRoot = null;

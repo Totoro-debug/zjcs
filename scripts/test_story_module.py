@@ -17,6 +17,8 @@ def run(editor, output):
     target = output / 'StoryModuleRules.dll'
     references = ['System.Private.CoreLib', 'System.Runtime', 'System.Console', 'System.Collections']
     sources = [ROOT / 'unity/Assets/Game/Runtime/Offline/Story/StoryModule.cs',
+               ROOT / 'unity/Assets/Game/Runtime/Offline/Story/StoryBattleResultWait.cs',
+               ROOT / 'scripts/fixtures/story_battle_result_wait_validation.cs',
                ROOT / 'scripts/fixtures/story_module_harness.cs']
     response = output / 'compile.rsp'
     response.write_text('\n'.join(['-target:exe', '-langversion:9.0', '-nostdlib+',

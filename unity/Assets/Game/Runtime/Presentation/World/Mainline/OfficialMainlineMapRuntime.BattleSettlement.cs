@@ -69,6 +69,7 @@ namespace Zjcs.Presentation.World
 
             private void RecordBattleResult(Map10RuntimeEntity entity, int stageId, FightBattleOutcome outcome, bool won)
             {
+                Host.storyBattleResultWait?.OnResult(stageId, won);
                 if (entity == null) return;
                 Host.localSave.battleResults = (Host.localSave.battleResults ?? Array.Empty<Map10RuntimeBattleResult>())
                     .Append(new Map10RuntimeBattleResult

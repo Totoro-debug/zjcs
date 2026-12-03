@@ -18,6 +18,7 @@ static class StoryModuleHarness
             (g, id) => g.Nodes.TryGetValue(id, out var n) ? n : null, (g, n, resume) => n(resume), limit);
     static void Main()
     {
+        StoryBattleResultWaitValidation.Check();
         var module = Create();
         var root = new Graph();
         var child = new Graph();

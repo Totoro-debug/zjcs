@@ -62,6 +62,7 @@ namespace Zjcs.Presentation.World
         {
             public int StageId;
             public int LeaveOnOutsideBattle;
+            public int WaitGameDestroy, NeedMask;
         }
 
         [Serializable]
@@ -324,37 +325,41 @@ namespace Zjcs.Presentation.World
 
         private void StartStoryGameResult(Map10RuntimeStoryNode node)
         {
-            Action<int> resume = storyResume;
             StoryGameResultFields fields = JsonUtility.FromJson<StoryGameResultFields>(node.sourceJson);
-            int stageId = fields == null ? 0 : fields.StageId;
-            if (stageId <= 0)
-            {
-                resume(StoryNext(node, "Leave") != 0 ? StoryNext(node, "Leave") : StoryNext(node, "Exit"));
-                return;
-            }
+            StartStoryWait(ObserveStoryBattleResult(node, fields ?? new StoryGameResultFields()));
+        }
 
-            Map10RuntimeEntity stageEntity = mapEntities.Values.FirstOrDefault(entity => entity != null
-                && entity.StageBindings != null && entity.StageBindings.Any(binding => binding != null
-                    && binding.StageIds != null && binding.StageIds.Contains(stageId)));
-            if (stageEntity == null)
-            {
-                hud.ShowOfficialNotice("剧情战斗配置缺失：" + stageId);
-                resume(StoryNext(node, "Leave") != 0 ? StoryNext(node, "Leave") : StoryNext(node, "Exit"));
-                return;
-            }
+        private StoryBattleResultWait storyBattleResultWait;
 
-            int previousResultCount = localSave.battleResults?.Length ?? 0;
-            Action completed = () =>
+        private IEnumerator ObserveStoryBattleResult(Map10RuntimeStoryNode node, StoryGameResultFields fields)
+        {
+            Action<int> resume = storyResume;
+            var wait = new StoryBattleResultWait(fields.StageId, fields.LeaveOnOutsideBattle != 0,
+                battleController != null);
+            bool immediateLeave = wait.Port != null;
+            storyBattleResultWait = wait;
+            if (fields.NeedMask != 0) StoryUi.ShowFullMask();
+            try
             {
-                Map10RuntimeBattleResult[] results = localSave.battleResults ?? Array.Empty<Map10RuntimeBattleResult>();
-                Map10RuntimeBattleResult result = results.Length > previousResultCount
-                    ? results[results.Length - 1] : null;
-                string port = result == null ? "Leave" : result.won ? "Win" : "Lost";
-                int next = StoryNext(node, port);
-                if (next == 0) next = StoryNext(node, "Exit");
-                if (storyRunning) resume(next);
-            };
-            StartEntityStage(stageEntity, completed);
+                while (wait.Port == null)
+                {
+                    yield return null;
+                }
+                if (!immediateLeave && fields.WaitGameDestroy != 0)
+                {
+                    while (battleController != null) yield return null;
+                    StoryUi.ShowFullMask();
+                    float until = Time.time + .1f;
+                    while (Time.time < until) yield return null;
+                }
+            }
+            finally
+            {
+                if (ReferenceEquals(storyBattleResultWait, wait)) storyBattleResultWait = null;
+                if (fields.NeedMask != 0 || fields.WaitGameDestroy != 0) storyUi?.HideFullMask();
+            }
+            int next = StoryNext(node, wait.Port);
+            resume(next != 0 ? next : StoryNext(node, "Exit"));
         }
 
         private IEnumerator ContinueStoryWhenBooleanCondition(Map10RuntimeStory story,
@@ -872,6 +877,7 @@ namespace Zjcs.Presentation.World
             CleanStoryTimelines();
             storyMasks?.Manager.Reset();
             storyResume = null;
+            storyBattleResultWait = null;
             navigation.UnlockPlayerMovementForStory();
             if (mapClassId == 13 || mapClassId == 16) CleanMainlineStoryPlayables();
             mapVoice?.StopVoice();
