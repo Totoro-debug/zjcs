@@ -4,9 +4,11 @@ param(
     [Parameter(Mandatory)][string]$FromSave,
     [string]$Editor = 'D:/Tool/Unity/Editor/Unity.exe',
     [ValidateRange(1,180)][int]$TimeoutMinutes = 90,
-    [switch]$FunctionalOnly
+    [switch]$FunctionalOnly,
+    [switch]$DecorationsOnly
 )
 $ErrorActionPreference = 'Stop'
+if ($FunctionalOnly -and $DecorationsOnly) { throw 'Choose only one focused verification scope.' }
 $repository = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $project = [IO.Path]::GetFullPath($ProjectPath)
 . (Join-Path $PSScriptRoot 'assert_home_validation_project.ps1')
@@ -39,7 +41,7 @@ foreach ($file in $after) {
     if (-not $before.ContainsKey($relative) -or (Get-FileHash -LiteralPath $file.FullName).Hash -ne $before[$relative] -or
         (Get-FileHash -LiteralPath ($saveRoot + $relative)).Hash -ne $before[$relative]) { throw 'Input save snapshot differs.' }
 }
-$names = @('ZJCS_AIRSHIP_PROJECT','ZJCS_AIRSHIP_SAVE_ROOT','ZJCS_VALIDATION_DIR','ZJCS_REPOSITORY_ROOT','ZJCS_BATTLE_INPUT_AUTOMATION','ZJCS_AIRSHIP_FUNCTIONAL_ONLY')
+$names = @('ZJCS_AIRSHIP_PROJECT','ZJCS_AIRSHIP_SAVE_ROOT','ZJCS_VALIDATION_DIR','ZJCS_REPOSITORY_ROOT','ZJCS_BATTLE_INPUT_AUTOMATION','ZJCS_AIRSHIP_FUNCTIONAL_ONLY','ZJCS_AIRSHIP_DECORATIONS_ONLY')
 $previous = @{}
 foreach ($name in $names) { $previous[$name] = [Environment]::GetEnvironmentVariable($name) }
 try {
@@ -49,6 +51,7 @@ try {
     $env:ZJCS_REPOSITORY_ROOT = $repository
     $env:ZJCS_BATTLE_INPUT_AUTOMATION = '1'
     $env:ZJCS_AIRSHIP_FUNCTIONAL_ONLY = if ($FunctionalOnly) { '1' } else { '' }
+    $env:ZJCS_AIRSHIP_DECORATIONS_ONLY = if ($DecorationsOnly) { '1' } else { '' }
     $log = Join-Path $work 'runtime.log'
     $process = Start-UnityOnInternalDisplay -Editor $Editor -ArgumentList @(
         '-muteAudio','-force-d3d11','-job-worker-count','2','-gc-helper-count','2',
@@ -70,10 +73,11 @@ try {
     if (-not (Test-Path -LiteralPath $resultPath)) { throw "Airship produced no result: $log" }
     $result = Get-Content -LiteralPath $resultPath -Raw | ConvertFrom-Json
     if ($process.ExitCode -ne 0 -or -not $result.passed) { throw "Airship failed: $($result.error) ($work)" }
-    $scope = if ($FunctionalOnly) { 'functional' } else { 'all' }
+    $scope = if ($DecorationsOnly) { 'decorations' } elseif ($FunctionalOnly) { 'functional' } else { 'all' }
     if ($result.scope -ne $scope) { throw "Unexpected Airship verification scope: $($result.scope)" }
     $frames = @('04-airship-functional','05-native-message-over-repair','06-native-message-reused')
-    if (-not $FunctionalOnly) { $frames += @('01-airship-notice','02-airship-unlock','03-airship-unlock-restored') }
+    if ($DecorationsOnly) { $frames = @('07-airship-duck','08-airship-duck-snow','09-airship-snow','10-airship-default') }
+    elseif (-not $FunctionalOnly) { $frames += @('01-airship-notice','02-airship-unlock','03-airship-unlock-restored') }
     foreach ($name in $frames) {
         if (-not (Test-Path -LiteralPath (Join-Path $work ($name + '.png')))) { throw "Missing Airship rendering: $name" }
     }

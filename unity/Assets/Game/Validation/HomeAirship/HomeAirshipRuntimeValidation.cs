@@ -24,7 +24,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 [InitializeOnLoad]
 #endif
-public static class HomeAirshipRuntimeValidation
+public static partial class HomeAirshipRuntimeValidation
 {
     private const string Active = "HomeAirshipRuntimeValidation.Active";
     private static HomeFeatureRuntime home;
@@ -32,6 +32,7 @@ public static class HomeAirshipRuntimeValidation
     private static string Work => Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR");
     private static string SaveRoot => Environment.GetEnvironmentVariable("ZJCS_AIRSHIP_SAVE_ROOT");
     private static bool FunctionalOnly => Environment.GetEnvironmentVariable("ZJCS_AIRSHIP_FUNCTIONAL_ONLY") == "1";
+    private static bool DecorationsOnly => Environment.GetEnvironmentVariable("ZJCS_AIRSHIP_DECORATIONS_ONLY") == "1";
     private static readonly Pointer pointer = new Pointer();
     [Serializable] private sealed class Result { public bool passed; public int checks; public string error, scope; }
 #if UNITY_EDITOR
@@ -91,7 +92,7 @@ public static class HomeAirshipRuntimeValidation
         try { home?.Close(); } catch (Exception error) { failure ??= error; }
         if (failure == null && errors > 0) failure = new InvalidOperationException("Unexpected Unity errors: " + errors);
         File.WriteAllText(Path.Combine(Work, "airship-result.json"), JsonUtility.ToJson(new Result {
-            passed = failure == null, checks = checks, error = failure?.ToString(), scope = FunctionalOnly ? "functional" : "all" }, true));
+            passed = failure == null, checks = checks, error = failure?.ToString(), scope = DecorationsOnly ? "decorations" : FunctionalOnly ? "functional" : "all" }, true));
         if (failure != null) Debug.LogException(failure);
         else Debug.Log("HOME_AIRSHIP_RUNTIME_PASSED: " + checks);
 #if UNITY_EDITOR
@@ -195,11 +196,12 @@ public static class HomeAirshipRuntimeValidation
         string repository = Path.GetFullPath(Environment.GetEnvironmentVariable("ZJCS_REPOSITORY_ROOT"));
         Require(Path.GetFullPath(SaveRoot).StartsWith(Path.Combine(repository, "output", "validation") + Path.DirectorySeparatorChar,
             StringComparison.OrdinalIgnoreCase), "Use an isolated save snapshot");
-        if (FunctionalOnly)
+        if (FunctionalOnly || DecorationsOnly)
         {
             Open(); yield return Frames(6); Focus();
             Require(Saved != null && Saved.Owned && !Saved.UnlockNoticePending, "Functional probe uses existing acknowledged ownership");
-            yield return CheckFunctional();
+            if (DecorationsOnly) yield return CheckDecorations();
+            else yield return CheckFunctional();
             yield break;
         }
         var profile = OfflineMainlineProgressSession.OpenCharacter(new ProfileSlotCatalog(SaveRoot), "slot-1");
