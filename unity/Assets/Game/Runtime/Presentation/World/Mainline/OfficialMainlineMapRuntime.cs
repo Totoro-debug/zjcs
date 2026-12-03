@@ -561,6 +561,26 @@ namespace Zjcs.Presentation.World
             SaveLocalProgress();
         }
 
+        public int RequestedMapClassId { get; private set; }
+
+        private void TransferToMainlineMap(int targetMapClassId)
+        {
+            if (!IsOpen) return;
+            var profile = OfficialMainlineMapProfile.Get(targetMapClassId);
+            string lockedMessage = profile.GetEntryLockMessage(progressionSave.Save);
+            if (lockedMessage != null)
+            {
+                hud.ShowOfficialNotice(lockedMessage);
+                return;
+            }
+            if (!profile.IsRuntimeEntryReady)
+                throw new InvalidOperationException("Mainline map entry is unbound for Map" + targetMapClassId + ".");
+
+            SaveLocalProgress();
+            RequestedMapClassId = targetMapClassId;
+            CloseMap();
+        }
+
         private void CloseMap()
         {
             if (closed) return;

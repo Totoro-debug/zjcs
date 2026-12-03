@@ -10,8 +10,6 @@ namespace Zjcs.Presentation.World
         private GameObject map15PreparationDialogRoot;
         private WorldCostItemConfirmDialog map15PreparationDialog;
 
-        public int RequestedMapClassId { get; private set; }
-
         private void ShowMap15PreparationDialog()
         {
             if (map15PreparationDialog != null) return;
@@ -62,8 +60,7 @@ namespace Zjcs.Presentation.World
 
         private void EnterMap15()
         {
-            RequestedMapClassId = 15;
-            CloseMap();
+            TransferToMainlineMap(15);
         }
 
         private void CloseMap15PreparationDialog()

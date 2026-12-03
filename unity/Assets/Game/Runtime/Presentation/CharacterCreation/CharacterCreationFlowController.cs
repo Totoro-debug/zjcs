@@ -1290,10 +1290,10 @@ namespace Zjcs.Presentation.CharacterCreation
             Zjcs.Presentation.Home.HomeFeatureRuntime runtime = homeRuntime;
             homeRuntime = null;
             runtime?.CloseForNavigation();
-            EnterInitialIsland();
+            EnterMainlineMap();
         }
 
-        private void EnterInitialIsland()
+        private void EnterMainlineMap(int requestedMapClassId = 0)
         {
             if (string.IsNullOrEmpty(slotId) || !service.HasCharacter(slotId)
                 || service.GetInitialWeaponType(slotId) == 0)
@@ -1308,7 +1308,8 @@ namespace Zjcs.Presentation.CharacterCreation
             {
                 var slots = new ProfileSlotCatalog(SaveSelectionProbe.ProfileRoot);
                 OfflineMainlineProgressSession progress = OfflineMainlineProgressSession.OpenCharacter(slots, slotId);
-                int mapClassId = OfficialMainlineMapRuntime.ResolveHomeReturnMap(progress.Save);
+                int mapClassId = requestedMapClassId > 0
+                    ? requestedMapClassId : OfficialMainlineMapRuntime.ResolveHomeReturnMap(progress.Save);
                 model = CharacterCreationNativeModelFactory.CreateWorldModel(slotId,
                     SaveSelectionProbe.ProfileRoot, out string name);
                 runtimeObject = new GameObject("Map" + mapClassId + "GameRuntime");
@@ -1323,7 +1324,7 @@ namespace Zjcs.Presentation.CharacterCreation
                 runtime.Begin(mapClassId, slotId, SaveSelectionProbe.ProfileRoot, canvas.transform, model, name,
                     () =>
                     {
-                        if (runtime.RequestedMapClassId == 15) EnterInitialIsland();
+                        if (runtime.RequestedMapClassId > 0) EnterMainlineMap(runtime.RequestedMapClassId);
                         else EnterHome();
                     });
                 if (screen != null) screen.SetActive(false);

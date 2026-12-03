@@ -411,9 +411,18 @@ namespace Zjcs.Presentation.World
             progress = OfflineMainlineProgressSession.OpenCharacter(slots, slot);
             Require(progress.SetPlayerProgress(save.Player.Level, 5, save.Player.SubRank,
                 save.Player.MaxProfessionRank, save.Player.GuildName ?? string.Empty,
-                progress.Save.Player.UnlockedMapClassIds.Concat(new[] { 15 })).IsApplied,
+                map15Only ? progress.Save.Player.UnlockedMapClassIds
+                    : progress.Save.Player.UnlockedMapClassIds.Concat(new[] { 15 })).IsApplied,
                 "Map15 offline gate fixture");
-            Open(15, canvas.transform);
+            if (map15Only)
+            {
+                long preparedAt = DateTimeOffset.UtcNow.AddDays(-15).ToUnixTimeSeconds();
+                Require(progress.StartMap15Preparation(preparedAt).IsApplied
+                    && progress.GetMap15PreparationState().Unlocked, "The official tower preparation has finished");
+                yield return VerifyMap15Transfer(canvas.transform, slots);
+            }
+            else
+                Open(15, canvas.transform);
             yield return new WaitForSecondsRealtime(2);
             var map15Session = mapSession;
             Require(map15Session.Definition.ClassId == 15
@@ -450,6 +459,52 @@ namespace Zjcs.Presentation.World
                 && effects.Last().StatusEffectClassIds.SequenceEqual(new[] { 28500 }),
                 "Daily visit and battle effects survive cold reload");
             Destroy(canvas);
+        }
+
+        private IEnumerator VerifyMap15Transfer(Transform canvas, ProfileSlotCatalog slots)
+        {
+            Open(14, canvas);
+            yield return new WaitForSecondsRealtime(1);
+            foreach (var region in mapSession.Definition.MaxRegionProgress)
+                Progress.SetMapRegionProgress(14, region.Region, 10000);
+            yield return Reopen();
+
+            const int entranceId = 103;
+            var entrance = Entity(entranceId);
+            var center = new MapGridPoint(entrance.Grid[0], entrance.Grid[1]);
+            var adjacent = new[] { new MapGridPoint(center.X - 1, center.Y), new MapGridPoint(center.X + 1, center.Y),
+                new MapGridPoint(center.X, center.Y - 1), new MapGridPoint(center.X, center.Y + 1) }
+                .First(mapSession.Movement.IsFit);
+            int requested = 0;
+            int closeCount = 0;
+            yield return At(adjacent, source =>
+            {
+                closeCount++;
+                requested = source.RequestedMapClassId;
+            });
+            yield return ClickEntity(entranceId);
+            var dialog = SceneRoot("CostItemConfirmDialog")?.GetComponent<WorldCostItemConfirmDialog>();
+            Require(dialog != null && dialog.ConfirmBtn.interactable,
+                "Unlocked Map14 tower entrance opens its original confirmation");
+            yield return Capture("map-14-tower-transfer");
+
+            escape = true;
+            yield return new WaitForSecondsRealtime(.5f);
+            Require(runtime != null && runtime.IsOpen && dialog == null && closeCount == 0,
+                "Escape closes the tower confirmation and leaves the source map open");
+            yield return ClickEntity(entranceId);
+            dialog = SceneRoot("CostItemConfirmDialog")?.GetComponent<WorldCostItemConfirmDialog>();
+            Require(dialog != null, "The tower confirmation reopens after Escape");
+            MapGridPoint sourcePosition = Position;
+            yield return Click(dialog.ConfirmBtn);
+            Require(runtime == null && requested == 15 && closeCount == 1,
+                "The original tower confirmation requests Map15 exactly once");
+
+            string sourcePath = Path.Combine(slots.GetSlotDirectory(slot), "map-14-save.json");
+            var sourceSave = JsonUtility.FromJson<Map10LocalSave>(File.ReadAllText(sourcePath));
+            Require(sourcePosition.Equals(new MapGridPoint(sourceSave.gridX, sourceSave.gridY)),
+                "The transfer preserves the source map position");
+            Open(requested, canvas);
         }
 
         private IEnumerator VerifyFastVictory()
@@ -1028,7 +1083,7 @@ namespace Zjcs.Presentation.World
             yield return null;
         }
 
-        private void Open(int id, Transform canvas)
+        private void Open(int id, Transform canvas, Action<OfficialMainlineMapRuntime> onClose = null)
         {
             GameObject model = CharacterCreationNativeModelFactory.CreateWorldModel(slot, root, out string name);
             runtime = new GameObject("SharedMap" + id).AddComponent<OfficialMainlineMapRuntime>();
@@ -1044,7 +1099,8 @@ namespace Zjcs.Presentation.World
             mapSession = OfficialWorldMapSession.Load(OfficialWorldMapAssetCatalog.LoadDefault(), id);
             observedProgress ??= OfflineMainlineProgressSession.OpenCharacter(new ProfileSlotCatalog(root), slot);
             runtime.KeyDownProvider = key => { bool result = key == KeyCode.Escape && escape; escape = false; return result; };
-            runtime.Begin(id, slot, root, canvas, model, name, null);
+            var openingRuntime = runtime;
+            runtime.Begin(id, slot, root, canvas, model, name, () => onClose?.Invoke(openingRuntime));
             mapSession = runtime.CurrentSession;
             ValidatePublicMapModule(id);
         }
@@ -1628,14 +1684,14 @@ namespace Zjcs.Presentation.World
             Open(id, canvas);
             yield return new WaitForSecondsRealtime(1);
         }
-        private IEnumerator At(MapGridPoint point)
+        private IEnumerator At(MapGridPoint point, Action<OfficialMainlineMapRuntime> onClose = null)
         {
             int id = mapId;
             var canvas = canvasRoot;
             yield return ExitMap();
             var save = MapSave; save.gridX = point.X; save.gridY = point.Y;
             File.WriteAllText(Path.Combine(new ProfileSlotCatalog(root).GetSlotDirectory(slot), "map-" + id + "-save.json"), JsonUtility.ToJson(save));
-            Open(id, canvas);
+            Open(id, canvas, onClose);
             yield return new WaitForSecondsRealtime(1);
         }
         private IEnumerator ClickEntity(int id)

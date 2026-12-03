@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Linq;
 using Zjcs.Offline.Progression;
 
 namespace Zjcs.Presentation.World
@@ -50,7 +51,8 @@ namespace Zjcs.Presentation.World
                     playerViewResource: "Map15/BaseGround/player-view", nativeGroundLabelResource: "Map15/Native/region-label-data",
                     nativeGroundPrefabResource: "Map15/Native/current-ground", localChannelCount: 1,
                     storyDataManifest: "871_156598",
-                    lockedEntryMessage: "通天塔入口尚未解锁，请先在入口处发起 14 天准备倒计时。"), // Original root has no cloud; MiniMapPath is empty.
+                    lockedEntryMessage: "通天塔入口尚未解锁，请先在入口处发起 14 天准备倒计时。",
+                    usesPreparationUnlock: true), // Original root has no cloud; MiniMapPath is empty.
                 [16] = new OfficialMainlineMapProfile(16, 70, 6, null,
                     Array.Empty<int>(), false, regionCount: 43, defaultEntryPlacementId: 101,
                     visibilityResource: "World/Mainline/Visibility/Map16/visibility",
@@ -89,6 +91,7 @@ namespace Zjcs.Presentation.World
         public MainlineMapFeatures Capabilities { get; }
         private readonly int unlockTaskId;
         private readonly string lockedEntryMessage;
+        private readonly bool usesPreparationUnlock;
 
         private OfficialMainlineMapProfile(int id, int stages, int stories, string nativeUiRoot, int[] conditions,
             bool runtimeEntryReady, int regionShadowCount = 0, int regionCount = 0, int defaultEntryPlacementId = 0,
@@ -98,7 +101,8 @@ namespace Zjcs.Presentation.World
             string nativeGroundPrefabResource = null, int localChannelCount = 1,
             string entityPrefabCatalogResource = null, string entityPrefabManifest = null,
             string battleDataManifest = "854_156383", string storyDataManifest = null,
-            int unlockTaskId = 0, string lockedEntryMessage = null, string entityCatalogName = "catalog")
+            int unlockTaskId = 0, string lockedEntryMessage = null, string entityCatalogName = "catalog",
+            bool usesPreparationUnlock = false)
         {
             MapClassId = id;
             StageCount = stages;
@@ -108,6 +112,7 @@ namespace Zjcs.Presentation.World
             IsRuntimeEntryReady = runtimeEntryReady;
             this.unlockTaskId = unlockTaskId;
             this.lockedEntryMessage = lockedEntryMessage;
+            this.usesPreparationUnlock = usesPreparationUnlock;
             RegionCount = regionCount;
             DefaultEntryPlacementId = defaultEntryPlacementId;
             RequiredAccessConditions = Array.AsReadOnly(conditions);
@@ -152,7 +157,9 @@ namespace Zjcs.Presentation.World
 
         private bool HasProgressionUnlock(OfflineMainlineSave save) => unlockTaskId > 0
             ? save?.Tasks?.ClaimedMainlineTaskIds?.Contains(unlockTaskId) == true
-            : save?.Player?.UnlockedMapClassIds?.Contains(MapClassId) == true;
+            : save?.Player?.UnlockedMapClassIds?.Contains(MapClassId) == true
+                || (usesPreparationUnlock && save?.World?.AloneWorldStatuses?.Any(
+                    status => status.MapClassId == MapClassId && status.Status == 1) == true);
 
         public string NativeUi(string path) => HasNativeUi ? NativeUiRoot + path
             : throw new InvalidOperationException("Native world UI has not been migrated for Map" + MapClassId);
