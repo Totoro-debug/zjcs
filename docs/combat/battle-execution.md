@@ -88,6 +88,8 @@
 
 既有战斗音乐节点与事件配置按[当前音乐资源来源](../../assets/reference/battle-animation/current-bgm-scene-assets-source-manifest.json)替换，目录中的场景选择及资源路径保持既有范围，音乐切换与主题条件使用当前官方表值；沿用原生音乐子节点的提取边界和既有 Wwise 绑定，不附带转换未用场景或配置。
 
+既有怪物头像按[当前头像来源](../../assets/reference/battle-hud/current-monster-portraits-source-manifest.json)维护原生 Sprite、图集与纹理引用，保留 PNG 格式和目录中的图标编号；像素一致时保留原载荷，不扩展未使用头像。
+
 全局音乐节点和所有已选场景共用的默认监听节点按[当前监听来源](../../assets/reference/battle-animation/current-listener-nodes-source-manifest.json)绑定；保留独立／默认监听设置、相机局部位置和原有挂载关系，监听目录同步当前来源版本。
 
 一转已有状态的当前层级复用正式 EC 状态视图，保留原节点身份和已用依赖；浮空动画使用真实角色控制器，骨骼跟随特效接入角色原生骨骼。目录按条目标记已迁移视图的来源，未迁移条目继续保留原来源。[当前状态层级来源](../../assets/reference/battle-animation/current-first-promotion-status-view-hierarchies-source-manifest.json)

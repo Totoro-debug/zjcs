@@ -364,3 +364,5 @@
 [已安装的小地图瓦片](official-map/current-minimap-tiles-source-manifest.json)通过当前设置对象的真实 Tile 引用定位，逐字段对应原生值、Unity 内置脚本及已迁移精灵的完整对象哈希；保留矩阵字段转换、本地 GUID、对象编号和元数据。数值与现有载荷一致时直接保留，不扩展当前设置中尚未安装的瓦片、精灵或纹理；设置对象自身的配置来源单独维护。
 
 [既有小地图设置](official-map/current-minimap-settings-source-manifest.json)完整比较当前原生字段在已安装配置编号和地图选择下的投影，并沿真实引用核对瓦片、脚本和虚线预制体；相同投影保留原字节及整数列表编码。虚线预制体的完整当前包与历史输入一致时直接保留。当前新增地图选择及其未安装瓦片不在替换范围内。
+
+[战斗怪物头像的当前来源](battle-hud/current-monster-portraits-source-manifest.json)按原生 Sprite 包和对象编号定位既有头像，沿实际图集与纹理引用提取像素。保持 PNG 尺寸、通道、导入器、GUID 和头像目录选择；像素一致时保留原文件。不扩展尚未安装的怪物头像，其他战斗资源继续独立维护来源。
