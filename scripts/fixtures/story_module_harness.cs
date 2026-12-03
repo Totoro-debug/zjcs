@@ -19,6 +19,7 @@ static class StoryModuleHarness
     static void Main()
     {
         StoryBattleResultWaitValidation.Check();
+        StoryStateWaitValidation.Check();
         var module = Create();
         var root = new Graph();
         var child = new Graph();

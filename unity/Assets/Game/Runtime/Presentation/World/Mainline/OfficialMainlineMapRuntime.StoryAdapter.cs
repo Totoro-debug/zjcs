@@ -127,6 +127,10 @@ namespace Zjcs.Presentation.World
                         JsonUtility.FromJson<StoryMapPositionFields>(node.sourceJson).mDistance);
                     StartStoryWait(ContinueStoryWhenPlayerArrives(waitTarget, waitDistance, StoryNext(node, "Exit")));
                     return StoryTransition<Map10RuntimeStory>.Wait;
+                case "WaitEnterGameNode":
+                case "WaitPlayerMoveStateNode":
+                    StartStoryStateWait(node);
+                    return StoryTransition<Map10RuntimeStory>.Wait;
                 case "EnterMapRegionConditionNode":
                     StoryEnterRegionFields enterRegion = JsonUtility.FromJson<StoryEnterRegionFields>(node.sourceJson);
                     if (enterRegion == null || enterRegion.MapClassId != mapClassId

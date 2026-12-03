@@ -12,6 +12,8 @@
 
 首战所需的战斗结果等待复用[当前官方节点来源](../../assets/reference/official-map/story-battle-result-wait-source-manifest.json)核实的公共适配器；首战点击引导、演出和整条流程的接入及游玩验证仍未完成。
 
+首战入战及移动等待按[当前等待节点来源](../../assets/reference/official-map/story-state-waits-source-manifest.json)接入共用等待模块；入战读取正式战斗控制器的初始化状态，移动读取共用导航的实际移动状态。其他动作类型须接入原始动作代理后使用，不默认满足条件。
+
 ## 自定义实现
 
 公共状态及单机规则见[世界地图](world-map.md)。缺少可移植官方 shader 时按原纹理与材质参数恢复 Windows 表现，须实际核验，不将近似效果视为官方完全还原。

@@ -1,5 +1,6 @@
-"""Stage the shared map story battle-result adapter in an isolated Unity project."""
+"""Stage shared map story state and battle-result waits in an isolated Unity project."""
 import argparse
+import json
 import shutil
 from pathlib import Path
 
@@ -23,8 +24,13 @@ def prepare(work):
         shutil.copy2(ROOT / 'unity/ProjectSettings' / name, settings / name)
     editor = project / 'Assets/Editor'
     editor.mkdir(exist_ok=True)
+    (editor / 'Zjcs.Validation.StoryWaits.asmdef').write_text(json.dumps(dict(
+        name='Zjcs.Validation.StoryWaits', includePlatforms=['Editor'], references=[
+            'Zjcs.Presentation.World', 'Zjcs.Presentation.Combat', 'Zjcs.Offline.Story'])), 'utf8')
     shutil.copy2(ROOT / 'scripts/fixtures/story_battle_result_runtime_validation.cs',
                  editor / 'StoryBattleResultRuntimeValidation.cs')
+    shutil.copy2(ROOT / 'scripts/fixtures/story_state_wait_runtime_validation.cs',
+                 editor / 'StoryStateWaitRuntimeValidation.cs')
     print(project, flush=True)
 
 

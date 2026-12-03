@@ -63,6 +63,7 @@ namespace Zjcs.Presentation.Combat
         public event Action PreparationPositionChanged;
 
         public FightBattleCheckpoint Checkpoint => executor == null ? null : executor.State;
+        public bool IsInitialized { get; private set; }
         public FightBattleReport FinalReport => finalReport;
         public Transform TryGetUnitTransform(int unitId) => sceneView?.TryGetUnitTransform(unitId)
             ?? skillGraphPlayback?.TryGetGridTransform(unitId);
@@ -328,6 +329,7 @@ namespace Zjcs.Presentation.Combat
                 ConfigureSpeeds(nativeSpeed.CreateSettings(), (int)nativeSpeed.Mode, request.SpeedConditionMet);
                 nativeSpeed.Initialize();
                 soundScene?.PlayMusic(checkpoint.StageId, fightTheme?.FightThemeId ?? 0);
+                IsInitialized = true;
             }
             catch
             {
@@ -677,6 +679,7 @@ namespace Zjcs.Presentation.Combat
 
         public void DisposeSession()
         {
+            IsInitialized = false;
             if (executor != null && modeAdapter is IOfficialBattleCheckpointPersistence persistence)
                 persistence.SaveCheckpointBeforeSessionRelease(executor.State);
             leaveDialog.Dispose();
