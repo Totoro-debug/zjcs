@@ -41,7 +41,11 @@ namespace Zjcs.Editor
             SessionState.SetBool(Key + ".runtimeDialogue", true);
             RunCore(false, false, 12, true);
         }
-        public static void RunPrivateDungeonEntry()
+        public static void RunPrivateDungeonEntry() => RunPrivateDungeonEntry(validateProject: true);
+
+        public static void RunPrivateDungeonEntryOnly() => RunPrivateDungeonEntry(validateProject: false);
+
+        private static void RunPrivateDungeonEntry(bool validateProject)
         {
             SessionState.SetBool(Key + ".runtimeStele", false);
             SessionState.SetBool(Key + ".runtime", false);
@@ -57,7 +61,7 @@ namespace Zjcs.Editor
             SessionState.SetBool(Key + ".ui", false);
             SessionState.SetBool(Key + ".dialogueInput", false);
             SessionState.SetBool(Key + ".privateDungeonEntry", true);
-            RunCore(false, false, 12, true);
+            RunCore(false, false, 12, true, validateProject: validateProject);
         }
         public static void RunRuntimeTerminals() => RunRuntimeTerminals(validateProject: true);
 

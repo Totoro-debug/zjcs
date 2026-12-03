@@ -130,7 +130,7 @@ namespace Zjcs.Presentation.World
         private void OpenMap12PrivateDungeonDialog(Map10RuntimeEntity entity, Action<int> click)
         {
             if (map12PrivateDungeonDialog != null || map12PrivateDungeonBattleActive) return;
-            GameObject prefab = Resources.Load<GameObject>("Dungeons/UI/884_156692/DailyDungeonDialogPrivateMap");
+            GameObject prefab = Resources.Load<GameObject>("Dungeons/UI/DailyDungeonDialogPrivateMap");
             if (prefab == null) throw new InvalidDataException("Original private daily dungeon window is missing.");
             var staging = new GameObject("Map12PrivateDungeonStaging", typeof(RectTransform));
             staging.SetActive(false);

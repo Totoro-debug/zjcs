@@ -72,7 +72,10 @@ def stage(work,discover=False,image_receipt=None):
         installed=json.loads((ROOT/'assets/reference/dungeons-runtime-source-manifest.json').read_bytes())
         if recovery['manifest']!=source.version or installed['recovery']!=recovery:raise ValueError('Use the verified installed dungeon entrance fields')
         template={r['type'].removeprefix('Common.'):r['fields']for f in recovery['entry_fragments']for r in f['components']if r['entity']==6103}
-        styles,style_source=route_settings(apk,Fields(),None,prefabs,sprite_resolver=image_binding,
+        binding_path=ROOT/'unity/Assets/StreamingAssets/Dungeons/UI/official-bindings.json'
+        installed_bindings=json.loads(binding_path.read_bytes())
+        private_dialog,=[p for p in installed_bindings['prefabs'] if p['name']=='DailyDungeonDialogPrivateMap']
+        styles,style_source=route_settings(apk,Fields(),None,[*prefabs,private_dialog],sprite_resolver=image_binding,
             code_root=source.prepared_path/'official-code',display_template=template,display_source=dict(recovery=identity(recovery_path),entity=6103))
     output=folder/'bindings.json';output.write_text(json.dumps(dict(manifest=source.version,prefabs=prefabs,routeStyles=styles),ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     code=source.prepared_path/'official-code'
