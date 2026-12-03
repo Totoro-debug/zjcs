@@ -44,7 +44,7 @@ def records(value, version=None, pointer=''):
         if isinstance(path,str) and path.startswith('unity/Assets/') and isinstance(digest,str) and SHA.fullmatch(digest):
             yield path, digest, version, pointer, value.get('meta_sha256')
         for key,child in value.items():
-            if key in SKIP or key.startswith('original_') or key.endswith('_inputs'):
+            if key in SKIP or key.startswith(('original_', 'historical_')) or key.endswith('_inputs'):
                 continue
             here = pointer+'/'+escaped(key)
             # Some importers record installed outputs as {Unity path: SHA256}.

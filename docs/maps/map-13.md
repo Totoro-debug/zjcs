@@ -1650,3 +1650,5 @@
 早期原生区域预制体按[当前区域输入](../../assets/reference/official-map/current-identical-map13-native-regions-source-manifest.json)、区域标签按[当前标签输入](../../assets/reference/official-map/current-identical-region-label-prefabs-source-manifest.json)保留相同内容及原有资源身份，处理约定见[官方来源](../../assets/reference/SOURCES.md)。
 
 既有界面预制体中，完整官方输入未变化的部分按[当前界面输入](../../assets/reference/official-map/current-identical-map-ui-prefabs-source-manifest.json)保留原内容和本地身份，处理约定见[官方来源](../../assets/reference/SOURCES.md)。
+
+既有界面粒子按[当前原生粒子来源](../../assets/reference/official-map/current-map13-ui-particles-source-manifest.json)维护载体、Coffee 字段及有序粒子绑定；方向引导特效的网格渲染、翻转、尺寸与旋转参数同时写入实际界面组件。只补入已用特效的必要网格，保留现有序列化格式及加载身份；其他界面内容、材质和纹理继续分别维护来源。
