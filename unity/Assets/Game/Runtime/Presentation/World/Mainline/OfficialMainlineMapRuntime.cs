@@ -156,6 +156,7 @@ namespace Zjcs.Presentation.World
             if (characterModel == null) throw new ArgumentNullException(nameof(characterModel));
 
             mapClassId = selectedMapClassId;
+            mapLifecycle = MapLifecycle.Create(this);
             groundLifecycle = GroundLifecycle.Create(this);
             slotId = selectedSlotId;
             persistentDataPath = Path.GetFullPath(savesRoot);
@@ -165,10 +166,7 @@ namespace Zjcs.Presentation.World
             avatar = MapProfile.PlayerViewResource != null ? MountMap11Player(characterModel) : characterModel;
             characterName = displayName ?? string.Empty;
             closeCallback = onClose;
-            // Original FollowSceneActiveSelfController enables the global
-            // map light only in its active Unity scene. Native maps close through
-            // this runtime's existing lifecycle and has no scene transition.
-            if (mapClassId != 12 && mapClassId != 13 && mapClassId != 14) DontDestroyOnLoad(gameObject);
+            if (!mapLifecycle.RequiresActiveScene) DontDestroyOnLoad(gameObject);
 
             try
             {
@@ -180,15 +178,9 @@ namespace Zjcs.Presentation.World
                 InitializeView();
                 InitializeMapAudio();
                 navigation.RestoreSavedPosition();
-                if (mapClassId == 13) RefreshMap13FollowerObjects();
+                mapLifecycle.RefreshFollowers();
                 hud.UpdateWorldLabels();
-                if (mapClassId == 10 && !HasStory("FirstEnterMap")) PlayStory("FirstEnterMap", 0, () =>
-                {
-                    CompleteStory("FirstEnterMap");
-                    SaveLocalProgress();
-                    StartFirstBattleIntroduction();
-                });
-                else if (mapClassId == 10) StartFirstBattleIntroduction();
+                mapLifecycle.OnEntryReady();
             }
             catch
             {
@@ -272,10 +264,9 @@ namespace Zjcs.Presentation.World
         private void Update()
         {
             if (session == null || closed) return;
-            UpdateMap13FollowerObjects();
+            mapLifecycle.UpdateFollowers();
             puzzleModule?.FlushRegionProgress();
-            FlushMap12ChestProgress();
-            RefreshNativeMap14State();
+            mapLifecycle.UpdateMapState();
             fastKillRadar?.Refresh();
             RefreshConfiguredNativeGround();
             stamina.RefreshStaminaPoints();
@@ -285,7 +276,7 @@ namespace Zjcs.Presentation.World
             miniMap.UpdateMiniMapFilter();
             if (KeyDownProvider?.Invoke(KeyCode.Escape) ?? Input.GetKeyDown(KeyCode.Escape))
             {
-                if (map12PrivateDungeonBattleActive) return;
+                if (mapLifecycle.HasExclusiveBattle) return;
                 if (exploration.exploreWindows.Count != 0) exploration.CloseExploreUi();
                 else if (hud.worldFunctions != null) hud.CloseNativeWorldFunctions();
                 else if (miniMap.fullMiniMapPanel != null) miniMap.CloseNativeFullMiniMap();
@@ -304,7 +295,7 @@ namespace Zjcs.Presentation.World
                 else CloseMap();
             }
 
-            if (map12PrivateDungeonBattleActive) return;
+            if (mapLifecycle.HasExclusiveBattle) return;
 
             if (dialogueWaiting)
             {
@@ -353,8 +344,8 @@ namespace Zjcs.Presentation.World
         private void LateUpdate()
         {
             SlicedFilledRenderService.Current.LateUpdate();
-            if (worldCamera == null || avatar == null || closed || map12PrivateDungeonBattleActive) return;
-            map13Trees?.Refresh();
+            if (worldCamera == null || avatar == null || closed || mapLifecycle.HasExclusiveBattle) return;
+            mapLifecycle.UpdateMapVisuals();
             RefreshPartitionAfterSave();
             if (UpdateBattleSceneCamera()) return;
             if (storyTimelineCameraActive) return;
@@ -362,7 +353,7 @@ namespace Zjcs.Presentation.World
             Vector3 target = storyCameraActive
                 ? storyCameraTarget
                 : avatar.transform.position + new Vector3(0f, 0f, -20f);
-            if (mapClassId == 13 || MapProfile.NativeGroundLabelResource != null) target.z = map11WorldViewSource.cameraZ;
+            if (mapLifecycle.UsesNativeCameraDepth) target.z = map11WorldViewSource.cameraZ;
             worldCamera.transform.position = storyCameraActive
                 ? Vector3.SmoothDamp(worldCamera.transform.position, target, ref storyCameraVelocity, 0.18f)
                 : Vector3.SmoothDamp(worldCamera.transform.position, target, ref cameraVelocity, 0.18f);
@@ -409,13 +400,7 @@ namespace Zjcs.Presentation.World
             WorldMapAssets assets = session.Assets;
             GameObject terrain = groundLifecycle.CreateGroundPrefab(assets.GroundPrefab);
 
-            if (mapClassId == 10)
-            {
-                var environmentObject = new GameObject("Map10Environment");
-                environmentObject.transform.SetParent(mapRoot, false);
-                environmentView = environmentObject.AddComponent<OfficialMap10EnvironmentView>();
-                environmentView.Initialize();
-            }
+            mapLifecycle.MountEnvironment();
 
             CreateWorldCamera();
 
@@ -441,7 +426,7 @@ namespace Zjcs.Presentation.World
                 }
                 mapEntities.Add(info.PlacementId, entity);
             }
-            ApplyCompletedRoadblockOverlays();
+            mapLifecycle.RestoreEntityOverrides();
             if (MapProfile.HasNativeUi) { exploration.ExploreService.Cleanup(OfficialMainlineExplorationModule.ExploreNow); exploration.SynchronizeExploreEntities(); }
             InitializeMap11WorldMonsters();
             InitializeStorySpatial();
@@ -459,7 +444,7 @@ namespace Zjcs.Presentation.World
 
             avatar.transform.SetParent(mapRoot, false);
             avatar.name = "Map" + mapClassId + "Player_" + slotId;
-            if (mapClassId == 13) RefreshMap13FollowerObjects();
+            mapLifecycle.RefreshFollowers();
             navigation.RestoreEntry();
             progressionSave.Save.Player.UnlockedMapClassIds ??= new List<int>();
             if (!progressionSave.Save.Player.UnlockedMapClassIds.Contains(mapClassId))
@@ -591,19 +576,9 @@ namespace Zjcs.Presentation.World
             storyRunning = false;
             DisposeMainlineBattleAssistPicker();
             CancelMainlineBattleAssist(battleController?.Checkpoint?.StageId ?? 0);
-            CloseMap12PrivateDungeonAssistPicker();
             CloseMap15PreparationDialog();
-            DisposeRoadblockDialog();
             CloseHandInView();
-            if (map12BuildingDialog != null) Destroy(map12BuildingDialog);
-            map12BuildingDialog = null;
-            if (map12PrivateDungeonDialog != null) Destroy(map12PrivateDungeonDialog);
-            map12PrivateDungeonDialog = null;
-            if (map12PrivateDungeonRunner != null) Destroy(map12PrivateDungeonRunner);
-            map12PrivateDungeonRunner = null;
-            map12PrivateDungeonBattleActive = false;
-            map12SteleEntities?.Dispose();
-            map12SteleEntities = null;
+            mapLifecycle?.DisposeInteractions();
             groundLifecycle?.Dispose();
             miniMap.CloseNativeFullMiniMap();
             hud.CloseNativeWorldFunctions();

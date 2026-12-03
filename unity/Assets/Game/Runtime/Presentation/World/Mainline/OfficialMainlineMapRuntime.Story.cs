@@ -537,7 +537,7 @@ namespace Zjcs.Presentation.World
             ProgressionResult result = progressionSave.SetNpcFollowerClassIds(classIds);
             if (result.Status == ProgressionResultStatus.InvalidState)
                 throw new InvalidDataException("NPC follower state could not be saved: " + result.Message);
-            if (mapClassId == 13) RefreshMap13FollowerObjects();
+            mapLifecycle.RefreshFollowers();
         }
 
         private void RefreshMap13FollowerObjects()
