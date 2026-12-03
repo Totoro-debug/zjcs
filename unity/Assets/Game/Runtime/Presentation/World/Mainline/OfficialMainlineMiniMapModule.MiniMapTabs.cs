@@ -13,10 +13,10 @@ namespace Zjcs.Presentation.World
     {
         private sealed partial class OfficialMainlineMiniMapModule
         {
-            private int fullMiniMapClassId;
-            private GameObject currentMiniMapGeometry, browsedMiniMapGeometry;
+            private GeometryMapSelection fullMiniMapSelection;
+            private int fullMiniMapClassId => fullMiniMapSelection?.SelectedMapClassId ?? 0;
+            private GameObject currentMiniMapGeometry;
             private Action<float> fullMiniMapZoom;
-            private Bounds currentMiniMapBounds;
             private readonly Dictionary<int, GameObject> nativeMiniMapTabs = new Dictionary<int, GameObject>();
             private OfficialMap11MiniMapSettings FullMiniMapSettings => miniMapUiData.minimapTabs
                 .Single(value => value.mapClassId == (fullMiniMapClassId > 0 ? fullMiniMapClassId : host.mapClassId)).settings;
@@ -27,7 +27,7 @@ namespace Zjcs.Presentation.World
             private void InitializeNativeMiniMapTabs()
             {
                 nativeMiniMapTabs.Clear();
-                currentMiniMapBounds = ReadGeometryBounds(currentMiniMapGeometry, host.mapClassId);
+                fullMiniMapSelection = new GeometryMapSelection(this);
                 var source = miniMapUiData.components.Single(value => value.panel == "MiniMapFullScreenPanel"
                     && value.type == "MiniMapSwitchTabItem");
                 Transform template = FullMiniMapObject(source.path);
@@ -56,33 +56,16 @@ namespace Zjcs.Presentation.World
                 ? root.transform : root.transform.Find(path.Substring(sourceRoot.Length + 1));
             private string MiniMapName(int id) => miniMapUiData.texts.Single(value => value.key == "Mainland_" + id).value;
 
-            // MiniMapFullScreenPanel.SwitchMiniMap / HideCurrentMiniMap / ShowMiniMap,
-            // MiniMap.OnShowFullScreenMiniMap and SetMiniMapCameraPos.
             private void SwitchNativeFullMiniMap(int id)
             {
                 if (fullMiniMapPanel == null || !nativeMiniMapTabs.ContainsKey(id)) return;
+                fullMiniMapSelection.TrySelect(id);
+            }
+
+            // MiniMap.OnShowFullScreenMiniMap and SetMiniMapCameraPos.
+            private void ShowFullMiniMapGeometry(int id, Bounds bounds)
+            {
                 bool current = id == host.mapClassId;
-                GameObject incoming = null;
-                Bounds bounds;
-                try
-                {
-                    bounds = currentMiniMapBounds;
-                    if (!current)
-                    {
-                        var assets = OfficialWorldMapAssetCatalog.LoadDefault().LoadMap(id);
-                        incoming = MountGeometry(assets.MiniMapPrefab, minimapCamera.transform.parent, id);
-                        bounds = ReadGeometryBounds(incoming, id);
-                    }
-                }
-                catch
-                {
-                    ReleaseBrowsedGeometry(incoming);
-                    throw;
-                }
-                ReleaseBrowsedGeometry(browsedMiniMapGeometry);
-                browsedMiniMapGeometry = incoming;
-                fullMiniMapClassId = id;
-                currentMiniMapGeometry.SetActive(current);
                 nativeMiniMapCharacter.SetActive(current);
                 bounds.Expand(FullMiniMapSettings.BoundExtendSize * 2f);
                 fullMiniMapInput.Data.BorderBounds = bounds;
@@ -124,14 +107,67 @@ namespace Zjcs.Presentation.World
 
             private void RestoreCurrentNativeMiniMap()
             {
-                ReleaseBrowsedGeometry(browsedMiniMapGeometry);
-                browsedMiniMapGeometry = null;
-                if (currentMiniMapGeometry != null) currentMiniMapGeometry.SetActive(true);
-                if (nativeMiniMapCharacter != null) nativeMiniMapCharacter.SetActive(true);
-                fullMiniMapClassId = 0;
+                fullMiniMapSelection?.Close();
+                fullMiniMapSelection = null;
                 fullMiniMapZoom = null;
                 nativeMiniMapTabs.Clear();
                 if (miniMapUiData != null) RefreshNativeMiniMapMarks();
+            }
+
+            private sealed class MiniMapGeometry
+            {
+                public readonly GameObject Root;
+                public readonly Bounds Bounds;
+
+                public MiniMapGeometry(GameObject root, int mapClassId)
+                {
+                    Root = root;
+                    Bounds = ReadGeometryBounds(root, mapClassId);
+                }
+            }
+
+            private sealed class GeometryMapSelection : MiniMapFullScreenSelection<MiniMapGeometry>
+            {
+                private readonly OfficialMainlineMiniMapModule module;
+
+                public GeometryMapSelection(OfficialMainlineMiniMapModule module)
+                    : base(module.host.mapClassId, new MiniMapGeometry(module.currentMiniMapGeometry, module.host.mapClassId),
+                        module.host)
+                {
+                    this.module = module;
+                }
+
+                protected override MiniMapGeometry MountPreview(int mapClassId, MiniMapGeometry current)
+                {
+                    var assets = OfficialWorldMapAssetCatalog.LoadDefault().LoadMap(mapClassId);
+                    var geometry = module.MountGeometry(assets.MiniMapPrefab, module.minimapCamera.transform.parent, mapClassId);
+                    try { return new MiniMapGeometry(geometry, mapClassId); }
+                    catch
+                    {
+                        ReleaseBrowsedGeometry(geometry);
+                        throw;
+                    }
+                }
+
+                protected override void Show(MiniMapGeometry view, int mapClassId)
+                {
+                    view.Root.SetActive(true);
+                    module.ShowFullMiniMapGeometry(mapClassId, view.Bounds);
+                }
+
+                protected override void Hide(MiniMapGeometry view, bool isCurrent, bool closing)
+                {
+                    if (isCurrent && !closing)
+                        view.Root.SetActive(false);
+                }
+
+                protected override void ReleasePreview(MiniMapGeometry view) => ReleaseBrowsedGeometry(view.Root);
+
+                protected override void RestoreCurrent(MiniMapGeometry view)
+                {
+                    if (view.Root != null) view.Root.SetActive(true);
+                    if (module.nativeMiniMapCharacter != null) module.nativeMiniMapCharacter.SetActive(true);
+                }
             }
         }
     }

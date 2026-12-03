@@ -39,7 +39,7 @@ public class MiniMapFullScreenPanel : MonoBehaviour, LoopScrollDataSource, IMini
 
 	private int mMiniMapSwitchTabGroup;
 
-	private MainlineMiniMapRoot mMiniMap;
+	private PanelMapSelection mapSelection;
 
 	private Action<int> mSwitchMiniMap;
 
@@ -91,6 +91,7 @@ public class MiniMapFullScreenPanel : MonoBehaviour, LoopScrollDataSource, IMini
 
 	private void OnEnable()
 	{
+		mapSelection = new PanelMapSelection(this);
 		SwitchMiniMap(Context.CurrentMapClassId);
 		((UnityEvent<float>)(object)Slider.onValueChanged).AddListener((UnityAction<float>)OnSliderChangeValue);
 		MainlineMiniMapRoot minimap = Context.CurrentMiniMap;
@@ -106,10 +107,10 @@ public class MiniMapFullScreenPanel : MonoBehaviour, LoopScrollDataSource, IMini
 	{
 		((UnityEvent<float>)(object)Slider.onValueChanged).RemoveListener((UnityAction<float>)OnSliderChangeValue);
 		MainlineMiniMapRoot minimap = Context.CurrentMiniMap;
-		HideCurrentMiniMap(isDisable: true);
+		mapSelection?.Close();
+		mapSelection = null;
 		if (minimap != null)
 		{
-			minimap.SetActive(true);
 			if (minimap.NonMaskableManager != null)
 				minimap.NonMaskableManager.OnHide(CameraController);
 		}
@@ -130,29 +131,9 @@ public class MiniMapFullScreenPanel : MonoBehaviour, LoopScrollDataSource, IMini
 
 	private void SwitchMiniMap(int mapClassId)
 	{
-		if (mMiniMap != null && mMiniMap.MapClassId == mapClassId)
+		if (!mapSelection.TrySelect(mapClassId))
 			return;
 
-		MainlineMiniMapRoot next = Context.CurrentMiniMap;
-		if (mapClassId != Context.CurrentMapClassId)
-		{
-			try
-			{
-				next = MountVisitedMap(mapClassId, next.transform.parent);
-			}
-			catch (Exception exception)
-			{
-				Debug.LogWarning($"Minimap switch to map {mapClassId} failed: {exception.Message}", this);
-				return;
-			}
-			if (next == null)
-				return;
-			next.transform.position = Context.CurrentMiniMap.transform.position;
-		}
-
-		HideCurrentMiniMap();
-		mMiniMap = next;
-		ShowLoadedMiniMap(next);
 		PanelTitle.SetKey(MiniMapPanelLanguage.GetMapNameKey(mapClassId));
 		CurrentMapClassId = mapClassId;
 		foreach (var item in mMiniMapItemDict.Values)
@@ -160,26 +141,47 @@ public class MiniMapFullScreenPanel : MonoBehaviour, LoopScrollDataSource, IMini
 		OnMiniMapChange?.Invoke(mapClassId);
 	}
 
-	private void HideCurrentMiniMap(bool isDisable = false)
+	private sealed class PanelMapSelection : MiniMapFullScreenSelection<MainlineMiniMapRoot>
 	{
-		var previous = mMiniMap;
-		if (previous == null)
-			return;
-		mMiniMap = null;
-		previous.OnHideFullScreenMiniMap(CameraController);
-		previous.OnWantToCloseFullScreen -= Close;
-		if (previous != Context.CurrentMiniMap)
-			ReleaseVisitedMap(previous);
-		else if (!isDisable)
-			previous.SetActive(false);
-	}
+		private readonly MiniMapFullScreenPanel panel;
 
-	private void ShowLoadedMiniMap(MainlineMiniMapRoot miniMap)
-	{
-		((Component)miniMap).gameObject.SetActive(true);
-		miniMap.OnWantToCloseFullScreen += Close;
-		miniMap.OnShowFullScreenMiniMap(CameraController);
-		mMiniMapMarkUIFilter.Refresh(miniMap, ((Component)miniMap).GetComponentInChildren<MiniMapMarkSpawnManager>(true));
+		public PanelMapSelection(MiniMapFullScreenPanel panel)
+			: base(panel.Context.CurrentMapClassId, panel.Context.CurrentMiniMap, panel)
+		{
+			this.panel = panel;
+		}
+
+		protected override MainlineMiniMapRoot MountPreview(int mapClassId, MainlineMiniMapRoot current)
+		{
+			var preview = panel.MountVisitedMap(mapClassId, current.transform.parent);
+			if (preview != null)
+				preview.transform.position = current.transform.position;
+			return preview;
+		}
+
+		protected override void Show(MainlineMiniMapRoot view, int mapClassId)
+		{
+			view.gameObject.SetActive(true);
+			view.OnWantToCloseFullScreen += panel.Close;
+			view.OnShowFullScreenMiniMap(panel.CameraController);
+			panel.mMiniMapMarkUIFilter.Refresh(view, view.GetComponentInChildren<MiniMapMarkSpawnManager>(true));
+		}
+
+		protected override void Hide(MainlineMiniMapRoot view, bool isCurrent, bool closing)
+		{
+			view.OnHideFullScreenMiniMap(panel.CameraController);
+			view.OnWantToCloseFullScreen -= panel.Close;
+			if (isCurrent && !closing)
+				view.SetActive(false);
+		}
+
+		protected override void ReleasePreview(MainlineMiniMapRoot view) => panel.ReleaseVisitedMap(view);
+
+		protected override void RestoreCurrent(MainlineMiniMapRoot view)
+		{
+			if (view != null)
+				view.SetActive(true);
+		}
 	}
 
 	private void OnSliderChangeValue(float value)

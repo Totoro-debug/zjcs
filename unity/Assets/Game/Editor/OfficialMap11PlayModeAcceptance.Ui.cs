@@ -53,7 +53,8 @@ namespace Zjcs.Editor
             Require(Field<GameObject>("fullMiniMapPanel") != null, "Official full minimap prefab opens");
             var tabs = Field<IDictionary>("nativeMiniMapTabs");
             Require(tabs.Count == 1 && tabs.Contains(11) && !tabs.Contains(10), "Unvisited maps have no native tab");
-            VerifyMiniMapGeometryLayers("currentMiniMapGeometry");
+            var currentGeometry = Field<GameObject>("currentMiniMapGeometry");
+            VerifyMiniMapGeometryLayers(currentGeometry);
             yield return CaptureUiFrame("ui-minimap-full");
             Invoke("SetMiniMapFilterExpanded", true);
             yield return null;
@@ -86,10 +87,15 @@ namespace Zjcs.Editor
             Require(tabs.Count == 2 && tabs.Contains(10), "Visited maps in the official group acquire native tabs");
             ((GameObject)tabs[10]).GetComponent<Button>().onClick.Invoke();
             yield return new WaitForSecondsRealtime(.3f);
-            Require(Field<int>("fullMiniMapClassId") == 10 && Field<GameObject>("browsedMiniMapGeometry").activeInHierarchy
-                && !Field<GameObject>("currentMiniMapGeometry").activeSelf && !Field<GameObject>("nativeMiniMapCharacter").activeSelf,
+            var preview = currentGeometry.transform.parent.Find("NativeMiniMap_10");
+            Require(preview != null && preview.gameObject.activeInHierarchy
+                && !currentGeometry.activeSelf && !Field<GameObject>("nativeMiniMapCharacter").activeSelf,
                 "Native tab switches geometry and hides current-map character");
-            VerifyMiniMapGeometryLayers("browsedMiniMapGeometry");
+            VerifyMiniMapGeometryLayers(preview.gameObject);
+            ((GameObject)tabs[10]).GetComponent<Button>().onClick.Invoke();
+            yield return null;
+            Require(preview && currentGeometry.transform.parent.Find("NativeMiniMap_10") == preview,
+                "Selecting an already displayed tab retains its existing geometry");
             Require(Field<GameObject>("avatar").transform.position == avatarPosition && progress.Save.World.Maps.Count == mapCount,
                 "Browsing never teleports the character or adds map records");
             Capture("ui-minimap-map10");
@@ -97,18 +103,19 @@ namespace Zjcs.Editor
             yield return null;
             ((GameObject)tabs[11]).GetComponent<Button>().onClick.Invoke();
             yield return null;
-            Require(Field<int>("fullMiniMapClassId") == 11 && Field<GameObject>("currentMiniMapGeometry").activeSelf,
-                "Native tab returns to the current map");
+            Require(!preview && currentGeometry.activeSelf, "Returning to the current map releases the preview");
             ((GameObject)tabs[10]).GetComponent<Button>().onClick.Invoke();
+            preview = currentGeometry.transform.parent.Find("NativeMiniMap_10");
+            Require(preview != null, "The visited map can be previewed again");
             Invoke("CloseNativeFullMiniMap");
             yield return null;
-            Require(Field<GameObject>("browsedMiniMapGeometry") == null && Field<GameObject>("currentMiniMapGeometry").activeSelf
-                && Field<GameObject>("nativeMiniMapCharacter").activeSelf, "Closing another map restores the circular map scene");
+            Require(!preview && currentGeometry.activeSelf && Field<GameObject>("nativeMiniMapCharacter").activeSelf
+                && Field<OfficialWorldUiRenderer>("ui").Find("WorldCanvas", "/WorldCanvas").activeInHierarchy,
+                "Closing another map releases the preview and restores the circular map and HUD");
         }
 
-        private static void VerifyMiniMapGeometryLayers(string geometryField)
+        private static void VerifyMiniMapGeometryLayers(GameObject geometry)
         {
-            var geometry = Field<GameObject>(geometryField);
             var renderers = geometry.GetComponentsInChildren<Renderer>();
             int cullingMask = Field<Camera>("fullMiniMapCamera").cullingMask;
             Require(renderers.Length > 0 && renderers.All(renderer => (cullingMask & (1 << renderer.gameObject.layer)) != 0),
