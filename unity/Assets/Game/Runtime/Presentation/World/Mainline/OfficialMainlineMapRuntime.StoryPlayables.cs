@@ -47,14 +47,16 @@ namespace Zjcs.Presentation.World
                     mainlineStoryPlayableAssets.CreateRequest(node.sourceJson);
         }
 
+        private MainlineStoryPlayableScope GetMainlinePlayableScope()
+        {
+            if (mainlineStoryPlayableScope) return mainlineStoryPlayableScope;
+            return mainlineStoryPlayableScope = MainlineStoryPlayableScope.AttachTo(mapRoot.gameObject);
+        }
+
         private IEnumerator RunMainlineStoryPlayable(Map10RuntimeStory graph, Map10RuntimeStoryNode source)
         {
             Action<int> resume = storyResume;
-            if (!mainlineStoryPlayableScope)
-            {
-                mainlineStoryPlayableScope = mapRoot.gameObject.AddComponent<MainlineStoryPlayableScope>();
-                mainlineStoryPlayableScope.Initialize();
-            }
+            var scope = GetMainlinePlayableScope();
             if (mainlineStoryPlayableCancellation == null)
                 mainlineStoryPlayableCancellation = new CancellationTokenSource();
             var request = mainlineStoryPlayableAssets.CreateRequest(source.sourceJson);
@@ -65,7 +67,7 @@ namespace Zjcs.Presentation.World
             request.CleanContext = () => lifetime.Cleaned = true;
             var proxy = new StoryHandleProxy();
             proxy.BindMyPlayableManager(new Zjcs.Official.StoryPlayableManager.ActivePlayableManagerInfo
-                { MyPlayableManager = mainlineStoryPlayableScope.Manager });
+                { MyPlayableManager = scope.Manager });
             request.StoryHandleProxy = proxy;
             var actors = new Dictionary<string, StoryPlayableEntityBinding>();
             request.InputValue = port => actors.TryGetValue(port, out var actor) ? actor : null;

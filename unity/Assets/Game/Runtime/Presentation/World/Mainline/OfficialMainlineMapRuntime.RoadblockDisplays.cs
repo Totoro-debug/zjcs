@@ -33,11 +33,7 @@ namespace Zjcs.Presentation.World
         private void InitializeRoadblockDisplays()
         {
             if (roadblockDisplayServices != null) throw new InvalidOperationException("Roadblock displays are already bound.");
-            if (!mainlineStoryPlayableScope)
-            {
-                mainlineStoryPlayableScope = mapRoot.gameObject.AddComponent<Zjcs.Offline.World.MainlineStoryPlayables.MainlineStoryPlayableScope>();
-                mainlineStoryPlayableScope.Initialize();
-            }
+            GetMainlinePlayableScope();
             roadblockSprites = new NativeMap14EntitySpriteLibrary(Resources.Load<NativeMap14EntitySpriteCatalog>("Map14/Native/entity-sprite-catalog"));
             roadblockDisplayServices = new RoadblockDisplayServices(this);
             roadblockDisplayServices.Bind();

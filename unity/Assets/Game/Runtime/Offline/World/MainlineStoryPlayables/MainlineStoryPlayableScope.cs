@@ -17,12 +17,28 @@ namespace Zjcs.Offline.World.MainlineStoryPlayables
         private bool disposed;
         public MyPlayableManager Manager => manager;
 
-        public void Initialize()
+        public static MainlineStoryPlayableScope AttachTo(GameObject owner, string stagingName = "Mainline original playable injection")
+        {
+            var scope = owner.AddComponent<MainlineStoryPlayableScope>();
+            try
+            {
+                scope.Initialize(stagingName);
+                return scope;
+            }
+            catch
+            {
+                scope.Dispose();
+                Destroy(scope);
+                throw;
+            }
+        }
+
+        public void Initialize(string stagingName = "Mainline original playable injection")
         {
             if (manager != null || disposed) throw new InvalidOperationException("Mainline story playable scope is not new.");
             center = new MyPlayableCenter();
             lowMemory = new GAction();
-            staging = new GameObject("Mainline original playable injection");
+            staging = new GameObject(stagingName);
             staging.SetActive(false); staging.transform.SetParent(transform, false);
             manager = new MyPlayableManager { ScopeRoot = gameObject, InstanceFactory = this,
                 MyPlayableCenter = center, LowMemory = lowMemory };

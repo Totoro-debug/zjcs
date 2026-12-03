@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using Zjcs.Offline.World.MainlineStoryPlayables;
 using Zjcs.Official.SteleEntities;
 using Zjcs.Official.StelePlayables;
 using Zjcs.Official.StoryPlayables;
@@ -12,7 +13,7 @@ namespace Zjcs.Offline.World.NativeMap12Steles
     {
         private NativeMap12SteleCatalog.Display display;
         private NativeMap12SteleCatalog.Placement placement;
-        private NativeMap12StelePlayableScope playables;
+        private MainlineStoryPlayableScope playables;
         private ECViewDriver driver;
         private Vector2 origin;
         private Pos2d grid;
@@ -51,7 +52,7 @@ namespace Zjcs.Offline.World.NativeMap12Steles
 
         public void Initialize(NativeMap12SteleCatalog.Display originalDisplay,
             NativeMap12SteleCatalog.Placement originalPlacement, ECViewDriver originalDriver,
-            NativeMap12StelePlayableScope scope, Vector2 mapOrigin, Vector2Int position,
+            MainlineStoryPlayableScope scope, Vector2 mapOrigin, Vector2Int position,
             int originalDirection, int initialState, int initialCount, IWorldStageOperationContext windowContext)
         {
             if (initialized) throw new InvalidOperationException("Original stele entity already initialized.");

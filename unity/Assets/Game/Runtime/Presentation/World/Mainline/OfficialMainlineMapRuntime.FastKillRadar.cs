@@ -59,11 +59,7 @@ namespace Zjcs.Presentation.World
                 catalog = Resources.Load<OfficialMainlineFastKillTipCatalog>("World/Mainline/fast-kill-tip");
                 if (!catalog || catalog.Manifest != "884_156692" || !catalog.Prefab || !catalog.FastKillPrefab)
                     throw new InvalidOperationException("Original mainline fast-kill tip catalog is absent.");
-                if (!runtime.mainlineStoryPlayableScope)
-                {
-                    runtime.mainlineStoryPlayableScope = runtime.mapRoot.gameObject.AddComponent<Zjcs.Offline.World.MainlineStoryPlayables.MainlineStoryPlayableScope>();
-                    runtime.mainlineStoryPlayableScope.Initialize();
-                }
+                runtime.GetMainlinePlayableScope();
                 templates = new GameObject("OriginalRadarTemplates");
                 templates.transform.SetParent(runtime.mapRoot, false); templates.SetActive(false);
                 var pool = new GameObject("OriginalRadarPool"); pool.transform.SetParent(runtime.mapRoot, false);

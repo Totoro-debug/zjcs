@@ -48,7 +48,7 @@ namespace Zjcs.Offline.World.NativeMap13TreeEntities
             sprites = new NativeMap13EntitySpriteLibrary(Resources.Load<NativeMap13EntitySpriteCatalog>(assets.spriteCatalogResource));
             dissolve = new NativeMap13TreeModelAnimatorLibrary(assets.dissolveBinary, assets.dissolveCatalog);
             staging = new GameObject("Map13 inactive tree entity injection"); staging.SetActive(false); staging.transform.SetParent(transform, false);
-            playables = gameObject.AddComponent<MainlineStoryPlayableScope>(); playables.Initialize();
+            playables = MainlineStoryPlayableScope.AttachTo(gameObject);
         }
         public bool TryCreate(int placementId, int entityClassId, Vector2Int grid, int state, GameObject owner)
         {

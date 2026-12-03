@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
+using Zjcs.Offline.World.MainlineStoryPlayables;
 using Zjcs.Official.SteleEntities;
 using Zjcs.Official.World;
 using Zjcs.Offline.World.NativeMap13EntityAssets;
@@ -12,7 +13,7 @@ namespace Zjcs.Offline.World.NativeMap12Steles
     {
         private NativeMap12SteleCatalog catalog;
         private NativeMap13EntitySpriteLibrary sprites;
-        private NativeMap12StelePlayableScope playables;
+        private MainlineStoryPlayableScope playables;
         private readonly Dictionary<int, NativeMap12SteleEntity> entities = new Dictionary<int, NativeMap12SteleEntity>();
         private GameObject staging;
         private Func<int, int> getCount, getState;
@@ -36,8 +37,7 @@ namespace Zjcs.Offline.World.NativeMap12Steles
             getWindowContext = windowContext ?? throw new ArgumentNullException(nameof(windowContext));
             staging = new GameObject("Stele original entity injection");
             staging.SetActive(false); staging.transform.SetParent(transform, false);
-            playables = gameObject.AddComponent<NativeMap12StelePlayableScope>();
-            playables.Initialize();
+            playables = MainlineStoryPlayableScope.AttachTo(gameObject, "Stele original playable injection");
             initialized = true;
         }
 
