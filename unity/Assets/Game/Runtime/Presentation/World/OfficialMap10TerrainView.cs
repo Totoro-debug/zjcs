@@ -5,6 +5,8 @@ using System.Text;
 using UnityEngine;
 using UnityEngine.Rendering;
 
+using static Zjcs.Presentation.World.MainlineGeometryReader;
+
 namespace Zjcs.Presentation.World
 {
     [DisallowMultipleComponent]
@@ -177,37 +179,6 @@ namespace Zjcs.Presentation.World
             return texture;
         }
 
-        private static string ReadMetadata(byte[] data, ref int offset)
-        {
-            if (offset >= data.Length || data[offset] != (byte)'{')
-                throw new InvalidDataException("Map10 batch metadata does not start with an object.");
-            int start = offset;
-            int depth = 0;
-            bool inString = false;
-            bool escaped = false;
-            for (; offset < data.Length; offset++)
-            {
-                byte value = data[offset];
-                if (inString)
-                {
-                    if (escaped) escaped = false;
-                    else if (value == (byte)'\\') escaped = true;
-                    else if (value == (byte)'"') inString = false;
-                    continue;
-                }
-
-                if (value == (byte)'"') inString = true;
-                else if (value == (byte)'{') depth++;
-                else if (value == (byte)'}' && --depth == 0)
-                {
-                    int length = offset - start + 1;
-                    offset++;
-                    return Encoding.UTF8.GetString(data, start, length);
-                }
-            }
-            throw new InvalidDataException("Map10 batch metadata is truncated.");
-        }
-
         private static void ValidateHeader(byte[] data, int expectedBatchCount)
         {
             if (data == null || data.Length < 16 || Encoding.ASCII.GetString(data, 0, 8) != "ZJMAP001")
@@ -218,37 +189,6 @@ namespace Zjcs.Presentation.World
 
         private static int ReadHeaderCount(byte[] data) =>
             data[8] | data[9] << 8 | data[10] << 16 | data[11] << 24;
-
-        private static int ReadCount(byte[] data, ref int offset, string label)
-        {
-            uint count = ReadUInt32(data, ref offset);
-            if (count == 0 || count > 1000000) throw new InvalidDataException("Map10 " + label + " count is invalid.");
-            return (int)count;
-        }
-
-        private static uint ReadUInt32(byte[] data, ref int offset)
-        {
-            RequireBytes(data, offset, sizeof(uint));
-            uint value = (uint)(data[offset] | data[offset + 1] << 8 | data[offset + 2] << 16)
-                | (uint)data[offset + 3] << 24;
-            offset += sizeof(uint);
-            return value;
-        }
-
-        private static float ReadSingle(byte[] data, ref int offset)
-        {
-            RequireBytes(data, offset, sizeof(float));
-            byte[] value = { data[offset], data[offset + 1], data[offset + 2], data[offset + 3] };
-            offset += sizeof(float);
-            if (!BitConverter.IsLittleEndian) Array.Reverse(value);
-            return BitConverter.ToSingle(value, 0);
-        }
-
-        private static void RequireBytes(byte[] data, int offset, int count)
-        {
-            if (offset < 0 || count < 0 || offset > data.Length - count)
-                throw new InvalidDataException("Map10 terrain geometry payload is truncated.");
-        }
 
         private void ClearGenerated()
         {
