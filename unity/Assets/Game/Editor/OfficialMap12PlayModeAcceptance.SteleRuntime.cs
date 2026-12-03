@@ -49,7 +49,7 @@ namespace Zjcs.Editor
             yield return new WaitForEndOfFrame();
             SimulateUiClick(stageUi.mTeamBtn, stageUi.mTeamBtn.GetComponentInParent<Canvas>().worldCamera);
             yield return new WaitForSecondsRealtime(.7f);
-            GameObject picker = RuntimeField<GameObject>("map12SteleNpcPicker");
+            GameObject picker = RuntimeField<OfficialBattleAssistSelectionView>("map12SteleNpcPicker")?.Root;
             if (picker == null || !picker.activeInHierarchy)
                 throw new InvalidDataException("Original NPC invitation window did not open from the stele team button.");
             Toggle[] candidates = picker.GetComponentsInChildren<Toggle>(true)
@@ -74,6 +74,9 @@ namespace Zjcs.Editor
                 Sprite expectedPortrait = portraits.Find(rowNpcId);
                 if (expectedPortrait == null)
                 {
+                    var nameFallback = portrait.transform.Find("OfflineNpcNameFallback")?.GetComponent<TMP_Text>();
+                    if (portrait.enabled || nameFallback == null || nameFallback.text != name.text)
+                        throw new InvalidDataException("A stele partner with a missing portrait did not display its name: " + row.name);
                     missingPortraits++;
                     continue;
                 }
@@ -89,28 +92,11 @@ namespace Zjcs.Editor
             LoopVerticalScrollRect pickerScroll = picker.transform.Find(
                 "BgPanel1/Content/MiddleGo/FriendRobotGo/Scroll")?.GetComponent<LoopVerticalScrollRect>();
             if (pickerScroll == null) throw new InvalidDataException("Original NPC invitation loop scroll is missing.");
-            GameObject fallbackProbe = UnityEngine.Object.Instantiate(
-                Resources.Load<GameObject>("Map12/Team/TeamInvitePanelRobotItem"), picker.transform, false);
-            fallbackProbe.SetActive(false);
-            OfficialBattleNpcPortraitCatalog emptyPortraitCatalog = ScriptableObject.CreateInstance<OfficialBattleNpcPortraitCatalog>();
             object npcCatalog = RuntimeField<object>("map12NpcCatalog");
             string npcNameKey = (string)npcCatalog.GetType().GetMethod("NpcNameKey").Invoke(npcCatalog, new object[] { 11015 });
             string expectedNpcName = RuntimeField<Dictionary<string, string>>("map12NpcAssistanceNames")[npcNameKey];
-            var bindRow = map12Runtime.GetType().GetMethod("BindMap12SteleNpcRow",
-                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
-            if (bindRow == null) throw new InvalidDataException("Map12 offline NPC row binder is missing.");
-            bindRow.Invoke(map12Runtime, new object[] { fallbackProbe.transform, 11015, false, false,
-                false, false, false, 3, stele, emptyPortraitCatalog });
-            Transform fallbackHead = fallbackProbe.GetComponentsInChildren<Transform>(true)
-                .FirstOrDefault(value => value.name == "HeadImg");
-            TMP_Text fallbackText = fallbackHead == null ? null
-                : fallbackHead.GetComponentInChildren<TMP_Text>(true);
-            Graphic fallbackImage = fallbackHead == null ? null : fallbackHead.GetComponent<Graphic>();
-            if (fallbackText == null || fallbackText.text != expectedNpcName || fallbackImage == null || fallbackImage.enabled)
-                throw new InvalidDataException("Missing original 11015 NPC portrait did not fall back to its official localized name.");
-            Debug.Log("Map12 missing 11015 portrait used its official localized name in the original HeadImg slot.");
-            UnityEngine.Object.DestroyImmediate(fallbackProbe);
-            UnityEngine.Object.DestroyImmediate(emptyPortraitCatalog);
+            if (string.IsNullOrWhiteSpace(expectedNpcName) || expectedNpcName == npcNameKey)
+                throw new InvalidDataException("The official name is missing for NPC 11015.");
             Canvas.ForceUpdateCanvases();
             LayoutRebuilder.ForceRebuildLayoutImmediate(pickerScroll.content);
             yield return null;
@@ -142,7 +128,7 @@ namespace Zjcs.Editor
                     + "; liveSelection=" + string.Join(",", liveAssist.Selected(WorldBattleSteleTeamTarget.TargetCatalog, assistKey))
                     + "; savePath=" + savePath);
             }
-            picker = RuntimeField<GameObject>("map12SteleNpcPicker");
+            picker = RuntimeField<OfficialBattleAssistSelectionView>("map12SteleNpcPicker")?.Root;
             Button confirm = picker == null ? null : picker.transform.Find(
                 "BgPanel1/Content/MiddleGo/FriendRobotGo/CommonBtn_12")?.GetComponentInChildren<Button>(true);
             confirm ??= picker == null ? null : picker.GetComponentsInChildren<Button>(true)

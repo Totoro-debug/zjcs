@@ -26,11 +26,19 @@ namespace Zjcs.Presentation.Combat
             public string Name, Reason;
             public Sprite Portrait;
             public bool Available, Selected, FriendshipBlocked;
+            public bool UseNameWhenPortraitMissing;
+        }
+        public sealed class Presentation
+        {
+            public string Title;
+            public Func<string, string> FallbackLocalizer;
+            public float? ClampedScrollSensitivity;
         }
         [Serializable] private sealed class Texts { public Text[] texts; }
         [Serializable] private sealed class Text { public string key, value; }
         private readonly TMP_FontAsset font;
         private readonly Dictionary<string, string> texts;
+        private readonly Func<string, string> fallbackLocalizer;
         private readonly Action<int, bool> select;
         private readonly LoopVerticalScrollRect scroll;
         private readonly GameObject rowTemplate;
@@ -57,10 +65,11 @@ namespace Zjcs.Presentation.Combat
 
         public OfficialBattleAssistSelectionView(Transform parent, IReadOnlyList<Candidate> candidates,
             int maximum, Action<int, bool> select, Action confirm, Action cancel,
-            string propertyName = null, long playerProperty = 0)
+            string propertyName = null, long playerProperty = 0, Presentation presentation = null)
         {
             this.propertyName = propertyName;
             this.playerProperty = playerProperty;
+            fallbackLocalizer = presentation?.FallbackLocalizer;
             this.select = select ?? throw new ArgumentNullException(nameof(select));
             windows = new WindowAdapter(cancel);
             font = Resources.Load<TMP_FontAsset>("Combat/FZY4K-Dynamic");
@@ -89,6 +98,12 @@ namespace Zjcs.Presentation.Combat
                 foreach (CanvasGroup group in Root.GetComponentsInChildren<CanvasGroup>(true))
                 { group.interactable = true; group.blocksRaycasts = true; }
                 Localize(Root);
+                if (presentation?.Title != null)
+                {
+                    var title = Root.GetComponentsInChildren<TMP_Text>(true)
+                        .FirstOrDefault(text => text.name == "TitleTxt");
+                    if (title != null) title.text = presentation.Title;
+                }
                 Transform pages = Node("BgPanel1/Content/MiddleGo");
                 foreach (string name in new[] { "ChallengeGo", "FriendOnlineGo", "CompanionGo", "RoomOnlineGo" })
                     pages.Find(name).gameObject.SetActive(false);
@@ -108,6 +123,13 @@ namespace Zjcs.Presentation.Combat
                 RemoveNetworkLogic(rowTemplate); rowTemplate.SetActive(false);
                 scroll.content = list.Find("Viewport/Content") as RectTransform;
                 scroll.viewport = list.Find("Viewport") as RectTransform;
+                if (presentation?.ClampedScrollSensitivity is float sensitivity)
+                {
+                    scroll.horizontal = false;
+                    scroll.vertical = true;
+                    scroll.movementType = LoopScrollRectBase.MovementType.Clamped;
+                    scroll.scrollSensitivity = sensitivity;
+                }
                 scroll.DefaultPrefabSource = new LoopScrollSinglePrefabSource { Prefab = rowTemplate };
                 scroll.dataSource = this;
                 confirmation = Node("BgPanel1/Content/MiddleGo/FriendRobotGo/BottomGo")
@@ -211,7 +233,7 @@ namespace Zjcs.Presentation.Combat
                             rect.width / raw.texture.width, rect.height / raw.texture.height);
                     }
                 }
-                if (value.Portrait == null && PortraitNamePlaceholderIds.Contains(value.Id))
+                if (value.Portrait == null && (value.UseNameWhenPortraitMissing || PortraitNamePlaceholderIds.Contains(value.Id)))
                     BindMissingPortraitName(portrait, string.IsNullOrWhiteSpace(value.Name)
                         ? "伙伴 " + value.Id.ToString() : value.Name,
                         candidateName == null ? Color.black : candidateName.color);
@@ -271,7 +293,7 @@ namespace Zjcs.Presentation.Combat
         {
             foreach (WorldMultiLanguageText text in root.GetComponentsInChildren<WorldMultiLanguageText>(true))
             {
-                text.Localizer = key => texts.TryGetValue(key, out string value) ? value : key;
+                text.Localizer = key => texts.TryGetValue(key, out string value) ? value : fallbackLocalizer?.Invoke(key) ?? key;
                 if (text.myKey != "ui_team_robot_selected_count_text") text.Refresh();
             }
             foreach (TMP_Text text in root.GetComponentsInChildren<TMP_Text>(true)) { text.font = font; text.fontSharedMaterial = font.material; }
@@ -296,6 +318,12 @@ namespace Zjcs.Presentation.Combat
                 if (online) UnityEngine.Object.DestroyImmediate(behaviour);
             }
         }
+        public void CloseAnimated()
+        {
+            if (!disposed && Root != null)
+                Root.GetComponent<WorldPopupWindow>().Hide(Dispose);
+        }
+
         public void Dispose()
         {
             if (disposed) return; disposed = true;
