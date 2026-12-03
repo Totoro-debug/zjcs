@@ -5,7 +5,7 @@ import json
 import shutil
 from pathlib import Path
 
-from validation_workspace import require_temporary_unity_project, validation_directory
+from validation_workspace import require_temporary_unity_project, validation_directory, validation_root
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -15,6 +15,8 @@ def main():
     parser.add_argument('--project', required=True, type=Path)
     project = require_temporary_unity_project(parser.parse_args().project)
     work = validation_directory()
+    if work == validation_root() or not (work/'.zjcs-validation.json').is_file():
+        raise ValueError('Use an owned ZJCS_VALIDATION_DIR session before staging portrait data')
     for relative in (
         'Assets/Game/Runtime/Offline/ProfessionUI/ProfessionNativeSkeletonData.PartnerPortrait.cs',
         'Assets/Game/Runtime/Offline/ProfessionUI/ProfessionNativeSkeletonData.PartnerPortrait.cs.meta',
