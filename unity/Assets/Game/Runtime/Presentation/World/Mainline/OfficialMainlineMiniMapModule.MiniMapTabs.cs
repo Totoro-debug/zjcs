@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -16,7 +15,6 @@ namespace Zjcs.Presentation.World
             private GeometryMapSelection fullMiniMapSelection;
             private int fullMiniMapClassId => fullMiniMapSelection?.SelectedMapClassId ?? 0;
             private GameObject currentMiniMapGeometry;
-            private Action<float> fullMiniMapZoom;
             private readonly Dictionary<int, GameObject> nativeMiniMapTabs = new Dictionary<int, GameObject>();
             private OfficialMap11MiniMapSettings FullMiniMapSettings => miniMapUiData.minimapTabs
                 .Single(value => value.mapClassId == (fullMiniMapClassId > 0 ? fullMiniMapClassId : host.mapClassId)).settings;
@@ -68,11 +66,13 @@ namespace Zjcs.Presentation.World
                 bool current = id == host.mapClassId;
                 nativeMiniMapCharacter.SetActive(current);
                 bounds.Expand(FullMiniMapSettings.BoundExtendSize * 2f);
-                fullMiniMapInput.Data.BorderBounds = bounds;
-                var camera = FullMiniMapSettings.CameraControllerSetting;
-                fullMiniMapZoom((camera.MinCameraOrthographicSize + camera.MaxCameraOrthographicSize) / 2);
+                fullMiniMapController.myInput.Data.BorderBounds = bounds;
+                var settings = FullMiniMapSettings.CameraControllerSetting;
+                fullMiniMapController.mySizeMin = settings.MinCameraOrthographicSize;
+                fullMiniMapController.mySizeMax = settings.MaxCameraOrthographicSize;
+                fullMiniMapController.ResetZoom();
                 if (current) fullMiniMapCamera.transform.position = new Vector3(host.avatar.transform.position.x, host.avatar.transform.position.y, 0);
-                fullMiniMapCamera.transform.position = fullMiniMapInput.Data.ClampPos(fullMiniMapCamera.transform.position);
+                fullMiniMapController.ClampPosition();
                 var title = miniMapUiData.components.Single(value => value.panel == "MiniMapFullScreenPanel" && value.type == "PanelTitle").fields;
                 FullMiniMapObject(title.TitleTxt).GetComponent<TMP_Text>().text = MiniMapName(id);
                 var source = miniMapUiData.components.Single(value => value.panel == "MiniMapFullScreenPanel" && value.type == "MiniMapSwitchTabItem");
@@ -109,7 +109,6 @@ namespace Zjcs.Presentation.World
             {
                 fullMiniMapSelection?.Close();
                 fullMiniMapSelection = null;
-                fullMiniMapZoom = null;
                 nativeMiniMapTabs.Clear();
                 if (miniMapUiData != null) RefreshNativeMiniMapMarks();
             }

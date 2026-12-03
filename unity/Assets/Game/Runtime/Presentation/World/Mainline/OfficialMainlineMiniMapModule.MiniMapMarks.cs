@@ -93,13 +93,12 @@ namespace Zjcs.Presentation.World
                     foreach (var support in mark.Supports.Where(value => value.type == "MinimapMarkKeepSizeObjSupport"))
                     {
                         Vector3 scale = mark.OriginalScales[index];
-                        if (fullMiniMapCamera != null)
+                        if (fullMiniMapController != null)
                         {
-                            var camera = FullMiniMapSettings.CameraControllerSetting;
                             float threshold = FullMiniMapSettings.MarkZoomThreshold > 0
                                 ? FullMiniMapSettings.MarkZoomThreshold : support.fields.mDefaultZoomThreshold;
-                            if (MiniMapKeepSizeHandler.TryGetMarkScale(fullMiniMapCamera.orthographicSize,
-                                camera.MinCameraOrthographicSize, camera.MaxCameraOrthographicSize, threshold, out float zoomScale))
+                            if (MiniMapKeepSizeHandler.TryGetMarkScale(fullMiniMapController.MiniMapCamera.orthographicSize,
+                                fullMiniMapController.mySizeMin, fullMiniMapController.mySizeMax, threshold, out float zoomScale))
                                 scale = Vector3.one * zoomScale;
                         }
                         mark.ScaleContents[index++].localScale = scale;

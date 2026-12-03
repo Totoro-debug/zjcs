@@ -117,7 +117,7 @@ public abstract class MainlineMiniMapRoot : MiniMapManagedContext, IMiniMapClick
 			cameraController.mySizeMin = MiniMapSetting.CameraControllerSetting.MinCameraOrthographicSize;
 			cameraController.mySizeMax = MiniMapSetting.CameraControllerSetting.MaxCameraOrthographicSize;
 		}
-		cameraController.SetCameraOrthographicSize((cameraController.mySizeMin + cameraController.mySizeMax) / 2f);
+		cameraController.ResetZoom();
 		IFullScrMiniMapStateListener[] array = mFullScrMiniMapStateListeners;
 		for (int i = 0; i < array.Length; i++)
 		{
@@ -163,7 +163,7 @@ public abstract class MainlineMiniMapRoot : MiniMapManagedContext, IMiniMapClick
 		{
 			Character.TrySetCameraPos(transform);
 		}
-		transform.position = cameraController.myInput.Data.ClampPos(transform.position);
+		cameraController.ClampPosition();
 	}
 
 	public override bool IsEntityInViewRange(IMiniMapSpawnEntity ent)

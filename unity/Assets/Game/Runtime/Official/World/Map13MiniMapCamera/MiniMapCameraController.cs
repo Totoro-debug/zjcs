@@ -14,6 +14,8 @@ public class MiniMapCameraController : MonoBehaviour
 	[SerializeField]
 	private Camera mMiniMapCamera;
 
+	private bool renderDirectly;
+
 	private RenderTexture mRT;
 
 	public UITouchInput myInput;
@@ -34,6 +36,16 @@ public class MiniMapCameraController : MonoBehaviour
 
 	public MiniMapSettings Settings { get; set; }
 
+	// The HUD geometry is rendered by Unity's camera instead of the minimap render target.
+	// Bind while the panel is inactive so the input and camera are available in Awake.
+	public void BindDirectCamera(Camera camera, UITouchInput input, float wheelScale)
+	{
+		mMiniMapCamera = camera;
+		myInput = input;
+		ScaleFactor = wheelScale;
+		renderDirectly = true;
+	}
+
 	private void Awake()
 	{
 		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
@@ -42,7 +54,7 @@ public class MiniMapCameraController : MonoBehaviour
 		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
 		sCombinedRenderingPassName = new ShaderTagId("Universal2D");
 		sLegacyPassName = new ShaderTagId("SRPDefaultUnlit");
-		((Behaviour)mMiniMapCamera).enabled = false;
+		mMiniMapCamera.enabled = renderDirectly;
 		mMiniMapCamera.aspect = (float)Screen.width / (float)Screen.height;
 	}
 
@@ -79,13 +91,15 @@ public class MiniMapCameraController : MonoBehaviour
 	private void OnEnable()
 	{
 		myInput.OnZoom += OnZoom;
-		RenderPipelineManager.beginCameraRendering += RenderPipelineManager_beginCameraRendering;
+		if (!renderDirectly)
+			RenderPipelineManager.beginCameraRendering += RenderPipelineManager_beginCameraRendering;
 	}
 
 	private void OnDisable()
 	{
 		myInput.OnZoom -= OnZoom;
-		RenderPipelineManager.beginCameraRendering -= RenderPipelineManager_beginCameraRendering;
+		if (!renderDirectly)
+			RenderPipelineManager.beginCameraRendering -= RenderPipelineManager_beginCameraRendering;
 	}
 
 	private void OnZoom(float factor, Vector3 ScreenPos)
@@ -99,6 +113,22 @@ public class MiniMapCameraController : MonoBehaviour
 		mMiniMapCamera.orthographicSize = orthographicSize;
 		myInput.SetScreenOffsetScale(mMiniMapCamera);
 		OnCameraOrthographicSizeUpdate?.Invoke(this);
+	}
+
+	public void SetZoomRate(float rate)
+	{
+		SetCameraOrthographicSize(Mathf.LerpUnclamped(mySizeMin, mySizeMax, rate));
+	}
+
+	public void ResetZoom()
+	{
+		SetCameraOrthographicSize((mySizeMin + mySizeMax) / 2f);
+	}
+
+	public void ClampPosition()
+	{
+		Transform target = mMiniMapCamera.transform;
+		target.position = myInput.Data.ClampPos(target.position);
 	}
 
 	public float GetZoomRate()

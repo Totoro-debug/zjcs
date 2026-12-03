@@ -6,6 +6,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Zjcs.Offline.World;
+using Zjcs.Official.World.Map13MiniMap;
 
 namespace Zjcs.Presentation.World
 {
@@ -18,7 +19,7 @@ namespace Zjcs.Presentation.World
             public OfficialMap11UiData miniMapUiData;
             public GameObject nativeMiniMapCharacter, fullMiniMapPanel;
             private Camera fullMiniMapCamera;
-            private Zjcs.Official.WorldUI.WorldMiniMapTouchInput fullMiniMapInput;
+            private MiniMapCameraController fullMiniMapController;
 
             // MiniMapMaskedUILoader.OnEnableAndInited / MiniMapMaskedUI.Start.
             private void InitializeNativeMiniMap()
@@ -80,6 +81,7 @@ namespace Zjcs.Presentation.World
             {
                 if (fullMiniMapPanel != null) { CloseNativeFullMiniMap(); return; }
                 fullMiniMapPanel = Instantiate(Resources.Load<GameObject>(host.NativeUiResource("MiniMapFullScreenPanel")), host.hud.ui.OverlayRoot, false);
+                fullMiniMapPanel.SetActive(false);
                 Transform Find(string path) => path == "/MiniMapFullScreenPanel" ? fullMiniMapPanel.transform
                     : fullMiniMapPanel.transform.Find(path.Substring("/MiniMapFullScreenPanel/".Length));
                 var fields = miniMapUiData.components.Single(value => value.panel == "MiniMapFullScreenPanel"
@@ -101,28 +103,22 @@ namespace Zjcs.Presentation.World
                 // The original camera clips -5..5 around the minimap geometry plane.
                 fullMiniMapCamera.transform.position = new Vector3(host.avatar.transform.position.x, host.avatar.transform.position.y, 0);
                 var input = miniMapUiData.components.Single(value => value.panel == "MiniMapFullScreenPanel" && value.type == "UITouchInput").fields;
-                fullMiniMapInput = Find(controller.myInput).gameObject.AddComponent<Zjcs.Official.WorldUI.WorldMiniMapTouchInput>();
-                fullMiniMapInput.Data = input.dragSettings;
-                fullMiniMapInput.Data.Target = fullMiniMapCamera.transform;
+                var touchInput = Find(controller.myInput).gameObject.AddComponent<UITouchInput>();
+                touchInput.Data = input.dragSettings;
+                touchInput.Data.Target = fullMiniMapCamera.transform;
+                fullMiniMapController = fullMiniMapCamera.gameObject.AddComponent<MiniMapCameraController>();
+                fullMiniMapController.BindDirectCamera(fullMiniMapCamera, touchInput, controller.ScaleFactor);
                 Slider slider = Find(fields.Slider).GetComponent<Slider>();
                 slider.interactable = true;
-                void Zoom(float value)
+                fullMiniMapController.OnCameraOrthographicSizeUpdate += camera =>
                 {
-                    float minimum = FullMiniMapSettings.CameraControllerSetting.MinCameraOrthographicSize;
-                    float maximum = FullMiniMapSettings.CameraControllerSetting.MaxCameraOrthographicSize;
-                    fullMiniMapCamera.orthographicSize = Mathf.Clamp(value, minimum, maximum);
-                    slider.SetValueWithoutNotify((fullMiniMapCamera.orthographicSize - minimum) / (maximum - minimum));
-                    fullMiniMapInput.SetScreenOffsetScale(fullMiniMapCamera);
-                    fullMiniMapInput.Data.SetTargetBounds(new Bounds(fullMiniMapCamera.transform.position,
-                        new Vector3(fullMiniMapCamera.orthographicSize * 2 * fullMiniMapCamera.aspect,
-                            fullMiniMapCamera.orthographicSize * 2, 0)));
+                    slider.SetValueWithoutNotify(camera.GetZoomRate());
+                    float height = camera.MiniMapCamera.orthographicSize * 2f;
+                    camera.myInput.Data.SetTargetBounds(new Bounds(camera.MiniMapCamera.transform.position,
+                        new Vector3(height * camera.MiniMapCamera.aspect, height, 0)));
                     RefreshNativeMiniMapMarkScale();
-                }
-                fullMiniMapZoom = Zoom;
-                slider.onValueChanged.AddListener(value => Zoom(Mathf.Lerp(
-                    FullMiniMapSettings.CameraControllerSetting.MinCameraOrthographicSize,
-                    FullMiniMapSettings.CameraControllerSetting.MaxCameraOrthographicSize, value)));
-                fullMiniMapInput.Zoom = factor => Zoom(fullMiniMapCamera.orthographicSize + factor * controller.ScaleFactor);
+                };
+                slider.onValueChanged.AddListener(fullMiniMapController.SetZoomRate);
                 InitializeNativeMiniMapTabs();
                 SwitchNativeFullMiniMap(host.mapClassId);
                 foreach (var reference in fields.references.RefIds)
@@ -136,16 +132,21 @@ namespace Zjcs.Presentation.World
                 }
                 InitializeMiniMapFilter();
                 Find("/MiniMapFullScreenPanel/Content/CloseBtn_dark").GetComponent<Button>().onClick.AddListener(CloseNativeFullMiniMap);
+                fullMiniMapPanel.SetActive(true);
                 host.hud.ui.SetPanelActive("WorldCanvas", false);
             }
 
             public void CloseNativeFullMiniMap()
             {
                 bool wasOpen = fullMiniMapPanel != null;
-                if (fullMiniMapPanel != null) Destroy(fullMiniMapPanel);
+                if (wasOpen)
+                {
+                    fullMiniMapPanel.SetActive(false);
+                    Destroy(fullMiniMapPanel);
+                }
                 fullMiniMapPanel = null;
                 fullMiniMapCamera = null;
-                fullMiniMapInput = null;
+                fullMiniMapController = null;
                 RestoreCurrentNativeMiniMap();
                 RefreshNativeMiniMapMarkScale();
                 if (wasOpen) host.hud.ui?.SetPanelActive("WorldCanvas", true);

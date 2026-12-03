@@ -186,7 +186,7 @@ public class MiniMapFullScreenPanel : MonoBehaviour, LoopScrollDataSource, IMini
 
 	private void OnSliderChangeValue(float value)
 	{
-		CameraController.SetCameraOrthographicSize(CameraController.mySizeMin + (CameraController.mySizeMax - CameraController.mySizeMin) * value);
+		CameraController.SetZoomRate(value);
 	}
 
 	private void OnCameraOrthographicSizeUpdate(MiniMapCameraController cameraController)

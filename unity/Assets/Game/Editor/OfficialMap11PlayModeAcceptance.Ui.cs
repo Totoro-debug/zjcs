@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using TMPro;
 using Zjcs.Official.WorldUI;
@@ -55,6 +56,20 @@ namespace Zjcs.Editor
             Require(tabs.Count == 1 && tabs.Contains(11) && !tabs.Contains(10), "Unvisited maps have no native tab");
             var currentGeometry = Field<GameObject>("currentMiniMapGeometry");
             VerifyMiniMapGeometryLayers(currentGeometry);
+            var panel = Field<GameObject>("fullMiniMapPanel");
+            var camera = Field<Camera>("fullMiniMapCamera");
+            var slider = panel.GetComponentInChildren<Slider>(true);
+            var touchInput = panel.GetComponentsInChildren<MonoBehaviour>(true)
+                .Single(component => component is IScrollHandler && component.GetType().Name == "UITouchInput");
+            float initialSize = camera.orthographicSize;
+            Require(camera.enabled && Mathf.Approximately(slider.value, .5f), "Fullscreen minimap opens with the original middle zoom");
+            slider.value = 1f;
+            float largestSize = camera.orthographicSize;
+            Require(largestSize > initialSize && Mathf.Approximately(slider.value, 1f), "Fullscreen slider changes the visible camera zoom");
+            var scroll = new PointerEventData(EventSystem.current) { scrollDelta = Vector2.up };
+            ExecuteEvents.Execute(touchInput.gameObject, scroll, ExecuteEvents.scrollHandler);
+            Require(camera.orthographicSize < largestSize && slider.value < 1f, "Fullscreen wheel updates the camera and slider together");
+            slider.value = .5f;
             yield return CaptureUiFrame("ui-minimap-full");
             Invoke("SetMiniMapFilterExpanded", true);
             yield return null;
@@ -89,7 +104,8 @@ namespace Zjcs.Editor
             yield return new WaitForSecondsRealtime(.3f);
             var preview = currentGeometry.transform.parent.Find("NativeMiniMap_10");
             Require(preview != null && preview.gameObject.activeInHierarchy
-                && !currentGeometry.activeSelf && !Field<GameObject>("nativeMiniMapCharacter").activeSelf,
+                && !currentGeometry.activeSelf && !Field<GameObject>("nativeMiniMapCharacter").activeSelf
+                && Mathf.Approximately(Field<GameObject>("fullMiniMapPanel").GetComponentInChildren<Slider>(true).value, .5f),
                 "Native tab switches geometry and hides current-map character");
             VerifyMiniMapGeometryLayers(preview.gameObject);
             ((GameObject)tabs[10]).GetComponent<Button>().onClick.Invoke();
