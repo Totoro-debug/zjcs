@@ -1,4 +1,4 @@
-"""Stage shared map story state and battle-result waits in an isolated Unity project."""
+"""Stage shared story waits and the original map-click mask in an isolated Unity project."""
 import argparse
 import json
 import shutil
@@ -26,11 +26,24 @@ def prepare(work):
     editor.mkdir(exist_ok=True)
     (editor / 'Zjcs.Validation.StoryWaits.asmdef').write_text(json.dumps(dict(
         name='Zjcs.Validation.StoryWaits', includePlatforms=['Editor'], references=[
-            'Zjcs.Presentation.World', 'Zjcs.Presentation.Combat', 'Zjcs.Offline.Story'])), 'utf8')
+            'Zjcs.Presentation.World', 'Zjcs.Presentation.Combat', 'Zjcs.Offline.Story',
+            'Zjcs.Official.StoryMasks', 'Zjcs.Official.StoryNodes', 'Zjcs.Official.ProfessionUI',
+            'Zjcs.Offline.StoryUI', 'Unity.ugui'])), 'utf8')
     shutil.copy2(ROOT / 'scripts/fixtures/story_battle_result_runtime_validation.cs',
                  editor / 'StoryBattleResultRuntimeValidation.cs')
     shutil.copy2(ROOT / 'scripts/fixtures/story_state_wait_runtime_validation.cs',
                  editor / 'StoryStateWaitRuntimeValidation.cs')
+    shutil.copy2(ROOT / 'scripts/fixtures/story_map_click_runtime_validation.cs',
+                 editor / 'StoryMapClickRuntimeValidation.cs')
+    masks = json.loads((ROOT / 'assets/reference/official-map/story-mask-native-source-manifest.json').read_bytes())
+    for name in set(masks['installed']) | set(masks['shared_resources']):
+        source = ROOT / name
+        target = project / Path(name).relative_to('unity')
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, target)
+        meta = Path(str(source) + '.meta')
+        if meta.is_file():
+            shutil.copy2(meta, Path(str(target) + '.meta'))
     print(project, flush=True)
 
 

@@ -878,6 +878,7 @@ namespace Zjcs.Presentation.World
             storyMasks?.Manager.Reset();
             storyResume = null;
             storyBattleResultWait = null;
+            storyWaitingForMapClick = false;
             navigation.UnlockPlayerMovementForStory();
             if (mapClassId == 13 || mapClassId == 16) CleanMainlineStoryPlayables();
             mapVoice?.StopVoice();

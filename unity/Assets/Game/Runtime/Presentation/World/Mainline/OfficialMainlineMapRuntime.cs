@@ -296,7 +296,7 @@ namespace Zjcs.Presentation.World
 
             if (hud.worldFunctions != null || miniMap.fullMiniMapPanel != null
                 || (storyRunning && battleController == null && !navigation.storyTransferActive && !storyWaitingForArrival
-                    && !navigation.IsMoving)
+                    && !navigation.IsMoving && !storyWaitingForMapClick)
                 || statues.goddessDialog != null || statues.witchDialog != null) return;
 
             if (battleController != null)

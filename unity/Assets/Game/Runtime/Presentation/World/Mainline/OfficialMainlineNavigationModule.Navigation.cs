@@ -29,6 +29,7 @@ namespace Zjcs.Presentation.World
             // Desktop adapters may supply a screen-space press. All sources pass
             // through UI occlusion, official entity picking and the same pathfinder.
             public Func<Vector2?> PointerPressProvider { private get; set; }
+            public event Action MoveClickSucceeded;
 
             public void ProcessMapPointerPress(bool blocked)
             {
@@ -56,9 +57,10 @@ namespace Zjcs.Presentation.World
 
             private void TryMoveToPointer(Vector2 pointer)
             {
+                if (movementPath != null || host.battleController != null) return;
                 if (!host.mapGridProjection.TryScreenToWorld(host.worldCamera, pointer, out Vector3 world)) return;
                 Vector2Int cell = host.mapGridProjection.WorldToGrid(world);
-                StartMovement(new MapGridPoint(cell.x, cell.y), null);
+                if (TryStartMovement(new MapGridPoint(cell.x, cell.y), null)) MoveClickSucceeded?.Invoke();
             }
 
             public void OnEntitySelected(OfficialMap10EntityInfo entity)
@@ -87,7 +89,9 @@ namespace Zjcs.Presentation.World
                 {
                     Vector3 screen = host.worldCamera.WorldToScreenPoint(GridToWorld(target));
                     if (host.entityView == null || !host.entityView.TrySelectScreenPosition(new Vector2(screen.x, screen.y)))
-                        StartMovement(target, null);
+                    {
+                        if (TryStartMovement(target, null)) MoveClickSucceeded?.Invoke();
+                    }
                 }
                 finally
                 {
@@ -96,8 +100,11 @@ namespace Zjcs.Presentation.World
             }
 
             public void StartMovement(MapGridPoint target, Map10RuntimeEntity interact)
+                => TryStartMovement(target, interact);
+
+            private bool TryStartMovement(MapGridPoint target, Map10RuntimeEntity interact)
             {
-                if (movementPath != null || host.battleController != null) return;
+                if (movementPath != null || host.battleController != null) return false;
                 bool originalRange = host.puzzleModule.UsesConfiguredInteractionRange && interact != null;
                 Func<MapGridPoint, bool> canInteract = interact == null ? null
                     : originalRange ? point => InOriginalInteractionRange(interact, point)
@@ -105,7 +112,7 @@ namespace Zjcs.Presentation.World
                 if (originalRange && canInteract(currentGrid))
                 {
                     host.Interact(interact);
-                    return;
+                    return true;
                 }
                 bool preciseTarget = interact == null || originalRange;
                 List<MapGridPoint> path = FindPath(currentGrid, target, preciseTarget,
@@ -113,7 +120,7 @@ namespace Zjcs.Presentation.World
                 if (path == null)
                 {
                     movementCompletion = null;
-                    return;
+                    return false;
                 }
                 if (path.Count == 0)
                 {
@@ -124,12 +131,13 @@ namespace Zjcs.Presentation.World
                         movementCompletion = null;
                         complete?.Invoke();
                     }
-                    return;
+                    return true;
                 }
                 pendingInteraction = interact;
                 movementPath = path;
                 movementIndex = path[0].Equals(currentGrid) ? 1 : 0;
                 if (movementIndex >= movementPath.Count) FinishMovement();
+                return true;
             }
 
             public void StartStoryInteraction(Map10RuntimeEntity interact, System.Action complete)

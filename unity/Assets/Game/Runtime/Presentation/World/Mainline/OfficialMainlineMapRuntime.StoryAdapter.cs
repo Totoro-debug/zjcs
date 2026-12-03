@@ -121,6 +121,9 @@ namespace Zjcs.Presentation.World
                     if (CanStoryClickGrid(clickTarget)) navigation.ClickLogicalGrid(clickTarget);
                     nodeId = StoryNext(node, "Exit");
                     return StoryTransition<Map10RuntimeStory>.Next(nodeId);
+                case "ClickMapPosNode":
+                    StartStoryWait(WaitForStoryMapClick(activeStory, node));
+                    return StoryTransition<Map10RuntimeStory>.Wait;
                 case "WaitPlayerArriveMapPosAroundNode":
                     MapGridPoint waitTarget = ResolveStoryMapPosition(activeStory, node, "mTargetPos");
                     int waitDistance = OfficialStoryArrivalDistance(

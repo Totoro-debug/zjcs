@@ -14,6 +14,8 @@
 
 首战入战及移动等待按[当前等待节点来源](../../assets/reference/official-map/story-state-waits-source-manifest.json)接入共用等待模块；入战读取正式战斗控制器的初始化状态，移动读取共用导航的实际移动状态。其他动作类型须接入原始动作代理后使用，不默认满足条件。
 
+地图位置点击按[当前点击节点来源](../../assets/reference/official-map/story-map-click-source-manifest.json)使用原生矩形遮罩及临时定位对象，等待共用导航成功接受移动后继续，不自动代点或等待到达；完成与取消均解除订阅并释放定位对象。实体点击与首战整图接入仍待完成。
+
 ## 自定义实现
 
 公共状态及单机规则见[世界地图](world-map.md)。缺少可移植官方 shader 时按原纹理与材质参数恢复 Windows 表现，须实际核验，不将近似效果视为官方完全还原。

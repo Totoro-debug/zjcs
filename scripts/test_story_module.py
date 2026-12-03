@@ -19,6 +19,8 @@ def run(editor, output):
     sources = [ROOT / 'unity/Assets/Game/Runtime/Offline/Story/StoryModule.cs',
                ROOT / 'unity/Assets/Game/Runtime/Offline/Story/StoryBattleResultWait.cs',
                ROOT / 'unity/Assets/Game/Runtime/Offline/Story/StoryStateWaits.cs',
+               ROOT / 'unity/Assets/Game/Runtime/Offline/Story/StoryMapClickWait.cs',
+               ROOT / 'scripts/fixtures/story_map_click_wait_validation.cs',
                ROOT / 'scripts/fixtures/story_state_wait_validation.cs',
                ROOT / 'scripts/fixtures/story_battle_result_wait_validation.cs',
                ROOT / 'scripts/fixtures/story_module_harness.cs']
