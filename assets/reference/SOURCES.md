@@ -312,3 +312,5 @@
 [地图已有精灵图集的当前内容](official-map/current-map-sprite-atlas-content-source-manifest.json)仅替换既有 Windows 包内已用精灵对应的官方图集矩形、UV 绑定与完整纹理 mip。替换前逐类核对完整原生类型树、已有精灵字段、纹理尺寸、mip、采样及对象身份；保留本地别名、GUID 和消费者兼容标签，并同步所属目录的包哈希。图集新添且未有本地载荷的精灵及其图集记录不导入，包内引用须完整闭合。
 
 [地图共用界面的当前图片范围](official-map/current-map-common-sprite-closures-source-manifest.json)保留已有对象、加载根及别名，原始路径迁移以官方资产 GUID 和实际对象共同核对。在线目录中已无入口、但仍存在于所选最新 APK 的既有图片，沿该 APK 的原始路径及 GUID 绑定；所需图集与纹理按来源分配独立本地依赖身份，避免与当前在线对象混用。仅投影已有精灵及必要依赖，未用的新精灵不导入；完整原生类布局及既有纹理格式、尺寸、mip 一致时直接替换，并同步目录哈希。
+
+[小地图地面与区域预制体的当前输入](official-map/current-identical-minimap-region-prefabs-source-manifest.json)核对完整官方输入包的 MD5、SHA256、大小及实际层级对象，并完整解析当前内建和托管字段。输入和已有输出相同时保留原预制体、根节点适配及本地 GUID；瓦片、纹理、材质与运行时代码分别沿各自来源迁移，不扩展未使用的区域资源。
