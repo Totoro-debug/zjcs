@@ -6,6 +6,8 @@
 
 共用地图迁移及活动保存规则见[世界地图](world-map.md)，开放范围见[离线政策](../common/offline-access.md)。
 
+既有对话立绘与表情沿当前官方组件中的精灵代理更新，图片与立绘布局配套维护，见[当前立绘来源](../../assets/reference/official-map/current-map11-map12-dialogue-portraits-source-manifest.json)。新版右侧专用图仅沿已有表情的实际引用补齐，继续使用现有左右侧表情加载字段。
+
 既有对白与背景音乐按[当前音频来源](../../assets/reference/official-map/current-existing-map-audio-source-manifest.json)绑定 `911_156995`；原始音频包内容一致时沿用既有转换文件、GUID 与加载路径，音频配置同步版本标识。
 
 ## 自定义实现
