@@ -360,3 +360,5 @@
 [小地图根节点与管理器](official-map/current-minimap-root-manager-graphs-source-manifest.json)按原目录 GUID 选择既有投影，核对完整原生层级和托管字段；保留已有音频字段适配，按当前官方内容删除根节点上的旧组件并同步已经核实的粒子投影。[资源点配置与目录](official-map/current-minimap-resource-configuration-source-manifest.json)使用当前反编译构造器解析完整表数据，仅更新已有 JSON 投影，保留地图、管理器分组、图标与加载标识。数组条目和字典键属于数据内容，字段与值类型单独核对；不扩展未安装的预制体或图标。
 
 [小地图区域与依赖预制体](official-map/current-minimap-region-dependency-graphs-source-manifest.json)沿已安装的区域、连接线和地区说明节点分别核对完整历史包、当前原生层级及实际引用；引用表重排按类型恢复旧字节，保留内容与格式一致的本地投影、GUID 和节点编号。依赖的素材与配置继续单独维护来源。
+
+[已安装的小地图瓦片](official-map/current-minimap-tiles-source-manifest.json)通过当前设置对象的真实 Tile 引用定位，逐字段对应原生值、Unity 内置脚本及已迁移精灵的完整对象哈希；保留矩阵字段转换、本地 GUID、对象编号和元数据。数值与现有载荷一致时直接保留，不扩展当前设置中尚未安装的瓦片、精灵或纹理；设置对象自身的配置来源单独维护。
