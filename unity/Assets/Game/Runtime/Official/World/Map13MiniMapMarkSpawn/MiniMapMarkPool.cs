@@ -9,9 +9,16 @@ namespace Zjcs.Official.World.Map13MiniMap
 
         public TMark Borrow(string path, Transform parent)
         {
-            TMark mark = available.TryGetValue(path, out var pool) && pool.Count > 0
-                ? pool.Pop()
-                : CreateMark(path, parent);
+            return PrepareBorrow(path, TakeAvailable(path) ?? CreateMark(path, parent));
+        }
+
+        protected TMark TakeAvailable(string path)
+        {
+            return available.TryGetValue(path, out var pool) && pool.Count > 0 ? pool.Pop() : null;
+        }
+
+        protected TMark PrepareBorrow(string path, TMark mark)
+        {
             if (mark != null) OnBorrow(mark, path);
             return mark;
         }

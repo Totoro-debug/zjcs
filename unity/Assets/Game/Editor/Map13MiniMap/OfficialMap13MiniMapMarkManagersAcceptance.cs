@@ -185,7 +185,7 @@ namespace Zjcs.Editor.Map13MiniMap
             movedManager.EntitySlot = movedRoot.transform;
             movedManager.ServiceProvider = q;
             var savedPosition = new Pos2d(117, 151);
-            movedManager.Init(13, new PlayerOfflineMiniMapDataResponse
+            var movedSnapshot = new PlayerOfflineMiniMapDataResponse
             {
                 UseLatestLocalEntityStates = true,
                 LiteEntityDataDict = new Dictionary<int, PlayerOfflineMiniMapLiteEntityData>
@@ -195,13 +195,50 @@ namespace Zjcs.Editor.Map13MiniMap
                         EntityClassId = 8363, State = 0, LocalGridPosition = savedPosition
                     }
                 }
-            });
+            };
+            movedManager.Init(13, movedSnapshot);
             map.Flush();
             var bodyOffset = info.GetBodyRange()[0];
             Require(movedManager.TryGetMark(savedPosition + bodyOffset, out var movedMark)
                 && movedMark.GridPos == savedPosition
                 && !movedManager.TryGetMark(new Pos2d(111, 146) + bodyOffset, out _),
                 "Local offline marks register at their saved cells after the moved snapshot loads");
+
+            var latestPosition = new Pos2d(125, 154);
+            movedSnapshot.LiteEntityDataDict[91].LocalGridPosition = latestPosition;
+            movedManager.Init(13, movedSnapshot);
+            Require(map.Pending.Count == 0 && movedManager.TryGetMark(latestPosition + bodyOffset, out var reusedMark)
+                && reusedMark == movedMark && !movedManager.TryGetMark(savedPosition + bodyOffset, out _),
+                "Refreshing the saved map reuses the marker and replaces its occupied-cell index");
+
+            var deferredManager = movedRoot.AddComponent<OfflineMiniMapMarkManager>();
+            deferredManager.MiniMap = map;
+            deferredManager.EntitySlot = movedRoot.transform;
+            deferredManager.ServiceProvider = q;
+            int updates = 0;
+            deferredManager.OnOfflineMapMarkAdded += _ => updates++;
+            deferredManager.Init(13, movedSnapshot);
+            movedSnapshot.LiteEntityDataDict[91].LocalGridPosition = savedPosition;
+            deferredManager.Init(13, movedSnapshot);
+            Require(map.Pending.Count == 2, "Both snapshot loads are pending");
+            map.Flush();
+            Require(updates == 1 && deferredManager.TryGetMark(savedPosition + bodyOffset, out _)
+                && !deferredManager.TryGetMark(latestPosition + bodyOffset, out _),
+                "An older deferred load cannot publish a marker after the map is refreshed");
+
+            var closingManager = movedRoot.AddComponent<OfflineMiniMapMarkManager>();
+            closingManager.MiniMap = map;
+            closingManager.EntitySlot = movedRoot.transform;
+            closingManager.ServiceProvider = q;
+            closingManager.OnOfflineMapMarkAdded += _ => updates++;
+            closingManager.Init(13, movedSnapshot);
+            int childCount = movedRoot.transform.childCount;
+            Object.Destroy(closingManager);
+            yield return null;
+            map.Flush();
+            yield return null;
+            Require(updates == 1 && movedRoot.transform.childCount == childCount,
+                "Closing the preview during loading releases the late marker without publishing it");
             Object.Destroy(movedRoot);
             Object.Destroy(root);Object.Destroy(prefab);yield return null;labels.Dispose();var proof=new Proof{editor=Application.unityVersion,status_cases=statusCases,private_stage_cases=stageCases,ownership_cases=ownerCases,offline_conditions=offlineCases,offline_callbacks=callbacks,live_initialization=true,private_complete_removal=true,container_events=true,grid_mover_excluded=true,public_region_transition=true,public_visibility=true,offline_relative_grid_registration=true,offline_last_write=true,offline_empty_destination_retained=true,original_null_active_regions=true,stage_unsubscribe=true,container_unsubscribe=true,character_unsubscribe=true,resource_disposal=true,play_mode=Application.isPlaying};File.WriteAllText(Path.Combine(Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR"),"minimap-mark-managers-proof.json"),JsonUtility.ToJson(proof,true));Debug.Log("Original marker managers PASS: "+offlineCases+" offline conditions, "+ownerCases+" ownership cases and live stage/region events.");
         }

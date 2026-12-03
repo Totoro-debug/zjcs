@@ -17,6 +17,7 @@ public class MiniMapMarkPoolHandler : MiniMapMarkPool<MiniMapMarkUIBase>
 	private Dictionary<string, GameObject> mMarkPrefabDict = new Dictionary<string, GameObject>();
 
 	private MiniMapSpawnDisposableBag mDisposableBag;
+	private bool released;
 
 	private MiniMapSpawnContext Context { get; }
 
@@ -29,6 +30,7 @@ public class MiniMapMarkPoolHandler : MiniMapMarkPool<MiniMapMarkUIBase>
 
 	public void Release()
 	{
+		released = true;
 		StopClearPool();
 		mMarkPrefabDict.Clear();
 		Clear();
@@ -38,6 +40,31 @@ public class MiniMapMarkPoolHandler : MiniMapMarkPool<MiniMapMarkUIBase>
 	public MiniMapMarkUIBase Borrow(int entityClassId, string markPath, Transform slot)
 	{
 		return base.Borrow(markPath, slot);
+	}
+
+	public void BorrowAsync(string markPath, Transform slot,
+		Action<string, Transform, Action<MiniMapMarkUIBase>> create, Action<MiniMapMarkUIBase> complete)
+	{
+		var pooled = TakeAvailable(markPath);
+		if (pooled != null)
+		{
+			Complete(pooled);
+			return;
+		}
+		create(markPath, slot, Complete);
+
+		void Complete(MiniMapMarkUIBase mark)
+		{
+			if (!mark)
+				return;
+			if (released)
+			{
+				mark.gameObject.SetActive(false);
+				Object.Destroy(mark.gameObject);
+				return;
+			}
+			complete(PrepareBorrow(markPath, mark));
+		}
 	}
 
 	protected override MiniMapMarkUIBase CreateMark(string markPath, Transform slot)

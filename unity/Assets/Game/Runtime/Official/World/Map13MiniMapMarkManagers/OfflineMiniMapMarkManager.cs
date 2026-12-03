@@ -21,17 +21,22 @@ public class OfflineMiniMapMarkManager : MonoBehaviour, IMiniMapMark, IMiniMapMa
 	public Transform EntitySlot;
 
 	private Dictionary<Pos2d, MiniMapMarkUIBase> mPosMarkUiDict = new Dictionary<Pos2d, MiniMapMarkUIBase>();
+	private readonly List<MiniMapMarkUIBase> loadedMarks = new List<MiniMapMarkUIBase>();
+	private MiniMapMarkPoolHandler markPool;
+	private int snapshotVersion;
 
 	public IServiceProvider ServiceProvider { get; set; }
 
 	public void Init(int mapClassId, PlayerOfflineMiniMapDataResponse data)
 	{
+		ReleaseMarks();
 		IMiniMapMarkDataQueries entityExtendParameterInfoParser = MarkContext.MarkDataQueries;
 		if (data.LiteEntityDataDict == null)
 		{
 			Debug.LogError("OfflineMiniMapMarkManager.Init 离线数据缺少实体字典, mapClassId:" + mapClassId);
 			return;
 		}
+		markPool ??= new MiniMapMarkPoolHandler(EntitySlot, MarkContext);
 		foreach (KeyValuePair<int, PlayerOfflineMiniMapLiteEntityData> item in data.LiteEntityDataDict)
 		{
 			MiniMapMarkLoEntityInfo containerEntityInfo = MarkContext.MarkDataQueries.GetContainerEntityInfo(mapClassId, item.Key);
@@ -75,7 +80,17 @@ public class OfflineMiniMapMarkManager : MonoBehaviour, IMiniMapMark, IMiniMapMa
 
 	private void OnDestroy()
 	{
+		ReleaseMarks();
+		markPool?.Release();
+	}
+
+	private void ReleaseMarks()
+	{
+		snapshotVersion++;
 		mPosMarkUiDict.Clear();
+		foreach (var mark in loadedMarks)
+			if (mark) markPool.Return(mark);
+		loadedMarks.Clear();
 	}
 
 	void IMiniMapMarkSpawnSupporter.GetAllMarkUI(List<MiniMapMarkUIBase> result)
@@ -103,11 +118,17 @@ public class OfflineMiniMapMarkManager : MonoBehaviour, IMiniMapMark, IMiniMapMa
 		string markPath = MiniMapManagedRules.GetMapEntityMiniMapMark(MarkContext, entClassId, mapInfo.MapGroupId, mapClassId, area, entityTag);
 		if (!string.IsNullOrEmpty(markPath))
 		{
-			MarkContext.InstantiateMarkAsync(markPath, EntitySlot, (MiniMapMarkUIBase markUI) =>
+			int version = snapshotVersion;
+			markPool.BorrowAsync(markPath, EntitySlot, MarkContext.InstantiateMarkAsync, markUI =>
 			{
+				if (version != snapshotVersion)
+				{
+					markPool.Return(markUI);
+					return;
+				}
 				MiniMapOfflineMark mark = MiniMapOfflineMark.Create(ServiceProvider, markUI.MarkType, mapClassId, loEntId, entClassId, state, localGridPosition);
 				markUI.Init(MiniMap, mark);
-				markUI.MarkAssetPath = markPath;
+				loadedMarks.Add(markUI);
 				RegistMark(markUI);
 			});
 		}
