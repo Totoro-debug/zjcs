@@ -356,3 +356,5 @@
 [泽之国既有界面粒子](official-map/current-map13-ui-particles-source-manifest.json)按完整原生字段恢复历史对象哈希，区分引用表重排与实际粒子参数变化。必要网格逐字段对应当前官方对象，保持原有序列化版本、索引格式及顶点通道；实际界面的粒子组件与载体同步更新，其他界面字段的来源不因此改变。绑定目录和导入器同步当前版本，仅在无引用后退役旧网格。
 
 [既有小地图标记与资源点预制体](official-map/current-minimap-marker-resource-graphs-source-manifest.json)核对完整历史包、当前原生层级、实际 PPtr 和本地托管字段布局；无变化的载荷保留原格式、GUID 与对象编号。入口标记新增状态配置时，完整回写并重建新旧原生对象字节，仅将当前官方条目绑定到既有节点。选择表、管理器和依赖素材不因预制体绑定而自动认证；历史包按原来源配置缓存，不切换当前替换来源。
+
+[小地图根节点与管理器](official-map/current-minimap-root-manager-graphs-source-manifest.json)按原目录 GUID 选择既有投影，核对完整原生层级和托管字段；保留已有音频字段适配，按当前官方内容删除根节点上的旧组件并同步已经核实的粒子投影。[资源点配置与目录](official-map/current-minimap-resource-configuration-source-manifest.json)使用当前反编译构造器解析完整表数据，仅更新已有 JSON 投影，保留地图、管理器分组、图标与加载标识。数组条目和字典键属于数据内容，字段与值类型单独核对；不扩展未安装的预制体或图标。
