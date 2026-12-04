@@ -1,0 +1,825 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "generator": {
+    "path": "scripts/bind_current_identical_dungeon_exports.py",
+    "sha256": "4d12f8db70c8b4a13e9aa78754651fa0490ad2a30790f7b684c234048aae4380"
+  },
+  "export_checkpoint": {
+    "path": ".tools/source-packages/current/native-conversion/native-export-source-manifest.json",
+    "sha256": "088c5b1f776f1a588b80aa3faf9f1eddf0122b42225ceaac623876d213149dd9"
+  },
+  "input_inventory": {
+    "path": ".tools/source-packages/current/native-conversion/source-manifest.json",
+    "sha256": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76"
+  },
+  "historical": {
+    "path": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+    "sha256": "1e6b469f4f5323969bc577a5e6b176c0dbf7a76d0af08d486da1ce81f1994a6f"
+  },
+  "inputs": {
+    "assets/reference/dungeon-ui/current-identical-exported-payloads-source-manifest.json": "4eaa59468fcbc4732871af8aeb614c78b9e75bc20af76cbf8b647e92e4c7bc1c",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/CharacterPanel/CharacterPanelController.controller": "728bef3a3de0a698c2a0eab5a70bc9d98535f63b8e6317241143bd4bcf8c7e6c",
+    "unity/Assets/Official/Dungeons/884_156692/Animation/UI/CharacterPanel/CharacterPanel_main.anim.meta": "62df20978001e08582e3c76c6426bff46544eb92fe4a0f9b08bc74d141416d26",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/CharacterPanel/CharacterPanel_main.anim.meta": "533d64b5c50c6cf367fac54f6e788a6e37c78a11625ae9b03a8e58175d0ceacd",
+    "unity/Assets/Official/Dungeons/884_156692/Animation/UI/CharacterPanel/CharacterPanel_Skill.anim.meta": "f396317dbb482f07f2186d65af06f234da2f2b0d5baaabdaa2fd83411e17c894",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/CharacterPanel/CharacterPanel_Skill.anim.meta": "5352e0ecb3a24686bbc8b5de82f8fd0629e80333f2f5358bc04ec063c85a3524",
+    "unity/Assets/Official/Dungeons/884_156692/Animation/UI/CharacterPanel/CharacterPanel_Treasure.anim.meta": "db8e4870e9e06836d312a02be0b5539424a06fda197d5214e72d2633b72cff6f",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/CharacterPanel/CharacterPanel_Treasure.anim.meta": "e92c3ae1c7ba6af38a18bae625cabbea91a7e686ee1a9cce06cb7f97e6c83575",
+    "unity/Assets/Official/Dungeons/884_156692/Animation/UI/CharacterPanel/CharacterPanel_SkillSwitchmain.anim.meta": "96b33067992dd842906ff0c3ec7614776650187c6bc09f0a54d1fb4432f630d7",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/CharacterPanel/CharacterPanel_SkillSwitchmain.anim.meta": "447dea4124865ee2a93fbd30109755a6e881964e9152c99969ccc01ca093a2c1",
+    "unity/Assets/Official/Dungeons/884_156692/Animation/UI/CharacterPanel/CharacterPanel_Appearance.anim.meta": "f8fe48cd2f2da2cc8b55543e3ac1d32b63a75de0027bd84d4d11ff1f967812ea",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/CharacterPanel/CharacterPanel_Appearance.anim.meta": "4a60a8660637713eda54d961d024b9c0db853295cf55b825076381d3c4d05ccf",
+    "unity/Assets/Official/Dungeons/884_156692/Animation/UI/CharacterPanel/CharacterPanel_AppearanceToMain.anim.meta": "a3b9fab632c792ed13c756f7060ff9b0ac950c64e6c0173238e77e4e5b464b23",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/CharacterPanel/CharacterPanel_AppearanceToMain.anim.meta": "829524011905dd065484f4cd208881f365fe917147adfc22b8fecb4c1f339e2f",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/Common/CommonCheckItemController.overrideController": "9dbe609bbbf8311b9eae25ab574677fc1db51414ca6bab0e0c74ce69936c7880",
+    "unity/Assets/Official/Dungeons/884_156692/Animation/UI/ToggleAnimatorController.controller.meta": "2e8740378dff11280a2d5f06dad11a7250219e1aa453a2a95b25ab000f62b644",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/ToggleAnimatorController.controller.meta": "0a9a7172398a2483b19195fbe8dc8021d517622056c1bd4750dc3eeb199e8cc8",
+    "unity/Assets/Official/Dungeons/884_156692/Animation/UI/ToggleOff.anim.meta": "c8c941229be17025e4e8e6116d90be5a635338fb3bc19ce660ff8a34d6854db4",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/ToggleOff.anim.meta": "6ad55d3c1c83d24d912f2a618130b1e90753d0b6648db49ff43047af0b4019e3",
+    "unity/Assets/Official/Dungeons/884_156692/Animation/UI/Common/CommonCheckItem_Off.anim.meta": "b6cf3c572b19b7e1a96226247d29c91c9ecd78af6cda9f04ca9646cd8e78d509",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/Common/CommonCheckItem_Off.anim.meta": "72accc0fbbc2c07e261425dd6477eeb92ce023b3d212d2096ec5edabf5136e80",
+    "unity/Assets/Official/Dungeons/884_156692/Animation/UI/ToggleOn.anim.meta": "c4e93402e1a5fa35f6d97e42507e71e8042e65019b66e8c3989d9e6f1861ebec",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/ToggleOn.anim.meta": "45778999e796ea61737c526fb1f80c40538e6005a8236752eebaafbfbf754a27",
+    "unity/Assets/Official/Dungeons/884_156692/Animation/UI/Common/CommonCheckItem_On.anim.meta": "f846d22f750f21ae3adf4b5fbd01e713d54d16289eb6d3ba65abf86d0a17f648",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/Common/CommonCheckItem_On.anim.meta": "9d0accd5ed66e47ba12e6025d438e2317ffa92242c6ebf0878412908e47cd57c",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/Common/TabGroupItemController_21.overrideController": "71fde9aeafbcf1b29a5d4694250482a924a2912368305b1df27d1fdf92e79c01",
+    "unity/Assets/Official/Dungeons/884_156692/Animation/UI/Common/TabGroupItem_Off_21.anim.meta": "27177bce702a2e472a72d9d23db2fc18a43364141d623c80eef9a6f384b7208e",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/Common/TabGroupItem_Off_21.anim.meta": "02b19eb076c5f0f94a846e6f5121a0fdff138d0a2d0a5806e2a30e3d1a40cbbd",
+    "unity/Assets/Official/Dungeons/884_156692/Animation/UI/Common/TabGroupItem_On_21.anim.meta": "eba59124f9fbfd668af29237fbadf92d366be3f62abf77844431478c29e1f470",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/Common/TabGroupItem_On_21.anim.meta": "e8fe39810c7d7bb59e8367db8780ca09f4991a577e1742fbb7cc6d585267bab1",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/Public/TabBottomBarCellController 15.overrideController": "911b1e3821e03c9b3d3e33bc423ec7c185e0dd5913039f06d26a9519d9d69b4b",
+    "unity/Assets/Official/Dungeons/884_156692/Animation/UI/Public/TabBottomBarCell_Off 15.anim.meta": "5fbe881f21940337d728496ec8699c3d6522edfb9c341d5a82529b6ba5b37bb0",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/Public/TabBottomBarCell_Off 15.anim.meta": "8d994f5e93f596a74c35d6a2f52b8cfd371282d0d676396bbd0624d90083cf12",
+    "unity/Assets/Official/Dungeons/884_156692/Animation/UI/Public/TabBottomBarCell_On 15.anim.meta": "4d92c6f9e318628a8a9305fc34955f6cc4f43d93d1ee96733c44e7c3c8c81942",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/Public/TabBottomBarCell_On 15.anim.meta": "30fb29fe44cab13c7c5580d452be9202977dd68d1100f02f05137eae308fb8d1",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/Public/TabBottomBarCellController 3.overrideController": "996b7eb993954d0ff2aa8ef55e962e349a76ee3fa7320c316d802d7cd0982bb0",
+    "unity/Assets/Official/Dungeons/884_156692/Animation/UI/Public/TabBottomBarCell_Off 3.anim.meta": "5739fe9d15cbf459a9895e04a19d45e84c21deb3afb20c801bb5e92b22d6a7e3",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/Public/TabBottomBarCell_Off 3.anim.meta": "fb46850f223bf0f9ce115f4ecd30172c6bfd8e2300f025a516c4cebf27b564ea",
+    "unity/Assets/Official/Dungeons/884_156692/Animation/UI/Public/TabBottomBarCell_On 3.anim.meta": "c0959da3c72381c88837e84937b8898759e544d7e251937ba6e6a6e935e07aab",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/Public/TabBottomBarCell_On 3.anim.meta": "ca0f5ff3594304d4684106340ff109913f8f29053c8e66d2b6646bb14ea1c8d6",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/Public/TabBottomBarCellController.overrideController": "053b432bdb893b3475cbd0b8c718cfacf8663c73686e9fd8b1b9f18fcb229bc7",
+    "unity/Assets/Official/Dungeons/884_156692/Animation/UI/Public/TabBottomBarCell_Off.anim.meta": "603433369c0173d5bbe23938399c47203d688ad95081a7b2d0638f3be402c991",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/Public/TabBottomBarCell_Off.anim.meta": "2e2170e22f18f36be454359832c1c975cd2d95b5f6ca7885f15f838e5aa6d45b",
+    "unity/Assets/Official/Dungeons/884_156692/Animation/UI/Public/TabBottomBarCell_On.anim.meta": "330140ff80fa9fba11377ceb7983a965cea2814db5c10de8f0a90081f4654bb5",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/Public/TabBottomBarCell_On.anim.meta": "1cc488678b94bea3e9a1dd3ec6f16906c07e028a89d94f6ede83efc15fa1e940",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/ToggleAnimatorController.controller": "80f618c8072778fc9b2580917a5f02a7a8b76db93df5f69e0af9480fe697573d",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/UIDialogController.controller": "c76816662a28c0affb807df2ce7094d3b58e6a0134e9fabd2d907ffea060b46a",
+    "unity/Assets/Official/Dungeons/884_156692/Animation/UI/UIDialog_Show_0.anim.meta": "e14ecd2c8f06a5145bf071523c539cd0e3295c78705b618f3416630d6fc92957",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/UIDialog_Show_0.anim.meta": "142a2cf8de8ce41dba09a1ce065ed3b9ffc4543bb8a08206a9f54ba7d2931db8",
+    "unity/Assets/Official/Dungeons/884_156692/Animation/UI/UIDialog_Hide_0.anim.meta": "544938c9ade55107c0b2a74274fa23941138dba487984ce936f7663740af89d5",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/UIDialog_Hide_0.anim.meta": "dfd829b57df23cf35b39af843e4ea67d121aec13806693442e8dde382eb97687",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/UIDropDownController.controller": "9886fbb95003007418eeba87f1584b3f9e594fbf3cbaaf6fd10b91061aaa0393",
+    "unity/Assets/Official/Dungeons/884_156692/Animation/UI/UIDropDown_Idle.anim.meta": "e6a01d5314ec427b79e269f06e5177d2fb815188b14d92129aebcb49a3da169c",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/UIDropDown_Idle.anim.meta": "b913e949a9845b5d2c6fc7e7383c024bdba7fa0dcc55186b70d053c7853231a3",
+    "unity/Assets/Official/Dungeons/884_156692/Animation/UI/UIDropDown_Show.anim.meta": "9c614ce2ae7daa9ca77b6a0b782ae3577f8a207ffb3411087e0baf7e7781f921",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/UIDropDown_Show.anim.meta": "a2e8f79e3e7214e0f17a59ff9b00c006606d19cce517b36b5b958b4e654973d3",
+    "unity/Assets/Official/Dungeons/884_156692/Animation/UI/UIDropDown_Hide.anim.meta": "7dc12cc9a16f4c8ba24006e3b8493a37c2cde98696fb9775e27072756228971a",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/UIDropDown_Hide.anim.meta": "1df71b5f47f7af014bc288b30003c6f4e1e9b1b981a74ea1979b35353fcb8f55",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Npc/npc_middle_model/npc_middle_model_SkeletonData.asset": "0d564c3ed514eb38096a5da3062f0da6c68512bf860b7c6009cbe5955829a091",
+    "unity/Assets/Official/Dungeons/884_156692/Plugins/ApkSource.spine-unity.dll.meta": "e052cce7268fe598ba02a3d7c4e122801fd714bc2e0618395f6681f7aa63c928",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Plugins/spine-unity.dll.meta": "006346391758fbf48aa47c6eab04b7d196cf7ad1110ab56669dea1a42686d6ce",
+    "unity/Assets/Official/Dungeons/884_156692/AppearanceAssets/Npc/npc_middle_model/npc_middle_model_Atlas.asset.meta": "0656f80d300729e5cd03762ba8645392340924dff72e9b39edc69adb8b79f20c",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Npc/npc_middle_model/npc_middle_model_Atlas.asset.meta": "7208dd786c74cd1deaa4f3016e3e0bd1bf633f33b342b155a22f589bacd5fb0a",
+    "unity/Assets/Official/Dungeons/884_156692/AppearanceAssets/Npc/npc_middle_model/npc_middle_model.skel.bytes.meta": "d0183658a945977c990266c10cb5eaed7a6cf0caeba4cb6f2cd179a890a63d1e",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Npc/npc_middle_model/npc_middle_model.skel.bytes.meta": "0af82ba5192186aaaa89c35fd3fb17abd5c07912261bdae68aa46bf5ce4ef033",
+    "unity/Assets/Official/Dungeons/884_156692/AppearanceAssets/Npc/npc_middle_model/npc_middle_LoadAllAnimationsSkeletonDataModifier.asset.meta": "b0e03550ca15deb43f567156be19f5d399f17d2eeab387167a87061e4d25edf2",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Npc/npc_middle_model/npc_middle_LoadAllAnimationsSkeletonDataModifier.asset.meta": "9889f087fa5ada3e8117bbcd4e174c8fa7f6ae2baea80dbe0d698310d686ab3a",
+    "unity/Assets/Official/Dungeons/884_156692/AppearanceAssets/Npc/npc_middle_model/Anim/npc_middle_model_Controller.controller.meta": "17f922f264977c2af3e0f285b60fab2096b995f8fe5eb6e84b5e9060f24ca560",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Npc/npc_middle_model/Anim/npc_middle_model_Controller.controller.meta": "0b1563b2cdb350bfcb29518460883028bd16058a3a36afd77d5b4041ecaf049e",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/Main/Main_TravelNotesPanel.controller": "d97f7fe6063e4b51cb3093445dedef679c3dd0013db93dd6a70e546e6434f559",
+    "unity/Assets/Official/Dungeons/884_156692/Prefabs/UI/Main/MainCanvas_PicturePanel_Show.anim.meta": "f81d97b0f5738b360038451361de70798388b1e74a7b1f24342e46b827f95974",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/Main/MainCanvas_PicturePanel_Show.anim.meta": "cca747849bb967d120711db06b8ab073c4c67ce4a99b5e1675df5d4501eb0104",
+    "unity/Assets/Official/Dungeons/884_156692/Prefabs/UI/Main/MainCanvas_PicturePanel_Hide.anim.meta": "c770fc4256c9bdeb0a237a6274f52904c50016b197f8591045c013dc93e615cb",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/Main/MainCanvas_PicturePanel_Hide.anim.meta": "6954e1e313b28b97333d22b870ee5820f8ef24763eda36972108eac040643f9b",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/Skill/CharacterPanelSkillListRow.prefab": "c4772cd29a964996007afa5b199e5c1ea283da9d85e8f0f5c3276f379566fb44",
+    "unity/Assets/Official/Dungeons/884_156692/Plugins/ApkSource.UnityEngine.UI.dll.meta": "33261c62fe0f64f2c8a7753e8c918876a32373c2c12d1dbc84acf71d856a1b13",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Plugins/UnityEngine.UI.dll.meta": "784984dd65d7b06d044e4dbefbf4fa9efd096d18e396f6746dacd5093af8d85a",
+    "unity/Assets/Official/Dungeons/884_156692/Plugins/ApkSource.Assembly-CSharp.dll.meta": "52d66e0ebe09b705fe575eb374a6f8a30ee7b7d31419d087ded039219fd51066",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Plugins/Assembly-CSharp.dll.meta": "ec1510a37e7941cfc456f5ee2478316f9347b7101de53c92692f169083e5ee28",
+    "unity/Assets/Official/Dungeons/884_156692/Prefabs/UI/Character/CharacterPanelSkillDetailPanelSkillItem.prefab.meta": "c35233e112edc716d831942af4af764c8f767134cfdbed87a9aa781da7664db5",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/Character/CharacterPanelSkillDetailPanelSkillItem.prefab.meta": "03c8a4846493bc90f98ffe2622128a20aed7512160aed61d9ada548b585c36a9",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/Skill/CharacterPanelSkillListSeparator.prefab": "101218ceedd8b3f5ecb8e751302766c408afab100ae61be35198e6d6ddfbe75a",
+    "unity/Assets/Official/Dungeons/884_156692/Image/UI/Common/Common_Atlas/ImgDashedLine.asset.meta": "dce5b4e88d59bdc34a53c2d755143fd98cab65fb38f8d8fac509e0aadf17d7ee",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Image/UI/Common/Common_Atlas/ImgDashedLine.asset.meta": "132163cc458745ff16a6ec141bb5bb701da7e5267b4c2ced25967a1d06d09767"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Animation/UI/CharacterPanel/CharacterPanelController.controller",
+      "sha256": "a178060356d8110cfaeb2a2574982dad4075076e0b138fe8039491d206e1d9ee",
+      "previous_sha256": "a178060356d8110cfaeb2a2574982dad4075076e0b138fe8039491d206e1d9ee",
+      "meta_sha256": "f7357b14b0aed7b37d28758625b8bf67ec20c580027ea2ee45bcdb88d40e362e",
+      "guid": "f8e7d5ce8cf72f64b97fda7ef8460268",
+      "current_export": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/CharacterPanel/CharacterPanelController.controller",
+        "sha256": "728bef3a3de0a698c2a0eab5a70bc9d98535f63b8e6317241143bd4bcf8c7e6c"
+      },
+      "historical_receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+      "original_path": "Animation/UI/CharacterPanel/CharacterPanelController.controller",
+      "reference_mappings": [
+        "1c2a9278d773c2a4eb5bdcd646c5dd90",
+        "1c41044fd4d21c14fa4a0bf49ef21a88",
+        "61f3221ef5366b04091801b65c606f72",
+        "6e032064c6791884fb960c50b2fc5df0",
+        "a99aeb2a78e3b3942a4959e2f42ff33f",
+        "d1e9e1e4c436c3142b8c52e7d27c2a4b"
+      ],
+      "format": "Complete typed Unity YAML fields equal after mapping authenticated current export GUIDs to the existing local resource GUIDs; object IDs, fields, hierarchy, payload and importer retained."
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Animation/UI/Common/CommonCheckItemController.overrideController",
+      "sha256": "89b6619f6c389262dabf1e1901d86675043931997c3df42bd14350f9b12238ca",
+      "previous_sha256": "89b6619f6c389262dabf1e1901d86675043931997c3df42bd14350f9b12238ca",
+      "meta_sha256": "3630fee137d46891f929d248131195d6cfb5475b92df139fe8b5712e76486a1e",
+      "guid": "f330dcf3a6595a6489fa2523061a5f1d",
+      "current_export": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/Common/CommonCheckItemController.overrideController",
+        "sha256": "9dbe609bbbf8311b9eae25ab574677fc1db51414ca6bab0e0c74ce69936c7880"
+      },
+      "historical_receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+      "original_path": "Animation/UI/Common/CommonCheckItemController.overrideController",
+      "reference_mappings": [
+        "98de11a01779c8849803df4c4253a740",
+        "c011c0bbcc6b94644b77aac16e3c24b5",
+        "c0b27a509a5d75144be6d0b0d5847c3e",
+        "c162665c58f315b4894cb41f4069853c",
+        "faba773d3d00d144ea6a6db57771b419"
+      ],
+      "format": "Complete typed Unity YAML fields equal after mapping authenticated current export GUIDs to the existing local resource GUIDs; object IDs, fields, hierarchy, payload and importer retained."
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Animation/UI/Common/TabGroupItemController_21.overrideController",
+      "sha256": "175aed69a4b07513a9bb9dc27618307ee74cf7e14677d9dc3357ca9d97b37a86",
+      "previous_sha256": "175aed69a4b07513a9bb9dc27618307ee74cf7e14677d9dc3357ca9d97b37a86",
+      "meta_sha256": "dc24ea0ad539552cafca36146e20372c45b8eff4defa10265e3751740d82741f",
+      "guid": "b66eb575b45ff394bad697e682d38dc3",
+      "current_export": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/Common/TabGroupItemController_21.overrideController",
+        "sha256": "71fde9aeafbcf1b29a5d4694250482a924a2912368305b1df27d1fdf92e79c01"
+      },
+      "historical_receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+      "original_path": "Animation/UI/Common/TabGroupItemController_21.overrideController",
+      "reference_mappings": [
+        "752186af46c7e674396892c8d84e7359",
+        "7fe99f51398a6114883863ff76f8e517",
+        "98de11a01779c8849803df4c4253a740",
+        "c011c0bbcc6b94644b77aac16e3c24b5",
+        "c0b27a509a5d75144be6d0b0d5847c3e"
+      ],
+      "format": "Complete typed Unity YAML fields equal after mapping authenticated current export GUIDs to the existing local resource GUIDs; object IDs, fields, hierarchy, payload and importer retained."
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Animation/UI/Public/TabBottomBarCellController 15.overrideController",
+      "sha256": "62e00ff6ddabc27a16f8fe6dae25d531ca90eced1ab45b00c53f9c2fda6828db",
+      "previous_sha256": "62e00ff6ddabc27a16f8fe6dae25d531ca90eced1ab45b00c53f9c2fda6828db",
+      "meta_sha256": "e201dcfbac7c96d65c2da7c8dcec00741f20d77347a0413f6b975d206d18feab",
+      "guid": "38cd8d2876b94164a97fb8499a3fe76c",
+      "current_export": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/Public/TabBottomBarCellController 15.overrideController",
+        "sha256": "911b1e3821e03c9b3d3e33bc423ec7c185e0dd5913039f06d26a9519d9d69b4b"
+      },
+      "historical_receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+      "original_path": "Animation/UI/Public/TabBottomBarCellController 15.overrideController",
+      "reference_mappings": [
+        "98de11a01779c8849803df4c4253a740",
+        "afdf5006f2aca5f4bb29ff4045d2dcd0",
+        "c011c0bbcc6b94644b77aac16e3c24b5",
+        "c0b27a509a5d75144be6d0b0d5847c3e",
+        "ec32df3ce8e360944a33f14a4e64a5a9"
+      ],
+      "format": "Complete typed Unity YAML fields equal after mapping authenticated current export GUIDs to the existing local resource GUIDs; object IDs, fields, hierarchy, payload and importer retained."
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Animation/UI/Public/TabBottomBarCellController 3.overrideController",
+      "sha256": "c4f027d88e0ff450d17ebde873dd89c71152d72319055233c8dee9db1cbc5547",
+      "previous_sha256": "c4f027d88e0ff450d17ebde873dd89c71152d72319055233c8dee9db1cbc5547",
+      "meta_sha256": "d7d432c21e9fcecf1733a2523d8dae1f0e034fc156a7bfadaf53c8bcb2cbbb07",
+      "guid": "cc4b5b125b99fa048ab01a1377b3f184",
+      "current_export": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/Public/TabBottomBarCellController 3.overrideController",
+        "sha256": "996b7eb993954d0ff2aa8ef55e962e349a76ee3fa7320c316d802d7cd0982bb0"
+      },
+      "historical_receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+      "original_path": "Animation/UI/Public/TabBottomBarCellController 3.overrideController",
+      "reference_mappings": [
+        "2af0e4408ee962d4d9ba53a5efd29cfe",
+        "98de11a01779c8849803df4c4253a740",
+        "c011c0bbcc6b94644b77aac16e3c24b5",
+        "c0b27a509a5d75144be6d0b0d5847c3e",
+        "d720815e88d6c604cb64a651a37034cb"
+      ],
+      "format": "Complete typed Unity YAML fields equal after mapping authenticated current export GUIDs to the existing local resource GUIDs; object IDs, fields, hierarchy, payload and importer retained."
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Animation/UI/Public/TabBottomBarCellController.overrideController",
+      "sha256": "64a5619b6558774c0952d37dd409da804dee9415cbfb79f7c1a6d2b7dbb62ebe",
+      "previous_sha256": "64a5619b6558774c0952d37dd409da804dee9415cbfb79f7c1a6d2b7dbb62ebe",
+      "meta_sha256": "8d37120f1a0119318654923d5a07828941690720bfadfee8a18e765de4880c58",
+      "guid": "3dc6e43622f9d6d4f900174a9def8a6a",
+      "current_export": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/Public/TabBottomBarCellController.overrideController",
+        "sha256": "053b432bdb893b3475cbd0b8c718cfacf8663c73686e9fd8b1b9f18fcb229bc7"
+      },
+      "historical_receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+      "original_path": "Animation/UI/Public/TabBottomBarCellController.overrideController",
+      "reference_mappings": [
+        "971c7614af79a084183ed62245bc69bb",
+        "97fd451d77a9f83469bf2ff7b396707c",
+        "98de11a01779c8849803df4c4253a740",
+        "c011c0bbcc6b94644b77aac16e3c24b5",
+        "c0b27a509a5d75144be6d0b0d5847c3e"
+      ],
+      "format": "Complete typed Unity YAML fields equal after mapping authenticated current export GUIDs to the existing local resource GUIDs; object IDs, fields, hierarchy, payload and importer retained."
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Animation/UI/ToggleAnimatorController.controller",
+      "sha256": "ba080fd9ac0a20323841fc2fff333575103979129a1f9081d3d3b92710039688",
+      "previous_sha256": "ba080fd9ac0a20323841fc2fff333575103979129a1f9081d3d3b92710039688",
+      "meta_sha256": "2e8740378dff11280a2d5f06dad11a7250219e1aa453a2a95b25ab000f62b644",
+      "guid": "4b05df876c1642c4297c6a93d39865fe",
+      "current_export": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/ToggleAnimatorController.controller",
+        "sha256": "80f618c8072778fc9b2580917a5f02a7a8b76db93df5f69e0af9480fe697573d"
+      },
+      "historical_receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+      "original_path": "Animation/UI/ToggleAnimatorController.controller",
+      "reference_mappings": [
+        "98de11a01779c8849803df4c4253a740",
+        "c0b27a509a5d75144be6d0b0d5847c3e"
+      ],
+      "format": "Complete typed Unity YAML fields equal after mapping authenticated current export GUIDs to the existing local resource GUIDs; object IDs, fields, hierarchy, payload and importer retained."
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Animation/UI/UIDialogController.controller",
+      "sha256": "2f540f7fb7d4d3e054cef4c0ce876868d31951180716675e931c3efe82a63850",
+      "previous_sha256": "2f540f7fb7d4d3e054cef4c0ce876868d31951180716675e931c3efe82a63850",
+      "meta_sha256": "87f5eaf6b05469865c516bcdeeea166565c0dfdc813dda0f49beccd218f53241",
+      "guid": "a484e724309e29e4d837cd60cfd29ebc",
+      "current_export": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/UIDialogController.controller",
+        "sha256": "c76816662a28c0affb807df2ce7094d3b58e6a0134e9fabd2d907ffea060b46a"
+      },
+      "historical_receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+      "original_path": "Animation/UI/UIDialogController.controller",
+      "reference_mappings": [
+        "2ed9a3677737b9a43a5f2328b294c5b3",
+        "67a30ff3352a51544991ffa9fabc0dab"
+      ],
+      "format": "Complete typed Unity YAML fields equal after mapping authenticated current export GUIDs to the existing local resource GUIDs; object IDs, fields, hierarchy, payload and importer retained."
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Animation/UI/UIDropDownController.controller",
+      "sha256": "e95fb2cf6fc519a57dbf6b0be9eb5dfcae3a8f558d81449872bbbad88b7fc9d6",
+      "previous_sha256": "e95fb2cf6fc519a57dbf6b0be9eb5dfcae3a8f558d81449872bbbad88b7fc9d6",
+      "meta_sha256": "bb4ac5db785ca154dbc60be05ccb9945157936a3da10e3b8ef9a3a46864ef3be",
+      "guid": "1c53ce7e88ac06d42821620e68643df6",
+      "current_export": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/UIDropDownController.controller",
+        "sha256": "9886fbb95003007418eeba87f1584b3f9e594fbf3cbaaf6fd10b91061aaa0393"
+      },
+      "historical_receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+      "original_path": "Animation/UI/UIDropDownController.controller",
+      "reference_mappings": [
+        "3bfb75ec069b30e4ca69c73b901d2e04",
+        "6985a3403e9438349b43100bc35c3bfe",
+        "be10b3da3c8eb884e82a517f67970855"
+      ],
+      "format": "Complete typed Unity YAML fields equal after mapping authenticated current export GUIDs to the existing local resource GUIDs; object IDs, fields, hierarchy, payload and importer retained."
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/AppearanceAssets/Npc/npc_middle_model/npc_middle_model_SkeletonData.asset",
+      "sha256": "1202f2a6f055722b6e578d5f453ae443aca148918b70b9d06f80598fe983712d",
+      "previous_sha256": "1202f2a6f055722b6e578d5f453ae443aca148918b70b9d06f80598fe983712d",
+      "meta_sha256": "d84c08a31b2b11cdb24fb3f41bcacc64472332d30dfbaf38eee01d7c08b43aec",
+      "guid": "df02c44ab89276a44afc61168a6e774f",
+      "current_export": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Npc/npc_middle_model/npc_middle_model_SkeletonData.asset",
+        "sha256": "0d564c3ed514eb38096a5da3062f0da6c68512bf860b7c6009cbe5955829a091"
+      },
+      "historical_receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+      "original_path": "AppearanceAssets/Npc/npc_middle_model/npc_middle_model_SkeletonData.asset",
+      "reference_mappings": [
+        "29602e47b022ba644804fc95f1b4d489",
+        "8a8c1054479889d458717f18788f8a91",
+        "ebe353a9e51fc6708625f16edcb81e06",
+        "ebf6ebcadb17cbc49819425b17f29c37",
+        "f1916a0d4bb00ec4ba635867e719ed52"
+      ],
+      "format": "Complete typed Unity YAML fields equal after mapping authenticated current export GUIDs to the existing local resource GUIDs; object IDs, fields, hierarchy, payload and importer retained."
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Prefabs/UI/Main/Main_TravelNotesPanel.controller",
+      "sha256": "74064961635c5fc293fb9404081712f59aac77be01c6f07d0168c68f94283031",
+      "previous_sha256": "74064961635c5fc293fb9404081712f59aac77be01c6f07d0168c68f94283031",
+      "meta_sha256": "301af88107c6172b9f5d4fa3190722f9eb348dea6b88f4dee5c970e0b354861b",
+      "guid": "275bfd3403673c947bfbd260ef57be4c",
+      "current_export": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/Main/Main_TravelNotesPanel.controller",
+        "sha256": "d97f7fe6063e4b51cb3093445dedef679c3dd0013db93dd6a70e546e6434f559"
+      },
+      "historical_receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+      "original_path": "Prefabs/UI/Main/Main_TravelNotesPanel.controller",
+      "reference_mappings": [
+        "2c5b9a89b99489f45aeaf541c76dcb6c",
+        "6f6473d5cec9bf7468080bdfaf310bd6"
+      ],
+      "format": "Complete typed Unity YAML fields equal after mapping authenticated current export GUIDs to the existing local resource GUIDs; object IDs, fields, hierarchy, payload and importer retained."
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Prefabs/UI/Skill/CharacterPanelSkillListRow.prefab",
+      "sha256": "180a6146130fc4f5aa48d866ad6e641bc17c24c08c08680313ce3ecd20a08adf",
+      "previous_sha256": "180a6146130fc4f5aa48d866ad6e641bc17c24c08c08680313ce3ecd20a08adf",
+      "meta_sha256": "05d8103789af0d34a57f4f5ab54e45a6cee5cb37d7c1e2aebe021e1e75661274",
+      "guid": "78173fe4650dd7b40af7af025fb2bc9d",
+      "current_export": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/Skill/CharacterPanelSkillListRow.prefab",
+        "sha256": "c4772cd29a964996007afa5b199e5c1ea283da9d85e8f0f5c3276f379566fb44"
+      },
+      "historical_receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+      "original_path": "Prefabs/UI/Skill/CharacterPanelSkillListRow.prefab",
+      "reference_mappings": [
+        "06dd3d5416bf43ea368cc39ff96e6d5a",
+        "9acbadd15e7158f4aa27d17785421503",
+        "d3e719b59ab71ba3f6b398058c866280"
+      ],
+      "format": "Complete typed Unity YAML fields equal after mapping authenticated current export GUIDs to the existing local resource GUIDs; object IDs, fields, hierarchy, payload and importer retained."
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Prefabs/UI/Skill/CharacterPanelSkillListSeparator.prefab",
+      "sha256": "294b29e96a7b6d30a9465c7416c5b96ed498b3199561a5dad6b1ef450ef299e3",
+      "previous_sha256": "294b29e96a7b6d30a9465c7416c5b96ed498b3199561a5dad6b1ef450ef299e3",
+      "meta_sha256": "e7a48dd055ddf45bf860246f2c9d6b7ecd48b39dd457733298b8108067b5e51a",
+      "guid": "d9ffec8a117ba824eaaaf9d2c63ce112",
+      "current_export": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/Skill/CharacterPanelSkillListSeparator.prefab",
+        "sha256": "101218ceedd8b3f5ecb8e751302766c408afab100ae61be35198e6d6ddfbe75a"
+      },
+      "historical_receipt": "assets/reference/dungeon-ui/884_156692/source-manifest.json",
+      "original_path": "Prefabs/UI/Skill/CharacterPanelSkillListSeparator.prefab",
+      "reference_mappings": [
+        "94bfd6386d44d1b4395ec347baba5907",
+        "d3e719b59ab71ba3f6b398058c866280"
+      ],
+      "format": "Complete typed Unity YAML fields equal after mapping authenticated current export GUIDs to the existing local resource GUIDs; object IDs, fields, hierarchy, payload and importer retained."
+    }
+  ],
+  "pending": [
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/AppearanceAssets/Npc/npc_middle_model/Atlas/Placeholder/map_placeholder.png",
+      "reason": "Current payload differs; migrate separately"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/AppearanceAssets/Npc/npc_middle_model/Atlas/Placeholder/npc_10904_placeholder.png",
+      "reason": "Current payload differs; migrate separately"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/AppearanceAssets/Npc/npc_middle_model/Atlas/Placeholder/npc_8402_placeholder.png",
+      "reason": "Current payload differs; migrate separately"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/AppearanceAssets/Npc/npc_middle_model/npc_middle_model.atlas.txt",
+      "reason": "Current payload differs; migrate separately"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/AppearanceAssets/Npc/npc_middle_model/npc_middle_model.skel.bytes",
+      "reason": "Current payload differs; migrate separately"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/AppearanceAssets/Npc/npc_middle_model/npc_middle_model_Atlas.asset",
+      "reason": "Current payload differs; migrate separately"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/AppearanceAssets/Npc/npc_middle_model/npc_middle_model_SkeletonData_SplitBinarySO.asset",
+      "reason": "Current payload differs; migrate separately"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/GuidConflicts/Packages/com.unity.render-pipelines.universal/Shaders/2D/Sprite-Lit-Default_0.asset",
+      "reason": "Installed payload or importer differs from the historical output; preserve separately"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Prefabs/UI/Common/Dropdown/DropdownItem.prefab",
+      "reason": "Current payload differs; migrate separately"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Prefabs/UI/Item/UseResultIcon.prefab",
+      "reason": "Current payload differs; migrate separately"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Prefabs/UI/Status/StatusUI.prefab",
+      "reason": "Current payload differs; migrate separately"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/GuidConflicts/Shaders/Effect/Noise_Mask_Pro_0.asset",
+      "reason": "Current payload differs; migrate separately"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Shaders/Spine/Spine-SkeletonEffect-URP-2D.asset",
+      "reason": "Current payload differs; migrate separately"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/TextMesh Pro/Assets/Fonts & Materials/MPLUSRounded1c-Medium Atlas.png",
+      "reason": "Current exported object requires source mapping"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/TextMesh Pro/Assets/Fonts & Materials/MPLUSRounded1c-Medium SDF.asset",
+      "reason": "Current payload differs; migrate separately"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-2048x1024-ASTC 6x6-CompanionPanel_Atlas-81104230.png",
+      "reason": "Current exported object requires source mapping"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884_156692/Texture2D/sactx-0-2048x1024-ASTC 6x6-Legion_Atlas-31169dd2.png",
+      "reason": "Current exported object requires source mapping"
+    }
+  ],
+  "reference_mappings": {
+    "a99aeb2a78e3b3942a4959e2f42ff33f": {
+      "local_guid": "949af3b410b0d9a439b795272858cc53",
+      "local_meta": {
+        "path": "unity/Assets/Official/Dungeons/884_156692/Animation/UI/CharacterPanel/CharacterPanel_main.anim.meta",
+        "sha256": "62df20978001e08582e3c76c6426bff46544eb92fe4a0f9b08bc74d141416d26"
+      },
+      "current_meta": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/CharacterPanel/CharacterPanel_main.anim.meta",
+        "sha256": "533d64b5c50c6cf367fac54f6e788a6e37c78a11625ae9b03a8e58175d0ceacd"
+      }
+    },
+    "d1e9e1e4c436c3142b8c52e7d27c2a4b": {
+      "local_guid": "b22f0696a7590c84ea4b15de570e6525",
+      "local_meta": {
+        "path": "unity/Assets/Official/Dungeons/884_156692/Animation/UI/CharacterPanel/CharacterPanel_Skill.anim.meta",
+        "sha256": "f396317dbb482f07f2186d65af06f234da2f2b0d5baaabdaa2fd83411e17c894"
+      },
+      "current_meta": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/CharacterPanel/CharacterPanel_Skill.anim.meta",
+        "sha256": "5352e0ecb3a24686bbc8b5de82f8fd0629e80333f2f5358bc04ec063c85a3524"
+      }
+    },
+    "6e032064c6791884fb960c50b2fc5df0": {
+      "local_guid": "35a27e92d7fee204da34472f9f1337ce",
+      "local_meta": {
+        "path": "unity/Assets/Official/Dungeons/884_156692/Animation/UI/CharacterPanel/CharacterPanel_Treasure.anim.meta",
+        "sha256": "db8e4870e9e06836d312a02be0b5539424a06fda197d5214e72d2633b72cff6f"
+      },
+      "current_meta": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/CharacterPanel/CharacterPanel_Treasure.anim.meta",
+        "sha256": "e92c3ae1c7ba6af38a18bae625cabbea91a7e686ee1a9cce06cb7f97e6c83575"
+      }
+    },
+    "61f3221ef5366b04091801b65c606f72": {
+      "local_guid": "c3e2699e9f2147149b59ae1f9e3f7678",
+      "local_meta": {
+        "path": "unity/Assets/Official/Dungeons/884_156692/Animation/UI/CharacterPanel/CharacterPanel_SkillSwitchmain.anim.meta",
+        "sha256": "96b33067992dd842906ff0c3ec7614776650187c6bc09f0a54d1fb4432f630d7"
+      },
+      "current_meta": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/CharacterPanel/CharacterPanel_SkillSwitchmain.anim.meta",
+        "sha256": "447dea4124865ee2a93fbd30109755a6e881964e9152c99969ccc01ca093a2c1"
+      }
+    },
+    "1c2a9278d773c2a4eb5bdcd646c5dd90": {
+      "local_guid": "ba9efcd5868dfd5459a16ed7f50e9e4b",
+      "local_meta": {
+        "path": "unity/Assets/Official/Dungeons/884_156692/Animation/UI/CharacterPanel/CharacterPanel_Appearance.anim.meta",
+        "sha256": "f8fe48cd2f2da2cc8b55543e3ac1d32b63a75de0027bd84d4d11ff1f967812ea"
+      },
+      "current_meta": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/CharacterPanel/CharacterPanel_Appearance.anim.meta",
+        "sha256": "4a60a8660637713eda54d961d024b9c0db853295cf55b825076381d3c4d05ccf"
+      }
+    },
+    "1c41044fd4d21c14fa4a0bf49ef21a88": {
+      "local_guid": "cf3eb5662ad799647b74fd3e098a716d",
+      "local_meta": {
+        "path": "unity/Assets/Official/Dungeons/884_156692/Animation/UI/CharacterPanel/CharacterPanel_AppearanceToMain.anim.meta",
+        "sha256": "a3b9fab632c792ed13c756f7060ff9b0ac950c64e6c0173238e77e4e5b464b23"
+      },
+      "current_meta": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/CharacterPanel/CharacterPanel_AppearanceToMain.anim.meta",
+        "sha256": "829524011905dd065484f4cd208881f365fe917147adfc22b8fecb4c1f339e2f"
+      }
+    },
+    "c011c0bbcc6b94644b77aac16e3c24b5": {
+      "local_guid": "4b05df876c1642c4297c6a93d39865fe",
+      "local_meta": {
+        "path": "unity/Assets/Official/Dungeons/884_156692/Animation/UI/ToggleAnimatorController.controller.meta",
+        "sha256": "2e8740378dff11280a2d5f06dad11a7250219e1aa453a2a95b25ab000f62b644"
+      },
+      "current_meta": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/ToggleAnimatorController.controller.meta",
+        "sha256": "0a9a7172398a2483b19195fbe8dc8021d517622056c1bd4750dc3eeb199e8cc8"
+      }
+    },
+    "98de11a01779c8849803df4c4253a740": {
+      "local_guid": "1edc0a62d32aa544088eeb18d21e60e9",
+      "local_meta": {
+        "path": "unity/Assets/Official/Dungeons/884_156692/Animation/UI/ToggleOff.anim.meta",
+        "sha256": "c8c941229be17025e4e8e6116d90be5a635338fb3bc19ce660ff8a34d6854db4"
+      },
+      "current_meta": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/ToggleOff.anim.meta",
+        "sha256": "6ad55d3c1c83d24d912f2a618130b1e90753d0b6648db49ff43047af0b4019e3"
+      }
+    },
+    "faba773d3d00d144ea6a6db57771b419": {
+      "local_guid": "4ba8952b2e656ae41a2b05a9ca3209a7",
+      "local_meta": {
+        "path": "unity/Assets/Official/Dungeons/884_156692/Animation/UI/Common/CommonCheckItem_Off.anim.meta",
+        "sha256": "b6cf3c572b19b7e1a96226247d29c91c9ecd78af6cda9f04ca9646cd8e78d509"
+      },
+      "current_meta": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/Common/CommonCheckItem_Off.anim.meta",
+        "sha256": "72accc0fbbc2c07e261425dd6477eeb92ce023b3d212d2096ec5edabf5136e80"
+      }
+    },
+    "c0b27a509a5d75144be6d0b0d5847c3e": {
+      "local_guid": "c2f82fb43ec3bda41a887c251a2c5e79",
+      "local_meta": {
+        "path": "unity/Assets/Official/Dungeons/884_156692/Animation/UI/ToggleOn.anim.meta",
+        "sha256": "c4e93402e1a5fa35f6d97e42507e71e8042e65019b66e8c3989d9e6f1861ebec"
+      },
+      "current_meta": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/ToggleOn.anim.meta",
+        "sha256": "45778999e796ea61737c526fb1f80c40538e6005a8236752eebaafbfbf754a27"
+      }
+    },
+    "c162665c58f315b4894cb41f4069853c": {
+      "local_guid": "aaa7efe379ad48e41823df7eb87c6de0",
+      "local_meta": {
+        "path": "unity/Assets/Official/Dungeons/884_156692/Animation/UI/Common/CommonCheckItem_On.anim.meta",
+        "sha256": "f846d22f750f21ae3adf4b5fbd01e713d54d16289eb6d3ba65abf86d0a17f648"
+      },
+      "current_meta": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/Common/CommonCheckItem_On.anim.meta",
+        "sha256": "9d0accd5ed66e47ba12e6025d438e2317ffa92242c6ebf0878412908e47cd57c"
+      }
+    },
+    "7fe99f51398a6114883863ff76f8e517": {
+      "local_guid": "7ddaf05ef26e12b43a3d4d9274e59ff2",
+      "local_meta": {
+        "path": "unity/Assets/Official/Dungeons/884_156692/Animation/UI/Common/TabGroupItem_Off_21.anim.meta",
+        "sha256": "27177bce702a2e472a72d9d23db2fc18a43364141d623c80eef9a6f384b7208e"
+      },
+      "current_meta": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/Common/TabGroupItem_Off_21.anim.meta",
+        "sha256": "02b19eb076c5f0f94a846e6f5121a0fdff138d0a2d0a5806e2a30e3d1a40cbbd"
+      }
+    },
+    "752186af46c7e674396892c8d84e7359": {
+      "local_guid": "84668067cd45a6340a118d76181cf9b0",
+      "local_meta": {
+        "path": "unity/Assets/Official/Dungeons/884_156692/Animation/UI/Common/TabGroupItem_On_21.anim.meta",
+        "sha256": "eba59124f9fbfd668af29237fbadf92d366be3f62abf77844431478c29e1f470"
+      },
+      "current_meta": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/Common/TabGroupItem_On_21.anim.meta",
+        "sha256": "e8fe39810c7d7bb59e8367db8780ca09f4991a577e1742fbb7cc6d585267bab1"
+      }
+    },
+    "afdf5006f2aca5f4bb29ff4045d2dcd0": {
+      "local_guid": "7e593303102398243805669cde3524e3",
+      "local_meta": {
+        "path": "unity/Assets/Official/Dungeons/884_156692/Animation/UI/Public/TabBottomBarCell_Off 15.anim.meta",
+        "sha256": "5fbe881f21940337d728496ec8699c3d6522edfb9c341d5a82529b6ba5b37bb0"
+      },
+      "current_meta": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/Public/TabBottomBarCell_Off 15.anim.meta",
+        "sha256": "8d994f5e93f596a74c35d6a2f52b8cfd371282d0d676396bbd0624d90083cf12"
+      }
+    },
+    "ec32df3ce8e360944a33f14a4e64a5a9": {
+      "local_guid": "151770d00c156ec448fa2c102e092880",
+      "local_meta": {
+        "path": "unity/Assets/Official/Dungeons/884_156692/Animation/UI/Public/TabBottomBarCell_On 15.anim.meta",
+        "sha256": "4d92c6f9e318628a8a9305fc34955f6cc4f43d93d1ee96733c44e7c3c8c81942"
+      },
+      "current_meta": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/Public/TabBottomBarCell_On 15.anim.meta",
+        "sha256": "30fb29fe44cab13c7c5580d452be9202977dd68d1100f02f05137eae308fb8d1"
+      }
+    },
+    "2af0e4408ee962d4d9ba53a5efd29cfe": {
+      "local_guid": "f31f026a6ad1f8e48bf9e7d65314cabd",
+      "local_meta": {
+        "path": "unity/Assets/Official/Dungeons/884_156692/Animation/UI/Public/TabBottomBarCell_Off 3.anim.meta",
+        "sha256": "5739fe9d15cbf459a9895e04a19d45e84c21deb3afb20c801bb5e92b22d6a7e3"
+      },
+      "current_meta": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/Public/TabBottomBarCell_Off 3.anim.meta",
+        "sha256": "fb46850f223bf0f9ce115f4ecd30172c6bfd8e2300f025a516c4cebf27b564ea"
+      }
+    },
+    "d720815e88d6c604cb64a651a37034cb": {
+      "local_guid": "80ee8d51c9d739d4aa10524dab561e84",
+      "local_meta": {
+        "path": "unity/Assets/Official/Dungeons/884_156692/Animation/UI/Public/TabBottomBarCell_On 3.anim.meta",
+        "sha256": "c0959da3c72381c88837e84937b8898759e544d7e251937ba6e6a6e935e07aab"
+      },
+      "current_meta": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/Public/TabBottomBarCell_On 3.anim.meta",
+        "sha256": "ca0f5ff3594304d4684106340ff109913f8f29053c8e66d2b6646bb14ea1c8d6"
+      }
+    },
+    "971c7614af79a084183ed62245bc69bb": {
+      "local_guid": "29a83c1992707b044804f37cdfff2c5f",
+      "local_meta": {
+        "path": "unity/Assets/Official/Dungeons/884_156692/Animation/UI/Public/TabBottomBarCell_Off.anim.meta",
+        "sha256": "603433369c0173d5bbe23938399c47203d688ad95081a7b2d0638f3be402c991"
+      },
+      "current_meta": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/Public/TabBottomBarCell_Off.anim.meta",
+        "sha256": "2e2170e22f18f36be454359832c1c975cd2d95b5f6ca7885f15f838e5aa6d45b"
+      }
+    },
+    "97fd451d77a9f83469bf2ff7b396707c": {
+      "local_guid": "e32c0ffe8dd71f240879cc0c496b06ef",
+      "local_meta": {
+        "path": "unity/Assets/Official/Dungeons/884_156692/Animation/UI/Public/TabBottomBarCell_On.anim.meta",
+        "sha256": "330140ff80fa9fba11377ceb7983a965cea2814db5c10de8f0a90081f4654bb5"
+      },
+      "current_meta": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/Public/TabBottomBarCell_On.anim.meta",
+        "sha256": "1cc488678b94bea3e9a1dd3ec6f16906c07e028a89d94f6ede83efc15fa1e940"
+      }
+    },
+    "67a30ff3352a51544991ffa9fabc0dab": {
+      "local_guid": "bd71cce6c60d65f498a39f9f60ddc859",
+      "local_meta": {
+        "path": "unity/Assets/Official/Dungeons/884_156692/Animation/UI/UIDialog_Show_0.anim.meta",
+        "sha256": "e14ecd2c8f06a5145bf071523c539cd0e3295c78705b618f3416630d6fc92957"
+      },
+      "current_meta": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/UIDialog_Show_0.anim.meta",
+        "sha256": "142a2cf8de8ce41dba09a1ce065ed3b9ffc4543bb8a08206a9f54ba7d2931db8"
+      }
+    },
+    "2ed9a3677737b9a43a5f2328b294c5b3": {
+      "local_guid": "6d517aca9efe14b4bad033ef8cd7afdb",
+      "local_meta": {
+        "path": "unity/Assets/Official/Dungeons/884_156692/Animation/UI/UIDialog_Hide_0.anim.meta",
+        "sha256": "544938c9ade55107c0b2a74274fa23941138dba487984ce936f7663740af89d5"
+      },
+      "current_meta": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/UIDialog_Hide_0.anim.meta",
+        "sha256": "dfd829b57df23cf35b39af843e4ea67d121aec13806693442e8dde382eb97687"
+      }
+    },
+    "3bfb75ec069b30e4ca69c73b901d2e04": {
+      "local_guid": "21c72a74630e9f14cabd911cabdcf3b0",
+      "local_meta": {
+        "path": "unity/Assets/Official/Dungeons/884_156692/Animation/UI/UIDropDown_Idle.anim.meta",
+        "sha256": "e6a01d5314ec427b79e269f06e5177d2fb815188b14d92129aebcb49a3da169c"
+      },
+      "current_meta": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/UIDropDown_Idle.anim.meta",
+        "sha256": "b913e949a9845b5d2c6fc7e7383c024bdba7fa0dcc55186b70d053c7853231a3"
+      }
+    },
+    "6985a3403e9438349b43100bc35c3bfe": {
+      "local_guid": "e63a10fee47e63c4eadf5e06a5037147",
+      "local_meta": {
+        "path": "unity/Assets/Official/Dungeons/884_156692/Animation/UI/UIDropDown_Show.anim.meta",
+        "sha256": "9c614ce2ae7daa9ca77b6a0b782ae3577f8a207ffb3411087e0baf7e7781f921"
+      },
+      "current_meta": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/UIDropDown_Show.anim.meta",
+        "sha256": "a2e8f79e3e7214e0f17a59ff9b00c006606d19cce517b36b5b958b4e654973d3"
+      }
+    },
+    "be10b3da3c8eb884e82a517f67970855": {
+      "local_guid": "ade2b184254dc834992cdfbf4ed19035",
+      "local_meta": {
+        "path": "unity/Assets/Official/Dungeons/884_156692/Animation/UI/UIDropDown_Hide.anim.meta",
+        "sha256": "7dc12cc9a16f4c8ba24006e3b8493a37c2cde98696fb9775e27072756228971a"
+      },
+      "current_meta": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Animation/UI/UIDropDown_Hide.anim.meta",
+        "sha256": "1df71b5f47f7af014bc288b30003c6f4e1e9b1b981a74ea1979b35353fcb8f55"
+      }
+    },
+    "ebe353a9e51fc6708625f16edcb81e06": {
+      "local_guid": "ebe353a9e51fc6708625f16edcb81e06",
+      "local_meta": {
+        "path": "unity/Assets/Official/Dungeons/884_156692/Plugins/ApkSource.spine-unity.dll.meta",
+        "sha256": "e052cce7268fe598ba02a3d7c4e122801fd714bc2e0618395f6681f7aa63c928"
+      },
+      "current_meta": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Plugins/spine-unity.dll.meta",
+        "sha256": "006346391758fbf48aa47c6eab04b7d196cf7ad1110ab56669dea1a42686d6ce"
+      }
+    },
+    "ebf6ebcadb17cbc49819425b17f29c37": {
+      "local_guid": "86358c13e6f28ef4dba85b7b49c37b1e",
+      "local_meta": {
+        "path": "unity/Assets/Official/Dungeons/884_156692/AppearanceAssets/Npc/npc_middle_model/npc_middle_model_Atlas.asset.meta",
+        "sha256": "0656f80d300729e5cd03762ba8645392340924dff72e9b39edc69adb8b79f20c"
+      },
+      "current_meta": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Npc/npc_middle_model/npc_middle_model_Atlas.asset.meta",
+        "sha256": "7208dd786c74cd1deaa4f3016e3e0bd1bf633f33b342b155a22f589bacd5fb0a"
+      }
+    },
+    "29602e47b022ba644804fc95f1b4d489": {
+      "local_guid": "4fc869fb2eb8b33468ea6a6dd73ebcb4",
+      "local_meta": {
+        "path": "unity/Assets/Official/Dungeons/884_156692/AppearanceAssets/Npc/npc_middle_model/npc_middle_model.skel.bytes.meta",
+        "sha256": "d0183658a945977c990266c10cb5eaed7a6cf0caeba4cb6f2cd179a890a63d1e"
+      },
+      "current_meta": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Npc/npc_middle_model/npc_middle_model.skel.bytes.meta",
+        "sha256": "0af82ba5192186aaaa89c35fd3fb17abd5c07912261bdae68aa46bf5ce4ef033"
+      }
+    },
+    "8a8c1054479889d458717f18788f8a91": {
+      "local_guid": "e700c02c3ee0a4b4985ad40b42591c81",
+      "local_meta": {
+        "path": "unity/Assets/Official/Dungeons/884_156692/AppearanceAssets/Npc/npc_middle_model/npc_middle_LoadAllAnimationsSkeletonDataModifier.asset.meta",
+        "sha256": "b0e03550ca15deb43f567156be19f5d399f17d2eeab387167a87061e4d25edf2"
+      },
+      "current_meta": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Npc/npc_middle_model/npc_middle_LoadAllAnimationsSkeletonDataModifier.asset.meta",
+        "sha256": "9889f087fa5ada3e8117bbcd4e174c8fa7f6ae2baea80dbe0d698310d686ab3a"
+      }
+    },
+    "f1916a0d4bb00ec4ba635867e719ed52": {
+      "local_guid": "33f1b7d88f3265948ba20f12f46915ed",
+      "local_meta": {
+        "path": "unity/Assets/Official/Dungeons/884_156692/AppearanceAssets/Npc/npc_middle_model/Anim/npc_middle_model_Controller.controller.meta",
+        "sha256": "17f922f264977c2af3e0f285b60fab2096b995f8fe5eb6e84b5e9060f24ca560"
+      },
+      "current_meta": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Npc/npc_middle_model/Anim/npc_middle_model_Controller.controller.meta",
+        "sha256": "0b1563b2cdb350bfcb29518460883028bd16058a3a36afd77d5b4041ecaf049e"
+      }
+    },
+    "6f6473d5cec9bf7468080bdfaf310bd6": {
+      "local_guid": "e5eaba5a37f702d4eb476f1714d2cc7e",
+      "local_meta": {
+        "path": "unity/Assets/Official/Dungeons/884_156692/Prefabs/UI/Main/MainCanvas_PicturePanel_Show.anim.meta",
+        "sha256": "f81d97b0f5738b360038451361de70798388b1e74a7b1f24342e46b827f95974"
+      },
+      "current_meta": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/Main/MainCanvas_PicturePanel_Show.anim.meta",
+        "sha256": "cca747849bb967d120711db06b8ab073c4c67ce4a99b5e1675df5d4501eb0104"
+      }
+    },
+    "2c5b9a89b99489f45aeaf541c76dcb6c": {
+      "local_guid": "14b6c788152c9f6429a3b7543b7cbbf2",
+      "local_meta": {
+        "path": "unity/Assets/Official/Dungeons/884_156692/Prefabs/UI/Main/MainCanvas_PicturePanel_Hide.anim.meta",
+        "sha256": "c770fc4256c9bdeb0a237a6274f52904c50016b197f8591045c013dc93e615cb"
+      },
+      "current_meta": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/Main/MainCanvas_PicturePanel_Hide.anim.meta",
+        "sha256": "6954e1e313b28b97333d22b870ee5820f8ef24763eda36972108eac040643f9b"
+      }
+    },
+    "d3e719b59ab71ba3f6b398058c866280": {
+      "local_guid": "d3e719b59ab71ba3f6b398058c866280",
+      "local_meta": {
+        "path": "unity/Assets/Official/Dungeons/884_156692/Plugins/ApkSource.UnityEngine.UI.dll.meta",
+        "sha256": "33261c62fe0f64f2c8a7753e8c918876a32373c2c12d1dbc84acf71d856a1b13"
+      },
+      "current_meta": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Plugins/UnityEngine.UI.dll.meta",
+        "sha256": "784984dd65d7b06d044e4dbefbf4fa9efd096d18e396f6746dacd5093af8d85a"
+      }
+    },
+    "06dd3d5416bf43ea368cc39ff96e6d5a": {
+      "local_guid": "06dd3d5416bf43ea368cc39ff96e6d5a",
+      "local_meta": {
+        "path": "unity/Assets/Official/Dungeons/884_156692/Plugins/ApkSource.Assembly-CSharp.dll.meta",
+        "sha256": "52d66e0ebe09b705fe575eb374a6f8a30ee7b7d31419d087ded039219fd51066"
+      },
+      "current_meta": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Plugins/Assembly-CSharp.dll.meta",
+        "sha256": "ec1510a37e7941cfc456f5ee2478316f9347b7101de53c92692f169083e5ee28"
+      }
+    },
+    "9acbadd15e7158f4aa27d17785421503": {
+      "local_guid": "dab17ef6c755dfd428611e6220a39242",
+      "local_meta": {
+        "path": "unity/Assets/Official/Dungeons/884_156692/Prefabs/UI/Character/CharacterPanelSkillDetailPanelSkillItem.prefab.meta",
+        "sha256": "c35233e112edc716d831942af4af764c8f767134cfdbed87a9aa781da7664db5"
+      },
+      "current_meta": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/Character/CharacterPanelSkillDetailPanelSkillItem.prefab.meta",
+        "sha256": "03c8a4846493bc90f98ffe2622128a20aed7512160aed61d9ada548b585c36a9"
+      }
+    },
+    "94bfd6386d44d1b4395ec347baba5907": {
+      "local_guid": "7fb52bc43a3004e44a4ac57a03593db3",
+      "local_meta": {
+        "path": "unity/Assets/Official/Dungeons/884_156692/Image/UI/Common/Common_Atlas/ImgDashedLine.asset.meta",
+        "sha256": "dce5b4e88d59bdc34a53c2d755143fd98cab65fb38f8d8fac509e0aadf17d7ee"
+      },
+      "current_meta": {
+        "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Image/UI/Common/Common_Atlas/ImgDashedLine.asset.meta",
+        "sha256": "132163cc458745ff16a6ec141bb5bb701da7e5267b4c2ced25967a1d06d09767"
+      }
+    }
+  },
+  "operation": "Compare only existing historical outputs still selected for replacement against individually authenticated files in the selected current native export checkpoint. The checkpoint may be incomplete globally; every selected output must be recorded and match its full SHA256. Complete identical payloads retain their bytes, local GUID and importer. No unused resource conversion or same-format runtime validation. Different and unlocated objects remain pending. Reference mode authenticates current export metadata and pins existing local metadata, then compares every typed YAML field and object identity after GUID remapping; no source field or hierarchy differences are accepted."
+}
