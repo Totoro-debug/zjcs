@@ -33,6 +33,13 @@ def output_records(value):
 
 def sprite_records(value, label=''):
     if isinstance(value, dict):
+        if (value.get('bundle') and 'path_id' in value and value.get('unity_path', '').endswith('.png')
+                and value.get('path', '').startswith('Assets/Image/')):
+            # Early profession catalogs store the output beside the asset GUID
+            # and original address, rather than nesting a source/output pair.
+            yield value['unity_path'], dict(source=value, name=Path(value['path']).stem,
+                sha256=value['png_sha256'], original_geometry=dict(ppu=value['pixels_per_unit'],
+                    pivot=value['pivot'], border=value['border']))
         if value.get('bundle') and 'path_id' in value and label.endswith('.png'):
             yield label, dict(source=value, sha256=value.get('sha256'))
         source = value.get('source', {})
@@ -144,6 +151,17 @@ def replace(work, destination, selected, *, accept_committed_inputs=False, curre
                 if row.get('name') and row['name'] != value.m_Name:
                     pending.append(dict(path=name, reason='Current Sprite name differs from its historical identity'))
                     continue
+                if row.get('original_geometry'):
+                    if obj.type.name != 'Sprite':
+                        pending.append(dict(path=name, reason='The original Sprite identity requires recovery'))
+                        continue
+                    geometry = dict(ppu=value.m_PixelsToUnits,
+                        pivot={k: getattr(value.m_Pivot, k) for k in ('x', 'y')},
+                        border={k: getattr(value.m_Border, k) for k in ('x', 'y', 'z', 'w')})
+                    if geometry != row['original_geometry']:
+                        pending.append(dict(path=name, reason='Sprite geometry requires its existing module bindings to be updated',
+                            previous_geometry=row['original_geometry'], current_geometry=geometry))
+                        continue
                 with Image.open(io.BytesIO(old)) as previous:
                     size, mode = previous.size, previous.mode
                     old_pixels = previous.tobytes()
