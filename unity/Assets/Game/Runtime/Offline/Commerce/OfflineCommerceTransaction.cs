@@ -52,6 +52,8 @@ namespace Zjcs.Offline.Commerce
         // Counts only successful simulated cash orders after this field was introduced.
         // Legacy PaidOrders also includes voucher spending and cannot reconstruct it.
         public long CashRechargeValue;
+        // Cumulative voucher entitlement already delivered by the local rebate page.
+        public long RebateClaimedVoucherValue;
         public List<CommerceAmount> Inventory = new List<CommerceAmount>();
         public List<CommerceCounter> Bought = new List<CommerceCounter>();
         public List<CommerceCounter> PaidOrders = new List<CommerceCounter>();
@@ -70,6 +72,7 @@ namespace Zjcs.Offline.Commerce
                 FirstPurchaseDay = FirstPurchaseDay,
                 AccumulatedValue = AccumulatedValue,
                 CashRechargeValue = CashRechargeValue
+                ,RebateClaimedVoucherValue = RebateClaimedVoucherValue
             };
             Copy(Inventory, copy.Inventory, item => item.Clone());
             Copy(Bought, copy.Bought, item => item.Clone());
@@ -88,6 +91,7 @@ namespace Zjcs.Offline.Commerce
                 && !double.IsNaN(state.AccumulatedValue) && !double.IsInfinity(state.AccumulatedValue)
                 && state.AccumulatedValue >= 0
                 && state.CashRechargeValue >= 0
+                && state.RebateClaimedVoucherValue >= 0
                 && ValidAmounts(state.Inventory) && ValidCounters(state.Bought)
                 && ValidCounters(state.PaidOrders) && ValidCounters(state.AccumulatedClaims)
                 && ValidCounters(state.FirstClaims) && ValidCounters(state.DailyFreeClaims);
@@ -327,6 +331,36 @@ namespace Zjcs.Offline.Commerce
         }
 
         /// <summary>
+        /// Atomically grants only the difference between the current cumulative
+        /// entitlement and the amount already delivered. A later cash order may
+        /// therefore be claimed without reissuing earlier vouchers.
+        /// </summary>
+        public static CommerceTransactionResult ClaimCashRebate(OfflineCommerceState state,
+            int voucherItemId, long cumulativeVoucherValue, Func<OfflineCommerceState, bool> persist)
+        {
+            if (!OfflineCommerceState.IsValid(state) || voucherItemId <= 0
+                || cumulativeVoucherValue < 0 || persist == null)
+                return Result(CommerceTransactionCode.InvalidRequest, "返利领取请求无效。");
+            if (cumulativeVoucherValue < state.RebateClaimedVoucherValue)
+                return Result(CommerceTransactionCode.StaleQuote, "返利累计值已回退，请重新读取。");
+            long difference = cumulativeVoucherValue - state.RebateClaimedVoucherValue;
+            if (difference == 0)
+                return Result(CommerceTransactionCode.SoldOut, "当前没有新的返利可领取。");
+            if (Amount(state, voucherItemId) > long.MaxValue - difference)
+                return Result(CommerceTransactionCode.InvalidRewards, "返利奖励超出有效范围。");
+            OfflineCommerceState candidate = state.Clone();
+            SetAmount(candidate, voucherItemId, Amount(candidate, voucherItemId) + difference);
+            candidate.RebateClaimedVoucherValue = cumulativeVoucherValue;
+            bool saved;
+            try { saved = OfflineCommerceState.IsValid(candidate) && persist(candidate); }
+            catch { saved = false; }
+            if (!saved) return Result(CommerceTransactionCode.PersistenceFailed, "返利领取未保存，奖励已回滚。");
+            CopyState(candidate, state);
+            return Result(CommerceTransactionCode.Applied, "返利差额已领取并保存。",
+                new Dictionary<int,long> { [voucherItemId] = difference });
+        }
+
+        /// <summary>
         /// Applies one self-contained commerce mutation (free gifts, exchange) with the same
         /// candidate/persist/rollback guarantee as purchases and claims.
         /// </summary>
@@ -418,6 +452,7 @@ namespace Zjcs.Offline.Commerce
             target.FirstPurchaseDay = source.FirstPurchaseDay;
             target.AccumulatedValue = source.AccumulatedValue;
             target.CashRechargeValue = source.CashRechargeValue;
+            target.RebateClaimedVoucherValue = source.RebateClaimedVoucherValue;
             target.Inventory = source.Inventory;
             target.Bought = source.Bought;
             target.PaidOrders = source.PaidOrders;

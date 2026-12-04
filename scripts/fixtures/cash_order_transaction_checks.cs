@@ -46,6 +46,16 @@ public static class CashOrderTransactionChecks
         require(!OfflineCommerceState.IsValid(new OfflineCommerceState{CashRechargeValue=-1}),"negative cash totals are invalid");
         var negative=quote(new OfflineCommerceState());negative.CashRechargeValue=-1;
         require(!negative.IsValid(),"negative cash prices are invalid");
+        var rebate=new OfflineCommerceState();
+        var claim=OfflineCommerceTransaction.ClaimCashRebate(rebate,voucher,120,_=>true);
+        require(claim.Code==CommerceTransactionCode.Applied&&rebate.Inventory.Single(row=>row.ItemId==voucher).Count==120&&rebate.RebateClaimedVoucherValue==120,"first rebate claim grants the cumulative entitlement atomically");
+        var noDifference=OfflineCommerceTransaction.ClaimCashRebate(rebate,voucher,120,_=>throw new Exception("duplicate rebate persisted"));
+        require(noDifference.Code==CommerceTransactionCode.SoldOut&&rebate.Inventory.Single(row=>row.ItemId==voucher).Count==120,"repeated rebate confirmation is idempotent");
+        var later=OfflineCommerceTransaction.ClaimCashRebate(rebate,voucher,175,_=>true);
+        require(later.Code==CommerceTransactionCode.Applied&&rebate.Inventory.Single(row=>row.ItemId==voucher).Count==175,"new cash entitlement grants only the later difference");
+        var failedClaim=OfflineCommerceTransaction.ClaimCashRebate(rebate,voucher,200,_=>false);
+        require(failedClaim.Code==CommerceTransactionCode.PersistenceFailed&&rebate.Inventory.Single(row=>row.ItemId==voucher).Count==175&&rebate.RebateClaimedVoucherValue==175,"failed rebate persistence rolls back reward and claim marker");
+        require(OfflineCommerceTransaction.ClaimCashRebate(rebate,voucher,160,_=>throw new Exception("reverted entitlement persisted")).Code==CommerceTransactionCode.StaleQuote,"a lower cumulative entitlement is rejected");
         return "CASH_ORDER_TRANSACTIONS_PASSED: "+checks;
     }
 }
