@@ -81,6 +81,8 @@ APK 内置资源与在线更新资源分别使用对应的程序集解析；在�
 
 已有 Sprite 按[原生渲染标识与当前图集引用](../assets/reference/current-existing-sprites-source-manifest.json)替换完整载荷，保留原 GUID、路径和对象编号。相同格式直接替换；当前图集与其他消费者仍需的旧图集分别绑定，只补齐已有 Sprite 的实际依赖。
 
+独立 Sprite 引用由 `TextureImporter` 导入的 PNG 时，按[实际导入类型](../assets/reference/current-png-texture-references-source-manifest.json)使用类型 3 的纹理指针；原生纹理仍保留类型 2。该绑定仅修正类型字节，完整图片、几何、UV、边框、轴心和元数据保持原样，并通过 Unity 导入、Windows 资源包重载及实际渲染验证。原始来源凭据保留，通过可逆字节记录关联。
+
 PNG 依赖改用完整原生纹理时，按[容器变化来源及验证](../assets/reference/current-changed-sprite-containers-source-manifest.json)检查实际导入、完整 mip 数据、几何、UV、物理轮廓和渲染后安装；共享图集拆分时保留其他消费者仍需的原 PNG。
 
 Unity 生成的 Sprite 载体按[历史生成身份与当前对象](../assets/reference/official-map/current-map12-target-sprite-carriers-source-manifest.json)恢复来源；当前原生对象及完整逻辑图片均相同时沿用原载荷，不能以载体的空渲染标识或名称替代来源匹配。
