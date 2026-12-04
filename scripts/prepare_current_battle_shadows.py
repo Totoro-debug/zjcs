@@ -23,6 +23,9 @@ GROUPS = (
     ('partners', 'assets/reference/partner-native-shadows-source-manifest.json',
      'unity/Assets/Official/Combat/NativePartnerAssets/Resources/Combat/NativePartnerAssets',
      'partner-shadow-bindings.json', 'RoleShadows', 'Combat/NativePartnerAssets/RoleShadows'),
+    ('characters', 'assets/reference/battle-scenes/character-shadow-source-manifest.json',
+     'unity/Assets/Official/Combat/CharacterShadows/Resources/Combat/CharacterShadows',
+     'unity/Assets/Game/Resources/Combat/character-shadow-bindings.json', '.', 'Combat/CharacterShadows'),
 )
 
 
@@ -30,7 +33,7 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def main(work):
+def main(work, groups=None):
     work = work.resolve()
     assert work.parent == ROOT / 'output/validation'
     assert (work / '.zjcs-validation.json').is_file()
@@ -67,8 +70,10 @@ def main(work):
     selections = []
     try:
         for group, history_name, base, data_name, folder, resource_root in GROUPS:
+            if groups is not None and group not in groups:
+                continue
             history = ROOT / history_name
-            data = ROOT / base / data_name
+            data = ROOT / data_name if data_name.startswith('unity/') else ROOT / base / data_name
             destination = ROOT / base / folder
             remember(history)
             remember(data)
@@ -223,13 +228,16 @@ def install(work):
         for row in plan['receipt']['outputs']:
             if row['previous_sha256'] != row['sha256']:
                 shutil.copy2(work / 'staged' / row['path'], ROOT / row['path'])
-        filename = ('OfficialBattlePartnerNativeModelView.cs' if plan['group'] == 'partners'
-            else 'OfficialBattleLiveMonsterModelView.cs')
+        filename = dict(partners='OfficialBattlePartnerNativeModelView.cs',
+            monsters='OfficialBattleLiveMonsterModelView.cs', characters='OfficialBattleShadowView.cs')[plan['group']]
         consumer = ROOT / 'unity/Assets/Game/Runtime/Presentation/Combat' / filename
         resource = ('Combat/NativePartnerAssets/partner-shadow-bindings' if plan['group'] == 'partners'
             else 'Combat/NativeMonsters/shadow-bindings')
         raw = consumer.read_text(encoding='utf-8')
         previous, current = '"' + resource + '")', '"' + resource + '", "' + OfficialSource().version + '")'
+        if plan['group'] == 'characters':
+            previous = 'string expectedManifest = "884_156692")'
+            current = 'string expectedManifest = "' + OfficialSource().version + '")'
         assert raw.count(previous) + raw.count(current) == 1, consumer
         if previous in raw:
             consumer.write_text(raw.replace(previous, current), encoding='utf-8', newline='\n')
@@ -244,6 +252,12 @@ if __name__ == '__main__':
     parser.add_argument('--work', type=Path, required=True)
     parser.add_argument('--finalize-staged', action='store_true')
     parser.add_argument('--install', action='store_true')
+    parser.add_argument('--group', action='append', choices=[row[0] for row in GROUPS])
     args = parser.parse_args()
     assert not (args.finalize_staged and args.install)
-    (install if args.install else finalize if args.finalize_staged else main)(args.work.resolve())
+    if args.install:
+        install(args.work.resolve())
+    elif args.finalize_staged:
+        finalize(args.work.resolve())
+    else:
+        main(args.work.resolve(), args.group)

@@ -23,7 +23,7 @@ namespace Zjcs.Presentation.Combat
         public Transform Root => instance.transform;
 
         public static OfficialBattleShadowView Create(int entityId, Transform entityRoot, Component skeletonRenderer,
-            string catalogResource = "Combat/character-shadow-bindings", string expectedManifest = "884_156692")
+            string catalogResource = "Combat/character-shadow-bindings", string expectedManifest = "911_156995")
         {
             if (entityRoot == null) throw new ArgumentNullException(nameof(entityRoot));
             if (skeletonRenderer == null) throw new ArgumentNullException(nameof(skeletonRenderer));
