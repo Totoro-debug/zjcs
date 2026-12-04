@@ -97,6 +97,8 @@
 
 既有地块实体及其状态资源按[当前地块资源来源](../../assets/reference/battle-animation/current-grid-entity-assets-source-manifest.json)维护；当前状态的播放配置使用原生子节点中的 EC 视图，保留已有目录范围、路径、GUID 与共用播放图绑定；[原生结构记录](../../assets/reference/battle-animation/current-grid-item-source-trees-source-manifest.json)同步相同来源。跨模块引用的持续火焰图见[当前火焰图来源](../../assets/reference/battle-animation/current-status-burn-assets-source-manifest.json)。
 
+附加状态目录按[当前附加状态来源](../../assets/reference/battle-animation/current-additional-status-assets-source-manifest.json)使用完整原生 EC 视图及托管引用，保留原生空播放槽；注册、堆叠、禁用、释放及存档恢复共用正式状态模块。
+
 既有伙伴血条按[当前血条来源](../../assets/reference/battle-animation/current-partner-native-hp-bars-source-manifest.json)维护完整原生子树、阵营效果和父级锁定关系，保留目录中的伙伴范围。
 
 全局音乐节点和所有已选场景共用的默认监听节点按[当前监听来源](../../assets/reference/battle-animation/current-listener-nodes-source-manifest.json)绑定；保留独立／默认监听设置、相机局部位置和原有挂载关系，监听目录同步当前来源版本。
