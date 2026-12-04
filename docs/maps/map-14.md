@@ -12,6 +12,8 @@
 
 既有路障界面音效的当前播放图与增益见[独立界面音效来源](../../assets/reference/current-standalone-ui-audio-source-manifest.json)，保留原有 WAV、GUID 与导入设置。
 
+既有路障界面图片按[当前图片来源](../../assets/reference/official-map/current-roadblock-ui-images-source-manifest.json)替换，沿当前预制体与地图背景配置核对实际 Sprite 引用；同步图片记录及原生枢轴、边框与 PPU，保留 PNG 格式、路径和 GUID。其他界面组件仍按各自来源维护。
+
 交物界面复用的既有 Ogg 音效按[当前共享音频来源](../../assets/reference/official-map/current-handin-shared-audio-source-manifest.json)替换，保留编码格式、声道、采样率、码率及原有资源身份，并同步交物与商城目录中的对应文件哈希。
 
 地形分块、瓦片及关联精灵、纹理使用 `911_156995` 对应 APK 和资源，来源见[地形资源清单](../../assets/reference/official-map/map14-native-terrain-source-manifest.json)。
