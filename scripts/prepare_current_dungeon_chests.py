@@ -200,7 +200,8 @@ def stage(work):
                    'scripts/prepare_native_character_geometry.py','scripts/prepare_partner_card_native.py','scripts/prepare_current_dungeon_route_resources.py']
         runtime = [ROOT/'unity/Assets/Game/Runtime'/path for path in (
             'Presentation/Home/DailyDungeonChestCatalog.cs', 'Presentation/Home/DailyDungeonResultPlayerRowAdapter.cs',
-            'Offline/PartnersUI/PartnerNativeUiPose.cs', 'Offline/PartnersUI/PartnerNativeUiActor.cs',
+            'Offline/PartnersUI/PartnerNativeUiPose.cs', 'Offline/PartnersUI/NativeUiAnimationPose.cs',
+            'Offline/PartnersUI/PartnerNativeUiActor.cs',
             'Offline/PartnersUI/PartnerNativeUiSkeletonAsset.cs', 'Offline/ProfessionUI/ProfessionNativeUiGraphic.cs',
             'Official/PartnersUI/Detail/SkeletonGraphicAnimSequence.cs')]
         proof = dict(manifest=apk.version, apk_sha256=apk.source.apk_sha256, generator=identity(Path(__file__).resolve()),

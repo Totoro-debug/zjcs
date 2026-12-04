@@ -14,6 +14,7 @@
 - 「部分完成」表示已有本地接入，单个伙伴从结识到展示、送礼、通话分支、回看、跨日与冷读恢复的 Windows Player 流程待验证。「暂停开放」沿用已确认的联动范围。见[离线政策](../../common/offline-access.md#暂不开放的联动活动及伙伴)。
 - 伙伴界面中的玩家模型复用经核验的场景占位贴图，High 贴图、染色图及加载映射按固定来源更新。NPC 与职业图像共用原生资源。见[贴图来源](../../../assets/reference/partner-ui-high-textures-source-manifest.json)与[战斗表现约定](../../combat/battle-execution.md#表现与恢复)。
 - NPC 模型初始动画已按[当前官方配置](../../../assets/reference/current-npc-initial-animations-source-manifest.json)接入共用查询与播放模块，正式详情与[委托详情](../../maps/tasks.md)复用同一模型服务；受影响模型的原生动画及资源释放已通过运行检查。
+- 原生 UI 动画的轨道、序列、完成事件及恢复逻辑已提取为共用模块，伙伴接口继续复用，角色预览保留正式角色的零混合边界与物理解算。已通过真实骨骼的逐帧姿态、混合打断、事件及物理时钟对照；各建筑的完整界面与功能仍按所属页面验收。
 - 详情的[区域立绘配置](../../../assets/reference/current-partner-region-images-source-manifest.json)与伙伴表统一使用固定来源，保留原资源引用与区域选择顺序，避免配置来源版本不一致导致初始化失败。
 - 既有名册、档案、通话、好感及送礼界面使用[当前官方中文目录](../../../assets/reference/current-partner-text-catalogs-source-manifest.json)，保留已有文本键与读取格式；通话读取器的来源检查与目录版本同步。
 - 伙伴界面已使用的共用红点图按[当前原生配置](../../../assets/reference/current-partner-tipdot-graphs-source-manifest.json)维护；完整节点内容与图内引用均一致时保留本地载荷、类型映射和资源身份，节点的运行规则仍归相应功能模块。
