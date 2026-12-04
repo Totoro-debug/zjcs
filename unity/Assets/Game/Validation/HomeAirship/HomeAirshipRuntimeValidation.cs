@@ -196,6 +196,18 @@ public static partial class HomeAirshipRuntimeValidation
         string repository = Path.GetFullPath(Environment.GetEnvironmentVariable("ZJCS_REPOSITORY_ROOT"));
         Require(Path.GetFullPath(SaveRoot).StartsWith(Path.Combine(repository, "output", "validation") + Path.DirectorySeparatorChar,
             StringComparison.OrdinalIgnoreCase), "Use an isolated save snapshot");
+        if (!new ProfileSlotCatalog(SaveRoot).Contains("slot-1"))
+        {
+            Require(!FunctionalOnly && !DecorationsOnly, "A fresh character is only created for the complete unlock flow");
+            var creation = Zjcs.Offline.CharacterCreation.CharacterCreationOfflineService.OpenDefault(SaveRoot);
+            string slot = creation.CreateSlot();
+            Require(slot == "slot-1", "Create the first character inside the empty isolated fixture");
+            var draft = creation.OpenDraft(slot); draft.name = "飞艇测试";
+            Require(creation.TryCreateCharacter(slot, draft, out string error), "Create an actual local character: " + error);
+            Require(creation.TrySetInitialWeapon(slot,
+                Zjcs.Offline.CharacterCreation.CharacterCreationOfflineService.SwordInitialWeaponType, out error),
+                "Commit the actual initial weapon: " + error);
+        }
         if (FunctionalOnly || DecorationsOnly)
         {
             Open(); yield return Frames(6); Focus();
@@ -272,6 +284,7 @@ public static partial class HomeAirshipRuntimeValidation
         home.Close(); home = null; yield return Frames(4);
         Open(); yield return Frames(6); Focus();
         yield return CheckFunctional();
+        yield return CheckDecorations();
     }
 
     private static IEnumerator CheckFunctional()
