@@ -1,0 +1,29 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/PlayerIconMeHpSliderEffect.cs": "faf916264663ed7f0dca6f3f3d15f73c57dc8a8ef89803711bcf799e0f288a6a",
+    ".tools/source-packages/current/official-code/client-source/PlayerIconMeHpSlider.cs": "04ecec847661dd5d21c8026c2a66a4c1858c697ea2b8e10e5230c50faad9b572",
+    ".tools/source-packages/current/official-code/client-source/PlayerUIBase.cs": "75c025c1a350a752d92962887fa9d978ce7258f5854df6b968145c5420a89a81",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/UIBase.cs": "fd029496b78172ec9e9e0710366106bcdaf493c1270dfff6311d1c79400abc61",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/official-code/managed/decoded/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09",
+    "scripts/prepare_current_map_player_hp_subscription.py": "4e99c0783c0b30abea413c53f1fb9f2a7c3ef4f0304818719aa5117304da0fa1",
+    "scripts/fixtures/map_player_hp_subscription_checks.cs": "7cad5391f12bf2a0fdff929314074f79edd1f5602f54f96c237d7747cea30f36",
+    "scripts/prepare_current_map_player_hp_subscription_validation.py": "70e80c580d13a6b52340ac3fe7773a3232ec7162710096a056124be5aa35e752",
+    "unity/Assets/Game/Runtime/Official/HomePlayerPanelUI/PlayerIconMeHpSlider.cs": "5f3a8740aa75c633bc26b66e444f965fc011835c04191596aee035a244ff3536",
+    "unity/Assets/Game/Runtime/Official/HomePlayerPanelUI/HomePlayerPanelScope.cs": "0681c3de016b1b2d138601935f19c153e131a1aa35b5ab914a453e15b947e110",
+    "unity/Assets/Game/Runtime/Official/HomePlayerPanelUI/Zjcs.Official.HomePlayerPanelUI.asmdef": "92b7fd9f3533227a710f4d5695af13bf34d70e6774ec85f20f2c12eb457c7e2a",
+    "unity/Assets/Game/Runtime/Official/HomePlayerInfoUI/HomePlayerInfoUIBase.cs": "38e113e8016b2df0b62e0559077247c9bd37800b32fa9cfef5061130d4388d51",
+    "unity/Assets/Game/Runtime/Official/HomeHudUI/HomeExperiencePlayerUIBase.cs": "8fb89ae80cc2f86e8ca8c52a715a2340912211bd1d05e4bcae033abb23bfef31",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/UIBase.cs": "71904439a92bd0bbe189a95f9a7213defc9bd3d9283c8279fa1fc0b9d09b87d8"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/HomePlayerPanelUI/PlayerIconMeHpSliderEffect.cs": "3b015f0eb76002643ff061c6e606945e4c533b4d6ca6b3dddad82503cb9d65ac",
+    "unity/Assets/Game/Runtime/Official/HomePlayerPanelUI/PlayerIconMeHpSliderEffect.cs.meta": "c10c0d549bbb868d476c21a73a13d42cb1748e76ccbceb566b59a9e57815c74a"
+  },
+  "shared_player_lifecycle_tokens_sha256": "39456a3562fdfbada14d392e1c19cbf6e39546af5cc6423dd1a2d91b4b5bd3e8",
+  "shared_slider_base_tokens_sha256": "9ae4f334982ce5011b9a0723b87bc84545006c5132c668b150a517a863add8ee",
+  "scope": "Complete original self-icon HP effect subscriber. Reuses the existing shared PlayerIconMeHpSlider and original PlayerUIBase/UIBase lifecycle. Only MeManager.MainPlayer is routed to the shared typed player-panel service. Retains explicit initialization, event-driven HP, null-player unsubscribe guard and base-call order. Complete map player service binding and hierarchy integration remain pending."
+}
