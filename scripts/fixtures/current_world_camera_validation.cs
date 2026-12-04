@@ -13,6 +13,9 @@ using Zjcs.Official.StoryNodes;
 using Native = Zjcs.Official.World.NativeCamera;
 using Home = Zjcs.Official.HomeCamera;
 using Zjcs.Presentation.World;
+using Zjcs.Offline.World.NativeMap14SharedEntities;
+using Zjcs.Offline.World.MainlinePlayerState;
+using Zjcs.Offline.Progression;
 
 [InitializeOnLoad]
 public static class CurrentWorldCameraValidation
@@ -63,7 +66,22 @@ public static class CurrentWorldCameraValidation
             Vector3 origin = new Vector3(navigation.Origin.X, navigation.Origin.Y, navigation.Origin.Z);
             var character = new Character { GameObject = new GameObject("Original camera character binding") };
             character.GameObject.transform.SetParent(host.transform); character.GameObject.transform.position = origin + new Vector3(23, 22, 0);
-            var characters = new Characters(character); var player = new Player();
+            var catalog = Resources.Load<NativeMap14SharedAssemblyCatalog>("Map14/Native/shared-assembly-catalog");
+            using var world = new MainlineSharedWorld(catalog, 10, 20);
+            var load = world.LoadClient(_ => 1, 21); while (load.MoveNext()) yield return load.Current;
+            var save = new OfflineMainlineSave();
+            save.Player.CharacterCreated = true; save.Player.CharacterName = "Isolated camera player";
+            save.Player.Level = 1; save.Player.SubRank = 1; save.Player.InitialWeaponType = 201;
+            save.Player.Wardrobe.Sex = 1; save.Player.Wardrobe.Profession = 1;
+            save.Player.ProfessionLevels.Add(new OfflineProfessionLevel { Profession = 1, Level = 1 });
+            var raw = ((System.Collections.IDictionary)NativeMap14SharedPrefabs.Get(world.Data.Placement, "MaxRegionProgressDict"))
+                .Keys.Cast<int>().ToDictionary(region => region, _ => 0);
+            save.World.Maps.Add(new OfflineMapProgress { MapClassId = 10,
+                Regions = raw.Keys.Select(region => new OfflineRegionProgress { Region = region }).ToList() });
+            var originalPlayer = MainlineSharedPlayerProjection.Create(world, save, 731, _ => raw);
+            world.StartClient(originalPlayer, 23, 22);
+            using var subjects = new SharedWorldCameraSubjects(world.Assemblies, originalPlayer);
+            var player = new Player(world, originalPlayer, subjects);
             var bloom = new Home.BloomIntensityService(new Memory<Home.BloomIntensitySettingState>(new Home.BloomIntensitySettingState()),
                 new Memory<Home.PerformanceSettingState>(new Home.PerformanceSettingState()), new Device());
             using var input = new Pointer();
@@ -73,7 +91,7 @@ public static class CurrentWorldCameraValidation
             var rig = new OfflineWorldCameraRig(new WorldCameraRigBindings
             {
                 Parent = host.transform, MapRoot = host, GridOrigin = origin, GridSize = new Vector2Int(navigation.Width, navigation.Height),
-                Characters = characters, Player = player, StoryNodes = nodes,
+                Characters = subjects, Player = subjects, StoryNodes = nodes,
                 PrepareInstantly = _ => { preparations++; return prepareGate == null ? Task.CompletedTask : prepareGate.Task; },
                 ControlBrainChanged = brain => registered = brain,
                 Bloom = bloom, Performance = events, Windows = events, Scenes = events,
@@ -87,9 +105,28 @@ public static class CurrentWorldCameraValidation
             var terrain = new GameObject("Existing official island terrain").AddComponent<OfficialMap10TerrainView>();
             terrain.Initialize(AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/Official/World/Map/10/map10.geom.bytes"));
             yield return null; yield return null;
+            Require(rig.Brain.CameraController == null, "The original camera waits for the actual character display");
+            subjects.BindCharacter(world.ClientCharacter, character.GameObject);
+            yield return null;
             Require(registered == rig.Brain && rig.Services.ControlBrain == rig.Brain, "Original initializer registers its actual camera brain");
             Require(rig.Brain.CameraController is Native.WorldCameraDragController, "Original None mode falls back to free camera");
-            Require(player.Listeners == 1 && characters.Listeners == 1, "Original initializer subscribes once to its player and character scope");
+            Require(player.Listeners == 1 && SubjectListeners(subjects, "OnMeMapControllerUpdated") == 1,
+                "Original initializer subscribes once to its player and character scope");
+            Require(!subjects.MyMeUiCharacter.IsTeamMember, "A fresh original action agent has no team-member action");
+            var agent = world.ClientCharacter.GetType().GetMethod("GetComponent", new[] { typeof(Type) })
+                .Invoke(world.ClientCharacter, new object[] { world.Assemblies.CommonType("ActionAgentComponent") });
+            var actions = (System.Collections.IDictionary)NativeMap14SharedPrefabs.Get(agent, "ActionDatas");
+            var actionId = Activator.CreateInstance(world.Assemblies.CommonType("EcEntityIdentifier"), 999L, 1);
+            var action = Activator.CreateInstance(world.Assemblies.CommonType("ActionRuntimeData"));
+            NativeMap14SharedPrefabs.Set(action, "EntityId", actionId);
+            NativeMap14SharedPrefabs.Set(action, "Type", Enum.Parse(world.Assemblies.CommonType("ActionType"), "TeamMember"));
+            actions.Add(actionId, action);
+            Require(subjects.MyMeUiCharacter.IsTeamMember, "Team membership queries the actual original action agent");
+            subjects.BindCharacter(null, null); subjects.BindCharacter(world.ClientCharacter, character.GameObject);
+            Require(rig.Brain.CameraController is Native.WorldCameraFollowController, "An original team-member action selects the forced follow controller");
+            actions.Remove(actionId);
+            subjects.BindCharacter(null, null); subjects.BindCharacter(world.ClientCharacter, character.GameObject);
+            Require(rig.Brain.CameraController is Native.WorldCameraDragController, "Rebinding restores the original player's camera mode");
             Require(events.Windows == 3 && events.Scenes == 1, "Current camera observes open, close, full-screen changes and scene boundaries");
             int originalMask = rig.Camera.cullingMask;
             var firstWindow = new GameObject("Full screen A"); var secondWindow = new GameObject("Full screen B");
@@ -153,10 +190,14 @@ public static class CurrentWorldCameraValidation
             input.position.x += 20; input.Module.Update(); input.position.x += 30; input.Module.Update();
             Require(received == 0, "Disposed camera releases the shared input source without stopping its owner");
             Require(input.Module.Enable, "Camera disposal preserves the shared input module state");
-            Require(registered == null && service.ControlBrain == null && player.Listeners == 0 && characters.Listeners == 0,
+            Require(registered == null && service.ControlBrain == null && player.Listeners == 0 && SubjectListeners(subjects, "OnMeMapControllerUpdated") == 0,
                 "Destroying the original hierarchy releases brain, character and player subscriptions");
             Require(events.Windows == 0 && events.Scenes == 0 && !AkAudioListener.DefaultListeners.ListenerList.Contains(listener),
                 "Camera disposal releases render boundaries and the native audio listener");
+            int notifications = 0;
+            subjects.OnWorldCameraModeChange += _ => notifications++;
+            subjects.Dispose(); player.Set(Native.WorldCameraMode.Ahead);
+            Require(notifications == 0, "Disposed subjects unsubscribe from the actual original player's mode event");
             output.Release(); Destroy(output); Destroy(pixels); Destroy(terrain.gameObject); Destroy(host);
             AkSoundEngine.Term();
         }
@@ -274,25 +315,20 @@ public static class CurrentWorldCameraValidation
         }
     }
 
-    sealed class Character : Native.ICameraMapCharacter
-    { public GameObject GameObject { get; set; } public bool IsTeamMember => false; }
-    sealed class Characters : Native.ICameraMapCharacters
+    static int SubjectListeners(SharedWorldCameraSubjects subjects, string name)
+        => ((Delegate)subjects.GetType().GetField(name, System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+            .GetValue(subjects))?.GetInvocationList().Length ?? 0;
+    sealed class Character { public GameObject GameObject; }
+    sealed class Player
     {
-        public Native.ICameraMapCharacter MyMeUiCharacter { get; }
-        public int Listeners;
-        event Action<Native.ICameraMapCharacter, Native.ICameraMapCharacter> changed;
-        public Characters(Character character) { MyMeUiCharacter = character; }
-        public event Action<Native.ICameraMapCharacter, Native.ICameraMapCharacter> OnMeMapControllerUpdated
-        { add { Listeners++; changed += value; } remove { Listeners--; changed -= value; } }
-    }
-    sealed class Player : Native.IWorldCameraPlayer
-    {
-        public Native.WorldCameraMode WorldCameraMode { get; private set; }
-        public int Listeners;
-        event Action<Native.WorldCameraMode> changed;
-        public event Action<Native.WorldCameraMode> OnWorldCameraModeChange
-        { add { Listeners++; changed += value; } remove { Listeners--; changed -= value; } }
-        public void Set(Native.WorldCameraMode mode) { WorldCameraMode = mode; changed?.Invoke(mode); }
+        readonly MainlineSharedWorld world;
+        readonly object original;
+        readonly SharedWorldCameraSubjects subjects;
+        public Player(MainlineSharedWorld world, object original, SharedWorldCameraSubjects subjects)
+        { this.world = world; this.original = original; this.subjects = subjects; }
+        public int Listeners => SubjectListeners(subjects, "OnWorldCameraModeChange");
+        public void Set(Native.WorldCameraMode mode) => original.GetType().GetMethod("ChangeWorldCameraMode")
+            .Invoke(original, new[] { Enum.ToObject(world.Assemblies.CommonType("WorldCameraMode"), (int)mode) });
     }
     sealed class Memory<T> : Home.IPersistentState<T>
     { public T State { get; } public Memory(T value) { State = value; } public Task WriteStateAsync() => Task.CompletedTask; }

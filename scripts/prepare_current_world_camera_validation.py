@@ -41,7 +41,8 @@ def prepare(work):
             'Zjcs.Offline.World.NativeCamera', 'Zjcs.Official.World.NativeCamera',
             'Zjcs.Official.HomeCamera', 'Zjcs.Official.StoryNodes', 'Zjcs.Official.ProfessionUI',
             'Zjcs.Presentation.World', 'Cinemachine', 'AK.Wwise.Unity.API', 'AK.Wwise.Unity.MonoBehaviour',
-            'Zjcs.Official.HomeCameraInput', 'Unity.ugui'])).encode())
+            'Zjcs.Official.HomeCameraInput', 'Unity.ugui', 'Zjcs.Offline.Progression',
+            'Zjcs.Offline.World.MainlinePlayerState', 'Zjcs.Offline.World.NativeMap14SharedEntities'])).encode())
     # Compile the existing shared Home camera caller against the updated public
     # window-event surface as well; its full unrelated fixture is not rerun here.
     folder = project / 'Assets/Editor/SharedHomeCameraCompile'; folder.mkdir(exist_ok=True)
