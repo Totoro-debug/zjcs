@@ -1,0 +1,134 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/common-source/Common/EquipAgentComponent.cs": "84d8ab9b3853b169db34105ae33a5ddbba0dddd97f082fb50db5a7b52056890d",
+    ".tools/source-packages/current/official-code/common-source/Common/EquipInfo.cs": "512592031b230523b0394524beeb0ef0e8b95bcffd67699d91e052292c22405a",
+    ".tools/source-packages/current/official-code/common-source/Common/EquipInfoParser.cs": "f323140b46ea7cf785d5f0fad14d2160e5b80b157d5866cbc2eb7466c8c28ec7",
+    ".tools/source-packages/current/official-code/common-source/Common/EquipTypeInfo.cs": "24b86e555f46ba64b76a47d546144ccab55b0f27db981fe4355715f4febbc017",
+    ".tools/source-packages/current/official-code/common-source/Common/EquipTypeInfoParser.cs": "66755a62d4b933519eed7f4c996327406421c1f190ff1908a91a5872816bf8dd",
+    ".tools/source-packages/current/official-code/common-source/Common/TbEquipInfo.cs": "771dd5b5182d885f9ac3f95474d8145d357f8130acad2a805823906f5dc0684a",
+    ".tools/source-packages/current/official-code/common-source/Common/TbEquipTypeInfo.cs": "b5584584d4850c7c5886a35ed46bc8f75f13b65dffca5dd1d18a9b951ad184d4",
+    ".tools/source-packages/current/official-code/common-source/Common/PlayerItemDataWrap.cs": "0f6b324bf57fbf46bfed3823a23c1cdb29aae909adf8b4e01184ad4f5a56ad9b",
+    ".tools/source-packages/current/official-code/common-source/Common/PlayerItemData.cs": "4808614e1191b6a4709b3444f98b6cc68fd6c602f783bb7ecd3e37d6e6285009",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemInfo.cs": "c3b71fe9b9ca0f4bbe7cf8913c1b3db52a9b06a7cf6e91a0842ec130fceb7227",
+    ".tools/source-packages/current/official-code/common-source/Common/EquipPos.cs": "676871f4c5841fcedd1f85fe58a0806b31214eecb268eaa57875b788504f453a",
+    ".tools/source-packages/current/official-code/common-source/Common/PlayerViewPart.cs": "81f8545b5c5055c9d620e4a82f22d1d024fdb6bd3ad517d557f4392c65fd0a17",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "unity/Assets/Official/World/Map/14/SharedRuntime/Console.bytes": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "scripts/prepare_current_map_equipment_bindings.py": "10828e4f9d4037f1b4831dd2a85d7ae264188162ff99e0728f4c1b9321477f61",
+    "assets/reference/official-map/current-shared-map-resources-source-manifest.json": "e48d84c0464be9971a2bab086a2693388528c8c874285769748ac4216953367e",
+    "scripts/fixtures/map_equipment_shared_checks.cs": "2ee215a9c478c96da9855478f260b87bcf3153b9ec77c32ff94bc930209eacba",
+    "scripts/prepare_current_map_equipment_shared_validation.py": "79ad3cb927d2cb37b216e460e1f3a43befb9f8cb9161b6b7e2d138a5f5d5c405",
+    "unity/Assets/Game/Runtime/Offline/World/NativeMapEquipmentPresentation/NativeMapEquipmentConfiguration.cs": "a62b9d3d6b94b8b559e5a71a53ec9ae713c6cc1939258778c59da236d3db89f7",
+    "unity/Assets/Game/Runtime/Offline/World/NativeMapEquipmentPresentation/NativeMapEquipmentConfiguration.cs.meta": "ff11bf55d95749c3a44f84343a04be2c1a1e6ae6a0cd0af40e3202fa4c188c41",
+    "unity/Assets/Game/Runtime/Offline/World/NativeMapEquipmentPresentation/NativeMapEquipmentParsers.cs": "6d97c48ef236eb2985ad28016e16871975b26f8a9f90acd75571f8583413dbbc",
+    "unity/Assets/Game/Runtime/Offline/World/NativeMapEquipmentPresentation/NativeMapEquipmentParsers.cs.meta": "b7bbd3eab1c7b3aa2bde488056f217060e09404a8ef4172af57c16b852c6255a",
+    "unity/Assets/Game/Runtime/Offline/World/NativeMapEquipmentPresentation/NativeMapEquipmentStateBindings.cs": "8a1c301aad403cf67fa8115ea1ccad2d8309b8265227d0c11cc51f1f7f4d8041",
+    "unity/Assets/Game/Runtime/Offline/World/NativeMapEquipmentPresentation/NativeMapEquipmentStateBindings.cs.meta": "2e482ab2e154c4c04a2b555a5de5ecc87689b97f200ae344636088ccee63a1f3",
+    "unity/Assets/Game/Runtime/Offline/World/NativeMapEquipmentPresentation/Zjcs.Offline.World.NativeMapEquipmentPresentation.asmdef": "38853fcc9ce07db2445844a31379f7968c46558aadaca21aec4a3416efb0cf60",
+    "unity/Assets/Game/Runtime/Offline/World/NativeMapEquipmentPresentation/Zjcs.Offline.World.NativeMapEquipmentPresentation.asmdef.meta": "819dc4cad984e740d28218839320c80cc097a29beb48c35a5ea4dd793e2b65b8"
+  },
+  "tables": [
+    {
+      "bundle": "defaultpackage_assets_config_luban.bundle",
+      "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+      "path_id": "-5564262435023101825",
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+      "manifest": "911_156995",
+      "bundle_size": 2634707,
+      "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef",
+      "sha256": "eee35f5eb62cbd0861eeaeaaa1767534265b219a444031def043b01cf3026f8a"
+    },
+    {
+      "bundle": "defaultpackage_assets_config_luban.bundle",
+      "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+      "path_id": "4895619002941474249",
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+      "manifest": "911_156995",
+      "bundle_size": 2634707,
+      "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef",
+      "sha256": "beb2b76dc8bf5381bb7dac400f2410c94676494da2ab4df3a35a72b22cf3d064"
+    }
+  ],
+  "installed_shared": {
+    "manifest": "911_156995",
+    "path": "unity/Assets/Official/World/Map/14/SharedRuntime/Console.bytes",
+    "sha256": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "verified_current_equipment_compatibility": [
+      {
+        "type": "EquipAgentComponent",
+        "scope": "whole class",
+        "tokens_sha256": "00d61e7dac44393099047a57736715e902a5a5a1d3c17361497a152d7399c0ea"
+      },
+      {
+        "type": "EquipInfo",
+        "method_pattern": "public EquipInfo\\(ByteBuf\\b",
+        "bodies": 2,
+        "tokens_sha256": "522f5d6c39324c8488c72aceea2a2e142a7b900f38d15a79a7a636e722295652"
+      },
+      {
+        "type": "EquipInfo",
+        "method_pattern": "public void PostParse\\(\\)",
+        "bodies": 1,
+        "tokens_sha256": "9ef4f04312063c226b03c74ec7fba3fa9525e02f7fefd1db258049adfb358409"
+      },
+      {
+        "type": "EquipInfoParser",
+        "scope": "whole class",
+        "tokens_sha256": "2d1243dbcfa445f2ba7fc083ea09b1057920207378a24f916895d95c1c196e17"
+      },
+      {
+        "type": "EquipTypeInfo",
+        "method_pattern": "public EquipTypeInfo\\(ByteBuf\\b",
+        "bodies": 1,
+        "tokens_sha256": "9af64947de31741cde999ad3f637e31d9590bd4b1594c697e8de33359ec72c09"
+      },
+      {
+        "type": "EquipTypeInfoParser",
+        "method_pattern": "public override void PostParse\\(\\)",
+        "bodies": 1,
+        "tokens_sha256": "7808d5cc474449737c6900e89819406ed5e0975947c750830ba8e171d0bd087f"
+      },
+      {
+        "type": "EquipTypeInfoParser",
+        "method_pattern": "public int CanEquip\\(Profession profession, ItemType type\\)",
+        "bodies": 1,
+        "tokens_sha256": "b0c382b05c0c28863245f221510f10bbb89a71f07a9ae838a65e2e96668940fe"
+      },
+      {
+        "type": "EquipTypeInfoParser",
+        "method_pattern": "public int CanEquip\\(Profession profession, ItemType type, EquipPos pos\\)",
+        "bodies": 1,
+        "tokens_sha256": "cf983db27f46c9b4ad2aecd394bf35f4d8e191dbab6bc0558bfe847fb8c03526"
+      },
+      {
+        "type": "TbEquipInfo",
+        "scope": "whole class",
+        "tokens_sha256": "2e15702a56cfb79312e0b1817902e35ffc83748a819ab0c546f7f2498b132b93"
+      },
+      {
+        "type": "TbEquipTypeInfo",
+        "scope": "whole class",
+        "tokens_sha256": "34c8b2ed74d5fb22ab143f46a6c9151901a4f0da9077e7c3d00c1abc63178e08"
+      }
+    ]
+  },
+  "outputs": {
+    "unity/Assets/Official/World/Shared/SharedEquipmentConfiguration.meta": "a63fb26a2ed008cf6d872185df579241de85ddab88aac6ddaf939f8752ba3c98",
+    "unity/Assets/Official/World/Shared/SharedEquipmentConfiguration/Resources.meta": "97d38a0f165fc61f2d3dedd5a27f5ba3a27517e6ee6f378e0a4bc872f400cd8c",
+    "unity/Assets/Official/World/Shared/SharedEquipmentConfiguration/Resources/MainlineSharedWorld.meta": "3a1f83c75c09ae4ff3eb99cffef7b60f10f47dfc7209581253ef0def071ec737",
+    "unity/Assets/Official/World/Shared/SharedEquipmentConfiguration/Resources/MainlineSharedWorld/EquipmentConfiguration.meta": "1f6aece82a5ec4f4a0f0fd218dca7b992b7a124f3359a60eb618ece5ad9702aa",
+    "unity/Assets/Official/World/Shared/SharedEquipmentConfiguration/Resources/MainlineSharedWorld/EquipmentConfiguration/catalog.json": "dd55f99e61fa3682ee9ede4901eb7271ca84f0d9c264c2f3be5a543e350d6201",
+    "unity/Assets/Official/World/Shared/SharedEquipmentConfiguration/Resources/MainlineSharedWorld/EquipmentConfiguration/catalog.json.meta": "12697fa95f0f6258e1e897460eb20a0df4e89fbe2aa1fb7e1d14a84199c38e7d",
+    "unity/Assets/Official/World/Shared/SharedEquipmentConfiguration/Resources/MainlineSharedWorld/EquipmentConfiguration/equip.g.bytes": "beb2b76dc8bf5381bb7dac400f2410c94676494da2ab4df3a35a72b22cf3d064",
+    "unity/Assets/Official/World/Shared/SharedEquipmentConfiguration/Resources/MainlineSharedWorld/EquipmentConfiguration/equip.g.bytes.meta": "4eed3888bb2899799c0d4f131fd9fcc95b96f1311a3d72008871ced14bf5b83e",
+    "unity/Assets/Official/World/Shared/SharedEquipmentConfiguration/Resources/MainlineSharedWorld/EquipmentConfiguration/equip_type.g.bytes": "eee35f5eb62cbd0861eeaeaaa1767534265b219a444031def043b01cf3026f8a",
+    "unity/Assets/Official/World/Shared/SharedEquipmentConfiguration/Resources/MainlineSharedWorld/EquipmentConfiguration/equip_type.g.bytes.meta": "96486f531e3c66866aaefd4405a5652b065866430e72a2327a02a43097db5380",
+    "unity/Assets/Game/Runtime/Offline/World/NativeMapEquipmentPresentation.meta": "b0c5f78c085361c3b4b7008e1d25309c2eb8164e7001e205d93c8a60a919b234"
+  },
+  "scope": "Current complete equipment tables with original shared deserialization, parser PostParse and CanEquip; live read projections of the owning original component/item. Resource services, full 3001 prefab, formal player binding and playthrough remain required."
+}
