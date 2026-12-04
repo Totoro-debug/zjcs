@@ -23,7 +23,7 @@ def entries(value):
     return [(r['key'], r['text' if 'text' in r else 'value']) for r in value]
 
 
-def refresh(work, paths, receipt, literal_prefabs=()):
+def refresh(work, paths, receipt, literal_prefabs=(), retain_offline_texts=False):
     work = work.resolve()
     assert work.is_relative_to((ROOT / 'output/validation').resolve())
     target = (ROOT / receipt).resolve()
@@ -39,7 +39,12 @@ def refresh(work, paths, receipt, literal_prefabs=()):
         assert path not in dirty and path + '.meta' not in dirty, ('Concurrent text edit', path)
         raw = (ROOT / path).read_bytes()
         old = json.loads(raw)
-        assert set(old) in ({'manifest', 'texts'}, {'texts'})
+        if retain_offline_texts:
+            assert set(old) == {'manifest', 'texts', 'offlineTexts'}
+            offline = entries(old['offlineTexts'])
+            assert all(key in dict(entries(old['texts'])) for key, _ in offline)
+        else:
+            assert set(old) in ({'manifest', 'texts'}, {'texts'})
         assert old.get('manifest') != source.version
         entries(old['texts'])
         before[path], catalogs[path] = raw, old
@@ -97,6 +102,8 @@ def refresh(work, paths, receipt, literal_prefabs=()):
         texts = {key: current[key] for key, _ in rows} if isinstance(old['texts'], dict) else [
             dict(row, **{'text' if 'text' in row else 'value': current[row['key']]}) for row in old['texts']]
         new = dict(old, texts=texts)
+        if retain_offline_texts:
+            assert new['offlineTexts'] == old['offlineTexts']
         if 'manifest' in old:
             new['manifest'] = source.version
         payload = (json.dumps(new, ensure_ascii=False, indent=2) + '\n').encode()
@@ -106,6 +113,7 @@ def refresh(work, paths, receipt, literal_prefabs=()):
         outputs.append(dict(path=path, previous_sha256=sha(before[path]), sha256=sha(payload), meta_sha256=sha(meta),
             keys=[key for key, _ in rows], changed_texts=[key for key, text in rows if text != current[key]],
             layout='map' if isinstance(old['texts'], dict) else 'rows',
+            retained_offline_texts=old.get('offlineTexts') if retain_offline_texts else None,
             format='Existing texts JSON with optional manifest and ordered string key/text or key/value rows or dictionary; original resource GUID retained'))
         payloads[path] = payload
         inputs[path + '.meta'] = sha(meta)
@@ -126,6 +134,8 @@ def refresh(work, paths, receipt, literal_prefabs=()):
     result = dict(format=1, manifest=source.version, apk_sha256=source.apk_sha256, inputs=inputs,
         outputs=outputs, language_inputs=origins,
         operation='Replace only selected installed historical text catalogs with their exact current official Chinese entries. Explicit literal format placeholders require identical myKey and m_text fields on the same GameObject in individually authenticated current native prefabs and unchanged existing literal values. Preserve existing keys, order, JSON schema, line endings, paths and Unity metadata; update the existing source marker when present. No new text keys or unused language exports. Same format: no runtime validation.')
+    if retain_offline_texts:
+        result['operation'] += ' Preserve the explicitly selected existing offlineTexts adaptation verbatim; the current official source marker applies to the official text projection, not to those user-confirmed offline messages.'
     (work / 'current-text-catalogs-plan.json').write_bytes(encode(result))
     for row in outputs:
         assert sha((ROOT / row['path']).read_bytes()) == row['previous_sha256']
@@ -140,5 +150,6 @@ if __name__ == '__main__':
     parser.add_argument('--path', action='append', required=True)
     parser.add_argument('--receipt', required=True)
     parser.add_argument('--literal-prefab', action='append', default=[])
+    parser.add_argument('--retain-offline-texts', action='store_true')
     args = parser.parse_args()
-    refresh(args.work, args.path, args.receipt, args.literal_prefab)
+    refresh(args.work, args.path, args.receipt, args.literal_prefab, args.retain_offline_texts)

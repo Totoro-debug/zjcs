@@ -8,6 +8,8 @@
 
 所有剧情、地图和玩法战斗共用官方规则、原生演出、战报及可恢复检查点；专属奖励与退出结算归对应玩法。
 
+退出确认的已有官方文案按[当前退出文本来源](../../assets/reference/battle-hud/current-battle-leave-texts-source-manifest.json)维护，保留原格式和按已确认单机结算方案提供的本地提示覆盖。
+
 职业效果见[技能目录](../character/skills.md)。
 
 <a id="自定义实现"></a>
