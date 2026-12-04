@@ -79,7 +79,7 @@ namespace Zjcs.Presentation.Combat
                         checked(Convert.ToInt32(fields["m_SortingLayer"]) * 1000 + Convert.ToInt32(fields["m_SortingOrder"]))));
                 }
                 shadow = OfficialBattleShadowView.Create(role.entityId, animation.Source.transform,
-                    actor.Attachments.OriginalRenderers.Values.First(), "Combat/NativePartnerAssets/partner-shadow-bindings")
+                    actor.Attachments.OriginalRenderers.Values.First(), "Combat/NativePartnerAssets/partner-shadow-bindings", "911_156995")
                     ?? throw new InvalidOperationException("Original partner shadow is unbound: " + role.npcId);
                 actor.Attachments.RebindOriginalShadow(shadow.Root);
                 boneFollower = shadow.Root.GetComponent<OfficialBattleShadowBoneFollower>();

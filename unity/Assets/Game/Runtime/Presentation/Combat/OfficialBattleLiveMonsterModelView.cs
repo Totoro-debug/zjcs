@@ -110,7 +110,7 @@ namespace Zjcs.Presentation.Combat
                 shadow = scopedShadow != null
                     ? OfficialBattleShadowView.Create(entityId, renderer.EntityRoot, renderer, scopedShadow, assets.SourceManifest)
                     : OfficialBattleShadowView.Create(entityId, renderer.EntityRoot, renderer)
-                        ?? OfficialBattleShadowView.Create(entityId, renderer.EntityRoot, renderer, "Combat/NativeMonsters/shadow-bindings");
+                        ?? OfficialBattleShadowView.Create(entityId, renderer.EntityRoot, renderer, "Combat/NativeMonsters/shadow-bindings", "911_156995");
                 if (shadow == null) throw new InvalidOperationException("Original monster shadow is unbound: " + entityId);
                 renderer.Attachments.RebindOriginalShadow(shadow.Root);
                 follower = shadow.Root.GetComponent<OfficialBattleShadowBoneFollower>();

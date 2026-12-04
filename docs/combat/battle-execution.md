@@ -90,6 +90,8 @@
 
 既有怪物头像按[当前头像来源](../../assets/reference/battle-hud/current-monster-portraits-source-manifest.json)维护原生 Sprite、图集与纹理引用，保留 PNG 格式和目录中的图标编号；像素一致时保留原载荷，不扩展未使用头像。
 
+既有怪物和伙伴的战斗阴影按固定来源 `911_156995` 核对完整原生子树与目录配置，保留原有资源路径、GUID 和骨骼绑定；官方 Sprite 与纹理本体一致时复用已核实的转换结果。[怪物阴影来源](../../assets/reference/battle-animation/current-monsters-shadows-source-manifest.json) · [伙伴阴影来源](../../assets/reference/battle-animation/current-partners-shadows-source-manifest.json)
+
 全局音乐节点和所有已选场景共用的默认监听节点按[当前监听来源](../../assets/reference/battle-animation/current-listener-nodes-source-manifest.json)绑定；保留独立／默认监听设置、相机局部位置和原有挂载关系，监听目录同步当前来源版本。
 
 一转已有状态的当前层级复用正式 EC 状态视图，保留原节点身份和已用依赖；浮空动画使用真实角色控制器，骨骼跟随特效接入角色原生骨骼。目录按条目标记已迁移视图的来源，未迁移条目继续保留原来源。[当前状态层级来源](../../assets/reference/battle-animation/current-first-promotion-status-view-hierarchies-source-manifest.json)
