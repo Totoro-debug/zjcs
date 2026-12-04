@@ -12,6 +12,7 @@ from bind_current_monster_skeleton_packets import unpack
 from current_component_schemas import CurrentSchemas
 from current_native_apk import CurrentNativeApk
 from official_apk import ROOT
+from official_manifest import read_asset_manifest
 from official_source import OfficialSource
 from prepare_current_partner_native import documents
 from refresh_current_battle_bgm_assets import sha, encode
@@ -28,7 +29,7 @@ class RequiredDependency(Exception):
     pass
 
 
-def refresh(work, *, selection=None, dependency_receipt=None, destination=RECEIPT):
+def refresh(work, *, selection=None, dependency_receipt=None, destination=RECEIPT, loader_paths=None):
     work = work.resolve()
     assert work.is_relative_to((ROOT / 'output/validation').resolve())
     assert (ROOT / destination).resolve().is_relative_to((ROOT / 'assets/reference').resolve())
@@ -44,7 +45,7 @@ def refresh(work, *, selection=None, dependency_receipt=None, destination=RECEIP
         return raw
 
     history = json.loads(read(HISTORY))
-    selected = set(json.loads(read(selection))) if selection else None
+    selected = set(json.loads(read(selection))) if selection else (set() if loader_paths else None)
     packet_proofs = {}
     for name in PROOFS:
         suffix = name + '-packets' if name != 'format-changes' else name
@@ -232,12 +233,49 @@ def refresh(work, *, selection=None, dependency_receipt=None, destination=RECEIP
                 pending.append(dict(actor=actor['source'], npc_id=actor['npcId'], reason=str(error)))
                 print('Current dependency required:', actor['npcId'], str(error), flush=True)
 
+        if loader_paths:
+            script = 'unity/Assets/Game/Runtime/Official/ProfessionUI/YooAssetTextureLoader.cs'
+            read(script)
+            read(script + '.meta')
+            locations = {r['path']: r for r in read_asset_manifest(source.manifest_bytes('DefaultPackage', apk.archive))}
+            for address in loader_paths:
+                row, = [r for r in history['dynamic_assets'] if r['path'] == address]
+                _, path = local(row['asset'])
+                location = locations[address]
+                obj = apk.asset(location['bundle'], address)
+                native_script = obj.read(check_read=False).m_Script.read()
+                assert native_script.m_ClassName == 'YooAssetTextureLoader'
+                fields = schemas.read(obj)
+
+                def project(value):
+                    if isinstance(value, dict):
+                        if set(value) == {'m_FileID', 'm_PathID'}:
+                            if not value['m_PathID']:
+                                return dict(fileID=0)
+                            target = pointer(obj, value)
+                            if target.type.name == 'Texture2D':
+                                return installed_pointer(target)
+                            target_script = target.read(check_read=False).m_Script.read()
+                            assert target_script.m_ClassName == 'SpineAtlasAsset', target_script.m_ClassName
+                            key, = [k for k in history['native_atlases'] if k.split(':')[-1] == str(target.path_id)]
+                            reference, _ = local(history['native_atlases'][key])
+                            return reference
+                        return {k: project(v) for k, v in value.items()}
+                    if isinstance(value, (list, tuple)):
+                        return [project(v) for v in value]
+                    return int(value) if isinstance(value, bool) else value
+
+                expected = base(fields['m_Name'], script)
+                expected.update({k: project(v) for k, v in fields.items() if k != 'm_Script'})
+                stage(path, read(path), expected, dict(identity=record(obj), fields=fields, address=address),
+                    'Complete existing on-demand high-texture loader. Refresh current native fields and references; retain lazy GUID requests without converting unused runtime images')
+
     for name in ('code-manifest.json', 'official-code/global-metadata.dat'):
         read((source.prepared_path / name).relative_to(ROOT).as_posix())
     for path in (source.prepared_path / 'native-conversion/changed-inputs/Managed').glob('*.dll'):
         read(path.relative_to(ROOT).as_posix())
     for name in ('refresh_current_partner_detail_wrappers.py', 'current_component_schemas.py', 'official_unity_schema.py',
-            'current_native_apk.py', 'bind_current_monster_skeleton_packets.py', 'prepare_current_partner_native.py'):
+            'current_native_apk.py', 'bind_current_monster_skeleton_packets.py', 'prepare_current_partner_native.py', 'official_manifest.py'):
         read('scripts/' + name)
     for row in outputs:
         inputs.pop(row['path'], None)
@@ -274,5 +312,7 @@ if __name__ == '__main__':
     parser.add_argument('--selection', help='Repository-relative JSON array of existing actor source identities')
     parser.add_argument('--dependencies', help='Current installed dependency receipt')
     parser.add_argument('--destination', default=RECEIPT)
+    parser.add_argument('--loader-path', action='append')
     args = parser.parse_args()
-    refresh(args.work, selection=args.selection, dependency_receipt=args.dependencies, destination=args.destination)
+    refresh(args.work, selection=args.selection, dependency_receipt=args.dependencies, destination=args.destination,
+        loader_paths=args.loader_path)

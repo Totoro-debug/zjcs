@@ -29,6 +29,8 @@
 
 新版图集分离出的[必要纹理与材质](../../../assets/reference/current-partner-detail-required-dependencies-source-manifest.json)沿原生资源格式补齐，并对[对应骨骼和图集重绑](../../../assets/reference/current-partner-detail-required-bindings-source-manifest.json)。共享纹理通过既有规范资源引用，保留其他消费者的文件与绑定。
 
+通用 NPC 模型的[高清加载器](../../../assets/reference/current-partner-detail-high-loader-source-manifest.json)沿当前占位纹理、图集及按需加载 GUID 绑定；保持延迟请求，不预先转换未使用的高清图片。
+
 ## 好感送礼与加成
 
 - 送礼经验使用礼物基础经验与伙伴偏好倍率，默认倍率为 1。超过全局最高好感时，经原确认后保留溢出经验。
