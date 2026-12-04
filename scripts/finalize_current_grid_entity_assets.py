@@ -43,7 +43,7 @@ def file_layout(path):
     return sorted(json.dumps((kind, layout(data)), sort_keys=True) for kind, data in documents(path).values())
 
 
-def finalize(work, destination=DESTINATION, catalog=CATALOG, family='grid'):
+def finalize(work, destination=DESTINATION, catalog=CATALOG, family='grid', catalog_sections=('graphs',)):
     work = work.resolve()
     assert work.parent == ROOT / 'output/validation'
     stage = work / 'staged'
@@ -138,7 +138,7 @@ def finalize(work, destination=DESTINATION, catalog=CATALOG, family='grid'):
     assert catalog in {row['path'] for row in rows}
     selected = json.loads((ROOT / catalog).read_bytes())
     current = json.loads((stage / catalog).read_bytes())
-    assert selected['graphs'] == current['graphs'] and current['manifest'] == OfficialSource().version
+    assert all(selected[key] == current[key] for key in catalog_sections) and current['manifest'] == OfficialSource().version
     result = dict(manifest=OfficialSource().version, apk_sha256=OfficialSource().apk_sha256,
         inputs=inputs, conversion_sha256=sha(work / 'current-native-conversion.json'),
         outputs=rows, reused_dependencies=reuse, retained_current_sprites=retained_sprites, guid_aliases=aliases,

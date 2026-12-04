@@ -77,7 +77,7 @@ def write_raw(path,raw):
     if not path.exists() or path.read_bytes()!=raw: path.write_bytes(raw)
 
 
-def project(text):
+def project(text, remap_scripts=True):
     starts = list(DOC.finditer(text))
     docs = [(int(m[1]), int(m[2]), text[m.start():starts[i+1].start() if i+1 < len(starts) else len(text)])
             for i, m in enumerate(starts)]
@@ -115,7 +115,8 @@ def project(text):
             value = ROW.sub(lambda m: m[0] if int(m[1]) in keep else '', value)
             path = ROOT / 'unity/Assets/Game/Runtime/Official' / SCRIPTS[cls][0] / (SCRIPTS[cls][1]+'.cs')
             guid = GUID.search(path.with_name(path.name+'.meta').read_text(encoding='utf-8-sig'))[1]
-            value = SCRIPT.sub('m_Script: {fileID: 11500000, guid: '+guid+', type: 3}', value)
+            if remap_scripts:
+                value = SCRIPT.sub('m_Script: {fileID: 11500000, guid: '+guid+', type: 3}', value)
         elif kind == 1:
             value = re.sub(r'  - component: \{fileID: (-?\d+)\}\n',
                 lambda m: '' if int(m[1]) in classes and int(m[1]) not in keep else m[0], value)
