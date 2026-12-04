@@ -10,7 +10,9 @@
 
 共用中文语言数据使用固定来源，并通过统一入口从通用目录加载；官方逻辑地址和原有读取顺序保持一致。
 
-语言图片先依次查找当前语言的逻辑地址、普通素材目录和启动素材目录，再按相同顺序查找默认语言；语言网格保留直接逻辑地址加载。组件复用既有语言枚举和精灵资源句柄，保留空键隐藏、图片状态事件、纹理替换及销毁释放顺序。所属窗口在激活前绑定服务，页面的实际显示与交互仍须分别核验。[代码来源](../../assets/reference/world-language-graphics-source-manifest.json)
+**语言图片与网格图片：完成当前共用组件范围。** 先依次查找当前语言的逻辑地址、普通素材目录和启动素材目录，再按相同顺序查找默认语言；语言网格保留直接逻辑地址加载。组件复用既有语言枚举和精灵资源句柄，保留空键隐藏、图片状态事件、纹理替换及销毁释放顺序。所属窗口在激活前绑定服务，已在独立工程的原生介绍页验证实际显示、滚动、重复开关与销毁释放；具体页面的入口及其他业务继续分别核验。[代码来源](../../assets/reference/world-language-graphics-source-manifest.json)
+
+文字中的命名渐变沿用原生 TMP 查找；[预设颜色与模式](../../assets/reference/current-text-gradients-source-manifest.json)取自固定来源，原始文字标签保持不变。赛季介绍页使用的原生渐变已接入，并通过实际文字解析及画面验证。
 
 既有 PNG 的图片目录随载荷同步更新哈希、边框等元数据，保留各目录原有的裁剪尺寸与锚点约定；裁剪后的图片尺寸不与完整 Sprite 矩形混用。范围见[图片配置绑定](../../assets/reference/current-png-bindings-source-manifest.json)及其[补充绑定](../../assets/reference/current-png-binding-additions-source-manifest.json)，具体页面的其他字段仍由所属模块维护。
 
