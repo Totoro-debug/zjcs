@@ -14,6 +14,8 @@
 
 **语言图片与网格图片：完成当前共用组件范围。** 先依次查找当前语言的逻辑地址、普通素材目录和启动素材目录，再按相同顺序查找默认语言；语言网格保留直接逻辑地址加载。组件复用既有语言枚举和精灵资源句柄，保留空键隐藏、图片状态事件、纹理替换及销毁释放顺序。所属窗口在激活前绑定服务，已在独立工程的原生介绍页验证实际显示、滚动、重复开关与销毁释放；具体页面的入口及其他业务继续分别核验。[代码来源](../../assets/reference/world-language-graphics-source-manifest.json)
 
+**地区语言图片与语言分组尺寸：完成组件范围。** 图片按原生顺序选择中国地区或配置的默认地区，再选择当前语言或默认语言；保留显式空图与重复配置的原有处理。尺寸组件复用既有语言服务、分组配置和序列化字典，同步更新矩形尺寸与布局偏好，启用时刷新、停用时解除监听。实际组件生命周期、换图、语言切换、尺寸回退和销毁清理已通过独立 Unity 验证，所属页面的资源与入口继续分别接入。[代码来源](../../assets/reference/region-language-graphics-source-manifest.json)
+
 文字中的命名渐变沿用原生 TMP 查找；[预设颜色与模式](../../assets/reference/current-text-gradients-source-manifest.json)取自固定来源，原始文字标签保持不变。赛季介绍页使用的原生渐变已接入，并通过实际文字解析及画面验证。
 
 既有 PNG 的图片目录随载荷同步更新哈希、边框等元数据，保留各目录原有的裁剪尺寸与锚点约定；裁剪后的图片尺寸不与完整 Sprite 矩形混用。范围见[图片配置绑定](../../assets/reference/current-png-bindings-source-manifest.json)及其[补充绑定](../../assets/reference/current-png-binding-additions-source-manifest.json)，具体页面的其他字段仍由所属模块维护。

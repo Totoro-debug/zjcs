@@ -1,0 +1,65 @@
+{
+  "manifest": "911_156995",
+  "original_code_inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/launch-source/LanguageRegionImage.cs": "040d4c50926383fa6734d28b70863b7cc97ee640202422a14c7eaa36065aaee5",
+    ".tools/source-packages/current/official-code/launch-source/LanguageRegionImageConfig.cs": "a44ff424fde3d197bad5adfface6141049387735fdba78dbdb4d5901a04e45cb",
+    ".tools/source-packages/current/official-code/launch-source/MultiLanguageImgControler.cs": "5914649cafbbf3cde80fa703e1a7049bea45903006c7b16463862d7d8b9022a0",
+    ".tools/source-packages/current/official-code/launch-source/Common/RegionCodeEnum.cs": "80f27e92de15af96d5dd7e36bc300563ecbc2e9ef045486841e03d8516d02253",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/Framework/LanguageType.cs": "b210affe39919e8910223f8d8e28643d4a5af472578da494715677848021c121",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/Framework/ILanguageTypeService.cs": "2e34d0f471f936f9063cc8e50b26f995b5aced2322bace7137bdcbbed603c7d7",
+    ".tools/source-packages/current/official-code/launch-source/LanguageGroup.cs": "806f5c621a1b64383feb4fcd270c442fe1ebb63fccd298a235e1e3471f83801a",
+    ".tools/source-packages/current/official-code/launch-source/LanguageGroupConfig.cs": "af184561b5d1e56af30e024e2844bd7189b4524b1b275cca7dbd3a2af826cb88",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/MonoDictionary.cs": "917a3faa3aec63c4c76d4e03420e72d09afbbb8d48b7a8b99315ac39aa7a78aa",
+    ".tools/source-packages/current/official-code/managed/decoded/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09",
+    ".tools/source-packages/current/official-code/managed/decoded/Launch.dll": "8c826fe16e65171c236a7ae9bf64680ca0ad703f5d592b5e9a471367e6caf854"
+  },
+  "reused_contracts": {
+    "region": {
+      "path": "unity/Assets/Game/Runtime/Official/SharedLaunch/RegionCodeEnum.cs",
+      "sha256": "98f523457b2f579a26fa797be99ee56ed0564c47712f68b4afe461e2f5f60416"
+    },
+    "language": {
+      "path": "unity/Assets/Game/Runtime/Official/World/NativeLabelUI/Framework/LanguageType.cs",
+      "sha256": "482b17eec0437a85a8b274c6b6deee54f9e87dc54ce61ea92b4bc78f9aad7ebc"
+    },
+    "service": {
+      "path": "unity/Assets/Game/Runtime/Official/World/NativeLabelUI/Framework/ILanguageTypeService.cs",
+      "sha256": "989ae1d099c8d4a5919c26c02a9e9f27d3f9a5c88eaa02fc430f22d0773598c9"
+    },
+    "group": {
+      "path": "unity/Assets/Game/Runtime/Official/World/MainlineMiniMapHud/LanguageGroup.cs",
+      "sha256": "c4a718db6b93b644b7c5f39f2a4646a65e877c0da1fa128b5ad32c3243c9d92d"
+    },
+    "groups": {
+      "path": "unity/Assets/Game/Runtime/Official/World/MainlineMiniMapHud/LanguageGroupConfig.cs",
+      "sha256": "ffa61ca90f86d2431f91cba98c5382c16f68273d401c7213ee9e6ebede922c18"
+    },
+    "dictionary": {
+      "path": "unity/Assets/Game/Runtime/Official/World/NativeMap13Labels/MonoDictionary.cs",
+      "sha256": "db32a1d45e0aa9de4bdf4a8bbe47484a1460a044fb6420550700f78b6b7a850b"
+    }
+  },
+  "generator_sha256": "b37b6477ce0aa45a78f9118b0b192ae73e1a31944e5d8d43c9c032577321c211",
+  "validation_inputs": {
+    "scripts/test_region_language_graphics.ps1": "1dd49cc634dad66a75df5be019cf3e613d87179c43472ef0674df679e043fbdc",
+    "scripts/fixtures/region_language_graphics_validation.cs": "a040e3598303f0940567a2fedd3014b336a4d09779b47d967f20d79457eb16ab"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/LanguageGraphics/LanguageRegionImage.cs": "b812090d516e1f3f5632a23903f8cfd4d2c69d3008e85de31d632b17a4f4ac9c",
+    "unity/Assets/Game/Runtime/Official/LanguageGraphics/LanguageRegionImageConfig.cs": "a62f2222e0f3f319f17a66b074d28a433f18407522041c03db4e4ccf9d2d9d0c",
+    "unity/Assets/Game/Runtime/Official/LanguageGraphics/MultiLanguageImgControler.cs": "08a992772518d9cfdb63ae40edb589fc1bd9db63c414b4d80810c7aeb2735cd4",
+    "unity/Assets/Game/Runtime/Official/LanguageGraphics/Zjcs.Official.LanguageGraphics.asmdef": "c646f15b8cec922db1fddcd27dbc387df131a1894b70731aeb608e98c9b653e4",
+    "unity/Assets/Game/Runtime/Official/LanguageGraphics/LanguageRegionImage.cs.meta": "d7c8232ab1bed092d8f90701a269b03db4e8b2ae14279172374d862710a5bbf9",
+    "unity/Assets/Game/Runtime/Official/LanguageGraphics/LanguageRegionImageConfig.cs.meta": "0d5d0cfe595491303985905579dfc66d4f39def9e45fcddbc40824169e63df10",
+    "unity/Assets/Game/Runtime/Official/LanguageGraphics/MultiLanguageImgControler.cs.meta": "b5bd90a2dfc2ac13e4825876490832f09b48432ce534167c911ff8d7aaa9fe84",
+    "unity/Assets/Game/Runtime/Official/LanguageGraphics/Zjcs.Official.LanguageGraphics.asmdef.meta": "f15c0f8224c5cbe848868fbd48b2d054a33c32e10c6df805c4c892f3b54896df",
+    "unity/Assets/Game/Runtime/Official/LanguageGraphics.meta": "438fc2294f0169ca76ed33d3173856234b46f5555f346514892a8c095b584ab8"
+  },
+  "adaptations": [
+    "Namespace and explicit binding of existing language and language-group services before activation.",
+    "The decompiled MonoDictionary.TryGetValue ref argument is restored to the existing typed out signature."
+  ],
+  "scope": "Original CN/default-region sprite selection, default-language fallback and language-group RectTransform/LayoutElement sizing; page assets and owners remain page-specific."
+}
