@@ -41,6 +41,13 @@ namespace Zjcs.Presentation.World
             switch (node.type)
             {
                 case "StartStoryNode":
+                    if (nativeWorldCamera != null && graph.key == activeStoryRootKey)
+                    {
+                        SetNativeStoryCamera(StoryCameraFlag(node, "InStoryMode"), true);
+                        SetStoryWorldUiHidden(StoryCameraFlag(node, "HideMainUI"));
+                    }
+                    nodeId = StoryNext(node, "Exit");
+                    return StoryTransition<Map10RuntimeStory>.Next(nodeId);
                 case "WaitStartStoryNode":
                 case "WaitAllNoTipWindowClosedNode":
                 case "FinishStoryConditionNode":
@@ -305,6 +312,9 @@ namespace Zjcs.Presentation.World
                     StoryUi.PlayMask(maskFields.StoryUIKey, maskFields.MaskSetting?.ToMaskSetting());
                     return StoryTransition<Map10RuntimeStory>.Next(StoryNext(node, "Exit"));
                 case "CameraDragNode":
+                    if (nativeWorldCamera != null) SetNativeStoryCamera(!StoryCameraFlag(node, "CanDrag"));
+                    nodeId = StoryNext(node, "Exit");
+                    return StoryTransition<Map10RuntimeStory>.Next(nodeId);
                 case "SetFreeCameraForcePosXNode":
                 case "EntityPlayableSupporterViewNode":
                     nodeId = StoryNext(node, "Exit");
@@ -386,10 +396,12 @@ namespace Zjcs.Presentation.World
                         () => resume(StoryNext(node, "Exit")));
                     return StoryTransition<Map10RuntimeStory>.Wait;
                 case "EnterStoryWorldCameraNode":
+                    if (nativeWorldCamera != null) { SetNativeStoryCamera(true, true); nativeStoryClickBlock.Apply(true); }
                     if (node.needHideUi) SetStoryWorldUiHidden(true);
                     nodeId = StoryNext(node, "Exit");
                     return StoryTransition<Map10RuntimeStory>.Next(nodeId);
                 case "ExitStoryWorldCameraNode":
+                    if (nativeWorldCamera != null) { SetNativeStoryCamera(false, true); nativeStoryClickBlock.Apply(false); }
                     storyCameraActive = false;
                     if (node.needShowUi) SetStoryWorldUiHidden(false);
                     nodeId = StoryNext(node, "Exit");
@@ -403,7 +415,18 @@ namespace Zjcs.Presentation.World
                     nodeId = StoryNext(node, "Exit");
                     return StoryTransition<Map10RuntimeStory>.Next(nodeId);
                 case "WorldCameraNode":
+                    if (nativeWorldCamera != null)
+                    {
+                        MoveNativeStoryCamera(activeStory, node).Forget();
+                        return StoryTransition<Map10RuntimeStory>.Wait;
+                    }
+                    goto case "CameraMoveAndUnlockAreaNode";
                 case "CameraMoveAndUnlockAreaNode":
+                    if (nativeWorldCamera != null)
+                    {
+                        MoveNativeStoryCamera(activeStory, node, true).Forget();
+                        return StoryTransition<Map10RuntimeStory>.Wait;
+                    }
                     Vector2 cameraPoint = ResolveStoryCameraPoint(activeStory, node);
                     storyCameraTarget = StoryWorldPoint(cameraPoint.x, cameraPoint.y) + new Vector3(0f, 0f, -20f);
                     storyCameraSizeTarget = Mathf.Clamp(DefaultWorldCameraSize() + node.viewSizeOffset, 4f, 30f);

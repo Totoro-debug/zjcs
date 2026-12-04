@@ -19,6 +19,7 @@ namespace Zjcs.Presentation.World
         private readonly HashSet<Material> materials = new HashSet<Material>();
         private bool disposed;
         public Camera MapCamera { get; }
+        public LocalGridVisibilityAgent Agent => agent;
         public bool IsMapScene => !disposed && root && root.activeInHierarchy;
 
         public static OfficialMainlineGridFog Create(Transform parent, Camera camera, GameObject originalPrefab,

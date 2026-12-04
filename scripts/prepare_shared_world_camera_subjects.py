@@ -27,6 +27,12 @@ def prepare(install=False):
     receipt_path = ROOT / 'assets/reference/official-map/map14-shared-ec-runtime-source-manifest.json'
     receipt = json.loads(receipt_path.read_bytes())
     original, = [row for row in receipt['assemblies'] if row['path'].endswith('/Console.dll')]
+    current_receipt = ROOT / 'assets/reference/official-map/current-shared-map-resources-source-manifest.json'
+    if current_receipt.exists():
+        current = json.loads(current_receipt.read_bytes())
+        entry, = [row for row in current['outputs'] if row['path'] == retained.relative_to(ROOT).as_posix()]
+        if current['manifest'] == source.version and sha(retained) == entry['sha256']:
+            receipt_path, original = current_receipt, entry
     if sha(retained) != original['sha256']:
         raise ValueError('Retained shared runtime differs from its original receipt')
     probe = ROOT / 'scripts/inspect_world_camera_subject_methods.ps1'
@@ -50,9 +56,9 @@ def prepare(install=False):
                      json.dumps(row, sort_keys=True, separators=(',', ':')).encode()).hexdigest())
                           for row in comparisons[1]['Methods']],
                  scope='Borrow only the verified original player camera-mode getter/event and character '
-                       'team-member query. Retained methods have identical resolved IL instructions, '
-                       'locals, exception regions and initialization flags to the fixed current assembly. Other shared '
-                       'runtime methods and configuration retain their existing separate provenance.')
+                       'team-member query. Installed methods have identical resolved IL instructions, '
+                       'locals, exception regions and initialization flags to the fixed current assembly. Shared '
+                       'runtime and configuration migration retain their separate source receipts.')
     output = work / 'shared-world-camera-subjects-source-manifest.json'
     output.write_text(json.dumps(proof, ensure_ascii=False, indent=2) + '\n', 'utf8', newline='\n')
     if install:

@@ -1,0 +1,88 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/IStoryPlayEnv.cs": "fad7ccd42ef627eb401e7d6126feefd569e8802f06f526d5ce5496ac4057b608",
+    ".tools/source-packages/current/official-code/client-source/IStoryPlayEnvSetter.cs": "6075565bb49580f6d40f74ab389b0a0a8bbabbf5e7f8cd91b66e49048a257061",
+    ".tools/source-packages/current/official-code/client-source/StoryPlayEnvSetter.cs": "b196e850d696dca8857d8deb11f2c658174d0d9d32e741cc722bfcbf6b87b669",
+    ".tools/source-packages/current/official-code/client-source/StoryPlayEnvBase.cs": "eac4f081361921829e174c357108398b1cd112d6d3c34a68b90034b44b1c2db2",
+    ".tools/source-packages/current/official-code/client-source/StoryPlayEnvStoryCameraParam.cs": "48e67622f06a4a686e982a77224a596ebd16502b1bc5ff1ea38b44c99d341a89",
+    ".tools/source-packages/current/official-code/client-source/StoryPlayEnvStoryCamera.cs": "d6cb3575ff26f616480f0b6fdadd9e45b5d5c0c04ec61a3a810bd84caf95a3d8",
+    ".tools/source-packages/current/official-code/client-source/StoryPlayEnvClickBlock.cs": "ce81121a58301a0b5ce957cf9df7f0dc76f1bbee9655a64cdb626822afebf64e",
+    ".tools/source-packages/current/official-code/client-source/CameraDragNode.cs": "bb1f73c79a0cbab9e0c06563b78a47bc903a5fb8f640692ebb85f4d9f26c4f75",
+    ".tools/source-packages/current/official-code/client-source/EnterStoryWorldCameraNode.cs": "3a683ee66a7b0abc4608ea9b5b14ae2ce51a66c15934c366804495c6ebd32581",
+    ".tools/source-packages/current/official-code/client-source/ExitStoryWorldCameraNode.cs": "661c79344f39ef6f45ae61618d94325dda8d4cf620f01cf640a3c32d3aed11d5",
+    ".tools/source-packages/current/official-code/client-source/StartStoryNode.cs": "ead294ad76e3e65d0c0df98c1d80ba39888e0875edba4c21bde43a60a369afcf",
+    ".tools/source-packages/current/official-code/client-source/WorldCameraNode.cs": "36b596da324ddfaa38467f9023b21f120984bcbdb2fa8d5088f7857d7ce0f53f",
+    ".tools/source-packages/current/official-code/client-source/CameraMoveAndUnlockAreaNode.cs": "704d9dcb0187181fc4466b1a2600695ac8c3513f0e361f19cd9f092537ef35be",
+    ".tools/source-packages/current/official-code/client-source/StoryUtils.cs": "5e1c8678cb3b6cc4103dd0809e66e66a5c489e1e5e8903f2e14d3300a7ea62eb",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/official-code/common-source/Common/GridGroundComponent.cs": "a8e44045530a11a6ede8b42e8eb70657faa5fb608ddef66cb685506601580af8",
+    ".tools/source-packages/current/official-code/common-source/MapUtils.cs": "6838c68b870226dd8140fa0b2ffca766d3a3aaaf1911f58f1ffd00cd73774f48",
+    ".tools/source-packages/current/official-code/common-source/Common/AreaAgentComponent.cs": "461a9955a4360eb38aa55e4b031d203b7a79ca91196b2f7294218109ef3cd9b5",
+    ".tools/source-packages/current/official-code/common-source/Common/AreaAgentComponentInfo.cs": "f2f382f66458ba8f658f8a1d2b874befdab3ef26f026b22e6e7312ac90a7b473",
+    ".tools/source-packages/current/official-code/common-source/Common/Pos2d.cs": "758ca83bbeb038896bb0307d65f81caabbb772338d322a54b82423303d7b6716",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/IWindowManagerExtensions.cs": "869f825d434e325e7c17b873c02eaaab663772f2b3a08ecc1b34f4fc208834de",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    ".tools/source-packages/current/official-code/managed/decoded/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09",
+    "scripts/prepare_unity_map13_camera_controllers.py": "147907977bbd388cb5a4a9cf1151b22076534c177463ac37905a43b0c050161a",
+    "scripts/official_source.py": "4a717ec4d7a868ed9525f078f70dec1b7bdee700f1fd43361cf6d8347b419e53",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/prepare_story_camera_environment.py": "c7338e81db167b261315231828f3cb269adbf2cc6eadb7f4c9ce8aeed78e75c8",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/StoryCameraEnvironmentBindings.cs": "ff93da4fb84b9a8f1cd928c383e49d52b7bc5b94d035f58681471d92c9138937",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/Zjcs.Official.World.NativeCamera.asmdef": "b4d80da5ebe9614128c42fcf6f6e424af535121eaa7225f5ac3fa15d26016a47",
+    "unity/Assets/Official/World/Map/14/SharedRuntime/Console.bytes": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "assets/reference/official-map/current-shared-map-resources-source-manifest.json": "e48d84c0464be9971a2bab086a2693388528c8c874285769748ac4216953367e",
+    "scripts/inspect_world_camera_subject_methods.ps1": "95b8b6ab4fc1342454a81b7f3e1f90f965f93bc91a275e19082503f96ff5f831",
+    "unity/Assets/Game/Runtime/Offline/World/NativeCamera/OfflineWorldCameraSession.cs": "197eda0faaa019fed3a169f14745974ab267f6cf6d9113897277f553813ad51d",
+    "unity/Assets/Game/Runtime/Offline/World/NativeCamera/OfflineWorldCameraRig.cs": "19b42351ac664851cb185b8f524cb7a67cf7cbd00ed6339e410d7e825aac54da",
+    "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.StoryAdapter.cs": "793f5694e3e16bd7a198683c0cac1342d912fb6b2c91f4e14ffee7c5276d0c9a",
+    "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.NativeCamera.cs": "ec6e85584d1b49f5484428d7d095b4749896f943ae18661cfa867a2f67d86108",
+    "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.StoryCameraUnlock.cs": "b1771b6858b515ccbd071ec2df33fada862437b7bcb5f2d09061b11099591e5d",
+    "unity/Assets/Game/Runtime/Presentation/World/Mainline/StoryWorldCameraMotion.cs": "ee69cb7c4b5cd9541c2847b5dec77ed014249a2638bfcf25a7de6b3195de6a29"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/IStoryPlayEnv.cs": "e6a9514a0bd41b2ebc72841d23838a9ef8ea8e311484a9f964d62bce7c8a643a",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/IStoryPlayEnv.cs.meta": "b107fcacc915d37b938ef2d50740304671b040652430dbd8953fa3728fad4349",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/IStoryPlayEnvSetter.cs": "c19eba817d06c81fe4f8bdad9d516abbd2bcb3d763ca0be1185ebce848c74126",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/IStoryPlayEnvSetter.cs.meta": "78079cdbcb7698ca9de62a8daf1521de25fdd3f54ef47ac3947715b59662b464",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/StoryPlayEnvSetter.cs": "cb7a6eb0df43520e27622635ad5be307194095b3a8f66460d700f595df01dd4a",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/StoryPlayEnvSetter.cs.meta": "5017ba69124c7a3692bba0941a0e56f06dc2f1b8b3257047312e0232fdff57b4",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/StoryPlayEnvBase.cs": "d557724f739469bae3544bc82e4f48ac4522ff5d661660ed59937b525df37813",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/StoryPlayEnvBase.cs.meta": "429e91ca274b957a0d9bda9c3f85b70a8d558d6e2dd73332a5f58253880fdace",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/StoryPlayEnvStoryCameraParam.cs": "6d76497107e6cf354a1c9f186acb591af29e0aeb2f2df1cedc601bd38ce1f36b",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/StoryPlayEnvStoryCameraParam.cs.meta": "06602674b702a1e32d24eef8f099704e901257ae64bf74804eb5e9e3e13db668",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/StoryPlayEnvStoryCamera.cs": "14b1ef4a965d94d3d02e1fe95ae3cf3d31d4579abb5c1517458362da006b4893",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/StoryPlayEnvStoryCamera.cs.meta": "100bcef9b4a1befd0fca8d678a5f98461da4a8addaa9df152a965afaef9aa81b",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/StoryPlayEnvClickBlock.cs": "e0a0d628eb0091a72c319fd396e78f394f562eca5546822b0ca1b6d0510f17f0",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/StoryPlayEnvClickBlock.cs.meta": "ec3dbee5b9fbad046b5aa101d6602683416373b758275817f875a09f166d1b66"
+  },
+  "sharedAreaMethods": [
+    {
+      "signature": "System.Int32 Common.AreaAgentComponent::GridToArea(Common.Pos2d)",
+      "sha256": "6a54c4f73398e704afba33d85494a147d0c90217108cd80f4fb9a678aea93163"
+    },
+    {
+      "signature": "System.Int32 Common.AreaAgentComponentInfo::GridToArea(Common.Pos2d)",
+      "sha256": "b0e4a8a3577d618726445dd2bcd60d1fa5984310018d764fac85536b86018394"
+    },
+    {
+      "signature": "Common.AreaInfo Common.AreaAgentComponentInfo::GetAreaInfo(System.Int32)",
+      "sha256": "b01a6956abd370c4b31ca0dc6454a7bfec75db56e0b62a1a3aec8ab3108d2dcd"
+    },
+    {
+      "signature": "System.Int32 Common.Pos2d::Distance(Common.Pos2d,Common.Pos2d)",
+      "sha256": "eea03cc266aa3e06744e98a228a493250e7f63279fe4a9ff22b62d49fa561846"
+    },
+    {
+      "signature": "System.Int32 Common.Pos2d::Magnitude()",
+      "sha256": "c2e1a818f2e10343336453d04219849a929f00e5661c28ebec3302e8d6a5d8ae"
+    },
+    {
+      "signature": "Common.Pos2d Common.Pos2d::op_Subtraction(Common.Pos2d,Common.Pos2d)",
+      "sha256": "ff1575eb944b7f4b2f36c39dc0c9da944471fb8fb5693450e4d564b5c5169bac"
+    }
+  ],
+  "scope": "Original environment parameters, generic setters, camera reference/force/reset decisions and GameObject input-layer blocking. Logging and dependency injection have local bindings. Current island camera-unlock node uses the original motion, wait, area query and cloud-reveal order with its null shape provider. Shared area methods match current resolved IL. Durable visibility uses the existing local map save in place of the server update. Other story environments and environment-manager ordering remain separate migration work."
+}

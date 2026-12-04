@@ -6,18 +6,18 @@ using UnityEngine;
 
 namespace Zjcs.Presentation.World
 {
-    // WorldCameraNode and StoryUtils.MoveEvaluate from the pinned client.
+    // WorldCameraNode / CameraMoveAndUnlockAreaNode and StoryUtils.MoveEvaluate.
     internal sealed class StoryWorldCameraMotion
     {
         private readonly AnimationCurve xCurve, yCurve, sizeCurve;
         private readonly Vector3 start, target;
         private readonly float startSize, targetSize;
-        private readonly bool move, absolute;
+        private readonly bool move, absolute, scale;
         public readonly float Duration;
         public readonly Vector2 TargetGrid;
 
         public StoryWorldCameraMotion(string sourceJson, Vector3 start, float startSize,
-            float defaultSize, Func<Vector2, Vector3> resolveTarget)
+            float defaultSize, Func<Vector2, Vector3> resolveTarget, bool unlockArea = false)
         {
             var data = JObject.Parse(sourceJson);
             xCurve = Curve(data["MoveXCurve"]); yCurve = Curve(data["MoveYCurve"]);
@@ -25,11 +25,14 @@ namespace Zjcs.Presentation.World
             Duration = (float)data["Duration"];
             TargetGrid = new Vector2((float)data["MoveToTargetPos"]["x"], (float)data["MoveToTargetPos"]["y"]);
             bool needMove = xCurve.length != 0 && yCurve.length != 0;
-            move = needMove && (int)data["IsMoveCamera"] != 0;
+            bool isMoveCamera = data["IsMoveCamera"].Type == JTokenType.Boolean
+                ? (bool)data["IsMoveCamera"] : (int)data["IsMoveCamera"] != 0;
+            move = needMove && isMoveCamera;
+            scale = sizeCurve.length != 0 && (!unlockArea || isMoveCamera);
             this.start = start; this.startSize = startSize;
             target = needMove ? resolveTarget(TargetGrid) : start;
             float offset = (float)data["ViewSizeOffset"];
-            targetSize = offset > 0 ? offset : defaultSize;
+            targetSize = unlockArea || offset > 0 ? offset : defaultSize;
             absolute = (int)data["ViewSizeOffsetType"] == 1;
         }
 
@@ -43,7 +46,7 @@ namespace Zjcs.Presentation.World
                     ? Quaternion.FromToRotation(Vector3.up, displacement) : Quaternion.identity;
                 position(start + rotation * new Vector3(x, y, 0) * displacement.magnitude);
             }
-            if (sizeCurve.length != 0)
+            if (scale)
             {
                 float value = sizeCurve.Evaluate(ratio);
                 float offset = absolute ? (targetSize - startSize) * value / sizeCurve.Evaluate(1)

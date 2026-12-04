@@ -20,7 +20,11 @@
 
 实体点击按[当前实体点击节点来源](../../assets/reference/official-map/story-entity-click-source-manifest.json)聚焦实际显示对象，以原始网格占地和节点偏移／缩放打开原生遮罩，等待导航的实体点击成功通知。需要检查交互范围时调用引导目标的原始关卡组件；仅走入范围不会继续剧情。原始回调不校验通知中的被点击实体身份；成功后转为不可见遮罩，结束或取消释放监听和临时对象。
 
-镜头目标计算按[当前镜头节点来源](../../assets/reference/official-map/story-world-camera-motion-source-manifest.json)保留原始曲线键、切线、权重、沿移动方向旋转的路径和绝对／相对视野公式。原生预制体、控制器和 Cinemachine 复用[共用镜头模块](world-map.md)。初始岛正式入口与剧情整图尚未接入完整控制链，现有平滑适配不作为官方镜头还原结论。
+镜头目标计算按[当前镜头节点来源](../../assets/reference/official-map/story-world-camera-motion-source-manifest.json)保留原始曲线键、切线、权重、沿移动方向旋转的路径和绝对／相对视野公式。原生预制体、控制器和 Cinemachine 复用[共用镜头模块](world-map.md)。正式入口挂载完整镜头，等待同一地图的原始玩家与显示对象就绪后启动剧情，离场释放本次镜头并恢复入口原相机与监听器。剧情整图及原生界面的完整迁移仍未完成。
+
+剧情镜头按[当前环境来源](../../assets/reference/official-map/story-camera-environment-source-manifest.json)保留节点引用、强制进入／退出和重置规则；输入阻断仅释放本次持有的请求。救小鸡的镜头揭雾节点保留目标格截断、曲线、等待与云层揭开顺序，解锁结果进入共用格子可见性存档。其他剧情环境与完整调度顺序仍待迁移。
+
+人物视图复用正式地图的挂载模块，其模型偏移、缩放和原生排序按[当前人物挂载来源](../../assets/reference/official-map/current-opening-island-player-view-source-manifest.json)与当前 3001 预制体核对；其他外观与视图组件继续维护各自来源。
 
 ## 自定义实现
 

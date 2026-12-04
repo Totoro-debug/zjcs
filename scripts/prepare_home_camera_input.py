@@ -21,7 +21,8 @@ NAMES = ('IInputOperation', 'InputOperationBase', 'IgnoreUIInputOperationBase',
          'OnGlobalZoomBeginResult', 'InputOperationCallbackInfo', 'InputOperationLayer',
          'GlobalZoomEndOperation', 'OnGlobalZoomEndResult', 'GameObjectInputOperationBase',
          'GameObjectDragBeginOperation', 'GameObjectDragEndOperation',
-         'GameObjectZoomBeginOperation', 'GameObjectZoomOperation', 'GameObjectZoomEndOperation')
+         'GameObjectZoomBeginOperation', 'GameObjectZoomOperation', 'GameObjectZoomEndOperation',
+         'GlobalClickOperation', 'OnGlobalClickResult', 'IgnoreUIClickOperation', 'OnIgnoreUIClickResult')
 
 SHARED_RESULTS = ('OnGlobalZoomResult', 'OnGlobalDragResult', 'OnGlobalDragEndResult',
                   'OnIgnoreUIDragBeginResult', 'OnIgnoreUIZoomBeginResult', 'IInputOperationResult',
@@ -73,6 +74,7 @@ def main():
         if name == 'IgnoreUIInputOperationBase':
             raw = raw.replace('private IEventSystemManager EventSystemManager', 'public IEventSystemManager EventSystemManager')
         raw = raw.replace('Input.GetMouseButtonDown(', 'CameraPointerInput.GetMouseButtonDown(')
+        raw = raw.replace('Input.GetMouseButtonUp(', 'CameraPointerInput.GetMouseButtonUp(')
         raw = raw.replace('Input.GetMouseButton(', 'CameraPointerInput.GetMouseButton(')
         raw = raw.replace('Input.mousePosition', 'CameraPointerInput.MousePosition')
         raw = raw.replace('Input.touchCount', 'CameraPointerInput.TouchCount')
@@ -90,11 +92,13 @@ namespace Zjcs.Official.HomeCamera
     public static class CameraPointerInput
     {
         public static Func<int, bool> MouseButtonDown = Input.GetMouseButtonDown;
+        public static Func<int, bool> MouseButtonUp = Input.GetMouseButtonUp;
         public static Func<int, bool> MouseButton = Input.GetMouseButton;
         public static Func<Vector3> Position = () => Input.mousePosition;
         public static Func<int> Touches = () => Input.touchCount;
         public static Func<int, Touch> Touch = Input.GetTouch;
         public static bool GetMouseButtonDown(int button) => MouseButtonDown(button);
+        public static bool GetMouseButtonUp(int button) => MouseButtonUp(button);
         public static bool GetMouseButton(int button) => MouseButton(button);
         public static Vector3 MousePosition => Position();
         public static int TouchCount => Touches();
@@ -165,7 +169,7 @@ namespace Zjcs.Official.HomeCamera
         references=['Zjcs.Official.HomeCamera', 'UnityEngine.UI'], autoReferenced=True), indent=2) + '\n',
         'AssemblyDefinitionImporter')
     proof = dict(manifest=SOURCE.version, inputs=inputs, outputs=outputs,
-        scope='Current original pointer/drag/zoom operations and dispatcher with shared native camera results; formal home host binding remains pending.')
+        scope='Current original pointer/click/drag/zoom operations and dispatcher with shared native camera results; complete home host binding remains pending.')
     (work / 'home-camera-input-source-manifest.json').write_text(
         json.dumps(proof, ensure_ascii=False, indent=2) + '\n', 'utf8', newline='\n')
     print('Staged original camera input operations:', len(outputs) // 2, flush=True)

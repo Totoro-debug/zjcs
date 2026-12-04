@@ -76,7 +76,8 @@ namespace Zjcs.Presentation.World
             storyCameraTarget = display.transform.position + new Vector3(0, 0, -20);
             storyCameraSizeTarget = worldCamera != null ? worldCamera.orthographicSize : DefaultWorldCameraSize();
             storyCameraActive = true;
-            if (worldCamera != null) worldCamera.transform.position = storyCameraTarget;
+            if (nativeWorldCamera != null) nativeWorldCamera.CameraControlBrain.SetViewPos(display.transform.position);
+            else if (worldCamera != null) worldCamera.transform.position = storyCameraTarget;
             var anchor = new GameObject("ClickMapEntityNode");
             anchor.transform.SetParent(mapRoot, false);
             anchor.transform.localPosition = (Vector3)gridToPos.Invoke(ground, new[] { Read(grid, "Pos") });

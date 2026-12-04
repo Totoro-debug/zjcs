@@ -12,8 +12,8 @@ public static class StoryWorldCameraMotionValidation
     static void Require(bool condition, string message) { if (!condition) throw new InvalidOperationException(message); }
     static void Near(float actual, float expected, string message) => Require(Mathf.Abs(actual - expected) < .0001f, message + ": " + actual + " != " + expected);
     static void Near(Vector3 actual, Vector3 expected, string message) => Require(Vector3.Distance(actual, expected) < .0001f, message);
-    static object Create(JObject node, Func<Vector2, Vector3> target = null) => Activator.CreateInstance(MotionType,
-        node.ToString(), new Vector3(2, 3, -20), 10f, 7.5f, target ?? (_ => new Vector3(5, 7, 999)));
+    static object Create(JObject node, Func<Vector2, Vector3> target = null, bool unlockArea = false) => Activator.CreateInstance(MotionType,
+        node.ToString(), new Vector3(2, 3, -20), 10f, 7.5f, target ?? (_ => new Vector3(5, 7, 999)), unlockArea);
     static void Apply(object motion, float ratio, Action<Vector3> position, Action<float> size) =>
         MotionType.GetMethod("Apply").Invoke(motion, new object[] { ratio, position, size });
     static JObject Curve(float end) => JObject.Parse("{\"m_PreInfinity\":2,\"m_PostInfinity\":2,\"m_Curve\":[{\"time\":0,\"value\":0,\"inSlope\":0,\"outSlope\":0,\"weightedMode\":0,\"inWeight\":0,\"outWeight\":0},{\"time\":1,\"value\":" + end.ToString(System.Globalization.CultureInfo.InvariantCulture) + ",\"inSlope\":0,\"outSlope\":0,\"weightedMode\":0,\"inWeight\":0,\"outWeight\":0}]}");
@@ -73,6 +73,21 @@ public static class StoryWorldCameraMotionValidation
             first["ViewSizeOffsetCurve"]["m_Curve"] = new JArray();
             bool scaled = false; Apply(Create(first), 1, _ => { }, _ => scaled = true);
             Require(!scaled, "An empty size curve leaves the controller size unchanged");
+
+            var unlock = (JObject)graphs["SavingChick"]["nodes"]["53"].DeepClone();
+            Apply(Create(unlock, unlockArea: true), 1, p => point = p, size => viewSize = size);
+            Near(point, new Vector3(5, 7, -20), "The original rescue unlock camera completes its path");
+            Near(viewSize, 7, "Rescue unlock uses its authored absolute lens");
+            unlock["ViewSizeOffset"] = -1;
+            Apply(Create(unlock, unlockArea: true), 1, _ => { }, size => viewSize = size);
+            Near(viewSize, -1, "Unlock nodes preserve nonpositive offsets rather than using the ordinary camera default");
+            unlock["ViewSizeOffsetType"] = 0;
+            Apply(Create(unlock, unlockArea: true), 1, _ => { }, size => viewSize = size);
+            Near(viewSize, 9, "Unlock relative offsets retain their original sign");
+            unlock["IsMoveCamera"] = false;
+            moved = scaled = false;
+            Apply(Create(unlock, unlockArea: true), 1, _ => moved = true, _ => scaled = true);
+            Require(!moved && !scaled, "Unlock IsMoveCamera disables both position and lens");
             Debug.Log("STORY_WORLD_CAMERA_MOTION_PASSED"); EditorApplication.Exit(0);
         }
         catch (Exception error) { Debug.LogException(error); EditorApplication.Exit(1); }

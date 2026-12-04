@@ -198,8 +198,82 @@ public static class CurrentWorldCameraValidation
             subjects.OnWorldCameraModeChange += _ => notifications++;
             subjects.Dispose(); player.Set(Native.WorldCameraMode.Ahead);
             Require(notifications == 0, "Disposed subjects unsubscribe from the actual original player's mode event");
+            var sessionChecks = CheckSession(world, originalPlayer, character.GameObject, input, bloom, events, nodes, origin);
+            while (sessionChecks.MoveNext()) yield return sessionChecks.Current;
             output.Release(); Destroy(output); Destroy(pixels); Destroy(terrain.gameObject); Destroy(host);
             AkSoundEngine.Term();
+        }
+
+        IEnumerator CheckSession(MainlineSharedWorld world, object player, GameObject display, Pointer input,
+            Home.IBloomIntensityService bloom, Events events, StoryNodeRegisterMgr nodes, Vector3 origin)
+        {
+            var previousObject = new GameObject("Borrowed entry output", typeof(Camera), typeof(CinemachineBrain), typeof(AudioListener));
+            var previous = previousObject.GetComponent<Camera>(); previous.tag = "MainCamera";
+            previous.transform.position = new Vector3(12, 34, -56); previous.orthographicSize = 13;
+            var oldListener = previousObject.AddComponent<AkAudioListener>();
+            var scope = new OfflineWorldCameraSession(new WorldCameraRigBindings {
+                Parent = display.transform.parent, MapRoot = display.transform.parent.gameObject,
+                GridOrigin = origin, GridSize = new Vector2Int(60, 60), StoryNodes = nodes,
+                PrepareInstantly = _ => Task.CompletedTask, Bloom = bloom, Performance = events,
+                Windows = events, Scenes = events, Input = input.Module,
+                PointerPosition = () => Home.CameraPointerInput.MousePosition, TouchCount = () => Home.CameraPointerInput.TouchCount
+            }, previous);
+            yield return null; yield return null;
+            Require(!scope.IsReady && scope.CameraControlBrain != null,
+                "Mounted production camera waits for the asynchronous original subjects");
+            Require(!previous.enabled && !previous.GetComponent<CinemachineBrain>().enabled && !oldListener.enabled,
+                "The camera session takes over the previous output and native listener");
+            scope.BindSubjects(world.Assemblies, player, world.ClientCharacter, display);
+            Require(scope.IsReady && scope.CameraControlBrain.CameraController is Native.WorldCameraLookAheadController,
+                "Production session initializes from the real original player's mode");
+            var environment = scope.StoryCamera;
+            environment.Apply(new Native.StoryPlayEnvStoryCameraParam { IsEnter = true, IsForce = true });
+            Require(scope.CameraControlBrain.CameraController is Native.CameraStoryController,
+                "Original force entry selects story camera");
+            Near(environment.EnterStoryCameraViewSize, scope.CameraControlBrain.GetViewSize(), "Environment records the actual entering lens");
+            environment.Apply(new Native.StoryPlayEnvStoryCameraParam { IsForce = true, IsEnter = false });
+            Require(scope.CameraControlBrain.CameraController is Native.WorldCameraLookAheadController,
+                "Original force exit restores the previous camera controller");
+            environment.Apply(new Native.StoryPlayEnvStoryCameraParam { NodeId = -1, IsEnter = true });
+            environment.Apply(new Native.StoryPlayEnvStoryCameraParam { NodeId = -1, IsEnter = false });
+            Require(scope.CameraControlBrain.CameraController is Native.CameraStoryController,
+                "Removing the original drag reference retains the source's default story mode");
+            environment.Reset();
+            Require(scope.CameraControlBrain.CameraController is Native.WorldCameraLookAheadController,
+                "Environment reset restores the original world mode");
+            scope.SetBattlePresentation(true, true);
+            Require(!scope.Rig.Camera.enabled && !scope.Rig.Brain.enabled
+                && !scope.Rig.Camera.GetComponent<CinemachineBrain>().enabled
+                && scope.Rig.Root.GetComponentsInChildren<AkAudioListener>(true).All(listener => !listener.enabled),
+                "A battle with its own output suspends the world render, controller and native listener");
+            scope.SetBattlePresentation(true, false);
+            Vector3 borrowedView = new Vector3(9, 8, -20);
+            scope.Rig.Camera.transform.position = borrowedView;
+            yield return null; yield return null;
+            Require(scope.Rig.Camera.enabled && !scope.Rig.Camera.GetComponent<CinemachineBrain>().enabled
+                && scope.Rig.Camera.transform.position == borrowedView,
+                "A battle borrowing the world output retains its actual view across rendered frames");
+            scope.SetBattlePresentation(false, false);
+            Require(scope.Rig.Camera.enabled && scope.Rig.Brain.enabled
+                && scope.Rig.Camera.GetComponent<CinemachineBrain>().enabled
+                && scope.Rig.Root.GetComponentsInChildren<AkAudioListener>(true).All(listener => listener.enabled),
+                "Battle return restores the world presentation");
+            var blocker = new Native.StoryPlayEnvClickBlock { InputOperationModule = input.Module };
+            long other = input.Module.Block(Home.InputOperationLayer.GameObjectInput);
+            blocker.Apply(true); blocker.Apply(true);
+            Require(blocker.InputBlockRequestDict.Count == 1, "Repeated original click block owns one input-layer request");
+            blocker.Reset();
+            var requests = (System.Collections.IDictionary)input.Module.GetType().GetField("mBlockSignatures",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).GetValue(input.Module);
+            var remaining = (System.Collections.Generic.HashSet<long>)requests[Home.InputOperationLayer.GameObjectInput.GetHashCode()];
+            Require(remaining.SetEquals(new[] { other }), "Story cleanup preserves other owners' input blocks");
+            input.Module.Unblock(other);
+            scope.Dispose(); yield return null; yield return null;
+            Require(previous.enabled && previous.GetComponent<CinemachineBrain>().enabled && oldListener.enabled,
+                "Leaving the production session restores the borrowed output and native listener");
+            Require(previous.transform.position == new Vector3(12, 34, -56) && previous.orthographicSize == 13,
+                "The borrowed entry camera's view is preserved");
+            Destroy(previousObject); yield return null;
         }
 
         IEnumerator CheckInput(OfflineWorldCameraRig rig, Pointer input, Player player)

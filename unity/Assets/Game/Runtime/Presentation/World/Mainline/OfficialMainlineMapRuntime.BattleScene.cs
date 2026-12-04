@@ -14,9 +14,12 @@ namespace Zjcs.Presentation.World
         private void SuspendWorldForBattle()
         {
             if (battleHiddenWorldObjects.Count > 0) return;
+            nativeWorldCameraEvents?.EnterBattle();
+            nativeWorldCamera?.SetBattlePresentation(true, battleController != null && battleController.OwnsPresentationCamera);
             foreach (Transform child in mapRoot)
             {
                 if (child == battleRoot) continue;
+                if (nativeWorldCamera != null && child == nativeWorldCamera.Rig.Root.transform) continue;
                 battleHiddenWorldObjects.Add(child.gameObject, child.gameObject.activeSelf);
                 child.gameObject.SetActive(false);
             }
@@ -54,6 +57,7 @@ namespace Zjcs.Presentation.World
                 worldCamera.transform.position = avatar.transform.position + new Vector3(0f, 0f, -20f);
             }
             battleOwnsCamera = false;
+            nativeWorldCamera?.SetBattlePresentation(false, false);
         }
     }
 }

@@ -1,0 +1,83 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    "unity/Assets/Game/Resources/Map13/BaseGround/player-view.json": "b53c145213a5d395acdaa727c760351d10168013c50eba5495d561dec9317412",
+    "scripts/verify_current_opening_island_player_view.py": "e678fc84524747de8bd0135328663c2854248badbc0018d5923cf244af993ddc",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/official_source.py": "4a717ec4d7a868ed9525f078f70dec1b7bdee700f1fd43361cf6d8347b419e53",
+    "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.PlayerView.cs": "187154b47689522cc69d5dda3cfbee6b7959461dc64b2abf0a75c0e0b75c4f28",
+    "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapProfile.cs": "81269463c9f1dc2903d817334c9552591d04341d87a4ef7966831c833767d32a"
+  },
+  "objects": {
+    "player": {
+      "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldmapcharacter.bundle",
+      "bundle_hash": "485234b1f19a6fe3648c589a62b8b130",
+      "path_id": "-8969246423738281339",
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/485234b1f19a6fe3648c589a62b8b130.bundle",
+      "manifest": "911_156995",
+      "bundle_size": 2558952,
+      "bundle_sha256": "9417b6f902993f6405e814618119dbf56897c688e113b2560bee86ee66fc7de7",
+      "object_sha256": "5f15324762e000aa3cedcfd285029aaf463cdc43f9217489d2b89f82ebfada0f"
+    },
+    "model": {
+      "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldmapcharacter.bundle",
+      "bundle_hash": "485234b1f19a6fe3648c589a62b8b130",
+      "path_id": "-4637137656642923899",
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/485234b1f19a6fe3648c589a62b8b130.bundle",
+      "manifest": "911_156995",
+      "bundle_size": 2558952,
+      "bundle_sha256": "9417b6f902993f6405e814618119dbf56897c688e113b2560bee86ee66fc7de7",
+      "object_sha256": "65798355af643eb39fd15ef29cc6fec067446bf7b50ddc7a0534c20544a0462f"
+    },
+    "transform": {
+      "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldmapcharacter.bundle",
+      "bundle_hash": "485234b1f19a6fe3648c589a62b8b130",
+      "path_id": "-9107663262609698171",
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/485234b1f19a6fe3648c589a62b8b130.bundle",
+      "manifest": "911_156995",
+      "bundle_size": 2558952,
+      "bundle_sha256": "9417b6f902993f6405e814618119dbf56897c688e113b2560bee86ee66fc7de7",
+      "object_sha256": "644bdf464fac13921e6732ce754a4ba2fe774c2fb50da71cefe23ddee6676a3e"
+    },
+    "offset": {
+      "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldmapcharacter.bundle",
+      "bundle_hash": "485234b1f19a6fe3648c589a62b8b130",
+      "path_id": "4657065900959601285",
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/485234b1f19a6fe3648c589a62b8b130.bundle",
+      "manifest": "911_156995",
+      "bundle_size": 2558952,
+      "bundle_sha256": "9417b6f902993f6405e814618119dbf56897c688e113b2560bee86ee66fc7de7",
+      "object_sha256": "c257c8a2c5997f75db1142689361dffb85423971277c30bcb9746e1ad7974a71"
+    },
+    "renderer": {
+      "bundle": "defaultpackage_assets_prefabs_ecentity_mapworld_worldmapcharacter.bundle",
+      "bundle_hash": "485234b1f19a6fe3648c589a62b8b130",
+      "path_id": "5660481975285584517",
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/485234b1f19a6fe3648c589a62b8b130.bundle",
+      "manifest": "911_156995",
+      "bundle_size": 2558952,
+      "bundle_sha256": "9417b6f902993f6405e814618119dbf56897c688e113b2560bee86ee66fc7de7",
+      "object_sha256": "c1c8d382d5571684e67050e4b54a314ca8b115b568d889d38d605aeb3e9065f9"
+    }
+  },
+  "fields": {
+    "modelScale": {
+      "x": 0.30000001192092896,
+      "y": 0.30000001192092896,
+      "z": 1.0
+    },
+    "modelOffset": {
+      "x": 0.0,
+      "y": -0.5,
+      "z": -0.5
+    },
+    "sortingLayerId": 1182434123,
+    "nativeSortingOrder": 0
+  },
+  "scope": "Reuse the shared formal world-player model scale, offset and native sorting after exact comparison with the current 3001 prefab. Other player appearance and view components retain their existing separate source provenance."
+}

@@ -180,7 +180,7 @@ namespace Zjcs.Presentation.World
                 navigation.RestoreSavedPosition();
                 mapLifecycle.RefreshFollowers();
                 hud.UpdateWorldLabels();
-                mapLifecycle.OnEntryReady();
+                if (mapClassId != 10) mapLifecycle.OnEntryReady();
             }
             catch
             {
@@ -264,6 +264,12 @@ namespace Zjcs.Presentation.World
         private void Update()
         {
             if (session == null || closed) return;
+            TickOpeningIslandCamera();
+            if (nativeWorldCamera != null && !nativeWorldCamera.IsReady)
+            {
+                if (KeyDownProvider?.Invoke(KeyCode.Escape) ?? Input.GetKeyDown(KeyCode.Escape)) CloseMap();
+                return;
+            }
             mapLifecycle.UpdateFollowers();
             puzzleModule?.FlushRegionProgress();
             mapLifecycle.UpdateMapState();
@@ -325,7 +331,8 @@ namespace Zjcs.Presentation.World
                 return;
             }
 
-            navigation.ProcessMapPointerPress(escapePressed || mapLifecycle.HasInteractionOverlay || mainlineAssistView != null);
+            navigation.ProcessMapPointerPress(escapePressed || mapLifecycle.HasInteractionOverlay || mainlineAssistView != null
+                || nativeStoryClickBlock?.InputBlockRequestDict.ContainsKey(Zjcs.Official.HomeCamera.InputOperationLayer.GameObjectInput) == true);
         }
 
         private void HandleMapEscape()
@@ -352,6 +359,7 @@ namespace Zjcs.Presentation.World
             RefreshPartitionAfterSave();
             if (UpdateBattleSceneCamera()) return;
             if (storyTimelineCameraActive) return;
+            if (nativeWorldCamera != null) { miniMap.UpdateMinimapMarker(); return; }
             RefreshMap11CameraResolution();
             Vector3 target = storyCameraActive
                 ? storyCameraTarget
@@ -467,6 +475,7 @@ namespace Zjcs.Presentation.World
 
         private void CreateWorldCamera()
         {
+            if (mapClassId == 10) { CreateOpeningIslandCamera(); return; }
             worldCamera = Camera.main;
             if (worldCamera == null)
             {
@@ -592,6 +601,7 @@ namespace Zjcs.Presentation.World
 
         private void DisposeRuntime()
         {
+            DisposeOpeningIslandCamera();
             nativeDialogModule?.Cancel();
             nativeDialogResume = null;
             storyModule?.Cancel();

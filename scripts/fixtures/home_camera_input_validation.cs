@@ -46,11 +46,11 @@ public static class HomeCameraInputValidation
 
 public sealed class HomeCameraInputRunner : MonoBehaviour
 {
-    private Func<int, bool> previousDown, previousHeld;
+    private Func<int, bool> previousDown, previousHeld, previousUp;
     private Func<Vector3> previousPosition;
     private Func<int> previousTouches;
     private Func<int, Touch> previousTouch;
-    private bool down, held;
+    private bool down, held, up;
     private Vector3 position;
     private Touch[] touches = Array.Empty<Touch>();
     private int errors;
@@ -64,6 +64,7 @@ public sealed class HomeCameraInputRunner : MonoBehaviour
         Application.logMessageReceived -= OnLog;
         if (previousDown == null) return;
         CameraPointerInput.MouseButtonDown = previousDown; CameraPointerInput.MouseButton = previousHeld;
+        CameraPointerInput.MouseButtonUp = previousUp;
         CameraPointerInput.Position = previousPosition; CameraPointerInput.Touches = previousTouches;
         CameraPointerInput.Touch = previousTouch;
     }
@@ -74,10 +75,12 @@ public sealed class HomeCameraInputRunner : MonoBehaviour
         Application.runInBackground = true;
         Application.logMessageReceived += OnLog;
         previousDown = CameraPointerInput.MouseButtonDown; previousHeld = CameraPointerInput.MouseButton;
+        previousUp = CameraPointerInput.MouseButtonUp;
         previousPosition = CameraPointerInput.Position; previousTouches = CameraPointerInput.Touches;
         previousTouch = CameraPointerInput.Touch;
         CameraPointerInput.MouseButtonDown = button => button == 0 && down;
         CameraPointerInput.MouseButton = button => button == 0 && held;
+        CameraPointerInput.MouseButtonUp = button => button == 0 && up;
         CameraPointerInput.Position = () => position;
         CameraPointerInput.Touches = () => touches.Length;
         CameraPointerInput.Touch = index => touches[index];
@@ -95,6 +98,21 @@ public sealed class HomeCameraInputRunner : MonoBehaviour
 
     private IEnumerator Check()
     {
+        var click = new GlobalClickOperation();
+        position = new Vector3(Screen.width * .5f, Screen.height * .5f);
+        Vector2 origin = position; down = held = true;
+        Require(!click.UpdateResult(), "Press alone does not click or start world movement");
+        down = false; position.x += 19;
+        Require(!click.UpdateResult(), "Nineteen pixels keep the original click pending");
+        held = false; up = true;
+        Require(click.UpdateResult() && click.Result.ScreenPos == origin, "Release clicks the original press position");
+        up = false; down = held = true; position = origin;
+        Require(!click.UpdateResult(), "Second press arms the original click recognizer");
+        down = false; position.x += 20;
+        Require(!click.UpdateResult(), "Twenty pixels cancel a click before the drag can move the player");
+        up = true; held = false;
+        Require(!click.UpdateResult(), "Releasing a drag does not produce a world click");
+        up = false;
         var system = new GameObject("Original input event system", typeof(EventSystem), typeof(StandaloneInputModule));
         var canvas = new GameObject("Raycast coverage", typeof(RectTransform), typeof(Canvas), typeof(GraphicRaycaster));
         canvas.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
@@ -108,6 +126,12 @@ public sealed class HomeCameraInputRunner : MonoBehaviour
             if (raycaster != testRaycaster) raycaster.enabled = false;
         Canvas.ForceUpdateCanvases();
         var events = new CameraEventSystemProbe();
+        var coveredClick = new IgnoreUIClickOperation { EventSystemManager = events };
+        position = new Vector3(Screen.width * .5f, Screen.height * .5f); down = held = true;
+        Require(!coveredClick.UpdateResult(), "A covered press records the original UI coverage");
+        cover.SetActive(false); Canvas.ForceUpdateCanvases(); down = held = false; up = true;
+        Require(!coveredClick.UpdateResult(), "Closing UI during release cannot leak its press into world movement");
+        up = false; cover.SetActive(true); Canvas.ForceUpdateCanvases();
         var ignored = new IgnoreUIDragBeginOperation { EventSystemManager = events };
         var drag = new GlobalDragOperation();
         var end = new GlobalDragEndOperation();

@@ -28,6 +28,7 @@ namespace Zjcs.Offline.World.NativeCamera
         public HomeCamera.IInputOperationModule Input;
         public Func<Vector3> PointerPosition;
         public Func<int> TouchCount;
+        public Action<Camera> ConfigureOutput;
     }
 
     // Owns the complete recovered shared prefab. Services are injected while
@@ -65,6 +66,7 @@ namespace Zjcs.Offline.World.NativeCamera
                 Root = Object.Instantiate(assets.Prefab, staging.transform, false); Root.SetActive(false);
                 Brain = Root.GetComponentsInChildren<CameraControlBrain>(true).Single();
                 Camera = Root.GetComponentsInChildren<Camera>(true).Single();
+                bindings.ConfigureOutput?.Invoke(Camera);
                 Brain.MonoProxy.CinemachineBrain = Camera.GetComponent<CinemachineBrain>();
                 Services.Inject(Brain);
                 foreach (var drag in Root.GetComponentsInChildren<DragControllerBase>(true)) Services.Inject(drag);

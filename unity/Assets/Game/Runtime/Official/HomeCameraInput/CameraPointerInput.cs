@@ -8,11 +8,13 @@ namespace Zjcs.Official.HomeCamera
     public static class CameraPointerInput
     {
         public static Func<int, bool> MouseButtonDown = Input.GetMouseButtonDown;
+        public static Func<int, bool> MouseButtonUp = Input.GetMouseButtonUp;
         public static Func<int, bool> MouseButton = Input.GetMouseButton;
         public static Func<Vector3> Position = () => Input.mousePosition;
         public static Func<int> Touches = () => Input.touchCount;
         public static Func<int, Touch> Touch = Input.GetTouch;
         public static bool GetMouseButtonDown(int button) => MouseButtonDown(button);
+        public static bool GetMouseButtonUp(int button) => MouseButtonUp(button);
         public static bool GetMouseButton(int button) => MouseButton(button);
         public static Vector3 MousePosition => Position();
         public static int TouchCount => Touches();

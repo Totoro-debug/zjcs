@@ -15,6 +15,7 @@ namespace Zjcs.Official.WorldUI
         public string WindowName { get; set; }
         public AnimationClip mShowClip, mHideClip, mLoopClip;
         public event Action<WorldPopupWindow> OnShowing, OnHiding, OnShow, OnHide;
+        public static event Action<WorldPopupWindow> DisplayStateChanged;
         public WorldGAction OnCanvasSortingOrderChanged = new WorldGAction();
         public WorldGAction OnWindowDestory = new WorldGAction();
         private Canvas mCanvas;
@@ -44,12 +45,13 @@ namespace Zjcs.Official.WorldUI
             output = AnimationPlayableOutput.Create(graph, name, GetComponent<Animator>());
         }
 
-        private void OnEnable() => graph.Play();
-        private void OnDisable() { if (graph.IsValid()) graph.Stop(); }
+        private void OnEnable() { graph.Play(); DisplayStateChanged?.Invoke(this); }
+        private void OnDisable() { if (graph.IsValid()) graph.Stop(); DisplayStateChanged?.Invoke(this); }
         private void OnDestroy()
         {
             if (graph.IsValid()) graph.Destroy();
             OnWindowDestory.SafeInvoke();
+            DisplayStateChanged?.Invoke(this);
         }
 
         public void Show()
@@ -59,7 +61,7 @@ namespace Zjcs.Official.WorldUI
             mShowStartTime = Time.time;
             State = EState.Showing;
             OnShowing?.Invoke(this);
-            transition = StartCoroutine(Transition(mShowClip, () => { State = EState.Show; OnShow?.Invoke(this); Play(mLoopClip); }, true));
+            transition = StartCoroutine(Transition(mShowClip, () => { State = EState.Show; OnShow?.Invoke(this); DisplayStateChanged?.Invoke(this); Play(mLoopClip); }, true));
             // Bind a newly created graph before its first timed frame. A cold
             // Windows UI load can consume the short show interval before that
             // first animation evaluation, leaving authored child groups hidden.
@@ -74,6 +76,7 @@ namespace Zjcs.Official.WorldUI
             State = EState.Hiding;
             if (transition != null) StopCoroutine(transition);
             OnHiding?.Invoke(this);
+            DisplayStateChanged?.Invoke(this);
             transition = StartCoroutine(Transition(mHideClip, () =>
             {
                 State = EState.Hide;

@@ -52,6 +52,10 @@ namespace Zjcs.Offline.BattleNativePlayables
                 instance.host.SetVolumes(all, music, voice, sound);
         }
 
+        // Scene prefabs (including the original world camera) register their own
+        // SDK listeners after the shared application engine has initialized.
+        public static void EnsureInitialized() => GetOrCreate();
+
         private static OfflineBattleWwiseRuntime GetOrCreate()
         {
             if (instance != null) return instance;

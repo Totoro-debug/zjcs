@@ -60,7 +60,10 @@ namespace Zjcs.Presentation.World
                 SynchronizeOriginalMapEntities();
                 mainlineSharedState.StartClient(navigation.currentGrid.X, navigation.currentGrid.Y);
                 groundLifecycle.SharedWorldReady();
+                BindOpeningIslandCamera();
+                while (nativeWorldCamera != null && !nativeWorldCamera.IsReady) yield return null;
                 fastKillRadar = new MainlineFastKillRadar(this);
+                if (mapClassId == 10) mapLifecycle.OnEntryReady();
                 completed = true;
             }
             finally

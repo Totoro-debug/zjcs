@@ -1,13 +1,21 @@
 param(
     [Parameter(Mandatory)][string]$AssemblyPath,
-    [Parameter(Mandatory)][string]$OutputPath
+    [Parameter(Mandatory)][string]$OutputPath,
+    [ValidateSet('Camera', 'Unlock')][string]$Selection = 'Camera'
 )
 $ErrorActionPreference = 'Stop'
 $repository = Split-Path $PSScriptRoot
 Add-Type -Path (Join-Path $repository '.tools/ilspycmd/tools/net10.0/any/Mono.Cecil.dll')
 $assembly = [Mono.Cecil.AssemblyDefinition]::ReadAssembly($AssemblyPath)
 try {
-    $selection = @(
+    $methods = if ($Selection -eq 'Unlock') { @(
+        @('Common.AreaAgentComponent', 'GridToArea', 1),
+        @('Common.AreaAgentComponentInfo', 'GridToArea', 1),
+        @('Common.AreaAgentComponentInfo', 'GetAreaInfo', 1),
+        @('Common.Pos2d', 'Distance', 2),
+        @('Common.Pos2d', 'Magnitude', 0),
+        @('Common.Pos2d', 'op_Subtraction', 2)
+    ) } else { @(
         @('Common.Player', 'get_WorldCameraMode', 0),
         @('Common.Player', 'ChangeWorldCameraMode', 1),
         @('Common.Player', 'add_OnWorldCameraModeChange', 1),
@@ -17,8 +25,8 @@ try {
         @('Common.ActionAgentComponentImplement', 'FindAction', 1),
         @('Common.ActionAgentComponentImplement', 'FindAction', 2),
         @('Common.EcEntityIdentifier', 'IsValid', 0)
-    )
-    $records = foreach ($row in $selection) {
+    ) }
+    $records = foreach ($row in $methods) {
         $type = $assembly.MainModule.GetType($row[0])
         $matches = @($type.Methods | Where-Object { $_.Name -eq $row[1] -and $_.Parameters.Count -eq $row[2] })
         if ($matches.Count -ne 1 -or -not $matches[0].HasBody) { throw "Original method differs: $row" }

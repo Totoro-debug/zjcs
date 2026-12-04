@@ -1,11 +1,31 @@
 """Stage the full current world-camera hierarchy in an owned isolated Unity project."""
 import argparse
+import hashlib
 import json
 import shutil
 from pathlib import Path
 from official_apk import ROOT
 from validation_assemblies import stage_runtime_modules
 from prepare_story_battle_result_validation import prepare as prepare_waits
+
+
+def stage_current_shared_resources(project):
+    receipt = ROOT / 'assets/reference/official-map/current-shared-map-resources-source-manifest.json'
+    if not receipt.exists(): return
+    proof = json.loads(receipt.read_bytes())
+    for row in (*proof['outputs'], *proof['bindings']):
+        relative = row.get('path', row.get('installed_path'))
+        if not relative.startswith(('unity/Assets/Official/World/', 'unity/Assets/Game/Resources/Map',
+                                    'unity/Assets/Game/Resources/World/')):
+            continue
+        source = ROOT / relative
+        if hashlib.sha256(source.read_bytes()).hexdigest() != row.get('sha256', row.get('installed_sha256')):
+            raise ValueError('Current shared validation resource changed: ' + relative)
+        destination = project / Path(relative).relative_to('unity')
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, destination)
+        metadata = Path(str(source) + '.meta')
+        if metadata.exists(): shutil.copy2(metadata, str(destination) + '.meta')
 
 
 def prepare(work):
@@ -17,10 +37,11 @@ def prepare(work):
     stage_runtime_modules(project, ROOT / 'unity/Assets/Game/Runtime', [
         'Zjcs.Offline.World.NativeCamera', 'Zjcs.Official.World.NativeMap13Labels',
         'AK.Wwise.Unity.API', 'AK.Wwise.Unity.MonoBehaviour', 'Zjcs.Offline.HomeCamera', 'Zjcs.Official.HomeCameraInput'])
+    stage_current_shared_resources(project)
     proof = json.loads((work / 'current-world-camera-source-manifest.json').read_bytes())
     for relative in proof['outputs']:
-        if relative.startswith('unity/Assets/Game/Runtime/Offline/World/NativeCamera/'):
-            continue  # Stage the latest offline binding from its actual assembly above.
+        if relative.startswith('unity/Assets/Game/Runtime/'):
+            continue  # Stage current code from its actual assembly closure above.
         target = project / Path(relative).relative_to('unity'); target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(work / 'world-camera-current' / relative, target)
     for relative in ('Assets/Official/Combat/NativeSound/Plugins',

@@ -13,8 +13,12 @@ namespace Zjcs.Presentation.World
     {
         private const BindingFlags Fields = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
         private readonly Transform root;
-        public StoryNodeRegisterMgr Nodes { get; } = new StoryNodeRegisterMgr();
-        public NativeStoryUiBindings(Transform root) => this.root = root ? root : throw new ArgumentNullException(nameof(root));
+        public StoryNodeRegisterMgr Nodes { get; }
+        public NativeStoryUiBindings(Transform root, StoryNodeRegisterMgr nodes = null)
+        {
+            this.root = root ? root : throw new ArgumentNullException(nameof(root));
+            Nodes = nodes ?? new StoryNodeRegisterMgr();
+        }
 
         public GameObject FindWindow(string path)
         {

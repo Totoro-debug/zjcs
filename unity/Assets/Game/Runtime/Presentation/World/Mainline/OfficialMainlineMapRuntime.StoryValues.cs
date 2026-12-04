@@ -273,7 +273,8 @@ namespace Zjcs.Presentation.World
                 case "GetPosAroundStoryObjectNode": return ResolveStoryPositionNode(node);
                 case "GetPosAroundWorldCamera":
                     StorySpatialNodeFields cameraFields = StorySpatialFields(node);
-                    Vector3 cameraPosition = storyCameraActive ? storyCameraTarget : avatar.transform.position;
+                    Vector3 cameraPosition = nativeWorldCamera != null ? nativeWorldCamera.CameraControlBrain.GetViewPos()
+                        : storyCameraActive ? storyCameraTarget : avatar.transform.position;
                     return StoryGridPosition(cameraPosition) + cameraFields.Offset;
                 case "GetNearestEntityNode":
                 case "GetEntityNode": return ResolveStoryEntityReference(story, node);

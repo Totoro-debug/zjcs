@@ -630,7 +630,8 @@ namespace Zjcs.Presentation.World
             if (targetNode.type == "GetPosAroundWorldCamera")
             {
                 StorySpatialNodeFields cameraFields = StorySpatialFields(targetNode);
-                Vector3 viewPosition = storyCameraActive ? storyCameraTarget : avatar.transform.position;
+                Vector3 viewPosition = nativeWorldCamera != null ? nativeWorldCamera.CameraControlBrain.GetViewPos()
+                    : storyCameraActive ? storyCameraTarget : avatar.transform.position;
                 return StoryGridPosition(viewPosition) + cameraFields.Offset;
             }
             if (targetNode.type == "GetPosAroundStoryObjectNode" || targetNode.type == "GetEntityPosNode")
@@ -873,6 +874,7 @@ namespace Zjcs.Presentation.World
 
         private void FinishStoryGraph(bool invokeCompletion)
         {
+            CancelNativeStoryCamera();
             storyModule?.Cancel();
             CleanStoryTimelines();
             storyMasks?.Manager.Reset();
@@ -888,7 +890,9 @@ namespace Zjcs.Presentation.World
                 SetStoryStatus(activeStoryRootKey, 0);
             SetStoryWorldUiHidden(false);
             storyCameraActive = false;
-            if (worldCamera != null) worldCamera.orthographicSize = DefaultWorldCameraSize();
+            nativeWorldCamera?.StoryCamera.Reset();
+            nativeStoryClickBlock?.Reset();
+            if (nativeWorldCamera == null && worldCamera != null) worldCamera.orthographicSize = DefaultWorldCameraSize();
             cameraVelocity = Vector3.zero;
             storyCameraVelocity = Vector3.zero;
             if (storyHiddenContextEntity != null) storyHiddenContextEntity.SetActive(true);

@@ -23,6 +23,7 @@ namespace Zjcs.Presentation.World
         }
 
         private StoryUiModule storyUi;
+        private readonly Zjcs.Official.StoryNodes.StoryNodeRegisterMgr storyUiNodes = new Zjcs.Official.StoryNodes.StoryNodeRegisterMgr();
         private NativeStoryUiBindings storyUiBindings;
         private NativeStoryMaskHost storyMasks;
 
@@ -59,7 +60,7 @@ namespace Zjcs.Presentation.World
             {
                 if (storyUi == null)
                 {
-                    storyUiBindings = new NativeStoryUiBindings(hud.ui.OverlayRoot);
+                    storyUiBindings = new NativeStoryUiBindings(hud.ui.OverlayRoot, storyUiNodes);
                     storyMasks = NativeStoryMaskHost.Create(hud.ui.OverlayRoot);
                     storyUi = new StoryUiModule(storyUiBindings.FindWindow, storyUiBindings.Nodes, storyMasks.Manager);
                 }
