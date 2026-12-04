@@ -94,6 +94,8 @@
 
 既有地块实体及其状态资源按[当前地块资源来源](../../assets/reference/battle-animation/current-grid-entity-assets-source-manifest.json)维护；当前状态的播放配置使用原生子节点中的 EC 视图，保留已有目录范围、路径、GUID 与共用播放图绑定；[原生结构记录](../../assets/reference/battle-animation/current-grid-item-source-trees-source-manifest.json)同步相同来源。跨模块引用的持续火焰图见[当前火焰图来源](../../assets/reference/battle-animation/current-status-burn-assets-source-manifest.json)。
 
+既有伙伴血条按[当前血条来源](../../assets/reference/battle-animation/current-partner-native-hp-bars-source-manifest.json)维护完整原生子树、阵营效果和父级锁定关系，保留目录中的伙伴范围。
+
 全局音乐节点和所有已选场景共用的默认监听节点按[当前监听来源](../../assets/reference/battle-animation/current-listener-nodes-source-manifest.json)绑定；保留独立／默认监听设置、相机局部位置和原有挂载关系，监听目录同步当前来源版本。
 
 一转已有状态的当前层级复用正式 EC 状态视图，保留原节点身份和已用依赖；浮空动画使用真实角色控制器，骨骼跟随特效接入角色原生骨骼。目录按条目标记已迁移视图的来源，未迁移条目继续保留原来源。[当前状态层级来源](../../assets/reference/battle-animation/current-first-promotion-status-view-hierarchies-source-manifest.json)

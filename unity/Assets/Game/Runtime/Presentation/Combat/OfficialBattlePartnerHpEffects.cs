@@ -30,7 +30,7 @@ namespace Zjcs.Presentation.Combat
             var json = Resources.Load<TextAsset>("Combat/PartnerHpBars/partner-bindings");
             if (!config || !json) throw new InvalidOperationException("Original partner HP faction resources are absent.");
             bindings = JsonUtility.FromJson<Bindings>(json.text);
-            if (bindings?.manifest != "884_156692") throw new InvalidOperationException("Partner HP resource version differs.");
+            if (bindings?.manifest != "911_156995") throw new InvalidOperationException("Partner HP resource version differs.");
             root = new GameObject("GameFactionEffectAssignerHandler").transform;
             root.SetParent(parent, false);
             pools = new GamePrefabTypeSetPools<BattleHpBloodEffect, GameObjectPool<BattleHpBloodEffect>>(root,

@@ -8,9 +8,9 @@ GameObject:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Component:
-  - component: {fileID: 4187454977326620}
-  - component: {fileID: 114091882994760266}
+  - component: {fileID: 4091882994760266}
   - component: {fileID: 114232094423628703}
+  - component: {fileID: 114592460329389196}
   m_Layer: 0
   m_Name: HpBarGame
   m_TagString: Untagged
@@ -26,7 +26,7 @@ GameObject:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Component:
-  - component: {fileID: 4592460329389196}
+  - component: {fileID: 4771092198208730}
   m_Layer: 0
   m_Name: Content
   m_TagString: Untagged
@@ -42,8 +42,8 @@ GameObject:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Component:
-  - component: {fileID: 4771092198208730}
-  - component: {fileID: 212570723408815475}
+  - component: {fileID: 4570723408815475}
+  - component: {fileID: 212011164340880974}
   m_Layer: 0
   m_Name: Bg
   m_TagString: Untagged
@@ -59,10 +59,10 @@ GameObject:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Component:
-  - component: {fileID: 4011164340880974}
-  - component: {fileID: 33056248600188076}
-  - component: {fileID: 23992816746925483}
-  - component: {fileID: 114695600491528212}
+  - component: {fileID: 4056248600188076}
+  - component: {fileID: 33992816746925483}
+  - component: {fileID: 23695600491528212}
+  - component: {fileID: 114358105479016104}
   m_Layer: 0
   m_Name: ShieldAddBar
   m_TagString: Untagged
@@ -78,10 +78,10 @@ GameObject:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Component:
-  - component: {fileID: 4358105479016104}
-  - component: {fileID: 33291632710222552}
-  - component: {fileID: 23433013960508438}
-  - component: {fileID: 114649986673806370}
+  - component: {fileID: 4291632710222552}
+  - component: {fileID: 33433013960508438}
+  - component: {fileID: 23649986673806370}
+  - component: {fileID: 114168105826085154}
   m_Layer: 0
   m_Name: HpBar
   m_TagString: Untagged
@@ -97,10 +97,10 @@ GameObject:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Component:
-  - component: {fileID: 4168105826085154}
-  - component: {fileID: 33038333544927157}
-  - component: {fileID: 23146109142143575}
-  - component: {fileID: 114168775426067361}
+  - component: {fileID: 4038333544927157}
+  - component: {fileID: 33146109142143575}
+  - component: {fileID: 23168775426067361}
+  - component: {fileID: 114896002537488308}
   m_Layer: 0
   m_Name: HpAddBar
   m_TagString: Untagged
@@ -116,10 +116,10 @@ GameObject:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Component:
-  - component: {fileID: 4896002537488308}
-  - component: {fileID: 33592664909728774}
-  - component: {fileID: 23017892387517381}
-  - component: {fileID: 114709890794832471}
+  - component: {fileID: 4592664909728774}
+  - component: {fileID: 33017892387517381}
+  - component: {fileID: 23709890794832471}
+  - component: {fileID: 114092105871539913}
   m_Layer: 0
   m_Name: HpSubBar
   m_TagString: Untagged
@@ -135,7 +135,7 @@ GameObject:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Component:
-  - component: {fileID: 4092105871539913}
+  - component: {fileID: 4708180620337799}
   m_Layer: 0
   m_Name: FillPointEffectSlot
   m_TagString: Untagged
@@ -151,7 +151,7 @@ GameObject:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Component:
-  - component: {fileID: 4708180620337799}
+  - component: {fileID: 4589652054545887}
   m_Layer: 0
   m_Name: OutLineEffectSlot
   m_TagString: Untagged
@@ -159,7 +159,7 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4187454977326620
+--- !u!4 &4091882994760266
 Transform:
   serializedVersion: 2
   m_ObjectHideFlags: 0
@@ -172,10 +172,10 @@ Transform:
   m_LocalScale: {x: 0.52, y: 0.52, z: 0.52}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 4592460329389196}
+  - {fileID: 4771092198208730}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
---- !u!114 &114091882994760266
+--- !u!114 &114232094423628703
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -187,18 +187,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c3065d7005cc57819e1ecae83a39a187, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  ShieldSlider: {fileID: 114695600491528212}
-  HpSlider: {fileID: 114649986673806370}
-  HpAddSlider: {fileID: 114168775426067361}
-  HpSubSlider: {fileID: 114709890794832471}
+  ShieldSlider: {fileID: 114358105479016104}
+  HpSlider: {fileID: 114168105826085154}
+  HpAddSlider: {fileID: 114896002537488308}
+  HpSubSlider: {fileID: 114092105871539913}
   MinValue: 0
   MaxValue: 1
   OnceUpdateDurationS: 0.5
   OutLineEffect: {fileID: 1875609422105747}
-  HpAddEffectTsf: {fileID: 4092105871539913}
+  HpAddEffectTsf: {fileID: 4708180620337799}
   HpAddEffectTopAnim: {fileID: 0}
   HpAddEffectTopAnimPlayKey: show
---- !u!114 &114232094423628703
+--- !u!114 &114592460329389196
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -210,13 +210,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f451bbc097b5a27a29f56234c7108c4, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  HpSlider: {fileID: 114649986673806370}
-  HpAddSlider: {fileID: 114168775426067361}
-  HpSubSlider: {fileID: 114709890794832471}
-  myEffectSlider: {fileID: 114091882994760266}
-  FillPointEffectSlot: {fileID: 4092105871539913}
-  OutLineEffectSlot: {fileID: 4708180620337799}
---- !u!4 &4592460329389196
+  HpSlider: {fileID: 114168105826085154}
+  HpAddSlider: {fileID: 114896002537488308}
+  HpSubSlider: {fileID: 114092105871539913}
+  myEffectSlider: {fileID: 114232094423628703}
+  FillPointEffectSlot: {fileID: 4708180620337799}
+  OutLineEffectSlot: {fileID: 4589652054545887}
+--- !u!4 &4771092198208730
 Transform:
   serializedVersion: 2
   m_ObjectHideFlags: 0
@@ -229,16 +229,16 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 4771092198208730}
-  - {fileID: 4011164340880974}
-  - {fileID: 4358105479016104}
-  - {fileID: 4168105826085154}
-  - {fileID: 4896002537488308}
-  - {fileID: 4092105871539913}
+  - {fileID: 4570723408815475}
+  - {fileID: 4056248600188076}
+  - {fileID: 4291632710222552}
+  - {fileID: 4038333544927157}
+  - {fileID: 4592664909728774}
   - {fileID: 4708180620337799}
-  m_Father: {fileID: 4187454977326620}
+  - {fileID: 4589652054545887}
+  m_Father: {fileID: 4091882994760266}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!4 &4771092198208730
+--- !u!4 &4570723408815475
 Transform:
   serializedVersion: 2
   m_ObjectHideFlags: 0
@@ -251,9 +251,9 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4592460329389196}
+  m_Father: {fileID: 4771092198208730}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &212570723408815475
+--- !u!212 &212011164340880974
 SpriteRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -305,7 +305,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!4 &4011164340880974
+--- !u!4 &4056248600188076
 Transform:
   serializedVersion: 2
   m_ObjectHideFlags: 0
@@ -318,9 +318,9 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4592460329389196}
+  m_Father: {fileID: 4771092198208730}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &33056248600188076
+--- !u!33 &33992816746925483
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -328,7 +328,7 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1642988549198181}
   m_Mesh: {fileID: 0}
---- !u!23 &23992816746925483
+--- !u!23 &23695600491528212
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -370,7 +370,7 @@ MeshRenderer:
   m_SortingLayer: 22
   m_SortingOrder: -3
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &114695600491528212
+--- !u!114 &114358105479016104
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -390,7 +390,7 @@ MonoBehaviour:
   mFillOrigin: 0
   mAnticlockwise: 0
   mFillAmount: 0.507
---- !u!4 &4358105479016104
+--- !u!4 &4291632710222552
 Transform:
   serializedVersion: 2
   m_ObjectHideFlags: 0
@@ -403,9 +403,9 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4592460329389196}
+  m_Father: {fileID: 4771092198208730}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &33291632710222552
+--- !u!33 &33433013960508438
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -413,7 +413,7 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1946936116752871}
   m_Mesh: {fileID: 0}
---- !u!23 &23433013960508438
+--- !u!23 &23649986673806370
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -455,7 +455,7 @@ MeshRenderer:
   m_SortingLayer: 22
   m_SortingOrder: -2
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &114649986673806370
+--- !u!114 &114168105826085154
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -475,7 +475,7 @@ MonoBehaviour:
   mFillOrigin: 0
   mAnticlockwise: 0
   mFillAmount: 1
---- !u!4 &4168105826085154
+--- !u!4 &4038333544927157
 Transform:
   serializedVersion: 2
   m_ObjectHideFlags: 0
@@ -488,9 +488,9 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4592460329389196}
+  m_Father: {fileID: 4771092198208730}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &33038333544927157
+--- !u!33 &33146109142143575
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -498,7 +498,7 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1711914853252429}
   m_Mesh: {fileID: 0}
---- !u!23 &23146109142143575
+--- !u!23 &23168775426067361
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -540,7 +540,7 @@ MeshRenderer:
   m_SortingLayer: 22
   m_SortingOrder: -3
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &114168775426067361
+--- !u!114 &114896002537488308
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -560,7 +560,7 @@ MonoBehaviour:
   mFillOrigin: 0
   mAnticlockwise: 0
   mFillAmount: 1
---- !u!4 &4896002537488308
+--- !u!4 &4592664909728774
 Transform:
   serializedVersion: 2
   m_ObjectHideFlags: 0
@@ -573,9 +573,9 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4592460329389196}
+  m_Father: {fileID: 4771092198208730}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &33592664909728774
+--- !u!33 &33017892387517381
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -583,7 +583,7 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1918264173551851}
   m_Mesh: {fileID: 0}
---- !u!23 &23017892387517381
+--- !u!23 &23709890794832471
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -625,7 +625,7 @@ MeshRenderer:
   m_SortingLayer: 22
   m_SortingOrder: -4
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &114709890794832471
+--- !u!114 &114092105871539913
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -645,7 +645,7 @@ MonoBehaviour:
   mFillOrigin: 0
   mAnticlockwise: 0
   mFillAmount: 1
---- !u!4 &4092105871539913
+--- !u!4 &4708180620337799
 Transform:
   serializedVersion: 2
   m_ObjectHideFlags: 0
@@ -658,9 +658,9 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4592460329389196}
+  m_Father: {fileID: 4771092198208730}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!4 &4708180620337799
+--- !u!4 &4589652054545887
 Transform:
   serializedVersion: 2
   m_ObjectHideFlags: 0
@@ -673,5 +673,5 @@ Transform:
   m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4592460329389196}
+  m_Father: {fileID: 4771092198208730}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
