@@ -15,6 +15,8 @@ from finalize_current_grid_entity_assets import finalize
 
 
 PROFILES = {'status-orbits': ('status-orbit', 'StatusOrbits', 'StatusOrbit_'), 'status-frozen': ('status-frozen', 'StatusFrozen', 'StatusFrozen_'), 'status-materials': ('status-material', 'StatusMaterials', 'StatusMaterial_'), 'status-spine-followers': ('spine-follower', 'StatusSpineFollowers', 'StatusSpineFollower_'), 'status-animations': ('status-pause', 'StatusAnimations', 'StatusAnimation_')}
+PROFILES.update({'pet-transfer-graphs': ('pet-transfers', 'PetTransfers', 'PetTransfer_'),
+    'pet-follower-graphs': ('pet-followers', 'PetFollowers', 'PetFollower_')})
 
 
 def sha(path):
@@ -23,7 +25,8 @@ def sha(path):
 
 def prepare(work, key):
     history_name, family, shader_prefix = PROFILES[key]
-    HISTORY = 'assets/reference/battle-animation/' + history_name + '-assets-source-manifest.json'
+    history_suffix = '-source-manifest.json' if key.startswith('pet-') else '-assets-source-manifest.json'
+    HISTORY = 'assets/reference/battle-animation/' + history_name + history_suffix
     DESTINATION = 'unity/Assets/Official/Combat/' + family + '/Resources/Combat/' + family
     CATALOG = 'unity/Assets/Game/Resources/Combat/' + key + '.json'
     work = work.resolve()

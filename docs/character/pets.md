@@ -12,6 +12,8 @@
 
 已接入的幻兽技能界面 PNG 精灵采用当前官方来源，保留原有尺寸、颜色通道、GUID 和导入设置；具体范围见[PNG 精灵绑定](../../assets/reference/current-png-sprites-source-manifest.json)的幻兽技能界面输出，不代表其他界面资源与控制逻辑已全部迁移。
 
+既有幻兽跟随演出图及其实际依赖按[当前跟随图来源](../../assets/reference/battle-animation/current-pet-follower-graphs-source-manifest.json)维护，保留原加载路径、GUID、序列及格式；幻兽视图和随行规则分别维护来源，不扩展未使用图。
+
 ## 自定义实现
 
 - 本地保存各项培养及赛季祝福；切季冻结历史，不编造官方未配置的赛季曲线。取得见[幻兽结缘](../city-and-home/functions/pet-gacha.md)。
