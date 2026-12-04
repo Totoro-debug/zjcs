@@ -34,6 +34,8 @@
 
 既有状态模型几何见[当前状态几何来源](../../assets/reference/official-map/current-map12-state-model-geometry-source-manifest.json)。状态对象取自当前原生组件的托管引用，按官方配置顺序保留首个匹配状态的选择、非选中对象关闭和选中对象开启行为；仅更新已有模型及状态的数据包和配套目录，保持原格式与坐标约定，Spine 动画继续单独处理。
 
+既有升降梯建筑预览的骨骼、图集文本、像素包及生成纹理，按[当前预览载荷来源](../../assets/reference/official-map/current-map12-preview-payloads-source-manifest.json)绑定完整官方资源包；内容相同的文件保留原字节、格式与 GUID。预览弹窗组件、材质和几何分别维护来源。
+
 ## 自定义实现
 
 - 私图战斗建筑等级取地区等级加放置偏移，未显式阶位继承地区；怪物沿原公式及阵型偏移计算。固定宝箱相对等级及阶位同样沿地区配置。

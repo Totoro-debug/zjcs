@@ -1,0 +1,700 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "generator": {
+    "path": "scripts/bind_current_map12_preview_meshes.py",
+    "sha256": "2437d2387c11932f40321b9491e5090a00e6d12730199c1b784f437305729a4b"
+  },
+  "inputs": [
+    {
+      "path": ".tools/source-packages/current/native-conversion/source-manifest.json",
+      "sha256": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76"
+    },
+    {
+      "path": "assets/reference/official-map/current-map12-preview-materials-source-manifest.json",
+      "sha256": "797f73cef2ff32209221ae45b5ab12b764015701e7678f4a199fb258fd1ffa95"
+    },
+    {
+      "path": "assets/reference/official-map/map12-building-preview-source-manifest.json",
+      "sha256": "8c52a12b4e85fee7e9a9627957dfcff2646c3b2cae5e9c69ef7cf1813e79507f"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/Source/BuildingPreview/preview.json",
+      "sha256": "f408bb7507b975116356fd61fad2085acd8f31fdcff9f1c802994bcee463ece0"
+    }
+  ],
+  "bundles": {
+    "defaultpackage_assets_appearanceassets_map_map_shengjiangti_b_1.bundle": {
+      "part": 1,
+      "raw_sha256": "94e06231d7404f8f4dabef046aa13f18e269f54b1c15a5b11a3212e356596165",
+      "bundle_hash": "f1accb28578e52fbefce8c0051e1e12f"
+    },
+    "defaultpackage_assets_appearanceassets_map_map_shengjiangti_b_2.bundle": {
+      "part": 2,
+      "raw_sha256": "b17de11a5a56bfde1fc251efcca01e9d78620e159d2f234d12545ac7fcd731e5",
+      "bundle_hash": "5687a2623f603a147ef913d0757058d6"
+    },
+    "defaultpackage_assets_appearanceassets_map_map_shengjiangti_b_3.bundle": {
+      "part": 3,
+      "raw_sha256": "f99c8ec6548264e7a9c080f4fa98c98f183e533ee09d079cfc17d3ed0ce17766",
+      "bundle_hash": "2ea24e17d69fbd163ead917dbc8a4890"
+    }
+  },
+  "original_objects": [
+    {
+      "part": 1,
+      "type": "MonoBehaviour",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_shengjiangti_b_1.bundle",
+        "bundle_hash": "f1accb28578e52fbefce8c0051e1e12f",
+        "path_id": "5762320708375951153",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f1accb28578e52fbefce8c0051e1e12f.bundle",
+        "raw_size": 311824,
+        "raw_sha256": "94e06231d7404f8f4dabef046aa13f18e269f54b1c15a5b11a3212e356596165"
+      },
+      "object_sha256": "9c9707ff77b84b588bb976d6dd063c0d507a04b873462ee0734bf3646b4cdca8",
+      "original_record": {
+        "object_sha256": "9c9707ff77b84b588bb976d6dd063c0d507a04b873462ee0734bf3646b4cdca8",
+        "source": {
+          "bundle": "defaultpackage_assets_appearanceassets_map_map_shengjiangti_b_1.bundle",
+          "bundle_hash": "f1accb28578e52fbefce8c0051e1e12f",
+          "bundle_sha256": "94e06231d7404f8f4dabef046aa13f18e269f54b1c15a5b11a3212e356596165",
+          "bundle_size": 311824,
+          "manifest": "871_156598",
+          "origin": "official_cdn",
+          "path_id": "5762320708375951153",
+          "source_manifest": "854_156383",
+          "url": "https://zhangjcsdl.leiting.com/patch/202609271456857/Android/DefaultPackage/f1accb28578e52fbefce8c0051e1e12f.bundle"
+        }
+      }
+    },
+    {
+      "part": 1,
+      "type": "TextAsset",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_shengjiangti_b_1.bundle",
+        "bundle_hash": "f1accb28578e52fbefce8c0051e1e12f",
+        "path_id": "5190314102062138477",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f1accb28578e52fbefce8c0051e1e12f.bundle",
+        "raw_size": 311824,
+        "raw_sha256": "94e06231d7404f8f4dabef046aa13f18e269f54b1c15a5b11a3212e356596165"
+      },
+      "object_sha256": "f94cbd03d8c4f93e202074983295c76f78ffc345d006a8676ec2b414a7fe9f36",
+      "original_record": {
+        "raw_sha256": "299d6f95830623fb9e4e2f1c0995a4d7032d2d3375d94e8e1979ac5d5dd88d38",
+        "source": {
+          "bundle": "defaultpackage_assets_appearanceassets_map_map_shengjiangti_b_1.bundle",
+          "bundle_hash": "f1accb28578e52fbefce8c0051e1e12f",
+          "bundle_sha256": "94e06231d7404f8f4dabef046aa13f18e269f54b1c15a5b11a3212e356596165",
+          "bundle_size": 311824,
+          "manifest": "871_156598",
+          "origin": "official_cdn",
+          "path_id": "5190314102062138477",
+          "source_manifest": "854_156383",
+          "url": "https://zhangjcsdl.leiting.com/patch/202609271456857/Android/DefaultPackage/f1accb28578e52fbefce8c0051e1e12f.bundle"
+        }
+      }
+    },
+    {
+      "part": 1,
+      "type": "MonoBehaviour",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_shengjiangti_b_1.bundle",
+        "bundle_hash": "f1accb28578e52fbefce8c0051e1e12f",
+        "path_id": "-4276600313452477020",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f1accb28578e52fbefce8c0051e1e12f.bundle",
+        "raw_size": 311824,
+        "raw_sha256": "94e06231d7404f8f4dabef046aa13f18e269f54b1c15a5b11a3212e356596165"
+      },
+      "object_sha256": "c7d7027482443aeb42de7f774fdcd42f540344a4ebf0eff9c6d64e1838b4d5be",
+      "original_record": {
+        "object_sha256": "c7d7027482443aeb42de7f774fdcd42f540344a4ebf0eff9c6d64e1838b4d5be",
+        "source": {
+          "bundle": "defaultpackage_assets_appearanceassets_map_map_shengjiangti_b_1.bundle",
+          "bundle_hash": "f1accb28578e52fbefce8c0051e1e12f",
+          "bundle_sha256": "94e06231d7404f8f4dabef046aa13f18e269f54b1c15a5b11a3212e356596165",
+          "bundle_size": 311824,
+          "manifest": "871_156598",
+          "origin": "official_cdn",
+          "path_id": "-4276600313452477020",
+          "source_manifest": "854_156383",
+          "url": "https://zhangjcsdl.leiting.com/patch/202609271456857/Android/DefaultPackage/f1accb28578e52fbefce8c0051e1e12f.bundle"
+        }
+      }
+    },
+    {
+      "part": 1,
+      "type": "TextAsset",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_shengjiangti_b_1.bundle",
+        "bundle_hash": "f1accb28578e52fbefce8c0051e1e12f",
+        "path_id": "1920114588038508619",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f1accb28578e52fbefce8c0051e1e12f.bundle",
+        "raw_size": 311824,
+        "raw_sha256": "94e06231d7404f8f4dabef046aa13f18e269f54b1c15a5b11a3212e356596165"
+      },
+      "object_sha256": "76d5eff9571a774f24ed566e2eeef97f8d5caff6eb6f4752e32a8d0e30cf68a4",
+      "original_record": {
+        "raw_sha256": "980770dcc33327fdc1169945a89fea4da38e587412dbbcf289815430453231ed",
+        "source": {
+          "bundle": "defaultpackage_assets_appearanceassets_map_map_shengjiangti_b_1.bundle",
+          "bundle_hash": "f1accb28578e52fbefce8c0051e1e12f",
+          "bundle_sha256": "94e06231d7404f8f4dabef046aa13f18e269f54b1c15a5b11a3212e356596165",
+          "bundle_size": 311824,
+          "manifest": "871_156598",
+          "origin": "official_cdn",
+          "path_id": "1920114588038508619",
+          "source_manifest": "854_156383",
+          "url": "https://zhangjcsdl.leiting.com/patch/202609271456857/Android/DefaultPackage/f1accb28578e52fbefce8c0051e1e12f.bundle"
+        }
+      }
+    },
+    {
+      "part": 1,
+      "type": "Texture2D",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_shengjiangti_b_1.bundle",
+        "bundle_hash": "f1accb28578e52fbefce8c0051e1e12f",
+        "path_id": "-2489884115033655776",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/f1accb28578e52fbefce8c0051e1e12f.bundle",
+        "raw_size": 311824,
+        "raw_sha256": "94e06231d7404f8f4dabef046aa13f18e269f54b1c15a5b11a3212e356596165"
+      },
+      "object_sha256": "9468840bd5d367a1474a71e309f85674ba50b8d2af0883914fe082143f2eabf8",
+      "original_record": {
+        "object_sha256": "9468840bd5d367a1474a71e309f85674ba50b8d2af0883914fe082143f2eabf8",
+        "source": {
+          "bundle": "defaultpackage_assets_appearanceassets_map_map_shengjiangti_b_1.bundle",
+          "bundle_hash": "f1accb28578e52fbefce8c0051e1e12f",
+          "bundle_sha256": "94e06231d7404f8f4dabef046aa13f18e269f54b1c15a5b11a3212e356596165",
+          "bundle_size": 311824,
+          "manifest": "871_156598",
+          "origin": "official_cdn",
+          "path_id": "-2489884115033655776",
+          "source_manifest": "854_156383",
+          "url": "https://zhangjcsdl.leiting.com/patch/202609271456857/Android/DefaultPackage/f1accb28578e52fbefce8c0051e1e12f.bundle"
+        }
+      }
+    },
+    {
+      "part": 2,
+      "type": "MonoBehaviour",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_shengjiangti_b_2.bundle",
+        "bundle_hash": "5687a2623f603a147ef913d0757058d6",
+        "path_id": "-4052270682531233610",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/5687a2623f603a147ef913d0757058d6.bundle",
+        "raw_size": 127634,
+        "raw_sha256": "b17de11a5a56bfde1fc251efcca01e9d78620e159d2f234d12545ac7fcd731e5"
+      },
+      "object_sha256": "91d813a57aa70aaf938de1d388f1f3dccbc41b709cf4604b94c47bd4f5af60b8",
+      "original_record": {
+        "object_sha256": "91d813a57aa70aaf938de1d388f1f3dccbc41b709cf4604b94c47bd4f5af60b8",
+        "source": {
+          "bundle": "defaultpackage_assets_appearanceassets_map_map_shengjiangti_b_2.bundle",
+          "bundle_hash": "5687a2623f603a147ef913d0757058d6",
+          "bundle_sha256": "b17de11a5a56bfde1fc251efcca01e9d78620e159d2f234d12545ac7fcd731e5",
+          "bundle_size": 127634,
+          "manifest": "871_156598",
+          "origin": "official_cdn",
+          "path_id": "-4052270682531233610",
+          "source_manifest": "854_156383",
+          "url": "https://zhangjcsdl.leiting.com/patch/202609271456857/Android/DefaultPackage/5687a2623f603a147ef913d0757058d6.bundle"
+        }
+      }
+    },
+    {
+      "part": 2,
+      "type": "TextAsset",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_shengjiangti_b_2.bundle",
+        "bundle_hash": "5687a2623f603a147ef913d0757058d6",
+        "path_id": "2712889645707259187",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/5687a2623f603a147ef913d0757058d6.bundle",
+        "raw_size": 127634,
+        "raw_sha256": "b17de11a5a56bfde1fc251efcca01e9d78620e159d2f234d12545ac7fcd731e5"
+      },
+      "object_sha256": "eedf679b85589de14204347a3ff8346aa8dd4088297d3db68da0497b49e9fe60",
+      "original_record": {
+        "raw_sha256": "74f0d11de99b16af5fce246addb176a6d455cc90f773822cc9a9fbc28e606176",
+        "source": {
+          "bundle": "defaultpackage_assets_appearanceassets_map_map_shengjiangti_b_2.bundle",
+          "bundle_hash": "5687a2623f603a147ef913d0757058d6",
+          "bundle_sha256": "b17de11a5a56bfde1fc251efcca01e9d78620e159d2f234d12545ac7fcd731e5",
+          "bundle_size": 127634,
+          "manifest": "871_156598",
+          "origin": "official_cdn",
+          "path_id": "2712889645707259187",
+          "source_manifest": "854_156383",
+          "url": "https://zhangjcsdl.leiting.com/patch/202609271456857/Android/DefaultPackage/5687a2623f603a147ef913d0757058d6.bundle"
+        }
+      }
+    },
+    {
+      "part": 2,
+      "type": "MonoBehaviour",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_shengjiangti_b_2.bundle",
+        "bundle_hash": "5687a2623f603a147ef913d0757058d6",
+        "path_id": "-5543656369302819394",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/5687a2623f603a147ef913d0757058d6.bundle",
+        "raw_size": 127634,
+        "raw_sha256": "b17de11a5a56bfde1fc251efcca01e9d78620e159d2f234d12545ac7fcd731e5"
+      },
+      "object_sha256": "5bc96e5cf0ec08f42e9e0521a0bd0fea857778e61221ae6e9ce4dec316a47f73",
+      "original_record": {
+        "object_sha256": "5bc96e5cf0ec08f42e9e0521a0bd0fea857778e61221ae6e9ce4dec316a47f73",
+        "source": {
+          "bundle": "defaultpackage_assets_appearanceassets_map_map_shengjiangti_b_2.bundle",
+          "bundle_hash": "5687a2623f603a147ef913d0757058d6",
+          "bundle_sha256": "b17de11a5a56bfde1fc251efcca01e9d78620e159d2f234d12545ac7fcd731e5",
+          "bundle_size": 127634,
+          "manifest": "871_156598",
+          "origin": "official_cdn",
+          "path_id": "-5543656369302819394",
+          "source_manifest": "854_156383",
+          "url": "https://zhangjcsdl.leiting.com/patch/202609271456857/Android/DefaultPackage/5687a2623f603a147ef913d0757058d6.bundle"
+        }
+      }
+    },
+    {
+      "part": 2,
+      "type": "TextAsset",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_shengjiangti_b_2.bundle",
+        "bundle_hash": "5687a2623f603a147ef913d0757058d6",
+        "path_id": "-7794640013977845806",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/5687a2623f603a147ef913d0757058d6.bundle",
+        "raw_size": 127634,
+        "raw_sha256": "b17de11a5a56bfde1fc251efcca01e9d78620e159d2f234d12545ac7fcd731e5"
+      },
+      "object_sha256": "8662b56aebbc93a8510fe037181f74e5331c6015795f900c4be4aa59e7dff4f0",
+      "original_record": {
+        "raw_sha256": "1944b9cdc92efec75462eb393b5bced04487c4058d8d81dcea6ed6c7dce5396b",
+        "source": {
+          "bundle": "defaultpackage_assets_appearanceassets_map_map_shengjiangti_b_2.bundle",
+          "bundle_hash": "5687a2623f603a147ef913d0757058d6",
+          "bundle_sha256": "b17de11a5a56bfde1fc251efcca01e9d78620e159d2f234d12545ac7fcd731e5",
+          "bundle_size": 127634,
+          "manifest": "871_156598",
+          "origin": "official_cdn",
+          "path_id": "-7794640013977845806",
+          "source_manifest": "854_156383",
+          "url": "https://zhangjcsdl.leiting.com/patch/202609271456857/Android/DefaultPackage/5687a2623f603a147ef913d0757058d6.bundle"
+        }
+      }
+    },
+    {
+      "part": 2,
+      "type": "Texture2D",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_shengjiangti_b_2.bundle",
+        "bundle_hash": "5687a2623f603a147ef913d0757058d6",
+        "path_id": "2145560541356743587",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/5687a2623f603a147ef913d0757058d6.bundle",
+        "raw_size": 127634,
+        "raw_sha256": "b17de11a5a56bfde1fc251efcca01e9d78620e159d2f234d12545ac7fcd731e5"
+      },
+      "object_sha256": "3850c5bf9f414d71b7c244b5ecb7f870ffc444389647f2725b31a6f59ada61f4",
+      "original_record": {
+        "object_sha256": "3850c5bf9f414d71b7c244b5ecb7f870ffc444389647f2725b31a6f59ada61f4",
+        "source": {
+          "bundle": "defaultpackage_assets_appearanceassets_map_map_shengjiangti_b_2.bundle",
+          "bundle_hash": "5687a2623f603a147ef913d0757058d6",
+          "bundle_sha256": "b17de11a5a56bfde1fc251efcca01e9d78620e159d2f234d12545ac7fcd731e5",
+          "bundle_size": 127634,
+          "manifest": "871_156598",
+          "origin": "official_cdn",
+          "path_id": "2145560541356743587",
+          "source_manifest": "854_156383",
+          "url": "https://zhangjcsdl.leiting.com/patch/202609271456857/Android/DefaultPackage/5687a2623f603a147ef913d0757058d6.bundle"
+        }
+      }
+    },
+    {
+      "part": 3,
+      "type": "MonoBehaviour",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_shengjiangti_b_3.bundle",
+        "bundle_hash": "2ea24e17d69fbd163ead917dbc8a4890",
+        "path_id": "-468829057265966534",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/2ea24e17d69fbd163ead917dbc8a4890.bundle",
+        "raw_size": 711432,
+        "raw_sha256": "f99c8ec6548264e7a9c080f4fa98c98f183e533ee09d079cfc17d3ed0ce17766"
+      },
+      "object_sha256": "02ef77b80edd63cd81fc5971b2f255a459c40df1f9a987b3eddfd19d809102d4",
+      "original_record": {
+        "object_sha256": "02ef77b80edd63cd81fc5971b2f255a459c40df1f9a987b3eddfd19d809102d4",
+        "source": {
+          "bundle": "defaultpackage_assets_appearanceassets_map_map_shengjiangti_b_3.bundle",
+          "bundle_hash": "2ea24e17d69fbd163ead917dbc8a4890",
+          "bundle_sha256": "f99c8ec6548264e7a9c080f4fa98c98f183e533ee09d079cfc17d3ed0ce17766",
+          "bundle_size": 711432,
+          "manifest": "871_156598",
+          "origin": "official_cdn",
+          "path_id": "-468829057265966534",
+          "source_manifest": "854_156383",
+          "url": "https://zhangjcsdl.leiting.com/patch/202609271456857/Android/DefaultPackage/2ea24e17d69fbd163ead917dbc8a4890.bundle"
+        }
+      }
+    },
+    {
+      "part": 3,
+      "type": "TextAsset",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_shengjiangti_b_3.bundle",
+        "bundle_hash": "2ea24e17d69fbd163ead917dbc8a4890",
+        "path_id": "-3263543071543299760",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/2ea24e17d69fbd163ead917dbc8a4890.bundle",
+        "raw_size": 711432,
+        "raw_sha256": "f99c8ec6548264e7a9c080f4fa98c98f183e533ee09d079cfc17d3ed0ce17766"
+      },
+      "object_sha256": "c232176bbbe55216f891e555508ba96f3f2a834edbfcebf7f80e88958524d430",
+      "original_record": {
+        "raw_sha256": "26b18108ecc77cff4999ddb615733f55d57d2d377c2ee1dcef72ed818877320b",
+        "source": {
+          "bundle": "defaultpackage_assets_appearanceassets_map_map_shengjiangti_b_3.bundle",
+          "bundle_hash": "2ea24e17d69fbd163ead917dbc8a4890",
+          "bundle_sha256": "f99c8ec6548264e7a9c080f4fa98c98f183e533ee09d079cfc17d3ed0ce17766",
+          "bundle_size": 711432,
+          "manifest": "871_156598",
+          "origin": "official_cdn",
+          "path_id": "-3263543071543299760",
+          "source_manifest": "854_156383",
+          "url": "https://zhangjcsdl.leiting.com/patch/202609271456857/Android/DefaultPackage/2ea24e17d69fbd163ead917dbc8a4890.bundle"
+        }
+      }
+    },
+    {
+      "part": 3,
+      "type": "MonoBehaviour",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_shengjiangti_b_3.bundle",
+        "bundle_hash": "2ea24e17d69fbd163ead917dbc8a4890",
+        "path_id": "-7652911259361161321",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/2ea24e17d69fbd163ead917dbc8a4890.bundle",
+        "raw_size": 711432,
+        "raw_sha256": "f99c8ec6548264e7a9c080f4fa98c98f183e533ee09d079cfc17d3ed0ce17766"
+      },
+      "object_sha256": "8de4f5e9f15af471078d912f69340b4ae3d7f36e3e992052511287297d491a12",
+      "original_record": {
+        "object_sha256": "8de4f5e9f15af471078d912f69340b4ae3d7f36e3e992052511287297d491a12",
+        "source": {
+          "bundle": "defaultpackage_assets_appearanceassets_map_map_shengjiangti_b_3.bundle",
+          "bundle_hash": "2ea24e17d69fbd163ead917dbc8a4890",
+          "bundle_sha256": "f99c8ec6548264e7a9c080f4fa98c98f183e533ee09d079cfc17d3ed0ce17766",
+          "bundle_size": 711432,
+          "manifest": "871_156598",
+          "origin": "official_cdn",
+          "path_id": "-7652911259361161321",
+          "source_manifest": "854_156383",
+          "url": "https://zhangjcsdl.leiting.com/patch/202609271456857/Android/DefaultPackage/2ea24e17d69fbd163ead917dbc8a4890.bundle"
+        }
+      }
+    },
+    {
+      "part": 3,
+      "type": "TextAsset",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_shengjiangti_b_3.bundle",
+        "bundle_hash": "2ea24e17d69fbd163ead917dbc8a4890",
+        "path_id": "-729994071356281757",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/2ea24e17d69fbd163ead917dbc8a4890.bundle",
+        "raw_size": 711432,
+        "raw_sha256": "f99c8ec6548264e7a9c080f4fa98c98f183e533ee09d079cfc17d3ed0ce17766"
+      },
+      "object_sha256": "0340c0f6652235b03263946f74834845b07531df791fc133b1f3a6d5722a8d35",
+      "original_record": {
+        "raw_sha256": "108088bccac9c8659fa336975d3870ba580bee1a0a537451eab6f7dfe8db76ef",
+        "source": {
+          "bundle": "defaultpackage_assets_appearanceassets_map_map_shengjiangti_b_3.bundle",
+          "bundle_hash": "2ea24e17d69fbd163ead917dbc8a4890",
+          "bundle_sha256": "f99c8ec6548264e7a9c080f4fa98c98f183e533ee09d079cfc17d3ed0ce17766",
+          "bundle_size": 711432,
+          "manifest": "871_156598",
+          "origin": "official_cdn",
+          "path_id": "-729994071356281757",
+          "source_manifest": "854_156383",
+          "url": "https://zhangjcsdl.leiting.com/patch/202609271456857/Android/DefaultPackage/2ea24e17d69fbd163ead917dbc8a4890.bundle"
+        }
+      }
+    },
+    {
+      "part": 3,
+      "type": "Texture2D",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_map_map_shengjiangti_b_3.bundle",
+        "bundle_hash": "2ea24e17d69fbd163ead917dbc8a4890",
+        "path_id": "-5305627362326881519",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/2ea24e17d69fbd163ead917dbc8a4890.bundle",
+        "raw_size": 711432,
+        "raw_sha256": "f99c8ec6548264e7a9c080f4fa98c98f183e533ee09d079cfc17d3ed0ce17766"
+      },
+      "object_sha256": "821b39739b9540bbe747afbc51d618586d5881d51e6934243da0d584d3176a64",
+      "original_record": {
+        "object_sha256": "821b39739b9540bbe747afbc51d618586d5881d51e6934243da0d584d3176a64",
+        "source": {
+          "bundle": "defaultpackage_assets_appearanceassets_map_map_shengjiangti_b_3.bundle",
+          "bundle_hash": "2ea24e17d69fbd163ead917dbc8a4890",
+          "bundle_sha256": "f99c8ec6548264e7a9c080f4fa98c98f183e533ee09d079cfc17d3ed0ce17766",
+          "bundle_size": 711432,
+          "manifest": "871_156598",
+          "origin": "official_cdn",
+          "path_id": "-5305627362326881519",
+          "source_manifest": "854_156383",
+          "url": "https://zhangjcsdl.leiting.com/patch/202609271456857/Android/DefaultPackage/2ea24e17d69fbd163ead917dbc8a4890.bundle"
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/World/Map/12/Source/BuildingPreview/Part1.skeleton-source.txt",
+      "sha256": "2d83a79632e47eec630c766576cd5ab2a81fcba401097d48b7b737e10f6eb8fd",
+      "meta_sha256": "3677410d33f7e79aa930398caa96443bf8ad14d45fe0b649d07613029bd3934e",
+      "part": 1,
+      "format": "Identical generated skeleton JSON/atlas text, decoded RGBA32 bytes and Unity Texture2D layout; existing metadata retained"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/Source/BuildingPreview/Part1.atlas-source.txt",
+      "sha256": "980770dcc33327fdc1169945a89fea4da38e587412dbbcf289815430453231ed",
+      "meta_sha256": "1489103a909b1426c19bd908a819f7668ad92e7e824aaa22d3f74e5f67a46b97",
+      "part": 1,
+      "format": "Identical generated skeleton JSON/atlas text, decoded RGBA32 bytes and Unity Texture2D layout; existing metadata retained"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/Source/BuildingPreview/Part1.rgba.bytes",
+      "sha256": "7245946841387fb36869b4b77c6a6399d71dd2a5b0dd6b78e19fbc04022007c4",
+      "meta_sha256": "e2c88bd15b54a98144c44d5ae8f3a9c6e48114ba650094e70a432189934f627b",
+      "part": 1,
+      "format": "Identical generated skeleton JSON/atlas text, decoded RGBA32 bytes and Unity Texture2D layout; existing metadata retained"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/BuildingPreview/Part1.texture.asset",
+      "sha256": "41a219be992921992ddd88633ac01f2430d68cef7dcc0b0fa5daa745f1606366",
+      "meta_sha256": "b28d5a45d1b726337800e290b2d1e67aac2a4b4ea01a012546ca4106ac7b8548",
+      "part": 1,
+      "format": "Identical generated skeleton JSON/atlas text, decoded RGBA32 bytes and Unity Texture2D layout; existing metadata retained"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/Source/BuildingPreview/Part2.skeleton-source.txt",
+      "sha256": "b66e40206d005b5675c1b1e5e99a8920ceffc2c56c3c4041c94c42afa7944c63",
+      "meta_sha256": "f3ae5488763f8177bdf878a4da6458052b4c60829c9088753ec80288cb5bd015",
+      "part": 2,
+      "format": "Identical generated skeleton JSON/atlas text, decoded RGBA32 bytes and Unity Texture2D layout; existing metadata retained"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/Source/BuildingPreview/Part2.atlas-source.txt",
+      "sha256": "1944b9cdc92efec75462eb393b5bced04487c4058d8d81dcea6ed6c7dce5396b",
+      "meta_sha256": "10faf5422d065308ef1608d580fc1453131d2938c96c70e1883010e59ff37e81",
+      "part": 2,
+      "format": "Identical generated skeleton JSON/atlas text, decoded RGBA32 bytes and Unity Texture2D layout; existing metadata retained"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/Source/BuildingPreview/Part2.rgba.bytes",
+      "sha256": "d27ff7efa786241b05130378688047f22f729498df292f2dc2aa465d24aef556",
+      "meta_sha256": "30a859dde28acb8e511f738cdfb651341c9618cbcee7d890293bc340afd688ba",
+      "part": 2,
+      "format": "Identical generated skeleton JSON/atlas text, decoded RGBA32 bytes and Unity Texture2D layout; existing metadata retained"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/BuildingPreview/Part2.texture.asset",
+      "sha256": "3d0357f5015f3ac8c5eeb6a0533dc61ab2735f4d47a669546b9ef830badef48e",
+      "meta_sha256": "7a21d2d998f61964e9261aaaaa402099e45de78aaa357500e82ae5428e838ceb",
+      "part": 2,
+      "format": "Identical generated skeleton JSON/atlas text, decoded RGBA32 bytes and Unity Texture2D layout; existing metadata retained"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/Source/BuildingPreview/Part3.skeleton-source.txt",
+      "sha256": "7bb381b02385b923b9aef0ee3806393c10fb24c0e50769f3f8deeb2d1dbff38d",
+      "meta_sha256": "0d8e966c44adb814447279315bceb749d1efae1b56c9db926ded72d8d2bebd54",
+      "part": 3,
+      "format": "Identical generated skeleton JSON/atlas text, decoded RGBA32 bytes and Unity Texture2D layout; existing metadata retained"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/Source/BuildingPreview/Part3.atlas-source.txt",
+      "sha256": "108088bccac9c8659fa336975d3870ba580bee1a0a537451eab6f7dfe8db76ef",
+      "meta_sha256": "56a7ce2506e8d054133cec79315ac3d648d3cff0dc5399768a94b205ce8d4602",
+      "part": 3,
+      "format": "Identical generated skeleton JSON/atlas text, decoded RGBA32 bytes and Unity Texture2D layout; existing metadata retained"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/Source/BuildingPreview/Part3.rgba.bytes",
+      "sha256": "8bc80cfd065b1a906ecb17504a551617d1de4cc16cc938a851f626e9a7588e81",
+      "meta_sha256": "3023d46dc2cc21a84437656e1af730554e336d274574a5f8260ba864080ae4eb",
+      "part": 3,
+      "format": "Identical generated skeleton JSON/atlas text, decoded RGBA32 bytes and Unity Texture2D layout; existing metadata retained"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/BuildingPreview/Part3.texture.asset",
+      "sha256": "e272c8a22a21b896664ab377c540cb6a38a3c61563bb510bb8c5efec5e53bbf9",
+      "meta_sha256": "8cb654605c9937c557ebd5c64f1764863dd70bd04581b2eebe3d3d26b81d85f2",
+      "part": 3,
+      "format": "Identical generated skeleton JSON/atlas text, decoded RGBA32 bytes and Unity Texture2D layout; existing metadata retained"
+    }
+  ],
+  "operation": "The complete current lift-model bundles, including skeleton configuration/binary, atlas and Texture2D with stream data, match the historical generation inputs byte for byte. Retain only the existing generated skeleton JSON, atlas text, RGBA32 pixel payloads and generated Texture2D assets. Preserve all bytes, metadata, formats and bindings; no additional conversion or runtime validation. Dialog prefab/component changes and preview JSON version remain separately sourced.",
+  "partial_consumers": [
+    {
+      "installed_path": "unity/Assets/Official/World/Map/12/Source/BuildingPreview/preview.json",
+      "installed_sha256": "f408bb7507b975116356fd61fad2085acd8f31fdcff9f1c802994bcee463ece0",
+      "fields": [
+        {
+          "name": "Part3",
+          "texture": {
+            "aniso": 1,
+            "bias": 0.0,
+            "filter": 1,
+            "height": 1040,
+            "mips": 1,
+            "path": "unity/Assets/Official/World/Map/12/Source/BuildingPreview/Part3.rgba.bytes",
+            "srgb": true,
+            "width": 1408,
+            "wrapU": 1,
+            "wrapV": 1
+          },
+          "mipSource": {
+            "mips": [
+              {
+                "astc_offset": 0,
+                "astc_sha256": "7fd36ffe10ffc23800b96e00783d49c15edf9fe7614c75ae6741fbc621bff9cd",
+                "astc_size": 1464320,
+                "height": 1040,
+                "level": 0,
+                "rgba_offset": 0,
+                "rgba_sha256": "8bc80cfd065b1a906ecb17504a551617d1de4cc16cc938a851f626e9a7588e81",
+                "rgba_size": 5857280,
+                "width": 1408
+              }
+            ],
+            "profile": "LDR_SRGB"
+          }
+        },
+        {
+          "name": "Part2",
+          "texture": {
+            "aniso": 1,
+            "bias": 0.0,
+            "filter": 1,
+            "height": 1384,
+            "mips": 1,
+            "path": "unity/Assets/Official/World/Map/12/Source/BuildingPreview/Part2.rgba.bytes",
+            "srgb": true,
+            "width": 204,
+            "wrapU": 1,
+            "wrapV": 1
+          },
+          "mipSource": {
+            "mips": [
+              {
+                "astc_offset": 0,
+                "astc_sha256": "1cc1304ecd7585ef318fad818a984b9069eb3f345194b38eb973f9e8729d2292",
+                "astc_size": 282336,
+                "height": 1384,
+                "level": 0,
+                "rgba_offset": 0,
+                "rgba_sha256": "d27ff7efa786241b05130378688047f22f729498df292f2dc2aa465d24aef556",
+                "rgba_size": 1129344,
+                "width": 204
+              }
+            ],
+            "profile": "LDR_SRGB"
+          }
+        },
+        {
+          "name": "Part1",
+          "texture": {
+            "aniso": 1,
+            "bias": 0.0,
+            "filter": 1,
+            "height": 444,
+            "mips": 1,
+            "path": "unity/Assets/Official/World/Map/12/Source/BuildingPreview/Part1.rgba.bytes",
+            "srgb": true,
+            "width": 2012,
+            "wrapU": 1,
+            "wrapV": 1
+          },
+          "mipSource": {
+            "mips": [
+              {
+                "astc_offset": 0,
+                "astc_sha256": "144953428103312462cecc2aefdbd91a1291715e350cdd67a19a5b6ef611ffaf",
+                "astc_size": 893328,
+                "height": 444,
+                "level": 0,
+                "rgba_offset": 0,
+                "rgba_sha256": "7245946841387fb36869b4b77c6a6399d71dd2a5b0dd6b78e19fbc04022007c4",
+                "rgba_size": 3573312,
+                "width": 2012
+              }
+            ],
+            "profile": "LDR_SRGB"
+          }
+        }
+      ],
+      "scope": "Existing texture generation fields only; root version, material, component and geometry fields retain separate sources"
+    }
+  ]
+}
