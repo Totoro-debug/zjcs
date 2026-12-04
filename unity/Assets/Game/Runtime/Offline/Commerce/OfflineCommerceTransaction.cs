@@ -431,6 +431,49 @@ namespace Zjcs.Offline.Commerce
             return true;
         }
 
+        // The profile owner applies the inventory delta after this check and then
+        // replaces Inventory with its authoritative balances. A changed purchase
+        // ledger must still match the quote's base; read-only fields retain the
+        // latest durable ledger when a rebate or inventory-only operation commits.
+        public static bool TryResolveCommerceLedger(OfflineCommerceState previous,
+            OfflineCommerceState candidate, OfflineCommerceState latest, out OfflineCommerceState resolved)
+        {
+            resolved = null;
+            if (!OfflineCommerceState.IsValid(previous) || !OfflineCommerceState.IsValid(candidate)
+                || !OfflineCommerceState.IsValid(latest) || candidate.Day < previous.Day
+                || latest.Day < previous.Day || candidate.CashRechargeValue < previous.CashRechargeValue
+                || latest.CashRechargeValue < previous.CashRechargeValue) return false;
+            bool purchasing = !SamePurchaseLedger(previous, candidate);
+            if (purchasing && (latest.Day != previous.Day || !SamePurchaseLedger(previous, latest))) return false;
+            if (!TryResolveRebateClaims(previous, candidate, latest, out long claimed, out var items)) return false;
+            var final = (purchasing ? candidate : latest).Clone();
+            final.Day = Math.Max(candidate.Day, latest.Day);
+            try { final.CashRechargeValue = checked(latest.CashRechargeValue + (candidate.CashRechargeValue - previous.CashRechargeValue)); }
+            catch (OverflowException) { return false; }
+            final.RebateClaimedVoucherValue = claimed;
+            final.RebateClaimedItems = items;
+            if (!OfflineCommerceState.IsValid(final)) return false;
+            resolved = final;
+            return true;
+        }
+
+        static bool SamePurchaseLedger(OfflineCommerceState left, OfflineCommerceState right)
+            => left.DailyGroup == right.DailyGroup && left.WeeklyGroup == right.WeeklyGroup
+            && left.FirstPurchaseDay == right.FirstPurchaseDay && left.AccumulatedValue == right.AccumulatedValue
+            && SameCounters(left.Bought, right.Bought) && SameCounters(left.PaidOrders, right.PaidOrders)
+            && SameCounters(left.AccumulatedClaims, right.AccumulatedClaims) && SameCounters(left.FirstClaims, right.FirstClaims)
+            && SameCounters(left.DailyFreeClaims, right.DailyFreeClaims);
+
+        static bool SameCounters(List<CommerceCounter> left, List<CommerceCounter> right)
+        {
+            if (left.Count != right.Count) return false;
+            var values = new Dictionary<string,long>(StringComparer.Ordinal);
+            foreach (var item in right) values.Add(item.Key, item.Count);
+            foreach (var item in left)
+                if (!values.TryGetValue(item.Key, out long count) || count != item.Count) return false;
+            return true;
+        }
+
         /// <summary>
         /// Applies one self-contained commerce mutation (free gifts, exchange) with the same
         /// candidate/persist/rollback guarantee as purchases and claims.
@@ -522,7 +565,7 @@ namespace Zjcs.Offline.Commerce
             values.Add(new CommerceCounter { Key = key, Count = count });
         }
 
-        private static void CopyState(OfflineCommerceState source, OfflineCommerceState target)
+        internal static void CopyState(OfflineCommerceState source, OfflineCommerceState target)
         {
             target.Day = source.Day;
             target.DailyGroup = source.DailyGroup;

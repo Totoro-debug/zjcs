@@ -70,18 +70,9 @@ namespace Zjcs.Presentation.Commerce
         public bool Tick()
         {
             if (session == null) return false;
-            int beforeDay = session.State.Day;
-            string beforeInventory = InventorySignature();
+            string before = JsonUtility.ToJson(session.State);
             if (!session.Advance(DateTime.Now)) return false;
-            return session.State.Day != beforeDay || InventorySignature() != beforeInventory;
-        }
-
-        private string InventorySignature()
-        {
-            var builder = new System.Text.StringBuilder();
-            foreach (CommerceAmount item in session.State.Inventory)
-                builder.Append(item.ItemId).Append(':').Append(item.Count).Append(';');
-            return builder.ToString();
+            return JsonUtility.ToJson(session.State) != before;
         }
 
         public OfficialCommercePrefabRenderer CreatePrefabRenderer()

@@ -27,6 +27,7 @@ namespace Zjcs.Offline.Commerce
         private readonly ProfileSlotCatalog slots;
         private readonly string slotId;
         private readonly OfflineMainlineProgressSession profile;
+        private bool hasEmbeddedLedger;
 
         public OfflineCommerceState State { get; private set; }
 
@@ -37,6 +38,7 @@ namespace Zjcs.Offline.Commerce
             this.slotId = slotId;
             this.profile = profile;
             State = state;
+            hasEmbeddedLedger = !string.IsNullOrEmpty(profile.Save.Player.CommerceStateJson);
         }
 
         public static OfflineCommerceSession Open(ProfileSlotCatalog slots, string slotId, DateTime localNow,
@@ -131,35 +133,33 @@ namespace Zjcs.Offline.Commerce
             return Reconcile(localNow);
         }
 
-        private bool Reconcile(DateTime localNow)
+        public bool Refresh() => Reconcile(null);
+
+        private bool Reconcile(DateTime? localNow)
         {
-            OfflineCommerceState candidate = State.Clone();
-            bool changed = false;
-            int today = Today(localNow);
-            if (today > candidate.Day)
+            try
             {
-                candidate.Day = today;
-                changed = true;
-            }
-            try { profile.Reload(); } catch { }
-            List<CommerceAmount> authoritative = MainInventory();
-            if (!SameInventory(candidate.Inventory, authoritative))
-            {
-                candidate.Inventory = authoritative;
-                changed = true;
-            }
-            if (!changed)
-            {
+                profile.Reload();
                 var latest = ReadEmbeddedState(profile.Save.Player);
-                State.CashRechargeValue = latest?.CashRechargeValue ?? 0;
-                State.RebateClaimedVoucherValue = latest?.RebateClaimedVoucherValue ?? 0;
-                State.RebateClaimedItems = latest?.RebateClaimedItems?.Select(item => item.Clone()).ToList()
-                    ?? new List<CommerceAmount>();
+                if (latest == null && hasEmbeddedLedger) return false;
+                if (latest != null) hasEmbeddedLedger = true;
+                var baseline = (latest ?? State).Clone();
+                List<CommerceAmount> authoritative = MainInventory();
+                bool changed = latest == null || !SameInventory(baseline.Inventory, authoritative);
+                baseline.Inventory = authoritative;
+                // Refresh the entire durable ledger before taking a new quote.
+                // It is already committed; only the new clock/mirror candidate
+                // below may need another save, with no duplicated cash delta.
+                State = baseline;
+                var candidate = baseline.Clone();
+                int today = localNow.HasValue ? Today(localNow.Value) : candidate.Day;
+                if (today > candidate.Day) { candidate.Day = today; changed = true; }
+                if (!changed) return true;
+                if (!PersistState(candidate, false)) return false;
+                State = candidate;
                 return true;
             }
-            if (!PersistState(candidate, false)) return false;
-            State = candidate;
-            return true;
+            catch { return false; }
         }
 
         private int Today(DateTime localNow)
@@ -201,21 +201,16 @@ namespace Zjcs.Offline.Commerce
                     ? InventoryDelta(State.Inventory, candidate.Inventory)
                     : new Dictionary<int, long>();
                 OfflineCommerceState persisted = null;
-                long cashDelta = candidate.CashRechargeValue - State.CashRechargeValue;
                 string eventId = "commerce:" + Guid.NewGuid().ToString("N");
                 ProgressionResult result = profile.ApplyInventoryTransaction(eventId, mainline =>
                 {
-                    var latestCommerce = ReadEmbeddedState(mainline.Player) ?? new OfflineCommerceState();
-                    if (!OfflineCommerceTransaction.TryResolveRebateClaims(State, candidate, latestCommerce,
-                        out long resolvedClaim, out List<CommerceAmount> resolvedItems))
-                        throw new InvalidOperationException("The rebate claim changed in another commerce session.");
+                    var latestCommerce = ReadEmbeddedState(mainline.Player);
+                    if (latestCommerce == null && hasEmbeddedLedger)
+                        throw new InvalidDataException("The durable commerce ledger disappeared.");
+                    if (!OfflineCommerceTransaction.TryResolveCommerceLedger(State, candidate, latestCommerce ?? State,
+                        out OfflineCommerceState final))
+                        throw new InvalidOperationException("The commerce quote or claim changed in another session.");
                     ApplyDelta(mainline.Player, delta);
-                    var final = candidate.Clone();
-                    final.RebateClaimedVoucherValue = resolvedClaim;
-                    final.RebateClaimedItems = resolvedItems;
-                    // Another cash session may have committed since this quote.
-                    // Merge only this order's increment with the latest profile.
-                    final.CashRechargeValue = checked(latestCommerce.CashRechargeValue + cashDelta);
                     final.Inventory = ToAmounts(mainline.Player.Inventory);
                     SyncPeriodicCharacterProperties(mainline.Player.CharacterProperties, final);
                     mainline.Player.CommerceStateJson = JsonUtility.ToJson(new OfflineCommerceSave { State = final });
@@ -224,10 +219,8 @@ namespace Zjcs.Offline.Commerce
                 if (result == null || !result.IsApplied || persisted == null) return false;
                 // Keep the caller's candidate consistent with the committed main inventory so
                 // transaction copies never resurrect stale balances.
-                candidate.Inventory = persisted.Inventory;
-                candidate.CashRechargeValue = persisted.CashRechargeValue;
-                candidate.RebateClaimedVoucherValue = persisted.RebateClaimedVoucherValue;
-                candidate.RebateClaimedItems = persisted.RebateClaimedItems;
+                OfflineCommerceTransaction.CopyState(persisted, candidate);
+                hasEmbeddedLedger = true;
                 return true;
             }
             catch
@@ -611,6 +604,8 @@ namespace Zjcs.Offline.Commerce
         {
             if (offer == null)
                 return new CommerceTransactionResult(CommerceTransactionCode.SoldOut, "商品不存在或已售罄。");
+            if (!session.Refresh())
+                return new CommerceTransactionResult(CommerceTransactionCode.PersistenceFailed, "商城存档刷新失败，请重试。");
             var request = new CommercePurchaseRequest
             {
                 Kind = offer.Kind,
@@ -675,6 +670,8 @@ namespace Zjcs.Offline.Commerce
 
         public CommerceTransactionResult ActivateFirstPurchase()
         {
+            if (!session.Refresh())
+                return new CommerceTransactionResult(CommerceTransactionCode.PersistenceFailed, "商城存档刷新失败，请重试。");
             CommerceMoneyCost cost = catalog.MoneyCost(catalog.Data.settings.firstPurchaseMoneyCostId);
             if (cost == null)
                 return new CommerceTransactionResult(CommerceTransactionCode.InvalidRequest, "首购价格配置缺失。");

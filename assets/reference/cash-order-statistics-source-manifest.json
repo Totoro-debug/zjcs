@@ -25,7 +25,7 @@
     "payload_sha256": "622b1032c149394484635d0ddd6b43d2da3ae8f2c76bc5653db61557b7df9036",
     "constructor": "TbMoneyCostInfo"
   },
-  "generator_sha256": "336aab044d60dcfa821c30202446898a50fcb756838c6f718251a283a0edbfb4",
+  "generator_sha256": "5d23abcef7381e5162eef06bef5e561b2d649e9ca02c77404a6fc6503b5a1877",
   "existing_catalog": {
     "path": "unity/Assets/Game/Resources/Commerce/commerce-runtime.json",
     "manifest": "854_156383",
@@ -292,13 +292,13 @@
     }
   ],
   "outputs": {
-    "unity/Assets/Game/Runtime/Offline/Commerce/OfflineCommerceTransaction.cs": "c51160a53c617f3abb9584cc153a3fde26c1e7fb8701f1459cc4de2fd7ee3268",
-    "unity/Assets/Game/Runtime/Offline/Commerce/OfflineCommerceSession.cs": "f2b80ab48317d884638debdfee244c8ef077294e880134e92cae54ee5250c5b7",
+    "unity/Assets/Game/Runtime/Offline/Commerce/OfflineCommerceTransaction.cs": "4d9d173300649405aa7bf598da83e4372f6a4106d3f74c2d2e687ae3cf93361c",
+    "unity/Assets/Game/Runtime/Offline/Commerce/OfflineCommerceSession.cs": "8258cfd9554372c5628042d8f101a3f598e61939eabffd7b351bf32fc55f72f5",
     "unity/Assets/Game/Runtime/Offline/Commerce/OfflineCashRebateRules.cs": "986a087fb6b4ac4eab51f46e4b707c096d2ca8dffe0a2df5dffee61a6c5d3aba",
-    "unity/Assets/Game/Runtime/Presentation/Commerce/CommerceFeatureRuntime.cs": "89265c3ce94196fe4c1f544d83d859c2745a0e8e48b87be463d663c5189f596d",
-    "scripts/fixtures/cash_order_statistics_validation.cs": "671ce13de44bccc315e07bd6fb4918c49995355d7e289c2bdad561f9e69056d9",
-    "scripts/fixtures/cash_order_transaction_checks.cs": "4e189945c65a205f82be1da9b4362a22827983be8e59490c650759cb2bec644c",
-    "scripts/test_cash_order_statistics.ps1": "6b3955d2820f1cff35b397cbaa8307264b2bd9aa912a185c547a948d97536a20"
+    "unity/Assets/Game/Runtime/Presentation/Commerce/CommerceFeatureRuntime.cs": "b70e7eb6b79f337e039e1add42f0f879b4fdd2ea4bd867aab70cbcffd10b62ab",
+    "scripts/fixtures/cash_order_statistics_validation.cs": "b962f8b475beed6ed196b8bb2a598464ea460b959c8594149c07b508f8354918",
+    "scripts/fixtures/cash_order_transaction_checks.cs": "5c73fc1308d0e650b7dafbb73c0539a531e2d05319b34085392d9546bb280de6",
+    "scripts/test_cash_order_statistics.ps1": "50ef4e9f69564a1e458ceb992db739696fa69e109e7d3512d7d644ed61ef5e70"
   },
   "cumulative_rebate_source": {
     "path": "assets/reference/pay-rebate-calculator-source-manifest.json",
@@ -309,7 +309,9 @@
     "CNY cash prices are verified against the selected native point units; 星眷 and legacy PaidOrders are not used to reconstruct historical cash.",
     "New statistics are saved with the commerce inventory transaction; voucher consumption preserves the separate original 星眷 behavior.",
     "User-confirmed subsequent cash orders may claim cumulative voucher differences. Native extra-item entitlements use independent persisted cumulative records so appearances are not issued again.",
-    "Inventory and the complete rebate record commit atomically after comparing against the latest durable record. Ordinary purchases preserve other sessions' latest rebate records; missing legacy item records mean none claimed."
+    "Inventory and the complete rebate record commit atomically after comparing against the latest durable record. Ordinary purchases preserve other sessions' latest rebate records; missing legacy item records mean none claimed.",
+    "Confirmation reloads the complete durable commerce ledger and rejects obsolete offers. The profile transaction rejects conflicting purchase records; rebate and inventory-only writes preserve the latest purchase counters, claims and 星眷. Clock/mirror refresh never adds the already saved cash increment again.",
+    "The commerce UI observes the complete state so an activation without inventory changes also refreshes its visible offer state. Zero-valued counter entries remain distinct from missing entries because periodic-card viewed status uses record presence."
   ],
   "scope": "Cash statistics and atomic local cumulative rebate claims, including native extra items. Original rebate windows and the complete building flow require separate acceptance."
 }

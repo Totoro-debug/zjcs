@@ -108,6 +108,41 @@ public static class CashOrderTransactionChecks
         require(!OfflineCommerceTransaction.TryResolveRebateClaims(completeFirst,backwards,completeFirst,out _,out _),"a candidate cannot erase already delivered appearance history");
         var onlyVoucher=new OfflineCommerceState{RebateClaimedVoucherValue=1250};
         require(!OfflineCommerceTransaction.TryResolveRebateClaims(onlyVoucher,completeFirst,completeDurable,out _,out _),"equal voucher totals still detect a concurrent extra-item claim");
+        var tradeBase=new OfflineCommerceState();
+        var committedTrade=tradeBase.Clone();
+        committedTrade.Bought.Add(new CommerceCounter{Key="direct:1",Count=1});
+        committedTrade.PaidOrders.Add(new CommerceCounter{Key="601",Count=1});
+        committedTrade.AccumulatedValue=6;committedTrade.CashRechargeValue=6;
+        require(!OfflineCommerceTransaction.TryResolveCommerceLedger(tradeBase,committedTrade,committedTrade,out _),"a stale purchase cannot overwrite another paid order or repeat its first-purchase quote");
+        require(OfflineCommerceTransaction.TryResolveCommerceLedger(tradeBase,completeFirst,committedTrade,out var rebateLedger)
+            &&rebateLedger.Bought.Single().Count==1&&rebateLedger.PaidOrders.Single().Count==1&&rebateLedger.AccumulatedValue==6
+            &&rebateLedger.CashRechargeValue==6&&rebateLedger.RebateClaimedItems.Count==2,"a rebate-only commit retains newer order counters, 星眷 and cash");
+        var refreshedTrade=committedTrade.Clone();
+        refreshedTrade.Bought[0].Count=2;refreshedTrade.PaidOrders[0].Count=2;
+        refreshedTrade.AccumulatedValue=12;refreshedTrade.CashRechargeValue=12;
+        var durableRebate=committedTrade.Clone();durableRebate.RebateClaimedVoucherValue=1250;
+        durableRebate.RebateClaimedItems=completeDurable.RebateClaimedItems.Select(row=>row.Clone()).ToList();
+        require(OfflineCommerceTransaction.TryResolveCommerceLedger(committedTrade,refreshedTrade,durableRebate,out var refreshedLedger)
+            &&refreshedLedger.Bought.Single().Count==2&&refreshedLedger.PaidOrders.Single().Count==2&&refreshedLedger.AccumulatedValue==12
+            &&refreshedLedger.CashRechargeValue==12&&refreshedLedger.RebateClaimedVoucherValue==1250&&refreshedLedger.RebateClaimedItems.Count==2,
+            "a refreshed purchase commits its own order while retaining another session's rebate record");
+        refreshedLedger.Bought[0].Count=9;
+        require(refreshedTrade.Bought[0].Count==2&&durableRebate.Bought[0].Count==1,"resolved purchase counters do not alias either mutable source");
+        var advanced=tradeBase.Clone();advanced.Day=1;
+        require(!OfflineCommerceTransaction.TryResolveCommerceLedger(tradeBase,committedTrade,advanced,out _),"a period rollover invalidates an old purchase snapshot");
+        advanced=tradeBase.Clone();advanced.DailyGroup=2;
+        require(!OfflineCommerceTransaction.TryResolveCommerceLedger(tradeBase,committedTrade,advanced,out _),"a group change invalidates an old purchase snapshot");
+        var firstActivation=tradeBase.Clone();firstActivation.FirstPurchaseDay=0;
+        require(!OfflineCommerceTransaction.TryResolveCommerceLedger(tradeBase,firstActivation,firstActivation,out _),"concurrent first-purchase activation cannot count or activate twice");
+        var dailyClaim=tradeBase.Clone();dailyClaim.DailyFreeClaims.Add(new CommerceCounter{Key="daily-free:0",Count=1});
+        require(!OfflineCommerceTransaction.TryResolveCommerceLedger(tradeBase,dailyClaim,dailyClaim,out _),"a stale free-gift claim cannot repeat an already saved daily award");
+        var clockAdvance=tradeBase.Clone();clockAdvance.Day=1;
+        require(OfflineCommerceTransaction.TryResolveCommerceLedger(tradeBase,clockAdvance,committedTrade,out var clockLedger)
+            &&clockLedger.Day==1&&clockLedger.Bought.Single().Count==1&&clockLedger.AccumulatedValue==6&&clockLedger.CashRechargeValue==6,
+            "clock reconciliation retains the complete latest purchase ledger");
+        var seen=tradeBase.Clone();seen.Bought.Add(new CommerceCounter{Key="periodic-seen:1",Count=0});
+        require(OfflineCommerceTransaction.TryResolveCommerceLedger(tradeBase,seen,tradeBase,out var seenLedger)
+            &&seenLedger.Bought.Any(row=>row.Key=="periodic-seen:1"&&row.Count==0),"an inactive card's zero-valued seen marker is a persistent ledger change");
         return "CASH_ORDER_TRANSACTIONS_PASSED: "+checks;
     }
 }

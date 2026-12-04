@@ -65,7 +65,9 @@ def build():
             'CNY cash prices are verified against the selected native point units; 星眷 and legacy PaidOrders are not used to reconstruct historical cash.',
             'New statistics are saved with the commerce inventory transaction; voucher consumption preserves the separate original 星眷 behavior.',
             'User-confirmed subsequent cash orders may claim cumulative voucher differences. Native extra-item entitlements use independent persisted cumulative records so appearances are not issued again.',
-            'Inventory and the complete rebate record commit atomically after comparing against the latest durable record. Ordinary purchases preserve other sessions\' latest rebate records; missing legacy item records mean none claimed.'],
+            'Inventory and the complete rebate record commit atomically after comparing against the latest durable record. Ordinary purchases preserve other sessions\' latest rebate records; missing legacy item records mean none claimed.',
+            'Confirmation reloads the complete durable commerce ledger and rejects obsolete offers. The profile transaction rejects conflicting purchase records; rebate and inventory-only writes preserve the latest purchase counters, claims and 星眷. Clock/mirror refresh never adds the already saved cash increment again.',
+            'The commerce UI observes the complete state so an activation without inventory changes also refreshes its visible offer state. Zero-valued counter entries remain distinct from missing entries because periodic-card viewed status uses record presence.'],
         scope='Cash statistics and atomic local cumulative rebate claims, including native extra items. Original rebate windows and the complete building flow require separate acceptance.')
 
 

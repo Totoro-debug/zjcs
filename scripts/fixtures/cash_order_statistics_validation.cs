@@ -77,7 +77,7 @@ public static class CashOrderStatisticsValidation
     }
     static void Check()
     {
-        Require(CashOrderTransactionChecks.Run()=="CASH_ORDER_TRANSACTIONS_PASSED: 42","Common cash transaction checks pass in actual Unity");
+        Require(CashOrderTransactionChecks.Run()=="CASH_ORDER_TRANSACTIONS_PASSED: 52","Common cash transaction checks pass in actual Unity");
         CheckRules();
         string saves=Path.Combine(Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR"),"saves");
         var creation=Zjcs.Offline.CharacterCreation.CharacterCreationOfflineService.OpenDefault(saves);
@@ -141,10 +141,19 @@ public static class CashOrderStatisticsValidation
         var otherOffers=new OfflineCommerceOffers(catalog,voucher,other);
         var firstQuote=coldOffers.Quote("direct",direct.id,0);
         var secondQuote=otherOffers.Quote("direct",direct.id,0);
-        Require(coldOffers.Purchase(firstQuote,CommercePaymentMethod.CashConfirmation).Code==CommerceTransactionCode.Applied
-            &&otherOffers.Purchase(secondQuote,CommercePaymentMethod.CashConfirmation).Code==CommerceTransactionCode.Applied,"Both real cash sessions commit their own successful order");
+        double previousStars=other.State.AccumulatedValue;
+        Require(coldOffers.Purchase(firstQuote,CommercePaymentMethod.CashConfirmation).Code==CommerceTransactionCode.Applied,"The first real cash session commits its order");
+        saved=File.ReadAllBytes(path);
+        Require(otherOffers.Purchase(secondQuote,CommercePaymentMethod.CashConfirmation).Code==CommerceTransactionCode.StaleQuote
+            &&File.ReadAllBytes(path).SequenceEqual(saved),"Another real session refreshes and rejects its obsolete quote without a save or award");
+        Require(otherOffers.Purchase(otherOffers.Quote("direct",direct.id,0),CommercePaymentMethod.CashConfirmation).Code==CommerceTransactionCode.Applied,
+            "The refreshed real cash session commits a newly confirmed order");
         expected+=2*(long)directCost.currencyCost;
         Require(other.State.CashRechargeValue==expected,"A stale commerce session merges only its cash increment into the latest profile");
+        Require(other.State.Bought.Single(row=>row.Key==secondQuote.PurchaseKey).Count==secondQuote.Bought+2
+            &&other.State.AccumulatedValue==previousStars+2*directCost.startValue,
+            "Concurrent real orders retain both purchase counters and 星眷 increments; actual bought="
+            +other.State.Bought.Single(row=>row.Key==secondQuote.PurchaseKey).Count+", stars="+other.State.AccumulatedValue);
         Require(cold.Advance(now)&&cold.State.CashRechargeValue==expected,"Reconciliation refreshes cash statistics without counting another order");
         otherProfile.Reload();
         Require(OfflineCommerceSession.ReadCashRechargeValue(otherProfile.Save.Player)==expected,"The shared read boundary uses the latest embedded ledger");
@@ -225,5 +234,41 @@ public static class CashOrderStatisticsValidation
         Require(restored.State.CashRechargeValue==expected&&restored.State.RebateClaimedItems.Count==2
             &&Amount(restored.State,36000)==bodyBefore+1&&Amount(restored.State,36100)==otherBodyBefore+1
             &&restored.State.RebateClaimedVoucherValue==laterAwards[voucher],"Cold reopen restores the complete voucher and appearance claim record");
+        string bonusSlot=creation.CreateSlot();var bonusDraft=creation.OpenDraft(bonusSlot);bonusDraft.name="首购报价校验";
+        Require(creation.TryCreateCharacter(bonusSlot,bonusDraft,out error)
+            &&creation.TrySetInitialWeapon(bonusSlot,Zjcs.Offline.CharacterCreation.CharacterCreationOfflineService.SwordInitialWeaponType,out error),
+            "Create a second actual isolated character for first-order quote races: "+error);
+        var bonusLeft=OfflineCommerceSession.Open(slots,bonusSlot,now,OfflineMainlineProgressSession.OpenCharacter(slots,bonusSlot));
+        var bonusRight=OfflineCommerceSession.Open(slots,bonusSlot,now,OfflineMainlineProgressSession.OpenCharacter(slots,bonusSlot));
+        var leftOffers=new OfflineCommerceOffers(catalog,voucher,bonusLeft);var rightOffers=new OfflineCommerceOffers(catalog,voucher,bonusRight);
+        var leftFirst=leftOffers.Quote("direct",direct.id,0);var rightFirst=rightOffers.Quote("direct",direct.id,0);
+        Require(leftFirst.First&&rightFirst.First&&leftFirst.Bought==0&&rightFirst.Bought==0,"Both actual windows initially see the original first-order offer");
+        Require(leftOffers.Purchase(leftFirst,leftOffers.PaymentMethod(leftFirst)).Code==CommerceTransactionCode.Applied,"The first real window purchases the native first-order rewards");
+        string bonusPath=slots.GetProgressPath(bonusSlot);saved=File.ReadAllBytes(bonusPath);
+        Require(rightOffers.Purchase(rightFirst,rightOffers.PaymentMethod(rightFirst)).Code==CommerceTransactionCode.StaleQuote
+            &&File.ReadAllBytes(bonusPath).SequenceEqual(saved),"The stale first-order window cannot issue the original bonus again");
+        var repeat=rightOffers.Quote("direct",direct.id,0);
+        Require(!repeat.First&&repeat.Bought==1,"The refreshed original offer switches to its native repeat-order rewards");
+        var repeatResult=rightOffers.Purchase(repeat,rightOffers.PaymentMethod(repeat));
+        Require(repeatResult.Code==CommerceTransactionCode.Applied&&repeatResult.Rewards.Count==repeat.Rewards.Count
+            &&repeat.Rewards.All(row=>repeatResult.Rewards.TryGetValue(row.Key,out long amount)&&amount==row.Value)
+            &&bonusRight.State.Bought.Single(row=>row.Key==repeat.PurchaseKey).Count==2,"Reconfirmation issues the native repeat rewards and preserves both purchases");
+        var observerGo=new GameObject("CommerceLedgerObserver");
+        var observer=observerGo.AddComponent<Zjcs.Presentation.Commerce.CommerceFeatureRuntime>();
+        observer.PersistentRoot=saves;observer.OpenProfile(bonusSlot);
+        Require(!observer.Tick(),"An unchanged real commerce ledger does not request a UI refresh");
+        string inventoryBefore=string.Join(";",observer.Session.State.Inventory.Select(row=>row.ItemId+":"+row.Count));
+        Require(rightOffers.ActivateFirstPurchase().Code==CommerceTransactionCode.Applied,"Another real session activates first purchase without a bag reward");
+        Require(observer.Tick()&&observer.Session.State.FirstPurchaseDay>=0
+            &&string.Join(";",observer.Session.State.Inventory.Select(row=>row.ItemId+":"+row.Count))==inventoryBefore,
+            "The UI observer detects a first-purchase ledger change even when inventory is unchanged");
+        Require(!observer.Tick(),"The same durable ledger change does not trigger repeated UI refreshes");
+        Require(rightOffers.RecordPeriodicCardsSeen(),"Another real session records inactive periodic cards as viewed");
+        Require(observer.Tick()&&catalog.Data.periodicCards.All(card=>observer.Session.State.Bought.Any(row=>row.Key=="periodic-seen:"+card.id)
+            &&!observer.Offers.PeriodicHasNewMark(card.id)),"Zero-valued seen markers persist and refresh inactive card badges");
+        var seenReload=OfflineCommerceSession.Open(slots,bonusSlot,now,OfflineMainlineProgressSession.OpenCharacter(slots,bonusSlot));
+        Require(catalog.Data.periodicCards.All(card=>seenReload.State.Bought.Any(row=>row.Key=="periodic-seen:"+card.id&&row.Count==0)),
+            "Cold reopen retains zero-valued viewed markers rather than restoring new-card badges");
+        observer.CloseProfile();UnityEngine.Object.Destroy(observerGo);
     }
 }
