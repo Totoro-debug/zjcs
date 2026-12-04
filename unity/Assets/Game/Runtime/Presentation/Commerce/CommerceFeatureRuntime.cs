@@ -186,6 +186,8 @@ namespace Zjcs.Presentation.Commerce
         public CommerceTransactionResult ClaimCashRebate()
         {
             RequireOpenProfile();
+            if (!session.Advance(DateTime.Now))
+                return new CommerceTransactionResult(CommerceTransactionCode.PersistenceFailed, "返利存档刷新失败，请重试。");
             return OfflineCommerceTransaction.ClaimCashRebate(session.State,
                 Catalog.Data.settings.voucherItemId, CurrentRebateVoucher, session.Persist);
         }

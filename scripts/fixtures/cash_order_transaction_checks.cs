@@ -56,6 +56,15 @@ public static class CashOrderTransactionChecks
         var failedClaim=OfflineCommerceTransaction.ClaimCashRebate(rebate,voucher,200,_=>false);
         require(failedClaim.Code==CommerceTransactionCode.PersistenceFailed&&rebate.Inventory.Single(row=>row.ItemId==voucher).Count==175&&rebate.RebateClaimedVoucherValue==175,"failed rebate persistence rolls back reward and claim marker");
         require(OfflineCommerceTransaction.ClaimCashRebate(rebate,voucher,160,_=>throw new Exception("reverted entitlement persisted")).Code==CommerceTransactionCode.StaleQuote,"a lower cumulative entitlement is rejected");
+        var snapshot=new OfflineCommerceState();long durableClaimed=0;long durableVouchers=0;
+        Func<OfflineCommerceState,bool> saveClaim=candidate=>{
+            if(!OfflineCommerceTransaction.TryResolveRebateClaim(snapshot,candidate,durableClaimed,out long resolved))return false;
+            durableClaimed=resolved;durableVouchers=candidate.Inventory.Single(row=>row.ItemId==voucher).Count;return true;};
+        var firstWindow=snapshot.Clone();var secondWindow=snapshot.Clone();
+        require(OfflineCommerceTransaction.ClaimCashRebate(firstWindow,voucher,120,saveClaim).Code==CommerceTransactionCode.Applied,"first window commits against the latest durable claim marker");
+        require(OfflineCommerceTransaction.ClaimCashRebate(secondWindow,voucher,120,saveClaim).Code==CommerceTransactionCode.PersistenceFailed&&durableVouchers==120&&secondWindow.RebateClaimedVoucherValue==0,"stale second window cannot grant the same durable rebate again");
+        require(OfflineCommerceTransaction.TryResolveRebateClaim(snapshot,snapshot.Clone(),120,out long preserved)&&preserved==120,"an ordinary purchase preserves a claim committed by another session");
+        require(!OfflineCommerceTransaction.TryResolveRebateClaim(firstWindow,firstWindow.Clone(),0,out _),"a missing or older durable marker cannot silently roll back claim history");
         return "CASH_ORDER_TRANSACTIONS_PASSED: "+checks;
     }
 }

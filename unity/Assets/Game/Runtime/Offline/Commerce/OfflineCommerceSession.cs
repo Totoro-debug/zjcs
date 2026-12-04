@@ -107,13 +107,19 @@ namespace Zjcs.Offline.Commerce
         }
 
         public static long ReadCashRechargeValue(OfflinePlayerProgress player)
+            => ReadEmbeddedState(player)?.CashRechargeValue ?? 0;
+
+        public static long ReadRebateClaimedVoucherValue(OfflinePlayerProgress player)
+            => ReadEmbeddedState(player)?.RebateClaimedVoucherValue ?? 0;
+
+        private static OfflineCommerceState ReadEmbeddedState(OfflinePlayerProgress player)
         {
             if (player == null) throw new ArgumentNullException(nameof(player));
-            if (string.IsNullOrEmpty(player.CommerceStateJson)) return 0;
+            if (string.IsNullOrEmpty(player.CommerceStateJson)) return null;
             var save = JsonUtility.FromJson<OfflineCommerceSave>(player.CommerceStateJson);
             if (save == null || save.Version != 1 || !OfflineCommerceState.IsValid(save.State))
                 throw new InvalidDataException("The embedded commerce save is invalid or unsupported.");
-            return save.State.CashRechargeValue;
+            return save.State;
         }
 
         /// <summary>
@@ -145,6 +151,7 @@ namespace Zjcs.Offline.Commerce
             if (!changed)
             {
                 State.CashRechargeValue = ReadCashRechargeValue(profile.Save.Player);
+                State.RebateClaimedVoucherValue = ReadRebateClaimedVoucherValue(profile.Save.Player);
                 return true;
             }
             if (!PersistState(candidate, false)) return false;
@@ -181,7 +188,8 @@ namespace Zjcs.Offline.Commerce
         public bool PersistState(OfflineCommerceState candidate, bool applyInventoryDelta)
         {
             if (!slots.Contains(slotId) || !OfflineCommerceState.IsValid(candidate)
-                || candidate.CashRechargeValue < State.CashRechargeValue) return false;
+                || candidate.CashRechargeValue < State.CashRechargeValue
+                || candidate.RebateClaimedVoucherValue < State.RebateClaimedVoucherValue) return false;
             try
             {
                 // Another feature may have written the profile since this session opened.
@@ -194,8 +202,14 @@ namespace Zjcs.Offline.Commerce
                 string eventId = "commerce:" + Guid.NewGuid().ToString("N");
                 ProgressionResult result = profile.ApplyInventoryTransaction(eventId, mainline =>
                 {
+                    var latestCommerce = string.IsNullOrEmpty(mainline.Player.CommerceStateJson) ? null
+                        : JsonUtility.FromJson<OfflineCommerceSave>(mainline.Player.CommerceStateJson);
+                    long latestClaimed = latestCommerce?.State.RebateClaimedVoucherValue ?? 0;
+                    if (!OfflineCommerceTransaction.TryResolveRebateClaim(State, candidate, latestClaimed, out long resolvedClaim))
+                        throw new InvalidOperationException("The rebate claim changed in another commerce session.");
                     ApplyDelta(mainline.Player, delta);
                     var final = candidate.Clone();
+                    final.RebateClaimedVoucherValue = resolvedClaim;
                     // Another cash session may have committed since this quote.
                     // Merge only this order's increment with the latest profile.
                     final.CashRechargeValue = checked(ReadCashRechargeValue(mainline.Player) + cashDelta);
@@ -209,6 +223,7 @@ namespace Zjcs.Offline.Commerce
                 // transaction copies never resurrect stale balances.
                 candidate.Inventory = persisted.Inventory;
                 candidate.CashRechargeValue = persisted.CashRechargeValue;
+                candidate.RebateClaimedVoucherValue = persisted.RebateClaimedVoucherValue;
                 return true;
             }
             catch

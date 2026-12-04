@@ -71,8 +71,8 @@ namespace Zjcs.Offline.Commerce
                 WeeklyGroup = WeeklyGroup,
                 FirstPurchaseDay = FirstPurchaseDay,
                 AccumulatedValue = AccumulatedValue,
-                CashRechargeValue = CashRechargeValue
-                ,RebateClaimedVoucherValue = RebateClaimedVoucherValue
+                CashRechargeValue = CashRechargeValue,
+                RebateClaimedVoucherValue = RebateClaimedVoucherValue
             };
             Copy(Inventory, copy.Inventory, item => item.Clone());
             Copy(Bought, copy.Bought, item => item.Clone());
@@ -358,6 +358,19 @@ namespace Zjcs.Offline.Commerce
             CopyState(candidate, state);
             return Result(CommerceTransactionCode.Applied, "返利差额已领取并保存。",
                 new Dictionary<int,long> { [voucherItemId] = difference });
+        }
+
+        // The durable profile owner calls this inside its inventory transaction.
+        public static bool TryResolveRebateClaim(OfflineCommerceState previous,
+            OfflineCommerceState candidate, long latestClaimed, out long resolved)
+        {
+            resolved = latestClaimed;
+            if (previous == null || candidate == null || latestClaimed < previous.RebateClaimedVoucherValue
+                || candidate.RebateClaimedVoucherValue < previous.RebateClaimedVoucherValue) return false;
+            if (candidate.RebateClaimedVoucherValue == previous.RebateClaimedVoucherValue) return true;
+            if (latestClaimed != previous.RebateClaimedVoucherValue) return false;
+            resolved = candidate.RebateClaimedVoucherValue;
+            return true;
         }
 
         /// <summary>
