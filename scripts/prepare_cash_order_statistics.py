@@ -45,6 +45,8 @@ def build():
                  'unity/Assets/Game/Runtime/Offline/Commerce/OfflineCommerceSession.cs',
                  'unity/Assets/Game/Runtime/Offline/Commerce/OfflineCashRebateRules.cs',
                  'unity/Assets/Game/Runtime/Presentation/Commerce/CommerceFeatureRuntime.cs',
+                 'unity/Assets/Game/Runtime/Offline/Progression/OfflineMainlineProgressSession.Ownership.cs',
+                 'unity/Assets/Game/Runtime/Offline/Progression/OfflineMainlineProgressSession.Ownership.cs.meta',
                  'scripts/fixtures/cash_order_statistics_validation.cs',
                  'scripts/fixtures/cash_order_transaction_checks.cs',
                  'scripts/test_cash_order_statistics.ps1'):
@@ -67,7 +69,8 @@ def build():
             'User-confirmed subsequent cash orders may claim cumulative voucher differences. Native extra-item entitlements use independent persisted cumulative records so appearances are not issued again.',
             'Inventory and the complete rebate record commit atomically after comparing against the latest durable record. Ordinary purchases preserve other sessions\' latest rebate records; missing legacy item records mean none claimed.',
             'Confirmation reloads the complete durable commerce ledger and rejects obsolete offers. The profile transaction rejects conflicting purchase records; rebate and inventory-only writes preserve the latest purchase counters, claims and 星眷. Clock/mirror refresh never adds the already saved cash increment again.',
-            'The commerce UI observes the complete state so an activation without inventory changes also refreshes its visible offer state. Zero-valued counter entries remain distinct from missing entries because periodic-card viewed status uses record presence.'],
+            'The commerce UI observes the complete state so an activation without inventory changes also refreshes its visible offer state. Zero-valued counter entries remain distinct from missing entries because periodic-card viewed status uses record presence.',
+            'Native city features may bind the same actual profile owner after checking canonical save root and slot. A failed profile read or ownership check preserves the previous complete runtime context; successful purchases immediately update the selected owner\'s inventory snapshot.'],
         scope='Cash statistics and atomic local cumulative rebate claims, including native extra items. Original rebate windows and the complete building flow require separate acceptance.')
 
 

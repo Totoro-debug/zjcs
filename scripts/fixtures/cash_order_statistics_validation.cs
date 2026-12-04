@@ -270,5 +270,32 @@ public static class CashOrderStatisticsValidation
         Require(catalog.Data.periodicCards.All(card=>seenReload.State.Bought.Any(row=>row.Key=="periodic-seen:"+card.id&&row.Count==0)),
             "Cold reopen retains zero-valued viewed markers rather than restoring new-card badges");
         observer.CloseProfile();UnityEngine.Object.Destroy(observerGo);
+        var selectedOwner=OfflineMainlineProgressSession.OpenCharacter(slots,bonusSlot);
+        Require(selectedOwner.OwnsProfile(slots,bonusSlot)&&!selectedOwner.OwnsProfile(slots,slot),
+            "Profile ownership distinguishes actual saved slots");
+        Require(!selectedOwner.OwnsProfile(new ProfileSlotCatalog(Path.Combine(saves,"another-root")),bonusSlot),
+            "Equal slot names in different save roots are different owners");
+        var boundGo=new GameObject("BoundCommerceOwner");var bound=boundGo.AddComponent<Zjcs.Presentation.Commerce.CommerceFeatureRuntime>();
+        bound.PersistentRoot=saves;bound.OpenProfile(bonusSlot,selectedOwner);
+        long boundBalance=selectedOwner.InventoryCount(voucher);var previousOwnerSave=selectedOwner.Save;
+        var boundOrder=bound.Purchase(bound.Quote("voucher",catalog.Data.vouchers.First().id,0),CommercePaymentMethod.CashConfirmation);
+        Require(boundOrder.Code==CommerceTransactionCode.Applied&&!ReferenceEquals(previousOwnerSave,selectedOwner.Save),
+            "Cash purchase updates the exact selected profile object used by the native city owner");
+        Require(selectedOwner.InventoryCount(voucher)==boundBalance+boundOrder.Rewards[voucher],
+            "The native city owner immediately reads the durable purchased voucher balance");
+        var boundSession=bound.Session;string boundSaved=File.ReadAllText(slots.GetProgressPath(bonusSlot));bool wrongOwner=false;
+        try{bound.OpenProfile(slot,selectedOwner);}catch(ArgumentException){wrongOwner=true;}
+        Require(wrongOwner&&ReferenceEquals(bound.Session,boundSession)&&bound.ActiveProfileSlotId==bonusSlot
+            &&File.ReadAllText(slots.GetProgressPath(bonusSlot))==boundSaved,
+            "Rejecting another selected slot preserves the current runtime context and save");
+        var foreignGo=new GameObject("ForeignCommerceRoot");var foreign=foreignGo.AddComponent<Zjcs.Presentation.Commerce.CommerceFeatureRuntime>();
+        foreign.PersistentRoot=Path.Combine(saves,"another-root");wrongOwner=false;
+        try{foreign.OpenProfile(bonusSlot,selectedOwner);}catch(ArgumentException){wrongOwner=true;}
+        Require(wrongOwner&&!foreign.IsOpen&&!Directory.Exists(foreign.PersistentRoot),
+            "A foreign save-root owner is rejected before creating or writing a save");
+        bool missing=false;try{bound.OpenProfile("slot-999999");}catch(DirectoryNotFoundException){missing=true;}
+        Require(missing&&ReferenceEquals(bound.Session,boundSession)&&bound.ActiveProfileSlotId==bonusSlot,
+            "A failed profile open leaves the last complete commerce context intact");
+        bound.CloseProfile();UnityEngine.Object.Destroy(boundGo);UnityEngine.Object.Destroy(foreignGo);
     }
 }

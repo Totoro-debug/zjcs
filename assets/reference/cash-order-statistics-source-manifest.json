@@ -25,7 +25,7 @@
     "payload_sha256": "622b1032c149394484635d0ddd6b43d2da3ae8f2c76bc5653db61557b7df9036",
     "constructor": "TbMoneyCostInfo"
   },
-  "generator_sha256": "5d23abcef7381e5162eef06bef5e561b2d649e9ca02c77404a6fc6503b5a1877",
+  "generator_sha256": "9ec4f6b917726c374e784edc4e54e57a59f5364ebe14f478a0b83186a1abc0d0",
   "existing_catalog": {
     "path": "unity/Assets/Game/Resources/Commerce/commerce-runtime.json",
     "manifest": "854_156383",
@@ -295,8 +295,10 @@
     "unity/Assets/Game/Runtime/Offline/Commerce/OfflineCommerceTransaction.cs": "4d9d173300649405aa7bf598da83e4372f6a4106d3f74c2d2e687ae3cf93361c",
     "unity/Assets/Game/Runtime/Offline/Commerce/OfflineCommerceSession.cs": "8258cfd9554372c5628042d8f101a3f598e61939eabffd7b351bf32fc55f72f5",
     "unity/Assets/Game/Runtime/Offline/Commerce/OfflineCashRebateRules.cs": "26c6e8d18b9ead96cf6853def20a89134442bc60ea01e4bb577f15c40afe50b7",
-    "unity/Assets/Game/Runtime/Presentation/Commerce/CommerceFeatureRuntime.cs": "a15dde43d10bda997e871e8c0b5c3fc479c3e835deb7da82a16acd28105fd14f",
-    "scripts/fixtures/cash_order_statistics_validation.cs": "b962f8b475beed6ed196b8bb2a598464ea460b959c8594149c07b508f8354918",
+    "unity/Assets/Game/Runtime/Presentation/Commerce/CommerceFeatureRuntime.cs": "89b4c4077f82b927e4a2dd451a9c346d2d4ed712998f59cd20920539c5e80974",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineMainlineProgressSession.Ownership.cs": "33fd04eda918469d3b0c221b8bebfcd4896f2c216a9ab1ef8b4c3e906a3b119a",
+    "unity/Assets/Game/Runtime/Offline/Progression/OfflineMainlineProgressSession.Ownership.cs.meta": "d77105452d55859aad7dbb4c1f8d11cb77c6aa068b7f33c93809035edb52ef30",
+    "scripts/fixtures/cash_order_statistics_validation.cs": "e6622fd9b83dca876c2f962ad9d5efe24ff0fe175bf77a9bb3ce6848f9428878",
     "scripts/fixtures/cash_order_transaction_checks.cs": "5c73fc1308d0e650b7dafbb73c0539a531e2d05319b34085392d9546bb280de6",
     "scripts/test_cash_order_statistics.ps1": "50ef4e9f69564a1e458ceb992db739696fa69e109e7d3512d7d644ed61ef5e70"
   },
@@ -311,7 +313,8 @@
     "User-confirmed subsequent cash orders may claim cumulative voucher differences. Native extra-item entitlements use independent persisted cumulative records so appearances are not issued again.",
     "Inventory and the complete rebate record commit atomically after comparing against the latest durable record. Ordinary purchases preserve other sessions' latest rebate records; missing legacy item records mean none claimed.",
     "Confirmation reloads the complete durable commerce ledger and rejects obsolete offers. The profile transaction rejects conflicting purchase records; rebate and inventory-only writes preserve the latest purchase counters, claims and 星眷. Clock/mirror refresh never adds the already saved cash increment again.",
-    "The commerce UI observes the complete state so an activation without inventory changes also refreshes its visible offer state. Zero-valued counter entries remain distinct from missing entries because periodic-card viewed status uses record presence."
+    "The commerce UI observes the complete state so an activation without inventory changes also refreshes its visible offer state. Zero-valued counter entries remain distinct from missing entries because periodic-card viewed status uses record presence.",
+    "Native city features may bind the same actual profile owner after checking canonical save root and slot. A failed profile read or ownership check preserves the previous complete runtime context; successful purchases immediately update the selected owner's inventory snapshot."
   ],
   "scope": "Cash statistics and atomic local cumulative rebate claims, including native extra items. Original rebate windows and the complete building flow require separate acceptance."
 }

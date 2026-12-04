@@ -58,9 +58,26 @@ namespace Zjcs.Presentation.Commerce
                 throw new ArgumentException("A selected existing profile slot is required.", nameof(slotId));
 
             EnsureCatalog();
-            profile = OfflineMainlineProgressSession.OpenForCommerce(slots, slotId);
-            session = OfflineCommerceSession.Open(slots, slotId, DateTime.Now, profile);
-            offers = new OfflineCommerceOffers(Catalog, Catalog.Data.settings.voucherItemId, session);
+            BindProfile(slotId, OfflineMainlineProgressSession.OpenForCommerce(slots, slotId));
+        }
+
+        public void OpenProfile(string slotId, OfflineMainlineProgressSession selectedProfile)
+        {
+            EnsureCatalog();
+            if (selectedProfile == null || !selectedProfile.OwnsProfile(slots, slotId))
+                throw new ArgumentException("Bind the actual selected profile from this save root and slot.", nameof(selectedProfile));
+            BindProfile(slotId, selectedProfile);
+        }
+
+        void BindProfile(string slotId, OfflineMainlineProgressSession selectedProfile)
+        {
+            var nextSession = OfflineCommerceSession.Open(slots, slotId, DateTime.Now, selectedProfile);
+            var nextOffers = new OfflineCommerceOffers(Catalog, Catalog.Data.settings.voucherItemId, nextSession);
+            // A failed read/validation cannot leave the previous open session
+            // attached to a different character or partially replaced owner.
+            profile = selectedProfile;
+            session = nextSession;
+            offers = nextOffers;
             ActiveProfileSlotId = slotId;
         }
 
