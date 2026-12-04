@@ -14,6 +14,8 @@
 
 运行用的既有实体、水体与管线着色器另按[当前 Windows 着色器来源](../../assets/reference/official-map/current-map-native-shaders-source-manifest.json)替换，保留加载名称、GUID 和原生回退绑定；共用目录配置与构建程序域同步维护。
 
+天空盒的三种太阳效果保留原始互斥程序及顺序。共用转换模块仅将完整、同作用域的互斥域声明为关键字组；程序正文、参数和元数据保持一致。构建检查按声明组选项计算组合数，同时核对原始程序选择条件。
+
 既有原生实体材质按固定来源更新参数、颜色及共享包引用，保留原生格式、GUID 和本地加载键。见[材质来源](../../assets/reference/official-map/current-map13-entity-materials-source-manifest.json)、[参数替换](../../assets/reference/official-map/current-map-material-properties-additional-source-manifest.json)及[共享包重排](../../assets/reference/official-map/current-repacked-map-materials-source-manifest.json)；分项凭据汇总于[官方来源](../../assets/reference/SOURCES.md)，其他资源仍按所属清单维护。默认数字字体材质使用当前相同内容的来源组和既有 `UI/Default` 着色器，见[字体材质来源](../../assets/reference/official-map/current-map13-default-font-material-source-manifest.json)。
 
 部分既有场景、环境、旗帜与界面纹理按相同来源直接替换，保留原有序列化布局、GUID 与加载路径；具体范围见[纹理补充绑定](../../assets/reference/current-editor-texture-assets-source-manifest.json)的本地图输出，不代表其他原生资源已全部替换。

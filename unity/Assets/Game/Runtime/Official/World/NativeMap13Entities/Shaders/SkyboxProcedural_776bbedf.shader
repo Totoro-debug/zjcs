@@ -33,9 +33,7 @@ CGPROGRAM
 #pragma target 4.5
 #pragma vertex vert
 #pragma fragment frag
-#pragma multi_compile_local __ _SUNDISK_HIGH_QUALITY
-#pragma multi_compile_local __ _SUNDISK_NONE
-#pragma multi_compile_local __ _SUNDISK_SIMPLE
+#pragma multi_compile_local _SUNDISK_NONE _SUNDISK_SIMPLE _SUNDISK_HIGH_QUALITY
 #include "UnityCG.cginc"
 #if !defined(_SUNDISK_HIGH_QUALITY) && defined(_SUNDISK_NONE) && !defined(_SUNDISK_SIMPLE)
 struct Input { float4 vertex:POSITION; };

@@ -965,7 +965,7 @@
       "path": "unity/Assets/Game/Runtime/Official/World/NativeMap13Entities/Shaders/SkyboxProcedural_776bbedf.shader",
       "type": "Shader",
       "previous_sha256": "56cbe44d3934779312f8c31707c07c6ab4c6a885aedb44de06bfafe656ddc057",
-      "sha256": "1bde6f2ca895970f198b99989170bdd662e42b335260e5db29cd643350d63dcd",
+      "sha256": "cb1ff41e315aa1a435a86761cc51a64f9bfa3061d6ead6453e1ce5529a0f0d66",
       "meta_sha256": "967e02d0f95ddd3779d74dfccc8a29113b3756765d47a9afcc090853883784ea",
       "source": {
         "bundle": "defaultpackage_unityshaders.bundle",
@@ -990,7 +990,31 @@
         "CGPROGRAM"
       ],
       "keyword_selection": "Explicit program domains",
-      "historical_receipt": "assets/reference/official-map/map14-entity-shaders-source-manifest.json"
+      "historical_receipt": "assets/reference/official-map/map14-entity-shaders-source-manifest.json",
+      "keyword_declaration_normalization": {
+        "input_sha256": "1bde6f2ca895970f198b99989170bdd662e42b335260e5db29cd643350d63dcd",
+        "groups": [
+          {
+            "dialect": "CGPROGRAM",
+            "keywords": [
+              "_SUNDISK_NONE",
+              "_SUNDISK_SIMPLE",
+              "_SUNDISK_HIGH_QUALITY"
+            ],
+            "scope": "multi_compile_local"
+          }
+        ],
+        "generators": [
+          {
+            "path": "scripts/normalize_current_map_shader_keywords.py",
+            "sha256": "19e50853b8f8f537473c68676887ec08b45151c93f20f29e86b3acc66e265735"
+          },
+          {
+            "path": "scripts/current_shader_keyword_groups.py",
+            "sha256": "d558e1f6577586a0649f603cfdd37a4e0cafd131021abfbf32b07761b348902c"
+          }
+        ]
+      }
     },
     {
       "path": "unity/Assets/Game/Runtime/Official/World/NativeWater/Shaders/TerrainLit.shader",

@@ -23,6 +23,7 @@ from prepare_battle_hud_materials import hlsl
 from official_apk import ROOT
 from current_shader_programs import programs as original_programs
 from current_vulkan_shader import programs as vulkan_programs, translate as translate_vulkan
+from current_shader_keyword_groups import normalize_exclusive_groups
 
 
 def calls(text, function, transform):
@@ -369,6 +370,7 @@ def translate_shader(shader, token, output):
             fixed = set.intersection(*(set(p['keywords']) for p in programs))
             for keyword in fixed:
                 text = re.sub(r'(?m)^#pragma multi_compile(?:_local)? (?:__ )?' + re.escape(keyword) + '$', '#define ' + keyword + ' 1', text)
+            text = normalize_exclusive_groups(text.encode('utf8'))[0].decode('utf8')
             begin = text.index('Pass {\n')
             end = text.index('ENDCG\n}\n') + len('ENDCG\n}\n')
             passage = text[begin:end]
@@ -412,7 +414,7 @@ def build(cache):
     generator = Path(__file__).read_bytes()
     (output / 'Converters' / (sha(generator) + '.py')).write_bytes(generator)
     dependencies = []
-    for name in ['current_shader_programs.py', 'current_vulkan_shader.py', 'official_platform_shader_programs.py',
+    for name in ['current_shader_programs.py', 'current_vulkan_shader.py', 'current_shader_keyword_groups.py', 'official_platform_shader_programs.py',
                  'prepare_unity_map13_entity_shaders.py', 'prepare_unity_map13_environment_shader.py',
                  'prepare_unity_map13_pipeline_shaders.py', 'prepare_unity_map13_water_shaders.py',
                  'prepare_battle_hud_materials.py']:

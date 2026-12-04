@@ -30,7 +30,10 @@ namespace Zjcs.Editor
             ["Assets/Official/Home/Airship/Native/Converted/59de19d261370c02.shader"] = 272,
             ["Assets/Official/Home/Cart/Native/Converted/59de19d261370c02.shader"] = 272,
             ["Assets/Official/Home/UI/CartWindows/Converted/59de19d261370c02.shader"] = 272,
+            ["Assets/Official/Home/UI/TaskWindow/Converted/59de19d261370c02.shader"] = 272,
+            ["Assets/Official/Home/UI/TaskWindow/Converted/6a51e3ded6b39a3c.shader"] = 12,
             ["Assets/Official/Home/House/Native/Converted/59de19d261370c02.shader"] = 272,
+            ["Assets/Official/Mainland/Native/Converted/59de19d261370c02.shader"] = 272,
             ["Assets/Official/Home/StorageBox/Native/Converted/59de19d261370c02.shader"] = 272,
             ["Assets/Official/Home/WeaponParts/Converted/59de19d261370c02.shader"] = 272,
             ["Assets/Official/Home/WeatherNative/Converted/59de19d261370c02.shader"] = 272,
@@ -159,12 +162,12 @@ namespace Zjcs.Editor
                 stages += selection.PassCount * selection.Programs.Count * 2;
             }
             ValidateCoverage();
-            if (stages != 111082) throw new BuildFailedException("Original shader stage domain changed: " + stages);
+            if (stages != 113282) throw new BuildFailedException("Original shader stage domain changed: " + stages);
             Debug.Log("Original sparse shader domains validated: " + originalPrograms.Count + " assets / " + stages + " GPU stages.");
         }
 
         [MenuItem("Zjcs/Assets/Validate Original Sparse Shader Programs")]
-        public static void Validate() => ValidatePrograms(originalPrograms, 111082);
+        public static void Validate() => ValidatePrograms(originalPrograms, 113282);
 
         public static void ValidateCurrentSkillShaders()
         {
@@ -177,7 +180,7 @@ namespace Zjcs.Editor
 
         public static void ValidateHomeFurnitureShaders() => ValidatePrograms(originalPrograms.Where(row =>
             row.Key.StartsWith("Assets/Official/Home/", StringComparison.Ordinal))
-            .ToDictionary(row => row.Key, row => row.Value), 14592, validateProject: false);
+            .ToDictionary(row => row.Key, row => row.Value), 15704, validateProject: false);
 
         public static void ValidateDiningTableShaders()
         {
@@ -321,9 +324,7 @@ namespace Zjcs.Editor
             foreach (Match block in blocks)
             {
                 string source = block.Groups[1].Value;
-                string[] currentNames = Regex.Matches(source,
-                    @"(?m)^#pragma multi_compile(?:_local)? __ (\w+)\s*$")
-                    .Cast<Match>().Select(value => value.Groups[1].Value).OrderBy(value => value, StringComparer.Ordinal).ToArray();
+                string[] currentNames = ReadKeywordNames(source);
                 if (currentNames.Length == 0 || currentNames.Length > 30
                     || names != null && !names.SequenceEqual(currentNames))
                     throw new BuildFailedException("Original shader keyword domain changed: " + path);
@@ -338,6 +339,29 @@ namespace Zjcs.Editor
             if (programs == null) throw new BuildFailedException("Original shader programs are missing: " + path);
             return new Selection { Keywords = names.Select(name => new LocalKeyword(shader, name)).ToArray(),
                 Names = names, Programs = programs, PassCount = blocks.Count };
+        }
+
+        private static string[][] ReadKeywordGroups(string source) => Regex.Matches(source,
+            @"(?m)^#pragma multi_compile(?:_local)?[ \t]+([^\r\n]+)\r?$")
+            .Cast<Match>().Select(value => value.Groups[1].Value.Split((char[])null,
+                StringSplitOptions.RemoveEmptyEntries)).ToArray();
+
+        private static string[] ReadKeywordNames(string source)
+        {
+            var groups = ReadKeywordGroups(source);
+            string[] names = groups.SelectMany(group => group).Where(value => value != "__" && value != "_")
+                .OrderBy(value => value, StringComparer.Ordinal).ToArray();
+            if (names.Length != names.Distinct(StringComparer.Ordinal).Count()
+                || groups.Any(group => group.Length < 2 || group.Count(value => value == "__" || value == "_") > 1))
+                throw new BuildFailedException("Invalid original shader keyword declarations.");
+            return names;
+        }
+
+        private static long ReadDeclaredProgramCount(string source)
+        {
+            long count = 1;
+            foreach (var group in ReadKeywordGroups(source)) count = checked(count * group.Length);
+            return count;
         }
 
         private static HashSet<int> ReadExactPrograms(string source, string[] names)
@@ -376,11 +400,10 @@ namespace Zjcs.Editor
                 foreach (Match block in Regex.Matches(File.ReadAllText(file), @"CGPROGRAM\s*\n(.*?)ENDCG", RegexOptions.Singleline))
                 {
                     string source = block.Groups[1].Value;
-                    string[] names = Regex.Matches(source, @"(?m)^#pragma multi_compile(?:_local)? __ (\w+)\s*$")
-                        .Cast<Match>().Select(value => value.Groups[1].Value).OrderBy(value => value, StringComparer.Ordinal).ToArray();
+                    string[] names = ReadKeywordNames(source);
                     if (names.Length == 0 || names.Length > 30) continue;
                     HashSet<int> programs = ReadExactPrograms(source, names);
-                    if (programs != null && programs.Count < (1L << names.Length))
+                    if (programs != null && programs.Count < ReadDeclaredProgramCount(source))
                         throw new BuildFailedException("Original sparse shader is not bound to the shared program filter: " + path);
                 }
             }
