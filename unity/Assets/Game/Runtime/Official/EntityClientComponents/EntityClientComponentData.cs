@@ -27,6 +27,7 @@ namespace Zjcs.Official.EntityClientComponents
     public abstract class MapStatusAgentComponentData : EntityClientComponentData { }
     public abstract class CharacterComponentData : EntityClientComponentData
     {
+        public abstract long PlayerId { get; }
         public abstract bool Online { get; }
         public abstract event Action<bool> OnPlayerOnlineStateUpdate;
     }

@@ -1,0 +1,26 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/MapMePlayerLowHpShowHpSlider.cs": "6960621892fbc0834d949364606d14000917b2e65671a8ecb189015aefe2de90",
+    ".tools/source-packages/current/official-code/client-source/MapMeCharacterUIBase.cs": "158f022010adcbf032fab2d356c334c8d18257c377492a1a56176ef6838d740f",
+    ".tools/source-packages/current/official-code/common-source/Common/CharacterComponent.cs": "77d653d2e11714c174dbf12efd9a9990a6f16ee34ac193b709d0910fa743f07c",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "scripts/prepare_current_map_player_low_hp.py": "a6df777d048d9cedd4d9884f87db177ddda72cd19de210a25102d1873e6386e7",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/MapMeCharacterUIBase.cs": "58a5bde27ebd6d88bf1b405c53b8a65abb95f4082009b4cc5dc828c138a5c640",
+    "unity/Assets/Game/Runtime/Official/HomePlayerPanelUI/Zjcs.Official.HomePlayerPanelUI.asmdef": "bc4dd5b3f314a933cc7ee6a9452f00129d7d785617b10f8bdaa8f530bdd49988",
+    "unity/Assets/Game/Runtime/Official/EntityClientComponents/EntityClientComponentData.cs": "7db8288f4327edd92e7f041521a14c3775f5aaf9f5abc59d21c3b1089e4160af",
+    "unity/Assets/Game/Runtime/Offline/World/NativeMap14ClientComponents/NativeMap14ClientComponentBindings.cs": "a2e444ccc7aa2641bcaae5bc4a2f416f54dfd23c9a8796777866ca5124a78aab",
+    "scripts/fixtures/map_player_low_hp_checks.cs": "8c504da44ff714b7a0b03f9778a590a9d272e3b2223b7e5164792ef6a4d2cf37",
+    "scripts/prepare_current_map_player_low_hp_validation.py": "6b0c76c7d4d91efc6de5a5013018cf8c9f85ef601a3ef88842a5099b51d27e67",
+    "unity/Assets/Game/Resources/Home/player-health-ui.json": "92e5bbc45c8d4bed585fb5a827c1e4a3acbbb46127ee836fec96532cccfd3755"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/HomePlayerPanelUI/MapMePlayerLowHpShowHpSlider.cs": "c3c64cfe1f5d68c150fa9df58cca73e5f1d14cc84384e915476fad9bb9c7849f",
+    "unity/Assets/Game/Runtime/Official/HomePlayerPanelUI/MapMePlayerLowHpShowHpSlider.cs.meta": "a22bb64476401a799152f0380cf12c6f831995a5841d8256fce2f6357995d3d2"
+  },
+  "shared_map_player_lifecycle_tokens_sha256": "b9304d98cc556fca322f88d549aada7950b428ccf06688f410d02ff82de2b9c7",
+  "scope": "Complete original low-HP widget, including source null/identity guards, current-player HP subscription, strict threshold comparison, state-switcher and base-call order. Reuses the verified full shared MapMeCharacterUIBase with its existing typed controller projection. PlayerId reads the original shared CharacterComponent property. Actual map/player service and complete 3001 hierarchy integration remain pending."
+}

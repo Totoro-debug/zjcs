@@ -100,6 +100,7 @@ namespace Zjcs.Offline.World.NativeMap14ClientComponents
             public override object Original { get; }
             public override object ComponentInfo => null;
             public override bool Online => (bool)Get(Original, "Online");
+            public override long PlayerId => (long)Get(Original, "PlayerId");
             public override event Action<bool> OnPlayerOnlineStateUpdate
             {
                 add => onlineUpdated.AddEventHandler(Original, value);

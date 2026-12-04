@@ -42,7 +42,9 @@
 
 图标状态与精灵血条按[当前状态组件来源](../../assets/reference/official-map/current-player-icon-status-source-manifest.json)保留原始显隐、在线标记、状态转交、协程及订阅释放行为，复用已核对的共用友情控件。生命值直接读取原始共享状态对象及其时间管理器，不另建恢复公式；状态订阅服务及完整玩家层级仍待联合接入。
 
-地图血条效果按[当前完整类来源](../../assets/reference/official-map/current-map-hp-slider-effect-source-manifest.json)复用经当前源码完整比对的战斗血条基类，保留地图前台与加载遮罩等待、连续更新取消、回血跟随及显隐动画参数顺序。自身生命值订阅按[当前完整类来源](../../assets/reference/official-map/current-map-player-hp-subscription-source-manifest.json)复用共用玩家界面初始化与启停生命周期，保留显式血量初始化及事件更新。实际地图／加载状态与玩家服务、低生命值显隐控制及完整玩家层级仍须联合接入。
+地图血条效果按[当前完整类来源](../../assets/reference/official-map/current-map-hp-slider-effect-source-manifest.json)复用经当前源码完整比对的战斗血条基类，保留地图前台与加载遮罩等待、连续更新取消、回血跟随及显隐动画参数顺序。自身生命值订阅按[当前完整类来源](../../assets/reference/official-map/current-map-player-hp-subscription-source-manifest.json)复用共用玩家界面初始化与启停生命周期，保留显式血量初始化及事件更新。
+
+低生命值显隐按[当前完整类来源](../../assets/reference/official-map/current-map-player-low-hp-source-manifest.json)复用共用地图角色初始化，直接读取原始共享角色身份，保留自身身份筛选、生命值订阅、严格小于官方阈值及原始状态切换顺序。实际地图／加载状态与玩家服务、完整 3001 层级仍须联合接入。
 
 NPC 登场、退场演出按[当前原生演出来源](../../assets/reference/official-map/current-island-npc-playables-source-manifest.json)读取官方注册表，保留对应预制体、粒子、材质和声音事件，复用经当前代码核对的公共演出类。退场按[当前删除处理器来源](../../assets/reference/official-map/current-story-npc-removal-source-manifest.json)并行等待各实体的演出停止，保留超时及跳过时直接删除的分支。原始 NPC 视图、容器与正式剧情调度的完整接入仍待完成。
 
