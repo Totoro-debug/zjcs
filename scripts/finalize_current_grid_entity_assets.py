@@ -31,11 +31,25 @@ def documents(path):
         re.finditer(r'(?ms)^--- !u!(\d+) &(-?\d+)\n(.*?)(?=^--- !u!|\Z)', raw)}
 
 
-def layout(value):
+def layout(value, field=None):
     if isinstance(value, dict):
-        return {key: layout(item) for key, item in value.items()}
+        # Unity omits guid/type for null and local PPtrs. Filling the same
+        # serialized object field does not change its format.
+        if ('fileID' in value and set(value) <= {'fileID', 'guid', 'type'}
+                and type(value['fileID']) is int
+                and ('guid' not in value or isinstance(value['guid'], str)
+                     and re.fullmatch(r'[a-fA-F0-9]{32}', value['guid']))
+                and ('type' not in value or type(value['type']) is int)):
+            return {'MonoScript': value} if field == 'm_Script' else 'UnityObjectReference'
+        if set(value) == {'class', 'ns', 'asm'} and all(isinstance(v, str) for v in value.values()):
+            return {'ManagedReferenceType': value}
+        return {key: layout(item, key) for key, item in value.items()}
     if isinstance(value, list):
+        if field == 'm_Channels' and all(isinstance(v, dict) and set(v) == {'stream', 'offset', 'format', 'dimension'} for v in value):
+            return {'MeshVertexChannels': value}
         return sorted({json.dumps(layout(item), sort_keys=True) for item in value})
+    if field in ('serializedVersion', 'm_IndexFormat', 'm_TextureFormat', 'm_MipCount'):
+        return {field: value}
     return 'number' if isinstance(value, (int, float)) else type(value).__name__
 
 
