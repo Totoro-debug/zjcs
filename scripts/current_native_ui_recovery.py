@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 from current_component_records import ComponentRecords
+from home_native_cache_verification import code_receipt_matches
 from official_apk import Apk
 from official_source import OfficialSource
 from prepare_current_battle_hud import identity, work_directory
@@ -24,7 +25,8 @@ def recover_roots(work, roots, *, folder_name, code_paths=(), generator=None):
     checkpoint = json.loads(checkpoint_path.read_bytes())
     if (checkpoint['manifest'] != source.version
             or checkpoint['input_manifest_sha256'] != identity(cache / 'source-manifest.json')['sha256']
-            or checkpoint['code_manifest_sha256'] != identity(source.prepared_path / 'code-manifest.json')['sha256']):
+            or not code_receipt_matches(source.prepared_path / 'code-manifest.json',
+                                        checkpoint['code_manifest_sha256'], source.version)):
         raise ValueError('Current UI export differs from its original inputs')
     needed = {'ExportedProject/Assets/' + path + suffix
               for _, _, path in roots for suffix in ('', '.meta')}
