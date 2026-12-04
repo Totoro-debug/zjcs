@@ -20,6 +20,7 @@ from bind_current_minimap_prefab_graphs import sha
 
 PREFIX = 'unity/Assets/Official/World/Map/12/'
 RECEIPT = 'assets/reference/official-map/current-map12-static-model-geometry-source-manifest.json'
+REMAINING_RECEIPT = 'assets/reference/official-map/current-map12-remaining-static-geometry-source-manifest.json'
 CATALOGS = [PREFIX + n for n in ('map12-entities.json', 'map12-native-entities.json',
     'Resources/Map12/Entities/catalog.json', 'Resources/Map12/Entities/native-catalog.json')]
 
@@ -214,8 +215,9 @@ def projected_batches(rows, native):
     return batches
 
 
-def stage(work):
-    assert not (ROOT / RECEIPT).exists()
+def stage(work, remaining_selection=None):
+    receipt_name = REMAINING_RECEIPT if remaining_selection is not None else RECEIPT
+    assert not (ROOT / receipt_name).exists()
     source = OfficialSource()
     dirty = set(subprocess.check_output(['git', 'diff', 'HEAD', '--name-only', '-z'], cwd=ROOT).decode().split('\0'))
     inputs, outputs, pending, models = {}, [], [], []
@@ -231,15 +233,28 @@ def stage(work):
     coordinates = json.loads(read('assets/reference/official-map/map12-coordinate-source-manifest.json'))
     known = {r['path']: r['sha256'] for r in history['outputs']}
     known.update(coordinates['outputs'])
+    remaining = None
+    if remaining_selection is not None:
+        selection = json.loads(remaining_selection.read_bytes())
+        assert selection['manifest'] == source.version
+        remaining = {r['path']: r['sha256'] for r in selection['remaining']}
     catalogs, originals = {}, {}
     for path in CATALOGS:
         originals[path] = read(path)
         catalogs[path] = json.loads(originals[path])
     pngs = []
-    for path in ('assets/reference/current-png-sprites-source-manifest.json', 'assets/reference/current-ui-png-images-source-manifest.json'):
+    png_receipts = ['assets/reference/current-png-sprites-source-manifest.json', 'assets/reference/current-ui-png-images-source-manifest.json']
+    if remaining_selection is not None:
+        png_receipts.append('assets/reference/current-png-textures-source-manifest.json')
+    for path in png_receipts:
         proof = json.loads(read(path))
         assert proof['manifest'] == source.version and proof['apk_sha256'] == source.apk_sha256
         pngs.extend(dict(r, receipt=path) for r in proof['outputs'] if r['path'].startswith(PREFIX + 'Resources/Map12/Textures/') and r['path'].endswith('.png'))
+    by_png_path = {}
+    for row in pngs:
+        previous = by_png_path.setdefault(row['path'], row)
+        assert previous['sha256'] == row['sha256'] and previous['meta_sha256'] == row['meta_sha256'], row['path']
+    pngs = list(by_png_path.values())
     with CurrentNativeApk(source.prepared_path / 'native-conversion', source.version) as apk:
         projection = Projection(apk, pngs, read)
         for model in catalogs[CATALOGS[0]]['models']:
@@ -249,11 +264,17 @@ def stage(work):
                 paths = [(PREFIX + 'Resources/Map12/EntityGeometry/' + stem + '.geom.bytes', False),
                     (PREFIX + 'Resources/Map12/NativeGeometry/' + stem + '.geom.bytes', True)]
                 paths = [(p, n) for p, n in paths if p in known and (ROOT / p).is_file()]
+                if remaining is not None:
+                    paths = [(p, n) for p, n in paths if p in remaining]
+                    if not paths:
+                        continue
                 assert paths, 'No existing installed geometry selection'
                 previous, selected = {}, set()
                 for path, _ in paths:
                     raw = read(path)
                     assert sha(raw) == known[path], ('Geometry preimage changed', path)
+                    if remaining is not None:
+                        assert sha(raw) == remaining[path], ('Selected geometry changed', path)
                     previous[path] = raw
                     batches = decode(raw, version(raw)) if len(raw) > 12 else []
                     selected.update(r['metadata']['texture'] for r in batches)
@@ -334,6 +355,7 @@ def stage(work):
         assert sha((ROOT / path).read_bytes()) == row['previous_sha256'], path
         assert sha((ROOT / (path + '.meta')).read_bytes()) == row['meta_sha256'], path
     result = dict(format=1, manifest=source.version, apk_sha256=source.apk_sha256, inputs=inputs, outputs=outputs,
+        target_receipt=receipt_name,
         partial_consumers=consumers,
         models=models, native_objects=native_objects, png_bindings=png_bindings, pending=pending,
         operation='Replace complete current active static render geometry for existing model selections. Resolve current actual SpriteRenderer/MeshRenderer, transform chains, Sprite/mesh data and installed current PNG bindings. Preserve existing coordinate conventions and packet field formats; canvas snapshots retain serialized Spine meshes while native static geometry excludes meshes replaced by the native Spine renderer. PNG UVs follow actual rounded decoder crop edges and native packed UV transforms. No uninstalled model or image is converted. Stage-state selection remains separate. Same formats require no runtime validation; affected geometry catalog fields are synchronized with independent source ownership.')
@@ -342,9 +364,10 @@ def stage(work):
 
 
 def install(work):
-    assert not (ROOT / RECEIPT).exists()
     raw = (work / 'map12-geometry-plan.json').read_bytes()
     plan = json.loads(raw)
+    receipt_name = plan.get('target_receipt', RECEIPT)
+    assert receipt_name in (RECEIPT, REMAINING_RECEIPT) and not (ROOT / receipt_name).exists()
     for path, digest in plan['inputs'].items():
         assert sha((ROOT / path).read_bytes()) == digest, path
     for row in plan['outputs'] + plan['partial_consumers']:
@@ -356,7 +379,7 @@ def install(work):
         path = row.get('path', row.get('installed_path'))
         if row['previous_sha256'] != row.get('sha256', row.get('installed_sha256')):
             (ROOT / path).write_bytes((work / 'staged' / path).read_bytes())
-    (ROOT / RECEIPT).write_bytes(raw)
+    (ROOT / receipt_name).write_bytes(raw)
     print('Installed current model geometry:', len(plan['outputs']), flush=True)
 
 
@@ -364,7 +387,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--work', type=Path, required=True)
     parser.add_argument('--install', action='store_true')
+    parser.add_argument('--remaining-selection', type=Path)
     args = parser.parse_args()
     work = args.work.resolve()
     assert work.is_relative_to((ROOT / 'output/validation').resolve()) and work.is_dir()
-    install(work) if args.install else stage(work)
+    install(work) if args.install else stage(work, args.remaining_selection)

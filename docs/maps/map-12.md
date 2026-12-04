@@ -34,6 +34,8 @@
 
 既有静态模型几何按[当前几何来源](../../assets/reference/official-map/current-map12-static-model-geometry-source-manifest.json)更新实际激活层级中的精灵、网格、变换及排序数据，保持原数据包字段、坐标约定和已有图片绑定。源目录与运行目录的几何计数、文件身份和必要图片引用配套同步；状态切换、Spine 帧数据及其他实体字段分别维护来源。
 
+既有模型中使用完整纹理的网格几何另见[当前网格几何来源](../../assets/reference/official-map/current-map12-remaining-static-geometry-source-manifest.json)，按原生渲染器实际引用复用已安装当前 PNG，保留数据包格式、图片选择与坐标约定，不附带转换未使用图片。
+
 既有状态模型几何见[当前状态几何来源](../../assets/reference/official-map/current-map12-state-model-geometry-source-manifest.json)。状态对象取自当前原生组件的托管引用，按官方配置顺序保留首个匹配状态的选择、非选中对象关闭和选中对象开启行为；仅更新已有模型及状态的数据包和配套目录，保持原格式与坐标约定，Spine 动画继续单独处理。
 
 既有升降梯建筑预览的骨骼、图集文本、像素包及生成纹理，按[当前预览载荷来源](../../assets/reference/official-map/current-map12-preview-payloads-source-manifest.json)绑定完整官方资源包；内容相同的文件保留原字节、格式与 GUID。预览弹窗组件、材质和几何分别维护来源。
