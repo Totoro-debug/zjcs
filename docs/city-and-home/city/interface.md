@@ -12,6 +12,8 @@
 
 生命提示的既有阈值、料理分类及物品类型映射按[当前生命界面配置来源](../../../assets/reference/current-home-health-configuration-source-manifest.json)维护，只替换原有条目，保留数据格式、顺序、资源路径及 GUID；不随配置同步扩展未使用的料理或物品。
 
+玩家状态的已有状态、作用范围及图标条目按[当前状态配置来源](../../../assets/reference/current-home-player-status-source-manifest.json)维护；保留原行选择与字段，原生字符串池中的空值按实际值保留，共用状态生命周期及存档规则。
+
 ## 当前完成详情
 
 - 已接入原生主城框架、货币栏与购买窗口、玩家信息及状态、功能菜单、建筑悬浮入口和任务追踪，并转接本地角色条件与变更通知。

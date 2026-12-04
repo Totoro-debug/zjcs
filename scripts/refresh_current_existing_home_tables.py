@@ -29,13 +29,20 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def project(old, current, selected_fields=False):
+def project(old, current, selected_fields=False, nullable_string_fields=()):
     """Keep installed field selection; preserve JSON types without guessing new fields."""
     if isinstance(old, dict):
         assert isinstance(current, dict), 'Object field changed type'
         current = {str(k): v for k, v in current.items()}
         assert selected_fields or set(old) == set(current), 'Nested object fields changed'
-        return {key: project(value, current[key]) for key, value in old.items()}
+        result = {}
+        for key, value in old.items():
+            if key in nullable_string_fields:
+                assert (value is None or isinstance(value, str)) and (current[key] is None or isinstance(current[key], str))
+                result[key] = current[key]
+            else:
+                result[key] = project(value, current[key])
+        return result
     if isinstance(old, list):
         assert isinstance(current, list), 'Array field changed type'
         # These arrays are native field values, not independently selected table rows.
@@ -84,6 +91,20 @@ def refresh(work, profiles):
                 print('Read current table:', name, flush=True)
         inputs[apk.native_union_identity['path']] = apk.native_union_identity['sha256']
     assert set(tables) == wanted, wanted - set(tables)
+    consumer_formats = {}
+    if 'player-status' in profiles:
+        # The native pooled-string decoder can emit null for a declared string.
+        # The existing consumer preserves these entry fields as JObject tokens.
+        entry_source = constructors.source('EntryInfo')
+        for field in ('Icon', 'Bg'):
+            assert re.search(r'public readonly string ' + field + r';', entry_source)
+        name = 'unity/Assets/Game/Runtime/Offline/HomePlayerHealthUI/OfflineHomeStatusConfiguration.cs'
+        consumer = (ROOT / name).read_bytes()
+        assert b'Entries = source["entries"].Cast<JObject>()' in consumer
+        inputs[name] = sha(consumer)
+        consumer_formats['entry'] = dict(nullable_string_fields=['Icon', 'Bg'],
+            native_type='Common.EntryInfo', consumer=name,
+            operation='Native string null and empty string are values of the same declared field type; preserve the actual current value.')
     paths = []
     for name in constructors.sources:
         path = code / 'common-source/Common' / (name + '.cs')
@@ -116,7 +137,8 @@ def refresh(work, profiles):
                 rows = previous[parts[-1]]
                 index = {tuple(row[k] for k in keys): row for row in tables[table]}
                 assert len(index) == len(tables[table]), table
-                selected[parts[-1]] = [project(row, index[tuple(row[k] for k in keys)], selected_fields=True) for row in rows]
+                selected[parts[-1]] = [project(row, index[tuple(row[k] for k in keys)], selected_fields=True,
+                    nullable_string_fields=('Icon', 'Bg') if table == 'entry' else ()) for row in rows]
                 selection[field] = dict(table=table, keys=list(keys), ids=[[row[k] for k in keys] for row in rows])
             if profile == 'experience-rules':
                 current['playerExpItemId'] = project(old['playerExpItemId'], tables['game_settings']['PlayerExpItemId'])
@@ -139,7 +161,7 @@ def refresh(work, profiles):
             payload = (json.dumps(current, ensure_ascii=False, separators=(',', ':'), allow_nan=False) + '\n').encode()
         assert json.loads(payload) == current
         proof = dict(format=1, manifest=source.version, apk_sha256=source.apk_sha256, inputs=inputs,
-            configuration=provenance, selection=selection, values_unchanged=equal,
+            configuration=provenance, selection=selection, values_unchanged=equal, consumer_formats=consumer_formats,
             generator=dict(path=Path(__file__).relative_to(ROOT).as_posix(), sha256=sha(Path(__file__).read_bytes())),
             outputs=[dict(path=target, previous_sha256=sha(raw), sha256=sha(payload),
                 meta_sha256=sha((ROOT / (target + '.meta')).read_bytes()))],
