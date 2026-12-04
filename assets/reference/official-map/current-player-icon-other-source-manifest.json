@@ -1,0 +1,33 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/PlayerIconOther.cs": "0fb8cf68619215bdd84a3f83ca59cf11d13452a789fa37cc2e2346881f69f5e0",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/official-code/client-source/PlayerInfoPanelBase.cs": "f59536b184a979e7ed24dcadb63333a6a6a926873e92aba97ffaa679a18bf518",
+    "scripts/prepare_current_player_icon_other.py": "7d6157824afd38cea9cd0a11cbc744e2e7d7858b6e305ceb063ef889cc32e59f",
+    "unity/Assets/Game/Runtime/Official/TeamUI/TeamIconServices.cs": "6ac2c50c80e5d3e078528df30a1ac433572e8a1a23581cfb842d934b6a85589e",
+    "unity/Assets/Game/Runtime/Official/TeamUI/TeamIconDetailServices.cs": "41120a30c7ec38029615bfcd4a1311a4bedfc2af6b0184d71918520ffcabc55a",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/UIBase.cs": "71904439a92bd0bbe189a95f9a7213defc9bd3d9283c8279fa1fc0b9d09b87d8",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/ProfessionPlayerInfoBindings.cs": "3464b51bf40955579437499b91f5e6a347ab0191476631530c41f941ae24726a",
+    "scripts/prepare_current_player_icon_other_validation.py": "0ae09198a5fb0e8ffb99596a526094a9c23b41ec95e8797650d609c8ac5922ee",
+    "scripts/fixtures/player_icon_other_checks.cs": "4f5e7a8bc6621d2eb3d54d07ec76a1bed9fcf454fd8c5d31c36e89acf357a2bb",
+    "scripts/fixtures/legacy_player_icon_regression.cs": "52a3cadc079c35ab48927bda37e2f874c9f29778a8e3b82eb7afc132aa910e71",
+    "unity/Assets/Game/Editor/ProfessionUI/ProfessionPlayerInfoValidation.cs": "cd37c2ecd8b9d61403553d8dc7a1e74701a5b7debf1f7809997975e0b1fbe481",
+    "unity/Assets/Game/Editor/ProfessionUI/ProfessionValidationWorkspace.cs": "156fbbd6b25c3ff9b24af0f88d3383e984d66e787ff12a59ed02b7f3f4c51936",
+    "unity/Assets/Game/Editor/OfficialMap12PlayModeAcceptance.TeamIcons.cs": "230a8b0090b0910de8e148440303f18669516d33794e7c9e858a05a5895891e4"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/TeamUI/TeamPlayerIconOther.cs": "fe37416ba6ce1c902fcf4ed9a3139cc823c07e0023dd3fb90117d621feef533e",
+    "unity/Assets/Game/Runtime/Official/TeamUI/TeamPlayerIconOther.cs.meta": "9e039c9a201759255cbba4a1e56fee33e2df6b2b896cb833b8e87359ca5218a6",
+    "unity/Assets/Game/Runtime/Official/TeamUI/TeamIconDetailServices.cs": "41120a30c7ec38029615bfcd4a1311a4bedfc2af6b0184d71918520ffcabc55a",
+    "unity/Assets/Game/Runtime/Official/TeamUI/TeamIconDetailServices.cs.meta": "45056184733fcce994895f7ea804c1042857aab5ae82206ffcd9eb63c48b15e8"
+  },
+  "async_reconstruction": {
+    "request": "bce2a619e0510cc1c2d10395739d0045ebbac726331f0d11aa8df978c1ed7a52",
+    "detail": "7b1d4f9fa131dd5e56fe11b741d42230b784bfc6bcc76268f1ef1bdc8a42a101"
+  },
+  "cancellation_adapter": "MessagePipe cancellation ownership maps to CancellationTokenSource; Clear cancels, disposes and clears the owner. Original UniTaskVoid exception routing and WaitForSeconds(9, false, LastPostLateUpdate, token, false) are retained.",
+  "scope": "Complete selected PlayerIconOther ordinary fields, properties and methods with both async state machines reconstructed. Shared TeamUI class and existing UI/data/status services are reused. Protocol payloads and SDK components cross consumed interfaces. Explicit battle-plan detail branches require ITeamIconDetailServices; full map player, status, resource and window binding remain required."
+}

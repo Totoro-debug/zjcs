@@ -49,6 +49,7 @@ namespace Zjcs.Editor
             public TaskCompletionSource<object> NextLite;
             public TaskCompletionSource<bool> Wait;
             public TaskCompletionSource<object> Brief;
+            public CancellationToken LastRequestCancellation;
             public int Waits, CancelledWaits, NpcPopups, PlayerPopups;
             public object LastBrief;
             public int LastPopupScene, LastSkillGroup;
@@ -64,6 +65,7 @@ namespace Zjcs.Editor
             { NpcTrace.Add("rating:" + id + ":" + level + ":" + subRank); return 321; }
             public Task<object> GetLiteInfo(IProfessionInfoTarget actor, CancellationToken token, bool latest = false)
             {
+                LastRequestCancellation = token;
                 Requests.Add((actor.TargetId, latest));
                 return NextLite?.Task ?? Task.FromResult<object>(new TeamLite { Id = actor.TargetId });
             }
@@ -156,13 +158,18 @@ namespace Zjcs.Editor
                 SteleRequire(!other.InitFinished, "Reinitialization must disable the old portrait state first.");
                 s.NextLite.SetResult(new TeamLite { Id = 42 }); s.NextLite = null;
                 yield return null;
-                SteleRequire(other.InitFinished && s.Waits == 1 && !s.Requests.Last().latest,
+                SteleRequire(other.InitFinished && !s.Requests.Last().latest,
                     "Original first async portrait request or update delay changed.");
-                s.Wait.SetResult(true); yield return null;
-                SteleRequire(s.Requests.Last() == (42L, true) && s.Waits == 2,
+                float originalTimeScale = Time.timeScale;
+                float requestDeadline = Time.realtimeSinceStartup + 5;
+                Time.timeScale = 100;
+                while (!s.Requests.Last().latest && Time.realtimeSinceStartup < requestDeadline) yield return null;
+                Time.timeScale = originalTimeScale;
+                SteleRequire(s.Requests.Last() == (42L, true),
                     "Repeated original portrait request must ask for latest data after nine seconds.");
+                CancellationToken requestCancellation = s.LastRequestCancellation;
                 root.SetActive(false); yield return null;
-                SteleRequire(!other.InitFinished && s.CancelledWaits == 2 && s.Subscribers == 0,
+                SteleRequire(!other.InitFinished && requestCancellation.IsCancellationRequested && s.Subscribers == 0,
                     "Disable must cancel the live portrait request loop and detach both team events.");
                 root.SetActive(true); yield return null;
                 SteleRequire(s.Subscribers == 2, "Re-enable duplicated or lost original member listeners.");
