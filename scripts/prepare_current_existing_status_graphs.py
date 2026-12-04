@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import uuid
 
@@ -50,8 +51,17 @@ def prepare(work, key):
         else:
             identity = uuid.uuid5(uuid.NAMESPACE_URL,
                 'zjcs/profession/character-resource/' + logical.relative_to(ROOT).as_posix()).hex
-            target.write_text('fileFormatVersion: 2\nguid: ' + identity + '\n' +
-                ('folderAsset: yes\n' if folder else '') + 'DefaultImporter:\n  externalObjects: {}\n', encoding='utf-8')
+            if folder:
+                importer = 'folderAsset: yes\nDefaultImporter:\n  externalObjects: {}\n'
+            elif path.suffix in ('.asset', '.mat'):
+                root = re.search(rb'(?m)^--- !u!\d+ &(-?\d+)\r?$', path.read_bytes())
+                assert root is not None, 'Native asset metadata requires an actual serialized root'
+                importer = ('NativeFormatImporter:\n  externalObjects: {}\n  mainObjectFileID: '
+                    + root[1].decode() + '\n')
+            else:
+                raise ValueError('New graph dependency needs an explicit importer: ' + str(logical))
+            target.write_text('fileFormatVersion: 2\nguid: ' + identity + '\n' + importer
+                + '  userData:\n  assetBundleName:\n  assetBundleVariant:\n', encoding='utf-8')
 
     bindings = shared_bindings()
     scripts = {key: dict(runtime='unity/Assets/Game/Runtime/Official/' + folder + '/' + name + '.cs')

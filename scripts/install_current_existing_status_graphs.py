@@ -26,15 +26,21 @@ def install(work, key):
     assert sha(work / 'current-native-conversion.json') == plan['conversion_sha256']
     source = OfficialSource()
     assert plan['manifest'] == source.version and plan['apk_sha256'] == source.apk_sha256
-    assert not any(row['format_changed'] or row['required_dependency'] for row in plan['outputs']), \
-        'Changed formats or newly required dependencies need their own review before installation'
+    assert not any(row['format_changed'] for row in plan['outputs']), 'Changed formats require their own validation'
+    required = []
+    if any(row['required_dependency'] for row in plan['outputs']):
+        from current_graph_dependency_formats import review
+        required = review(work, key, plan, PROFILES[key][1])
     for name, expected in plan['inputs'].items():
         assert sha(ROOT / name) == expected, ('Concurrent input change', name)
     for row in conversion['native_inputs'] + conversion['converted_inputs']:
         assert sha(ROOT / row['path']) == row['sha256'], row['path']
     for row in plan['outputs']:
         assert row['path'].startswith('unity/')
-        assert sha(ROOT / row['path']) == row['previous_sha256']
+        if row['required_dependency']:
+            assert row['previous_sha256'] is None and not (ROOT / row['path']).exists()
+        else:
+            assert sha(ROOT / row['path']) == row['previous_sha256']
         assert sha(work / 'staged' / row['path']) == row['sha256']
     receipt = {key: conversion[key] for key in (
         'manifest', 'originals', 'native_input_union', 'native_export_receipt', 'native_inputs',
@@ -44,17 +50,25 @@ def install(work, key):
         guid_aliases=plan['guid_aliases'], operation=plan['operation'],
         format_comparison='All installed formats match. No runtime validation required under the user instruction.',
         resource_scope='Only the existing standalone graphs in ' + key + ' and their installed dependencies. Runtime C# source provenance remains separate.')
+    if required:
+        receipt['required_dependency_formats'] = required
     receipt['tools'] = [dict(path=name, sha256=sha(ROOT / name)) for name in (
         'scripts/finalize_current_grid_entity_assets.py', 'scripts/install_current_existing_status_graphs.py')]
+    if required:
+        receipt['tools'].append(dict(path='scripts/current_graph_dependency_formats.py',
+            sha256=sha(ROOT / 'scripts/current_graph_dependency_formats.py')))
     for row in plan['outputs']:
         if row['previous_sha256'] == row['sha256']:
             continue
-        backup = work / 'installed-preimages' / row['path']
-        assert not backup.exists()
-        backup.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(ROOT / row['path'], backup)
-        assert sha(backup) == row['previous_sha256']
-        shutil.copy2(work / 'staged' / row['path'], ROOT / row['path'])
+        target = ROOT / row['path']
+        if not row['required_dependency']:
+            backup = work / 'installed-preimages' / row['path']
+            assert not backup.exists()
+            backup.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(target, backup)
+            assert sha(backup) == row['previous_sha256']
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(work / 'staged' / row['path'], target)
         assert sha(ROOT / row['path']) == row['sha256']
     (ROOT / RECEIPT).write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print('Current', key, 'outputs:', len(plan['outputs']))
