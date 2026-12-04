@@ -1,0 +1,32 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/PlayerBubbleBase.cs": "ea8bcf84431a7e155452c5aaddde8b808cd260f00b5791675c0fa9324dc8fc71",
+    ".tools/source-packages/current/official-code/client-source/PlayerBubbleController.cs": "026be64ba0d9d07b0ddc2c0710486471c12c7573aa6049f1eb9083bfd55e23b1",
+    ".tools/source-packages/current/official-code/client-source/PlayerBubblePriority.cs": "65c0e8dc23ffc6e4df9485a4083da834a0bc442b68964bf60ab346dd3b1c4c5c",
+    ".tools/source-packages/current/official-code/client-source/PlayerBubbleState.cs": "8596b18dac77f4d0b4bdfb613bc916a5f0c4d43e6b3ea331b0ff21164253b5b8",
+    ".tools/source-packages/current/official-code/client-source/PlayerBubbleType.cs": "dab0501d0f10f080a71b684e6b0e7392004f56ecf310d08032a5b1403211884c",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    "scripts/prepare_current_player_bubble_core.py": "85204d11eb7c0ebc8df897023d649c8f6cde2bfee79a2eb23dee4cbf70db2f36",
+    "scripts/fixtures/player_bubble_core_checks.cs": "a3ad53ba562dd258e3b38c73e4f3058ee29ff461acc4d1b0336a3419ddd1ea63",
+    "scripts/prepare_current_player_bubble_core_validation.py": "a517f24b4ec61071f415e9b3404eec0f4410a7013ae26e1c8a5d5ce52ff3811f"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/PlayerBubbles.meta": "23cb2d62770a101ca57e663d6e06452f94aa3b89d8d5d0fa00b25589b95dd630",
+    "unity/Assets/Game/Runtime/Official/PlayerBubbles/Zjcs.Official.PlayerBubbles.asmdef": "3182898bcd7e7c9df55e1cf450e9a5f25a9b6942c69aead954d6105e8fd4fa96",
+    "unity/Assets/Game/Runtime/Official/PlayerBubbles/Zjcs.Official.PlayerBubbles.asmdef.meta": "0d7fae25ff84a209d83c12a0a57d443459ddc064a46b6c18480583aa4dbb836d",
+    "unity/Assets/Game/Runtime/Official/PlayerBubbles/PlayerBubbleBase.cs": "3231aa66bdf915676908afd4dc360d644ba7fa45cca36b896440eedf7958f563",
+    "unity/Assets/Game/Runtime/Official/PlayerBubbles/PlayerBubbleBase.cs.meta": "89a8e2cf46b4c5fb729fc5e629f1612e70633675d2f50759301f6d15add84278",
+    "unity/Assets/Game/Runtime/Official/PlayerBubbles/PlayerBubbleController.cs": "4c4bb629cc7bde419e8280f30d15be8bcfcdac48ffa8d170f757e1830295867f",
+    "unity/Assets/Game/Runtime/Official/PlayerBubbles/PlayerBubbleController.cs.meta": "a2f11fc507a6152ec580ef05ca32c91ae4ada6e37adbac5c1d91073848b69adf",
+    "unity/Assets/Game/Runtime/Official/PlayerBubbles/PlayerBubblePriority.cs": "9dbf5e1043a1435875c3f7b45b20b22f6e26e5162e9c9479cd3fafcc723037fe",
+    "unity/Assets/Game/Runtime/Official/PlayerBubbles/PlayerBubblePriority.cs.meta": "b354f436e868e1336fa89bf91302e9dcfcaee04d35d9814ed8000e80b6e668b5",
+    "unity/Assets/Game/Runtime/Official/PlayerBubbles/PlayerBubbleState.cs": "d28d396f5b329bfaa9a54677e3a14b656dc93eddabd2878157126099487cd14a",
+    "unity/Assets/Game/Runtime/Official/PlayerBubbles/PlayerBubbleState.cs.meta": "638f4bf2072d2a9833db9de527ff17d0a795ce67a38e1a0b2c0707bd751aef37",
+    "unity/Assets/Game/Runtime/Official/PlayerBubbles/PlayerBubbleType.cs": "1e6d3bbdd1328ab69c03d40a66da2a7741d78c363cec739a017613a6ce69c353",
+    "unity/Assets/Game/Runtime/Official/PlayerBubbles/PlayerBubbleType.cs.meta": "dda26d48c97ad8d44037bf5d9bd892df9e47654c10287d0775aa89ebd0e96c16"
+  },
+  "scope": "Five complete original classes/enums without behavioral edits. Retains equal-priority preemption, lower-priority persistent queuing, duplicate entries/subscriptions, pause/stop distinction, synchronous callbacks and original queue ordering. Pool, visual bubbles, handlers and full player hierarchy remain pending."
+}

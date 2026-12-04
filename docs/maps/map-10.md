@@ -46,6 +46,8 @@
 
 低生命值显隐按[当前完整类来源](../../assets/reference/official-map/current-map-player-low-hp-source-manifest.json)复用共用地图角色初始化，直接读取原始共享角色身份，保留自身身份筛选、生命值订阅、严格小于官方阈值及原始状态切换顺序。实际地图／加载状态与玩家服务、完整 3001 层级仍须联合接入。
 
+玩家气泡的[公共基类与优先级控制器](../../assets/reference/official-map/current-player-bubble-core-source-manifest.json)保留原始抢占、排队、暂停和停止回调顺序，包括重复入队行为；池回调复用共用界面资源池接口。[世界到 UI 跟随模块](../../assets/reference/official-map/current-world-to-ui-followers-source-manifest.json)保留原始投影、画布缩放、视口裁剪、同目标附件合用及交换索引回收，复用已按当前源码完整比对的共用资源池基类。气泡显示、状态／聊天处理器、原生资源和完整玩家层级仍须接入。
+
 NPC 登场、退场演出按[当前原生演出来源](../../assets/reference/official-map/current-island-npc-playables-source-manifest.json)读取官方注册表，保留对应预制体、粒子、材质和声音事件，复用经当前代码核对的公共演出类。退场按[当前删除处理器来源](../../assets/reference/official-map/current-story-npc-removal-source-manifest.json)并行等待各实体的演出停止，保留超时及跳过时直接删除的分支。原始 NPC 视图、容器与正式剧情调度的完整接入仍待完成。
 
 绯乐根对象与完整视图按[当前原生来源](../../assets/reference/official-map/current-island-npc-views-source-manifest.json)保留层级、组件、状态配置和资源依赖，模型复用正式 NPC 的完整动画载荷及公共外观加载模块。实体生命周期与显示加载使用[共用平台绑定](world-map.md)。[气泡控制器](../../assets/reference/official-map/current-npc-bubble-tips-source-manifest.json)保留原始队列、打字、循环与停止分支，所属地图须注入实际台词及语言服务。
