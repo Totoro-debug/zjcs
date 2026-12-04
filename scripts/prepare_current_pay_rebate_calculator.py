@@ -28,7 +28,8 @@ def build():
     source = OfficialSource()
     code = source.prepared_path / 'official-code'
     names = ('client-source/TopUpRebatePanel.cs', 'client-source/TopUpRebateFormulaDialog.cs',
-             'common-source/Common/TopUpRebateSetting.cs', 'common-source/Common/ECurrencyType.cs')
+             'common-source/Common/TopUpRebateSetting.cs', 'common-source/Common/ECurrencyType.cs',
+             'common-source/Common/PayRebateUtils.cs')
     paths = [code / name for name in names]
     proof = source.verify_code_files(paths)
     texts = [path.read_text('utf8') for path in paths]
@@ -49,6 +50,21 @@ def build():
         public = signature.replace('private ', 'public static ').replace('long starValue)',
             'long starValue, ECurrencyType currencyType, IReadOnlyList<TopUpRebateSetting> topUpRebateSetting)')
         methods.append('\t' + public + '\n\t' + body)
+    award_signature = 'public static bool TryGetPayRebateAward(ECurrencyType currency, Dictionary<int, long> payData, Dictionary<int, long> refundData, out Dictionary<int, long> awards)'
+    award_body = method(texts[4], award_signature)
+    bindings = {
+        '!TryGetPayRebateStarValue(currency, payData, refundData, out var starValue)': 'starValue <= 0',
+        '\n\t\tList<TopUpRebateSetting> topUpRebateSetting = Parsers.GameSettings.TopUpRebateSetting;': '',
+        'Parsers.GameSettings.Pay.VoucherId': 'voucherItemId',
+        'Parsers.GameSettings.TopUpRebateCharacterAppearanceItemId.Values': 'appearanceItemIds.Values',
+    }
+    for old, new in bindings.items():
+        if award_body.count(old) != 1:
+            raise ValueError('Review the original cumulative award binding: '+old)
+        award_body = award_body.replace(old, new)
+    methods.append('\tpublic static bool TryGetPayRebateAward(long starValue, ECurrencyType currency, '
+        'IReadOnlyList<TopUpRebateSetting> topUpRebateSetting, int voucherItemId, '
+        'IReadOnlyDictionary<int, int> appearanceItemIds, out Dictionary<int, long> awards)\n\t'+award_body)
     output = ('using System;\nusing System.Collections.Generic;\nusing UnityEngine;\n\n'
         'namespace Zjcs.Official.PayRebate\n{\n'
         '    public enum ECurrencyType ' + currency.replace('\t', '    ').replace('\n', '\n    ') + '\n\n'
@@ -79,7 +95,12 @@ def build():
                 path = code / 'common-source/Common.LubanGen' / (name + '.cs')
             constructor_paths.append(path)
         proof.update(source.verify_code_files(constructor_paths))
-        data = (json.dumps(dict(manifest=source.version, bands=bands), ensure_ascii=False, indent=2) + '\n').encode('utf8')
+        appearance_items = settings['TopUpRebateCharacterAppearanceItemId']
+        if not appearance_items or any(not isinstance(value, int) or value <= 0 for value in appearance_items.values()):
+            raise ValueError('Review the native rebate appearance item mapping')
+        data = (json.dumps(dict(manifest=source.version, bands=bands,
+            appearance_items=appearance_items, voucher_item_id=settings['Pay']['VoucherId']),
+            ensure_ascii=False, indent=2) + '\n').encode('utf8')
     config_path = 'unity/Assets/Game/Resources/Commerce/pay-rebate-rules-current.json'
     outputs = {config_path: data, FOLDER + '/TopUpRebateCalculator.cs': output,
                FOLDER + '/Zjcs.Official.PayRebate.asmdef': b'{"name":"Zjcs.Official.PayRebate","references":[]}\n'}
@@ -91,8 +112,9 @@ def build():
         configuration=configuration,
         generator_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         outputs={path:hashlib.sha256(raw).hexdigest() for path,raw in outputs.items()},
-        adaptations=['Namespace and decoded-setting constructor.', 'Configuration and currency are explicit parameters; native method bodies retain all other statements.'],
-        scope='Original cumulative voucher arithmetic and formula text only. Cash statistics, claims and native windows require their own integration.')
+        adaptations=['Namespace and decoded-setting constructor.', 'Configuration and currency are explicit parameters; native method bodies retain all other statements.',
+            'The agreed local cash total supplies starValue instead of server pay/refund dictionaries. Preserve native cumulative voucher and both-sex appearance awards; incremental claiming is a separate transaction.'],
+        scope='Original cumulative voucher arithmetic, formula text and cumulative award generation. Durable incremental claims and native windows require separate integration.')
     return outputs, receipt
 
 

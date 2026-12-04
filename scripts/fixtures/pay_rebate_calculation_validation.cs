@@ -49,4 +49,25 @@ public static class PayRebateCalculationValidation
         }
         return checks;
     }
+    public static int RunAwards(TopUpRebateSetting[] settings,int voucherItemId,IReadOnlyDictionary<int,int> appearances)
+    {
+        int checks=0;
+        Action<bool,string> require=(ok,message)=>{if(!ok)throw new Exception(message);checks++;};
+        require(voucherItemId==16&&appearances.Count==2&&appearances[0]==36000&&appearances[1]==36100,"Selected native voucher and both-sex appearance identities");
+        require(!TopUpRebateCalculator.TryGetPayRebateAward(0,ECurrencyType.CNY,settings,voucherItemId,appearances,out var empty)&&empty==null,"Zero cash has no native cumulative award");
+        require(!TopUpRebateCalculator.TryGetPayRebateAward(-1,ECurrencyType.CNY,settings,voucherItemId,appearances,out empty)&&empty==null,"Negative cash has no native cumulative award");
+        foreach(ECurrencyType currency in Enum.GetValues(typeof(ECurrencyType)))
+        {
+            int threshold=settings[settings.Length-1].MinStarValue[currency];
+            require(TopUpRebateCalculator.TryGetPayRebateAward(threshold-1,currency,settings,voucherItemId,appearances,out var below)
+                &&below.Count==1&&below[voucherItemId]==TopUpRebateCalculator.GetCurrentVoucher(threshold-1,currency,settings),"Below the native threshold awards vouchers only: "+currency);
+            foreach(long amount in new long[]{threshold,threshold+1L,threshold*10L})
+                require(TopUpRebateCalculator.TryGetPayRebateAward(amount,currency,settings,voucherItemId,appearances,out var eligible)
+                    &&eligible.Count==3&&eligible[36000]==1&&eligible[36100]==1
+                    &&eligible[voucherItemId]==TopUpRebateCalculator.GetCurrentVoucher(amount,currency,settings),"Native cumulative appearance awards are one of each sex at and above threshold: "+currency+"/"+amount);
+        }
+        require(!TopUpRebateCalculator.TryGetPayRebateAward(1,(ECurrencyType)99,settings,voucherItemId,appearances,out var unsupported)
+            &&unsupported.Count==0,"Unsupported currencies cannot generate a partial native award");
+        return checks;
+    }
 }

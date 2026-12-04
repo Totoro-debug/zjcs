@@ -7,6 +7,7 @@
     ".tools/source-packages/current/official-code/client-source/TopUpRebateFormulaDialog.cs": "e43dd9ee0389e81523f397171f49542f0f8bc1fc3729fd517440403ad93e459b",
     ".tools/source-packages/current/official-code/common-source/Common/TopUpRebateSetting.cs": "602c07d5dfd92d73c4cf221e2fd039f2e9ad37df279f62434116fe71b6a42d7a",
     ".tools/source-packages/current/official-code/common-source/Common/ECurrencyType.cs": "074aa3ee636527a5d5c31e3f045f7e9f6226d2f1ef975c9d1a3a3cd39e457de7",
+    ".tools/source-packages/current/official-code/common-source/Common/PayRebateUtils.cs": "586187310bc1560f4de9fee6428d5937b10888321085ecf7c6be215963e8bd16",
     ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
     ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
     ".tools/source-packages/current/official-code/common-source/Common/TbGameSettings.cs": "4474564fb05b56044586275733a8216bb19469288bade6fa84cc6510f701212c",
@@ -168,10 +169,10 @@
     "payload_sha256": "2e1a3181062eb5a0ebe6bef3adb06ed08b45fac82dbc953a0993d6a8ce9958d8",
     "constructor": "TbGameSettings"
   },
-  "generator_sha256": "a1f71d76369da1b84b34188b469fd7cbbef446adb3f7e624609747a1fe03e1e5",
+  "generator_sha256": "fdde4890a3c6748ccdcc691c5a0f451b500a4bf6f46a1166761055001052ff27",
   "outputs": {
-    "unity/Assets/Game/Resources/Commerce/pay-rebate-rules-current.json": "90bcbedba9984b75a723eb87016e27bcf3e5b5ca861ec5a7ca8c70d3da908258",
-    "unity/Assets/Game/Runtime/Official/PayRebate/TopUpRebateCalculator.cs": "c16ab23b7999a698ae40dc2bd11a39c9955aa9ec41e13fa4ccea39bb66784a14",
+    "unity/Assets/Game/Resources/Commerce/pay-rebate-rules-current.json": "e7a5ba354c7e906bbba2b8f7879418491618ed56c2f55a833e22df44375879ee",
+    "unity/Assets/Game/Runtime/Official/PayRebate/TopUpRebateCalculator.cs": "bdf0845d3728a4a1f002c464d3e37a73ee1eb99d58211a9807ece08a15815524",
     "unity/Assets/Game/Runtime/Official/PayRebate/Zjcs.Official.PayRebate.asmdef": "83baa56d3fabf150ff9e07b356e9309eb4a401b8558bcd0f2e153e658b8c6d53",
     "unity/Assets/Game/Resources/Commerce/pay-rebate-rules-current.json.meta": "5ddfc831789480b0fc87ce957bf5a2d0402cc210703b4d891df20912493ca0a2",
     "unity/Assets/Game/Runtime/Official/PayRebate/TopUpRebateCalculator.cs.meta": "5b6890c73491b1fd3e36918d4372b16047e0c4c23fe352b1f4ccb972bc4d1165",
@@ -180,7 +181,8 @@
   },
   "adaptations": [
     "Namespace and decoded-setting constructor.",
-    "Configuration and currency are explicit parameters; native method bodies retain all other statements."
+    "Configuration and currency are explicit parameters; native method bodies retain all other statements.",
+    "The agreed local cash total supplies starValue instead of server pay/refund dictionaries. Preserve native cumulative voucher and both-sex appearance awards; incremental claiming is a separate transaction."
   ],
-  "scope": "Original cumulative voucher arithmetic and formula text only. Cash statistics, claims and native windows require their own integration."
+  "scope": "Original cumulative voucher arithmetic, formula text and cumulative award generation. Durable incremental claims and native windows require separate integration."
 }

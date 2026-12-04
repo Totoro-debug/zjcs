@@ -70,5 +70,42 @@ namespace Zjcs.Official.PayRebate
 		string arg = string.Join(" + ", array, 0, num3);
 		return $"{arg} = {Mathf.CeilToInt(num)}";
 	}
+
+	public static bool TryGetPayRebateAward(long starValue, ECurrencyType currency, IReadOnlyList<TopUpRebateSetting> topUpRebateSetting, int voucherItemId, IReadOnlyDictionary<int, int> appearanceItemIds, out Dictionary<int, long> awards)
+	{
+		if (starValue <= 0)
+		{
+			awards = null;
+			return false;
+		}
+		awards = new Dictionary<int, long>();
+		float num = 0f;
+		int count = topUpRebateSetting.Count;
+		long num2 = starValue;
+		for (int num3 = count - 1; num3 >= 0; num3--)
+		{
+			TopUpRebateSetting topUpRebateSetting2 = topUpRebateSetting[num3];
+			if (!topUpRebateSetting2.MinStarValue.TryGetValue(currency, out var value))
+			{
+				return false;
+			}
+			if (num2 > value)
+			{
+				num += (float)((num2 - value) * topUpRebateSetting2.VoucherPercent) / 100f;
+				num2 = value;
+			}
+		}
+		int num4 = Mathf.CeilToInt(num);
+		awards.Add(voucherItemId, num4);
+		topUpRebateSetting[count - 1].MinStarValue.TryGetValue(currency, out var value2);
+		if (starValue >= value2)
+		{
+			foreach (int value3 in appearanceItemIds.Values)
+			{
+				awards.Add(value3, 1L);
+			}
+		}
+		return true;
+	}
     }
 }

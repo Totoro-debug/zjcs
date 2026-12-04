@@ -14,4 +14,7 @@ $settings=@(foreach($row in $config.bands){
  [Zjcs.Official.PayRebate.TopUpRebateSetting]::new($minimums,[int]$row.VoucherPercent)
 })
 $count=[PayRebateCalculationValidation]::Run([Zjcs.Official.PayRebate.TopUpRebateSetting[]]$settings)
+$appearances=[Collections.Generic.Dictionary[int,int]]::new()
+foreach($property in $config.appearance_items.PSObject.Properties){$appearances.Add([int]$property.Name,[int]$property.Value)}
+$count += [PayRebateCalculationValidation]::RunAwards([Zjcs.Official.PayRebate.TopUpRebateSetting[]]$settings,[int]$config.voucher_item_id,$appearances)
 Write-Output "PAY_REBATE_RULES_PASSED: $count"
