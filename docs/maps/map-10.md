@@ -30,7 +30,9 @@
 
 玩家的 `22021_slide_playable`、`22021_run_playable`、`22021_die_playable` 和 `player_enter_playable` 已按官方 CAB 和当前资源转换结果恢复，资源身份及引用见[玩家演出来源](../../assets/reference/official-map/current-island-player-playables-source-manifest.json)。完整 3001 层级及未接入控制器按[玩家预检来源](../../assets/reference/official-map/current-island-player-prefab-preflight-source-manifest.json)继续核对。
 
-玩家装备代理及部件按[当前完整类来源](../../assets/reference/official-map/current-map-character-equipment-source-manifest.json)迁移，保留原始字段、生命周期、装备槽遍历、同一物品部件保留、图标路径、资源句柄与网格合并顺序。[装备数据绑定](../../assets/reference/official-map/current-map-equipment-bindings-source-manifest.json)读取原实体的共享装备组件及物品，复用当前官方完整装备表、原始解析器和穿戴判断。资源服务及正式玩家装配仍须接入；图标、气泡、输入、武器跟随及地图视图管理器须迁移完整原始实现后才能注册到 3001，不以空组件占位。
+玩家装备代理及部件按[当前完整类来源](../../assets/reference/official-map/current-map-character-equipment-source-manifest.json)迁移，保留原始字段、生命周期、装备槽遍历、同一物品部件保留、图标路径、资源句柄与网格合并顺序。[装备数据绑定](../../assets/reference/official-map/current-map-equipment-bindings-source-manifest.json)读取原实体的共享装备组件及物品，复用当前官方完整装备表、原始解析器和穿戴判断。资源服务及正式玩家装配仍须接入。
+
+武器跟随与骨骼淡入淡出按[当前完整类来源](../../assets/reference/official-map/current-map-player-weapon-views-source-manifest.json)保留原始位移端点、时长、方向动画、骨骼翻转、透明度与监听释放，复用经当前源码核对的共用武器类；实际玩家骨骼对象仍须接入。图标、气泡、输入及地图视图管理器须迁移完整原始实现后才能注册到 3001，不以空组件占位。
 
 NPC 登场、退场演出按[当前原生演出来源](../../assets/reference/official-map/current-island-npc-playables-source-manifest.json)读取官方注册表，保留对应预制体、粒子、材质和声音事件，复用经当前代码核对的公共演出类。退场按[当前删除处理器来源](../../assets/reference/official-map/current-story-npc-removal-source-manifest.json)并行等待各实体的演出停止，保留超时及跳过时直接删除的分支。原始 NPC 视图、容器与正式剧情调度的完整接入仍待完成。
 
