@@ -28,6 +28,8 @@
 
 既有组队面板的动画和按钮控制器另见[当前面板动画来源](../../assets/reference/official-map/current-map12-team-panel-animation-source-manifest.json)，复用当前已转换片段并保持面板原有绑定；其余面板素材分别维护来源。
 
+既有组队面板、目标选择和邀请设置文本按[当前文本来源](../../assets/reference/current-map12-team-texts-source-manifest.json)更新，保持原有键、格式参数和目录结构；原生模板中的格式占位符沿用其当前文本组件配置。
+
 既有环境预制体按[当前环境来源](../../assets/reference/official-map/current-map12-environment-prefabs-source-manifest.json)绑定完整原生层级、组件数据和实际使用的外部对象引用；内容和格式相同的资源保留原文件、GUID 与本地编号，不导入未用预制体。材质移包的既有引用另见[补充绑定](../../assets/reference/official-map/current-map12-relocated-environment-prefabs-source-manifest.json)，保持 prefab 的实际 GUID 并复用已安装当前材质；其他外部素材沿各自来源处理。
 
 既有静态模型几何按[当前几何来源](../../assets/reference/official-map/current-map12-static-model-geometry-source-manifest.json)更新实际激活层级中的精灵、网格、变换及排序数据，保持原数据包字段、坐标约定和已有图片绑定。源目录与运行目录的几何计数、文件身份和必要图片引用配套同步；状态切换、Spine 帧数据及其他实体字段分别维护来源。
