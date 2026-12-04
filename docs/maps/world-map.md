@@ -10,6 +10,8 @@
 
 已接入的主线共享世界、客户端配置、地图配置及其原生序列化运行库采用当前 APK 与 `911_156995`，见[共享资源来源](../../assets/reference/official-map/current-shared-map-resources-source-manifest.json)。只更新已有载荷及其必要引用，保持资源身份；字段布局变化使用配套原生读取器，选表桥接不重复读取新版构造器已包含的字段。地图专属美术、界面及其他运行库分别维护来源。
 
+共享可见性目录内已有地图的身体、放置与区域解锁数据按[当前可见性来源](../../assets/reference/official-map/current-mainline-grid-visibility-data-source-manifest.json)维护，沿用原生顺序与既有字段格式，并与各地图尺寸和放置关系对应。
+
 实体位移感知、浅水材质、变换锁定、显隐占地及 NPC 根标记复用[当前原始组件](../../assets/reference/official-map/current-entity-map-views-source-manifest.json)。坐标、地形掩码和占地覆盖直接调用所属原始世界的方法，根标记保持原组件与配置引用；显隐结束解除本次监听。组件迁移不代表所属实体预制体、服务与整图流程已完整接入。
 
 实体条件状态与剧情交互复用[当前原始实现](../../assets/reference/official-map/current-entity-story-operations-source-manifest.json)。配置选择保留原有标签、条件与首个匹配顺序；行为表、条件、额外参数及剧情数据枢纽使用所属原始世界与玩家。剧情启动保留重复点击保护、输入钩子、角色聚焦、取消与结束操作顺序，所属地图须提供实际剧情播放服务；公共组件迁移不代表完整剧情调度已接入。
