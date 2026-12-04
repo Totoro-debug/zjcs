@@ -39,7 +39,8 @@ def refresh(work, paths, receipt, literal_prefabs=()):
         assert path not in dirty and path + '.meta' not in dirty, ('Concurrent text edit', path)
         raw = (ROOT / path).read_bytes()
         old = json.loads(raw)
-        assert set(old) == {'manifest', 'texts'} and old['manifest'] != source.version
+        assert set(old) in ({'manifest', 'texts'}, {'texts'})
+        assert old.get('manifest') != source.version
         entries(old['texts'])
         before[path], catalogs[path] = raw, old
     keys = {key for value in catalogs.values() for key, _ in entries(value['texts'])}
@@ -95,7 +96,9 @@ def refresh(work, paths, receipt, literal_prefabs=()):
         rows = entries(old['texts'])
         texts = {key: current[key] for key, _ in rows} if isinstance(old['texts'], dict) else [
             dict(row, **{'text' if 'text' in row else 'value': current[row['key']]}) for row in old['texts']]
-        new = dict(manifest=source.version, texts=texts)
+        new = dict(old, texts=texts)
+        if 'manifest' in old:
+            new['manifest'] = source.version
         payload = (json.dumps(new, ensure_ascii=False, indent=2) + '\n').encode()
         if b'\r\n' in before[path]:
             payload = payload.replace(b'\n', b'\r\n')
@@ -103,7 +106,7 @@ def refresh(work, paths, receipt, literal_prefabs=()):
         outputs.append(dict(path=path, previous_sha256=sha(before[path]), sha256=sha(payload), meta_sha256=sha(meta),
             keys=[key for key, _ in rows], changed_texts=[key for key, text in rows if text != current[key]],
             layout='map' if isinstance(old['texts'], dict) else 'rows',
-            format='Existing manifest/texts JSON and ordered string key/text or key/value rows or dictionary; original resource GUID retained'))
+            format='Existing texts JSON with optional manifest and ordered string key/text or key/value rows or dictionary; original resource GUID retained'))
         payloads[path] = payload
         inputs[path + '.meta'] = sha(meta)
     for path in ('official-source.json', 'scripts/refresh_current_text_catalogs.py', 'scripts/npc_travel_language.py',
@@ -122,7 +125,7 @@ def refresh(work, paths, receipt, literal_prefabs=()):
     (backup / 'completed.json').write_bytes(encode(dict(outputs=outputs)))
     result = dict(format=1, manifest=source.version, apk_sha256=source.apk_sha256, inputs=inputs,
         outputs=outputs, language_inputs=origins,
-        operation='Replace only selected installed historical text catalogs with their exact current official Chinese entries. Explicit literal format placeholders require identical myKey and m_text fields on the same GameObject in individually authenticated current native prefabs and unchanged existing literal values. Preserve existing keys, order, JSON schema, line endings, paths and Unity metadata; update the source marker. No new text keys or unused language exports. Same format: no runtime validation.')
+        operation='Replace only selected installed historical text catalogs with their exact current official Chinese entries. Explicit literal format placeholders require identical myKey and m_text fields on the same GameObject in individually authenticated current native prefabs and unchanged existing literal values. Preserve existing keys, order, JSON schema, line endings, paths and Unity metadata; update the existing source marker when present. No new text keys or unused language exports. Same format: no runtime validation.')
     (work / 'current-text-catalogs-plan.json').write_bytes(encode(result))
     for row in outputs:
         assert sha((ROOT / row['path']).read_bytes()) == row['previous_sha256']
