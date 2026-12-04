@@ -1,0 +1,767 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/CustomWater.dll": "82d7bc40445467e8985aabecaa76790656bd3f081b1b76c6d0e163c9f6891779",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.dll": "d6e7c0150c87e4e659ab882444e0be87e38c5cb29e2020c4a19742f2ea23bc13",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GameFramework.Runtime.dll": "dea4118726c8287ac50656ead5c773fb2a95175686fc79363eaea2665bb59941",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GFrameCore.Extensions.Cloneable.dll": "77a823e31a5c84ff805f5659700a91f686345f90c35f6fe8429071615a7e6c58",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Launch.dll": "8c826fe16e65171c236a7ae9bf64680ca0ad703f5d592b5e9a471367e6caf854",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/LoopScrollRect.Runtime.dll": "d34212bce79f99d641f5d00c9c0bfa3a0a288f17cf293efc10ae3ceb2f5eb8fc",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Luban.dll": "de6598af27d573ba225e3d60c57a07034552b2a2b8f399fdead46b0c22b393b2",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76"
+  },
+  "native_configuration": {
+    "source": {
+      "bundle": "defaultpackage_assets_scriptableconfig_modules_home.bundle",
+      "bundle_hash": "c240e1d1765498178678731287af2860",
+      "path_id": "-7915154947845700194",
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/c240e1d1765498178678731287af2860.bundle",
+      "manifest": "911_156995",
+      "bundle_size": 8492,
+      "bundle_sha256": "4d595fc4f522bfddd31c19444b8a35c78d80a17213352818dec0b9dc031e5c95"
+    },
+    "object_sha256": "33749bb04d70cb0dc3d84268f10238e16a68c2cacbe15bd88c1a09f8f3ccca4c",
+    "script": {
+      "bundle": "defaultpackage_unitymonos.bundle",
+      "bundle_hash": "2d4180b2d205c0bcdd3d939c268c6857",
+      "path_id": "-1515831886821430213",
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/2d4180b2d205c0bcdd3d939c268c6857.bundle",
+      "manifest": "911_156995",
+      "bundle_size": 23025,
+      "bundle_sha256": "c704bcd51963fd10706015d29d1d0bf7fd215bb7b50c999508847d98d62f5b9d"
+    }
+  },
+  "schemas": {
+    "Assembly-CSharp:HomeEnvironmentConfig": [
+      {
+        "level": 0,
+        "type": "HomeEnvironmentConfig",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "HomeTimeScale",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "SecondsPerMinute",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "MinutesPerHour",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "HoursPerDay",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "DaysPerMonth",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "MonthsPerYear",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "DayStageList",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "DayStage",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "Stage",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "HomeDayTime",
+        "name": "Time",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "Hour",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "Minute",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "Second",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "FastCycleDays",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "FastCycleDaySeconds",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "AnimationCurve",
+        "name": "FastCycleCurve",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "m_Curve",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "Keyframe",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "time",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "value",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "inSlope",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "outSlope",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "weightedMode",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "inWeight",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "outWeight",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_PreInfinity",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_PostInfinity",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_RotationOrder",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "HomeDayTime",
+        "name": "RefreshDayTime",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "Hour",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "Minute",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "Second",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "HomeLightTimeConfigs",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "HomeLightTimeConfig",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "HomeDayTime",
+        "name": "BeginTime",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "Hour",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "Minute",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "Second",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "vector",
+        "name": "DefaultLights",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "HomeLight",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "string",
+        "name": "Name",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 9,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "UInt8",
+        "name": "IsOn",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "vector",
+        "name": "Overrides",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "HomeLightBehaviourOverride",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "string",
+        "name": "BehaviourType",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 9,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "vector",
+        "name": "LightOverrides",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 9,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "HomeLightOverride",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "int",
+        "name": "Index",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "UInt8",
+        "name": "IsOn",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "HomeDayTime",
+        "name": "EffectLightOnTime",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "Hour",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "Minute",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "Second",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "HomeDayTime",
+        "name": "EffectLightOffTime",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "Hour",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "Minute",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "Second",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "HomeDayTime",
+        "name": "PutOnSleepClothesTime",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "Hour",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "Minute",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "Second",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "HomeDayTime",
+        "name": "PutOffSleepClothesTime",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "Hour",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "Minute",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "Second",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "HomeMeteorConfig",
+        "name": "MeteorConfig",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "HomeDayTime",
+        "name": "BeginTime",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "Hour",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "Minute",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "Second",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "HomeDayTime",
+        "name": "EndTime",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "Hour",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "Minute",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "Second",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "Probability",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "Interval",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "Templates",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "UnsafeAssetPrefabProxy",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "UnsafeAssetProxy`1",
+        "name": "mProxyRes",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "string",
+        "name": "mAssetGuid",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 8,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "PPtr<$Transform>",
+        "name": "mTrans",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "HomeMoonConfig",
+        "name": "MoonConfig",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "DayDuration",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "DayCycle",
+        "flags": 0
+      }
+    ]
+  },
+  "generator": {
+    "path": "scripts/bind_current_identical_native_configuration.py",
+    "sha256": "2dbbc7aabdecb0d74cd77d1d5d140b6604dc3d612489afcbb9dd8d3d9f788588"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Resources/Home/home-environment-time.json",
+      "previous_sha256": "62e78e343f8436f93434655b932ec194dc8d9bc2cde6eaec2a6f45f634fa1d80",
+      "sha256": "035edb7ef89e22f7db2451e8320b9bfb997c5c9f852ca0c93c920bf530d1ce14",
+      "meta_sha256": "674fdee8d3b675ec19d84c19bc61ae0f89d23f17e7ee92c4438be344a192d900"
+    }
+  ],
+  "operation": "Read the unique current native configuration with authenticated current managed field schemas, and require complete typed JSON value equality with the installed configuration. Update only the source marker, preserving configuration bytes, formatting, selection, Unity GUID and importer. Different configurations are staged for separate migration. No unused resources or runtime code converted; identical format requires no runtime validation."
+}
