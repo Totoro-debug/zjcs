@@ -49,6 +49,9 @@ namespace Zjcs.Offline.Commerce
         public int WeeklyGroup = 85;
         public int FirstPurchaseDay = -1;
         public double AccumulatedValue;
+        // Counts only successful simulated cash orders after this field was introduced.
+        // Legacy PaidOrders also includes voucher spending and cannot reconstruct it.
+        public long CashRechargeValue;
         public List<CommerceAmount> Inventory = new List<CommerceAmount>();
         public List<CommerceCounter> Bought = new List<CommerceCounter>();
         public List<CommerceCounter> PaidOrders = new List<CommerceCounter>();
@@ -65,7 +68,8 @@ namespace Zjcs.Offline.Commerce
                 DailyGroup = DailyGroup,
                 WeeklyGroup = WeeklyGroup,
                 FirstPurchaseDay = FirstPurchaseDay,
-                AccumulatedValue = AccumulatedValue
+                AccumulatedValue = AccumulatedValue,
+                CashRechargeValue = CashRechargeValue
             };
             Copy(Inventory, copy.Inventory, item => item.Clone());
             Copy(Bought, copy.Bought, item => item.Clone());
@@ -83,6 +87,7 @@ namespace Zjcs.Offline.Commerce
                 && state.FirstPurchaseDay >= -1 && state.FirstPurchaseDay <= state.Day
                 && !double.IsNaN(state.AccumulatedValue) && !double.IsInfinity(state.AccumulatedValue)
                 && state.AccumulatedValue >= 0
+                && state.CashRechargeValue >= 0
                 && ValidAmounts(state.Inventory) && ValidCounters(state.Bought)
                 && ValidCounters(state.PaidOrders) && ValidCounters(state.AccumulatedClaims)
                 && ValidCounters(state.FirstClaims) && ValidCounters(state.DailyFreeClaims);
@@ -124,6 +129,7 @@ namespace Zjcs.Offline.Commerce
         public int Bought;
         public int Period;
         public double AccumulatedValue;
+        public long CashRechargeValue;
         public bool First;
         public int GreatValuePercent;
         public string PurchaseKey;
@@ -133,7 +139,7 @@ namespace Zjcs.Offline.Commerce
         public bool IsValid()
         {
             if (string.IsNullOrEmpty(Kind) || Id < 0 || GroupId < 0 || MoneyCostId < 0
-                || VoucherCost < 0 || Limit < 1 || Bought < 0 || Bought >= Limit
+                || VoucherCost < 0 || CashRechargeValue < 0 || Limit < 1 || Bought < 0 || Bought >= Limit
                 || string.IsNullOrEmpty(PurchaseKey) || Rewards == null || Rewards.Count == 0)
                 return false;
             foreach (KeyValuePair<int, long> reward in Rewards)
@@ -174,12 +180,13 @@ namespace Zjcs.Offline.Commerce
     public static class OfflineCommerceTransaction
     {
         public static CommerceTransactionResult ActivateFirstPurchase(OfflineCommerceState state,
-            int moneyCostId, double accumulatedValue, Func<OfflineCommerceState, bool> persist)
+            int moneyCostId, double accumulatedValue, Func<OfflineCommerceState, bool> persist,
+            long cashRechargeValue = 0)
         {
             if (!OfflineCommerceState.IsValid(state))
                 return Result(CommerceTransactionCode.InvalidState, "商城存档无效。");
             if (moneyCostId <= 0 || double.IsNaN(accumulatedValue) || double.IsInfinity(accumulatedValue)
-                || accumulatedValue < 0 || persist == null)
+                || accumulatedValue < 0 || cashRechargeValue < 0 || persist == null)
                 return Result(CommerceTransactionCode.InvalidRequest, "首购配置无效。");
             if (state.FirstPurchaseDay >= 0)
                 return Result(CommerceTransactionCode.SoldOut, "首购礼包已激活。");
@@ -187,6 +194,9 @@ namespace Zjcs.Offline.Commerce
             OfflineCommerceState candidate = state.Clone();
             candidate.FirstPurchaseDay = candidate.Day;
             candidate.AccumulatedValue += accumulatedValue;
+            if (candidate.CashRechargeValue > long.MaxValue - cashRechargeValue)
+                return Result(CommerceTransactionCode.InvalidRewards, "现金充值累计超出有效范围。");
+            candidate.CashRechargeValue += cashRechargeValue;
             if (double.IsNaN(candidate.AccumulatedValue) || double.IsInfinity(candidate.AccumulatedValue))
                 return Result(CommerceTransactionCode.InvalidRewards, "累计星值配置无效。");
             string key = moneyCostId.ToString(CultureInfo.InvariantCulture);
@@ -269,6 +279,13 @@ namespace Zjcs.Offline.Commerce
                 candidate.AccumulatedValue += offer.AccumulatedValue;
                 if (double.IsNaN(candidate.AccumulatedValue) || double.IsInfinity(candidate.AccumulatedValue))
                     return Result(CommerceTransactionCode.InvalidRewards, "累计星值配置无效。");
+            }
+
+            if (request.PaymentMethod == CommercePaymentMethod.CashConfirmation)
+            {
+                if (candidate.CashRechargeValue > long.MaxValue - offer.CashRechargeValue)
+                    return Result(CommerceTransactionCode.InvalidRewards, "现金充值累计超出有效范围。");
+                candidate.CashRechargeValue += offer.CashRechargeValue;
             }
 
             bool saved;
@@ -400,6 +417,7 @@ namespace Zjcs.Offline.Commerce
             target.WeeklyGroup = source.WeeklyGroup;
             target.FirstPurchaseDay = source.FirstPurchaseDay;
             target.AccumulatedValue = source.AccumulatedValue;
+            target.CashRechargeValue = source.CashRechargeValue;
             target.Inventory = source.Inventory;
             target.Bought = source.Bought;
             target.PaidOrders = source.PaidOrders;

@@ -106,6 +106,16 @@ namespace Zjcs.Offline.Commerce
             return true;
         }
 
+        public static long ReadCashRechargeValue(OfflinePlayerProgress player)
+        {
+            if (player == null) throw new ArgumentNullException(nameof(player));
+            if (string.IsNullOrEmpty(player.CommerceStateJson)) return 0;
+            var save = JsonUtility.FromJson<OfflineCommerceSave>(player.CommerceStateJson);
+            if (save == null || save.Version != 1 || !OfflineCommerceState.IsValid(save.State))
+                throw new InvalidDataException("The embedded commerce save is invalid or unsupported.");
+            return save.State.CashRechargeValue;
+        }
+
         /// <summary>
         /// Advances the local day checkpoint and mirrors the main profile inventory into the
         /// commerce state. Returns false when the resulting state could not be saved.
@@ -132,7 +142,11 @@ namespace Zjcs.Offline.Commerce
                 candidate.Inventory = authoritative;
                 changed = true;
             }
-            if (!changed) return true;
+            if (!changed)
+            {
+                State.CashRechargeValue = ReadCashRechargeValue(profile.Save.Player);
+                return true;
+            }
             if (!PersistState(candidate, false)) return false;
             State = candidate;
             return true;
@@ -166,7 +180,8 @@ namespace Zjcs.Offline.Commerce
 
         public bool PersistState(OfflineCommerceState candidate, bool applyInventoryDelta)
         {
-            if (!slots.Contains(slotId) || !OfflineCommerceState.IsValid(candidate)) return false;
+            if (!slots.Contains(slotId) || !OfflineCommerceState.IsValid(candidate)
+                || candidate.CashRechargeValue < State.CashRechargeValue) return false;
             try
             {
                 // Another feature may have written the profile since this session opened.
@@ -175,11 +190,15 @@ namespace Zjcs.Offline.Commerce
                     ? InventoryDelta(State.Inventory, candidate.Inventory)
                     : new Dictionary<int, long>();
                 OfflineCommerceState persisted = null;
+                long cashDelta = candidate.CashRechargeValue - State.CashRechargeValue;
                 string eventId = "commerce:" + Guid.NewGuid().ToString("N");
                 ProgressionResult result = profile.ApplyInventoryTransaction(eventId, mainline =>
                 {
                     ApplyDelta(mainline.Player, delta);
                     var final = candidate.Clone();
+                    // Another cash session may have committed since this quote.
+                    // Merge only this order's increment with the latest profile.
+                    final.CashRechargeValue = checked(ReadCashRechargeValue(mainline.Player) + cashDelta);
                     final.Inventory = ToAmounts(mainline.Player.Inventory);
                     SyncPeriodicCharacterProperties(mainline.Player.CharacterProperties, final);
                     mainline.Player.CommerceStateJson = JsonUtility.ToJson(new OfflineCommerceSave { State = final });
@@ -189,6 +208,7 @@ namespace Zjcs.Offline.Commerce
                 // Keep the caller's candidate consistent with the committed main inventory so
                 // transaction copies never resurrect stale balances.
                 candidate.Inventory = persisted.Inventory;
+                candidate.CashRechargeValue = persisted.CashRechargeValue;
                 return true;
             }
             catch
@@ -310,16 +330,37 @@ namespace Zjcs.Offline.Commerce
         public CommerceOffer Quote(OfflineCommerceState state, CommercePurchaseRequest request)
         {
             if (state == null || request == null) return null;
+            CommerceOffer offer;
             switch (request.Kind)
             {
-                case "direct": return Direct(request.Id, state);
-                case "voucher": return Voucher(request.Id, state);
-                case "daily": return Daily(request.Id, request.GroupId, false, state);
-                case "all": return Daily(request.Id, request.GroupId, true, state);
-                case "weekly": return Weekly(request.Id, request.GroupId, state);
-                case "periodic": return Periodic(request.Id, state);
+                case "direct": offer = Direct(request.Id, state); break;
+                case "voucher": offer = Voucher(request.Id, state); break;
+                case "daily": offer = Daily(request.Id, request.GroupId, false, state); break;
+                case "all": offer = Daily(request.Id, request.GroupId, true, state); break;
+                case "weekly": offer = Weekly(request.Id, request.GroupId, state); break;
+                case "periodic": offer = Periodic(request.Id, state); break;
                 default: return null;
             }
+            if (offer != null)
+            {
+                var cost = catalog.MoneyCost(offer.MoneyCostId);
+                if (cost == null && offer.MoneyCostId > 0)
+                    throw new InvalidDataException("现金订单价格配置缺失。");
+                offer.CashRechargeValue = CashValue(cost);
+            }
+            return offer;
+        }
+
+        // The selected CNY currency costs are whole units and match the native
+        // rebate point values. Count the actual cash price, independently of 星眷.
+        private static long CashValue(CommerceMoneyCost cost)
+        {
+            if (cost == null) return 0;
+            double value = cost.currencyCost;
+            if (double.IsNaN(value) || double.IsInfinity(value) || value < 0
+                || value >= long.MaxValue || value != Math.Truncate(value))
+                throw new InvalidDataException("现金订单价格配置无效。");
+            return checked((long)value);
         }
 
         public CommerceOffer Quote(string kind, int id, int groupId)
@@ -595,6 +636,8 @@ namespace Zjcs.Offline.Commerce
                 string key = row.moneyCostId.ToString(CultureInfo.InvariantCulture);
                 SetCounter(candidate.PaidOrders, key, Counter(candidate.PaidOrders, key) + 1);
                 candidate.AccumulatedValue += cost.startValue;
+                if (method == CommercePaymentMethod.CashConfirmation)
+                    candidate.CashRechargeValue = checked(candidate.CashRechargeValue + CashValue(cost));
             }, rewards, "周期卡已激活，立即奖励已入库。", session.Persist);
         }
 
@@ -617,7 +660,7 @@ namespace Zjcs.Offline.Commerce
             if (cost == null)
                 return new CommerceTransactionResult(CommerceTransactionCode.InvalidRequest, "首购价格配置缺失。");
             return OfflineCommerceTransaction.ActivateFirstPurchase(session.State, cost.id, cost.startValue,
-                session.Persist);
+                session.Persist, CashValue(cost));
         }
 
         public CommerceTransactionResult ClaimDailyFree()
