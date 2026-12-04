@@ -12,6 +12,7 @@ from battle_native_script_bindings import shared_bindings
 from official_source import ROOT, OfficialSource
 from prepare_battle_status_orbit_assets import build
 from finalize_current_grid_entity_assets import finalize
+from current_native_apk import CurrentNativeApk
 
 
 PROFILES = {'status-orbits': ('status-orbit', 'StatusOrbits', 'StatusOrbit_'), 'status-frozen': ('status-frozen', 'StatusFrozen', 'StatusFrozen_'), 'status-materials': ('status-material', 'StatusMaterials', 'StatusMaterial_'), 'status-spine-followers': ('spine-follower', 'StatusSpineFollowers', 'StatusSpineFollower_'), 'status-animations': ('status-pause', 'StatusAnimations', 'StatusAnimation_')}
@@ -77,9 +78,24 @@ def prepare(work, key):
     for name in roots.values():
         assert (ROOT / DESTINATION / name).is_file()
         assert 'm_Script: {fileID: 401787210,' not in (export / name).read_text(encoding='utf-8-sig'), 'Managed views need their reviewed schema adapter'
+    original_bindings = {}
+    unlabelled = [key for key, name in roots.items() if not re.search(r'(?m)^  assetBundleName: [^\s\r\n]+',
+        Path(str(export / name) + '.meta').read_text(encoding='utf-8-sig'))]
+    if unlabelled:
+        previous_roots = {row['id']: row for row in history['originals']}
+        with CurrentNativeApk(source.prepared_path / 'native-conversion', source.version) as apk:
+            for root_key in unlabelled:
+                # The historical bundle is only a locator. Authenticate the real
+                # current object and its bytes; never reuse a historical hash.
+                bundle = previous_roots[root_key]['source']['bundle']
+                obj, = [obj for obj in apk.objects(bundle) if obj.type.name == 'GameObject'
+                    and obj.read().m_Name == Path(roots[root_key]).stem]
+                original_bindings[root_key] = dict(source=apk.provenance(obj),
+                    object_sha256=hashlib.sha256(obj.get_raw_data()).hexdigest())
     os.environ['ZJCS_VALIDATION_DIR'] = str(work)
     build(DEST=ROOT / DESTINATION, DATA=ROOT / CATALOG,
         RECEIPT=work / 'current-native-conversion.json', ROOTS={}, graph_roots=roots,
+        graph_originals=original_bindings,
         MAPPED={}, native_script_bindings=scripts, family=family, shader_prefix=shader_prefix,
         generator=Path(__file__), native_manifest=source.version,
         native_cache=source.prepared_path / 'native-conversion', native_export_name='native-export',

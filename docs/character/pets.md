@@ -14,6 +14,8 @@
 
 既有幻兽跟随演出图及其实际依赖按[当前跟随图来源](../../assets/reference/battle-animation/current-pet-follower-graphs-source-manifest.json)维护，保留原加载路径、GUID、序列及格式；幻兽视图和随行规则分别维护来源，不扩展未使用图。
 
+既有幻兽收回演出图按[当前收回图来源](../../assets/reference/battle-animation/current-pet-transfer-graphs-source-manifest.json)维护完整图及实际依赖；没有独立包标签的子图从其当前所属官方包定位并核对真实对象，保持既有条目、资源身份和格式，成年视图及转移规则分别维护来源。
+
 ## 自定义实现
 
 - 本地保存各项培养及赛季祝福；切季冻结历史，不编造官方未配置的赛季曲线。取得见[幻兽结缘](../city-and-home/functions/pet-gacha.md)。
