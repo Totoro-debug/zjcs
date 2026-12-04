@@ -1,0 +1,22 @@
+// Complete selected original client source; see current map-character-effects receipt.
+using Object = UnityEngine.Object;
+using Zjcs.Official.EntityViews;
+using Zjcs.Official.EntityLifecycle;
+using Zjcs.Official.EntityClientComponents;
+using Zjcs.Official.EntityMapViews;
+using Zjcs.Official.MapCharacterViews;
+using Zjcs.Official.ProfessionUI;
+using Zjcs.Official.StoryPlayables;
+using Zjcs.Official.StoryPlayableManager;
+using Zjcs.Official.CombatAppearance;
+using Zjcs.Official.World.NativeTerrain.Common;
+using IMyEntityStartPostEventReceiver = Zjcs.Official.EntityLifecycle.IMyEntityStartPostEventReceiver;
+using IMyEntityRemovePreEventReceiver = Zjcs.Official.EntityLifecycle.IMyEntityRemovePreEventReceiver;
+
+namespace Zjcs.Official.MapCharacterEffects
+{
+public interface ITerrainStepEffectOverride
+{
+	MonoDictionary<GroundType, int> EffectKeys { get; }
+}
+}

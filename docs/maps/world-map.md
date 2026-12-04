@@ -22,6 +22,8 @@
 
 原生世界角色复用[当前完整视图类](../../assets/reference/official-map/current-map-character-views-source-manifest.json)，保留本机登记、外观初始化、队伍与死亡状态、遮挡淡入、模型层次及方向提示的顺序。[角色状态绑定](../../assets/reference/official-map/current-native-map-character-presentation-source-manifest.json)读取同一个原始角色、网格、容器和队伍查询，结束时解除本次订阅；不可交互区域的解锁仍由所属地图提供实际操作服务。所属角色的完整预制体、图标、方向提示及正式入口须继续接入，不以接口替代原生界面或玩法。
 
+世界角色的[移动与地形效果](../../assets/reference/official-map/current-map-character-effects-source-manifest.json)保留角色状态、移动类型、地形、方向与滑行区域的原始选择，以及显示恢复后的重播、覆盖对象归属和 GUID 请求缓存释放。浅水视图复用实际外观材质事件与共用浅水控制器；变换锁保留原始旋转和缩放通知。各地图仍须绑定完整效果配置、原生演出资源与实际滑行锁定服务。
+
 已使用的地图界面动画按[当前官方片段来源](../../assets/reference/official-map/current-map-ui-animation-inputs-source-manifest.json)核对完整原生数据及有序外部引用表及[历史包恢复后的补充绑定](../../assets/reference/official-map/current-map-ui-animation-recovered-inputs-source-manifest.json)；相同片段保留现有导入格式、消费者名称适配、GUID 和本地编号。其他界面资源及运行代码分别维护。
 
 既有交物界面图片按[主线目录来源](../../assets/reference/official-map/current-mainline-handin-ui-images-source-manifest.json)及[龙之国目录来源](../../assets/reference/official-map/current-map14-handin-ui-images-source-manifest.json)维护实际原生引用，保持原有 PNG、资源身份和目录格式，同步图片哈希、Sprite 几何及采样参数。[运行时目录副本](../../assets/reference/official-map/current-handin-ui-image-catalogs-source-manifest.json)同步相同图片记录，其他界面字段继续按各自来源维护。

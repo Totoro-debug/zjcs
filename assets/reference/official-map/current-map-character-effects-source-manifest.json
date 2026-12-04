@@ -1,0 +1,53 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/MapCharacterMoveEffectSupport.cs": "248491653b5b9664efe81d78e7ad7ef5dacd5340ca2a003966af91f002ea994b",
+    ".tools/source-packages/current/official-code/client-source/IMoveEffectProvider.cs": "cad0b73f280100f4caf8031e0c57229d562b117b53b371fbb9bc634179d11ffb",
+    ".tools/source-packages/current/official-code/client-source/MoveEffectProviderDefault.cs": "35b1743e6e01b86cd163617965399da5746b29a0f0d8c314eb9424f8828390f6",
+    ".tools/source-packages/current/official-code/client-source/MoveEffectProviderForMoveType.cs": "8daa82d7cf5813aff9a4158d44f1f4e46a8550254c5476bc27329a15794a66eb",
+    ".tools/source-packages/current/official-code/client-source/TerrainStepEffect.cs": "59ca1645e080310731d33aac4da89e4f68d7ffe50785d36d88ebaff59e9bc5b9",
+    ".tools/source-packages/current/official-code/client-source/TerrainStepEffectConfig.cs": "2cfa049453d2f610e7f3c4388d160c2e74f380ad9419750820b73eaf86dc2dc9",
+    ".tools/source-packages/current/official-code/client-source/ITerrainStepEffectOverride.cs": "25d4a90b4344a62fc54bdcaf51d62286ac28348ed3fd2200eb7f909dbeffa04e",
+    ".tools/source-packages/current/official-code/client-source/ECCharacterShallowEffectView.cs": "e4774d4d01e6e0f0eebf238d13e2d2c16794b989f5afcc540f66bc497e7e1319",
+    ".tools/source-packages/current/official-code/client-source/MyCharacterShallowEffect.cs": "397fc35cc7254c2bebe7bbb39354e12cb539f17509b04b1969084d5e9e973f22",
+    ".tools/source-packages/current/official-code/client-source/TransformLocker.cs": "0dcd13e79626010ea7f815eb7d644aba61e0f7d17f5e2db723812d3147647b41",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    "scripts/prepare_current_map_character_effects.py": "20e2b910d34e33df2f12603fce9fd2a5bef0c998fe5a5a409f07de52da01ff61",
+    "scripts/prepare_current_map_character_effect_validation.py": "8cef36f4ce708561c863234ed85d17b09df2a566eea76357334923570e04be9a",
+    "scripts/fixtures/map_character_effect_checks.cs": "bebe1d8d30fef9f3e1cf9c36ad3a5d713ffbe24434aa76edee7a5a042124dfbb"
+  },
+  "dependencies": {
+    "assets/reference/official-map/current-map-character-views-source-manifest.json": "f0d56cbabeb5e0b7c45122f572344421282bb7ec8972c1c80c0ce93f73eb6bb7",
+    "assets/reference/official-map/current-entity-map-views-source-manifest.json": "1219a5a060dd43a27044537f2ece8527dc7f7fd579c1f09afe9ef21096f4e058"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/MapCharacterEffects.meta": "d3f2c479c243407c5efa0b0b72c7e116b033a4b96589f57c28839bbbc80de3f1",
+    "unity/Assets/Game/Runtime/Official/MapCharacterEffects/ECCharacterShallowEffectView.cs": "1d6441c876eb50cf5fa2520ef566019f91d029c0c26dfa29a67c43e008ae4683",
+    "unity/Assets/Game/Runtime/Official/MapCharacterEffects/ECCharacterShallowEffectView.cs.meta": "c9408f5daa585f7aaab418e8733fa6f34afe816e3e2f51a5eeb3c776bdbf7bbe",
+    "unity/Assets/Game/Runtime/Official/MapCharacterEffects/IMoveEffectProvider.cs": "b6e2c84d877c12214001e46ebffe01cdec9fa1556769ef0693d9b7eb7639b8b9",
+    "unity/Assets/Game/Runtime/Official/MapCharacterEffects/IMoveEffectProvider.cs.meta": "6e441ce88c127ce729df4839efdffe1b7580a2cb10d225e4d4f3b1dfb229c3fe",
+    "unity/Assets/Game/Runtime/Official/MapCharacterEffects/ITerrainStepEffectOverride.cs": "284384596c6fc7da3ef04b8606f1bb8466e328457e46f6f3f4efd34fe3ea02ac",
+    "unity/Assets/Game/Runtime/Official/MapCharacterEffects/ITerrainStepEffectOverride.cs.meta": "0715d298058c9b877d2b77df8cae5f1b29979a52860b6bf496739b4afcae8baa",
+    "unity/Assets/Game/Runtime/Official/MapCharacterEffects/MapCharacterEffectBindings.cs": "ca29bb37bf3da68c5d062e35fb7d9eeeefeb7dd8c4c7b0f3cfdb511261781b91",
+    "unity/Assets/Game/Runtime/Official/MapCharacterEffects/MapCharacterEffectBindings.cs.meta": "5c93140e6e3c89bbf559ba4ff451b3496550cf2f664b0d54f48d3762c84f32d5",
+    "unity/Assets/Game/Runtime/Official/MapCharacterEffects/MapCharacterMoveEffectSupport.cs": "ff95beede5ada3ccdad761478a4245c80e3c4af207826b40698c9665ea0f3a24",
+    "unity/Assets/Game/Runtime/Official/MapCharacterEffects/MapCharacterMoveEffectSupport.cs.meta": "fc249db52e04e56c2fcb1bf2d2c9bca7f763bb80111d768757dc588d8d894eea",
+    "unity/Assets/Game/Runtime/Official/MapCharacterEffects/MoveEffectProviderDefault.cs": "89c973380fba4ce7cb480b3f161bbd843116298aedf81bcf80631e6af36f66bd",
+    "unity/Assets/Game/Runtime/Official/MapCharacterEffects/MoveEffectProviderDefault.cs.meta": "f09db9892e7414361096db027d57b3df7bbed3bcbc039b8dde6046329fcb55c9",
+    "unity/Assets/Game/Runtime/Official/MapCharacterEffects/MoveEffectProviderForMoveType.cs": "4924aaf995940057dfb760a4f05d7ce1d5c6309fe0c4e090a0d93681c2ccb4e8",
+    "unity/Assets/Game/Runtime/Official/MapCharacterEffects/MoveEffectProviderForMoveType.cs.meta": "cb2931e327c2ebf824f37bd3705cf2f69b3c38516df3ed16fb52cdb6c92282c9",
+    "unity/Assets/Game/Runtime/Official/MapCharacterEffects/MyCharacterShallowEffect.cs": "0ef4d39d57fdd39236307e552084d7f167b8a3bab8896e2cfb2454a630322907",
+    "unity/Assets/Game/Runtime/Official/MapCharacterEffects/MyCharacterShallowEffect.cs.meta": "7a6a10b819f1aaeae8273db8723d213f5b1e500800a9b053ee114c4a5ffbe44b",
+    "unity/Assets/Game/Runtime/Official/MapCharacterEffects/TerrainStepEffect.cs": "d3749c413cf42e099cc3b1ce6adc69963af95f44eed84756e5d1cc00ef45ce90",
+    "unity/Assets/Game/Runtime/Official/MapCharacterEffects/TerrainStepEffect.cs.meta": "792e71360e2ac5f63ed36b04b0d809af9f6736da36d09679ec6cd7403c0150dc",
+    "unity/Assets/Game/Runtime/Official/MapCharacterEffects/TerrainStepEffectConfig.cs": "d27df5c40a7a8221076cb9545a8c6cf1d2a8ffa484e3b95d237f3dd9ec7238ab",
+    "unity/Assets/Game/Runtime/Official/MapCharacterEffects/TerrainStepEffectConfig.cs.meta": "67b11b65e04a0c4942d2fdee2804382676c61660c4c507cfc9194cbd5978649e",
+    "unity/Assets/Game/Runtime/Official/MapCharacterEffects/TransformLocker.cs": "cf0e7342de7b9a1196b1a09d6467b9511b4f61aa065960de84d0a15bd6a4185e",
+    "unity/Assets/Game/Runtime/Official/MapCharacterEffects/TransformLocker.cs.meta": "9b4527d172c6fafd8f6636dd3d3b7a355a868b66c2942dea4cafa83f24233096",
+    "unity/Assets/Game/Runtime/Official/MapCharacterEffects/Zjcs.Official.MapCharacterEffects.asmdef": "ce22629702829ce1ccec0f5465566d69fe92e85f3eb1a172219cb614b41172f5",
+    "unity/Assets/Game/Runtime/Official/MapCharacterEffects/Zjcs.Official.MapCharacterEffects.asmdef.meta": "5db7704d3e9fc35ba61f3a9c8ae48cb01c3f252051b752e5806d82ca831dc482"
+  },
+  "scope": "Complete original world-character movement providers, visibility replay, terrain direction/GUID cache, shallow-material view and transform lock. Reuses original movement interface, sensor, shallow controller, appearance renderer and resource lease contracts. Actual 3001 hierarchy, full effects/configuration resource closure and formal map entry remain required."
+}
