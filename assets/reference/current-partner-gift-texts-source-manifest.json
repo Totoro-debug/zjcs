@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "unity/Assets/Official/Partners/UI/Friendship/partner-gift-texts.json.meta": "8dfefcf0dafea5a155bbff78609f32edd437428b0fa265888b71bc33f7245102",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/refresh_current_text_catalogs.py": "7f9333e21e80dc934a949edfd5f86f81da61155ea25ad6e96872e8d1b50f05b8",
+    "scripts/npc_travel_language.py": "02c527f1c536fa87004f7b4cf5cb475562bc356fd384725ca43f4b52242cc121",
+    "scripts/official_bundle_reader.py": "29e0015bcef7317e220159e0be13aeed990f94d09397b1ac7814131dc343e477",
+    "scripts/official_source.py": "4a717ec4d7a868ed9525f078f70dec1b7bdee700f1fd43361cf6d8347b419e53"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Partners/UI/Friendship/partner-gift-texts.json",
+      "previous_sha256": "d4a1a18f038a169208a6618cfe2ceab1c28045188347cef3acccb58423646dba",
+      "sha256": "4194930af0061b850712299249d99ef7f1276b82cc63ec7353870aaac94d3247",
+      "meta_sha256": "8dfefcf0dafea5a155bbff78609f32edd437428b0fa265888b71bc33f7245102",
+      "keys": [
+        "PropType.Attack",
+        "PropType.Defence",
+        "PropType.HangUpExpAdd",
+        "PropType.MaxHp",
+        "ui_common_level_style_1",
+        "ui_common_prop_plus",
+        "ui_space_before_value"
+      ],
+      "changed_texts": [],
+      "format": "Existing manifest/texts JSON, ordered string key/text rows and original resource GUID retained"
+    }
+  ],
+  "language_inputs": {
+    "wwisebnk_assets_launch_config_binary_language_zh_cn_text_g_bytes.rawfile": {
+      "origin": "apk_zip",
+      "apk_entry": "assets/yoo/WwiseBnk/495eff606d09ccff377d3b54ba4c1bc4.rawfile",
+      "manifest": "911_156995",
+      "apk_manifest": "895_156822",
+      "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+      "raw_size": 5556,
+      "raw_sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365",
+      "sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365"
+    },
+    "wwisebnk_assets_config_binary_language_zh_cn_text_g_bytes.rawfile": {
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/WwiseBnk/70b7320eb60b7ed662804cf712d4ea53.rawfile",
+      "manifest": "911_156995",
+      "size": 5862572,
+      "sha256": "2c702b912d9a7c18125af79c25a3aa9d28ffe120c1c12a44da80acf570f22e2f"
+    }
+  },
+  "operation": "Replace only selected installed historical text catalogs with their exact current official Chinese entries. Preserve existing keys, order, JSON schema, line endings, paths and Unity metadata; update the source marker. No new text keys or unused language exports. Same format: no runtime validation."
+}

@@ -32,6 +32,7 @@
 ## 好感送礼与加成
 
 - 送礼经验使用礼物基础经验与伙伴偏好倍率，默认倍率为 1。超过全局最高好感时，经原确认后保留溢出经验。
+- 送礼界面既有文案取[当前官方中文](../../../assets/reference/current-partner-gift-texts-source-manifest.json)，保持已有文本键、JSON 格式和资源身份。
 - 好感等级 1–10 需存档阶位 1，11–40 需阶位 4，之后每 10 级提高一个阶位，91–100 级需阶位 10。星神所需累计经验为普通曲线的三倍。完整阈值见[好感配置](../../../unity/Assets/Official/Partners/partner-rules.json)。
 - 详情列出各项好感属性首次生效的等级与满级数值。中间等级按原属性组读取。激活绑定古遗物后，按其品质倍率增加对应的好感属性，每项增量取整。见[好感及天赋属性](../../../unity/Assets/Official/Partners/partner-properties.json)与[古遗物](relics.md)。
 
