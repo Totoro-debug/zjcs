@@ -43,7 +43,7 @@ def file_layout(path):
     return sorted(json.dumps((kind, layout(data)), sort_keys=True) for kind, data in documents(path).values())
 
 
-def finalize(work):
+def finalize(work, destination=DESTINATION, catalog=CATALOG, family='grid'):
     work = work.resolve()
     assert work.parent == ROOT / 'output/validation'
     stage = work / 'staged'
@@ -61,7 +61,7 @@ def finalize(work):
     export = source.prepared_path / 'native-conversion/native-export/ExportedProject/Assets'
     staged_guids = {guid(stage / name): stage / name for name in outputs
         if name.endswith('.asset') and (stage / (name + '.meta')).is_file()}
-    installed_guids = {guid(path): path for path in (ROOT / DESTINATION).rglob('*.asset')}
+    installed_guids = {guid(path): path for path in (ROOT / destination).rglob('*.asset')}
 
     def installed_texture(identity):
         if identity not in installed_guids:
@@ -79,7 +79,7 @@ def finalize(work):
             if name not in outputs or sha(ROOT / name) == sha(stage / name):
                 continue
             assert sha(ROOT / name) == row['sha256'] and sha(ROOT / (name + '.meta')) == row['meta_sha256']
-            native_path = export / Path(name).relative_to(DESTINATION)
+            native_path = export / Path(name).relative_to(destination)
             body = next(iter(documents(native_path).values()))[1]['Sprite']
             metadata = re.search(r'(?m)^  assetBundleName: (.+)$', Path(str(native_path) + '.meta').read_text(encoding='utf-8-sig'))
             bundle = metadata[1].strip() + '.bundle' if metadata else row['source']['bundle']
@@ -99,7 +99,7 @@ def finalize(work):
     aliases, reuse = {}, []
     for extension in ('.asset', '.mat'):
         existing = {}
-        for path in sorted((ROOT / DESTINATION).rglob('*' + extension)):
+        for path in sorted((ROOT / destination).rglob('*' + extension)):
             existing.setdefault(sha(path), path)
         for name in sorted(list(outputs)):
             if not name.endswith(extension) or (ROOT / name).exists():
@@ -135,16 +135,16 @@ def finalize(work):
             changed_format = file_layout(original) != file_layout(path)
         rows.append(dict(path=name, previous_sha256=before, sha256=after,
             format_changed=changed_format, required_dependency=before is None))
-    assert CATALOG in {row['path'] for row in rows}
-    selected = json.loads((ROOT / CATALOG).read_bytes())
-    current = json.loads((stage / CATALOG).read_bytes())
+    assert catalog in {row['path'] for row in rows}
+    selected = json.loads((ROOT / catalog).read_bytes())
+    current = json.loads((stage / catalog).read_bytes())
     assert selected['graphs'] == current['graphs'] and current['manifest'] == OfficialSource().version
     result = dict(manifest=OfficialSource().version, apk_sha256=OfficialSource().apk_sha256,
         inputs=inputs, conversion_sha256=sha(work / 'current-native-conversion.json'),
         outputs=rows, reused_dependencies=reuse, retained_current_sprites=retained_sprites, guid_aliases=aliases,
-        operation='Replace only existing grid graph resources and required dependencies. Reuse byte-identical installed dependency payloads, preserve source subtrees and managed records, retain existing catalog entries, paths and GUIDs. Validate changed layouts before installation.')
-    (work / 'grid-installation-plan.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    print('Grid outputs:', len(rows), 'changed:', sum(row['previous_sha256'] != row['sha256'] for row in rows),
+        operation='Replace only existing native graph resources and required dependencies. Reuse byte-identical installed dependency payloads, preserve source subtrees and managed records, retain existing catalog entries, paths and GUIDs. Validate changed layouts before installation.')
+    (work / (family + '-installation-plan.json')).write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    print('Native graph outputs:', len(rows), 'changed:', sum(row['previous_sha256'] != row['sha256'] for row in rows),
         'changed layouts:', sum(row['format_changed'] for row in rows), 'reused dependencies:', len(reuse), flush=True)
 
 
