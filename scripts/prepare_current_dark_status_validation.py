@@ -29,10 +29,12 @@ def prepare(work, base_work, refresh=False):
         assert refresh, 'Use --refresh only after this owned editor exits'
     else:
         project.mkdir()
-        for name in ('Assets', 'Packages', 'ProjectSettings', 'Library'):
+        # A copied import database can retain unbound MonoScript class records
+        # from the donor project. Rebuild the owned cache from actual inputs.
+        for name in ('Assets', 'Packages', 'ProjectSettings'):
             if (base / name).is_dir():
                 shutil.copytree(base / name, project / name)
-        print('Copied the stopped owned validation project and import cache.', flush=True)
+        print('Copied the stopped owned validation inputs; Unity will rebuild its isolated import cache.', flush=True)
     runtime = []
     folders = ('Official/BattleStatusPlayables', 'Official/BattleGridItemEntities', 'Official/EntityLifecycle',
         'Official/EntityViews', 'Official/EntityActions', 'Official/StoryAttachment', 'Official/StoryFollowBone',
