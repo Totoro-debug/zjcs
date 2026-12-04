@@ -14,7 +14,7 @@
 
 既有 NPC 战斗回退模型使用当前 APK 与 `911_156995` 的官方骨骼、拆分动画、皮肤、图集和贴图，见[当前模型来源](../../assets/reference/current-npc-fighter-resources-source-manifest.json)。沿用 Spine 4.2.28 和既有 PNG 通道格式，同步图集页尺寸、材质顺序及模型目录；仅补齐现有模型实际引用的必要依赖。Windows 材质与离线烘焙加载适配继续复用，原生延迟加载组件不直接写入回退加载器。
 
-既有伙伴原生模型保存的[贴图加载器记录](../../assets/reference/battle-animation/current-partner-loader-records-source-manifest.json)按当前官方完整字段维护；内容和格式相同则保留原 JSON、GUID 与加载路径。纹理、图集、骨骼和动画控制器分别维护来源。
+既有伙伴原生模型保存的[贴图加载器记录](../../assets/reference/battle-animation/current-partner-loader-records-source-manifest.json)与[动画控制器记录](../../assets/reference/battle-animation/current-partner-controller-records-source-manifest.json)按当前官方完整字段及实际 Animator 引用维护；内容和格式相同则保留原 JSON、GUID 与加载路径。纹理、图集、骨骼和动画片段分别维护来源。
 
 ## 完整还原部分
 
