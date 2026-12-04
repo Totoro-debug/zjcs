@@ -28,7 +28,7 @@
 
 NPC 登场、退场演出按[当前原生演出来源](../../assets/reference/official-map/current-island-npc-playables-source-manifest.json)读取官方注册表，保留对应预制体、粒子、材质和声音事件，复用经当前代码核对的公共演出类。退场按[当前删除处理器来源](../../assets/reference/official-map/current-story-npc-removal-source-manifest.json)并行等待各实体的演出停止，保留超时及跳过时直接删除的分支。原始 NPC 视图、容器与正式剧情调度的完整接入仍待完成。
 
-绯乐根对象与完整视图按[当前原生来源](../../assets/reference/official-map/current-island-npc-views-source-manifest.json)保留层级、组件、状态配置和资源依赖，模型复用正式 NPC 的完整动画载荷及公共外观加载模块。[气泡控制器](../../assets/reference/official-map/current-npc-bubble-tips-source-manifest.json)保留原始队列、打字、循环与停止分支，所属地图须注入实际台词及语言服务。模型运行检查不代表地图中的 NPC 容器、完整视图生命周期与剧情流程已完成接入。
+绯乐根对象与完整视图按[当前原生来源](../../assets/reference/official-map/current-island-npc-views-source-manifest.json)保留层级、组件、状态配置和资源依赖，模型复用正式 NPC 的完整动画载荷及公共外观加载模块。实体生命周期与显示加载使用[共用平台绑定](world-map.md)，正式地图根对象与剧情入口仍待完整接入。[气泡控制器](../../assets/reference/official-map/current-npc-bubble-tips-source-manifest.json)保留原始队列、打字、循环与停止分支，所属地图须注入实际台词及语言服务。
 
 ## 自定义实现
 

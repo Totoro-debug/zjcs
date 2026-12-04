@@ -13,7 +13,8 @@ namespace Zjcs.Offline.World.NativeMap14EntityLifecycle
     // Interface adapters only. Dispatch, mutation snapshots and exception recovery
     // remain in the original MyEntity delegates and original dispatcher.
     public class NativeMyEntityBinding : ECViewEntityBinding, IECWorldStageReplacementSource,
-        ILegacyWorldStageVisibilitySource, IMapDisplayEntityEvents
+        ILegacyWorldStageVisibilitySource, IMapDisplayEntityEvents,
+        Zjcs.Official.World.Map13EntityVisibilityViews.IMap13EntityVisibilityBinding
     {
         [SerializeField] private Native.MyEntity owner;
         private readonly Dictionary<object, Receiver> receivers = new Dictionary<object, Receiver>(new IdentityComparer());

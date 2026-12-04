@@ -95,6 +95,8 @@ class IslandNpcViewBinding(IslandNpcPlayableBinding):
         for name, folder in MONO.items(): register_script(self, name, official / folder / (name + '.cs'))
         register_script(self, 'Spine.Unity.BoneFollower', ROOT / 'unity/Assets/Spine/Runtime/spine-unity/Components/Following/BoneFollower.cs')
         register_script(self, 'MaintainGlobalScale', official / 'World/Map13MiniMapWindows/MaintainGlobalScale.cs')
+        register_script(self, 'Zjcs.Offline.World.NativeMap14EntityLifecycle.NativeMyEntityBinding',
+            ROOT / 'unity/Assets/Game/Runtime/Offline/World/NativeMap14EntityLifecycle/NativeMyEntityBinding.cs')
         self.managed_types = {}
         for name, (folder, renamed) in MANAGED.items():
             target_name = renamed or name
@@ -193,6 +195,22 @@ def prepare(work):
             raise
         i, = [i for i, (_, token, _) in enumerate(binding.queue) if token == result['pointer']['guid']]
         _, token, data = binding.queue[i]
+        if kind == 'root':
+            source, = [file_id for file_id, document in data.items()
+                if document.get('MonoBehaviour', {}).get('m_Script') == binding.scripts['MyEntity']]
+            bridge_id = max(map(int, data)) + 1
+            native = data[source]['MonoBehaviour']
+            fields = {key: native[key] for key in ('m_ObjectHideFlags', 'm_CorrespondingSourceObject', 'm_PrefabInstance',
+                'm_PrefabAsset', 'm_GameObject', 'm_Enabled', 'm_EditorHideFlags', 'm_Name', 'm_EditorClassIdentifier')}
+            fields.update(m_Script=binding.scripts['Zjcs.Offline.World.NativeMap14EntityLifecycle.NativeMyEntityBinding'], owner=dict(fileID=source))
+            data[bridge_id] = dict(MonoBehaviour=fields)
+            data[native['m_GameObject']['fileID']]['GameObject']['m_Component'].append(dict(component=dict(fileID=bridge_id)))
+            display, = [document['MonoBehaviour'] for document in data.values()
+                if document.get('MonoBehaviour', {}).get('m_Script') == binding.scripts['MyMapDisplay']]
+            if display['mMyEntity'] != dict(fileID=source): raise ValueError('Original NPC map-display owner identity differs')
+            display['mMyEntity'] = dict(fileID=bridge_id)
+            result['lifecycle_bridge'] = dict(source=source, adapter=bridge_id,
+                rewritten_fields=['MyMapDisplay.mMyEntity'])
         relative = Path('Resources/Map10/Native/Npcs') / (str(actor_class) + '-' + kind + '.prefab')
         binding.queue[i] = relative, token, data
         result.update(kind=kind, resource=relative.with_suffix('').relative_to('Resources').as_posix())
@@ -211,7 +229,15 @@ def prepare(work):
         return value
     binding.queue = [(path, remap[token], rewrite(data)) for path, token, data in binding.queue]
     selected, binding.proof, catalog = rewrite(selected), rewrite(binding.proof), rewrite(catalog)
-    registry = dict(Manifest=apk.version, Entries=[dict(ClassId=actor_class,
+    area_table = apk.asset('config_luban_map', '/Map/map_area.g.bytes')
+    area_raw = area_table.read().m_Script.encode('utf8', 'surrogateescape')
+    binding.queue.append((Path('Resources/Map10/Native/Npcs/map_area.g.bytes'),
+        hashlib.md5(b'zjcs:island-native-npc-map-area').hexdigest(), area_raw))
+    binding.queue.append((Path('Resources/Map10/Native/Npcs/index.g.txt'),
+        hashlib.md5(b'zjcs:island-native-npc-entity-index').hexdigest(), index.read().m_Script.encode('utf8', 'surrogateescape')))
+    registry = dict(Manifest=apk.version, DisplaySelectors=[selector], IndexResource='Map10/Native/Npcs/index.g',
+        AreaTable=dict(Resource='Map10/Native/Npcs/map_area.g', OriginalPath='Config/Luban/Map/map_area.g.bytes', Sha256=sha(area_raw)),
+        Entries=[dict(ClassId=actor_class,
         Kind=item['kind'], OriginalPath=item['asset']['path'], OriginalGuid=item['asset']['guid'], Resource=item['resource'])
         for item in selected])
     binding.queue.append((Path('Resources/Map10/Native/Npcs/registry.json'),
@@ -236,6 +262,7 @@ def prepare(work):
         selections=selected, managed_bindings=binding.managed_bindings, resources=binding.proof, catalog=catalog,
         recovery=recovery.proof, references=references, staged_outputs=outputs,
         index=dict(source=apk.provenance(index), object_sha256=sha(index.get_raw_data())),
+        area_table=dict(source=apk.provenance(area_table), payload_sha256=sha(area_raw)),
         display=dict(source=apk.provenance(table), bytes_sha256=sha(raw), selector=selector),
         scope='Complete current first-battle NPC root/view hierarchies, original serialized fields and dependencies. '
               'Map service injection, original container/loading lifecycle and formal story/playthrough validation remain required.')

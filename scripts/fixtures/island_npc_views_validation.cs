@@ -11,6 +11,9 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using Zjcs.Offline.NativeSpine;
+using Zjcs.Offline.World.NativeMap14EntityLifecycle;
+using Zjcs.Offline.World.NativeMapNpcPresentation;
+using Zjcs.Official.MapDisplays;
 using Zjcs.Official.EntityViews;
 using Zjcs.Official.EntityStoryOperations;
 using Zjcs.Official.EntityBubbleTips;
@@ -73,6 +76,24 @@ public sealed class IslandNpcViewsRunner : MonoBehaviour
         Require(root && view, "Actual source-selected NPC root and view import");
         foreach (var prefab in new[] { root, view })
             Require(prefab.GetComponentsInChildren<Transform>(true).All(t => t.GetComponents<Component>().All(c => c)), "Every original native component has a real script: " + prefab.name);
+        var entityBinding = root.GetComponent<NativeMyEntityBinding>();
+        Require(entityBinding && entityBinding.Owner == root.GetComponent<Zjcs.Official.EntityLifecycle.MyEntity>(), "The native root has one shared entity lifecycle adapter");
+        Require(new SerializedObject(root.GetComponent<MyMapDisplay>()).FindProperty("mMyEntity").objectReferenceValue == entityBinding,
+            "The original map-display owner points to its shared lifecycle adapter");
+        Require(entityBinding is Zjcs.Official.World.Map13EntityVisibilityViews.IMap13EntityVisibilityBinding,
+            "The same lifecycle adapter exposes original client visibility");
+        var nativeAssets = new NativeMapNpcResources("Map10/Native/Npcs/registry");
+        string originalRoot = "Assets/Prefabs/EcEntity/MapWorld/WorldNPC/CommonNPC/8402.prefab";
+        using (var handle = nativeAssets.LoadAssetAsync<GameObject>(originalRoot))
+        {
+            bool completed = false; handle.Completed += item => completed = item.Result == root;
+            Require(completed && handle.Status == 2 && handle.Result == root && nativeAssets.OpenHandles == 1, "The original asynchronous entity-loader boundary resolves the exact authored root address");
+        }
+        var selector = nativeAssets.Selector.Get(8402, 10, 10, null, Zjcs.Official.World.Map13Entities.GroundType.None, "");
+        Require(selector != null, "Current original display-selector fallback");
+        using (var handle = nativeAssets.LoadPrefab(selector.DisplayPath))
+            Require(handle.IsValid && handle.Status == 2 && handle.Result == view && nativeAssets.OpenHandles == 1, "Original display pool loader resolves the source-selected view");
+        Require(nativeAssets.OpenHandles == 0, "Original loader leases release independently");
         var driver = view.GetComponent<ECViewDriver>(); Require(driver, "Original EC view driver");
         var serialized = new SerializedObject(driver); var references = serialized.FindProperty("mECViews");
         Require(references.isArray && references.arraySize > 0, "Original managed view list survives import");

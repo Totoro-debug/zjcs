@@ -15,7 +15,9 @@ def prepare(work):
     project = work / 'world-unity'
     proof = json.loads((work / 'current-island-npc-views-source-manifest.json').read_bytes())
     if proof['manifest'] != '911_156995': raise ValueError('Current original NPC source required')
-    runtime = ROOT / 'unity/Assets/Game/Runtime'; roots = set()
+    runtime = ROOT / 'unity/Assets/Game/Runtime'; roots = {'Zjcs.Offline.World.NativeMapNpcPresentation',
+        'Zjcs.Offline.World.MainlinePlayerState', 'Zjcs.Offline.World.NativeMap14ClientEntities',
+        'Zjcs.Offline.World.MainlineStoryPlayables', 'Zjcs.Offline.World.NativeMap14VisibilityHandlers'}
     paths = {ROOT / row['path'] for row in proof['native_scripts'].values()}
     paths |= {ROOT / row['source'] for row in proof['managed_bindings']}
     for path in paths:
@@ -43,6 +45,7 @@ def prepare(work):
             destination.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(source, destination)
     folder = project / 'Assets/Editor/IslandNpcViewsValidation'; folder.mkdir(exist_ok=True)
     shutil.copy2(ROOT / 'scripts/fixtures/island_npc_views_validation.cs', folder / 'IslandNpcViewsValidation.cs')
+    shutil.copy2(ROOT / 'scripts/fixtures/native_npc_lifecycle_validation.cs', folder / 'NativeNpcLifecycleValidation.cs')
     references = selected | {'Unity.TextMeshPro', 'Unity.ugui', 'spine-unity', 'spine-csharp', 'UniTask',
         'Unity.RenderPipelines.Universal.Runtime', 'Unity.RenderPipelines.Core.Runtime'}
     (folder / 'Zjcs.Validation.IslandNpcViews.asmdef').write_text(json.dumps(dict(name='Zjcs.Validation.IslandNpcViews',

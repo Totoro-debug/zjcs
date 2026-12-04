@@ -274,7 +274,7 @@
     ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Npc/npc_middle_model/Materials/npc_middle_model_sWeapon_22_G_8455.mat": "a36b9cd4110d42191bdeb68ef511a27c2a8c606aae40a8234eeffe0ca0033354",
     ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/AppearanceAssets/Npc/npc_middle_model/npc_middle_model_TextureLoader_Low.asset": "1014019d60779257b0f400c872a3a406a5483824107085d0e1a3df08d451cde3",
     "unity/Assets/Official/World/Map/10/Source/island-stories.json": "a1aa0f657e6016bb7b788a5bf91b4315d3cae66431e98db2c8830cb0f2a01930",
-    "scripts/prepare_current_island_npc_views.py": "0505e85aa27a98f91a6ba28f1846429666b51bc5819de2c621b38f7aa53eb8eb",
+    "scripts/prepare_current_island_npc_views.py": "197773f27c9dea7dcf75c18dd00568877fb21381a826ed8f57c18afb1630d536",
     "scripts/native_spine_assets.py": "29a6d2b3abd8210fa15aafe9ca64ad5129fa1e6064b9f6f86d8e0150d03c0346",
     "scripts/home_native_prefab.py": "531fa432177597a7b9f9576977fedd0d16da93e12d1aa7e0e7e8b1b63ec73b34",
     "scripts/partner_gift_animator_binding.py": "48726c9435314d396fda4a86e6dafde413467290b8b6f4b861bb7fd40c9fb954",
@@ -2863,6 +2863,16 @@
       "sha256": "46f3424021447ab14ff0334ea3385720ad11926146e4c317cdb73567ee5d98ba",
       "meta_sha256": "d2fc6a7e5adc72d8aa295689387277e09e3fdaa89353ca23081baf25bb3d0006"
     },
+    "Zjcs.Offline.World.NativeMap14EntityLifecycle.NativeMyEntityBinding": {
+      "path": "unity/Assets/Game/Runtime/Offline/World/NativeMap14EntityLifecycle/NativeMyEntityBinding.cs",
+      "pointer": {
+        "fileID": 11500000,
+        "guid": "8d00ead801431660bdb5b3d780813a8f",
+        "type": 3
+      },
+      "sha256": "a4f55e1d8ebf0428a937bad4226b2f9a3cc74073f5496864c913d7c8c990bfce",
+      "meta_sha256": "94d48d946164602596e1c72075faac1625c6b07982c665efa11781cc645f90af"
+    },
     "Zjcs.Offline.NativeSpine.NativeSpineAppearanceCatalog": {
       "path": "unity/Assets/Game/Runtime/Offline/NativeSpine/NativeSpineAppearanceCatalog.cs",
       "pointer": {
@@ -3122,6 +3132,13 @@
         }
       ],
       "sdk_bridges": {},
+      "lifecycle_bridge": {
+        "source": 114724804207875695,
+        "adapter": 114985305603660344,
+        "rewritten_fields": [
+          "MyMapDisplay.mMyEntity"
+        ]
+      },
       "kind": "root",
       "resource": "Map10/Native/Npcs/8402-root"
     },
@@ -14895,7 +14912,7 @@
           }
         },
         "nativeMeta_sha256": "28f1ca5801ffbfe42be1f18d78dee3cd436e753698bc624b3fdd0598639f8f3e",
-        "output_sha256": "60dab4683078d44c528cfeddb6e5edc49e5102803b78330bf673e3f823efff24"
+        "output_sha256": "ed79dff78a387bb9e977f799b113c30d63ed04ae034e82595139be9a58788446"
       }
     ],
     "additional_bundles": [
@@ -14905,9 +14922,9 @@
     ]
   },
   "references": {
-    "assets": 603,
+    "assets": 605,
     "yaml_assets": 598,
-    "references": 1225
+    "references": 1229
   },
   "index": {
     "source": {
@@ -14921,6 +14938,19 @@
       "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7"
     },
     "object_sha256": "0bb158708f38b870424bafc05586c571d9700fd50b599ff3a3bc2bae909a4f0f"
+  },
+  "area_table": {
+    "source": {
+      "bundle": "defaultpackage_assets_config_luban_map.bundle",
+      "bundle_hash": "434535a78612c95a1fdf98ff038c84cb",
+      "path_id": "-4744098287204192872",
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/434535a78612c95a1fdf98ff038c84cb.bundle",
+      "manifest": "911_156995",
+      "bundle_size": 222861,
+      "bundle_sha256": "d72a390b57e0dadeb811b4c16aae1a30436bb0909c826dbf2fa147aab3a3b122"
+    },
+    "payload_sha256": "e2969b63efb762634d9cd34edcfa736f010629a35e5e2d003849b6c5dbab0b27"
   },
   "display": {
     "source": {
@@ -14955,7 +14985,7 @@
     "unity/Assets/Official/World/Map/10/NativeNpcViewsCurrent/Resources/Map10.meta": "e50d9c86347c57621a2ee9c7aae5416fce26da5d0a61aac8c951ad2de8cc8ec1",
     "unity/Assets/Official/World/Map/10/NativeNpcViewsCurrent/Resources.meta": "39172fbebe4edf969d2911ca377b0445c92b6ed4d1a2bc6d78ff4605b2afef45",
     "unity/Assets/Official/World/Map/10/NativeNpcViewsCurrent.meta": "e57f3817cc5b933825ba24bcf8c51768d28cb5a02b42b757723c5c37f924bd34",
-    "unity/Assets/Official/World/Map/10/NativeNpcViewsCurrent/Resources/Map10/Native/Npcs/8402-root.prefab": "a4c636691174ab03613935335ea6436c0e831f87ab3abf3a7e726baafaf12f4b",
+    "unity/Assets/Official/World/Map/10/NativeNpcViewsCurrent/Resources/Map10/Native/Npcs/8402-root.prefab": "130cdf9e2ea6e8ac49d23a6a39ece8b2235bdf6b10a2a0635d646683a9926047",
     "unity/Assets/Official/World/Map/10/NativeNpcViewsCurrent/Resources/Map10/Native/Npcs/8402-root.prefab.meta": "d2a8e5f8b49270e38c0f21f6423e815443df68a5bf39133f947f9bbd8457b1e2",
     "unity/Assets/Official/World/Map/10/NativeNpcViewsCurrent/Image/shadow.asset": "36d6e28cf14a967d0b1d3946e62de96884e827a414eb68cf853163a76573bf95",
     "unity/Assets/Official/World/Map/10/NativeNpcViewsCurrent/Image/shadow.asset.meta": "78f1eb97505a2e40308d14321d10de0a02ea6005cc332e656c5288078997b5a5",
@@ -16178,7 +16208,11 @@
     "unity/Assets/Official/World/Map/10/NativeNpcViewsCurrent/Resources/Map10/Native/NpcTextures/621780d131fa6b1f.asset.meta": "d642386ea12ed5f0728e20a871f46e055d71cf47e5279c44c0d7892ea3bd0f2e",
     "unity/Assets/Official/World/Map/10/NativeNpcViewsCurrent/IslandNpcAppearanceCatalog.asset": "1693d61bbabf924f0dc370dee65e56f6d885d1fab750c28e941f4ebadc365a47",
     "unity/Assets/Official/World/Map/10/NativeNpcViewsCurrent/IslandNpcAppearanceCatalog.asset.meta": "23a9d5297be44ab885d5c07445370e2301d02926d028ffe7896fabaac5f47362",
-    "unity/Assets/Official/World/Map/10/NativeNpcViewsCurrent/Resources/Map10/Native/Npcs/registry.json": "993778e2e2d51e078b9bb312e69e47abd059811bc117250a6b2cc911095e1f69",
+    "unity/Assets/Official/World/Map/10/NativeNpcViewsCurrent/Resources/Map10/Native/Npcs/map_area.g.bytes": "e2969b63efb762634d9cd34edcfa736f010629a35e5e2d003849b6c5dbab0b27",
+    "unity/Assets/Official/World/Map/10/NativeNpcViewsCurrent/Resources/Map10/Native/Npcs/map_area.g.bytes.meta": "c2c3874fa961cb144b42426c5543b8ec72b163fbda5297a0f5d3240031fffdbb",
+    "unity/Assets/Official/World/Map/10/NativeNpcViewsCurrent/Resources/Map10/Native/Npcs/index.g.txt": "44db2e51ce661578e36a0587747594c1b17629e32c041c512ff4ae143e8a6b1c",
+    "unity/Assets/Official/World/Map/10/NativeNpcViewsCurrent/Resources/Map10/Native/Npcs/index.g.txt.meta": "fa5b210d7277ec8f2f5610b852c4f370279398836ba3fc90672038190778e36e",
+    "unity/Assets/Official/World/Map/10/NativeNpcViewsCurrent/Resources/Map10/Native/Npcs/registry.json": "bec9065b996d078e828ae0afc10fe3f21f9741f6e8ae465b8f45f2affde92697",
     "unity/Assets/Official/World/Map/10/NativeNpcViewsCurrent/Resources/Map10/Native/Npcs/registry.json.meta": "505362d0c33e2a3120729b1c1292ef7a4ecdffe3dd915b101826b61c3c32b6b7"
   }
 }
