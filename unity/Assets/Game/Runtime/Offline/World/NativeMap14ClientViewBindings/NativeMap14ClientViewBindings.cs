@@ -30,6 +30,7 @@ namespace Zjcs.Offline.World.NativeMap14ClientViewBindings
             if(view==null)throw new ArgumentNullException(nameof(view));
             components.Bind(view);
             rootComponents.Bind(view);
+            NativeMap14NpcComponentBindings.Bind(shared,view);
             NativeMap14VisibilityData.Bind(shared,view);
             NativeMap14ActionComponentData.Bind(shared,view);
             NativeMap14VisibilityAwardItemData.Bind(shared,view);

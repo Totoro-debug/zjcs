@@ -10,6 +10,8 @@
 
 已接入的主线共享世界、客户端配置、地图配置及其原生序列化运行库采用当前 APK 与 `911_156995`，见[共享资源来源](../../assets/reference/official-map/current-shared-map-resources-source-manifest.json)。只更新已有载荷及其必要引用，保持资源身份；字段布局变化使用配套原生读取器，选表桥接不重复读取新版构造器已包含的字段。地图专属美术、界面及其他运行库分别维护来源。
 
+实体位移感知、浅水材质、变换锁定、显隐占地及 NPC 根标记复用[当前原始组件](../../assets/reference/official-map/current-entity-map-views-source-manifest.json)。坐标、地形掩码和占地覆盖直接调用所属原始世界的方法，根标记保持原组件与配置引用；显隐结束解除本次监听。组件迁移不代表所属实体预制体、服务与整图流程已完整接入。
+
 已使用的地图界面动画按[当前官方片段来源](../../assets/reference/official-map/current-map-ui-animation-inputs-source-manifest.json)核对完整原生数据及有序外部引用表及[历史包恢复后的补充绑定](../../assets/reference/official-map/current-map-ui-animation-recovered-inputs-source-manifest.json)；相同片段保留现有导入格式、消费者名称适配、GUID 和本地编号。其他界面资源及运行代码分别维护。
 
 原生镜头模块按[当前共享镜头来源](../../assets/reference/official-map/current-world-camera-source-manifest.json)保留完整 `WorldCamera` 层级、控制器、视野配置、后处理和音频监听器。地图持有其生命周期，并在启用前绑定实际角色、玩家镜头设置、剧情注册、窗口与场景通知及分区准备服务；跳变镜头须等待分区准备完成。全屏窗口遮挡查询当前实际显示状态，响应打开、关闭和全屏属性变更，避免以通知次数推断遮挡。正式入口的接入范围归所属地图页。

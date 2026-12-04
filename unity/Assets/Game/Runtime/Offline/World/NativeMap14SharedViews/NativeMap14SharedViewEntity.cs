@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Zjcs.Offline.World.NativeMap14SharedEntities;
 using Zjcs.Official.EntityViews;
+using Zjcs.Official.EntityMapViews;
 using Zjcs.Official.EntityTransformViews;
 using Zjcs.Official.EntityWorldStages;
 using Zjcs.Official.EntityStageOperations;
@@ -12,6 +13,7 @@ using Zjcs.Official.StoryPlayables;
 using Zjcs.Official.World;
 using Pos2d = Zjcs.Official.World.NativeTerrain.Common.Pos2d;
 using Direction = Zjcs.Official.World.NativeTerrain.Common.Direction;
+using GridBodyInfo = Zjcs.Official.World.Map13GridVisibility.GridTransformComponentBodyPosInfo;
 
 namespace Zjcs.Offline.World.NativeMap14SharedViews
 {
@@ -73,7 +75,7 @@ namespace Zjcs.Offline.World.NativeMap14SharedViews
         private static object Get(object owner, string name) => NativeMap14SharedPrefabs.Get(owner, name);
         private static object Invoke(object owner, string name, Type[] types, params object[] values) => owner.GetType().GetMethod(name, types).Invoke(owner, values);
 
-        public sealed class GridData : ECGridTransformData, IDisposable
+        public sealed class GridData : ECGridTransformData, IEntityGroundVisibilityData, IDisposable
         {
             private readonly NativeMap14SharedViewEntity owner;
             public object Original { get; }
@@ -89,6 +91,20 @@ namespace Zjcs.Offline.World.NativeMap14SharedViews
             public override Vector3 GridToPosition(Pos2d grid) => (Vector3)Invoke(Original, "GridToPosition",
                 new[] { owner.assemblies.CommonType("Pos2d") }, owner.Position(grid));
             public override Pos2d PositionToGrid(Vector3 pos) => Position(Invoke(Original, "PositionToGrid", new[] { typeof(Vector3) }, pos));
+            public void GetBodyRange() => Original.GetType().GetMethod("GetBodyRange", Type.EmptyTypes).Invoke(Original, null);
+            public void OverrideBodyGridData(Pos2d position, GridBodyInfo value)
+            {
+                if (value == null) throw new ArgumentNullException(nameof(value));
+                var type = owner.assemblies.CommonType("GridTransformComponentBodyPosInfo");
+                var originalValue = Activator.CreateInstance(type);
+                type.GetField("Pos").SetValue(originalValue, owner.Position(value.Pos));
+                type.GetField("GroundType").SetValue(originalValue, Enum.ToObject(type.GetField("GroundType").FieldType, (int)value.GroundType));
+                type.GetField("IgnoreClick").SetValue(originalValue, value.IgnoreClick);
+                type.GetField("OverrideGroundType").SetValue(originalValue, value.OverrideGroundType);
+                Invoke(Original, "OverrideBodyGridData", new[] { owner.assemblies.CommonType("Pos2d"), type }, owner.Position(position), originalValue);
+            }
+            public void RevertBodyGridData(Pos2d position) => Invoke(Original, "RevertBodyGridData",
+                new[] { owner.assemblies.CommonType("Pos2d") }, owner.Position(position));
             public override void AddPosUpdatedReceiver(IGridTransformPosUpdatedEventReceiver receiver)
             {
                 if (receiver == null) throw new ArgumentNullException(nameof(receiver));
