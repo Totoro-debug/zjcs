@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "unity/Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/theme-npc-texts.json.meta": "c95a594335401f9be9e2f6c03bd75606a4c89ff8b659a8105e621caba8cac4cf",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/refresh_current_text_catalogs.py": "f216e3041f2de350429db79816cc2888685423dbca1f2a74cffbafd5b200d8e4",
+    "scripts/npc_travel_language.py": "02c527f1c536fa87004f7b4cf5cb475562bc356fd384725ca43f4b52242cc121",
+    "scripts/official_bundle_reader.py": "29e0015bcef7317e220159e0be13aeed990f94d09397b1ac7814131dc343e477",
+    "scripts/official_source.py": "4a717ec4d7a868ed9525f078f70dec1b7bdee700f1fd43361cf6d8347b419e53"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/theme-npc-texts.json",
+      "previous_sha256": "279eaea3e38b7099a323a742a2701df755d169879712fa4e4e181d8b5fa6891f",
+      "sha256": "bc97f33fb24961d4d1857b1ea44c220d64b509418b0caf78a08725012033d956",
+      "meta_sha256": "c95a594335401f9be9e2f6c03bd75606a4c89ff8b659a8105e621caba8cac4cf",
+      "keys": [
+        "LuoTianYi_npc_txt"
+      ],
+      "changed_texts": [],
+      "layout": "rows",
+      "format": "Existing manifest/texts JSON and ordered string key/text rows or dictionary; original resource GUID retained"
+    }
+  ],
+  "language_inputs": {
+    "wwisebnk_assets_launch_config_binary_language_zh_cn_text_g_bytes.rawfile": {
+      "origin": "apk_zip",
+      "apk_entry": "assets/yoo/WwiseBnk/495eff606d09ccff377d3b54ba4c1bc4.rawfile",
+      "manifest": "911_156995",
+      "apk_manifest": "895_156822",
+      "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+      "raw_size": 5556,
+      "raw_sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365",
+      "sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365"
+    },
+    "wwisebnk_assets_config_binary_language_zh_cn_text_g_bytes.rawfile": {
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/WwiseBnk/70b7320eb60b7ed662804cf712d4ea53.rawfile",
+      "manifest": "911_156995",
+      "size": 5862572,
+      "sha256": "2c702b912d9a7c18125af79c25a3aa9d28ffe120c1c12a44da80acf570f22e2f"
+    }
+  },
+  "operation": "Replace only selected installed historical text catalogs with their exact current official Chinese entries. Preserve existing keys, order, JSON schema, line endings, paths and Unity metadata; update the source marker. No new text keys or unused language exports. Same format: no runtime validation."
+}
