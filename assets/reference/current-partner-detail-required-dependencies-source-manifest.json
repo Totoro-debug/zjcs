@@ -1,0 +1,1761 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "assets/reference/partner-detail-actor-native-source-manifest.json": "b7a3692284d4af192fb464be7820ac8e36d9d360cbbd9542386e7a5e60951f41",
+    "output/validation/current-partner-detail-wrappers-9d0ff733359a4f33990d3d6f23220d25/needed-native-bindings.json": "a5f1f8d3b09643220e69213db9a80b910d03cd704407039607aa93a4564a6a2c",
+    "assets/reference/shared-textures-source-manifest.json": "107974d29475e709db47d851839fb20f50f95ce0c00c3c3709add22eb8dc250b",
+    "assets/reference/current-installed-native-shaders-source-manifest.json": "d496c37a54303865b7894191706d786f7b9e6b74f98d61af17966209be97318f",
+    ".tools/source-packages/current/native-conversion/all-assets/windows-textures/source-manifest.json": "824cbce0b14a01f988f8307e213d88dc8c0f97879abe7a85ca96e9057b0cac52",
+    ".tools/source-packages/current/native-conversion/all-assets/inventory.json": "8d7a318d6069f9dc307f8a13322acca8dbb6ac88fdbc3bf4ad72b07863b464b9",
+    "unity/Assets/Official/Combat/Summons/3193.texture.asset": "726710041d1b252467699cfad51bfbc162f53a7ceb011b261051a4672d34a0c0",
+    "unity/Assets/Official/Partners/UI/DetailActors/ActorData/aa12e5a7679c3fdc.asset": "db6010a64b15cd718af4353c1b6d1751a32deb7210f526e1b2b1cb845c262ef9",
+    "unity/Assets/Official/Partners/UI/DetailActors/AppearanceAssets/Npc/npc_middle_model/Materials/npc_middle_model_map.mat": "07d883493102e132ee432ac5ad8687c01d298c9ab6ad3f1f0f56727d6c7b1a22",
+    ".tools/source-packages/current/native-conversion/all-assets/windows-textures/Assets/Textures/e5/e5146a8b3279099ef5a4e710a92723286b33d2bc5e584605537aaa51cdc65a2a.asset": "8eef372d8fac36c5f54e221937e6da9c22d625c46691697ea522a517678f4787",
+    ".tools/source-packages/current/native-conversion/all-assets/windows-textures/Assets/Textures/61/6141da711be0b89b14a6e33557126a90c3b5362f69c53222603dd879fe9f923b.asset": "7ff46d21f043639aea7428952a900d9a10ffec0638b5358ea18297dd9278cda0",
+    ".tools/source-packages/current/native-conversion/all-assets/windows-textures/Assets/Textures/13/13cb41cc07828261065a2346fee6081e8a32a1845a64a07739a77fbc7b136b99.asset": "bb99aa0c76d2763f058a9f4d7109e8147a937faafc4d1b62cd14e43fb457f3b2",
+    ".tools/source-packages/current/native-conversion/all-assets/windows-textures/Assets/Textures/7f/7f452ae913a1e5c8668374f151ca1bcf115edf9118254248499aede9e0ae1132.asset": "7483590b882496396634c84cd57d8dc81cda8b33799de300e5182eed46e6acef",
+    ".tools/source-packages/current/native-conversion/all-assets/windows-textures/Assets/Textures/43/433e782710557bdcdfc0ac50f4989117090a470be8b8a7cadda748f77ef88f20.asset": "752855cf1652cf78d953bfee3a97dc251b4073ad99e85906752b2599bfd01658",
+    ".tools/source-packages/current/native-conversion/all-assets/windows-textures/Assets/Textures/07/07ec64289e1097079fd3627a35633a506d98762a55e39e92da2a8d9e052bb7cf.asset": "3319e92d758d2d9701be8fc001901b3bfd91c3fb5014e253f94e296216e08c8b",
+    ".tools/source-packages/current/native-conversion/all-assets/windows-textures/Assets/Textures/7f/7f72fc6c06147ebb160a1fdad15a9725b223a21f99bcada957a6c6e0fe9c9284.asset": "d4c1934a4f84cd356a6472fae379c9fcc178000b3b9843902e9eadebb3111826",
+    ".tools/source-packages/current/native-conversion/all-assets/windows-textures/Assets/Textures/e6/e66ae1a35801368e7dc2867bb6f0015152f8a037ad6ec4beadb271bbf0ba82e1.asset": "4c7ce66e9298df41de22fc9d5c17b1da3ef7342b2d71980d3d9c1686955feb88",
+    ".tools/source-packages/current/native-conversion/all-assets/windows-textures/Assets/Textures/37/3762a601f9ff07a38a79dd6a091067087345f386a9b7f9ab4cd024fdb60e2ce3.asset": "716ef68300daaf53633ef0752d4b2658e04c6011fe934f7f8d3920819d089563",
+    ".tools/source-packages/current/native-conversion/all-assets/windows-textures/Assets/Textures/f8/f8d454fe5a52e399126d8c7fefee396b1f63330ed0fe7c11a01d6f8e42df9d8a.asset": "ff49b92cd18f5fbfb4ebb4695878f649a99ad2068c61cef247be54630b242f99",
+    ".tools/source-packages/current/native-conversion/all-assets/windows-textures/Assets/Textures/15/1559ed82cdae59e6d1ed58d9b30c5328d90894f07b411e7cb60a0eb60d899607.asset": "0ae6d983ea7466331508af33bd444c0c1974e1cd01de37a7fdc5c0cf05c6440b",
+    ".tools/source-packages/current/native-conversion/all-assets/windows-textures/Assets/Textures/53/534d3de7b08ff47e59672317fd17fae0e929e6e3dd5ef1299c585f26fb0fc031.asset": "792dd7744e5e5ed2ea20e5419ca7aac3c138f4ad53b615449d232f7cd8cd0328",
+    ".tools/source-packages/current/native-conversion/all-assets/windows-textures/Assets/Textures/19/19adcadfdf0eb6eff9980671f0e872ecfb0ded4a45c2ac54ab0ffc61b5c7e86a.asset": "c0f2ba17b1ac623e888aa64aaeadaa0bb9a063c29a0fa23db6e9ca988ca5fe8d",
+    ".tools/source-packages/current/native-conversion/all-assets/windows-textures/Assets/Textures/54/54e5ff91ada6981c439169b44dba9b1c6dedeb7e0b648189ea71823989295eca.asset": "c7c295ea22e94049bce558a22def7ca1fd50b94fa06bdd499ade604627a7bf67",
+    ".tools/source-packages/current/native-conversion/all-assets/windows-textures/Assets/Textures/b0/b05b2371614d568e1c4e86aa1e7d3230c18ffa117758e3878c78b46dd341b69c.asset": "0ecb804096bd96695caa6df6abdf02fc635d0241df3019d7d0fba7b2086ef37a",
+    "unity/Assets/Official/DailyChallenges/Resources/ActivityMonsterIcons/Converted/b29a473e62738eea.shader": "fcedf853fdf5de92420d2ba1bd2646eebe84c6c5f2333e959a5fb3d3de276aea",
+    "unity/Assets/Official/DailyChallenges/Resources/ActivityMonsterIcons/Converted/b29a473e62738eea.shader.meta": "c30a0b5e7d61ebc7fe331f043b0ba29a0a8f7ebb593d2c3d8346284e905dd9bf",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "scripts/prepare_current_detail_wrapper_dependencies.py": "0878382fb2c156aca755d25ba1719854100294e16dacb9a2ad8482044bc959b1",
+    "scripts/bind_current_material_fields.py": "38c9f292c20ded14a66a6c6b2212b4fe42957abe98e609b6ba4b693078d99ca0",
+    "scripts/bind_current_materials.py": "328880db10f73dac64c11f6c109f8b3f6f533447ee2af5d472e2e05dd0da190d",
+    "scripts/prepare_unity_profession_reward_sprites.py": "a8acb5dced661effb281da83c8318af5aa5a944f2f32c2df616b8b84ed857f5a",
+    "scripts/refresh_current_existing_sprites.py": "f8b98261b5c197a71d569a53207857e4bd3b18eba16ce66d8da22deb532e2e0c",
+    "scripts/replace_current_native_images.py": "3f77957512f3c36febdb47f5d6e9eb666f7ce36624b3438ae87d92c6278cbafc",
+    "scripts/replace_current_texture_assets.py": "aa8154dd760a12f4c125f4596e82815220013ba552c0a1dba8d46ae415540bc4",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_10417_placeholder.texture.asset",
+      "sha256": "f5ba5487e65574420d1012ea794a0eb1f3a91407fc629fa0d4d8d238d1b0ab10",
+      "meta_sha256": "7cfa9caebaeeabe14960da0249a529c08d6a2f5adeb0d80b3bd9581745b43b9c",
+      "pointer": {
+        "fileID": 2800000,
+        "guid": "c03554cef9a65a26b2a03b4e4baad800",
+        "type": 2
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_atlas_default.bundle",
+        "bundle_hash": "9742c6f8c2b06d788bec16751c71c337",
+        "path_id": "-39051425179515299",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9742c6f8c2b06d788bec16751c71c337.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2760040,
+        "bundle_sha256": "3a654778cf743f7802ed1e5070b9a5b283077ae3b307b7af5fe73037bf394003"
+      },
+      "object_sha256": "4b15db386ae7f3c5bcfc6af33b85e43a08c8c85e6c063ee1570cc86c54b360b3",
+      "cached_output": {
+        "path": "Assets/Textures/e5/e5146a8b3279099ef5a4e710a92723286b33d2bc5e584605537aaa51cdc65a2a.asset",
+        "bytes": 19367,
+        "sha256": "8eef372d8fac36c5f54e221937e6da9c22d625c46691697ea522a517678f4787"
+      },
+      "pixels_sha256": "70546b5c26aeb1fe73ba645dac67900d5eb09b7cb3815116e238ca7443e65e6a",
+      "mips": [
+        {
+          "level": 0,
+          "width": 128,
+          "height": 18,
+          "astc_offset": 0,
+          "astc_size": 1056,
+          "astc_sha256": "b8662573079d1aa96ba53a4379aac96e97af6c72a4ea553be39287973a65a9b2",
+          "rgba_offset": 0,
+          "rgba_size": 9216,
+          "rgba_sha256": "70546b5c26aeb1fe73ba645dac67900d5eb09b7cb3815116e238ca7443e65e6a",
+          "face": 0,
+          "source_face_offset": 0,
+          "native_offset": 0
+        }
+      ],
+      "format_reference": "unity/Assets/Official/Combat/Summons/3193.texture.asset",
+      "format": "Existing native Texture2D serialization and complete RGBA32 mip layout"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_10903_placeholder.texture.asset",
+      "sha256": "ee0635f609d1d2f3cd92ecfe4c2ad5bcc6d9c388198146d557c444e7c26157e8",
+      "meta_sha256": "663d2dfeea8d6a1a4869481a921a5446700e2196da2fc84400dfbea084eadab7",
+      "pointer": {
+        "fileID": 2800000,
+        "guid": "d7b8e2cfe2dd5c7a9be1d12789adfa65",
+        "type": 2
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_atlas_default.bundle",
+        "bundle_hash": "9742c6f8c2b06d788bec16751c71c337",
+        "path_id": "162753808053252961",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9742c6f8c2b06d788bec16751c71c337.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2760040,
+        "bundle_sha256": "3a654778cf743f7802ed1e5070b9a5b283077ae3b307b7af5fe73037bf394003"
+      },
+      "object_sha256": "7a42d8e2aedff3b6bcb421e1f703c10eeb6cb544eb1c90a53993dc901b2a1d68",
+      "cached_output": {
+        "path": "Assets/Textures/61/6141da711be0b89b14a6e33557126a90c3b5362f69c53222603dd879fe9f923b.asset",
+        "bytes": 18343,
+        "sha256": "7ff46d21f043639aea7428952a900d9a10ffec0638b5358ea18297dd9278cda0"
+      },
+      "pixels_sha256": "c3e750a199f5d4b994c9c36192024b329b70374ba9ca7b1b7eed9d1543f112dd",
+      "mips": [
+        {
+          "level": 0,
+          "width": 128,
+          "height": 17,
+          "astc_offset": 0,
+          "astc_size": 1056,
+          "astc_sha256": "a79a5587ec85101880044aabe681a8f29776506c90575c546ca94d726564d5af",
+          "rgba_offset": 0,
+          "rgba_size": 8704,
+          "rgba_sha256": "c3e750a199f5d4b994c9c36192024b329b70374ba9ca7b1b7eed9d1543f112dd",
+          "face": 0,
+          "source_face_offset": 0,
+          "native_offset": 0
+        }
+      ],
+      "format_reference": "unity/Assets/Official/Combat/Summons/3193.texture.asset",
+      "format": "Existing native Texture2D serialization and complete RGBA32 mip layout"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_10905_placeholder.texture.asset",
+      "sha256": "b8bbaf1da719199e20eac3553fae0e82ee6c821cd704c99c0647d9f37de6a94d",
+      "meta_sha256": "5397b273d24a76f1d3d660c9c4f3f43ba4a09be0024dd16092c88632fa63f03f",
+      "pointer": {
+        "fileID": 2800000,
+        "guid": "0d9dc7d07ea95e9bbd3e5731dfd17dc9",
+        "type": 2
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_atlas_default.bundle",
+        "bundle_hash": "9742c6f8c2b06d788bec16751c71c337",
+        "path_id": "7150910545659529635",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9742c6f8c2b06d788bec16751c71c337.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2760040,
+        "bundle_sha256": "3a654778cf743f7802ed1e5070b9a5b283077ae3b307b7af5fe73037bf394003"
+      },
+      "object_sha256": "87d313b996bb30f8651015b174d7bbb4010e3897e89dc07c16f9c1221daa785b",
+      "cached_output": {
+        "path": "Assets/Textures/13/13cb41cc07828261065a2346fee6081e8a32a1845a64a07739a77fbc7b136b99.asset",
+        "bytes": 16295,
+        "sha256": "bb99aa0c76d2763f058a9f4d7109e8147a937faafc4d1b62cd14e43fb457f3b2"
+      },
+      "pixels_sha256": "6872c07963546a9568be065aa19bd6b196e24c3be53bb9d15c8cc5e30f2d7924",
+      "mips": [
+        {
+          "level": 0,
+          "width": 128,
+          "height": 15,
+          "astc_offset": 0,
+          "astc_size": 1056,
+          "astc_sha256": "85a75fd408658e9de0d5b309c815b66cd7b40f1f8b5ef4bb054bb6abe5e5b813",
+          "rgba_offset": 0,
+          "rgba_size": 7680,
+          "rgba_sha256": "6872c07963546a9568be065aa19bd6b196e24c3be53bb9d15c8cc5e30f2d7924",
+          "face": 0,
+          "source_face_offset": 0,
+          "native_offset": 0
+        }
+      ],
+      "format_reference": "unity/Assets/Official/Combat/Summons/3193.texture.asset",
+      "format": "Existing native Texture2D serialization and complete RGBA32 mip layout"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_10910_placeholder.texture.asset",
+      "sha256": "7392f3c59e3083c510842fbcd8634da0572dfc73d588245f301fa6b5272d4215",
+      "meta_sha256": "07b993145c4be65d47f79321354879222d9798fb07fcd05586469b5cbccb8677",
+      "pointer": {
+        "fileID": 2800000,
+        "guid": "49283c9593115198a09df7b4c34779f6",
+        "type": 2
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_atlas_default.bundle",
+        "bundle_hash": "9742c6f8c2b06d788bec16751c71c337",
+        "path_id": "-1992491634695373675",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9742c6f8c2b06d788bec16751c71c337.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2760040,
+        "bundle_sha256": "3a654778cf743f7802ed1e5070b9a5b283077ae3b307b7af5fe73037bf394003"
+      },
+      "object_sha256": "d794ab51372710917c751b1340c979893a0a289354e8ff276ba121b085677756",
+      "cached_output": {
+        "path": "Assets/Textures/7f/7f452ae913a1e5c8668374f151ca1bcf115edf9118254248499aede9e0ae1132.asset",
+        "bytes": 13127,
+        "sha256": "7483590b882496396634c84cd57d8dc81cda8b33799de300e5182eed46e6acef"
+      },
+      "pixels_sha256": "bfe1d67a6c9322878a2036ae70f634c25850596ff59f003eff8fdc737bcbfeb6",
+      "mips": [
+        {
+          "level": 0,
+          "width": 12,
+          "height": 127,
+          "astc_offset": 0,
+          "astc_size": 704,
+          "astc_sha256": "1dea7aaa518a6b5198182e759e1b74ae4554d63cafcf45fa87dbc5b5e56b7543",
+          "rgba_offset": 0,
+          "rgba_size": 6096,
+          "rgba_sha256": "bfe1d67a6c9322878a2036ae70f634c25850596ff59f003eff8fdc737bcbfeb6",
+          "face": 0,
+          "source_face_offset": 0,
+          "native_offset": 0
+        }
+      ],
+      "format_reference": "unity/Assets/Official/Combat/Summons/3193.texture.asset",
+      "format": "Existing native Texture2D serialization and complete RGBA32 mip layout"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_10911_placeholder.texture.asset",
+      "sha256": "0c358d707ced34a15e07f28d621f2c772c937e5d44bf4c0719b2ecb7c7d93d53",
+      "meta_sha256": "06023b205101943bacdc32fc0e87eeaf27a10636e78dae795e69d0a753ecf687",
+      "pointer": {
+        "fileID": 2800000,
+        "guid": "073b1adfa6a15c3e973250487abb80a2",
+        "type": 2
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_atlas_default.bundle",
+        "bundle_hash": "9742c6f8c2b06d788bec16751c71c337",
+        "path_id": "1704199427891726908",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9742c6f8c2b06d788bec16751c71c337.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2760040,
+        "bundle_sha256": "3a654778cf743f7802ed1e5070b9a5b283077ae3b307b7af5fe73037bf394003"
+      },
+      "object_sha256": "2845bab6115a453a13b5651b938490aebc0cb520fc0ffeaab57c17e7c4670547",
+      "cached_output": {
+        "path": "Assets/Textures/43/433e782710557bdcdfc0ac50f4989117090a470be8b8a7cadda748f77ef88f20.asset",
+        "bytes": 15159,
+        "sha256": "752855cf1652cf78d953bfee3a97dc251b4073ad99e85906752b2599bfd01658"
+      },
+      "pixels_sha256": "4947bffad515943fedff9a177476f32b88d154e95b89fbbadc2df11f6a8e1a61",
+      "mips": [
+        {
+          "level": 0,
+          "width": 14,
+          "height": 127,
+          "astc_offset": 0,
+          "astc_size": 1056,
+          "astc_sha256": "820b29eed24106c26b2e056985e210262efd07242aa3feeed1cfde63877d4372",
+          "rgba_offset": 0,
+          "rgba_size": 7112,
+          "rgba_sha256": "4947bffad515943fedff9a177476f32b88d154e95b89fbbadc2df11f6a8e1a61",
+          "face": 0,
+          "source_face_offset": 0,
+          "native_offset": 0
+        }
+      ],
+      "format_reference": "unity/Assets/Official/Combat/Summons/3193.texture.asset",
+      "format": "Existing native Texture2D serialization and complete RGBA32 mip layout"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_10912_placeholder.texture.asset",
+      "sha256": "315737e1843b49e422bdf5f1ad8c6ad879857e97c932963dc0b5bcc7be73a1f7",
+      "meta_sha256": "aa60eecfd0da419d843038811e847fd66e732848fa9f984656694f70569d6451",
+      "pointer": {
+        "fileID": 2800000,
+        "guid": "a454419e38605b6c9549c3f6a132c1bf",
+        "type": 2
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_atlas_default.bundle",
+        "bundle_hash": "9742c6f8c2b06d788bec16751c71c337",
+        "path_id": "-8439465376016045662",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9742c6f8c2b06d788bec16751c71c337.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2760040,
+        "bundle_sha256": "3a654778cf743f7802ed1e5070b9a5b283077ae3b307b7af5fe73037bf394003"
+      },
+      "object_sha256": "fcf48d7362aadd6d1d99f5ec382249cce510303972e1372c26d387df1dabe285",
+      "cached_output": {
+        "path": "Assets/Textures/07/07ec64289e1097079fd3627a35633a506d98762a55e39e92da2a8d9e052bb7cf.asset",
+        "bytes": 29385,
+        "sha256": "3319e92d758d2d9701be8fc001901b3bfd91c3fb5014e253f94e296216e08c8b"
+      },
+      "pixels_sha256": "47addd1384612d63304a238deb5d09f7dcc8a86f703c3083d6f482fa6b528e13",
+      "mips": [
+        {
+          "level": 0,
+          "width": 127,
+          "height": 28,
+          "astc_offset": 0,
+          "astc_size": 1760,
+          "astc_sha256": "0be2036568ae8f00c43321d75a0aa2f132fe1f0d61bc4c23d25267bdb3aabf73",
+          "rgba_offset": 0,
+          "rgba_size": 14224,
+          "rgba_sha256": "47addd1384612d63304a238deb5d09f7dcc8a86f703c3083d6f482fa6b528e13",
+          "face": 0,
+          "source_face_offset": 0,
+          "native_offset": 0
+        }
+      ],
+      "format_reference": "unity/Assets/Official/Combat/Summons/3193.texture.asset",
+      "format": "Existing native Texture2D serialization and complete RGBA32 mip layout"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_10913_placeholder.texture.asset",
+      "sha256": "b273e53eaaef93f7fadbf25b66ba5a172f689b2d95a8ab3953e37815f15a3910",
+      "meta_sha256": "c0c7de737dcafa7d6bbf3bc08c41e794655c18112e206696d5cdc8e346090a7c",
+      "pointer": {
+        "fileID": 2800000,
+        "guid": "f6c04ef64d7655cf96be1161af58f4a4",
+        "type": 2
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_atlas_default.bundle",
+        "bundle_hash": "9742c6f8c2b06d788bec16751c71c337",
+        "path_id": "-7573505151546210111",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9742c6f8c2b06d788bec16751c71c337.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2760040,
+        "bundle_sha256": "3a654778cf743f7802ed1e5070b9a5b283077ae3b307b7af5fe73037bf394003"
+      },
+      "object_sha256": "46fecd680a0caad12c37b450e9649bc1a2038f04a14834eceb861b29263bbb2d",
+      "cached_output": {
+        "path": "Assets/Textures/7f/7f72fc6c06147ebb160a1fdad15a9725b223a21f99bcada957a6c6e0fe9c9284.asset",
+        "bytes": 17191,
+        "sha256": "d4c1934a4f84cd356a6472fae379c9fcc178000b3b9843902e9eadebb3111826"
+      },
+      "pixels_sha256": "a69bbd6a83cff547d52cbbfc4e9eee359a42a2e534cb5fb5ab489dc1d9c4af26",
+      "mips": [
+        {
+          "level": 0,
+          "width": 127,
+          "height": 16,
+          "astc_offset": 0,
+          "astc_size": 1056,
+          "astc_sha256": "8decba078036e1fbad069aea4d4fc44417d9e98849e0df3656cc613b8c06d080",
+          "rgba_offset": 0,
+          "rgba_size": 8128,
+          "rgba_sha256": "a69bbd6a83cff547d52cbbfc4e9eee359a42a2e534cb5fb5ab489dc1d9c4af26",
+          "face": 0,
+          "source_face_offset": 0,
+          "native_offset": 0
+        }
+      ],
+      "format_reference": "unity/Assets/Official/Combat/Summons/3193.texture.asset",
+      "format": "Existing native Texture2D serialization and complete RGBA32 mip layout"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/pWeapon_100_10417_placeholder.texture.asset",
+      "sha256": "187e8b79a1d7505cd715c14954b5dd733c8da28063699007c1c0447bc3bbe40e",
+      "meta_sha256": "49e97ab54fe8c0468212e3e21f5ca9392c4e1bab54c5a54aaf66b8c91e9f1d6f",
+      "pointer": {
+        "fileID": 2800000,
+        "guid": "4792261c5f1a51c2a661bf68d705d5cd",
+        "type": 2
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_atlas_default.bundle",
+        "bundle_hash": "9742c6f8c2b06d788bec16751c71c337",
+        "path_id": "7043498648159209856",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9742c6f8c2b06d788bec16751c71c337.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2760040,
+        "bundle_sha256": "3a654778cf743f7802ed1e5070b9a5b283077ae3b307b7af5fe73037bf394003"
+      },
+      "object_sha256": "e7d406757029e1dc2a152b69329bb57a5673202d18ee05f7d29d97ac2b9f83e3",
+      "cached_output": {
+        "path": "Assets/Textures/e6/e66ae1a35801368e7dc2867bb6f0015152f8a037ad6ec4beadb271bbf0ba82e1.asset",
+        "bytes": 50097,
+        "sha256": "4c7ce66e9298df41de22fc9d5c17b1da3ef7342b2d71980d3d9c1686955feb88"
+      },
+      "pixels_sha256": "baabb5d5ed6c060179800f5fc7747a83363d5bfe8c3726be105f64d6466ab1d7",
+      "mips": [
+        {
+          "level": 0,
+          "width": 48,
+          "height": 128,
+          "astc_offset": 0,
+          "astc_size": 2816,
+          "astc_sha256": "3b6d9c88d350ac04e4a61a5be796a85cec5804060f03d104dfd1893aac19d0ce",
+          "rgba_offset": 0,
+          "rgba_size": 24576,
+          "rgba_sha256": "baabb5d5ed6c060179800f5fc7747a83363d5bfe8c3726be105f64d6466ab1d7",
+          "face": 0,
+          "source_face_offset": 0,
+          "native_offset": 0
+        }
+      ],
+      "format_reference": "unity/Assets/Official/Combat/Summons/3193.texture.asset",
+      "format": "Existing native Texture2D serialization and complete RGBA32 mip layout"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/pWeapon_200_10903_placeholder.texture.asset",
+      "sha256": "26a0bda817780f64fcc7d16e12e30194cfc3107c46d586d37d3b2216124dd08d",
+      "meta_sha256": "0908936ff67dc517d59fa13560fc44a67f20ba2977296439d4e48bdc69e36098",
+      "pointer": {
+        "fileID": 2800000,
+        "guid": "cbb0cf823b585028aa365d643687c1ed",
+        "type": 2
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_atlas_default.bundle",
+        "bundle_hash": "9742c6f8c2b06d788bec16751c71c337",
+        "path_id": "-2398980360074195481",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9742c6f8c2b06d788bec16751c71c337.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2760040,
+        "bundle_sha256": "3a654778cf743f7802ed1e5070b9a5b283077ae3b307b7af5fe73037bf394003"
+      },
+      "object_sha256": "5bb7d1a987c55e1bc7d9d8a204cc754db950df365c739b859626588a3a05a051",
+      "cached_output": {
+        "path": "Assets/Textures/37/3762a601f9ff07a38a79dd6a091067087345f386a9b7f9ab4cd024fdb60e2ce3.asset",
+        "bytes": 48697,
+        "sha256": "716ef68300daaf53633ef0752d4b2658e04c6011fe934f7f8d3920819d089563"
+      },
+      "pixels_sha256": "1397bd71409598776a5b4df690f6a0c7198a06aa4ae6a9f02070cb06d0bcd218",
+      "mips": [
+        {
+          "level": 0,
+          "width": 47,
+          "height": 127,
+          "astc_offset": 0,
+          "astc_size": 2816,
+          "astc_sha256": "fc79fb911f02b5b4b9bc7fab096360efb04327b7a32cd2dbab832698244d13d2",
+          "rgba_offset": 0,
+          "rgba_size": 23876,
+          "rgba_sha256": "1397bd71409598776a5b4df690f6a0c7198a06aa4ae6a9f02070cb06d0bcd218",
+          "face": 0,
+          "source_face_offset": 0,
+          "native_offset": 0
+        }
+      ],
+      "format_reference": "unity/Assets/Official/Combat/Summons/3193.texture.asset",
+      "format": "Existing native Texture2D serialization and complete RGBA32 mip layout"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/pWeapon_200_10905_placeholder.texture.asset",
+      "sha256": "25741ba08d19da985ffe981580088b43f2d1c67206e317d19de541b721d5ca1b",
+      "meta_sha256": "b3249355ba42f615e1980e4dab40468c34496ca0e83799d2849d0a86627125a5",
+      "pointer": {
+        "fileID": 2800000,
+        "guid": "bd75ebac5f495a57a5c71f4f9f16a15c",
+        "type": 2
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_atlas_default.bundle",
+        "bundle_hash": "9742c6f8c2b06d788bec16751c71c337",
+        "path_id": "8214224650440425276",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9742c6f8c2b06d788bec16751c71c337.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2760040,
+        "bundle_sha256": "3a654778cf743f7802ed1e5070b9a5b283077ae3b307b7af5fe73037bf394003"
+      },
+      "object_sha256": "b7ffabfa132e9e7517c1e9cea8a1b989adba3717efc3fc69a230d179e8730d83",
+      "cached_output": {
+        "path": "Assets/Textures/f8/f8d454fe5a52e399126d8c7fefee396b1f63330ed0fe7c11a01d6f8e42df9d8a.asset",
+        "bytes": 45649,
+        "sha256": "ff49b92cd18f5fbfb4ebb4695878f649a99ad2068c61cef247be54630b242f99"
+      },
+      "pixels_sha256": "5026bcc45ba540e7032b10363c282836811100d5a33877db1022b6541a10a577",
+      "mips": [
+        {
+          "level": 0,
+          "width": 44,
+          "height": 127,
+          "astc_offset": 0,
+          "astc_size": 2816,
+          "astc_sha256": "fcf3346059e4b77272cc9c776c0b29cca52cf1674ce5cff007127a6f76dca81b",
+          "rgba_offset": 0,
+          "rgba_size": 22352,
+          "rgba_sha256": "5026bcc45ba540e7032b10363c282836811100d5a33877db1022b6541a10a577",
+          "face": 0,
+          "source_face_offset": 0,
+          "native_offset": 0
+        }
+      ],
+      "format_reference": "unity/Assets/Official/Combat/Summons/3193.texture.asset",
+      "format": "Existing native Texture2D serialization and complete RGBA32 mip layout"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/pWeapon_200_10913_placeholder.texture.asset",
+      "sha256": "5832c7aacd57c7e04a4bf64a792068751998501de0bf93365b2626fe038be159",
+      "meta_sha256": "b0df9b154cbb98c9c44bcfe1bb35be50160414c6fb1b08832e139cb5b39c84d6",
+      "pointer": {
+        "fileID": 2800000,
+        "guid": "dc97b3d22bb75bdebbcba1e6e0f0b406",
+        "type": 2
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_atlas_default.bundle",
+        "bundle_hash": "9742c6f8c2b06d788bec16751c71c337",
+        "path_id": "6678744971580933898",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9742c6f8c2b06d788bec16751c71c337.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2760040,
+        "bundle_sha256": "3a654778cf743f7802ed1e5070b9a5b283077ae3b307b7af5fe73037bf394003"
+      },
+      "object_sha256": "1411724fbce91026e58143d1f10684f1d2ef8a19ef8d25cc63e7ef7d51638f0a",
+      "cached_output": {
+        "path": "Assets/Textures/15/1559ed82cdae59e6d1ed58d9b30c5328d90894f07b411e7cb60a0eb60d899607.asset",
+        "bytes": 48697,
+        "sha256": "0ae6d983ea7466331508af33bd444c0c1974e1cd01de37a7fdc5c0cf05c6440b"
+      },
+      "pixels_sha256": "1397bd71409598776a5b4df690f6a0c7198a06aa4ae6a9f02070cb06d0bcd218",
+      "mips": [
+        {
+          "level": 0,
+          "width": 47,
+          "height": 127,
+          "astc_offset": 0,
+          "astc_size": 2816,
+          "astc_sha256": "fc79fb911f02b5b4b9bc7fab096360efb04327b7a32cd2dbab832698244d13d2",
+          "rgba_offset": 0,
+          "rgba_size": 23876,
+          "rgba_sha256": "1397bd71409598776a5b4df690f6a0c7198a06aa4ae6a9f02070cb06d0bcd218",
+          "face": 0,
+          "source_face_offset": 0,
+          "native_offset": 0
+        }
+      ],
+      "format_reference": "unity/Assets/Official/Combat/Summons/3193.texture.asset",
+      "format": "Existing native Texture2D serialization and complete RGBA32 mip layout"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/sWeapon_11_G_10417_placeholder.texture.asset",
+      "sha256": "bb9b6ed0253c542ed001580a4590e9161685086c02ac52140153736e2367f204",
+      "meta_sha256": "8d11d09222b7b4e8e2636794e613dfec0441a74ac3e00d918cdb75501f8aef1f",
+      "pointer": {
+        "fileID": 2800000,
+        "guid": "2a55446320615be99f89b4d937ba5790",
+        "type": 2
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_atlas_default.bundle",
+        "bundle_hash": "9742c6f8c2b06d788bec16751c71c337",
+        "path_id": "1746947164889377815",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9742c6f8c2b06d788bec16751c71c337.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2760040,
+        "bundle_sha256": "3a654778cf743f7802ed1e5070b9a5b283077ae3b307b7af5fe73037bf394003"
+      },
+      "object_sha256": "98ec2033dc0e88145d6cd72bc3174f298b755f3a4f2a82fa3e78386fcdd41e07",
+      "cached_output": {
+        "path": "Assets/Textures/53/534d3de7b08ff47e59672317fd17fae0e929e6e3dd5ef1299c585f26fb0fc031.asset",
+        "bytes": 50730,
+        "sha256": "792dd7744e5e5ed2ea20e5419ca7aac3c138f4ad53b615449d232f7cd8cd0328"
+      },
+      "pixels_sha256": "812b4be035a2e91bdaf9f4208e734f78fd871c220c094a3b479c23a998f4d4d1",
+      "mips": [
+        {
+          "level": 0,
+          "width": 127,
+          "height": 49,
+          "astc_offset": 0,
+          "astc_size": 3168,
+          "astc_sha256": "1c09bd8b6ac57ffa534e786466ad1820589d79e4789d41e36cb05406200f6b6c",
+          "rgba_offset": 0,
+          "rgba_size": 24892,
+          "rgba_sha256": "812b4be035a2e91bdaf9f4208e734f78fd871c220c094a3b479c23a998f4d4d1",
+          "face": 0,
+          "source_face_offset": 0,
+          "native_offset": 0
+        }
+      ],
+      "format_reference": "unity/Assets/Official/Combat/Summons/3193.texture.asset",
+      "format": "Existing native Texture2D serialization and complete RGBA32 mip layout"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/sWeapon_21_G_10905_placeholder.texture.asset",
+      "sha256": "11350a8d36794e8088adf241543a37ae8e555c9cda9ae07ef013e9d94b038745",
+      "meta_sha256": "7afa0a6814b95e61cc20169040e747da5f091b447e5b3eba5463d84a9cb5ca73",
+      "pointer": {
+        "fileID": 2800000,
+        "guid": "2c4a014a49a855d882b149b68103df74",
+        "type": 2
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_atlas_default.bundle",
+        "bundle_hash": "9742c6f8c2b06d788bec16751c71c337",
+        "path_id": "4644815523278242026",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9742c6f8c2b06d788bec16751c71c337.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2760040,
+        "bundle_sha256": "3a654778cf743f7802ed1e5070b9a5b283077ae3b307b7af5fe73037bf394003"
+      },
+      "object_sha256": "8e628fac412dcac2d2a6f82756ef1d56a845742374a2d7d27a09a08f2842e5d3",
+      "cached_output": {
+        "path": "Assets/Textures/19/19adcadfdf0eb6eff9980671f0e872ecfb0ded4a45c2ac54ab0ffc61b5c7e86a.asset",
+        "bytes": 76978,
+        "sha256": "c0f2ba17b1ac623e888aa64aaeadaa0bb9a063c29a0fa23db6e9ca988ca5fe8d"
+      },
+      "pixels_sha256": "c02e812159b207ceddd69903e14ece08bd62e67cf933e45e479b015d91150105",
+      "mips": [
+        {
+          "level": 0,
+          "width": 88,
+          "height": 108,
+          "astc_offset": 0,
+          "astc_size": 4320,
+          "astc_sha256": "4bd054a75867053b2b3458f359a706023c430915839c4500d797d886b1a0d556",
+          "rgba_offset": 0,
+          "rgba_size": 38016,
+          "rgba_sha256": "c02e812159b207ceddd69903e14ece08bd62e67cf933e45e479b015d91150105",
+          "face": 0,
+          "source_face_offset": 0,
+          "native_offset": 0
+        }
+      ],
+      "format_reference": "unity/Assets/Official/Combat/Summons/3193.texture.asset",
+      "format": "Existing native Texture2D serialization and complete RGBA32 mip layout"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/sWeapon_22_G_10903_placeholder.texture.asset",
+      "sha256": "5e3c03399a74c432eaba6cde67072de08a1223746a57886321a367d689b48999",
+      "meta_sha256": "c91de94076fe91807492991ab05bb848a3852b0f05bf2d44cb60af2486718b29",
+      "pointer": {
+        "fileID": 2800000,
+        "guid": "ad3c230eb5775822aabcd5cb17fc15b3",
+        "type": 2
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_atlas_default.bundle",
+        "bundle_hash": "9742c6f8c2b06d788bec16751c71c337",
+        "path_id": "1737242531194961639",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9742c6f8c2b06d788bec16751c71c337.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2760040,
+        "bundle_sha256": "3a654778cf743f7802ed1e5070b9a5b283077ae3b307b7af5fe73037bf394003"
+      },
+      "object_sha256": "6a40d245f3a2fb89e688e8f86f5c34ebaf511a455c6609fd432a6d1ec37ab6b9",
+      "cached_output": {
+        "path": "Assets/Textures/54/54e5ff91ada6981c439169b44dba9b1c6dedeb7e0b648189ea71823989295eca.asset",
+        "bytes": 51122,
+        "sha256": "c7c295ea22e94049bce558a22def7ca1fd50b94fa06bdd499ade604627a7bf67"
+      },
+      "pixels_sha256": "3778412683c973ddf757a9c5f17473a6c171e3918bd26c6ff86c00e50dcfdd99",
+      "mips": [
+        {
+          "level": 0,
+          "width": 128,
+          "height": 49,
+          "astc_offset": 0,
+          "astc_size": 3168,
+          "astc_sha256": "98be1940fdd7116966ed9f7f4f920bfe4f04dbdd16dc4f9136fe91e6d326957d",
+          "rgba_offset": 0,
+          "rgba_size": 25088,
+          "rgba_sha256": "3778412683c973ddf757a9c5f17473a6c171e3918bd26c6ff86c00e50dcfdd99",
+          "face": 0,
+          "source_face_offset": 0,
+          "native_offset": 0
+        }
+      ],
+      "format_reference": "unity/Assets/Official/Combat/Summons/3193.texture.asset",
+      "format": "Existing native Texture2D serialization and complete RGBA32 mip layout"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/sWeapon_22_G_10913_placeholder.texture.asset",
+      "sha256": "7a4c5263472b6d7fd3121cd3bc7a00e1933c93f456ac67bae6b0ac4f5d78f62a",
+      "meta_sha256": "756bcbde99aea67475ed1e4b619016820c8abc9e1afe133b0c6d1629bf807592",
+      "pointer": {
+        "fileID": 2800000,
+        "guid": "530ab472195e5968be05045118c09aff",
+        "type": 2
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_atlas_default.bundle",
+        "bundle_hash": "9742c6f8c2b06d788bec16751c71c337",
+        "path_id": "1056406422584096804",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9742c6f8c2b06d788bec16751c71c337.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2760040,
+        "bundle_sha256": "3a654778cf743f7802ed1e5070b9a5b283077ae3b307b7af5fe73037bf394003"
+      },
+      "object_sha256": "8dc66be27e50bb4ada9cae12cfde772b10fdaa0595e41f2cd1e9fdeece092f05",
+      "cached_output": {
+        "path": "Assets/Textures/b0/b05b2371614d568e1c4e86aa1e7d3230c18ffa117758e3878c78b46dd341b69c.asset",
+        "bytes": 51122,
+        "sha256": "0ecb804096bd96695caa6df6abdf02fc635d0241df3019d7d0fba7b2086ef37a"
+      },
+      "pixels_sha256": "3778412683c973ddf757a9c5f17473a6c171e3918bd26c6ff86c00e50dcfdd99",
+      "mips": [
+        {
+          "level": 0,
+          "width": 128,
+          "height": 49,
+          "astc_offset": 0,
+          "astc_size": 3168,
+          "astc_sha256": "98be1940fdd7116966ed9f7f4f920bfe4f04dbdd16dc4f9136fe91e6d326957d",
+          "rgba_offset": 0,
+          "rgba_size": 25088,
+          "rgba_sha256": "3778412683c973ddf757a9c5f17473a6c171e3918bd26c6ff86c00e50dcfdd99",
+          "face": 0,
+          "source_face_offset": 0,
+          "native_offset": 0
+        }
+      ],
+      "format_reference": "unity/Assets/Official/Combat/Summons/3193.texture.asset",
+      "format": "Existing native Texture2D serialization and complete RGBA32 mip layout"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_middle_model_npc_10417.mat",
+      "sha256": "8f9fedcf0a991cb4b64fd2ffb297293df0edd9c2b1cdbb21220069facb491a4b",
+      "meta_sha256": "8da2cf6739dc40ac86da6002f47a20c459c3bc2ecdf43459fd8a1450b2f5b5a3",
+      "pointer": {
+        "fileID": 2100000,
+        "guid": "87148426d8d75b1eba1746e28cd08142",
+        "type": 2
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_materials.bundle",
+        "bundle_hash": "b684b8bc4e09272393f74a85540b3c4c",
+        "path_id": "-7637109864068191095",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b684b8bc4e09272393f74a85540b3c4c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 16146,
+        "bundle_sha256": "0444b51ad0a000f9369a3652fc429968a44818b9e070f95d69c4c7c54d48ea25"
+      },
+      "object_sha256": "08e0b320f0c8f3e2709f77aeb123dae9ed1f1a51d80c055da5ada42e7912188a",
+      "references": [
+        {
+          "field": "Material/m_Shader",
+          "pointer": {
+            "fileID": 4800000,
+            "guid": "2a099dda29edd4817f21c3925f3a8b99",
+            "type": 3
+          },
+          "source": {
+            "bundle": "defaultpackage_unityshaders.bundle",
+            "bundle_hash": "3b6a3003933ca56077e80f8d2dd1f456",
+            "path_id": "9169776915593584302",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/3b6a3003933ca56077e80f8d2dd1f456.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2934299,
+            "bundle_sha256": "84cbf86ce11fb98716818e563fd01b4c3989e7b5f713a4621af20c7c2603fd2d"
+          }
+        },
+        {
+          "field": "Material/m_SavedProperties/m_TexEnvs/_MainTex/m_Texture",
+          "pointer": {
+            "fileID": 2800000,
+            "guid": "c03554cef9a65a26b2a03b4e4baad800",
+            "type": 2
+          },
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_atlas_default.bundle",
+            "bundle_hash": "9742c6f8c2b06d788bec16751c71c337",
+            "path_id": "-39051425179515299",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9742c6f8c2b06d788bec16751c71c337.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2760040,
+            "bundle_sha256": "3a654778cf743f7802ed1e5070b9a5b283077ae3b307b7af5fe73037bf394003"
+          }
+        }
+      ],
+      "format_reference": "unity/Assets/Official/Partners/UI/DetailActors/AppearanceAssets/Npc/npc_middle_model/Materials/npc_middle_model_map.mat",
+      "format": "Existing complete native Material format 8 and saved-property map format 3"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_middle_model_npc_10903.mat",
+      "sha256": "487a3e09b50711f3345e1a8d24b2ee13330d32f67a077711a582879e58e26e85",
+      "meta_sha256": "f4f004156ef68d2da5c4b9af555096880a3377a5bc16c3e976afc0e10a39bfcb",
+      "pointer": {
+        "fileID": 2100000,
+        "guid": "e8cc48cec0d45212894ffba3e89a6bcf",
+        "type": 2
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_materials.bundle",
+        "bundle_hash": "b684b8bc4e09272393f74a85540b3c4c",
+        "path_id": "-4830633324281968802",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b684b8bc4e09272393f74a85540b3c4c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 16146,
+        "bundle_sha256": "0444b51ad0a000f9369a3652fc429968a44818b9e070f95d69c4c7c54d48ea25"
+      },
+      "object_sha256": "a2eb3c06415d0dea7cbdf26bd698bdafa525ed5dc114198a51339947321b421f",
+      "references": [
+        {
+          "field": "Material/m_Shader",
+          "pointer": {
+            "fileID": 4800000,
+            "guid": "2a099dda29edd4817f21c3925f3a8b99",
+            "type": 3
+          },
+          "source": {
+            "bundle": "defaultpackage_unityshaders.bundle",
+            "bundle_hash": "3b6a3003933ca56077e80f8d2dd1f456",
+            "path_id": "9169776915593584302",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/3b6a3003933ca56077e80f8d2dd1f456.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2934299,
+            "bundle_sha256": "84cbf86ce11fb98716818e563fd01b4c3989e7b5f713a4621af20c7c2603fd2d"
+          }
+        },
+        {
+          "field": "Material/m_SavedProperties/m_TexEnvs/_MainTex/m_Texture",
+          "pointer": {
+            "fileID": 2800000,
+            "guid": "d7b8e2cfe2dd5c7a9be1d12789adfa65",
+            "type": 2
+          },
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_atlas_default.bundle",
+            "bundle_hash": "9742c6f8c2b06d788bec16751c71c337",
+            "path_id": "162753808053252961",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9742c6f8c2b06d788bec16751c71c337.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2760040,
+            "bundle_sha256": "3a654778cf743f7802ed1e5070b9a5b283077ae3b307b7af5fe73037bf394003"
+          }
+        }
+      ],
+      "format_reference": "unity/Assets/Official/Partners/UI/DetailActors/AppearanceAssets/Npc/npc_middle_model/Materials/npc_middle_model_map.mat",
+      "format": "Existing complete native Material format 8 and saved-property map format 3"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_middle_model_npc_10905.mat",
+      "sha256": "4766eeb5fbe860dacc7cb0b75284434efa6838f5c04c51fa2cc5e0c6130eff31",
+      "meta_sha256": "78945665db9c30768cc08f6182c086f3cfc45759d9b04d872cbbe9efe9f38ecd",
+      "pointer": {
+        "fileID": 2100000,
+        "guid": "9ba1eb2f1cd2517e8ac6d9e12dd48792",
+        "type": 2
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_materials.bundle",
+        "bundle_hash": "b684b8bc4e09272393f74a85540b3c4c",
+        "path_id": "3108038674237682407",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b684b8bc4e09272393f74a85540b3c4c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 16146,
+        "bundle_sha256": "0444b51ad0a000f9369a3652fc429968a44818b9e070f95d69c4c7c54d48ea25"
+      },
+      "object_sha256": "f744a1e1cff2844028d25f9b658b2b667569ac126a82050128b153eef679c418",
+      "references": [
+        {
+          "field": "Material/m_Shader",
+          "pointer": {
+            "fileID": 4800000,
+            "guid": "2a099dda29edd4817f21c3925f3a8b99",
+            "type": 3
+          },
+          "source": {
+            "bundle": "defaultpackage_unityshaders.bundle",
+            "bundle_hash": "3b6a3003933ca56077e80f8d2dd1f456",
+            "path_id": "9169776915593584302",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/3b6a3003933ca56077e80f8d2dd1f456.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2934299,
+            "bundle_sha256": "84cbf86ce11fb98716818e563fd01b4c3989e7b5f713a4621af20c7c2603fd2d"
+          }
+        },
+        {
+          "field": "Material/m_SavedProperties/m_TexEnvs/_MainTex/m_Texture",
+          "pointer": {
+            "fileID": 2800000,
+            "guid": "0d9dc7d07ea95e9bbd3e5731dfd17dc9",
+            "type": 2
+          },
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_atlas_default.bundle",
+            "bundle_hash": "9742c6f8c2b06d788bec16751c71c337",
+            "path_id": "7150910545659529635",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9742c6f8c2b06d788bec16751c71c337.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2760040,
+            "bundle_sha256": "3a654778cf743f7802ed1e5070b9a5b283077ae3b307b7af5fe73037bf394003"
+          }
+        }
+      ],
+      "format_reference": "unity/Assets/Official/Partners/UI/DetailActors/AppearanceAssets/Npc/npc_middle_model/Materials/npc_middle_model_map.mat",
+      "format": "Existing complete native Material format 8 and saved-property map format 3"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_middle_model_npc_10910.mat",
+      "sha256": "9db34b060eb990f8b3aadf6a49b3c8ae6c3789f4919eb6e9479617ff1304a69c",
+      "meta_sha256": "e0cc0205e082775937dfc6ed3516d47f16871dfc5ab3af2ea444b73062346a68",
+      "pointer": {
+        "fileID": 2100000,
+        "guid": "d33578b9b5bb5cbe91a019994ca593f8",
+        "type": 2
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_materials.bundle",
+        "bundle_hash": "b684b8bc4e09272393f74a85540b3c4c",
+        "path_id": "8727380015114564163",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b684b8bc4e09272393f74a85540b3c4c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 16146,
+        "bundle_sha256": "0444b51ad0a000f9369a3652fc429968a44818b9e070f95d69c4c7c54d48ea25"
+      },
+      "object_sha256": "fcece167b8b2e83f0242b8d1c13f1f44293732d363af2c68ce55e7db3b2c31a1",
+      "references": [
+        {
+          "field": "Material/m_Shader",
+          "pointer": {
+            "fileID": 4800000,
+            "guid": "2a099dda29edd4817f21c3925f3a8b99",
+            "type": 3
+          },
+          "source": {
+            "bundle": "defaultpackage_unityshaders.bundle",
+            "bundle_hash": "3b6a3003933ca56077e80f8d2dd1f456",
+            "path_id": "9169776915593584302",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/3b6a3003933ca56077e80f8d2dd1f456.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2934299,
+            "bundle_sha256": "84cbf86ce11fb98716818e563fd01b4c3989e7b5f713a4621af20c7c2603fd2d"
+          }
+        },
+        {
+          "field": "Material/m_SavedProperties/m_TexEnvs/_MainTex/m_Texture",
+          "pointer": {
+            "fileID": 2800000,
+            "guid": "49283c9593115198a09df7b4c34779f6",
+            "type": 2
+          },
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_atlas_default.bundle",
+            "bundle_hash": "9742c6f8c2b06d788bec16751c71c337",
+            "path_id": "-1992491634695373675",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9742c6f8c2b06d788bec16751c71c337.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2760040,
+            "bundle_sha256": "3a654778cf743f7802ed1e5070b9a5b283077ae3b307b7af5fe73037bf394003"
+          }
+        }
+      ],
+      "format_reference": "unity/Assets/Official/Partners/UI/DetailActors/AppearanceAssets/Npc/npc_middle_model/Materials/npc_middle_model_map.mat",
+      "format": "Existing complete native Material format 8 and saved-property map format 3"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_middle_model_npc_10911.mat",
+      "sha256": "cad7fda048960f8015e6ead130f84fcec38b5b99904eca2d782dfc32f1771733",
+      "meta_sha256": "e28c0a993c445573898562a64efc4b6799f4c06287aac0cd7b10e97e0fe51a9b",
+      "pointer": {
+        "fileID": 2100000,
+        "guid": "3fa287effecb54f1a18066e99942c227",
+        "type": 2
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_materials.bundle",
+        "bundle_hash": "b684b8bc4e09272393f74a85540b3c4c",
+        "path_id": "7408979947523687489",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b684b8bc4e09272393f74a85540b3c4c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 16146,
+        "bundle_sha256": "0444b51ad0a000f9369a3652fc429968a44818b9e070f95d69c4c7c54d48ea25"
+      },
+      "object_sha256": "9d35cf8e4ce89a0ff90b7dcb4c744246e28f81f5bc38ca5850a04b2f24c688f9",
+      "references": [
+        {
+          "field": "Material/m_Shader",
+          "pointer": {
+            "fileID": 4800000,
+            "guid": "2a099dda29edd4817f21c3925f3a8b99",
+            "type": 3
+          },
+          "source": {
+            "bundle": "defaultpackage_unityshaders.bundle",
+            "bundle_hash": "3b6a3003933ca56077e80f8d2dd1f456",
+            "path_id": "9169776915593584302",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/3b6a3003933ca56077e80f8d2dd1f456.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2934299,
+            "bundle_sha256": "84cbf86ce11fb98716818e563fd01b4c3989e7b5f713a4621af20c7c2603fd2d"
+          }
+        },
+        {
+          "field": "Material/m_SavedProperties/m_TexEnvs/_MainTex/m_Texture",
+          "pointer": {
+            "fileID": 2800000,
+            "guid": "073b1adfa6a15c3e973250487abb80a2",
+            "type": 2
+          },
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_atlas_default.bundle",
+            "bundle_hash": "9742c6f8c2b06d788bec16751c71c337",
+            "path_id": "1704199427891726908",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9742c6f8c2b06d788bec16751c71c337.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2760040,
+            "bundle_sha256": "3a654778cf743f7802ed1e5070b9a5b283077ae3b307b7af5fe73037bf394003"
+          }
+        }
+      ],
+      "format_reference": "unity/Assets/Official/Partners/UI/DetailActors/AppearanceAssets/Npc/npc_middle_model/Materials/npc_middle_model_map.mat",
+      "format": "Existing complete native Material format 8 and saved-property map format 3"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_middle_model_npc_10912.mat",
+      "sha256": "8211c48f7b22ff052cfe806744a6f4a14396c5b923d2e45714dfe7ceeb5a52d0",
+      "meta_sha256": "eb164ad841762c8db6d461ac5e09d0db0d7ffc9f43806be40903b35381d42289",
+      "pointer": {
+        "fileID": 2100000,
+        "guid": "62d208af39f15bdeac91835c6c2aae30",
+        "type": 2
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_materials.bundle",
+        "bundle_hash": "b684b8bc4e09272393f74a85540b3c4c",
+        "path_id": "-222345638020534223",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b684b8bc4e09272393f74a85540b3c4c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 16146,
+        "bundle_sha256": "0444b51ad0a000f9369a3652fc429968a44818b9e070f95d69c4c7c54d48ea25"
+      },
+      "object_sha256": "df353a73fbb2b9dea0f8f8061488cf3ac8316f8d5a8c3738c9d4ea26f87610e6",
+      "references": [
+        {
+          "field": "Material/m_Shader",
+          "pointer": {
+            "fileID": 4800000,
+            "guid": "2a099dda29edd4817f21c3925f3a8b99",
+            "type": 3
+          },
+          "source": {
+            "bundle": "defaultpackage_unityshaders.bundle",
+            "bundle_hash": "3b6a3003933ca56077e80f8d2dd1f456",
+            "path_id": "9169776915593584302",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/3b6a3003933ca56077e80f8d2dd1f456.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2934299,
+            "bundle_sha256": "84cbf86ce11fb98716818e563fd01b4c3989e7b5f713a4621af20c7c2603fd2d"
+          }
+        },
+        {
+          "field": "Material/m_SavedProperties/m_TexEnvs/_MainTex/m_Texture",
+          "pointer": {
+            "fileID": 2800000,
+            "guid": "a454419e38605b6c9549c3f6a132c1bf",
+            "type": 2
+          },
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_atlas_default.bundle",
+            "bundle_hash": "9742c6f8c2b06d788bec16751c71c337",
+            "path_id": "-8439465376016045662",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9742c6f8c2b06d788bec16751c71c337.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2760040,
+            "bundle_sha256": "3a654778cf743f7802ed1e5070b9a5b283077ae3b307b7af5fe73037bf394003"
+          }
+        }
+      ],
+      "format_reference": "unity/Assets/Official/Partners/UI/DetailActors/AppearanceAssets/Npc/npc_middle_model/Materials/npc_middle_model_map.mat",
+      "format": "Existing complete native Material format 8 and saved-property map format 3"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_middle_model_npc_10913.mat",
+      "sha256": "1305c408d60c071bd874691b0086990ffe9ec734fcaa03a4197931f2e82e9a26",
+      "meta_sha256": "9965bd31e54dc5850f296d25d92d49a469b6fdddb7b5510482331a685dbedf6a",
+      "pointer": {
+        "fileID": 2100000,
+        "guid": "752340c5a98c5a6b908bfbc495a65f96",
+        "type": 2
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_materials.bundle",
+        "bundle_hash": "b684b8bc4e09272393f74a85540b3c4c",
+        "path_id": "-5861814874398638963",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b684b8bc4e09272393f74a85540b3c4c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 16146,
+        "bundle_sha256": "0444b51ad0a000f9369a3652fc429968a44818b9e070f95d69c4c7c54d48ea25"
+      },
+      "object_sha256": "cfd998d5a878860383965a6e26a36b3190fcb254d58a9082cc638cc897081db2",
+      "references": [
+        {
+          "field": "Material/m_Shader",
+          "pointer": {
+            "fileID": 4800000,
+            "guid": "2a099dda29edd4817f21c3925f3a8b99",
+            "type": 3
+          },
+          "source": {
+            "bundle": "defaultpackage_unityshaders.bundle",
+            "bundle_hash": "3b6a3003933ca56077e80f8d2dd1f456",
+            "path_id": "9169776915593584302",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/3b6a3003933ca56077e80f8d2dd1f456.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2934299,
+            "bundle_sha256": "84cbf86ce11fb98716818e563fd01b4c3989e7b5f713a4621af20c7c2603fd2d"
+          }
+        },
+        {
+          "field": "Material/m_SavedProperties/m_TexEnvs/_MainTex/m_Texture",
+          "pointer": {
+            "fileID": 2800000,
+            "guid": "f6c04ef64d7655cf96be1161af58f4a4",
+            "type": 2
+          },
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_atlas_default.bundle",
+            "bundle_hash": "9742c6f8c2b06d788bec16751c71c337",
+            "path_id": "-7573505151546210111",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9742c6f8c2b06d788bec16751c71c337.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2760040,
+            "bundle_sha256": "3a654778cf743f7802ed1e5070b9a5b283077ae3b307b7af5fe73037bf394003"
+          }
+        }
+      ],
+      "format_reference": "unity/Assets/Official/Partners/UI/DetailActors/AppearanceAssets/Npc/npc_middle_model/Materials/npc_middle_model_map.mat",
+      "format": "Existing complete native Material format 8 and saved-property map format 3"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_middle_model_pWeapon_100_10417.mat",
+      "sha256": "e539e5827f9604ef16433a3f517d3d44255c384bc8de98bb3fb8c1b861af87e4",
+      "meta_sha256": "517beebf90a2cda8e868b03e2d086d8fd831c73d51885dc9ebabc08bf21abc92",
+      "pointer": {
+        "fileID": 2100000,
+        "guid": "b618c181c5e35b8a8fc431d9229b7759",
+        "type": 2
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_materials.bundle",
+        "bundle_hash": "b684b8bc4e09272393f74a85540b3c4c",
+        "path_id": "-3241807293496876024",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b684b8bc4e09272393f74a85540b3c4c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 16146,
+        "bundle_sha256": "0444b51ad0a000f9369a3652fc429968a44818b9e070f95d69c4c7c54d48ea25"
+      },
+      "object_sha256": "b58f2a8bb25d28c8c738963b33414d4771c8ed9034f7ad8befe79f07d1e67414",
+      "references": [
+        {
+          "field": "Material/m_Shader",
+          "pointer": {
+            "fileID": 4800000,
+            "guid": "2a099dda29edd4817f21c3925f3a8b99",
+            "type": 3
+          },
+          "source": {
+            "bundle": "defaultpackage_unityshaders.bundle",
+            "bundle_hash": "3b6a3003933ca56077e80f8d2dd1f456",
+            "path_id": "9169776915593584302",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/3b6a3003933ca56077e80f8d2dd1f456.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2934299,
+            "bundle_sha256": "84cbf86ce11fb98716818e563fd01b4c3989e7b5f713a4621af20c7c2603fd2d"
+          }
+        },
+        {
+          "field": "Material/m_SavedProperties/m_TexEnvs/_MainTex/m_Texture",
+          "pointer": {
+            "fileID": 2800000,
+            "guid": "4792261c5f1a51c2a661bf68d705d5cd",
+            "type": 2
+          },
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_atlas_default.bundle",
+            "bundle_hash": "9742c6f8c2b06d788bec16751c71c337",
+            "path_id": "7043498648159209856",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9742c6f8c2b06d788bec16751c71c337.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2760040,
+            "bundle_sha256": "3a654778cf743f7802ed1e5070b9a5b283077ae3b307b7af5fe73037bf394003"
+          }
+        }
+      ],
+      "format_reference": "unity/Assets/Official/Partners/UI/DetailActors/AppearanceAssets/Npc/npc_middle_model/Materials/npc_middle_model_map.mat",
+      "format": "Existing complete native Material format 8 and saved-property map format 3"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_middle_model_pWeapon_200_10903.mat",
+      "sha256": "c95cb4f5e68629836a700679ba5c7480fae79791726c63c5d4a0722f6cab379a",
+      "meta_sha256": "8b9bd3e05c378a67def0a4bba737c7a901418892124916cd954c88a7a8717880",
+      "pointer": {
+        "fileID": 2100000,
+        "guid": "42b3b50618325be09539f17fc21428a4",
+        "type": 2
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_materials.bundle",
+        "bundle_hash": "b684b8bc4e09272393f74a85540b3c4c",
+        "path_id": "-5331078321291601583",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b684b8bc4e09272393f74a85540b3c4c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 16146,
+        "bundle_sha256": "0444b51ad0a000f9369a3652fc429968a44818b9e070f95d69c4c7c54d48ea25"
+      },
+      "object_sha256": "a85112f9f5404c3bb27239e37eb8276744c3c2a31068e66e95aa30d5bc2cdd1a",
+      "references": [
+        {
+          "field": "Material/m_Shader",
+          "pointer": {
+            "fileID": 4800000,
+            "guid": "2a099dda29edd4817f21c3925f3a8b99",
+            "type": 3
+          },
+          "source": {
+            "bundle": "defaultpackage_unityshaders.bundle",
+            "bundle_hash": "3b6a3003933ca56077e80f8d2dd1f456",
+            "path_id": "9169776915593584302",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/3b6a3003933ca56077e80f8d2dd1f456.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2934299,
+            "bundle_sha256": "84cbf86ce11fb98716818e563fd01b4c3989e7b5f713a4621af20c7c2603fd2d"
+          }
+        },
+        {
+          "field": "Material/m_SavedProperties/m_TexEnvs/_MainTex/m_Texture",
+          "pointer": {
+            "fileID": 2800000,
+            "guid": "cbb0cf823b585028aa365d643687c1ed",
+            "type": 2
+          },
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_atlas_default.bundle",
+            "bundle_hash": "9742c6f8c2b06d788bec16751c71c337",
+            "path_id": "-2398980360074195481",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9742c6f8c2b06d788bec16751c71c337.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2760040,
+            "bundle_sha256": "3a654778cf743f7802ed1e5070b9a5b283077ae3b307b7af5fe73037bf394003"
+          }
+        }
+      ],
+      "format_reference": "unity/Assets/Official/Partners/UI/DetailActors/AppearanceAssets/Npc/npc_middle_model/Materials/npc_middle_model_map.mat",
+      "format": "Existing complete native Material format 8 and saved-property map format 3"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_middle_model_pWeapon_200_10905.mat",
+      "sha256": "73258d982ef8773c75ec91dcf26bd35a80baaf716afee93b3b7f34b3e99502d8",
+      "meta_sha256": "869e6bc7834a063f916c2e5eff878fd08a34322aeb63ee63deecf2ad1f9f762b",
+      "pointer": {
+        "fileID": 2100000,
+        "guid": "72a40a4291da5dcb847a917967f0b37c",
+        "type": 2
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_materials.bundle",
+        "bundle_hash": "b684b8bc4e09272393f74a85540b3c4c",
+        "path_id": "-1784195727127482374",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b684b8bc4e09272393f74a85540b3c4c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 16146,
+        "bundle_sha256": "0444b51ad0a000f9369a3652fc429968a44818b9e070f95d69c4c7c54d48ea25"
+      },
+      "object_sha256": "b4d3e84d3a3268e0d8e9c74d4a8a02f7044ea0ce7392402c01fdabe3a653ef0d",
+      "references": [
+        {
+          "field": "Material/m_Shader",
+          "pointer": {
+            "fileID": 4800000,
+            "guid": "2a099dda29edd4817f21c3925f3a8b99",
+            "type": 3
+          },
+          "source": {
+            "bundle": "defaultpackage_unityshaders.bundle",
+            "bundle_hash": "3b6a3003933ca56077e80f8d2dd1f456",
+            "path_id": "9169776915593584302",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/3b6a3003933ca56077e80f8d2dd1f456.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2934299,
+            "bundle_sha256": "84cbf86ce11fb98716818e563fd01b4c3989e7b5f713a4621af20c7c2603fd2d"
+          }
+        },
+        {
+          "field": "Material/m_SavedProperties/m_TexEnvs/_MainTex/m_Texture",
+          "pointer": {
+            "fileID": 2800000,
+            "guid": "bd75ebac5f495a57a5c71f4f9f16a15c",
+            "type": 2
+          },
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_atlas_default.bundle",
+            "bundle_hash": "9742c6f8c2b06d788bec16751c71c337",
+            "path_id": "8214224650440425276",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9742c6f8c2b06d788bec16751c71c337.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2760040,
+            "bundle_sha256": "3a654778cf743f7802ed1e5070b9a5b283077ae3b307b7af5fe73037bf394003"
+          }
+        }
+      ],
+      "format_reference": "unity/Assets/Official/Partners/UI/DetailActors/AppearanceAssets/Npc/npc_middle_model/Materials/npc_middle_model_map.mat",
+      "format": "Existing complete native Material format 8 and saved-property map format 3"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_middle_model_pWeapon_200_10913.mat",
+      "sha256": "5eb2567847d2d5b84d99fed52377b64256735b096409a14b5610ad2abd1867e4",
+      "meta_sha256": "a7e239eb034b639b29d986b28816987b1d1c3f74310f8bad71159475a884d8c0",
+      "pointer": {
+        "fileID": 2100000,
+        "guid": "16b207f37c535ecbba5919333a2ae810",
+        "type": 2
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_materials.bundle",
+        "bundle_hash": "b684b8bc4e09272393f74a85540b3c4c",
+        "path_id": "-4863881971825011249",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b684b8bc4e09272393f74a85540b3c4c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 16146,
+        "bundle_sha256": "0444b51ad0a000f9369a3652fc429968a44818b9e070f95d69c4c7c54d48ea25"
+      },
+      "object_sha256": "0f2148e771693624336c27dc5751473523c3486629c1275ea52de807477cd030",
+      "references": [
+        {
+          "field": "Material/m_Shader",
+          "pointer": {
+            "fileID": 4800000,
+            "guid": "2a099dda29edd4817f21c3925f3a8b99",
+            "type": 3
+          },
+          "source": {
+            "bundle": "defaultpackage_unityshaders.bundle",
+            "bundle_hash": "3b6a3003933ca56077e80f8d2dd1f456",
+            "path_id": "9169776915593584302",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/3b6a3003933ca56077e80f8d2dd1f456.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2934299,
+            "bundle_sha256": "84cbf86ce11fb98716818e563fd01b4c3989e7b5f713a4621af20c7c2603fd2d"
+          }
+        },
+        {
+          "field": "Material/m_SavedProperties/m_TexEnvs/_MainTex/m_Texture",
+          "pointer": {
+            "fileID": 2800000,
+            "guid": "dc97b3d22bb75bdebbcba1e6e0f0b406",
+            "type": 2
+          },
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_atlas_default.bundle",
+            "bundle_hash": "9742c6f8c2b06d788bec16751c71c337",
+            "path_id": "6678744971580933898",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9742c6f8c2b06d788bec16751c71c337.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2760040,
+            "bundle_sha256": "3a654778cf743f7802ed1e5070b9a5b283077ae3b307b7af5fe73037bf394003"
+          }
+        }
+      ],
+      "format_reference": "unity/Assets/Official/Partners/UI/DetailActors/AppearanceAssets/Npc/npc_middle_model/Materials/npc_middle_model_map.mat",
+      "format": "Existing complete native Material format 8 and saved-property map format 3"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_middle_model_sWeapon_11_G_10417.mat",
+      "sha256": "75352e6a351e84c36f8dbcdb11c0546e2c9af4e20334e935b4ab5241616041a6",
+      "meta_sha256": "98f7072195481379f23708926b546c2ffc15c45b06856f99bdcf51a1b9c258de",
+      "pointer": {
+        "fileID": 2100000,
+        "guid": "5690304232d55002973aaedf29f2a2c9",
+        "type": 2
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_materials.bundle",
+        "bundle_hash": "b684b8bc4e09272393f74a85540b3c4c",
+        "path_id": "2300289987838987173",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b684b8bc4e09272393f74a85540b3c4c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 16146,
+        "bundle_sha256": "0444b51ad0a000f9369a3652fc429968a44818b9e070f95d69c4c7c54d48ea25"
+      },
+      "object_sha256": "6042e57c52aaf309cbb42ac1d9a5c904b0e5ebd518f49d9b1e8b4fd7af8428c3",
+      "references": [
+        {
+          "field": "Material/m_Shader",
+          "pointer": {
+            "fileID": 4800000,
+            "guid": "2a099dda29edd4817f21c3925f3a8b99",
+            "type": 3
+          },
+          "source": {
+            "bundle": "defaultpackage_unityshaders.bundle",
+            "bundle_hash": "3b6a3003933ca56077e80f8d2dd1f456",
+            "path_id": "9169776915593584302",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/3b6a3003933ca56077e80f8d2dd1f456.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2934299,
+            "bundle_sha256": "84cbf86ce11fb98716818e563fd01b4c3989e7b5f713a4621af20c7c2603fd2d"
+          }
+        },
+        {
+          "field": "Material/m_SavedProperties/m_TexEnvs/_MainTex/m_Texture",
+          "pointer": {
+            "fileID": 2800000,
+            "guid": "2a55446320615be99f89b4d937ba5790",
+            "type": 2
+          },
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_atlas_default.bundle",
+            "bundle_hash": "9742c6f8c2b06d788bec16751c71c337",
+            "path_id": "1746947164889377815",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9742c6f8c2b06d788bec16751c71c337.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2760040,
+            "bundle_sha256": "3a654778cf743f7802ed1e5070b9a5b283077ae3b307b7af5fe73037bf394003"
+          }
+        }
+      ],
+      "format_reference": "unity/Assets/Official/Partners/UI/DetailActors/AppearanceAssets/Npc/npc_middle_model/Materials/npc_middle_model_map.mat",
+      "format": "Existing complete native Material format 8 and saved-property map format 3"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_middle_model_sWeapon_21_G_10905.mat",
+      "sha256": "55171b410bd87306c62f4a24dd86ec3f363d234e148b7e7cb6424a03943fda36",
+      "meta_sha256": "4873422acc9475de4eb0c327815b1a6886af7534affef34077db10064a2bd089",
+      "pointer": {
+        "fileID": 2100000,
+        "guid": "248141f1027452fb962e7a5f3e0da260",
+        "type": 2
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_materials.bundle",
+        "bundle_hash": "b684b8bc4e09272393f74a85540b3c4c",
+        "path_id": "-687494874570475040",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b684b8bc4e09272393f74a85540b3c4c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 16146,
+        "bundle_sha256": "0444b51ad0a000f9369a3652fc429968a44818b9e070f95d69c4c7c54d48ea25"
+      },
+      "object_sha256": "0ac01e20632f24d6cc8240b0ecb9e0cd0dbb36a17f99717e4ab9c6f3249f97f8",
+      "references": [
+        {
+          "field": "Material/m_Shader",
+          "pointer": {
+            "fileID": 4800000,
+            "guid": "2a099dda29edd4817f21c3925f3a8b99",
+            "type": 3
+          },
+          "source": {
+            "bundle": "defaultpackage_unityshaders.bundle",
+            "bundle_hash": "3b6a3003933ca56077e80f8d2dd1f456",
+            "path_id": "9169776915593584302",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/3b6a3003933ca56077e80f8d2dd1f456.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2934299,
+            "bundle_sha256": "84cbf86ce11fb98716818e563fd01b4c3989e7b5f713a4621af20c7c2603fd2d"
+          }
+        },
+        {
+          "field": "Material/m_SavedProperties/m_TexEnvs/_MainTex/m_Texture",
+          "pointer": {
+            "fileID": 2800000,
+            "guid": "2c4a014a49a855d882b149b68103df74",
+            "type": 2
+          },
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_atlas_default.bundle",
+            "bundle_hash": "9742c6f8c2b06d788bec16751c71c337",
+            "path_id": "4644815523278242026",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9742c6f8c2b06d788bec16751c71c337.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2760040,
+            "bundle_sha256": "3a654778cf743f7802ed1e5070b9a5b283077ae3b307b7af5fe73037bf394003"
+          }
+        }
+      ],
+      "format_reference": "unity/Assets/Official/Partners/UI/DetailActors/AppearanceAssets/Npc/npc_middle_model/Materials/npc_middle_model_map.mat",
+      "format": "Existing complete native Material format 8 and saved-property map format 3"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_middle_model_sWeapon_22_G_10903.mat",
+      "sha256": "dcd96ff0a3154de45daf319939bfbae1299eddb93002a03a16901accbd05e580",
+      "meta_sha256": "bc652096616b526409910e58a1d878e0e527fcd043c6f5ac48cc4f6bef577c5d",
+      "pointer": {
+        "fileID": 2100000,
+        "guid": "cf7a0386080d5b7e95a0e8090b1a421a",
+        "type": 2
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_materials.bundle",
+        "bundle_hash": "b684b8bc4e09272393f74a85540b3c4c",
+        "path_id": "-3342384228423860770",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b684b8bc4e09272393f74a85540b3c4c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 16146,
+        "bundle_sha256": "0444b51ad0a000f9369a3652fc429968a44818b9e070f95d69c4c7c54d48ea25"
+      },
+      "object_sha256": "474f5e660f30e83d03123b8380916e51edce2f4e82b0eee66b97970846853978",
+      "references": [
+        {
+          "field": "Material/m_Shader",
+          "pointer": {
+            "fileID": 4800000,
+            "guid": "2a099dda29edd4817f21c3925f3a8b99",
+            "type": 3
+          },
+          "source": {
+            "bundle": "defaultpackage_unityshaders.bundle",
+            "bundle_hash": "3b6a3003933ca56077e80f8d2dd1f456",
+            "path_id": "9169776915593584302",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/3b6a3003933ca56077e80f8d2dd1f456.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2934299,
+            "bundle_sha256": "84cbf86ce11fb98716818e563fd01b4c3989e7b5f713a4621af20c7c2603fd2d"
+          }
+        },
+        {
+          "field": "Material/m_SavedProperties/m_TexEnvs/_MainTex/m_Texture",
+          "pointer": {
+            "fileID": 2800000,
+            "guid": "ad3c230eb5775822aabcd5cb17fc15b3",
+            "type": 2
+          },
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_atlas_default.bundle",
+            "bundle_hash": "9742c6f8c2b06d788bec16751c71c337",
+            "path_id": "1737242531194961639",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9742c6f8c2b06d788bec16751c71c337.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2760040,
+            "bundle_sha256": "3a654778cf743f7802ed1e5070b9a5b283077ae3b307b7af5fe73037bf394003"
+          }
+        }
+      ],
+      "format_reference": "unity/Assets/Official/Partners/UI/DetailActors/AppearanceAssets/Npc/npc_middle_model/Materials/npc_middle_model_map.mat",
+      "format": "Existing complete native Material format 8 and saved-property map format 3"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_middle_model_sWeapon_22_G_10913.mat",
+      "sha256": "43add5a4ed89f9c8f7226f166f8e4c71e1f530bdc9595302bcaab5fe2cbb8cd0",
+      "meta_sha256": "280f4697091fe3b27fbfaeea7deeaeb5ed112166835b88bd94a5cde41ab98100",
+      "pointer": {
+        "fileID": 2100000,
+        "guid": "86d0a87e62565684bbf61b7c34091d04",
+        "type": 2
+      },
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_materials.bundle",
+        "bundle_hash": "b684b8bc4e09272393f74a85540b3c4c",
+        "path_id": "-1240830957484517840",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b684b8bc4e09272393f74a85540b3c4c.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 16146,
+        "bundle_sha256": "0444b51ad0a000f9369a3652fc429968a44818b9e070f95d69c4c7c54d48ea25"
+      },
+      "object_sha256": "5bf38211887015485e4128b9b7a4b06a6bb553ac682dc0ca4fab90d3b298a8e8",
+      "references": [
+        {
+          "field": "Material/m_Shader",
+          "pointer": {
+            "fileID": 4800000,
+            "guid": "2a099dda29edd4817f21c3925f3a8b99",
+            "type": 3
+          },
+          "source": {
+            "bundle": "defaultpackage_unityshaders.bundle",
+            "bundle_hash": "3b6a3003933ca56077e80f8d2dd1f456",
+            "path_id": "9169776915593584302",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/3b6a3003933ca56077e80f8d2dd1f456.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2934299,
+            "bundle_sha256": "84cbf86ce11fb98716818e563fd01b4c3989e7b5f713a4621af20c7c2603fd2d"
+          }
+        },
+        {
+          "field": "Material/m_SavedProperties/m_TexEnvs/_MainTex/m_Texture",
+          "pointer": {
+            "fileID": 2800000,
+            "guid": "530ab472195e5968be05045118c09aff",
+            "type": 2
+          },
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_npc_npc_middle_model_atlas_default.bundle",
+            "bundle_hash": "9742c6f8c2b06d788bec16751c71c337",
+            "path_id": "1056406422584096804",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9742c6f8c2b06d788bec16751c71c337.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 2760040,
+            "bundle_sha256": "3a654778cf743f7802ed1e5070b9a5b283077ae3b307b7af5fe73037bf394003"
+          }
+        }
+      ],
+      "format_reference": "unity/Assets/Official/Partners/UI/DetailActors/AppearanceAssets/Npc/npc_middle_model/Materials/npc_middle_model_map.mat",
+      "format": "Existing complete native Material format 8 and saved-property map format 3"
+    }
+  ],
+  "metadata": [
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_10417_placeholder.texture.asset.meta",
+      "sha256": "7cfa9caebaeeabe14960da0249a529c08d6a2f5adeb0d80b3bd9581745b43b9c"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_10903_placeholder.texture.asset.meta",
+      "sha256": "663d2dfeea8d6a1a4869481a921a5446700e2196da2fc84400dfbea084eadab7"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_10905_placeholder.texture.asset.meta",
+      "sha256": "5397b273d24a76f1d3d660c9c4f3f43ba4a09be0024dd16092c88632fa63f03f"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_10910_placeholder.texture.asset.meta",
+      "sha256": "07b993145c4be65d47f79321354879222d9798fb07fcd05586469b5cbccb8677"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_10911_placeholder.texture.asset.meta",
+      "sha256": "06023b205101943bacdc32fc0e87eeaf27a10636e78dae795e69d0a753ecf687"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_10912_placeholder.texture.asset.meta",
+      "sha256": "aa60eecfd0da419d843038811e847fd66e732848fa9f984656694f70569d6451"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_10913_placeholder.texture.asset.meta",
+      "sha256": "c0c7de737dcafa7d6bbf3bc08c41e794655c18112e206696d5cdc8e346090a7c"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/pWeapon_100_10417_placeholder.texture.asset.meta",
+      "sha256": "49e97ab54fe8c0468212e3e21f5ca9392c4e1bab54c5a54aaf66b8c91e9f1d6f"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/pWeapon_200_10903_placeholder.texture.asset.meta",
+      "sha256": "0908936ff67dc517d59fa13560fc44a67f20ba2977296439d4e48bdc69e36098"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/pWeapon_200_10905_placeholder.texture.asset.meta",
+      "sha256": "b3249355ba42f615e1980e4dab40468c34496ca0e83799d2849d0a86627125a5"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/pWeapon_200_10913_placeholder.texture.asset.meta",
+      "sha256": "b0df9b154cbb98c9c44bcfe1bb35be50160414c6fb1b08832e139cb5b39c84d6"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/sWeapon_11_G_10417_placeholder.texture.asset.meta",
+      "sha256": "8d11d09222b7b4e8e2636794e613dfec0441a74ac3e00d918cdb75501f8aef1f"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/sWeapon_21_G_10905_placeholder.texture.asset.meta",
+      "sha256": "7afa0a6814b95e61cc20169040e747da5f091b447e5b3eba5463d84a9cb5ca73"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/sWeapon_22_G_10903_placeholder.texture.asset.meta",
+      "sha256": "c91de94076fe91807492991ab05bb848a3852b0f05bf2d44cb60af2486718b29"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/sWeapon_22_G_10913_placeholder.texture.asset.meta",
+      "sha256": "756bcbde99aea67475ed1e4b619016820c8abc9e1afe133b0c6d1629bf807592"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_middle_model_npc_10417.mat.meta",
+      "sha256": "8da2cf6739dc40ac86da6002f47a20c459c3bc2ecdf43459fd8a1450b2f5b5a3"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_middle_model_npc_10903.mat.meta",
+      "sha256": "f4f004156ef68d2da5c4b9af555096880a3377a5bc16c3e976afc0e10a39bfcb"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_middle_model_npc_10905.mat.meta",
+      "sha256": "78945665db9c30768cc08f6182c086f3cfc45759d9b04d872cbbe9efe9f38ecd"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_middle_model_npc_10910.mat.meta",
+      "sha256": "e0cc0205e082775937dfc6ed3516d47f16871dfc5ab3af2ea444b73062346a68"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_middle_model_npc_10911.mat.meta",
+      "sha256": "e28c0a993c445573898562a64efc4b6799f4c06287aac0cd7b10e97e0fe51a9b"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_middle_model_npc_10912.mat.meta",
+      "sha256": "eb164ad841762c8db6d461ac5e09d0db0d7ffc9f43806be40903b35381d42289"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_middle_model_npc_10913.mat.meta",
+      "sha256": "9965bd31e54dc5850f296d25d92d49a469b6fdddb7b5510482331a685dbedf6a"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_middle_model_pWeapon_100_10417.mat.meta",
+      "sha256": "517beebf90a2cda8e868b03e2d086d8fd831c73d51885dc9ebabc08bf21abc92"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_middle_model_pWeapon_200_10903.mat.meta",
+      "sha256": "8b9bd3e05c378a67def0a4bba737c7a901418892124916cd954c88a7a8717880"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_middle_model_pWeapon_200_10905.mat.meta",
+      "sha256": "869e6bc7834a063f916c2e5eff878fd08a34322aeb63ee63deecf2ad1f9f762b"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_middle_model_pWeapon_200_10913.mat.meta",
+      "sha256": "a7e239eb034b639b29d986b28816987b1d1c3f74310f8bad71159475a884d8c0"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_middle_model_sWeapon_11_G_10417.mat.meta",
+      "sha256": "98f7072195481379f23708926b546c2ffc15c45b06856f99bdcf51a1b9c258de"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_middle_model_sWeapon_21_G_10905.mat.meta",
+      "sha256": "4873422acc9475de4eb0c327815b1a6886af7534affef34077db10064a2bd089"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_middle_model_sWeapon_22_G_10903.mat.meta",
+      "sha256": "bc652096616b526409910e58a1d878e0e527fcd043c6f5ac48cc4f6bef577c5d"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent/npc_middle_model_sWeapon_22_G_10913.mat.meta",
+      "sha256": "280f4697091fe3b27fbfaeea7deeaeb5ed112166835b88bd94a5cde41ab98100"
+    },
+    {
+      "path": "unity/Assets/Official/Partners/UI/DetailActors/RequiredCurrent.meta",
+      "sha256": "4c293a3ee9d67eeda54c27e8601041f7751ed8e017c02b9571a130e4a54f8438"
+    }
+  ],
+  "operation": "Add only missing current Material/Texture2D references used by already installed detail skeleton packet pages and its native atlas. Reuse cached current official texture conversions with complete mip/hash checks and current installed shader programs. Preserve the established Texture2D/Material serialized layouts; compare every projected material field and PPtr. No unused actor, skin, animation, atlas-page or runtime texture conversion. Existing binding updates are recorded separately; unchanged native formats require no runtime verification."
+}

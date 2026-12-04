@@ -27,6 +27,8 @@
 
 详情模型的[骨骼与图集绑定](../../../assets/reference/current-partner-detail-wrappers-source-manifest.json)按当前原生混合时长、拆分动画配置、实际图集页及有序材质引用维护，保留既有绑定格式、资源 GUID 和查询别名。动画与图集页限定为已有载荷实际使用的范围；所引用的图片、材质和载荷分别维护来源。
 
+新版图集分离出的[必要纹理与材质](../../../assets/reference/current-partner-detail-required-dependencies-source-manifest.json)沿原生资源格式补齐，并对[对应骨骼和图集重绑](../../../assets/reference/current-partner-detail-required-bindings-source-manifest.json)。共享纹理通过既有规范资源引用，保留其他消费者的文件与绑定。
+
 ## 好感送礼与加成
 
 - 送礼经验使用礼物基础经验与伙伴偏好倍率，默认倍率为 1。超过全局最高好感时，经原确认后保留溢出经验。

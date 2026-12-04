@@ -28,21 +28,23 @@ class RequiredDependency(Exception):
     pass
 
 
-def refresh(work):
+def refresh(work, *, selection=None, dependency_receipt=None, destination=RECEIPT):
     work = work.resolve()
     assert work.is_relative_to((ROOT / 'output/validation').resolve())
-    assert not (ROOT / RECEIPT).exists()
+    assert (ROOT / destination).resolve().is_relative_to((ROOT / 'assets/reference').resolve())
+    assert not (ROOT / destination).exists()
     work.mkdir(parents=True, exist_ok=True)
     dirty = set(subprocess.check_output(['git', 'diff', 'HEAD', '--name-only', '-z']).decode().split('\0'))
     inputs, outputs, sources, pending, payloads = {}, [], {}, [], {}
 
     def read(path):
-        assert path not in dirty, ('Concurrent detail binding edit', path)
+        assert path == Path(__file__).relative_to(ROOT).as_posix() or path not in dirty, ('Concurrent detail binding edit', path)
         raw = (ROOT / path).read_bytes()
         inputs[path] = sha(raw)
         return raw
 
     history = json.loads(read(HISTORY))
+    selected = set(json.loads(read(selection))) if selection else None
     packet_proofs = {}
     for name in PROOFS:
         suffix = name + '-packets' if name != 'format-changes' else name
@@ -61,6 +63,13 @@ def refresh(work):
         assert value not in guid_index, value
         guid_index[value] = meta.with_suffix('').relative_to(ROOT).as_posix()
     isolated = history['isolated_serialization_guids']
+    sharing = json.loads(read('assets/reference/shared-textures-source-manifest.json'))
+    aliases = {r['source']['guid']: r['canonical'] for r in sharing['textures']}
+    for row in aliases.values():
+        meta = ROOT / (row['path'] + '.meta')
+        if meta.is_file():
+            assert re.search(rb'(?m)^guid: ([a-f0-9]{32})', meta.read_bytes())[1].decode() == row['guid']
+            guid_index[row['guid']] = row['path']
 
     def local(pointer):
         result = dict(pointer)
@@ -74,10 +83,21 @@ def refresh(work):
             continue
         original = row['source']
         identity = original['bundle'], original['path_id']
-        pointer = dict(fileID=2100000 if row['type'] == 'Material' else 2800000,
-            guid=isolated.get(row['guid'], row['guid']), type=2)
+        target_guid = isolated.get(row['guid'], row['guid'])
+        target_guid = aliases.get(target_guid, {}).get('guid', target_guid)
+        pointer = dict(fileID=2100000 if row['type'] == 'Material' else 2800000, guid=target_guid, type=2)
         assert identity not in object_bindings or object_bindings[identity] == pointer
         object_bindings[identity] = pointer
+    if dependency_receipt:
+        extra = json.loads(read(dependency_receipt))
+        assert extra['manifest'] == '911_156995'
+        for row in extra['outputs']:
+            assert sha(read(row['path'])) == row['sha256']
+            assert sha(read(row['path'] + '.meta')) == row['meta_sha256']
+            origin, reference = row['source'], row['pointer']
+            assert re.search(rb'(?m)^guid: ([a-f0-9]{32})', (ROOT / (row['path'] + '.meta')).read_bytes())[1].decode() == reference['guid']
+            object_bindings[(origin['bundle'], origin['path_id'])] = reference
+            guid_index[reference['guid']] = row['path']
 
     source, schemas = OfficialSource(), CurrentSchemas()
     with CurrentNativeApk(source.prepared_path / 'native-conversion', source.version) as apk:
@@ -204,6 +224,8 @@ def refresh(work):
             print('Prepared detail bindings:', actor['npcId'], flush=True)
 
         for actor in history['actor_data']['actors']:
+            if selected is not None and actor['source'] not in selected:
+                continue
             try:
                 actor_bindings(actor)
             except RequiredDependency as error:
@@ -242,11 +264,15 @@ def refresh(work):
     for row in changed:
         assert sha((ROOT / row['path']).read_bytes()) == row['previous_sha256']
         (ROOT / row['path']).write_bytes(payloads[row['path']])
-    (ROOT / RECEIPT).write_bytes(encode(result))
+    (ROOT / destination).write_bytes(encode(result))
     print('Current detail bindings:', len(outputs), 'changed:', len(changed), 'required dependencies:', len(pending), flush=True)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--work', type=Path, required=True)
-    refresh(parser.parse_args().work)
+    parser.add_argument('--selection', help='Repository-relative JSON array of existing actor source identities')
+    parser.add_argument('--dependencies', help='Current installed dependency receipt')
+    parser.add_argument('--destination', default=RECEIPT)
+    args = parser.parse_args()
+    refresh(args.work, selection=args.selection, dependency_receipt=args.dependencies, destination=args.destination)
