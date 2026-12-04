@@ -19,10 +19,17 @@ class PlayerBinding(IslandRootBinding):
             path = official / 'MapCharacterEffects' / (managed_name + '.cs')
             self.managed_types[managed_name] = dict(target=dict(**{'class':managed_name}, ns='Zjcs.Official.MapCharacterEffects', asm='Zjcs.Official.MapCharacterEffects'), source=path)
             for file in (path, assembly): self.inputs[file.relative_to(ROOT).as_posix()] = sha(file.read_bytes())
+        path=official/'MapUniformFloat/ECCharacterUniformFloatMovementTargetView.cs'
+        assembly=official/'MapUniformFloat/Zjcs.Official.MapUniformFloat.asmdef'
+        self.managed_types['ECCharacterUniformFloatMovementTargetView']=dict(target=dict(
+            **{'class':'ECCharacterUniformFloatMovementTargetView'},ns='Zjcs.Official.MapUniformFloat',asm='Zjcs.Official.MapUniformFloat'),source=path)
+        for file in (path,assembly):self.inputs[file.relative_to(ROOT).as_posix()]=sha(file.read_bytes())
         scripts = {
             'MapCharacterMoveEffectSupport': 'MapCharacterEffects',
             'TransformLocker': 'MapCharacterEffects',
             'TerrainStepEffect': 'MapCharacterEffects',
+            'MapCharacterUniformFloatMovementTargetSupport': 'MapUniformFloat',
+            'PreviewTool': 'EntityViews',
             'MyWorldMapCharacter': 'MapCharacterViews',
             'MyCharacter': 'EntityClientComponents', 'MyActionAgent': 'EntityClientComponents',
             'MyProp': 'EntityClientComponents', 'MyLevel': 'EntityClientComponents',

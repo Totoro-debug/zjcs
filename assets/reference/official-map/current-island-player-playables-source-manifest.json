@@ -61,6 +61,8 @@
     "unity/Assets/Game/Runtime/Official/MapCharacterEffects/MoveEffectProviderDefault.cs": "89c973380fba4ce7cb480b3f161bbd843116298aedf81bcf80631e6af36f66bd",
     "unity/Assets/Game/Runtime/Official/MapCharacterEffects/Zjcs.Official.MapCharacterEffects.asmdef": "ce22629702829ce1ccec0f5465566d69fe92e85f3eb1a172219cb614b41172f5",
     "unity/Assets/Game/Runtime/Official/MapCharacterEffects/MoveEffectProviderForMoveType.cs": "4924aaf995940057dfb760a4f05d7ce1d5c6309fe0c4e090a0d93681c2ccb4e8",
+    "unity/Assets/Game/Runtime/Official/MapUniformFloat/ECCharacterUniformFloatMovementTargetView.cs": "9159360d9171e5f3b7f3f8ba37b377c75486deaf670e752430eb123ac6061fa2",
+    "unity/Assets/Game/Runtime/Official/MapUniformFloat/Zjcs.Official.MapUniformFloat.asmdef": "855caa5c5cfadb0e3e7eb97a5d6c2769aca89fb97391843d13d432344c01fc74",
     ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Effect/Materials/Fx_Yan_81.mat": "d1511e782e16c809c172a857eb314842559d7ff167322daf8c41f17262dc059e",
     ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Wwise/ScriptableObjects/Event/6CDBEF76-DE9C-4D4C-BEF1-0CBAA146F5EE.asset": "08a9339c9ec6e0b5070881a15d4c1aa2fc40f37f79086527a48765e512d4ae45",
     ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Wwise/ScriptableObjects/Event/2CA7B521-E117-4998-A876-7D6D83AE188A.asset": "27ec7a28449579816ab11be8a1758b8d2aded43e15c2389ac8bc926c1c36502f",
@@ -73,7 +75,7 @@
     ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Effect/Materials/Fx_GuangDian_22_0.mat": "e2bccae9770de0139d4de72826d1d9b8f29453945d5f8707ae9d8f8788847ce1",
     ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Effect/Materials/Fx_GuangQuan_59_1.mat": "577c2027d8fa1e5e4a3864e5298edc349fd464b71eaa482ee7fcc55d3830daa1",
     "scripts/prepare_current_island_player_playables.py": "f212bbfc0c72543c35682872b02e18528b36fe37d55eca3545eddcbf66f34538",
-    "scripts/prepare_current_island_player_prefab.py": "e67fa17b7cb4bccb3ddc794dd924ad4f2892137d792128f1bb7e4a29d71ec3c7",
+    "scripts/prepare_current_island_player_prefab.py": "f5bd95acf2123e5461699e9dfce6757a2111d569e60d3c98b71cc6d843e8ceff",
     "scripts/native_spine_assets.py": "29a6d2b3abd8210fa15aafe9ca64ad5129fa1e6064b9f6f86d8e0150d03c0346"
   },
   "native_scripts": {
@@ -2826,6 +2828,26 @@
       },
       "sha256": "d3749c413cf42e099cc3b1ce6adc69963af95f44eed84756e5d1cc00ef45ce90",
       "meta_sha256": "792e71360e2ac5f63ed36b04b0d809af9f6736da36d09679ec6cd7403c0150dc"
+    },
+    "MapCharacterUniformFloatMovementTargetSupport": {
+      "path": "unity/Assets/Game/Runtime/Official/MapUniformFloat/MapCharacterUniformFloatMovementTargetSupport.cs",
+      "pointer": {
+        "fileID": 11500000,
+        "guid": "952bd51e80c308627f75a42f817281f9",
+        "type": 3
+      },
+      "sha256": "af059e04b7e49ffb500cc40432111d5e3428c6b5ee9b620b8ccfb12de0da148a",
+      "meta_sha256": "9737198f42dcd4d3d48778ded4c43cb0895de71d48427b6fc98800ff0c9e8ec0"
+    },
+    "PreviewTool": {
+      "path": "unity/Assets/Game/Runtime/Official/EntityViews/PreviewTool.cs",
+      "pointer": {
+        "fileID": 11500000,
+        "guid": "16dcf2476dd690d1a49a390c1eaac020",
+        "type": 3
+      },
+      "sha256": "96d511dd3512a7e701cb965fad9bac752ad2dec801293930f44dc3c78a949e68",
+      "meta_sha256": "0f4d034b896cb670f2bfa25c4b11012072c71d17a246b132afa05a5e7660804a"
     },
     "MyWorldMapCharacter": {
       "path": "unity/Assets/Game/Runtime/Official/MapCharacterViews/MyWorldMapCharacter.cs",
