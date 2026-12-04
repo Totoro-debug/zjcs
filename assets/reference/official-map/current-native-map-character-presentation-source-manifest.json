@@ -1,0 +1,32 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/common-source/Common/IMapCharacter.cs": "97232781c80f7aca39bd4ae1fc9306c4ddafa70a1efeebf1046c3acf656fc798",
+    ".tools/source-packages/current/official-code/common-source/Common/WorldMapCharacterComponent.cs": "398087f9d960759a8212559a1cbe5d7b5896515bddc18b6dcf0c728a576eeb7c",
+    ".tools/source-packages/current/official-code/common-source/Common/WorldMapCharacterComponentInfo.cs": "f989bec2259f6cd6e45eb64824c8356e0d64492730bbc20bb665c063d4f534ef",
+    ".tools/source-packages/current/official-code/common-source/Common/MapCharacterBaseComponent.cs": "295aa954e0bb73e83e26bf6e7905e5decc4a02cd2450892b3271fcdc12fd8064",
+    ".tools/source-packages/current/official-code/common-source/Common/CharacterComponent.cs": "77d653d2e11714c174dbf12efd9a9990a6f16ee34ac193b709d0910fa743f07c",
+    ".tools/source-packages/current/official-code/common-source/Common/GridTransformComponent.cs": "7203a837ca82ed0190948c665b79c17877858ce13ed8e727fd27f19fe2616305",
+    ".tools/source-packages/current/official-code/common-source/Common/AreaAgentComponent.cs": "461a9955a4360eb38aa55e4b031d203b7a79ca91196b2f7294218109ef3cd9b5",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "scripts/record_current_native_map_character.py": "bb247cffbb441914b971cb537bc5b7262b4beecf1541a3ec4ddc49b8c01a191a",
+    "scripts/prepare_current_map_character_validation.py": "666e2f7825be39c5b9cdde187fd26650277918cecc9e0f0f1b9cb0bdca37ed9b",
+    "scripts/fixtures/native_map_character_validation.cs": "70b40036f164b25cf7c5c716b56cab997e390ca5bd31dcc2b1ae946c00aa7ba6",
+    "unity/Assets/Game/Runtime/Offline/World/NativeMap14SharedViews/NativeMap14SharedViewEntity.cs": "471cf7df58cccdc69c8d6c2f134a5a260bbac0c7615d0b19d7e037814630f971"
+  },
+  "dependencies": {
+    "assets/reference/official-map/current-map-character-views-source-manifest.json": "f0d56cbabeb5e0b7c45122f572344421282bb7ec8972c1c80c0ce93f73eb6bb7",
+    "assets/reference/official-map/current-map-root-views-source-manifest.json": "1cac189e19eae4ec0098386b0a0893412ba5acf0d9136a7c3865f206b66641f4",
+    "assets/reference/official-map/current-shared-map-resources-source-manifest.json": "e48d84c0464be9971a2bab086a2693388528c8c874285769748ac4216953367e"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Offline/World/NativeMapCharacterPresentation.meta": "b2895ec69e02fcba3aeb2fa5ff2478692e9eba7d58b99b30a637738da0aa9413",
+    "unity/Assets/Game/Runtime/Offline/World/NativeMapCharacterPresentation/NativeMapCharacterStateBindings.cs": "92c416f53b7139a94d5b6e6ffc93e07e52dd0df2ab1b20c33e1bf141709da2c2",
+    "unity/Assets/Game/Runtime/Offline/World/NativeMapCharacterPresentation/NativeMapCharacterStateBindings.cs.meta": "6072c34fc42716eecf7c507458d4f6f5a67215306118eaf3c3d1aadf09a25a31",
+    "unity/Assets/Game/Runtime/Offline/World/NativeMapCharacterPresentation/Zjcs.Offline.World.NativeMapCharacterPresentation.asmdef": "7f5d8225b96182c2be74585dfdd463b6c8b3a5805453f5bbe658a50f5c79237c",
+    "unity/Assets/Game/Runtime/Offline/World/NativeMapCharacterPresentation/Zjcs.Offline.World.NativeMapCharacterPresentation.asmdef.meta": "db4df6dadda42fd665a6cb83a3564940f1b4b20c99182ed006f08761359d1862"
+  },
+  "scope": "Read and event projections over existing original world-map characters, their grids, containers, identities and original team queries. Required actor UI projection and original entity lookup are explicit. Validation uses original shared character state and complete view classes with isolated UI/service contracts; full 3001 prefab/controller resources, native player UI and formal map entry remain required."
+}
