@@ -28,6 +28,11 @@ namespace Zjcs.Presentation.Commerce
             get { EnsureCatalog(); return assetCatalog.ChineseTmpFont; }
         }
         public bool IsOpen => session != null && offers != null;
+        public long CurrentCashRechargeValue => session == null ? 0 : session.State.CashRechargeValue;
+        public long ClaimedRebateVoucherValue => session == null ? 0 : session.State.RebateClaimedVoucherValue;
+        public int CurrentRebateVoucher => RebateRules.CurrentVoucher(CurrentCashRechargeValue);
+        OfflineCashRebateRules rebateRules;
+        OfflineCashRebateRules RebateRules => rebateRules ?? (rebateRules = OfflineCashRebateRules.LoadDefault());
 
         public IReadOnlyList<string> ExistingCharacterSlots()
         {
@@ -176,6 +181,13 @@ namespace Zjcs.Presentation.Commerce
         {
             RequireOpenProfile();
             return offers.ActivateFirstPurchase();
+        }
+
+        public CommerceTransactionResult ClaimCashRebate()
+        {
+            RequireOpenProfile();
+            return OfflineCommerceTransaction.ClaimCashRebate(session.State,
+                Catalog.Data.settings.voucherItemId, CurrentRebateVoucher, session.Persist);
         }
 
         public CommerceTransactionResult ClaimAccumulated(int level)
