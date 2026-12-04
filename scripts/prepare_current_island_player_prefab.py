@@ -14,6 +14,11 @@ class PlayerBinding(IslandRootBinding):
     def register_scripts(self):
         super().register_scripts()
         official = ROOT / 'unity/Assets/Game/Runtime/Official'
+        assembly = official / 'MapCharacterEffects/Zjcs.Official.MapCharacterEffects.asmdef'
+        for managed_name in ('MoveEffectProviderDefault','MoveEffectProviderForMoveType'):
+            path = official / 'MapCharacterEffects' / (managed_name + '.cs')
+            self.managed_types[managed_name] = dict(target=dict(**{'class':managed_name}, ns='Zjcs.Official.MapCharacterEffects', asm='Zjcs.Official.MapCharacterEffects'), source=path)
+            for file in (path, assembly): self.inputs[file.relative_to(ROOT).as_posix()] = sha(file.read_bytes())
         scripts = {
             'MapCharacterMoveEffectSupport': 'MapCharacterEffects',
             'TransformLocker': 'MapCharacterEffects',
@@ -26,10 +31,28 @@ class PlayerBinding(IslandRootBinding):
             'MyVisibilityCustom': 'EntityClientComponents', 'MyMapStatusAgent': 'EntityClientComponents',
             'MyNpcFollowerController': 'EntityClientComponents', 'ColliderEntityInputRedirectSupporter': 'MapRootViews',
             'SpriteRendererList': 'StorySourceFade', 'AppearanceMecanim': 'CombatAppearance',
+            'AppearanceSystem.Runtime.AppearanceMecanim': 'CombatAppearance',
+            'AppearanceSystem.Runtime.AppearanceCharacter': 'CombatAppearance',
+            'AppearanceSystem.Runtime.PlayerAnimatorAppearance': 'CombatAppearance',
+            'AppearanceSystem.PlayerAnimatorAppearance': 'CombatAppearance',
+            'AppearanceSystem.Runtime.AppearanceSkinClip': 'ProfessionUI',
+            'AppearanceSystem.AppearanceSkinClip': 'ProfessionUI',
+            'AppearanceSystem.Runtime.AppearanceRendererLite': 'ProfessionUI',
+            'AppearanceSystem.Runtime.AppearanceRendererPartHandler': 'ProfessionUI',
             'AppearanceCharacter': 'CombatAppearance', 'PlayerAnimatorAppearance': 'CombatAppearance',
             'AppearanceRendererPartHandler': 'ProfessionUI', 'AppearanceSkinClip': 'ProfessionUI',
             'AttachmentFollower': 'BattleSpinePlayables', 'PlayerIconMe': 'ProfessionUI',
             'MyPlayableAttachToBone': 'StoryAttachment',
+            'MyEquipAgent': 'MapCharacterEquipment',
+            'WorldPlayerInput': 'MapCharacterInput',
+            'MyCharacterShallowEffect': 'MapCharacterEffects',
+            'PreviewTool': 'MapCharacterEquipment',
+            'FollowPlayerWeapon': 'MapCharacterEquipment', 'SkeletonRendererFade': 'MapCharacterEquipment',
+            'PlayerIcon': 'MapCharacterEquipment', 'PlayerIconOther': 'MapCharacterEquipment',
+            'PlayerIconStatus': 'MapCharacterEquipment', 'PlayerIconMeHpSliderEffect': 'MapCharacterEquipment',
+            'MapMePlayerLowHpShowHpSlider': 'MapCharacterEquipment', 'HpSliderEffectMap': 'MapCharacterEquipment',
+            'PlayerBubbleController': 'MapCharacterEquipment', 'PlayerBubbleHandlerChatMap': 'MapCharacterEquipment',
+            'PlayerBubbleHandlerBehaviour': 'MapCharacterEquipment',
             'GameFramework.MyPlayableApplyObj': 'StoryPlayables',
             'GameFramework.MyPlayable': 'StoryPlayables',
             'GameFramework.ApplyBySource': 'StoryPlayables',
@@ -42,6 +65,8 @@ class PlayerBinding(IslandRootBinding):
         for name, folder in scripts.items():
             local_name = name.rsplit('.', 1)[-1]
             path = official / folder / (local_name + '.cs')
+            if folder == 'MapCharacterEquipment' and name in {'PlayerIcon','PlayerIconOther','PlayerIconStatus','PlayerIconMeHpSliderEffect','MapMePlayerLowHpShowHpSlider','HpSliderEffectMap','PlayerBubbleController','PlayerBubbleHandlerChatMap','PlayerBubbleHandlerBehaviour'}:
+                path = official / folder / 'PlayerIconBoundaries.cs'
             if path.is_file():
                 from home_native_prefab import register_script
                 register_script(self, name, path)

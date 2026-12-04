@@ -32,6 +32,8 @@
 
 上述四个对象现已按官方 CAB 和当前资源转换结果恢复到 `Map10/Native/PlayerPlayables`，注册键、原始 GUID 和资源引用见[玩家演出来源](../../assets/reference/official-map/current-island-player-playables-source-manifest.json)。3001 预制体的装备代理及其他玩家专属控制器仍待完成。
 
+玩家装备代理已迁移原始的装备可用性判断、武器精灵、装备部件按 `PlayerViewPart` 选择、挂载／卸下及 SkinnedMeshRenderer 合并顺序；资源、装备表和部件预制体由[装备边界来源](../../assets/reference/official-map/current-map-character-equipment-source-manifest.json)提供。3001 仍有地图视图管理器和正式玩家信息服务待接入。
+
 NPC 登场、退场演出按[当前原生演出来源](../../assets/reference/official-map/current-island-npc-playables-source-manifest.json)读取官方注册表，保留对应预制体、粒子、材质和声音事件，复用经当前代码核对的公共演出类。退场按[当前删除处理器来源](../../assets/reference/official-map/current-story-npc-removal-source-manifest.json)并行等待各实体的演出停止，保留超时及跳过时直接删除的分支。原始 NPC 视图、容器与正式剧情调度的完整接入仍待完成。
 
 绯乐根对象与完整视图按[当前原生来源](../../assets/reference/official-map/current-island-npc-views-source-manifest.json)保留层级、组件、状态配置和资源依赖，模型复用正式 NPC 的完整动画载荷及公共外观加载模块。实体生命周期与显示加载使用[共用平台绑定](world-map.md)。[气泡控制器](../../assets/reference/official-map/current-npc-bubble-tips-source-manifest.json)保留原始队列、打字、循环与停止分支，所属地图须注入实际台词及语言服务。
