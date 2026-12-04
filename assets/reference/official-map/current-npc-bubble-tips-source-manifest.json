@@ -1,0 +1,26 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/BubbleTipUI.cs": "81b8beebdfd30ce6ecad470d6d191246c9dd6aafcf414bd91de0b0e0799c6ae9",
+    ".tools/source-packages/current/official-code/common-source/Common/LanguageUtils.cs": "9247a48d4b6bc6616ca676576ffdc7898e4c74b44aace89fb36f000a910d24b3",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "scripts/prepare_current_npc_bubble_tips.py": "57d5076fb0b821b037566e73c5d6abde9b4c9602fb80400dd0d71face9e5b1dd"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/EntityBubbleTips.meta": "2f566b333175253a555b20cfdc6da2c7d81fd24410602fb64a5b14c40dd65192",
+    "unity/Assets/Game/Runtime/Official/EntityBubbleTips/BubbleTipUI.cs": "6584b44e286cb3113d03a8748d9f0375fb31693ae1c2b3f46d934a1426fa0bab",
+    "unity/Assets/Game/Runtime/Official/EntityBubbleTips/BubbleTipUI.cs.meta": "57513c462ec1af02249fe42cb5212fbb0a58b6d34ba2248e9072090db8126f5d",
+    "unity/Assets/Game/Runtime/Official/EntityBubbleTips/BubbleTipUIBindings.cs": "69f9221f39e71c4d03f1cf88927fdad942008b8d3c76d579c400812e071b07ba",
+    "unity/Assets/Game/Runtime/Official/EntityBubbleTips/BubbleTipUIBindings.cs.meta": "7127ed443b3125d40bd558036b83dbdfb5bcf97a9d27da8749c485a8e3b31771",
+    "unity/Assets/Game/Runtime/Official/EntityBubbleTips/Zjcs.Official.EntityBubbleTips.asmdef": "a56b05c69fbc55fa83da45add60c49be9aba89799cce595d1f58e884ef823960",
+    "unity/Assets/Game/Runtime/Official/EntityBubbleTips/Zjcs.Official.EntityBubbleTips.asmdef.meta": "700f592a2cda31c69a03d5b5a7b3e769cb5805baa7093a967641f98c1fb0f9d4"
+  },
+  "adaptations": [
+    "Explicit original dialogue-table and language service; typed Id/Order projection",
+    "Existing shared original typewriter and language-text bindings; logger and namespace adaptation"
+  ],
+  "scope": "Original bubble timing, authored replay-count branches, cancellation and enable lifecycle. Owning native NPC loader must inject the actual dialogue/language service before initialization."
+}
