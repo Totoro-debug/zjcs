@@ -40,7 +40,13 @@ def build(DEST=DEST, DATA=DATA, RECEIPT=RECEIPT, ROOTS=ROOTS, MAPPED=MAPPED,
           external_assets=None, native_scripts=None, operation=None, native_preprocess=None,
           native_script_bindings=None,
           graph_originals=None, native_manifest=None, native_cache=None,
-          native_export_name='native-export-all', native_texture_cache=None):
+          native_export_name='native-export-all', native_texture_cache=None,
+          staging_root=None, metadata_writer=None):
+    staging_root = Path(staging_root).resolve() if staging_root else None
+    def output_path(path):
+        return staging_root / path.relative_to(ROOT) if staging_root else path
+    DEST, DATA = output_path(DEST), output_path(DATA)
+    write_metadata = metadata_writer or meta
     cache = Path(native_cache).resolve() if native_cache else CACHE
     texture_cache = Path(native_texture_cache) if native_texture_cache is not None else cache/'all-assets/windows-textures'
     exported = cache/native_export_name/'ExportedProject/Assets'
@@ -51,7 +57,17 @@ def build(DEST=DEST, DATA=DATA, RECEIPT=RECEIPT, ROOTS=ROOTS, MAPPED=MAPPED,
     proof = json.loads(export_receipt.read_bytes())
     export_manifest = proof['manifest']
     assert not native_manifest or proof['manifest'] == native_manifest
-    assert proof['code_manifest_sha256'] == sha((cache.parent/'code-manifest.json').read_bytes())
+    code_manifest_raw = (cache.parent/'code-manifest.json').read_bytes()
+    code_manifest_matches = proof['code_manifest_sha256'] == sha(code_manifest_raw)
+    if not code_manifest_matches and native_cache:
+        from official_source import OfficialSource
+        active = OfficialSource()
+        if cache == active.prepared_path / 'native-conversion':
+            prefix = active.prepared_path.relative_to(ROOT).as_posix() + '/'
+            original_prefix = prefix + active.version + '/'
+            code_manifest_matches = proof['code_manifest_sha256'] == sha(
+                code_manifest_raw.replace(prefix.encode(), original_prefix.encode()))
+    assert code_manifest_matches, 'Native export code manifest differs'
     verified = {r['path']: r['sha256'] for r in proof['outputs']}
     del proof  # Keep the digest lookup, release the full exporter receipt rows.
     inputs, index = {}, {}
@@ -424,9 +440,9 @@ def build(DEST=DEST, DATA=DATA, RECEIPT=RECEIPT, ROOTS=ROOTS, MAPPED=MAPPED,
             target = DEST/path.relative_to(exported)
             if path.suffix == '.png': target = target.with_name(target.stem+'.texture.asset')
             elif '/Shaders/' in path.as_posix():
-                target = ROOT/'unity/Assets/Game/Runtime/Presentation/Combat/Shaders'/(shader_prefix+path.stem+'.shader')
+                target = output_path(ROOT/'unity/Assets/Game/Runtime/Presentation/Combat/Shaders'/(shader_prefix+path.stem+'.shader'))
             expected = uuid.uuid5(uuid.NAMESPACE_URL,
-                'zjcs/profession/character-resource/' + target.relative_to(ROOT).as_posix()).hex
+                'zjcs/profession/character-resource/' + target.relative_to(staging_root or ROOT).as_posix()).hex
             if not target.is_relative_to(DEST):
                 sidecar = Path(str(target)+'.meta')
                 if sidecar.exists():
@@ -550,14 +566,14 @@ def build(DEST=DEST, DATA=DATA, RECEIPT=RECEIPT, ROOTS=ROOTS, MAPPED=MAPPED,
         rows = [dict(id=key, resource='Combat/'+family+'/'+str(Path(path).with_suffix('')).replace('\\', '/'))
                 for key, path in graph_paths.items()]
         DATA.parent.mkdir(parents=True, exist_ok=True)
-        write_changed(DATA, json.dumps(dict(manifest=apk.version, graphs=rows), indent=2)+'\n'); meta(DATA)
+        write_changed(DATA, json.dumps(dict(manifest=apk.version, graphs=rows), indent=2)+'\n'); write_metadata(DATA)
         outputs = [DATA, Path(str(DATA)+'.meta')]
         for target in targets.values():
             outputs += [target, Path(str(target)+'.meta')]
             parent = target.parent
-            assets_root = ROOT/'unity/Assets'
+            assets_root = output_path(ROOT/'unity/Assets')
             while parent != assets_root and parent.is_relative_to(assets_root):
-                if not Path(str(parent)+'.meta').exists(): meta(parent, folder=True)
+                if not Path(str(parent)+'.meta').exists(): write_metadata(parent, folder=True)
                 if parent.is_relative_to(DEST.parents[2]): outputs.append(Path(str(parent)+'.meta'))
                 parent = parent.parent
         write_changed(RECEIPT, json.dumps(dict(manifest=apk.version, originals=originals,
