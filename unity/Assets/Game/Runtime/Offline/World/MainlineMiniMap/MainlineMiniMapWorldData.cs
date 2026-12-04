@@ -22,7 +22,7 @@ namespace Zjcs.Offline.World.MainlineMiniMap
             if (definitions == null || !regionDisplays || !entityData)
                 throw new ArgumentNullException("Original worlds, region displays and marker entity inputs are required.");
             var displayData = JsonUtility.FromJson<DisplayData>(regionDisplays.text);
-            if (displayData?.Manifest != "884_156692" || displayData.Displays == null)
+            if (displayData?.Manifest != "911_156995" || displayData.Displays == null)
                 throw new InvalidDataException("Original minimap region-display configuration is missing.");
             foreach (var definition in definitions)
             {
@@ -30,15 +30,15 @@ namespace Zjcs.Offline.World.MainlineMiniMap
                 worlds.Add(definition.ClassId, new World(definition));
             }
             if (worlds.Count == 0) throw new InvalidDataException("At least one original world is required.");
-            var transportData = JsonUtility.FromJson<EntityData>(entityData.text);
-            if (transportData?.Manifest != "884_156692" || transportData.Transports == null
+            var transportData = Newtonsoft.Json.JsonConvert.DeserializeObject<EntityData>(entityData.text);
+            if (transportData?.Manifest != "911_156995" || transportData.Transports == null
                 || transportData.Areas == null || transportData.EntityTags == null)
                 throw new InvalidDataException("Original minimap marker entity configuration is missing.");
             foreach (var row in transportData.Areas)
             {
                 if (row == null) throw new InvalidDataException("Original minimap area-tag row is missing.");
                 if (!worlds.TryGetValue(row.MapClassId, out var world)) continue;
-                if (!world.AreaRegions.ContainsKey(row.Area) || row.AreaTag == null)
+                if (!world.AreaRegions.ContainsKey(row.Area))
                     throw new InvalidDataException("Original minimap area-tag identity differs.");
                 world.AreaTags.Add(row.Area, row.AreaTag);
             }
