@@ -23,6 +23,7 @@ namespace Zjcs.Editor.Combat
             public string name;
             public int skin_type, particles, followers, backers;
             public EffectNode[] nodes;
+            public string[] separatorSlots;
         }
         [Serializable] private sealed class EffectNode
         {
@@ -65,12 +66,33 @@ namespace Zjcs.Editor.Combat
                 }
                 var data = resolver.BuildAppearanceRuntimeData(sex, (Profession)profession,
                     resolver.BuildDefaultAppearanceData(config, sex, (Profession)profession), config.GetAppendSkins(AppendSkinType.Game));
+                bool[] originalSeparators = null;
+                if (item.separatorSlots?.Length > 0)
+                {
+                    var baseline = resolver.BuildAppearanceRuntimeData(sex, (Profession)profession,
+                        resolver.BuildDefaultAppearanceData(config, sex, (Profession)profession), config.GetAppendSkins(AppendSkinType.Game));
+                    actor.Appearance.AppearanceCharacter.SetRuntimeData(baseline);
+                    actor.Renderer.UpdateAnimationAndMesh();
+                    originalSeparators = item.separatorSlots.Select(name =>
+                        actor.Renderer.SeparatorSlots.Contains(actor.Renderer.State.FindSlot(name))).ToArray();
+                }
                 data.SkinMap[(SkinType)item.skin_type] = item.name;
                 actor.Appearance.AppearanceCharacter.SetRuntimeData(data);
                 actor.Renderer.UpdateAnimationAndMesh();
                 var slot = actor.Animator.transform.Find("PartSlot");
                 var effect = slot.Cast<Transform>().Single(t => t.name == item.name + "(Clone)");
                 var nodes = effect.GetComponentsInChildren<Transform>(true);
+                if (item.separatorSlots?.Length > 0)
+                {
+                    var metadata = effect.GetComponent<SeparatorSlotData>();
+                    Require(metadata && metadata.SlotNames.SequenceEqual(item.separatorSlots), "current native separator metadata is intact");
+                    foreach (string name in item.separatorSlots)
+                    {
+                        var separator = actor.Renderer.State.FindSlot(name);
+                        Require(separator != null && actor.Renderer.SeparatorSlots.Contains(separator),
+                            "current effect metadata reaches the actual renderer separators: " + name);
+                    }
+                }
                 Require(nodes.Length == item.nodes.Length, "complete original effect hierarchy: " + item.name);
                 for (int i = 0; i < nodes.Length; i++)
                 {
@@ -160,6 +182,16 @@ namespace Zjcs.Editor.Combat
                     finally { foreach (var mask in masks) mask.MeshRenderer.enabled = true; }
                 }
                 capture(item.name + "-original-effect");
+                if (originalSeparators != null)
+                {
+                    var restored = resolver.BuildAppearanceRuntimeData(sex, (Profession)profession,
+                        resolver.BuildDefaultAppearanceData(config, sex, (Profession)profession), config.GetAppendSkins(AppendSkinType.Game));
+                    actor.Appearance.AppearanceCharacter.SetRuntimeData(restored);
+                    actor.Renderer.UpdateAnimationAndMesh();
+                    Require(item.separatorSlots.Select(name =>
+                        actor.Renderer.SeparatorSlots.Contains(actor.Renderer.State.FindSlot(name))).SequenceEqual(originalSeparators),
+                        "removing current native effect restores prior separator membership");
+                }
                 count++; particles += item.particles; followers += item.followers; backers += item.backers;
             }
             Require(count == cases.Count(item => (!item.name.Contains("_M_") && !item.name.Contains("_F_"))

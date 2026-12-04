@@ -160,7 +160,10 @@ namespace Zjcs.Official.ProfessionUI
             if (prefab == null) { Debug.LogError("prefab为空:" + path); return default; }
             var go = PartBindings.Instantiate(prefab, mSlot, false);
             go.transform.localPosition = Vector3.zero;
-            return new EffectPartEntry(go, handle);
+            List<string> separatorSlots = null;
+            if (go.TryGetComponent<SeparatorSlotData>(out var separatorSlotData))
+                separatorSlots = separatorSlotData.SlotNames;
+            return new EffectPartEntry(go, handle, separatorSlots);
         }
 
         private void UpdateSeparatorSlots()
@@ -168,6 +171,11 @@ namespace Zjcs.Official.ProfessionUI
             PartRenderer.SeparatorSlots.Clear();
             foreach (var item in mLoadedSkeletonDict) TryAddSeparatorSlot(item.Value.Part.SkeletonFollower.SlotName);
             foreach (var follower in mEffectSkeletonFollowers) TryAddSeparatorSlot(follower.SlotName);
+            foreach (var item in mLoadedEffectDict)
+            {
+                if (item.Value.SeparatorSlots == null) continue;
+                foreach (string name in item.Value.SeparatorSlots) TryAddSeparatorSlot(name);
+            }
             if (DynamicSeparatorSlots.Count <= 0 || PartRenderer.Skeleton == null) return;
             foreach (string name in DynamicSeparatorSlots)
             {
