@@ -25,6 +25,7 @@ class PlayerBinding(IslandRootBinding):
             **{'class':'ECCharacterUniformFloatMovementTargetView'},ns='Zjcs.Official.MapUniformFloat',asm='Zjcs.Official.MapUniformFloat'),source=path)
         for file in (path,assembly):self.inputs[file.relative_to(ROOT).as_posix()]=sha(file.read_bytes())
         scripts = {
+            'PlayerIcon': 'TeamUI',
             'PlayerIconOther': 'TeamUI',
             'MapCharacterMoveEffectSupport': 'MapCharacterEffects',
             'TransformLocker': 'MapCharacterEffects',
@@ -68,6 +69,7 @@ class PlayerBinding(IslandRootBinding):
             local_name = name.rsplit('.', 1)[-1]
             path = official / folder / (local_name + '.cs')
             if name=='PlayerIconOther':path=official/'TeamUI/TeamPlayerIconOther.cs'
+            if name=='PlayerIcon':path=official/'TeamUI/TeamPlayerIcon.cs'
             if path.is_file():
                 from home_native_prefab import register_script
                 register_script(self, name, path)

@@ -38,7 +38,7 @@
 
 玩家点击与拦截复用[当前输入来源](../../assets/reference/official-map/current-world-player-input-source-manifest.json)核实的公共实现，读取同一共享角色身份和当前战斗。原生图标、详情服务与地图分发的联合接入仍须完成。
 
-其他角色图标复用[当前完整类来源](../../assets/reference/official-map/current-player-icon-other-source-manifest.json)恢复的共用实现，保留战斗方案引用、详情请求与回调参数、九秒游戏时间刷新、关系监听及取消后的原始回调行为。显式方案详情与玩家目标构造须绑定实际服务；完整玩家图标、自身图标的当前差异、状态组件及原生界面的联合接入仍待完成。
+其他角色图标复用[当前完整类来源](../../assets/reference/official-map/current-player-icon-other-source-manifest.json)恢复的共用实现，保留战斗方案引用、详情请求与回调参数、九秒游戏时间刷新、关系监听及取消后的原始回调行为。总图标与自身图标按[当前完整类来源](../../assets/reference/official-map/current-player-icon-self-source-manifest.json)共用自身／他人分支、方案转交与重置逻辑；自身详情在打开窗口前构造资料并固定技能组和方案索引，场景字段仍在回调时读取。显式方案详情、玩家目标构造、状态组件及完整原生界面的联合接入仍待完成。
 
 NPC 登场、退场演出按[当前原生演出来源](../../assets/reference/official-map/current-island-npc-playables-source-manifest.json)读取官方注册表，保留对应预制体、粒子、材质和声音事件，复用经当前代码核对的公共演出类。退场按[当前删除处理器来源](../../assets/reference/official-map/current-story-npc-removal-source-manifest.json)并行等待各实体的演出停止，保留超时及跳过时直接删除的分支。原始 NPC 视图、容器与正式剧情调度的完整接入仍待完成。
 

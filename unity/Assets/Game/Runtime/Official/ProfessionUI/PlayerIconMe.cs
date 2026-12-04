@@ -1,9 +1,8 @@
+// Complete current original class; see player-icon-self source receipt.
+using UnityEngine;
+using Object=UnityEngine.Object;
 namespace Zjcs.Official.ProfessionUI
 {
-using Object = UnityEngine.Object;
-using System;
-using UnityEngine;
-
 public class PlayerIconMe : UIBase
 {
 	public enum MeInfoType
@@ -24,7 +23,7 @@ public class PlayerIconMe : UIBase
     private IProfessionPlayerInfoBindings mBindings;
     private IProfessionPlayerInfoBindings InfoBindings => mBindings ?? ProfessionPlayerInfoBindings.Required;
     public void ConfigureInfo(IProfessionPlayerInfoBindings bindings)
-    { mBindings = bindings ?? throw new System.ArgumentNullException(nameof(bindings)); }
+    {mBindings=bindings??throw new System.ArgumentNullException(nameof(bindings));}
 
 	private int mStatus;
 
@@ -32,7 +31,23 @@ public class PlayerIconMe : UIBase
 
 	private IProfessionInfoTarget mTargetData;
 
+	private int mSkillPlanRef;
+
+	private int mEquipPlanRef;
+
+	private int mTreasurePlanRef;
+
+	private int mSkillPlanGroupId;
+
 	public bool InitFinished { get; set; }
+
+	public void SetBattlePlanRefs(int skillPlanRef, int equipPlanRef, int treasurePlanRef, int skillPlanGroupId)
+	{
+		mSkillPlanRef = skillPlanRef;
+		mEquipPlanRef = equipPlanRef;
+		mTreasurePlanRef = treasurePlanRef;
+		mSkillPlanGroupId = skillPlanGroupId;
+	}
 
 	private void Reset()
 	{
@@ -82,6 +97,10 @@ public class PlayerIconMe : UIBase
 	{
 		base.OnDisableAndInited();
 		InitFinished = false;
+		mSkillPlanRef = 0;
+		mEquipPlanRef = 0;
+		mTreasurePlanRef = 0;
+		mSkillPlanGroupId = 0;
 		if (InfoBindings.ManagerAvailable)
 		{
 			InfoBindings.OnPlayerUpdate.RemoveListener(InitByPlayer);
@@ -182,9 +201,13 @@ public class PlayerIconMe : UIBase
 
 	private void ShowCurrentDetailInfoPanel(int skillPlanUsedPos)
 	{
-		InfoBindings.Popup(this, panel =>
+		bool flag = mEquipPlanRef > 0 || mTreasurePlanRef > 0;
+		object briefInfo = (flag ? ProfessionPlayerInfoPlanBridge.BuildBriefInfo(InfoBindings, InfoBindings.MainPlayer, true, mEquipPlanRef, mTreasurePlanRef) : InfoBindings.BuildBriefInfo(InfoBindings.MainPlayer, online: true));
+		int explicitSkillPlanIndex = ((mSkillPlanRef > 0) ? (mSkillPlanRef - 1) : (-1));
+		int groupId = ((mSkillPlanGroupId > 0) ? mSkillPlanGroupId : skillPlanUsedPos);
+		InfoBindings.Popup(this, (IProfessionPlayerInfoDetailPanel panel) =>
 		{
-			panel.Init(InfoBindings.BuildBriefInfo(InfoBindings.MainPlayer, online: true), PanelPopupSceneType, skillPlanUsedPos);
+			ProfessionPlayerInfoPlanBridge.Init(panel, briefInfo, PanelPopupSceneType, groupId, explicitSkillPlanIndex);
 		});
 	}
 

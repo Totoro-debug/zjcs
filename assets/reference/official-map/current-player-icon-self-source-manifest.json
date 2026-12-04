@@ -1,0 +1,30 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/PlayerIcon.cs": "5b2cb510dbd41622161c7fb4d685483005b96e05e69904fc3396deba550cc3a2",
+    ".tools/source-packages/current/official-code/client-source/PlayerIconMe.cs": "7e238940040d33e6c4a21d85ccfe5a3832c6b1e805c48f686a9ea72fa3e77013",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    "scripts/prepare_current_player_icon_self.py": "89ce2f01b2f71ed435e25c0945ca3483c29d37d93f1648518b797b98331fddaf",
+    "unity/Assets/Game/Runtime/Official/TeamUI/TeamIconServices.cs": "6ac2c50c80e5d3e078528df30a1ac433572e8a1a23581cfb842d934b6a85589e",
+    "unity/Assets/Game/Runtime/Official/TeamUI/TeamIconDetailServices.cs": "41120a30c7ec38029615bfcd4a1311a4bedfc2af6b0184d71918520ffcabc55a",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/ProfessionPlayerInfoBindings.cs": "3464b51bf40955579437499b91f5e6a347ab0191476631530c41f941ae24726a",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/UIBase.cs": "71904439a92bd0bbe189a95f9a7213defc9bd3d9283c8279fa1fc0b9d09b87d8",
+    "scripts/fixtures/player_icon_self_checks.cs": "61b38160dabac4d8c72f08d1cb19f14688df497d546820f7f534765899ab3c43",
+    "scripts/prepare_current_player_icon_self_validation.py": "4fbe65efde8e4014236e7d2c887fa608133599a9fe50f0605981defa7af48d7a",
+    "scripts/prepare_current_player_icon_other_validation.py": "0ae09198a5fb0e8ffb99596a526094a9c23b41ec95e8797650d609c8ac5922ee",
+    "scripts/fixtures/legacy_player_icon_regression.cs": "52a3cadc079c35ab48927bda37e2f874c9f29778a8e3b82eb7afc132aa910e71",
+    "unity/Assets/Game/Editor/ProfessionUI/ProfessionPlayerInfoValidation.cs": "b08bf7458c279f1049efcff8bc0f0f93eb5b8bcf9960daf437984211b9d2f4e5",
+    "unity/Assets/Game/Editor/ProfessionUI/ProfessionValidationWorkspace.cs": "156fbbd6b25c3ff9b24af0f88d3383e984d66e787ff12a59ed02b7f3f4c51936"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/TeamUI/TeamPlayerIcon.cs": "98de3a70a19fde7d0b88312fa6b1e41da72faf2f22a81cf23de116234ac06148",
+    "unity/Assets/Game/Runtime/Official/TeamUI/TeamPlayerIcon.cs.meta": "d6cdd3c1579e4827674c06c0dae2c7626341a544f31751b6cb8addab744f2fc7",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/PlayerIconMe.cs": "4226fb69cddbfe14a73b2323871dbabbaae7ca0d4aafdd001561e5f51f92e58e",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/PlayerIconMe.cs.meta": "8f49c81533f2ebb3d0cc785931ef1ebf30283d4a1e07b403fa49eddbe11185cd",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/ProfessionPlayerInfoPlanBridge.cs": "5534260095bdf0f91b681b58d421037183dfc8f1fe7c179c0362fc4d55ec7e79",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/ProfessionPlayerInfoPlanBridge.cs.meta": "c246f056d6a25266016b73850a9c329bfd7245d0352eec09de939efb36452a5c"
+  },
+  "scope": "Complete original PlayerIcon and PlayerIconMe, reused by TeamUI and native Map10. Keeps all fields, properties, methods, initialization and event order, both target overloads, battle-plan references, brief construction before popup and captured group/index with live popup scene. Explicit target/data/detail overloads cross typed local service boundaries; full native hierarchy, status and formal entry still require integration."
+}
