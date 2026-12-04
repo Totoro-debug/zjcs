@@ -16,6 +16,8 @@
 
 地图位置点击按[当前点击节点来源](../../assets/reference/official-map/story-map-click-source-manifest.json)使用原生矩形遮罩及临时定位对象，等待共用导航成功接受移动后继续，不自动代点或等待到达；完成与取消均解除订阅并释放定位对象。实体点击与首战整图接入仍待完成。
 
+最近实体查询按[当前查询节点来源](../../assets/reference/official-map/story-nearest-entity-source-manifest.json)读取共用原始容器中已挂载显示对象的关卡类型、网格位置和区域，按曼哈顿距离选择，同距离保留容器顺序。原始节点没有使用 `EntityRegionStatus` 字段筛选，不额外增加该限制。
+
 ## 自定义实现
 
 公共状态及单机规则见[世界地图](world-map.md)。缺少可移植官方 shader 时按原纹理与材质参数恢复 Windows 表现，须实际核验，不将近似效果视为官方完全还原。

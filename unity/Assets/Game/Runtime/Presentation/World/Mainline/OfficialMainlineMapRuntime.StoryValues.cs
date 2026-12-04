@@ -74,6 +74,7 @@ namespace Zjcs.Presentation.World
 
         private Map10RuntimeEntity ResolveStoryEntityReference(Map10RuntimeStory story, Map10RuntimeStoryNode source)
         {
+            if (source?.type == "GetNearestEntityNode") return ResolveNearestStoryEntity(source);
             if (source == null || source.type != "GetEntityNode")
                 throw new InvalidDataException("Official story entity reference is not a GetEntityNode.");
             StorySpatialNodeFields fields = StorySpatialFields(source);
@@ -274,6 +275,7 @@ namespace Zjcs.Presentation.World
                     StorySpatialNodeFields cameraFields = StorySpatialFields(node);
                     Vector3 cameraPosition = storyCameraActive ? storyCameraTarget : avatar.transform.position;
                     return StoryGridPosition(cameraPosition) + cameraFields.Offset;
+                case "GetNearestEntityNode":
                 case "GetEntityNode": return ResolveStoryEntityReference(story, node);
                 case "GetChangeProfessionNode":
                     return new[] { progressionSave.Save.Player.Wardrobe == null

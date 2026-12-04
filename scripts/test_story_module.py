@@ -20,6 +20,8 @@ def run(editor, output):
                ROOT / 'unity/Assets/Game/Runtime/Offline/Story/StoryBattleResultWait.cs',
                ROOT / 'unity/Assets/Game/Runtime/Offline/Story/StoryStateWaits.cs',
                ROOT / 'unity/Assets/Game/Runtime/Offline/Story/StoryMapClickWait.cs',
+               ROOT / 'unity/Assets/Game/Runtime/Offline/Story/StoryNearestEntityQuery.cs',
+               ROOT / 'scripts/fixtures/story_nearest_entity_validation.cs',
                ROOT / 'scripts/fixtures/story_map_click_wait_validation.cs',
                ROOT / 'scripts/fixtures/story_state_wait_validation.cs',
                ROOT / 'scripts/fixtures/story_battle_result_wait_validation.cs',
