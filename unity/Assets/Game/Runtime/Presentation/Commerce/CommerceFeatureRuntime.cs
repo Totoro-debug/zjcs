@@ -18,6 +18,7 @@ namespace Zjcs.Presentation.Commerce
         private OfflineCommerceOffers offers;
 
         public string ActiveProfileSlotId { get; private set; }
+        public string CurrentCharacterName => profile == null ? string.Empty : profile.Save.Player.CharacterName;
         public string PersistentRoot { get; set; }
         public int ProfessionId => profile == null ? 0 : profile.Save.Player.Wardrobe.Profession;
         public OfflineCommerceSession Session => session;

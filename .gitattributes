@@ -583,3 +583,7 @@ unity/Assets/Official/World/Map/14/NativeEntityTextures/** -text whitespace=cr-a
 unity/Assets/Official/World/Map/13/NativeEntityTextures/**/*.texture.asset filter=lfs diff=lfs merge=lfs -text
 unity/Assets/Official/World/Map/14/NativeEntityTextures/**/*.texture.asset filter=lfs diff=lfs merge=lfs -text
 assets/reference/battle-animation/skill-native-graph-assets-source-manifest.json filter=lfs diff=lfs merge=lfs -text
+
+# Rebate native receipts identify exact serialized payload and importer bytes.
+unity/Assets/Game/Resources/HomeAirship/Rebate/** -text whitespace=cr-at-eol,-blank-at-eol
+unity/Assets/Official/Home/Airship/Rebate/** -text whitespace=cr-at-eol,-blank-at-eol

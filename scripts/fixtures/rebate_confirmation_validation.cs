@@ -153,6 +153,8 @@ public static class RebateConfirmationValidation
         Require(service.Attempts == 1 && service.Updates == 0 && root.activeSelf, "Failed persistence leaves the confirmation open without a success update.");
         service.Succeeds = true; service.DuringTake = () => button.onClick.Invoke();
         service.Order.Clear(); button.onClick.Invoke();
+        Require(service.Attempts == 2 && service.Updates == 0, "Local completion preserves the original asynchronous RPC event boundary.");
+        yield return null;
         Require(service.Attempts == 2 && service.Updates == 1, "A reentrant simulated click executes only one successful transaction.");
         Require(string.Join(",", service.Order) == "take,close,update", "Successful claim preserves close-before-data-refresh order.");
         button.onClick.Invoke(); Require(service.Attempts == 2, "A closed window cannot claim again.");

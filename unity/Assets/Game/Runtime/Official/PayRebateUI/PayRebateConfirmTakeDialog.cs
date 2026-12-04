@@ -100,10 +100,20 @@ namespace Zjcs.Official.PayRebateUI
             {
                 if (!services.TryTakePayRebate()) return;
                 taken = true;
-                services.Close(gameObject);
-                services.UpdatePayRebateData();
+                CompleteTake(services).Forget();
             }
             finally { taking = false; }
+        }
+
+        async UniTaskVoid CompleteTake(IPayRebateConfirmServices confirmedServices)
+        {
+            // The original RPC completes after the button's event dispatch.
+            // A local disk transaction is synchronous; keep the completion
+            // boundary so native click sounds/other listeners run before close.
+            await UniTask.Yield(PlayerLoopTiming.LastPostLateUpdate);
+            if (this && isActiveAndEnabled && ReferenceEquals(services, confirmedServices))
+                confirmedServices.Close(gameObject);
+            confirmedServices.UpdatePayRebateData();
         }
     }
 }
