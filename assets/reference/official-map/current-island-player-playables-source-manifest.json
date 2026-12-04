@@ -58,6 +58,9 @@
     "unity/Assets/Game/Runtime/Official/MapPlayerTipDots/TipDotHasSkillMismatchConditionNode.cs": "495d227d09786c21a19341cfc3292f1eab5f0aeb49bc64f911ead726dc48f8a7",
     "unity/Assets/Game/Runtime/Official/MapPlayerTipDots/TipDotPlayerHpHasTipConditionNode.cs": "fabcc758de540809cabdf5604fd0c9602aadff1684ca27e6d47d4d86ff959015",
     "unity/Assets/Game/Runtime/Official/MapPlayerTipDots/TipDotSkillCanEquipConditionNode.cs": "739f9954589e506b571accf21965151f79b471e35c3cd3386d0dc028b909aeee",
+    "unity/Assets/Game/Runtime/Official/MapCharacterEffects/MoveEffectProviderDefault.cs": "89c973380fba4ce7cb480b3f161bbd843116298aedf81bcf80631e6af36f66bd",
+    "unity/Assets/Game/Runtime/Official/MapCharacterEffects/Zjcs.Official.MapCharacterEffects.asmdef": "ce22629702829ce1ccec0f5465566d69fe92e85f3eb1a172219cb614b41172f5",
+    "unity/Assets/Game/Runtime/Official/MapCharacterEffects/MoveEffectProviderForMoveType.cs": "4924aaf995940057dfb760a4f05d7ce1d5c6309fe0c4e090a0d93681c2ccb4e8",
     ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Effect/Materials/Fx_Yan_81.mat": "d1511e782e16c809c172a857eb314842559d7ff167322daf8c41f17262dc059e",
     ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Wwise/ScriptableObjects/Event/6CDBEF76-DE9C-4D4C-BEF1-0CBAA146F5EE.asset": "08a9339c9ec6e0b5070881a15d4c1aa2fc40f37f79086527a48765e512d4ae45",
     ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Wwise/ScriptableObjects/Event/2CA7B521-E117-4998-A876-7D6D83AE188A.asset": "27ec7a28449579816ab11be8a1758b8d2aded43e15c2389ac8bc926c1c36502f",
@@ -69,8 +72,8 @@
     ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Effect/Materials/Fx_GuangQuan_59_3_NB_3.mat": "8f77b607d7389831cde70dc4683e700abf922ccbce16c3516997038e9bf1bcdb",
     ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Effect/Materials/Fx_GuangDian_22_0.mat": "e2bccae9770de0139d4de72826d1d9b8f29453945d5f8707ae9d8f8788847ce1",
     ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Effect/Materials/Fx_GuangQuan_59_1.mat": "577c2027d8fa1e5e4a3864e5298edc349fd464b71eaa482ee7fcc55d3830daa1",
-    "scripts/prepare_current_island_player_playables.py": "a37906cc022e3f1583c014cff7cb8381f144d41f9ed1cf84e694dba54683b56f",
-    "scripts/prepare_current_island_player_prefab.py": "ca4f1e8bc86a0d61ac7ec861f3ccf3652a77d594283adb67dba6842ef60f4561",
+    "scripts/prepare_current_island_player_playables.py": "f212bbfc0c72543c35682872b02e18528b36fe37d55eca3545eddcbf66f34538",
+    "scripts/prepare_current_island_player_prefab.py": "e67fa17b7cb4bccb3ddc794dd924ad4f2892137d792128f1bb7e4a29d71ec3c7",
     "scripts/native_spine_assets.py": "29a6d2b3abd8210fa15aafe9ca64ad5129fa1e6064b9f6f86d8e0150d03c0346"
   },
   "native_scripts": {
@@ -2954,6 +2957,86 @@
       "sha256": "8cfb108b68034bb3556df62fc7df30fd5d4cbdfa19ddb3e97a0e28a8b86a6ae3",
       "meta_sha256": "0f5ff431b5e53b01539fdf2069c43b698b91bb44ea2c36b47669829f935b38a7"
     },
+    "AppearanceSystem.Runtime.AppearanceMecanim": {
+      "path": "unity/Assets/Game/Runtime/Official/CombatAppearance/AppearanceMecanim.cs",
+      "pointer": {
+        "fileID": 11500000,
+        "guid": "d2d5a05327b05b27a0529c6eed85acaa",
+        "type": 3
+      },
+      "sha256": "8cfb108b68034bb3556df62fc7df30fd5d4cbdfa19ddb3e97a0e28a8b86a6ae3",
+      "meta_sha256": "0f5ff431b5e53b01539fdf2069c43b698b91bb44ea2c36b47669829f935b38a7"
+    },
+    "AppearanceSystem.Runtime.AppearanceCharacter": {
+      "path": "unity/Assets/Game/Runtime/Official/CombatAppearance/AppearanceCharacter.cs",
+      "pointer": {
+        "fileID": 11500000,
+        "guid": "8b2446d274ac5a3880149798351c0efe",
+        "type": 3
+      },
+      "sha256": "d89b6bfaac4e7a0b982928e151b121de40f2662c7b9e76df34ab151d4f963c99",
+      "meta_sha256": "ac1111d971d46a2b2f4c73e29d5f0945ef95d3c2eea932df61e0e4e58f6d9925"
+    },
+    "AppearanceSystem.Runtime.PlayerAnimatorAppearance": {
+      "path": "unity/Assets/Game/Runtime/Official/CombatAppearance/PlayerAnimatorAppearance.cs",
+      "pointer": {
+        "fileID": 11500000,
+        "guid": "e72f0e5738c6561985c604d4fc314cd9",
+        "type": 3
+      },
+      "sha256": "caf341be6b116551f94e481fcc1f6209cefb04cc1fe8929266164c828a4cdc32",
+      "meta_sha256": "3b8c94a94831a5817d47d6a81eb6d543d1a5923b375cc1e28b263483fb084b2d"
+    },
+    "AppearanceSystem.PlayerAnimatorAppearance": {
+      "path": "unity/Assets/Game/Runtime/Official/CombatAppearance/PlayerAnimatorAppearance.cs",
+      "pointer": {
+        "fileID": 11500000,
+        "guid": "e72f0e5738c6561985c604d4fc314cd9",
+        "type": 3
+      },
+      "sha256": "caf341be6b116551f94e481fcc1f6209cefb04cc1fe8929266164c828a4cdc32",
+      "meta_sha256": "3b8c94a94831a5817d47d6a81eb6d543d1a5923b375cc1e28b263483fb084b2d"
+    },
+    "AppearanceSystem.Runtime.AppearanceSkinClip": {
+      "path": "unity/Assets/Game/Runtime/Official/ProfessionUI/AppearanceSkinClip.cs",
+      "pointer": {
+        "fileID": 11500000,
+        "guid": "fca05a2acfb99374aa9ad763f6a01d2c",
+        "type": 3
+      },
+      "sha256": "991363d3cc0254b9f179958f20a45ebbe728ecdf80f9fe85265b44922dee6b10",
+      "meta_sha256": "cca5e512de287ebb779fefa73ff4ace3cd9fe6c05b19d0655b8567c948f108e7"
+    },
+    "AppearanceSystem.AppearanceSkinClip": {
+      "path": "unity/Assets/Game/Runtime/Official/ProfessionUI/AppearanceSkinClip.cs",
+      "pointer": {
+        "fileID": 11500000,
+        "guid": "fca05a2acfb99374aa9ad763f6a01d2c",
+        "type": 3
+      },
+      "sha256": "991363d3cc0254b9f179958f20a45ebbe728ecdf80f9fe85265b44922dee6b10",
+      "meta_sha256": "cca5e512de287ebb779fefa73ff4ace3cd9fe6c05b19d0655b8567c948f108e7"
+    },
+    "AppearanceSystem.Runtime.AppearanceRendererLite": {
+      "path": "unity/Assets/Game/Runtime/Official/ProfessionUI/AppearanceRendererLite.cs",
+      "pointer": {
+        "fileID": 11500000,
+        "guid": "579b7bca63ba39df17b3531e70a1e3f6",
+        "type": 3
+      },
+      "sha256": "f07bc35c75cd47472901dcfc5d505e7a1c220975b45f85e79a6aac870998cb17",
+      "meta_sha256": "8b052d66fc3a2376bf2916e79967d4e5e9489e640e416ede3049acf021ca41fe"
+    },
+    "AppearanceSystem.Runtime.AppearanceRendererPartHandler": {
+      "path": "unity/Assets/Game/Runtime/Official/ProfessionUI/AppearanceRendererPartHandler.cs",
+      "pointer": {
+        "fileID": 11500000,
+        "guid": "981f3cc995b0e053ae6a84ae534ede91",
+        "type": 3
+      },
+      "sha256": "469a58474335fd0fcab4bd160c8f5d82fcec3457c8bb1df9f1c67a0c4aa277d1",
+      "meta_sha256": "05f2cc3af8aa7c3626c58832b3c02339b523e2a7c0ba6127c14eee8aaa6a3537"
+    },
     "AppearanceCharacter": {
       "path": "unity/Assets/Game/Runtime/Official/CombatAppearance/AppearanceCharacter.cs",
       "pointer": {
@@ -3023,6 +3106,36 @@
       },
       "sha256": "e31e60f5a0bedea5a118642dd90b0cf558105ba3f8f989b33ce0db12a9f8e476",
       "meta_sha256": "48d3c220699315582f1ced306fa7667d4a52c27bacc391f015de4645ba9c7c34"
+    },
+    "MyEquipAgent": {
+      "path": "unity/Assets/Game/Runtime/Official/MapCharacterEquipment/MyEquipAgent.cs",
+      "pointer": {
+        "fileID": 11500000,
+        "guid": "9f52076307f96188611d6ab960f65f53",
+        "type": 3
+      },
+      "sha256": "bfe34e05fd3e8d79647eca05a93d44a19fb4068dcbcda1ea8a39988341350d7e",
+      "meta_sha256": "57207f1bc10ea39cb1db7191d718d3bc6ea83368a0b5338d9288922dda7e43de"
+    },
+    "WorldPlayerInput": {
+      "path": "unity/Assets/Game/Runtime/Official/WorldPlayerInput/WorldPlayerInput.cs",
+      "pointer": {
+        "fileID": 11500000,
+        "guid": "39c12d3abdd0819dfe20743129cd1468",
+        "type": 3
+      },
+      "sha256": "be4b745995a59cc86f140bde1943625b2607d6910631633e36e6ac0d591cb37b",
+      "meta_sha256": "ba127546495a52ef765de3314eac434cb8d32534c7eebc4cae906de7c434f165"
+    },
+    "MyCharacterShallowEffect": {
+      "path": "unity/Assets/Game/Runtime/Official/MapCharacterEffects/MyCharacterShallowEffect.cs",
+      "pointer": {
+        "fileID": 11500000,
+        "guid": "8dbc4dc958dbed5372508ef4ff88494d",
+        "type": 3
+      },
+      "sha256": "0ef4d39d57fdd39236307e552084d7f167b8a3bab8896e2cfb2454a630322907",
+      "meta_sha256": "7a6a10b819f1aaeae8273db8723d213f5b1e500800a9b053ee114c4a5ffbe44b"
     },
     "GameFramework.MyPlayableApplyObj": {
       "path": "unity/Assets/Game/Runtime/Official/StoryPlayables/MyPlayableApplyObj.cs",
@@ -3744,7 +3857,7 @@
     "yaml_assets": 23,
     "references": 310
   },
-  "scope": "Four exact current Map10 player action prefabs recovered through original source CABs and native converted hierarchy. 3001 prefab remains pending MyEquipAgent and further player-only controllers.",
+  "scope": "Four exact current Map10 player action prefabs recovered through original source CABs and native converted hierarchy. Full 3001 controller/service binding and playthrough remain incomplete.",
   "installed_outputs": {
     "unity/Assets/Official/World/Map/10/NativeRootCurrent/Effect/Materials/Fx_Yan_81.mat": "c468f1483fb979795eafab1dea7ae4292d9b1c6be702f531d71a4a408993bc56",
     "unity/Assets/Official/World/Map/10/NativeRootCurrent/Effect/Materials/Fx_Yan_81.mat.meta": "df8f537057cefab551e4c6d0cc12893f6450d445e9179fd3f55e13ea355e2cf2",

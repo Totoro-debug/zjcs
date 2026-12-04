@@ -52,7 +52,7 @@ def prepare(work):
     staged=work/'island-player-playable-assets'; outputs=write_staged_assets(binding.queue,staged); refs=verify_staged_asset_references(staged,outputs,binding.script_sources)
     for p in (Path(__file__),ROOT/'scripts/prepare_current_island_player_prefab.py',ROOT/'scripts/native_spine_assets.py'):
         binding.inputs[p.relative_to(ROOT).as_posix()]=sha(p.read_bytes())
-    proof=dict(manifest=apk.version,names=NAMES,inputs=binding.inputs,native_scripts=binding.script_sources,selections=selections,recovery=recovery.proof,staged_outputs=outputs,references=refs,scope='Four exact current Map10 player action prefabs recovered through original source CABs and native converted hierarchy. 3001 prefab remains pending MyEquipAgent and further player-only controllers.')
+    proof=dict(manifest=apk.version,names=NAMES,inputs=binding.inputs,native_scripts=binding.script_sources,selections=selections,recovery=recovery.proof,staged_outputs=outputs,references=refs,scope='Four exact current Map10 player action prefabs recovered through original source CABs and native converted hierarchy. Full 3001 controller/service binding and playthrough remain incomplete.')
     (work/RECEIPT.name).write_text(json.dumps(proof,ensure_ascii=False,indent=2)+'\n','utf8',newline='\n'); apk.close(); print('Staged exact player playables',len(outputs),flush=True)
 
 if __name__=='__main__':

@@ -3,7 +3,7 @@ import argparse, hashlib, json
 from pathlib import Path
 from official_apk import ROOT
 from official_manifest import read_asset_manifest
-from native_spine_assets import sha
+from native_spine_assets import sha, identity
 from prepare_current_island_map_root import IslandRootBinding
 from prepare_current_island_npc_views import IslandNpcRecovery
 from home_native_assets import write_staged_assets, verify_staged_asset_references
@@ -43,6 +43,7 @@ class PlayerBinding(IslandRootBinding):
             'AttachmentFollower': 'BattleSpinePlayables', 'PlayerIconMe': 'ProfessionUI',
             'MyPlayableAttachToBone': 'StoryAttachment',
             'MyEquipAgent': 'MapCharacterEquipment',
+            'WorldPlayerInput': 'WorldPlayerInput',
             'MyCharacterShallowEffect': 'MapCharacterEffects',
             'GameFramework.MyPlayableApplyObj': 'StoryPlayables',
             'GameFramework.MyPlayable': 'StoryPlayables',
@@ -74,6 +75,9 @@ def prepare(work):
     except ValueError:
         pending = recovery.outputs[-1][2]['unresolved']
         if not pending or any(v['type'] != 'GameObject' for v in pending.values()): raise
+        # Remove the failed 3001 attempt before recovering its dependencies.
+        # Popping afterwards would discard the last successfully recovered prefab.
+        recovery.outputs.pop(); recovery.proof['prefabs'].pop()
         # These are original prefab GameObjects in separately cached share CABs.
         # Recover each exact prefab through the same NativeSpineBinding path and
         # use its converted root pointer to satisfy the 3001 reference.
@@ -97,14 +101,13 @@ def prepare(work):
                 roots = [ptr.deref() for path_name, ptr in apk.container(candidate['bundle'])
                          if path_name.casefold() == candidate['path'].casefold()
                          and ptr.deref().type.name == 'GameObject']
-                if len(roots) == 1 and roots[0].read().m_Name == name:
+                if len(roots) == 1 and roots[0].read().m_Name == name and identity(roots[0]) == key:
                     matches.append((candidate, roots[0]))
             if len(matches) != 1:
                 raise ValueError('Original player playable prefab is not uniquely located: ' + name)
             selected = binding.bind_prefab(matches[0][0])
             bound_playables[key] = selected['pointer']
         recovery.prefab_bindings.update(bound_playables)
-        recovery.outputs.pop(); recovery.proof['prefabs'].pop()
         result=binding.bind_prefab(row)
     binding.resolve_all(); remap={token:hashlib.md5(('zjcs:island-player:'+apk.version+':'+token).encode()).hexdigest() for _,token,_ in binding.queue}
     def rewrite(v):
