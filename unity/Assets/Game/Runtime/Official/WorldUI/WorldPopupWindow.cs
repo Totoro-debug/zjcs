@@ -12,6 +12,7 @@ namespace Zjcs.Official.WorldUI
     {
         public enum EState { None, Showing, Show, Hiding, Hide }
         public EState State { get; private set; }
+        public bool IsVisible => gameObject.activeSelf;
         public string WindowName { get; set; }
         public AnimationClip mShowClip, mHideClip, mLoopClip;
         public event Action<WorldPopupWindow> OnShowing, OnHiding, OnShow, OnHide;

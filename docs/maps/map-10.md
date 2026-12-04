@@ -40,6 +40,8 @@
 
 其他角色图标复用[当前完整类来源](../../assets/reference/official-map/current-player-icon-other-source-manifest.json)恢复的共用实现，保留战斗方案引用、详情请求与回调参数、九秒游戏时间刷新、关系监听及取消后的原始回调行为。总图标与自身图标按[当前完整类来源](../../assets/reference/official-map/current-player-icon-self-source-manifest.json)共用自身／他人分支、方案转交与重置逻辑；自身详情在打开窗口前构造资料并固定技能组和方案索引，场景字段仍在回调时读取。显式方案详情、玩家目标构造、状态组件及完整原生界面的联合接入仍待完成。
 
+图标状态与精灵血条按[当前状态组件来源](../../assets/reference/official-map/current-player-icon-status-source-manifest.json)保留原始显隐、在线标记、状态转交、协程及订阅释放行为，复用已核对的共用友情控件。生命值直接读取原始共享状态对象及其时间管理器，不另建恢复公式；状态订阅服务、地图血条效果及完整玩家层级仍待联合接入。
+
 NPC 登场、退场演出按[当前原生演出来源](../../assets/reference/official-map/current-island-npc-playables-source-manifest.json)读取官方注册表，保留对应预制体、粒子、材质和声音事件，复用经当前代码核对的公共演出类。退场按[当前删除处理器来源](../../assets/reference/official-map/current-story-npc-removal-source-manifest.json)并行等待各实体的演出停止，保留超时及跳过时直接删除的分支。原始 NPC 视图、容器与正式剧情调度的完整接入仍待完成。
 
 绯乐根对象与完整视图按[当前原生来源](../../assets/reference/official-map/current-island-npc-views-source-manifest.json)保留层级、组件、状态配置和资源依赖，模型复用正式 NPC 的完整动画载荷及公共外观加载模块。实体生命周期与显示加载使用[共用平台绑定](world-map.md)。[气泡控制器](../../assets/reference/official-map/current-npc-bubble-tips-source-manifest.json)保留原始队列、打字、循环与停止分支，所属地图须注入实际台词及语言服务。
