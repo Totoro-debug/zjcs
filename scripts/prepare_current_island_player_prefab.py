@@ -1,0 +1,108 @@
+"""Recover the exact current Map10 player prefab (class 3001) and its references."""
+import argparse, hashlib, json
+from pathlib import Path
+from official_apk import ROOT
+from official_manifest import read_asset_manifest
+from native_spine_assets import sha
+from prepare_current_island_map_root import IslandRootBinding
+from prepare_current_island_npc_views import IslandNpcRecovery
+from home_native_assets import write_staged_assets, verify_staged_asset_references
+
+RECEIPT = ROOT / 'assets/reference/official-map/current-island-player-prefab-source-manifest.json'
+
+class PlayerBinding(IslandRootBinding):
+    def register_scripts(self):
+        super().register_scripts()
+        official = ROOT / 'unity/Assets/Game/Runtime/Official'
+        scripts = {
+            'MapCharacterMoveEffectSupport': 'MapCharacterEffects',
+            'TransformLocker': 'MapCharacterEffects',
+            'TerrainStepEffect': 'MapCharacterEffects',
+            'MapCharacterUniformFloatMovementTargetSupport': 'MapCharacterEffects',
+            'MyWorldMapCharacter': 'MapCharacterViews',
+            'MyCharacter': 'EntityClientComponents', 'MyActionAgent': 'EntityClientComponents',
+            'MyProp': 'EntityClientComponents', 'MyLevel': 'EntityClientComponents',
+            'MyGridMover': 'EntityClientComponents', 'MyMapRegionStatus': 'EntityClientComponents',
+            'MyVisibilityCustom': 'EntityClientComponents', 'MyMapStatusAgent': 'EntityClientComponents',
+            'MyNpcFollowerController': 'EntityClientComponents', 'ColliderEntityInputRedirectSupporter': 'MapRootViews',
+            'SpriteRendererList': 'StorySourceFade', 'AppearanceMecanim': 'CombatAppearance',
+            'AppearanceCharacter': 'CombatAppearance', 'PlayerAnimatorAppearance': 'CombatAppearance',
+            'AppearanceRendererPartHandler': 'ProfessionUI', 'AppearanceSkinClip': 'ProfessionUI',
+            'AttachmentFollower': 'BattleSpinePlayables', 'PlayerIconMe': 'ProfessionUI',
+            'MyPlayableAttachToBone': 'StoryAttachment',
+            'GameFramework.MyPlayableApplyObj': 'StoryPlayables',
+            'GameFramework.MyPlayable': 'StoryPlayables',
+            'GameFramework.ApplyBySource': 'StoryPlayables',
+            'GameFramework.ApplyEnableOnPlay': 'StoryPlayables',
+            'ApplyInitOnSourceFadeOut': 'StorySourceFade',
+            'ApplyInitOnSourceFadeIn': 'StorySourceFade',
+            'PlayerInfoUI': 'ProfessionUI', 'SlicedFilledRender': 'World/Map13EntityRendering',
+            'BattleHpBloodEffect': 'BattleUnitUI', 'MySizeCfg': 'StoryFollowBone',
+        }
+        for name, folder in scripts.items():
+            local_name = name.rsplit('.', 1)[-1]
+            path = official / folder / (local_name + '.cs')
+            if path.is_file():
+                from home_native_prefab import register_script
+                register_script(self, name, path)
+
+def prepare(work):
+    work=work.resolve()
+    if work.parent != ROOT/'output/validation' or not (work/'.zjcs-validation.json').is_file(): raise ValueError('Owned validation workspace required')
+    recovery=IslandNpcRecovery(bundle='defaultpackage_assets_prefabs_ecentity_map_maproot_maproot_10.bundle')
+    binding=PlayerBinding(work,recovery=recovery,allow_checkpoint=True); apk=recovery.apk
+    index=apk.asset('config_ec','/index.g.txt'); directories=json.loads(index.read().m_Script)
+    directory,=[d for d,classes in directories.items() if 3001 in classes]
+    path='Assets/Prefabs/EcEntity/'+directory+'/3001.prefab'
+    rows=read_asset_manifest(apk.source.manifest_bytes('DefaultPackage',apk.archive)); row,=[r for r in rows if r['path']==path]
+    try:
+        result=binding.bind_prefab(row)
+    except ValueError:
+        pending = recovery.outputs[-1][2]['unresolved']
+        if not pending or any(v['type'] != 'GameObject' for v in pending.values()): raise
+        # These are original prefab GameObjects in separately cached share CABs.
+        # Recover each exact prefab through the same NativeSpineBinding path and
+        # use its converted root pointer to satisfy the 3001 reference.
+        bound_playables = {}
+        for key in pending:
+            original = binding.original(key)
+            name = original.read().m_Name
+            matches = []
+            candidates = list(rows)
+            share_bundles = {
+                '22021_slide_playable': 'defaultpackage_share_5a245693042bfefc48f196f0a4e1e6fe.bundle',
+                '22021_run_playable': 'defaultpackage_share_e80258fa9dbb7f62767ace220b4e65b7.bundle',
+                '22021_die_playable': 'defaultpackage_share_1812bd0f6bf2c2478ddbb0f725c141da.bundle',
+                'player_enter_playable': 'defaultpackage_share_d4ea6142c2fe3480a8216e9353e288ff.bundle',
+            }
+            if name in share_bundles:
+                candidates.append(dict(bundle=share_bundles[name], path='Assets/Prefabs/Playables/EC/ActionWorld/' + name + '.prefab', guid=''))
+            for candidate in candidates:
+                if not candidate['path'].casefold().endswith('/' + name.casefold() + '.prefab'):
+                    continue
+                roots = [ptr.deref() for path_name, ptr in apk.container(candidate['bundle'])
+                         if path_name.casefold() == candidate['path'].casefold()
+                         and ptr.deref().type.name == 'GameObject']
+                if len(roots) == 1 and roots[0].read().m_Name == name:
+                    matches.append((candidate, roots[0]))
+            if len(matches) != 1:
+                raise ValueError('Original player playable prefab is not uniquely located: ' + name)
+            selected = binding.bind_prefab(matches[0][0])
+            bound_playables[key] = selected['pointer']
+        recovery.prefab_bindings.update(bound_playables)
+        recovery.outputs.pop(); recovery.proof['prefabs'].pop()
+        result=binding.bind_prefab(row)
+    binding.resolve_all(); remap={token:hashlib.md5(('zjcs:island-player:'+apk.version+':'+token).encode()).hexdigest() for _,token,_ in binding.queue}
+    def rewrite(v):
+        if isinstance(v,dict): return {k:remap.get(x,x) if k=='guid' and isinstance(x,str) else rewrite(x) for k,x in v.items()}
+        if isinstance(v,list): return [rewrite(x) for x in v]
+        return v
+    binding.queue=[(p,remap[t],rewrite(d)) for p,t,d in binding.queue]
+    staged=work/'island-player-assets'; outputs=write_staged_assets(binding.queue,staged); refs=verify_staged_asset_references(staged,outputs,binding.script_sources)
+    for p in (Path(__file__),ROOT/'scripts/prepare_current_island_map_root.py',ROOT/'scripts/prepare_current_island_npc_views.py',ROOT/'assets/reference/official-map/current-island-map-root-source-manifest.json'):
+        binding.inputs[p.relative_to(ROOT).as_posix()]=sha(p.read_bytes())
+    proof=dict(manifest=apk.version,classId=3001,originalPath=path,inputs=binding.inputs,native_scripts=binding.script_sources,managed_bindings=binding.managed_bindings,recovery=recovery.proof,staged_outputs=outputs,references=refs,scope='Exact current Map10 player prefab and source reference closure; formal player presentation and entry still require integration.')
+    (work/RECEIPT.name).write_text(json.dumps(proof,ensure_ascii=False,indent=2)+'\n','utf8',newline='\n'); apk.close(); print('Staged exact player prefab',len(outputs),flush=True)
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('--workspace',type=Path,required=True);prepare(p.parse_args().workspace)
