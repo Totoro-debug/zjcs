@@ -1,8 +1,11 @@
 """Regress native graph format decisions independently of visual payload values."""
 import copy
+from pathlib import Path
 import unittest
+import uuid
 
-from finalize_current_grid_entity_assets import layout
+from finalize_current_grid_entity_assets import layout, file_layout
+from validation_workspace import validation_root
 
 
 class NativeGraphFormatTests(unittest.TestCase):
@@ -42,6 +45,26 @@ class NativeGraphFormatTests(unittest.TestCase):
     def test_texture_storage_change_requires_validation(self):
         self.assertNotEqual(layout({'m_TextureFormat': 4}), layout({'m_TextureFormat': 1}))
         self.assertNotEqual(layout({'m_MipCount': 1}), layout({'m_MipCount': 4}))
+
+    def test_sprite_keys_tags_and_physics_vertices_are_typed_values(self):
+        before = {'m_RenderDataKey': {'a' * 32: 0}, 'm_AtlasTags': [], 'm_PhysicsShape': []}
+        after = {'m_RenderDataKey': {'b' * 32: 21300000}, 'm_AtlasTags': ['sheet'],
+            'm_PhysicsShape': [[{'x': 0, 'y': 0}, {'x': 1.0, 'y': 1.0}]]}
+        self.assertEqual(layout(before), layout(after))
+        after['m_PhysicsShape'][0][0]['z'] = 0
+        self.assertNotEqual(layout(before), layout(after))
+
+    def test_empty_sprite_byte_buffer_spellings_have_one_format(self):
+        work = validation_root() / ('native-graph-format-' + uuid.uuid4().hex)
+        work.mkdir()
+        before, after = work / 'empty.prefab', work / 'quoted.prefab'
+        header = '%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_AtlasRD:\n'
+        try:
+            before.write_text(header + '    m_IndexBuffer:\n    _typelessdata:\n', encoding='utf-8')
+            after.write_text(header + "    m_IndexBuffer: ''\n    _typelessdata: ''\n", encoding='utf-8')
+            self.assertEqual(file_layout(before), file_layout(after))
+        finally:
+            before.unlink(missing_ok=True); after.unlink(missing_ok=True); work.rmdir()
 
 
 if __name__ == '__main__':

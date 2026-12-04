@@ -71,14 +71,18 @@ def review(work, key, plan, family):
     bank, proofs = {}, {}
     receipt_names = ('current-movement-effects', 'current-status-burn-assets', 'current-grid-entity-assets',
         'current-cast-graphs', 'current-status-materials', 'current-status-spine-followers', 'current-status-animations')
-    for stem in receipt_names:
-        name = 'assets/reference/battle-animation/' + stem + '-source-manifest.json'
+    receipts = ['assets/reference/battle-animation/' + stem + '-source-manifest.json' for stem in receipt_names]
+    receipts.append('assets/reference/current-existing-sprites-source-manifest.json')
+    for name in receipts:
         if name in dirty:
             continue
         path = ROOT / name
         receipt = json.loads(path.read_bytes())
         assert receipt['manifest'] == OfficialSource().version
         all_rows = {r['path']: r for r in receipt['outputs']}
+        for row in receipt.get('sprites', []):
+            all_rows[row['path']] = row
+            all_rows[row['path'] + '.meta'] = dict(path=row['path'] + '.meta', sha256=row['meta_sha256'])
         for asset, row in all_rows.items():
             if not asset.endswith('.asset') or asset in dirty or asset + '.meta' in dirty:
                 continue

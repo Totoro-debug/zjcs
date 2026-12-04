@@ -26,13 +26,18 @@ def documents(path):
     raw = path.read_text(encoding='utf-8-sig')
     # Binary vertex/image buffers remain strings for layout comparison; avoid
     # parsing multi-megabyte hexadecimal scalars as Python integers.
-    raw = re.sub(r'(?m)^(\s*(?:_typelessdata|m_IndexBuffer|m_DataSize): )[^\n]+$', r'\1ZJCS_BINARY', raw)
+    raw = re.sub(r'(?m)^([ \t]*(?:_typelessdata|m_IndexBuffer|m_DataSize):)[ \t]*[^\n]*$', r'\1 ZJCS_BINARY', raw)
     return {int(match[2]): (int(match[1]), yaml.safe_load(match[3])) for match in
         re.finditer(r'(?ms)^--- !u!(\d+) &(-?\d+)\n(.*?)(?=^--- !u!|\Z)', raw)}
 
 
 def layout(value, field=None):
     if isinstance(value, dict):
+        # Sprite render keys are Hash128/value pairs, not field declarations.
+        if (field == 'm_RenderDataKey' and len(value) == 1
+                and all(isinstance(k, str) and re.fullmatch(r'[a-fA-F0-9]{32}', k)
+                        and type(v) is int for k, v in value.items())):
+            return 'SpriteRenderDataKey'
         # Unity omits guid/type for null and local PPtrs. Filling the same
         # serialized object field does not change its format.
         if ('fileID' in value and set(value) <= {'fileID', 'guid', 'type'}
@@ -45,6 +50,12 @@ def layout(value, field=None):
             return {'ManagedReferenceType': value}
         return {key: layout(item, key) for key, item in value.items()}
     if isinstance(value, list):
+        if field == 'm_AtlasTags' and all(isinstance(v, str) for v in value):
+            return 'SpriteAtlasTags'
+        if (field == 'm_PhysicsShape' and all(isinstance(poly, list) and all(
+                isinstance(v, dict) and set(v) == {'x', 'y'} and all(type(n) in (int, float) for n in v.values())
+                for v in poly) for poly in value)):
+            return 'SpritePhysicsShape'
         if field == 'm_Channels' and all(isinstance(v, dict) and set(v) == {'stream', 'offset', 'format', 'dimension'} for v in value):
             return {'MeshVertexChannels': value}
         return sorted({json.dumps(layout(item), sort_keys=True) for item in value})

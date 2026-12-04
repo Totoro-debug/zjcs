@@ -88,6 +88,7 @@
 - 已安装的三组轨迹图按[当前轨迹图来源](../../assets/reference/battle-animation/current-track-graphs-source-manifest.json)维护完整原生序列、曲线及已有依赖，保留原路径、GUID 与格式；相同载荷保留原字节，不扩展未使用轨迹。
 - 既有独立状态演出图的[材质效果](../../assets/reference/battle-animation/current-status-materials-source-manifest.json)、[骨骼附着](../../assets/reference/battle-animation/current-status-spine-followers-source-manifest.json)及[动画暂停](../../assets/reference/battle-animation/current-status-animations-source-manifest.json)按当前完整原生图维护，保留已有条目、加载身份及相同格式；状态实体、运行时代码和角色渲染器分别维护来源。
 - 既有环绕状态演出图按[当前环绕图来源](../../assets/reference/battle-animation/current-status-orbits-source-manifest.json)维护完整原生图与实际引用；仅补齐这些已有图需要且与已用格式一致的网格依赖，保留原目录条目、路径和 GUID，状态实体及运行时代码分别维护来源。
+- 既有冻结演出图按[当前冻结图来源](../../assets/reference/battle-animation/current-status-frozen-source-manifest.json)维护完整原生引用，仅补齐原图所需且与已用格式一致的网格和动画帧，保留原目录条目、路径及 GUID。
 - 既有普通死亡与开场死亡图按[当前死亡图来源](../../assets/reference/battle-animation/current-character-death-graphs-source-manifest.json)维护；三个已有角色的启用条件和可空图引用取自[当前角色视图](../../assets/reference/battle-animation/current-character-death-views-source-manifest.json)，保留原角色范围、加载路径与数据格式。
 - 初始剧情录像将官方实体通知接入同一角色、技能、命中、伤害、状态、移动、镜头、行动时间轴及战场几何模块；只读取录像结果，不重新结算战斗。共用 NPC 模型保留原始 Mecanim、完整延迟动画、应用控制器和材质属性绑定。[NPC 控制器来源](../../assets/reference/battle-animation/npc-mecanim-source-manifest.json)
 - 逻辑与表现的技能来源各自核验。纯属性秘法保存技能对应的培养分组、等级和默认值，显式零值继续生效。带技能或状态图的秘法可以独立迁移培养属性，保留原图。技能包按声明的实体绑定加载并检查完整引用与来源。共享技能及召唤物的记录按各自来源维护。[官方来源](../../assets/reference/SOURCES.md)
