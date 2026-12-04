@@ -1,0 +1,42 @@
+{
+  "manifest": "911_156995",
+  "mapClassId": 10,
+  "characterClassId": 3001,
+  "rootClassId": 10,
+  "sourcePrefab": "Assets/Prefabs/EcEntity/Map/MapRoot/MapRoot_10/10.prefab",
+  "documents": 172,
+  "recoveredScripts": 61,
+  "displaySelectors": [],
+  "unresolved": [
+    {
+      "type": "GameObject",
+      "raw": "cab-7731b2a9b66dbe5fc2e2561fe527bb52:8071949759606683076",
+      "name": "22021_slide_playable"
+    },
+    {
+      "type": "GameObject",
+      "raw": "cab-8b3518abd0fd617efe5c66d2ce523d75:-3532280150990133271",
+      "name": "22021_run_playable"
+    },
+    {
+      "type": "GameObject",
+      "raw": "cab-6142710d85f8164749de4fe9684f471f:-8391106703806836444",
+      "name": "22021_die_playable"
+    },
+    {
+      "type": "GameObject",
+      "raw": "cab-99aa59c14d3463ab6effd2ac24bb0ce0:-5829543124548232995",
+      "name": "player_enter_playable"
+    }
+  ],
+  "scope": "Verified current player template and source dependency boundary. The original 3001 prefab is not installed until the four playable GameObject dependencies are recovered through their own original prefab/resource binding; no replacement or omitted component is introduced.",
+  "inputs": {
+    "scripts/record_current_island_player_prefab_preflight.py": "d25ee56cc122ce5a444cb85759ab8b8db1b6ce738d741c2b65b7fe58f247896a",
+    "unity/Assets/Official/World/Map/10/NativeRootCurrent/Resources/Map10/Native/Root/registry.json": "70a9a4019edc9d7386d8b636d08bf661319804c2ff32b62fbc68f491bbb011e6",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/common-source/Common/WorldMapCharacterComponent.cs": "398087f9d960759a8212559a1cbe5d7b5896515bddc18b6dcf0c728a576eeb7c",
+    ".tools/source-packages/current/official-code/common-source/Common/WorldMapCharacterComponentInfo.cs": "f989bec2259f6cd6e45eb64824c8356e0d64492730bbc20bb665c063d4f534ef",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d"
+  }
+}
