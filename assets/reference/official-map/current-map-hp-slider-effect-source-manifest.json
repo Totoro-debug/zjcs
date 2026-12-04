@@ -1,0 +1,26 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/HpSliderEffect.cs": "0a530b4f03e033738c3e33661f77f23f1fdb76f372817a9536e493472324e405",
+    ".tools/source-packages/current/official-code/client-source/HpSliderEffectMap.cs": "c9552d7b94588742fa463d42bc70804fd2004e61e863f42266d5203d4b4a98db",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    "scripts/prepare_current_map_hp_slider_effect.py": "1cca963c8977e96c88cde8573f88099a41726a6af255b7143ded88842fd702d7",
+    "unity/Assets/Game/Runtime/Official/BattleUnitUI/HpSliderEffect.cs": "5cb2b8b7b253aa78b766f85d1b6b40399b4cb23c5535eb03eb6435fa64e882b7",
+    "scripts/fixtures/map_hp_slider_effect_checks.cs": "8181b2d7748bc1bafb32cd054aac1083c717ff24a3bda49c7122a043e5dec559",
+    "scripts/prepare_current_map_hp_slider_effect_validation.py": "22340cdb7939f9c8068aac0447e5ed01c1613ad00319b38de13094b4d15d119e"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/BattleUnitUI/HpSliderEffectMap.cs": "f36f4f842b6fc257dad417516586f32572ebdc4aba1061c6373b34d01fe6df0c",
+    "unity/Assets/Game/Runtime/Official/BattleUnitUI/HpSliderEffectMap.cs.meta": "6f4ee3ba9f1a62b967cb172bbc1e6fa66751297747be5e62d640c0b5566196e3",
+    "unity/Assets/Game/Runtime/Official/BattleUnitUI/MapHpSliderEffectServices.cs": "0d6a951baff596531ce3b11c40357ed06c32044c1f18ae8851f511ed162c9dd9",
+    "unity/Assets/Game/Runtime/Official/BattleUnitUI/MapHpSliderEffectServices.cs.meta": "8c31374428c3435ebb8af7b4cbc2c5cbbd2150be8c6feebf23d0d1a177e13100"
+  },
+  "shared_base": {
+    "complete_class_tokens_sha256": "a947daad9a53e8ca65059ea248d9b0ad853e91e750a10383edb002a48acc51b3",
+    "state_machine_sha256": "a96fc7c32bcb1057f90a32545555f1ec810df5079dea3056886f3ca5de676f33"
+  },
+  "async_state_machine_sha256": "8b501798c21756152baf549bca75df462d067a3b53c62dce12929e013016f5cd",
+  "scope": "Complete original map HP effect with the original async state machine reconstructed. Reuses the verified complete shared battle HP effect. Preserves map/loading availability guards, LastPostLateUpdate wait, base animation/cancellation, init/play animator bools and stop order. Real map/loading bindings and full player hierarchy still require integration."
+}

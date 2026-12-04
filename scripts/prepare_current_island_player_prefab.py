@@ -25,6 +25,7 @@ class PlayerBinding(IslandRootBinding):
             **{'class':'ECCharacterUniformFloatMovementTargetView'},ns='Zjcs.Official.MapUniformFloat',asm='Zjcs.Official.MapUniformFloat'),source=path)
         for file in (path,assembly):self.inputs[file.relative_to(ROOT).as_posix()]=sha(file.read_bytes())
         scripts = {
+            'HpSliderEffectMap': 'BattleUnitUI',
             'PlayerIconStatus': 'TeamUI',
             'FriendshipInfo': 'TeamUI',
             'SpriteSlider': 'TeamUI',
