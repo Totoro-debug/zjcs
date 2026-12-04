@@ -15,13 +15,17 @@ def digest(data):
 
 
 def extract():
-    apk = Apk.current()
+    with Apk.current() as apk:
+        return extract_from(apk)
+
+
+def extract_from(apk):
     code_root = apk.source.prepared_path / 'official-code'
     constructors = Constructors(code_root)
     tables_source = constructors.source('Tables')
     mapping = dict((name, kind) for kind, name in
                    re.findall(r'new (Tb\w+)\(loader\("([^"]+)"\)\)', tables_source))
-    names = ('activity_airship_banner', 'function_limit')
+    names = ('activity_airship_banner', 'activity_entry', 'function_limit')
     objects = {}
     for obj in apk.objects('defaultpackage_assets_config_luban.bundle'):
         if obj.type.name != 'TextAsset':
@@ -51,9 +55,12 @@ def extract():
     if len(selected) != 1:
         raise ValueError('Expected exactly one official Trade function condition')
     data['function_limit'] = selected
+    banner_keys = {(row['EntryType'], row['Id']) for row in data['activity_airship_banner']}
+    data['activity_entry'] = [row for row in data['activity_entry']
+                              if (row['ActivityType'], row['Id']) in banner_keys]
     source_names = ('Tables', 'TbActivityAirshipBannerInfo', 'ActivityAirshipBannerInfo',
                     'ActivityAirshipBannerInfoParser', 'TbFunctionLimitInfo', 'FunctionLimitInfo',
-                    'FunctionType')
+                    'FunctionType', 'TbActivityEntryInfo', 'ActivityEntryInfo', 'ActivityEntryInfoParser')
     provenance = {name: digest(constructors.source(name).encode('utf8')) for name in source_names}
     if any(not constructors.source(name) for name in source_names):
         raise ValueError('Original airship table source is unavailable')
@@ -65,7 +72,7 @@ def extract():
         if not path.is_file() or name in ('Pos2d', 'Vector2', 'Vector3'):
             path = code_root / 'common-source/Common.LubanGen' / (name + '.cs')
         consumed.append(path)
-    for name in ('TipDotFunctionUnlockConditionNode', 'AirShipBanner'):
+    for name in ('TipDotFunctionUnlockConditionNode', 'AirShipBanner', 'ActivityEntryManager', 'ActivityEntryData'):
         path = code_root / 'client-source' / (name + '.cs')
         provenance[name] = digest(path.read_text(encoding='utf-8-sig').encode('utf8'))
         consumed.append(path)

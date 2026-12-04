@@ -17,6 +17,22 @@
       "constructor": "TbActivityAirshipBannerInfo",
       "rows": 5
     },
+    "activity_entry": {
+      "object": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "8639733676864949146",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "object_sha256": "5f80f5c456a5cdb7a2fdc8d09404ffb8a7c3110f4fef7113243cb6a1949e88e5",
+      "payload_sha256": "4fc23adba3b915fad0989adca39e22c4be34b95ff7fcd3e888ccaa7fe9e299b0",
+      "constructor": "TbActivityEntryInfo",
+      "rows": 524
+    },
     "function_limit": {
       "object": {
         "bundle": "defaultpackage_assets_config_luban.bundle",
@@ -40,6 +56,8 @@
     ".tools/source-packages/current/official-code/common-source/Common/Tables.cs": "313a976684183e646240e3e8373ad02ed654db60d8f002a4a300c104c0aef2f8",
     ".tools/source-packages/current/official-code/common-source/Common/TbActivityAirshipBannerInfo.cs": "683d698add3132b52810f3011f1c2b993dd7e66c0029a2141e4ef6cdef33ecc7",
     ".tools/source-packages/current/official-code/common-source/Common/ActivityAirshipBannerInfo.cs": "e9c251843f0f7f60e4033ebade3ef9af0324fb2827273f238b111bb314be63fe",
+    ".tools/source-packages/current/official-code/common-source/Common/TbActivityEntryInfo.cs": "600967b6fed407ffde08df331493fa51681b0af9563d93a2d2268e1612429062",
+    ".tools/source-packages/current/official-code/common-source/Common/ActivityEntryInfo.cs": "6dd2611459909e1a9b0f9ddd8e26853d3dc33742501a1c9371f1417d5c142d73",
     ".tools/source-packages/current/official-code/common-source/Common/TbFunctionLimitInfo.cs": "73187c3a01155ec56b48e478daeca3a607c7c731de362c5b0663a579dd5eedb1",
     ".tools/source-packages/current/official-code/common-source/Common/ICondition.cs": "60fa9a7988cc1b976cef01d606f36bacd936d7879949dae145f3674ae5e749cd",
     ".tools/source-packages/current/official-code/common-source/Common/LevelCondition.cs": "99f8200bc30dcb941fadd301f0d192ef8417955f9db82db309be9542372ca5cf",
@@ -77,8 +95,11 @@
     ".tools/source-packages/current/official-code/common-source/Common/FunctionLimitInfo.cs": "85f969fd0b01433319aa5f81eaaec03b6df8720bc8584e1e9549306a157c8e58",
     ".tools/source-packages/current/official-code/common-source/Common/FunctionType.cs": "c677ecc14e0a27e510f944eef0af870dab0a93bde4818faa20a1f7614a06ed3f",
     ".tools/source-packages/current/official-code/common-source/Common/ActivityAirshipBannerInfoParser.cs": "749f75bec7579b5b3050790366379ac6c6823ab3884b5ce306230c12516faff4",
+    ".tools/source-packages/current/official-code/common-source/Common/ActivityEntryInfoParser.cs": "96540eca13a6c2a445e2293d9dc1d616d131a2c648dff816eac314b0e23feb43",
     ".tools/source-packages/current/official-code/client-source/TipDotFunctionUnlockConditionNode.cs": "3830feb5cdad00297568649c913d109b0530f476ccf70541e7d1f85a68688b28",
     ".tools/source-packages/current/official-code/client-source/AirShipBanner.cs": "e13daf88cc5d88596c96a57861b9382bcd4e995cc60d3fc47fa1bb612f970cbf",
+    ".tools/source-packages/current/official-code/client-source/ActivityEntryManager.cs": "0163a751ad14cd5e4d3c1c68018efffdad121e86a93d597a309f52e6ddd55e15",
+    ".tools/source-packages/current/official-code/client-source/ActivityEntryData.cs": "e0289212b1a1a2fb3b136fb611fbcb9c89711e39a78fcc0cc8cdbf0101fb7209",
     ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
     ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d"
   },
@@ -90,12 +111,17 @@
     "TbFunctionLimitInfo": "856f6f8e3321a00e7d7fe2927464777af017ae231e531e980e7914f4ca197016",
     "FunctionLimitInfo": "6afe572fb5734047f81278af09a0f5b606035848ce9a1d902bca3afc4f4c527a",
     "FunctionType": "c65ce2af297c0fa0c5fe2e7ea4f05f6c8482be05119955d91c040aebcc692922",
+    "TbActivityEntryInfo": "bad5c994d2273ffa315791298eda84bcdba74d45bc8b123a2b0e45fd30d18414",
+    "ActivityEntryInfo": "6179c0f4c8cd1e101845b7d75d2bd73372086871b75744685a57df5eac977353",
+    "ActivityEntryInfoParser": "a006b0247c77e1cde9a5ef571cf860b065fb8194913a355596ed6eb28e0c4966",
     "TipDotFunctionUnlockConditionNode": "1436a393ca22e549bf293ff78d1af441f11369c360bcb632ad0046b8250740a1",
-    "AirShipBanner": "f18599a21930f570088b5b675aa066eaa7b9ce8daa90134c0537b889acd5563d"
+    "AirShipBanner": "f18599a21930f570088b5b675aa066eaa7b9ce8daa90134c0537b889acd5563d",
+    "ActivityEntryManager": "7607a7a261f401e291ace92786b3b49785cf1f0c01322bec3214a3a58918ba3c",
+    "ActivityEntryData": "3f46b05243cddbc8823b407eac716b56f1ab3ce74c1ca4f154cc067de34ac3ca"
   },
   "inputs": {
-    "scripts/templates/home_airship/OfflineHomeAirshipConfiguration.cs": "2993c18240ca63e448bca1604848be80a1e1bc6a8ebed6108c57938248f800cd",
-    "scripts/prepare_home_airship_activity_config.py": "11cc52e0eb6914468c0895d5c85f9cede02f01618cf79c37778ab636ff6ac230",
+    "scripts/templates/home_airship/OfflineHomeAirshipConfiguration.cs": "f1d69865c61980c7b7a34aa7dae912c4a3b048e3c9167f084019a0c02b405943",
+    "scripts/prepare_home_airship_activity_config.py": "2c7f6e7c71041d820120636f6e24b43be18a52d93af141028ff737512077a632",
     "scripts/prepare_home_airship_configuration.py": "9dd466ea969b8b6e353fb3c946d351a98f5fae5449cc23eafab51f0a1223e1bf",
     "unity/Assets/Game/Runtime/Offline/HomeAirship/Zjcs.Offline.HomeAirship.asmdef": "0a52c4372d56e5f574d956959e95d0a5aeeddb627b180304a2668e23e122e694"
   },
@@ -103,9 +129,9 @@
     "scripts/official_tables.py": "97d9ff6038e238c68eb1e673524b0010e78dca0802564c6d81ffb79fe8ed1593"
   },
   "outputs": {
-    "unity/Assets/Game/Runtime/Offline/HomeAirship/OfflineHomeAirshipConfiguration.cs": "2993c18240ca63e448bca1604848be80a1e1bc6a8ebed6108c57938248f800cd",
+    "unity/Assets/Game/Runtime/Offline/HomeAirship/OfflineHomeAirshipConfiguration.cs": "f1d69865c61980c7b7a34aa7dae912c4a3b048e3c9167f084019a0c02b405943",
     "unity/Assets/Game/Runtime/Offline/HomeAirship/OfflineHomeAirshipConfiguration.cs.meta": "8beb963a37c0ef077e62a47ac0d6099785d4e6badc5a5654756677d4150a71f0",
-    "unity/Assets/Game/Resources/Home/Airship/airship-config.json": "249ee6fd77610a9a17e7e47e15525cdd0bd386a62cef05dd5a16dd097fc6e93a",
+    "unity/Assets/Game/Resources/Home/Airship/airship-config.json": "f28a78a36d4b33dd3a8db856b314902759046f15b320a1c9a9fe3aa94188e648",
     "unity/Assets/Game/Resources/Home/Airship/airship-config.json.meta": "32a3342a26ba973fa99c3b870d310e6267c8e7c78611a0e44055482136f75ffd"
   }
 }

@@ -50,7 +50,7 @@ public static class AirshipBannerVisualProbe
 public sealed class AirshipBannerVisualRunner : MonoBehaviour
 {
     [Serializable] private sealed class Data { public string manifest; public Row[] rows; }
-    [Serializable] private sealed class Row { public string name, location, key, text; public int entryType, id; public bool localized; }
+    [Serializable] private sealed class Row { public string name, location, key, text, entryPrefabPath; public int entryType, id; public bool localized, hasEntry; }
     private int errors, checks;
     private void Require(bool met, string message)
     {
@@ -83,6 +83,34 @@ public sealed class AirshipBannerVisualRunner : MonoBehaviour
             public void Dispose() { if (Owner != null) { Owner.Releases++; Owner = null; } }
         }
     }
+    private OfflineHomeAirshipConfiguration WithEntries(Action<Newtonsoft.Json.Linq.JArray> mutate)
+    {
+        var source = Newtonsoft.Json.Linq.JObject.Parse(Resources.Load<TextAsset>("Home/Airship/airship-config").text);
+        mutate((Newtonsoft.Json.Linq.JArray)source["tables"]["activity_entry"]);
+        var type = typeof(OfflineHomeAirshipConfiguration);
+        var payload = JsonUtility.FromJson(source.ToString(), type.GetNestedType("Data", System.Reflection.BindingFlags.NonPublic));
+        return (OfflineHomeAirshipConfiguration)Activator.CreateInstance(type,
+            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic,
+            null, new[] { payload }, null);
+    }
+    private void CheckEntryEligibility(OfflineHomeAirshipConfiguration config)
+    {
+        Require(config.MatchActivity(18, 202) == null && config.BannerPrefabPath(18, 202) != null,
+            "The unused 202 banner resource never creates a preview entry");
+        Require(config.MatchActivity(0, 0) == null && config.ActivityEntryPrefabPath(0, 0) == null,
+            "Unknown activity keys cannot create an entry");
+        var hidden = WithEntries(entries => entries[0]["IsShow"] = false);
+        Require(hidden.MatchActivity(7, 0) == null && hidden.ActivityEntryPrefabPath(7, 0) == null
+            && hidden.MatchActivity(18, 100) != null && hidden.BannerPrefabPath(7, 0) != null,
+            "The official hidden-entry flag suppresses eligibility without deleting resources or other entries");
+        var absent = WithEntries(entries => entries.Clear());
+        Require(absent.MatchActivity(7, 0) == null && absent.MatchActivity(18, 100) == null,
+            "A banner catalog alone cannot create any activity entry");
+        bool duplicateRejected = false;
+        try { WithEntries(entries => entries.Add(entries[0].DeepClone())); }
+        catch (System.Reflection.TargetInvocationException error) { duplicateRejected = error.InnerException is InvalidOperationException; }
+        Require(duplicateRejected, "Reject ambiguous duplicate activity entry configuration");
+    }
     private IEnumerator Start()
     {
         Application.runInBackground = true; AudioListener.volume = 0;
@@ -110,6 +138,7 @@ public sealed class AirshipBannerVisualRunner : MonoBehaviour
         var light = new GameObject("BannerGlobalLight").AddComponent<Light2D>();
         light.lightType = Light2D.LightType.Global; light.intensity = 1;
         var config = OfflineHomeAirshipConfiguration.LoadDefault();
+        CheckEntryEligibility(config);
         var assets = OfflineHomeAirshipBannerAssets.LoadDefault();
         var fontService = OfflineHomeHudAssets.LoadDefault().CreateFontService();
         try
@@ -120,8 +149,12 @@ public sealed class AirshipBannerVisualRunner : MonoBehaviour
             foreach (var row in data.rows)
             {
                 var entry = config.MatchActivity(row.entryType, row.id);
-                Require(entry != null && config.BannerPrefabPath(row.entryType, row.id) == row.location,
+                Require(config.BannerPrefabPath(row.entryType, row.id) == row.location,
                     "Current configuration matches the original resource address: " + row.name);
+                string entryPath = config.ActivityEntryPrefabPath(row.entryType, row.id);
+                Require((entry != null) == row.hasEntry && (row.hasEntry ? entryPath == row.entryPrefabPath
+                        : entryPath == null && string.IsNullOrEmpty(row.entryPrefabPath)),
+                    "Only configured and visible native activity entries can match: " + row.name);
                 using (var first = loader.LoadPrefab(row.location))
                 using (var second = loader.LoadPrefab(row.location))
                 {
@@ -138,7 +171,9 @@ public sealed class AirshipBannerVisualRunner : MonoBehaviour
                             text.Localizer = key => assets.TryGetTitle(key, out string localizedValue) ? localizedValue : key;
                         var item = instance.GetComponentInChildren<AirshipActivityBannerItem>(true);
                         Require(item, "Bind the original activity banner controller: " + row.name);
-                        item.Init(entry);
+                        // Probe every retained payload, including the unused 202
+                        // banner. This resource probe never registers an activity.
+                        item.Init(new AirshipActivityEntry { EntryType = row.entryType, ActivityId = row.id });
                         stage.SetActive(true);
                         yield return null; yield return null; yield return null;
                         var title = instance.GetComponentsInChildren<WorldMultiLanguageText>(false).Single(text => text.myKey == row.key);

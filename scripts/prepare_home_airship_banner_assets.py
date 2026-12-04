@@ -43,11 +43,15 @@ def read_source():
             fallback_path.with_name('LocalizationBinaryTextService.cs')]))
         names = {int(number): name for name, number in re.findall(r'\b(\w+)\s*=\s*(\d+)', enum)}
         rows = []
+        entries = {(row['ActivityType'], row['Id']): row for row in config['tables']['activity_entry']}
         for row in config['tables']['activity_airship_banner']:
             if row['PrefabPath'] not in locations:
                 raise ValueError('Original banner has no installed native prefab')
+            entry = entries.get((row['EntryType'], row['Id']))
             rows.append(dict(name=row['PrefabPath'].rsplit('/', 1)[-1], location=row['PrefabPath'],
                              entryType=row['EntryType'], id=row['Id'],
+                             hasEntry=entry is not None and entry['IsShow'],
+                             entryPrefabPath=entry['EntryPrefabPath'] if entry and entry['IsShow'] else None,
                              key=f"activity_entry_{names[row['EntryType']]}_{row['Id']}_mainTitle"))
         if len(rows) != len(locations):
             raise ValueError('Validate every recovered original banner')
