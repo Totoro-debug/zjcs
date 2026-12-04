@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text.Json;
 using Zjcs.Official.HomeLevelUpRules;
 using Zjcs.Official.HomeIncomeRules;
@@ -21,8 +22,11 @@ public static class HomeLevelUpPropertiesChecks
         var settings = JsonSerializer.Deserialize<HomeBattleSettings>(input.GetProperty("game_settings").GetRawText(), Json);
         var professions = JsonSerializer.Deserialize<ProfessionBaseInfo[]>(input.GetProperty("profession_base").GetRawText(), Json);
         var defaults = JsonSerializer.Deserialize<LevelPropDefaultValue[]>(input.GetProperty("level_prop_default_value").GetRawText(), Json);
+        var propConfigs = JsonSerializer.Deserialize<PropCfgInfo[]>(input.GetProperty("prop_cfg").GetRawText(), Json);
         byte[] bytes = File.ReadAllBytes(binary);
-        using var tables = new HomeCharacterBattleTables(settings, bytes, professions, roles, defaults);
+        using (var sha = SHA256.Create())
+            Require(BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", "").ToLowerInvariant() == source.RootElement.GetProperty("level_prop_sha256").GetString(), "configuration binds the exact shared binary");
+        using var tables = new HomeCharacterBattleTables(settings, bytes, professions, roles, defaults, propConfigs);
         using var vectors = JsonDocument.Parse(File.ReadAllText(reference));
         foreach (var row in vectors.RootElement.GetProperty("level_rows").EnumerateArray())
         {
@@ -35,7 +39,14 @@ public static class HomeLevelUpPropertiesChecks
             var value = tables.Formula.CalcCharacterBattleProps((Profession)row.GetProperty("profession").GetInt32(), levels,
                 row.GetProperty("level").GetInt32(), (SubRank)row.GetProperty("subrank").GetInt32());
             Equal(value, row.GetProperty("expected"), "independent selected formula inputs");
+            // A pooled role accumulator must be cleared between calls/professions.
+            var repeated = tables.Formula.CalcCharacterBattleProps((Profession)row.GetProperty("profession").GetInt32(), levels,
+                row.GetProperty("level").GetInt32(), (SubRank)row.GetProperty("subrank").GetInt32());
+            Equal(repeated, row.GetProperty("expected"), "repeated current formula does not retain pooled values");
         }
+        foreach (var row in propConfigs)
+            Require(tables.PropCfgInfoParser.IsBattleProp(row.PropType) == row.IsBattleProp, "current native battle-property flags");
+        Require(!tables.PropCfgInfoParser.IsBattleProp((PropType)(-1)) && !tables.PropCfgInfoParser.IsBattleProp((PropType)int.MaxValue), "unconfigured property flags return false");
         var first = tables.LevelPropParser.GetProps(1, 1);
         int visited = 0;
         foreach (var row in vectors.RootElement.GetProperty("level_rows").EnumerateArray())
@@ -57,13 +68,14 @@ public static class HomeLevelUpPropertiesChecks
         tables.Formula.AddProp(one, PropType.BaseAttack, 1);
         Require(one[PropType.BaseAttack] == long.MinValue, "original unchecked long addition retained");
         var role = roles.First();
+        int originalExtraId = role.ExtraLevelPropID;
         var before = tables.Formula.CalcCharacterBattlePropsWithoutProfession(1, role.SubRank);
         role.ExtraLevelPropID = role.LevelPropID;
         var extra = tables.Formula.CalcCharacterBattlePropsWithoutProfession(1, role.SubRank);
         var expectedExtra = tables.LevelPropParser.GetProps(role.LevelPropID, 1);
         Require(extra.Keys.Union(before.Keys).All(key => tables.Formula.GetRawProp(extra,key) == tables.Formula.GetRawProp(before,key)
             + (expectedExtra != null && expectedExtra.TryGetValue(key,out long number) ? number : 0)), "original extra role group branch");
-        role.ExtraLevelPropID = 0;
+        role.ExtraLevelPropID = originalExtraId;
         using var parser = new LevelPropParser(bytes, new[] { new LevelPropDefaultValue {
             ClassId = 1, PropTypes = new List<PropType> { PropType.None, PropType.BaseAttack }, DefaultValue = 123 } });
         var original = tables.LevelPropParser.GetProps(1, 1);
@@ -78,6 +90,21 @@ public static class HomeLevelUpPropertiesChecks
         bool rejected = false;
         try { using var bad = new LevelPropParser(invalid, defaults); } catch (InvalidDataException) { rejected = true; }
         Require(rejected, "original binary header rejection");
+        var packed = PropDictionaryUtils.Create();
+        Require(packed is PropDictionaryForCustom, "current native memory-optimized container is used");
+        packed.Add(PropType.None, 0);
+        packed.Add(PropType.BaseAttack, long.MaxValue);
+        packed.Add(PropType.BaseDefence, int.MinValue);
+        Require(packed.Count == 3 && packed[PropType.None] == 0 && packed[PropType.BaseAttack] == long.MaxValue && packed[PropType.BaseDefence] == int.MinValue, "packed container preserves zero, int and long values");
+        var unpacked = new Dictionary<PropType,long>();
+        tables.Formula.MergePropsInPlace(unpacked, packed);
+        Require(unpacked.Count == 3 && packed.All(row => unpacked[row.Key] == row.Value), "visitor merges both packed numeric domains");
+        var rented = DictionaryPool<PropType,long>.Rent();
+        rented[PropType.None] = 5;
+        DictionaryPool<PropType,long>.Return(rented);
+        var clean = DictionaryPool<PropType,long>.Rent();
+        Require(ReferenceEquals(clean, rented) && clean.Count == 0, "original pool returns cleared dictionaries");
+        DictionaryPool<PropType,long>.Return(clean);
         return "HOME_LEVEL_UP_PROPERTIES_PASSED: "+checks+" independent selected binary/formula and edge checks";
     }
     static void Equal(IReadOnlyDictionary<PropType,long> actual, JsonElement expected, string message)

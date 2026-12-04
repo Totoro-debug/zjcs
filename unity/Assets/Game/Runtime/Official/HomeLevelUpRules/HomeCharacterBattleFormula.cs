@@ -1,9 +1,10 @@
-// Selected original 884 implementation; configuration and logging boundaries only.
+// Selected original 911_156995 implementation; explicit configuration and logging boundaries.
 using System;
 using System.IO;
 using System.Linq;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using Zjcs.Official.HomeIncomeRules;
 using Zjcs.Official.HomeExperienceRules;
 namespace Zjcs.Official.HomeLevelUpRules
@@ -12,60 +13,150 @@ public sealed class HomeCharacterBattleFormula
 {
     private readonly HomeCharacterBattleTables Tables;
     public HomeCharacterBattleFormula(HomeCharacterBattleTables tables) { Tables = tables ?? throw new ArgumentNullException(nameof(tables)); }
+	private readonly struct AddCharacterPropsVisitor : IPropVisitor
+	{
+		private readonly HomeCharacterBattleFormula mHandler;
+
+		private readonly Dictionary<PropType, long> mProps;
+
+		private readonly bool mBattlePropsOnly;
+
+		public void Visit(PropType propType, long value)
+		{
+			mHandler.AddCharacterPropInPlace(mProps, propType, value, mBattlePropsOnly);
+		}
+
+		public AddCharacterPropsVisitor(HomeCharacterBattleFormula handler, Dictionary<PropType, long> props, bool battlePropsOnly)
+		{
+			mHandler = handler;
+			mProps = props;
+			mBattlePropsOnly = battlePropsOnly;
+		}
+}
+	private readonly struct MergePropsVisitor : IPropVisitor
+	{
+		private readonly Dictionary<PropType, long> mProps;
+
+		public void Visit(PropType propType, long value)
+		{
+			if (!mProps.TryGetValue(propType, out var value2))
+			{
+				mProps.Add(propType, value);
+			}
+			else
+			{
+				mProps[propType] = value2 + value;
+			}
+		}
+
+		public MergePropsVisitor(Dictionary<PropType, long> props)
+		{
+			mProps = props;
+		}
+}
 	public Dictionary<PropType, long> CalcCharacterBattlePropsWithoutProfession(int level, SubRank subRank)
 	{
+		Dictionary<PropType, long> dictionary = new Dictionary<PropType, long>();
+		CalcCharacterBattlePropsWithoutProfession(level, subRank, dictionary, battlePropsOnly: false);
+		return dictionary;
+	}
+
+	private void CalcCharacterBattlePropsWithoutProfession(int level, SubRank subRank, Dictionary<PropType, long> props, bool battlePropsOnly)
+	{
+		props.Clear();
 		LevelPropParser levelPropParser = Tables.LevelPropParser;
-		IReadOnlyDictionary<PropType, long> props = levelPropParser.GetProps(Tables.Settings.PlayerLevelBattlePropId, level);
-		IReadOnlyDictionary<PropType, long> props2 = levelPropParser.GetProps(Tables.Settings.PlayerSubRankBattlePropId, (int)subRank);
-		Dictionary<PropType, long> dictionary = AddProps(props, props2);
+		IReadOnlyDictionary<PropType, long> props2 = levelPropParser.GetProps(Tables.Settings.PlayerLevelBattlePropId, level);
+		IReadOnlyDictionary<PropType, long> props3 = levelPropParser.GetProps(Tables.Settings.PlayerSubRankBattlePropId, (int)subRank);
+		if (props2 != null)
+		{
+			MergeCharacterPropsInPlace(props, props2, battlePropsOnly);
+			MergeCharacterPropsInPlace(props, props3, battlePropsOnly);
+		}
 		int playerFightRolePropGroupId = Tables.Settings.PlayerFightRolePropGroupId;
 		RolePropGroupInfo rolePropGroupInfo = Tables.RolePropGroupInfoParser.Get(playerFightRolePropGroupId, subRank);
 		if (rolePropGroupInfo != null)
 		{
-			Dictionary<PropType, long> props3 = rolePropGroupInfo.GetProps(level);
-			dictionary = AddProps(dictionary, props3);
+			Dictionary<PropType, long> dictionary = DictionaryPool<PropType, long>.Rent();
+			rolePropGroupInfo.GetProps(level, dictionary);
+			MergeCharacterPropsInPlace(props, dictionary, battlePropsOnly);
+			DictionaryPool<PropType, long>.Return(dictionary);
 		}
-		return dictionary;
 	}
 
 	public Dictionary<PropType, long> CalcCharacterBattleProps(Profession pro, IDictionary<Profession, int> professionLevels, int level, SubRank jingJie)
 	{
-		Dictionary<PropType, long> props = CalcCharacterBattlePropsWithoutProfession(level, jingJie);
+		Dictionary<PropType, long> dictionary = new Dictionary<PropType, long>();
+		CalcCharacterBattleProps(pro, professionLevels, level, jingJie, dictionary, battlePropsOnly: false);
+		return dictionary;
+	}
+
+	private void CalcCharacterBattleProps(Profession pro, IDictionary<Profession, int> professionLevels, int level, SubRank jingJie, Dictionary<PropType, long> props, bool battlePropsOnly)
+	{
+		CalcCharacterBattlePropsWithoutProfession(level, jingJie, props, battlePropsOnly);
 		if (professionLevels != null)
 		{
-			props = AddProps(props, CalcTotalProfessionLevelProps(professionLevels));
+			AppendTotalProfessionLevelProps(professionLevels, props, battlePropsOnly);
 		}
-		return AddProps(props, CalcProfessionFeatureProps(pro));
+		AppendProfessionFeatureProps(pro, props, battlePropsOnly);
 	}
 
 	public Dictionary<PropType, long> CalcTotalProfessionLevelProps(IDictionary<Profession, int> dict)
 	{
 		Dictionary<PropType, long> dictionary = new Dictionary<PropType, long>();
+		AppendTotalProfessionLevelProps(dict, dictionary, battlePropsOnly: false);
+		return dictionary;
+	}
+
+	private void AppendTotalProfessionLevelProps(IDictionary<Profession, int> dict, Dictionary<PropType, long> props, bool battlePropsOnly)
+	{
 		ProfessionBaseInfoParser professionBaseInfoParser = Tables.ProfessionBaseInfoParser;
 		LevelPropParser levelPropParser = Tables.LevelPropParser;
+		AddCharacterPropsVisitor visitor = new AddCharacterPropsVisitor(this, props, battlePropsOnly);
 		foreach (KeyValuePair<Profession, int> item in dict)
 		{
 			int levelPropId = professionBaseInfoParser.Get(item.Key).LevelPropId;
-			foreach (KeyValuePair<PropType, long> prop in levelPropParser.GetProps(levelPropId, item.Value))
-			{
-				PropType key = prop.Key;
-				long value = prop.Value;
-				AddProp(dictionary, key, value);
-			}
+			levelPropParser.GetProps(levelPropId, item.Value).VisitProps(ref visitor);
 		}
-		return dictionary;
 	}
 
 	public Dictionary<PropType, long> CalcProfessionFeatureProps(Profession pro)
 	{
 		Dictionary<PropType, long> dictionary = new Dictionary<PropType, long>();
+		AppendProfessionFeatureProps(pro, dictionary, battlePropsOnly: false);
+		return dictionary;
+	}
+
+	private void AppendProfessionFeatureProps(Profession pro, Dictionary<PropType, long> props, bool battlePropsOnly)
+	{
 		if (pro == Profession.None)
 		{
-			return dictionary;
+			return;
 		}
-		ProfessionBaseInfo professionBaseInfo = Tables.ProfessionBaseInfoParser.Get(pro);
-		dictionary.AddRange(professionBaseInfo.FeatureProps);
-		return dictionary;
+		foreach (KeyValuePair<PropType, long> featureProp in Tables.ProfessionBaseInfoParser.Get(pro).FeatureProps)
+		{
+			AddCharacterPropInPlace(props, featureProp.Key, featureProp.Value, battlePropsOnly);
+		}
+	}
+
+	private void MergeCharacterPropsInPlace(Dictionary<PropType, long> props, IReadOnlyDictionary<PropType, long> addProps, bool battlePropsOnly)
+	{
+		if (!battlePropsOnly)
+		{
+			MergePropsInPlace(props, addProps);
+		}
+		else if (addProps != null && addProps.Count != 0)
+		{
+			AddCharacterPropsVisitor visitor = new AddCharacterPropsVisitor(this, props, battlePropsOnly: true);
+			addProps.VisitProps(ref visitor);
+		}
+	}
+
+	private void AddCharacterPropInPlace(Dictionary<PropType, long> props, PropType propType, long value, bool battlePropsOnly)
+	{
+		if (!battlePropsOnly || Tables.PropCfgInfoParser.IsBattleProp(propType))
+		{
+			AddProp(props, propType, value);
+		}
 	}
 
 	public long GetRawProp(Dictionary<PropType, long> props, PropType type)
@@ -108,20 +199,10 @@ public sealed class HomeCharacterBattleFormula
 
 			HomeLevelUpDiagnostics.Error("BattleFormulaHandler original input error");
 		}
-		if (add == null || add.Count == 0)
+		if (add != null && add.Count != 0)
 		{
-			return;
-		}
-		foreach (KeyValuePair<PropType, long> item in add)
-		{
-			if (!dest.TryGetValue(item.Key, out var value))
-			{
-				dest.Add(item.Key, item.Value);
-			}
-			else
-			{
-				dest[item.Key] = value + item.Value;
-			}
+			MergePropsVisitor visitor = new MergePropsVisitor(dest);
+			add.VisitProps(ref visitor);
 		}
 	}
 }

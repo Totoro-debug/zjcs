@@ -51,7 +51,8 @@ namespace Zjcs.Offline.HomeLevelUpUI
                 tables["game_settings"].ToObject<HomeBattleSettings>(), bytes,
                 tables["profession_base"].ToObject<ProfessionBaseInfo[]>(),
                 tables["role_prop_group"].ToObject<RolePropGroupInfo[]>(),
-                tables["level_prop_default_value"].ToObject<LevelPropDefaultValue[]>()));
+                tables["level_prop_default_value"].ToObject<LevelPropDefaultValue[]>(),
+                tables["prop_cfg"].ToObject<PropCfgInfo[]>()));
         }
     }
 }

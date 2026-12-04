@@ -1,9 +1,10 @@
-// Selected original 884 implementation; configuration and logging boundaries only.
+// Selected original 911_156995 implementation; explicit configuration and logging boundaries.
 using System;
 using System.IO;
 using System.Linq;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using Zjcs.Official.HomeIncomeRules;
 using Zjcs.Official.HomeExperienceRules;
 namespace Zjcs.Official.HomeLevelUpRules
@@ -26,7 +27,10 @@ public static class PropDictionaryUtils
 
 	public static IPropDictionary Create()
 	{
-		_ = EnableMemoryOptimization;
+		if (EnableMemoryOptimization)
+		{
+			return new PropDictionaryForCustom();
+		}
 		return new PropDictionaryForNormal();
 	}
 }

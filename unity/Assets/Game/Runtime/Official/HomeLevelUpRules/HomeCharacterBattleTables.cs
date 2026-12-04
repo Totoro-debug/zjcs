@@ -1,9 +1,10 @@
-// Selected original 884 implementation; configuration and logging boundaries only.
+// Selected original 911_156995 implementation; explicit configuration and logging boundaries.
 using System;
 using System.IO;
 using System.Linq;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using Zjcs.Official.HomeIncomeRules;
 using Zjcs.Official.HomeExperienceRules;
 namespace Zjcs.Official.HomeLevelUpRules
@@ -38,15 +39,18 @@ public sealed class HomeCharacterBattleTables : IDisposable
     public LevelPropParser LevelPropParser { get; }
     public ProfessionBaseInfoParser ProfessionBaseInfoParser { get; }
     public RolePropGroupInfoParser RolePropGroupInfoParser { get; }
+    public PropCfgInfoParser PropCfgInfoParser { get; }
     public HomeCharacterBattleFormula Formula { get; }
     public HomeCharacterBattleTables(HomeBattleSettings settings, byte[] levelBytes,
-        IEnumerable<ProfessionBaseInfo> professions, IEnumerable<RolePropGroupInfo> roles, IEnumerable<LevelPropDefaultValue> defaults)
+        IEnumerable<ProfessionBaseInfo> professions, IEnumerable<RolePropGroupInfo> roles, IEnumerable<LevelPropDefaultValue> defaults,
+        IEnumerable<PropCfgInfo> propConfigs = null)
     {
         Settings = settings ?? throw new ArgumentNullException(nameof(settings));
         LevelPropParser = new LevelPropParser(levelBytes, defaults);
         ProfessionBaseInfoParser = new ProfessionBaseInfoParser(professions);
         var roleRows = roles.ToArray();
         RolePropGroupInfoParser = new RolePropGroupInfoParser(roleRows);
+        PropCfgInfoParser = new PropCfgInfoParser(propConfigs ?? Array.Empty<PropCfgInfo>());
         Formula = new HomeCharacterBattleFormula(this);
         foreach (var row in roleRows) row.Tables = this;
     }

@@ -1,9 +1,10 @@
-// Selected original 884 implementation; configuration and logging boundaries only.
+// Selected original 911_156995 implementation; explicit configuration and logging boundaries.
 using System;
 using System.IO;
 using System.Linq;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using Zjcs.Official.HomeIncomeRules;
 using Zjcs.Official.HomeExperienceRules;
 namespace Zjcs.Official.HomeLevelUpRules
@@ -15,16 +16,20 @@ namespace Zjcs.Official.HomeLevelUpRules
     internal HomeCharacterBattleTables Tables;
 	public Dictionary<PropType, long> GetProps(int level)
 	{
+		Dictionary<PropType, long> result = new Dictionary<PropType, long>();
+		GetProps(level, result);
+		return result;
+	}
+	public void GetProps(int level, Dictionary<PropType, long> result)
+	{
 		LevelPropParser levelPropParser = Tables.LevelPropParser;
-		Dictionary<PropType, long> dictionary = new Dictionary<PropType, long>();
 		IReadOnlyDictionary<PropType, long> props = levelPropParser.GetProps(LevelPropID, level);
-		Tables.Formula.MergePropsInPlace(dictionary, props);
+		Tables.Formula.MergePropsInPlace(result, props);
 		if (ExtraLevelPropID != 0)
 		{
 			IReadOnlyDictionary<PropType, long> props2 = levelPropParser.GetProps(ExtraLevelPropID, level);
-			Tables.Formula.MergePropsInPlace(dictionary, props2);
+			Tables.Formula.MergePropsInPlace(result, props2);
 		}
-		return dictionary;
 	}
 }
 

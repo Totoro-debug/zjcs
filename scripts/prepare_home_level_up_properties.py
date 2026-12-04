@@ -6,7 +6,11 @@ import re
 
 from official_apk import Apk, ROOT
 from official_tables import Constructors
-from prepare_home_auto_increase_runtime import CODE, metadata, method, sha
+from official_source import OfficialSource
+from prepare_home_auto_increase_runtime import method, sha
+
+SOURCE = OfficialSource()
+CODE = SOURCE.prepared_path/'official-code'
 
 DEST = ROOT/'unity/Assets/Game/Runtime/Official/HomeLevelUpRules'
 RECEIPT = ROOT/'assets/reference/home-level-up-properties-source-manifest.json'
@@ -32,43 +36,59 @@ def strip_logger(text):
     return '\n'.join(result)+'\n'
 
 
-def build():
-    inputs, outputs = {}, {}
-    manifest = ROOT/'assets/reference/official-client-code/source-manifest.json'
-    provenance = json.loads(manifest.read_bytes())
-    assert provenance['manifest'] == '884_156692'
-    inputs[manifest.relative_to(ROOT).as_posix()] = sha(manifest)
-    for folder in ('common-source','framework-firstpass-source'):
-        record = next(row for row in provenance['projects'] if row['folder'] == folder)
-        assembly = CODE/'managed/decoded'/record['assembly']
-        assert sha(assembly) == record['source']['decoded_sha256']
-        inputs[assembly.relative_to(ROOT).as_posix()] = sha(assembly)
+def build(verify=False):
+    inputs, outputs, pending, code_inputs = {}, {}, {}, set()
     def read(path):
         if isinstance(path, str): path = CODE/'common-source/Common'/(path+'.cs')
-        inputs[path.relative_to(ROOT).as_posix()] = sha(path)
+        if path.is_relative_to(CODE): code_inputs.add(path)
+        else: inputs[path.relative_to(ROOT).as_posix()] = sha(path)
         return path.read_text('utf-8-sig').replace('\r\n', '\n')
     def write(path, text):
-        path.parent.mkdir(parents=True, exist_ok=True); path.write_text(text, 'utf8', newline='\n')
-        for item in (path, metadata(path)): outputs[item.relative_to(ROOT).as_posix()] = sha(item)
+        pending[path] = re.sub(r'[ \t]+(?=\n)', '', text).encode('utf8')
     def emit(name, body):
-        write(DEST/(name+'.cs'), '// Selected original 884 implementation; configuration and logging boundaries only.\n'
+        write(DEST/(name+'.cs'), '// Selected original '+SOURCE.version+' implementation; explicit configuration and logging boundaries.\n'
               +'using System;\nusing System.IO;\nusing System.Linq;\nusing System.Collections;\nusing System.Collections.Generic;\n'
-              +'using Zjcs.Official.HomeIncomeRules;\nusing Zjcs.Official.HomeExperienceRules;\n'
+              +'using System.Diagnostics.CodeAnalysis;\nusing Zjcs.Official.HomeIncomeRules;\nusing Zjcs.Official.HomeExperienceRules;\n'
               +'namespace Zjcs.Official.HomeLevelUpRules\n{\n'+body+'\n}\n')
     original = read('BattleFormulaHandler')
     formula = '\n'.join(method(original, signature) for signature in (
         'public Dictionary<PropType, long> CalcCharacterBattlePropsWithoutProfession(int level, SubRank subRank)',
+        'private void CalcCharacterBattlePropsWithoutProfession(int level, SubRank subRank, Dictionary<PropType, long> props, bool battlePropsOnly)',
         'public Dictionary<PropType, long> CalcCharacterBattleProps(Profession pro, IDictionary<Profession, int> professionLevels, int level, SubRank jingJie)',
+        'private void CalcCharacterBattleProps(Profession pro, IDictionary<Profession, int> professionLevels, int level, SubRank jingJie, Dictionary<PropType, long> props, bool battlePropsOnly)',
         'public Dictionary<PropType, long> CalcTotalProfessionLevelProps(IDictionary<Profession, int> dict)',
+        'private void AppendTotalProfessionLevelProps(IDictionary<Profession, int> dict, Dictionary<PropType, long> props, bool battlePropsOnly)',
         'public Dictionary<PropType, long> CalcProfessionFeatureProps(Profession pro)',
+        'private void AppendProfessionFeatureProps(Profession pro, Dictionary<PropType, long> props, bool battlePropsOnly)',
+        'private void MergeCharacterPropsInPlace(Dictionary<PropType, long> props, IReadOnlyDictionary<PropType, long> addProps, bool battlePropsOnly)',
+        'private void AddCharacterPropInPlace(Dictionary<PropType, long> props, PropType propType, long value, bool battlePropsOnly)',
         'public long GetRawProp(Dictionary<PropType, long> props, PropType type)',
         'public Dictionary<PropType, long> AddProps(IReadOnlyDictionary<PropType, long> props, IReadOnlyDictionary<PropType, long> addProps)',
         'public void AddProp(Dictionary<PropType, long> props, PropType propType, long value)',
         'public void MergePropsInPlace(Dictionary<PropType, long> dest, IReadOnlyDictionary<PropType, long> add)'))
     formula = strip_logger(formula).replace('Parsers.Instance.', 'Tables.').replace('Parsers.GameSettings.', 'Tables.Settings.')
+    formula = formula.replace('propType.IsBattleProp()', 'Tables.PropCfgInfoParser.IsBattleProp(propType)')
+    visitors = []
+    for name, parameters, assignments in (
+        ('AddCharacterPropsVisitor', 'HomeCharacterBattleFormula handler, Dictionary<PropType, long> props, bool battlePropsOnly',
+         [('HomeCharacterBattleFormula', 'mHandler', 'handler'), ('Dictionary<PropType, long>', 'mProps', 'props'), ('bool', 'mBattlePropsOnly', 'battlePropsOnly')]),
+        ('MergePropsVisitor', 'Dictionary<PropType, long> props', [('Dictionary<PropType, long>', 'mProps', 'props')])):
+        # Unity's compiler does not support the decompiler's primary constructors.
+        start = original.index('\tprivate readonly struct '+name+'(')
+        body_start = original.index('\n\t{', start)
+        depth, end = 1, body_start+4
+        while depth:
+            depth += (original[end] == '{')-(original[end] == '}'); end += 1
+        body = original[body_start:end]
+        for kind, field, parameter in assignments:
+            old = f'private readonly {kind.replace("HomeCharacterBattleFormula", "BattleFormulaHandler")} {field} = {parameter};'
+            assert body.count(old) == 1
+            body = body.replace(old, f'private readonly {kind} {field};')
+        constructor = '\n\t\tpublic '+name+'('+parameters+')\n\t\t{\n'+''.join(f'\t\t\t{field} = {parameter};\n' for _,field,parameter in assignments)+'\t\t}\n'
+        visitors.append('\tprivate readonly struct '+name+' : IPropVisitor'+body[:-1]+constructor+'}')
     emit('HomeCharacterBattleFormula', 'public sealed class HomeCharacterBattleFormula\n{\n'
          +'    private readonly HomeCharacterBattleTables Tables;\n    public HomeCharacterBattleFormula(HomeCharacterBattleTables tables) { Tables = tables ?? throw new ArgumentNullException(nameof(tables)); }\n'
-         +formula+'}\n')
+         +'\n'.join(visitors)+'\n'+formula+'}\n')
     emit('Profession', read('Profession').split('namespace Common;\n', 1)[1])
     for name in ('PropType', 'SubRank'):
         source = read(name); body = source[source.index('public enum '+name):].strip()
@@ -80,7 +100,15 @@ def build():
         emit(name, text.split('namespace Framework.Collections;\n', 1)[1])
     emit('IPropDictionary', read('IPropDictionary').split('namespace Common;\n', 1)[1])
     emit('PropDictionaryForNormal', read(CODE/'common-source/Common.PropDict/PropDictionaryForNormal.cs').split('namespace Common.PropDict;\n', 1)[1])
+    emit('PropDictionaryForCustom', read(CODE/'common-source/Common.PropDict/PropDictionaryForCustom.cs').split('namespace Common.PropDict;\n', 1)[1])
     emit('PropDictionaryUtils', read('PropDictionaryUtils').split('namespace Common;\n', 1)[1])
+    emit('IPropVisitor', read('IPropVisitor').split('namespace Common;\n', 1)[1])
+    emit('PropEnumerationExtensions', strip_logger(read('PropEnumerationExtensions').split('namespace Common;\n', 1)[1]))
+    pool = read(CODE/'common-source/Common.Pool/DictionaryPool.cs').split('namespace Common.Pool;\n', 1)[1]
+    malformed = '((Stack<Dictionary<Dictionary<K, V>, _003F>>)(object)sPool).TryPop(ref *(Dictionary<Dictionary<K, V>, _003F>*)(&result))'
+    assert pool.count(malformed) == 1
+    pool = pool.replace(malformed, 'sPool.TryPop(out result)').replace('public unsafe static', 'public static')
+    emit('DictionaryPool', pool)
     emit('Utils', 'internal static class Utils\n{\n'+method(read('Utils'), 'public static void AddRange<TKey, TValue>(this Dictionary<TKey, TValue> target, Dictionary<TKey, TValue> source)')+'}\n')
     emit('LevelPropBinaryReader', strip_logger(read('LevelPropBinaryReader').split('namespace Common;\n', 1)[1]))
     parser = read('LevelPropParser')
@@ -100,7 +128,8 @@ def build():
     public LevelPropParser(byte[] bytes, IEnumerable<LevelPropDefaultValue> defaults)
     { mBinaryReader = new LevelPropBinaryReader(bytes); mDefaultValueParser = new LevelPropDefaultValueParser(defaults); }
 '''+members+'}\n')
-    role = method(read('RolePropGroupInfo'), 'public Dictionary<PropType, long> GetProps(int level)')
+    role_source = read('RolePropGroupInfo')
+    role = method(role_source, 'public Dictionary<PropType, long> GetProps(int level)')+method(role_source, 'public void GetProps(int level, Dictionary<PropType, long> result)')
     role = role.replace('Parsers.Instance.', 'Tables.').replace('BattleFormula.Instance.', 'Tables.Formula.')
     emit('RolePropGroupInfo', '''[Serializable] public sealed class RolePropGroupInfo
 {
@@ -110,6 +139,18 @@ def build():
 '''+role+'}\n')
     # These DTOs contain only the original fields consumed by the methods above.
     read('ProfessionBaseInfo'); read('LevelPropDefaultValue'); read('RolePropGroupInfoParser'); read('ProfessionBaseInfoParser')
+    read('PropCfgInfo')
+    prop_parser = read('PropCfgInfoParser')
+    prop_members = method(prop_parser, 'private void BuildIsBattlePropTable()')+method(prop_parser, 'public bool IsBattleProp(PropType propType)')
+    emit('PropCfgInfoParser', '''[Serializable] public sealed class PropCfgInfo
+{ public PropType PropType; public bool IsBattleProp; }
+public sealed class PropCfgInfoParser
+{
+    private readonly Dictionary<PropType,PropCfgInfo> configs;
+    private bool[] mIsBattlePropTable = Array.Empty<bool>();
+    public PropCfgInfoParser(IEnumerable<PropCfgInfo> rows)
+    { configs = rows.ToDictionary(row=>row.PropType); BuildIsBattlePropTable(); }
+'''+prop_members+'}\n')
     emit('HomeCharacterBattleTables', '''[Serializable] public sealed class HomeBattleSettings
 { public int PlayerLevelBattlePropId, PlayerSubRankBattlePropId, PlayerFightRolePropGroupId; }
 [Serializable] public sealed class ProfessionBaseInfo
@@ -140,15 +181,18 @@ public sealed class HomeCharacterBattleTables : IDisposable
     public LevelPropParser LevelPropParser { get; }
     public ProfessionBaseInfoParser ProfessionBaseInfoParser { get; }
     public RolePropGroupInfoParser RolePropGroupInfoParser { get; }
+    public PropCfgInfoParser PropCfgInfoParser { get; }
     public HomeCharacterBattleFormula Formula { get; }
     public HomeCharacterBattleTables(HomeBattleSettings settings, byte[] levelBytes,
-        IEnumerable<ProfessionBaseInfo> professions, IEnumerable<RolePropGroupInfo> roles, IEnumerable<LevelPropDefaultValue> defaults)
+        IEnumerable<ProfessionBaseInfo> professions, IEnumerable<RolePropGroupInfo> roles, IEnumerable<LevelPropDefaultValue> defaults,
+        IEnumerable<PropCfgInfo> propConfigs = null)
     {
         Settings = settings ?? throw new ArgumentNullException(nameof(settings));
         LevelPropParser = new LevelPropParser(levelBytes, defaults);
         ProfessionBaseInfoParser = new ProfessionBaseInfoParser(professions);
         var roleRows = roles.ToArray();
         RolePropGroupInfoParser = new RolePropGroupInfoParser(roleRows);
+        PropCfgInfoParser = new PropCfgInfoParser(propConfigs ?? Array.Empty<PropCfgInfo>());
         Formula = new HomeCharacterBattleFormula(this);
         foreach (var row in roleRows) row.Tables = this;
     }
@@ -165,7 +209,7 @@ public static class HomeLevelUpDiagnostics
         constructors = Constructors(CODE)
         mapping = {name.rsplit('/',1)[-1]:kind for kind,name in re.findall(r'new (Tb\w+)\(loader\("([^\"]+)"\)\)', constructors.source('Tables'))}
         tables = {}
-        for name in ('game_settings', 'profession_base', 'role_prop_group', 'level_prop_default_value'):
+        for name in ('game_settings', 'profession_base', 'role_prop_group', 'level_prop_default_value', 'prop_cfg'):
             obj = apk.asset('config_luban', '/'+name+'.g.bytes'); raw = obj.read().m_Script.encode('utf8','surrogateescape')
             tables[name] = constructors.table(raw, mapping[name])
             configuration[name] = dict(source=apk.provenance(obj), sha256=hashlib.sha256(raw).hexdigest(), constructor=mapping[name])
@@ -176,6 +220,7 @@ public static class HomeLevelUpDiagnostics
         tables['game_settings'] = settings
         tables['profession_base'] = [{k: row[k] for k in ('Profession','LevelPropId','FeatureProps')} for row in tables['profession_base']]
         tables['role_prop_group'] = [row for row in tables['role_prop_group'] if row['ID'] == settings['PlayerFightRolePropGroupId']]
+        tables['prop_cfg'] = [{k:row[k] for k in ('PropType','IsBattleProp')} for row in tables['prop_cfg']]
         verified = apk.reader.read('WwiseBnk', 'wwisebnk_assets_config_binary_level_prop_g_bytes.rawfile')
         shared = ROOT/'unity/Assets/StreamingAssets/PartnerNpcShared/Config/Binary/level_prop.g.bytes'
         assert shared.read_bytes() == verified.data, 'Keep the selected shared binary; never replace another owner.'
@@ -184,11 +229,26 @@ public static class HomeLevelUpDiagnostics
         for name in constructors.sources:
             p = CODE/'common-source/Common'/(name+'.cs')
             if not p.is_file(): p = CODE/'common-source/Common.LubanGen'/(name+'.cs')
-            inputs[p.relative_to(ROOT).as_posix()] = sha(p)
+            if p.is_file(): code_inputs.add(p)
         path = ROOT/'unity/Assets/Game/Resources/Home/level-up-properties.json'
-        write(path,json.dumps(dict(manifest='884_156692',tables=tables,level_prop_sha256=sha(shared)),ensure_ascii=False,separators=(',',':'))+'\n')
+        write(path,json.dumps(dict(manifest=SOURCE.version,tables=tables,level_prop_sha256=sha(shared)),ensure_ascii=False,separators=(',',':'))+'\n')
     finally: apk.reader.close()
-    item = metadata(DEST,True); outputs[item.relative_to(ROOT).as_posix()] = sha(item)
+    # Verify every consumed decompiled source before making any workspace changes.
+    inputs.update(SOURCE.verify_code_files(sorted(code_inputs)))
+    import uuid
+    for path in [*pending, DEST]:
+        meta = Path(str(path)+'.meta')
+        if meta.is_file(): raw = meta.read_bytes()
+        else:
+            importer = 'folderAsset: yes\nDefaultImporter:\n' if path == DEST else 'AssemblyDefinitionImporter:\n' if path.suffix == '.asmdef' else 'MonoImporter:\n  serializedVersion: 2\n' if path.suffix == '.cs' else 'TextScriptImporter:\n'
+            raw = ('fileFormatVersion: 2\nguid: '+uuid.uuid5(uuid.NAMESPACE_URL,'zjcs:home-level-up-current:'+path.relative_to(ROOT).as_posix()).hex+'\n'+importer+'  externalObjects: {}\n').encode('utf8')
+        pending[meta] = raw
+    for path, raw in pending.items():
+        if verify:
+            assert path.read_bytes() == raw, 'Selected property output differs: '+str(path)
+        else:
+            path.parent.mkdir(parents=True,exist_ok=True); path.write_bytes(raw)
+        outputs[path.relative_to(ROOT).as_posix()] = hashlib.sha256(raw).hexdigest()
     for name in ('official_apk.py','official_tables.py','official_source.py','prepare_home_auto_increase_runtime.py'):
         p = ROOT/'scripts'/name; inputs[p.relative_to(ROOT).as_posix()] = sha(p)
     for name in ('prepare_home_level_up_properties_validation.py','prepare_unity_character_catalog.py',
@@ -199,15 +259,21 @@ public static class HomeLevelUpDiagnostics
     # This formula receipt owns the adapter and its assembly definition. New
     # notification/window owners have independent source receipts.
     for p in (folder/'OfflineHomeLevelUpProperties.cs', folder/'Zjcs.Offline.HomeLevelUpUI.asmdef'):
-        for item in (p,metadata(p)): outputs[item.relative_to(ROOT).as_posix()] = sha(item)
-    item = metadata(folder,True); outputs[item.relative_to(ROOT).as_posix()] = sha(item)
-    proof = dict(manifest='884_156692',generator_sha256=sha(Path(__file__)),inputs=inputs,outputs=outputs,configuration=configuration,
+        for item in (p,Path(str(p)+'.meta')): outputs[item.relative_to(ROOT).as_posix()] = sha(item)
+    item = Path(str(folder)+'.meta'); outputs[item.relative_to(ROOT).as_posix()] = sha(item)
+    proof = dict(manifest=SOURCE.version,generator_sha256=sha(Path(__file__)),inputs=inputs,outputs=outputs,configuration=configuration,
         adaptations=['Explicit table owner instead of global Parsers/BattleFormula singletons',
                      'Original binary reader, zero omission, default fill, maximum-level fallback and 1000-entry LRU retained',
-                     'Configuration DTO fields limited to consumed original fields; original logger formatting routed through diagnostics'])
-    RECEIPT.write_text(json.dumps(proof,ensure_ascii=False,indent=2)+'\n','utf8',newline='\n')
+                     'Configuration DTO fields limited to consumed original fields; original logger formatting routed through diagnostics',
+                     'C# primary constructors expanded to equivalent Unity-compatible constructors; decoded generic DictionaryPool.TryPop repaired to its typed out call'])
+    if verify: assert json.loads(RECEIPT.read_bytes()) == proof, 'Selected property receipt differs'
+    else: RECEIPT.write_text(json.dumps(proof,ensure_ascii=False,indent=2)+'\n','utf8',newline='\n')
     print('Recovered selected character battle formula:', {k:len(v) for k,v in tables.items()}, flush=True)
     return proof
 
 
-if __name__ == '__main__': build()
+if __name__ == '__main__':
+    import argparse
+    parser = argparse.ArgumentParser(__doc__)
+    parser.add_argument('--verify', action='store_true')
+    build(parser.parse_args().verify)
