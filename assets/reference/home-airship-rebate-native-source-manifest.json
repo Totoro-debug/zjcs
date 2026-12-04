@@ -1,0 +1,314 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "generator": {
+    "path": "scripts/prepare_home_airship_rebate_native.py",
+    "sha256": "265228552ff719e2f95ca9cdc89c5da9a6888077e9f37e1de416fbd4c6428e3c"
+  },
+  "shared_recovery_generator": {
+    "path": "scripts/current_native_ui_recovery.py",
+    "sha256": "ebd18e3fb5c1bfc8f6e6917bdd9fc8fcdf21e8f42a062a089901509739322874"
+  },
+  "component_cache": {
+    "sha256": "e9c4ccb42328cabebc6d5ae8bc46864b414b58e1902d6483ca5515779dd71c52"
+  },
+  "native_checkpoint": {
+    "path": ".tools/source-packages/current/native-conversion/native-export-source-manifest.json",
+    "sha256": "088c5b1f776f1a588b80aa3faf9f1eddf0122b42225ceaac623876d213149dd9"
+  },
+  "original_code_inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/TopUpRebatePanel.cs": "9810c2e53743ac2ef89cd825810936b34e88affd245e32b1a77b95af81331ec3",
+    ".tools/source-packages/current/official-code/client-source/PayRebateTakePanel.cs": "7d0f8bc2c71779aef3553168afbacc8fdc1114f6b7ad5c10abb009617ab80258",
+    ".tools/source-packages/current/official-code/client-source/PayRebateConfirmTakeDialog.cs": "4609f1975659d905153a0602c10282388f7c498dbab4ed148b3c88e9c76778a8",
+    ".tools/source-packages/current/official-code/client-source/TopUpRebateFormulaDialog.cs": "e43dd9ee0389e81523f397171f49542f0f8bc1fc3729fd517440403ad93e459b",
+    ".tools/source-packages/current/official-code/client-source/TopUpRebatePayDetailDialog.cs": "2f3a5a07bd5acad81542123b274db9aa3ca3fd34d53e517223a0580a369aae1c",
+    ".tools/source-packages/current/official-code/client-source/TopUpRebateDetailItem.cs": "4f0cecd533a974f1e472bc86e97077579c34758bd3a0a52f001a6f22dd75d382",
+    ".tools/source-packages/current/official-code/client-source/TopUpRebateItem.cs": "24a061721184f98db60bcf160fe1602416873491e694a7465ddc0427aef87b31",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe"
+  },
+  "global_export_complete": false,
+  "prefabs": [
+    {
+      "name": "TopUpRebatePanel",
+      "originalRoot": "cab-fc6420ebea506720aebc93a028bfc9e6:-1754494607655695576",
+      "originalSource": {
+        "bundle": "defaultpackage_assets_prefabs_ui_pay_topuprebate.bundle",
+        "bundle_hash": "6c2a232995ab9be2069645cc904ec2f2",
+        "path_id": "-1754494607655695576",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/6c2a232995ab9be2069645cc904ec2f2.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 64980,
+        "bundle_sha256": "8408bd44aa584e955466282ddde7672ce4a5c8709ea91a69574f0fe6799f82e2"
+      },
+      "nativeSource": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/Pay/TopUpRebate/TopUpRebatePanel.prefab",
+      "native_sha256": "75e25b3e63c7416c059409f6661326f5ca9f97df2bbe5ade4a89eaa93c8ec027",
+      "mapped_objects": 500,
+      "recovered_components": 169,
+      "unresolved": 0,
+      "pendingBindings": {},
+      "output": "TopUpRebatePanel.json",
+      "subtree": {
+        "original_parent": {
+          "fileID": 0
+        },
+        "detached_parent": {
+          "fileID": 0
+        }
+      },
+      "nativeMeta_sha256": "e16b46cb33791db64bd42099c84e95c14ea38bb0ea8b70cdd0a8a9041f61fe2a",
+      "output_sha256": "ae9f029a5e8a45cd8983ec4f0662695f1d6736bb417b23c066b62f0038a86c9d"
+    },
+    {
+      "name": "PayRebateTakePanel",
+      "originalRoot": "cab-fc6420ebea506720aebc93a028bfc9e6:-4190206129735341660",
+      "originalSource": {
+        "bundle": "defaultpackage_assets_prefabs_ui_pay_topuprebate.bundle",
+        "bundle_hash": "6c2a232995ab9be2069645cc904ec2f2",
+        "path_id": "-4190206129735341660",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/6c2a232995ab9be2069645cc904ec2f2.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 64980,
+        "bundle_sha256": "8408bd44aa584e955466282ddde7672ce4a5c8709ea91a69574f0fe6799f82e2"
+      },
+      "nativeSource": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/Pay/TopUpRebate/PayRebateTakePanel.prefab",
+      "native_sha256": "89b6bb8d0772d9d8921d409d462c36cbcb2ad6c21b19c5579a611661862a7401",
+      "mapped_objects": 533,
+      "recovered_components": 184,
+      "unresolved": 0,
+      "pendingBindings": {},
+      "output": "PayRebateTakePanel.json",
+      "subtree": {
+        "original_parent": {
+          "fileID": 0
+        },
+        "detached_parent": {
+          "fileID": 0
+        }
+      },
+      "nativeMeta_sha256": "60e14ebab5b397a2022c01b4b57b8d24c81422c63ab8f64b95ee992f7bd5c0bb",
+      "output_sha256": "bab43b2aa7b4b9cf54590137ab22994a3cc7720ea916544e6d501a4c8cac74c0"
+    },
+    {
+      "name": "PayRebateConfirmTakeDialog",
+      "originalRoot": "cab-fc6420ebea506720aebc93a028bfc9e6:-7964969491261525240",
+      "originalSource": {
+        "bundle": "defaultpackage_assets_prefabs_ui_pay_topuprebate.bundle",
+        "bundle_hash": "6c2a232995ab9be2069645cc904ec2f2",
+        "path_id": "-7964969491261525240",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/6c2a232995ab9be2069645cc904ec2f2.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 64980,
+        "bundle_sha256": "8408bd44aa584e955466282ddde7672ce4a5c8709ea91a69574f0fe6799f82e2"
+      },
+      "nativeSource": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/Pay/TopUpRebate/PayRebateConfirmTakeDialog.prefab",
+      "native_sha256": "0031875626957db61f6ba1ffb67566ee0cf558891d81ddf77a9fe088905b3f0d",
+      "mapped_objects": 231,
+      "recovered_components": 91,
+      "unresolved": 0,
+      "pendingBindings": {},
+      "output": "PayRebateConfirmTakeDialog.json",
+      "subtree": {
+        "original_parent": {
+          "fileID": 0
+        },
+        "detached_parent": {
+          "fileID": 0
+        }
+      },
+      "nativeMeta_sha256": "0e6116038b880e2ec78384c15fa8a5c0ed948a535568285d6f573ffbf9d0b770",
+      "output_sha256": "a9a8f22dead6b0946248afecefaae9318d919c6190e1392cc196fe1bd61de1ca"
+    },
+    {
+      "name": "TopUpRebateFormulaDialog",
+      "originalRoot": "cab-fc6420ebea506720aebc93a028bfc9e6:5180061312739637962",
+      "originalSource": {
+        "bundle": "defaultpackage_assets_prefabs_ui_pay_topuprebate.bundle",
+        "bundle_hash": "6c2a232995ab9be2069645cc904ec2f2",
+        "path_id": "5180061312739637962",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/6c2a232995ab9be2069645cc904ec2f2.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 64980,
+        "bundle_sha256": "8408bd44aa584e955466282ddde7672ce4a5c8709ea91a69574f0fe6799f82e2"
+      },
+      "nativeSource": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/Pay/TopUpRebate/TopUpRebateFormulaDialog.prefab",
+      "native_sha256": "deeeaec5a455fedcad8da7eb75d07c345710721a32c19be6d184f67ba778b8cf",
+      "mapped_objects": 56,
+      "recovered_components": 22,
+      "unresolved": 0,
+      "pendingBindings": {},
+      "output": "TopUpRebateFormulaDialog.json",
+      "subtree": {
+        "original_parent": {
+          "fileID": 0
+        },
+        "detached_parent": {
+          "fileID": 0
+        }
+      },
+      "nativeMeta_sha256": "4fb4d33c61583093b30a258a54ce2d2eb2d6832ea78ca964f3b4c031da44ddd3",
+      "output_sha256": "730656af3ce4c214c6921c5c0578c1ce2354218dd0816e7ff62d89430ade6c6e"
+    },
+    {
+      "name": "TopUpRebatePayDetailDialog",
+      "originalRoot": "cab-fc6420ebea506720aebc93a028bfc9e6:3345585598827676134",
+      "originalSource": {
+        "bundle": "defaultpackage_assets_prefabs_ui_pay_topuprebate.bundle",
+        "bundle_hash": "6c2a232995ab9be2069645cc904ec2f2",
+        "path_id": "3345585598827676134",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/6c2a232995ab9be2069645cc904ec2f2.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 64980,
+        "bundle_sha256": "8408bd44aa584e955466282ddde7672ce4a5c8709ea91a69574f0fe6799f82e2"
+      },
+      "nativeSource": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/Pay/TopUpRebate/TopUpRebatePayDetailDialog.prefab",
+      "native_sha256": "8b499384d052890514ad5bdfcfa1f52573f55d7a11e0aa1f08661d97eb9a3ac0",
+      "mapped_objects": 40,
+      "recovered_components": 14,
+      "unresolved": 0,
+      "pendingBindings": {},
+      "output": "TopUpRebatePayDetailDialog.json",
+      "subtree": {
+        "original_parent": {
+          "fileID": 0
+        },
+        "detached_parent": {
+          "fileID": 0
+        }
+      },
+      "nativeMeta_sha256": "9faaf1735a7c940bdf045d462905e15a9fa41b2c210a1fcf94f8bb26fbc588e3",
+      "output_sha256": "8069ef93337e20fd71770d0ace83db4dfa5d7827f5fcfdf8f357f27bfb8474da"
+    },
+    {
+      "name": "TopUpRebateDetailItem",
+      "originalRoot": "cab-fc6420ebea506720aebc93a028bfc9e6:-7784923601915273345",
+      "originalSource": {
+        "bundle": "defaultpackage_assets_prefabs_ui_pay_topuprebate.bundle",
+        "bundle_hash": "6c2a232995ab9be2069645cc904ec2f2",
+        "path_id": "-7784923601915273345",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/6c2a232995ab9be2069645cc904ec2f2.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 64980,
+        "bundle_sha256": "8408bd44aa584e955466282ddde7672ce4a5c8709ea91a69574f0fe6799f82e2"
+      },
+      "nativeSource": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/Pay/TopUpRebate/TopUpRebateDetailItem.prefab",
+      "native_sha256": "ded55806460bf1a3f234db121cbf9a0bf1316d692647eec14b27594a35d5f1c7",
+      "mapped_objects": 29,
+      "recovered_components": 12,
+      "unresolved": 0,
+      "pendingBindings": {},
+      "output": "TopUpRebateDetailItem.json",
+      "subtree": {
+        "original_parent": {
+          "fileID": 0
+        },
+        "detached_parent": {
+          "fileID": 0
+        }
+      },
+      "nativeMeta_sha256": "63262c738386cdb9fe89bb7dc64f8cb114160c623c49f279ce445814487bbd10",
+      "output_sha256": "277fa00c12c852c82c0d7357eaa309211b7c1514ea0dcf6176d6857c59d197f6"
+    },
+    {
+      "name": "TopUpRebateItem",
+      "originalRoot": "cab-fc6420ebea506720aebc93a028bfc9e6:-7233522987606977640",
+      "originalSource": {
+        "bundle": "defaultpackage_assets_prefabs_ui_pay_topuprebate.bundle",
+        "bundle_hash": "6c2a232995ab9be2069645cc904ec2f2",
+        "path_id": "-7233522987606977640",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/6c2a232995ab9be2069645cc904ec2f2.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 64980,
+        "bundle_sha256": "8408bd44aa584e955466282ddde7672ce4a5c8709ea91a69574f0fe6799f82e2"
+      },
+      "nativeSource": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/Pay/TopUpRebate/TopUpRebateItem.prefab",
+      "native_sha256": "cf6e2f2581510689d229fd2f67c0744628bde15fc1583678c4d4eef7b8a4b593",
+      "mapped_objects": 23,
+      "recovered_components": 8,
+      "unresolved": 0,
+      "pendingBindings": {},
+      "output": "TopUpRebateItem.json",
+      "subtree": {
+        "original_parent": {
+          "fileID": 0
+        },
+        "detached_parent": {
+          "fileID": 0
+        }
+      },
+      "nativeMeta_sha256": "7488d88488fa946831627541e619449ebac3d6bb3793c7cadd16bf1373a9fbae",
+      "output_sha256": "584972572dc131aaeb1122a2682c9cafd8e572cb92cfe681e7d14304a2386ee8"
+    }
+  ],
+  "scope": "Selected original hierarchy and fields only; runtime binding and installation remain pending.",
+  "additional_bundles": [
+    "defaultpackage_assets_prefabs_ui_pay_topuprebate.bundle"
+  ],
+  "native_inputs": [
+    {
+      "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/Pay/TopUpRebate/PayRebateConfirmTakeDialog.prefab",
+      "sha256": "0031875626957db61f6ba1ffb67566ee0cf558891d81ddf77a9fe088905b3f0d"
+    },
+    {
+      "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/Pay/TopUpRebate/PayRebateConfirmTakeDialog.prefab.meta",
+      "sha256": "0e6116038b880e2ec78384c15fa8a5c0ed948a535568285d6f573ffbf9d0b770"
+    },
+    {
+      "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/Pay/TopUpRebate/PayRebateTakePanel.prefab",
+      "sha256": "89b6bb8d0772d9d8921d409d462c36cbcb2ad6c21b19c5579a611661862a7401"
+    },
+    {
+      "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/Pay/TopUpRebate/PayRebateTakePanel.prefab.meta",
+      "sha256": "60e14ebab5b397a2022c01b4b57b8d24c81422c63ab8f64b95ee992f7bd5c0bb"
+    },
+    {
+      "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/Pay/TopUpRebate/TopUpRebateDetailItem.prefab",
+      "sha256": "ded55806460bf1a3f234db121cbf9a0bf1316d692647eec14b27594a35d5f1c7"
+    },
+    {
+      "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/Pay/TopUpRebate/TopUpRebateDetailItem.prefab.meta",
+      "sha256": "63262c738386cdb9fe89bb7dc64f8cb114160c623c49f279ce445814487bbd10"
+    },
+    {
+      "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/Pay/TopUpRebate/TopUpRebateFormulaDialog.prefab",
+      "sha256": "deeeaec5a455fedcad8da7eb75d07c345710721a32c19be6d184f67ba778b8cf"
+    },
+    {
+      "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/Pay/TopUpRebate/TopUpRebateFormulaDialog.prefab.meta",
+      "sha256": "4fb4d33c61583093b30a258a54ce2d2eb2d6832ea78ca964f3b4c031da44ddd3"
+    },
+    {
+      "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/Pay/TopUpRebate/TopUpRebateItem.prefab",
+      "sha256": "cf6e2f2581510689d229fd2f67c0744628bde15fc1583678c4d4eef7b8a4b593"
+    },
+    {
+      "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/Pay/TopUpRebate/TopUpRebateItem.prefab.meta",
+      "sha256": "7488d88488fa946831627541e619449ebac3d6bb3793c7cadd16bf1373a9fbae"
+    },
+    {
+      "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/Pay/TopUpRebate/TopUpRebatePanel.prefab",
+      "sha256": "75e25b3e63c7416c059409f6661326f5ca9f97df2bbe5ade4a89eaa93c8ec027"
+    },
+    {
+      "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/Pay/TopUpRebate/TopUpRebatePanel.prefab.meta",
+      "sha256": "e16b46cb33791db64bd42099c84e95c14ea38bb0ea8b70cdd0a8a9041f61fe2a"
+    },
+    {
+      "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/Pay/TopUpRebate/TopUpRebatePayDetailDialog.prefab",
+      "sha256": "8b499384d052890514ad5bdfcfa1f52573f55d7a11e0aa1f08661d97eb9a3ac0"
+    },
+    {
+      "path": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/Pay/TopUpRebate/TopUpRebatePayDetailDialog.prefab.meta",
+      "sha256": "9faaf1735a7c940bdf045d462905e15a9fa41b2c210a1fcf94f8bb26fbc588e3"
+    }
+  ],
+  "unresolved": {}
+}
