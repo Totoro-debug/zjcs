@@ -18,6 +18,17 @@ from UnityPy.classes.PPtr import PPtr
 import prepare_current_dungeon_controls as controls
 
 class IntroductionResources(NativeSpineBinding,SkillIconResources):
+ def original_asset(self,obj):
+  key=object_identity(obj)
+  if key in self.original_refs:return self.original_refs[key]
+  result=super().original_asset(obj)
+  old=result['guid']
+  token=uuid.uuid5(uuid.NAMESPACE_URL,'zjcs:home-airship-native-introduction:original:'+old).hex
+  result['guid']=token
+  self.queue=[(path,token if guid==old else guid,data)for path,guid,data in self.queue]
+  self.proof[key]['guid']=token
+  self.script_guids.discard(old);self.script_guids.add(token)
+  return result
  def load(self,source_guid):
   obj=self.objects.get(source_guid)
   if obj is not None and obj.type.name=='AnimatorController':return super(NativeSpineBinding,self).load(source_guid)
@@ -143,6 +154,9 @@ class IntroductionResources(NativeSpineBinding,SkillIconResources):
   self.script_guids.add(image_guid)
   self.proof['airship-introduction-language-images']=dict(type='MonoBehaviour',guid=image_guid,output='IntroductionLanguageImages.asset')
   text_keys={docs[str(row['nativeFileID'])]['MonoBehaviour']['myKey']for row in data['scripts']if row['type']=='MultiLanguageText'}-{'',None}
+  text_keys.update(('ui_airship_billboard_repaired','activity_entry_LinkageActivityPreview_100_subTitle'))
+  self.inputs.update(apk.source.verify_code_files([apk.source.prepared_path/'official-code'/path
+   for path in ('common-source/Common/LanguageUtils.cs','client-source/AirShipBanner.cs')]))
   texts,text_inputs=language(text_keys,apk.source)
   missing=text_keys-texts.keys()
   if any(not key.isdecimal() for key in missing):raise ValueError('Recover original introduction text: '+str(missing))
