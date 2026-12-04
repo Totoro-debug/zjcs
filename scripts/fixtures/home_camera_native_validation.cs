@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
 using Cinemachine;
@@ -326,7 +327,8 @@ public sealed class CameraDeviceProbe : IDevice
 public sealed class CameraEventProbe : ICameraWindowEvents, ICameraSceneEvents, ICameraPerformanceSetting, ICameraPopup
 {
     private readonly IBloomIntensityService bloom;
-    private event Action<GameObject> opened, closing;
+    private event Action<GameObject> opened, closing, fullScreenChanged;
+    private readonly HashSet<GameObject> shown = new HashSet<GameObject>();
     private event Action<CameraSceneData> scene;
     public CameraEventProbe(IBloomIntensityService value) { bloom = value; }
     public int WindowListeners { get; private set; }
@@ -335,10 +337,12 @@ public sealed class CameraEventProbe : ICameraWindowEvents, ICameraSceneEvents, 
     public bool FullScreenDisplay => true;
     public event Action<GameObject> OnWindowOpened { add { opened += value; WindowListeners++; } remove { opened -= value; WindowListeners--; } }
     public event Action<GameObject> OnWindowClosing { add { closing += value; WindowListeners++; } remove { closing -= value; WindowListeners--; } }
+    public event Action<GameObject> OnWindowFullScreenDisplayChanged { add { fullScreenChanged += value; WindowListeners++; } remove { fullScreenChanged -= value; WindowListeners--; } }
     public event Action<CameraSceneData> OnPreLoadScene { add { scene += value; SceneListeners++; } remove { scene -= value; SceneListeners--; } }
     public bool TryGetPopup(GameObject go, out ICameraPopup popup) { popup = this; return go; }
-    public void Open(GameObject go) => opened?.Invoke(go);
-    public void Close(GameObject go) => closing?.Invoke(go);
+    public bool HasShownFullScreenWindow() => shown.Any(go => go && go.activeInHierarchy);
+    public void Open(GameObject go) { shown.Add(go); opened?.Invoke(go); }
+    public void Close(GameObject go) { shown.Remove(go); closing?.Invoke(go); }
     public void Scene(SceneType type) => scene?.Invoke(new CameraSceneData { SceneType = type });
 }
 

@@ -20,7 +20,7 @@
 
 实体点击按[当前实体点击节点来源](../../assets/reference/official-map/story-entity-click-source-manifest.json)聚焦实际显示对象，以原始网格占地和节点偏移／缩放打开原生遮罩，等待导航的实体点击成功通知。需要检查交互范围时调用引导目标的原始关卡组件；仅走入范围不会继续剧情。原始回调不校验通知中的被点击实体身份；成功后转为不可见遮罩，结束或取消释放监听和临时对象。
 
-镜头目标计算按[当前镜头节点来源](../../assets/reference/official-map/story-world-camera-motion-source-manifest.json)保留原始曲线键、切线、权重、沿移动方向旋转的路径和绝对／相对视野公式。目标计算与最终镜头表现分开；原生控制器的视野限制、Cinemachine 及剧情整图接入尚未完成，现有平滑适配不作为官方镜头还原结论。
+镜头目标计算按[当前镜头节点来源](../../assets/reference/official-map/story-world-camera-motion-source-manifest.json)保留原始曲线键、切线、权重、沿移动方向旋转的路径和绝对／相对视野公式。原生预制体、控制器和 Cinemachine 复用[共用镜头模块](world-map.md)。初始岛正式入口与剧情整图尚未接入完整控制链，现有平滑适配不作为官方镜头还原结论。
 
 ## 自定义实现
 

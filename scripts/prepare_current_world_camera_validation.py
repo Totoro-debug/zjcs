@@ -1,0 +1,66 @@
+"""Stage the full current world-camera hierarchy in an owned isolated Unity project."""
+import argparse
+import json
+import shutil
+from pathlib import Path
+from official_apk import ROOT
+from validation_assemblies import stage_runtime_modules
+from prepare_story_battle_result_validation import prepare as prepare_waits
+
+
+def prepare(work):
+    work = work.resolve()
+    if work.parent != ROOT / 'output/validation' or not (work / '.zjcs-validation.json').is_file():
+        raise ValueError('Use an owned validation workspace')
+    project = work / 'world-unity'
+    if not project.exists(): prepare_waits(work)
+    stage_runtime_modules(project, ROOT / 'unity/Assets/Game/Runtime', [
+        'Zjcs.Offline.World.NativeCamera', 'Zjcs.Official.World.NativeMap13Labels',
+        'AK.Wwise.Unity.API', 'AK.Wwise.Unity.MonoBehaviour', 'Zjcs.Offline.HomeCamera', 'Zjcs.Official.HomeCameraInput'])
+    proof = json.loads((work / 'current-world-camera-source-manifest.json').read_bytes())
+    for relative in proof['outputs']:
+        target = project / Path(relative).relative_to('unity'); target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(work / 'world-camera-current' / relative, target)
+    for relative in ('Assets/Official/Combat/NativeSound/Plugins',
+                     'Assets/Official/Combat/NativeSound/Resources/Combat/Wwise',
+                     'Assets/Official/World/Map/10/Resources/Map10/Textures'):
+        shutil.copytree(ROOT / 'unity' / relative, project / relative, dirs_exist_ok=True)
+    relative = Path('Assets/Official/World/Map/10/map10.geom.bytes')
+    for suffix in ('', '.meta'):
+        target = Path(str(project / relative) + suffix); target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(str(ROOT / 'unity' / relative) + suffix, target)
+    target = project / 'Assets/Resources/WorldCameraValidation/map10.json'
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(ROOT / 'unity/Assets/Official/World/Map/10/map10.json', target)
+    folder = project / 'Assets/Editor/CurrentWorldCameraValidation'; folder.mkdir(exist_ok=True)
+    shutil.copy2(ROOT / 'scripts/fixtures/current_world_camera_validation.cs', folder / 'CurrentWorldCameraValidation.cs')
+    (folder / 'Zjcs.Validation.CurrentWorldCamera.asmdef').write_bytes(json.dumps(dict(
+        name='Zjcs.Validation.CurrentWorldCamera', includePlatforms=['Editor'], references=[
+            'Zjcs.Offline.World.NativeCamera', 'Zjcs.Official.World.NativeCamera',
+            'Zjcs.Official.HomeCamera', 'Zjcs.Official.StoryNodes', 'Zjcs.Official.ProfessionUI',
+            'Zjcs.Presentation.World', 'Cinemachine', 'AK.Wwise.Unity.API', 'AK.Wwise.Unity.MonoBehaviour'])).encode())
+    # Compile the existing shared Home camera caller against the updated public
+    # window-event surface as well; its full unrelated fixture is not rerun here.
+    folder = project / 'Assets/Editor/SharedHomeCameraCompile'; folder.mkdir(exist_ok=True)
+    source = (ROOT / 'scripts/fixtures/home_camera_native_validation.cs').read_text('utf8')
+    home = json.loads((ROOT / 'assets/reference/home-camera-native-source-manifest.json').read_bytes())
+    for name, guid in home['free_camera']['staged_guids'].items():
+        source = source.replace('__' + name.upper() + '_GUID__', guid)
+    for name, guid in home['main_camera']['ui_camera']['staged_guids'].items():
+        source = source.replace('__UI_' + name.upper() + '_GUID__', guid)
+    source = source.replace('__MAIN_PREFAB_GUID__', home['main_camera']['staged_main']['prefab_guid'])
+    position = home['main_camera']['ui_camera']['ancestor_transforms'][0]['fields']['m_LocalPosition']
+    for axis in ('x', 'y', 'z'):
+        source = source.replace('__UI_PARENT_' + axis.upper() + '__', repr(position[axis]))
+    (folder / 'HomeCameraNativeValidation.cs').write_bytes(source.encode('utf8'))
+    (folder / 'SharedHomeCameraCompile.asmdef').write_bytes(json.dumps(dict(
+        name='Zjcs.Validation.SharedHomeCameraCompile', includePlatforms=['Editor'], references=[
+            'Zjcs.Official.HomeCamera', 'Cinemachine', 'Unity.RenderPipelines.Core.Runtime',
+            'Unity.RenderPipelines.Universal.Runtime', 'AK.Wwise.Unity.API', 'AK.Wwise.Unity.MonoBehaviour',
+            'Zjcs.Offline.HomeCamera', 'Zjcs.Offline.State', 'Zjcs.Official.HomeCameraInput'])).encode())
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--workspace', type=Path, required=True)
+    prepare(parser.parse_args().workspace)

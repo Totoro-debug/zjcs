@@ -21,6 +21,7 @@ public class WorldCameraFollowController : WorldCameraBaseController
 		{
 			Vector3 position = ((Component)mTarget).transform.position;
 			mMonoProxy.CameraFollow.position = position;
+			OnPosUpdated?.Invoke(position);
 		}
 	}
 }

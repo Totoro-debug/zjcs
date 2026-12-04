@@ -54,7 +54,9 @@ public class WorldCameraLookAheadController : WorldCameraBaseController
 	public void UpdateFollowPos()
 	{
 		float num = GetViewSize() / DefaultViewSize;
-		((Component)mMonoProxy.CameraFollow).transform.position = ((Component)mTarget).transform.position + CameraVectorCast.Convert(mDir) * Distance * num;
+		Vector3 val = ((Component)mTarget).transform.position + CameraVectorCast.Convert(mDir) * Distance * num;
+		((Component)mMonoProxy.CameraFollow).transform.position = val;
+		OnPosUpdated?.Invoke(val);
 	}
 	public WorldCameraLookAheadController()
 	{

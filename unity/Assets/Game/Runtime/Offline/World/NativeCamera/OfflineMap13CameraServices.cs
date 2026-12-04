@@ -6,12 +6,15 @@ using Zjcs.Official.World.NativeCamera;
 
 namespace Zjcs.Offline.World.NativeCamera
 {
-    public sealed class OfflineMap13CameraServices : ICameraControlManager, IMapRootManagerProxy
+    public sealed class OfflineMap13CameraServices : ICameraControlManager, IMapRootManagerProxy, IDisposable
     {
         private readonly Func<Vector3, Task> prepare;
         private readonly CameraSettingsValue settings;
         private readonly GmCameraControlData gm = new GmCameraControlData();
-        public CameraControlBrain ControlBrain { get; private set; }
+        private readonly CameraControlManager manager = new CameraControlManager();
+        public CameraControlBrain ControlBrain => manager.ControlBrain;
+        public Zjcs.Official.HomeCamera.SafeAction<Vector3> ViewPosUpdated => manager.ViewPosUpdated;
+        public Zjcs.Official.HomeCamera.SafeAction<float> ViewSizeUpdated => manager.ViewSizeUpdated;
         public GameObject MapRoot { get; }
         public CameraGridGround GridGround { get; }
         public OfflineCameraInput Input { get; } = new OfflineCameraInput();
@@ -28,7 +31,8 @@ namespace Zjcs.Offline.World.NativeCamera
             prepare = prepareInstantly ?? throw new ArgumentNullException(nameof(prepareInstantly));
         }
         public Task PrepareInstantly(Vector3 position) => prepare(position);
-        public void Init(CameraControlBrain cameraControlBrain) => ControlBrain = cameraControlBrain;
+        public void Init(CameraControlBrain cameraControlBrain) => manager.Init(cameraControlBrain);
+        public void Dispose() => manager.Dispose();
         public void Inject(object component)
         {
             if (component is CameraControlBrain brain)

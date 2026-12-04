@@ -1,0 +1,708 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/CameraBaseController.cs": "443bee1d4140f2c3ef6d11a1f6381c725d4aa383ada521e369a72afe5ebc59ef",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/CameraMonoProxy.cs": "8494a865dac422a40b6ffb33885936b58e76fedc4dcd295c3ce2e8704ebd42a3",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/ICameraController.cs": "f76df7b8c8ec084da828739fd35ac9dbb8f2607d9da3351622df29f4c58380c8",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/ICameraControllerDriven.cs": "fa8d72831dc8ea52d65442eb1f0d87875ccc996f26a7bde8eb75ebcc89dbc939",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/WorldCameraBaseController.cs": "9f8ba319b114fad70722a4382d65f54f53182d398eb49308c28c31a464017b15",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/WorldCameraDragController.cs": "bf94ce5f7c5483d94e0a5627a7c136e2395770531aa80aef514cf06786b30d59",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/WorldCameraComplexController.cs": "b4bd2059da089f1affd176b073b44240a1496b742ef18a76d8ed20481ef83315",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/CameraStoryController.cs": "98cfc2d6174fea9afbca0a663bf05ab5bc88b1a04eb5a8490e0ebf98dca55f27",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/CameraControlBrain.cs": "792846046be4d9dde4a8a12abbff92550115059ca89073c2be048d2cb89ddb0a",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/OrthographicCameraResolutionAdaptor.cs": "9522e16519a99326767a0601e041ed5b4d9eee202f76b94188e76fadcf6f1b89",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/CameraControlUtils.cs": "b134e1a1b8864c2abdcfd656a74357dfbdc4ef6838c4ee2a8562f83b6d4769c1",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/IgnoreUIDragController.cs": "04d93f86a62a0d612a74b30ce1ea2a1a3e72c3ed379c404796750fa79dbb85b1",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/DragControllerBase.cs": "4b431f2901ac14bf7937315fb62ea63cf4ce35a837457706936e34a5d841b0a3",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/DragControllerData.cs": "ef4332fa43a8731b7342403d6e800632b1418c1a933651fb7977387bdf26cb5f",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/DragControlUtils.cs": "e600955bbd8022cacca3a0c70da19d25e2c276514a4ad73e0349473875bb4425",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/MovementType.cs": "891e6f34b29eb5e9a94c5849598cf35283f509573c0d63196e3670097502ccad",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/DragControllerManager.cs": "0ff5ede251051be3ce9641db2887707895380953cffd6da7abd2ac0badb18110",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/GmCameraControlData.cs": "57386659f011ee4055917e39a62a630ce5eb597886872979436e7f4122cf6a1a",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/IDragControllerManager.cs": "8598aa51e4ebded731c419af9edd3b9018f6bd7f84c763c8cbbd8d4e8661621f",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/IInputOperationResult.cs": "bd3f6f3239040cc7800c9fc19be40a62a92a84c59d63f1d603032e0e1a5a1d96",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/GameObjectInputResult.cs": "66820883a6852adc225bac8ef3cdec09e9ada11156c6d61a81165b6f482cf7eb",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/OnGameObjectZoomBeginResult.cs": "831d1be89cec26637c46f672112614527eaffae2f2dacfe89c4193eafb9d7ce5",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/OnGameObjectZoomResult.cs": "4899a87848d90436b54c6c20dba4d9c0b55350cf6ac3aad97d36120dd49b69d4",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/OnGameObjectZoomEndResult.cs": "b43d9dcbf9f94f625124fcc4758eedf0c582133b010403fa14eedbc0525273f1",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/OnGameObjectDragBeginResult.cs": "bfacb92c4404d0c77e10911eec4541b3ebf572d86880431a62dd299d6410e19a",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/OnGameObjectDragEndResult.cs": "65beefb0e7f548fd273d8da7610a644655e8aac67e04cf024e1e8d9f3f9f2902",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/OnIgnoreUIZoomBeginResult.cs": "f8094e1fa3a7e225a1669fa07013bcb82ae7b07ee62536375c82f049efb7aa8f",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/OnIgnoreUIDragBeginResult.cs": "0b3e7f4e42e76592f1d63245125a25503edd26a7dde6a43733db33cf64d28ea9",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/OnGlobalDragResult.cs": "9c42a5a0ab1f83e6148bb3340c32d50e5c0c1277e60bfd93f71db8fcde131ae7",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/OnGlobalDragEndResult.cs": "cec54b7582b06893b213423ccbc09ffc0aa8b81bad751906a03fe547a3bbf82a",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/CameraControlEnv.cs": "0b500b9be82be4a34370bb5dd06dd0b33433449d7e74084d6aebcee8716d4712",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/CameraBaseSetting.cs": "f87581ed2459c802a849c2df8602fe7bdef2d0d23d1e45942734d1a97f010c7f",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/WorldCameraBaseSetting.cs": "fe1516791d113cbdfdbb53791a1ce00e1e423e2d39ae5eba190a05a1deb9840d",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/WorldCameraControlSetting.cs": "193abf1e33f0edfd26e0a4d05606b8b8287cc8d52d7aad63fc64b81d0612ee51",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/WorldCameraComplexSetting.cs": "6f94c0a057c9b0ae8cec7e4592feb0f8a5fb0962aa1d7392325370d97406c84c",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/WorldCameraLookAheadSettings.cs": "4d41e5c67239a651f3a30d9af1827d0f01c25a74d5f9256f708c907ace7baa56",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/CameraControlSettings.cs": "b3d4d3271a44e27bdc6d8960d60c2c8482a1c36681eb0d7ba6d99b1a06bca71c",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/CameraStorySettings.cs": "2a5ae14bd00b830099b753374faa332d43ccdba50ba67fb4672330c652b42cb8",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/CameraDanceSettings.cs": "5cd9000f1249bcf128742d911d8c36f1c58e28a87a60b88fcd71834c8eaa41f1",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/HomeCameraControlSetting.cs": "373d3fb434b3e72e6eb73cdaed9e6298c406e2cc207caa214a99743d0cc3e775",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/GameCameraControlSetting1.cs": "e13e59f6e9c9864f2a046dad638ea1a9dc1d865edca5f737d87db5109a774271",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/CameraControlManager.cs": "40dca5cd34e4e70eec88944b449ecca9dd2b81c5709c8592cc2d0118deae3c37",
+    "assets/reference/home-camera-current-source-manifest.json": "631efc8bc83c18813ad2b155622ac22dfd2dbe34d1671a1375d80309bd62055c",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/CameraCullingContracts.cs": "2553e74d1086e66a3fca6b0106d87dec0142e56174667e71e235166b82d6b914",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/CameraPerformanceSetter.cs": "3b32eb10520fd85675d58fb59d35d0b0b31a41b6840ec1ab66debd52c3330d77",
+    ".tools/source-packages/current/official-code/launch-source/BloomIntensityVolumeRefreshTrigger.cs": "6925d5be071511d2838f0c2a0f0b8849736b84c1b91d1c05d58d29ea73b10242",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/BloomIntensityVolumeRefreshTrigger.cs": "3996f7f43cd41454bc62b31d2cacadf64ea606a88019bbe96805bb97c97c3488",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/CameraBaseController.cs": "76b799f50da8a693236bec934873800f84be7ed6980040177dce0eb94db9ac5b",
+    ".tools/source-packages/current/official-code/client-source/CameraMonoProxy.cs": "b4542194adc5be8af1cf6fe7966076963ca07dec73ac4b16786a34793339e416",
+    ".tools/source-packages/current/official-code/client-source/ICameraController.cs": "a2468700b81661ab908ded6da2164b3868d80f9db90997e61b9750d58f48837f",
+    ".tools/source-packages/current/official-code/client-source/ICameraControllerDriven.cs": "24b7d0b1185070f3005f7bb2b619313c2be4c579ea7097454759a20db4f0d75e",
+    ".tools/source-packages/current/official-code/client-source/WorldCameraBaseController.cs": "e3c61465f61a947d804ae80097f57431a8669e14b1d7c4bbbe0ab127777224cf",
+    ".tools/source-packages/current/official-code/client-source/WorldCameraDragController.cs": "73792a8417f3778db3ae0a4a8cc62c38ed10511c4eefdb209e1e7f2cba94c67a",
+    ".tools/source-packages/current/official-code/client-source/WorldCameraFollowController.cs": "5bfc3c9e733d2c2db0b301398c475eda35ccbc4a25131194e0cfaee027439176",
+    ".tools/source-packages/current/official-code/client-source/WorldCameraComplexController.cs": "0e8805180a9a87568f1f73de9e234491c976af4adde370b2a04cbfc36f726872",
+    ".tools/source-packages/current/official-code/client-source/WorldCameraLookAheadController.cs": "117b5bef892b78ee832ea4472c5f1f6feb06573e0033503d47d43dfda8485da3",
+    ".tools/source-packages/current/official-code/client-source/CameraStoryController.cs": "cee715463f119d23760ce39ae7c4f006de136e66e2619977b60a4f0abf380b59",
+    ".tools/source-packages/current/official-code/client-source/CameraControlBrain.cs": "0b3bd6bc10a941347ce88f97a4ccb13c3d5b9620b646f86f6493bc52dedf577f",
+    ".tools/source-packages/current/official-code/client-source/OrthographicCameraResolutionAdaptor.cs": "cc6df2565f22b19ae2f3564614db4236d2e40d53c7ef0744fea466f01afac01c",
+    ".tools/source-packages/current/official-code/client-source/CameraControlUtils.cs": "3997e170e5737563cf1a3a241188a817989d776cbf63dd7a5ebe43582215617c",
+    ".tools/source-packages/current/official-code/client-source/IgnoreUIDragController.cs": "51a4bb927440d5cb7a98eeb81b604d21e9c6dd56930a7a2fc293f2f726aefe1b",
+    ".tools/source-packages/current/official-code/client-source/DragControllerBase.cs": "9c16c681b6edbadb1e08580d49083e11d9e17b955f5ffb509d11504898753fde",
+    ".tools/source-packages/current/official-code/client-source/DragControllerData.cs": "e61cad81b4c80be04b4b7017217efd111e936f20931936c4331462d80650e007",
+    ".tools/source-packages/current/official-code/client-source/DragControlUtils.cs": "e4e465132d34aaff71f1071ce46d332135242078738ea5639bcb57bdab7ff0b3",
+    ".tools/source-packages/current/official-code/client-source/MovementType.cs": "346cc9d2c14207a757b8cd92ddd344abbf870fadf17d6dabba5c78d5df50fa90",
+    ".tools/source-packages/current/official-code/client-source/DragControllerManager.cs": "ac8cd4a5316e988bda8aa9a0e7b4fef0b122dd956d3411fc3278175af1bc670a",
+    ".tools/source-packages/current/official-code/client-source/GmCameraControlData.cs": "229ce22f0acfd195a533a3eb66964ebf3ffb89f390f4cf799d85d257f1b0f78c",
+    ".tools/source-packages/current/official-code/client-source/ICameraControlManager.cs": "656b77d90d31b1f01a52273e73c47661aa5824d928c3557b0b8502ae27f765ef",
+    ".tools/source-packages/current/official-code/client-source/IDragControllerManager.cs": "628b0869de31f2947b0da2d6fb2f03bb97652e07391f5f1c55f58bea61a813e8",
+    ".tools/source-packages/current/official-code/client-source/IInputOperationResult.cs": "f13f64a1fed1277a304f99220ba4cc81580cb51ba292754e3e684210765fd14c",
+    ".tools/source-packages/current/official-code/client-source/GameObjectInputResult.cs": "a99e1bc072ccaeb56a49610acaec9743cca825e8a5001728b9588014b4aa72d1",
+    ".tools/source-packages/current/official-code/client-source/OnGameObjectZoomBeginResult.cs": "11474eea05ff4b28b4ba2c9cbf20a048091131c7be1530e1ac6bb1a438f844f4",
+    ".tools/source-packages/current/official-code/client-source/OnGameObjectZoomResult.cs": "fc9fac2260f96b05a58ce35adfdbeadef0d53a26ce3f87fb8402d216c4727958",
+    ".tools/source-packages/current/official-code/client-source/OnGameObjectZoomEndResult.cs": "981cb19217e8d9f3963a529b71d7f033136e5d70f43437d11ac12f4c00be7ddf",
+    ".tools/source-packages/current/official-code/client-source/OnGameObjectDragBeginResult.cs": "89a6f9a030bcd4efcbf655ce2121c1de876b8c42f7bfcea5e02b54f416684a7e",
+    ".tools/source-packages/current/official-code/client-source/OnGameObjectDragEndResult.cs": "7511f0bd778738ba5a69bcff7b633bf48fca6119b30531af266d6a51bf0e9fab",
+    ".tools/source-packages/current/official-code/client-source/OnIgnoreUIZoomBeginResult.cs": "d726a4459d0dd7b8539c08fe2e4060c6f27bd39bba3e32cea31c68dc11ce26a8",
+    ".tools/source-packages/current/official-code/client-source/OnIgnoreUIDragBeginResult.cs": "41f4f01f1399b9f340ada621d6f266abfd85822d260262911aa464a92c70d7d4",
+    ".tools/source-packages/current/official-code/client-source/OnGlobalDragResult.cs": "3ff8bdecaa97deb5d2e4a4ce4a5cd1bfb7245eaf033ea85663dfff2286d2a5df",
+    ".tools/source-packages/current/official-code/client-source/OnGlobalDragEndResult.cs": "ea868a561f3199f1338ca530f704565735cdaabae4249dfe4a7e7890c88f73fe",
+    ".tools/source-packages/current/official-code/client-source/MapMeCharacterUIBase.cs": "158f022010adcbf032fab2d356c334c8d18257c377492a1a56176ef6838d740f",
+    ".tools/source-packages/current/official-code/client-source/WorldCameraIniter.cs": "6c76eecbe5a81f5b1f0b646d434a9ea1641d1406db2d721729d9215bb225815d",
+    ".tools/source-packages/current/official-code/client-source/FollowCameraController.cs": "f6594ce94250a526dc4f14846c980f4d241ac4b475a04b7ee96aec039da59e47",
+    ".tools/source-packages/current/official-code/client-source/WorldCameraFixedController.cs": "bc55f6dd19f7a4b542104794f516307a24a7c426a1a23873b7734aa111cdc40c",
+    ".tools/source-packages/current/official-code/client-source/WorldCameraInitialControllerType.cs": "381b7166453ba851ca5b9d984d3e58a9a34f89a97aa1b521645f0992342952c1",
+    ".tools/source-packages/current/official-code/client-source/IWorldCameraInitialControllerBridge.cs": "352156b82920b588b25e3558a0433938b13872b16ec78900d7da73ec9a94aa21",
+    ".tools/source-packages/current/official-code/client-source/MapCameraManager.cs": "9c91fd03c0cc843cd1f9117255c5d273306a6fe739a8bd37eda1521446200dd2",
+    ".tools/source-packages/current/official-code/client-source/MapUICameraBinder.cs": "8136c5b2b9d04511afb91ed18a5f3181ab2cb9aafd725d2ade0e1f1791432f0a",
+    ".tools/source-packages/current/official-code/client-source/AudioListenerFollowZ.cs": "6d7424b1b8f69a35dd6b0822889dd6e5958f439288fc7563a954a8dab11e32fd",
+    ".tools/source-packages/current/official-code/client-source/ZSetUtils.cs": "f4db23868ddbd2b318994473b37d01213c090accfe7567c4159a775af1533e5b",
+    ".tools/source-packages/current/official-code/common-source/CameraControlEnv.cs": "c4266565e2a24b7d2d26da369857e74eae8487e027b686c3c28819a8be3ac56b",
+    ".tools/source-packages/current/official-code/common-source/CameraBaseSetting.cs": "64efaf98a05fcae9808ff5db5ed54eb026e24734efe3f8a3786b2fa279b05ccc",
+    ".tools/source-packages/current/official-code/common-source/WorldCameraBaseSetting.cs": "3492d0ddbba7600fb02dc41dcbb7ad094e803bfea9799609eee093be7ba47ae6",
+    ".tools/source-packages/current/official-code/common-source/WorldCameraControlSetting.cs": "6be1b4d47a5a36253eb588c5c23cddf30b5475e8df480f590744c29b124763bc",
+    ".tools/source-packages/current/official-code/common-source/WorldCameraComplexSetting.cs": "1c665dd32c22e6d4145f3ecf159c3d4d95a1435163e608d91580103da227d8d4",
+    ".tools/source-packages/current/official-code/common-source/WorldCameraLookAheadSettings.cs": "609ebd5e6a7446892b9a57533fe8aeb383d24957968d88bc8af9607674c77122",
+    ".tools/source-packages/current/official-code/common-source/CameraControlSettings.cs": "d999e573d6fd2e0653800b63db1075c1002edca17f88dad3fbc14825298a15fb",
+    ".tools/source-packages/current/official-code/common-source/CameraStorySettings.cs": "024c9f18dfd95634aab98bf50873bf2afe14d2421357fd1426f999a8486fc918",
+    ".tools/source-packages/current/official-code/common-source/CameraDanceSettings.cs": "483d41b02002cce1691a29c1bd18b6d641a435eb5ab537dab61a9d8174b2c127",
+    ".tools/source-packages/current/official-code/common-source/HomeCameraControlSetting.cs": "d3a6fd6bba902c425f54f4a352d61038cc12fc2b72ad7635fbbc51f32d06d507",
+    ".tools/source-packages/current/official-code/common-source/GameCameraControlSetting1.cs": "58d3b3d7a0d44a4d255d8a8b51579eb03c09f4037eca8021df7dd7c86df93496",
+    ".tools/source-packages/current/official-code/common-source/Common/WorldCameraMode.cs": "c6da3581dc8b39f0286bc134fd9173952fb724c103224a5e962f49f1046ea87f",
+    ".tools/source-packages/current/official-code/client-source/CameraControlManager.cs": "712c5ca2309d0cd3faf1073213997921ccf1ba26e810f42ade67c15395c17ed2",
+    ".tools/source-packages/current/official-code/client-source/ActiveCameraControlManagerInfo.cs": "f870391807adc055c1b419eee03fcd36f675d66d8181800895acf72056fc741c",
+    ".tools/source-packages/current/official-code/client-source/InactiveCameraControlManagerInfo.cs": "db18fdf8ddc693292f587128c93780ffb601fb845441e23ffb5b75486e471e32",
+    ".tools/source-packages/current/official-code/client-source/CameraSceneLayerCuller.cs": "c5658c29ebcebfa90e390bcac4c25002bcaa6ad2d06b37f61300c4a1773d4428",
+    ".tools/source-packages/current/official-code/launch-source/CameraPerformanceSetter.cs": "d4c4abe3999001980919a1465806cb5c7af1e66f6586ff1c5f160098cad0c7a1",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    ".tools/source-packages/current/official-code/managed/decoded/Launch.dll": "8c826fe16e65171c236a7ae9bf64680ca0ad703f5d592b5e9a471367e6caf854",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/WorldCameraBindings.cs": "0f3b91a9c569fb182755ee6854603312fd9a2eb3c07b4d8c53c476ff802b4006",
+    "unity/Assets/Game/Runtime/Offline/World/NativeCamera/OfflineMap13CameraServices.cs": "998c049d24a89ce62d7b438b722b02b30ce0706a2ea0e7769b1e391e4c786270",
+    "unity/Assets/Game/Runtime/Offline/World/NativeCamera/WorldCameraAssets.cs": "61d688c3eedce238d143abd25f7c0188da85336406b8914a7841701fbd29ac5b",
+    "unity/Assets/Game/Runtime/Offline/World/NativeCamera/OfflineWorldCameraRig.cs": "04903e556953d22a7a046fe019f5a83c9da329188dc35e3dfcc7a545309e7aec",
+    "unity/Assets/Game/Runtime/Offline/World/NativeCamera/Zjcs.Offline.World.NativeCamera.asmdef": "b66207c66fc1e09ed1e630d4389c3247d23e06196ae58737aa659ebd8354d383",
+    "unity/Assets/Game/Runtime/Official/StoryNodes/StoryNodeRegister.cs.meta": "63a56da253a49b49e3360d176a759f320c39903268ad21216fa636f4d00495d6",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/OrthographicCameraResolutionAdaptor.cs.meta": "0cf6ddb27274aa7c36d86bdc861f037e981e5a5a3c1da662fd28efbd3bdf0418",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/CameraControlBrain.cs.meta": "2bd3bd625cb37218e222bc29a4fdedb302b4bdbff4658b06ba9c51c2da40f68f",
+    "unity/Packages/com.unity.cinemachine/Runtime/Behaviours/CinemachineVirtualCamera.cs.meta": "17d4496a7fbf9c28fc00ee3941605d2c14ed9c1d1438b5cbed6036574a8a79b2",
+    "unity/Packages/com.unity.cinemachine/Runtime/Impulse/CinemachineImpulseListener.cs.meta": "aa22c066715a4076672cf07bc77baba67a39b3c98260baba3ade9a4133e34262",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/IgnoreUIDragController.cs.meta": "0a186e5a40ad059a6cfd2821415d42889e38b487ed5c6cf99638fa319f183ee9",
+    "unity/Packages/com.unity.cinemachine/Runtime/Behaviours/CinemachinePipeline.cs.meta": "0a3c84d0a2f2aa0ea28f2644b929729193efca68329a25ebf7e6025fc4cf95dc",
+    "unity/Packages/com.unity.cinemachine/Runtime/Components/CinemachineTransposer.cs.meta": "d01b06863df1bac57d300a79dd98b9085b6470b0f3c8a845206afae588f4999b",
+    "unity/Packages/com.unity.render-pipelines.universal/Runtime/UniversalAdditionalCameraData.cs.meta": "073ed9d37f3742da3b73a364f7b721cc7f9ee74c4873c0385068be8da7090633",
+    "unity/Packages/com.unity.cinemachine/Runtime/Behaviours/CinemachineBrain.cs.meta": "07ae41429610153927bf7a5b80a1b59b4db137aa02c6843e300300b0e5a5c95f",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/CameraSceneLayerCuller.cs.meta": "95fe24c0b3c52b06143b85f3974897ca75f651d60ec8e43200379e8f13a4406b",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/CameraPerformanceSetter.cs.meta": "4015755c8125699d730d30b559ef3bda5201e5c76e6639f56af51bf09654de56",
+    "unity/Assets/Game/Runtime/Official/Wwise/MonoBehaviour/Runtime/AkGameObj.cs.meta": "def6250275c2c78c2b535d249e92e6d3ee6f9d06cd3687f913e0ec93f5fa88fd",
+    "unity/Assets/Game/Runtime/Official/Wwise/MonoBehaviour/Runtime/AkAudioListener.cs.meta": "45b919f48eb0d3a25dcf5aebcc4a5fc210a468e14c6fcbe0761430094864725c",
+    "unity/Library/PackageCache/com.unity.render-pipelines.core@14.0.11/Runtime/Volume/Volume.cs.meta": "9d98a21c0c4b57cda2cb87f7e64b09bf1a96b92faa09e12b1166f3320e527d09",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/BloomIntensityVolumeRefreshTrigger.cs.meta": "4da9a8b34505422a9fa2c85c4c2baa30c31190e275769c0b6f4e45f2c378bc12",
+    "unity/Library/PackageCache/com.unity.render-pipelines.core@14.0.11/Runtime/Volume/VolumeProfile.cs.meta": "8ea952c44a6935cb1be95955f2acd60edff0a3273672a0791fee4c43aece2e19",
+    "unity/Packages/com.unity.render-pipelines.universal/Runtime/Overrides/Bloom.cs.meta": "e7c39e90eba4c59b1392ce9f52218ec5443740d290457e052de0be053bf02758",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/CameraControlSettings.cs.meta": "b724c507600a2322f3f8cd42bf4fbe81f0e9974fdc1cb562f7948fdf3fc86171",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/Map/Common/EntityUI/WorldCamera.prefab": "b73cea1f293990de474d8c7531d870d7a552f1a702a06ac9e1324dfb64fbb794",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/Map/Common/EntityUI/WorldCamera.prefab.meta": "3b7838834be38fe80af76b28da96c4dda9baf7a8332f9de96509ac2974059ae3",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Settings/Volume/Global Volume Profile.asset": "eec02c0de7320ef2f5fd2b3f57f15844b63eee1fabfb26967642b79ae889b1cc",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/MonoBehaviour/Bloom_0.asset": "a2f039d74027668a4e40d46d1b5cc34319f33dbd029f45e5492730274490d5c0",
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/ScriptableConfig/Modules/Camera/CameraControlSettings.asset": "ce7faa0ae266320d4db62aec95dafc9ec1e136de9dd23b848b23fcd8dcc388b6",
+    "scripts/prepare_current_partner_native.py": "c86142bb09026db20096625a4f366dc36c9dbb4368793e0bbb33609d087675d4",
+    "scripts/prepare_current_world_camera.py": "12c1abe8ec9c32cdba2b47b7e38344dd877f938a7267529fa08a9ae1a325eba5"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/WorldCameraFollowController.cs": "363bb2bc53c7a8e37abd7b43c4296dd45c7316b82338a5f8a6ff0fc056d93578",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/WorldCameraFollowController.cs.meta": "fd0b9484bec6752db45bbf377c299d7e3278367732672a63b81ad900dddb4fbd",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/WorldCameraLookAheadController.cs": "03e932b55f3b556c723aa2a2eb9b4d94a8484d97bdb97e3d596b500019d93b62",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/WorldCameraLookAheadController.cs.meta": "e17e8c55d474d38267948094b13fecc7420f56c7e343fdff910ea43ee0ebd32e",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/ICameraControlManager.cs": "955927992e6ab71924c2509264fe87b07c5bdc6581df8acddb6dd6f13a51b23f",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/ICameraControlManager.cs.meta": "af3dc648e5bbdf154fffe86ff0c07aa602675105c64ebd0d025b18e8049886f6",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/MapMeCharacterUIBase.cs": "58a5bde27ebd6d88bf1b405c53b8a65abb95f4082009b4cc5dc828c138a5c640",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/MapMeCharacterUIBase.cs.meta": "974ccd0a9e1b1349d89cb579c8d3676292deba96413f87b1d66e9cf7b5669786",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/WorldCameraIniter.cs": "3a262afcdf98f1fc4ab029a737761c8fb71da127bd6675f6fa4f4352d3d7efd0",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/WorldCameraIniter.cs.meta": "8b65750a2a4e07c8d78872912b5b03073a888e9d2774f637fbecbd63468ea33f",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/FollowCameraController.cs": "6620ae9322a0b0a7a04cdcbe8a30b61a6aaf476a8ceac16d98213a3e858b246c",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/FollowCameraController.cs.meta": "4a43a8c4f20b878bee5b1c3f967f4b584b6567e0d72bf37e1b90c114f7a3cba2",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/WorldCameraFixedController.cs": "12153f3dc557ee7a5b930a564cd91f7c3e993f6ecdcd10ede4cdca768a4e0ab6",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/WorldCameraFixedController.cs.meta": "f26335bf6a57df75edf142e5e27d0d59d7f9b939708523c3bb85ac2914568e64",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/WorldCameraInitialControllerType.cs": "38d69be4947f15d47489adea48f6f69e712144d9f717c9fd41930ff68e25aacd",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/WorldCameraInitialControllerType.cs.meta": "7ed15b411149b5d7efa825efcba681a5acffdf57c9a180d1aa12b41383007bac",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/IWorldCameraInitialControllerBridge.cs": "f2879343461a0e91035b9e827303925539b7a41430103429f632336ab2105773",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/IWorldCameraInitialControllerBridge.cs.meta": "1ec9366a4e5377bf2c766517aee2028fbef56df5a534c3e0b03c83071b49aadb",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/MapCameraManager.cs": "a8a0a528aa10eba24ca4e53212a5e42f60f0108d442135f59c075e9017fdda30",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/MapCameraManager.cs.meta": "984026bbac7e8560e3968d4d677a7b4d1a5a26b3835c9a3f806c18b2bf97697c",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/MapUICameraBinder.cs": "dd682938cca558f935d3137a703000d47c363f19e18099527125c5b168b7f134",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/MapUICameraBinder.cs.meta": "dbc7ec315ce53956fba52924236198ebf71775ffd9476b134d32ea3cefead84e",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/AudioListenerFollowZ.cs": "f02fc3f29a2c2dfbeabcb2a432def6981e29e5af5d293aacf20a2cc3b8bd4b35",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/AudioListenerFollowZ.cs.meta": "c659bbcfe21adecdbf61da3f4adc6f79c868b20789415617a3c565bf7f774ab4",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/ZSetUtils.cs": "9eeca56eed869bdc9567672947ce20df64c166b7ec13630c74fbc6250530b5a8",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/ZSetUtils.cs.meta": "88af113588214e7690dcde42e82698d8e4293b248c9898084d71358d1b9f3bfc",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/WorldCameraMode.cs": "ad42be6ecf6ae2d0f43e0bd8aecdafc39cfeca122c7b2b664a7a1813d3b4609b",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/WorldCameraMode.cs.meta": "667d92cc992d88b8d6764bb1fd49f109645c2a04a3569a4c52f4754629c1b808",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/CameraControlManager.cs": "5705945964b370dd509923572be164c80fbe9e429766d92f0e50b9e3ccd5269f",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/CameraControlManager.cs.meta": "d9185a72ba2719f1c593749d054c12c0fc098bf3b97226b37649f71087e48166",
+    "unity/Assets/Game/Runtime/Official/HomeCamera/CameraSceneLayerCuller.cs": "7f992123916826ac4805dfff8ad437e43b96c6802943307b2b57bd8a6e5c066a",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/WorldCameraBindings.cs.meta": "aa180612a446b44cbcb1f58e1d09d20e6ec48a5cf18478ecb4f61f624f729705",
+    "unity/Assets/Game/Runtime/Offline/World/NativeCamera/WorldCameraAssets.cs.meta": "c922a283b3795e3d92ed04700e4b30a01391767969119db131203f1221d77cfc",
+    "unity/Assets/Game/Runtime/Offline/World/NativeCamera/OfflineWorldCameraRig.cs.meta": "59de1d64a710ce6c42460fd02b1e57a930ed818f4cf8c146267a56ff932238fc",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/Zjcs.Official.World.NativeCamera.asmdef": "f38e9c9638b0617e455057bc81ec0a638595a3c9bb42b93b38ffc3b54bd47bc0",
+    "unity/Assets/Official/World/Shared/NativeCameraCurrent/profile.asset": "c8913ad2facad728b7661873434b025c8170f6efb6ab0bffbbe068cecac53595",
+    "unity/Assets/Official/World/Shared/NativeCameraCurrent/profile.asset.meta": "3ab28868bd6f2654663fd5279ffec0be2c7eaa29de2f998ba24a8a3e06755ea4",
+    "unity/Assets/Official/World/Shared/NativeCameraCurrent/bloom.asset": "19e2d4bb60d5ef1b79adbfed0cac6527ec7e87c873a7e542e9bc673a3e83469b",
+    "unity/Assets/Official/World/Shared/NativeCameraCurrent/bloom.asset.meta": "8fd02bf6154b9f2024477ec1367563f28bd73961fccf78853190376edf97cb05",
+    "unity/Assets/Official/World/Shared/NativeCameraCurrent/settings.asset": "6375b335c313d6b4d5a0dc62421dd00cee1ef5a64dbe134ada456230b0b07b28",
+    "unity/Assets/Official/World/Shared/NativeCameraCurrent/settings.asset.meta": "73c3e879426498eb95a77cab61add879137bf844c4e1255c5d7bb0b9a5c420d8",
+    "unity/Assets/Official/World/Shared/NativeCameraCurrent/WorldCamera.prefab": "79f5de843090351e6c3843aae386debbe7f723a3137360359d260b3092a23278",
+    "unity/Assets/Official/World/Shared/NativeCameraCurrent/WorldCamera.prefab.meta": "c9e3a8aaf4bf66ae77d76b26418d914c25add2d39351fc75fd13153b9ea8a00a",
+    "unity/Assets/Game/Resources/WorldCameraAssets.asset": "01b369b3b34b339b5cfcdcb15bda82f18729a200718d50ebf0b54e61c21b3272",
+    "unity/Assets/Game/Resources/WorldCameraAssets.asset.meta": "022bedcf374f879117d81da175b1144f3b97545a3384bd08a04c06cfc4a07589",
+    "unity/Assets/Official/World/Shared/NativeCameraCurrent.meta": "d38f35ca74111650b4a64b8108a7506a1c6a9dad6c6c81c8257a2f0a83fb11a0"
+  },
+  "replaces": {
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/WorldCameraFollowController.cs": "01fe8d54a3b4cca17e5cced784cc91f769d3ab3f2c24c47ad8701fddefecef87",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/WorldCameraFollowController.cs.meta": "fd0b9484bec6752db45bbf377c299d7e3278367732672a63b81ad900dddb4fbd",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/WorldCameraLookAheadController.cs": "27a1768bd2f6bcb8af351e020622789192a4f1e5dc2bad3a43952dd070630d6e",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/WorldCameraLookAheadController.cs.meta": "e17e8c55d474d38267948094b13fecc7420f56c7e343fdff910ea43ee0ebd32e",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/ICameraControlManager.cs": "e02f854d168205463605e920e90af233251580cdb717a30446241990ce9b9f2c",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/ICameraControlManager.cs.meta": "af3dc648e5bbdf154fffe86ff0c07aa602675105c64ebd0d025b18e8049886f6",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/MapMeCharacterUIBase.cs": null,
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/MapMeCharacterUIBase.cs.meta": null,
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/WorldCameraIniter.cs": null,
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/WorldCameraIniter.cs.meta": null,
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/FollowCameraController.cs": null,
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/FollowCameraController.cs.meta": null,
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/WorldCameraFixedController.cs": null,
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/WorldCameraFixedController.cs.meta": null,
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/WorldCameraInitialControllerType.cs": null,
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/WorldCameraInitialControllerType.cs.meta": null,
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/IWorldCameraInitialControllerBridge.cs": null,
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/IWorldCameraInitialControllerBridge.cs.meta": null,
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/MapCameraManager.cs": null,
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/MapCameraManager.cs.meta": null,
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/MapUICameraBinder.cs": null,
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/MapUICameraBinder.cs.meta": null,
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/AudioListenerFollowZ.cs": null,
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/AudioListenerFollowZ.cs.meta": null,
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/ZSetUtils.cs": null,
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/ZSetUtils.cs.meta": null,
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/WorldCameraMode.cs": null,
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/WorldCameraMode.cs.meta": null,
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/CameraControlManager.cs": null,
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/CameraControlManager.cs.meta": null,
+    "unity/Assets/Game/Runtime/Official/HomeCamera/CameraSceneLayerCuller.cs": "51cc985dd956f26558d0d238c4c2651514d6241275fdbc7cc27e04c030988dac",
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/WorldCameraBindings.cs.meta": null,
+    "unity/Assets/Game/Runtime/Offline/World/NativeCamera/WorldCameraAssets.cs.meta": null,
+    "unity/Assets/Game/Runtime/Offline/World/NativeCamera/OfflineWorldCameraRig.cs.meta": null,
+    "unity/Assets/Game/Runtime/Official/World/NativeCamera/Zjcs.Official.World.NativeCamera.asmdef": "4dfc1b5e8793b83b245d83c96131402d17e628cf0e88ba8d784ffd967afe51a3",
+    "unity/Assets/Official/World/Shared/NativeCameraCurrent/profile.asset": null,
+    "unity/Assets/Official/World/Shared/NativeCameraCurrent/profile.asset.meta": null,
+    "unity/Assets/Official/World/Shared/NativeCameraCurrent/bloom.asset": null,
+    "unity/Assets/Official/World/Shared/NativeCameraCurrent/bloom.asset.meta": null,
+    "unity/Assets/Official/World/Shared/NativeCameraCurrent/settings.asset": null,
+    "unity/Assets/Official/World/Shared/NativeCameraCurrent/settings.asset.meta": null,
+    "unity/Assets/Official/World/Shared/NativeCameraCurrent/WorldCamera.prefab": null,
+    "unity/Assets/Official/World/Shared/NativeCameraCurrent/WorldCamera.prefab.meta": null,
+    "unity/Assets/Game/Resources/WorldCameraAssets.asset": null,
+    "unity/Assets/Game/Resources/WorldCameraAssets.asset.meta": null,
+    "unity/Assets/Official/World/Shared/NativeCameraCurrent.meta": null
+  },
+  "prefab": {
+    "name": "WorldCamera",
+    "originalRoot": "cab-23bef326149fbeb0f636881d59f9eecc:-3314894532597474311",
+    "originalSource": {
+      "bundle": "defaultpackage_assets_prefabs_map_common_entityui.bundle",
+      "bundle_hash": "2ede6a347e9ed89d835a731af424a03d",
+      "path_id": "-3314894532597474311",
+      "origin": "apk_zip",
+      "manifest": "911_156995",
+      "apk_manifest": "895_156822",
+      "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+      "apk_entry": "assets/yoo/DefaultPackage/2ede6a347e9ed89d835a731af424a03d.bundle",
+      "raw_size": 13880,
+      "raw_sha256": "3a15bb65c19129b45f429f8b27fb68973c7f77fa80bc4bd002008228f5ef21bd"
+    },
+    "nativeSource": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/Map/Common/EntityUI/WorldCamera.prefab",
+    "native_sha256": "b73cea1f293990de474d8c7531d870d7a552f1a702a06ac9e1324dfb64fbb794",
+    "mapped_objects": 45,
+    "recovered_components": 24,
+    "unresolved": 0,
+    "pendingBindings": {},
+    "output": "WorldCamera.json",
+    "nativeMeta_sha256": "3b7838834be38fe80af76b28da96c4dda9baf7a8332f9de96509ac2974059ae3",
+    "output_sha256": "538d5735557c3ef2eb724b47d6e153a26d055f801f17a5ca44287a110399179f"
+  },
+  "source_assets": {
+    "profile": {
+      "original": "cab-38be27e86f58151753c8cdc1fc93215b:3114153764899500196",
+      "sha256": "bc4c2f1b5faa40b33b124b5ea9afdb3bc145255f223d94ea9d20995f4ade2534",
+      "provenance": {
+        "bundle": "defaultpackage_share_bf44384c8a57eac724f9698ecf24f03f.bundle",
+        "bundle_hash": "7d86783b2c01ec1ff2d915b31a8be465",
+        "path_id": "3114153764899500196",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/7d86783b2c01ec1ff2d915b31a8be465.bundle",
+        "raw_size": 750,
+        "raw_sha256": "7d51b0bf7e83f89f53f60a04b6fba0dcd97d4088d82c853fb4730a1e45fc152b"
+      },
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": -4690247257066454038
+        },
+        "m_Name": "Global Volume Profile",
+        "components": [
+          {
+            "m_FileID": 0,
+            "m_PathID": 9181479157273178276
+          }
+        ]
+      }
+    },
+    "bloom": {
+      "original": "cab-38be27e86f58151753c8cdc1fc93215b:9181479157273178276",
+      "sha256": "a0896e1bdc7b0c861ba239467f4530cceac7fa270a6022663d8bb52fa55622ac",
+      "provenance": {
+        "bundle": "defaultpackage_share_bf44384c8a57eac724f9698ecf24f03f.bundle",
+        "bundle_hash": "7d86783b2c01ec1ff2d915b31a8be465",
+        "path_id": "9181479157273178276",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/7d86783b2c01ec1ff2d915b31a8be465.bundle",
+        "raw_size": 750,
+        "raw_sha256": "7d51b0bf7e83f89f53f60a04b6fba0dcd97d4088d82c853fb4730a1e45fc152b"
+      },
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": 8237308489571569010
+        },
+        "m_Name": "Bloom",
+        "active": 1,
+        "skipIterations": {
+          "m_OverrideState": 1,
+          "m_Value": 5
+        },
+        "threshold": {
+          "m_OverrideState": 1,
+          "m_Value": 1.2999999523162842
+        },
+        "intensity": {
+          "m_OverrideState": 1,
+          "m_Value": 1.0
+        },
+        "scatter": {
+          "m_OverrideState": 0,
+          "m_Value": 0.699999988079071
+        },
+        "clamp": {
+          "m_OverrideState": 0,
+          "m_Value": 10.0
+        },
+        "tint": {
+          "m_OverrideState": 0,
+          "m_Value": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          }
+        },
+        "highQualityFiltering": {
+          "m_OverrideState": 0,
+          "m_Value": 0
+        },
+        "downscale": {
+          "m_OverrideState": 0,
+          "m_Value": 0
+        },
+        "maxIterations": {
+          "m_OverrideState": 1,
+          "m_Value": 5
+        },
+        "dirtTexture": {
+          "m_OverrideState": 0,
+          "m_Value": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "dimension": 1
+        },
+        "dirtIntensity": {
+          "m_OverrideState": 0,
+          "m_Value": 0.0
+        }
+      }
+    },
+    "settings": {
+      "original": "cab-04666b317f35155c1b56962892a1004e:7111545618142754997",
+      "sha256": "e23d6d364b82e6e4cb9adb01cd0ea7397349fe68369c0b6b9ae4c3f9bbf3dddf",
+      "provenance": {
+        "bundle": "defaultpackage_assets_scriptableconfig_modules_camera.bundle",
+        "bundle_hash": "9977e7d963ba3df24fba0afe51c2a2a5",
+        "path_id": "7111545618142754997",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/9977e7d963ba3df24fba0afe51c2a2a5.bundle",
+        "raw_size": 613,
+        "raw_sha256": "d1c9120f982dc703256c3d782b3b2bfa3cfe69bd90c50447b87a2a09e38b94b2"
+      },
+      "fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": 8817135041382869419
+        },
+        "m_Name": "CameraControlSettings",
+        "StorySettings": {
+          "StorySoftViewSizeMax": 30.0,
+          "StoryZoomViewSizeMax": 30.0
+        },
+        "DanceSettings": {
+          "DanceSoftViewSizeMax": 10.0,
+          "DanceZoomViewSizeMax": 10.0
+        },
+        "WorldCameraControlSetting": {
+          "BaseSetting": {
+            "DefaultFollowDamping": {
+              "x": 0.20000000298023224,
+              "y": 0.20000000298023224
+            },
+            "ZoomFactor": 1.0,
+            "EditorZoomFactor": 0.5,
+            "ViewCloseLimitFactor": 2.0,
+            "ViewLeaveLimitFactor": 1.0,
+            "ViewZoomCloseLimitFactor": 3.0,
+            "ViewZoomLeaveLimitFactor": 0.699999988079071,
+            "GmViewCloseLimitFactor": 10.0,
+            "GmViewLeaveLimitFactor": 0.10000000149011612,
+            "ViewOverCloseLimitResetSpeed": 1.0,
+            "ViewOverLeaveLimitResetSpeed": 2.0,
+            "DefaultGridViewSize": 7.0
+          },
+          "ComplexSetting": {
+            "FollowDamping": {
+              "x": 0.20000000298023224,
+              "y": 0.20000000298023224
+            },
+            "ViewMoveRangePadding": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "ElasticitySpace": {
+              "x": 2.0,
+              "y": 2.0
+            },
+            "ViewSafeAreaPaddingY": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "AllowViewMissTarget": 0,
+            "ViewChaseSpeed": {
+              "x": 2.0,
+              "y": 2.0
+            }
+          },
+          "LookAheadSettings": {
+            "Distance": 1.5
+          }
+        },
+        "HomeCameraControlSetting": {
+          "BaseSetting": {
+            "DefaultFollowDamping": {
+              "x": 0.20000000298023224,
+              "y": 0.20000000298023224
+            },
+            "ZoomFactor": 0.0,
+            "EditorZoomFactor": 0.5,
+            "ViewCloseLimitFactor": 5.0,
+            "ViewLeaveLimitFactor": 0.10000000149011612,
+            "ViewZoomCloseLimitFactor": 3.0,
+            "ViewZoomLeaveLimitFactor": 0.699999988079071,
+            "GmViewCloseLimitFactor": 10.0,
+            "GmViewLeaveLimitFactor": 0.10000000149011612,
+            "ViewOverCloseLimitResetSpeed": 1.0,
+            "ViewOverLeaveLimitResetSpeed": 2.0
+          }
+        },
+        "GameCameraControlSetting": {
+          "BaseSetting": {
+            "DefaultFollowDamping": {
+              "x": 0.20000000298023224,
+              "y": 0.20000000298023224
+            },
+            "ZoomFactor": 1.0,
+            "EditorZoomFactor": 0.5,
+            "ViewCloseLimitFactor": 0.699999988079071,
+            "ViewLeaveLimitFactor": 2.0,
+            "ViewZoomCloseLimitFactor": 2.0,
+            "ViewZoomLeaveLimitFactor": 0.699999988079071,
+            "GmViewCloseLimitFactor": 10.0,
+            "GmViewLeaveLimitFactor": 0.10000000149011612,
+            "ViewOverCloseLimitResetSpeed": 0.0,
+            "ViewOverLeaveLimitResetSpeed": 0.0
+          }
+        }
+      }
+    }
+  },
+  "source_scripts": [
+    {
+      "nativeFileID": 114044625135789424,
+      "original": "cab-23bef326149fbeb0f636881d59f9eecc:-5268036092241601543",
+      "namespace": "",
+      "type": "StoryNodeRegister",
+      "assembly": "Assembly-CSharp",
+      "scriptFileID": 1943691264
+    },
+    {
+      "nativeFileID": 114372920208702427,
+      "original": "cab-23bef326149fbeb0f636881d59f9eecc:-2942457879143146503",
+      "namespace": "",
+      "type": "MapCameraManager",
+      "assembly": "Assembly-CSharp",
+      "scriptFileID": 373713129
+    },
+    {
+      "nativeFileID": 114025901758691103,
+      "original": "cab-23bef326149fbeb0f636881d59f9eecc:5755081812735138809",
+      "namespace": "",
+      "type": "OrthographicCameraResolutionAdaptor",
+      "assembly": "Assembly-CSharp",
+      "scriptFileID": -1743536352
+    },
+    {
+      "nativeFileID": 114985305603660343,
+      "original": "cab-23bef326149fbeb0f636881d59f9eecc:-2656529219108103175",
+      "namespace": "",
+      "type": "CameraControlBrain",
+      "assembly": "Assembly-CSharp",
+      "scriptFileID": -1531903098
+    },
+    {
+      "nativeFileID": 114705390221481576,
+      "original": "cab-23bef326149fbeb0f636881d59f9eecc:-4787283593541870599",
+      "namespace": "",
+      "type": "WorldCameraIniter",
+      "assembly": "Assembly-CSharp",
+      "scriptFileID": -657588422
+    },
+    {
+      "nativeFileID": 114336590748365959,
+      "original": "cab-23bef326149fbeb0f636881d59f9eecc:5197439703030602745",
+      "namespace": "Cinemachine",
+      "type": "CinemachineVirtualCamera",
+      "assembly": "Cinemachine",
+      "scriptFileID": -1223560802
+    },
+    {
+      "nativeFileID": 114256069497284392,
+      "original": "cab-23bef326149fbeb0f636881d59f9eecc:-4980527081452364807",
+      "namespace": "Cinemachine",
+      "type": "CinemachineImpulseListener",
+      "assembly": "Cinemachine",
+      "scriptFileID": 657651115
+    },
+    {
+      "nativeFileID": 114161607090078389,
+      "original": "cab-23bef326149fbeb0f636881d59f9eecc:7502090647325416441",
+      "namespace": "",
+      "type": "IgnoreUIDragController",
+      "assembly": "Assembly-CSharp",
+      "scriptFileID": 2144299635
+    },
+    {
+      "nativeFileID": 114470112387431263,
+      "original": "cab-23bef326149fbeb0f636881d59f9eecc:574227888788315129",
+      "namespace": "Cinemachine",
+      "type": "CinemachinePipeline",
+      "assembly": "Cinemachine",
+      "scriptFileID": 246809616
+    },
+    {
+      "nativeFileID": 114313026266067498,
+      "original": "cab-23bef326149fbeb0f636881d59f9eecc:8672920488617548793",
+      "namespace": "Cinemachine",
+      "type": "CinemachineTransposer",
+      "assembly": "Cinemachine",
+      "scriptFileID": -1777913960
+    },
+    {
+      "nativeFileID": 114632457200066912,
+      "original": "cab-23bef326149fbeb0f636881d59f9eecc:319015902165638137",
+      "namespace": "Cinemachine",
+      "type": "CinemachineVirtualCamera",
+      "assembly": "Cinemachine",
+      "scriptFileID": -1223560802
+    },
+    {
+      "nativeFileID": 114634108722742392,
+      "original": "cab-23bef326149fbeb0f636881d59f9eecc:7243801306970430457",
+      "namespace": "",
+      "type": "FollowCameraController",
+      "assembly": "Assembly-CSharp",
+      "scriptFileID": 383658165
+    },
+    {
+      "nativeFileID": 114302127217294661,
+      "original": "cab-23bef326149fbeb0f636881d59f9eecc:7844319888436665337",
+      "namespace": "",
+      "type": "OrthographicCameraResolutionAdaptor",
+      "assembly": "Assembly-CSharp",
+      "scriptFileID": -1743536352
+    },
+    {
+      "nativeFileID": 114642988549198181,
+      "original": "cab-23bef326149fbeb0f636881d59f9eecc:-5747129489991558151",
+      "namespace": "Cinemachine",
+      "type": "CinemachinePipeline",
+      "assembly": "Cinemachine",
+      "scriptFileID": 246809616
+    },
+    {
+      "nativeFileID": 114946936116752871,
+      "original": "cab-23bef326149fbeb0f636881d59f9eecc:-954328074522289159",
+      "namespace": "Cinemachine",
+      "type": "CinemachineTransposer",
+      "assembly": "Cinemachine",
+      "scriptFileID": -1777913960
+    },
+    {
+      "nativeFileID": 114875609422105747,
+      "original": "cab-23bef326149fbeb0f636881d59f9eecc:4999538454291258361",
+      "namespace": "UnityEngine.Rendering.Universal",
+      "type": "UniversalAdditionalCameraData",
+      "assembly": "Unity.RenderPipelines.Universal.Runtime",
+      "scriptFileID": 938447500
+    },
+    {
+      "nativeFileID": 114371939378208658,
+      "original": "cab-23bef326149fbeb0f636881d59f9eecc:4972782642182659065",
+      "namespace": "Cinemachine",
+      "type": "CinemachineBrain",
+      "assembly": "Cinemachine",
+      "scriptFileID": 996775984
+    },
+    {
+      "nativeFileID": 114694121525821480,
+      "original": "cab-23bef326149fbeb0f636881d59f9eecc:-8726154548701324295",
+      "namespace": "",
+      "type": "CameraSceneLayerCuller",
+      "assembly": "Assembly-CSharp",
+      "scriptFileID": 2024679875
+    },
+    {
+      "nativeFileID": 114320256170494724,
+      "original": "cab-23bef326149fbeb0f636881d59f9eecc:-17399636623451143",
+      "namespace": "",
+      "type": "CameraPerformanceSetter",
+      "assembly": "Launch",
+      "scriptFileID": 562647419
+    },
+    {
+      "nativeFileID": 114733206282342372,
+      "original": "cab-23bef326149fbeb0f636881d59f9eecc:5554407429199338489",
+      "namespace": "",
+      "type": "AkGameObj",
+      "assembly": "AK.Wwise.Unity.MonoBehaviour",
+      "scriptFileID": -130519023
+    },
+    {
+      "nativeFileID": 114217368724061974,
+      "original": "cab-23bef326149fbeb0f636881d59f9eecc:601906578700082169",
+      "namespace": "",
+      "type": "AkAudioListener",
+      "assembly": "AK.Wwise.Unity.MonoBehaviour",
+      "scriptFileID": 1872259402
+    },
+    {
+      "nativeFileID": 114089843903986396,
+      "original": "cab-23bef326149fbeb0f636881d59f9eecc:1792939747536903161",
+      "namespace": "",
+      "type": "AudioListenerFollowZ",
+      "assembly": "Assembly-CSharp",
+      "scriptFileID": 2121346487
+    },
+    {
+      "nativeFileID": 114808113985169905,
+      "original": "cab-23bef326149fbeb0f636881d59f9eecc:-1347907591430235143",
+      "namespace": "UnityEngine.Rendering",
+      "type": "Volume",
+      "assembly": "Unity.RenderPipelines.Core.Runtime",
+      "scriptFileID": 1520420858
+    },
+    {
+      "nativeFileID": 114060945828524476,
+      "original": "cab-23bef326149fbeb0f636881d59f9eecc:4378599505642560505",
+      "namespace": "",
+      "type": "BloomIntensityVolumeRefreshTrigger",
+      "assembly": "Launch",
+      "scriptFileID": -1437131161
+    }
+  ],
+  "root_file_id": 1709254077376921,
+  "unresolved": {},
+  "external": {
+    "cab-38be27e86f58151753c8cdc1fc93215b:3114153764899500196": {
+      "fileID": 11400000,
+      "guid": "8aa95991149284e49917cc94d904fcca",
+      "type": 2
+    }
+  },
+  "scope": "Complete original shared WorldCamera hierarchy, current controller changes, settings and bloom. Runtime scene/player/input bindings and complete island playthrough remain required."
+}

@@ -27,7 +27,6 @@ public class CameraSceneLayerCuller : MonoBehaviour
 		{
 			if (mHasDispose)
 			{
-
 				Debug.LogError("CameraSceneLayerCuller");
 			}
 			else
@@ -39,7 +38,6 @@ public class CameraSceneLayerCuller : MonoBehaviour
 		{
 			if (mHasDispose)
 			{
-
 				Debug.LogError("CameraSceneLayerCuller");
 			}
 			else
@@ -58,7 +56,7 @@ public class CameraSceneLayerCuller : MonoBehaviour
 	private LayerMask mFullScreenUICullingMask;
 	public ICameraWindowEvents WindowEvents { get; set; }
 	public ICameraSceneEvents SceneEvents { get; set; }
-	private int mFullScreenWindowsCounter;
+	private bool mIsCulling;
 	private LayerMask mCacheCameraLayer;
 	private CameraAttrForwarder mCameraAttrForward;
 	private bool mIsActive;
@@ -67,7 +65,6 @@ public class CameraSceneLayerCuller : MonoBehaviour
 	{
 		if (mCameraAttrForward != null)
 		{
-
 			Debug.LogError("CameraSceneLayerCuller");
 			return null;
 		}
@@ -93,19 +90,18 @@ public class CameraSceneLayerCuller : MonoBehaviour
 	}
 	private void Start()
 	{
-		WindowEvents.OnWindowOpened += new Action<GameObject>(OnWindowsPopup);
-		WindowEvents.OnWindowClosing += new Action<GameObject>(OnWindowsClosing);
+		WindowEvents.OnWindowOpened += new Action<GameObject>(OnWindowsChanged);
+		WindowEvents.OnWindowClosing += new Action<GameObject>(OnWindowsChanged);
+		WindowEvents.OnWindowFullScreenDisplayChanged += new Action<GameObject>(OnWindowsChanged);
 		SceneEvents.OnPreLoadScene += new Action<CameraSceneData>(OnScenceLoad);
-		mFullScreenWindowsCounter = 0;
+		mIsCulling = false;
 
 		if (!((Component)mCamera).CompareTag("MainCamera"))
 		{
-
 			Debug.LogWarning("CameraSceneLayerCuller");
 		}
 		if ((Object)(object)mCamera != (Object)null && mCamera.cullingMask == 0)
 		{
-
 			Debug.LogError("CameraSceneLayerCuller");
 		}
 	}
@@ -113,8 +109,9 @@ public class CameraSceneLayerCuller : MonoBehaviour
 	{
 		if (WindowEvents != null)
 		{
-			WindowEvents.OnWindowOpened -= new Action<GameObject>(OnWindowsPopup);
-			WindowEvents.OnWindowClosing -= new Action<GameObject>(OnWindowsClosing);
+			WindowEvents.OnWindowOpened -= new Action<GameObject>(OnWindowsChanged);
+			WindowEvents.OnWindowClosing -= new Action<GameObject>(OnWindowsChanged);
+			WindowEvents.OnWindowFullScreenDisplayChanged -= new Action<GameObject>(OnWindowsChanged);
 		}
 		if (SceneEvents != null)
 		{
@@ -127,32 +124,31 @@ public class CameraSceneLayerCuller : MonoBehaviour
 	}
 	private void OnDisable()
 	{
-		if (mFullScreenWindowsCounter > 0)
+		if (mIsCulling)
 		{
 			ResumeCamera();
-			mFullScreenWindowsCounter = 0;
+			mIsCulling = false;
 		}
 		mIsActive = false;
 	}
-	private void OnWindowsPopup(GameObject go)
+	private void OnWindowsChanged(GameObject go)
 	{
-		ICameraPopup popupWindow = default;
-		if (mIsActive && WindowEvents.TryGetPopup(go, out popupWindow) && popupWindow.FullScreenDisplay && go.activeInHierarchy)
+		if (mIsActive)
 		{
-			if (mFullScreenWindowsCounter == 0)
+			Refresh();
+		}
+	}
+	private void Refresh()
+	{
+		bool flag = WindowEvents.HasShownFullScreenWindow();
+		if (flag != mIsCulling)
+		{
+			mIsCulling = flag;
+			if (flag)
 			{
 				PauseCamera();
 			}
-			mFullScreenWindowsCounter++;
-		}
-	}
-	private void OnWindowsClosing(GameObject go)
-	{
-		ICameraPopup popupWindow = default;
-		if (mFullScreenWindowsCounter != 0 && mIsActive && WindowEvents.TryGetPopup(go, out popupWindow) && popupWindow.FullScreenDisplay)
-		{
-			mFullScreenWindowsCounter--;
-			if (mFullScreenWindowsCounter == 0)
+			else
 			{
 				ResumeCamera();
 			}
@@ -163,7 +159,6 @@ public class CameraSceneLayerCuller : MonoBehaviour
 		mCacheCameraLayer = mCamera.cullingMask;
 		if (mCamera.cullingMask == 0 && mCameraAttrForward != null)
 		{
-
 			Debug.LogError("CameraSceneLayerCuller");
 		}
 		if (mCameraAttrForward != null)
@@ -198,10 +193,10 @@ public class CameraSceneLayerCuller : MonoBehaviour
 	}
 	private void OnScenceLoad(CameraSceneData sceneData)
 	{
-		if (sceneData.SceneType == SceneType.Fight && mFullScreenWindowsCounter > 0)
+		if (sceneData.SceneType == SceneType.Fight && mIsCulling)
 		{
 			ResumeCamera();
-			mFullScreenWindowsCounter = 0;
+			mIsCulling = false;
 		}
 	}
 }
