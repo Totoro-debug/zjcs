@@ -10,6 +10,8 @@
 
 既有挂机提示的分档阈值、升级经验提示比例、引导聚焦时长及记录设施映射按[当前提示配置来源](../../../assets/reference/current-home-hangup-configuration-source-manifest.json)维护；保留原条目范围、数据格式、资源路径与 GUID，不额外转换未使用的设施配置。
 
+产出加成的已有配置行及挂机增量、容量类型映射按[当前加成配置来源](../../../assets/reference/current-home-output-addition-rules-source-manifest.json)维护，保留原有字段、条目顺序及数据格式，不随配置同步扩展未使用条目。
+
 ## 当前完成详情
 
 - 已接入收益选择、产量与容量公式、普通领取、免费与道具快速挂机、加成读取和领取回执。加速请求可保存并在中断后恢复处理。
