@@ -100,6 +100,8 @@
 
 附加状态目录按[当前附加状态来源](../../assets/reference/battle-animation/current-additional-status-assets-source-manifest.json)使用完整原生 EC 视图及托管引用，保留原生空播放槽；注册、堆叠、禁用、释放及存档恢复共用正式状态模块。
 
+暗影状态按[当前暗影状态来源](../../assets/reference/battle-animation/current-dark-status-assets-source-manifest.json)绑定完整原生 EC 视图及已有特效图，计数、禁用恢复、骨骼附着与存档恢复共用正式状态播放器；保留既有资源范围、路径及 GUID。
+
 既有伙伴血条按[当前血条来源](../../assets/reference/battle-animation/current-partner-native-hp-bars-source-manifest.json)维护完整原生子树、阵营效果和父级锁定关系，保留目录中的伙伴范围。
 
 全局音乐节点和所有已选场景共用的默认监听节点按[当前监听来源](../../assets/reference/battle-animation/current-listener-nodes-source-manifest.json)绑定；保留独立／默认监听设置、相机局部位置和原有挂载关系，监听目录同步当前来源版本。
