@@ -1,0 +1,25 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/StoryEntityPlayRemovePlayableHandler.cs": "db72a257bfd4ab65413a6ce89cb952dbef1b52c818cd2555be570518bc5485b0",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    "scripts/prepare_current_story_npc_removal.py": "681b682aae68309b2dbcb58786686f6b3085dded7845146b5e81675d090c294f"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/StoryNpcRequests/StoryEntityPlayRemovePlayableHandler.cs": "f36d9f7d89c318c8bab994c46c28f58d1a9b0c04c35e0f1fd80c0d12c01f30dc",
+    "unity/Assets/Game/Runtime/Official/StoryNpcRequests/StoryEntityPlayRemovePlayableHandler.cs.meta": "66ddaa68aa9210df1882ec929df6721119b0f58e51c2e2f58c79611484c1d7ed",
+    "unity/Assets/Game/Runtime/Official/StoryNpcRequests/IStoryNpcMapRoot.cs": "3580a03fcd9b2cbdffc51d76532c0061b154b3536e127de942e97390bfda8d1a",
+    "unity/Assets/Game/Runtime/Official/StoryNpcRequests/IStoryNpcMapRoot.cs.meta": "40814f6fdb00769a4a4e77912467114a27c02b0d8d8153783595a27397cf2b6d",
+    "unity/Assets/Game/Runtime/Official/StoryNpcRequests/Zjcs.Official.StoryNpcRequests.asmdef": "612127191011f8876964aa626bef8c32d39c12759a4fe8beba5eead98b7caf2b",
+    "unity/Assets/Game/Runtime/Official/StoryNpcRequests/Zjcs.Official.StoryNpcRequests.asmdef.meta": "bcdc1c22ad91a7f2e02bd8fe294a448cad1acb77ce17d23c643262fc03005833",
+    "unity/Assets/Game/Runtime/Official/StoryNpcRequests.meta": "b3d76ddb7bb4996be5e0ca15fc20b42fbfbcee4a9529a4c204b623631d1cbe2f"
+  },
+  "adaptations": [
+    "Explicit map container and original playable service injection",
+    "Existing original MyEntity/container/playable ports and unambiguous UniTask awaiter names",
+    "Remove only the diagnostic block after entity removal"
+  ],
+  "scope": "Original skip, parallel playback wait, timeout and source-container removal body. Formal island NPC/container/view and full graph integration remain required."
+}

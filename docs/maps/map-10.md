@@ -26,6 +26,8 @@
 
 人物视图复用正式地图的挂载模块，其模型偏移、缩放和原生排序按[当前人物挂载来源](../../assets/reference/official-map/current-opening-island-player-view-source-manifest.json)与当前 3001 预制体核对；其他外观与视图组件继续维护各自来源。
 
+NPC 登场、退场演出按[当前原生演出来源](../../assets/reference/official-map/current-island-npc-playables-source-manifest.json)读取官方注册表，保留对应预制体、粒子、材质和声音事件，复用经当前代码核对的公共演出类。退场按[当前删除处理器来源](../../assets/reference/official-map/current-story-npc-removal-source-manifest.json)并行等待各实体的演出停止，保留超时及跳过时直接删除的分支。原始 NPC 视图、容器与正式剧情调度的完整接入仍待完成。
+
 ## 自定义实现
 
 公共状态及单机规则见[世界地图](world-map.md)。缺少可移植官方 shader 时按原纹理与材质参数恢复 Windows 表现，须实际核验，不将近似效果视为官方完全还原。
