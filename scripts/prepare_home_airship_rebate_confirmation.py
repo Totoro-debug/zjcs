@@ -21,12 +21,14 @@ RECEIPT = ROOT/'assets/reference/home-airship-rebate-confirmation-source-manifes
 
 
 class RebateConfirmationResources(controls.ControlResources):
+    output_folder = 'native-rebate-confirmation'
     def register_scripts(self):
         super().register_scripts()
         for name, path in {
             'PayRebateConfirmTakeDialog': 'PayRebateUI/PayRebateConfirmTakeDialog.cs',
             'UGUIJszx.VerticalLayoutGroupJSZX': 'WorldUI/VerticalLayoutGroupJSZX.cs',
             'ButtonSound': 'WorldUI/WorldButtonSound.cs',
+            'PopupWindowSound': 'WorldUI/WorldPopupWindowSound.cs',
         }.items():
             register_script(self, name, ROOT/'unity/Assets/Game/Runtime/Official'/path)
 
@@ -38,23 +40,28 @@ class RebateConfirmationResources(controls.ControlResources):
         # The exported field is still an AK.Wwise.Event structure. The native
         # desktop button component takes the decoded original AudioClip.
         for row in data['scripts']:
-            if row['type'] != 'ButtonSound':
+            sound_fields = {'ButtonSound': ('ClickEvent',),
+                            'PopupWindowSound': ('ShowSound', 'HideSound')}.get(row['type'])
+            if sound_fields is None:
                 continue
             original = self.original(row['original'])
-            docs[str(row['nativeFileID'])]['MonoBehaviour']['ClickEvent'] = self.sound(
-                self.recovery.fields(original)['ClickEvent'], original)
+            for field in sound_fields:
+                docs[str(row['nativeFileID'])]['MonoBehaviour'][field] = self.sound(
+                    self.recovery.fields(original)[field], original)
         keys = {docs[str(row['nativeFileID'])]['MonoBehaviour']['myKey']
                 for row in data['scripts'] if row['type'] == 'MultiLanguageText'} - {'', None, '{0}'}
         texts, inputs = language(keys, self.recovery.apk.source)
         if keys != texts.keys():
             raise ValueError('Recover the original rebate confirmation text: '+str(keys-texts.keys()))
         self.language_texts, self.language_inputs = texts, inputs
-        folder = self.work/'native-rebate-confirmation'
+        folder = self.work/self.output_folder
         (folder/'language.json').write_text(json.dumps(texts, ensure_ascii=False, indent=2)+'\n', 'utf8', newline='\n')
         (folder/'language-source.json').write_text(json.dumps(inputs, ensure_ascii=False, indent=2)+'\n', 'utf8', newline='\n')
 
 
-def stage(work):
+def stage(work, *, name='PayRebateConfirmTakeDialog', folder_name='native-rebate-confirmation',
+          resources=RebateConfirmationResources, text_asset='pay-rebate-confirmation-texts.json',
+          native_adaptations=None):
     work = controls.work_directory(work)
     source = OfficialSource()
     cache = source.prepared_path/'native-conversion'
@@ -75,8 +82,8 @@ def stage(work):
     font_proof = json.loads((ROOT/'assets/reference/dungeon-ui/current-leave-source-manifest.json').read_bytes())
     row, = [row for row in font_proof['installed_outputs'] if row['path'].endswith('/Confirmation/LanguageFont.asset')]
     font = (ROOT/row['path']).read_bytes()
-    args = dict(names=('PayRebateConfirmTakeDialog',), folder_name='native-rebate-confirmation',
-                resources=RebateConfirmationResources, recovered_folder='native-rebate-windows',
+    args = dict(names=(name,), folder_name=folder_name,
+                resources=resources, recovered_folder='native-rebate-windows',
                 resource_folder='HomeAirship/Rebate', dependency_root='unity/Assets/Official/Home/Airship/Rebate')
     if hashlib.sha256(font).hexdigest() != row['sha256']:
         if 'font_source_bytes' not in inspect.signature(controls.stage).parameters:
@@ -85,14 +92,14 @@ def stage(work):
         digest = row['sha256']
         args['font_source_bytes'] = (git_dir/'lfs/objects'/digest[:2]/digest[2:4]/digest).read_bytes()
     controls.stage(work, **args)
-    folder = work/'native-rebate-confirmation'
+    folder = work/folder_name
     path = folder/'source-manifest.json'
     proof = json.loads(path.read_bytes())
     proof['confirmation_source'] = source.verify_code_files([
-        source.prepared_path/'official-code/client-source/PayRebateConfirmTakeDialog.cs'])
+        source.prepared_path/'official-code/client-source'/(name+'.cs')])
     proof['language'] = json.loads((folder/'language-source.json').read_bytes())
     proof['language_texts_sha256'] = hashlib.sha256((folder/'language.json').read_bytes()).hexdigest()
-    relative = 'unity/Assets/Game/Resources/HomeAirship/Rebate/pay-rebate-confirmation-texts.json'
+    relative = 'unity/Assets/Game/Resources/HomeAirship/Rebate/'+text_asset
     payloads = {relative: (folder/'language.json').read_bytes(), relative+'.meta': (
         'fileFormatVersion: 2\nguid: '+uuid.uuid5(uuid.NAMESPACE_URL, 'zjcs:'+relative).hex+
         '\nTextScriptImporter:\n  externalObjects: {}\n').encode()}
@@ -101,13 +108,13 @@ def stage(work):
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(raw)
         proof['outputs'].append(dict(path=asset_path, previous=None, staged=identity(target)))
-    proof['native_adaptations'].append(dict(
+    defaults = [dict(
         operation='Bind real local destination and player names and the durable incremental rebate transaction through IPayRebateConfirmServices; cancel the native scaled countdown on close and reject early/reentrant clicks.',
-        retained='Original three-second value, compact number arguments, player-loop phase, state-switcher branches and successful close-before-data-refresh order. Local completion is deferred past button event dispatch, matching the original asynchronous RPC boundary so native click feedback runs before destruction.'))
-    proof['native_adaptations'].append(dict(
+        retained='Original three-second value, compact number arguments, player-loop phase, state-switcher branches and successful close-before-data-refresh order. Local completion is deferred past button event dispatch, matching the original asynchronous RPC boundary so native click feedback runs before destruction.'), dict(
         operation='The confirmation host replaces the account-once warning with the user-confirmed cumulative difference rule and labels the actual local save destination. Original source strings remain preserved.',
-        retained='Original native text nodes, styles, layouts and all other original strings.'))
-    proof['scope'] = 'Original confirmation subtree staged only; installation and complete building interaction require separate native runtime verification.'
+        retained='Original native text nodes, styles, layouts and all other original strings.')]
+    proof['native_adaptations'].extend(defaults if native_adaptations is None else native_adaptations)
+    proof['scope'] = 'Original '+name+' subtree staged only; installation and complete building interaction require separate native runtime verification.'
     path.write_text(json.dumps(proof, ensure_ascii=False, indent=2)+'\n', 'utf8', newline='\n')
 
 
@@ -168,14 +175,14 @@ def verify():
     print('NATIVE_REBATE_CONFIRMATION_SOURCE_VERIFIED', flush=True)
 
 
-def transfer(work, project):
+def transfer(work, project, *, folder_name='native-rebate-confirmation'):
     work = controls.work_directory(work)
     project = project.resolve()
     if project != work/'source/unity' or not (work/'committed-source-snapshot.json').is_file():
         raise ValueError('Use this workspace\'s complete independent source project')
     if not (project/'ProjectSettings/ProjectVersion.txt').is_file():
         raise ValueError('The independent Unity source project is incomplete')
-    folder = work/'native-rebate-confirmation'
+    folder = work/folder_name
     proof = json.loads((folder/'source-manifest.json').read_bytes())
     source = OfficialSource()
     if proof['manifest'] != source.version or proof['apk_sha256'] != source.apk_sha256:
@@ -210,7 +217,7 @@ def transfer(work, project):
                 raise ValueError('The staged native confirmation changed: '+row['path'])
             selected[Path(row['path']).relative_to(relative).as_posix()] = row['staged']['sha256']
         installed = install_staged_assets(work, folder/'staged'/relative, selected,
-            project/Path(relative).relative_to('unity'), 'home-airship-rebate-confirmation',
+            project/Path(relative).relative_to('unity'), 'home-airship-'+folder_name.removeprefix('native-'),
             previous_outputs=previous_outputs)
         for path, digest in installed.items():
             actual = ROOT/path
@@ -229,14 +236,14 @@ def transfer(work, project):
     print('NATIVE_REBATE_CONFIRMATION_TRANSFERRED:', len(transferred), 'new files;', len(reused), 'reused files', flush=True)
 
 
-def install(work):
+def install(work, *, folder_name='native-rebate-confirmation', result_name='rebate-native-result.json'):
     work = controls.work_directory(work)
-    folder = work/'native-rebate-confirmation'
+    folder = work/folder_name
     proof = json.loads((folder/'source-manifest.json').read_bytes())
     source = OfficialSource()
     if proof['manifest'] != source.version or proof['apk_sha256'] != source.apk_sha256:
         raise ValueError('Install the selected original confirmation')
-    runtime = json.loads((work/'rebate-native-result.json').read_bytes())
+    runtime = json.loads((work/result_name).read_bytes())
     if not runtime['passed']:
         raise ValueError('Complete original native runtime verification before installation')
     outputs = {}
@@ -249,7 +256,7 @@ def install(work):
                 raise ValueError('Staged confirmation changed: '+row['path'])
             selected[Path(row['path']).relative_to(relative).as_posix()] = row['staged']['sha256']
         outputs.update(install_staged_assets(work, folder/'staged'/relative, selected,
-            ROOT/relative, 'home-airship-rebate-confirmation'))
+            ROOT/relative, 'home-airship-'+folder_name.removeprefix('native-')))
     (folder/'installed-outputs.json').write_text(json.dumps(outputs, indent=2)+'\n', 'utf8', newline='\n')
     print('NATIVE_REBATE_CONFIRMATION_INSTALLED:', len(outputs), 'installed/reused payloads', flush=True)
 

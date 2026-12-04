@@ -10,7 +10,8 @@ from prepare_home_currency_windows_validation import stage_fixture
 from validation_workspace import validation_directory
 
 
-def stage(work, project):
+def stage(work, project, *, fixture_name='rebate_confirmation_native_validation.cs',
+          language_folder='native-rebate-confirmation', inputs_name='rebate-native-fixture-inputs.json'):
     work, project = work.resolve(), project.resolve()
     if not work.is_relative_to(validation_directory().resolve()) or project != work/'source/unity':
         raise ValueError('Use the owned complete independent source project')
@@ -20,18 +21,36 @@ def stage(work, project):
                     work/'home-currency-windows-native-source-manifest.json')
     stage_fixture(work, project)
     folder = project/'Assets/HomeCurrencyWindowsNativeValidation'
-    source = ROOT/'scripts/fixtures/rebate_confirmation_native_validation.cs'
+    for old_name in ('rebate_confirmation_native_validation.cs', 'rebate_formula_native_validation.cs'):
+        old = folder/old_name
+        if old_name == fixture_name or not old.is_file(): continue
+        known = {hashlib.sha256((ROOT/'scripts/fixtures'/old_name).read_bytes()).hexdigest()}
+        for receipt_name in ('rebate-native-fixture-inputs.json', 'rebate-formula-fixture-inputs.json'):
+            receipt = work/receipt_name
+            if receipt.is_file():
+                prior = json.loads(receipt.read_bytes())['inputs'].get('scripts/fixtures/'+old_name)
+                if prior: known.add(prior)
+        if hashlib.sha256(old.read_bytes()).hexdigest() not in known:
+            raise ValueError('Preserve an unexpected validation partial: '+str(old))
+        old.unlink()
+        Path(str(old)+'.meta').unlink(missing_ok=True)
+    source = ROOT/'scripts/fixtures'/fixture_name
     shutil.copyfile(source, folder/source.name)
-    language = work/'native-rebate-confirmation/language.json'
+    language = work/language_folder/'language.json'
     shutil.copyfile(language, folder/'rebate-language.json')
     definition = folder/'HomeCurrencyWindowsNativeValidation.asmdef'
     asm = json.loads(definition.read_bytes())
     asm['references'] += ['Zjcs.Official.PayRebateUI', 'Zjcs.Presentation.Commerce', 'Zjcs.Offline.Commerce']
     definition.write_text(json.dumps(asm, indent=2)+'\n', 'utf8', newline='\n')
     inputs = {}
-    controller = ROOT/'unity/Assets/Game/Runtime/Official/PayRebateUI/PayRebateConfirmTakeDialog.cs'
-    shutil.copyfile(controller, project/controller.relative_to(ROOT/'unity'))
-    inputs[controller.relative_to(ROOT).as_posix()] = hashlib.sha256(controller.read_bytes()).hexdigest()
+    official = ROOT/'unity/Assets/Game/Runtime/Official/PayRebateUI'
+    for controller in official.iterdir():
+        if not controller.is_file(): continue
+        shutil.copyfile(controller, project/controller.relative_to(ROOT/'unity'))
+        inputs[controller.relative_to(ROOT).as_posix()] = hashlib.sha256(controller.read_bytes()).hexdigest()
+    rules = ROOT/'unity/Assets/Game/Runtime/Offline/Commerce/OfflineCashRebateRules.cs'
+    shutil.copyfile(rules, project/rules.relative_to(ROOT/'unity'))
+    inputs[rules.relative_to(ROOT).as_posix()] = hashlib.sha256(rules.read_bytes()).hexdigest()
     for name in ('CommerceFeatureRuntime.cs', 'CommercePayRebateConfirmationServices.cs',
                  'CommercePayRebateConfirmationServices.cs.meta', 'Zjcs.Presentation.Commerce.asmdef'):
         original = ROOT/'unity/Assets/Game/Runtime/Presentation/Commerce'/name
@@ -40,7 +59,7 @@ def stage(work, project):
         inputs[original.relative_to(ROOT).as_posix()] = hashlib.sha256(original.read_bytes()).hexdigest()
     for original in (source, Path(__file__), ROOT/'scripts/fixtures/home_currency_windows_native_validation.cs'):
         inputs[original.relative_to(ROOT).as_posix()] = hashlib.sha256(original.read_bytes()).hexdigest()
-    (work/'rebate-native-fixture-inputs.json').write_text(json.dumps(dict(inputs=inputs,
+    (work/inputs_name).write_text(json.dumps(dict(inputs=inputs,
         scope='Actual original confirmation in the complete independent source project; real local profile and commerce transactions.'),
         indent=2)+'\n', 'utf8', newline='\n')
     print('REBATE_NATIVE_FIXTURE_STAGED', flush=True)

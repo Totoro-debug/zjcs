@@ -25,6 +25,11 @@ namespace Zjcs.Offline.Commerce
             if (cashRechargeValue < 0) throw new ArgumentOutOfRangeException(nameof(cashRechargeValue));
             return TopUpRebateCalculator.GetCurrentVoucher(cashRechargeValue, ECurrencyType.CNY, bands);
         }
+        public string CurrentFormula(long cashRechargeValue)
+        {
+            if (cashRechargeValue < 0) throw new ArgumentOutOfRangeException(nameof(cashRechargeValue));
+            return TopUpRebateCalculator.GetCurrentVoucherFormulaString(cashRechargeValue, ECurrencyType.CNY, bands);
+        }
         public IReadOnlyDictionary<int,long> CurrentAwards(long cashRechargeValue)
         {
             if (cashRechargeValue < 0) throw new ArgumentOutOfRangeException(nameof(cashRechargeValue));
