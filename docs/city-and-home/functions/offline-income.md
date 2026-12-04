@@ -8,6 +8,8 @@
 
 维护设施收益的本地时间累计、容量、预览、领取、加成和时间结晶加速。设施页面见[床](../buildings/bed.md)和[小推车](../buildings/cart.md)，果树独立结算见[果树](../buildings/fruit-tree.md)。
 
+既有挂机提示的分档阈值、升级经验提示比例、引导聚焦时长及记录设施映射按[当前提示配置来源](../../../assets/reference/current-home-hangup-configuration-source-manifest.json)维护；保留原条目范围、数据格式、资源路径与 GUID，不额外转换未使用的设施配置。
+
 ## 当前完成详情
 
 - 已接入收益选择、产量与容量公式、普通领取、免费与道具快速挂机、加成读取和领取回执。加速请求可保存并在中断后恢复处理。
