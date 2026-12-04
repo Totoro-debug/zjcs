@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "original_code_inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/MultiLanguageUI.cs": "ee820eb3e284c1d1179bc441f8c645209b94c24268dcc5d2a23a93682781e9ad",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/MultiLanguageImage.cs": "c61656e8ae34b8cf72b15930c0191de0887741c32d83a11a5bd6a273ddfda573",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/MultiLanguageUIMesh.cs": "da4c4349cec887dc37d2aa4bb86029367fc6a8e08328e27fed53eb5971bcd215",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/LanguageImagePathUtils.cs": "5cdb4418dee604d5ec9bf2199410abb8d0c66896fec58662e1e3225ef5e723ab",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/Framework/LanguageType.cs": "b210affe39919e8910223f8d8e28643d4a5af472578da494715677848021c121",
+    ".tools/source-packages/current/official-code/managed/decoded/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09"
+  },
+  "shared_language_type": {
+    "path": "unity/Assets/Game/Runtime/Official/World/NativeLabelUI/Framework/LanguageType.cs",
+    "sha256": "482b17eec0437a85a8b274c6b6deee54f9e87dc54ce61ea92b4bc78f9aad7ebc"
+  },
+  "shared_sprite_handle": {
+    "path": "unity/Assets/Game/Runtime/Official/WorldUI/WorldMultiLanguageSpriteRenderer.cs",
+    "sha256": "f2d29f2d776d28ee99d10ae776570f9d6b73b2f53bd72a79b8833d1d7666bdb1"
+  },
+  "generator": {
+    "path": "scripts/prepare_current_language_graphics.py",
+    "sha256": "3816cdde9f497e01a58bd5237aef429105aac55537791cfbb2451ef8ac624444"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WorldUI/WorldMultiLanguageUI.cs",
+      "sha256": "0a278a5295cb3e4c7aa7f424e2d614c0e2a6282a7fecc2dc6ed6f6697e40e767"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WorldUI/WorldMultiLanguageUI.cs.meta",
+      "sha256": "507ab084cbd6e50dbab6614700a71e76fde284d61c6bc8eeb43eaacdf2613ddd"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WorldUI/WorldMultiLanguageImage.cs",
+      "sha256": "f3c2aab663dc507e9bb665cf678155e3bdd702a464b25685716a4641d9bb866d"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WorldUI/WorldMultiLanguageImage.cs.meta",
+      "sha256": "10e6ca4fff3927dc36e9c41056a96f0450e8fd8f291fd8b4a6396078ffdea58e"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WorldUI/WorldMultiLanguageUIMesh.cs",
+      "sha256": "26b02517b513c655cea7ac9e9c244c4626e4c7d7b1ec685e44bb0a5fc3103a2b"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WorldUI/WorldMultiLanguageUIMesh.cs.meta",
+      "sha256": "78b4b5c269ae7ccd7adc0b6c7ee459895ebb1baea1196f63e61621c1b5660e74"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WorldUI/WorldLanguageImagePathUtils.cs",
+      "sha256": "3f18783a4a44c8d01059cc1396b4c3064bb345ba1f57d32a0de067a69b8650b0"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WorldUI/WorldLanguageImagePathUtils.cs.meta",
+      "sha256": "8c0d3b603a10932797a16bc6f60241569a1a234ac1a0651d1bf49c15a6602250"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WorldUI/WorldLanguageGraphicBindings.cs",
+      "sha256": "99a28f30992b2d4eb5d4d823a4c11cb39fe86176f505d0d4299201c4d73cec00"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WorldUI/WorldLanguageGraphicBindings.cs.meta",
+      "sha256": "15faff4689e3d1f0a42023cf825f9579fe34c9c6106c5761935515e5109c41b3"
+    }
+  ],
+  "local_adapters": [
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/NativeSpine/NativeSpineUiGraphicAdapter.cs",
+      "sha256": "b2461cff8ff2221cdad013609c67f429a0245ee0918eef16221749805419b888"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/NativeSpine/NativeSpineUiGraphicAdapter.cs.meta",
+      "sha256": "8c4f211d088230cb63444c1757b1301a9c7d1b55ebebbfbf1bce38a0f2582e72"
+    }
+  ],
+  "scope": "Original language Image/UIMesh behavior and shared language/handle contracts; native page binding and rendering remain page-owned."
+}
