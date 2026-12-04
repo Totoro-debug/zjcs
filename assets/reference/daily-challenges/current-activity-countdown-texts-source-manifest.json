@@ -1,0 +1,75 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/ActivityDomainBoss/ActivityDomainBossPanel.prefab": "fb85eaa01acf2942a40fdc578f5275677886d20bef770d466ae54b0d5b56d50a",
+    ".tools/source-packages/current/native-conversion/native-export-source-manifest.json": "088c5b1f776f1a588b80aa3faf9f1eddf0122b42225ceaac623876d213149dd9",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "unity/Assets/Official/DailyChallenges/UI/Countdown/Resources/DailyChallenges/Countdown/texts.json.meta": "8cacb03421315ca165ee7adf068a4cbf218e34ea813fa454e2cfd6385fe60a82",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/refresh_current_text_catalogs.py": "752e09807ba451d338ef8f4036e6dd2442e16e8b5abbaba04e2d4da722b6c21e",
+    "scripts/npc_travel_language.py": "02c527f1c536fa87004f7b4cf5cb475562bc356fd384725ca43f4b52242cc121",
+    "scripts/official_bundle_reader.py": "29e0015bcef7317e220159e0be13aeed990f94d09397b1ac7814131dc343e477",
+    "scripts/official_source.py": "4a717ec4d7a868ed9525f078f70dec1b7bdee700f1fd43361cf6d8347b419e53"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/DailyChallenges/UI/Countdown/Resources/DailyChallenges/Countdown/texts.json",
+      "previous_sha256": "1346bff17eb1e25bcee035b1be8a58584ac1a4cbb7e989a66b90edef57bf991f",
+      "sha256": "1346bff17eb1e25bcee035b1be8a58584ac1a4cbb7e989a66b90edef57bf991f",
+      "meta_sha256": "8cacb03421315ca165ee7adf068a4cbf218e34ea813fa454e2cfd6385fe60a82",
+      "keys": [
+        "DayCountdown",
+        "DayCountdown2",
+        "DayCountdownDetail",
+        "HourCountdownDetail",
+        "MinutesCountdownDetail",
+        "SecondCountdownDetail",
+        "TwoDayCountdown",
+        "TwoDayCountdown2",
+        "time_day",
+        "time_end",
+        "time_hour",
+        "time_minute",
+        "time_minute_abbreviation",
+        "time_second",
+        "{0}"
+      ],
+      "changed_texts": [],
+      "layout": "rows",
+      "format": "Existing texts JSON with optional manifest and ordered string key/text or key/value rows or dictionary; original resource GUID retained"
+    }
+  ],
+  "language_inputs": {
+    "wwisebnk_assets_launch_config_binary_language_zh_cn_text_g_bytes.rawfile": {
+      "origin": "apk_zip",
+      "apk_entry": "assets/yoo/WwiseBnk/495eff606d09ccff377d3b54ba4c1bc4.rawfile",
+      "manifest": "911_156995",
+      "apk_manifest": "895_156822",
+      "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+      "raw_size": 5556,
+      "raw_sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365",
+      "sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365"
+    },
+    "wwisebnk_assets_config_binary_language_zh_cn_text_g_bytes.rawfile": {
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/WwiseBnk/70b7320eb60b7ed662804cf712d4ea53.rawfile",
+      "manifest": "911_156995",
+      "size": 5862572,
+      "sha256": "2c702b912d9a7c18125af79c25a3aa9d28ffe120c1c12a44da80acf570f22e2f"
+    },
+    "literal:{0}": {
+      "manifest": "911_156995",
+      "kind": "Native literal format placeholder",
+      "prefab": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/ActivityDomainBoss/ActivityDomainBossPanel.prefab",
+      "local_id": 114613532665075077,
+      "text_local_ids": [
+        114555939170336526
+      ],
+      "game_object": 1500050402096248,
+      "key": "{0}"
+    }
+  },
+  "operation": "Replace only selected installed historical text catalogs with their exact current official Chinese entries. Explicit literal format placeholders require identical myKey and m_text fields on the same GameObject in individually authenticated current native prefabs and unchanged existing literal values. Preserve existing keys, order, JSON schema, line endings, paths and Unity metadata; update the existing source marker when present. No new text keys or unused language exports. Same format: no runtime validation."
+}

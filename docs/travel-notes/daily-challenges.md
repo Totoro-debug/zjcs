@@ -12,6 +12,8 @@
 
 活动的[队伍](../../assets/reference/daily-challenges/current-activity-team-images-source-manifest.json)、[血条](../../assets/reference/daily-challenges/current-activity-health-images-source-manifest.json)、[选择器](../../assets/reference/daily-challenges/current-activity-selector-images-source-manifest.json)、[倒计时](../../assets/reference/daily-challenges/current-activity-countdown-images-source-manifest.json)及[结算操作](../../assets/reference/daily-challenges/current-battle-result-actions-images-source-manifest.json)图片依赖沿用相同替换约定。
 
+既有队伍、血条及选择器的文本按[当前纯文本来源](../../assets/reference/current-existing-pure-texts-source-manifest.json)维护；[倒计时文本](../../assets/reference/daily-challenges/current-activity-countdown-texts-source-manifest.json)保留经当前原生对象确认的格式占位符。仅同步原有键和条目，保留 JSON 结构及加载身份。
+
 ## 自定义实现
 
 - 期次从首次进入功能起算，最后一小时为结算期；回拨不降低期次或逻辑日。日界见[06:00 约定](../common/refresh-time.md)。
