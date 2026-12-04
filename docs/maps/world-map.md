@@ -18,6 +18,8 @@
 
 原生 NPC 的[平台绑定](../../assets/reference/official-map/current-native-map-npc-presentation-source-manifest.json)复用原始实体加载器、容器和显示池，按官方地址、实体索引与显示选择器加载。在原始启用回调前注入所属地图、可见性、外观和移动服务；实体状态、标签、占地与所有权读取同一个原始世界。嵌入对象池只使用所属地图的场景实例化入口，离场释放资源请求并恢复原有绑定。各地图负责其完整根对象、剧情和交互服务的正式接入。
 
+当前原生根对象复用[地图根视图](../../assets/reference/official-map/current-map-root-views-source-manifest.json)，保留输入挂钩、角色登记、解锁通知与暂停揭云顺序。启动前经[根对象平台绑定](../../assets/reference/official-map/current-native-map-root-presentation-source-manifest.json)向同一个原始根组件恢复所属地图已有的可见性快照，不另设探索初始规则；云层材质与临时渲染资源归当前地图实例。角色扩展的[原始提示条件](../../assets/reference/official-map/current-map-player-tip-nodes-source-manifest.json)保留装备、技能与血量判断，正式激活提示图前须绑定实际玩家、配置和事件服务。
+
 已使用的地图界面动画按[当前官方片段来源](../../assets/reference/official-map/current-map-ui-animation-inputs-source-manifest.json)核对完整原生数据及有序外部引用表及[历史包恢复后的补充绑定](../../assets/reference/official-map/current-map-ui-animation-recovered-inputs-source-manifest.json)；相同片段保留现有导入格式、消费者名称适配、GUID 和本地编号。其他界面资源及运行代码分别维护。
 
 既有交物界面图片按[主线目录来源](../../assets/reference/official-map/current-mainline-handin-ui-images-source-manifest.json)及[龙之国目录来源](../../assets/reference/official-map/current-map14-handin-ui-images-source-manifest.json)维护实际原生引用，保持原有 PNG、资源身份和目录格式，同步图片哈希、Sprite 几何及采样参数。[运行时目录副本](../../assets/reference/official-map/current-handin-ui-image-catalogs-source-manifest.json)同步相同图片记录，其他界面字段继续按各自来源维护。

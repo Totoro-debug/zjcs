@@ -1,0 +1,33 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/common-source/Common/GridVisibilityAgentComponent.cs": "f914508a3bc6cc675a4fe115a16e48779251056f1fcc843a64f6f700b3b628ee",
+    ".tools/source-packages/current/official-code/common-source/Common/GridVisibilityCompressUtils.cs": "785570d9c9d5f1af3799d70ffc5cdb3feb7a3ab738400f3f1128c4203b76ad54",
+    ".tools/source-packages/current/official-code/common-source/Common/MapGroundGridBoolData.cs": "940067d91c3c86b240c093c9eca787a94eaa83195fc9b5d8da87faeb65358cc0",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "scripts/record_current_native_map_root.py": "58f6e261b02d0768648bd1c0ced1395a4ccdca80b30418781bfecbe7f49c6768",
+    "scripts/prepare_island_map_root_validation.py": "86912aa8edbc460224e2944148594702c460c5c321e50b3f4242855b80246704",
+    "scripts/fixtures/native_map_root_lifecycle_validation.cs": "80eadbe56421a2eeb5370197ed9b87210a38a0e9b7339eb6e7c1ad0158618f76",
+    "scripts/fixtures/map_player_tip_node_validation.cs": "a7a7b508e03982ab848409bb2135ddf7226d9c23e167d201512f4b271429a45e",
+    "unity/Assets/Game/Runtime/Offline/World/MapGridVisibility/OfflineMapGridVisibility.cs": "c9aec1db6b664aa91596c808672acfdbc4deacc840ebb41dc883f290aaac144f"
+  },
+  "dependencies": {
+    "assets/reference/official-map/current-island-map-root-source-manifest.json": "7a42938c6b03cf55c12f1095ec97e48580f903ab40d1f28ecbf451fe103ed766",
+    "assets/reference/official-map/current-map-root-views-source-manifest.json": "1cac189e19eae4ec0098386b0a0893412ba5acf0d9136a7c3865f206b66641f4",
+    "assets/reference/official-map/current-map-player-tip-nodes-source-manifest.json": "f199d2ffe62de043d257eb2b8e48b7c823deec999aaa020172a4d891708d4ad6",
+    "assets/reference/official-map/current-native-map-npc-presentation-source-manifest.json": "b16c45aea14104ed9bd495f9e81ea733f6cb22caba03b208d3aa9638f9828e9a",
+    "assets/reference/official-map/current-shared-map-resources-source-manifest.json": "e48d84c0464be9971a2bab086a2693388528c8c874285769748ac4216953367e"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Offline/World/NativeMapRootPresentation.meta": "8a982d155b9322946963d549e819a2383cdcef9c4cc350fed76d86b6084b1247",
+    "unity/Assets/Game/Runtime/Offline/World/NativeMapRootPresentation/NativeMapRootMaterialScope.cs": "3bc6a7f600e169027b733709324120530f36f9af745a6d75fe6180bc7929638d",
+    "unity/Assets/Game/Runtime/Offline/World/NativeMapRootPresentation/NativeMapRootMaterialScope.cs.meta": "59f7dbe2f40b728bdc27d06b904116abb455b915132556e6f2c76bcb161e517b",
+    "unity/Assets/Game/Runtime/Offline/World/NativeMapRootPresentation/NativeMapRootVisibilitySnapshot.cs": "52a514fea2f47a9a18ffddcd56e3999cf927a95b68d6ed7e9d728120c4df2821",
+    "unity/Assets/Game/Runtime/Offline/World/NativeMapRootPresentation/NativeMapRootVisibilitySnapshot.cs.meta": "767267a67b0e9550a94c52cd06431daf872f1c8e9e76fd2d13607f056355bc01",
+    "unity/Assets/Game/Runtime/Offline/World/NativeMapRootPresentation/Zjcs.Offline.World.NativeMapRootPresentation.asmdef": "83c60ca1cb9ec3b852d8904899448fb523fbece70c14e8284390ab71652db291",
+    "unity/Assets/Game/Runtime/Offline/World/NativeMapRootPresentation/Zjcs.Offline.World.NativeMapRootPresentation.asmdef.meta": "dfa6f3e845cba58a4561c8f84c5770bd75ff98a170238771d94fecd6fd176091"
+  },
+  "scope": "Selected original root snapshot deserialization and per-map cloud material ownership; runtime coverage selects the complete native root plus exclusive NPCs. Remaining shared entity/player presentations, graph activation, full formal entry and island playthrough are required."
+}
