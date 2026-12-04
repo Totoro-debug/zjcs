@@ -1,0 +1,120 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    "assets/reference/home-airship-config-source-manifest.json": "20a33c3b1fa691744abaae6a3021df93a6070c3eba5b62a4e41c5cb11f3125f8",
+    "assets/reference/home-airship-activity-banner-native-source-manifest.json": "f2dab257321425d0cf7805fa8c14e8c2d696782cd2bad8bf3b3d6f3d4ae2328f",
+    "unity/Assets/Game/Runtime/Offline/HomeAirship/OfflineHomeAirshipConfiguration.cs": "2993c18240ca63e448bca1604848be80a1e1bc6a8ebed6108c57938248f800cd",
+    "unity/Assets/Game/Runtime/Offline/HomeAirship/OfflineHomeAirshipConfiguration.cs.meta": "8beb963a37c0ef077e62a47ac0d6099785d4e6badc5a5654756677d4150a71f0",
+    "unity/Assets/Game/Resources/Home/Airship/airship-config.json": "249ee6fd77610a9a17e7e47e15525cdd0bd386a62cef05dd5a16dd097fc6e93a",
+    "unity/Assets/Game/Resources/Home/Airship/airship-config.json.meta": "32a3342a26ba973fa99c3b870d310e6267c8e7c78611a0e44055482136f75ffd",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/common-source/Common/ActivityEntryType.cs": "600a68c5c5f1d6053c1ebb350daad0c284449133c9a46f88ebc00387bdc35260",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/Framework/LocalizationTextService.cs": "1dd06aa4ad79db04049a645d4faba875b0bc9c83801f4c6f353043f2fd0db194",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/Framework/LocalizationBinaryTextService.cs": "9ae6b50108b77d4a25babb57f7f2388340f2f0f12af9056e6d6cdd0a2837b72f",
+    ".tools/source-packages/current/official-code/managed/decoded/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09",
+    "scripts/prepare_home_airship_banner_assets.py": "206e02eb048f27bb787d30a3c4f9a9e5be629c61740cf7c4a70a608506137255",
+    "unity/Assets/Game/Runtime/Offline/HomeAirship/OfflineHomeAirshipBannerAssets.cs": "9b66c8a473b0b7c2664cbcf632518db15348babf9df095f6b66c0aa8e6131dc6"
+  },
+  "localization_sources": [
+    {
+      "origin": "apk_zip",
+      "apk_entry": "assets/yoo/WwiseBnk/495eff606d09ccff377d3b54ba4c1bc4.rawfile",
+      "manifest": "911_156995",
+      "apk_manifest": "895_156822",
+      "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+      "raw_size": 5556,
+      "raw_sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365",
+      "name": "wwisebnk_assets_launch_config_binary_language_zh_cn_text_g_bytes.rawfile",
+      "payload_sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365",
+      "bytes": 5556,
+      "md5": "495eff606d09ccff377d3b54ba4c1bc4"
+    },
+    {
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/WwiseBnk/70b7320eb60b7ed662804cf712d4ea53.rawfile",
+      "manifest": "911_156995",
+      "size": 5862572,
+      "sha256": "2c702b912d9a7c18125af79c25a3aa9d28ffe120c1c12a44da80acf570f22e2f",
+      "name": "wwisebnk_assets_config_binary_language_zh_cn_text_g_bytes.rawfile",
+      "payload_sha256": "2c702b912d9a7c18125af79c25a3aa9d28ffe120c1c12a44da80acf570f22e2f",
+      "bytes": 5862572,
+      "md5": "70b7320eb60b7ed662804cf712d4ea53"
+    }
+  ],
+  "titles": [
+    {
+      "name": "ActivePayItem",
+      "location": "Home/Dynamic/Banner/ActivePayItem",
+      "entryType": 7,
+      "id": 0,
+      "key": "activity_entry_TopUpRebate_0_mainTitle",
+      "localized": true,
+      "text": "充值返利"
+    },
+    {
+      "name": "SeasonPreviewItem1",
+      "location": "Home/Dynamic/Banner/SeasonPreviewItem1",
+      "entryType": 18,
+      "id": 100,
+      "key": "activity_entry_LinkageActivityPreview_100_mainTitle",
+      "localized": true,
+      "text": "赛季预告"
+    },
+    {
+      "name": "SeasonPreviewItem2",
+      "location": "Home/Dynamic/Banner/SeasonPreviewItem2",
+      "entryType": 18,
+      "id": 101,
+      "key": "activity_entry_LinkageActivityPreview_101_mainTitle",
+      "localized": true,
+      "text": "赛季预告"
+    },
+    {
+      "name": "SimpleSunnyItemPreview",
+      "location": "Home/Dynamic/Banner/SimpleSunnyItemPreview",
+      "entryType": 18,
+      "id": 200,
+      "key": "activity_entry_LinkageActivityPreview_200_mainTitle",
+      "localized": true,
+      "text": "联动决定"
+    },
+    {
+      "name": "ActivityEntrySummerItem",
+      "location": "Home/Dynamic/Banner/ActivityEntrySummerItem",
+      "entryType": 18,
+      "id": 202,
+      "key": "activity_entry_LinkageActivityPreview_202_mainTitle",
+      "localized": false,
+      "text": "activity_entry_LinkageActivityPreview_202_mainTitle"
+    }
+  ],
+  "images": [
+    {
+      "Path": "Language/zh_CN/Logo/Logo.png",
+      "Sprite": {
+        "fileID": 21300000,
+        "guid": "54d247c41a38b9519a5d3f32fbbbf136",
+        "type": 2
+      }
+    },
+    {
+      "Path": "Language/zh_CN/LogoIP/LogoIP_1.png",
+      "Sprite": {
+        "fileID": 21300000,
+        "guid": "90716d05d39dc0774d66da38cbeeb8fd",
+        "type": 2
+      }
+    }
+  ],
+  "missing_title_keys": [
+    "activity_entry_LinkageActivityPreview_202_mainTitle"
+  ],
+  "outputs": {
+    "unity/Assets/Game/Runtime/Offline/HomeAirship/OfflineHomeAirshipBannerAssets.cs.meta": "6453e280e678877782bdb925781e782825e1612c44495cfd0a89c75fc53262d8",
+    "unity/Assets/Game/Resources/Home/Airship/BannerAssets.asset": "0e13d1d9bdfcdc16b30f9e6619ef303668465cec1531548e0cd3564603d3ae0d",
+    "unity/Assets/Game/Resources/Home/Airship/BannerAssets.asset.meta": "cd74321a2e7d840d7987d4602b9f116ab6997a7db8a69b4ff53bebde650fb77b"
+  },
+  "scope": "Original language image references and exact current title values. A missing title remains explicit. No activity availability or UI opening is provided."
+}

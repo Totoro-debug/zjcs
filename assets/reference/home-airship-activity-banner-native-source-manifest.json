@@ -1,0 +1,1284 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    "scripts/prepare_current_partner_native.py": "c86142bb09026db20096625a4f366dc36c9dbb4368793e0bbb33609d087675d4",
+    "scripts/official_apk.py": "4525f07b1ff359fc52d7c33005833985e4210877bb41219ef03314fcf39571fb",
+    "scripts/official_manifest.py": "1aae5bd86af587511466e17308719c2e6b356be4117942809c7e6ba89e2d7399",
+    ".tools/source-packages/current/home-airship-banner-native/native-export-source-manifest.json": "32030d2bbc4e33f3faef7835881a8ceb428fc1055de44a4d642c9c3801b26348",
+    ".tools/source-packages/current/home-airship-banner-native/all-assets/windows-textures/source-manifest.json": "41f50b4ac89badbcdadb2fda1357aa5cdf2a9a680a19a750a1c5923af2be53de",
+    ".tools/source-packages/current/home-airship-banner-native/all-assets/windows-shaders/source-manifest.json": "1527794c0f3ab709c3c75089cc28f0dc2f44f24504c88029f7ca561fe4b809dc",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/AppearanceSystem/SkeletonBoneController.cs": "30663c2fc1250c7f6b886d0456dedcb0cc96e306652e9fc406d9de1032bdb0b4",
+    ".tools/source-packages/current/official-code/client-source/AppearanceSystem/SkeletonBoneOverride.cs": "2e60826f54f56ae70989b84f6eeac7095d40f5aea44269f109ee5c73ad4ff417",
+    ".tools/source-packages/current/official-code/client-source/AppearanceSystem/SkeletonBoneRotOverride.cs": "de6aead7597ff9089a2da5779f2f36adedb250ecd8127c70b5a52e34ee42cfc6",
+    ".tools/source-packages/current/official-code/client-source/AppearanceSystem/OverrideUpdateMode.cs": "98a38ed69aae5ff20558152a6449d49cdd2302f92f5375e5db332ace25c45853",
+    ".tools/source-packages/current/official-code/client-source/AppearanceSystem/OverrideRotMode.cs": "f8086aad542fc8d0e40b268eec0e6d74f932ec4d6ae6dde11689c9bc973dfa65",
+    ".tools/source-packages/current/official-code/client-source/TransformEulerZLocker.cs": "28ca1eab5a55059ae9a2d77f87e3bfd2feabf96ef80696aebebc549d8ddd861b",
+    ".tools/source-packages/current/official-code/client-source/SkeletonRendererHighTexturePreview.cs": "a9528149fcc2d7ce2ec71a817b3a4784f1acb351f70ef56bc4d96227c15a56de",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    "assets/reference/current-appearance-atlas-runtime-source-manifest.json": "40b89ae6492e89cc11a72e9a164255c7af3da8977b8702745495aac15b9c56e9",
+    ".tools/source-packages/current/home-airship-banner-native/native-export/ExportedProject/Assets/Image/Language/zh_CN/Logo/Logo.asset": "eca0ab98add14ef7031eac3384e7db38d3d410d3bb53c01a1f7c4fa380b7e1ee",
+    ".tools/source-packages/current/home-airship-banner-native/native-export/ExportedProject/Assets/Image/Language/zh_CN/LogoIP/LogoIP_1.asset": "304c25952bf72d11ea21aea86a60a18149399e881cd13a80b923c829f9a722e9",
+    ".tools/source-packages/current/home-airship-banner-native/native-export/ExportedProject/Assets/Materials/Home/HomeAirshipBillboardBgLight.mat": "96f10a0e913297fa04d1909ccfb0e6e6d09cebc63d57dca1fadf01b3ea27e033",
+    ".tools/source-packages/current/home-airship-banner-native/native-export/ExportedProject/Assets/Image/Home/Dynamic/Airship/LargePoster_3.asset": "36fc38769552e6052808e53a067fc4276ce6e293232fb14086b1af6eeda18449",
+    ".tools/source-packages/current/home-airship-banner-native/native-export/ExportedProject/Assets/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic.asset": "e2764432e11920d5b1db6ed3a798814050475eabe37a73196aef8dea5c81b2a0",
+    ".tools/source-packages/current/home-airship-banner-native/native-export/ExportedProject/Assets/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF Material_0.mat": "7528c7fa18297425b1188bf3aaf5b3417f0c4190f3e310efbb10770e59de2056",
+    ".tools/source-packages/current/home-airship-banner-native/native-export/ExportedProject/Assets/Image/Home/Dynamic/Airship/LargePoster_4.asset": "dbc78ddee7b36bd889039cc607881c015363688232b2e70d76082c6b3698d2e9",
+    ".tools/source-packages/current/home-airship-banner-native/native-export/ExportedProject/Assets/Image/Home/Dynamic/Airship/LargePoster_5.asset": "c3b4d7922cdaa63efea45183b2edcc7e2fcc8891bf855b810199022a3f41d25c",
+    ".tools/source-packages/current/home-airship-banner-native/native-export/ExportedProject/Assets/Image/Home/Dynamic/Airship/LargePoster_6.asset": "d04d0145da275ca2f143072c5881d8fc629bcd37b228694ce41e8be50ba67f5f",
+    ".tools/source-packages/current/home-airship-banner-native/native-export/ExportedProject/Assets/Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat": "022ea447193d8cc041a17c53529926f8658704511658e8db9b1b4f2daf4c9bbc",
+    ".tools/source-packages/current/home-airship-banner-native/native-export/ExportedProject/Assets/Image/UI/ActivitySign/Logo_X.asset": "e4daa0c907a4fb834df8ccf1213dc798be849c18bc1cf5797084d1815ec48280",
+    ".tools/source-packages/current/home-airship-banner-native/native-export/ExportedProject/Assets/Image/Home/Dynamic/Airship/LargePoster_7.asset": "8c4bb0f1c404a7446bd78ab46f30afb0579812fedf169495292ad359189452a2",
+    "scripts/prepare_home_airship_activity_native.py": "76383778afedbf69efff719ea3b0a1df3cbd64919b28081c4eace121cce94ee1",
+    "scripts/home_native_furniture_builder.py": "b4d9274327a1132cf2a6d861aaa93fbc3a81d97bb00bb9085373ad92e71797a9",
+    "scripts/home_native_assets.py": "e89f1ef5560cbed48d62a7e9999b615c127678ff8893a73ba11017e18e2e202e",
+    "scripts/native_spine_assets.py": "29a6d2b3abd8210fa15aafe9ca64ad5129fa1e6064b9f6f86d8e0150d03c0346"
+  },
+  "selection": {
+    "root": "cab-34904cdc7d0d4d1bc2e493a4418819f7:2618603815368240785",
+    "objects": {
+      "cab-34904cdc7d0d4d1bc2e493a4418819f7:2618603815368240785": 1709254077376921,
+      "cab-34904cdc7d0d4d1bc2e493a4418819f7:8530684442881273489": 4703437598541787,
+      "cab-34904cdc7d0d4d1bc2e493a4418819f7:-1046759941511401839": 114884547391421755,
+      "cab-34904cdc7d0d4d1bc2e493a4418819f7:-5032040567534997871": 1730242686860875,
+      "cab-34904cdc7d0d4d1bc2e493a4418819f7:7480360644257427089": 4099118695303065,
+      "cab-34904cdc7d0d4d1bc2e493a4418819f7:-1554828998939791727": 212243736805655561,
+      "cab-34904cdc7d0d4d1bc2e493a4418819f7:1596870282336775825": 1724804207875695,
+      "cab-34904cdc7d0d4d1bc2e493a4418819f7:6036249348223577745": 4061268324235159,
+      "cab-34904cdc7d0d4d1bc2e493a4418819f7:-4801570599161516399": 1618682377417806,
+      "cab-34904cdc7d0d4d1bc2e493a4418819f7:-4873829294022742383": 224587765826080250,
+      "cab-34904cdc7d0d4d1bc2e493a4418819f7:63613799607742097": 23709867586078768,
+      "cab-34904cdc7d0d4d1bc2e493a4418819f7:-6483853778692100463": 114044625135789424,
+      "cab-34904cdc7d0d4d1bc2e493a4418819f7:4383231678485540497": 114589667821646929,
+      "cab-34904cdc7d0d4d1bc2e493a4418819f7:3828846191260577425": 114372920208702427
+    },
+    "scripts": [
+      {
+        "nativeFileID": 114884547391421755,
+        "original": "cab-34904cdc7d0d4d1bc2e493a4418819f7:-1046759941511401839",
+        "namespace": "",
+        "type": "AirshipActivityBannerItem",
+        "assembly": "Assembly-CSharp",
+        "scriptFileID": 1901399116
+      },
+      {
+        "nativeFileID": 114044625135789424,
+        "original": "cab-34904cdc7d0d4d1bc2e493a4418819f7:-6483853778692100463",
+        "namespace": "TMPro",
+        "type": "TextMeshPro",
+        "assembly": "Unity.TextMeshPro",
+        "scriptFileID": -806885394
+      },
+      {
+        "nativeFileID": 114589667821646929,
+        "original": "cab-34904cdc7d0d4d1bc2e493a4418819f7:4383231678485540497",
+        "namespace": "TMPro",
+        "type": "TMPEffect",
+        "assembly": "Unity.TextMeshPro",
+        "scriptFileID": 1301585197
+      },
+      {
+        "nativeFileID": 114372920208702427,
+        "original": "cab-34904cdc7d0d4d1bc2e493a4418819f7:3828846191260577425",
+        "namespace": "",
+        "type": "MultiLanguageText",
+        "assembly": "Framework.FirstPass.Runtime",
+        "scriptFileID": -130862891
+      }
+    ],
+    "sdk_bridges": {},
+    "resolved_graph_references": {}
+  },
+  "selections": {
+    "ActivePayItem": {
+      "root": "cab-34904cdc7d0d4d1bc2e493a4418819f7:2618603815368240785",
+      "objects": {
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:2618603815368240785": 1709254077376921,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:8530684442881273489": 4703437598541787,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-1046759941511401839": 114884547391421755,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-5032040567534997871": 1730242686860875,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:7480360644257427089": 4099118695303065,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-1554828998939791727": 212243736805655561,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:1596870282336775825": 1724804207875695,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:6036249348223577745": 4061268324235159,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-4801570599161516399": 1618682377417806,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-4873829294022742383": 224587765826080250,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:63613799607742097": 23709867586078768,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-6483853778692100463": 114044625135789424,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:4383231678485540497": 114589667821646929,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:3828846191260577425": 114372920208702427
+      },
+      "scripts": [
+        {
+          "nativeFileID": 114884547391421755,
+          "original": "cab-34904cdc7d0d4d1bc2e493a4418819f7:-1046759941511401839",
+          "namespace": "",
+          "type": "AirshipActivityBannerItem",
+          "assembly": "Assembly-CSharp",
+          "scriptFileID": 1901399116
+        },
+        {
+          "nativeFileID": 114044625135789424,
+          "original": "cab-34904cdc7d0d4d1bc2e493a4418819f7:-6483853778692100463",
+          "namespace": "TMPro",
+          "type": "TextMeshPro",
+          "assembly": "Unity.TextMeshPro",
+          "scriptFileID": -806885394
+        },
+        {
+          "nativeFileID": 114589667821646929,
+          "original": "cab-34904cdc7d0d4d1bc2e493a4418819f7:4383231678485540497",
+          "namespace": "TMPro",
+          "type": "TMPEffect",
+          "assembly": "Unity.TextMeshPro",
+          "scriptFileID": 1301585197
+        },
+        {
+          "nativeFileID": 114372920208702427,
+          "original": "cab-34904cdc7d0d4d1bc2e493a4418819f7:3828846191260577425",
+          "namespace": "",
+          "type": "MultiLanguageText",
+          "assembly": "Framework.FirstPass.Runtime",
+          "scriptFileID": -130862891
+        }
+      ],
+      "sdk_bridges": {},
+      "resolved_graph_references": {}
+    },
+    "SeasonPreviewItem1": {
+      "root": "cab-34904cdc7d0d4d1bc2e493a4418819f7:4515132983831586012",
+      "objects": {
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:4515132983831586012": 1709254077376921,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-6469002738053978916": 4703437598541787,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:441908930035213532": 114884547391421755,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-1171713342459714340": 1730242686860875,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-3759564531839703844": 4099118695303065,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:7589687276554970332": 212243736805655561,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-4426201327992216356": 1724804207875695,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:996283546733208796": 4061268324235159,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-645957405331200804": 1618682377417806,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-5175279835340577572": 224587765826080250,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-4754111379944676132": 23709867586078768,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:828960842915669212": 114044625135789424,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:6408621242728473820": 114589667821646929,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-8739251256991521572": 114372920208702427
+      },
+      "scripts": [
+        {
+          "nativeFileID": 114884547391421755,
+          "original": "cab-34904cdc7d0d4d1bc2e493a4418819f7:441908930035213532",
+          "namespace": "",
+          "type": "AirshipActivityBannerItem",
+          "assembly": "Assembly-CSharp",
+          "scriptFileID": 1901399116
+        },
+        {
+          "nativeFileID": 114044625135789424,
+          "original": "cab-34904cdc7d0d4d1bc2e493a4418819f7:828960842915669212",
+          "namespace": "TMPro",
+          "type": "TextMeshPro",
+          "assembly": "Unity.TextMeshPro",
+          "scriptFileID": -806885394
+        },
+        {
+          "nativeFileID": 114589667821646929,
+          "original": "cab-34904cdc7d0d4d1bc2e493a4418819f7:6408621242728473820",
+          "namespace": "TMPro",
+          "type": "TMPEffect",
+          "assembly": "Unity.TextMeshPro",
+          "scriptFileID": 1301585197
+        },
+        {
+          "nativeFileID": 114372920208702427,
+          "original": "cab-34904cdc7d0d4d1bc2e493a4418819f7:-8739251256991521572",
+          "namespace": "",
+          "type": "MultiLanguageText",
+          "assembly": "Framework.FirstPass.Runtime",
+          "scriptFileID": -130862891
+        }
+      ],
+      "sdk_bridges": {},
+      "resolved_graph_references": {}
+    },
+    "SeasonPreviewItem2": {
+      "root": "cab-34904cdc7d0d4d1bc2e493a4418819f7:-6041193909887964470",
+      "objects": {
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-6041193909887964470": 1709254077376921,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:3859995875072142026": 4703437598541787,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:1101375092975332042": 114884547391421755,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:1739237679009098442": 1730242686860875,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:2009737064872864458": 4099118695303065,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-1410457857575621942": 212243736805655561,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:6033353332287007434": 1724804207875695,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-5470018011940525366": 4061268324235159,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-1764984750391563574": 1618682377417806,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-3729244328263816502": 224587765826080250,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-3002762434060031286": 23709867586078768,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-5272533805975541046": 114044625135789424,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-1909941442850460982": 114589667821646929,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-1505281773310317878": 114372920208702427
+      },
+      "scripts": [
+        {
+          "nativeFileID": 114884547391421755,
+          "original": "cab-34904cdc7d0d4d1bc2e493a4418819f7:1101375092975332042",
+          "namespace": "",
+          "type": "AirshipActivityBannerItem",
+          "assembly": "Assembly-CSharp",
+          "scriptFileID": 1901399116
+        },
+        {
+          "nativeFileID": 114044625135789424,
+          "original": "cab-34904cdc7d0d4d1bc2e493a4418819f7:-5272533805975541046",
+          "namespace": "TMPro",
+          "type": "TextMeshPro",
+          "assembly": "Unity.TextMeshPro",
+          "scriptFileID": -806885394
+        },
+        {
+          "nativeFileID": 114589667821646929,
+          "original": "cab-34904cdc7d0d4d1bc2e493a4418819f7:-1909941442850460982",
+          "namespace": "TMPro",
+          "type": "TMPEffect",
+          "assembly": "Unity.TextMeshPro",
+          "scriptFileID": 1301585197
+        },
+        {
+          "nativeFileID": 114372920208702427,
+          "original": "cab-34904cdc7d0d4d1bc2e493a4418819f7:-1505281773310317878",
+          "namespace": "",
+          "type": "MultiLanguageText",
+          "assembly": "Framework.FirstPass.Runtime",
+          "scriptFileID": -130862891
+        }
+      ],
+      "sdk_bridges": {},
+      "resolved_graph_references": {}
+    },
+    "SimpleSunnyItemPreview": {
+      "root": "cab-34904cdc7d0d4d1bc2e493a4418819f7:-8399655482032203202",
+      "objects": {
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-8399655482032203202": 1709254077376921,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-659508594411906498": 4061268324235159,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-276567420326258114": 114587765826080250,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:3540933243826461246": 1730242686860875,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:3022710664037653054": 4709867586078768,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:102725762135874110": 212044625135789424,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:3254584857582230078": 1724804207875695,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-1477738888441439682": 4589667821646929,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-2543903502611260866": 1618682377417806,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-3686274329772369346": 224372920208702427,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:3980089625463937598": 23025901758691103,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-3886692026963338690": 114985305603660343,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-7669955257695937986": 114705390221481576,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-9159382033191151042": 114977153420339851,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:4449066331422644798": 1703437598541787,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-1466664068977993154": 4336590748365959,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:3297024209216330302": 1884547391421755,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:4130628857308633662": 4256069497284392,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-4101785983551284674": 212161607090078389,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-8116697663337014722": 114002669891404536,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:7706996591587875390": 1099118695303065,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:1711821389568662078": 4470112387431263,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-3509154322688255426": 212313026266067498,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:6064133574220765758": 1243736805655561,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-6949164359749608898": 4621510681728303,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:3851475053641390654": 212632457200066912,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:966250114523716158": 114634108722742392
+      },
+      "scripts": [
+        {
+          "nativeFileID": 114587765826080250,
+          "original": "cab-34904cdc7d0d4d1bc2e493a4418819f7:-276567420326258114",
+          "namespace": "",
+          "type": "AirshipActivityBannerItem",
+          "assembly": "Assembly-CSharp",
+          "scriptFileID": 1901399116
+        },
+        {
+          "nativeFileID": 114985305603660343,
+          "original": "cab-34904cdc7d0d4d1bc2e493a4418819f7:-3886692026963338690",
+          "namespace": "TMPro",
+          "type": "TextMeshPro",
+          "assembly": "Unity.TextMeshPro",
+          "scriptFileID": -806885394
+        },
+        {
+          "nativeFileID": 114705390221481576,
+          "original": "cab-34904cdc7d0d4d1bc2e493a4418819f7:-7669955257695937986",
+          "namespace": "TMPro",
+          "type": "TMPEffect",
+          "assembly": "Unity.TextMeshPro",
+          "scriptFileID": 1301585197
+        },
+        {
+          "nativeFileID": 114977153420339851,
+          "original": "cab-34904cdc7d0d4d1bc2e493a4418819f7:-9159382033191151042",
+          "namespace": "",
+          "type": "MultiLanguageText",
+          "assembly": "Framework.FirstPass.Runtime",
+          "scriptFileID": -130862891
+        },
+        {
+          "nativeFileID": 114002669891404536,
+          "original": "cab-34904cdc7d0d4d1bc2e493a4418819f7:-8116697663337014722",
+          "namespace": "",
+          "type": "MultiLanguageSpriteRenderer",
+          "assembly": "Framework.FirstPass.Runtime",
+          "scriptFileID": -2103354168
+        },
+        {
+          "nativeFileID": 114634108722742392,
+          "original": "cab-34904cdc7d0d4d1bc2e493a4418819f7:966250114523716158",
+          "namespace": "",
+          "type": "MultiLanguageSpriteRenderer",
+          "assembly": "Framework.FirstPass.Runtime",
+          "scriptFileID": -2103354168
+        }
+      ],
+      "sdk_bridges": {},
+      "resolved_graph_references": {}
+    },
+    "ActivityEntrySummerItem": {
+      "root": "cab-34904cdc7d0d4d1bc2e493a4418819f7:-229132711743587033",
+      "objects": {
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-229132711743587033": 1709254077376921,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:7970077307176418599": 4703437598541787,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-935135292394439385": 114884547391421755,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:5786136228153261351": 1730242686860875,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-6474000647352419033": 4099118695303065,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-2168397376563905241": 212243736805655561,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-1843823343000748761": 1724804207875695,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-3759814976983859929": 4061268324235159,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:7932026157070220583": 1618682377417806,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-1900708252363588313": 224587765826080250,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-1056441478950290137": 23709867586078768,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-1035766194189107929": 114044625135789424,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:4276354136889228583": 114589667821646929,
+        "cab-34904cdc7d0d4d1bc2e493a4418819f7:-7181135096815354585": 114372920208702427
+      },
+      "scripts": [
+        {
+          "nativeFileID": 114884547391421755,
+          "original": "cab-34904cdc7d0d4d1bc2e493a4418819f7:-935135292394439385",
+          "namespace": "",
+          "type": "AirshipActivityBannerItem",
+          "assembly": "Assembly-CSharp",
+          "scriptFileID": 1901399116
+        },
+        {
+          "nativeFileID": 114044625135789424,
+          "original": "cab-34904cdc7d0d4d1bc2e493a4418819f7:-1035766194189107929",
+          "namespace": "TMPro",
+          "type": "TextMeshPro",
+          "assembly": "Unity.TextMeshPro",
+          "scriptFileID": -806885394
+        },
+        {
+          "nativeFileID": 114589667821646929,
+          "original": "cab-34904cdc7d0d4d1bc2e493a4418819f7:4276354136889228583",
+          "namespace": "TMPro",
+          "type": "TMPEffect",
+          "assembly": "Unity.TextMeshPro",
+          "scriptFileID": 1301585197
+        },
+        {
+          "nativeFileID": 114372920208702427,
+          "original": "cab-34904cdc7d0d4d1bc2e493a4418819f7:-7181135096815354585",
+          "namespace": "",
+          "type": "MultiLanguageText",
+          "assembly": "Framework.FirstPass.Runtime",
+          "scriptFileID": -130862891
+        }
+      ],
+      "sdk_bridges": {},
+      "resolved_graph_references": {}
+    }
+  },
+  "recovery": {
+    "manifest": "911_156995",
+    "bundle": "defaultpackage_assets_prefabs_home_dynamic_banner.bundle",
+    "stage": "Recovered original hierarchy/fields only; runtime script and resource binding pending",
+    "generator_sha256": "c86142bb09026db20096625a4f366dc36c9dbb4368793e0bbb33609d087675d4",
+    "component_cache": {
+      "path": ".tools/source-packages/current/home-airship-banner-native/native-export-source-manifest.json",
+      "sha256": "32030d2bbc4e33f3faef7835881a8ceb428fc1055de44a4d642c9c3801b26348",
+      "decoding": "Original active assembly descriptors; fields decoded on demand"
+    },
+    "prefabs": [
+      {
+        "name": "ActivePayItem",
+        "originalRoot": "cab-34904cdc7d0d4d1bc2e493a4418819f7:2618603815368240785",
+        "originalSource": {
+          "bundle": "defaultpackage_assets_prefabs_home_dynamic_banner.bundle",
+          "bundle_hash": "1a070138e58fce141c294f2475dfefe9",
+          "path_id": "2618603815368240785",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/1a070138e58fce141c294f2475dfefe9.bundle",
+          "raw_size": 5427,
+          "raw_sha256": "d0b80cb1e0e1c74d5b4bedfbcb3e1e189d6116bc4c69aaae1b4d7978e0ba8914"
+        },
+        "nativeSource": ".tools/source-packages/current/home-airship-banner-native/native-export/ExportedProject/Assets/Prefabs/Home/Dynamic/Banner/ActivePayItem.prefab",
+        "native_sha256": "5b02bca68156857f8e4d84afea8454cea9dc9414608cf9129b68b279276c5a89",
+        "mapped_objects": 14,
+        "recovered_components": 4,
+        "unresolved": 0,
+        "pendingBindings": {},
+        "output": "ActivePayItem.json",
+        "subtree": {
+          "original_parent": {
+            "fileID": 0
+          },
+          "detached_parent": {
+            "fileID": 0
+          }
+        },
+        "nativeMeta_sha256": "5ff43078a65313b8e4ce156aeef014c10edaf00387152dbce995b2ea4543a7d9",
+        "output_sha256": "4d4f93d4739a1f195711a81a477c568798973a748e115daa8a6bc958b06fc3b8"
+      },
+      {
+        "name": "SeasonPreviewItem1",
+        "originalRoot": "cab-34904cdc7d0d4d1bc2e493a4418819f7:4515132983831586012",
+        "originalSource": {
+          "bundle": "defaultpackage_assets_prefabs_home_dynamic_banner.bundle",
+          "bundle_hash": "1a070138e58fce141c294f2475dfefe9",
+          "path_id": "4515132983831586012",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/1a070138e58fce141c294f2475dfefe9.bundle",
+          "raw_size": 5427,
+          "raw_sha256": "d0b80cb1e0e1c74d5b4bedfbcb3e1e189d6116bc4c69aaae1b4d7978e0ba8914"
+        },
+        "nativeSource": ".tools/source-packages/current/home-airship-banner-native/native-export/ExportedProject/Assets/Prefabs/Home/Dynamic/Banner/SeasonPreviewItem1.prefab",
+        "native_sha256": "33627697d7709977521c346a33c7d6fdb15f7edb159c650994cfdcb70d3b6283",
+        "mapped_objects": 14,
+        "recovered_components": 4,
+        "unresolved": 0,
+        "pendingBindings": {},
+        "output": "SeasonPreviewItem1.json",
+        "subtree": {
+          "original_parent": {
+            "fileID": 0
+          },
+          "detached_parent": {
+            "fileID": 0
+          }
+        },
+        "nativeMeta_sha256": "c080aecd35e2305b17e093f17aa800ec50edbf5e3d150d8ce7846e98d9913f62",
+        "output_sha256": "023a986280c88121da995325c29344175a21d8702cf78a3d92403355c529e95c"
+      },
+      {
+        "name": "SeasonPreviewItem2",
+        "originalRoot": "cab-34904cdc7d0d4d1bc2e493a4418819f7:-6041193909887964470",
+        "originalSource": {
+          "bundle": "defaultpackage_assets_prefabs_home_dynamic_banner.bundle",
+          "bundle_hash": "1a070138e58fce141c294f2475dfefe9",
+          "path_id": "-6041193909887964470",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/1a070138e58fce141c294f2475dfefe9.bundle",
+          "raw_size": 5427,
+          "raw_sha256": "d0b80cb1e0e1c74d5b4bedfbcb3e1e189d6116bc4c69aaae1b4d7978e0ba8914"
+        },
+        "nativeSource": ".tools/source-packages/current/home-airship-banner-native/native-export/ExportedProject/Assets/Prefabs/Home/Dynamic/Banner/SeasonPreviewItem2.prefab",
+        "native_sha256": "d097466408cf0a8e518e6b94582b8084830d9732dda89b08da61f3fd4d5858d1",
+        "mapped_objects": 14,
+        "recovered_components": 4,
+        "unresolved": 0,
+        "pendingBindings": {},
+        "output": "SeasonPreviewItem2.json",
+        "subtree": {
+          "original_parent": {
+            "fileID": 0
+          },
+          "detached_parent": {
+            "fileID": 0
+          }
+        },
+        "nativeMeta_sha256": "0bbcd72d70d0c80d83a2733ee758c488af6a61f67dcee7f92ab0cf9eb3f1d913",
+        "output_sha256": "51055c287011f74ebed84ab5aabeb558ae3b1ca9672551f052ec80e89dba8a15"
+      },
+      {
+        "name": "SimpleSunnyItemPreview",
+        "originalRoot": "cab-34904cdc7d0d4d1bc2e493a4418819f7:-8399655482032203202",
+        "originalSource": {
+          "bundle": "defaultpackage_assets_prefabs_home_dynamic_banner.bundle",
+          "bundle_hash": "1a070138e58fce141c294f2475dfefe9",
+          "path_id": "-8399655482032203202",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/1a070138e58fce141c294f2475dfefe9.bundle",
+          "raw_size": 5427,
+          "raw_sha256": "d0b80cb1e0e1c74d5b4bedfbcb3e1e189d6116bc4c69aaae1b4d7978e0ba8914"
+        },
+        "nativeSource": ".tools/source-packages/current/home-airship-banner-native/native-export/ExportedProject/Assets/Prefabs/Home/Dynamic/Banner/SimpleSunnyItemPreview.prefab",
+        "native_sha256": "35fd643e2b11102a52bcf5beec96591c2df96bf1f0803390773a51e38bce66b5",
+        "mapped_objects": 27,
+        "recovered_components": 6,
+        "unresolved": 0,
+        "pendingBindings": {},
+        "output": "SimpleSunnyItemPreview.json",
+        "subtree": {
+          "original_parent": {
+            "fileID": 0
+          },
+          "detached_parent": {
+            "fileID": 0
+          }
+        },
+        "nativeMeta_sha256": "fc21888eb8b5e81010147945391a40a7b2431e661e8f7b2b87db813ea66fbdac",
+        "output_sha256": "977fa957331e21fd998744a41387c3847c3ede078324749f097ece3b478d169c"
+      },
+      {
+        "name": "ActivityEntrySummerItem",
+        "originalRoot": "cab-34904cdc7d0d4d1bc2e493a4418819f7:-229132711743587033",
+        "originalSource": {
+          "bundle": "defaultpackage_assets_prefabs_home_dynamic_banner.bundle",
+          "bundle_hash": "1a070138e58fce141c294f2475dfefe9",
+          "path_id": "-229132711743587033",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/1a070138e58fce141c294f2475dfefe9.bundle",
+          "raw_size": 5427,
+          "raw_sha256": "d0b80cb1e0e1c74d5b4bedfbcb3e1e189d6116bc4c69aaae1b4d7978e0ba8914"
+        },
+        "nativeSource": ".tools/source-packages/current/home-airship-banner-native/native-export/ExportedProject/Assets/Prefabs/Home/Dynamic/Banner/ActivityEntrySummerItem.prefab",
+        "native_sha256": "27ee473cea43b04a1f0b1cc9e1c68574861a3b6b7fcaccfdd0048f6e59c1b267",
+        "mapped_objects": 14,
+        "recovered_components": 4,
+        "unresolved": 0,
+        "pendingBindings": {},
+        "output": "ActivityEntrySummerItem.json",
+        "subtree": {
+          "original_parent": {
+            "fileID": 0
+          },
+          "detached_parent": {
+            "fileID": 0
+          }
+        },
+        "nativeMeta_sha256": "37aa8f819faa38173f53402547aa6230c751902ab7d1638045b346f7e3b2b8ae",
+        "output_sha256": "249748fc7dc0eb35bc91a256e9cc85e746ed55c875cc816662c42707dd32a9d3"
+      }
+    ],
+    "additional_bundles": [
+      "defaultpackage_assets_prefabs_home_dynamic_banner.bundle"
+    ]
+  },
+  "native_scripts": {
+    "MultiLanguageText": {
+      "path": "unity/Assets/Game/Runtime/Official/WorldUI/WorldMultiLanguageText.cs",
+      "pointer": {
+        "fileID": 11500000,
+        "guid": "231cab3c6fd951b7a2d14633a5465cbf",
+        "type": 3
+      },
+      "sha256": "64bb36a9f1d97f693309d6dc8733e556b97ec5e6e0ba3b40cc6b8e5091a757d7",
+      "meta_sha256": "b3800ddfd9284bb2c13282b37175e83c6b21673564bc1683db546fc6cd6e2d38"
+    },
+    "TMPro.TMPEffect": {
+      "path": "unity/Assets/Game/Runtime/Official/World/NativeText/TMPEffect.cs",
+      "pointer": {
+        "fileID": 11500000,
+        "guid": "3e2d40fcb3febb5d237c6eaab0dd385a",
+        "type": 3
+      },
+      "sha256": "a91bca648f40bde3666d2d3f9bacf31edce18055bee1d35f590f27c510bef9da",
+      "meta_sha256": "af602f224b9bf014dc051480db5d18c7443115793fea4406cb9781abf643fcd3"
+    },
+    "TMPro.TextMeshPro": {
+      "path": "unity/Library/PackageCache/com.unity.textmeshpro@3.0.6/Scripts/Runtime/TextMeshPro.cs",
+      "pointer": {
+        "fileID": 11500000,
+        "guid": "9541d86e2fd84c1d9990edf0852d74ab",
+        "type": 3
+      },
+      "sha256": "c5b1965cd925f0f8ff20f80191096bad6b018deabddcfdd12e12aca78d0c745c",
+      "meta_sha256": "bfc1c894d80c341bb285b62a75d087caa4d8b3d76eff799b6cda9f36849fd63e"
+    },
+    "TMPro.TMP_FontAsset": {
+      "path": "unity/Library/PackageCache/com.unity.textmeshpro@3.0.6/Scripts/Runtime/TMP_FontAsset.cs",
+      "pointer": {
+        "fileID": 11500000,
+        "guid": "71c1514a6bd24e1e882cebbe1904ce04",
+        "type": 3
+      },
+      "sha256": "4944761e316e6c3e6053507283f4c1b310dd47312830346ef7efc4715ac403af",
+      "meta_sha256": "788d1b900702d38deac8b40940ddb3f065752ee2a1bbb9714dc2a63c6b669e12"
+    },
+    "AirshipActivityBannerItem": {
+      "path": "unity/Assets/Game/Runtime/Official/HomeAirship/AirshipActivityBannerItem.cs",
+      "pointer": {
+        "fileID": 11500000,
+        "guid": "184608f9b74e43409379890740de4e90",
+        "type": 3
+      },
+      "sha256": "e40821eba74d4406f248583baf4d08e0334a74dc7751d3526b9b677174b9c992",
+      "meta_sha256": "3c5b7999e0b5c6b3bac9548aa2f8fc31923722a9bbe1f56a19ac4d5130804dc6"
+    },
+    "MultiLanguageSpriteRenderer": {
+      "path": "unity/Assets/Game/Runtime/Official/WorldUI/WorldMultiLanguageSpriteRenderer.cs",
+      "pointer": {
+        "fileID": 11500000,
+        "guid": "9a24316ed04c453fa3f7726285a45cf1",
+        "type": 3
+      },
+      "sha256": "f2d29f2d776d28ee99d10ae776570f9d6b73b2f53bd72a79b8833d1d7666bdb1",
+      "meta_sha256": "939268b43fccc06e124b3bd14ac0d6cf8bf67866fd131bce05ac49ad22859c0d"
+    }
+  },
+  "resources": {
+    "cab-09cedea718c0eec922ced2dd93deb2e1:-1313242310571603733": {
+      "source": {
+        "bundle": "defaultpackage_assets_image_language_zh_cn_logo.bundle",
+        "bundle_hash": "d05523850c7a06b0911d14ab33a76e08",
+        "path_id": "-1313242310571603733",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/d05523850c7a06b0911d14ab33a76e08.bundle",
+        "raw_size": 21578,
+        "raw_sha256": "9371902d461516dd0ce37f9f4f46fea6c8a13bdc4cc278aee764bde1ba159764"
+      },
+      "type": "Sprite",
+      "original_sha256": "dcbf817a65b1cdb4c92037bd1e5ef2160266f9e84a69423c8bfbd53afb8c7ed4",
+      "native_path": ".tools/source-packages/current/home-airship-banner-native/native-export/ExportedProject/Assets/Image/Language/zh_CN/Logo/Logo.asset",
+      "output": "Image/Language/zh_CN/Logo/Logo.asset",
+      "guid": "54d247c41a38b9519a5d3f32fbbbf136",
+      "geometry": {
+        "vertices": 4,
+        "index_bytes": 12,
+        "index_sha256": "769df21c80974149d13f85ca9f01b8361bfe89e3fcadf7aac71e3c59c247ef7b"
+      }
+    },
+    "cab-21c4375571a43d2b8965f3dda08f7ea0:-8382085083066239662": {
+      "source": {
+        "bundle": "defaultpackage_assets_image_language_zh_cn_logoip.bundle",
+        "bundle_hash": "01102c911186b6aa6f002a382deed6b0",
+        "path_id": "-8382085083066239662",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/01102c911186b6aa6f002a382deed6b0.bundle",
+        "raw_size": 74317,
+        "raw_sha256": "08f758eb59444d26b9dd8bda2a507a7c032e08ddf95c4bf37771098d3175259b"
+      },
+      "type": "Sprite",
+      "original_sha256": "990787716af61ec82780285aad7543ae59b3f6031096dba12135117f5045d9f7",
+      "native_path": ".tools/source-packages/current/home-airship-banner-native/native-export/ExportedProject/Assets/Image/Language/zh_CN/LogoIP/LogoIP_1.asset",
+      "output": "Image/Language/zh_CN/LogoIP/LogoIP_1.asset",
+      "guid": "90716d05d39dc0774d66da38cbeeb8fd",
+      "geometry": {
+        "vertices": 16,
+        "index_bytes": 84,
+        "index_sha256": "5c9d5205c8eae590c55d8be36309a63c848c441e5921e335dbd8b2faee534b18"
+      }
+    },
+    "cab-1197bed9a08a4f8aad69d6ca2c12de5c:-7523515250941876448": {
+      "source": {
+        "bundle": "defaultpackage_share_581fa19965150c68037bd9ba5f46535c.bundle",
+        "bundle_hash": "af80a4b68e2351262cc29938e7b4661e",
+        "path_id": "-7523515250941876448",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/af80a4b68e2351262cc29938e7b4661e.bundle",
+        "raw_size": 691,
+        "raw_sha256": "006e7cae44b7c7b02ca7d113643b0b2711970d40c4247723eba7ad1c0388113f"
+      },
+      "type": "Material",
+      "original_sha256": "d233fc4ab05a8524513168e4f617459e72b9eb3a0d4b5367628b333cc7189650",
+      "native_path": ".tools/source-packages/current/home-airship-banner-native/native-export/ExportedProject/Assets/Materials/Home/HomeAirshipBillboardBgLight.mat",
+      "output": "Materials/Home/HomeAirshipBillboardBgLight.mat",
+      "guid": "1a75381e1235290ffa6b67a9f6a6a3a3",
+      "geometry": null
+    },
+    "cab-ac353ba181744676b16eb44bc6dd88cf:5914509499625172607": {
+      "source": {
+        "bundle": "defaultpackage_assets_image_home_dynamic_airship.bundle",
+        "bundle_hash": "d5923e6321f07a396dc56706d15d99d6",
+        "path_id": "5914509499625172607",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/d5923e6321f07a396dc56706d15d99d6.bundle",
+        "raw_size": 506337,
+        "raw_sha256": "93eec050e0f617cc9788b0d1e4576fc1241dd8ee2f39263f45414d035c657529"
+      },
+      "type": "Sprite",
+      "original_sha256": "0599785957005a6642f37b71d13aceee8abf8f20db66939a0956f3a413c90330",
+      "native_path": ".tools/source-packages/current/home-airship-banner-native/native-export/ExportedProject/Assets/Image/Home/Dynamic/Airship/LargePoster_3.asset",
+      "output": "Image/Home/Dynamic/Airship/LargePoster_3.asset",
+      "guid": "a3287806ebee99724da939375c34561e",
+      "geometry": {
+        "vertices": 4,
+        "index_bytes": 12,
+        "index_sha256": "7e740c057589a10042962face39f1e58f3f9c422a8edb8d1c5c16c1843555531"
+      }
+    },
+    "cab-43221b4d126447a2b398f3477e814a2c:-1054575886599457342": {
+      "source": {
+        "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
+        "bundle_hash": "b1e5db39fe5aaac57bdb73ee09395051",
+        "path_id": "-1054575886599457342",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b1e5db39fe5aaac57bdb73ee09395051.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 409847,
+        "bundle_sha256": "e9ae57151af00ec7351d388073647428805b4be8e5535cc2d015563bd4ad69cf"
+      },
+      "type": "MonoBehaviour",
+      "original_sha256": "993fe9f48bba80bc3f729c6cfabf269fdf7b91ac69fb2d013625ee8ac8a68031",
+      "native_path": ".tools/source-packages/current/home-airship-banner-native/native-export/ExportedProject/Assets/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic.asset",
+      "output": "TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic.asset",
+      "guid": "61df854fc9a478c26ada6e3c6419ceee",
+      "geometry": null
+    },
+    "cab-43221b4d126447a2b398f3477e814a2c:8668477128756491714": {
+      "source": {
+        "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
+        "bundle_hash": "b1e5db39fe5aaac57bdb73ee09395051",
+        "path_id": "8668477128756491714",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b1e5db39fe5aaac57bdb73ee09395051.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 409847,
+        "bundle_sha256": "e9ae57151af00ec7351d388073647428805b4be8e5535cc2d015563bd4ad69cf"
+      },
+      "type": "Material",
+      "original_sha256": "57b7f2adeb457a8f4f3b3842127ac1bdf497f87992d883bbfee812a4525383be",
+      "native_path": ".tools/source-packages/current/home-airship-banner-native/native-export/ExportedProject/Assets/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF Material_0.mat",
+      "output": "TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF Material_0.mat",
+      "guid": "3804d998288b01d590273278b4368f96",
+      "geometry": null
+    },
+    "cab-ac353ba181744676b16eb44bc6dd88cf:7885902029589018712": {
+      "source": {
+        "bundle": "defaultpackage_assets_image_home_dynamic_airship.bundle",
+        "bundle_hash": "d5923e6321f07a396dc56706d15d99d6",
+        "path_id": "7885902029589018712",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/d5923e6321f07a396dc56706d15d99d6.bundle",
+        "raw_size": 506337,
+        "raw_sha256": "93eec050e0f617cc9788b0d1e4576fc1241dd8ee2f39263f45414d035c657529"
+      },
+      "type": "Sprite",
+      "original_sha256": "b1abd108afd2cc40af34071d832b24b2ab5512c7050361fa386377b16d9d9c2d",
+      "native_path": ".tools/source-packages/current/home-airship-banner-native/native-export/ExportedProject/Assets/Image/Home/Dynamic/Airship/LargePoster_4.asset",
+      "output": "Image/Home/Dynamic/Airship/LargePoster_4.asset",
+      "guid": "154e8b171eda5ff249b521a1cebc56f1",
+      "geometry": {
+        "vertices": 4,
+        "index_bytes": 12,
+        "index_sha256": "7e740c057589a10042962face39f1e58f3f9c422a8edb8d1c5c16c1843555531"
+      }
+    },
+    "cab-ac353ba181744676b16eb44bc6dd88cf:5476294031330505984": {
+      "source": {
+        "bundle": "defaultpackage_assets_image_home_dynamic_airship.bundle",
+        "bundle_hash": "d5923e6321f07a396dc56706d15d99d6",
+        "path_id": "5476294031330505984",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/d5923e6321f07a396dc56706d15d99d6.bundle",
+        "raw_size": 506337,
+        "raw_sha256": "93eec050e0f617cc9788b0d1e4576fc1241dd8ee2f39263f45414d035c657529"
+      },
+      "type": "Sprite",
+      "original_sha256": "a75fe530615b75884b4b09ec22e82c5e2af71643bb66dc572b0a1e193017bad1",
+      "native_path": ".tools/source-packages/current/home-airship-banner-native/native-export/ExportedProject/Assets/Image/Home/Dynamic/Airship/LargePoster_5.asset",
+      "output": "Image/Home/Dynamic/Airship/LargePoster_5.asset",
+      "guid": "faf6cb222d493c5cb47037acfb60f0df",
+      "geometry": {
+        "vertices": 4,
+        "index_bytes": 12,
+        "index_sha256": "7e740c057589a10042962face39f1e58f3f9c422a8edb8d1c5c16c1843555531"
+      }
+    },
+    "cab-ac353ba181744676b16eb44bc6dd88cf:308382409334207583": {
+      "source": {
+        "bundle": "defaultpackage_assets_image_home_dynamic_airship.bundle",
+        "bundle_hash": "d5923e6321f07a396dc56706d15d99d6",
+        "path_id": "308382409334207583",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/d5923e6321f07a396dc56706d15d99d6.bundle",
+        "raw_size": 506337,
+        "raw_sha256": "93eec050e0f617cc9788b0d1e4576fc1241dd8ee2f39263f45414d035c657529"
+      },
+      "type": "Sprite",
+      "original_sha256": "1e012f096e25e55adaf534c5d1e18ee77b37cc28d0a01aba189cf23e95d07a05",
+      "native_path": ".tools/source-packages/current/home-airship-banner-native/native-export/ExportedProject/Assets/Image/Home/Dynamic/Airship/LargePoster_6.asset",
+      "output": "Image/Home/Dynamic/Airship/LargePoster_6.asset",
+      "guid": "93a503221698611aaa76a31a4fd7a973",
+      "geometry": {
+        "vertices": 4,
+        "index_bytes": 12,
+        "index_sha256": "7e740c057589a10042962face39f1e58f3f9c422a8edb8d1c5c16c1843555531"
+      }
+    },
+    "cab-a4948dbbfef837f4a78843af204c8064:1419505037369228759": {
+      "source": {
+        "bundle": "defaultpackage_share_92a8f2415e5a582ff53cdf9e6b389f53.bundle",
+        "bundle_hash": "1292c3025df85c48c494ed42b02d7107",
+        "path_id": "1419505037369228759",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/1292c3025df85c48c494ed42b02d7107.bundle",
+        "raw_size": 711,
+        "raw_sha256": "05d7a28fa953c91c0d92b813afaa4ab96f0aa194694c0a6dee99f4161903b1c9"
+      },
+      "type": "Material",
+      "original_sha256": "8932c576b2dda94b9535e786ed820c228501421435c870021ca902f3bc1019f4",
+      "native_path": ".tools/source-packages/current/home-airship-banner-native/native-export/ExportedProject/Assets/Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat",
+      "output": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat",
+      "guid": "dbc2716d5548abfe21cfd76b3daef3e0",
+      "geometry": null
+    },
+    "cab-b2aa31674ec011ad6ba4dd868cbaa8c3:2123245428702813735": {
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_activitysign.bundle",
+        "bundle_hash": "a410a983e7bc4f4922a5d6d7cbe01957",
+        "path_id": "2123245428702813735",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/a410a983e7bc4f4922a5d6d7cbe01957.bundle",
+        "raw_size": 1503136,
+        "raw_sha256": "70bccb0abf9009da109fc0150b04f23ceb96f166f1c6ed6c64492be91f2041c4"
+      },
+      "type": "Sprite",
+      "original_sha256": "22624ce8cec0aa090b1283899c29a5baade50fe1d1b7c90c0da5874e5c3aa212",
+      "native_path": ".tools/source-packages/current/home-airship-banner-native/native-export/ExportedProject/Assets/Image/UI/ActivitySign/Logo_X.asset",
+      "output": "Image/UI/ActivitySign/Logo_X.asset",
+      "guid": "77214bf04343b0a2411b2f1a8e380ff6",
+      "geometry": {
+        "vertices": 4,
+        "index_bytes": 12,
+        "index_sha256": "7e740c057589a10042962face39f1e58f3f9c422a8edb8d1c5c16c1843555531"
+      }
+    },
+    "cab-ac353ba181744676b16eb44bc6dd88cf:-2316200307567945177": {
+      "source": {
+        "bundle": "defaultpackage_assets_image_home_dynamic_airship.bundle",
+        "bundle_hash": "d5923e6321f07a396dc56706d15d99d6",
+        "path_id": "-2316200307567945177",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/d5923e6321f07a396dc56706d15d99d6.bundle",
+        "raw_size": 506337,
+        "raw_sha256": "93eec050e0f617cc9788b0d1e4576fc1241dd8ee2f39263f45414d035c657529"
+      },
+      "type": "Sprite",
+      "original_sha256": "fed33488540352794c55d43f74601e1cd3d5c1f556b23e636da2444fb47d3b4f",
+      "native_path": ".tools/source-packages/current/home-airship-banner-native/native-export/ExportedProject/Assets/Image/Home/Dynamic/Airship/LargePoster_7.asset",
+      "output": "Image/Home/Dynamic/Airship/LargePoster_7.asset",
+      "guid": "a5c2474a19f2025e9a5b6554ac253f19",
+      "geometry": {
+        "vertices": 4,
+        "index_bytes": 12,
+        "index_sha256": "7e740c057589a10042962face39f1e58f3f9c422a8edb8d1c5c16c1843555531"
+      }
+    },
+    "cab-09cedea718c0eec922ced2dd93deb2e1:-6747268165864142613": {
+      "source": {
+        "bundle": "defaultpackage_assets_image_language_zh_cn_logo.bundle",
+        "bundle_hash": "d05523850c7a06b0911d14ab33a76e08",
+        "path_id": "-6747268165864142613",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/d05523850c7a06b0911d14ab33a76e08.bundle",
+        "raw_size": 21578,
+        "raw_sha256": "9371902d461516dd0ce37f9f4f46fea6c8a13bdc4cc278aee764bde1ba159764"
+      },
+      "type": "Texture2D",
+      "original_sha256": "562ea121d949d577a292888f4514a59a65002a7d886c8b5b0f8e31c740452417",
+      "native_path": null,
+      "output": "Converted/674d517f49a289bc.asset",
+      "guid": "dc3e8cc484cd70aa07447e9120a5bf21",
+      "geometry": null
+    },
+    "cab-21c4375571a43d2b8965f3dda08f7ea0:9074775589645874514": {
+      "source": {
+        "bundle": "defaultpackage_assets_image_language_zh_cn_logoip.bundle",
+        "bundle_hash": "01102c911186b6aa6f002a382deed6b0",
+        "path_id": "9074775589645874514",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/01102c911186b6aa6f002a382deed6b0.bundle",
+        "raw_size": 74317,
+        "raw_sha256": "08f758eb59444d26b9dd8bda2a507a7c032e08ddf95c4bf37771098d3175259b"
+      },
+      "type": "Texture2D",
+      "original_sha256": "f8116b3f8511f79cd6252a6de49ba460839e9d6e2340788793e803620ececa6f",
+      "native_path": null,
+      "output": "Converted/e1e8c41aafa79796.asset",
+      "guid": "ee578d9ba4148c91b614ce8dec079bbb",
+      "geometry": null
+    },
+    "cab-014000ed2538cb87d1aa4612be612002:-4548095329842235858": {
+      "source": {
+        "bundle": "defaultpackage_unityshaders.bundle",
+        "bundle_hash": "3b6a3003933ca56077e80f8d2dd1f456",
+        "path_id": "-4548095329842235858",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/3b6a3003933ca56077e80f8d2dd1f456.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2934299,
+        "bundle_sha256": "84cbf86ce11fb98716818e563fd01b4c3989e7b5f713a4621af20c7c2603fd2d"
+      },
+      "type": "Shader",
+      "original_sha256": "266dc50ddc4c4e6a802b7f36bd6ad2a0a7811d4c1336b9a8834271ddb80eaee4",
+      "native_path": null,
+      "output": "Converted/379ff4c589a1bf8b.shader",
+      "guid": "e0905d1238e29eeea1be0b4993829b82",
+      "geometry": null
+    },
+    "cab-ac353ba181744676b16eb44bc6dd88cf:2227468305673809535": {
+      "source": {
+        "bundle": "defaultpackage_assets_image_home_dynamic_airship.bundle",
+        "bundle_hash": "d5923e6321f07a396dc56706d15d99d6",
+        "path_id": "2227468305673809535",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/d5923e6321f07a396dc56706d15d99d6.bundle",
+        "raw_size": 506337,
+        "raw_sha256": "93eec050e0f617cc9788b0d1e4576fc1241dd8ee2f39263f45414d035c657529"
+      },
+      "type": "Texture2D",
+      "original_sha256": "5eb76408faa8c2ff63a49806197354db0bc8c8d2a0040b052210cc5f4addd491",
+      "native_path": null,
+      "output": "Converted/a5f2778d6ac51167.asset",
+      "guid": "72e2139afb0383c4cc3b751635c3222c",
+      "geometry": null
+    },
+    "cab-43221b4d126447a2b398f3477e814a2c:3935595767026349506": {
+      "source": {
+        "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
+        "bundle_hash": "b1e5db39fe5aaac57bdb73ee09395051",
+        "path_id": "3935595767026349506",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b1e5db39fe5aaac57bdb73ee09395051.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 409847,
+        "bundle_sha256": "e9ae57151af00ec7351d388073647428805b4be8e5535cc2d015563bd4ad69cf"
+      },
+      "type": "Texture2D",
+      "original_sha256": "5100748872e5a73c20864292b0f19fb862964e3c2c50785768804056276fd4d8",
+      "native_path": null,
+      "output": "Converted/ac573a40fda4c096.asset",
+      "guid": "6759f1548937c4b8e5ba565d2f113505",
+      "geometry": null
+    },
+    "cab-014000ed2538cb87d1aa4612be612002:-4286560471751938018": {
+      "source": {
+        "bundle": "defaultpackage_unityshaders.bundle",
+        "bundle_hash": "3b6a3003933ca56077e80f8d2dd1f456",
+        "path_id": "-4286560471751938018",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/3b6a3003933ca56077e80f8d2dd1f456.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2934299,
+        "bundle_sha256": "84cbf86ce11fb98716818e563fd01b4c3989e7b5f713a4621af20c7c2603fd2d"
+      },
+      "type": "Shader",
+      "original_sha256": "82cc97a220222d38ceeb7b173dd31fccede81cc11f4eca3a2c052177f11acd81",
+      "native_path": null,
+      "output": "Converted/f2e1ff40e17239bc.shader",
+      "guid": "11e6a0e405eb8742ea599cee84322d56",
+      "geometry": null
+    },
+    "cab-ac353ba181744676b16eb44bc6dd88cf:8099657920260438104": {
+      "source": {
+        "bundle": "defaultpackage_assets_image_home_dynamic_airship.bundle",
+        "bundle_hash": "d5923e6321f07a396dc56706d15d99d6",
+        "path_id": "8099657920260438104",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/d5923e6321f07a396dc56706d15d99d6.bundle",
+        "raw_size": 506337,
+        "raw_sha256": "93eec050e0f617cc9788b0d1e4576fc1241dd8ee2f39263f45414d035c657529"
+      },
+      "type": "Texture2D",
+      "original_sha256": "72ccb16c0d1f31c485e36f2f562f795c7a6e2c479092c9825ccd21e361167e62",
+      "native_path": null,
+      "output": "Converted/325291ed83373219.asset",
+      "guid": "db66a41141a73ddee3bdb87d188d6f2d",
+      "geometry": null
+    },
+    "cab-ac353ba181744676b16eb44bc6dd88cf:-5626890595390720768": {
+      "source": {
+        "bundle": "defaultpackage_assets_image_home_dynamic_airship.bundle",
+        "bundle_hash": "d5923e6321f07a396dc56706d15d99d6",
+        "path_id": "-5626890595390720768",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/d5923e6321f07a396dc56706d15d99d6.bundle",
+        "raw_size": 506337,
+        "raw_sha256": "93eec050e0f617cc9788b0d1e4576fc1241dd8ee2f39263f45414d035c657529"
+      },
+      "type": "Texture2D",
+      "original_sha256": "4764517c720f13624b676e771e5ab4efe3c8783d0c8fe9bb20b291bbdd0a6281",
+      "native_path": null,
+      "output": "Converted/2800b14b8cfe1b5f.asset",
+      "guid": "a0dc2e3e59196e5595784e409e3e5f53",
+      "geometry": null
+    },
+    "cab-ac353ba181744676b16eb44bc6dd88cf:379393300520055903": {
+      "source": {
+        "bundle": "defaultpackage_assets_image_home_dynamic_airship.bundle",
+        "bundle_hash": "d5923e6321f07a396dc56706d15d99d6",
+        "path_id": "379393300520055903",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/d5923e6321f07a396dc56706d15d99d6.bundle",
+        "raw_size": 506337,
+        "raw_sha256": "93eec050e0f617cc9788b0d1e4576fc1241dd8ee2f39263f45414d035c657529"
+      },
+      "type": "Texture2D",
+      "original_sha256": "ab93c269c9c8686da107ee9d8661c1c01c44ff378d48fbbdf5664097b67252fe",
+      "native_path": null,
+      "output": "Converted/47ac6416b33c70e0.asset",
+      "guid": "017ccec15cb2bb8d32ed417fab78e920",
+      "geometry": null
+    },
+    "cab-014000ed2538cb87d1aa4612be612002:3994547607707645358": {
+      "source": {
+        "bundle": "defaultpackage_unityshaders.bundle",
+        "bundle_hash": "3b6a3003933ca56077e80f8d2dd1f456",
+        "path_id": "3994547607707645358",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/3b6a3003933ca56077e80f8d2dd1f456.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2934299,
+        "bundle_sha256": "84cbf86ce11fb98716818e563fd01b4c3989e7b5f713a4621af20c7c2603fd2d"
+      },
+      "type": "Shader",
+      "original_sha256": "e2925ca54bc0939523923dbc8311b06b03ba17cdac46a1b5b2906d87d968a11a",
+      "native_path": null,
+      "output": "Converted/008a3aac2b91b89f.shader",
+      "guid": "472313cb0b9fdf85834245b77b92da0d",
+      "geometry": null
+    },
+    "cab-b2aa31674ec011ad6ba4dd868cbaa8c3:-1674799427755270617": {
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_activitysign.bundle",
+        "bundle_hash": "a410a983e7bc4f4922a5d6d7cbe01957",
+        "path_id": "-1674799427755270617",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/a410a983e7bc4f4922a5d6d7cbe01957.bundle",
+        "raw_size": 1503136,
+        "raw_sha256": "70bccb0abf9009da109fc0150b04f23ceb96f166f1c6ed6c64492be91f2041c4"
+      },
+      "type": "Texture2D",
+      "original_sha256": "9dd0233223b50b562c4a4c0c9a9c807df2bb91505c3b1b5c116fddda06cf2a27",
+      "native_path": null,
+      "output": "Converted/54c3fa17e9f27094.asset",
+      "guid": "ae96818bd6191cf4a3f46533ff8ac3ae",
+      "geometry": null
+    },
+    "cab-ac353ba181744676b16eb44bc6dd88cf:-7740503906150901209": {
+      "source": {
+        "bundle": "defaultpackage_assets_image_home_dynamic_airship.bundle",
+        "bundle_hash": "d5923e6321f07a396dc56706d15d99d6",
+        "path_id": "-7740503906150901209",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/d5923e6321f07a396dc56706d15d99d6.bundle",
+        "raw_size": 506337,
+        "raw_sha256": "93eec050e0f617cc9788b0d1e4576fc1241dd8ee2f39263f45414d035c657529"
+      },
+      "type": "Texture2D",
+      "original_sha256": "b70a810a99020cef22bac457e5d8323f99da5f73499182e4d3ce4f9affae1891",
+      "native_path": null,
+      "output": "Converted/ec439825516ce97a.asset",
+      "guid": "4bbf1733661d303104e33711f70c5fa6",
+      "geometry": null
+    }
+  },
+  "audio": {},
+  "prefab": {
+    "fileID": 1709254077376921,
+    "guid": "604dfa30ef899d0150f43b30dbe349af",
+    "type": 3
+  },
+  "prefabs": [
+    {
+      "name": "ActivePayItem",
+      "location": "Home/Dynamic/Banner/ActivePayItem",
+      "prefab": "unity/Assets/Official/Home/Airship/Banner/ActivePayItem.prefab",
+      "pointer": {
+        "fileID": 1709254077376921,
+        "guid": "604dfa30ef899d0150f43b30dbe349af",
+        "type": 3
+      }
+    },
+    {
+      "name": "SeasonPreviewItem1",
+      "location": "Home/Dynamic/Banner/SeasonPreviewItem1",
+      "prefab": "unity/Assets/Official/Home/Airship/Banner/SeasonPreviewItem1.prefab",
+      "pointer": {
+        "fileID": 1709254077376921,
+        "guid": "04e4117f32195a61b2158a6199a324d2",
+        "type": 3
+      }
+    },
+    {
+      "name": "SeasonPreviewItem2",
+      "location": "Home/Dynamic/Banner/SeasonPreviewItem2",
+      "prefab": "unity/Assets/Official/Home/Airship/Banner/SeasonPreviewItem2.prefab",
+      "pointer": {
+        "fileID": 1709254077376921,
+        "guid": "00ad326cb4d4c81e0107dd16019e320f",
+        "type": 3
+      }
+    },
+    {
+      "name": "SimpleSunnyItemPreview",
+      "location": "Home/Dynamic/Banner/SimpleSunnyItemPreview",
+      "prefab": "unity/Assets/Official/Home/Airship/Banner/SimpleSunnyItemPreview.prefab",
+      "pointer": {
+        "fileID": 1709254077376921,
+        "guid": "23bbdcbd30725d0d822e6faf945f50bf",
+        "type": 3
+      }
+    },
+    {
+      "name": "ActivityEntrySummerItem",
+      "location": "Home/Dynamic/Banner/ActivityEntrySummerItem",
+      "prefab": "unity/Assets/Official/Home/Airship/Banner/ActivityEntrySummerItem.prefab",
+      "pointer": {
+        "fileID": 1709254077376921,
+        "guid": "6435eb1f4de525bdccbffb928e7ace67",
+        "type": 3
+      }
+    }
+  ],
+  "outputs": {
+    "unity/Assets/Official/Home/Airship/Banner/Image/Language/zh_CN/Logo/Logo.asset": "0ac0d1be1976a17caf9949171c7cfc3cfab89cf4836029e45a86ef006de1d47f",
+    "unity/Assets/Official/Home/Airship/Banner/Image/Language/zh_CN/Logo/Logo.asset.meta": "e71ada8e8a92f4b79d7278a7baba1c2c175b9dda60a6a796b6ccc115e328638d",
+    "unity/Assets/Official/Home/Airship/Banner/Image/Language/zh_CN/Logo.meta": "308cb28ac7429ccb356691d4f6e2da4e77609edd22b5aec03362a98b3e9a031d",
+    "unity/Assets/Official/Home/Airship/Banner/Image/Language/zh_CN.meta": "5c09000a035a65f3b374a9ec1a117c9c9ad74c725ff1dcf92f0e66168879e8b2",
+    "unity/Assets/Official/Home/Airship/Banner/Image/Language.meta": "067b1bec2e443e52cb6fc3abdea85bd44d156b5a225e0e02a3018f22ec1f2f0d",
+    "unity/Assets/Official/Home/Airship/Banner/Image.meta": "6f1346649c6de29040a03950c5fa5357a57fb6c09d4bfaf76cf588fc815f374f",
+    "unity/Assets/Official/Home/Airship/Banner.meta": "15eef9fbcdb11b1eb4aef7c3448be817c51511905eea8a9efd2b7df3f7c2556f",
+    "unity/Assets/Official/Home/Airship/Banner/Image/Language/zh_CN/LogoIP/LogoIP_1.asset": "378e0ee67b5ac65ded72fb6fb806431b62ea1fb8e3b11c2a7005f7af2841bb96",
+    "unity/Assets/Official/Home/Airship/Banner/Image/Language/zh_CN/LogoIP/LogoIP_1.asset.meta": "a92c785db0086c5ba4a8f71c9e4e16405d9bcda549074627e943d2e04e067d12",
+    "unity/Assets/Official/Home/Airship/Banner/Image/Language/zh_CN/LogoIP.meta": "c5ccb8b1dd3e97b6b3aa0bd7bcc1363fca19d9401fe8b37d6f449b367ed6cd26",
+    "unity/Assets/Official/Home/Airship/Banner/Materials/Home/HomeAirshipBillboardBgLight.mat": "4a9bc87a58114c388ceb5981dc877faa6b888ce4fdedfa982245e26f7ca9fa2a",
+    "unity/Assets/Official/Home/Airship/Banner/Materials/Home/HomeAirshipBillboardBgLight.mat.meta": "13803031015d6f89b4915230e056b33bff2d898bfbc1dd354b364e2a94d25944",
+    "unity/Assets/Official/Home/Airship/Banner/Materials/Home.meta": "17605aacf276be244274f382daa27886a63bb4c70f67a28cacf61f7a331158dc",
+    "unity/Assets/Official/Home/Airship/Banner/Materials.meta": "7acc62e4230c2851cc5be80056cc0a3e0bb2822eb0d08075462fd6cd87743316",
+    "unity/Assets/Official/Home/Airship/Banner/Image/Home/Dynamic/Airship/LargePoster_3.asset": "ffb2b707372f3e2a1392518535e2c75beb9d78e0becd3f4608ac39a3375b36d7",
+    "unity/Assets/Official/Home/Airship/Banner/Image/Home/Dynamic/Airship/LargePoster_3.asset.meta": "98d56af46c0a178f1d3fa9318216fa6443eb7233490894e8f756cb2804d46aee",
+    "unity/Assets/Official/Home/Airship/Banner/Image/Home/Dynamic/Airship.meta": "f4fab64c6fc54c1c6bbce76ae009f938b0999d3880b359f22cc0bef76199892b",
+    "unity/Assets/Official/Home/Airship/Banner/Image/Home/Dynamic.meta": "ce0165855c7b1692b3f8ef18e438aa9568dc314f9c57964eaa94ccce045ab7d7",
+    "unity/Assets/Official/Home/Airship/Banner/Image/Home.meta": "6d5d183efbc9ccf435e08fc68a9bf5f7b60b93c07fd72a784d0ebea7e87e5303",
+    "unity/Assets/Official/Home/Airship/Banner/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic.asset": "006f4142f00c57766378604219ea5ed259a98e9055339f4a4ac48b5943d6d856",
+    "unity/Assets/Official/Home/Airship/Banner/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF - dynamic.asset.meta": "716c5ceb4d566ce08aa9f39c2183e95d166a38dd43238f1a1db27f0b57e65a76",
+    "unity/Assets/Official/Home/Airship/Banner/TextMesh Pro/Assets/Fonts & Materials.meta": "e230aee5dcfee957bedbb6608cf2b1b979f27b60ca50432dd127a950d342d831",
+    "unity/Assets/Official/Home/Airship/Banner/TextMesh Pro/Assets.meta": "876669c5d24ddb199d0c3a264e995619b03f245083c69e63d713b203ed0b31d6",
+    "unity/Assets/Official/Home/Airship/Banner/TextMesh Pro.meta": "eacf849ef62c66d38aa8a2605650739284a766abd57eb2560d35306fa3f3deee",
+    "unity/Assets/Official/Home/Airship/Banner/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF Material_0.mat": "23eeeb16cf59d649864013e5c612b97aca25492b122b485cd97ee2ed372be9c3",
+    "unity/Assets/Official/Home/Airship/Banner/TextMesh Pro/Assets/Fonts & Materials/FZY4K SDF Material_0.mat.meta": "00bc297887192d422dbf1ca714a3241bd321d0fad76343dce22c965cc65f6c82",
+    "unity/Assets/Official/Home/Airship/Banner/Image/Home/Dynamic/Airship/LargePoster_4.asset": "3fc8f58670fa5104d5caf2330af993511b116d235fedcda21ed6dd5bb2a20391",
+    "unity/Assets/Official/Home/Airship/Banner/Image/Home/Dynamic/Airship/LargePoster_4.asset.meta": "3ecd8e1c33bb7188d4d9a0abffea2fc86bbbee8dd69623423bedae78ad03cc11",
+    "unity/Assets/Official/Home/Airship/Banner/Image/Home/Dynamic/Airship/LargePoster_5.asset": "4eb2f4b72c51f0872239293667993c31d7aa1b05d1d459332acaf32358b96923",
+    "unity/Assets/Official/Home/Airship/Banner/Image/Home/Dynamic/Airship/LargePoster_5.asset.meta": "db7f5286b33ef1ffe4c6624eec8d0c1e0537ce01aba217cb4107a04d6aabe42c",
+    "unity/Assets/Official/Home/Airship/Banner/Image/Home/Dynamic/Airship/LargePoster_6.asset": "3922a8c9f416cac536f1c1bfe06c53bec7af4a2e7d7e3ced6c6fe7e034d44222",
+    "unity/Assets/Official/Home/Airship/Banner/Image/Home/Dynamic/Airship/LargePoster_6.asset.meta": "c3c43052b5d0323a1953a9b8d61958855f9533fab7cd6844bf59cfd906ee38b7",
+    "unity/Assets/Official/Home/Airship/Banner/Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat": "c5fbb85140332486f031c882a7c9316d99a00e9af2cc83f5a6405b4f1d1620b2",
+    "unity/Assets/Official/Home/Airship/Banner/Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat.meta": "25d8125f049bfdcc7b74ca002a34dd370b77099b2ddc63338a5462d7bd66ae02",
+    "unity/Assets/Official/Home/Airship/Banner/Packages/com.unity.render-pipelines.universal/Runtime/Materials.meta": "4ffd6010dc0dc9b0954c73166f99db358d09fb5663b810f1c401fac2ef017e3c",
+    "unity/Assets/Official/Home/Airship/Banner/Packages/com.unity.render-pipelines.universal/Runtime.meta": "fede2d151417ca68f405dfd9a4dd66d0e8169055d613e24cbf6454fb8f95311e",
+    "unity/Assets/Official/Home/Airship/Banner/Packages/com.unity.render-pipelines.universal.meta": "5914cf8838abbc9b584353b4957233470eeb3a8dcf406972330f560a40782f7c",
+    "unity/Assets/Official/Home/Airship/Banner/Packages.meta": "23c9b19e3cd9a2b0ebf8c1e3d6ae3dabeba2474221fe39832da09b36ca82afe6",
+    "unity/Assets/Official/Home/Airship/Banner/Image/UI/ActivitySign/Logo_X.asset": "1852e70c2741d738a1841d3b82148a8d486a0b92456cd91f2e1118c1a9651ce6",
+    "unity/Assets/Official/Home/Airship/Banner/Image/UI/ActivitySign/Logo_X.asset.meta": "74d712df6f36965792f2707c1a55691678f8b34900cf0ab09aebbf3104c7cb01",
+    "unity/Assets/Official/Home/Airship/Banner/Image/UI/ActivitySign.meta": "bbca23867610600a8fe1aa3efda32f20dee8b25c108ef84e7534e80853eb5f6d",
+    "unity/Assets/Official/Home/Airship/Banner/Image/UI.meta": "3377fd2a0444af94fbd58b0e6b16e56edc89d3dc9e43e55aa32e61a23824d105",
+    "unity/Assets/Official/Home/Airship/Banner/Image/Home/Dynamic/Airship/LargePoster_7.asset": "75ea1dd3bc20d85198ac0477bb529bcb9bf6765750483570f2fa02fd839f02c5",
+    "unity/Assets/Official/Home/Airship/Banner/Image/Home/Dynamic/Airship/LargePoster_7.asset.meta": "448864cf2aef814b7c7a6aa45121fd97ad68c7e7ad36f0f91a74e0d341e8e770",
+    "unity/Assets/Official/Home/Airship/Banner/Converted/674d517f49a289bc.asset": "bca99ca2827a4fa9cca8e578bf772a38b61754f0b54f47895017600d3479f10b",
+    "unity/Assets/Official/Home/Airship/Banner/Converted/674d517f49a289bc.asset.meta": "a7f741b49084d3a1ae5ab5ed09e9406ea506bdc33ddae4fbf12105b2b8dd7d6a",
+    "unity/Assets/Official/Home/Airship/Banner/Converted.meta": "513088447b3af3b296f2f29b84fb4ac17307c57b7efc2f12b6b1f87eda29ea6b",
+    "unity/Assets/Official/Home/Airship/Banner/Converted/e1e8c41aafa79796.asset": "a3882a8bb684afa738341061b2e4d4401961da6a8b01680dba00096300b49130",
+    "unity/Assets/Official/Home/Airship/Banner/Converted/e1e8c41aafa79796.asset.meta": "316a74f236e8c352b91f10a599bcaeed4553432578c5c0adbee23d61fd5baa38",
+    "unity/Assets/Official/Home/Airship/Banner/Converted/379ff4c589a1bf8b.shader": "a3f260fed6f493f9ae7f269cd9a153dc9ddb37a17ae29ef735a07d6859abac2b",
+    "unity/Assets/Official/Home/Airship/Banner/Converted/379ff4c589a1bf8b.shader.meta": "4e5838c89f1719d30f59004ceb3fb2c57a24ea4265a10509e246ccfd437c7b96",
+    "unity/Assets/Official/Home/Airship/Banner/Converted/a5f2778d6ac51167.asset": "b0c869b6a6dd5e0633ef842a64709d0f7d3bb28341097ed025caf0431dfa7771",
+    "unity/Assets/Official/Home/Airship/Banner/Converted/a5f2778d6ac51167.asset.meta": "abde2ba8cb6e4c59bcfa2429a8899cd4117180f2943c61ae9001d6c8f0abadbb",
+    "unity/Assets/Official/Home/Airship/Banner/Converted/ac573a40fda4c096.asset": "3c2d4082c52c96edb636f8e4a27bd11616b531b1ed30720d662b2d1d2201f8c9",
+    "unity/Assets/Official/Home/Airship/Banner/Converted/ac573a40fda4c096.asset.meta": "fcdcfaedc75041ba23e3e035ebcabe8ea5ad5732882f5955f0d0bdef3ee21e1d",
+    "unity/Assets/Official/Home/Airship/Banner/Converted/f2e1ff40e17239bc.shader": "6175d73864092e26c113b2a49d5379d8b72dd5f0e5e413765530ff0b1f1268dd",
+    "unity/Assets/Official/Home/Airship/Banner/Converted/f2e1ff40e17239bc.shader.meta": "1ce52daf7884e166ed8855f98c82f2f1c8776aec954c962305fbbbd315852158",
+    "unity/Assets/Official/Home/Airship/Banner/Converted/325291ed83373219.asset": "56055ed4e1cd42957f575ba960be3afea237f40e60d0e5d5b02cd6716fe7eb42",
+    "unity/Assets/Official/Home/Airship/Banner/Converted/325291ed83373219.asset.meta": "0a008beab778c8c1eab18d43568128698f862fc15333ad96a64312749a8e0909",
+    "unity/Assets/Official/Home/Airship/Banner/Converted/2800b14b8cfe1b5f.asset": "5caa7e65f280896b4567ccd3c100475732fd65d57723e4a92be004b154471f5c",
+    "unity/Assets/Official/Home/Airship/Banner/Converted/2800b14b8cfe1b5f.asset.meta": "c102e3a769d55cd9fe4c157ce0673a44593f0e81a3d41f51c2cc4107a804a1bb",
+    "unity/Assets/Official/Home/Airship/Banner/Converted/47ac6416b33c70e0.asset": "0a8283b2232a67dec6ad2339f639a8cb1991b1d53c462906dfa15de79b137f95",
+    "unity/Assets/Official/Home/Airship/Banner/Converted/47ac6416b33c70e0.asset.meta": "6b693fd54099b456bcc08cb5b78ccffbba310d4e55cee336ab26856369c773d3",
+    "unity/Assets/Official/Home/Airship/Banner/Converted/008a3aac2b91b89f.shader": "7e99a58f69e2e36e2f619cf233520661db47756fe392463d071b9a1cad748762",
+    "unity/Assets/Official/Home/Airship/Banner/Converted/008a3aac2b91b89f.shader.meta": "b2bbf908fed8dde2f52e456abbb08acfe736584130c2e9919ecc01ef7ab90a2e",
+    "unity/Assets/Official/Home/Airship/Banner/Converted/54c3fa17e9f27094.asset": "8cc1190a698978086f744de1c9aa2c6b4ded03768be6508f46eb76815dcddec1",
+    "unity/Assets/Official/Home/Airship/Banner/Converted/54c3fa17e9f27094.asset.meta": "070dd85f88924a032ff509ae7120084a8387e52b5b90b4ea497173febf20dc8f",
+    "unity/Assets/Official/Home/Airship/Banner/Converted/ec439825516ce97a.asset": "e419d2635b9ebc9471c6246af43a9241adcde30d2fb1d479a0209e3b0554669d",
+    "unity/Assets/Official/Home/Airship/Banner/Converted/ec439825516ce97a.asset.meta": "2b21a48888d49c70dd53b790702dbe8f9b8b1d5fdd7f1f036f53dd0f1aa28ae1",
+    "unity/Assets/Official/Home/Airship/Banner/ActivePayItem.prefab": "7b6c55d5a69030b4bf8649d3b92ca286a2c5ea2dec1e74688283981ff7dd8cd2",
+    "unity/Assets/Official/Home/Airship/Banner/ActivePayItem.prefab.meta": "671b8661003cf41a3a9e4da93b877ee8a09418539bd26187aac3ed3fc9cfcf7f",
+    "unity/Assets/Official/Home/Airship/Banner/SeasonPreviewItem1.prefab": "d72183499f763bc0aa5187c144f3321a5c57ec2e7f10e94087c87775ad23696e",
+    "unity/Assets/Official/Home/Airship/Banner/SeasonPreviewItem1.prefab.meta": "ec1d0d88ede241c7c9d0aded983d3bcfe544f1de3f22dc3839941daf7c4ade1f",
+    "unity/Assets/Official/Home/Airship/Banner/SeasonPreviewItem2.prefab": "c658c3059053ffbc193f5ec03d904dd1c0c507a53430c1097793dcbf314b0e37",
+    "unity/Assets/Official/Home/Airship/Banner/SeasonPreviewItem2.prefab.meta": "e6000acd03aec837bacf8c55e3d73ff9113bb16a53698ea3968059618c9fc5b1",
+    "unity/Assets/Official/Home/Airship/Banner/SimpleSunnyItemPreview.prefab": "3827331b7d534d101b6304c3d388d0e18757081b125aa6e20bd496dac6b9c4ac",
+    "unity/Assets/Official/Home/Airship/Banner/SimpleSunnyItemPreview.prefab.meta": "b8f932ce62f9dc8099ebfb628728739afe8865dce6088eb2808be718412d75e3",
+    "unity/Assets/Official/Home/Airship/Banner/ActivityEntrySummerItem.prefab": "ca7a581df0e56f52d598f0669295d5c62e372bbed75e9988f5e984c76dd607dd",
+    "unity/Assets/Official/Home/Airship/Banner/ActivityEntrySummerItem.prefab.meta": "54641bfb9cf35f01f66ff8978e1b26390c52ae7efc6d6f20432c4bc754d57004"
+  },
+  "scope": "Original airship activity banners and dynamically loaded zh_CN language sprites."
+}
