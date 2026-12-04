@@ -188,8 +188,10 @@ namespace Zjcs.Presentation.Commerce
             RequireOpenProfile();
             if (!session.Advance(DateTime.Now))
                 return new CommerceTransactionResult(CommerceTransactionCode.PersistenceFailed, "返利存档刷新失败，请重试。");
+            if (RebateRules.VoucherItemId != Catalog.Data.settings.voucherItemId)
+                return new CommerceTransactionResult(CommerceTransactionCode.InvalidRewards, "返利代金券配置不一致。");
             return OfflineCommerceTransaction.ClaimCashRebate(session.State,
-                Catalog.Data.settings.voucherItemId, CurrentRebateVoucher, session.Persist);
+                RebateRules.VoucherItemId, RebateRules.CurrentAwards(CurrentCashRechargeValue), session.Persist);
         }
 
         public CommerceTransactionResult ClaimAccumulated(int level)

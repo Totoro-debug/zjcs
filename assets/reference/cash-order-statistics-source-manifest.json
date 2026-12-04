@@ -6,7 +6,9 @@
     ".tools/source-packages/current/official-code/common-source/Common/ECurrencyType.cs": "074aa3ee636527a5d5c31e3f045f7e9f6226d2f1ef975c9d1a3a3cd39e457de7",
     ".tools/source-packages/current/official-code/common-source/Common/MoneyCostInfo.cs": "4c64cf870b4b35c9101a6be0690c43017b6ff94e943fe197b7c9c56d472eca4f",
     ".tools/source-packages/current/official-code/common-source/Common/MoneyCostInfoParser.cs": "ae6a5ee6427b0594ba40767dc4f8d3318350cb948a22685ad1a40cb5fc65c270",
+    ".tools/source-packages/current/official-code/common-source/Common/PayRebateUtils.cs": "586187310bc1560f4de9fee6428d5937b10888321085ecf7c6be215963e8bd16",
     ".tools/source-packages/current/official-code/common-source/Common/TbMoneyCostInfo.cs": "4e420c18b30faa8b3d8fb9e8fd5b52c4e35c14b3058a27efb013647772ca9784",
+    ".tools/source-packages/current/official-code/common-source/Common/TopUpRebateSetting.cs": "602c07d5dfd92d73c4cf221e2fd039f2e9ad37df279f62434116fe71b6a42d7a",
     ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d"
   },
   "configuration": {
@@ -23,7 +25,7 @@
     "payload_sha256": "622b1032c149394484635d0ddd6b43d2da3ae8f2c76bc5653db61557b7df9036",
     "constructor": "TbMoneyCostInfo"
   },
-  "generator_sha256": "84100c28cff39b22eccadee8e5e3aab3b343e11aa4363d81abefd4daa9e47c4a",
+  "generator_sha256": "336aab044d60dcfa821c30202446898a50fcb756838c6f718251a283a0edbfb4",
   "existing_catalog": {
     "path": "unity/Assets/Game/Resources/Commerce/commerce-runtime.json",
     "manifest": "854_156383",
@@ -290,16 +292,24 @@
     }
   ],
   "outputs": {
-    "unity/Assets/Game/Runtime/Offline/Commerce/OfflineCommerceTransaction.cs": "d22c78b419b7fefc6615125356c58e5505c1f17c6a298dd8ae9579b2c194cd2f",
-    "unity/Assets/Game/Runtime/Offline/Commerce/OfflineCommerceSession.cs": "449f951745896200eb647832b388f44532427ac3d0f2c7ee0d7d758e94257918",
-    "scripts/fixtures/cash_order_statistics_validation.cs": "f2ffb606ea4c55d58d2103a2060d4ceeab859efeb085a780d62a1b2ad8b2e6ed",
-    "scripts/fixtures/cash_order_transaction_checks.cs": "13de6a2917f657244b0278dcd8acc7edb0fda7c506c74a5a6e9af28dac3dba8d",
-    "scripts/test_cash_order_statistics.ps1": "621ec670fcbd1a668a2631a85d33f044eccf32871249496cde8e6033bf8b6999"
+    "unity/Assets/Game/Runtime/Offline/Commerce/OfflineCommerceTransaction.cs": "c51160a53c617f3abb9584cc153a3fde26c1e7fb8701f1459cc4de2fd7ee3268",
+    "unity/Assets/Game/Runtime/Offline/Commerce/OfflineCommerceSession.cs": "f2b80ab48317d884638debdfee244c8ef077294e880134e92cae54ee5250c5b7",
+    "unity/Assets/Game/Runtime/Offline/Commerce/OfflineCashRebateRules.cs": "986a087fb6b4ac4eab51f46e4b707c096d2ca8dffe0a2df5dffee61a6c5d3aba",
+    "unity/Assets/Game/Runtime/Presentation/Commerce/CommerceFeatureRuntime.cs": "89265c3ce94196fe4c1f544d83d859c2745a0e8e48b87be463d663c5189f596d",
+    "scripts/fixtures/cash_order_statistics_validation.cs": "671ce13de44bccc315e07bd6fb4918c49995355d7e289c2bdad561f9e69056d9",
+    "scripts/fixtures/cash_order_transaction_checks.cs": "4e189945c65a205f82be1da9b4362a22827983be8e59490c650759cb2bec644c",
+    "scripts/test_cash_order_statistics.ps1": "6b3955d2820f1cff35b397cbaa8307264b2bd9aa912a185c547a948d97536a20"
+  },
+  "cumulative_rebate_source": {
+    "path": "assets/reference/pay-rebate-calculator-source-manifest.json",
+    "sha256": "2f12c680652d7fd240414968f108bc3648314aef44fcda2081cca5763c9744fc"
   },
   "adaptations": [
     "User-confirmed local statistics count only successful simulated cash orders after integration, including voucher purchases.",
     "CNY cash prices are verified against the selected native point units; 星眷 and legacy PaidOrders are not used to reconstruct historical cash.",
-    "New statistics are saved with the commerce inventory transaction; voucher consumption preserves the separate original 星眷 behavior."
+    "New statistics are saved with the commerce inventory transaction; voucher consumption preserves the separate original 星眷 behavior.",
+    "User-confirmed subsequent cash orders may claim cumulative voucher differences. Native extra-item entitlements use independent persisted cumulative records so appearances are not issued again.",
+    "Inventory and the complete rebate record commit atomically after comparing against the latest durable record. Ordinary purchases preserve other sessions' latest rebate records; missing legacy item records mean none claimed."
   ],
-  "scope": "Cash statistics and durable purchase integration only; rebate claims and original rebate windows remain separate."
+  "scope": "Cash statistics and atomic local cumulative rebate claims, including native extra items. Original rebate windows and the complete building flow require separate acceptance."
 }

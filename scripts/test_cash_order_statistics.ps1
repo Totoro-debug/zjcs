@@ -25,7 +25,7 @@ Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/cash_order_statistics_
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/cash_order_transaction_checks.cs') -Destination (Join-Path $fixture 'CashOrderTransactionChecks.cs')
 @{
     name = 'Zjcs.Validation.CashOrderStatistics'; includePlatforms = @('Editor')
-    references = @('Zjcs.Offline.Commerce','Zjcs.Offline.State','Zjcs.Offline.Progression','Zjcs.Offline.CharacterCreation')
+    references = @('Zjcs.Offline.Commerce','Zjcs.Offline.State','Zjcs.Offline.Progression','Zjcs.Offline.CharacterCreation','Zjcs.Official.PayRebate')
 } | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $fixture 'Zjcs.Validation.CashOrderStatistics.asmdef') -Encoding utf8
 $work = New-ZjcsValidationWorkspace -Name 'cash-order-statistics'
 $names = @('ZJCS_VALIDATION_DIR','ZJCS_CASH_ORDER_PROJECT')

@@ -65,6 +65,49 @@ public static class CashOrderTransactionChecks
         require(OfflineCommerceTransaction.ClaimCashRebate(secondWindow,voucher,120,saveClaim).Code==CommerceTransactionCode.PersistenceFailed&&durableVouchers==120&&secondWindow.RebateClaimedVoucherValue==0,"stale second window cannot grant the same durable rebate again");
         require(OfflineCommerceTransaction.TryResolveRebateClaim(snapshot,snapshot.Clone(),120,out long preserved)&&preserved==120,"an ordinary purchase preserves a claim committed by another session");
         require(!OfflineCommerceTransaction.TryResolveRebateClaim(firstWindow,firstWindow.Clone(),0,out _),"a missing or older durable marker cannot silently roll back claim history");
+        var legacyItems=new OfflineCommerceState{RebateClaimedItems=null};
+        require(OfflineCommerceState.IsValid(legacyItems)&&legacyItems.Clone().RebateClaimedItems.Count==0,"legacy saves have no guessed extra-item claims");
+        require(!OfflineCommerceState.IsValid(new OfflineCommerceState{RebateClaimedItems=new List<CommerceAmount>{new CommerceAmount{ItemId=36000,Count=-1}}}),"negative extra-item claim history is invalid");
+        require(!OfflineCommerceState.IsValid(new OfflineCommerceState{RebateClaimedItems=new List<CommerceAmount>{new CommerceAmount{ItemId=36000,Count=1},new CommerceAmount{ItemId=36000,Count=1}}}),"duplicate extra-item claim identities are invalid");
+        var awards=new Dictionary<int,long>{{voucher,1200},{36000,1},{36100,1}};
+        var extra=new OfflineCommerceState();
+        var extraFailed=OfflineCommerceTransaction.ClaimCashRebate(extra,voucher,awards,candidate=>{
+            require(candidate.RebateClaimedItems.Count==2&&candidate.Inventory.Count==3,"voucher and both appearance claim records share one save candidate");return false;});
+        require(extraFailed.Code==CommerceTransactionCode.PersistenceFailed&&extra.Inventory.Count==0&&extra.RebateClaimedItems.Count==0&&extra.RebateClaimedVoucherValue==0,"failed native extra awards roll back all inventory and claim records");
+        var extraSuccess=OfflineCommerceTransaction.ClaimCashRebate(extra,voucher,awards,_=>true);
+        require(extraSuccess.Code==CommerceTransactionCode.Applied&&extraSuccess.Rewards.Count==3&&extra.RebateClaimedItems.Count==2
+            &&extra.Inventory.Single(row=>row.ItemId==36000).Count==1&&extra.Inventory.Single(row=>row.ItemId==36100).Count==1,"both native appearance items are delivered exactly once");
+        require(OfflineCommerceTransaction.ClaimCashRebate(extra,voucher,awards,_=>throw new Exception("duplicate extra awards persisted")).Code==CommerceTransactionCode.SoldOut,"repeated native cumulative award cannot reissue appearances");
+        awards[voucher]=1250;
+        var extraLater=OfflineCommerceTransaction.ClaimCashRebate(extra,voucher,awards,_=>true);
+        require(extraLater.Code==CommerceTransactionCode.Applied&&extraLater.Rewards.Count==1&&extraLater.Rewards[voucher]==50
+            &&extra.Inventory.Single(row=>row.ItemId==36000).Count==1,"later cumulative cash grants only the voucher difference");
+        require(OfflineCommerceTransaction.ClaimCashRebate(extra,voucher,1260,_=>true).Code==CommerceTransactionCode.Applied
+            &&extra.RebateClaimedItems.Count==2,"the voucher-only compatibility entry preserves earlier appearance history");
+        var extraClone=extra.Clone();extraClone.RebateClaimedItems[0].Count=9;
+        require(extra.RebateClaimedItems[0].Count==1,"extra-item history participates in deep candidate cloning");
+        var badAwards=new Dictionary<int,long>{{voucher,1260},{36000,0},{36100,1}};
+        require(OfflineCommerceTransaction.ClaimCashRebate(extra,voucher,badAwards,_=>throw new Exception("lower extra entitlement persisted")).Code==CommerceTransactionCode.StaleQuote,"an extra-item entitlement cannot move backward");
+        var extraOverflow=new OfflineCommerceState();extraOverflow.Inventory.Add(new CommerceAmount{ItemId=36000,Count=long.MaxValue});
+        require(OfflineCommerceTransaction.ClaimCashRebate(extraOverflow,voucher,awards,_=>throw new Exception("extra overflow persisted")).Code==CommerceTransactionCode.InvalidRewards
+            &&extraOverflow.Inventory.Count==1&&extraOverflow.RebateClaimedItems.Count==0,"an appearance overflow rejects the entire voucher and item claim");
+        var completeBase=new OfflineCommerceState();var completeDurable=completeBase.Clone();
+        Func<OfflineCommerceState,bool> saveComplete=candidate=>{
+            if(!OfflineCommerceTransaction.TryResolveRebateClaims(completeBase,candidate,completeDurable,out long value,out var items))return false;
+            completeDurable=candidate.Clone();completeDurable.RebateClaimedVoucherValue=value;completeDurable.RebateClaimedItems=items;return true;};
+        var completeFirst=completeBase.Clone();var completeSecond=completeBase.Clone();
+        require(OfflineCommerceTransaction.ClaimCashRebate(completeFirst,voucher,awards,saveComplete).Code==CommerceTransactionCode.Applied,"first window commits the complete rebate claim record");
+        require(OfflineCommerceTransaction.ClaimCashRebate(completeSecond,voucher,awards,saveComplete).Code==CommerceTransactionCode.PersistenceFailed
+            &&completeSecond.Inventory.Count==0&&completeSecond.RebateClaimedItems.Count==0,"another stale window cannot duplicate either appearance award");
+        require(OfflineCommerceTransaction.TryResolveRebateClaims(completeBase,completeBase.Clone(),completeDurable,out long completeValue,out var completeItems)
+            &&completeValue==1250&&completeItems.Count==2,"an ordinary purchase preserves the latest complete rebate record");
+        completeItems[0].Count=8;
+        require(completeDurable.RebateClaimedItems[0].Count==1,"resolved durable item records cannot alias a caller's mutable candidate");
+        require(!OfflineCommerceTransaction.TryResolveRebateClaims(completeFirst,completeFirst.Clone(),completeBase,out _,out _),"a missing durable appearance record cannot silently roll back history");
+        var backwards=completeFirst.Clone();backwards.RebateClaimedItems.Clear();
+        require(!OfflineCommerceTransaction.TryResolveRebateClaims(completeFirst,backwards,completeFirst,out _,out _),"a candidate cannot erase already delivered appearance history");
+        var onlyVoucher=new OfflineCommerceState{RebateClaimedVoucherValue=1250};
+        require(!OfflineCommerceTransaction.TryResolveRebateClaims(onlyVoucher,completeFirst,completeDurable,out _,out _),"equal voucher totals still detect a concurrent extra-item claim");
         return "CASH_ORDER_TRANSACTIONS_PASSED: "+checks;
     }
 }

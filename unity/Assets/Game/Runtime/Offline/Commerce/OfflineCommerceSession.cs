@@ -150,8 +150,11 @@ namespace Zjcs.Offline.Commerce
             }
             if (!changed)
             {
-                State.CashRechargeValue = ReadCashRechargeValue(profile.Save.Player);
-                State.RebateClaimedVoucherValue = ReadRebateClaimedVoucherValue(profile.Save.Player);
+                var latest = ReadEmbeddedState(profile.Save.Player);
+                State.CashRechargeValue = latest?.CashRechargeValue ?? 0;
+                State.RebateClaimedVoucherValue = latest?.RebateClaimedVoucherValue ?? 0;
+                State.RebateClaimedItems = latest?.RebateClaimedItems?.Select(item => item.Clone()).ToList()
+                    ?? new List<CommerceAmount>();
                 return true;
             }
             if (!PersistState(candidate, false)) return false;
@@ -202,17 +205,17 @@ namespace Zjcs.Offline.Commerce
                 string eventId = "commerce:" + Guid.NewGuid().ToString("N");
                 ProgressionResult result = profile.ApplyInventoryTransaction(eventId, mainline =>
                 {
-                    var latestCommerce = string.IsNullOrEmpty(mainline.Player.CommerceStateJson) ? null
-                        : JsonUtility.FromJson<OfflineCommerceSave>(mainline.Player.CommerceStateJson);
-                    long latestClaimed = latestCommerce?.State.RebateClaimedVoucherValue ?? 0;
-                    if (!OfflineCommerceTransaction.TryResolveRebateClaim(State, candidate, latestClaimed, out long resolvedClaim))
+                    var latestCommerce = ReadEmbeddedState(mainline.Player) ?? new OfflineCommerceState();
+                    if (!OfflineCommerceTransaction.TryResolveRebateClaims(State, candidate, latestCommerce,
+                        out long resolvedClaim, out List<CommerceAmount> resolvedItems))
                         throw new InvalidOperationException("The rebate claim changed in another commerce session.");
                     ApplyDelta(mainline.Player, delta);
                     var final = candidate.Clone();
                     final.RebateClaimedVoucherValue = resolvedClaim;
+                    final.RebateClaimedItems = resolvedItems;
                     // Another cash session may have committed since this quote.
                     // Merge only this order's increment with the latest profile.
-                    final.CashRechargeValue = checked(ReadCashRechargeValue(mainline.Player) + cashDelta);
+                    final.CashRechargeValue = checked(latestCommerce.CashRechargeValue + cashDelta);
                     final.Inventory = ToAmounts(mainline.Player.Inventory);
                     SyncPeriodicCharacterProperties(mainline.Player.CharacterProperties, final);
                     mainline.Player.CommerceStateJson = JsonUtility.ToJson(new OfflineCommerceSave { State = final });
@@ -224,6 +227,7 @@ namespace Zjcs.Offline.Commerce
                 candidate.Inventory = persisted.Inventory;
                 candidate.CashRechargeValue = persisted.CashRechargeValue;
                 candidate.RebateClaimedVoucherValue = persisted.RebateClaimedVoucherValue;
+                candidate.RebateClaimedItems = persisted.RebateClaimedItems;
                 return true;
             }
             catch

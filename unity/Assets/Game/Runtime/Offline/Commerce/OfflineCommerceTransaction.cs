@@ -54,6 +54,8 @@ namespace Zjcs.Offline.Commerce
         public long CashRechargeValue;
         // Cumulative voucher entitlement already delivered by the local rebate page.
         public long RebateClaimedVoucherValue;
+        // Missing in legacy saves means no extra rebate items have been delivered.
+        public List<CommerceAmount> RebateClaimedItems = new List<CommerceAmount>();
         public List<CommerceAmount> Inventory = new List<CommerceAmount>();
         public List<CommerceCounter> Bought = new List<CommerceCounter>();
         public List<CommerceCounter> PaidOrders = new List<CommerceCounter>();
@@ -80,6 +82,7 @@ namespace Zjcs.Offline.Commerce
             Copy(AccumulatedClaims, copy.AccumulatedClaims, item => item.Clone());
             Copy(FirstClaims, copy.FirstClaims, item => item.Clone());
             Copy(DailyFreeClaims, copy.DailyFreeClaims, item => item.Clone());
+            if (RebateClaimedItems != null) Copy(RebateClaimedItems, copy.RebateClaimedItems, item => item.Clone());
             return copy;
         }
 
@@ -92,6 +95,7 @@ namespace Zjcs.Offline.Commerce
                 && state.AccumulatedValue >= 0
                 && state.CashRechargeValue >= 0
                 && state.RebateClaimedVoucherValue >= 0
+                && (state.RebateClaimedItems == null || ValidAmounts(state.RebateClaimedItems))
                 && ValidAmounts(state.Inventory) && ValidCounters(state.Bought)
                 && ValidCounters(state.PaidOrders) && ValidCounters(state.AccumulatedClaims)
                 && ValidCounters(state.FirstClaims) && ValidCounters(state.DailyFreeClaims);
@@ -337,27 +341,44 @@ namespace Zjcs.Offline.Commerce
         /// </summary>
         public static CommerceTransactionResult ClaimCashRebate(OfflineCommerceState state,
             int voucherItemId, long cumulativeVoucherValue, Func<OfflineCommerceState, bool> persist)
+            => ClaimCashRebate(state, voucherItemId,
+                new Dictionary<int,long> { [voucherItemId] = cumulativeVoucherValue }, persist);
+
+        public static CommerceTransactionResult ClaimCashRebate(OfflineCommerceState state,
+            int voucherItemId, IReadOnlyDictionary<int,long> cumulativeAwards, Func<OfflineCommerceState, bool> persist)
         {
             if (!OfflineCommerceState.IsValid(state) || voucherItemId <= 0
+                || cumulativeAwards == null || !cumulativeAwards.TryGetValue(voucherItemId, out long cumulativeVoucherValue)
                 || cumulativeVoucherValue < 0 || persist == null)
                 return Result(CommerceTransactionCode.InvalidRequest, "返利领取请求无效。");
             if (cumulativeVoucherValue < state.RebateClaimedVoucherValue)
                 return Result(CommerceTransactionCode.StaleQuote, "返利累计值已回退，请重新读取。");
-            long difference = cumulativeVoucherValue - state.RebateClaimedVoucherValue;
-            if (difference == 0)
-                return Result(CommerceTransactionCode.SoldOut, "当前没有新的返利可领取。");
-            if (Amount(state, voucherItemId) > long.MaxValue - difference)
-                return Result(CommerceTransactionCode.InvalidRewards, "返利奖励超出有效范围。");
             OfflineCommerceState candidate = state.Clone();
-            SetAmount(candidate, voucherItemId, Amount(candidate, voucherItemId) + difference);
+            var differences = new Dictionary<int,long>();
+            foreach (var award in cumulativeAwards)
+            {
+                if (award.Key <= 0 || award.Value < 0)
+                    return Result(CommerceTransactionCode.InvalidRequest, "返利奖励配置无效。");
+                long claimed = award.Key == voucherItemId ? state.RebateClaimedVoucherValue
+                    : Amount(state.RebateClaimedItems, award.Key);
+                if (award.Value < claimed)
+                    return Result(CommerceTransactionCode.StaleQuote, "返利累计值已回退，请重新读取。");
+                long difference = award.Value - claimed;
+                if (difference > 0) differences.Add(award.Key, difference);
+                if (award.Key != voucherItemId && award.Value > 0)
+                    SetAmount(candidate.RebateClaimedItems, award.Key, award.Value);
+            }
+            if (differences.Count == 0)
+                return Result(CommerceTransactionCode.SoldOut, "当前没有新的返利可领取。");
+            if (!AddRewards(candidate, differences))
+                return Result(CommerceTransactionCode.InvalidRewards, "返利奖励超出有效范围。");
             candidate.RebateClaimedVoucherValue = cumulativeVoucherValue;
             bool saved;
             try { saved = OfflineCommerceState.IsValid(candidate) && persist(candidate); }
             catch { saved = false; }
             if (!saved) return Result(CommerceTransactionCode.PersistenceFailed, "返利领取未保存，奖励已回滚。");
             CopyState(candidate, state);
-            return Result(CommerceTransactionCode.Applied, "返利差额已领取并保存。",
-                new Dictionary<int,long> { [voucherItemId] = difference });
+            return Result(CommerceTransactionCode.Applied, "返利差额已领取并保存。", differences);
         }
 
         // The durable profile owner calls this inside its inventory transaction.
@@ -370,6 +391,43 @@ namespace Zjcs.Offline.Commerce
             if (candidate.RebateClaimedVoucherValue == previous.RebateClaimedVoucherValue) return true;
             if (latestClaimed != previous.RebateClaimedVoucherValue) return false;
             resolved = candidate.RebateClaimedVoucherValue;
+            return true;
+        }
+
+        // Compare the complete rebate claim record before applying inventory deltas.
+        // Ordinary purchases retain the newest record, including another session's items.
+        public static bool TryResolveRebateClaims(OfflineCommerceState previous,
+            OfflineCommerceState candidate, OfflineCommerceState latest,
+            out long voucherValue, out List<CommerceAmount> items)
+        {
+            voucherValue = 0;
+            items = null;
+            if (!OfflineCommerceState.IsValid(previous) || !OfflineCommerceState.IsValid(candidate)
+                || !OfflineCommerceState.IsValid(latest)) return false;
+            if (candidate.RebateClaimedVoucherValue < previous.RebateClaimedVoucherValue
+                || latest.RebateClaimedVoucherValue < previous.RebateClaimedVoucherValue) return false;
+            if (previous.RebateClaimedItems != null)
+                foreach (var prior in previous.RebateClaimedItems)
+                    if (Amount(candidate.RebateClaimedItems, prior.ItemId) < prior.Count
+                        || Amount(latest.RebateClaimedItems, prior.ItemId) < prior.Count) return false;
+            bool changed = candidate.RebateClaimedVoucherValue != previous.RebateClaimedVoucherValue
+                || !SameAmounts(candidate.RebateClaimedItems, previous.RebateClaimedItems);
+            if (changed && (latest.RebateClaimedVoucherValue != previous.RebateClaimedVoucherValue
+                || !SameAmounts(latest.RebateClaimedItems, previous.RebateClaimedItems))) return false;
+            var resolved = changed ? candidate : latest;
+            voucherValue = resolved.RebateClaimedVoucherValue;
+            items = new List<CommerceAmount>();
+            if (resolved.RebateClaimedItems != null)
+                foreach (var item in resolved.RebateClaimedItems) items.Add(item.Clone());
+            return true;
+        }
+
+        static bool SameAmounts(List<CommerceAmount> left, List<CommerceAmount> right)
+        {
+            if (left != null)
+                foreach (var item in left) if (Amount(right, item.ItemId) != item.Count) return false;
+            if (right != null)
+                foreach (var item in right) if (Amount(left, item.ItemId) != item.Count) return false;
             return true;
         }
 
@@ -430,17 +488,24 @@ namespace Zjcs.Offline.Commerce
         }
 
         private static long Amount(OfflineCommerceState state, int itemId)
+            => Amount(state.Inventory, itemId);
+
+        private static long Amount(List<CommerceAmount> amounts, int itemId)
         {
-            foreach (CommerceAmount item in state.Inventory)
+            if (amounts == null) return 0;
+            foreach (CommerceAmount item in amounts)
                 if (item.ItemId == itemId) return item.Count;
             return 0;
         }
 
         private static void SetAmount(OfflineCommerceState state, int itemId, long count)
+            => SetAmount(state.Inventory, itemId, count);
+
+        private static void SetAmount(List<CommerceAmount> amounts, int itemId, long count)
         {
-            foreach (CommerceAmount item in state.Inventory)
+            foreach (CommerceAmount item in amounts)
                 if (item.ItemId == itemId) { item.Count = count; return; }
-            state.Inventory.Add(new CommerceAmount { ItemId = itemId, Count = count });
+            amounts.Add(new CommerceAmount { ItemId = itemId, Count = count });
         }
 
         private static long Counter(List<CommerceCounter> values, string key)
@@ -466,6 +531,7 @@ namespace Zjcs.Offline.Commerce
             target.AccumulatedValue = source.AccumulatedValue;
             target.CashRechargeValue = source.CashRechargeValue;
             target.RebateClaimedVoucherValue = source.RebateClaimedVoucherValue;
+            target.RebateClaimedItems = source.RebateClaimedItems;
             target.Inventory = source.Inventory;
             target.Bought = source.Bought;
             target.PaidOrders = source.PaidOrders;

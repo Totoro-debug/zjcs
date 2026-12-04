@@ -45,6 +45,7 @@ public static class CashOrderStatisticsValidation
     }
     static void Require(bool condition,string message)
     { if(!condition)throw new InvalidOperationException(message);Debug.Log("CASH_ORDER_CHECK("+(++checks)+"): "+message); }
+    static long Amount(OfflineCommerceState state,int itemId) => state.Inventory.Where(row=>row.ItemId==itemId).Sum(row=>row.Count);
     static CommercePurchaseRequest Request(CommerceOffer offer,CommercePaymentMethod method) => new CommercePurchaseRequest {
         Kind=offer.Kind,Id=offer.Id,GroupId=offer.GroupId,ExpectedPeriod=offer.Period,ExpectedBought=offer.Bought,
         ExpectedMoneyCostId=offer.MoneyCostId,ExpectedVoucherCost=offer.VoucherCost,ExpectedRewards=offer.Rewards,PaymentMethod=method};
@@ -76,7 +77,7 @@ public static class CashOrderStatisticsValidation
     }
     static void Check()
     {
-        Require(CashOrderTransactionChecks.Run()=="CASH_ORDER_TRANSACTIONS_PASSED: 23","Common cash transaction checks pass in actual Unity");
+        Require(CashOrderTransactionChecks.Run()=="CASH_ORDER_TRANSACTIONS_PASSED: 42","Common cash transaction checks pass in actual Unity");
         CheckRules();
         string saves=Path.Combine(Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR"),"saves");
         var creation=Zjcs.Offline.CharacterCreation.CharacterCreationOfflineService.OpenDefault(saves);
@@ -85,8 +86,9 @@ public static class CashOrderStatisticsValidation
         Require(creation.TrySetInitialWeapon(slot,Zjcs.Offline.CharacterCreation.CharacterCreationOfflineService.SwordInitialWeaponType,out error),"Persist the original starting weapon: "+error);
         var slots=new ProfileSlotCatalog(saves);var profile=OfflineMainlineProgressSession.OpenCharacter(slots,slot);
         var old=new OfflineCommerceState {AccumulatedValue=999};old.PaidOrders.Add(new CommerceCounter{Key="601",Count=77});
-        string legacy=JsonUtility.ToJson(new OfflineCommerceSave{State=old}).Replace(",\"CashRechargeValue\":0","").Replace("\"CashRechargeValue\":0,","");
-        Require(!legacy.Contains("CashRechargeValue"),"Prepare a real legacy ledger without the new field");
+        string legacy=JsonUtility.ToJson(new OfflineCommerceSave{State=old}).Replace(",\"CashRechargeValue\":0","").Replace("\"CashRechargeValue\":0,","")
+            .Replace(",\"RebateClaimedItems\":[]","").Replace("\"RebateClaimedItems\":[],","");
+        Require(!legacy.Contains("CashRechargeValue")&&!legacy.Contains("RebateClaimedItems"),"Prepare a real legacy ledger without the new cash or extra-item fields");
         Require(profile.ApplyCharacterMutation(player=>player.CommerceStateJson=legacy,"cash-legacy-ledger").IsApplied,"Commit isolated legacy history through the profile owner");
         var now=new DateTime(2026,12,4,12,0,0,DateTimeKind.Local);
         var session=OfflineCommerceSession.Open(slots,slot,now,profile);
@@ -146,5 +148,82 @@ public static class CashOrderStatisticsValidation
         Require(cold.Advance(now)&&cold.State.CashRechargeValue==expected,"Reconciliation refreshes cash statistics without counting another order");
         otherProfile.Reload();
         Require(OfflineCommerceSession.ReadCashRechargeValue(otherProfile.Save.Player)==expected,"The shared read boundary uses the latest embedded ledger");
+        var rebateRules=OfflineCashRebateRules.LoadDefault();
+        int cumulative=rebateRules.CurrentVoucher(expected);
+        Require(cumulative>0,"The selected native rebate bands calculate the saved cash total");
+        saved=File.ReadAllBytes(path);stateBefore=JsonUtility.ToJson(other.State);
+        using(var locked=File.Open(path,FileMode.Open,FileAccess.Read,FileShare.Read))
+        {
+            var rejected=OfflineCommerceTransaction.ClaimCashRebate(other.State,voucher,cumulative,other.Persist);
+            Require(rejected.Code==CommerceTransactionCode.PersistenceFailed,"A real profile write lock rejects the rebate claim");
+            Require(JsonUtility.ToJson(other.State)==stateBefore&&File.ReadAllBytes(path).SequenceEqual(saved),"A failed rebate claim preserves inventory, claimed marker and durable bytes");
+        }
+        long vouchersBefore=Amount(other.State,voucher);
+        var claimed=OfflineCommerceTransaction.ClaimCashRebate(other.State,voucher,cumulative,other.Persist);
+        Require(claimed.Code==CommerceTransactionCode.Applied&&Amount(other.State,voucher)==vouchersBefore+cumulative
+            &&other.State.RebateClaimedVoucherValue==cumulative,"The actual profile commits voucher award and cumulative claimed marker together");
+        saved=File.ReadAllBytes(path);stateBefore=JsonUtility.ToJson(cold.State);
+        var staleClaim=OfflineCommerceTransaction.ClaimCashRebate(cold.State,voucher,cumulative,cold.Persist);
+        Require(staleClaim.Code==CommerceTransactionCode.PersistenceFailed&&JsonUtility.ToJson(cold.State)==stateBefore
+            &&File.ReadAllBytes(path).SequenceEqual(saved),"The real save owner rejects another session claiming the same cumulative award");
+        Require(coldOffers.Purchase(coldOffers.Quote("voucher",voucherProduct.id,0),CommercePaymentMethod.CashConfirmation).Code==CommerceTransactionCode.Applied,
+            "A stale session can still commit a later genuine cash order");
+        expected+=(long)voucherCost.currencyCost;
+        Require(cold.State.RebateClaimedVoucherValue==cumulative&&cold.State.CashRechargeValue==expected,
+            "The later order preserves the latest claimed marker while increasing actual cash");
+        int nextCumulative=rebateRules.CurrentVoucher(expected);
+        long difference=nextCumulative-cumulative;
+        vouchersBefore=Amount(cold.State,voucher);
+        Require(difference>0&&OfflineCommerceTransaction.ClaimCashRebate(cold.State,voucher,nextCumulative,cold.Persist).Code==CommerceTransactionCode.Applied
+            &&Amount(cold.State,voucher)==vouchersBefore+difference,"New cash spending awards only the native cumulative rebate difference");
+        saved=File.ReadAllBytes(path);
+        Require(OfflineCommerceTransaction.ClaimCashRebate(cold.State,voucher,nextCumulative,cold.Persist).Code==CommerceTransactionCode.SoldOut
+            &&File.ReadAllBytes(path).SequenceEqual(saved),"Repeated confirmation does not write or award the same difference again");
+        var finalProfile=OfflineMainlineProgressSession.OpenCharacter(slots,slot);
+        var finalSession=OfflineCommerceSession.Open(slots,slot,now,finalProfile);
+        Require(finalSession.State.CashRechargeValue==expected&&finalSession.State.RebateClaimedVoucherValue==nextCumulative
+            &&Amount(finalSession.State,voucher)==vouchersBefore+difference,"Cold reopen restores actual cash, latest difference marker and voucher award");
+        Require(finalSession.State.RebateClaimedItems.Count==0,"Legacy and below-threshold claims do not invent appearance claim history");
+        long appearanceThreshold=rebateRules.Bands[rebateRules.Bands.Count-1].MinStarValue[Zjcs.Official.PayRebate.ECurrencyType.CNY];
+        var highProduct=catalog.Data.vouchers.OrderBy(row=>catalog.MoneyCost(row.moneyCostId).currencyCost).Last();
+        long highPrice=(long)catalog.MoneyCost(highProduct.moneyCostId).currencyCost;
+        Require(highPrice>0,"The real voucher catalog supplies a cash order for reaching the native appearance threshold");
+        var highOffers=new OfflineCommerceOffers(catalog,voucher,finalSession);
+        while(finalSession.State.CashRechargeValue<appearanceThreshold)
+        {
+            Require(highOffers.Purchase(highOffers.Quote("voucher",highProduct.id,0),CommercePaymentMethod.CashConfirmation).Code==CommerceTransactionCode.Applied,
+                "Reach the appearance threshold using actual simulated cash orders");
+            expected+=highPrice;
+        }
+        var nativeAwards=rebateRules.CurrentAwards(finalSession.State.CashRechargeValue);
+        Require(nativeAwards.Count==3&&nativeAwards[36000]==1&&nativeAwards[36100]==1,"The real selected rules include both native appearance awards at threshold");
+        var lateProfile=OfflineMainlineProgressSession.OpenCharacter(slots,slot);
+        var lateSession=OfflineCommerceSession.Open(slots,slot,now,lateProfile);
+        long bodyBefore=Amount(finalSession.State,36000),otherBodyBefore=Amount(finalSession.State,36100);
+        saved=File.ReadAllBytes(path);stateBefore=JsonUtility.ToJson(finalSession.State);
+        using(var locked=File.Open(path,FileMode.Open,FileAccess.Read,FileShare.Read))
+        {
+            var rejected=OfflineCommerceTransaction.ClaimCashRebate(finalSession.State,voucher,nativeAwards,finalSession.Persist);
+            Require(rejected.Code==CommerceTransactionCode.PersistenceFailed&&JsonUtility.ToJson(finalSession.State)==stateBefore
+                &&File.ReadAllBytes(path).SequenceEqual(saved),"Real appearance-claim save failure preserves both items, voucher balance and all claim records");
+        }
+        Require(OfflineCommerceTransaction.ClaimCashRebate(finalSession.State,voucher,nativeAwards,finalSession.Persist).Code==CommerceTransactionCode.Applied
+            &&Amount(finalSession.State,36000)==bodyBefore+1&&Amount(finalSession.State,36100)==otherBodyBefore+1
+            &&finalSession.State.RebateClaimedItems.Count==2,"The actual save owner commits both appearance items and their claim records atomically");
+        saved=File.ReadAllBytes(path);stateBefore=JsonUtility.ToJson(lateSession.State);
+        Require(OfflineCommerceTransaction.ClaimCashRebate(lateSession.State,voucher,nativeAwards,lateSession.Persist).Code==CommerceTransactionCode.PersistenceFailed
+            &&JsonUtility.ToJson(lateSession.State)==stateBefore&&File.ReadAllBytes(path).SequenceEqual(saved),"A real stale session cannot duplicate the appearance claim");
+        var lateOffers=new OfflineCommerceOffers(catalog,voucher,lateSession);
+        Require(lateOffers.Purchase(lateOffers.Quote("voucher",highProduct.id,0),CommercePaymentMethod.CashConfirmation).Code==CommerceTransactionCode.Applied
+            &&lateSession.State.RebateClaimedItems.Count==2,"An ordinary stale-session order retains both durable appearance claim records");
+        expected+=highPrice;
+        var laterAwards=rebateRules.CurrentAwards(lateSession.State.CashRechargeValue);
+        var laterResult=OfflineCommerceTransaction.ClaimCashRebate(lateSession.State,voucher,laterAwards,lateSession.Persist);
+        Require(laterResult.Code==CommerceTransactionCode.Applied&&laterResult.Rewards.Count==1&&laterResult.Rewards.ContainsKey(voucher)
+            &&Amount(lateSession.State,36000)==bodyBefore+1&&Amount(lateSession.State,36100)==otherBodyBefore+1,"Further spending awards voucher difference without reissuing either appearance item");
+        var restored=OfflineCommerceSession.Open(slots,slot,now,OfflineMainlineProgressSession.OpenCharacter(slots,slot));
+        Require(restored.State.CashRechargeValue==expected&&restored.State.RebateClaimedItems.Count==2
+            &&Amount(restored.State,36000)==bodyBefore+1&&Amount(restored.State,36100)==otherBodyBefore+1
+            &&restored.State.RebateClaimedVoucherValue==laterAwards[voucher],"Cold reopen restores the complete voucher and appearance claim record");
     }
 }

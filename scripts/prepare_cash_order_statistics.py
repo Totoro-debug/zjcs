@@ -14,7 +14,8 @@ def build():
     source = OfficialSource()
     code = source.prepared_path/'official-code'
     paths = [code/'common-source/Common'/name for name in (
-        'MoneyCostInfo.cs','MoneyCostInfoParser.cs','ECurrencyType.cs')]
+        'MoneyCostInfo.cs','MoneyCostInfoParser.cs','ECurrencyType.cs',
+        'PayRebateUtils.cs','TopUpRebateSetting.cs')]
     with Apk.current() as apk:
         obj = apk.asset('config_luban','/money_cost.g.bytes')
         raw = obj.read().m_Script.encode('utf8','surrogateescape')
@@ -42,18 +43,30 @@ def build():
     outputs = {}
     for name in ('unity/Assets/Game/Runtime/Offline/Commerce/OfflineCommerceTransaction.cs',
                  'unity/Assets/Game/Runtime/Offline/Commerce/OfflineCommerceSession.cs',
+                 'unity/Assets/Game/Runtime/Offline/Commerce/OfflineCashRebateRules.cs',
+                 'unity/Assets/Game/Runtime/Presentation/Commerce/CommerceFeatureRuntime.cs',
                  'scripts/fixtures/cash_order_statistics_validation.cs',
                  'scripts/fixtures/cash_order_transaction_checks.cs',
                  'scripts/test_cash_order_statistics.ps1'):
         outputs[name] = hashlib.sha256((ROOT/name).read_bytes()).hexdigest()
+    rebate_path=ROOT/'assets/reference/pay-rebate-calculator-source-manifest.json'
+    rebate=json.loads(rebate_path.read_bytes())
+    if rebate['manifest'] != source.version:
+        raise ValueError('Use the selected native cumulative rebate awards')
+    for relative,digest in rebate['outputs'].items():
+        if hashlib.sha256((ROOT/relative).read_bytes()).hexdigest() != digest:
+            raise ValueError('The selected native rebate module changed: '+relative)
     return dict(manifest=source.version,verified_code_inputs=proof,configuration=configuration,
         generator_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         existing_catalog=dict(path=catalog.relative_to(ROOT).as_posix(),manifest=legacy['manifest'],sha256=hashlib.sha256(catalog.read_bytes()).hexdigest()),
         verified_current_cny_prices=selected,outputs=outputs,
+        cumulative_rebate_source=dict(path=rebate_path.relative_to(ROOT).as_posix(),sha256=hashlib.sha256(rebate_path.read_bytes()).hexdigest()),
         adaptations=['User-confirmed local statistics count only successful simulated cash orders after integration, including voucher purchases.',
             'CNY cash prices are verified against the selected native point units; 星眷 and legacy PaidOrders are not used to reconstruct historical cash.',
-            'New statistics are saved with the commerce inventory transaction; voucher consumption preserves the separate original 星眷 behavior.'],
-        scope='Cash statistics and durable purchase integration only; rebate claims and original rebate windows remain separate.')
+            'New statistics are saved with the commerce inventory transaction; voucher consumption preserves the separate original 星眷 behavior.',
+            'User-confirmed subsequent cash orders may claim cumulative voucher differences. Native extra-item entitlements use independent persisted cumulative records so appearances are not issued again.',
+            'Inventory and the complete rebate record commit atomically after comparing against the latest durable record. Ordinary purchases preserve other sessions\' latest rebate records; missing legacy item records mean none claimed.'],
+        scope='Cash statistics and atomic local cumulative rebate claims, including native extra items. Original rebate windows and the complete building flow require separate acceptance.')
 
 
 if __name__ == '__main__':
