@@ -38,3 +38,5 @@
 副本、奖励和场景采用固定来源 911_156995。逐页状态反映当前单机接入范围，已有配置的私有路线仍按确认范围开放。[副本来源凭据](../../../assets/reference/dungeons-runtime-source-manifest.json) · [怪物来源凭据](../../../assets/reference/monsters/documentation-source-manifest.json) · [装潢来源凭据](../../../assets/reference/home-decoration-source-manifest.json)
 
 副本已有导出 PNG 按历史原始资源路径连接固定来源目录中的实际纹理；尺寸、通道格式及单层结构一致时直接替换完整像素，保留本地 GUID 和导入设置。尺寸变化及来源未定位的文件另行迁移。[导出 PNG 来源](../../../assets/reference/current-exported-dungeon-pngs-source-manifest.json)
+
+既有序列化来源 DLL 使用固定来源的原生导出，保留文件名、GUID、PE／CLI 格式及禁用导入设置；共用音频引用的脚本编号和字段绑定配套维护，见[来源程序集](../../../assets/reference/dungeon-ui/current-source-assemblies-source-manifest.json)。这些载荷仅供原生序列化来源绑定，游戏逻辑仍由各功能的本地实现提供。
