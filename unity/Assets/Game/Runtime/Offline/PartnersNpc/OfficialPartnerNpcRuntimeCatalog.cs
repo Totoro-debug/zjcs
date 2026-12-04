@@ -24,7 +24,7 @@ namespace Zjcs.Offline.PartnersNpc
         public static OfficialPartnerNpcRuntimeCatalog Load()
         {
             var result = Resources.Load<OfficialPartnerNpcRuntimeCatalog>("Partners/OfficialPartnerNpcRuntimeCatalog");
-            if (!result || result.manifest != "884_156692" || !result.dependencies ||
+            if (!result || result.manifest != "911_156995" || !result.dependencies ||
                 result.assemblies == null || result.assemblies.Length != 3 || result.tables == null || result.tables.Length != 14 ||
                 string.IsNullOrEmpty(result.propertyBinarySha256))
                 throw new InvalidOperationException("Selected original NPC runtime catalog is incomplete: loaded=" + (bool)result +

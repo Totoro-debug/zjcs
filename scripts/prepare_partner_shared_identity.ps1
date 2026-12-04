@@ -1,6 +1,7 @@
 param(
     [Parameter(Mandatory)][string]$OriginalDirectory,
     [Parameter(Mandatory)][string]$Destination,
+    [string]$MetadataDirectory,
     [string]$Cecil='D:/Tool/Unity/Editor/Data/Tools/ScriptUpdater/Unity.Cecil.dll'
 )
 $ErrorActionPreference='Stop'
@@ -15,6 +16,10 @@ $resolver.AddSearchDirectory($OriginalDirectory)
 # IL2CPP metadata is used only to resolve attribute/enum signatures while
 # writing the selected modules. Dummy assemblies are never runtime payloads.
 $resolver.AddSearchDirectory((Join-Path $OriginalDirectory '../../aot-metadata/DummyDll'))
+if ($MetadataDirectory) {
+    if (-not (Test-Path -LiteralPath $MetadataDirectory -PathType Container)) { throw 'Original attribute metadata directory is absent' }
+    $resolver.AddSearchDirectory([System.IO.Path]::GetFullPath($MetadataDirectory))
+}
 $reader=[Mono.Cecil.ReaderParameters]::new()
 $reader.AssemblyResolver=$resolver
 function Get-MethodFingerprint($module) {
