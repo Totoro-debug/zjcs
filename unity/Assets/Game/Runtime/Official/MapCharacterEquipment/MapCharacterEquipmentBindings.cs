@@ -1,36 +1,37 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using Zjcs.Official.StoryAttachment;
-
+using Zjcs.Official.EntityViews;
+using Zjcs.Official.EntityLifecycle;
+using Zjcs.Official.ProfessionUI;
 namespace Zjcs.Official.MapCharacterEquipment
 {
-    public enum EquipPos { Weapon = 10, Helmet, Clothes, Boot, SecondWeapon }
-    public enum PlayerViewPart { None, Body, Face, Hair, Weapon, Defence }
-    public sealed class MapEquipItem
+    // Consumed projections of the original shared state and parser rows.
+    public abstract class MapEquipAgentData : IEntityComponentInfoSource
     {
-        public ulong ItemIndex { get; set; }
-        public int Id { get; set; }
-        public MapEquipInfo Info { get; set; }
+        public abstract object ComponentInfo { get; }
+        public abstract object Equips { get; }
+        public abstract MapEquipItem GetEquipItem(EquipPos position);
     }
-    public sealed class MapEquipInfo
+    public abstract class MapEquipItem
     {
-        public int ClassId { get; set; }
-        public IReadOnlyList<PlayerViewPart> ViewParts { get; set; } = Array.Empty<PlayerViewPart>();
+        public abstract ulong ItemIndex { get; }
+        public abstract int Id { get; }
+        public abstract MapEquipItemInfo Info { get; }
     }
-    public interface IMapEquipContext
+    public abstract class MapEquipItemInfo
+    { public abstract int ItemType { get; } public abstract string Icon { get; } }
+    public abstract class MapEquipInfo
+    { public abstract int ClassId { get; } public abstract IReadOnlyList<PlayerViewPart> ViewParts { get; } }
+    public interface IMapEquipParsers
     {
-        IReadOnlyDictionary<EquipPos, MapEquipItem> Equips { get; }
-        int Profession { get; }
-        bool CanEquip(int profession, int itemId, EquipPos position);
-        Sprite LoadSprite(string icon);
-        GameObject LoadPrefab(int equipClassId);
+        int GetProfession(ECViewEntityData entity);
+        int CanEquip(int profession, int itemType, EquipPos position);
+        MapEquipInfo GetEquipInfo(int itemId);
     }
-    public interface IMapEquipRenderer
+    public interface IMapEquipResources
     {
-        SkinnedMeshRenderer Renderer { get; }
-        AttachAgent AttachAgent { get; }
-        SpriteRenderer[] Weapons { get; }
-        SpriteRenderer[] SecondWeapons { get; }
+        IProfessionAssetOperation<Sprite> LoadSprite(string originalIcon);
+        IProfessionAssetOperation<GameObject> LoadPrefab(string originalPath);
     }
 }

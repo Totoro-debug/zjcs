@@ -32,7 +32,7 @@
 
 上述四个对象现已按官方 CAB 和当前资源转换结果恢复到 `Map10/Native/PlayerPlayables`，注册键、原始 GUID 和资源引用见[玩家演出来源](../../assets/reference/official-map/current-island-player-playables-source-manifest.json)。3001 预制体的装备代理及其他玩家专属控制器仍待完成。
 
-玩家装备代理已迁移原始的装备可用性判断、武器精灵、装备部件按 `PlayerViewPart` 选择、挂载／卸下及 SkinnedMeshRenderer 合并顺序；资源、装备表和部件预制体由[装备边界来源](../../assets/reference/official-map/current-map-character-equipment-source-manifest.json)提供。3001 仍有地图视图管理器和正式玩家信息服务待接入。
+玩家装备代理及部件按[当前完整类来源](../../assets/reference/official-map/current-map-character-equipment-source-manifest.json)迁移，保留原始字段、生命周期、装备槽遍历、同一物品部件保留、图标路径、资源句柄与网格合并顺序。实际共享装备状态、解析器和资源服务仍须接入；图标、气泡、输入、武器跟随及地图视图管理器须迁移完整原始实现后才能注册到 3001，不以空组件占位。
 
 NPC 登场、退场演出按[当前原生演出来源](../../assets/reference/official-map/current-island-npc-playables-source-manifest.json)读取官方注册表，保留对应预制体、粒子、材质和声音事件，复用经当前代码核对的公共演出类。退场按[当前删除处理器来源](../../assets/reference/official-map/current-story-npc-removal-source-manifest.json)并行等待各实体的演出停止，保留超时及跳过时直接删除的分支。原始 NPC 视图、容器与正式剧情调度的完整接入仍待完成。
 

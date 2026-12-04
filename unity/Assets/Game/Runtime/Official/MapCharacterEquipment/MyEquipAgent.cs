@@ -1,75 +1,197 @@
-using System;
-using System.Collections.Generic;
-using UnityEngine;
+using Object = UnityEngine.Object;
+using Zjcs.Official.EntityLifecycle;
+using Zjcs.Official.ProfessionUI;
 using Zjcs.Official.StoryAttachment;
 
 namespace Zjcs.Official.MapCharacterEquipment
 {
-    // Complete original MyEquipAgent selection/mount/combine order. The host
-    // supplies the same original equipment dictionary, parser decisions and
-    // resource handles; no local equipment rule is reconstructed here.
-    public sealed class MyEquipAgent : MonoBehaviour
-    {
-        public sealed class EquipViewInfo
-        { public MapEquipItem Item; public MapEquipInfo Info; public EquipPos Position; public List<EquipPart> Parts; }
-        public AttachAgent AttachAgent;
-        public SkinnedMeshRenderer Renderer;
-        public SpriteRenderer[] Weapons;
-        public SpriteRenderer[] SecondWeapons;
-        public IMapEquipContext Context { get; set; }
-        private readonly Dictionary<PlayerViewPart, EquipViewInfo> views = new Dictionary<PlayerViewPart, EquipViewInfo>();
-        public EquipViewInfo GetViewInfo(PlayerViewPart part) { views.TryGetValue(part, out var value); return value; }
-        public void UpdateEquipments()
-        {
-            if (Context == null) throw new InvalidOperationException("Original equipment context is not bound.");
-            UpdateEquip(EquipPos.Weapon, Weapons); UpdateEquip(EquipPos.SecondWeapon, SecondWeapons); UpdateViewParts();
-        }
-        private void UpdateEquip(EquipPos position, SpriteRenderer[] renderers)
-        {
-            if (renderers == null) return;
-            Context.Equips.TryGetValue(position, out var item);
-            bool valid = item != null && Context.CanEquip(Context.Profession, item.Id, position);
-            Sprite sprite = valid ? Context.LoadSprite(item.Info?.ClassId.ToString() ?? string.Empty) : null;
-            foreach (var renderer in renderers) { if (!renderer) continue; renderer.gameObject.SetActive(valid); if (valid) renderer.sprite = sprite; }
-        }
-        public void UpdateViewParts()
-        {
-            var required = new HashSet<PlayerViewPart>(); var next = new Dictionary<PlayerViewPart, EquipViewInfo>(); var retained = new HashSet<PlayerViewPart>();
-            foreach (var pair in Context.Equips)
-            {
-                var item = pair.Value; if (item?.Info?.ViewParts == null) continue;
-                foreach (var part in item.Info.ViewParts)
-                {
-                    if (!required.Add(part)) continue;
-                    if (views.TryGetValue(part, out var old) && old.Item.ItemIndex == item.ItemIndex) { retained.Add(part); continue; }
-                    next.Add(part, new EquipViewInfo { Item = item, Info = item.Info, Position = pair.Key });
-                }
-            }
-            foreach (var old in new List<PlayerViewPart>(views.Keys)) if (!retained.Contains(old)) foreach (var part in views[old].Parts ?? new List<EquipPart>()) part.Takeoff();
-            views.Clear(); var instantiated = new Dictionary<ulong, Equip>();
-            foreach (var pair in next)
-            {
-                if (!instantiated.TryGetValue(pair.Value.Item.ItemIndex, out var equip))
-                {
-                    var prefab = Context.LoadPrefab(pair.Value.Info.ClassId); if (!prefab) throw new InvalidOperationException("Original equipment prefab is unavailable: " + pair.Value.Info.ClassId);
-                    equip = Instantiate(prefab).GetComponent<Equip>(); if (!equip) throw new InvalidOperationException("Original equipment prefab has no Equip component.");
-                    instantiated.Add(pair.Value.Item.ItemIndex, equip);
-                }
-                pair.Value.Parts = equip.Attach(this, pair.Key); views.Add(pair.Key, pair.Value);
-            }
-            foreach (var equip in instantiated.Values) if (equip) Destroy(equip.gameObject);
-            Combine();
-        }
-        private void Combine()
-        {
-            if (!Renderer) return;
-            var meshes = new List<CombineInstance>(); var materials = new List<Material>();
-            foreach (var view in views.Values) foreach (var part in view.Parts ?? new List<EquipPart>()) if (part is EquipPartCombine combined && combined.Renderer)
-            {
-                materials.AddRange(combined.Renderer.sharedMaterials);
-                for (int i = 0; i < combined.Renderer.sharedMesh.subMeshCount; i++) meshes.Add(new CombineInstance { mesh = combined.Renderer.sharedMesh, subMeshIndex = i });
-            }
-            if (meshes.Count > 0) { Renderer.sharedMesh = new Mesh(); Renderer.sharedMesh.CombineMeshes(meshes.ToArray(), false, false); Renderer.materials = materials.ToArray(); }
-        }
-    }
+using Object = UnityEngine.Object;
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class MyEquipAgent : MyComponent<MapEquipAgentData>
+{
+	public class EquipViewInfo
+	{
+		public MapEquipItem myItem;
+
+		public MapEquipInfo myInfo;
+
+		public EquipPos myPos;
+
+		public List<EquipPart> myEquipParts;
+	}
+
+	public AttachAgent myAttachAgent;
+
+	public SkinnedMeshRenderer myRenderer;
+
+	public SpriteRenderer[] Weapons;
+
+	public SpriteRenderer[] SecondWeapons;
+
+	private Dictionary<PlayerViewPart, EquipViewInfo> myInfoDict = new Dictionary<PlayerViewPart, EquipViewInfo>();
+
+	private ProfessionResourceOperationBag mDisposableBag;
+
+	public IMapEquipResources ResourceLoader { get; set; }
+	public IMapEquipParsers ParsersContext { get; set; }
+
+	protected override void Awake()
+	{
+		base.Awake();
+		mDisposableBag = new ProfessionResourceOperationBag();
+	}
+
+	protected override void OnDestroy()
+	{
+		mDisposableBag.Dispose();
+		base.OnDestroy();
+	}
+
+	public EquipViewInfo GetViewInfo(PlayerViewPart viewPart)
+	{
+		myInfoDict.TryGetValue(viewPart, out var value);
+		return value;
+	}
+
+	public override void OnStart(bool newEntity)
+	{
+		base.OnStart(newEntity);
+		int profession = ParsersContext.GetProfession(myEntity.Entity);
+		if (Weapons != null && Component.Equips != null)
+		{
+			UpdateEquip(EquipPos.Weapon, profession, Weapons);
+		}
+		if (SecondWeapons != null && Component.Equips != null)
+		{
+			UpdateEquip(EquipPos.SecondWeapon, profession, SecondWeapons);
+		}
+	}
+
+	private void UpdateEquip(EquipPos equipPos, int profession, SpriteRenderer[] equips)
+	{
+		IMapEquipParsers equipTypeInfoParser = ParsersContext;
+		MapEquipItem equipItem = Component.GetEquipItem(equipPos);
+		bool flag = equipItem != null && equipTypeInfoParser.CanEquip(profession, equipItem.Info.ItemType, equipPos) == 0;
+		Sprite sprite = null;
+		if (flag)
+		{
+			sprite = mDisposableBag.Add(ResourceLoader.LoadSprite(equipItem.Info.Icon)).Result;
+		}
+		foreach (SpriteRenderer val in equips)
+		{
+			((Component)val).gameObject.SetActive(flag);
+			if (flag)
+			{
+				val.sprite = sprite;
+			}
+		}
+	}
+
+	public void UpdateViewParts()
+	{
+		HashSet<PlayerViewPart> hashSet = new HashSet<PlayerViewPart>();
+		Dictionary<PlayerViewPart, EquipViewInfo> dictionary = new Dictionary<PlayerViewPart, EquipViewInfo>();
+		HashSet<PlayerViewPart> hashSet2 = new HashSet<PlayerViewPart>();
+		foreach (EquipPos value2 in Enum.GetValues(typeof(EquipPos)))
+		{
+			MapEquipItem equipItem = Component.GetEquipItem(value2);
+			if (equipItem == null)
+			{
+				continue;
+			}
+			MapEquipInfo equipInfo = ParsersContext.GetEquipInfo(equipItem.Id);
+			if (equipInfo.ViewParts.Count == 0)
+			{
+				continue;
+			}
+			foreach (PlayerViewPart viewPart in equipInfo.ViewParts)
+			{
+				if (!hashSet.Contains(viewPart))
+				{
+					hashSet.Add(viewPart);
+					EquipViewInfo viewInfo = GetViewInfo(viewPart);
+					if (viewInfo != null && viewInfo.myItem.ItemIndex == equipItem.ItemIndex)
+					{
+						hashSet2.Add(viewPart);
+						continue;
+					}
+					EquipViewInfo equipViewInfo = new EquipViewInfo();
+					equipViewInfo.myItem = equipItem;
+					equipViewInfo.myInfo = equipInfo;
+					equipViewInfo.myPos = value2;
+					dictionary.Add(viewPart, equipViewInfo);
+				}
+			}
+		}
+		foreach (PlayerViewPart item in new List<PlayerViewPart>(myInfoDict.Keys))
+		{
+			if (hashSet2.Contains(item))
+			{
+				continue;
+			}
+			foreach (EquipPart myEquipPart in myInfoDict[item].myEquipParts)
+			{
+				myEquipPart.Takeoff();
+			}
+			myInfoDict.Remove(item);
+		}
+		Dictionary<ulong, Equip> dictionary2 = new Dictionary<ulong, Equip>();
+		foreach (KeyValuePair<PlayerViewPart, EquipViewInfo> item2 in dictionary)
+		{
+			ulong itemIndex = item2.Value.myItem.ItemIndex;
+			if (!dictionary2.TryGetValue(itemIndex, out var value))
+			{
+				GameObject result = mDisposableBag.Add(ResourceLoader.LoadPrefab($"Equip/{item2.Value.myInfo.ClassId}.prefab")).Result;
+				if ((Object)(object)result == (Object)null)
+				{
+					Debug.LogError("equip prefab not equip:" + item2.Value.myInfo.ClassId);
+					continue;
+				}
+				value = Object.Instantiate<GameObject>(result).GetComponent<Equip>();
+				dictionary2.Add(itemIndex, value);
+			}
+			item2.Value.myEquipParts = value.Attach(this, item2.Key);
+			myInfoDict.Add(item2.Key, item2.Value);
+		}
+		foreach (KeyValuePair<ulong, Equip> item3 in dictionary2)
+		{
+			Object.Destroy((Object)(object)((Component)item3.Value).gameObject);
+		}
+		Combine();
+	}
+
+	private void Combine()
+	{
+		List<CombineInstance> list = new List<CombineInstance>();
+		List<Material> list2 = new List<Material>();
+		new List<Transform>();
+		foreach (KeyValuePair<PlayerViewPart, EquipViewInfo> item2 in myInfoDict)
+		{
+			foreach (EquipPart myEquipPart in item2.Value.myEquipParts)
+			{
+				EquipPartCombine equipPartCombine = myEquipPart as EquipPartCombine;
+				if (!((Object)(object)equipPartCombine == (Object)null))
+				{
+					list2.AddRange(((Renderer)equipPartCombine.myRenderer).sharedMaterials);
+					for (int i = 0; i < equipPartCombine.myRenderer.sharedMesh.subMeshCount; i++)
+					{
+						CombineInstance item = default;
+						item.mesh = equipPartCombine.myRenderer.sharedMesh;
+						item.subMeshIndex = i;
+						list.Add(item);
+					}
+				}
+			}
+		}
+		if (list.Count > 0)
+		{
+			myRenderer.sharedMesh = new Mesh();
+			myRenderer.sharedMesh.CombineMeshes(list.ToArray(), false, false);
+			((Renderer)myRenderer).materials = list2.ToArray();
+		}
+	}
+}
 }

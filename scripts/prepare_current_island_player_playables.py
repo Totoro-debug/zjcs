@@ -4,12 +4,25 @@ from pathlib import Path
 from official_apk import ROOT
 from official_manifest import read_asset_manifest
 from native_spine_assets import sha
-from home_native_assets import write_staged_assets, verify_staged_asset_references
+from home_native_assets import write_staged_assets, verify_staged_asset_references, install_staged_assets
 from prepare_current_island_player_prefab import PlayerBinding
 from prepare_current_island_npc_views import IslandNpcRecovery
 
 NAMES = ('22021_slide_playable','22021_run_playable','22021_die_playable','player_enter_playable')
 RECEIPT = ROOT / 'assets/reference/official-map/current-island-player-playables-source-manifest.json'
+
+def install(work):
+    work = work.resolve()
+    if work.parent != ROOT/'output/validation' or not (work/'.zjcs-validation.json').is_file():
+        raise ValueError('Owned validation workspace required')
+    proof = json.loads((work/RECEIPT.name).read_text('utf8'))
+    for relative, expected in proof['inputs'].items():
+        if sha((ROOT/relative).read_bytes()) != expected:
+            raise ValueError('Player playable input changed: ' + relative)
+    proof['installed_outputs'] = install_staged_assets(work, work/'island-player-playable-assets',
+        proof['staged_outputs'], ROOT/'unity/Assets/Official/World/Map/10/NativeRootCurrent',
+        'current-island-player-playables')
+    RECEIPT.write_text(json.dumps(proof,ensure_ascii=False,indent=2)+'\n','utf8',newline='\n')
 
 def prepare(work):
     work=work.resolve()
@@ -43,4 +56,6 @@ def prepare(work):
     (work/RECEIPT.name).write_text(json.dumps(proof,ensure_ascii=False,indent=2)+'\n','utf8',newline='\n'); apk.close(); print('Staged exact player playables',len(outputs),flush=True)
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--workspace',type=Path,required=True);prepare(p.parse_args().workspace)
+    p=argparse.ArgumentParser();p.add_argument('--workspace',type=Path,required=True)
+    p.add_argument('--install',action='store_true');args=p.parse_args();prepare(args.workspace)
+    if args.install: install(args.workspace)
