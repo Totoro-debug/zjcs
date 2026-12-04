@@ -159,9 +159,7 @@ namespace Zjcs.Presentation.World
                         StoryNext(node, "Output")));
                     return StoryTransition<Map10RuntimeStory>.Wait;
                 case "ClickMapEntityNode":
-                    Map10RuntimeEntity clickedEntity = ResolveStoryEntityPort(activeStory, node, "Entity");
-                    navigation.StartMovement(clickedEntity.Grid, clickedEntity);
-                    StartStoryWait(ContinueStoryAfterNavigation(StoryNext(node, "Exit")));
+                    StartStoryWait(WaitForStoryEntityClick(activeStory, node));
                     return StoryTransition<Map10RuntimeStory>.Wait;
                 case "ClickMapEntityInLogicNode":
                     Map10RuntimeEntity logicEntity = ResolveStoryEntityPort(activeStory, node, "mMyEntity");

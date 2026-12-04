@@ -30,6 +30,7 @@ namespace Zjcs.Presentation.World
             // through UI occlusion, official entity picking and the same pathfinder.
             public Func<Vector2?> PointerPressProvider { private get; set; }
             public event Action MoveClickSucceeded;
+            public event Action EntityClickSucceeded;
 
             public void ProcessMapPointerPress(bool blocked)
             {
@@ -76,9 +77,10 @@ namespace Zjcs.Presentation.World
                 if (host.MapProfile.HasNativeUi && record.TypeId == 202 && host.statues.IsGoddessActivated(record))
                 {
                     host.statues.ShowGoddessDialog(record);
+                    EntityClickSucceeded?.Invoke();
                     return;
                 }
-                StartMovement(record.Grid, record);
+                if (TryStartMovement(record.Grid, record)) EntityClickSucceeded?.Invoke();
             }
 
             public void ClickLogicalGrid(MapGridPoint target)

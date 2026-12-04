@@ -14,9 +14,11 @@
 
 首战入战及移动等待按[当前等待节点来源](../../assets/reference/official-map/story-state-waits-source-manifest.json)接入共用等待模块；入战读取正式战斗控制器的初始化状态，移动读取共用导航的实际移动状态。其他动作类型须接入原始动作代理后使用，不默认满足条件。
 
-地图位置点击按[当前点击节点来源](../../assets/reference/official-map/story-map-click-source-manifest.json)使用原生矩形遮罩及临时定位对象，等待共用导航成功接受移动后继续，不自动代点或等待到达；完成与取消均解除订阅并释放定位对象。实体点击与首战整图接入仍待完成。
+地图位置点击按[当前点击节点来源](../../assets/reference/official-map/story-map-click-source-manifest.json)使用原生矩形遮罩及临时定位对象，等待共用导航成功接受移动后继续，不自动代点或等待到达；完成与取消均解除订阅并释放定位对象。首战整图接入仍待完成。
 
 最近实体查询按[当前查询节点来源](../../assets/reference/official-map/story-nearest-entity-source-manifest.json)读取共用原始容器中已挂载显示对象的关卡类型、网格位置和区域，按曼哈顿距离选择，同距离保留容器顺序。原始节点没有使用 `EntityRegionStatus` 字段筛选，不额外增加该限制。
+
+实体点击按[当前实体点击节点来源](../../assets/reference/official-map/story-entity-click-source-manifest.json)聚焦实际显示对象，以原始网格占地和节点偏移／缩放打开原生遮罩，等待导航的实体点击成功通知。需要检查交互范围时调用引导目标的原始关卡组件；仅走入范围不会继续剧情。原始回调不校验通知中的被点击实体身份；成功后转为不可见遮罩，结束或取消释放监听和临时对象。
 
 ## 自定义实现
 
