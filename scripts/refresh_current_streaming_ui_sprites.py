@@ -97,13 +97,27 @@ def refresh(work, config_path, history_path, selection, receipt_path, install, c
         historical_outputs = {row['path']: row['sha256'] for row in historical_outputs}
     config_raw, config_meta = read(config_path), read(config_path + '.meta')
     expected_config = historical_outputs[config_path]
+    basis_preimages = []
     for prior in ([config_basis] if isinstance(config_basis, str) else config_basis or []):
+        commit = None
         basis = json.loads(read(prior))
         assert basis['manifest'] == source.version and basis['apk_sha256'] == source.apk_sha256
         record, = [r for r in basis['outputs'] if r['path'] == config_path]
-        assert record['previous_sha256'] == expected_config
+        if 'previous_sha256' in record:
+            assert record['previous_sha256'] == expected_config
+        else:
+            commit = subprocess.check_output(['git', 'log', '-1', '--format=%H', '--', prior], cwd=ROOT).decode().strip()
+            previous = subprocess.check_output(['git', 'show', commit + '^:' + config_path], cwd=ROOT)
+            assert sha(previous) == expected_config, 'Configuration basis Git preimage differs'
+            basis_preimages.append(dict(receipt=prior, commit=commit, previous_sha256=sha(previous)))
         expected_config = record['sha256']
-        assert sha(config_meta) == record['meta_sha256']
+        if 'meta_sha256' in record:
+            assert sha(config_meta) == record['meta_sha256']
+        else:
+            if commit is None:
+                commit = subprocess.check_output(['git', 'log', '-1', '--format=%H', '--', prior], cwd=ROOT).decode().strip()
+            prior_meta = subprocess.check_output(['git', 'show', commit + ':' + config_path + '.meta'], cwd=ROOT)
+            assert sha(config_meta) == sha(prior_meta)
     assert sha(config_raw) == expected_config, 'Existing UI configuration has independent changes'
     config = json.loads(config_raw)
     original_config = deepcopy(config)
@@ -400,7 +414,7 @@ def refresh(work, config_path, history_path, selection, receipt_path, install, c
         assert sha((ROOT / (row['path'] + '.meta')).read_bytes()) == row['previous_meta_sha256']
     assert (ROOT / config_path).read_bytes() == config_raw
     result = dict(format=1, manifest=source.version, apk_sha256=source.apk_sha256, inputs=inputs, outputs=outputs,
-        pending=pending, schemas=schemas.records, ancestor_aliases=aliases,
+        pending=pending, schemas=schemas.records, ancestor_aliases=aliases, basis_preimages=basis_preimages,
         component_installation=dict(installed_path=config_path, previous_sha256=sha(config_raw), installed_sha256=sha(updated),
             meta_sha256=sha(config_meta), updates=updates,
             scope='Only listed image/sprite geometry fields; other UI hierarchy, animation, text and audio fields retain independent provenance'),
