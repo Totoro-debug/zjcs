@@ -129,6 +129,8 @@ namespace Zjcs.Editor
             ["Assets/Official/Dungeons/Effects/Converted/59de19d261370c02.shader"] = 272,
             ["Assets/Official/Home/NpcModels/Converted/b29a473e62738eea.shader"] = 768,
             ["Assets/Official/Home/NpcStoryPlayables/Converted/59de19d261370c02.shader"] = 272,
+            ["Assets/Official/Home/Airship/Introductions/Converted/893dda98db004c56.shader"] = 16,
+            ["Assets/Official/Home/Airship/Introductions/Converted/b29a473e62738eea.shader"] = 768,
             ["Assets/Game/Runtime/Official/World/NativeMap13Entities/Shaders/SkyboxProcedural_776bbedf.shader"] = 3,
         };
         private static readonly Dictionary<string, Selection> selections = new Dictionary<string, Selection>();
@@ -162,12 +164,12 @@ namespace Zjcs.Editor
                 stages += selection.PassCount * selection.Programs.Count * 2;
             }
             ValidateCoverage();
-            if (stages != 113282) throw new BuildFailedException("Original shader stage domain changed: " + stages);
+            if (stages != 114850) throw new BuildFailedException("Original shader stage domain changed: " + stages);
             Debug.Log("Original sparse shader domains validated: " + originalPrograms.Count + " assets / " + stages + " GPU stages.");
         }
 
         [MenuItem("Zjcs/Assets/Validate Original Sparse Shader Programs")]
-        public static void Validate() => ValidatePrograms(originalPrograms, 113282);
+        public static void Validate() => ValidatePrograms(originalPrograms, 114850);
 
         public static void ValidateCurrentSkillShaders()
         {
@@ -180,7 +182,7 @@ namespace Zjcs.Editor
 
         public static void ValidateHomeFurnitureShaders() => ValidatePrograms(originalPrograms.Where(row =>
             row.Key.StartsWith("Assets/Official/Home/", StringComparison.Ordinal))
-            .ToDictionary(row => row.Key, row => row.Value), 15704, validateProject: false);
+            .ToDictionary(row => row.Key, row => row.Value), 17272, validateProject: false);
 
         public static void ValidateDiningTableShaders()
         {

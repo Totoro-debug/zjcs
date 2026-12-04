@@ -40,6 +40,8 @@ namespace Zjcs.Official.HomeFurniture
         private int mCurIndex;
         private GameObject mBanner;
         public IAirShipBannerServices BannerServices { get; set; }
+        public bool IsShowingActivity => mCurIndex < mBanners.Count
+            && mBanners[mCurIndex].AirShipBannerType == AirShipBannerType.Activity;
 
         private void OnEnable()
         {

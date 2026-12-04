@@ -64,6 +64,13 @@ namespace Zjcs.Offline.HomeAirshipUI
         private readonly Dictionary<int, Window> active = new Dictionary<int, Window>();
         private readonly List<Window> retired = new List<Window>();
         private bool disposed;
+        public IEnumerable<int> ActivityIds => pages.Keys.Where(CanOpen);
+        public bool TryGetText(string key, out string value)
+        {
+            foreach (var page in pages.Values) foreach (var text in page.Texts)
+                if (text.Key == key) { value = text.Value; return true; }
+            value = null; return false;
+        }
         private IEnumerable<Window> Lifetimes => active.Values.Concat(retired);
         public int OpenSpriteHandles => Lifetimes.Sum(value => value.Graphics?.OpenHandles ?? 0);
         public int OpenAppearanceHandles => Lifetimes.Sum(value => value.Appearance?.OpenAssetHandles ?? 0);

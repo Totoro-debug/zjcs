@@ -1,6 +1,6 @@
 """Stage the complete original season-100 introduction and its native dependencies."""
 import argparse,inspect
-import sys, json, hashlib, uuid, subprocess
+import sys, json, hashlib, uuid, subprocess, shutil
 from pathlib import Path
 from official_apk import Apk,ROOT
 from official_source import OfficialSource
@@ -16,6 +16,12 @@ from prepare_current_partner_native import identity as object_identity, document
 from npc_travel_language import language
 from UnityPy.classes.PPtr import PPtr
 import prepare_current_dungeon_controls as controls
+from home_native_assets import install_staged_assets
+
+RECEIPT=ROOT/'assets/reference/home-airship-introductions-source-manifest.json'
+DESTINATIONS=(ROOT/'unity/Assets/Official/Home/Airship/Introductions',
+ ROOT/'unity/Assets/Game/Resources/HomeAirship/Introductions')
+RESOURCE_PARENT=DESTINATIONS[1].parent
 
 class IntroductionResources(NativeSpineBinding,SkillIconResources):
  def original_asset(self,obj):
@@ -209,10 +215,127 @@ def stage(work):
    raise ValueError('The live font differs from its verified source; preserve it and stage against a clean source checkout.')
   arguments['font_source_bytes']=font
  controls.stage(work,**arguments)
+ proof_path=work/'native-introduction-bindings/source-manifest.json'
+ staged=json.loads(proof_path.read_bytes())
+ staged['native_entry']=entry_sources()
+ proof_path.write_text(json.dumps(staged,ensure_ascii=False,indent=2)+'\n',encoding='utf8',newline='\n')
+
+
+def entry_sources():
+ path=ROOT/'assets/reference/home-airship-native-source-manifest.json'
+ furniture=json.loads(path.read_bytes());apk=Apk.current()
+ try:
+  if furniture['manifest']!=apk.version:raise ValueError('Use current native Airship bodies')
+  bundle=furniture['recovery']['prefabs'][0]['originalSource']['bundle']
+  objects={object_identity(obj):obj for obj in apk.objects(bundle)}
+  skins=[]
+  for prefab in furniture['prefabs']:
+   native=ROOT/prefab['prefab']
+   if hashlib.sha256(native.read_bytes()).hexdigest()!=furniture['outputs'][prefab['prefab']]:
+    raise ValueError('Preserve changed native Airship body: '+prefab['prefab'])
+   docs=documents(native.read_text('utf8'))
+   mapped={str(file_id):key for key,file_id in furniture['selections'][prefab['name']]['objects'].items()}
+   banners=[value['MonoBehaviour']for value in docs.values()if 'mBannerSlot'in value.get('MonoBehaviour',{})]
+   targets=[]
+   for banner in banners:
+    for target in banner['mTouchList']:
+     obj=objects[mapped[str(target['fileID'])]];original=obj.read(check_read=False)
+     native_target=docs[target['fileID']]['GameObject']
+     if original.m_IsActive or native_target['m_IsActive'] or original.m_Name!=native_target['m_Name']:
+      raise ValueError('Recheck original Airship billboard touch activation')
+     targets.append(dict(file_id=target['fileID'],original_active=False,source=apk.provenance(obj),
+      object_sha256=hashlib.sha256(obj.get_raw_data()).hexdigest()))
+   skins.append(dict(prefab=prefab['name'],banner_count=len(banners),targets=targets))
+  return dict(furniture_source=identity(path),skins=skins,
+   adaptation='For confirmed permanent introductions, enable the original inactive touch target only after repair and while a bound activity banner is displayed; preserve native geometry and click dispatch. Skins without an original banner keep that hierarchy.')
+ finally:apk.close()
+
+
+def install(work):
+ work=controls.work_directory(work)
+ folder=work/'native-introduction-bindings'
+ proof=json.loads((folder/'source-manifest.json').read_bytes())
+ source=OfficialSource()
+ if proof['manifest']!=source.version or proof['apk_sha256']!=source.apk_sha256:
+  raise ValueError('Install introductions from the selected official source')
+ previous=json.loads(RECEIPT.read_bytes()) if RECEIPT.exists() else {}
+ if previous and (previous['manifest']!=proof['manifest'] or previous['apk_sha256']!=proof['apk_sha256']):
+  raise ValueError('Preserve introductions installed from another source')
+ installed={}
+ groups={destination:{}for destination in DESTINATIONS}
+ # Check the whole stage before installing any of its resource groups.
+ for row in proof['outputs']:
+  path=(ROOT/row['path']).resolve();staged=ROOT/row['staged']['path']
+  destination,=[base for base in DESTINATIONS if path.is_relative_to(base)]
+  if not staged.resolve().is_relative_to(folder.resolve()):
+   raise ValueError('Introduction staging escaped its owned folder')
+  if hashlib.sha256(staged.read_bytes()).hexdigest()!=row['staged']['sha256']:
+   raise ValueError('Staged introduction changed: '+row['path'])
+  if path.exists() and path.read_bytes()!=staged.read_bytes():
+   if hashlib.sha256(path.read_bytes()).hexdigest()!=previous.get('outputs',{}).get(row['path']):
+    raise ValueError('Preserve different installed introduction: '+row['path'])
+  relative=path.relative_to(destination).as_posix()
+  groups[destination][relative]=row['staged']['sha256']
+ if previous:
+  backup=work/'previous-introduction-assets'/uuid.uuid4().hex
+  for relative,expected in {**previous['outputs'],RECEIPT.relative_to(ROOT).as_posix():hashlib.sha256(RECEIPT.read_bytes()).hexdigest()}.items():
+   path=ROOT/relative;target=backup/relative
+   if hashlib.sha256(path.read_bytes()).hexdigest()!=expected:
+    raise ValueError('Installed introduction changed before backup: '+relative)
+   target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(path,target)
+   if hashlib.sha256(target.read_bytes()).hexdigest()!=expected:
+    raise ValueError('Introduction backup failed: '+relative)
+ for destination,outputs in groups.items():
+  # Both groups retain their staged relative paths; the shared installer checks
+  # global GUID collisions and creates stable folder metadata.
+  relative=destination.relative_to(ROOT)
+  installed.update(install_staged_assets(work,folder/'staged'/relative,outputs,destination,
+   'home-airship-introductions',previous_outputs=previous.get('outputs',{})))
+ meta=Path(str(RESOURCE_PARENT)+'.meta')
+ if not meta.exists():
+  token=uuid.uuid5(uuid.NAMESPACE_URL,'zjcs:home-airship-introductions:folder:'+RESOURCE_PARENT.relative_to(ROOT).as_posix()).hex
+  meta.write_text('fileFormatVersion: 2\nguid: '+token+'\nfolderAsset: yes\nDefaultImporter:\n  externalObjects: {}\n',encoding='utf8',newline='\n')
+ installed[meta.relative_to(ROOT).as_posix()]=hashlib.sha256(meta.read_bytes()).hexdigest()
+ attributes=DESTINATIONS[0]/'.gitattributes'
+ raw=b'** -text\n'
+ if attributes.exists() and attributes.read_bytes()!=raw:
+  raise ValueError('Preserve changed introduction resource attributes')
+ attributes.write_bytes(raw)
+ installed[attributes.relative_to(ROOT).as_posix()]=hashlib.sha256(raw).hexdigest()
+ proof['outputs']=installed
+ for prefab in proof['prefabs']:
+  prefab['source']={'sha256':prefab['source']['sha256']}
+  for key in ('output','subtree'):prefab['selection'].pop(key,None)
+ proof['generator']=identity(Path(__file__))
+ proof['scope']='Original season-100 native introduction and resource closure; formal activities and other introduction pages remain separate.'
+ RECEIPT.parent.mkdir(parents=True,exist_ok=True)
+ RECEIPT.write_text(json.dumps(proof,ensure_ascii=False,indent=2)+'\n',encoding='utf8',newline='\n')
+ verify()
+
+
+def verify():
+ proof=json.loads(RECEIPT.read_bytes());source=OfficialSource()
+ if proof['manifest']!=source.version or proof['apk_sha256']!=source.apk_sha256:
+  raise ValueError('Installed introductions use another official source')
+ for relative,expected in proof['outputs'].items():
+  path=ROOT/relative
+  if path!=Path(str(RESOURCE_PARENT)+'.meta') and not any(path.is_relative_to(base) or path==Path(str(base)+'.meta') for base in DESTINATIONS):
+   raise ValueError('Unexpected introduction output scope: '+relative)
+  if hashlib.sha256(path.read_bytes()).hexdigest()!=expected:
+   raise ValueError('Installed introduction changed: '+relative)
+ for row in proof['images']:
+  if identity(ROOT/row['path'])!=row:raise ValueError('Shared introduction image changed: '+row['path'])
+ print('HOME_AIRSHIP_INTRODUCTIONS_VERIFIED:',len(proof['outputs']),'files',flush=True)
 
 
 if __name__=='__main__':
  parser=argparse.ArgumentParser(description=__doc__)
- parser.add_argument('--work',required=True,type=Path)
+ parser.add_argument('--work',type=Path)
+ action=parser.add_mutually_exclusive_group()
+ action.add_argument('--install',action='store_true')
+ action.add_argument('--verify',action='store_true')
  args=parser.parse_args()
- stage(args.work.resolve())
+ if args.verify:verify()
+ elif args.work is None:parser.error('--work is required to stage or install')
+ elif args.install:install(args.work.resolve())
+ else:stage(args.work.resolve())

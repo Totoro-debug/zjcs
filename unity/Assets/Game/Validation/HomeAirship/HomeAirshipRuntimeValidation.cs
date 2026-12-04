@@ -213,7 +213,7 @@ public static partial class HomeAirshipRuntimeValidation
             Open(); yield return Frames(6); Focus();
             Require(Saved != null && Saved.Owned && !Saved.UnlockNoticePending, "Functional probe uses existing acknowledged ownership");
             if (DecorationsOnly) yield return CheckDecorations();
-            else yield return CheckFunctional();
+            else { yield return CheckFunctional(); yield return CheckIntroduction(); }
             yield break;
         }
         var profile = OfflineMainlineProgressSession.OpenCharacter(new ProfileSlotCatalog(SaveRoot), "slot-1");
@@ -233,7 +233,7 @@ public static partial class HomeAirshipRuntimeValidation
         Require(Actor.GetState() == FurnitureBase.EFurnitureState.Locked && !home.HasFurnitureForSkin(13), "Level 34 remains locked");
         Require(Mathf.Abs(Actor.transform.position.x - -16.367000579833984f) < .001f, "Use official outdoor Airship slot");
         foreach (var banner in home.NativeFurnitureInstance(EFurniture.Airship).GetComponentsInChildren<AirShipBanner>(true))
-            Require(!banner.enabled && !banner.gameObject.activeInHierarchy, "Gate unbound activity banners without a simulated activity owner");
+            Require(banner.enabled && !banner.BannerServices.HasAirship && banner.TouchObjects.All(value => !value.activeInHierarchy), "The bound native preview keeps all billboard input inactive before ownership");
         SetLevel(35); yield return Frames(3);
         Require(Actor.GetState() == FurnitureBase.EFurnitureState.Locked, "Level 35 alone does not unlock the notice");
         Require(home.Profile.SetStoryProgress("NationShop_1", 1, 2, "airship-fixture-story").IsApplied, "Commit required story completion");
@@ -285,13 +285,14 @@ public static partial class HomeAirshipRuntimeValidation
         Open(); yield return Frames(6); Focus();
         yield return CheckFunctional();
         yield return CheckDecorations();
+        yield return CheckIntroduction();
     }
 
     private static IEnumerator CheckFunctional()
     {
         Require(!home.Hud.AnyModalOpen && Actor.GetState() == FurnitureBase.EFurnitureState.Functional, "Cold reload retains functional state without replaying acknowledged UI");
         foreach (var banner in home.NativeFurnitureInstance(EFurniture.Airship).GetComponentsInChildren<AirShipBanner>(true))
-            Require(!banner.enabled && !banner.gameObject.activeInHierarchy, "Functional state does not revive unbound activity banners");
+            Require(banner.enabled && banner.BannerServices.HasAirship, "Functional state retains the actually bound native activity banner");
         var skeleton = Field<SkeletonAnimation>(Actor, "mAirship");
         Require(skeleton.AnimationState.GetCurrent(0)?.Loop == true, "Functional original Airship plays its looping animation");
         var backgrounds = Field<List<SpriteRenderer>>(Actor, "mItemBgList");
@@ -299,7 +300,7 @@ public static partial class HomeAirshipRuntimeValidation
         Require(Field<List<SpriteRenderer>>(Actor, "mLightSpriteRenderers").All(value => value.material.GetFloat("_LightAtten") == 1), "Native repaired lights are enabled");
         var touch = Field<List<GameObject>>(Actor, "mTouchList").Select(value => value.GetComponent<Collider>())
             .First(value => value && value.enabled && value.gameObject.activeInHierarchy);
-        pointer.Click(touch.bounds.center);
+        ClickAirshipHull();
         Require(Field<TMPro.TMP_Text>(home.Hud, "toast").text == "交易所与拍卖已按离线范围关闭", "Native click displays the confirmed offline trade policy");
         var message = Object.FindObjectOfType<SystemMsgPanel>();
         Require(message && Object.FindObjectsOfType<SystemMsgPanel>(true).Length == 1 && !GameObject.Find("HomeToast"),

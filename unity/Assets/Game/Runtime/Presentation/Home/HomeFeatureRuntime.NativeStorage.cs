@@ -736,6 +736,7 @@ namespace Zjcs.Presentation.Home
             {
                 if (disposed) return;
                 disposed = true;
+                DisposeAirshipPresentations();
                 petTreeTips?.Dispose();
                 snowEffects?.Dispose();
                 snowEffects = null;
@@ -759,7 +760,7 @@ namespace Zjcs.Presentation.Home
 
             private async UniTask ReleaseAfterInstances(GameObject root)
             {
-                while (root) await UniTask.NextFrame();
+                while (root || !AirshipPresentationsReleased) { materials?.Update(); await UniTask.NextFrame(); }
                 nativeTime?.Dispose();
                 nativeTime = null;
                 factory?.Dispose();

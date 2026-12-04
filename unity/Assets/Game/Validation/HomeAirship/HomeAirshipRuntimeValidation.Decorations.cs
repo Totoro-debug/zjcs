@@ -74,11 +74,14 @@ public static partial class HomeAirshipRuntimeValidation
             && Actor.GetState() == FurnitureBase.EFurnitureState.Functional, "Rebind real services and functional state for " + prefab);
         Require(Field<SkeletonAnimation>(Actor, "mAirship").AnimationState.GetCurrent(0)?.Loop == true,
             "Original looping animation runs for " + prefab);
-        Require(root.GetComponentsInChildren<AirShipBanner>(true).All(value => !value.enabled && !value.gameObject.activeInHierarchy),
-            "Skin replacement preserves the gate on unfinished activity owners");
+        var banners = root.GetComponentsInChildren<AirShipBanner>(true);
+        Require(banners.Length == (prefab.Contains("YellowDuck") ? 0 : 1),
+            "Preserve whether the original selected skin includes a billboard");
+        Require(banners.All(value => value.enabled && value.BannerServices.HasAirship),
+            "Skin replacement binds only the installed native activity owner");
         var touch = Field<List<GameObject>>(Actor, "mTouchList").Select(value => value.GetComponent<Collider>())
             .First(value => value && value.enabled && value.gameObject.activeInHierarchy);
-        pointer.Click(touch.bounds.center);
+        ClickAirshipHull();
         Require(Field<TMPro.TMP_Text>(home.Hud, "toast").text == "交易所与拍卖已按离线范围关闭" && !home.Hud.AnyModalOpen,
             "Injected native click retains confirmed offline behavior for " + prefab);
     }
@@ -102,6 +105,7 @@ public static partial class HomeAirshipRuntimeValidation
         {
             yield return SelectDecoration(value.id, value.weather);
             CheckDecorationActor(value.prefab);
+            if (value.prefab == "AirshipSnow") yield return CheckIntroduction(false, false, "snow-");
             yield return Capture(value.frame);
             home.Close(); home = null; yield return Frames(4);
             Open(); yield return Frames(6); Focus();
