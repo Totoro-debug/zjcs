@@ -295,6 +295,16 @@ class NativeSpineBinding(PartnerCardBinding):
                 renderers[script['nativeFileID']] = bridge_id
                 redirects[script['original']] = bridge_id
         for script in panel['scripts']:
+            if script['type'] in ('FollowPlayerWeapon', 'PlayerWeapon'):
+                fields = docs[script['nativeFileID']]['MonoBehaviour']
+                for field in ('WeaponSkeleton', 'WeaponSkeletonUI'):
+                    original_renderer = fields[field]['fileID']
+                    if original_renderer == 0:
+                        continue
+                    if original_renderer not in renderers:
+                        raise ValueError('Bind the original weapon skeleton to its native SDK bridge: '
+                            + row['path'] + ' / ' + field + ' / ' + repr(fields[field]))
+                    fields[field] = dict(fileID=renderers[original_renderer])
             if script['type'] in ('AppearanceRendererLite', 'SkeletonRendererFollower'):
                 fields = docs[script['nativeFileID']]['MonoBehaviour']
                 original_renderer = fields['SkeletonRenderer']['fileID']

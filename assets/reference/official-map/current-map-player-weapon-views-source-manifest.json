@@ -6,11 +6,23 @@
     ".tools/source-packages/current/official-code/client-source/FollowPlayerWeapon.cs": "11579c13a75b0b25bb1841826503975c297195ba08b21fd660064145cd4035c3",
     ".tools/source-packages/current/official-code/client-source/SkeletonRendererFade.cs": "e84b3b988659bda9fca8aa07addb6b1ebcdbd801d205ce58a977ce1f9c3abf4c",
     ".tools/source-packages/current/official-code/client-source/AppearanceSystem/PlayerWeapon.cs": "e5339d14f6a6047246c0d3ac6a379132f539809c8e4a0f7d49feadee9818ffd9",
+    ".tools/source-packages/current/official-code/client-source/AppearanceSystem.Runtime/AppearanceAnimUtils.cs": "32b704601acfdd112d8d289ef4082fa51fb5e7e0dd78281a76a1b56ebd1748c3",
     ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
-    "scripts/prepare_current_map_player_weapon_views.py": "58a54acb8a7b7a7c8ca22a30d01235d67163ef5dd2933e29e2f681eb850abfe4",
-    "scripts/fixtures/map_player_weapon_checks.cs": "41340d5649b54efa12361831ce56e8779e2c043097085339d720c520c2b0cf8f",
+    "scripts/prepare_current_map_player_weapon_views.py": "bce6778a1b31dab7048fcd6df37135bde5b156aab270ce1f892cdd31bf2f21de",
+    "scripts/fixtures/map_player_weapon_checks.cs": "a4d87adfbe5fe0969bef1780347a7c7107dc89e4f279739416d16788c1c655cc",
     "scripts/prepare_current_map_player_weapon_validation.py": "22d2e7bbbf76b1cb08c90974c5fc2c45e20eb2d97d3bba463381b85c809c506b",
     "unity/Assets/Game/Runtime/Official/ProfessionUI/PlayerWeapon.cs": "be40cd146a4644cc69826cb5579bc030484880895411dad88325231254f026d5",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/ProfessionPlayerWeaponBindings.cs": "e6a382f333bf3e818db73966a94300e68fc2267df45dd97267469d45a16b7874",
+    "unity/Assets/Game/Runtime/Official/HomeFurniture/HomeWeaponAnimation.cs": "491b80ece6f013e8fcb816b61577d00978cb433fbec95d5bb8727726086134b0",
+    "unity/Assets/Game/Runtime/Official/HomeFurniture/HomeWeaponAnimationBindings.cs": "f9d97174a4c95e3b7ef1f99458c14ffaf1ac6b4fc75def2c3ad21159a2671311",
+    "unity/Assets/Game/Runtime/Offline/NativeSpine/NativeSpineAppearanceAdapter.cs": "56487351cb96fe815f2614d7066f2c3d4137252b18e01783dd04c4d35210b238",
+    "unity/Assets/Game/Runtime/Offline/NativeSpine/NativeSpineWeaponAnimationBindings.cs": "ef7413e77a0550d73fe2644bf25c58996e3ab174788ac585aaa5997c688123bd",
+    "unity/Assets/Game/Runtime/Offline/NativeSpine/NativeSpineWeaponAnimationBindings.cs.meta": "419f8e309ba898337f6cfb743aef68d01a82fec6ad9e6bd07e1778dbece05318",
+    "unity/Assets/Game/Runtime/Offline/NativeSpine/Zjcs.Offline.NativeSpine.asmdef": "f2481f439d65500dc0339b8b4b4c271e78546f498ad56db3b634d59273b83672",
+    "scripts/fixtures/native_weapon_checks.cs": "f1aaf5a5174927b7081fe274ffbbff682f153c20773c3803bd414dab899e0463",
+    "scripts/prepare_current_native_weapon_validation.py": "981efd6f4b5161a78269ee65a6e0d39d1b84ca200cade1db540b89301f772626",
+    "scripts/prepare_current_island_npc_views.py": "c3d87904d015e1460f0065b2000bcc818cb521d858fd109cb69535c5d3177417",
+    "scripts/native_spine_assets.py": "a0f2b200957fb0c73f1948387c98ca49b8c4eeea6ad27dc43c8526ecb0045b85",
     "unity/Assets/Game/Runtime/Official/EntityLifecycle/MyTransform.cs": "4f3992afc8ebf2f480ca1e7551a926e615a6240313d6013bc89b35808d641b14",
     "unity/Assets/Game/Runtime/Official/StorySourceFade/CustomRendererFade.cs": "578260093528b1082af0cf921c4ce97f6573bfa3abe9ad5b8af01412cbbc6bca",
     "unity/Assets/Spine/Runtime/spine-unity/ISkeletonAnimation.cs": "4074493ac8df713e2582457ed94179e19878b8620088eb0d4c1c127503929d70",
@@ -20,7 +32,7 @@
   },
   "outputs": {
     "unity/Assets/Game/Runtime/Official/MapPlayerWeaponViews.meta": "6265150ecf1a2393e0876dc2091d1915768b50c39a3e73ee422dc0b5bc5ec366",
-    "unity/Assets/Game/Runtime/Official/MapPlayerWeaponViews/FollowPlayerWeapon.cs": "e4fcba5d4774625f2fbc1855fa56a147d9dd53d4ce47d8492c8691552c16f003",
+    "unity/Assets/Game/Runtime/Official/MapPlayerWeaponViews/FollowPlayerWeapon.cs": "fda0f2c8dd1333e50cb193c73b18aabdf475bb4ac99571396e5d5f0f3ff62766",
     "unity/Assets/Game/Runtime/Official/MapPlayerWeaponViews/FollowPlayerWeapon.cs.meta": "e8a6c3931e9d00366ee0de2d493d2ba911450e80b13f2bb4f08a8b234c0f6bd2",
     "unity/Assets/Game/Runtime/Official/MapPlayerWeaponViews/SkeletonRendererFade.cs": "3ec17320d7b2350b681784a8756313b767adb06853a2e59d3161c1263bc0bdd4",
     "unity/Assets/Game/Runtime/Official/MapPlayerWeaponViews/SkeletonRendererFade.cs.meta": "ad249c73ebf5bb6f8a462666823a57859b30de3943a12973f42114d0fc3abdab",
@@ -32,5 +44,10 @@
     "adapted_class_tokens_sha256": "133a36171f5528e82eaae14acfbf764659d703c36ee363a499bf48a2f0d42cb9",
     "scope": "Complete current class after existing typed SDK/profession/resource adapters; diagnostic calls excluded."
   },
-  "scope": "Complete original FollowPlayerWeapon and SkeletonRendererFade classes. Reuses common PlayerWeapon/MyTransform/fade bases, preserves initial placement, scale subscription, skeleton transform flip, direction animation, duration calculation and Spine alpha. Full native player skeleton endpoint and 3001 integration remain required before prefab registration."
+  "shared_playback": {
+    "SkeletonAnimation": "81674c332fe8bea7fe8be1c4e1c519967f96cb886980f9d9a14b3a26a7b982b4",
+    "SkeletonGraphic": "1e683c4bbae790e35354a11e7952e44805c9eca524a7ccf84ee7e60859da96c5",
+    "AnimationState": "d84445b8818ab0aaa0b0800538e431502b456272f877364b818e1fa4eb1a490a"
+  },
+  "scope": "Complete original FollowPlayerWeapon and SkeletonRendererFade classes. Reuses common PlayerWeapon/MyTransform/fade bases, preserves initial placement, scale subscription, actual skeleton transform flip, direction animation, duration calculation and Spine alpha. The real SkeletonAnimation adapter reuses verified complete scene/UI playback and track-setting methods; local animation resources use the existing packed/lazy endpoint. Serialized scene weapon references target the SDK adapter; UI references without a real graphic endpoint are rejected. Complete 3001 and player entry integration remain required."
 }

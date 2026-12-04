@@ -32,7 +32,7 @@
 
 玩家装备代理及部件按[当前完整类来源](../../assets/reference/official-map/current-map-character-equipment-source-manifest.json)迁移，保留原始字段、生命周期、装备槽遍历、同一物品部件保留、图标路径、资源句柄与网格合并顺序。[装备数据绑定](../../assets/reference/official-map/current-map-equipment-bindings-source-manifest.json)读取原实体的共享装备组件及物品，复用当前官方完整装备表、原始解析器和穿戴判断。资源服务及正式玩家装配仍须接入。
 
-武器跟随与骨骼淡入淡出按[当前完整类来源](../../assets/reference/official-map/current-map-player-weapon-views-source-manifest.json)保留原始位移端点、时长、方向动画、骨骼翻转、透明度与监听释放，复用经当前源码核对的共用武器类；实际玩家骨骼对象仍须接入。图标、气泡及地图视图管理器须迁移完整原始实现后才能注册到 3001，不以空组件占位。
+武器跟随与骨骼淡入淡出按[当前完整类来源](../../assets/reference/official-map/current-map-player-weapon-views-source-manifest.json)保留原始位移端点、时长、方向动画、骨骼翻转、透明度与监听释放，复用经当前源码核对的共用武器及动画播放实现。场景武器绑定真实 Spine 骨骼、皮肤与动画轨道，位移翻转作用于原骨骼组件；贴图复用原始按需加载器与共用资源绑定。完整 3001 玩家骨骼及入口的联合接入仍待完成。图标、气泡及地图视图管理器须迁移完整原始实现后才能注册到 3001，不以空组件占位。
 
 悬浮位移使用[当前完整视图来源](../../assets/reference/official-map/current-map-uniform-float-source-manifest.json)，通过原生驱动器查找托管视图，保持原始插值、宠物身份判断及卸载恢复顺序；实体结束状态读取同一共享角色。实际宠物管理器、通知服务与完整玩家层级仍须联合接入。
 

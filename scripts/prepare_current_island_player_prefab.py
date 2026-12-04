@@ -30,6 +30,8 @@ class PlayerBinding(IslandRootBinding):
             'TerrainStepEffect': 'MapCharacterEffects',
             'MapCharacterUniformFloatMovementTargetSupport': 'MapUniformFloat',
             'PreviewTool': 'EntityViews',
+            'FollowPlayerWeapon': 'MapPlayerWeaponViews',
+            'SkeletonRendererFade': 'MapPlayerWeaponViews',
             'MyWorldMapCharacter': 'MapCharacterViews',
             'MyCharacter': 'EntityClientComponents', 'MyActionAgent': 'EntityClientComponents',
             'MyProp': 'EntityClientComponents', 'MyLevel': 'EntityClientComponents',

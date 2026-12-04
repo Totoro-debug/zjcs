@@ -69,7 +69,7 @@ public class FollowPlayerWeapon : PlayerWeapon
 		if (mInit)
 		{
 			bool flag = myTransform.Scale.x > 0f;
-			Transform val = ((SkeletonComponent != null) ? ((Component)SkeletonComponent).transform : ((Component)this).transform);
+			Transform val = ((SkeletonComponent != null) ? SkeletonComponent.Component.transform : ((Component)this).transform);
 			Vector3 localScale = val.localScale;
 			localScale.x = Mathf.Abs(localScale.x) * (float)(flag ? 1 : (-1));
 			val.localScale = localScale;

@@ -11,7 +11,8 @@ namespace Zjcs.Offline.NativeSpine
     // animation, constraints, skin attachments, geometry and material overrides.
     [DisallowMultipleComponent]
     public sealed class NativeSpineAppearanceAdapter : MonoBehaviour,
-        IProfessionAppearanceRendererLite, IProfessionFollowerRenderer, IProfessionBoneOverrideAnimation
+        IProfessionAppearanceRendererLite, IProfessionFollowerRenderer, IProfessionBoneOverrideAnimation,
+        IProfessionWeaponSkeleton, ISkeletonComponent
     {
         [SerializeField] SkeletonRenderer source;
         [SerializeField] string skeletonDataName;
@@ -29,6 +30,18 @@ namespace Zjcs.Offline.NativeSpine
         public int UpdateMode => (int)source.UpdateMode;
         public float ZSpacing => source.zSpacing;
         public IProfessionAppearanceSkeleton Skeleton { get { EnsureView(); return view; } }
+        Spine.Skeleton ISkeletonComponent.Skeleton => source.Skeleton;
+        SkeletonDataAsset ISkeletonComponent.SkeletonDataAsset => source.skeletonDataAsset;
+        public string SkinName => source.Skeleton.Skin.Name;
+        public void SetSkin(string name) => source.Skeleton.SetSkin(name);
+        public void PlayAnimation(string name, bool loop)
+        {
+            // Preserve the original ISkeletonComponent dispatch: a Mecanim
+            // endpoint does not use the track-based PlayerWeapon helper.
+            if (source is SkeletonAnimation animation)
+                Zjcs.Official.HomeFurniture.HomeWeaponAnimation.PlayAnimation(
+                    NativeSpineWeaponAnimationBindings.Instance, animation, name, loop);
+        }
         IProfessionFollowerSkeleton IProfessionFollowerAnimation.Skeleton { get { EnsureView(); return view; } }
         public event Action<IProfessionAppearanceRendererLite> OnCustomDemandLoading;
         public event Action<IProfessionFollowerAnimation> OnAnimationRebuild;

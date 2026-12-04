@@ -75,8 +75,8 @@
     ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Effect/Materials/Fx_GuangDian_22_0.mat": "e2bccae9770de0139d4de72826d1d9b8f29453945d5f8707ae9d8f8788847ce1",
     ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Effect/Materials/Fx_GuangQuan_59_1.mat": "577c2027d8fa1e5e4a3864e5298edc349fd464b71eaa482ee7fcc55d3830daa1",
     "scripts/prepare_current_island_player_playables.py": "f212bbfc0c72543c35682872b02e18528b36fe37d55eca3545eddcbf66f34538",
-    "scripts/prepare_current_island_player_prefab.py": "f5bd95acf2123e5461699e9dfce6757a2111d569e60d3c98b71cc6d843e8ceff",
-    "scripts/native_spine_assets.py": "29a6d2b3abd8210fa15aafe9ca64ad5129fa1e6064b9f6f86d8e0150d03c0346"
+    "scripts/prepare_current_island_player_prefab.py": "6f22aa6a9180e795515d7c7803d50db93d27c6211e8cc8979d018baca5356bc0",
+    "scripts/native_spine_assets.py": "a0f2b200957fb0c73f1948387c98ca49b8c4eeea6ad27dc43c8526ecb0045b85"
   },
   "native_scripts": {
     "MultiLanguageText": {
@@ -2306,7 +2306,7 @@
         "guid": "a43cdfae364a0efd9a54acd1e36b7fd2",
         "type": 3
       },
-      "sha256": "3d406db8f3679a28d0d98fcccafa1888f02f3fedce44afd759557190f8e1d529",
+      "sha256": "56487351cb96fe815f2614d7066f2c3d4137252b18e01783dd04c4d35210b238",
       "meta_sha256": "d557f100498fb677c90d3123f7c491e08d849b71c5a7d04bd75139ca4cbe3730"
     },
     "GameFramework.MyPlayableSequence": {
@@ -2848,6 +2848,26 @@
       },
       "sha256": "96d511dd3512a7e701cb965fad9bac752ad2dec801293930f44dc3c78a949e68",
       "meta_sha256": "0f4d034b896cb670f2bfa25c4b11012072c71d17a246b132afa05a5e7660804a"
+    },
+    "FollowPlayerWeapon": {
+      "path": "unity/Assets/Game/Runtime/Official/MapPlayerWeaponViews/FollowPlayerWeapon.cs",
+      "pointer": {
+        "fileID": 11500000,
+        "guid": "5a9aae0eff216bd1046dc6d0e2841d3b",
+        "type": 3
+      },
+      "sha256": "fda0f2c8dd1333e50cb193c73b18aabdf475bb4ac99571396e5d5f0f3ff62766",
+      "meta_sha256": "e8a6c3931e9d00366ee0de2d493d2ba911450e80b13f2bb4f08a8b234c0f6bd2"
+    },
+    "SkeletonRendererFade": {
+      "path": "unity/Assets/Game/Runtime/Official/MapPlayerWeaponViews/SkeletonRendererFade.cs",
+      "pointer": {
+        "fileID": 11500000,
+        "guid": "f548810764b27de32948773f3d761351",
+        "type": 3
+      },
+      "sha256": "3ec17320d7b2350b681784a8756313b767adb06853a2e59d3161c1263bc0bdd4",
+      "meta_sha256": "ad249c73ebf5bb6f8a462666823a57859b30de3943a12973f42114d0fc3abdab"
     },
     "MyWorldMapCharacter": {
       "path": "unity/Assets/Game/Runtime/Official/MapCharacterViews/MyWorldMapCharacter.cs",

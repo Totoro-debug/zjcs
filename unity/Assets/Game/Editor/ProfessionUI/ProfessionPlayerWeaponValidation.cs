@@ -68,6 +68,7 @@ namespace Zjcs.Editor.ProfessionUI
         {public string SkinName=>mSkinName;public void Direction(bool right,int profession){SetDir(right,profession);}}
         public sealed class SkeletonProbe:MonoBehaviour,IProfessionWeaponSkeleton
         {
+            public Component Component=>this;
             public Bindings Graph;public string Value;public string SkinName=>Value;public IProfessionAppearanceSkeleton Skeleton=>throw new InvalidOperationException("No actor skeleton in application fixture.");
             public void SetSkin(string name){Value=name;Graph.Events.Add("skin:"+name);}
             public void PlayAnimation(string name,bool loop){Graph.Events.Add("play:"+name+":"+loop);}

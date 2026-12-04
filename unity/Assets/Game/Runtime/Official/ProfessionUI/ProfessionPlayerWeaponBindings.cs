@@ -4,6 +4,7 @@ namespace Zjcs.Official.ProfessionUI
 {
     public interface IProfessionWeaponSkeleton:IProfessionAppearanceSkeletonComponent
     {
+        UnityEngine.Component Component { get; }
         string SkinName { get; }
         void SetSkin(string name);
         void PlayAnimation(string name,bool loop);

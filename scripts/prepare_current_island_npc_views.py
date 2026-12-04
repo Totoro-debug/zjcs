@@ -270,7 +270,9 @@ def prepare(work):
     apk.close(); print('Staged original native NPC closure:', len(outputs), 'files', flush=True)
 
 
-def appearance_catalog(binding, rows, selected, preflight):
+def appearance_catalog(binding, rows, selected, preflight, *,
+        catalog_name='IslandNpcAppearanceCatalog', resource_folder='Map10/Native/NpcTextures',
+        seed='zjcs:island-npc-appearance-catalog'):
     from home_native_prefab import register_script
     apk, recovery = binding.recovery.apk, binding.recovery
     def original(row, kind):
@@ -300,19 +302,19 @@ def appearance_catalog(binding, rows, selected, preflight):
         obj = original(row, 'Texture2D'); binding.objects[source_guid] = obj; pointer = binding.load(source_guid)
         index, = [index for index, (_, token, _) in enumerate(binding.queue) if token == pointer['guid']]
         old, token, data = binding.queue[index]
-        target = Path('Resources/Map10/Native/NpcTextures') / old.name; binding.queue[index] = target, token, data
+        target = Path('Resources') / resource_folder / old.name; binding.queue[index] = target, token, data
         binding.proof[identity(obj)]['output'] = target.as_posix()
-        textures.append(dict(Guid=source_guid, Resource='Map10/Native/NpcTextures/' + target.stem))
+        textures.append(dict(Guid=source_guid, Resource=resource_folder + '/' + target.stem))
     binding.resolve_all(); binding.bind_renderer_names(selected, config_obj)
     script = ROOT / 'unity/Assets/Game/Runtime/Offline/NativeSpine/NativeSpineAppearanceCatalog.cs'
     register_script(binding, 'Zjcs.Offline.NativeSpine.NativeSpineAppearanceCatalog', script)
-    token = hashlib.md5(b'zjcs:island-npc-appearance-catalog').hexdigest()
+    token = hashlib.md5(seed.encode()).hexdigest()
     fields = dict(m_ObjectHideFlags=0, m_CorrespondingSourceObject=dict(fileID=0), m_PrefabInstance=dict(fileID=0),
         m_PrefabAsset=dict(fileID=0), m_GameObject=dict(fileID=0), m_Enabled=1, m_EditorHideFlags=0,
         m_Script=binding.scripts['Zjcs.Offline.NativeSpine.NativeSpineAppearanceCatalog'],
-        m_Name='IslandNpcAppearanceCatalog', m_EditorClassIdentifier='', Config=config,
+        m_Name=catalog_name, m_EditorClassIdentifier='', Config=config,
         Assets=[dict(Path=loader_path, Asset=loader)], Textures=textures, Atlases=[dict(fileID=11400000, guid=atlas_guid, type=2)])
-    binding.queue.append((Path('IslandNpcAppearanceCatalog.asset'), token, {11400000: dict(MonoBehaviour=fields)}))
+    binding.queue.append((Path(catalog_name + '.asset'), token, {11400000: dict(MonoBehaviour=fields)}))
     return dict(fileID=11400000, guid=token, type=2)
 
 

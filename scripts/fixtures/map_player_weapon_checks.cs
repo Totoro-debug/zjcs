@@ -13,6 +13,7 @@ public sealed class MapWeaponSkeletonProbe : MonoBehaviour, IProfessionWeaponSke
 {
     public Spine.Skeleton Native = new Spine.Skeleton(new Spine.SkeletonData());
     public string Animation;
+    public Component Component => this;
     public string SkinName => "100";
     public SkeletonDataAsset SkeletonDataAsset => null;
     Spine.Skeleton ISkeletonComponent.Skeleton => Native;
