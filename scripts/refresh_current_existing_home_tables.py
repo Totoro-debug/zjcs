@@ -22,7 +22,12 @@ PROFILES = {
     'no-bless-properties': {'limits': ('system_level_limit', ('SubRank', 'PlayerLevel', 'PlayerBlessLevel')),
         'resonances': ('equip_resonance', ('Level',)),
         'seasons': ('astrological_season_config', ('Season',))},
+    'function-menu-rules': {'tables.wiki': ('wiki', ('Type', 'Region')),
+        'tables.activity_recommend': ('activity_recommend', ('ActivityEntryType', 'Id')),
+        'tables.activity_entry': ('activity_entry', ('ActivityType', 'Id')),
+        'tables.game_settings': ('game_settings', None)},
 }
+TARGETS = {'function-menu-rules': 'unity/Assets/Official/Home/UI/FunctionMenu/home-function-menu-rules.json'}
 
 
 def sha(raw):
@@ -105,6 +110,12 @@ def refresh(work, profiles):
         consumer_formats['entry'] = dict(nullable_string_fields=['Icon', 'Bg'],
             native_type='Common.EntryInfo', consumer=name,
             operation='Native string null and empty string are values of the same declared field type; preserve the actual current value.')
+    if 'function-menu-rules' in profiles:
+        activity_source = constructors.source('ActivityEntryInfo')
+        assert re.search(r'public readonly string EntryPrefabPath;', activity_source)
+        consumer_formats['activity_entry'] = dict(nullable_string_fields=['EntryPrefabPath'],
+            native_type='Common.ActivityEntryInfo',
+            operation='Preserve the current pooled string value, including null, in the existing string field projection.')
     paths = []
     for name in constructors.sources:
         path = code / 'common-source/Common' / (name + '.cs')
@@ -119,7 +130,7 @@ def refresh(work, profiles):
     dirty = set(subprocess.check_output(['git', 'diff', 'HEAD', '--name-only', '-z'], cwd=ROOT).decode().split('\0'))
     staged = []
     for profile in profiles:
-        target = 'unity/Assets/Game/Resources/Home/' + profile + '.json'
+        target = TARGETS.get(profile, 'unity/Assets/Game/Resources/Home/' + profile + '.json')
         receipt = 'assets/reference/current-home-' + profile + '-source-manifest.json'
         assert target not in dirty and target + '.meta' not in dirty
         assert not (ROOT / receipt).exists()
@@ -135,10 +146,14 @@ def refresh(work, profiles):
                 for part in parts[:-1]:
                     previous, selected = previous[part], selected[part]
                 rows = previous[parts[-1]]
+                if keys is None:
+                    selected[parts[-1]] = project(rows, tables[table], selected_fields=True)
+                    selection[field] = dict(table=table, fields=list(rows))
+                    continue
                 index = {tuple(row[k] for k in keys): row for row in tables[table]}
                 assert len(index) == len(tables[table]), table
                 selected[parts[-1]] = [project(row, index[tuple(row[k] for k in keys)], selected_fields=True,
-                    nullable_string_fields=('Icon', 'Bg') if table == 'entry' else ()) for row in rows]
+                    nullable_string_fields=consumer_formats.get(table, {}).get('nullable_string_fields', ())) for row in rows]
                 selection[field] = dict(table=table, keys=list(keys), ids=[[row[k] for k in keys] for row in rows])
             if profile == 'experience-rules':
                 current['playerExpItemId'] = project(old['playerExpItemId'], tables['game_settings']['PlayerExpItemId'])
