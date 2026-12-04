@@ -5,7 +5,6 @@ namespace Zjcs.Official.MapCharacterEffects
 {
     public interface IEntityUniformFloatMovementTarget
     { bool EntityEnted { get; } void FollowMove(Vector3 offset); void StopFollow(); }
-    [RequireComponent(typeof(Component))]
     public sealed class MapCharacterUniformFloatMovementTargetSupport : MonoBehaviour, IEntityUniformFloatMovementTarget
     {
         [SerializeField] private ECViewDriver viewDriver;

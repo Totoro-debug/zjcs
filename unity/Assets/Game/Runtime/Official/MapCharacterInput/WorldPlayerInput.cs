@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using Zjcs.Official.MapCharacterViews;
+using Zjcs.Official.EntityViews;
 using Zjcs.Official.World.NativeTerrain.Common;
 
 namespace Zjcs.Official.MapCharacterInput
