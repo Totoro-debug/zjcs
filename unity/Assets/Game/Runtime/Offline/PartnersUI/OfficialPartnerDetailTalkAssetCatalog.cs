@@ -18,7 +18,7 @@ namespace Zjcs.Offline.PartnersUI
             if (dictionary == null)
             {
                 var source = JsonUtility.FromJson<TextRows>(texts.text);
-                if (source.manifest != "884_156692" || source.texts == null)
+                if (source.manifest != "911_156995" || source.texts == null)
                     throw new InvalidOperationException("Original detail talk language version differs.");
                 dictionary = new Dictionary<string, string>(StringComparer.Ordinal);
                 foreach (var row in source.texts) dictionary.Add(row.key, row.text);
