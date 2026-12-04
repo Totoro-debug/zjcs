@@ -14,12 +14,12 @@ from official_tables import Constructors
 PROFILES = {
     'experience-rules': {'tables.level_exp': ('level_exp', ('Id',)),
         'tables.level_bless': ('level_bless', ('Rank', 'BlessLevel')),
-        'tables.system_level_limit': ('system_level_limit', ('SubRank',)),
+        'tables.system_level_limit': ('system_level_limit', ('SubRank', 'PlayerLevel', 'PlayerBlessLevel')),
         'tables.astrological_season_config': ('astrological_season_config', ('Season',))},
     'output-addition-rules': {'rows': ('output_addition', ('ClassId',))},
     'player-status': {'statuses': ('status_effect', ('ClassId',)),
         'scopes': ('status_effect_scope', ('Id',)), 'entries': ('entry', ('Id',))},
-    'no-bless-properties': {'limits': ('system_level_limit', ('SubRank',)),
+    'no-bless-properties': {'limits': ('system_level_limit', ('SubRank', 'PlayerLevel', 'PlayerBlessLevel')),
         'resonances': ('equip_resonance', ('Level',)),
         'seasons': ('astrological_season_config', ('Season',))},
 }
@@ -29,11 +29,12 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def project(old, current):
+def project(old, current, selected_fields=False):
     """Keep installed field selection; preserve JSON types without guessing new fields."""
     if isinstance(old, dict):
         assert isinstance(current, dict), 'Object field changed type'
         current = {str(k): v for k, v in current.items()}
+        assert selected_fields or set(old) == set(current), 'Nested object fields changed'
         return {key: project(value, current[key]) for key, value in old.items()}
     if isinstance(old, list):
         assert isinstance(current, list), 'Array field changed type'
@@ -115,13 +116,13 @@ def refresh(work, profiles):
                 rows = previous[parts[-1]]
                 index = {tuple(row[k] for k in keys): row for row in tables[table]}
                 assert len(index) == len(tables[table]), table
-                selected[parts[-1]] = [project(row, index[tuple(row[k] for k in keys)]) for row in rows]
+                selected[parts[-1]] = [project(row, index[tuple(row[k] for k in keys)], selected_fields=True) for row in rows]
                 selection[field] = dict(table=table, keys=list(keys), ids=[[row[k] for k in keys] for row in rows])
             if profile == 'experience-rules':
                 current['playerExpItemId'] = project(old['playerExpItemId'], tables['game_settings']['PlayerExpItemId'])
                 current['firstBlessRank'] = project(old['firstBlessRank'], tables['game_settings']['BlessLevelSettings']['FirstBlessRank'])
             if profile == 'output-addition-rules':
-                current['settings'] = project(old['settings'], tables['game_settings']['OutputAdditionSetting'])
+                current['settings'] = project(old['settings'], tables['game_settings']['OutputAdditionSetting'], selected_fields=True)
         except (AssertionError, KeyError, TypeError, ValueError) as error:
             (work / (profile + '-pending.json')).write_text(json.dumps(dict(reason=str(error),
                 current_tables={name: tables[name] for name in {r[0] for r in PROFILES[profile].values()}}),
