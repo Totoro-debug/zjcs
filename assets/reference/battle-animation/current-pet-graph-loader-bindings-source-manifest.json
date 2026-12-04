@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "unity/Assets/Game/Resources/Combat/pet-transfer-graphs.json": "624d7f41a663d3aeada76651d2306356384c74d6f9fafa23e089152616e14d91",
+    "assets/reference/battle-animation/current-pet-transfer-graphs-source-manifest.json": "9f69f303632316458e2f048111904f8fd62e3b1b6f6fd301e2f1c5a22ae20446",
+    "unity/Assets/Game/Resources/Combat/pet-follower-graphs.json": "894526b9cf5d609ad4114613433bcb6cbd0131a3e502fbfd7048866e0d9ffb9a",
+    "assets/reference/battle-animation/current-pet-follower-graphs-source-manifest.json": "9ca7b15cc41598cfd4c8c7509fb45003ab8e9767b7a1144d4b578e3ae490be9e"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattlePetTransferCatalog.cs",
+      "previous_sha256": "0548e73d682fa2dbf48ab2c16e14a4147ad42a88c0c9d9de9002132fbbe418d4",
+      "sha256": "760627fb00c1145dd6a14a4acbb5cf660a207072032c6279e680ee22d00d75ee",
+      "meta_sha256": "d116f2d05bfdf2d0b4915d081b1c133bd4b1f3eabb7cd5ae2480ca22af5bae42",
+      "scope": "Only the migrated graph manifest guard; existing model/view configuration and runtime implementation retain separate provenance"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattlePetFollowerCatalog.cs",
+      "previous_sha256": "ac63f34b491abd4500484188f9010c0ffb72a9efc9d7647fdc41fa3cab2c3892",
+      "sha256": "fde921ef6e111b8116a1733dfcea16a75a6a60a546134da7d88b2ec69a788f8c",
+      "meta_sha256": "9596077b0536896bc578171708de5be032d0d71a34983f26dd8b0410567bacfa",
+      "scope": "Only the migrated graph manifest guard; existing model/view configuration and runtime implementation retain separate provenance"
+    }
+  ],
+  "generator": {
+    "path": "scripts/sync_current_pet_graph_loaders.py",
+    "sha256": "36720d4acb769b3a9a8adc5072241a34b9e69ecd4497d232da249a817cc95ed2"
+  },
+  "operation": "Accept the authenticated current graph source independently of the separately sourced existing pet model/view bindings. Preserve all loading, entry-count and binding checks; change only graph manifest expectations. Same graph format requires no runtime validation."
+}
