@@ -1,4 +1,4 @@
-"""Refresh only the already installed Map12 invitation animation closure."""
+"""Refresh an already installed Map12 invitation or team-panel animation closure."""
 import argparse
 import json
 from pathlib import Path
@@ -15,12 +15,17 @@ from prepare_current_partner_native import documents
 from UnityPy.classes.PPtr import PPtr
 
 
-def replace(work):
+def replace(work, group='invite'):
     work=work.resolve()
     if not work.is_relative_to((ROOT/'output/validation').resolve()):raise ValueError('Use an isolated validation directory')
-    target=ROOT/'assets/reference/official-map/current-map12-invite-animation-source-manifest.json'
+    selections={
+        'invite': ('map12-team-invite-animation-source-manifest.json', 'current-map12-invite-animation-source-manifest.json'),
+        'panel': ('map12-team-panel-prefabs-source-manifest.json', 'current-map12-team-panel-animation-source-manifest.json'),
+    }
+    historical_name,target_name=selections[group]
+    target=ROOT/'assets/reference/official-map'/target_name
     if target.exists():raise FileExistsError(target)
-    historical=ROOT/'assets/reference/official-map/map12-team-invite-animation-source-manifest.json'
+    historical=ROOT/'assets/reference/official-map'/historical_name
     previous_raw=historical.read_bytes();previous=json.loads(previous_raw)
     lookup_path=work/'current-used-animation-index.json';lookup_raw=lookup_path.read_bytes();lookup=json.loads(lookup_raw)
     conversion_path=ROOT/'assets/reference/current-native-animation-assets-source-manifest.json'
@@ -34,22 +39,24 @@ def replace(work):
     for r in lookup['inputs']:
         if sha((ROOT/r['path']).read_bytes())!=r['sha256']:raise ValueError('Animation search input changed')
     installed={r['path']:r for r in previous['outputs']}
+    dependencies=[r for r in previous['dependencies']if Path(r['path']).suffix.lower()in ('.anim','.controller','.overridecontroller')]
+    if not dependencies:raise ValueError('No installed animation closure selected')
     dirty=set(subprocess.check_output(['git','diff','--name-only','-z','HEAD'],cwd=ROOT).decode().split('\0'))
     rows=[];objects={};plans=[]
-    wanted={g.decode()for r in previous['dependencies']for g in re.findall(rb'guid: ([a-f0-9]{32})',(ROOT/r['path']).read_bytes())}
+    wanted={g.decode()for r in dependencies for g in re.findall(rb'guid: ([a-f0-9]{32})',(ROOT/r['path']).read_bytes())}
     standards=package_scripts(wanted)
     with CurrentNativeApk(source.prepared_path/'native-conversion',source.version)as apk:
         union=json.loads((ROOT/apk.native_union_identity['path']).read_bytes())
         expected={r['name']for r in union['inputs']if r.get('package')=='DefaultPackage'and r.get('format')=='UnityFS'}
         if set(lookup['scanned_bundles'])!=expected:raise ValueError('Animation search did not cover the complete current input union')
-        for old in previous['dependencies']:
+        for old in dependencies:
             path=old['path'];raw=(ROOT/path).read_bytes();meta=(ROOT/(path+'.meta')).read_bytes()
             if path in dirty or path+'.meta'in dirty:raise ValueError('Concurrent animation edits: '+path)
             if not matching_hash(raw,old['sha256'])or not matching_hash(raw,installed[path]['sha256']):raise ValueError('Installed animation changed')
             if not matching_hash(meta,installed[path+'.meta']['sha256']):raise ValueError('Installed animation metadata changed')
             guid=re.search(rb'^guid: ([a-f0-9]{32})',meta,re.M)[1].decode()
             if guid!=old['nativeGuid']:raise ValueError('Native animation GUID changed')
-            kind={'.anim':'AnimationClip','.controller':'AnimatorController','.overrideController':'AnimatorOverrideController'}[Path(path).suffix]
+            kind={'.anim':'AnimationClip','.controller':'AnimatorController','.overridecontroller':'AnimatorOverrideController'}[Path(path).suffix.lower()]
             found=lookup['found'][kind+':'+str(old['original']['path_id'])]
             online=[r for r in found if r['bundle']not in apk.retained]
             choices=[r for r in online if r['bundle']==old['original']['bundle']]or online
@@ -74,7 +81,8 @@ def replace(work):
                 if set(before_docs)!=set(after_docs):raise ValueError('Animation root file IDs changed')
                 before,=[v[kind]for v in before_docs.values()if kind in v]
                 after,=[v[kind]for v in after_docs.values()if kind in v]
-                if any(before[k]!=after[k]for k in ('serializedVersion','m_Name','m_Legacy')):raise ValueError('Animation format/load identity requires separate validation')
+                identity=('serializedVersion','m_Name','m_Legacy')if kind=='AnimationClip'else('serializedVersion','m_Name')
+                if any(before[k]!=after[k]for k in identity):raise ValueError('Animation format/load identity requires separate validation')
                 record['conversion']=dict(path=evidence['path'],sha256=sha(payload),source_receipt=conversion_path.relative_to(ROOT).as_posix())
                 inputs[evidence['path']]=sha(payload)
             key=(obj.assets_file.name,str(obj.path_id))
@@ -110,7 +118,8 @@ def replace(work):
         inputs=[dict(path=p,sha256=s)for p,s in inputs.items()],
         generators=[dict(path=p,sha256=sha((ROOT/p).read_bytes()))for p in ('scripts/replace_current_map12_invite_animations.py','scripts/index_current_used_animations.py')],
         locator_sha256=sha(lookup_raw),lookup_coverage=dict(current_default_package_bundles=len(expected),selected_objects=len(rows),missing=0,errors=0),outputs=rows,
-        operation='Refresh only the previously installed invitation animation/controller closure, preserving serialized formats, paths, GUIDs and metadata. Prefer current online objects to retained APK counterparts. Other invitation prefab resources keep their own receipts.')
+        selection=group,
+        operation='Refresh only the previously installed '+group+' animation/controller closure, preserving serialized formats, paths, GUIDs and metadata. Prefer current online objects to retained APK counterparts. Other prefab resources keep their own receipts.')
     for path,raw,meta,payload in plans:
         if payload!=raw:(ROOT/path).write_bytes(payload)
     target.write_bytes((json.dumps(proof,ensure_ascii=False,indent=2)+'\n').encode())
@@ -119,4 +128,6 @@ def replace(work):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--work',type=Path,required=True)
-    replace(parser.parse_args().work)
+    parser.add_argument('--group',choices=('invite','panel'),default='invite')
+    args=parser.parse_args()
+    replace(args.work,args.group)
