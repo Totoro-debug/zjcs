@@ -13,6 +13,7 @@ public abstract class ClickableHomeObj : MonoBehaviour
 {
 	[SerializeField]
 	private List<GameObject> mTouchList;
+	public IReadOnlyList<GameObject> TouchObjects => mTouchList == null ? (IReadOnlyList<GameObject>)Array.Empty<GameObject>() : mTouchList;
 
 	public SafeAction OnClickAction = new SafeAction();
 	public IInputOperationModule InputOperationModule { get; set; }

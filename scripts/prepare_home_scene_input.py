@@ -169,6 +169,8 @@ using Object = UnityEngine.Object;
     text = text.replace('StoryUtils.IsAllNoTipWinClosed()', 'HomeData.AllNoTipWindowsClosed')
     text = text.replace('private void TryCollectClickGos()\n\t{\n\t\tif (mTouchList.Count == 0)',
         'private void TryCollectClickGos()\n\t{\n\t\tif (mTouchList == null) mTouchList = new List<GameObject>();\n\t\tif (mTouchList.Count == 0)')
+    text = replace(text, 'private List<GameObject> mTouchList;',
+        'private List<GameObject> mTouchList;\n\tpublic IReadOnlyList<GameObject> TouchObjects => mTouchList == null ? (IReadOnlyList<GameObject>)Array.Empty<GameObject>() : mTouchList;')
     emit('ClickableHomeObj', text)
 
     emit('HomeSceneInputPorts', '''public interface IHomeSceneClickPointer : IHomePointerSnapshot
@@ -215,6 +217,7 @@ public interface IHomeSceneClickContext
             'Original 20-pixel drag exclusion, saved down-screen position, target identity recheck, UI occlusion, 1000-unit Physics raycast, and press-time result are retained.',
             'Original collider collection, click callback before valid action, eligibility branches and destruction unhook are retained.',
             'Offline actors with no serialized list receive the original inactive-child collider fallback lazily.',
+            'Local feature owners can read the authored touch targets without replacing native collider geometry or input dispatch.',
             'Decompiler backing fields, implicit vector casts and out-parameter syntax repaired for Unity C#.'
         ], scope='Shared original native furniture input and clickable base. Native model/actor binding, Unity runtime validation and Windows delivery remain separate.')
     RECEIPT.write_text(json.dumps(proof, ensure_ascii=False, indent=2) + '\n', 'utf8', newline='\n')
