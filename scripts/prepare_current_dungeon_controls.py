@@ -111,7 +111,7 @@ def stage(work,*,names=NAMES,folder_name='current-dungeon-controls',resources=Co
                     'current-dungeon-result-window':'ResultWindow'}[folder_name]
             target=(dependency_root or 'unity/Assets/Official/Dungeons/'+family)+'/'+relative.as_posix();write(target,raw)
             kind,={r['type'] for r in binding.proof.values() if r.get('guid')==token}
-            file_id={'Material':2100000,'Shader':4800000,'AnimationClip':7400000,'MonoBehaviour':11400000,'Texture2D':2800000,'Sprite':21300000,'TextAsset':4900000,'AnimatorController':9100000,'AnimatorOverrideController':22100000,'TipDotGraphConditionNode':11400000}.get(kind)
+            file_id={'Material':2100000,'Mesh':4300000,'Shader':4800000,'AnimationClip':7400000,'MonoBehaviour':11400000,'Texture2D':2800000,'Sprite':21300000,'TextAsset':4900000,'AnimatorController':9100000,'AnimatorOverrideController':22100000,'TipDotGraphConditionNode':11400000}.get(kind)
             if file_id is None and isinstance(item,dict) and len(item)==1:
                 root_id,root=next(iter(item.items()))
                 if int(root_id)==11400000 and set(root)=={'MonoBehaviour'} and root['MonoBehaviour'].get('m_GameObject')=={'fileID':0}:
