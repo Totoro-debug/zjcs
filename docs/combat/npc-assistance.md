@@ -16,6 +16,8 @@
 
 既有伙伴原生模型保存的[贴图加载器记录](../../assets/reference/battle-animation/current-partner-loader-records-source-manifest.json)与[动画控制器记录](../../assets/reference/battle-animation/current-partner-controller-records-source-manifest.json)按当前官方完整字段及实际 Animator 引用维护；内容和格式相同则保留原 JSON、GUID 与加载路径。纹理、图集、骨骼和动画片段分别维护来源。
 
+[材质与纹理记录](../../assets/reference/battle-animation/current-partner-material-records-source-manifest.json)沿当前真实引用维护。旧共用图片在新版分离时，仅为已有材质补齐各自必需的图片绑定，保留其他消费者仍需的旧文件；尺寸变化按当前原始像素及采样参数检查 Unity 导入和实际 GPU 渲染。
+
 ## 完整还原部分
 
 邀请文本读取不以官方来源版本决定加载。安全区域恢复官方的矩形尺寸变化触发，窗口挂接完成后会重新适配，避免列表沿用初始化尺寸而偏出视口；不修改官方布局参数。当前静音 Play Mode 已核对实际画面、模拟选择与取消选择、确认与关闭、列表增减及释放；完整邀请玩法和 Windows Player 仍未完成本项验证。
