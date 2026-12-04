@@ -14,7 +14,7 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def bind(work, target, bundle, receipt):
+def bind(work, target, bundle, receipt, field='configuration', native_name=None):
     work = work.resolve()
     assert work.parent == ROOT / 'output/validation' and (work / '.zjcs-validation.json').is_file()
     assert target.startswith('unity/Assets/') and target.endswith('.json') and '..' not in Path(target).parts
@@ -27,8 +27,13 @@ def bind(work, target, bundle, receipt):
     raw = (ROOT / target).read_bytes()
     old = json.loads(raw)
     source = OfficialSource()
-    assert set(old) == {'manifest', 'configuration'} and old['manifest'] != source.version
-    assert isinstance(old['configuration'], dict) and isinstance(old['configuration']['m_Name'], str)
+    assert field.isidentifier() and field != 'manifest'
+    assert set(old) == {'manifest', field} and old['manifest'] != source.version
+    assert isinstance(old[field], dict) and old[field]
+    object_name = native_name or old[field].get('m_Name')
+    assert isinstance(object_name, str) and object_name
+    if native_name is None:
+        assert field == 'configuration', 'Selected native fields require an explicit object name'
     code_path = source.prepared_path / 'code-manifest.json'
     code = json.loads(code_path.read_bytes())
     assert code['manifest'] == source.version
@@ -41,10 +46,11 @@ def bind(work, target, bundle, receipt):
     schemas = CurrentSchemas(managed)
     with CurrentNativeApk(source.prepared_path / 'native-conversion', source.version) as apk:
         obj, = [obj for obj in apk.objects(bundle) if obj.type.name == 'MonoBehaviour'
-            and obj.read(check_read=False).m_Name == old['configuration']['m_Name']]
+            and obj.read(check_read=False).m_Name == object_name]
         fields = schemas.read(obj)
+        selected = {key: fields[key] for key in old[field]} if native_name is not None else fields
         canonical = lambda value: json.dumps(value, sort_keys=True, allow_nan=False, separators=(',', ':'))
-        if canonical(fields) != canonical(old['configuration']):
+        if canonical(selected) != canonical(old[field]):
             (work / 'different-current-configuration.json').write_bytes((json.dumps(fields, ensure_ascii=False, indent=2) + '\n').encode())
             raise ValueError('Current native fields differ; migrate this configuration separately')
         native = dict(source=apk.provenance(obj), object_sha256=sha(obj.get_raw_data()),
@@ -52,7 +58,7 @@ def bind(work, target, bundle, receipt):
         inputs[apk.native_union_identity['path']] = apk.native_union_identity['sha256']
     assert raw.count(old['manifest'].encode()) == 1
     payload = raw.replace(old['manifest'].encode(), source.version.encode())
-    assert json.loads(payload) == dict(manifest=source.version, configuration=fields)
+    assert json.loads(payload) == {'manifest': source.version, field: selected}
     meta = (ROOT / (target + '.meta')).read_bytes()
     for name, digest in inputs.items():
         assert sha((ROOT / name).read_bytes()) == digest, name
@@ -62,9 +68,11 @@ def bind(work, target, bundle, receipt):
     backup.write_bytes(raw)
     result = dict(format=1, manifest=source.version, apk_sha256=source.apk_sha256, inputs=inputs,
         native_configuration=native, schemas=schemas.records,
+        selection=dict(json_field=field, native_name=object_name,
+            native_fields=list(old[field]) if native_name is not None else 'Complete native object'),
         generator=dict(path=Path(__file__).relative_to(ROOT).as_posix(), sha256=sha(Path(__file__).read_bytes())),
         outputs=[dict(path=target, previous_sha256=sha(raw), sha256=sha(payload), meta_sha256=sha(meta))],
-        operation='Read the unique current native configuration with authenticated current managed field schemas, and require complete typed JSON value equality with the installed configuration. Update only the source marker, preserving configuration bytes, formatting, selection, Unity GUID and importer. Different configurations are staged for separate migration. No unused resources or runtime code converted; identical format requires no runtime validation.')
+        operation='Read the unique current native configuration with authenticated current managed field schemas, and require complete typed JSON value equality with the installed configuration. An explicit native object name can select only the fields already present in the installed configuration; no fields are added or dropped. Update only the source marker, preserving configuration bytes, formatting, selection, Unity GUID and importer. Different configurations are staged for separate migration. No unused resources or runtime code converted; identical format requires no runtime validation.')
     (ROOT / target).write_bytes(payload)
     (ROOT / receipt).write_bytes((json.dumps(result, ensure_ascii=False, indent=2) + '\n').encode())
     print('Bound complete identical current configuration:', target, flush=True)
@@ -76,5 +84,7 @@ if __name__ == '__main__':
     parser.add_argument('--path', required=True)
     parser.add_argument('--bundle', required=True)
     parser.add_argument('--receipt', required=True)
+    parser.add_argument('--field', default='configuration')
+    parser.add_argument('--native-name')
     args = parser.parse_args()
-    bind(args.work, args.path, args.bundle, args.receipt)
+    bind(args.work, args.path, args.bundle, args.receipt, args.field, args.native_name)

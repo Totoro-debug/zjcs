@@ -1,0 +1,747 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/CustomWater.dll": "82d7bc40445467e8985aabecaa76790656bd3f081b1b76c6d0e163c9f6891779",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.dll": "d6e7c0150c87e4e659ab882444e0be87e38c5cb29e2020c4a19742f2ea23bc13",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GameFramework.Runtime.dll": "dea4118726c8287ac50656ead5c773fb2a95175686fc79363eaea2665bb59941",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GFrameCore.Extensions.Cloneable.dll": "77a823e31a5c84ff805f5659700a91f686345f90c35f6fe8429071615a7e6c58",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Launch.dll": "8c826fe16e65171c236a7ae9bf64680ca0ad703f5d592b5e9a471367e6caf854",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/LoopScrollRect.Runtime.dll": "d34212bce79f99d641f5d00c9c0bfa3a0a288f17cf293efc10ae3ceb2f5eb8fc",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Luban.dll": "de6598af27d573ba225e3d60c57a07034552b2a2b8f399fdead46b0c22b393b2",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76"
+  },
+  "native_configuration": {
+    "source": {
+      "bundle": "defaultpackage_assets_scriptableconfig_modules_story.bundle",
+      "bundle_hash": "773acfc17d511054e1a99b6162122b79",
+      "path_id": "5377815171367770602",
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/773acfc17d511054e1a99b6162122b79.bundle",
+      "manifest": "911_156995",
+      "bundle_size": 5649,
+      "bundle_sha256": "cc3838ef4e8d7d0f8da6e43c3b2c9cb16f584fa397f41f2c38b7a175236f2443"
+    },
+    "object_sha256": "9cb1219999b0152fa1236dc45a32138fbf7b45e07bb5b16b0c248325e834bc1d",
+    "script": {
+      "bundle": "defaultpackage_assets_scriptableconfig_modules_story.bundle",
+      "bundle_hash": "773acfc17d511054e1a99b6162122b79",
+      "path_id": "2066546669878533610",
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/773acfc17d511054e1a99b6162122b79.bundle",
+      "manifest": "911_156995",
+      "bundle_size": 5649,
+      "bundle_sha256": "cc3838ef4e8d7d0f8da6e43c3b2c9cb16f584fa397f41f2c38b7a175236f2443"
+    }
+  },
+  "schemas": {
+    "Console:StorySettings": [
+      {
+        "level": 0,
+        "type": "StorySettings",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "mDialogVoiceStopEventKey",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "mBgmStoryGroupStopEventKey",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "IsTalkNeedCameraMove",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "IsDialogNodeNeedCameraMove",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "AnimationCurve",
+        "name": "TalkCameraMoveXCurve",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "m_Curve",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "Keyframe",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "time",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "value",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "inSlope",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "outSlope",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "weightedMode",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "inWeight",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "outWeight",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_PreInfinity",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_PostInfinity",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_RotationOrder",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "AnimationCurve",
+        "name": "TalkCameraMoveYCurve",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "m_Curve",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "Keyframe",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "time",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "value",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "inSlope",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "outSlope",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "weightedMode",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "inWeight",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "outWeight",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_PreInfinity",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_PostInfinity",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_RotationOrder",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "TalkCameraMoveDuration",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Vector3",
+        "name": "TalkCameraViewOffset",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "x",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "y",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "z",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Vector2",
+        "name": "GetEntityPosOffset",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "x",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "y",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Pos2d",
+        "name": "PlayerArroundRangeSize",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "X",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "Y",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "PlayerTalkDistException",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "DialogNodeNpcAppearRange",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "mVoiceOverIds",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "TalkBubblePlayablePath",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "ScreenTextPlayInterval",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "ScreenTextCharPlayInterval",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "ScreenTextFadeOutDuration",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "MonsterBodies",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "StoryMonsterBodyInfo",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "MonsterType",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "BodyClassId",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "AutoTriggerMapRelatedStoryIds",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "StoryMapRelatedInfo",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "string",
+        "name": "StoryName",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "MapClassId",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "PerformanceStepStoryMap",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "StoryPerformanceStepInfo",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "string",
+        "name": "StoryName",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "string",
+        "name": "PerformanceName",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "string",
+        "name": "StepTag",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "StoryStartClearDialogDelay",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "StoryStartClearDialogNames",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "string",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      }
+    ]
+  },
+  "selection": {
+    "json_field": "settings",
+    "native_name": "StorySettings",
+    "native_fields": [
+      "mDialogVoiceStopEventKey",
+      "mVoiceOverIds",
+      "TalkBubblePlayablePath",
+      "IsTalkNeedCameraMove",
+      "IsDialogNodeNeedCameraMove",
+      "TalkCameraMoveXCurve",
+      "TalkCameraMoveYCurve",
+      "TalkCameraMoveDuration",
+      "TalkCameraViewOffset",
+      "GetEntityPosOffset"
+    ]
+  },
+  "generator": {
+    "path": "scripts/bind_current_identical_native_configuration.py",
+    "sha256": "d23f53197d7c7f8c06e9aa93a4c12887917d45b76904f832989880462d04e8bf"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Resources/Home/story-settings.json",
+      "previous_sha256": "4eaa6617750acc3a65341f1ac8ac5a1ba1322f3b4abdc014a559db920e524a47",
+      "sha256": "44741a8a69524201f81fcc6bb0731bd8471858fa17c80fe903ef452ee618db8c",
+      "meta_sha256": "8fb4eda81aa06b9ec08db51bef8b45d32e84801dabdc3113cda250d14333c803"
+    }
+  ],
+  "operation": "Read the unique current native configuration with authenticated current managed field schemas, and require complete typed JSON value equality with the installed configuration. An explicit native object name can select only the fields already present in the installed configuration; no fields are added or dropped. Update only the source marker, preserving configuration bytes, formatting, selection, Unity GUID and importer. Different configurations are staged for separate migration. No unused resources or runtime code converted; identical format requires no runtime validation."
+}
