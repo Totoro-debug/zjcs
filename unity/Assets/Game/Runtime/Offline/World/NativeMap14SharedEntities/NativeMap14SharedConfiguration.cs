@@ -10,7 +10,7 @@ namespace Zjcs.Offline.World.NativeMap14SharedEntities
     {
         public const string SourcePath = "Config/Luban/game_settings.g.bytes";
         public const string ResourcePath = "Map14/SharedConfig/game_settings.g.bytes";
-        public const string SettingsSha256 = "07b8e9400e89722fa35ee8d6ac9ff693f00b24cdfd8da2ad91589673989c347e";
+        public const string SettingsSha256 = "2e1a3181062eb5a0ebe6bef3adb06ed08b45fac82dbc953a0993d6a8ce9958d8";
         private GameObject owner;
         private FieldInfo instanceField;
         private object previousInstance;
