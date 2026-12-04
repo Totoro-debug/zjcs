@@ -10,6 +10,17 @@ from official_source import OfficialSource
 from refresh_current_battle_bgm_assets import sha, encode
 
 
+def entries(value):
+    if isinstance(value, dict):
+        assert all(isinstance(k, str) and isinstance(v, str) for k, v in value.items())
+        return list(value.items())
+    assert isinstance(value, list)
+    assert all(isinstance(r, dict) and set(r) == {'key', 'text'} and isinstance(r['key'], str)
+        and isinstance(r['text'], str) for r in value)
+    assert len({r['key'] for r in value}) == len(value)
+    return [(r['key'], r['text']) for r in value]
+
+
 def refresh(work, paths, receipt):
     work = work.resolve()
     assert work.is_relative_to((ROOT / 'output/validation').resolve())
@@ -27,23 +38,25 @@ def refresh(work, paths, receipt):
         raw = (ROOT / path).read_bytes()
         old = json.loads(raw)
         assert set(old) == {'manifest', 'texts'} and old['manifest'] != source.version
-        assert all(set(r) == {'key', 'text'} and isinstance(r['key'], str) and isinstance(r['text'], str) for r in old['texts'])
-        assert len({r['key'] for r in old['texts']}) == len(old['texts'])
+        entries(old['texts'])
         before[path], catalogs[path] = raw, old
-    keys = {r['key'] for value in catalogs.values() for r in value['texts']}
+    keys = {key for value in catalogs.values() for key, _ in entries(value['texts'])}
     current, origins = language(keys, source)
     assert keys == set(current), ('Review removed official text keys', keys - current.keys())
     assert all(r['manifest'] == source.version for r in origins.values())
     outputs, payloads = [], {}
     for path, old in catalogs.items():
-        new = dict(manifest=source.version, texts=[dict(key=r['key'], text=current[r['key']]) for r in old['texts']])
+        rows = entries(old['texts'])
+        texts = {key: current[key] for key, _ in rows} if isinstance(old['texts'], dict) else [dict(key=key, text=current[key]) for key, _ in rows]
+        new = dict(manifest=source.version, texts=texts)
         payload = (json.dumps(new, ensure_ascii=False, indent=2) + '\n').encode()
         if b'\r\n' in before[path]:
             payload = payload.replace(b'\n', b'\r\n')
         meta = (ROOT / (path + '.meta')).read_bytes()
         outputs.append(dict(path=path, previous_sha256=sha(before[path]), sha256=sha(payload), meta_sha256=sha(meta),
-            keys=[r['key'] for r in new['texts']], changed_texts=[r['key'] for r in old['texts'] if r['text'] != current[r['key']]],
-            format='Existing manifest/texts JSON, ordered string key/text rows and original resource GUID retained'))
+            keys=[key for key, _ in rows], changed_texts=[key for key, text in rows if text != current[key]],
+            layout='map' if isinstance(old['texts'], dict) else 'rows',
+            format='Existing manifest/texts JSON and ordered string key/text rows or dictionary; original resource GUID retained'))
         payloads[path] = payload
         inputs[path + '.meta'] = sha(meta)
     for path in ('official-source.json', 'scripts/refresh_current_text_catalogs.py', 'scripts/npc_travel_language.py',
