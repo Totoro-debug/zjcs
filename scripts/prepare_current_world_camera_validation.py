@@ -19,6 +19,8 @@ def prepare(work):
         'AK.Wwise.Unity.API', 'AK.Wwise.Unity.MonoBehaviour', 'Zjcs.Offline.HomeCamera', 'Zjcs.Official.HomeCameraInput'])
     proof = json.loads((work / 'current-world-camera-source-manifest.json').read_bytes())
     for relative in proof['outputs']:
+        if relative.startswith('unity/Assets/Game/Runtime/Offline/World/NativeCamera/'):
+            continue  # Stage the latest offline binding from its actual assembly above.
         target = project / Path(relative).relative_to('unity'); target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(work / 'world-camera-current' / relative, target)
     for relative in ('Assets/Official/Combat/NativeSound/Plugins',
@@ -38,7 +40,8 @@ def prepare(work):
         name='Zjcs.Validation.CurrentWorldCamera', includePlatforms=['Editor'], references=[
             'Zjcs.Offline.World.NativeCamera', 'Zjcs.Official.World.NativeCamera',
             'Zjcs.Official.HomeCamera', 'Zjcs.Official.StoryNodes', 'Zjcs.Official.ProfessionUI',
-            'Zjcs.Presentation.World', 'Cinemachine', 'AK.Wwise.Unity.API', 'AK.Wwise.Unity.MonoBehaviour'])).encode())
+            'Zjcs.Presentation.World', 'Cinemachine', 'AK.Wwise.Unity.API', 'AK.Wwise.Unity.MonoBehaviour',
+            'Zjcs.Official.HomeCameraInput', 'Unity.ugui'])).encode())
     # Compile the existing shared Home camera caller against the updated public
     # window-event surface as well; its full unrelated fixture is not rerun here.
     folder = project / 'Assets/Editor/SharedHomeCameraCompile'; folder.mkdir(exist_ok=True)

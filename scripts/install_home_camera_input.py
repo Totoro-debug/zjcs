@@ -46,8 +46,9 @@ def main():
         (Path(__file__), ROOT / 'scripts/prepare_home_camera_input_validation.py',
          ROOT / 'scripts/fixtures/home_camera_input_validation.cs',
          ROOT / 'scripts/test_home_camera_input.ps1')}
-    proof['scope'] = ('Original pointer, drag and zoom operations and input dispatcher with explicit operation injection; '
-                      'complete operation discovery and formal home host binding remain pending.')
+    proof['scope'] = ('Original pointer, drag, zoom, UI coverage and GameObject physics-raycast operations '
+                      'and input dispatcher with explicit operation injection; complete operation discovery '
+                      'and formal map/home host binding remain pending.')
     previous_path.write_text(json.dumps(proof, ensure_ascii=False, indent=2) + '\n', 'utf8', newline='\n')
     print('Installed selected original home camera input operations.', flush=True)
 

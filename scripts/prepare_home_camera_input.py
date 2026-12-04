@@ -18,7 +18,15 @@ NAMES = ('IInputOperation', 'InputOperationBase', 'IgnoreUIInputOperationBase',
          'GlobalDragOperation', 'GlobalDragEndOperation', 'IgnoreUIDragBeginOperation',
          'GlobalZoomOperation', 'GlobalZoomBeginOperation', 'IgnoreUIZoomBeginOperation',
          'OnGlobalPointerDownResult', 'OnGlobalPointerHoldResult', 'OnGlobalDragBeginResult',
-         'OnGlobalZoomBeginResult', 'InputOperationCallbackInfo', 'InputOperationLayer')
+         'OnGlobalZoomBeginResult', 'InputOperationCallbackInfo', 'InputOperationLayer',
+         'GlobalZoomEndOperation', 'OnGlobalZoomEndResult', 'GameObjectInputOperationBase',
+         'GameObjectDragBeginOperation', 'GameObjectDragEndOperation',
+         'GameObjectZoomBeginOperation', 'GameObjectZoomOperation', 'GameObjectZoomEndOperation')
+
+SHARED_RESULTS = ('OnGlobalZoomResult', 'OnGlobalDragResult', 'OnGlobalDragEndResult',
+                  'OnIgnoreUIDragBeginResult', 'OnIgnoreUIZoomBeginResult', 'IInputOperationResult',
+                  'GameObjectInputResult', 'OnGameObjectDragBeginResult', 'OnGameObjectDragEndResult',
+                  'OnGameObjectZoomBeginResult', 'OnGameObjectZoomResult', 'OnGameObjectZoomEndResult')
 
 
 def main():
@@ -26,17 +34,14 @@ def main():
     folder = work / 'home-camera-input'
     folder.mkdir(parents=True, exist_ok=True)
     camera.NAMESPACE = NAMESPACE
-    names = (*NAMES, 'InputOperationModule', 'IInputOperationModule',
-             'OnGlobalZoomResult', 'OnGlobalDragResult', 'OnGlobalDragEndResult',
-             'OnIgnoreUIDragBeginResult', 'OnIgnoreUIZoomBeginResult', 'IInputOperationResult')
+    names = (*NAMES, 'InputOperationModule', 'IInputOperationModule', *SHARED_RESULTS)
     inputs = SOURCE.verify_code_files([CODE / 'client-source' / (name + '.cs') for name in names])
     for path in (Path(__file__), ROOT / 'scripts/prepare_unity_map13_camera_controllers.py',
                  ROOT / 'scripts/official_source.py', ROOT / 'official-source.json'):
         inputs[path.relative_to(ROOT).as_posix()] = sha(path.read_bytes())
     # Result types are already shared with the native camera controllers. Check
     # their exact current-source declarations instead of creating a second type.
-    for name in ('OnGlobalZoomResult', 'OnGlobalDragResult', 'OnGlobalDragEndResult',
-                 'OnIgnoreUIDragBeginResult', 'OnIgnoreUIZoomBeginResult', 'IInputOperationResult'):
+    for name in SHARED_RESULTS:
         path = ROOT / 'unity/Assets/Game/Runtime/Official/HomeCamera' / (name + '.cs')
         original = camera.port((CODE / 'client-source' / (name + '.cs')).read_text('utf8'), name)
         def declaration(text):
@@ -72,6 +77,8 @@ def main():
         raw = raw.replace('Input.mousePosition', 'CameraPointerInput.MousePosition')
         raw = raw.replace('Input.touchCount', 'CameraPointerInput.TouchCount')
         raw = raw.replace('Input.GetTouch(', 'CameraPointerInput.GetTouch(')
+        if name == 'GameObjectInputOperationBase':
+            raw = raw.replace('ref val, 1000f', 'out val, 1000f')
         write(name + '.cs', camera.port(raw, name).replace('CameraVectorCast.Convert(', 'CameraInputVectorCast.Convert('))
     write('CameraPointerInput.cs', '''using System;
 using UnityEngine;

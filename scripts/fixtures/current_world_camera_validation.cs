@@ -6,6 +6,8 @@ using System.Threading.Tasks;
 using Cinemachine;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 using Zjcs.Offline.World.NativeCamera;
 using Zjcs.Official.StoryNodes;
 using Native = Zjcs.Official.World.NativeCamera;
@@ -64,6 +66,7 @@ public static class CurrentWorldCameraValidation
             var characters = new Characters(character); var player = new Player();
             var bloom = new Home.BloomIntensityService(new Memory<Home.BloomIntensitySettingState>(new Home.BloomIntensitySettingState()),
                 new Memory<Home.PerformanceSettingState>(new Home.PerformanceSettingState()), new Device());
+            using var input = new Pointer();
             var events = new Events(bloom); var nodes = new StoryNodeRegisterMgr();
             Native.CameraControlBrain registered = null; int preparations = 0;
             TaskCompletionSource<bool> prepareGate = null;
@@ -74,7 +77,8 @@ public static class CurrentWorldCameraValidation
                 PrepareInstantly = _ => { preparations++; return prepareGate == null ? Task.CompletedTask : prepareGate.Task; },
                 ControlBrainChanged = brain => registered = brain,
                 Bloom = bloom, Performance = events, Windows = events, Scenes = events,
-                PointerPosition = () => Vector3.zero, TouchCount = () => 0
+                Input = input.Module,
+                PointerPosition = () => Home.CameraPointerInput.MousePosition, TouchCount = () => Home.CameraPointerInput.TouchCount
             });
             var actual = rig.Root.GetComponentsInChildren<MonoBehaviour>(true);
             Require(actual.Length == 24 && actual.All(component => component), "Complete original prefab retains all 24 scripts without missing bindings");
@@ -118,6 +122,9 @@ public static class CurrentWorldCameraValidation
             Require(rig.Brain.CameraController is Native.WorldCameraLookAheadController, "Original ahead mode is retained");
             player.Set(Native.WorldCameraMode.Complex); yield return null;
             Require(rig.Brain.CameraController is Native.WorldCameraComplexController, "Original complex mode is retained");
+            var inputChecks = CheckInput(rig, input, player);
+            while (inputChecks.MoveNext()) yield return inputChecks.Current;
+            player.Set(Native.WorldCameraMode.Complex); yield return null;
             rig.Brain.EnterStoryController();
             Require(rig.Brain.CameraController is Native.CameraStoryController && !rig.Brain.MonoProxy.DragController.enabled, "Story controller owns drag state");
             rig.Brain.SetViewSize(100); Near(rig.Brain.GetViewSize(), 30, "Original story controller applies its configured view limit");
@@ -140,12 +147,130 @@ public static class CurrentWorldCameraValidation
             var service = rig.Services;
             rig.Camera.targetTexture = null; RenderTexture.active = null;
             rig.Dispose(); yield return null; yield return null;
+            int received = 0;
+            service.Input.HookOnInput<Native.OnGlobalDragResult>(_ => received++);
+            input.Press(); input.Module.Update(); input.down = false; input.Module.Update();
+            input.position.x += 20; input.Module.Update(); input.position.x += 30; input.Module.Update();
+            Require(received == 0, "Disposed camera releases the shared input source without stopping its owner");
+            Require(input.Module.Enable, "Camera disposal preserves the shared input module state");
             Require(registered == null && service.ControlBrain == null && player.Listeners == 0 && characters.Listeners == 0,
                 "Destroying the original hierarchy releases brain, character and player subscriptions");
             Require(events.Windows == 0 && events.Scenes == 0 && !AkAudioListener.DefaultListeners.ListenerList.Contains(listener),
                 "Camera disposal releases render boundaries and the native audio listener");
             output.Release(); Destroy(output); Destroy(pixels); Destroy(terrain.gameObject); Destroy(host);
             AkSoundEngine.Term();
+        }
+
+        IEnumerator CheckInput(OfflineWorldCameraRig rig, Pointer input, Player player)
+        {
+            Require(Camera.main == rig.Camera, "Object-input raycasts use the real recovered main camera");
+            var surface = new GameObject("Isolated object-input raycast target");
+            surface.transform.position = new Vector3(0, 0, -1);
+            surface.AddComponent<BoxCollider>().size = new Vector3(200, 200, .1f);
+            Physics.SyncTransforms();
+            player.Set(Native.WorldCameraMode.Free); yield return null; yield return null;
+            int began = 0, ended = 0, zoomed = 0;
+            rig.Services.Input.HookOnInput<Native.OnIgnoreUIDragBeginResult>(_ => began++);
+            rig.Services.Input.HookOnInput<Native.OnGameObjectDragEndResult>(result => {
+                Require(result.Value.Target == surface, "Object-drag end preserves its real physics target"); ended++;
+            });
+            rig.Services.Input.HookOnInput<Native.OnGameObjectZoomResult>(result => {
+                Require(result.Target == surface, "Object zoom preserves its real physics target"); zoomed++;
+            });
+            Vector3 original = rig.Brain.GetViewPos();
+            input.Press(); input.Module.Update(); yield return null;
+            input.down = false; input.Module.Update(); yield return null;
+            input.position.x += 19; input.Module.Update(); yield return null;
+            Require(began == 0 && rig.Brain.GetViewPos() == original, "Nineteen pixels do not start the original map drag");
+            input.position.x += 1; input.Module.Update(); yield return null;
+            Require(began == 1, "Original map drag begins at twenty pixels");
+            input.position.x += 40; input.Module.Update(); yield return null; yield return null;
+            Require(rig.Brain.GetViewPos().x < original.x, "Original pointer recognition moves the actual native map camera");
+            input.held = false; input.Module.Update(); yield return null;
+            Require(ended == 1, "Original object drag ends on release");
+            // Reset the controller to discard momentum before testing UI and locks.
+            player.Set(Native.WorldCameraMode.Follow); yield return null;
+            player.Set(Native.WorldCameraMode.Free); yield return null;
+            var canvas = new GameObject("Input coverage canvas", typeof(RectTransform), typeof(Canvas), typeof(GraphicRaycaster));
+            canvas.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
+            var cover = new GameObject("Actual raycast-blocking UI", typeof(RectTransform), typeof(Image));
+            cover.transform.SetParent(canvas.transform, false);
+            var rect = (RectTransform)cover.transform;
+            rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one; rect.offsetMin = rect.offsetMax = Vector2.zero;
+            yield return null; Canvas.ForceUpdateCanvases();
+            input.Press();
+            Require(input.TryGetFirstRaycastResult(input.position, out var hit) && hit.gameObject == cover, "Actual UI covers the drag origin");
+            original = rig.Brain.GetViewPos(); int previousBegan = began;
+            input.Module.Update(); input.down = false; input.Module.Update();
+            input.position.x += 20; input.Module.Update(); input.position.x += 40; input.Module.Update();
+            yield return null;
+            Require(began == previousBegan && rig.Brain.GetViewPos() == original, "A real UI raycast prevents native map movement");
+            input.held = false; input.Module.Update();
+            cover.SetActive(false); Canvas.ForceUpdateCanvases();
+            rig.Brain.EnterStoryController();
+            original = rig.Brain.GetViewPos();
+            input.Press(); input.Module.Update(); input.down = false; input.Module.Update();
+            input.position.x += 20; input.Module.Update(); input.position.x += 40; input.Module.Update();
+            yield return null;
+            Require(rig.Brain.GetViewPos() == original, "Story control prevents native pointer drag");
+            input.held = false; input.Module.Update(); rig.Brain.ExitStoryController(); yield return null;
+            float originalSize = rig.Brain.GetViewSize();
+            float middle = Screen.width * .5f, vertical = Screen.height * .5f;
+            input.touches = new[] {
+                new Touch { position = new Vector2(middle - 60, vertical), deltaPosition = new Vector2(-10, 0), phase = TouchPhase.Moved },
+                new Touch { position = new Vector2(middle + 60, vertical), deltaPosition = new Vector2(10, 0), phase = TouchPhase.Stationary }
+            };
+            input.Module.Update();
+            Require(zoomed == 1 && rig.Brain.GetViewSize() < originalSize, "Original pinch recognition changes the native camera lens");
+            input.touches = Array.Empty<Touch>(); input.Module.Update();
+            Destroy(canvas); Destroy(surface); yield return null;
+        }
+    }
+
+    sealed class Pointer : Home.IEventSystemManager, IDisposable
+    {
+        readonly Func<int, bool> oldDown = Home.CameraPointerInput.MouseButtonDown, oldHeld = Home.CameraPointerInput.MouseButton;
+        readonly Func<Vector3> oldPosition = Home.CameraPointerInput.Position;
+        readonly Func<int> oldTouches = Home.CameraPointerInput.Touches;
+        readonly Func<int, Touch> oldTouch = Home.CameraPointerInput.Touch;
+        readonly GameObject events;
+        public bool down, held;
+        public Vector3 position;
+        public Touch[] touches = Array.Empty<Touch>();
+        public Home.InputOperationModule Module { get; }
+        public Pointer()
+        {
+            events = new GameObject("Isolated camera input event system", typeof(EventSystem));
+            Home.CameraPointerInput.MouseButtonDown = button => button == 0 && down;
+            Home.CameraPointerInput.MouseButton = button => button == 0 && held;
+            Home.CameraPointerInput.Position = () => position;
+            Home.CameraPointerInput.Touches = () => touches.Length;
+            Home.CameraPointerInput.Touch = index => touches[index];
+            Module = new Home.InputOperationModule(new Home.IInputOperation[] {
+                new Home.GlobalZoomOperation(), new Home.GlobalDragEndOperation(), new Home.GlobalDragOperation(),
+                new Home.GameObjectDragBeginOperation { EventSystemManager = this },
+                new Home.GameObjectDragEndOperation { EventSystemManager = this },
+                new Home.GameObjectZoomBeginOperation { EventSystemManager = this },
+                new Home.GameObjectZoomOperation { EventSystemManager = this },
+                new Home.GameObjectZoomEndOperation { EventSystemManager = this },
+                new Home.IgnoreUIDragBeginOperation { EventSystemManager = this },
+                new Home.IgnoreUIZoomBeginOperation { EventSystemManager = this }
+            }) { Enable = true };
+        }
+        public void Press() { down = held = true; position = new Vector3(Screen.width * .5f, Screen.height * .5f); }
+        public bool EventSystemValid => EventSystem.current;
+        public bool TryGetFirstRaycastResult(Vector2 point, out RaycastResult result)
+        {
+            var hits = new System.Collections.Generic.List<RaycastResult>();
+            EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current) { position = point }, hits);
+            result = hits.Count > 0 ? hits[0] : default; return hits.Count > 0;
+        }
+        public void Dispose()
+        {
+            Module.Enable = false;
+            Home.CameraPointerInput.MouseButtonDown = oldDown; Home.CameraPointerInput.MouseButton = oldHeld;
+            Home.CameraPointerInput.Position = oldPosition; Home.CameraPointerInput.Touches = oldTouches; Home.CameraPointerInput.Touch = oldTouch;
+            UnityEngine.Object.Destroy(events);
         }
     }
 

@@ -25,6 +25,7 @@ namespace Zjcs.Offline.World.NativeCamera
         public HomeCamera.ICameraPerformanceSetting Performance;
         public HomeCamera.ICameraWindowEvents Windows;
         public HomeCamera.ICameraSceneEvents Scenes;
+        public HomeCamera.IInputOperationModule Input;
         public Func<Vector3> PointerPosition;
         public Func<int> TouchCount;
     }
@@ -36,6 +37,7 @@ namespace Zjcs.Offline.World.NativeCamera
         private readonly WorldCameraRigBindings bindings;
         private GameObject staging;
         private bool disposed;
+        private WorldCameraInputBinding input;
         public GameObject Root { get; private set; }
         public Camera Camera { get; private set; }
         public CameraControlBrain Brain { get; private set; }
@@ -49,7 +51,7 @@ namespace Zjcs.Offline.World.NativeCamera
             if (!bindings.Parent || !bindings.MapRoot || bindings.Characters == null || bindings.Player == null
                 || bindings.StoryNodes == null || bindings.PrepareInstantly == null || bindings.ControlBrainChanged == null
                 || bindings.Bloom == null || bindings.Performance == null || bindings.Windows == null || bindings.Scenes == null
-                || bindings.PointerPosition == null || bindings.TouchCount == null)
+                || bindings.Input == null || bindings.PointerPosition == null || bindings.TouchCount == null)
                 throw new ArgumentException("Bind the actual map, character, player, camera, render and input services.");
             assets = assets ? assets : WorldCameraAssets.LoadDefault();
             try
@@ -57,6 +59,7 @@ namespace Zjcs.Offline.World.NativeCamera
                 Services = new OfflineMap13CameraServices(assets.Settings, bindings.MapRoot,
                     bindings.GridOrigin, bindings.GridSize, bindings.PrepareInstantly);
                 Services.PointerPosition = bindings.PointerPosition; Services.TouchCount = bindings.TouchCount;
+                input = new WorldCameraInputBinding(bindings.Input, Services.Input);
                 staging = new GameObject("InactiveWorldCameraBindings"); staging.SetActive(false);
                 staging.transform.SetParent(bindings.Parent, false);
                 Root = Object.Instantiate(assets.Prefab, staging.transform, false); Root.SetActive(false);
@@ -98,6 +101,7 @@ namespace Zjcs.Offline.World.NativeCamera
         {
             if (disposed) return;
             disposed = true;
+            input?.Dispose(); input = null;
             if (Root) Root.SetActive(false);
             if (Brain) Brain.ClearController();
             // Destruction runs the original initializer/audio/registry cleanup
