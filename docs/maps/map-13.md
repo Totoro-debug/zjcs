@@ -20,7 +20,7 @@
 
 部分既有场景、环境、旗帜与界面纹理按相同来源直接替换，保留原有序列化布局、GUID 与加载路径；具体范围见[纹理补充绑定](../../assets/reference/current-editor-texture-assets-source-manifest.json)的本地图输出，不代表其他原生资源已全部替换。
 
-既有地图道具原生控制器与片段和当前来源逐项一致，保留已有关联数据、Windows 原生动画包及本地加载键；见[道具动画来源](../../assets/reference/official-map/current-map13-prop-animators-source-manifest.json)。相同内容的骨骼原始数据、图集文本及分段动画按[当前文本来源](../../assets/reference/official-map/current-map13-identical-skeleton-texts-source-manifest.json)绑定；已有解码文件仅在与当前完整输入一致时沿用。跟随者复用的 NPC 数据包及其既有原始、解码和分段文件按[共用 NPC 来源](../../assets/reference/official-map/current-shared-npc-skeleton-data-source-manifest.json)同步替换，保留加载身份；新增图集页按[实际依赖绑定](../../assets/reference/official-map/current-npc8402-map-page-source-manifest.json)复用已有当前素材。其他派生资源仍按所属清单迁移。
+既有地图道具原生控制器与片段和当前来源逐项一致，保留已有关联数据、Windows 原生动画包及本地加载键；见[道具动画来源](../../assets/reference/official-map/current-map13-prop-animators-source-manifest.json)。相同内容的骨骼原始数据、图集文本及分段动画按[当前文本来源](../../assets/reference/official-map/current-map13-identical-skeleton-texts-source-manifest.json)绑定；已有解码文件仅在与当前完整输入一致时沿用。跟随者复用的 NPC 数据包及其既有原始、解码和分段文件按[共用 NPC 来源](../../assets/reference/official-map/current-shared-npc-skeleton-data-source-manifest.json)同步替换，保留加载身份；新增图集页按[实际依赖绑定](../../assets/reference/official-map/current-npc8402-map-page-source-manifest.json)复用已有当前素材。其他派生资源仍按所属清单迁移。共用 NPC 的提取配置按[当前配置来源](../../assets/reference/official-map/current-npc-source-configs-source-manifest.json)同步；其余条目保留各自来源。
 
 既有环境预制体按[当前环境来源](../../assets/reference/official-map/current-map13-environment-prefabs-source-manifest.json)绑定完整原生层级、组件数据和实际使用的外部对象引用；内容和格式相同的资源保留原文件、GUID 与本地编号，不导入未用预制体。外部素材及引用变化项沿各自来源另行处理。
 
