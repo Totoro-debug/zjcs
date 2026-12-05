@@ -122,6 +122,8 @@ namespace Zjcs.Presentation.Home
             public override object GetFakeIcon() => null;
         }
         public Func<int, ItemInfo> ExtraItemInfo { get; set; }
+        public Func<ItemInfo, GameObject> ExtraItemIconPrefab { get; set; }
+        public Action<ItemIcon> BindExtraItemIcon { get; set; }
         public Func<string, Sprite> ExtraSprite { get; set; }
         public Func<uint, AudioClip> ExtraAudioClip { get; set; }
         public Func<string, string> TryExtraText { get; set; }
@@ -271,9 +273,9 @@ namespace Zjcs.Presentation.Home
 
         public ItemInfo GetItemInfo(int id)
         {
-            if (incomeItems.TryGetValue(id, out var item)) return item;
             var extra = ExtraItemInfo?.Invoke(id);
             if (extra != null) return extra;
+            if (incomeItems.TryGetValue(id, out var item)) return item;
             var record = home.Rules.Item(id);
             if (record != null) return new RuleItemInfo { Source = record };
             throw new ArgumentOutOfRangeException(nameof(id), "Bind the selected original reward catalog before displaying another item: " + id);
@@ -316,7 +318,11 @@ namespace Zjcs.Presentation.Home
         public ItemIcon GetIcon(ItemInfo info, Transform parent)
         {
             GetItemInfo(info.ClassId);
-            var icon = Clone(assets.itemIconPrefab, parent).GetComponent<ItemIcon>(); icon.Bind(this);
+            var prefab = ExtraItemIconPrefab?.Invoke(info) ?? assets.itemIconPrefab;
+            var icon = Clone(prefab, parent).GetComponent<ItemIcon>();
+            ProfessionUiInstantiation.ResetUI(icon.gameObject, EUIInstantiateFlag.Transform);
+            icon.Bind(this);
+            BindExtraItemIcon?.Invoke(icon);
             foreach (var progress in icon.GetComponentsInChildren<WorldItemProgress>(true))
                 progress.Compact = count => CultureNumberArg.Compact(count).ToString();
             iconScopes.Add(icon, OfflineUiBindingModule.Register(icon.transform, new OfflineUiBindings {

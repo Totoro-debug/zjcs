@@ -1,0 +1,32 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "original_code": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/ItemIconAppendAppearance.cs": "28dc3413b1f8caa8edd139b41847a9eaed68ced20291c5e91040906b73de2610",
+    ".tools/source-packages/current/official-code/client-source/ItemIconManager.cs": "24894a89c84c26923a1285f363133709fa7ee9f659d5e3dd0b1346ddc9109ebc",
+    ".tools/source-packages/current/official-code/client-source/IconConfigPool.cs": "451c6cd18a106530a7c167d64acb558bd99fa7d615e88792cda22a8a11de53c6",
+    ".tools/source-packages/current/official-code/common-source/Common/AppendAppearanceInfo.cs": "2a459ca0ed04ea2b0dd6f01da0af570a3bbeb6b29ec0045c6116fdf6a6de8df5",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemTimeLimitInfo.cs": "76edf2984687bb869c766eaeba4a1d03e480004e86a798962fcb354e8db32db4",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemInfo.cs": "c3b71fe9b9ca0f4bbe7cf8913c1b3db52a9b06a7cf6e91a0842ec130fceb7227",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d"
+  },
+  "generator": {
+    "path": "scripts/prepare_home_appearance_item_runtime.py",
+    "sha256": "18ed11ee7b512d80d5b9a6e0d8e22c1fac57a93ca670e0e2bb233ce5b3a4c8bf"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/ItemAppearanceUI.meta": "17367c7575e56e13a078f18c27059ef0b4171069f55662b72e10e88e385b1e95",
+    "unity/Assets/Game/Runtime/Official/ItemAppearanceUI/ItemIconAppendAppearance.cs": "d64e1a7d7e13f32dbbb4f8df207d805da532018751923e86af7dac6d7a484d17",
+    "unity/Assets/Game/Runtime/Official/ItemAppearanceUI/ItemIconAppendAppearance.cs.meta": "d17fbf663accb1b4acf928b4ca94ed8d623eb24240d8732dd192efe0396624ac",
+    "unity/Assets/Game/Runtime/Official/ItemAppearanceUI/AppendAppearanceItemBindings.cs": "d298400bf19b14ca8f98452fe76d8e4b4819226b67f7444a0cf09f5b2533e0c1",
+    "unity/Assets/Game/Runtime/Official/ItemAppearanceUI/AppendAppearanceItemBindings.cs.meta": "61fe1361b6e93e8d592f117fbce4ff3b2d77a9eccaf1181d6a14c71e5275f598",
+    "unity/Assets/Game/Runtime/Official/ItemAppearanceUI/OfficialHomeAppearanceItemAssets.cs": "b388c847804f301ca3f44ddf4f3977bfafe9ea7a4480c8e1c869411f3a4ee32f",
+    "unity/Assets/Game/Runtime/Official/ItemAppearanceUI/OfficialHomeAppearanceItemAssets.cs.meta": "e64e19cdeec17d736730d897a17a8d9bed2236ec20f281bdaef060758199ac03",
+    "unity/Assets/Game/Runtime/Official/ItemAppearanceUI/Zjcs.Official.ItemAppearanceUI.asmdef": "7d3357d6972d50f6dcd42e047012fd2fe06011b608b385711486a3a56c8048c4",
+    "unity/Assets/Game/Runtime/Official/ItemAppearanceUI/Zjcs.Official.ItemAppearanceUI.asmdef.meta": "a8604a5e0701e7233e7cc99621c1c3e1fdd2aa171a26f6bcfa0a505df4ccebd8"
+  },
+  "adaptations": "Keep original serialized fields, initialization order, count/time rounding, selection/sex flags and clear behavior. Replace only catalog record interfaces, local clock and diagnostic logging. The original shared award appearance interface is implemented directly; selected native resources and owning item factory are verified separately."
+}
