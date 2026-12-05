@@ -42,6 +42,8 @@
 
 小地图已有地图的区域显示、区域与实体标签、传送目标按[当前配置](../../assets/reference/official-map/current-minimap-world-configuration-source-manifest.json)同步，保留既有资源身份与预制体依赖。未设置的区域标签保留官方字符串池的空值，读取器继续要求完整区域覆盖，并按实际地图放置核对传送目标。
 
+已有地图的小地图标记查询按[当前配置来源](../../assets/reference/official-map/current-minimap-marker-configuration-source-manifest.json)维护完整显示记录与原生顺序，保留未设置图标的空值；沿用原版显示选择器、标记回退与既有预制体引用。
+
 ## 自定义实现
 
 - 浏览其他已到访地图时显示曾探索到的实体及公开地区实体。原生小地图按本地最新状态处理隐藏、图标和标记坐标，并复用实体占格中心计算。白雾与女神像公开范围沿用已有记录。

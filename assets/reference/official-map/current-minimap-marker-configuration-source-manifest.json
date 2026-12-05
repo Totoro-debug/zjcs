@@ -1,0 +1,1600 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    ".tools/source-packages/current/official-code/common-source/Common/EntityMapUIDisplayInfoParser.cs": "d8f975ff1bac35844375827712ca25d03ec5f52dd29cac72203f05001ce11b00",
+    "unity/Assets/Game/Runtime/Official/World/Map13Entities/EntityMapUIDisplayInfoParser.cs": "fbe91cd8d5d1baac1af05497a987de8d8ee7e7f39719fe6155af4220a3284d55",
+    ".tools/source-packages/current/official-code/common-source/Common/TbEntityExtendParameterInfo.cs": "55e9736fd13d78290da60583f951f724c1c261831a2b02536e42e1f49ff0befb",
+    ".tools/source-packages/current/official-code/common-source/Common/EntityExtendParameterInfo.cs": "574e01256562165a68d4a0c9710db1594890f3841374aef67e07da156da3a49b",
+    ".tools/source-packages/current/official-code/common-source/Common/StageCostItem.cs": "d58df808f7c160cd8c58dea8d7fe50026536eeea06bcea70ea624408dcc86e39",
+    ".tools/source-packages/current/official-code/common-source/Common/StageCostItemSingle.cs": "79581fbff9c5175e38345a3a903c498bbf083af479909f413699dad8c844a1b6",
+    ".tools/source-packages/current/official-code/common-source/Common/TbEntityMapUIDisplayInfo.cs": "0a744fec2f7af8b5928e133ff65f3bfe6a689628b94c7f7a14d8d77e75317457",
+    ".tools/source-packages/current/official-code/common-source/Common/EntityMapUIDisplayInfo.cs": "21d7e50951f3d4f34491022285006e9f4a32ec7da838fc5e306e6b0451c14f45",
+    ".tools/source-packages/current/official-code/common-source/Common/TbMapInfo.cs": "3f5ff8066210e476594228d13935eceb269ff19d6b332febc5f5b50fd9147d60",
+    ".tools/source-packages/current/official-code/common-source/Common/MapInfo.cs": "0c1dc90d480dbd62594bdab01b5604a3bdf4e883961ea2c5ade49434088cab70",
+    "unity/Assets/Game/Runtime/Offline/World/MainlineMiniMap/Zjcs.Offline.World.MainlineMiniMap.asmdef": "00f6aebfeb7cd109ce1b0cc8413d95d354b936195ffea1e03480ef4abab7b9ef"
+  },
+  "native_tables": [
+    {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban_map.bundle",
+        "bundle_hash": "434535a78612c95a1fdf98ff038c84cb",
+        "path_id": "-957009542101312328",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/434535a78612c95a1fdf98ff038c84cb.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 222861,
+        "bundle_sha256": "d72a390b57e0dadeb811b4c16aae1a30436bb0909c826dbf2fa147aab3a3b122"
+      },
+      "payload_sha256": "cafd9ef9f25206638a9a701526dcd71adc3b9343a71cf2833a6e897b30330289",
+      "constructor": "TbEntityExtendParameterInfo"
+    },
+    {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban_map.bundle",
+        "bundle_hash": "434535a78612c95a1fdf98ff038c84cb",
+        "path_id": "2119412622455104302",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/434535a78612c95a1fdf98ff038c84cb.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 222861,
+        "bundle_sha256": "d72a390b57e0dadeb811b4c16aae1a30436bb0909c826dbf2fa147aab3a3b122"
+      },
+      "payload_sha256": "f04d61c32252a6360646a7be782c3153f0055052607391ca91fda6766db50d1c",
+      "constructor": "TbEntityMapUIDisplayInfo"
+    },
+    {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban_map.bundle",
+        "bundle_hash": "434535a78612c95a1fdf98ff038c84cb",
+        "path_id": "8484321971040082196",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/434535a78612c95a1fdf98ff038c84cb.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 222861,
+        "bundle_sha256": "d72a390b57e0dadeb811b4c16aae1a30436bb0909c826dbf2fa147aab3a3b122"
+      },
+      "payload_sha256": "32c57b81441bea57ee6e60c1d76e3fa19d972215e4a9654d7fb510ac3f43eb62",
+      "constructor": "TbMapInfo"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Resources/MainlineMiniMap/current-marker-data.json",
+      "previous_sha256": "f2e2381c1f25a938de0b0ec010dd945096cf169ec2e5e8b2d02f5916c7f8e87e",
+      "sha256": "936f4596e78988f7b3e5a2550e184928090c482cd108df7e8817c03add814edc",
+      "meta_sha256": "fea0abbc037fab7fd9d55dd8def9dcc6017ebab5d20367b3e8aa8de7d3702400"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/World/MainlineMiniMap/MainlineMiniMapMarkerCatalog.cs",
+      "previous_sha256": "7ed7c7e9f452c924f11971f710677380c9af2be4d5f36375c5a2f22c73ebbc8d",
+      "sha256": "4347c63db5e7249a7fbf593d2b323fa209b470a396ac51490a87109abb65042a",
+      "meta_sha256": "dac194ae2da64af659a337cd58833634c410d8d730c33be09a22624f2cc3c839"
+    }
+  ],
+  "nullable_fields": [
+    {
+      "identity": [
+        5007,
+        0,
+        12,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        5007,
+        0,
+        12,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        5008,
+        0,
+        11,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        5008,
+        0,
+        11,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        5008,
+        0,
+        12,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        5008,
+        0,
+        12,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        5008,
+        0,
+        13,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        5008,
+        0,
+        13,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        5101,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        6000,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        6019,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        6026,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        6150,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        6151,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        6152,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        6153,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        6155,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        6320,
+        0,
+        11,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6320,
+        0,
+        12,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6320,
+        0,
+        13,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6320,
+        0,
+        14,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6320,
+        0,
+        14,
+        "Bronze",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6320,
+        0,
+        14,
+        "Snow",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6320,
+        0,
+        16,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6330,
+        0,
+        11,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6330,
+        0,
+        12,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6330,
+        0,
+        13,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6330,
+        0,
+        14,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6330,
+        0,
+        14,
+        "Bronze",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6340,
+        0,
+        10,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6340,
+        0,
+        11,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6340,
+        0,
+        12,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6340,
+        0,
+        13,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6340,
+        0,
+        14,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6340,
+        0,
+        14,
+        "Rotten",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6340,
+        0,
+        14,
+        "Snow",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6350,
+        0,
+        11,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6350,
+        0,
+        12,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6350,
+        0,
+        13,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6350,
+        0,
+        14,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6350,
+        0,
+        14,
+        "Bronze",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6350,
+        0,
+        14,
+        "Snow",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6350,
+        0,
+        16,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6360,
+        0,
+        11,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6360,
+        0,
+        12,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6360,
+        0,
+        13,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6360,
+        0,
+        14,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6360,
+        0,
+        14,
+        "Rotten",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6360,
+        0,
+        14,
+        "Bronze",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6360,
+        0,
+        16,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6370,
+        0,
+        11,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6370,
+        0,
+        12,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6370,
+        0,
+        13,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6370,
+        0,
+        14,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6370,
+        0,
+        14,
+        "Bronze",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6370,
+        0,
+        16,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6650,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6655,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        6690,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        6691,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        6692,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        6693,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8006,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8024,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8031,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8032,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8034,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8036,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8037,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8041,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8042,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8044,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8046,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8047,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8051,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8052,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8054,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8056,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8057,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8061,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8062,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8064,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8066,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8067,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8200,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8201,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8202,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8203,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8205,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8206,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8207,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8240,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8300,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8305,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8310,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8311,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8340,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8341,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8350,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8351,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8404,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8405,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8406,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8407,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8408,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8409,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8410,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8412,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8413,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8414,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8417,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8420,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8421,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8422,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8423,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8424,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8427,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8428,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8429,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8430,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8431,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8437,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8438,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8441,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8442,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8443,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8444,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8445,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8446,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8447,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8448,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8449,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8450,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8451,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8452,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8453,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8455,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8457,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8458,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8460,
+        0,
+        0,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8610,
+        0,
+        12,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8610,
+        0,
+        14,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8614,
+        0,
+        12,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8642,
+        0,
+        14,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8642,
+        0,
+        14,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        8643,
+        0,
+        14,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8643,
+        0,
+        14,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    },
+    {
+      "identity": [
+        8644,
+        0,
+        14,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "DialogIconPrefab"
+    },
+    {
+      "identity": [
+        8644,
+        0,
+        14,
+        "IgnoreKey",
+        ""
+      ],
+      "field": "IconHeadPrefab"
+    }
+  ],
+  "selection": {
+    "maps": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      16
+    ],
+    "extensions": 287,
+    "displays": 311
+  },
+  "generator": {
+    "path": "scripts/refresh_current_minimap_marker_configuration.py",
+    "sha256": "c06c353ae3c4af84518d94ad0920b0ec4215eaa73dbf166d349f5b17ae4a6033"
+  },
+  "operation": "Replace the existing marker configuration only: retain installed map/class selection and all existing nonempty prefab references. Preserve complete current display rows and their native order. Current nullable icon fields require an actual typed-reader and selector run before installation. No unused asset conversion.",
+  "format_validation": {
+    "fixture": {
+      "path": "scripts/fixtures/current_minimap_marker_data_validation.cs",
+      "sha256": "9a827d55ae1d2776568232408b95794ac508a8057c17356736335bbb57407f4a"
+    },
+    "result": {
+      "passed": true,
+      "maps": 6,
+      "queries": 1801,
+      "nativeNulls": 149,
+      "observedNulls": 709
+    },
+    "scope": "Actual installed catalog class and original selector: current nullable fields, existing selected rows, all installed map/class contexts, missing tags and unchanged marker fallback. Prefab payloads are unchanged."
+  }
+}

@@ -23,8 +23,8 @@ namespace Zjcs.Offline.World.MainlineMiniMap
         public MainlineMiniMapMarkerCatalog(TextAsset configuration, NativeMap13AssetCatalog assets)
         {
             if (!configuration || !assets) throw new ArgumentNullException("Original marker data and native assets are required.");
-            var source = JsonUtility.FromJson<Data>(configuration.text);
-            if (source?.Manifest != "884_156692" || source.Maps == null || source.Extensions == null || source.Displays == null
+            var source = Newtonsoft.Json.JsonConvert.DeserializeObject<Data>(configuration.text);
+            if (source?.Manifest != "911_156995" || source.Maps == null || source.Extensions == null || source.Displays == null
                 || source.Maps.Any(row => row == null || row.MapClassId <= 0 || row.EntityClasses == null)
                 || source.Extensions.Any(row => row == null || row.EntityClassId <= 0)
                 || source.Displays.Any(row => row == null))
