@@ -1,0 +1,26 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/PlayerBubbleManager.cs": "2ecb5e2eda02ca18d4ddab0cb3a0391869012923511acda2a4589521104f62fa",
+    ".tools/source-packages/current/official-code/framework-source/GameObjectTypeSetPools.cs": "2c9426d328df063b67cf98262a23b1ac04b766c6a31aae0e0ed76f30ade42232",
+    ".tools/source-packages/current/official-code/framework-source/GameObjectPoolBase.cs": "584df7509df5e20cf615b96fd62d18b3ac982e3be839a8dfaa21ad2e5de0120c",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/official-code/managed/decoded/Framework.dll": "d6e7c0150c87e4e659ab882444e0be87e38c5cb29e2020c4a19742f2ea23bc13",
+    "scripts/prepare_current_player_bubble_manager.py": "58c60f7bc04a4db8cf8fefd7c447185cbe3cd8db677787e63c5823f99e1e2d33",
+    "scripts/fixtures/player_bubble_behaviour_checks.cs": "c6bc1fbee4ebeecba9a8e84ab1ef88513b9a157ecc5578339faa3e1ab11b2df4",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/GameObjectPool.cs": "b877c2d6381094e2bb873764a6c7ad04271ea4bca0a904ca42e628e15df97372",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/GameObjectPoolBase.cs": "c1737ab68913f96610e3d167693089c68c8ad725224d85a7b4965543113b1a9b",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/IGameObjectPoolItem.cs": "5ef9d415e2d831213b4f003f83db23115f9f16611cf296eb415e0aa16044d0a3",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/ProfessionGameObjectPoolBridge.cs": "a461ca896b62ee24da24fc4839b2e164d484d7d1ab7c9a67d565e85344a4530c"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/PlayerBubbles/PlayerBubbleManager.cs": "fcabad539c015fc40c8a5cd95f38fca2265e37221b922c8441e8805544b84682",
+    "unity/Assets/Game/Runtime/Official/PlayerBubbles/PlayerBubbleManager.cs.meta": "b8822a424902b6f985ff247fd361a1c5e01768e092bbec390ffac31a9ae0146f",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/GameObjectTypeSetPools.cs": "8e26ac1fa3a0785300362b33d1f87b93dc1b1233838fd46f18d2fe82d5311500",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/GameObjectTypeSetPools.cs.meta": "53c4c7f8b44619544228950958c3f51369ccb9ac8bfe72b118c4875a3c173f92"
+  },
+  "shared_pool_base_tokens_sha256": "707d468ea5eb792671afb9544f31da6fe9f70adb500bd5c04887eecd2e47adc5",
+  "scope": "Complete original PlayerBubbleManager and generic GameObjectTypeSetPools, retaining singleton enable/disable ownership, lazy pool creation, key selection, first configuration match, borrow/reset/return/clear and explicit release behavior. Reuses the current full shared GameObjectPoolBase through the existing scene-injection boundary. Native manager scene configuration and player status/chat handlers are separate integration boundaries."
+}

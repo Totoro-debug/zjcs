@@ -106,6 +106,7 @@ public static class PlayerBubbleBehaviourChecks
         var cookingResources=new CookingResources(cookingReal);
         var prior=ProfessionGameObjectPoolBridge.Provider;ProfessionGameObjectPoolBridge.Provider=(scope,source,parent,keep)=>{
             var instance=Object.Instantiate(source,injectionSlot.transform,false);sequences.BindTree(instance);
+            var originalBubble=instance.GetComponent<PlayerBubbleBehaviour>();if(originalBubble)originalBubble.Configure(resources,followers);
             foreach(var helper in instance.GetComponentsInChildren<PlayerBubbleEatCookingHelper>(true))helper.Configure(cookingResources);
             instance.transform.SetParent(parent,keep);return instance;
         };
@@ -137,6 +138,40 @@ public static class PlayerBubbleBehaviourChecks
             Need(data.Status==status&&cache[status].activeSelf,"same live shared data drives the original "+status+" state");Capture(camera,status.ToString());bubble.Stop(true);
         }
         Need(cache.Count==4&&resources.Paths.Count==4,"each actual native status is cached once with its own retained resource");
+        var managerObject=new GameObject("Original bubble manager ownership");managerObject.SetActive(false);
+        var manager=managerObject.AddComponent<PlayerBubbleManager>();
+        manager.BubbleConfigs=new List<PlayerBubbleManager.BubbleConfig>{new PlayerBubbleManager.BubbleConfig{Type=PlayerBubbleType.Behaviour,Bubble=prefab.GetComponent<PlayerBubbleBehaviour>()},new PlayerBubbleManager.BubbleConfig{Type=PlayerBubbleType.Behaviour,Bubble=null}};
+        Need(Get(manager,"mPools")==null,"source manager does not create pools before its first borrow");managerObject.SetActive(true);
+        Need(PlayerBubbleManager.Instace==manager,"source manager becomes the active singleton on enable");
+        var controller=target.AddComponent<PlayerBubbleController>();var rented=manager.GetBubble<PlayerBubbleBehaviour>(PlayerBubbleType.Behaviour);
+        Need(rented&&rented!=bubble&&rented.transform.parent==manager.transform&&rented.gameObject.activeInHierarchy,"source first matching config borrows a real active native bubble under its manager");
+        NativeMap14SharedPrefabs.Set(original,"Status",Enum.ToObject(shared.CommonType("PlayerBehaviourStatus"),(int)PlayerBehaviourStatus.Battle));
+        rented.Init(PlayerBubbleType.Behaviour,PlayerBubblePriority.Low,false,target);rented.SetData(data);
+        Action<PlayerBubbleBase> recycle=value=>manager.RecycleBubble(value);rented.OnStop+=recycle;controller.PlayBubble(rented);
+        yield return new WaitForSeconds(rented.Animation.GetClip(rented.AnimShowName).length+.05f);Capture(camera,"Manager-Battle");
+        Need(ReferenceEquals(Get(controller,"mCurrentBubble"),rented),"real pool rental enters the complete original priority controller");
+        controller.StopBubble(rented,true);rented.OnStop-=recycle;
+        Need(!rented.gameObject.activeSelf&&Get(controller,"mCurrentBubble")==null,"source completion returns the rental and clears the original controller");
+        var rentedAgain=manager.GetBubble<PlayerBubbleBehaviour>(PlayerBubbleType.Behaviour);
+        Need(ReferenceEquals(rentedAgain,rented)&&rentedAgain.gameObject.activeSelf,"source pool reuses the exact original instance");
+        var rentedCache=(Dictionary<PlayerBehaviourStatus,GameObject>)Get(rentedAgain,"mStatusGoDict");
+        Need(rentedCache.Count==1&&!rentedCache[PlayerBehaviourStatus.Battle].activeSelf,"source borrow resets cached native status visibility without discarding cached assets");
+        manager.RecycleBubble(rentedAgain);manager.RecycleBubble(null);
+        var replacementObject=new GameObject("Second original manager");replacementObject.SetActive(false);var replacement=replacementObject.AddComponent<PlayerBubbleManager>();replacementObject.SetActive(true);
+        Need(PlayerBubbleManager.Instace==replacement,"last enabled source manager owns its singleton");managerObject.SetActive(false);
+        Need(PlayerBubbleManager.Instace==replacement,"disabling an older manager cannot clear the newer singleton");replacementObject.SetActive(false);Need(PlayerBubbleManager.Instace==null,"disabling the owning manager clears the singleton");
+        managerObject.SetActive(true);Need(PlayerBubbleManager.Instace==manager,"re-enabling the source manager binds it again");
+        int creates=0,firstKey=0;var typed=new GameObjectTypeSetPools<int,PlayerBubbleBase>(manager.transform,(slot,key,active)=>{creates++;firstKey=key;var instance=ProfessionGameObjectPoolBridge.Instantiate(manager.transform,prefab,slot,false);instance.SetActive(active);return instance;},key=>(key%2).ToString());
+        var odd=typed.GetPoolByType(1);Need(ReferenceEquals(odd,typed.GetPoolByType(3))&&creates==0,"source selector shares keys and creates the pool lazily without creating an item");
+        var oddItem=odd.Borrow(manager.transform);Need(creates==1&&firstKey==1&&oddItem,"source custom creation retains the key which first created its selected pool");odd.Return(oddItem);typed.Release();yield return null;Need(!oddItem,"source Release destroys pooled objects");
+        var explicitSlot=new GameObject("Original per-key pool slot");explicitSlot.transform.SetParent(manager.transform,false);
+        var byPrefab=new GameObjectTypeSetPools<int,PlayerBubbleBase>(manager.transform,key=>explicitSlot.transform,key=>prefab);
+        var fallbackPool=byPrefab.GetPoolByType(7);var fallbackItem=fallbackPool.Borrow();
+        Need(fallbackItem.transform.parent==explicitSlot.transform,"source prefab creation consults its per-key slot only when the requested slot is null");
+        fallbackPool.Return(fallbackItem);byPrefab.Release();yield return null;Need(!fallbackItem,"source prefab-path release destroys its returned native instance");
+        Object.Destroy(replacementObject);Object.Destroy(managerObject);yield return null;
+        Need(PlayerBubbleManager.Instace==null,"source manager owner destruction clears singleton");
+        Debug.Log("PLAYER_BUBBLE_MANAGER_CHECKS_PASSED");
         var pipeline=AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>("Assets/Official/World/Map/13/NativePipeline/UniversalRenderPipeline.asset");Need(pipeline,"shared original native render pipeline");
         var post=AssetDatabase.LoadAssetAtPath<PostProcessData>("Assets/Official/World/Map/13/NativePipeline/PostProcessData.asset");ResourceReloader.ReloadAllNullIn(post,"Packages/com.unity.render-pipelines.universal");
         var previousPipeline=GraphicsSettings.defaultRenderPipeline;var previousQuality=QualitySettings.renderPipeline;

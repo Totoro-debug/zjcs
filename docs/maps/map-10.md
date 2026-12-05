@@ -48,7 +48,7 @@
 
 玩家气泡的[公共基类与优先级控制器](../../assets/reference/official-map/current-player-bubble-core-source-manifest.json)保留原始抢占、排队、暂停和停止回调顺序，包括重复入队行为；池回调复用共用界面资源池接口。[世界到 UI 跟随模块](../../assets/reference/official-map/current-world-to-ui-followers-source-manifest.json)保留原始投影、画布缩放、视口裁剪、同目标附件合用及交换索引回收，复用已按当前源码完整比对的共用资源池基类。
 
-状态气泡按[当前完整类来源](../../assets/reference/official-map/current-player-bubble-behaviour-source-manifest.json)保留显示／隐藏动画、触发与持久状态分支、游戏时间协程、资源缓存及释放顺序，读取同一原始共享状态对象。动画序列复用经当前源码完整比对的公共控制器，并绑定真实 Spine 轨道；[原生气泡资源](../../assets/reference/official-map/current-player-bubble-behaviour-assets-source-manifest.json)保留原始层级、状态图及依赖，显隐动画的空根路径按官方旧式片段字段恢复。食物图标复用当前烹饪目录的 123 个成品条目和原始 Sprite 渲染键，完整演出保留两段游戏时间延时、换图缓存、暂停及中断清理。状态／聊天处理器及完整玩家层级仍须联合接入。
+状态气泡按[当前完整类来源](../../assets/reference/official-map/current-player-bubble-behaviour-source-manifest.json)保留显示／隐藏动画、触发与持久状态分支、游戏时间协程、资源缓存及释放顺序，读取同一原始共享状态对象。动画序列复用经当前源码完整比对的公共控制器，并绑定真实 Spine 轨道；[原生气泡资源](../../assets/reference/official-map/current-player-bubble-behaviour-assets-source-manifest.json)保留原始层级、状态图及依赖，显隐动画的空根路径按官方旧式片段字段恢复。食物图标复用当前烹饪目录的 123 个成品条目和原始 Sprite 渲染键，完整演出保留两段游戏时间延时、换图缓存、暂停及中断清理。[气泡管理器与公共分类型对象池](../../assets/reference/official-map/current-player-bubble-manager-source-manifest.json)保留原始单例归属、按键延迟建池、借还回调及释放顺序。状态／聊天处理器及完整玩家层级仍须联合接入。
 
 NPC 登场、退场演出按[当前原生演出来源](../../assets/reference/official-map/current-island-npc-playables-source-manifest.json)读取官方注册表，保留对应预制体、粒子、材质和声音事件，复用经当前代码核对的公共演出类。退场按[当前删除处理器来源](../../assets/reference/official-map/current-story-npc-removal-source-manifest.json)并行等待各实体的演出停止，保留超时及跳过时直接删除的分支。原始 NPC 视图、容器与正式剧情调度的完整接入仍待完成。
 
