@@ -235,38 +235,7 @@ namespace Zjcs.Presentation.World
                         throw new InvalidDataException("Official Map10 lock references a missing entity group: " + groupId);
         }
 
-        private void RefreshEntityActivity()
-        {
-            if (entityView == null || localSave == null) return;
-            SynchronizeMap12ClaimedChests();
-            SynchronizeMap12BuildingCompletions();
-            var presentation = CreateEntityPresentation();
-            foreach (Map10RuntimeEntity entity in mapEntities.Values)
-            {
-                MainlineMapEntityPresentation.Result result = ReadLiveEntityPresentation(presentation, entity, out var waterState);
-                if (waterState != null)
-                {
-                    if (!entity.Grid.Equals(waterState.Grid))
-                        mapGridVisibility?.SetEntityPosition(entity.PlacementId,
-                            new Zjcs.Official.World.NativeTerrain.Common.Pos2d(waterState.Grid.X, waterState.Grid.Y));
-                    entity.Grid = waterState.Grid;
-                    entity.Active = waterState.Spawned;
-                    entityView.SetEntityGrid(entity.PlacementId, waterState.Grid);
-                }
-                miniMap.SetEntityPresentation(entity.PlacementId, result);
-                entityView.SetEntityState(entity.PlacementId, result.State);
-                bool active = result.Active;
-                if (mapClassId == 13 && localSave.completedEntityPlacements.Contains(entity.PlacementId)
-                    && map13Trees != null && map13Trees.KeepRemovalActive(entity.PlacementId)) active = true;
-                entityView.SetEntityActive(entity.PlacementId, active);
-            }
-            puzzleModule?.SynchronizeGround();
-            map12SteleEntities?.Refresh();
-            // Remember newly enabled entities before a later interaction removes them.
-            if (mapGridVisibility != null)
-                _ = mapGridVisibility.ExploredEntityIds;
-            if (MapProfile.HasNativeUi) miniMap.RefreshNativeMiniMapMarks();
-        }
+        private void RefreshEntityActivity() => entitiesModule?.Refresh();
 
         private MainlineMapEntityPresentation CreateEntityPresentation() =>
             new MainlineMapEntityPresentation(session.Definition, MapProfile, localSave,

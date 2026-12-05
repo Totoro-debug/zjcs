@@ -43,6 +43,15 @@ namespace Zjcs.Presentation.World
             public OfflineMapPuzzleSession RulesSession { get; private set; }
             public virtual bool UsesConfiguredInteractionRange => false;
 
+            public void CaptureSave(Map10LocalSave save, Action captureVisibility)
+            {
+                if (RulesSession != null) save.puzzleStates = RulesSession.Save();
+                captureVisibility();
+                CaptureAdditionalState(save);
+            }
+
+            protected virtual void CaptureAdditionalState(Map10LocalSave save) { }
+
             public void Initialize()
             {
                 if (!host.MapProfile.HasNativeUi) return;
@@ -262,7 +271,8 @@ namespace Zjcs.Presentation.World
             public virtual bool TryPush(Map10RuntimeEntity entity) => false;
             public virtual void SynchronizeGround() { }
             protected virtual bool RestoresEntityPositions => false;
-            protected virtual void PublishEntityPosition(Map10RuntimeEntity entity, MapGridPoint position) { }
+            private void PublishEntityPosition(Map10RuntimeEntity entity, MapGridPoint position) =>
+                host.entitiesModule.PublishPosition(entity, position);
             protected virtual void ResetAdditionalState(int id) { }
             protected virtual void AfterTerminalReset(int id) { }
             protected virtual void OpenPaidTerminal(int id) { }
@@ -293,14 +303,6 @@ namespace Zjcs.Presentation.World
             }
 
             protected override bool RestoresEntityPositions => true;
-
-            protected override void PublishEntityPosition(Map10RuntimeEntity entity, MapGridPoint position)
-            {
-                if (!entity.Grid.Equals(position))
-                    host.mapGridVisibility?.SetEntityPosition(entity.PlacementId, new Pos2d(position.X, position.Y));
-                entity.Grid = position;
-                host.entityView.SetEntityGrid(entity.PlacementId, position);
-            }
 
             protected override void AfterTerminalReset(int id)
             {
@@ -348,6 +350,12 @@ namespace Zjcs.Presentation.World
             {
                 var water = host.map13NavigationSession?.Water;
                 return water != null && water.PlacementIds.Contains(id) ? water.State(id) : null;
+            }
+
+            protected override void CaptureAdditionalState(Map10LocalSave save)
+            {
+                if (host.map13NavigationSession != null)
+                    save.map13WaterStates = host.map13NavigationSession.Water.Save();
             }
 
             protected override void ResetAdditionalState(int id) => host.Map13WaterNavigation.Water.ResetTerminal(id);

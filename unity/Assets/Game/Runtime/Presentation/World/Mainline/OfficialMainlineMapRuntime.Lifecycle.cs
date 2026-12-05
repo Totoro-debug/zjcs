@@ -6,10 +6,12 @@ namespace Zjcs.Presentation.World
     public sealed partial class OfficialMainlineMapRuntime
     {
         private MapLifecycle mapLifecycle;
+        private enum MapEntryPhase { ViewReady, SharedWorldReady }
 
         private class MapLifecycle
         {
             protected readonly OfficialMainlineMapRuntime Host;
+            private bool entryStarted;
 
             protected MapLifecycle(OfficialMainlineMapRuntime host) => Host = host;
 
@@ -35,7 +37,15 @@ namespace Zjcs.Presentation.World
             public virtual void MountEnvironment() { }
             public virtual void RestoreEntityOverrides() { }
             public virtual void RefreshFollowers() { }
-            public virtual void OnEntryReady() { }
+            public void EntryReady(MapEntryPhase phase)
+            {
+                if (entryStarted || phase != EntryPhase) return;
+                entryStarted = true;
+                OnEntryReady();
+            }
+
+            protected virtual MapEntryPhase EntryPhase => MapEntryPhase.ViewReady;
+            protected virtual void OnEntryReady() { }
             public virtual void UpdateFollowers() { }
             public virtual void UpdateMapState() { }
             public virtual void UpdateMapVisuals() { }
@@ -54,7 +64,9 @@ namespace Zjcs.Presentation.World
                 Host.environmentView.Initialize();
             }
 
-            public override void OnEntryReady()
+            protected override MapEntryPhase EntryPhase => MapEntryPhase.SharedWorldReady;
+
+            protected override void OnEntryReady()
             {
                 if (Host.HasStory("FirstEnterMap"))
                 {

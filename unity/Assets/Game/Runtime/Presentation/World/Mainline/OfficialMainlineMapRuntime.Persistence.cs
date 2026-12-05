@@ -1,65 +1,77 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Globalization;
-using System.IO;
-using System.Linq;
-using Zjcs.Offline.Equipment;
 using UnityEngine;
-using UnityEngine.EventSystems;
-using UnityEngine.UI;
-using Zjcs.Combat.Official;
-using Zjcs.Offline.Progression;
-using Zjcs.Offline.Skills;
 using Zjcs.Offline.State;
 using Zjcs.Offline.World;
-using Zjcs.Presentation.Combat;
-using Zjcs.Presentation.Character;
-using Zjcs.Presentation.Commerce;
-using Zjcs.Presentation.OfflineWorld;
-using Zjcs.Official.World;
-using Zjcs.Official.WorldUI;
 
 namespace Zjcs.Presentation.World
 {
     public sealed partial class OfficialMainlineMapRuntime
     {
-        private void LoadLocalProgress()
+        private OfficialMainlinePersistenceModule persistenceModule;
+        private OfficialMainlinePersistenceModule Persistence =>
+            persistenceModule ??= OfficialMainlinePersistenceModule.Create(this);
+
+        private void LoadLocalProgress() => Persistence.Load();
+        private void SaveLocalProgress() => Persistence.Save();
+        private bool ValidLocalSave(string json) => Persistence.IsValid(json);
+
+        private class OfficialMainlinePersistenceModule : OfficialMainlineModule
         {
-            int width = session == null ? (mapClassId == 11 ? 256 : 60)
-                : Mathf.CeilToInt(session.Definition.Navigation.Width);
-            int height = session == null ? (mapClassId == 11 ? 256 : 60)
-                : Mathf.CeilToInt(session.Definition.Navigation.Height);
-            localSave = MainlineMapLocalSaveFile.Read(mapSavePath, slotId, mapClassId, width, height);
-            localSaveCreated = localSave == null;
-            if (localSaveCreated)
+            protected OfficialMainlinePersistenceModule(OfficialMainlineMapRuntime host) : base(host) { }
+
+            public static OfficialMainlinePersistenceModule Create(OfficialMainlineMapRuntime host) => host.mapClassId switch
             {
-                localSave = new Map10LocalSave { slotId = slotId, gridX = 24, gridY = 23 };
-                MainlineMapLocalSaveFile.Normalize(localSave);
+                12 => new MountainPersistenceModule(host),
+                _ => new OfficialMainlinePersistenceModule(host)
+            };
+
+            private Vector2Int GroundSize => host.session == null
+                ? new Vector2Int(host.mapClassId == 11 ? 256 : 60, host.mapClassId == 11 ? 256 : 60)
+                : new Vector2Int(Mathf.CeilToInt(host.session.Definition.Navigation.Width),
+                    Mathf.CeilToInt(host.session.Definition.Navigation.Height));
+
+            public void Load()
+            {
+                var size = GroundSize;
+                host.localSave = MainlineMapLocalSaveFile.Read(host.mapSavePath, host.slotId, host.mapClassId, size.x, size.y);
+                host.localSaveCreated = host.localSave == null;
+                if (host.localSaveCreated)
+                {
+                    host.localSave = new Map10LocalSave { slotId = host.slotId, gridX = 24, gridY = 23 };
+                    MainlineMapLocalSaveFile.Normalize(host.localSave);
+                }
+                RecoverMapCompletions();
             }
-            RecoverMap12ChestCompletions();
-            RecoverMap12SteleCompletions();
+
+            public void Save()
+            {
+                if (host.localSave == null || string.IsNullOrEmpty(host.mapSavePath)) return;
+                host.localSave.gridX = host.navigation.currentGrid.X;
+                host.localSave.gridY = host.navigation.currentGrid.Y;
+                if (host.puzzleModule != null) host.puzzleModule.CaptureSave(host.localSave, host.SnapshotMapVisibility);
+                else host.SnapshotMapVisibility();
+                LocalJsonSaveFile.Write(host.mapSavePath, JsonUtility.ToJson(host.localSave, true), IsValid);
+                host.SynchronizeOriginalMapEntities();
+            }
+
+            public bool IsValid(string json)
+            {
+                var size = GroundSize;
+                return MainlineMapLocalSaveFile.IsValid(json, host.slotId, host.mapClassId, size.x, size.y);
+            }
+
+            protected virtual void RecoverMapCompletions() { }
         }
 
-        private void SaveLocalProgress()
+        private sealed class MountainPersistenceModule : OfficialMainlinePersistenceModule
         {
-            if (localSave == null || string.IsNullOrEmpty(mapSavePath)) return;
-            localSave.gridX = navigation.currentGrid.X;
-            localSave.gridY = navigation.currentGrid.Y;
-            if (puzzleModule?.RulesSession != null) localSave.puzzleStates = puzzleModule.RulesSession.Save();
-            SnapshotMapVisibility();
-            if (map13NavigationSession != null) localSave.map13WaterStates = map13NavigationSession.Water.Save();
-            LocalJsonSaveFile.Write(mapSavePath, JsonUtility.ToJson(localSave, true), ValidLocalSave);
-            SynchronizeOriginalMapEntities();
-        }
+            public MountainPersistenceModule(OfficialMainlineMapRuntime host) : base(host) { }
 
-        private bool ValidLocalSave(string json)
-        {
-            int width = session == null ? (mapClassId == 11 ? 256 : 60)
-                : Mathf.CeilToInt(session.Definition.Navigation.Width);
-            int height = session == null ? (mapClassId == 11 ? 256 : 60)
-                : Mathf.CeilToInt(session.Definition.Navigation.Height);
-            return MainlineMapLocalSaveFile.IsValid(json, slotId, mapClassId, width, height);
+            protected override void RecoverMapCompletions()
+            {
+                host.RecoverMap12ChestCompletions();
+                host.RecoverMap12SteleCompletions();
+            }
         }
     }
 }

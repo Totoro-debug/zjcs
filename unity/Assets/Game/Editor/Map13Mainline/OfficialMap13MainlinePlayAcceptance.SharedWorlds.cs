@@ -46,11 +46,10 @@ namespace Zjcs.Editor.Map13Mainline
             }
             if (MapId == 12 || MapId == 13 || MapId == 14)
             {
-                string field = "nativeMap" + MapId + "World";
                 while (true)
                 {
-                    var terrain = Field<object>(runtime, field);
-                    if (terrain != null && (bool)terrain.GetType().GetProperty("IsReady").GetValue(terrain)) break;
+                    var terrain = Field<MainlinePartitionWorldView>(runtime, "partitionGround");
+                    if (terrain != null && terrain.IsReady) break;
                     Require(!failed && Time.realtimeSinceStartup < deadline,
                         "Formal native terrain failed to become ready: map=" + MapId);
                     yield return null;

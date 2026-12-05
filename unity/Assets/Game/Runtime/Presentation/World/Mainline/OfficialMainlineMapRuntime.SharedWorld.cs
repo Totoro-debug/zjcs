@@ -63,7 +63,7 @@ namespace Zjcs.Presentation.World
                 BindOpeningIslandCamera();
                 while (nativeWorldCamera != null && !nativeWorldCamera.IsReady) yield return null;
                 fastKillRadar = new MainlineFastKillRadar(this);
-                if (mapClassId == 10) mapLifecycle.OnEntryReady();
+                mapLifecycle.EntryReady(MapEntryPhase.SharedWorldReady);
                 completed = true;
             }
             finally

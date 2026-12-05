@@ -17,17 +17,19 @@ namespace Zjcs.Presentation.World
         private OfficialMainlineInteractionCatalog interactionCatalog;
         private OfficialMainlineInteractionCatalog Interactions => interactionCatalog ??= OfficialMainlineInteractionCatalog.Load(mapClassId);
 
-        private class MapEntityMount
-        {
-            protected readonly OfficialMainlineMapRuntime Host;
-            protected MapEntityMount(OfficialMainlineMapRuntime host) => Host = host;
+        private OfficialMainlineEntitiesModule entitiesModule;
 
-            public static MapEntityMount Create(OfficialMainlineMapRuntime host) => host.mapClassId switch
+        private class OfficialMainlineEntitiesModule : OfficialMainlineModule
+        {
+            protected OfficialMainlineMapRuntime Host => host;
+            protected OfficialMainlineEntitiesModule(OfficialMainlineMapRuntime host) : base(host) { }
+
+            public static OfficialMainlineEntitiesModule Create(OfficialMainlineMapRuntime host) => host.mapClassId switch
             {
                 12 => new MountainEntityMount(host),
                 13 => new MarshEntityMount(host),
                 14 => new DragonEntityMount(host),
-                _ => new MapEntityMount(host)
+                _ => new OfficialMainlineEntitiesModule(host)
             };
 
             public void Initialize()
@@ -40,6 +42,43 @@ namespace Zjcs.Presentation.World
                 Host.entityView.Initialize(source, Host.entityRoot, gridOrigin, Host.worldCamera, Host.mapClassId);
                 Host.entityView.EntitySelected += Host.navigation.OnEntitySelected;
             }
+
+            public void Refresh()
+            {
+                if (Host.entityView == null || Host.localSave == null) return;
+                RestoreMapState();
+                var presentation = Host.CreateEntityPresentation();
+                foreach (Map10RuntimeEntity entity in Host.mapEntities.Values)
+                {
+                    var result = Host.ReadLiveEntityPresentation(presentation, entity, out var waterState);
+                    if (waterState != null)
+                    {
+                        PublishPosition(entity, waterState.Grid);
+                        entity.Active = waterState.Spawned;
+                    }
+                    Host.miniMap.SetEntityPresentation(entity.PlacementId, result);
+                    Host.entityView.SetEntityState(entity.PlacementId, result.State);
+                    Host.entityView.SetEntityActive(entity.PlacementId, KeepRemovalActive(entity) || result.Active);
+                }
+                Host.puzzleModule?.SynchronizeGround();
+                RefreshMapViews();
+                // Remember enabled entities before a later interaction removes them.
+                if (Host.mapGridVisibility != null) _ = Host.mapGridVisibility.ExploredEntityIds;
+                if (Host.MapProfile.HasNativeUi) Host.miniMap.RefreshNativeMiniMapMarks();
+            }
+
+            public void PublishPosition(Map10RuntimeEntity entity, MapGridPoint position)
+            {
+                if (!entity.Grid.Equals(position))
+                    Host.mapGridVisibility?.SetEntityPosition(entity.PlacementId,
+                        new Zjcs.Official.World.NativeTerrain.Common.Pos2d(position.X, position.Y));
+                entity.Grid = position;
+                Host.entityView.SetEntityGrid(entity.PlacementId, position);
+            }
+
+            protected virtual void RestoreMapState() { }
+            protected virtual bool KeepRemovalActive(Map10RuntimeEntity entity) => false;
+            protected virtual void RefreshMapViews() { }
 
             protected virtual void BindPrefabCatalog()
             {
@@ -61,19 +100,31 @@ namespace Zjcs.Presentation.World
             protected virtual void BindMapVisuals(Vector2 origin) { }
         }
 
-        private sealed class MountainEntityMount : MapEntityMount
+        private sealed class MountainEntityMount : OfficialMainlineEntitiesModule
         {
             public MountainEntityMount(OfficialMainlineMapRuntime host) : base(host) { }
             protected override void BindMapVisuals(Vector2 origin) => Host.InitializeMap12SteleEntities(origin);
+
+            protected override void RestoreMapState()
+            {
+                Host.SynchronizeMap12ClaimedChests();
+                Host.SynchronizeMap12BuildingCompletions();
+            }
+
+            protected override void RefreshMapViews() => Host.map12SteleEntities?.Refresh();
         }
 
-        private sealed class MarshEntityMount : MapEntityMount
+        private sealed class MarshEntityMount : OfficialMainlineEntitiesModule
         {
             public MarshEntityMount(OfficialMainlineMapRuntime host) : base(host) { }
             protected override void BindMapVisuals(Vector2 origin) => Host.InitializeMap13TreeEntities(origin);
+
+            protected override bool KeepRemovalActive(Map10RuntimeEntity entity) =>
+                Host.localSave.completedEntityPlacements.Contains(entity.PlacementId)
+                && Host.map13Trees != null && Host.map13Trees.KeepRemovalActive(entity.PlacementId);
         }
 
-        private sealed class DragonEntityMount : MapEntityMount
+        private sealed class DragonEntityMount : OfficialMainlineEntitiesModule
         {
             public DragonEntityMount(OfficialMainlineMapRuntime host) : base(host) { }
 

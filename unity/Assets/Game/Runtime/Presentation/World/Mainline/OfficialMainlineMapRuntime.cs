@@ -180,7 +180,7 @@ namespace Zjcs.Presentation.World
                 navigation.RestoreSavedPosition();
                 mapLifecycle.RefreshFollowers();
                 hud.UpdateWorldLabels();
-                if (mapClassId != 10) mapLifecycle.OnEntryReady();
+                mapLifecycle.EntryReady(MapEntryPhase.ViewReady);
             }
             catch
             {
@@ -419,7 +419,8 @@ namespace Zjcs.Presentation.World
             entityObject.transform.SetParent(mapRoot, false);
             entityRoot = entityObject.transform;
             entityView = entityObject.AddComponent<OfficialMap10EntityView>();
-            MapEntityMount.Create(this).Initialize();
+            entitiesModule = OfficialMainlineEntitiesModule.Create(this);
+            entitiesModule.Initialize();
             mapEntities.Clear();
             foreach (OfficialMap10EntityInfo info in entityView.EntityInfos)
             {
