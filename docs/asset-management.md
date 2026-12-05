@@ -82,6 +82,8 @@ APK 内置资源与在线更新资源分别使用对应的程序集解析；在�
 
 精灵更新后已无引用的旧图集页按[清理凭据](../assets/reference/current-unused-home-atlas-retirement-source-manifest.json)删除载荷及元数据，只保留来源身份和内容哈希；仍被引用的共享页由剩余消费者所属模块继续迁移。
 
+主题图集按[现有精灵与当前图集的绑定](../assets/reference/current-unused-theme-atlas-retirement-source-manifest.json)清理旧页；位于 Resources 内的载荷还须检查加载地址引用，继续保留仍被引用的图集。
+
 战斗状态、格子实体与角色特效等目录的既有纹理另见[转换载荷绑定](../assets/reference/current-additional-native-textures-source-manifest.json)，沿历史转换与安装输出的同一内容身份恢复来源。
 
 历史来源嵌套在转换记录中的纹理按[原生对象身份恢复凭据](../assets/reference/current-recovered-native-textures-source-manifest.json)关联当前完整载荷；保留既有格式、元数据和加载标识。历史输出与安装内容不一致时继续追溯，不直接覆盖未知变更。

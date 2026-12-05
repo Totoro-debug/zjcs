@@ -17,8 +17,6 @@
     "unity/Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Converted/65b73523b080e5e7.asset.meta": "6885f16f394159df3ec988133395afee90b13de34fa18d79a119a25a99ab6e03",
     "assets/reference/battle-animation/theme-npc-native-source-manifest.json": "6abcf58cb34710d1f254723c4a7c094d220614b75df3cb1989d1f1081a103b16",
     ".tools/source-packages/current/native-conversion/all-assets/windows-textures/Assets/Textures/65/65b73523b080e5e7a58ed5616752136b46c0dc8045d3018c6d613c399ef6b979.asset": "1406cefa788b98f9adaba935485d067084b718be62d3b527fb26487e9fafde1a",
-    "unity/Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Converted/ef8030cc68347acf.asset": "aba1f21611886d4708cf73064d40804fb860371ab35b5de05758d676940a330f",
-    "unity/Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Converted/ef8030cc68347acf.asset.meta": "291ab16eefd92ec7cc37f98bd0253971ad6f80f972f3f822123bc131b1791deb",
     "unity/Assets/Official/DailyChallenges/UI/Activity/Converted/077af3a930e1d69e.asset.meta": "e34725b56c85f83b013276b80501f7549570026ccf564b142b160ae9ccbc61f7",
     "assets/reference/daily-challenges/activity-page-native-source-manifest.json": "fdde8fc177eba692cb5bebf011e2b5677aacf9de4a1b49bd105f2a8f59b6fe40",
     ".tools/source-packages/current/native-conversion/all-assets/windows-textures/Assets/Textures/07/077af3a930e1d69e007414cef7274b1c7b2b22f3747108b47d86a826e4ef314f.asset": "b94258b7ef909b9c49a121cacb964298b6ccfca0c0003fe86e88186c975af9c5",
@@ -121,7 +119,8 @@
     "assets/reference/current-unused-home-atlas-retirement-source-manifest.json": "2b5b621247216107b69cc75d9d09bddb74f67571166dce7eeb250385dbd5d103",
     "scripts/retire_current_unused_atlas_textures.py": "d03f7fcd36684baf67cb18c260643ea13a8da66daf11e8ef5805a168c0388667",
     "assets/reference/current-native-texture-projections-source-manifest.json": "e394b48d612ae8bafe25b1d62e9a3dbdc3649144fe3035937f7709cfc1dfe857",
-    "assets/reference/current-empty-font-atlas-source-manifest.json": "ab873d7615ed0c2ccfa7066b5a67aef630a79e4be9c03642470e92d196e3d20b"
+    "assets/reference/current-empty-font-atlas-source-manifest.json": "ab873d7615ed0c2ccfa7066b5a67aef630a79e4be9c03642470e92d196e3d20b",
+    "assets/reference/current-unused-theme-atlas-retirement-source-manifest.json": "75b6e289c43140b68ec0983a10b3b7656bad369a6a03983fe35937f665c1a189"
   },
   "selection_sha256": "a3ce3b59157134ae3875dd489ec9d965734aabfa44e083848b57e001aa5e973e",
   "outputs": [
@@ -1593,12 +1592,7 @@
       ]
     }
   ],
-  "pending": [
-    {
-      "path": "unity/Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Converted/ef8030cc68347acf.asset",
-      "reason": "('defaultpackage_assets_image_ui_luotianyi.bundle', '-2877936916775738416')"
-    }
-  ],
+  "pending": [],
   "generator": {
     "path": "scripts/refresh_current_remaining_native_textures.py",
     "sha256": "a3a7a1f5e904002563a15b57cd61d5e6e79ed9f34eaf0f61313420988fcaaa2e"
@@ -1620,7 +1614,9 @@
     "unity/Assets/Official/Home/UI/CartWindows/Converted/2088b478fddf3d11.asset": "3da47aabc90552896d7843ec568a2688c81ba72d26d905ecb423ccf7e2547a5f",
     "unity/Assets/Official/Home/UI/CartWindows/Converted/2088b478fddf3d11.asset.meta": "025b389dd445ccdc17c3f2b3f2a90dbb4c603f0a9e751e85aa510d50ee0ca42b",
     "unity/Assets/Official/Home/UI/CartWindows/Converted/65b73523b080e5e7.asset": "10dfc7c5f3357625ac7d2acc44b417356eeb37b0994ea9a04b0e5071151442fb",
-    "unity/Assets/Official/Home/UI/CartWindows/Converted/65b73523b080e5e7.asset.meta": "56d240ace56b9948b5d3cd9ee06d7847547ffef84e4c3be24514fb5adb621bfe"
+    "unity/Assets/Official/Home/UI/CartWindows/Converted/65b73523b080e5e7.asset.meta": "56d240ace56b9948b5d3cd9ee06d7847547ffef84e4c3be24514fb5adb621bfe",
+    "unity/Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Converted/ef8030cc68347acf.asset": "aba1f21611886d4708cf73064d40804fb860371ab35b5de05758d676940a330f",
+    "unity/Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Converted/ef8030cc68347acf.asset.meta": "291ab16eefd92ec7cc37f98bd0253971ad6f80f972f3f822123bc131b1791deb"
   },
   "unused_atlas_retirement": {
     "path": "assets/reference/current-unused-home-atlas-retirement-source-manifest.json",
@@ -1657,5 +1653,9 @@
   "additional_texture_source": {
     "path": "assets/reference/current-empty-font-atlas-source-manifest.json",
     "sha256": "ab873d7615ed0c2ccfa7066b5a67aef630a79e4be9c03642470e92d196e3d20b"
+  },
+  "unused_theme_atlas_retirement": {
+    "path": "assets/reference/current-unused-theme-atlas-retirement-source-manifest.json",
+    "sha256": "75b6e289c43140b68ec0983a10b3b7656bad369a6a03983fe35937f665c1a189"
   }
 }
