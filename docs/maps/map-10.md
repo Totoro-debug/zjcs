@@ -52,6 +52,8 @@
 
 [状态处理器](../../assets/reference/official-map/current-player-bubble-handlers-source-manifest.json)保留场景／机器人／回放门控、先增后删的状态差分、监听列表及频道过滤，复用原始触发与频道配置解析器。本地订阅读取同一共享玩家字典，首次回调由宿主排程，后续接原始新增／移除事件；机器人状态、频道成员查询和同频道判断均调用共享对象。聊天处理器、场景端口及完整玩家层级仍须联合接入。
 
+聊天提示的[公共动画生命周期](../../assets/reference/official-map/current-ui-tips-source-manifest.json)保留原始动画速度选择、完成协程、关闭回调及附着偏移，停用时清除关闭回调；已激活且播放结束的提示不会因再次 `Show` 自动重播。原生 `ChatMsgTip` 动画保持其 `Content` 显隐曲线，附着组件复用经当前源码完整核对的公共实现。
+
 NPC 登场、退场演出按[当前原生演出来源](../../assets/reference/official-map/current-island-npc-playables-source-manifest.json)读取官方注册表，保留对应预制体、粒子、材质和声音事件，复用经当前代码核对的公共演出类。退场按[当前删除处理器来源](../../assets/reference/official-map/current-story-npc-removal-source-manifest.json)并行等待各实体的演出停止，保留超时及跳过时直接删除的分支。原始 NPC 视图、容器与正式剧情调度的完整接入仍待完成。
 
 绯乐根对象与完整视图按[当前原生来源](../../assets/reference/official-map/current-island-npc-views-source-manifest.json)保留层级、组件、状态配置和资源依赖，模型复用正式 NPC 的完整动画载荷及公共外观加载模块。实体生命周期与显示加载使用[共用平台绑定](world-map.md)。[气泡控制器](../../assets/reference/official-map/current-npc-bubble-tips-source-manifest.json)保留原始队列、打字、循环与停止分支，所属地图须注入实际台词及语言服务。
