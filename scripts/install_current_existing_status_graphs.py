@@ -50,6 +50,8 @@ def install(work, key):
         guid_aliases=plan['guid_aliases'], operation=plan['operation'],
         format_comparison='All installed formats match. No runtime validation required under the user instruction.',
         resource_scope='Only the existing standalone graphs in ' + key + ' and their installed dependencies. Runtime C# source provenance remains separate.')
+    if conversion.get('retained_current_textures'):
+        receipt['retained_current_textures'] = conversion['retained_current_textures']
     if required:
         receipt['required_dependency_formats'] = required
     receipt['tools'] = [dict(path=name, sha256=sha(ROOT / name)) for name in (

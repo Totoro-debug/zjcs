@@ -283,6 +283,9 @@ def build(DEST=DEST, DATA=DATA, RECEIPT=RECEIPT, ROOTS=ROOTS, MAPPED=MAPPED,
                 object_type = 'GameObject' if Path(path).suffix == '.prefab' else 'MonoBehaviour'
                 candidates = [obj for obj in apk.objects(bundle) if obj.type.name == object_type
                               and obj.read(check_read=False).m_Name == Path(path).stem]
+                if original_binding and original_binding['source'].get('path_id') is not None:
+                    candidates = [obj for obj in candidates
+                        if str(obj.path_id) == str(original_binding['source']['path_id'])]
                 assert len(candidates) == 1, (path, len(candidates))
                 go = candidates[0]
                 if original_binding:
