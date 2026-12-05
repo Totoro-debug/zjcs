@@ -54,6 +54,8 @@
 
 聊天提示的[公共动画生命周期](../../assets/reference/official-map/current-ui-tips-source-manifest.json)保留原始动画速度选择、完成协程、关闭回调及附着偏移，停用时清除关闭回调；已激活且播放结束的提示不会因再次 `Show` 自动重播。原生 `ChatMsgTip` 动画保持其 `Content` 显隐曲线，附着组件复用经当前源码完整核对的公共实现。
 
+聊天[表情组件](../../assets/reference/official-map/current-chat-emoji-source-manifest.json)保留原始初始化、重新初始化、锁定遮罩、语言布局及停用清理。四种渲染器使用[原生资源绑定](../../assets/reference/official-map/current-chat-emoji-assets-source-manifest.json)，中文复用正式字体服务，TMP 精灵由场景资源加载器接入。配置中尚未解析的 `Bocchi_Atlas` 地址须继续核对，完整聊天提示和场景归属仍待接入。
+
 NPC 登场、退场演出按[当前原生演出来源](../../assets/reference/official-map/current-island-npc-playables-source-manifest.json)读取官方注册表，保留对应预制体、粒子、材质和声音事件，复用经当前代码核对的公共演出类。退场按[当前删除处理器来源](../../assets/reference/official-map/current-story-npc-removal-source-manifest.json)并行等待各实体的演出停止，保留超时及跳过时直接删除的分支。原始 NPC 视图、容器与正式剧情调度的完整接入仍待完成。
 
 绯乐根对象与完整视图按[当前原生来源](../../assets/reference/official-map/current-island-npc-views-source-manifest.json)保留层级、组件、状态配置和资源依赖，模型复用正式 NPC 的完整动画载荷及公共外观加载模块。实体生命周期与显示加载使用[共用平台绑定](world-map.md)。[气泡控制器](../../assets/reference/official-map/current-npc-bubble-tips-source-manifest.json)保留原始队列、打字、循环与停止分支，所属地图须注入实际台词及语言服务。
