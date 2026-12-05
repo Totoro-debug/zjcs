@@ -10,6 +10,8 @@
 
 退出确认的已有官方文案按[当前退出文本来源](../../assets/reference/battle-hud/current-battle-leave-texts-source-manifest.json)维护，保留原格式和按已确认单机结算方案提供的本地提示覆盖。
 
+战场状态的文本、缩放状态编号及弹窗设置按[当前复合界面配置来源](../../assets/reference/current-compound-ui-text-catalogs-source-manifest.json)同步；共享遮罩的加载地址、目标路径和 UV 按当前原生节点核对，遮罩素材本身继续按所属来源维护。
+
 职业效果见[技能目录](../character/skills.md)。
 
 <a id="自定义实现"></a>

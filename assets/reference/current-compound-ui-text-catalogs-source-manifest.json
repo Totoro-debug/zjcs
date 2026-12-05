@@ -1,0 +1,3743 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "unity/Assets/Game/Resources/Map14/UI/roadblock-texts.json.meta": "b922793d5d486ccc88ca854377f8ef15adcc00b5d0acd344ee2abad99fab130f",
+    "assets/reference/npc-assistance/roadblock-source-manifest.json": "32e47a796a188efdf1b9a5074f69daa151541fdea78030465e5b517f1ce7fb44",
+    "unity/Assets/Official/Combat/StageStatusUI/Resources/Combat/StageStatusUI/texts.json.meta": "cec1eefb910682ee72c90c2cc90b42c03ceb2584c0d1f3d81f852a7def45c606",
+    "assets/reference/battle-hud/stage-status-native-source-manifest.json": "2d95e00ebf83c7423ad808cadc1e1a02deb82d9ffa622484e79bb3f5e50c27fc",
+    "unity/Assets/Official/Skills/skill-ui.json": "0c75afa44258bb17197876e5aefc0f66bacd142b43ba32e7f6aebba8d5b4f17d",
+    "unity/Assets/Game/Resources/Map11/UI/WorldCanvas.prefab": "f06cd10d2cc1f3666f2b38e25693d526b2273044e5f19b8b8a884cc992a2efd4",
+    "unity/Assets/Game/Resources/Map11/UI/WorldCanvas.prefab.meta": "8afad79a6381622ca0d89cca4175ad90983521c99b534a7bab86b348db666724",
+    "unity/Assets/Game/Resources/World/Mainline/ScreenBlur.mat": "bce39eb309216972db2b7ed0b483c7ee38e816aee6ac82a23f64f0f3a5d98797",
+    "unity/Assets/Game/Resources/World/Mainline/ScreenBlur.mat.meta": "7150bba5d2d08869003ed0a2767ffe5299e235b65f310f542309d35bdad223df",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/Framework/LocalizationTextService.cs": "1dd06aa4ad79db04049a645d4faba875b0bc9c83801f4c6f353043f2fd0db194",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/Framework/LocalizationBinaryTextService.cs": "9ae6b50108b77d4a25babb57f7f2388340f2f0f12af9056e6d6cdd0a2837b72f",
+    ".tools/source-packages/current/official-code/launch-source/LaunchLanguageBinaryTextDataProvider.cs": "c5fbaf33848fb15cd9723494b654208be972743790c1540c4d37e2f025800e69",
+    ".tools/source-packages/current/official-code/launch-source/GameLanguageBinaryTextDataProvider.cs": "2f5a86dbb1396cbe236d14300bde3ae097329726afca30d1ceec47c9d92f46df",
+    ".tools/source-packages/current/official-code/launch-source/LaunchContainerInstaller.cs": "ccd89acc370ff9f0fa50014fbdf81b6d13d0315ef5157d0f297db63960aa5b6e",
+    ".tools/source-packages/current/official-code/client-source/GameInitializer.cs": "ae569b67de0efe54fc5a1a5e13580013a15d1f1cc0a0eb41e10b4f51531bf127",
+    ".tools/source-packages/current/official-code/launch-source/Common/ConfigConst.cs": "a12c1392935686b7c10288db4e335e8f7718305a8c74bb6e25b89d39558a7e5f",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/official-code/managed/decoded/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09",
+    ".tools/source-packages/current/official-code/managed/decoded/Launch.dll": "8c826fe16e65171c236a7ae9bf64680ca0ad703f5d592b5e9a471367e6caf854",
+    ".tools/source-packages/current/official-code/aot-metadata/source-manifest.json": "0f960d37b49c37022d3220c6d156e513bf428d899cb74336206902f77c375056",
+    ".tools/source-packages/current/official-code/global-metadata.dat": "63bd8bf025bd9be326653d33caddba72ccbd51efe00ce9014801058d877d2831",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/spine-unity.dll": "400bb2920cdbc01a28118a0903aac6d948e2ec753e8f371ca3f203944a8d7570",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/UnityEngine.CoreModule.dll": "d9e6ca208895c1e7807809461e5e7a597b9fcf47eddea7d9419b217b367e2fd4",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/current_component_schemas.py": "d424965a22e868c3fdf6c0c5b662ec518f4237374bdbf870ae9c76ba02740573",
+    "scripts/official_apk.py": "4525f07b1ff359fc52d7c33005833985e4210877bb41219ef03314fcf39571fb",
+    "scripts/official_unity_schema.py": "5cafca361f53d5fd56ef6259967c7aae7ff3118675bebb9ec941d41389d93d64",
+    "scripts/npc_travel_language.py": "02c527f1c536fa87004f7b4cf5cb475562bc356fd384725ca43f4b52242cc121",
+    "scripts/official_bundle_reader.py": "29e0015bcef7317e220159e0be13aeed990f94d09397b1ac7814131dc343e477",
+    "scripts/refresh_current_text_catalogs.py": "2eeec287fcdc13e883593e1c6b6dc8456250d635a455d0b1c86ccd411fee7458",
+    "scripts/refresh_current_home_tip_graph_snapshots.py": "7e5a6579ca63de70d3b8ceecb2580445380888c91aebe19bf5e87333419bb5f5",
+    "scripts/refresh_current_home_tip_source_objects.py": "705f65e38886062061cc575407ed5f25173d27a33ef831fa4daaaddb3184b698",
+    "scripts/stage_current_npc_skeleton_data.py": "c21964a7493ffe0431c8b4f876e05bec877f53c57cbad0bde1bb079fe8283704",
+    "scripts/inventory_resource_source_versions.py": "64ce7cf8ff9700c4421bae653b42ef35a176d311b925ec32f2cc878b3d229918",
+    "scripts/refresh_current_compound_ui_text_catalogs.py": "41cc84a28ab07ec4325e1f7e7321838855fa71f1557391f1491a2f36261562a5"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Resources/Map14/UI/roadblock-texts.json",
+      "previous_sha256": "9952a331a1cb0078d2ec67cba1bb724d9c80cbda889b8619189989d409678d7f",
+      "sha256": "c3cd60fa74847002b0506ee851a6e8b10a8c8c0137efeab4b9eb26560d1339b3",
+      "meta_sha256": "b922793d5d486ccc88ca854377f8ef15adcc00b5d0acd344ee2abad99fab130f",
+      "historical": [
+        {
+          "receipt": "assets/reference/npc-assistance/roadblock-source-manifest.json",
+          "pointer": "/outputs/16",
+          "sha256": "9952a331a1cb0078d2ec67cba1bb724d9c80cbda889b8619189989d409678d7f"
+        }
+      ],
+      "changed_texts": [],
+      "format_change": false
+    },
+    {
+      "path": "unity/Assets/Official/Combat/StageStatusUI/Resources/Combat/StageStatusUI/texts.json",
+      "previous_sha256": "75e364e1f7a17c32ec5d6ae2ff28121be554c73d9025c91fc2e2193d276a0a1c",
+      "sha256": "7b301361706d13a9fadc9c85fd148636b09d69a2a473448ad15d52108551c2d8",
+      "meta_sha256": "cec1eefb910682ee72c90c2cc90b42c03ceb2584c0d1f3d81f852a7def45c606",
+      "historical": [
+        {
+          "receipt": "assets/reference/battle-hud/stage-status-native-source-manifest.json",
+          "pointer": "/installed/unity~1Assets~1Official~1Combat~1StageStatusUI~1Resources~1Combat~1StageStatusUI~1texts.json",
+          "sha256": "75e364e1f7a17c32ec5d6ae2ff28121be554c73d9025c91fc2e2193d276a0a1c"
+        }
+      ],
+      "changed_texts": [],
+      "format_change": false
+    }
+  ],
+  "native_objects": [
+    {
+      "type": "MonoBehaviour",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ui_map_world.bundle",
+        "bundle_hash": "744d068451d36a0ea5e58c4ec9421d40",
+        "path_id": "-8815456120940125838",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/744d068451d36a0ea5e58c4ec9421d40.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 401341,
+        "bundle_sha256": "6b3761b481db4013671b4496c2845cb7ea4db8e437c310c8da6767bfb671fa41"
+      },
+      "object_sha256": "4b75212c70f8183c2c466323d013dd8747d1c312f1d2ad1ba17fa38944c62482",
+      "projected_fields": {
+        "mMaskType": 3,
+        "mBtn": {
+          "m_FileID": 0,
+          "m_PathID": 20976198516744562
+        },
+        "mMaskImg": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "mImage": {
+          "m_FileID": 0,
+          "m_PathID": -7393980279058390670
+        }
+      }
+    },
+    {
+      "type": "MonoBehaviour",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ui_map_world.bundle",
+        "bundle_hash": "744d068451d36a0ea5e58c4ec9421d40",
+        "path_id": "-7393980279058390670",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/744d068451d36a0ea5e58c4ec9421d40.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 401341,
+        "bundle_sha256": "6b3761b481db4013671b4496c2845cb7ea4db8e437c310c8da6767bfb671fa41"
+      },
+      "object_sha256": "06e78f4991bce8f8ed98b15e08a94d2042f1e4f0645973dc20baab00770a9c36",
+      "projected_fields": {
+        "m_UVRect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1.0,
+          "height": 1.0
+        }
+      }
+    },
+    {
+      "type": "MonoBehaviour",
+      "source": {
+        "bundle": "defaultpackage_assets_scriptableconfig_modules_systemsetting.bundle",
+        "bundle_hash": "ee4be4d9219c71e423cf0fbca0e39058",
+        "path_id": "3391901052532676998",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/ee4be4d9219c71e423cf0fbca0e39058.bundle",
+        "raw_size": 2902,
+        "raw_sha256": "b9fb23d097bdb7018146219c2481028bab1a75f25d04eaea9a3ac4c49f189695"
+      },
+      "object_sha256": "e1dc63fe402a48eda0290e83c94654406adfb7ea011d0cca23c7880a888afff6",
+      "projected_fields": {
+        "EnoughColor": {
+          "r": 0.4627451002597809,
+          "g": 0.4745098054409027,
+          "b": 0.0941176488995552,
+          "a": 1.0
+        },
+        "LackColor": {
+          "r": 0.9254902005195618,
+          "g": 0.33725491166114807,
+          "b": 0.33725491166114807,
+          "a": 1.0
+        }
+      }
+    },
+    {
+      "type": "MonoBehaviour",
+      "source": {
+        "bundle": "defaultpackage_assets_scriptableconfig_modules_fight.bundle",
+        "bundle_hash": "370e1022361b7f18a53d0f4ecf419745",
+        "path_id": "-8095793369706998440",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/370e1022361b7f18a53d0f4ecf419745.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 17840,
+        "bundle_sha256": "bdd24dc02bb4fbc12836ca629799924905adaf2883ad9d8555380967bf943fbb"
+      },
+      "object_sha256": "0a5fb09f4a312602cd0c6e4d798c15f9017923b8393b164f2bfb39361b7c45ec",
+      "projected_fields": {
+        "FightStageStatusDescTypes": [
+          {
+            "StatusId": 26030,
+            "Type": 1
+          }
+        ]
+      }
+    },
+    {
+      "type": "MonoBehaviour",
+      "source": {
+        "bundle": "defaultpackage_assets_prefabs_ui_fight_stagestatus_fightstagestatusdialog.bundle",
+        "bundle_hash": "882d61aa0aa631c91925520de934dcc5",
+        "path_id": "5922141427984144568",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/882d61aa0aa631c91925520de934dcc5.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 3856,
+        "bundle_sha256": "d87f7a5538468ce9f3aa8fc917f6a23cd5c73268ecb5b006f81736807a10a3ad"
+      },
+      "object_sha256": "a5323ab15b6ec2483ce8af96b24a6ad437845584ce46d1f349f9209d1cbf6793",
+      "projected_fields": {
+        "mMaskType": 3,
+        "mCloseByClickMask": 1
+      }
+    }
+  ],
+  "language_inputs": {
+    "wwisebnk_assets_launch_config_binary_language_zh_cn_text_g_bytes.rawfile": {
+      "origin": "apk_zip",
+      "apk_entry": "assets/yoo/WwiseBnk/495eff606d09ccff377d3b54ba4c1bc4.rawfile",
+      "manifest": "911_156995",
+      "apk_manifest": "895_156822",
+      "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+      "raw_size": 5556,
+      "raw_sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365",
+      "sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365"
+    },
+    "wwisebnk_assets_config_binary_language_zh_cn_text_g_bytes.rawfile": {
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/WwiseBnk/70b7320eb60b7ed662804cf712d4ea53.rawfile",
+      "manifest": "911_156995",
+      "size": 5862572,
+      "sha256": "2c702b912d9a7c18125af79c25a3aa9d28ffe120c1c12a44da80acf570f22e2f"
+    }
+  },
+  "missing_key_fallbacks": [
+    "+{0}",
+    "NormalMaterial.Info1",
+    "{0}"
+  ],
+  "schemas": {
+    "Framework.FirstPass.Runtime:WindowBlurMask": [
+      {
+        "level": 0,
+        "type": "WindowBlurMask",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "mMaskType",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Button>",
+        "name": "mBtn",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Image>",
+        "name": "mMaskImg",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$RawImage>",
+        "name": "mImage",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ],
+    "UnityEngine.UI:UnityEngine.UI.RawImage": [
+      {
+        "level": 0,
+        "type": "RawImage",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Material>",
+        "name": "m_Material",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Color",
+        "name": "m_Color",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_RaycastTarget",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "Vector4",
+        "name": "m_RaycastPadding",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "x",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "y",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "z",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "w",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Maskable",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "CullStateChangedEvent",
+        "name": "m_OnCullStateChanged",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "PersistentCallGroup",
+        "name": "m_PersistentCalls",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "vector",
+        "name": "m_Calls",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "PersistentCall",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "PPtr<$Object>",
+        "name": "m_Target",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "string",
+        "name": "m_TargetAssemblyTypeName",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 8,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "string",
+        "name": "m_MethodName",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 8,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "m_Mode",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "ArgumentCache",
+        "name": "m_Arguments",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "PPtr<$Object>",
+        "name": "m_ObjectArgument",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "string",
+        "name": "m_ObjectArgumentAssemblyTypeName",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 9,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "m_IntArgument",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "float",
+        "name": "m_FloatArgument",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "string",
+        "name": "m_StringArgument",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 9,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "UInt8",
+        "name": "m_BoolArgument",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "m_CallState",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Texture>",
+        "name": "m_Texture",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Rect",
+        "name": "m_UVRect",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "x",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "y",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "width",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "height",
+        "flags": 0
+      }
+    ],
+    "Console:GlobalColors": [
+      {
+        "level": 0,
+        "type": "GlobalColors",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "Types",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "QualityColors",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "ColorList",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "vector",
+        "name": "Colors",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "Color",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "TextColorConfig`1",
+        "name": "TextColorConfig",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "TextColorLists",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "TextColorList`1",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "ThemeColorType",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "vector",
+        "name": "TypeList",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "vector",
+        "name": "TextColors",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "TextColor",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "Color",
+        "name": "Color",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "UInt8",
+        "name": "EnableGradient",
+        "flags": 16384
+      },
+      {
+        "level": 8,
+        "type": "Gradient",
+        "name": "GradientColor",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "ColorRGBA",
+        "name": "key0",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "ColorRGBA",
+        "name": "key1",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "ColorRGBA",
+        "name": "key2",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "ColorRGBA",
+        "name": "key3",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "ColorRGBA",
+        "name": "key4",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "ColorRGBA",
+        "name": "key5",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "ColorRGBA",
+        "name": "key6",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "ColorRGBA",
+        "name": "key7",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "ctime0",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "ctime1",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "ctime2",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "ctime3",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "ctime4",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "ctime5",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "ctime6",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "ctime7",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "atime0",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "atime1",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "atime2",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "atime3",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "atime4",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "atime5",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "atime6",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "atime7",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt8",
+        "name": "m_Mode",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "SInt8",
+        "name": "m_ColorSpace",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt8",
+        "name": "m_NumColorKeys",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt8",
+        "name": "m_NumAlphaKeys",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "TextColorConfig`1",
+        "name": "QualityColorConfig",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "TextColorLists",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "TextColorList`1",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "ThemeColorType",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "vector",
+        "name": "TypeList",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "vector",
+        "name": "TextColors",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "TextColor",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "Color",
+        "name": "Color",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "UInt8",
+        "name": "EnableGradient",
+        "flags": 16384
+      },
+      {
+        "level": 8,
+        "type": "Gradient",
+        "name": "GradientColor",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "ColorRGBA",
+        "name": "key0",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "ColorRGBA",
+        "name": "key1",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "ColorRGBA",
+        "name": "key2",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "ColorRGBA",
+        "name": "key3",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "ColorRGBA",
+        "name": "key4",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "ColorRGBA",
+        "name": "key5",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "ColorRGBA",
+        "name": "key6",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "ColorRGBA",
+        "name": "key7",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "ctime0",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "ctime1",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "ctime2",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "ctime3",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "ctime4",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "ctime5",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "ctime6",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "ctime7",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "atime0",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "atime1",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "atime2",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "atime3",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "atime4",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "atime5",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "atime6",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "atime7",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt8",
+        "name": "m_Mode",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "SInt8",
+        "name": "m_ColorSpace",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt8",
+        "name": "m_NumColorKeys",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt8",
+        "name": "m_NumAlphaKeys",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "Difficultys",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "DifficultyColors",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Color",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Color",
+        "name": "Black",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Color",
+        "name": "White",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Color",
+        "name": "Green",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Color",
+        "name": "Orange",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Color",
+        "name": "Red",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Color",
+        "name": "Grey",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "HpSliderColors",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "HpColorConfig",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "float",
+        "name": "HpPercent",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "Color",
+        "name": "Color",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "HpTxtColors",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "HpColorConfig",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "float",
+        "name": "HpPercent",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "Color",
+        "name": "Color",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Color",
+        "name": "PropPlusColor",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Color",
+        "name": "EnoughColor",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Color",
+        "name": "LackColor",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Color",
+        "name": "ServiceLoadFree",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Color",
+        "name": "ServiceLoadBusy",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Color",
+        "name": "ServiceLoadFull",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Color",
+        "name": "ServiceLoadOverLoad",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Color",
+        "name": "NormalHyperLinkColor",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Color",
+        "name": "ExpiredHyperLinkColor",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp:FightSettings": [
+      {
+        "level": 0,
+        "type": "FightSettings",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "StageCameraOffsetSettings",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "StageCameraOffsetSetting",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "StageType",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "vector",
+        "name": "Setting",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "FactionCameraOffset",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "Faction",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "Vector3",
+        "name": "Offset",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "float",
+        "name": "x",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "float",
+        "name": "y",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "float",
+        "name": "z",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "BattleStatusTypeSettings",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "BattleStatusTypeSettings",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "StatusType",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "AssetGuidProxy`1",
+        "name": "BgSpriteProxy",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "string",
+        "name": "mAssetGuid",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Vector2",
+        "name": "CameraViewBound",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "x",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "y",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Vector3",
+        "name": "CameraDefTeamInitOffset",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "x",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "y",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "z",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "CameraTeamInitOffset",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "FightCameraTeamInitOffsetSetting",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "StageType",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "Vector3",
+        "name": "Offset",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "x",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "y",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "z",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "CameraInitOffset",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "FightCameraInitOffsetSetting",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "StageType",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "Vector3",
+        "name": "Offset",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "x",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "y",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "z",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "ElementConfrontThreshold",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "MainPanelTypeSettings",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "FightMainPanelTypeSetting",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "StageType",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "AssetGuidProxy`1",
+        "name": "PrefabProxy",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "string",
+        "name": "mAssetGuid",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "PlaybackMainPanelTypeSettings",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "FightMainPanelTypeSetting",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "StageType",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "AssetGuidProxy`1",
+        "name": "PrefabProxy",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "string",
+        "name": "mAssetGuid",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "ChatInvalidSettings",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "FightReportSetting",
+        "name": "ReportSetting",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "BreakResilienceScoreFactor",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "ApplyStatusScore",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "StatusTypeScore",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "StageType",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "Score",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "ReportAllPlayerStages",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "AssetGuidProxy`1",
+        "name": "GMPersonalRoundProxy",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "string",
+        "name": "mAssetGuid",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "PlaybackSpeeds",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "DefaultPlaybackSpeed",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "FightRecordGetMethod",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "StorageRecordMaxTime",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "CacheRecordCleanPeriod",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "CacheRecordMaxCount",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "PlayerActiveSaveRecordMaxCount",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "SupportSaveRecordStageTypes",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "MonoDictionary`2",
+        "name": "SupportAutoSaveRecordStageTypes",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "mSerializeBuffer",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "MonoKeyValuePair`2",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "Key",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "vector",
+        "name": "Value",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "LocalRecordWindowSize",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "PlaybackUseRecordEndPanelStageTypes",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "FightWarmupSettings",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "FightWarmupSetting",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "StageType",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "PlayablePresetCount",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "vector",
+        "name": "WarmupPlatformSettings",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "WarmupPlatformSetting",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "Platform",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "PresetCount",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "vector",
+        "name": "MemorySizeLevelPresets",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 9,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "MemorySizeLevelWarmupSetting",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "int",
+        "name": "MemorySizeLevel",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "int",
+        "name": "PresetCount",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "vector",
+        "name": "PlayableWarmupSpecialSettings",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "PlayableWarmupSpecialSetting",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "string",
+        "name": "PlayableName",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 9,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "PresetCount",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "vector",
+        "name": "DamageEffectUIs",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "FightDamageEffectUIWarmupSetting",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "EffectUIType",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "PresetCount",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "FightRecordDownloadSetting",
+        "name": "FightRecordDownloadSetting",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "DownloadTimeoutSeconds",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "UpdateInterval",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "FightStageStatusDescTypes",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "FightStageStatusDescType",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "StatusId",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "Type",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "AssetGuidProxy`1",
+        "name": "mDefaultMainPanelProxy",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "string",
+        "name": "mAssetGuid",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "AssetGuidProxy`1",
+        "name": "mDefaultPlaybackMainPanelProxy",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "string",
+        "name": "mAssetGuid",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      }
+    ],
+    "Framework.FirstPass.Runtime:PopupWindow": [
+      {
+        "level": 0,
+        "type": "PopupWindow",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$AnimationClip>",
+        "name": "mShowClip",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$AnimationClip>",
+        "name": "mHideClip",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$AnimationClip>",
+        "name": "mLoopClip",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "mMaskType",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "mWindowType",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "mFullScreen",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "mCloseByClickMask",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "mAutoCloseWhenContainerDisable",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "mIsDuplicate",
+        "flags": 16384
+      }
+    ]
+  },
+  "operation": "Replace only the two existing compound text catalogs. Preserve ordered existing text keys and record exact current Chinese entries or the verified current missing-key fallback. Derive condition colors, scale status IDs, popup flags and mask UV/target paths from their actual current native objects. Preserve existing local mask resource/material aliases after matching the current native hierarchy and target paths; their owning assets are separate migrations. Keep catalog field formats and Unity metadata; same-format direct replacement without runtime validation, unused conversion or old payload backups."
+}
