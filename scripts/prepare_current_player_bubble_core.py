@@ -17,7 +17,7 @@ def prepare():
     inputs=source.verify_code_files([code/(n+'.cs') for n in NAMES])
     DEST.mkdir(parents=True,exist_ok=True);meta(DEST)
     assembly=DEST/'Zjcs.Official.PlayerBubbles.asmdef'
-    assembly.write_text(json.dumps(dict(name='Zjcs.Official.PlayerBubbles',references=['Zjcs.Official.ProfessionUI'],autoReferenced=False),indent=2)+'\n','utf8',newline='\n');meta(assembly)
+    assembly.write_text(json.dumps(dict(name='Zjcs.Official.PlayerBubbles',references=['Zjcs.Official.ProfessionUI','Zjcs.Official.WorldUI','Zjcs.Official.WorldToUI'],autoReferenced=False),indent=2)+'\n','utf8',newline='\n');meta(assembly)
     files=[Path(str(DEST)+'.meta'),assembly,Path(str(assembly)+'.meta')]
     for name in NAMES:
         text=(code/(name+'.cs')).read_text('utf-8-sig')
@@ -27,6 +27,6 @@ def prepare():
     for p in (Path(__file__),ROOT/'scripts/fixtures/player_bubble_core_checks.cs',ROOT/'scripts/prepare_current_player_bubble_core_validation.py'):
         inputs[p.relative_to(ROOT).as_posix()]=sha(p.read_bytes())
     RECEIPT.write_text(json.dumps(dict(manifest=source.version,inputs=inputs,outputs={p.relative_to(ROOT).as_posix():sha(p.read_bytes()) for p in files},
-        scope='Five complete original classes/enums without behavioral edits. Retains equal-priority preemption, lower-priority persistent queuing, duplicate entries/subscriptions, pause/stop distinction, synchronous callbacks and original queue ordering. Pool, visual bubbles, handlers and full player hierarchy remain pending.'),ensure_ascii=False,indent=2)+'\n','utf8',newline='\n')
+        scope='Five complete original classes/enums without behavioral edits. Retains equal-priority preemption, lower-priority persistent queuing, duplicate entries/subscriptions, pause/stop distinction, synchronous callbacks and original queue ordering. Visual and pooling modules, handlers and the full player hierarchy have separate integration boundaries.'),ensure_ascii=False,indent=2)+'\n','utf8',newline='\n')
 
 if __name__=='__main__':prepare()
