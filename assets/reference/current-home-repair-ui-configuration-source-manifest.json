@@ -1,0 +1,481 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/CustomWater.dll": "82d7bc40445467e8985aabecaa76790656bd3f081b1b76c6d0e163c9f6891779",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.dll": "d6e7c0150c87e4e659ab882444e0be87e38c5cb29e2020c4a19742f2ea23bc13",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GameFramework.Runtime.dll": "dea4118726c8287ac50656ead5c773fb2a95175686fc79363eaea2665bb59941",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GFrameCore.Extensions.Cloneable.dll": "77a823e31a5c84ff805f5659700a91f686345f90c35f6fe8429071615a7e6c58",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Launch.dll": "8c826fe16e65171c236a7ae9bf64680ca0ad703f5d592b5e9a471367e6caf854",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/LoopScrollRect.Runtime.dll": "d34212bce79f99d641f5d00c9c0bfa3a0a288f17cf293efc10ae3ceb2f5eb8fc",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Luban.dll": "de6598af27d573ba225e3d60c57a07034552b2a2b8f399fdead46b0c22b393b2",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    ".tools/source-packages/current/official-code/common-source/Common/Tables.cs": "313a976684183e646240e3e8373ad02ed654db60d8f002a4a300c104c0aef2f8",
+    ".tools/source-packages/current/official-code/common-source/Common/TbHangUpInfo.cs": "4bee5b0ae29100563affab36380af00197d9dd05dede271daa5fa17aaadabf66",
+    ".tools/source-packages/current/official-code/common-source/Common/HangUpInfo.cs": "fd0269ee95686c102bd4fe593acd5ec4832f598789105f6da19c4843134c5a93",
+    ".tools/source-packages/current/official-code/common-source/Common/ICondition.cs": "60fa9a7988cc1b976cef01d606f36bacd936d7879949dae145f3674ae5e749cd",
+    ".tools/source-packages/current/official-code/common-source/Common/NoneCondition.cs": "f52b9e5e8f51ffec64b2781a9a0395ca38f6032ed367960a6198fdd803ad586f",
+    ".tools/source-packages/current/official-code/common-source/Common/LevelCondition.cs": "99f8200bc30dcb941fadd301f0d192ef8417955f9db82db309be9542372ca5cf",
+    ".tools/source-packages/current/official-code/common-source/Common/TbFurnitureInfo.cs": "385ab835e315a9a2f537592132e98f620d1c3e8aa7776a8d54708ed215d2ba7d",
+    ".tools/source-packages/current/official-code/common-source/Common/FurnitureInfo.cs": "5a40a7e17c61a5d5bdf0d314c6c55033b4eea09f788c8f84d7b8c431fd9a1057",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemPartInfo.cs": "685012dc0b4db06adf6b1b5f4d37e04ac1197b2391763694badfdbf1ae278cea",
+    ".tools/source-packages/current/official-code/common-source/Common/CompositeOrCondition.cs": "b4d4f14990bcc59bb196a4bfcc360df4d38f1142e040ec9015c14211b6530aca",
+    ".tools/source-packages/current/official-code/common-source/Common/CompositeCondition.cs": "7de24926c7cea6aae865e15c8876195bc06e198f3fee2049ec0be8da7db3da6b",
+    ".tools/source-packages/current/official-code/common-source/Common/CompositeAndCondition.cs": "1a7d5ccf8f1dcf8401e1a46aeb4596bd464f5c8774edc50adcdb4d55b111571c",
+    ".tools/source-packages/current/official-code/common-source/Common/MaxProfessionRankCondition.cs": "a2dbe26e8ac46e01db42d038fc4a86b6bae4ad4e460d20c307a417ab3becc7bf",
+    ".tools/source-packages/current/official-code/common-source/Common/RankCondition.cs": "0164b794e73b71125d18dea7633f1dd1f3ceef0a6bbd11039c6bbe2c15951cdb",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/current_component_schemas.py": "d424965a22e868c3fdf6c0c5b662ec518f4237374bdbf870ae9c76ba02740573",
+    "scripts/official_tables.py": "df2b357649272fd7883707e1f490d6e7e98ff664224f2e3fecabfd50ce894372",
+    "scripts/npc_travel_language.py": "02c527f1c536fa87004f7b4cf5cb475562bc356fd384725ca43f4b52242cc121"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Home/UI/Repair/home-repair-texts.json",
+      "previous_sha256": "2a522bbbb46b5b33b33e0a215e54f3e38fb04953f49a3fcfcc20ea617fa3b1cc",
+      "sha256": "1adb7e353fc144bf95282a7ada945da335f884b48de08835dfb98b3630136002",
+      "meta_sha256": "5ff7baa8e05521b96b6953a3c65c769c9450768291bb4e6ac25adaedc23d4e6e"
+    }
+  ],
+  "native_tables": {
+    "hang_up": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "8283290296433365553",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "sha256": "47db25bbd2689ebfe604f89f48f85753c23a70d2f02bf767684fad0587fd7cae",
+      "constructor": "TbHangUpInfo"
+    },
+    "furniture": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "8497789283294447100",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "sha256": "95cc6c230cfe30285251bf8193882a7cf930d4bbccc89a4e58c0c74d9bad5889",
+      "constructor": "TbFurnitureInfo"
+    }
+  },
+  "native_configuration": {
+    "source": {
+      "bundle": "defaultpackage_assets_scriptableconfig_modules_home.bundle",
+      "bundle_hash": "c240e1d1765498178678731287af2860",
+      "path_id": "6995884856671275369",
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/c240e1d1765498178678731287af2860.bundle",
+      "manifest": "911_156995",
+      "bundle_size": 8492,
+      "bundle_sha256": "4d595fc4f522bfddd31c19444b8a35c78d80a17213352818dec0b9dc031e5c95"
+    },
+    "object_sha256": "9788d42d11b84d1d51488dca19eb68f32f3b34a41e11d34f33b1be5657c6d150",
+    "fields": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 0,
+        "m_PathID": -7549855681452959992
+      },
+      "m_Name": "HomeSettings",
+      "mFurnitureClassifications": [
+        {
+          "TypeNameKey": "ui_furniture_text",
+          "FurnitureList": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            11,
+            12
+          ]
+        },
+        {
+          "TypeNameKey": "ui_resources_text",
+          "FurnitureList": [
+            10
+          ]
+        },
+        {
+          "TypeNameKey": "ui_visitor_text",
+          "FurnitureList": [
+            13
+          ]
+        }
+      ],
+      "mHangUpTipSettings": [
+        {
+          "TipLevelList": [
+            0.004999999888241291,
+            0.05000000074505806
+          ],
+          "FurnitureList": [
+            0
+          ]
+        },
+        {
+          "TipLevelList": [
+            0.004999999888241291,
+            0.05000000074505806,
+            0.30000001192092896
+          ],
+          "FurnitureList": [
+            10
+          ]
+        }
+      ],
+      "mExpForLevelUpPercentTip": 0.10000000149011612,
+      "mHomeNoticeSortList": [
+        11,
+        13,
+        16,
+        28,
+        7
+      ],
+      "mDirectionGuideFocusDuration": 0.10000000149011612,
+      "mDefaultFastItemUseCount": 1,
+      "mFastItemMaxCountMessageColdDown": 3,
+      "mMaxDisplayVisitorCount": 8
+    }
+  },
+  "schemas": {
+    "Console:HomeSettings": [
+      {
+        "level": 0,
+        "type": "HomeSettings",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "mFurnitureClassifications",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "FurnitureClassification",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "string",
+        "name": "TypeNameKey",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "vector",
+        "name": "FurnitureList",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "mHangUpTipSettings",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "HangUpTipSetting",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "vector",
+        "name": "TipLevelList",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "float",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "vector",
+        "name": "FurnitureList",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "mExpForLevelUpPercentTip",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "mHomeNoticeSortList",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "mDirectionGuideFocusDuration",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "mDefaultFastItemUseCount",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "mFastItemMaxCountMessageColdDown",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "mMaxDisplayVisitorCount",
+        "flags": 0
+      }
+    ]
+  },
+  "selection": {
+    "classifications": [
+      "ui_furniture_text",
+      "ui_resources_text",
+      "ui_visitor_text"
+    ],
+    "furniture_ids": [
+      4000,
+      4001,
+      4004,
+      4007,
+      4009,
+      4011,
+      4013,
+      4015,
+      4016,
+      4017,
+      4018,
+      4019,
+      4020
+    ],
+    "hangup_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "language_inputs": {
+    "wwisebnk_assets_launch_config_binary_language_zh_cn_text_g_bytes.rawfile": {
+      "origin": "apk_zip",
+      "apk_entry": "assets/yoo/WwiseBnk/495eff606d09ccff377d3b54ba4c1bc4.rawfile",
+      "manifest": "911_156995",
+      "apk_manifest": "895_156822",
+      "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+      "raw_size": 5556,
+      "raw_sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365",
+      "sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365"
+    },
+    "wwisebnk_assets_config_binary_language_zh_cn_text_g_bytes.rawfile": {
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/WwiseBnk/70b7320eb60b7ed662804cf712d4ea53.rawfile",
+      "manifest": "911_156995",
+      "size": 5862572,
+      "sha256": "2c702b912d9a7c18125af79c25a3aa9d28ffe120c1c12a44da80acf570f22e2f"
+    }
+  },
+  "changed_texts": [
+    "item_4004_name"
+  ],
+  "generator": {
+    "path": "scripts/refresh_current_home_ui_configurations.py",
+    "sha256": "f87d64ebd45ea6fb7b86173cf7ebd83c9778214a18f7995168a6e7a1ff81ec56"
+  },
+  "operation": "Refresh only installed home window text keys and existing native field/table projections using current authenticated inputs. Require exact typed equality of all nontext fields; preserve native classifications, selected furniture/hangup rows, rule-tip ordering, item data or color fields as applicable. Preserve resource schema, ordering, paths and metadata. No unused resource conversion or same-format runtime validation; window prefabs and runtime implementations retain separate provenance."
+}

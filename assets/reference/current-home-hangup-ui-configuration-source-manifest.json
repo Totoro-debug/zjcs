@@ -1,0 +1,78 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    ".tools/source-packages/current/official-code/common-source/Common/Tables.cs": "313a976684183e646240e3e8373ad02ed654db60d8f002a4a300c104c0aef2f8",
+    ".tools/source-packages/current/official-code/common-source/Common/TbRuleTipInfo.cs": "18b28758aff08a9427ac821801834c2046c0fff8ff8dcff893a905d2f3cd5c00",
+    ".tools/source-packages/current/official-code/common-source/Common/RuleTipInfo.cs": "a0169f98480cb7472962f6d8976c277385ab083182567d58247692469177434c",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/current_component_schemas.py": "d424965a22e868c3fdf6c0c5b662ec518f4237374bdbf870ae9c76ba02740573",
+    "scripts/official_tables.py": "df2b357649272fd7883707e1f490d6e7e98ff664224f2e3fecabfd50ce894372",
+    "scripts/npc_travel_language.py": "02c527f1c536fa87004f7b4cf5cb475562bc356fd384725ca43f4b52242cc121"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Home/UI/HangUpWindows/home-hangup-window-texts.json",
+      "previous_sha256": "8884ca36822de232d4d7e9af53fbca6a00e44e16c85251a82c3be49fc34ecc6c",
+      "sha256": "40ee321c85389cfe835c93bc7d0890b8b63fd2970fe325fcd75543e31b3b1589",
+      "meta_sha256": "4ed7d0e26ff57e4f364a3f1eb01614d9bc1bc17fc4214c2c1ebd90ca4fdefa27"
+    }
+  ],
+  "native_tables": {
+    "rule_tip": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "-6894107096465166770",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "sha256": "d7ce629b0eb5089da483de566d9b6b85cd45ef277676cec1409723e5fa5944d8",
+      "constructor": "TbRuleTipInfo"
+    }
+  },
+  "native_configuration": {},
+  "schemas": {},
+  "selection": {
+    "rule_key": "BlessingLevelRule",
+    "rule_orders": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "language_inputs": {
+    "wwisebnk_assets_launch_config_binary_language_zh_cn_text_g_bytes.rawfile": {
+      "origin": "apk_zip",
+      "apk_entry": "assets/yoo/WwiseBnk/495eff606d09ccff377d3b54ba4c1bc4.rawfile",
+      "manifest": "911_156995",
+      "apk_manifest": "895_156822",
+      "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+      "raw_size": 5556,
+      "raw_sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365",
+      "sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365"
+    },
+    "wwisebnk_assets_config_binary_language_zh_cn_text_g_bytes.rawfile": {
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/WwiseBnk/70b7320eb60b7ed662804cf712d4ea53.rawfile",
+      "manifest": "911_156995",
+      "size": 5862572,
+      "sha256": "2c702b912d9a7c18125af79c25a3aa9d28ffe120c1c12a44da80acf570f22e2f"
+    }
+  },
+  "changed_texts": [
+    "item_4004_name"
+  ],
+  "generator": {
+    "path": "scripts/refresh_current_home_ui_configurations.py",
+    "sha256": "f87d64ebd45ea6fb7b86173cf7ebd83c9778214a18f7995168a6e7a1ff81ec56"
+  },
+  "operation": "Refresh only installed home window text keys and existing native field/table projections using current authenticated inputs. Require exact typed equality of all nontext fields; preserve native classifications, selected furniture/hangup rows, rule-tip ordering, item data or color fields as applicable. Preserve resource schema, ordering, paths and metadata. No unused resource conversion or same-format runtime validation; window prefabs and runtime implementations retain separate provenance."
+}

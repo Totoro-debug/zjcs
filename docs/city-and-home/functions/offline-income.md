@@ -10,6 +10,8 @@
 
 既有挂机提示的分档阈值、升级经验提示比例、引导聚焦时长及记录设施映射按[当前提示配置来源](../../../assets/reference/current-home-hangup-configuration-source-manifest.json)维护；保留原条目范围、数据格式、资源路径与 GUID，不额外转换未使用的设施配置。
 
+家园修复窗口与挂机窗口的既有文案按[当前窗口配置来源](../../../assets/reference/current-home-repair-ui-configuration-source-manifest.json)及[当前挂机窗口来源](../../../assets/reference/current-home-hangup-ui-configuration-source-manifest.json)同步，保留原键、顺序、规则提示结构和已用家具范围；未使用窗口资源不随本批扩展。
+
 产出加成的已有配置行及挂机增量、容量类型映射按[当前加成配置来源](../../../assets/reference/current-home-output-addition-rules-source-manifest.json)维护，保留原有字段、条目顺序及数据格式，不随配置同步扩展未使用条目。
 
 ## 当前完成详情
