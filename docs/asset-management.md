@@ -76,6 +76,8 @@ APK 内置资源与在线更新资源分别使用对应的程序集解析；在�
 
 生成图集名称中的打包后缀变化时，按[既有纹理对象与完整 mip 来源](../assets/reference/current-remaining-native-textures-source-manifest.json)核对原始数据包、Path ID 及图集页归属；沿用既有加载别名和资源身份，像素、全部 mip 与采样字段取当前完整转换。官方新名另行记录，图集页消失或重新分配时继续沿实际消费者恢复对应关系。
 
+早期纹理清单未直接记录输出路径时，按[补充纹理来源](../assets/reference/current-native-texture-projections-source-manifest.json)结合已核实的安装载荷、完整历史像素哈希、纹理复用记录或所属导出器的对象命名规则恢复原生对象；APK 内置纹理还须核对最新 APK 中的实际对象，不能只凭同名判定来源。
+
 精灵更新后已无引用的旧图集页按[清理凭据](../assets/reference/current-unused-home-atlas-retirement-source-manifest.json)删除载荷及元数据，只保留来源身份和内容哈希；仍被引用的共享页由剩余消费者所属模块继续迁移。
 
 战斗状态、格子实体与角色特效等目录的既有纹理另见[转换载荷绑定](../assets/reference/current-additional-native-textures-source-manifest.json)，沿历史转换与安装输出的同一内容身份恢复来源。

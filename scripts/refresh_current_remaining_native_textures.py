@@ -27,6 +27,8 @@ def atlas_family(name):
 def native_records(value, location=''):
     if isinstance(value, dict):
         source = value.get('source')
+        if isinstance(source, dict) and not source.get('bundle'):
+            source = source.get('retained', source)
         digest = value.get('original_sha256', value.get('raw_sha256', value.get('object_sha256', value.get('payload_sha256'))))
         if isinstance(source, dict):
             digest = digest or source.get('object_sha256', source.get('objectSha256'))
@@ -38,10 +40,11 @@ def native_records(value, location=''):
             if isinstance(path, str):
                 paths.append(path.replace('\\', '/'))
         if isinstance(source, dict) and source.get('bundle') and source.get('path_id') and digest and (
-                value.get('type') == 'Texture2D' or any(p.endswith('.asset') for p in paths)):
-            yield dict(record=value, pointer=location, paths=paths, sha256=digest)
+                value.get('type') == 'Texture2D' or value.get('rgba_sha256') or value.get('pixel_sha256')
+                or any(p.endswith('.asset') for p in paths)):
+            yield dict(record=dict(value, source=source), pointer=location, paths=paths, sha256=digest)
         for key, child in value.items():
-            if isinstance(child, (dict, list)) and key not in ('inputs', 'source', 'validation', 'schemas'):
+            if isinstance(child, (dict, list)) and key not in ('source', 'validation', 'schemas') and (key != 'inputs' or isinstance(child, list)):
                 yield from native_records(child, location + '/' + str(key).replace('~', '~0').replace('/', '~1'))
     elif isinstance(value, list):
         for index, child in enumerate(value):
@@ -90,18 +93,29 @@ def check_mips(texture, row, payload):
     return sha(encoded)
 
 
-def stage(work, selection_path):
+def stage(work, selection_path, receipt=RECEIPT):
     generator_sha256 = sha(Path(__file__).read_bytes())
     source = OfficialSource()
     assert work.parent == ROOT / 'output/validation'
     assert Path(json.loads((work / '.zjcs-validation.json').read_bytes())['repository']).resolve() == ROOT
-    assert not (ROOT / RECEIPT).exists()
+    assert receipt.startswith('assets/reference/current-') and receipt.endswith('-source-manifest.json')
+    assert not (ROOT / receipt).exists()
     os.utime(work, None)
     selected_raw = selection_path.read_bytes()
     selected = json.loads(selected_raw)
     assert selected['manifest'] == source.version
     dirty = set(subprocess.check_output(['git', 'diff', 'HEAD', '--name-only', '-z'], cwd=ROOT).decode().split('\0'))
     inputs = {}
+    pending_basis = None
+    if receipt != RECEIPT:
+        assert RECEIPT not in dirty
+        parent_raw = (ROOT / RECEIPT).read_bytes()
+        parent = json.loads(parent_raw)
+        assert {r['path'] for r in selected['remaining']} == {r['path'] for r in parent['pending']}
+        head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT).decode().strip()
+        committed = subprocess.check_output(['git', 'show', head + ':' + RECEIPT], cwd=ROOT)
+        assert sha(committed) == sha(parent_raw)
+        pending_basis = dict(path=RECEIPT, sha256=sha(parent_raw), commit=head)
 
     def read(path):
         assert path not in dirty, ('Concurrent texture input', path)
@@ -115,28 +129,44 @@ def stage(work, selection_path):
     converted = cache / 'all-assets/windows-textures'
     conversion_path = (converted / 'source-manifest.json').relative_to(ROOT).as_posix()
     union, inventory, conversion = [json.loads(read(path)) for path in (union_path, inventory_path, conversion_path)]
+    shared = json.loads(read('assets/reference/shared-textures-source-manifest.json'))
     assert union['manifest'] == inventory['manifest'] == conversion['manifest'] == source.version
     assert union['apk_sha256'] == source.apk_sha256 and conversion['completed']
     assert inventory['input_manifest_sha256'] == inputs[union_path]
     assert conversion['inventory_sha256'] == inputs[inventory_path]
     bank = {}
+    source_inputs = {row['output']: row for row in union['inputs']}
     for row in conversion['textures']:
         native = row['source']
         if native['input'].startswith('inputs/DefaultPackage/'):
             key = Path(native['input']).name, str(native['path_id'])
             assert key not in bank
             bank[key] = row
+        elif (source_inputs[native['input']]['format'] == 'builtin'
+                and native['cab'].lower() == 'globalgamemanagers.assets'):
+            key = source_inputs[native['input']]['source']['apk_entry'], str(native['path_id'])
+            assert key not in bank
+            bank[key] = row
     targets = []
     for row in selected['remaining']:
         path = row['path']
-        if path.endswith('.asset') and b'\nTexture2D:' in (ROOT / path).open('rb').read(600):
+        if path.endswith('.asset') and (ROOT / path).exists() and b'\nTexture2D:' in (ROOT / path).open('rb').read(600):
             targets.append(row)
     targets.sort(key=lambda r: (not any(h['manifest'] == '884_156692' for h in r['historical']), r['path']))
     history, bundles, verified, outputs, pending = {}, {}, {}, [], []
     with CurrentNativeApk(cache, source.version) as apk:
 
-        def original(origin):
+        def original(origin, current):
             bundle = origin['bundle']
+            if bundle.startswith('assets/bin/Data/'):
+                record = source_inputs[current['source']['input']]
+                assert record['format'] == 'builtin' and record['source']['apk_entry'] == bundle
+                assert sha(apk.archive.read(bundle)) == record['raw_sha256']
+                prepared = read((cache / record['output']).relative_to(ROOT).as_posix())
+                assert sha(prepared) == record['decoded_sha256']
+                apk.load_builtin(bundle)
+                return next(o for o in apk.env.objects if o.assets_file.name.lower() == current['source']['cab'].lower()
+                    and str(o.path_id) == str(origin['path_id']))
             if bundle not in bundles:
                 bundles[bundle] = {str(o.path_id): o for o in apk.objects(bundle)}
             return bundles[bundle][str(origin['path_id'])]
@@ -156,6 +186,17 @@ def stage(work, selection_path):
                 pending.append(dict(path=path, reason='Derived font atlas belongs to its existing font closure'))
                 continue
             guid = re.search(rb'(?m)^guid: ([a-f0-9]{32})', meta)[1].decode()
+            previous_pixels_sha256 = sha(pixel_buffer(before))
+            aliases = {Path(path).name}
+            alias_evidence = []
+            for index, pair in enumerate(shared['textures']):
+                canonical, duplicate = pair['canonical'], pair['source']
+                if canonical['path'] != path:
+                    continue
+                assert canonical['sha256'] == duplicate['sha256'] == sha(before)
+                assert canonical['guid'] == guid and canonical['meta_sha256'] == sha(meta)
+                aliases.add(Path(duplicate['path']).name)
+                alias_evidence.append('/textures/' + str(index))
             candidates = []
             for old in target['historical']:
                 receipt_path = old['receipt']
@@ -170,7 +211,22 @@ def stage(work, selection_path):
                 if not installed:
                     continue
                 matches = [r for r in native if r['record'].get('guid') == guid]
-                matches = matches or [r for r in native if any(Path(p).name == Path(path).name for p in r['paths'])]
+                matches = matches or [r for r in native if any(Path(p).name in aliases for p in r['paths'])]
+                # Some early atlas receipts identify the decoded full pixel
+                # buffer rather than recording a converted output filename.
+                # The same receipt must still authenticate this installed file.
+                matches = matches or [r for r in native if r['record'].get('rgba_sha256', r['record'].get('pixel_sha256')) == previous_pixels_sha256]
+                if not matches and receipt_path == 'assets/reference/battle-rules/summon-models-source-manifest.json':
+                    # The summon exporter names auxiliary material textures
+                    # using the native name and original object SHA256 prefix.
+                    # This projection is specific to that recorded exporter;
+                    # do not interpret arbitrary texture filenames this way.
+                    read('scripts/prepare_battle_summon_models.py')
+                    for index, origin in enumerate(document['inputs']):
+                        digest = origin['object_sha256']
+                        if Path(path).name == name + '-' + digest[:12] + '.asset':
+                            matches.append(dict(record=dict(source=origin), pointer='/inputs/' + str(index),
+                                paths=[path], sha256=digest))
                 for row in matches:
                     candidates.append(dict(row, receipt=receipt_path, installed_output_pointers=[r[3] for r in installed]))
             unique = {(r['record']['source']['bundle'], str(r['record']['source']['path_id'])): r for r in candidates}
@@ -180,7 +236,7 @@ def stage(work, selection_path):
             key, candidate = next(iter(unique.items()))
             try:
                 current = bank[key]
-                obj = original(candidate['record']['source'])
+                obj = original(candidate['record']['source'], current)
                 assert obj.type.name == 'Texture2D'
                 assert obj.assets_file.name.lower() == current['source']['cab'].lower()
                 assert sha(obj.get_raw_data()) == current['source']['object_sha256']
@@ -216,6 +272,8 @@ def stage(work, selection_path):
                     historical_receipt=candidate['receipt'], historical_object_pointer=candidate['pointer'],
                     historical_installed_output_pointers=candidate['installed_output_pointers'],
                     historical_object_sha256=candidate['sha256'], native_name=native_name, installed_loading_alias=name,
+                    previous_pixels_sha256=previous_pixels_sha256,
+                    historical_shared_texture_pointers=alias_evidence,
                     encoded_sha256=verified[key], pixels_sha256=current['pixels_sha256'], mips=current['mips'],
                     cached_output=dict(path=cache_name, sha256=output['sha256']), format_change=False,
                     local_file_id=int(roots[0][1]), native_format=current['native_format'], mip_layout=mip_layout(payload)))
@@ -232,9 +290,11 @@ def stage(work, selection_path):
         assert sha((ROOT / path).read_bytes()) == digest, path
     assert sha(Path(__file__).read_bytes()) == generator_sha256, 'Texture generator changed during staging'
     result = dict(format=1, manifest=source.version, apk_sha256=source.apk_sha256, inputs=inputs,
+        receipt=receipt,
+        historical=dict(pending_receipt=pending_basis),
         selection_sha256=sha(selected_raw), outputs=outputs, pending=pending,
         generator=dict(path=Path(__file__).relative_to(ROOT).as_posix(), sha256=generator_sha256),
-        operation='Replace only installed historical native Texture2D files. Require an authenticated historical output and unique recorded bundle/Path ID; keep that exact current bundle/object and verify its complete native bytes, encoded mip blocks and complete cached Windows mip/pixel payload. Generated atlas packing-name changes retain the existing loading alias while recording the actual current official name. Preserve installed local IDs, GUID/importer bytes, known zero editor defaults and serialization layout/texture format. Reuse existing current conversions only; no unused conversion or same-format runtime validation. Derived font atlases and unresolved/changed formats remain pending.')
+        operation='Replace only installed historical native Texture2D files. Require an authenticated historical output and a unique recorded bundle/Path ID, identified by GUID, recorded output filename or complete historical decoded pixel SHA256; keep that exact current bundle/object and verify its complete native bytes, encoded mip blocks and complete cached Windows mip/pixel payload. Generated atlas packing-name changes retain the existing loading alias while recording the actual current official name. Preserve installed local IDs, GUID/importer bytes, known zero editor defaults and serialization layout/texture format. Reuse existing current conversions only; no unused conversion or same-format runtime validation. Derived font atlases and unresolved/changed formats remain pending.')
     (work / 'remaining-native-texture-plan.json').write_bytes(encode(result))
     print('Current native textures:', len(outputs), 'pending:', len(pending), flush=True)
 
@@ -246,7 +306,9 @@ def install(work):
     source = OfficialSource()
     assert proof['manifest'] == source.version and proof['apk_sha256'] == source.apk_sha256
     assert proof['generator']['sha256'] == sha(Path(__file__).read_bytes())
-    assert not (ROOT / RECEIPT).exists() and proof['outputs']
+    receipt = proof['receipt']
+    assert receipt.startswith('assets/reference/current-') and receipt.endswith('-source-manifest.json')
+    assert not (ROOT / receipt).exists() and proof['outputs']
     dirty = set(subprocess.check_output(['git', 'diff', 'HEAD', '--name-only', '-z'], cwd=ROOT).decode().split('\0'))
     for path, digest in proof['inputs'].items():
         assert path not in dirty and sha((ROOT / path).read_bytes()) == digest, path
@@ -256,9 +318,25 @@ def install(work):
         assert sha((ROOT / path).read_bytes()) == row['previous_sha256']
         assert sha((ROOT / (path + '.meta')).read_bytes()) == row['meta_sha256']
         assert sha((work / 'staged' / path).read_bytes()) == row['sha256']
+    basis = proof['historical']['pending_receipt']
+    parent = None
+    if basis is not None:
+        assert basis['path'] == RECEIPT and RECEIPT not in dirty
+        assert sha((ROOT / RECEIPT).read_bytes()) == basis['sha256']
+        parent = json.loads((ROOT / RECEIPT).read_bytes())
+        assert {r['path'] for r in parent['pending']} == {r['path'] for r in proof['outputs'] + proof['pending']}
     for row in proof['outputs']:
         (ROOT / row['path']).write_bytes((work / 'staged' / row['path']).read_bytes())
-    (ROOT / RECEIPT).write_bytes(encode(proof))
+    receipt_raw = encode(proof)
+    (ROOT / receipt).write_bytes(receipt_raw)
+    if parent is not None:
+        replaced = {r['path'] for r in proof['outputs']}
+        parent.setdefault('historical_updated_texture_inputs', {}).update({
+            path: parent['inputs'].pop(path) for path in sorted(replaced) if path in parent['inputs']})
+        parent['pending'] = proof['pending']
+        parent['inputs'][receipt] = sha(receipt_raw)
+        parent['additional_texture_source'] = dict(path=receipt, sha256=sha(receipt_raw))
+        (ROOT / RECEIPT).write_bytes(encode(parent))
     print('Installed current native textures:', len(proof['outputs']), flush=True)
 
 
@@ -267,8 +345,9 @@ if __name__ == '__main__':
     parser.add_argument('--work', required=True, type=Path)
     parser.add_argument('--selection', type=Path)
     parser.add_argument('--install', action='store_true')
+    parser.add_argument('--receipt', default=RECEIPT)
     args = parser.parse_args()
     if args.install:
         install(args.work.resolve())
     else:
-        stage(args.work.resolve(), args.selection.resolve())
+        stage(args.work.resolve(), args.selection.resolve(), args.receipt)
