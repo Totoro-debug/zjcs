@@ -20,7 +20,7 @@ namespace Zjcs.Offline.Progression
                 hash = BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(json))).Replace("-", "").ToLowerInvariant();
             if (hash != expectedSha256) throw new FormatException("Battle pet rule source hash differs.");
             var payload = Object(OfficialEquipmentJson.Parse(json), "battle pet rules");
-            if (Text(payload, "manifest") != "854_156383") throw new FormatException("Battle pet rules are not pinned.");
+            if (Text(payload, "manifest") != "911_156995") throw new FormatException("Battle pet rules are not pinned.");
             var merged = new Dictionary<string, List<Dictionary<string, object>>>(tables, StringComparer.Ordinal);
             var supplied = Object(payload, "tables");
             foreach (string name in new[] { "pet", "pet_evolution", "pet_ability_prop",
