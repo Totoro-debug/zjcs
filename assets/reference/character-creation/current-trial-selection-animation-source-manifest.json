@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/Common/Other/SelAnimGo_Loop.anim": "89d637ef373349ea44fdd4c676f79c83906e5ff330e0fe842829df5a833b23af",
+    ".tools/source-packages/current/native-conversion/native-export-source-manifest.json": "088c5b1f776f1a588b80aa3faf9f1eddf0122b42225ceaac623876d213149dd9",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "unity/Library/PackageCache/com.unity.ugui@1.0.0/Runtime/UI/Core/Image.cs": "351dd72516d240f5722c55f72f8e95a0a92cf71e83358bbc922eee47bdb78502",
+    "unity/Library/PackageCache/com.unity.ugui@1.0.0/Runtime/UI/Core/Image.cs.meta": "5d5268c445723f854020175a8fdfe91d4ca7fbc62f360438d4224a3ecca32066",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499"
+  },
+  "native_clip": {
+    "source": {
+      "bundle": "defaultpackage_share_7f614c936be2397ff76a47ef9214ef0d.bundle",
+      "bundle_hash": "b26a1caf33c2e92cdb82ef54ef4e523b",
+      "path_id": "6454616307450028461",
+      "origin": "apk_zip",
+      "manifest": "911_156995",
+      "apk_manifest": "895_156822",
+      "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+      "apk_entry": "assets/yoo/DefaultPackage/b26a1caf33c2e92cdb82ef54ef4e523b.bundle",
+      "raw_size": 955,
+      "raw_sha256": "46be48cf3a660aaaa7dc17954ba5c03aa41b8db7d09d68bffa8ee952969bbffb"
+    },
+    "sha256": "048491049f90ca8b7cdc8aa59372edc60fc0d301ddf534f416f38ed0ef0bb7c5"
+  },
+  "native_scripts": [
+    {
+      "source": {
+        "bundle": "defaultpackage_share_7f614c936be2397ff76a47ef9214ef0d.bundle",
+        "bundle_hash": "b26a1caf33c2e92cdb82ef54ef4e523b",
+        "path_id": "350208831926335389",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/b26a1caf33c2e92cdb82ef54ef4e523b.bundle",
+        "raw_size": 955,
+        "raw_sha256": "46be48cf3a660aaaa7dc17954ba5c03aa41b8db7d09d68bffa8ee952969bbffb"
+      },
+      "sha256": "99675d4fbd7698ff1cc99aa93d8e632769d16ae1a79243473d964cf438e02705"
+    },
+    {
+      "source": {
+        "bundle": "defaultpackage_share_7f614c936be2397ff76a47ef9214ef0d.bundle",
+        "bundle_hash": "b26a1caf33c2e92cdb82ef54ef4e523b",
+        "path_id": "350208831926335389",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/b26a1caf33c2e92cdb82ef54ef4e523b.bundle",
+        "raw_size": 955,
+        "raw_sha256": "46be48cf3a660aaaa7dc17954ba5c03aa41b8db7d09d68bffa8ee952969bbffb"
+      },
+      "sha256": "99675d4fbd7698ff1cc99aa93d8e632769d16ae1a79243473d964cf438e02705"
+    }
+  ],
+  "generator": {
+    "path": "scripts/refresh_current_trial_selection_animation.py",
+    "sha256": "c462428e639abb8cc972dcb87a124a331ec427640c7dde2d2f918e31e1df1036"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Resources/CharacterCreation/Trial/SelAnimGo_Loop.anim",
+      "previous_sha256": "63b76a4260584c2b138d0001152771d66cd2702523a248320c967936ec995c24",
+      "sha256": "d4b29a2d67fbec472bdc8b61c444d97d5445b68a45d08be8be762bcafe062b91",
+      "meta_sha256": "713508658dad4d3216b5ed3e81a28a3c21c2abdd76d86cdccec05a5fb2fc21c2"
+    }
+  ],
+  "operation": "Replace only the existing selection animation with the authenticated current complete clip, mapping its two verified UnityEngine.UI.Image script references to the installed package type. Preserve object ID, native curve targets, keys, flags, sample rate, events, field/type layout and local resource GUID. Current curve weights replace the old zero values. Same format requires no runtime validation; no unused conversion."
+}

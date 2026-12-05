@@ -25,7 +25,7 @@
 首段家园对白的薇兰立绘与表情使用固定来源的完整原生预制体和 Sprite 代理，沿用共用剧情肖像、区域选择及资源加载服务；见[首段立绘来源](../../assets/reference/character-creation/initial-story-portrait-source-manifest.json)。
 
 创角界面、试穿品质底框与遮罩、外观分组及细节选项图标从项目固定来源迁移，保留官方 Sprite 的完整矩形、网格、UV、完整图集和贴图采样设置。创角、外观编辑、确认框及试穿控件布局按固定来源恢复，保留安全区、网格及变换参数；动画与音频沿各自来源凭据继续迁移。
-试穿界面的既有 12 个物品预制体、17 个 Sprite 和 4 个纹理已按[当前试炼图像来源](../../unity/Assets/Official/CharacterCreation/TrialUI/native-sprites-source-manifest.json)绑定到 `911_156995`，并复核品质底框、原生路径和预制体引用；布局与动画继续沿各自来源。
+试穿界面的既有图像按[当前图像来源](../../unity/Assets/Official/CharacterCreation/TrialUI/native-sprites-source-manifest.json)维护资源和引用绑定；已有选中循环片段按[当前动画来源](../../assets/reference/character-creation/current-trial-selection-animation-source-manifest.json)更新原生曲线数据，保持动画格式与资源身份。上层布局及其他动画分别维护来源。
 
 职业展示、头像与战斗的外观配置及皮肤、染色数据统一使用固定来源，保留原始预设、数据顺序和客户端解析规则；见[外观配置](../../assets/reference/profession-ui/appearance-config-source-manifest.json)及[数据表来源](../../assets/reference/profession-ui/appearance-tables-source-manifest.json)。
 
