@@ -63,7 +63,16 @@ class PlayerBinding(IslandRootBinding):
         self.managed_types[name]=dict(target=dict(**{'class':name},ns='Zjcs.Official.EntityRadar',asm='Zjcs.Official.EntityRadar'),source=path)
         for p in (path,official/folder/'Zjcs.Official.EntityRadar.asmdef',ROOT/'scripts/prepare_current_entity_radar_view.py'):
             self.inputs[p.relative_to(ROOT).as_posix()]=sha(p.read_bytes())
+        from prepare_current_map_character_waiting import convert as waiting
+        folder='MapCharacterWaiting';name='ECMapCharacterActionWaitingIconView'
+        original=self.recovery.apk.source.prepared_path/'official-code/client-source'/(name+'.cs');path=official/folder/(name+'.cs')
+        self.inputs.update(self.recovery.apk.source.verify_code_files([original]))
+        if waiting(name,original.read_text('utf-8-sig'))!=path.read_text('utf8'):raise ValueError('Current complete waiting-icon view differs')
+        self.managed_types[name]=dict(target=dict(**{'class':name},ns='Zjcs.Official.'+folder,asm='Zjcs.Official.'+folder),source=path)
+        for p in (path,official/folder/('Zjcs.Official.'+folder+'.asmdef'),ROOT/'scripts/prepare_current_map_character_waiting.py'):
+            self.inputs[p.relative_to(ROOT).as_posix()]=sha(p.read_bytes())
         scripts = {
+            'MapCharacterActionWaitingIconSprite': 'MapCharacterWaiting',
             'MapCharacterExtendSupporterForSlideArrow': 'MapCharacterExtenders',
             'PlayerBubbleController': 'PlayerBubbles',
             'PlayerBubbleHandlerBehaviour': 'PlayerBubbles',
