@@ -1,0 +1,2451 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "assets/reference/battle-hud/current-images-source-manifest.json": "91f34ecbdbd3b51fa13e9b0573ecffa817525ac000217da259b6c9c3459973ae",
+    "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ItemPiece2.asset.meta": "a5c6917207f9c9e50c7788258d751cecc1afe5db7b694cc5f9575ea47918fdf1",
+    "unity/Assets/Official/Combat/HUD/Images/sactx-0-2048x1024-ASTC 6x6-Common2_Atlas-ff2f2c50-d64e7abbd8.texture2d.asset": "8b78be1858b8133fc3c2b04778ac652757edf61ed712638ea517c5956275f070",
+    "unity/Assets/Official/Combat/HUD/Images/sactx-0-2048x1024-ASTC 6x6-Common2_Atlas-ff2f2c50-d64e7abbd8.texture2d.asset.meta": "5391d4bc014a3c91f488eb968449c95d2be4e06ff8c026eca96b6a8e7ac911e4",
+    "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ItemBattleData.asset.meta": "50d400c00b9bf54b6fd0f023b9e711abd075f564cdd87ee7245b5287c565c920",
+    "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgShare.asset.meta": "a84f75a88bc5c384bc7919604039bfca73fbf46e995820e7acd76388b16e1de5",
+    "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgLine_Career.asset.meta": "d7d1989d424e06cc638b7d294ac863d98f4ccd3f92411c2704d62fc3de97a63e",
+    "unity/Assets/Official/Combat/HUD/Images/sactx-0-2048x2048-ASTC 6x6-Common_Atlas-a05f9d6f-78ac756e57.texture2d.asset": "1406cefa788b98f9adaba935485d067084b718be62d3b527fb26487e9fafde1a",
+    "unity/Assets/Official/Combat/HUD/Images/sactx-0-2048x2048-ASTC 6x6-Common_Atlas-a05f9d6f-78ac756e57.texture2d.asset.meta": "1abd839d11772b1cacafc13785aa4f830520bdf6c74cce5a39c969db4d4d199c",
+    "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgItemTipBg.asset.meta": "0e2029967ab8cc022036ae2878f6103821892ab8718be34635a41d9cd172ea24",
+    "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgItemIcon_NumBg.asset.meta": "ab2dc6b9264982a97786fd5f4a9337166a49af526b61b950ca52584be1ad21f4",
+    "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgGameEndPanelBase_Report.asset.meta": "56622bf91ba0cb375bb98073925ca12fe5c02923cfb14f018a14f942218c5b74",
+    "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgGameEndPanelBase_Like.asset.meta": "836f14d772b986aac7a79885c462c5c2e5d2ad5c760a854accc6a0bb0bfb8556",
+    "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgFunction_Bg2_0.asset.meta": "b32908dfe79be12ccd5cedeff74818c8f0bfc3c4e2050c710a10ac201b4ab639",
+    "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgBg_Star1.asset.meta": "4859925782166b5f1b2412f976635a63c0e575732b57e2188ffbece8aead5b28",
+    "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgBg_CountText_0.asset.meta": "d163a290dc5ac035dfeb05c2a15a5216a2db389e734a080778ea1e34ebfba438",
+    "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgBg_CountTextadd.asset.meta": "836544ea7986c839b721aee10c15c5147731638b0c0e5b13b06c4f9bc4f95955",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/official_source.py": "4a717ec4d7a868ed9525f078f70dec1b7bdee700f1fd43361cf6d8347b419e53",
+    "scripts/official_apk.py": "4525f07b1ff359fc52d7c33005833985e4210877bb41219ef03314fcf39571fb",
+    "scripts/official_manifest.py": "1aae5bd86af587511466e17308719c2e6b356be4117942809c7e6ba89e2d7399",
+    "scripts/prepare_unity_profession_skill_icons.py": "f21317e891f05525fd42b4749a001504ac8acc9a09f09c6f4e52cf2c66cb0b13",
+    "scripts/prepare_unity_profession_reward_sprites.py": "a8acb5dced661effb281da83c8318af5aa5a944f2f32c2df616b8b84ed857f5a",
+    "scripts/prepare_unity_map12_team_panel_sprites.py": "647d547e5c4c5ae1559697fe0ccb2658d28527b9b42e8a25eaee3fa36e7bd770",
+    "scripts/refresh_current_existing_sprites.py": "f8b98261b5c197a71d569a53207857e4bd3b18eba16ce66d8da22deb532e2e0c",
+    "scripts/refresh_current_weapon_meshes.py": "9a5ba7eaf235aac80ac0bd35623fe18bcc287ee803880e5d209837372ec300be",
+    "scripts/replace_current_native_images.py": "3f77957512f3c36febdb47f5d6e9eb666f7ce36624b3438ae87d92c6278cbafc",
+    "scripts/prepare_current_dungeon_common_sprites.py": "95c4ebfc1a4d599b00b9a28db510626450cffb39bd3a81aa639128e7ba966945",
+    "scripts/home_native_output_retirement.py": "634ba6721c8b09bafd5c709126f23f6799449c2f39aee1211fe914dd5852ca5b"
+  },
+  "tools": {
+    "scripts/record_current_dungeon_common_sprite_validation.py": "0e5ac603c031b8c6e82da9a9b0131a35e6dbc5206948e8d222f2f7874370d987"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ItemPiece2.asset",
+      "previous_sha256": "c405d4a20dbe489a33e5cc57619a0e860dd556d51a6cf7261c78b74d5779ad02",
+      "sha256": "36ee0ad97c62fe50656e8cd8cbb5745bda6ac42b3f674c326dfe2ae354135be5",
+      "meta_sha256": "a5c6917207f9c9e50c7788258d751cecc1afe5db7b694cc5f9575ea47918fdf1"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ItemBattleData.asset",
+      "previous_sha256": "27d15078bb1205cf9d656d3f824ee1720fa9e847d7f506c1a25826c8131b496d",
+      "sha256": "11bd1784f5fb9aada569b895dfc866bfd1186578e73c62b4937bed21a9bebde0",
+      "meta_sha256": "50d400c00b9bf54b6fd0f023b9e711abd075f564cdd87ee7245b5287c565c920"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgShare.asset",
+      "previous_sha256": "22d601d49b3781e87c2fd8f7c91ae2f19f338dc8ec6d0b645619c414615c50ec",
+      "sha256": "7adf2f36dae65f203591b783d858cf1f6d14ecdfd6578a367e48aee95683a68d",
+      "meta_sha256": "a84f75a88bc5c384bc7919604039bfca73fbf46e995820e7acd76388b16e1de5"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgLine_Career.asset",
+      "previous_sha256": "1cd437bcbcd32ceb2385369638f50d7c8b00d7b6537f7cb3c64fc0396fc64277",
+      "sha256": "7fbb93dc705cb123b947b5fcb50866a9de90e424b27e2633f02d63e181d6c0b1",
+      "meta_sha256": "d7d1989d424e06cc638b7d294ac863d98f4ccd3f92411c2704d62fc3de97a63e"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgItemTipBg.asset",
+      "previous_sha256": "d65202f48a12f6ab524931bb823db5d41b9953ae09e107bfaf1024cff67e6773",
+      "sha256": "30d40533570388614f18d5c25812cca580d6a15a2542028129d14a7a42aff0b4",
+      "meta_sha256": "0e2029967ab8cc022036ae2878f6103821892ab8718be34635a41d9cd172ea24"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgItemIcon_NumBg.asset",
+      "previous_sha256": "fd03ccbcdff07bdbb6838a9934123be2901eb72378bffef42a0ba9b3de9d1ab2",
+      "sha256": "d549fe8c96409140f4a415ad77ba974f29b3ed2c961d814c976272c1564fbefb",
+      "meta_sha256": "ab2dc6b9264982a97786fd5f4a9337166a49af526b61b950ca52584be1ad21f4"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgGameEndPanelBase_Report.asset",
+      "previous_sha256": "d051d9dc849380e2034315d8be98f4c2596bfc468a57a09ae6aa2dff2fd20282",
+      "sha256": "9c08cf5afc93b703309a2649a5e6ceb19373d870fc4b7d3eb262e1882742beb9",
+      "meta_sha256": "56622bf91ba0cb375bb98073925ca12fe5c02923cfb14f018a14f942218c5b74"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgGameEndPanelBase_Like.asset",
+      "previous_sha256": "613c4241999f7b026a1d2ff506c7fcff9cb4dd255d217a6086dfedf38501fad8",
+      "sha256": "0673c43a40014a44f65a5cd2eaf5b655968dc68834a40f217703485f9f11e2e4",
+      "meta_sha256": "836f14d772b986aac7a79885c462c5c2e5d2ad5c760a854accc6a0bb0bfb8556"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgFunction_Bg2_0.asset",
+      "previous_sha256": "2f8ee0c580a1bc86aa2a0b676f91ad5e23baf75a34e0a005588397e5b16747dc",
+      "sha256": "3ee9922d682b28544f699b741df894cf0710d751422cdbcc076c42b6e90fb05f",
+      "meta_sha256": "b32908dfe79be12ccd5cedeff74818c8f0bfc3c4e2050c710a10ac201b4ab639"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgBg_Star1.asset",
+      "previous_sha256": "af08a1708068a3b7e7e1bbcdb025a9547113c2ab22782a71de87332e84ede1bd",
+      "sha256": "5deeea664b20d0bfdffd832528d1e747a05636683ae83e623163eb6b8e634bfd",
+      "meta_sha256": "4859925782166b5f1b2412f976635a63c0e575732b57e2188ffbece8aead5b28"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgBg_CountText_0.asset",
+      "previous_sha256": "1233f7ce0167fdd7f8da08dc801cbee3475f0dd0c4e7c47b169c5aa2e3e436c8",
+      "sha256": "d216e7ab0dff8c8cbbd6fc5683bf85d5f6396a017b67358e38ac41961d689bdf",
+      "meta_sha256": "d163a290dc5ac035dfeb05c2a15a5216a2db389e734a080778ea1e34ebfba438"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgBg_CountTextadd.asset",
+      "previous_sha256": "dd7fe2dc812f097ed5c4fc95d631e47d91c31f79da02f8fb96e34499ecd91fe3",
+      "sha256": "dca1f4774cc9090f497059434fdea86016da8257b54604b9594bc64e23ae19f0",
+      "meta_sha256": "836544ea7986c839b721aee10c15c5147731638b0c0e5b13b06c4f9bc4f95955"
+    }
+  ],
+  "sprites": [
+    {
+      "path": "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ItemPiece2.asset",
+      "previous_sha256": "c405d4a20dbe489a33e5cc57619a0e860dd556d51a6cf7261c78b74d5779ad02",
+      "sha256": "36ee0ad97c62fe50656e8cd8cbb5745bda6ac42b3f674c326dfe2ae354135be5",
+      "meta_sha256": "a5c6917207f9c9e50c7788258d751cecc1afe5db7b694cc5f9575ea47918fdf1",
+      "guid": "78ad0401c800e0c42b3a7953749abe1f",
+      "local_file_id": 21300000,
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:1747420131029203034",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "1747420131029203034",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "066dfe2c43897f53ef67eba391d6ed7b496408c74e8612ec000b30b65eff16a5",
+      "sprite_layout_changed": false,
+      "validation_required": true,
+      "historical": {
+        "git_commit": "f99969b892aaea635a19dd94a4f03c2852ddc556",
+        "previous_sha256": "c405d4a20dbe489a33e5cc57619a0e860dd556d51a6cf7261c78b74d5779ad02",
+        "previous_texture": {
+          "fileID": 2800000,
+          "guid": "47abd5f9db704394aa3d470ad8631c5f",
+          "type": "3"
+        }
+      },
+      "operation": "Keep the installed Sprite path, GUID and object ID; project every current native field and atlas UV through the shared converter. Replace the old PNG dependency with already-installed current native atlases; validate the changed dependency container before installation.",
+      "texture": "CAB-b162472e6e43e3e3d8cef5582d2f004d:7156034100685763919",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_common.bundle",
+          "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+          "path_id": "-7279391711368186545",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 1332283,
+          "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+        },
+        "object_sha256": "b9119cdf18e7daf5fae13f2484dac21fea332f706111652201061e2975ecaebb",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": 7156034100685763919
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 1532.0,
+            "y": 799.0,
+            "width": 25.0,
+            "height": 25.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 1532.0,
+            "y": 799.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 1544.5,
+            "z": 100.0,
+            "w": 811.5
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 67,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ItemPiece2",
+        "path": "Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ItemPiece2.asset",
+        "guid": "78ad0401c800e0c42b3a7953749abe1f",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 25.0,
+          "height": 25.0
+        },
+        "pivot": {
+          "x": 12.5,
+          "y": 12.5
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": -0.125,
+            "y": 0.125
+          },
+          {
+            "x": 0.125,
+            "y": 0.125
+          },
+          {
+            "x": -0.125,
+            "y": -0.125
+          },
+          {
+            "x": 0.125,
+            "y": -0.125
+          }
+        ],
+        "triangles": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uv": [
+          {
+            "x": 0.748046875,
+            "y": 0.8046875
+          },
+          {
+            "x": 0.76025390625,
+            "y": 0.8046875
+          },
+          {
+            "x": 0.748046875,
+            "y": 0.7802734375
+          },
+          {
+            "x": 0.76025390625,
+            "y": 0.7802734375
+          }
+        ],
+        "physics_shapes": []
+      },
+      "original_asset": {
+        "address": "Assets/Image/UI/Common/ItemPiece2",
+        "path": "Assets/Image/UI/Common/Common2_Atlas/ItemPiece2.png",
+        "guid": "f6e2a7e40ef71334a9f3e6209d83d5ac",
+        "tags": [],
+        "bundle": "defaultpackage_assets_image_ui_common.bundle"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ItemBattleData.asset",
+      "previous_sha256": "27d15078bb1205cf9d656d3f824ee1720fa9e847d7f506c1a25826c8131b496d",
+      "sha256": "11bd1784f5fb9aada569b895dfc866bfd1186578e73c62b4937bed21a9bebde0",
+      "meta_sha256": "50d400c00b9bf54b6fd0f023b9e711abd075f564cdd87ee7245b5287c565c920",
+      "guid": "e7aedf6c409c7544cab4807ada5b8125",
+      "local_file_id": 21300000,
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:1166974966270426086",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "1166974966270426086",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "e41c98ceab23e55e64a85ea35800d4e6f2b3be54d0a4e4a421d31c05f58ed413",
+      "sprite_layout_changed": false,
+      "validation_required": true,
+      "historical": {
+        "git_commit": "f99969b892aaea635a19dd94a4f03c2852ddc556",
+        "previous_sha256": "27d15078bb1205cf9d656d3f824ee1720fa9e847d7f506c1a25826c8131b496d",
+        "previous_texture": {
+          "fileID": 2800000,
+          "guid": "47abd5f9db704394aa3d470ad8631c5f",
+          "type": "3"
+        }
+      },
+      "operation": "Keep the installed Sprite path, GUID and object ID; project every current native field and atlas UV through the shared converter. Replace the old PNG dependency with already-installed current native atlases; validate the changed dependency container before installation.",
+      "texture": "CAB-b162472e6e43e3e3d8cef5582d2f004d:7156034100685763919",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_common.bundle",
+          "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+          "path_id": "-7279391711368186545",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 1332283,
+          "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+        },
+        "object_sha256": "b9119cdf18e7daf5fae13f2484dac21fea332f706111652201061e2975ecaebb",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": 7156034100685763919
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 1110.0,
+            "y": 857.0,
+            "width": 35.0,
+            "height": 38.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 1110.0,
+            "y": 857.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 1127.5,
+            "z": 100.0,
+            "w": 876.0
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 67,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ItemBattleData",
+        "path": "Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ItemBattleData.asset",
+        "guid": "e7aedf6c409c7544cab4807ada5b8125",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 35.0,
+          "height": 38.0
+        },
+        "pivot": {
+          "x": 17.5,
+          "y": 19.0
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": 0.125,
+            "y": 0.1899999976158142
+          },
+          {
+            "x": 0.17499999701976776,
+            "y": -0.1899999976158142
+          },
+          {
+            "x": 0.17499999701976776,
+            "y": 0.1599999964237213
+          },
+          {
+            "x": -0.11500000208616257,
+            "y": 0.1899999976158142
+          },
+          {
+            "x": -0.17499999701976776,
+            "y": 0.18000000715255737
+          },
+          {
+            "x": -0.17499999701976776,
+            "y": -0.1899999976158142
+          }
+        ],
+        "triangles": [
+          5,
+          4,
+          1,
+          3,
+          1,
+          4,
+          0,
+          1,
+          3,
+          2,
+          1,
+          0
+        ],
+        "uv": [
+          {
+            "x": 0.556640625,
+            "y": 0.8740234372671694
+          },
+          {
+            "x": 0.5590820311044808,
+            "y": 0.8369140627328306
+          },
+          {
+            "x": 0.5590820311044808,
+            "y": 0.871093749650754
+          },
+          {
+            "x": 0.5449218748981366,
+            "y": 0.8740234372671694
+          },
+          {
+            "x": 0.5419921876455192,
+            "y": 0.8730468756984919
+          },
+          {
+            "x": 0.5419921876455192,
+            "y": 0.8369140627328306
+          }
+        ],
+        "physics_shapes": []
+      },
+      "original_asset": {
+        "address": "Assets/Image/UI/Common/ItemBattleData",
+        "path": "Assets/Image/UI/Common/Common2_Atlas/ItemBattleData.png",
+        "guid": "3ee300e4cb0d92f4c82a20cd87966857",
+        "tags": [],
+        "bundle": "defaultpackage_assets_image_ui_common.bundle"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgShare.asset",
+      "previous_sha256": "22d601d49b3781e87c2fd8f7c91ae2f19f338dc8ec6d0b645619c414615c50ec",
+      "sha256": "7adf2f36dae65f203591b783d858cf1f6d14ecdfd6578a367e48aee95683a68d",
+      "meta_sha256": "a84f75a88bc5c384bc7919604039bfca73fbf46e995820e7acd76388b16e1de5",
+      "guid": "332b22e4a7303e243ba7dfec2ea87729",
+      "local_file_id": 21300000,
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:3981650082839341215",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "3981650082839341215",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "214ed3cb15ce32c0e84923f7c2fc60aad8f71afd543bd22e3b61956b5c901c3b",
+      "sprite_layout_changed": false,
+      "validation_required": true,
+      "historical": {
+        "git_commit": "f99969b892aaea635a19dd94a4f03c2852ddc556",
+        "previous_sha256": "22d601d49b3781e87c2fd8f7c91ae2f19f338dc8ec6d0b645619c414615c50ec",
+        "previous_texture": {
+          "fileID": 2800000,
+          "guid": "47abd5f9db704394aa3d470ad8631c5f",
+          "type": "3"
+        }
+      },
+      "operation": "Keep the installed Sprite path, GUID and object ID; project every current native field and atlas UV through the shared converter. Replace the old PNG dependency with already-installed current native atlases; validate the changed dependency container before installation.",
+      "texture": "CAB-b162472e6e43e3e3d8cef5582d2f004d:7156034100685763919",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_common.bundle",
+          "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+          "path_id": "-7279391711368186545",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 1332283,
+          "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+        },
+        "object_sha256": "b9119cdf18e7daf5fae13f2484dac21fea332f706111652201061e2975ecaebb",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": 7156034100685763919
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 1629.0,
+            "y": 592.0,
+            "width": 40.0,
+            "height": 42.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 1629.0,
+            "y": 592.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 1649.0,
+            "z": 100.0,
+            "w": 613.0
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 67,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgShare",
+        "path": "Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgShare.asset",
+        "guid": "332b22e4a7303e243ba7dfec2ea87729",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 40.0,
+          "height": 42.0
+        },
+        "pivot": {
+          "x": 20.0,
+          "y": 21.0
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": 0.18000000715255737,
+            "y": 0.20999999344348907
+          },
+          {
+            "x": 0.1599999964237213,
+            "y": -0.03999999910593033
+          },
+          {
+            "x": 0.20000000298023224,
+            "y": 0.09000000357627869
+          },
+          {
+            "x": 0.05000000074505806,
+            "y": -0.20999999344348907
+          },
+          {
+            "x": -0.15000000596046448,
+            "y": 0.20999999344348907
+          },
+          {
+            "x": -0.20000000298023224,
+            "y": 0.20000000298023224
+          },
+          {
+            "x": -0.20000000298023224,
+            "y": -0.10000000149011612
+          },
+          {
+            "x": 0.20000000298023224,
+            "y": -0.07000000029802322
+          },
+          {
+            "x": 0.1899999976158142,
+            "y": -0.20999999344348907
+          },
+          {
+            "x": 0.20000000298023224,
+            "y": -0.20000000298023224
+          }
+        ],
+        "triangles": [
+          3,
+          1,
+          8,
+          7,
+          8,
+          1,
+          9,
+          8,
+          7,
+          6,
+          5,
+          3,
+          4,
+          3,
+          5,
+          0,
+          3,
+          4,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uv": [
+          {
+            "x": 0.813964844099246,
+            "y": 0.6191406243597157
+          },
+          {
+            "x": 0.812988281075377,
+            "y": 0.5947265625873115
+          },
+          {
+            "x": 0.8149414063955192,
+            "y": 0.607421875349246
+          },
+          {
+            "x": 0.8076171875363798,
+            "y": 0.5781250006402843
+          },
+          {
+            "x": 0.7978515622089617,
+            "y": 0.6191406243597157
+          },
+          {
+            "x": 0.7954101561044808,
+            "y": 0.6181640627910383
+          },
+          {
+            "x": 0.7954101561044808,
+            "y": 0.5888671873544808
+          },
+          {
+            "x": 0.8149414063955192,
+            "y": 0.5917968749708962
+          },
+          {
+            "x": 0.8144531248835847,
+            "y": 0.5781250006402843
+          },
+          {
+            "x": 0.8149414063955192,
+            "y": 0.5791015622089617
+          }
+        ],
+        "physics_shapes": []
+      },
+      "original_asset": {
+        "address": "Assets/Image/UI/Common/ImgShare",
+        "path": "Assets/Image/UI/Common/Common2_Atlas/ImgShare.png",
+        "guid": "c88817479e6f16d4092966ad3d62affe",
+        "tags": [],
+        "bundle": "defaultpackage_assets_image_ui_common.bundle"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgLine_Career.asset",
+      "previous_sha256": "1cd437bcbcd32ceb2385369638f50d7c8b00d7b6537f7cb3c64fc0396fc64277",
+      "sha256": "7fbb93dc705cb123b947b5fcb50866a9de90e424b27e2633f02d63e181d6c0b1",
+      "meta_sha256": "d7d1989d424e06cc638b7d294ac863d98f4ccd3f92411c2704d62fc3de97a63e",
+      "guid": "7bdbc55b3a1708043824e343d2d613d4",
+      "local_file_id": 21300000,
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:-5265366547518763888",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "-5265366547518763888",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "e572a3b06e60d07daba930752470f162f5acd0dbcd13f5b3746454e35cef3cd0",
+      "sprite_layout_changed": false,
+      "validation_required": true,
+      "historical": {
+        "git_commit": "f99969b892aaea635a19dd94a4f03c2852ddc556",
+        "previous_sha256": "1cd437bcbcd32ceb2385369638f50d7c8b00d7b6537f7cb3c64fc0396fc64277",
+        "previous_texture": {
+          "fileID": 2800000,
+          "guid": "47abd5f9db704394aa3d470ad8631c5f",
+          "type": "3"
+        }
+      },
+      "operation": "Keep the installed Sprite path, GUID and object ID; project every current native field and atlas UV through the shared converter. Replace the old PNG dependency with already-installed current native atlases; validate the changed dependency container before installation.",
+      "texture": "CAB-b162472e6e43e3e3d8cef5582d2f004d:8373551068376853463",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_common.bundle",
+          "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+          "path_id": "7027170908951735255",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 1332283,
+          "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+        },
+        "object_sha256": "cfa51853f6c5aaa48b2f77865200d09b4baaa63806b1179881266654b18487eb",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": 8373551068376853463
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 1172.0,
+            "y": 0.0,
+            "width": 27.0,
+            "height": 15.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 1172.0,
+            "y": 0.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 1185.5,
+            "z": 100.0,
+            "w": 7.5
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 3,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgLine_Career",
+        "path": "Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgLine_Career.asset",
+        "guid": "7bdbc55b3a1708043824e343d2d613d4",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 27.0,
+          "height": 15.0
+        },
+        "pivot": {
+          "x": 13.5,
+          "y": 7.5
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 13.0,
+          "y": 7.0,
+          "z": 13.0,
+          "w": 7.0
+        },
+        "vertices": [
+          {
+            "x": -0.13500000536441803,
+            "y": 0.07500000298023224
+          },
+          {
+            "x": 0.13500000536441803,
+            "y": 0.07500000298023224
+          },
+          {
+            "x": -0.13500000536441803,
+            "y": -0.07500000298023224
+          },
+          {
+            "x": 0.13500000536441803,
+            "y": -0.07500000298023224
+          }
+        ],
+        "triangles": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uv": [
+          {
+            "x": 0.5722656247380655,
+            "y": 0.007324218895519152
+          },
+          {
+            "x": 0.5854492190119345,
+            "y": 0.007324218895519152
+          },
+          {
+            "x": 0.5722656247380655,
+            "y": -1.4551915228366852e-10
+          },
+          {
+            "x": 0.5854492190119345,
+            "y": -1.4551915228366852e-10
+          }
+        ],
+        "physics_shapes": []
+      },
+      "original_asset": {
+        "address": "Assets/Image/UI/Common/ImgLine_Career",
+        "path": "Assets/Image/UI/Common/Common_Atlas/ImgLine_Career.png",
+        "guid": "9d5d55cd6fc371443b55b81fda826165",
+        "tags": [],
+        "bundle": "defaultpackage_assets_image_ui_common.bundle"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgItemTipBg.asset",
+      "previous_sha256": "d65202f48a12f6ab524931bb823db5d41b9953ae09e107bfaf1024cff67e6773",
+      "sha256": "30d40533570388614f18d5c25812cca580d6a15a2542028129d14a7a42aff0b4",
+      "meta_sha256": "0e2029967ab8cc022036ae2878f6103821892ab8718be34635a41d9cd172ea24",
+      "guid": "6fba6568482755440a1941a5da0c11d0",
+      "local_file_id": 21300000,
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:9107272776411977980",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "9107272776411977980",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "9a987ddd4ff1cd33d388266b11d4ad90326d604cb2f0d59698aa510cee1bddad",
+      "sprite_layout_changed": false,
+      "validation_required": true,
+      "historical": {
+        "git_commit": "f99969b892aaea635a19dd94a4f03c2852ddc556",
+        "previous_sha256": "d65202f48a12f6ab524931bb823db5d41b9953ae09e107bfaf1024cff67e6773",
+        "previous_texture": {
+          "fileID": 2800000,
+          "guid": "47abd5f9db704394aa3d470ad8631c5f",
+          "type": "3"
+        }
+      },
+      "operation": "Keep the installed Sprite path, GUID and object ID; project every current native field and atlas UV through the shared converter. Replace the old PNG dependency with already-installed current native atlases; validate the changed dependency container before installation.",
+      "texture": "CAB-b162472e6e43e3e3d8cef5582d2f004d:8373551068376853463",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_common.bundle",
+          "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+          "path_id": "7027170908951735255",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 1332283,
+          "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+        },
+        "object_sha256": "cfa51853f6c5aaa48b2f77865200d09b4baaa63806b1179881266654b18487eb",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": 8373551068376853463
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 1006.0,
+            "y": 29.0,
+            "width": 16.0,
+            "height": 44.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 1006.0,
+            "y": 29.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 1014.0,
+            "z": 100.0,
+            "w": 51.0
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 3,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgItemTipBg",
+        "path": "Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgItemTipBg.asset",
+        "guid": "6fba6568482755440a1941a5da0c11d0",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 16.0,
+          "height": 44.0
+        },
+        "pivot": {
+          "x": 8.0,
+          "y": 22.0
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 7.0,
+          "y": 0.0,
+          "z": 7.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": -0.07999999821186066,
+            "y": 0.2199999988079071
+          },
+          {
+            "x": 0.07999999821186066,
+            "y": 0.2199999988079071
+          },
+          {
+            "x": -0.07999999821186066,
+            "y": -0.2199999988079071
+          },
+          {
+            "x": 0.07999999821186066,
+            "y": -0.2199999988079071
+          }
+        ],
+        "triangles": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uv": [
+          {
+            "x": 0.4912109375873115,
+            "y": 0.03564453119179234
+          },
+          {
+            "x": 0.4990234374126885,
+            "y": 0.03564453119179234
+          },
+          {
+            "x": 0.4912109375873115,
+            "y": 0.014160156308207661
+          },
+          {
+            "x": 0.4990234374126885,
+            "y": 0.014160156308207661
+          }
+        ],
+        "physics_shapes": []
+      },
+      "original_asset": {
+        "address": "Assets/Image/UI/Common/ImgItemTipBg",
+        "path": "Assets/Image/UI/Common/Common_Atlas/ImgItemTipBg.png",
+        "guid": "bab0a41a8433f224d88c03d5c73091c0",
+        "tags": [],
+        "bundle": "defaultpackage_assets_image_ui_common.bundle"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgItemIcon_NumBg.asset",
+      "previous_sha256": "fd03ccbcdff07bdbb6838a9934123be2901eb72378bffef42a0ba9b3de9d1ab2",
+      "sha256": "d549fe8c96409140f4a415ad77ba974f29b3ed2c961d814c976272c1564fbefb",
+      "meta_sha256": "ab2dc6b9264982a97786fd5f4a9337166a49af526b61b950ca52584be1ad21f4",
+      "guid": "fb1bc52a9b357774a8d8554aa9528dbe",
+      "local_file_id": 21300000,
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:6381064553429097215",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "6381064553429097215",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "e6b648cecdac3da8ebba8360a3a53d41ae1927b3f3ce10d3d646439be13944d9",
+      "sprite_layout_changed": false,
+      "validation_required": true,
+      "historical": {
+        "git_commit": "f99969b892aaea635a19dd94a4f03c2852ddc556",
+        "previous_sha256": "fd03ccbcdff07bdbb6838a9934123be2901eb72378bffef42a0ba9b3de9d1ab2",
+        "previous_texture": {
+          "fileID": 2800000,
+          "guid": "47abd5f9db704394aa3d470ad8631c5f",
+          "type": "3"
+        }
+      },
+      "operation": "Keep the installed Sprite path, GUID and object ID; project every current native field and atlas UV through the shared converter. Replace the old PNG dependency with already-installed current native atlases; validate the changed dependency container before installation.",
+      "texture": "CAB-b162472e6e43e3e3d8cef5582d2f004d:8373551068376853463",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_common.bundle",
+          "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+          "path_id": "7027170908951735255",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 1332283,
+          "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+        },
+        "object_sha256": "cfa51853f6c5aaa48b2f77865200d09b4baaa63806b1179881266654b18487eb",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": 8373551068376853463
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 280.0,
+            "y": 344.0,
+            "width": 24.0,
+            "height": 35.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 280.0,
+            "y": 344.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 292.0,
+            "z": 100.0,
+            "w": 361.5
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 3,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgItemIcon_NumBg",
+        "path": "Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgItemIcon_NumBg.asset",
+        "guid": "fb1bc52a9b357774a8d8554aa9528dbe",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 24.0,
+          "height": 35.0
+        },
+        "pivot": {
+          "x": 12.0,
+          "y": 17.5
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 14.0,
+          "y": 17.0,
+          "z": 10.0,
+          "w": 18.0
+        },
+        "vertices": [
+          {
+            "x": -0.11999999731779099,
+            "y": 0.17499999701976776
+          },
+          {
+            "x": 0.11999999731779099,
+            "y": 0.17499999701976776
+          },
+          {
+            "x": -0.11999999731779099,
+            "y": -0.17499999701976776
+          },
+          {
+            "x": 0.11999999731779099,
+            "y": -0.17499999701976776
+          }
+        ],
+        "triangles": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uv": [
+          {
+            "x": 0.13671875013096724,
+            "y": 0.18505859360448085
+          },
+          {
+            "x": 0.14843749986903276,
+            "y": 0.18505859360448085
+          },
+          {
+            "x": 0.13671875013096724,
+            "y": 0.16796875014551915
+          },
+          {
+            "x": 0.14843749986903276,
+            "y": 0.16796875014551915
+          }
+        ],
+        "physics_shapes": []
+      },
+      "original_asset": {
+        "address": "Assets/Image/UI/Common/ImgItemIcon_NumBg",
+        "path": "Assets/Image/UI/Common/Common_Atlas/ImgItemIcon_NumBg.png",
+        "guid": "23610421827d0ec44aaee1c9d9575dca",
+        "tags": [],
+        "bundle": "defaultpackage_assets_image_ui_common.bundle"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgGameEndPanelBase_Report.asset",
+      "previous_sha256": "d051d9dc849380e2034315d8be98f4c2596bfc468a57a09ae6aa2dff2fd20282",
+      "sha256": "9c08cf5afc93b703309a2649a5e6ceb19373d870fc4b7d3eb262e1882742beb9",
+      "meta_sha256": "56622bf91ba0cb375bb98073925ca12fe5c02923cfb14f018a14f942218c5b74",
+      "guid": "12066bcbe7e13fd4b8f216a2ab653dc9",
+      "local_file_id": 21300000,
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:3742066265979564767",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "3742066265979564767",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "0b4446b56f907db4a3df3618818b0af9c295de566bf3280520a819b8bb4aff87",
+      "sprite_layout_changed": false,
+      "validation_required": true,
+      "historical": {
+        "git_commit": "f99969b892aaea635a19dd94a4f03c2852ddc556",
+        "previous_sha256": "d051d9dc849380e2034315d8be98f4c2596bfc468a57a09ae6aa2dff2fd20282",
+        "previous_texture": {
+          "fileID": 2800000,
+          "guid": "47abd5f9db704394aa3d470ad8631c5f",
+          "type": "3"
+        }
+      },
+      "operation": "Keep the installed Sprite path, GUID and object ID; project every current native field and atlas UV through the shared converter. Replace the old PNG dependency with already-installed current native atlases; validate the changed dependency container before installation.",
+      "texture": "CAB-b162472e6e43e3e3d8cef5582d2f004d:7156034100685763919",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_common.bundle",
+          "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+          "path_id": "-7279391711368186545",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 1332283,
+          "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+        },
+        "object_sha256": "b9119cdf18e7daf5fae13f2484dac21fea332f706111652201061e2975ecaebb",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": 7156034100685763919
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 1571.0,
+            "y": 267.0,
+            "width": 89.0,
+            "height": 89.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 1571.0,
+            "y": 267.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 1615.5,
+            "z": 100.0,
+            "w": 311.5
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 67,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgGameEndPanelBase_Report",
+        "path": "Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgGameEndPanelBase_Report.asset",
+        "guid": "12066bcbe7e13fd4b8f216a2ab653dc9",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 89.0,
+          "height": 89.0
+        },
+        "pivot": {
+          "x": 44.5,
+          "y": 44.5
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": -0.3149999976158142,
+            "y": 0.4449999928474426
+          },
+          {
+            "x": 0.4449999928474426,
+            "y": -0.4449999928474426
+          },
+          {
+            "x": 0.4449999928474426,
+            "y": 0.4449999928474426
+          },
+          {
+            "x": -0.32499998807907104,
+            "y": -0.4449999928474426
+          },
+          {
+            "x": -0.4449999928474426,
+            "y": 0.35499998927116394
+          },
+          {
+            "x": -0.4449999928474426,
+            "y": -0.41499999165534973
+          }
+        ],
+        "triangles": [
+          5,
+          4,
+          3,
+          0,
+          3,
+          4,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uv": [
+          {
+            "x": 0.7734375001164153,
+            "y": 0.34765624930150807
+          },
+          {
+            "x": 0.810546874650754,
+            "y": 0.26074218819849193
+          },
+          {
+            "x": 0.810546874650754,
+            "y": 0.34765624930150807
+          },
+          {
+            "x": 0.7729492193320766,
+            "y": 0.26074218819849193
+          },
+          {
+            "x": 0.767089844099246,
+            "y": 0.3388671864522621
+          },
+          {
+            "x": 0.767089844099246,
+            "y": 0.26367187581490725
+          }
+        ],
+        "physics_shapes": []
+      },
+      "original_asset": {
+        "address": "Assets/Image/UI/Common/ImgGameEndPanelBase_Report",
+        "path": "Assets/Image/UI/Common/Common2_Atlas/ImgGameEndPanelBase_Report.png",
+        "guid": "5f102add4ac5d974080e569f9ba77818",
+        "tags": [],
+        "bundle": "defaultpackage_assets_image_ui_common.bundle"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgGameEndPanelBase_Like.asset",
+      "previous_sha256": "613c4241999f7b026a1d2ff506c7fcff9cb4dd255d217a6086dfedf38501fad8",
+      "sha256": "0673c43a40014a44f65a5cd2eaf5b655968dc68834a40f217703485f9f11e2e4",
+      "meta_sha256": "836f14d772b986aac7a79885c462c5c2e5d2ad5c760a854accc6a0bb0bfb8556",
+      "guid": "8f0576fe54533784f9afac9cc6072fa2",
+      "local_file_id": 21300000,
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:-1307169151181273677",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "-1307169151181273677",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "bec804fb1fbaa8525ec254601abe2ad5f2cd5998804de1f2c707ee7cb7eee872",
+      "sprite_layout_changed": false,
+      "validation_required": true,
+      "historical": {
+        "git_commit": "f99969b892aaea635a19dd94a4f03c2852ddc556",
+        "previous_sha256": "613c4241999f7b026a1d2ff506c7fcff9cb4dd255d217a6086dfedf38501fad8",
+        "previous_texture": {
+          "fileID": 2800000,
+          "guid": "47abd5f9db704394aa3d470ad8631c5f",
+          "type": "3"
+        }
+      },
+      "operation": "Keep the installed Sprite path, GUID and object ID; project every current native field and atlas UV through the shared converter. Replace the old PNG dependency with already-installed current native atlases; validate the changed dependency container before installation.",
+      "texture": "CAB-b162472e6e43e3e3d8cef5582d2f004d:7156034100685763919",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_common.bundle",
+          "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+          "path_id": "-7279391711368186545",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 1332283,
+          "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+        },
+        "object_sha256": "b9119cdf18e7daf5fae13f2484dac21fea332f706111652201061e2975ecaebb",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": 7156034100685763919
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 1062.0,
+            "y": 654.0,
+            "width": 89.0,
+            "height": 89.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 1062.0,
+            "y": 654.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 1106.5,
+            "z": 100.0,
+            "w": 698.5
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 67,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgGameEndPanelBase_Like",
+        "path": "Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgGameEndPanelBase_Like.asset",
+        "guid": "8f0576fe54533784f9afac9cc6072fa2",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 89.0,
+          "height": 89.0
+        },
+        "pivot": {
+          "x": 44.5,
+          "y": 44.5
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": -0.3149999976158142,
+            "y": 0.4449999928474426
+          },
+          {
+            "x": 0.4449999928474426,
+            "y": -0.4449999928474426
+          },
+          {
+            "x": 0.4449999928474426,
+            "y": 0.4449999928474426
+          },
+          {
+            "x": -0.32499998807907104,
+            "y": -0.4449999928474426
+          },
+          {
+            "x": -0.4449999928474426,
+            "y": 0.35499998927116394
+          },
+          {
+            "x": -0.4449999928474426,
+            "y": -0.41499999165534973
+          }
+        ],
+        "triangles": [
+          5,
+          4,
+          3,
+          0,
+          3,
+          4,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uv": [
+          {
+            "x": 0.5249023438664153,
+            "y": 0.7255859368015081
+          },
+          {
+            "x": 0.562011718400754,
+            "y": 0.6386718756984919
+          },
+          {
+            "x": 0.562011718400754,
+            "y": 0.7255859368015081
+          },
+          {
+            "x": 0.5244140630820766,
+            "y": 0.6386718756984919
+          },
+          {
+            "x": 0.518554687849246,
+            "y": 0.7167968739522621
+          },
+          {
+            "x": 0.518554687849246,
+            "y": 0.6416015633149073
+          }
+        ],
+        "physics_shapes": []
+      },
+      "original_asset": {
+        "address": "Assets/Image/UI/Common/ImgGameEndPanelBase_Like",
+        "path": "Assets/Image/UI/Common/Common2_Atlas/ImgGameEndPanelBase_Like.png",
+        "guid": "7aea3bd1e8103f642a10f8b790bcca6b",
+        "tags": [],
+        "bundle": "defaultpackage_assets_image_ui_common.bundle"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgFunction_Bg2_0.asset",
+      "previous_sha256": "2f8ee0c580a1bc86aa2a0b676f91ad5e23baf75a34e0a005588397e5b16747dc",
+      "sha256": "3ee9922d682b28544f699b741df894cf0710d751422cdbcc076c42b6e90fb05f",
+      "meta_sha256": "b32908dfe79be12ccd5cedeff74818c8f0bfc3c4e2050c710a10ac201b4ab639",
+      "guid": "4c540a5346fb96d4493489af16aacbae",
+      "local_file_id": 21300000,
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:2149351361673449144",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "2149351361673449144",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "aca7f0b2e71ccf1d8cc32c58ca2c83dd593632bc7ee39e74fec58e9084c7213f",
+      "sprite_layout_changed": false,
+      "validation_required": true,
+      "historical": {
+        "git_commit": "f99969b892aaea635a19dd94a4f03c2852ddc556",
+        "previous_sha256": "2f8ee0c580a1bc86aa2a0b676f91ad5e23baf75a34e0a005588397e5b16747dc",
+        "previous_texture": {
+          "fileID": 2800000,
+          "guid": "47abd5f9db704394aa3d470ad8631c5f",
+          "type": "3"
+        }
+      },
+      "operation": "Keep the installed Sprite path, GUID and object ID; project every current native field and atlas UV through the shared converter. Replace the old PNG dependency with already-installed current native atlases; validate the changed dependency container before installation.",
+      "texture": "CAB-b162472e6e43e3e3d8cef5582d2f004d:8373551068376853463",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_common.bundle",
+          "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+          "path_id": "7027170908951735255",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 1332283,
+          "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+        },
+        "object_sha256": "cfa51853f6c5aaa48b2f77865200d09b4baaa63806b1179881266654b18487eb",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": 8373551068376853463
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 326.0,
+            "y": 1729.0,
+            "width": 89.0,
+            "height": 89.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 326.0,
+            "y": 1729.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 370.5,
+            "z": 100.0,
+            "w": 1773.5
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 67,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgFunction_Bg2",
+        "path": "Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgFunction_Bg2_0.asset",
+        "guid": "4c540a5346fb96d4493489af16aacbae",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 89.0,
+          "height": 89.0
+        },
+        "pivot": {
+          "x": 44.5,
+          "y": 44.5
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": 0.4449999928474426,
+            "y": 0.26499998569488525
+          },
+          {
+            "x": 0.39500001072883606,
+            "y": -0.4449999928474426
+          },
+          {
+            "x": 0.4449999928474426,
+            "y": -0.2750000059604645
+          },
+          {
+            "x": 0.2849999964237213,
+            "y": 0.4449999928474426
+          },
+          {
+            "x": -0.23499999940395355,
+            "y": 0.4449999928474426
+          },
+          {
+            "x": -0.4449999928474426,
+            "y": 0.32499998807907104
+          },
+          {
+            "x": -0.4449999928474426,
+            "y": -0.4449999928474426
+          }
+        ],
+        "triangles": [
+          6,
+          5,
+          1,
+          4,
+          1,
+          5,
+          3,
+          1,
+          4,
+          0,
+          1,
+          3,
+          2,
+          1,
+          0
+        ],
+        "uv": [
+          {
+            "x": 0.20263671840075403,
+            "y": 0.8789062493015081
+          },
+          {
+            "x": 0.20019531302386895,
+            "y": 0.844238281599246
+          },
+          {
+            "x": 0.20263671840075403,
+            "y": 0.8525390622089617
+          },
+          {
+            "x": 0.19482421857537702,
+            "y": 0.887695312150754
+          },
+          {
+            "x": 0.16943359377910383,
+            "y": 0.887695312150754
+          },
+          {
+            "x": 0.15917968784924597,
+            "y": 0.8818359369179234
+          },
+          {
+            "x": 0.15917968784924597,
+            "y": 0.844238281599246
+          }
+        ],
+        "physics_shapes": []
+      },
+      "original_asset": {
+        "address": "Assets/Image/UI/Common/ImgFunction_Bg2",
+        "path": "Assets/Image/UI/Common/Common_Atlas/ImgFunction_Bg2.png",
+        "guid": "66b6c13430fb26f42a7eb4d117ed8e8f",
+        "tags": [],
+        "bundle": "defaultpackage_assets_image_ui_common.bundle"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgBg_Star1.asset",
+      "previous_sha256": "af08a1708068a3b7e7e1bbcdb025a9547113c2ab22782a71de87332e84ede1bd",
+      "sha256": "5deeea664b20d0bfdffd832528d1e747a05636683ae83e623163eb6b8e634bfd",
+      "meta_sha256": "4859925782166b5f1b2412f976635a63c0e575732b57e2188ffbece8aead5b28",
+      "guid": "5abf2670f04530346a2caa4246f46729",
+      "local_file_id": 21300000,
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:5846670260859263198",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "5846670260859263198",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "b4a5ed66c53edfbfacaccc1bdc8167b2bfe9e36304bbfd45c6c43b4172b174f2",
+      "sprite_layout_changed": false,
+      "validation_required": true,
+      "historical": {
+        "git_commit": "f99969b892aaea635a19dd94a4f03c2852ddc556",
+        "previous_sha256": "af08a1708068a3b7e7e1bbcdb025a9547113c2ab22782a71de87332e84ede1bd",
+        "previous_texture": {
+          "fileID": 2800000,
+          "guid": "47abd5f9db704394aa3d470ad8631c5f",
+          "type": "3"
+        }
+      },
+      "operation": "Keep the installed Sprite path, GUID and object ID; project every current native field and atlas UV through the shared converter. Replace the old PNG dependency with already-installed current native atlases; validate the changed dependency container before installation.",
+      "texture": "CAB-b162472e6e43e3e3d8cef5582d2f004d:7156034100685763919",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_common.bundle",
+          "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+          "path_id": "-7279391711368186545",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 1332283,
+          "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+        },
+        "object_sha256": "b9119cdf18e7daf5fae13f2484dac21fea332f706111652201061e2975ecaebb",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": 7156034100685763919
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 1784.0,
+            "y": 455.0,
+            "width": 35.0,
+            "height": 35.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 1784.0,
+            "y": 455.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 1801.5,
+            "z": 100.0,
+            "w": 472.5
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 67,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgBg_Star1",
+        "path": "Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgBg_Star1.asset",
+        "guid": "5abf2670f04530346a2caa4246f46729",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 35.0,
+          "height": 35.0
+        },
+        "pivot": {
+          "x": 17.5,
+          "y": 17.5
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": 0.14499999582767487,
+            "y": 0.03500000014901161
+          },
+          {
+            "x": 0.17499999701976776,
+            "y": -0.02500000037252903
+          },
+          {
+            "x": 0.17499999701976776,
+            "y": 0.02500000037252903
+          },
+          {
+            "x": 0.03500000014901161,
+            "y": 0.16500000655651093
+          },
+          {
+            "x": 0.03500000014901161,
+            "y": -0.17499999701976776
+          },
+          {
+            "x": 0.02500000037252903,
+            "y": 0.17499999701976776
+          },
+          {
+            "x": -0.02500000037252903,
+            "y": 0.17499999701976776
+          },
+          {
+            "x": -0.03500000014901161,
+            "y": -0.17499999701976776
+          },
+          {
+            "x": -0.17499999701976776,
+            "y": 0.02500000037252903
+          },
+          {
+            "x": -0.17499999701976776,
+            "y": -0.04500000178813934
+          }
+        ],
+        "triangles": [
+          9,
+          8,
+          7,
+          6,
+          7,
+          8,
+          4,
+          7,
+          6,
+          5,
+          4,
+          6,
+          3,
+          4,
+          5,
+          1,
+          4,
+          3,
+          0,
+          1,
+          3,
+          2,
+          1,
+          0
+        ],
+        "uv": [
+          {
+            "x": 0.8867187497962732,
+            "y": 0.4648437500145519
+          },
+          {
+            "x": 0.8881835936044808,
+            "y": 0.4589843749636202
+          },
+          {
+            "x": 0.8881835936044808,
+            "y": 0.4638671875363798
+          },
+          {
+            "x": 0.881347656257276,
+            "y": 0.47753906314028427
+          },
+          {
+            "x": 0.881347656257276,
+            "y": 0.4443359377910383
+          },
+          {
+            "x": 0.8808593750181899,
+            "y": 0.4785156247089617
+          },
+          {
+            "x": 0.8784179687318101,
+            "y": 0.4785156247089617
+          },
+          {
+            "x": 0.877929687492724,
+            "y": 0.4443359377910383
+          },
+          {
+            "x": 0.8710937501455192,
+            "y": 0.4638671875363798
+          },
+          {
+            "x": 0.8710937501455192,
+            "y": 0.457031249825377
+          }
+        ],
+        "physics_shapes": []
+      },
+      "original_asset": {
+        "address": "Assets/Image/UI/Common/ImgBg_Star1",
+        "path": "Assets/Image/UI/Common/Common2_Atlas/ImgBg_Star1.png",
+        "guid": "740516398c9704045bba65daaa257c41",
+        "tags": [],
+        "bundle": "defaultpackage_assets_image_ui_common.bundle"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgBg_CountText_0.asset",
+      "previous_sha256": "1233f7ce0167fdd7f8da08dc801cbee3475f0dd0c4e7c47b169c5aa2e3e436c8",
+      "sha256": "d216e7ab0dff8c8cbbd6fc5683bf85d5f6396a017b67358e38ac41961d689bdf",
+      "meta_sha256": "d163a290dc5ac035dfeb05c2a15a5216a2db389e734a080778ea1e34ebfba438",
+      "guid": "e9920c471c6d3494cab0fa0580d9409a",
+      "local_file_id": 21300000,
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:-4098904705157139906",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "-4098904705157139906",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "1ebbb0a948aa924ea7ef9e7f07b606962a84cc6985e0526b83cadc79d143a148",
+      "sprite_layout_changed": false,
+      "validation_required": true,
+      "historical": {
+        "git_commit": "f99969b892aaea635a19dd94a4f03c2852ddc556",
+        "previous_sha256": "1233f7ce0167fdd7f8da08dc801cbee3475f0dd0c4e7c47b169c5aa2e3e436c8",
+        "previous_texture": {
+          "fileID": 2800000,
+          "guid": "47abd5f9db704394aa3d470ad8631c5f",
+          "type": "3"
+        }
+      },
+      "operation": "Keep the installed Sprite path, GUID and object ID; project every current native field and atlas UV through the shared converter. Replace the old PNG dependency with already-installed current native atlases; validate the changed dependency container before installation.",
+      "texture": "CAB-b162472e6e43e3e3d8cef5582d2f004d:8373551068376853463",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_common.bundle",
+          "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+          "path_id": "7027170908951735255",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 1332283,
+          "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+        },
+        "object_sha256": "cfa51853f6c5aaa48b2f77865200d09b4baaa63806b1179881266654b18487eb",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": 8373551068376853463
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 912.0,
+            "y": 1720.0,
+            "width": 55.0,
+            "height": 39.0
+          },
+          "textureRectOffset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "atlasRectOffset": {
+            "x": 912.0,
+            "y": 1720.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 939.5,
+            "z": 100.0,
+            "w": 1739.5
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 3,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgBg_CountText",
+        "path": "Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgBg_CountText_0.asset",
+        "guid": "e9920c471c6d3494cab0fa0580d9409a",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 55.0,
+          "height": 39.0
+        },
+        "pivot": {
+          "x": 27.5,
+          "y": 19.5
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 26.0,
+          "y": 18.0,
+          "z": 26.0,
+          "w": 18.0
+        },
+        "vertices": [
+          {
+            "x": -0.2750000059604645,
+            "y": 0.19499999284744263
+          },
+          {
+            "x": 0.2750000059604645,
+            "y": 0.19499999284744263
+          },
+          {
+            "x": -0.2750000059604645,
+            "y": -0.19499999284744263
+          },
+          {
+            "x": 0.2750000059604645,
+            "y": -0.19499999284744263
+          }
+        ],
+        "triangles": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uv": [
+          {
+            "x": 0.4453124997089617,
+            "y": 0.858886718400754
+          },
+          {
+            "x": 0.4721679690410383,
+            "y": 0.858886718400754
+          },
+          {
+            "x": 0.4453124997089617,
+            "y": 0.839843750349246
+          },
+          {
+            "x": 0.4721679690410383,
+            "y": 0.839843750349246
+          }
+        ],
+        "physics_shapes": []
+      },
+      "original_asset": {
+        "address": "Assets/Image/UI/Common/ImgBg_CountText",
+        "path": "Assets/Image/UI/Common/Common_Atlas/ImgBg_CountText.png",
+        "guid": "2e5d68134488a1e4eb85eb0adbc27e36",
+        "tags": [],
+        "bundle": "defaultpackage_assets_image_ui_common.bundle"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgBg_CountTextadd.asset",
+      "previous_sha256": "dd7fe2dc812f097ed5c4fc95d631e47d91c31f79da02f8fb96e34499ecd91fe3",
+      "sha256": "dca1f4774cc9090f497059434fdea86016da8257b54604b9594bc64e23ae19f0",
+      "meta_sha256": "836544ea7986c839b721aee10c15c5147731638b0c0e5b13b06c4f9bc4f95955",
+      "guid": "a671011123ed23e46ba1e9147cb0a9a4",
+      "local_file_id": 21300000,
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:-2189166704941123886",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "-2189166704941123886",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "c083b4b44df0ffd81f48cc8388c8f08e159012adb2cc7dc8f4eef521c4b635ee",
+      "sprite_layout_changed": false,
+      "validation_required": true,
+      "historical": {
+        "git_commit": "f99969b892aaea635a19dd94a4f03c2852ddc556",
+        "previous_sha256": "dd7fe2dc812f097ed5c4fc95d631e47d91c31f79da02f8fb96e34499ecd91fe3",
+        "previous_texture": {
+          "fileID": 2800000,
+          "guid": "47abd5f9db704394aa3d470ad8631c5f",
+          "type": "3"
+        }
+      },
+      "operation": "Keep the installed Sprite path, GUID and object ID; project every current native field and atlas UV through the shared converter. Replace the old PNG dependency with already-installed current native atlases; validate the changed dependency container before installation.",
+      "texture": "CAB-b162472e6e43e3e3d8cef5582d2f004d:8373551068376853463",
+      "atlas": {
+        "source": {
+          "bundle": "defaultpackage_assets_image_ui_common.bundle",
+          "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+          "path_id": "7027170908951735255",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 1332283,
+          "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+        },
+        "object_sha256": "cfa51853f6c5aaa48b2f77865200d09b4baaa63806b1179881266654b18487eb",
+        "render_data": {
+          "texture": {
+            "m_FileID": 0,
+            "m_PathID": 8373551068376853463
+          },
+          "alphaTexture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "textureRect": {
+            "x": 758.0761108398438,
+            "y": 1605.076171875,
+            "width": 79.86286926269531,
+            "height": 79.84776306152344
+          },
+          "textureRectOffset": {
+            "x": 12.076120376586914,
+            "y": 12.076120376586914
+          },
+          "atlasRectOffset": {
+            "x": 746.0,
+            "y": 1593.0
+          },
+          "uvTransform": {
+            "x": 100.0,
+            "y": 798.0,
+            "z": 100.0,
+            "w": 1645.0
+          },
+          "downscaleMultiplier": 1.0,
+          "settingsRaw": 67,
+          "secondaryTextures": []
+        }
+      },
+      "expected": {
+        "name": "ImgBg_CountTextadd",
+        "path": "Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgBg_CountTextadd.asset",
+        "guid": "a671011123ed23e46ba1e9147cb0a9a4",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 104.0,
+          "height": 104.0
+        },
+        "pivot": {
+          "x": 52.0,
+          "y": 52.0
+        },
+        "ppu": 100.0,
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "vertices": [
+          {
+            "x": 0.4000000059604645,
+            "y": 0.25999999046325684
+          },
+          {
+            "x": 0.3199999928474426,
+            "y": -0.4000000059604645
+          },
+          {
+            "x": 0.4000000059604645,
+            "y": -0.1899999976158142
+          },
+          {
+            "x": 0.2199999988079071,
+            "y": 0.4000000059604645
+          },
+          {
+            "x": -0.17000000178813934,
+            "y": -0.4000000059604645
+          },
+          {
+            "x": -0.20000000298023224,
+            "y": 0.4000000059604645
+          },
+          {
+            "x": -0.3799999952316284,
+            "y": -0.25999999046325684
+          },
+          {
+            "x": -0.4000000059604645,
+            "y": 0.2199999988079071
+          },
+          {
+            "x": -0.4000000059604645,
+            "y": -0.20000000298023224
+          }
+        ],
+        "triangles": [
+          8,
+          7,
+          6,
+          5,
+          6,
+          7,
+          4,
+          6,
+          5,
+          3,
+          4,
+          5,
+          1,
+          4,
+          3,
+          0,
+          1,
+          3,
+          2,
+          1,
+          0
+        ],
+        "uv": [
+          {
+            "x": 0.4091796877910383,
+            "y": 0.8159179682843387
+          },
+          {
+            "x": 0.40527343715075403,
+            "y": 0.7836914059589617
+          },
+          {
+            "x": 0.4091796877910383,
+            "y": 0.7939453126164153
+          },
+          {
+            "x": 0.40039062494179234,
+            "y": 0.8227539065410383
+          },
+          {
+            "x": 0.3813476561626885,
+            "y": 0.7836914059589617
+          },
+          {
+            "x": 0.37988281235448085,
+            "y": 0.8227539065410383
+          },
+          {
+            "x": 0.37109375023283064,
+            "y": 0.7905273442156613
+          },
+          {
+            "x": 0.3701171872089617,
+            "y": 0.8139648436917923
+          },
+          {
+            "x": 0.3701171872089617,
+            "y": 0.7934570311044808
+          }
+        ],
+        "physics_shapes": []
+      },
+      "original_asset": {
+        "address": "Assets/Image/UI/Common/ImgBg_CountTextadd",
+        "path": "Assets/Image/UI/Common/Common_Atlas/ImgBg_CountTextadd.png",
+        "guid": "bb349d6601156874492496410c9c58f4",
+        "tags": [],
+        "bundle": "defaultpackage_assets_image_ui_common.bundle"
+      }
+    }
+  ],
+  "textures": [
+    {
+      "path": "unity/Assets/Official/Combat/HUD/Images/sactx-0-2048x1024-ASTC 6x6-Common2_Atlas-ff2f2c50-d64e7abbd8.texture2d.asset",
+      "sha256": "8b78be1858b8133fc3c2b04778ac652757edf61ed712638ea517c5956275f070",
+      "guid": "e62e5c291f229de564cc58d89239b3b7",
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:7156034100685763919",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "7156034100685763919",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "ecdc8da21e962878097a69b502d440ad17b661dc7d1e6c3b5d4d2dbf1c825219",
+      "original_fields": {
+        "m_Name": "sactx-0-2048x1024-ASTC 6x6-Common2_Atlas-ff2f2c50",
+        "m_ForcedFallbackFormat": 4,
+        "m_DownscaleFallback": false,
+        "m_IsAlphaChannelOptional": false,
+        "m_Width": 2048,
+        "m_Height": 1024,
+        "m_CompleteImageSize": 935712,
+        "m_MipsStripped": 0,
+        "m_TextureFormat": 50,
+        "m_MipCount": 1,
+        "m_IsReadable": false,
+        "m_IsPreProcessed": false,
+        "m_IgnoreMipmapLimit": false,
+        "m_MipmapLimitGroupName": "",
+        "m_StreamingMipmaps": false,
+        "m_StreamingMipmapsPriority": 0,
+        "m_ImageCount": 1,
+        "m_TextureDimension": 2,
+        "m_TextureSettings": {
+          "m_FilterMode": 1,
+          "m_Aniso": 1,
+          "m_MipBias": 0.0,
+          "m_WrapU": 1,
+          "m_WrapV": 1,
+          "m_WrapW": 1
+        },
+        "m_LightmapFormat": 0,
+        "m_ColorSpace": 1,
+        "m_PlatformBlob": [],
+        "m_StreamData": {
+          "offset": 2434976,
+          "size": 935712,
+          "path": "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d.resS"
+        }
+      },
+      "encoded_sha256": "a2e808f6a819541c9900892d7abdeb295b2e78493d7fce2d8923d131435b32e1",
+      "pixels_sha256": "f42d53a4e79aa2cf660e805978ac0c82f3bf4668084b1a42224968cb688df2d8",
+      "mips": [
+        {
+          "level": 0,
+          "width": 2048,
+          "height": 1024,
+          "astc_offset": 0,
+          "astc_size": 935712,
+          "astc_sha256": "a2e808f6a819541c9900892d7abdeb295b2e78493d7fce2d8923d131435b32e1",
+          "rgba_offset": 0,
+          "rgba_size": 8388608,
+          "rgba_sha256": "f42d53a4e79aa2cf660e805978ac0c82f3bf4668084b1a42224968cb688df2d8"
+        }
+      ],
+      "profile": "LDR_SRGB",
+      "format": 4,
+      "meta_sha256": "5391d4bc014a3c91f488eb968449c95d2be4e06ff8c026eca96b6a8e7ac911e4",
+      "reused": true
+    },
+    {
+      "path": "unity/Assets/Official/Combat/HUD/Images/sactx-0-2048x2048-ASTC 6x6-Common_Atlas-a05f9d6f-78ac756e57.texture2d.asset",
+      "sha256": "1406cefa788b98f9adaba935485d067084b718be62d3b527fb26487e9fafde1a",
+      "guid": "7085e3bd5e23514be92afb3deed5e0e4",
+      "identity": "CAB-b162472e6e43e3e3d8cef5582d2f004d:8373551068376853463",
+      "source": {
+        "bundle": "defaultpackage_assets_image_ui_common.bundle",
+        "bundle_hash": "7371900a5c457449a57e402fd1bd3655",
+        "path_id": "8373551068376853463",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7371900a5c457449a57e402fd1bd3655.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 1332283,
+        "bundle_sha256": "cc98983e1adbd4cf1c368e0fb3c00e836811b5247ade6b50b4cd5dd7494c4117"
+      },
+      "object_sha256": "474a39d0cd480e17a20181ca0a87b2030b1416a52da97cc9bb9ef42d5bda5759",
+      "original_fields": {
+        "m_Name": "sactx-0-2048x2048-ASTC 6x6-Common_Atlas-a05f9d6f",
+        "m_ForcedFallbackFormat": 4,
+        "m_DownscaleFallback": false,
+        "m_IsAlphaChannelOptional": false,
+        "m_Width": 2048,
+        "m_Height": 2048,
+        "m_CompleteImageSize": 1871424,
+        "m_MipsStripped": 0,
+        "m_TextureFormat": 50,
+        "m_MipCount": 1,
+        "m_IsReadable": false,
+        "m_IsPreProcessed": false,
+        "m_IgnoreMipmapLimit": false,
+        "m_MipmapLimitGroupName": "",
+        "m_StreamingMipmaps": false,
+        "m_StreamingMipmapsPriority": 0,
+        "m_ImageCount": 1,
+        "m_TextureDimension": 2,
+        "m_TextureSettings": {
+          "m_FilterMode": 1,
+          "m_Aniso": 1,
+          "m_MipBias": 0.0,
+          "m_WrapU": 1,
+          "m_WrapV": 1,
+          "m_WrapW": 1
+        },
+        "m_LightmapFormat": 0,
+        "m_ColorSpace": 1,
+        "m_PlatformBlob": [],
+        "m_StreamData": {
+          "offset": 3371168,
+          "size": 1871424,
+          "path": "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d.resS"
+        }
+      },
+      "encoded_sha256": "0c3b8591165ccbbea136624f1a51c6b14c623f6c8f66c016fb7570bd63476887",
+      "pixels_sha256": "7bd95fab0f346b1f36231d21ed22e69b1ddb7316144e5674c98d54b71c8ebb1f",
+      "mips": [
+        {
+          "level": 0,
+          "width": 2048,
+          "height": 2048,
+          "astc_offset": 0,
+          "astc_size": 1871424,
+          "astc_sha256": "0c3b8591165ccbbea136624f1a51c6b14c623f6c8f66c016fb7570bd63476887",
+          "rgba_offset": 0,
+          "rgba_size": 16777216,
+          "rgba_sha256": "7bd95fab0f346b1f36231d21ed22e69b1ddb7316144e5674c98d54b71c8ebb1f"
+        }
+      ],
+      "profile": "LDR_SRGB",
+      "format": 4,
+      "meta_sha256": "1abd839d11772b1cacafc13785aa4f830520bdf6c74cce5a39c969db4d4d199c",
+      "reused": true
+    }
+  ],
+  "pending": [],
+  "validation": {
+    "required": true,
+    "status": "passed",
+    "scope": "Actual current native geometry, UV, border, pivot, physics shapes, complete GPU mip bytes and samplers for all twelve existing Sprites; actual camera contact sheet. Existing consumer identities retained; no unrelated dungeon gameplay implementation or saves are substituted.",
+    "sprites": 12,
+    "textures": 2,
+    "mip_levels": 2,
+    "result": {
+      "passed": true,
+      "error": "",
+      "plan_sha256": "2d18e1339fd118d9b53ae48f0d3ae398d709b36dc60f92ee6b720fbd84d556d3"
+    },
+    "exit": {
+      "project": "D:/Desktop/zjcs/output/validation/current-award-format-a22602f90d204dfa9dec81588c793855/award-unity",
+      "exit_code": 0,
+      "process_id": 19272
+    },
+    "log_sha256": "a1a7ebfb0253741dbc9afc46e933f25fa6af794f62a0570d7cb03a937ff7f724",
+    "screenshot": {
+      "path": "output/validation/current-dungeon-common-atlas-1a5f82e261bc4ecb96099c0486868148/current-dungeon-common-sprites.png",
+      "sha256": "c9097aac9fbc466f6092c8fcb632af6ccf19cc4f5ab0512f77da55bdd62dddf4"
+    },
+    "visual_review": {
+      "completed": true,
+      "sha256": "c9097aac9fbc466f6092c8fcb632af6ccf19cc4f5ab0512f77da55bdd62dddf4",
+      "operation": "Viewed the actual twelve-Sprite camera contact sheet. Item fragment, battle-data/share icons, count/tip/function backgrounds, career line, report/like controls, star and add-count mark are present with their original shapes and colors. No blank, pink, or atlas-region mixing is visible. White source shapes retain their original content; consumer tint and layout remain owned by the existing prefabs."
+    },
+    "inputs": {
+      "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ItemPiece2.asset.meta": "a5c6917207f9c9e50c7788258d751cecc1afe5db7b694cc5f9575ea47918fdf1",
+      "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ItemBattleData.asset.meta": "50d400c00b9bf54b6fd0f023b9e711abd075f564cdd87ee7245b5287c565c920",
+      "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgShare.asset.meta": "a84f75a88bc5c384bc7919604039bfca73fbf46e995820e7acd76388b16e1de5",
+      "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgLine_Career.asset.meta": "d7d1989d424e06cc638b7d294ac863d98f4ccd3f92411c2704d62fc3de97a63e",
+      "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgItemTipBg.asset.meta": "0e2029967ab8cc022036ae2878f6103821892ab8718be34635a41d9cd172ea24",
+      "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgItemIcon_NumBg.asset.meta": "ab2dc6b9264982a97786fd5f4a9337166a49af526b61b950ca52584be1ad21f4",
+      "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgGameEndPanelBase_Report.asset.meta": "56622bf91ba0cb375bb98073925ca12fe5c02923cfb14f018a14f942218c5b74",
+      "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgGameEndPanelBase_Like.asset.meta": "836f14d772b986aac7a79885c462c5c2e5d2ad5c760a854accc6a0bb0bfb8556",
+      "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgFunction_Bg2_0.asset.meta": "b32908dfe79be12ccd5cedeff74818c8f0bfc3c4e2050c710a10ac201b4ab639",
+      "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgBg_Star1.asset.meta": "4859925782166b5f1b2412f976635a63c0e575732b57e2188ffbece8aead5b28",
+      "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgBg_CountText_0.asset.meta": "d163a290dc5ac035dfeb05c2a15a5216a2db389e734a080778ea1e34ebfba438",
+      "unity/Assets/Official/Dungeons/884/Image/UI/Common/Common_Atlas/ImgBg_CountTextadd.asset.meta": "836544ea7986c839b721aee10c15c5147731638b0c0e5b13b06c4f9bc4f95955",
+      "unity/Assets/Official/Combat/HUD/Images/sactx-0-2048x1024-ASTC 6x6-Common2_Atlas-ff2f2c50-d64e7abbd8.texture2d.asset": "8b78be1858b8133fc3c2b04778ac652757edf61ed712638ea517c5956275f070",
+      "unity/Assets/Official/Combat/HUD/Images/sactx-0-2048x1024-ASTC 6x6-Common2_Atlas-ff2f2c50-d64e7abbd8.texture2d.asset.meta": "5391d4bc014a3c91f488eb968449c95d2be4e06ff8c026eca96b6a8e7ac911e4",
+      "unity/Assets/Official/Combat/HUD/Images/sactx-0-2048x2048-ASTC 6x6-Common_Atlas-a05f9d6f-78ac756e57.texture2d.asset": "1406cefa788b98f9adaba935485d067084b718be62d3b527fb26487e9fafde1a",
+      "unity/Assets/Official/Combat/HUD/Images/sactx-0-2048x2048-ASTC 6x6-Common_Atlas-a05f9d6f-78ac756e57.texture2d.asset.meta": "1abd839d11772b1cacafc13785aa4f830520bdf6c74cce5a39c969db4d4d199c",
+      "scripts/fixtures/current_npc_icons_validation.cs": "19db4069d5f2e7ebf864b90e4ef8ab89d87c20098b72a588b4bf173d8bf26318",
+      "scripts/prepare_current_dungeon_common_sprite_validation.py": "e4d6372e834731f432a74bcba538de3d50af24650e44de1e94d3a492f3c44604"
+    },
+    "preparation_sha256": "3c73f2b310ef12b47b246a8d104c7f120dee2e16dbe7e9acd29da08d2e3eeefb"
+  },
+  "operation": "Update only the twelve installed dungeon Common Sprite assets. Resolve each complete render key through the fixed current catalog and consume the actual native atlas render map. Reuse the two installed verified current HUD atlases without converting new textures. Preserve local identities and compatible editor fields; changed PNG-to-native texture dependencies require actual Unity validation. Old carrier cleanup follows only after installation and fresh reference checks.",
+  "retained_previous_outputs": {},
+  "historical_retirement": {
+    "carrier": {
+      "guid": "47abd5f9db704394aa3d470ad8631c5f",
+      "path": "unity/Assets/Official/Dungeons/884/Texture2D/sactx-0-2048x2048-ASTC 6x6-Common_Atlas-7a2befb3_0.png",
+      "sha256": "7b3a4e21c8b05d9a4186b9f9b17de3d5fc55c13940a578479d0b79d2f98fb76e"
+    },
+    "receipt": "assets/reference/dungeon-ui/884_156692/prefab-binding-source-manifest.json"
+  },
+  "retired_previous_outputs": {
+    "unity/Assets/Official/Dungeons/884/Texture2D/sactx-0-2048x2048-ASTC 6x6-Common_Atlas-7a2befb3_0.png": "7b3a4e21c8b05d9a4186b9f9b17de3d5fc55c13940a578479d0b79d2f98fb76e",
+    "unity/Assets/Official/Dungeons/884/Texture2D/sactx-0-2048x2048-ASTC 6x6-Common_Atlas-7a2befb3_0.png.meta": "a8a0345bdd7ffffbeeb9b832988904cfe404474bd263e35a50684a1b1c76a5dc"
+  },
+  "previous_output_references": {},
+  "retirement_scope": "Verified old-only payloads and metadata; retained external reference roots and their full candidate dependency closure."
+}
