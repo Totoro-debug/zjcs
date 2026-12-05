@@ -1,0 +1,130 @@
+{
+  "manifest": "911_156995",
+  "verified_code_inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/Framework.UI/WindowContainer.cs": "634a97487990ed27844d6b6f61287938f642c35a17106f2e433f9b123c4eb5a1",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/Framework.UI/IWindowContainer.cs": "1f98c55dbfc9b7c4a27ff42e59922ebc29fcca572f6758cc0479520dc0ed46da",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/Framework.UI/IPopupWindowsFactory.cs": "9af16930c91a376fea9f48b0ce16b0a33ce91d9ca100c6c61c54ee1b3fe3e24d",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/PopupWindowControlStrategy.cs": "abf97d36f7414b2aba1c57fb4ff624001541f90004d2e551d593cfb5c9ad3913",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/PopupWindowControlStrategyDialog.cs": "d1041e791f0833d877751ac7f031ce758cd9f7959a65d0b4b27392ac8ec73985",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/PopupWindowControlStrategyPanel.cs": "4525b3b22ed33d871c2d40dc166ec9c6d4cff317a33b800ce9dcbd95ba370d48",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/PopupWindowControlStrategyFactory.cs": "6cab5e48a1a3c7ae654a0702bfe40ea7f444b114d4b919a8eff14ea31daa81b1",
+    ".tools/source-packages/current/official-code/managed/decoded/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09"
+  },
+  "inputs": [
+    {
+      "path": ".tools/source-packages/current/official-code/framework-firstpass-source/Framework.UI/WindowContainer.cs",
+      "sha256": "634a97487990ed27844d6b6f61287938f642c35a17106f2e433f9b123c4eb5a1"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/framework-firstpass-source/Framework.UI/IWindowContainer.cs",
+      "sha256": "1f98c55dbfc9b7c4a27ff42e59922ebc29fcca572f6758cc0479520dc0ed46da"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/framework-firstpass-source/Framework.UI/IPopupWindowsFactory.cs",
+      "sha256": "9af16930c91a376fea9f48b0ce16b0a33ce91d9ca100c6c61c54ee1b3fe3e24d"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/framework-firstpass-source/PopupWindowControlStrategy.cs",
+      "sha256": "abf97d36f7414b2aba1c57fb4ff624001541f90004d2e551d593cfb5c9ad3913"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/framework-firstpass-source/PopupWindowControlStrategyDialog.cs",
+      "sha256": "d1041e791f0833d877751ac7f031ce758cd9f7959a65d0b4b27392ac8ec73985"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/framework-firstpass-source/PopupWindowControlStrategyPanel.cs",
+      "sha256": "4525b3b22ed33d871c2d40dc166ec9c6d4cff317a33b800ce9dcbd95ba370d48"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/framework-firstpass-source/PopupWindowControlStrategyFactory.cs",
+      "sha256": "6cab5e48a1a3c7ae654a0702bfe40ea7f444b114d4b919a8eff14ea31daa81b1"
+    }
+  ],
+  "tools": [
+    {
+      "path": "scripts/prepare_current_window_container.py",
+      "sha256": "352b909f3edbbeae56ee95b66538f9bbe2411d1625b23b8e4501a1e9db8d7bc5"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowContainers/WindowContainer.cs",
+      "sha256": "39bea865a58d2f3e73a9da3c786b2df5e25b5be854d274c982fa5d9a4fc3b047"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowContainers/WindowContainer.cs.meta",
+      "sha256": "253500a0f6323b8fd2738dc9ef0cf5a0568beca7bf7ffbf7b737aafa967df0f9"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowContainers/WindowContainerServices.cs",
+      "sha256": "8aae23a876ae855386a9685abb524fd94b38e1ed8042ef40f33f2f15cf449969"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowContainers/WindowContainerServices.cs.meta",
+      "sha256": "a8a438713eef677f97f560a0d81062bc2a252f3d2ee5f93f7a1c264e139eda89"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowContainers/IWindowContainer.cs",
+      "sha256": "cbc00cf7e03abe65649c9f567de2d08ae7902a05bf705dc29a7b779cc155f801"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowContainers/IWindowContainer.cs.meta",
+      "sha256": "ec413229bd4a5a5c19db1c6f21fbb675f93e04caa54bb506a60f2d090f67d962"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowContainers/IPopupWindowsFactory.cs",
+      "sha256": "cb9b91af044ba6184a632e88f55da46ec06c1440e1810f5ab3cfe0fd8553b819"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowContainers/IPopupWindowsFactory.cs.meta",
+      "sha256": "14cdc2d34f05f8da62c33d89e185a7f369e651b3d6efdca60a1f90c29a5f5ed1"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowContainers/PopupWindowControlStrategy.cs",
+      "sha256": "35c5628744169508a09cd62a2c2ed2d9f77a1f39f8a5d6004e41b049b386b644"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowContainers/PopupWindowControlStrategy.cs.meta",
+      "sha256": "3c060688db08418b00e30d70ba03e1b8d9fe4bf56c032f733f4e78a0a8576f16"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowContainers/PopupWindowControlStrategyDialog.cs",
+      "sha256": "033deb31eb50520b84995f463b528956f0336dc43f28a8b764e601e3b0356b37"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowContainers/PopupWindowControlStrategyDialog.cs.meta",
+      "sha256": "252cc1e556496c3364c88ffd888b22ee643845d6adee42c066628cc1dc36dbea"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowContainers/PopupWindowControlStrategyPanel.cs",
+      "sha256": "9ed8b0f27afba920333afb77d4030ee13c59838b67ff552f31d9ef41b6473c9a"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowContainers/PopupWindowControlStrategyPanel.cs.meta",
+      "sha256": "00e2a5e816b6b7714904412cfa0e2f749b7758c72fe7577a3a47ee9cc94175b1"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowContainers/PopupWindowControlStrategyFactory.cs",
+      "sha256": "7799d4c37267c706505d6a781870efec78e001240e8a806731d195a7d55afce8"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowContainers/PopupWindowControlStrategyFactory.cs.meta",
+      "sha256": "8db9cb2595b059b3fd38ed3e7b4834812fca49aea728121d7e51dd7420cafbd9"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowContainers/Zjcs.Official.WindowContainers.asmdef",
+      "sha256": "893d705e9f1bed26260e50eab7b460afcf70c7e4615d073befc45bc7cd8ae63b"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowContainers/Zjcs.Official.WindowContainers.asmdef.meta",
+      "sha256": "9b934101776e4c8c18d12b9dad38203670f8a8fcf549462202d927cbac1ad923"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowContainers.meta",
+      "sha256": "c94ce1120dbd92c9d6dafbca22b25791b711094f2d70ee1c7326dd1ff9ad7e6a"
+    }
+  ],
+  "operation": "Complete original container and control strategies. Reconstruct both async state machines; retain mask prepare before duplicate close, removal before hide, parallel dependent closes, 10-step sorting, duplicate lookup quirks, disable/scene/low-memory behavior. Replace only DI/singleton/application subscription and diagnostic formatting with explicit service ports. Resolve the native PopupWindow from the operation GameObject. Resource factory and actual island manager binding remain separate."
+}

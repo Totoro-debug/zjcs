@@ -39,6 +39,8 @@ public static class CurrentSharedPopupValidation
             {
                 using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(30));
                 await CurrentSharedPopupChecks.Verify(deadline.Token);
+                await CurrentWindowContainerChecks.Verify(deadline.Token);
+                await CurrentWindowFactoryChecks.Verify(deadline.Token);
                 if (failure != null) throw new InvalidOperationException("Popup logged an error: " + failure);
                 Debug.Log("CURRENT_SHARED_POPUP_NATIVE_PASSED");
                 SessionState.SetBool(Active, false); EditorApplication.Exit(0);

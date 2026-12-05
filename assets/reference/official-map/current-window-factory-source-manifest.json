@@ -1,0 +1,70 @@
+{
+  "manifest": "911_156995",
+  "verified_code_inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/Framework.UI/PopupWindowsFactory.cs": "3ff44b024a62f2d22760dce9bb94d77d61789de0143275315f5d47916d04fa0d",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/Framework.UI/CachedWindow.cs": "2de31a3ed0383e3f58e5b3a69856ed8017ad949b0b107439dcc197980152e817",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/Framework.UI/CreatePopupWindowHandle.cs": "879a050997091ee8ed06e25c1d6aadfba8980a9fd0ccd38f870cbce22f0abe9f",
+    ".tools/source-packages/current/official-code/managed/decoded/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09"
+  },
+  "inputs": [
+    {
+      "path": ".tools/source-packages/current/official-code/framework-firstpass-source/Framework.UI/PopupWindowsFactory.cs",
+      "sha256": "3ff44b024a62f2d22760dce9bb94d77d61789de0143275315f5d47916d04fa0d"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/framework-firstpass-source/Framework.UI/CachedWindow.cs",
+      "sha256": "2de31a3ed0383e3f58e5b3a69856ed8017ad949b0b107439dcc197980152e817"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/framework-firstpass-source/Framework.UI/CreatePopupWindowHandle.cs",
+      "sha256": "879a050997091ee8ed06e25c1d6aadfba8980a9fd0ccd38f870cbce22f0abe9f"
+    }
+  ],
+  "tools": [
+    {
+      "path": "scripts/prepare_current_window_factory.py",
+      "sha256": "f5caefbdcde68508fdd7dff34757398625b2e55cb0433adfc4835a2b103760aa"
+    },
+    {
+      "path": "scripts/prepare_current_window_container.py",
+      "sha256": "352b909f3edbbeae56ee95b66538f9bbe2411d1625b23b8e4501a1e9db8d7bc5"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowContainers/WindowFactoryServices.cs",
+      "sha256": "0a652bfcefbf30cfdd59071411fddd79c2501c36d6111846b0b4b938d040339f"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowContainers/WindowFactoryServices.cs.meta",
+      "sha256": "42523f7deb59a9e2fb68f14717c394c527f992af268cb170622c0e9e0571e5d9"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowContainers/CreatePopupWindowHandle.cs",
+      "sha256": "5b887af3b3e13c4c6bfa9cb9a1ca668ba3200ada44c665579e35ab3507ac643d"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowContainers/CreatePopupWindowHandle.cs.meta",
+      "sha256": "545afd93c1a4db8f3c0d076ac93f007663e11ed5b05c27a6cf7cc2a73c8e545c"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowContainers/PopupWindowsFactory.cs",
+      "sha256": "30be2579329a48bc7f83fbae2c655f142c60c4996099f77880ee84cd1b211535"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowContainers/PopupWindowsFactory.cs.meta",
+      "sha256": "31bac5e5726886f6af832767815ce3542397f8740bb12d0fd43f33804f1cf2c2"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowContainers/CachedWindow.cs",
+      "sha256": "281c13038ab0197d925dd03293f473f8c9a2aa31f8491c242d49dafb733665ad"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowContainers/CachedWindow.cs.meta",
+      "sha256": "18c34091babf207f308c2d3207f09f99da97d11d70851abcf208f07df2045ca0"
+    }
+  ],
+  "operation": "Complete current factory, cache records and owned creation handles. Translate both async state machines; replace only resource handle, inactive instantiation, DI and diagnostic formatting with explicit ports. Preserve original name-only cache identity, cached owner/lifetime, duplicate return, six-entry threshold, repeated Last eviction quirk, conditional destruction and idempotent handle release. Actual local asset resolution and island host binding remain separate."
+}
