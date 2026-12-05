@@ -1,0 +1,162 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "assets/reference/current-native-animation-assets-source-manifest.json": "88a56983b85b09092a26c41ae9ea41448c4175baf75d0835240495dc91efebd5",
+    "assets/reference/current-remaining-animation-recovered-inputs-source-manifest.json": "e79ae789efcc29dc3c743386188bd612e1daaee9db63aa2b5805bd405cffb8dd",
+    "unity/Assets/Official/Home/UI/CartWindows/Animation/UI/Common/Normal.anim": "db96a079b9aa95d5612005e8fc1b86289269de2e80579726ba28198eb070a79c",
+    "unity/Assets/Official/Home/UI/CartWindows/Animation/UI/Common/Normal.anim.meta": "2a7829fdb59cad07aad725eb656f13c325750b05e1cf362874deff98b8486676",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "unity/Assets/Game/Resources/World/Mainline/HandIn/Normal.anim.meta": "d430ee55f9ac6996af8116bab76487ca54dc0bcfc7fd1eef7c2f932ee53ac5d0",
+    "assets/reference/official-map/mainline-handin-ui-bindings-source-manifest.json": "fa965cbf655f9c9f7883af7166bab970ae7a1e9601dd8cd17814fe52cdc56337",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Animation/UI/Common/Normal_0.anim.meta": "587ed8e17adcd9a1d8a47c2b33e2f4863bcab64522e89e9b0f335bbff327c8c4",
+    "assets/reference/official-map/mainline-current-minimap-panel-source-manifest.json": "5b619053d5611b5391a9c486e0763d39f377d4d3550b8845d12598e04fc7a26c",
+    "unity/Assets/Game/Resources/Map14/UI/HandIn/Normal.anim.meta": "bd708eba8fc50cebc6d481dc99c7ccffc3e4cd7d2dcc64ed33d1ec7c8efbd9bd",
+    "assets/reference/official-map/map14-handin-ui-bindings-source-manifest.json": "4a4886f86d2311fb101faa68eda4d232520eb5c839d5a17303fbcbbc6043d3e2",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/bind_current_remaining_animation_inputs.py": "cfe4448669d5a8281e2fe4834875556d99a3a9f4bd93458774f444d3030ef541",
+    "scripts/prepare_current_partner_native.py": "c86142bb09026db20096625a4f366dc36c9dbb4368793e0bbb33609d087675d4",
+    "scripts/inventory_resource_source_versions.py": "5810fae2beece9394611aadeee4c95c5fe7311e1961cd89ea9757606c4af42b0"
+  },
+  "generator": {
+    "path": "scripts/replace_current_remaining_normal_clips.py",
+    "sha256": "db2f43ce356842203d3b659451131fdf3fd562e91a31b063f5b682f913f85363"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Resources/World/Mainline/HandIn/Normal.anim",
+      "previous_sha256": "4dd795bea32dfbcfc1e82ead0098f004f2d9ba93010e9022fb2ce328e2187952",
+      "sha256": "db96a079b9aa95d5612005e8fc1b86289269de2e80579726ba28198eb070a79c",
+      "meta_sha256": "d430ee55f9ac6996af8116bab76487ca54dc0bcfc7fd1eef7c2f932ee53ac5d0",
+      "guid": "6de4ff7135fc61c34b29c9760c9ee3fd",
+      "source": {
+        "bundle": "defaultpackage_assets_animation_ui_common.bundle",
+        "bundle_hash": "4984e430653bcfeed7bc1bc96c3d6300",
+        "path_id": "4450864898414448759",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/4984e430653bcfeed7bc1bc96c3d6300.bundle",
+        "raw_size": 4082,
+        "raw_sha256": "dec7ef797be61b631da8b0a5493221ca1753b0c27548338b09c57f53b46491b7"
+      },
+      "original_sha256": "b1521a172458fba3bf28ef087b45a5959fed73b0b9132c462bb5062da3b71f07",
+      "historical_original_sha256": "ba857058e3722d722cf1daa0074dd40992385f6dd09926ca7f78e88a00cb48ff",
+      "historical_mapping": {
+        "receipt": "assets/reference/official-map/mainline-handin-ui-bindings-source-manifest.json",
+        "snapshot": {
+          "path": "unity/Assets/Game/Resources/World/Mainline/HandIn/catalog.json",
+          "revision": "a4423728e7a11b2a6e3891aea9293df47b7011fe",
+          "sha256": "7350396e84fcf0ee0deb9159842f7af0cf8a251d7cea6714ae858a5e7cc65dbb",
+          "owner_receipt": "assets/reference/official-map/mainline-handin-ui-bindings-source-manifest.json"
+        }
+      },
+      "historical_object_pointers": [
+        "/buttonAnimation/clips/0"
+      ],
+      "current_conversion": {
+        "receipt": "assets/reference/current-native-animation-assets-source-manifest.json",
+        "path": "unity/Assets/Official/Home/UI/CartWindows/Animation/UI/Common/Normal.anim",
+        "sha256": "db96a079b9aa95d5612005e8fc1b86289269de2e80579726ba28198eb070a79c"
+      },
+      "serialized_version": 7,
+      "format_change": false,
+      "changed_fields": [
+        "m_ScaleCurves",
+        "m_ClipBindingConstant",
+        "m_AnimationClipSettings"
+      ],
+      "operation": "Replace complete current clip data using the existing authenticated conversion; retain installed object ID and metadata."
+    },
+    {
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Animation/UI/Common/Normal_0.anim",
+      "previous_sha256": "4dd795bea32dfbcfc1e82ead0098f004f2d9ba93010e9022fb2ce328e2187952",
+      "sha256": "db96a079b9aa95d5612005e8fc1b86289269de2e80579726ba28198eb070a79c",
+      "meta_sha256": "587ed8e17adcd9a1d8a47c2b33e2f4863bcab64522e89e9b0f335bbff327c8c4",
+      "guid": "475136ebfaf39bd867ec56ca641c5cb9",
+      "source": {
+        "bundle": "defaultpackage_assets_animation_ui_common.bundle",
+        "bundle_hash": "4984e430653bcfeed7bc1bc96c3d6300",
+        "path_id": "4450864898414448759",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/4984e430653bcfeed7bc1bc96c3d6300.bundle",
+        "raw_size": 4082,
+        "raw_sha256": "dec7ef797be61b631da8b0a5493221ca1753b0c27548338b09c57f53b46491b7"
+      },
+      "original_sha256": "b1521a172458fba3bf28ef087b45a5959fed73b0b9132c462bb5062da3b71f07",
+      "historical_original_sha256": "ba857058e3722d722cf1daa0074dd40992385f6dd09926ca7f78e88a00cb48ff",
+      "historical_mapping": {
+        "receipt": "assets/reference/official-map/mainline-current-minimap-panel-source-manifest.json"
+      },
+      "historical_object_pointers": [
+        "/objects/cab-c7fb6f6fa5e12c6915469bf220c6cfff:4450864898414448759"
+      ],
+      "current_conversion": {
+        "receipt": "assets/reference/current-native-animation-assets-source-manifest.json",
+        "path": "unity/Assets/Official/Home/UI/CartWindows/Animation/UI/Common/Normal.anim",
+        "sha256": "db96a079b9aa95d5612005e8fc1b86289269de2e80579726ba28198eb070a79c"
+      },
+      "serialized_version": 7,
+      "format_change": false,
+      "changed_fields": [
+        "m_ScaleCurves",
+        "m_ClipBindingConstant",
+        "m_AnimationClipSettings"
+      ],
+      "operation": "Replace complete current clip data using the existing authenticated conversion; retain installed object ID and metadata."
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Map14/UI/HandIn/Normal.anim",
+      "previous_sha256": "4dd795bea32dfbcfc1e82ead0098f004f2d9ba93010e9022fb2ce328e2187952",
+      "sha256": "db96a079b9aa95d5612005e8fc1b86289269de2e80579726ba28198eb070a79c",
+      "meta_sha256": "bd708eba8fc50cebc6d481dc99c7ccffc3e4cd7d2dcc64ed33d1ec7c8efbd9bd",
+      "guid": "1f03824098caf2ef30bfecc0616e6952",
+      "source": {
+        "bundle": "defaultpackage_assets_animation_ui_common.bundle",
+        "bundle_hash": "4984e430653bcfeed7bc1bc96c3d6300",
+        "path_id": "4450864898414448759",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/4984e430653bcfeed7bc1bc96c3d6300.bundle",
+        "raw_size": 4082,
+        "raw_sha256": "dec7ef797be61b631da8b0a5493221ca1753b0c27548338b09c57f53b46491b7"
+      },
+      "original_sha256": "b1521a172458fba3bf28ef087b45a5959fed73b0b9132c462bb5062da3b71f07",
+      "historical_original_sha256": "ba857058e3722d722cf1daa0074dd40992385f6dd09926ca7f78e88a00cb48ff",
+      "historical_mapping": {
+        "receipt": "assets/reference/official-map/map14-handin-ui-bindings-source-manifest.json",
+        "snapshot": {
+          "path": "unity/Assets/Game/Resources/Map14/UI/HandIn/catalog.json",
+          "revision": "a3d306f0f0960f90d0f0d71ddefe5064c017d137",
+          "sha256": "22df53194d942c5b71684aa6aa8209d7366042d2b541921d5d477c1cf97c7313",
+          "owner_receipt": "assets/reference/official-map/map14-handin-ui-bindings-source-manifest.json"
+        }
+      },
+      "historical_object_pointers": [
+        "/buttonAnimation/clips/0"
+      ],
+      "current_conversion": {
+        "receipt": "assets/reference/current-native-animation-assets-source-manifest.json",
+        "path": "unity/Assets/Official/Home/UI/CartWindows/Animation/UI/Common/Normal.anim",
+        "sha256": "db96a079b9aa95d5612005e8fc1b86289269de2e80579726ba28198eb070a79c"
+      },
+      "serialized_version": 7,
+      "format_change": false,
+      "changed_fields": [
+        "m_ScaleCurves",
+        "m_ClipBindingConstant",
+        "m_AnimationClipSettings"
+      ],
+      "operation": "Replace complete current clip data using the existing authenticated conversion; retain installed object ID and metadata."
+    }
+  ],
+  "operation": "Update only the three historically mapped installed Normal clips. Both sides are Unity AnimationClip serializedVersion 7 with identical declared field schema and consumer mode. Changed curve-array contents, bindings and loop settings are current data; no format conversion or unused resource conversion. Same-format replacement requires no runtime validation."
+}
