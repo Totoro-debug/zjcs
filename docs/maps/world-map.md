@@ -26,6 +26,8 @@
 
 世界角色的[移动与地形效果](../../assets/reference/official-map/current-map-character-effects-source-manifest.json)保留角色状态、移动类型、地形、方向与滑行区域的原始选择，以及显示恢复后的重播、覆盖对象归属和 GUID 请求缓存释放。浅水视图复用实际外观材质事件与共用浅水控制器；变换锁保留原始旋转和缩放通知。各地图仍须绑定完整效果配置、原生演出资源与实际滑行锁定服务。
 
+角色的[扩展提示视图](../../assets/reference/official-map/current-map-character-extenders-source-manifest.json)按原始类型和 GUID 延迟加载、缓存并释放资源句柄。滑行箭头使用[原生层级及素材](../../assets/reference/official-map/current-map-character-extender-assets-source-manifest.json)，由实际主角网格、原始站立查询、移动通知和所属地图的滑行区域服务共同控制；保留订阅、取消订阅及方向判断顺序，完整主角构建仍须接入这些服务。
+
 已使用的地图界面动画按[当前官方片段来源](../../assets/reference/official-map/current-map-ui-animation-inputs-source-manifest.json)核对完整原生数据及有序外部引用表及[历史包恢复后的补充绑定](../../assets/reference/official-map/current-map-ui-animation-recovered-inputs-source-manifest.json)；相同片段保留现有导入格式、消费者名称适配、GUID 和本地编号。其他界面资源及运行代码分别维护。
 
 既有小地图入口的循环片段按[当前原生曲线来源](../../assets/reference/current-existing-ui-clip-weights-source-manifest.json)维护，保持原有轨道、事件及资源身份。

@@ -3664,6 +3664,16 @@
       "sha256": "19d1c4895df5c676b66187bb6f29f15a929dac6bb0d41bc7af9450b9165bbf17",
       "meta_sha256": "11f1c255a8bce6f5a1c4176fef687d0e128c8fad2fbc39b20b383b358f1d5078"
     },
+    "MapCharacterExtendSupporterForSlideArrow": {
+      "path": "unity/Assets/Game/Runtime/Official/MapCharacterExtenders/MapCharacterExtendSupporterForSlideArrow.cs",
+      "pointer": {
+        "fileID": 11500000,
+        "guid": "338283babf03d4974e1486f2802ded52",
+        "type": 3
+      },
+      "sha256": "258284d5dd9a92ede22f12df84fbb918a2ce3f1805abcdcbff29fb24d4b426a5",
+      "meta_sha256": "5cd25aaac5995b2d7d5131d75d2108a3a6a106a31d62294b1db37241e7f2307b"
+    },
     "PlayerBubbleController": {
       "path": "unity/Assets/Game/Runtime/Official/PlayerBubbles/PlayerBubbleController.cs",
       "pointer": {
@@ -4312,8 +4322,12 @@
         "ns": "",
         "asm": "Assembly-CSharp"
       },
-      "target": null,
-      "source": null
+      "target": {
+        "class": "ECMapCharacterExtendSupporterView",
+        "ns": "Zjcs.Official.MapCharacterExtenders",
+        "asm": "Zjcs.Official.MapCharacterExtenders"
+      },
+      "source": "unity/Assets/Game/Runtime/Official/MapCharacterExtenders/ECMapCharacterExtendSupporterView.cs"
     },
     {
       "original": {
@@ -4633,8 +4647,12 @@
     "unity/Assets/Game/Runtime/Official/PartnersUI/Zjcs.Official.PartnersUI.asmdef": "632ccfd70a0f111fe47f639cc1fa9e6e1e474de0e2c9dac87b013b607940e5ed",
     "scripts/prepare_current_map_character_views.py": "382b13c2ef2d94bee170e8b1a82f6a4435c057d3ce3b7f791e45882fe0ea7ecf",
     "scripts/prepare_current_map_character_effects.py": "0b265a65b9bbd43aaf5d64629546aedae5073e1524846a1d4873f6dcbb7ecb2e",
+    ".tools/source-packages/current/official-code/client-source/ECMapCharacterExtendSupporterView.cs": "75dc56ce43cfdba581020d6f7ff9f7b34cee86e68da6a4f5333919c15147c0c8",
+    "unity/Assets/Game/Runtime/Official/MapCharacterExtenders/ECMapCharacterExtendSupporterView.cs": "089ac9c23e40d76386a192594860af4b3aa9ae0408c6138c6ebc5629f2d9d551",
+    "unity/Assets/Game/Runtime/Official/MapCharacterExtenders/Zjcs.Official.MapCharacterExtenders.asmdef": "075e342065a7dc5512cf821aac89fca9ccec9dbe56acfb4807fa83fa0440664c",
+    "scripts/prepare_current_map_character_extenders.py": "ae118a0892bce98f7369494a2164c0a438183af2b69f6369443bf53046dcad6a",
     "scripts/record_current_island_player_prefab_preflight.py": "52cc87139bf71d254c04eb55842f208d259a184ffeda643d2ba94246733a33db",
-    "scripts/prepare_current_island_player_prefab.py": "39abddeea0de44295b8dc55c729564728c3a8705924dd92848e8e40d51775b4e",
+    "scripts/prepare_current_island_player_prefab.py": "0bf8d1eeeb36318cece5508236835f9f8515e56c65993da0a2f5f47ee71215b1",
     "assets/reference/official-map/current-island-player-playables-source-manifest.json": "96ff46314e9abbfcc0a101f1de9f6392fca4bc11f03d2054ee3871506a07e5ab"
   },
   "scope": "Read-only source preflight of the current complete player hierarchy. Mono and managed-reference availability is derived from the actual recovered documents and current binding registry. Recovered playable identities are matched exactly against verified installed payloads; availability does not prove formal player construction or runtime integration."

@@ -1,0 +1,36 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/ECMapCharacterExtendSupporterView.cs": "75dc56ce43cfdba581020d6f7ff9f7b34cee86e68da6a4f5333919c15147c0c8",
+    ".tools/source-packages/current/official-code/client-source/MapCharacterExtendSupporterForSlideArrow.cs": "922a4e46097e446fcfbdda5d1967ae86b15cc8dde0a4f063b1d4bb194edbbeb2",
+    ".tools/source-packages/current/official-code/client-source/MapCharacterExtendSupporterType.cs": "f3d9edb7a211532adbaa94b666037ebbff48106bef55db8c7e8c96f9fe930dce",
+    ".tools/source-packages/current/official-code/client-source/IMapCharacterExtendSupporter.cs": "c4ce9beefcd24e4ec7f83eec0beb9f0d659e64abccd11e6ecb39dac638ce0328",
+    ".tools/source-packages/current/official-code/client-source/UIUtils.cs": "b6a88b20df5a8222afafd086f2ae949a5dc661380901bfed6f92449802f57fcf",
+    ".tools/source-packages/current/official-code/client-source/IMapMeCharacterMoveHandler.cs": "27dd16617b977ecd9b2d7e756a2072bd33bb3ea524d838504d42589c01ebd88c",
+    ".tools/source-packages/current/official-code/client-source/IMapMyCharacterManagerProxy.cs": "1a8bffdc76978133983a41b63e8c3088a6050113b3fecf7eee8858993f86b10a",
+    ".tools/source-packages/current/official-code/common-source/Common/GridMoverComponent.cs": "0482718b0260b2fcfb8d765615b1c334d22918d9fae5e180b3a9c0f0b20d29db",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "scripts/prepare_current_map_character_extenders.py": "ae118a0892bce98f7369494a2164c0a438183af2b69f6369443bf53046dcad6a",
+    "scripts/fixtures/map_character_extender_checks.cs": "d0b8cc356167032070e2be7a50e08387b7f169983bdd8ffc71cf73126b2f836d",
+    "scripts/prepare_current_map_character_extender_validation.py": "6ad59a3d5e0f4c0b3bddf03b85924c23ed63785a097b6c54c35f47146561b3f6"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/MapCharacterExtenders.meta": "3cca6c35076f5ebccbb867763145dc9ca7aa8f94129dc53b7ed0b9a68ce4ffe9",
+    "unity/Assets/Game/Runtime/Official/MapCharacterExtenders/ECMapCharacterExtendSupporterView.cs": "089ac9c23e40d76386a192594860af4b3aa9ae0408c6138c6ebc5629f2d9d551",
+    "unity/Assets/Game/Runtime/Official/MapCharacterExtenders/ECMapCharacterExtendSupporterView.cs.meta": "62eaddc0f4b2a55a98f2fb7441ca6e366d84eb4bf4d3b58b96ffafde15fa7b25",
+    "unity/Assets/Game/Runtime/Official/MapCharacterExtenders/IMapCharacterExtendSupporter.cs": "5d5cddefc7d8a21ac5e861eb126eb828915cf432dd56fbe9b242c592ce19cc16",
+    "unity/Assets/Game/Runtime/Official/MapCharacterExtenders/IMapCharacterExtendSupporter.cs.meta": "c59e20789c31df2805c4da42c4fc654c1a1be958a82ba11e4c01a0eb2433cd8a",
+    "unity/Assets/Game/Runtime/Official/MapCharacterExtenders/MapCharacterExtendBindings.cs": "bb8dd4e994a71c4223685a2c366b6fb96275d7050ab873f8694309a47d3c44d9",
+    "unity/Assets/Game/Runtime/Official/MapCharacterExtenders/MapCharacterExtendBindings.cs.meta": "88bcb372fa21eecd8c4bbfbf01f49917d710af395cf5a48d0fcf43ac851d80eb",
+    "unity/Assets/Game/Runtime/Official/MapCharacterExtenders/MapCharacterExtendSupporterForSlideArrow.cs": "258284d5dd9a92ede22f12df84fbb918a2ce3f1805abcdcbff29fb24d4b426a5",
+    "unity/Assets/Game/Runtime/Official/MapCharacterExtenders/MapCharacterExtendSupporterForSlideArrow.cs.meta": "5cd25aaac5995b2d7d5131d75d2108a3a6a106a31d62294b1db37241e7f2307b",
+    "unity/Assets/Game/Runtime/Official/MapCharacterExtenders/MapCharacterExtendSupporterType.cs": "350428fd7119315a75152a33dd8651f198ad7d57623377220e102ae9e7697b9b",
+    "unity/Assets/Game/Runtime/Official/MapCharacterExtenders/MapCharacterExtendSupporterType.cs.meta": "4494c8f675dc7735a3fabd23a6916fb9f58265cc43e470a4d0392163ed593abd",
+    "unity/Assets/Game/Runtime/Official/MapCharacterExtenders/Zjcs.Official.MapCharacterExtenders.asmdef": "075e342065a7dc5512cf821aac89fca9ccec9dbe56acfb4807fa83fa0440664c",
+    "unity/Assets/Game/Runtime/Official/MapCharacterExtenders/Zjcs.Official.MapCharacterExtenders.asmdef.meta": "fa0c8095f48bd07a276df01ea680ab39adadd0d472ce9c4157f31ddf76aaa9a6"
+  },
+  "scope": "Complete original cached extension view and sliding-arrow component. Original GUID selection, resource retention, scene injection/reset order, grid/move subscriptions and neighbor/stand/moving short-circuit order are preserved. Owning map supplies the actual player, original mover queries and movement notifications; full player construction remains required."
+}

@@ -30,7 +30,16 @@ class PlayerBinding(IslandRootBinding):
             **{'class':'ECCharacterAppearPlayableHandler'},ns='Zjcs.Official.CharacterAppearPlayables',asm='Zjcs.Official.CharacterAppearPlayables'),source=path)
         for file in (path,assembly):self.inputs[file.relative_to(ROOT).as_posix()]=sha(file.read_bytes())
         self.register_current_shared_views(official)
+        from prepare_current_map_character_extenders import convert as extender
+        name='ECMapCharacterExtendSupporterView';folder='MapCharacterExtenders'
+        original=self.recovery.apk.source.prepared_path/'official-code/client-source'/(name+'.cs');path=official/folder/(name+'.cs')
+        self.inputs.update(self.recovery.apk.source.verify_code_files([original]))
+        if extender(name,original.read_text('utf-8-sig'))!=path.read_text('utf8'):raise ValueError('Current complete character extender differs')
+        self.managed_types[name]=dict(target=dict(**{'class':name},ns='Zjcs.Official.'+folder,asm='Zjcs.Official.'+folder),source=path)
+        for p in (path,official/folder/('Zjcs.Official.'+folder+'.asmdef'),ROOT/'scripts/prepare_current_map_character_extenders.py'):
+            self.inputs[p.relative_to(ROOT).as_posix()]=sha(p.read_bytes())
         scripts = {
+            'MapCharacterExtendSupporterForSlideArrow': 'MapCharacterExtenders',
             'PlayerBubbleController': 'PlayerBubbles',
             'PlayerBubbleHandlerBehaviour': 'PlayerBubbles',
             'PlayerBubbleHandlerChatMap': 'PlayerBubbles',
