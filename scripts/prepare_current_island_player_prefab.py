@@ -38,6 +38,14 @@ class PlayerBinding(IslandRootBinding):
         self.managed_types[name]=dict(target=dict(**{'class':name},ns='Zjcs.Official.'+folder,asm='Zjcs.Official.'+folder),source=path)
         for p in (path,official/folder/('Zjcs.Official.'+folder+'.asmdef'),ROOT/'scripts/prepare_current_map_character_extenders.py'):
             self.inputs[p.relative_to(ROOT).as_posix()]=sha(p.read_bytes())
+        from prepare_current_map_character_action_provider import convert as action_provider
+        name='ECMapCharacterActionProviderView';folder='MapCharacterActions'
+        original=self.recovery.apk.source.prepared_path/'official-code/client-source'/(name+'.cs');path=official/folder/(name+'.cs')
+        self.inputs.update(self.recovery.apk.source.verify_code_files([original]))
+        if action_provider(original.read_text('utf-8-sig'))!=path.read_text('utf8'):raise ValueError('Current complete character action provider differs')
+        self.managed_types[name]=dict(target=dict(**{'class':name},ns='Zjcs.Official.'+folder,asm='Zjcs.Official.'+folder),source=path)
+        for p in (path,official/folder/('Zjcs.Official.'+folder+'.asmdef'),ROOT/'scripts/prepare_current_map_character_action_provider.py'):
+            self.inputs[p.relative_to(ROOT).as_posix()]=sha(p.read_bytes())
         scripts = {
             'MapCharacterExtendSupporterForSlideArrow': 'MapCharacterExtenders',
             'PlayerBubbleController': 'PlayerBubbles',

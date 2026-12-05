@@ -28,6 +28,8 @@
 
 角色的[扩展提示视图](../../assets/reference/official-map/current-map-character-extenders-source-manifest.json)按原始类型和 GUID 延迟加载、缓存并释放资源句柄。滑行箭头使用[原生层级及素材](../../assets/reference/official-map/current-map-character-extender-assets-source-manifest.json)，由实际主角网格、原始站立查询、移动通知和所属地图的滑行区域服务共同控制；保留订阅、取消订阅及方向判断顺序，完整主角构建仍须接入这些服务。
 
+[角色动作提供视图](../../assets/reference/official-map/current-map-character-action-provider-source-manifest.json)从同一个原始动作代理及容器中读取当前动作，保留列表顺序、动作类的正负缓存、重复提供者分支和开始／结束通知。提供者及其更新订阅直接借用原始 Common 对象；卸载解除原始事件与数据订阅，不创建另一套动作状态。
+
 已使用的地图界面动画按[当前官方片段来源](../../assets/reference/official-map/current-map-ui-animation-inputs-source-manifest.json)核对完整原生数据及有序外部引用表及[历史包恢复后的补充绑定](../../assets/reference/official-map/current-map-ui-animation-recovered-inputs-source-manifest.json)；相同片段保留现有导入格式、消费者名称适配、GUID 和本地编号。其他界面资源及运行代码分别维护。
 
 既有小地图入口的循环片段按[当前原生曲线来源](../../assets/reference/current-existing-ui-clip-weights-source-manifest.json)维护，保持原有轨道、事件及资源身份。
