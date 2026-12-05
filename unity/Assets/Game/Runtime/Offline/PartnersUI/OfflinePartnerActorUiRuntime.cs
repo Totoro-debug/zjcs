@@ -33,6 +33,7 @@ namespace Zjcs.Offline.PartnersUI
 
         public IProfessionPlayerInfoBindings PlayerInfo => npcIcons.PlayerInfo;
         public IProfessionPlayerAppearanceBindings PlayerAppearance { get; }
+        public bool OwnsProfile(OfflineMainlineProgressSession value) => !disposed && ReferenceEquals(session, value);
         public ITeamIconServices TeamIcons => npcIcons;
         public OfflinePartnerNpcRuntime NpcRuntime => npcRuntime;
 

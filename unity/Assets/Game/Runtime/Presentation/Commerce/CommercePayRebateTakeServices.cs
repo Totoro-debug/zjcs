@@ -4,6 +4,7 @@ using UnityEngine;
 using Zjcs.Offline.Commerce;
 using Zjcs.Offline.PartnersUI;
 using Zjcs.Offline.ProfessionUI;
+using Zjcs.Offline.Progression;
 using Zjcs.Official.PayRebate;
 using Zjcs.Official.PayRebatePageUI;
 using Zjcs.Official.ProfessionUI;
@@ -27,16 +28,21 @@ namespace Zjcs.Presentation.Commerce
         readonly Action<GameObject> close;
         readonly List<Func<PayRebateAward, bool>> awards = new List<Func<PayRebateAward, bool>>();
         readonly long playerId;
+        readonly OfflineCommerceSession session;
         bool available = true;
 
         public CommercePayRebateTakeServices(CommerceFeatureRuntime runtime,
             OfflinePartnerActorUiRuntime actors, Func<int, Sprite> icon,
             Action<IWindowOperator> popupRules, Action<IWindowOperator, long> popupFormula,
             Action<IWindowOperator, int> popupAppearance, Action<IWindowOperator> popupConfirm,
-            Func<IWindowOperator, PayRebateAward, GameObject> popupAward, Action<GameObject> close)
+            Func<IWindowOperator, PayRebateAward, GameObject> popupAward, Action<GameObject> close,
+            OfflineMainlineProgressSession profile)
         {
             this.runtime = runtime && runtime.IsOpen ? runtime : throw new ArgumentException("Open the selected profile first.", nameof(runtime));
             this.actors = actors ?? throw new ArgumentNullException(nameof(actors));
+            if (!runtime.OwnsProfile(profile) || !actors.OwnsProfile(profile))
+                throw new ArgumentException("Bind commerce and appearance to the same actual profile.", nameof(profile));
+            session = runtime.Session;
             this.icon = icon ?? throw new ArgumentNullException(nameof(icon));
             this.popupRules = popupRules ?? throw new ArgumentNullException(nameof(popupRules));
             this.popupFormula = popupFormula ?? throw new ArgumentNullException(nameof(popupFormula));
@@ -46,11 +52,10 @@ namespace Zjcs.Presentation.Commerce
             this.close = close ?? throw new ArgumentNullException(nameof(close));
             rules = OfflineCashRebateRules.LoadDefault();
             playerId = actors.PlayerAppearance.MainPlayer.Id;
-            WindowClosed += _ => { };
         }
-        public int Profession => runtime.ProfessionId;
-        public long CashRechargeValue => runtime.CurrentCashRechargeValue;
-        public long ClaimedVoucherValue => runtime.ClaimedRebateVoucherValue;
+        public int Profession { get { RequireCurrent(); return runtime.ProfessionId; } }
+        public long CashRechargeValue { get { RequireCurrent(); return runtime.CurrentCashRechargeValue; } }
+        public long ClaimedVoucherValue { get { RequireCurrent(); return runtime.ClaimedRebateVoucherValue; } }
         public ECurrencyType Currency => ECurrencyType.CNY;
         public IReadOnlyList<TopUpRebateSetting> Bands => rules.Bands;
         public int CurrencyStarRatio => 1;
@@ -69,16 +74,17 @@ namespace Zjcs.Presentation.Commerce
         public Sprite AppearanceIcon(int itemId) => icon(itemId) ?? throw new InvalidOperationException("The selected native rebate appearance icon is unavailable: " + itemId);
         public void RefreshSavedData()
         {
-            if (!runtime.IsOpen || runtime.ActiveProfileSlotId == null) { available = false; Unavailable?.Invoke(); return; }
+            RequireCurrent();
+            if (!session.Advance(DateTime.Now)) throw new InvalidOperationException("返利存档刷新失败，请重试。");
             if (actors.PlayerAppearance is OfflineProfessionAppearanceBindings projection)
                 projection.Refresh(AppearanceOperateSource.Normal);
             AppearanceSkinChanged?.Invoke(AppearanceData);
         }
-        public void PopupVoucherRuleTable(IWindowOperator owner) => popupRules(owner);
-        public void PopupFormula(IWindowOperator owner, long starValue) => popupFormula(owner, starValue);
-        public void PopupAppearanceItem(IWindowOperator owner, int itemId) => popupAppearance(owner, itemId);
-        public void PopupConfirmation(IWindowOperator owner) => popupConfirm(owner);
-        public GameObject PopupAward(IWindowOperator owner, PayRebateAward award) => popupAward(owner, award);
+        public void PopupVoucherRuleTable(IWindowOperator owner) { RequireCurrent(); popupRules(owner); }
+        public void PopupFormula(IWindowOperator owner, long starValue) { RequireCurrent(); popupFormula(owner, starValue); }
+        public void PopupAppearanceItem(IWindowOperator owner, int itemId) { RequireCurrent(); popupAppearance(owner, itemId); }
+        public void PopupConfirmation(IWindowOperator owner) { RequireCurrent(); popupConfirm(owner); }
+        public GameObject PopupAward(IWindowOperator owner, PayRebateAward award) { RequireCurrent(); return popupAward(owner, award); }
         public IDisposable SubscribeAwards(Func<PayRebateAward, bool> handler)
         {
             if (handler == null) throw new ArgumentNullException(nameof(handler));
@@ -86,14 +92,20 @@ namespace Zjcs.Presentation.Commerce
         }
         public void Close(GameObject window) => close(window);
         public void NotifyWindowClosed(GameObject window) => WindowClosed?.Invoke(window);
-        public void NotifyUnavailable() { available = false; Unavailable?.Invoke(); }
+        public void NotifyUnavailable() { if (!available) return; available = false; Unavailable?.Invoke(); }
         public void NotifyAward(CommerceTransactionResult result)
         {
-            if (result == null || result.Code != CommerceTransactionCode.Applied) return;
+            if (!IsAvailable || result == null || result.Code != CommerceTransactionCode.Applied) return;
             var award = new PayRebateAward(result.Rewards);
-            foreach (var handler in awards.ToArray()) handler(award);
+            foreach (var handler in awards.ToArray()) if (awards.Contains(handler) && handler(award)) break;
         }
-        public bool IsAvailable => available && runtime.IsOpen;
+        public bool IsAvailable {
+            get {
+                if (available && (!runtime || !runtime.IsOpen || !ReferenceEquals(runtime.Session, session))) NotifyUnavailable();
+                return available;
+            }
+        }
+        void RequireCurrent() { if (!IsAvailable) throw new InvalidOperationException("存档已切换，请重新打开返利页面。"); }
         sealed class Subscription : IDisposable
         {
             Action release; internal Subscription(Action release) { this.release = release; }

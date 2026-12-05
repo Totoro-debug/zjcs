@@ -10,6 +10,8 @@ using Zjcs.Offline.PartnersUI;
 using Zjcs.Offline.ProfessionUI;
 using Zjcs.Offline.Progression;
 using Zjcs.Offline.State;
+using Zjcs.Offline.Commerce;
+using Zjcs.Presentation.Commerce;
 using Zjcs.Official.PartnersUI;
 using Zjcs.Official.ProfessionUI;
 using Zjcs.Official.WorldUI;
@@ -72,6 +74,7 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
             var actors=new OfflinePartnerActorUiRuntime(session,character,OfficialPartnerAssetCatalog.LoadDefault(),
                 new OfflineProfessionImageResourceLoader(assets.images),text,null,null,parts,sequences.CreatePose);
             parts.RegisterTextures();
+            CheckRebatePageServices(actors,session,slot,saves,sex);
             Current.PlayerAnimationAppearance appearance=null;
             var root=windows.Popup(prefab,text,window=>{
                 actors.BindTree(window);sequences.BindTree(window);
@@ -119,5 +122,38 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
         }
         RigRequire(errors==0,"Original appearance, native animation sequence and cleanup produce no runtime errors");
         HomeCurrencyWindowsNativeValidation.RigFinished=true;
+    }
+    void CheckRebatePageServices(OfflinePartnerActorUiRuntime actors,OfflineMainlineProgressSession profile,string slot,string saves,Sex sex)
+    {
+        var owner=new GameObject("ActualRebatePageRuntime");
+        var runtime=owner.AddComponent<CommerceFeatureRuntime>();runtime.PersistentRoot=saves;runtime.OpenProfile(slot,profile);
+        int opens=0,received=0,fallthrough=0,unavailable=0;long formula=-1;int item=0;
+        var services=new CommercePayRebateTakeServices(runtime,actors,_=>null,_=>opens++,(_,value)=>formula=value,
+            (_,value)=>item=value,_=>opens++,(_,__)=>null,_=>{},profile);
+        services.Unavailable+=()=>unavailable++;
+        services.RefreshSavedData();
+        RigRequire(services.IsAvailable&&services.PlayerId==actors.PlayerAppearance.MainPlayer.Id&&services.Sex==sex,
+            "Rebate service binds commerce and appearance to the same actual profile");
+        services.PopupFormula(null,801);services.PopupAppearanceItem(null,services.AppearanceItemId(sex));
+        RigRequire(formula==801&&item==(sex==Sex.Male?36000:36100),"Native formula/item callbacks retain original arguments and configured reward sex");
+        var product=runtime.Catalog.Data.vouchers.OrderBy(row=>runtime.Catalog.MoneyCost(row.moneyCostId).currencyCost).First();
+        RigRequire(runtime.Purchase(runtime.Quote("voucher",product.id,0),CommercePaymentMethod.CashConfirmation).Code==CommerceTransactionCode.Applied,
+            "Actual saved cash order supplies page-service test data");
+        services.RefreshSavedData();
+        RigRequire(services.CashRechargeValue==runtime.CurrentCashRechargeValue&&services.CashRechargeValue>0,"Page reads refreshed real cash ledger");
+        var take=runtime.ClaimCashRebate();
+        RigRequire(take.Code==CommerceTransactionCode.Applied,"Actual durable difference claim supplies the award notification");
+        var subscription=services.SubscribeAwards(award=>{received++;return true;});
+        using var later=services.SubscribeAwards(award=>{fallthrough++;return false;});
+        services.NotifyAward(take);
+        RigRequire(received==1&&fallthrough==0,"Consumed native rebate award stops propagation");
+        subscription.Dispose();services.NotifyAward(runtime.ClaimCashRebate());
+        RigRequire(received==1&&fallthrough==0,"Unchanged claim cannot publish rewards again");
+        runtime.CloseProfile();runtime.OpenProfile(slot,profile);
+        RigRequire(!services.IsAvailable&&unavailable==1,"Reopening even the same slot invalidates the old page session once");
+        bool rejected=false;try{services.PopupConfirmation(null);}catch(InvalidOperationException){rejected=true;}
+        services.NotifyAward(take);
+        RigRequire(rejected&&opens==0&&received==1&&fallthrough==0&&unavailable==1,"Stale page cannot open confirmation or publish an award into another session");
+        runtime.CloseProfile();UnityEngine.Object.Destroy(owner);
     }
 }

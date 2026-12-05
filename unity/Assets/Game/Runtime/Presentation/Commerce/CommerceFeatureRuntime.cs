@@ -29,6 +29,7 @@ namespace Zjcs.Presentation.Commerce
             get { EnsureCatalog(); return assetCatalog.ChineseTmpFont; }
         }
         public bool IsOpen => session != null && offers != null;
+        public bool OwnsProfile(OfflineMainlineProgressSession value) => value != null && ReferenceEquals(profile, value);
         public long CurrentCashRechargeValue => session == null ? 0 : session.State.CashRechargeValue;
         public long ClaimedRebateVoucherValue => session == null ? 0 : session.State.RebateClaimedVoucherValue;
         public int CurrentRebateVoucher => RebateRules.CurrentVoucher(CurrentCashRechargeValue);

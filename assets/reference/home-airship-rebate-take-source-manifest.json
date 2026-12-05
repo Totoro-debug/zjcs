@@ -43,13 +43,13 @@
     "output_sha256": "83645466207e105b17586fb9ca5ebd37d59d2ffc2c5cb757f946e928ba057ce7"
   },
   "module_sources": {
-    "scripts/prepare_home_airship_rebate_take.py": "2f79312d223542f286a3079dc1ecf78d45458e8070fb25211390acb9173c502d",
+    "scripts/prepare_home_airship_rebate_take.py": "6f50da7aab9a099b2afd089ae33ebe9372ee56b965005b8497a31b5d829c4113",
     "scripts/prepare_home_airship_rebate_confirmation.py": "24eccd1e3c457072195bfb3f29d4a8febe778543d4a0fb6246c36f200ece1eb3",
     "scripts/prepare_home_airship_rebate_preview_parts.py": "c9dd88642cc07d425e2c30f5ad671e5bbe22310e72223e6475ed78e2658087cb",
-    "scripts/prepare_rebate_confirmation_native_validation.py": "749fbc19a8fa5c43973430009e71c53749875522cba90515977db421c98b12d3",
-    "scripts/prepare_rebate_rig_native_validation.py": "ef8849918ba5b01fc870a15f5bb63300c7f69113862bf9383f23cd83b87b648e",
+    "scripts/prepare_rebate_confirmation_native_validation.py": "7936f2e5160a32490e2b66b1a26fac72020ae286cbb8646b41476f16c811b163",
+    "scripts/prepare_rebate_rig_native_validation.py": "d6c7b2cd4627e0b4ccd97a493478a4f70a2b2a28f9e23e75734c5c22a8895cb9",
     "scripts/test_rebate_confirmation_native.ps1": "c7688fc8b493e578e6b45cb2fcad6b69490e8601865e08682307cda3445aa0ac",
-    "scripts/fixtures/rebate_rig_native_validation.cs": "afea819ffe6f3ea3b673ce4d2d9bbca0e188df52a96a2874d6ff092b3571079f",
+    "scripts/fixtures/rebate_rig_native_validation.cs": "f0472bb4ab6c8443f4c4b823a996c27b47cc0e19ec7d2a88bc22d4f38543c21c",
     "unity/Assets/Game/Runtime/Official/PayRebatePageUI.meta": "47a894271aecad3bd97d70298d4d825c2d849a96de6716858915ef79cdb94eaf",
     "unity/Assets/Game/Runtime/Official/PayRebatePageUI/FirstPayPreviewAppearance.cs": "49224e4e6ec0aac9e07af48150012923e6274b71f7da82ac008c4cc74900d847",
     "unity/Assets/Game/Runtime/Official/PayRebatePageUI/FirstPayPreviewAppearance.cs.meta": "5406c17ccfba6f7aae57a367d599b5f25e9c718239d554e2a522913cf167f967",
@@ -63,16 +63,22 @@
     "unity/Assets/Game/Runtime/Official/PayRebatePageUI/TopUpRebateItem.cs.meta": "c824647efc673e2d3484e64ec739bc000c75698bb0a3b468578fb2456dbb4e68",
     "unity/Assets/Game/Runtime/Official/PayRebatePageUI/Zjcs.Official.PayRebatePageUI.asmdef": "24cdc07c781d2238b5def5f97ccb604b2139ed29641328ef67405488756b0be4",
     "unity/Assets/Game/Runtime/Official/PayRebatePageUI/Zjcs.Official.PayRebatePageUI.asmdef.meta": "3c98491689705976049dc9f11febf253e0d9c649068b0e8efd344e376e2e8a01",
-    "unity/Assets/Game/Runtime/Offline/PartnersUI/OfflinePartnerActorUiRuntime.cs": "20cb8a8f510e02d3cf18a42a8f4fcd211e9be5a18c54b87b5811faed4c569ece",
+    "unity/Assets/Game/Runtime/Offline/PartnersUI/OfflinePartnerActorUiRuntime.cs": "16d1ca030cb1455086a73479863c4d859d11987c391937f85e2b25baa20a29dd",
     "unity/Assets/Game/Runtime/Offline/PartnersUI/OfflineNativePlayerSequenceBindings.cs": "b034f945aa0200b204e7bd55280451a025a99041b8d80b06035bfd6b5c6018d4",
     "unity/Assets/Game/Runtime/Offline/PartnersUI/OfflineNativePlayerSequenceBindings.cs.meta": "33e8a773cceafff18152c677d232ef59e61cd33471459d9045b43b3d67b303a9",
     "unity/Assets/Game/Runtime/Offline/PartnersUI/NativeUiAnimationPose.cs": "a2c144eca40790d07bd25d74c51c7d2409ab196a432a6db6555f11049a2a4fb2",
     "unity/Assets/Game/Runtime/Offline/PartnersUI/NativeUiAnimationPose.cs.meta": "b1321cbd2b8863767ab18868a17f2ab83780c804d9ae14701ffb1538ce109cef",
     "unity/Assets/Game/Runtime/Offline/PartnersUI/PartnerNativeUiPose.cs": "67c4a7dbff47dabd76638dc9b9122b81d2dedd6122501e6bdbcb4f359f4444fd",
     "unity/Assets/Game/Runtime/Offline/PartnersUI/OfflineNativeUiPartBindings.cs": "1af7ea4a4e75e955a2e7629ee250765b501bc40c1513b26fe41d625924f09126",
-    "unity/Assets/Game/Runtime/Offline/PartnersUI/OfflineNativeUiPartBindings.cs.meta": "3579b9c9e5921a75459384ad36a8caf8d31fb70d7c705009a07c41322ed30634",
+    "unity/Assets/Game/Runtime/Offline/PartnersUI/OfflineNativeUiPartBindings.cs.meta": "1156366551d671dd3546e17e92c0a6cee0e89584b4e4a39a4fec2ce1911fe8ce",
     "unity/Assets/Game/Runtime/Offline/ProfessionUI/ProfessionNativeUiGraphic.Parts.cs": "b18ee6b68a03b7796f0a5066febc153c9779b45072c710182f3c477d835ed4eb",
-    "unity/Assets/Game/Runtime/Offline/ProfessionUI/ProfessionNativeUiGraphic.Parts.cs.meta": "f2544550d6a9e08a08d7dc18c3c815f5b2547d415f4181967eaa8676da149977"
+    "unity/Assets/Game/Runtime/Offline/ProfessionUI/ProfessionNativeUiGraphic.Parts.cs.meta": "620d4679242ac40747de7c268d2aad9d1c621d6604c84b42e5cb42fa8ae46932",
+    "unity/Assets/Game/Runtime/Presentation/Commerce/CommercePayRebateTakeServices.cs": "e7d7ae4cc2fc3d327d91568003b3269341eb01d1497be68c06e1314c43a873cc",
+    "unity/Assets/Game/Runtime/Presentation/Commerce/CommercePayRebateTakeServices.cs.meta": "a946654b59bd2ba0df76933c6cfc216041de6cbdd003515864a430c0c2f4eee5",
+    "unity/Assets/Game/Runtime/Presentation/Commerce/CommerceFeatureRuntime.cs": "908e26cd4d74a03a84fbe8ae5fae8dfaf245ebb28c453a30601a527577a71bcd",
+    "unity/Assets/Game/Runtime/Presentation/Commerce/Zjcs.Presentation.Commerce.asmdef": "7d720fc80e4e12765c9ea82371f4654a5d9ba2a6dc03061c4a425633a174f13a",
+    "unity/Assets/Game/Runtime/Offline/Commerce/OfflineCashRebateRules.cs": "0a1eb514bc20016ebb0c68983c541e6f5d1fe872f98dd6cf3c8df6d16c3e88ce",
+    "unity/Assets/Game/Runtime/Offline/Commerce/Zjcs.Offline.Commerce.asmdef": "c54012e5685e79b4b8af239419aeb714e8007190f5a2e8513a0f5ff60a9394e5"
   },
   "native_outputs": {
     "unity/Assets/Game/Resources/HomeAirship/Rebate/PayRebateTakePanel.prefab": "c8b277c326325b8f78c099ce9c0ef586f70d85c35ad589acf3a8e01fc3a5823c",
@@ -2782,7 +2788,7 @@
         "guid": "6c33245f5b5d01e118b0e34d8685508d",
         "type": 3
       },
-      "sha256": "8a01deb529aadd68f4dd16b2c8074348a042c8c21fc8995c1ec77923c2badec5",
+      "sha256": "e9ac563e184ee7f5388f9a6c222adf4d2cefafb554444fad0f1738f3dccfc917",
       "meta_sha256": "21dfcfbf1e6e5a3f75df8821e2a04f9823d3378e874e98fff9d92a51453452be"
     },
     "AppearanceSystem.SkeletonGraphicAnimSequence": {

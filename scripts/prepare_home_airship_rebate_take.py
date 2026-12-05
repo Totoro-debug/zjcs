@@ -60,6 +60,12 @@ def record(work):
         sources.append(runtime/'Offline/PartnersUI'/name)
     for name in ('ProfessionNativeUiGraphic.Parts.cs','ProfessionNativeUiGraphic.Parts.cs.meta'):
         sources.append(runtime/'Offline/ProfessionUI'/name)
+    for relative in ('Presentation/Commerce/CommercePayRebateTakeServices.cs',
+                     'Presentation/Commerce/CommercePayRebateTakeServices.cs.meta',
+                     'Presentation/Commerce/CommerceFeatureRuntime.cs',
+                     'Presentation/Commerce/Zjcs.Presentation.Commerce.asmdef',
+                     'Offline/Commerce/OfflineCashRebateRules.cs','Offline/Commerce/Zjcs.Offline.Commerce.asmdef'):
+        sources.append(runtime/relative)
     official=dict(proof['confirmation_source'])
     source=OfficialSource()
     official.update(source.verify_code_files([source.prepared_path/'official-code/client-source'/(name+'.cs') for name in

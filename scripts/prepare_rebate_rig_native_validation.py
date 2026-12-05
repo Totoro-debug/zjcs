@@ -17,6 +17,7 @@ if __name__ == '__main__':
         sources.append('Offline/PartnersUI/'+name)
     sources.extend('Offline/ProfessionUI/'+name for name in ('ProfessionNativeUiGraphic.Parts.cs','ProfessionNativeUiGraphic.Parts.cs.meta'))
     sources.append('Official/PayRebatePageUI.meta')
+    sources.append('Official/BattleSpinePlayables/AttachmentFollower.cs')
     stage(args.work,args.project,fixture_name='rebate_rig_native_validation.cs',language_folder='native-rebate-take',
           inputs_name='rebate-rig-fixture-inputs.json',additional_runtime=sources,
           additional_references=['Zjcs.Official.PayRebatePageUI','Zjcs.Offline.PartnersUI','Zjcs.Offline.PartnersNpc',
