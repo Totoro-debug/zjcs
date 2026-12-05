@@ -41,6 +41,8 @@
 
 已有 NPC 占位纹理另按[当前占位图来源](../../../assets/reference/dungeon-ui/current-existing-npc-placeholders-source-manifest.json)维护：保留原有 PNG 通道、单层纹理格式、采样与导入设置，采用当前原生尺寸；既有独立纹理导入不作裁剪或重缩放。
 
+旧导出图集的引用清理按[来源清单](../../../assets/reference/dungeon-ui/current-unused-atlas-carrier-retirement-source-manifest.json)维护，仅移除不再被引用的载荷及其元数据。
+
 旧目录中与固定来源原生导出完整内容一致的载荷保留原字节、GUID 与导入设置，并逐文件记录当前来源；仅导出 GUID 不同的资源须核对引用映射后确认全部序列化字段一致。该绑定不覆盖内容有差异或来源尚未定位的资源。[相同导出载荷来源](../../../assets/reference/dungeon-ui/current-identical-exported-payloads-source-manifest.json) · [相同引用载荷来源](../../../assets/reference/dungeon-ui/current-identical-exported-reference-payloads-source-manifest.json)
 
 既有序列化来源 DLL 使用固定来源的原生导出，保留文件名、GUID、PE／CLI 格式及禁用导入设置；共用音频引用的脚本编号和字段绑定配套维护，见[来源程序集](../../../assets/reference/dungeon-ui/current-source-assemblies-source-manifest.json)。这些载荷仅供原生序列化来源绑定，游戏逻辑仍由各功能的本地实现提供。
