@@ -45,6 +45,8 @@
 
 旧目录中仍被使用的 Common 图像保留 Sprite 路径、GUID 和本地对象编号，使用固定来源的完整几何与图集区域，复用已安装的 Common／Common2 原生纹理；来源见[共用图像绑定](../../../assets/reference/dungeon-ui/current-legacy-common-sprites-source-manifest.json)。旧 PNG 在所有使用方完成改绑并确认无引用后移除。
 
+旧目录中的 MPLUS 字体保留原 GUID 和材质绑定，采用固定来源的完整初始字体字段，并复用材质已有的原生空图集；旧 PNG 在确认无引用后移除。中文显示沿用所属窗口的语言字体服务。[字体来源](../../../assets/reference/dungeon-ui/current-legacy-sdf-font-source-manifest.json)
+
 旧目录中与固定来源原生导出完整内容一致的载荷保留原字节、GUID 与导入设置，并逐文件记录当前来源；仅导出 GUID 不同的资源须核对引用映射后确认全部序列化字段一致。该绑定不覆盖内容有差异或来源尚未定位的资源。[相同导出载荷来源](../../../assets/reference/dungeon-ui/current-identical-exported-payloads-source-manifest.json) · [相同引用载荷来源](../../../assets/reference/dungeon-ui/current-identical-exported-reference-payloads-source-manifest.json)
 
 既有序列化来源 DLL 使用固定来源的原生导出，保留文件名、GUID、PE／CLI 格式及禁用导入设置；共用音频引用的脚本编号和字段绑定配套维护，见[来源程序集](../../../assets/reference/dungeon-ui/current-source-assemblies-source-manifest.json)。这些载荷仅供原生序列化来源绑定，游戏逻辑仍由各功能的本地实现提供。
