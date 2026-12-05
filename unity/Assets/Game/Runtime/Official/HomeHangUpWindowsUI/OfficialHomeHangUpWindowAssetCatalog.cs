@@ -33,7 +33,7 @@ namespace Zjcs.Official.HomeHangUpWindowsUI
             if (localized == null)
             {
                 var payload = JsonUtility.FromJson<Payload>(texts.text);
-                if (payload == null || payload.manifest != "884_156692")
+                if (payload == null || payload.manifest != "911_156995")
                     throw new InvalidOperationException("Unexpected original home income window asset version.");
                 var entries = new Dictionary<string, string>(StringComparer.Ordinal);
                 foreach (var entry in payload.texts) entries.Add(entry.key, entry.text);

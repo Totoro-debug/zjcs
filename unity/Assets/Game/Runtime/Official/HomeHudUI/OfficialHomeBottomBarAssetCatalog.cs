@@ -24,7 +24,7 @@ namespace Zjcs.Official.HomeHudUI
             if (localized == null)
             {
                 var payload = JsonUtility.FromJson<TextPayload>(texts.text);
-                if (payload == null || payload.manifest != "884_156692")
+                if (payload == null || payload.manifest != "911_156995")
                     throw new InvalidOperationException("Unexpected original home bottom bar source.");
                 localized = new Dictionary<string, string>(StringComparer.Ordinal);
                 foreach (var row in payload.texts) localized.Add(row.key, row.text);

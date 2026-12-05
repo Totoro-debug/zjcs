@@ -10,7 +10,7 @@
 
 既有挂机提示的分档阈值、升级经验提示比例、引导聚焦时长及记录设施映射按[当前提示配置来源](../../../assets/reference/current-home-hangup-configuration-source-manifest.json)维护；保留原条目范围、数据格式、资源路径与 GUID，不额外转换未使用的设施配置。
 
-家园修复窗口与挂机窗口的既有文案按[当前窗口配置来源](../../../assets/reference/current-home-repair-ui-configuration-source-manifest.json)及[当前挂机窗口来源](../../../assets/reference/current-home-hangup-ui-configuration-source-manifest.json)同步，保留原键、顺序、规则提示结构和已用家具范围；未使用窗口资源不随本批扩展。
+家园修复窗口与挂机窗口的既有文案按[当前窗口配置来源](../../../assets/reference/current-home-repair-ui-configuration-source-manifest.json)及[当前挂机窗口来源](../../../assets/reference/current-home-hangup-ui-configuration-source-manifest.json)同步，目录读取器使用固定来源版本检查，保留原键、顺序、规则提示结构和已用家具范围；未使用窗口资源不随本批扩展。
 
 奖励队列的既有经验物品、文案和颜色配置按[当前奖励队列来源](../../../assets/reference/current-home-award-queue-data-source-manifest.json)维护；采用新版完整颜色字段，继续复用原生奖励合并、额外收益着色和队列生命周期。
 
