@@ -1,4 +1,4 @@
-"""Record map-region contents and gathering products from the selected official source."""
+"""Record map-region levels, access conditions, contents and gathering products."""
 from __future__ import annotations
 
 import argparse
@@ -21,7 +21,8 @@ from official_tables import Constructors
 MAPS = tuple(range(10, 27))
 RECEIPT = ROOT / "assets/reference/official-map/region-content-source-manifest.json"
 FIELDS = ("区域雕像", "区域机关", "区域矿石", "区域采集物")
-TABLES = ("Map/map_region", "EC/ecentity_file_index", "reward_rule", "item")
+DETAIL_FIELDS = ("区域等级", "解锁条件")
+TABLES = ("Map/map_region", "conditions", "EC/ecentity_file_index", "reward_rule", "item")
 
 
 def sha(raw):
@@ -34,29 +35,41 @@ def payload(obj):
 
 
 def selected_sections(page):
-    lines = re.findall(r"^- (?:" + "|".join(FIELDS) + r")：.*$", page, re.M)
+    lines = re.findall(r"^- (?:" + "|".join(DETAIL_FIELDS + FIELDS) + r")：.*$", page, re.M)
     section = re.search(r"^## 地图专属采集物\n.*?(?=^## |\Z)", page, re.M | re.S)
     if not section:
         raise ValueError("Missing gathering section")
     return "\n".join(lines) + "\n" + section[0]
 
 
-def render(page, map_id, regions, contents, products):
+def render(page, map_id, regions, contents, products, access):
     # Replace only these maintained fields; preserve all other sessions' prose.
-    page = re.sub(r"^- (?:" + "|".join(FIELDS) + r")：.*\n", "", page, flags=re.M)
+    page = re.sub(r"^- (?:" + "|".join(DETAIL_FIELDS + FIELDS) + r")：.*\n", "", page, flags=re.M)
     found = []
 
     def region_fields(match):
         region = int(match[1])
         found.append(region)
-        lines = []
+        lines = [f"- {field}：{value}。" for field, value in zip(DETAIL_FIELDS, access[region])]
         for field, values in zip(FIELDS, contents[region]):
             lines.append(f"- {field}：" + ("、".join(sorted(values)) or "无") + "。")
         return match[0] + "\n".join(lines) + "\n"
 
     page = re.sub(r"^- 区域 ID：`" + str(map_id) + r":(\d+)`。\n", region_fields, page, flags=re.M)
-    if set(found) != regions or len(found) != len(regions):
+    if set(found) != set(regions) or len(found) != len(regions):
         raise ValueError(f"Map {map_id} documentation/official region identities differ")
+    # Move existing level and access details out of implementation notes so each
+    # fact has one maintained location. Leave story implementation notes intact.
+    before, region_section = page.split("## 区域详情\n", 1)
+    region_section, after = region_section.split("## 主线剧情详情\n", 1)
+    region_section = re.sub(
+        r"(^- 实现要点：所属地块 Areas=\[[^\]]*\])；区域等级 \d+，SubRank=\d+；"
+        r"(?:无额外 AccessibleConditionId|进入条件 `[^`]*`)。 "
+        r"(?:限制参数 `[^`]*`；离线时间差异沿本页／公共约定。 )?",
+        r"\1。 ", region_section, flags=re.M)
+    if len(re.findall(r"^- 实现要点：所属地块 Areas=\[[^\]]*\]。 ", region_section, re.M)) != len(regions):
+        raise ValueError(f"Map {map_id} has unreviewed region implementation notes")
+    page = before + "## 区域详情\n" + region_section + "## 主线剧情详情\n" + after
     section = ["## 地图专属采集物", "",
                "按本地图实际采集产物记录；分类及区域记录范围见[字段口径](mainline.md#字段口径)。", "",
                "| 类别 | 采集物 |", "| --- | --- |"]
@@ -87,7 +100,7 @@ def build(write=False):
     mapping = {name: cls for cls, name in re.findall(
         r'new (Tb\w+)\(loader\("([^"]+)"\)\)', constructors.source("Tables"))}
     inputs, outputs, pages = [], [], {}
-    used_names, used_rules, name_only_sites = {}, {}, []
+    used_names, used_rules, used_conditions, name_only_sites = {}, {}, {}, []
 
     with Apk.current() as apk:
         def read(bundle, suffix):
@@ -132,6 +145,72 @@ def build(write=False):
             value = re.sub(r"<[^>]*>", "", value).replace("|", "&#124;")
             used_names[key] = value
             return value
+
+        def enum_names(name):
+            body = re.search(r"public enum " + name + r"\s*\{(.*?)\}", constructors.source(name), re.S)[1]
+            members = [part.strip() for part in body.split(",") if part.strip()]
+            if any(not re.fullmatch(r"\w+", part) for part in members):
+                raise ValueError("Review explicit enum member values: " + name)
+            return dict(enumerate(members))
+
+        subranks, ranks, statuses = (enum_names(name) for name in ("SubRank", "Rank", "StoryStatus"))
+        conditions = {r["ClassId"]: r["Condition"] for r in tables["conditions"]}
+        region_rows = {(r["ClassId"], r["Region"]): r for r in tables["Map/map_region"]}
+
+        def subrank_name(value):
+            return text("SubRank." + subranks[value])
+
+        def describe_condition(identity, path=()):
+            if identity in path:
+                raise ValueError("Cyclic region access condition")
+            condition = conditions[identity]
+            used_conditions[str(identity)] = condition
+            typ = condition["_type"]
+            if typ == "WorldMapProgressCondition":
+                map_id, region = condition["MapClassId"], condition["Region"]
+                if region >= 0:
+                    if (map_id, region) not in region_rows:
+                        raise ValueError("Foreign region progress dependency")
+                    name = text(f"region_{map_id}_{region}") + f"（{map_id}:{region}）"
+                else:
+                    name = f"地图 {map_id}"
+                return f"{name}探索度 ≥ {condition['Progress'] / 100:g}%"
+            if typ == "StoryCountCondition":
+                return f"剧情 `{condition['StoryKey']}` 记录次数 {condition['Op']} {condition['Count']}"
+            if typ == "StoryStatusCondition":
+                status = statuses[condition["Status"]]
+                if status != "End":
+                    raise ValueError("Review non-ending story status description")
+                return f"剧情 `{condition['StoryKey']}` 状态为已结束（{status}）"
+            if typ == "MapLogicEntityEndByTagCondition":
+                return f"标签 `{condition['Tag']}` 的地图实体结束记录 ≥ 1"
+            if typ == "LevelCondition":
+                return f"个人等级 {condition['Op']} {condition['Level']} 级"
+            if typ == "SubRankCondition":
+                return f"个人位阶 {condition['Op']} {subrank_name(condition['SubRank'])}"
+            if typ == "CompositeAndCondition":
+                children = [describe_condition(child, (*path, identity)) for child in condition["Ids"] or []]
+                return "同时满足（" + "；".join(children) + "）"
+            raise ValueError("Unreviewed region access condition: " + typ)
+
+        def region_access(row):
+            level = f"{row['Level']} 级（{subrank_name(row['SubRank'])}；SubRank={row['SubRank']}）"
+            checks = []
+            if row["AccessibleConditionId"]:
+                identity = row["AccessibleConditionId"]
+                checks.append(f"条件 `{identity}`：" + describe_condition(identity))
+            if row["LimitLevel"]:
+                checks.append(f"个人等级 ≥ {row['LimitLevel']} 级")
+            if not checks:
+                checks.append("无额外个人区域条件")
+            if row["LimitServerRank"]:
+                rank = row["LimitServerRank"]
+                checks.append(f"原服务器限制：{text('Rank.' + ranks[rank])}（Rank={rank}），"
+                              f"解锁日偏移 {row['LimitServerRankUnlockDayOffset']} 天（单机取消）")
+            if row["ReleaseTimeId"]:
+                checks.append(f"原日历开放限制：ReleaseTimeId={row['ReleaseTimeId']}，"
+                              f"日期偏移 {row['ReleaseTimeOffset']} 天（单机取消）")
+            return level, "；".join(checks)
 
         placements = {m: entities(read("config_mapinfowrap", f"/mapinfowrap_{m}.g.bytes")) for m in MAPS}
         wanted = {r["entity"] for d in placements.values() for r in d["entities"] if r["type"] in (701, 702)}
@@ -183,7 +262,8 @@ def build(write=False):
             placement = placements[map_id]
             if placement["id"] != map_id:
                 raise ValueError("Foreign placement identity")
-            regions = {r["Region"] for r in tables["Map/map_region"] if r["ClassId"] == map_id}
+            regions = {r["Region"]: r for r in tables["Map/map_region"] if r["ClassId"] == map_id}
+            access = {identity: region_access(row) for identity, row in regions.items()}
             contents = {r: [set() for _ in FIELDS] for r in regions}
             products = {"粮食": {}, "突破材料": {}}
             for row in placement["entities"]:
@@ -216,7 +296,7 @@ def build(write=False):
             path = ROOT / f"docs/maps/map-{map_id}.md"
             original = path.read_bytes()
             page = original.decode("utf-8-sig").replace("\r\n", "\n")
-            rendered = render(page, map_id, regions, contents, products)
+            rendered = render(page, map_id, regions, contents, products, access)
             rendered_bytes = rendered.replace("\n", "\r\n" if b"\r\n" in original else "\n").encode("utf8")
             pages[path] = (original, rendered_bytes)
             outputs.append(dict(path=path.relative_to(ROOT).as_posix(), regions=len(regions),
@@ -228,11 +308,12 @@ def build(write=False):
                     if (constructors.source_root / (name + ".cs")).exists())
     for name in ("LanguageUtils", "MapEntityWorldStageType", "ItemType", "RewardRuleInfoParser",
                  "MapGroupLocationCondition", "MapInfoWrap", "MapWorldLoEntityInfoWrap",
-                 "EntityPositionInfo", "SpawnEntityLiteInfo"):
+                 "EntityPositionInfo", "SpawnEntityLiteInfo", "MapRegionInfo", "SubRank", "Rank", "StoryStatus"):
         official.add(code / "common-source/Common" / (name + ".cs"))
     proof = dict(manifest=source.version, apk_sha256=source.apk_sha256, inputs=inputs,
                  metadata=dict(path=metadata.relative_to(ROOT).as_posix(), sha256=sha(metadata.read_bytes())),
                  code=source.verify_code_files(sorted(official)), names=used_names, gathering_rules=used_rules,
+                 access_conditions=used_conditions,
                  name_only_sites=name_only_sites,
                  tools={p: sha((ROOT / p).read_bytes()) for p in
                         ("scripts/prepare_map_region_content_documentation.py", "scripts/official_map_codec.py",
@@ -240,6 +321,8 @@ def build(write=False):
                  outputs=outputs,
                  scope="Initial MapInfoWrap placements in documented mainline maps; distinct requested content kinds per region, "
                        "not quantities or live refresh results. Gathering names follow indexed entity reward rules and map group/tag. "
+                       "Region levels and direct access conditions follow MapRegionInfo and recursively referenced conditions. "
+                       "Server-rank/calendar gates are identified as cancelled under the existing offline policy. "
                        "No runtime assets, single-player decisions or migration completion status are changed.")
     raw_proof = (json.dumps(proof, ensure_ascii=False, indent=2) + "\n").encode("utf8")
     for path, (original, raw) in pages.items():

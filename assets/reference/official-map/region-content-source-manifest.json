@@ -16,6 +16,19 @@
       "object_sha256": "b359916a15058f33b2eac55d537f8e69118d68f36dfca54b9d0790c3dd963321"
     },
     {
+      "asset": "/conditions.g.bytes",
+      "bundle": "defaultpackage_assets_config_luban.bundle",
+      "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+      "path_id": "2135504609496173008",
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+      "manifest": "911_156995",
+      "bundle_size": 2634707,
+      "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef",
+      "payload_sha256": "33153380ba779b1a207c3e140df5e51fb8ebc4f5959076997d2a060ebe5598c9",
+      "object_sha256": "727a70bf8b4a70ffed4740ed374b291e35b8708387feeea356b1ad56dd659c3b"
+    },
+    {
       "asset": "/ecentity_file_index.g.bytes",
       "bundle": "defaultpackage_assets_config_luban_ec.bundle",
       "bundle_hash": "af07c06e26723103335efb6a90e91823",
@@ -342,37 +355,125 @@
   "code": {
     ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
     ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/common-source/Common/AccountLostDaysCondition.cs": "29ff7820054fee727bb4a3933ff7eb5fda8cf91132f6490454a03614371b7592",
+    ".tools/source-packages/current/official-code/common-source/Common/AccumulatedPayCondition.cs": "3a5ca398960ee2742f9623d8116ebe31fc3fe22e5a3a7f11ca47962bd71206cf",
+    ".tools/source-packages/current/official-code/common-source/Common/AccumulatedPayStarValueCondition.cs": "13811b6d538d95be7118e508b0dd52fa484a1e7a261a740ba27bd87eb986f3ee",
+    ".tools/source-packages/current/official-code/common-source/Common/ActivityLiveSignUpCondition.cs": "46edcb6663b4c95576a2412f9e89bd3661346e999b23e065ee883f6719999896",
+    ".tools/source-packages/current/official-code/common-source/Common/AlwaysCondition.cs": "d5525bc8d9c519a74f2ed9d36c4a7ed550a5ccc041c348f1701fc8273b954860",
+    ".tools/source-packages/current/official-code/common-source/Common/AnyDailyDungeonUnlockCondition.cs": "1b6abd73ef0eb26afcea8ce058838a41e27662414a3c84b4fd9924875861ffc6",
+    ".tools/source-packages/current/official-code/common-source/Common/AnyMapGoddessActivedCondition.cs": "c63423be3c1c9347a38c00824f95e569550ac794053c69949f00abc9eaad2695",
+    ".tools/source-packages/current/official-code/common-source/Common/AwardRetrieveItemCountCondition.cs": "31cf62fd19330de9555086d10a111cbf6572ddd385ab69cece7c875c91f8093c",
+    ".tools/source-packages/current/official-code/common-source/Common/AwardRetrieveItemMaxDaysCondition.cs": "e9822ec21c48416cddd8489aa40f7b2e20ef705913fc336c8b276e0fd2fbf309",
+    ".tools/source-packages/current/official-code/common-source/Common/CanFightMonsterCondition.cs": "4002ff851d059397d4378ac4ca863d9ebfd601e6177f28e4ebbb71b6e9b8119a",
+    ".tools/source-packages/current/official-code/common-source/Common/CanGetItemsCondition.cs": "d008112b399f9fc2b6bc826c160d3ff007355cadf50f465f79ee3453e07bcd91",
+    ".tools/source-packages/current/official-code/common-source/Common/CelebrationPhotoAlbumPersonalNpcInRangeCondition.cs": "6b13155ea9da47c381dec7aac1fa63848ee778a06aa0a7decba4e7b3f064cfc9",
+    ".tools/source-packages/current/official-code/common-source/Common/CombatRatingOrRankSuppressCondition.cs": "2489b23f4cd5aa2e78fdde5668d565f2622d34d35275c09d94f67c76a5613182",
     ".tools/source-packages/current/official-code/common-source/Common/CompositeAndCondition.cs": "1a7d5ccf8f1dcf8401e1a46aeb4596bd464f5c8774edc50adcdb4d55b111571c",
     ".tools/source-packages/current/official-code/common-source/Common/CompositeCondition.cs": "7de24926c7cea6aae865e15c8876195bc06e198f3fee2049ec0be8da7db3da6b",
     ".tools/source-packages/current/official-code/common-source/Common/CompositeOrCondition.cs": "b4d4f14990bcc59bb196a4bfcc360df4d38f1142e040ec9015c14211b6530aca",
+    ".tools/source-packages/current/official-code/common-source/Common/ConditionInfo.cs": "7621ca17ebe2cfa68b441ae7e6c8e370447ae89fab9a0222aaecc2e32161ceb3",
+    ".tools/source-packages/current/official-code/common-source/Common/DailyDungeonPersonalGradeCondition.cs": "d92c3d81565d6e9646b206ec6c2ac6253e4896c7b1f40da6598129b125376e2b",
+    ".tools/source-packages/current/official-code/common-source/Common/DailyDungeonUnlockCondition.cs": "aa47920f53f955dfdf8d0ce842565eda78132a9287a1b0ae9d8407d994019dfd",
+    ".tools/source-packages/current/official-code/common-source/Common/DailyDungeonUnlockDifficultyCondition.cs": "58c975689ca84ebf5b94de0126965e8a3539d6e62f6f7e5c77e83dd48d922f2d",
+    ".tools/source-packages/current/official-code/common-source/Common/DemonBattleLayerPassCondition.cs": "a4414a78f9797708208e869feda58d7c1cc53e0213535e4fa240553f383d6a3c",
+    ".tools/source-packages/current/official-code/common-source/Common/DemonBattlePassCondition.cs": "7bd0a4d84850b04b7cd684b1e17d7e8fe910ad8958333254de2c6812514aa90c",
+    ".tools/source-packages/current/official-code/common-source/Common/DemonKingChallengeableCondition.cs": "226f5e570219d6f2e693fe906fc284757b563237a451c6dd137a64a76e1b2af3",
+    ".tools/source-packages/current/official-code/common-source/Common/DomainTypeCondition.cs": "a08171d99aa1298878019fe9184139a65fdb38d3a489ba8b39ae96ff8e55c813",
     ".tools/source-packages/current/official-code/common-source/Common/EcEntityFileIndexInfo.cs": "3cf4c3ea104c967f7985083c7adea19c38aa7209843c4edf750e4d060fea1c81",
+    ".tools/source-packages/current/official-code/common-source/Common/EnterpriseWXLinkedCondition.cs": "bf98e348dc8ae786526592f3337d85bfbfebe39ceaa23d77099415f085fd1d34",
     ".tools/source-packages/current/official-code/common-source/Common/EntityPositionInfo.cs": "e75d7386ca6bf9760d52daf0e3b6dfebe9ccd59a97085302c23f7a557da77976",
+    ".tools/source-packages/current/official-code/common-source/Common/EquipLevelCondition.cs": "1a349d6d330ee8fc1b9a3dc931223333a28b5c9cc08145c0eb569954a573dd87",
+    ".tools/source-packages/current/official-code/common-source/Common/EquipSeasonLevelCondition.cs": "a680f05b579a58e2e9548bb26fc8c2bce7fc529055dbdacdf2ea33bb02b59f6b",
+    ".tools/source-packages/current/official-code/common-source/Common/GemRankCondition.cs": "fdb16e50cb6a1ce3148049a62aeef58fe7d54f4badaa596da9d802004d84cb0e",
+    ".tools/source-packages/current/official-code/common-source/Common/GeneralRankUnlockCondition.cs": "0476ed8f5e4bcfed2d375066cb377a74e5fb149742be713f0058034f5e5832f7",
+    ".tools/source-packages/current/official-code/common-source/Common/HandInItemTimesCondition.cs": "ba137d11db3a64ee78e17077ed6b69120b4510ab329db3a9df3bfc68d206d488",
+    ".tools/source-packages/current/official-code/common-source/Common/HasAnyNpcExclusiveGiftCondition.cs": "a9916c8d476c5d66bfa065aa071502525bf77168f526649c6d66c02e18a69a62",
+    ".tools/source-packages/current/official-code/common-source/Common/HasItemCondition.cs": "d4f63cedfbf3e8d02a84476cdbe5293bcc0b9fdfb7e9191529a942f92348ba6f",
+    ".tools/source-packages/current/official-code/common-source/Common/HasItemTypeCondition.cs": "9f4dfd935aa9ef3ded64235303624653d0de7ac79b89359f55ee0446895d8eb2",
+    ".tools/source-packages/current/official-code/common-source/Common/HasItemTypeWithQualityCondition.cs": "1a49d799ced32808d966acfcc8e38d0cfbb191630ae98ecfd241fb3ca4222cae",
+    ".tools/source-packages/current/official-code/common-source/Common/HasManualMeetNpcCondition.cs": "5850f44c4a8f6817bdb8b1e5573f1b5d1397a54ae4d7dc0d8bc76717c3f47171",
+    ".tools/source-packages/current/official-code/common-source/Common/HasNpcCountCondition.cs": "943cc94e67c2b65d1b8c5a78ba0485b663e55683665e20a527ee2b27e35e5ebe",
+    ".tools/source-packages/current/official-code/common-source/Common/HasOrUsedItemCondition.cs": "d37a5c11aa2efd3f9fab1650642cf0d0484fd5849fb77ade10978ded720e06eb",
+    ".tools/source-packages/current/official-code/common-source/Common/HasStatusCondition.cs": "12ae605fdead4f26b35f15e59df20d49d4d6fe64fa88158748f30bc734958694",
     ".tools/source-packages/current/official-code/common-source/Common/ICondition.cs": "60fa9a7988cc1b976cef01d606f36bacd936d7879949dae145f3674ae5e749cd",
+    ".tools/source-packages/current/official-code/common-source/Common/InitialWeaponCondition.cs": "aa873282f13ea2c0aa2b8cdb31c09416e840c6d6dc2299ef86cc1bb2c2c4f726",
+    ".tools/source-packages/current/official-code/common-source/Common/InLegionCondition.cs": "00f100fb7ad69aac97087739d218d3c7fca4bd4def227d056b7f66f28ddbf05c",
+    ".tools/source-packages/current/official-code/common-source/Common/IsActivityOpenCondition.cs": "20da77d2255fa5eba10607da2e218791769de02007745bc381244370ffea5842",
     ".tools/source-packages/current/official-code/common-source/Common/ItemEffect.cs": "bad642dadc92e47e31a231691b3739dfe066f9cda973432decf492b637c19ea6",
     ".tools/source-packages/current/official-code/common-source/Common/ItemEffectAutoIncrease.cs": "a13e64a337dac83fd309fc312f58adba1a0f955fc043e97f13b611c661557a8c",
     ".tools/source-packages/current/official-code/common-source/Common/ItemEffectWrapItem.cs": "b411505be181c04a3c47d309866e28621588fc9f8aaff1a761ff4181f4fe8fc5",
     ".tools/source-packages/current/official-code/common-source/Common/ItemInfo.cs": "c3b71fe9b9ca0f4bbe7cf8913c1b3db52a9b06a7cf6e91a0842ec130fceb7227",
     ".tools/source-packages/current/official-code/common-source/Common/ItemType.cs": "8a1a33483ed28de00b9bc37dd60899ae0cb2fa7d7bd821b42f6e43cdcb3dbcaf",
+    ".tools/source-packages/current/official-code/common-source/Common/JointStrikeActiveOpenCondition.cs": "818ead03119149e2e9f10c6a6f2127eeee89fbd1aaea68b9f7dfcb3c25769dbd",
     ".tools/source-packages/current/official-code/common-source/Common/LanguageUtils.cs": "9247a48d4b6bc6616ca676576ffdc7898e4c74b44aace89fb36f000a910d24b3",
+    ".tools/source-packages/current/official-code/common-source/Common/LegionMapBuildingLevelCondition.cs": "6881b1eb38f9861c73b53811d5df6faa38b29fb6099dedb1e7a396732b8ef67e",
+    ".tools/source-packages/current/official-code/common-source/Common/LevelCondition.cs": "99f8200bc30dcb941fadd301f0d192ef8417955f9db82db309be9542372ca5cf",
+    ".tools/source-packages/current/official-code/common-source/Common/LogicalNotCondition.cs": "e411c0dcacf70498bb229c211ce5c062e565de0d6e081ed8deae6fb21dc74467",
+    ".tools/source-packages/current/official-code/common-source/Common/LogicDomainServerDaysCondition.cs": "d27dcd00991a062fb266a6c671ea0144c9a133099d9073f7fed7453598bac387",
+    ".tools/source-packages/current/official-code/common-source/Common/MapCurrentRegionActivedCondition.cs": "341d945d3e1c7cc85cef6bc77a008691e73d518175e157c42dc481d146415c4b",
     ".tools/source-packages/current/official-code/common-source/Common/MapEntityWorldStageType.cs": "842c467dea34b13f91fe8069f9ef6369e1b801910592356871fb37d872d21ece",
+    ".tools/source-packages/current/official-code/common-source/Common/MapGalaxyIsClearedCondition.cs": "fce34eccee9ded3e7e2f40ddc9c472982127d3c4ddfaf4c9954ae325a178e5c8",
+    ".tools/source-packages/current/official-code/common-source/Common/MapGoddessCondition.cs": "70ae5661f663d2dc3bccda0061fc0156ba4f4702bf3ed5f3460fd9cae4cb7014",
     ".tools/source-packages/current/official-code/common-source/Common/MapGroupLocationCondition.cs": "d51e568d8474f1ac04ca1c2181f4f25197cc03c71ffd077854b92314658dc899",
     ".tools/source-packages/current/official-code/common-source/Common/MapInfoWrap.cs": "6dc3c84f1a79678ca40fd6ee6046c540d7fc814f121f0f5671b57da603db694a",
     ".tools/source-packages/current/official-code/common-source/Common/MapLocationCondition.cs": "def782b1f2b231ae5557c7e4328d353deb8a4906fabcc3f1db56cadd3c2d27a5",
+    ".tools/source-packages/current/official-code/common-source/Common/MapLogicEntityEndByTagCondition.cs": "f79fe7eb136e9fc338db4326aa0fe6429b2dbc0e7dc2183d4195d3fef1d18f96",
+    ".tools/source-packages/current/official-code/common-source/Common/MapRegionActivedCondition.cs": "01bdb989f8b72248198bea27ffd8a24996a0e5943e052bcf6f86a47434867101",
+    ".tools/source-packages/current/official-code/common-source/Common/MapRegionGoddessCondition.cs": "28cc2f2d4c4e910b728532a893ed8b88148f9b234b88d6012619d2c9d18cef22",
     ".tools/source-packages/current/official-code/common-source/Common/MapRegionInfo.cs": "c98644f4854ff2f4c4e03b4e517d8d6799d323f6eabb7bbc6f64d281c2537a36",
+    ".tools/source-packages/current/official-code/common-source/Common/MapUnlockCondition.cs": "4967a1cb05b4d1029b1590501eb1fb6e0957193c9c7827626eed5368dde779f8",
+    ".tools/source-packages/current/official-code/common-source/Common/MapWorldActivedCondition.cs": "44b6780760161608245e96fe0b0e304d21f243c9ce4221ee4055df1c6154c24c",
+    ".tools/source-packages/current/official-code/common-source/Common/MapWorldAloneStatusCondition.cs": "801ded9fd70165486c170ce34650012ae3cb13ea0920ffea1e8bbea4433dcbfb",
     ".tools/source-packages/current/official-code/common-source/Common/MapWorldLoEntityInfoWrap.cs": "b9195e57ff16a707aaf5b1115394fff07554fade9bc28585c0779e47aaa63e0c",
+    ".tools/source-packages/current/official-code/common-source/Common/MaxProfessionRankCondition.cs": "a2dbe26e8ac46e01db42d038fc4a86b6bae4ad4e460d20c307a417ab3becc7bf",
+    ".tools/source-packages/current/official-code/common-source/Common/NoBlessCombatRatingCondition.cs": "30bbdc97e1b1e1373500c4add10fa2847c87e5666b01af8151fa484878503e69",
+    ".tools/source-packages/current/official-code/common-source/Common/NoneCondition.cs": "f52b9e5e8f51ffec64b2781a9a0395ca38f6032ed367960a6198fdd803ad586f",
+    ".tools/source-packages/current/official-code/common-source/Common/NpcAdventureFinishedNodeCondition.cs": "829030607010ec6705fae624f93e35af224792f991417de8b3d235a15c9d8a0a",
+    ".tools/source-packages/current/official-code/common-source/Common/NpcAdventureUnlockCondition.cs": "88fad13924ffee04429707b0737061bb9e04ae666772d581c2e4ffb9f2d698ec",
+    ".tools/source-packages/current/official-code/common-source/Common/NpcFriendshipLevelCondition.cs": "a37c4060f58db869e01b7524649dd52a45a68c7ca17db1a9ee0358739953b445",
+    ".tools/source-packages/current/official-code/common-source/Common/NpcFriendshipMaxLevelCondition.cs": "f83d4ea6fa8a9ec4c78399401eaffcf64ba69b0f2add23f863d32696f455bbf6",
+    ".tools/source-packages/current/official-code/common-source/Common/NpcTalentTreeNodePreNodeActiveCountCondition.cs": "b6aa54f234b39431bb1f21a11bc1b17190412453720c3cddd2cfa1ebe5be3134",
+    ".tools/source-packages/current/official-code/common-source/Common/PlanesIdCondition.cs": "90357805e080cfb0a53bf92997239129b319c015c782393da38a5e58108cd061",
+    ".tools/source-packages/current/official-code/common-source/Common/PlanesMergeActivityEnableCondition.cs": "3be4a2b0ff9cfaf377bd571521cee5c0c7613ca6e4204cac618402a905a01171",
+    ".tools/source-packages/current/official-code/common-source/Common/PlayAsYouDownloadCondition.cs": "7a1007446987d58a5346a7878e4058a5d810629430509e938f2ad1047ae6b714",
+    ".tools/source-packages/current/official-code/common-source/Common/PlayDialogCountCondition.cs": "fee7af9488ca2f9c85164375091785933e6c8a2174157a03e94389df1b215462",
+    ".tools/source-packages/current/official-code/common-source/Common/PlayerChannelCondition.cs": "f8eb485a4ad60bddac86d61a99ce70b633ee08d95975c7b8accd2be3262637b6",
+    ".tools/source-packages/current/official-code/common-source/Common/PlayerLoginCondition.cs": "fd30349068dddffe259c42d4a533be57650beb11d01e27ea809ac3dc61392279",
+    ".tools/source-packages/current/official-code/common-source/Common/PlayerMediaCondition.cs": "15ad9b00374fb2f5801fb249fe1bff1e826874f5a706c258db5ab27c8d3009f6",
     ".tools/source-packages/current/official-code/common-source/Common/PlayerProfessionCondition.cs": "aab00582befdfa0170aaaadc7b94fff520a3e7a297778ed094f1d6a207c41655",
     ".tools/source-packages/current/official-code/common-source/Common/PlayerProfessionFactionCondition.cs": "bbdc25a4f79632e1cdc03418324198387dc20994772e5ea79dcc94c158ff3eeb",
+    ".tools/source-packages/current/official-code/common-source/Common/PlayerRankAtServerRankCondition.cs": "ea6f06e48c2e453a604c24160030a49f28336b6d15b3f34b1b130c25c4f3e9e4",
+    ".tools/source-packages/current/official-code/common-source/Common/ProfessionUnlockCondition.cs": "429516e38dba7f7f5aaae990e6df008d083553875fbd63c8c9f8a0286afee545",
+    ".tools/source-packages/current/official-code/common-source/Common/Rank.cs": "1a91cda306404d54e85e4c2731748da101aca3cf14e9ade5871dffb5e83ce3b6",
+    ".tools/source-packages/current/official-code/common-source/Common/RecentDaysAccumulatedCostCondition.cs": "9b14b9eb6e7fff1413ab34479fef18e225a18739d1c656f007bd976dc489be88",
+    ".tools/source-packages/current/official-code/common-source/Common/RecentDaysAccumulatedPayCondition.cs": "1afffd531b64f49421232f5e5c1e583e977e9268a737fced36504cf6164c74d8",
     ".tools/source-packages/current/official-code/common-source/Common/RegionCodeCondition.cs": "4d1f14fd4fd30a44f59d0b6ac7eebcd704bdb990e054c34bd800820c7c0f0e21",
+    ".tools/source-packages/current/official-code/common-source/Common/RegisteredDaysCondition.cs": "26740c526b7af5d2f1d59cfcedefe9f91e2fafde3a3bbb99bcce1afb871280ac",
+    ".tools/source-packages/current/official-code/common-source/Common/ReleaseTypeCondition.cs": "1de588d2bacd8ff7f5a7de8b72739b256aeb4518f071cd2e9fa68987eb9a533c",
     ".tools/source-packages/current/official-code/common-source/Common/RewardRuleInfo.cs": "9c3443e9edd071a49b15691f6eca8acb509fda1ec1bb05c1ce0fcec02cc6c49f",
     ".tools/source-packages/current/official-code/common-source/Common/RewardRuleInfoParser.cs": "a5a5b571b7ec6b7f799e00505ef5c1f4655f0eed1d0d492b674a9a013ebe56b7",
+    ".tools/source-packages/current/official-code/common-source/Common/SDKLoginCondition.cs": "bc5d7443add08a7a7f7cdb9bbb971921ed3b37337210837962a720808d84f4d6",
+    ".tools/source-packages/current/official-code/common-source/Common/SeasonBlessLevelCondition.cs": "ae4b5ad70beb74bcbf5c5eb2a112d16c5bab41f4947078805b88e5e27743e4f1",
+    ".tools/source-packages/current/official-code/common-source/Common/ServerDaysCondition.cs": "13174356ac4c1fc96e2f6de4e842c070a9412150ecb5c92c519d4618a855c49e",
+    ".tools/source-packages/current/official-code/common-source/Common/ServerRankUnlockDaysCondition.cs": "f699a9792e9994ed535a006c7dc097316bb9bdafc61d903ceecab5dc7a95ac46",
+    ".tools/source-packages/current/official-code/common-source/Common/ServerSeasonUnlockDaysCondition.cs": "036872e56f561817f29929b82ee80cac709fefd9e78320807d6183f7edec3fcd",
+    ".tools/source-packages/current/official-code/common-source/Common/ServerTimeCondition.cs": "55e8721798e1a019e6abc7887773dc181c8b3ee6a19caca025b1cbfd7e0e7b72",
     ".tools/source-packages/current/official-code/common-source/Common/SpawnEntityLiteInfo.cs": "53195dcf3b0e8f2b640adadceae346bdf759eefd846610a8ca34427054742a50",
+    ".tools/source-packages/current/official-code/common-source/Common/StagePassCondition.cs": "f116338ed5c03a4f0ac22183861eb5a3eb2f5c63d09885356002217f5d4bf47a",
     ".tools/source-packages/current/official-code/common-source/Common/StageResultAwardComponent.cs": "98d46af6466eb397ef0f0ba36317f14b6e7bce5625d33e6bb646d45c4399a382",
+    ".tools/source-packages/current/official-code/common-source/Common/StoryCountCondition.cs": "ade2e7a6d3bb8460303c5559fd26912d0a4f02b0fa7ba88151d609d13ca65659",
+    ".tools/source-packages/current/official-code/common-source/Common/StoryStatus.cs": "3d1c58d482911a81704e3f114e86799c0433999b45ffdc319f37676518aeb3dc",
+    ".tools/source-packages/current/official-code/common-source/Common/StoryStatusCondition.cs": "810d9d0d67a3e2637e1edcb458eb9d4acf81ea87888a10bfd0211b6a72ff0c13",
+    ".tools/source-packages/current/official-code/common-source/Common/SubRank.cs": "a4ed6930d7473456d13f7f102a708aa88510e52cda6521a034dc625cda40406e",
+    ".tools/source-packages/current/official-code/common-source/Common/SubRankBetweenCondition.cs": "b3f4431ec9807425b40ed07bccfbac71bdcd8b21a24031948c626840c20f0d6d",
     ".tools/source-packages/current/official-code/common-source/Common/SubRankCondition.cs": "26102d5eb5f05f137079b8b888fd3b236b42992124147d927e4197a553f3856c",
     ".tools/source-packages/current/official-code/common-source/Common/Tables.cs": "313a976684183e646240e3e8373ad02ed654db60d8f002a4a300c104c0aef2f8",
+    ".tools/source-packages/current/official-code/common-source/Common/TbConditionInfo.cs": "c63e330312d43ad3e89e8e654863b8652d395246b33ba9796425c7ff996dae63",
     ".tools/source-packages/current/official-code/common-source/Common/TbEcEntityFileIndexInfo.cs": "e14502e544524dd93c17d3d7c7cd6eefcba01c1b6ef31493a9134ddd815e53e8",
     ".tools/source-packages/current/official-code/common-source/Common/TbItemInfo.cs": "45527afad5dfc59ad9a71e78d3ab1bab5701c0fc621c8d918f61c3bffdc947e3",
     ".tools/source-packages/current/official-code/common-source/Common/TbMapRegionInfo.cs": "258715211bf3d24f619622a6fecad7382f23541751266910be8a1e2b35402d71",
     ".tools/source-packages/current/official-code/common-source/Common/TbRewardRuleInfo.cs": "ba5603824d4c87642cf1f950379df87ebc84d05ca64fbd17bc1467646fe504c1",
+    ".tools/source-packages/current/official-code/common-source/Common/WorldMapProgressCondition.cs": "0fd8b5193fa3ab9685836afd98b57aae9ee39a14f2fbdde45bf3d87e0701225d",
     ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/OutputAdditionPropTypeFormatter.cs": "d43beb23df7dcdb258b0e8c34e2ba7942d49b4108fe90f2bb47e5cf1b7f2a035",
     ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageResultAwardComponentInfoFormatter.cs": "b8c05d7fbfceb5707b12aeef78aa54943b0f44664396f1e1ef245f6a676a266f",
     ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/StageSingleAwardInfoFormatter.cs": "8d4b3c47d24001b7006f22f4f4327e708618b4fec21285f9ba8115f3af4189f8",
@@ -381,7 +482,21 @@
     ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d"
   },
   "names": {
+    "SubRank.Norank": "无位阶",
+    "region_10_0": "初始岛一",
+    "region_10_1": "初始岛二",
+    "region_10_2": "初始岛三",
+    "region_10_3": "初始岛四",
     "entity_8015_name": "青禾",
+    "SubRank.Blackiron1": "初心下位",
+    "region_11_0": "森之国一",
+    "SubRank.Blackiron2": "初心中位",
+    "region_11_25": "森之国八",
+    "region_11_29": "森之国十",
+    "SubRank.Blackiron3": "初心上位",
+    "region_11_44": "森之国十四",
+    "SubRank.Bronze1": "勇者下位",
+    "SubRank.Bronze3": "勇者上位",
     "entity_6010_name": "女神像",
     "item_8101_name": "青禾",
     "entity_6011_name": "失落女神像",
@@ -401,6 +516,17 @@
     "entity_6564_name": "守护石碑",
     "entity_6573_name": "岩拳斗者雕像",
     "entity_8623_name": "光元素之门",
+    "region_12_1": "大竞技场",
+    "region_12_3": "山之国二",
+    "region_12_4": "机神山",
+    "SubRank.Bronze2": "勇者中位",
+    "region_12_18": "山之国六",
+    "region_12_27": "山之国七",
+    "region_12_33": "山之国九",
+    "region_12_37": "山之国十",
+    "region_12_55": "山之国十三",
+    "SubRank.Silver1": "英雄下位",
+    "SubRank.Silver3": "英雄上位",
     "item_8102_name": "蘑菇",
     "item_40501_name": "铜玫瑰",
     "entity_8627_name": "火元素之门",
@@ -411,22 +537,88 @@
     "entity_6575_name": "飞鸢武者雕像",
     "entity_6562_name": "正直石碑",
     "entity_8624_name": "暗元素之门",
+    "region_13_0": "泽之国一",
+    "region_13_3": "泽之国二",
+    "region_13_5": "泽之国三",
+    "region_13_13": "泽之国四",
+    "region_13_15": "泽之国五",
+    "SubRank.Silver2": "英雄中位",
+    "region_13_20": "泽之国六",
+    "region_13_60": "泽之国十三",
+    "SubRank.Gold1": "超凡下位",
+    "region_13_76": "泽之国十六",
     "item_40502_name": "海之泪",
     "entity_8637_name": "火元素之门",
     "entity_8636_name": "水元素之门",
+    "SubRank.Gold3": "超凡上位",
+    "region_14_5": "龙之国二",
+    "region_14_15": "龙之国四",
+    "SubRank.Gold2": "超凡中位",
+    "region_14_31": "龙之国七",
+    "region_14_56": "龙之国十二",
+    "region_14_62": "龙之国十三",
+    "region_14_67": "龙之国十四",
+    "region_14_78": "龙之国十六",
+    "region_14_83": "龙之国十七",
     "item_40503_name": "烟霞若梦",
     "entity_8625_name": "风元素之门",
     "item_8104_name": "芥菜",
+    "Rank.Gold": "超凡",
+    "Rank.Silver": "英雄",
+    "SubRank.Saint1": "圣域下位",
+    "region_17_13": "羽之国四",
+    "SubRank.Saint2": "圣域中位",
+    "region_17_43": "羽之国九",
+    "region_17_54": "羽之国十一",
+    "SubRank.Saint3": "圣域上位",
+    "region_17_61": "羽之国十二",
+    "region_17_76": "羽之国十五",
+    "region_17_88": "羽之国十七",
     "item_8105_name": "琥珀凝胶",
+    "SubRank.Legend1": "传奇下位",
+    "region_19_0": "哈帕迪一",
+    "region_19_3": "哈帕迪二",
+    "region_19_21": "哈帕迪五",
+    "region_19_22": "星间空洞",
+    "SubRank.Legend2": "传奇中位",
+    "region_19_26": "哈帕迪六",
+    "region_19_40": "哈帕迪八",
+    "region_19_45": "哈帕迪九",
+    "region_19_49": "哈帕迪十",
+    "SubRank.Legend3": "传奇上位",
+    "region_19_76": "哈帕迪十四",
+    "region_19_88": "哈帕迪十六",
+    "region_19_93": "哈帕迪十七",
     "item_8106_name": "玉米",
     "entity_6565_name": "童话书",
+    "Rank.Legend": "传奇",
+    "SubRank.Angel1": "天使下位",
+    "region_21_4": "伊格尼斯二",
+    "region_21_11": "伊格尼斯三",
+    "region_21_16": "伊格尼斯四",
+    "region_21_22": "伊格尼斯五",
+    "SubRank.Angel2": "天使中位",
+    "region_21_35": "伊格尼斯七",
+    "region_21_60": "伊格尼斯十一",
+    "SubRank.Angel3": "天使上位",
+    "region_21_83": "伊格尼斯十五",
+    "region_21_89": "伊格尼斯十六",
     "item_8107_name": "微光香草",
     "entity_6583_name": "火羽英豪雕像",
     "entity_6582_name": "灼烬神女雕像",
     "entity_6581_name": "冰魄英豪雕像",
     "entity_6580_name": "霜雪神女雕像",
+    "Rank.Angel": "天使",
+    "SubRank.Godtouched1_1": "神裔一阶",
+    "SubRank.Godtouched1_2": "神裔二阶",
+    "SubRank.Godtouched1_3": "神裔三阶",
+    "SubRank.Godtouched2_1": "神裔四阶",
     "item_8108_name": "琉璃苹果",
-    "item_8109_name": "蔓生苔藓"
+    "Rank.Godtouched2": "神裔中位",
+    "SubRank.Godtouched2_2": "神裔五阶",
+    "SubRank.Godtouched2_3": "神裔六阶",
+    "item_8109_name": "蔓生苔藓",
+    "SubRank.Godtouched3_1": "神裔七阶"
   },
   "gathering_rules": {
     "11:170": {
@@ -965,6 +1157,1249 @@
       "RecordSharedId": null
     }
   },
+  "access_conditions": {
+    "1201": {
+      "Jumpable": null,
+      "MapClassId": 10,
+      "Region": 0,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "1202": {
+      "Jumpable": null,
+      "MapClassId": 10,
+      "Region": 1,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "1203": {
+      "Jumpable": null,
+      "MapClassId": 10,
+      "Region": 2,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "1204": {
+      "Jumpable": null,
+      "MapClassId": 10,
+      "Region": 3,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "1205": {
+      "Jumpable": null,
+      "MapClassId": 11,
+      "Region": 0,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "4003": {
+      "Jumpable": null,
+      "StoryKey": "SenSenThanks",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4065": {
+      "Jumpable": null,
+      "StoryKey": "OldManAlways2",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4066": {
+      "Jumpable": null,
+      "StoryKey": "CureWorldTree",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "1206": {
+      "Jumpable": null,
+      "MapClassId": 11,
+      "Region": 25,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "1207": {
+      "Jumpable": null,
+      "MapClassId": 11,
+      "Region": 29,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "4445": {
+      "Jumpable": null,
+      "StoryKey": "GriffonEndStory",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "1208": {
+      "Jumpable": null,
+      "MapClassId": 11,
+      "Region": 44,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "1211": {
+      "Jumpable": null,
+      "MapClassId": 12,
+      "Region": 1,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "1212": {
+      "Jumpable": null,
+      "MapClassId": 12,
+      "Region": 3,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "1213": {
+      "Jumpable": null,
+      "MapClassId": 12,
+      "Region": 4,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "4108": {
+      "Jumpable": null,
+      "StoryKey": "FirstMeetNina",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "1218": {
+      "Jumpable": null,
+      "MapClassId": 12,
+      "Region": 18,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "1219": {
+      "Jumpable": null,
+      "MapClassId": 12,
+      "Region": 27,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "4110": {
+      "Jumpable": null,
+      "StoryKey": "MountLiftAfterBattle",
+      "Status": 2,
+      "_type": "StoryStatusCondition"
+    },
+    "1221": {
+      "Jumpable": null,
+      "MapClassId": 12,
+      "Region": 33,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "1222": {
+      "Jumpable": null,
+      "MapClassId": 12,
+      "Region": 37,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "1223": {
+      "Jumpable": null,
+      "MapClassId": 12,
+      "Region": 55,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "4113": {
+      "Jumpable": null,
+      "StoryKey": "PhoenixFinish",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "1224": {
+      "Jumpable": null,
+      "MapClassId": 13,
+      "Region": 0,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "1225": {
+      "Jumpable": null,
+      "MapClassId": 13,
+      "Region": 3,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "1226": {
+      "Jumpable": null,
+      "MapClassId": 13,
+      "Region": 5,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "1227": {
+      "Jumpable": null,
+      "MapClassId": 13,
+      "Region": 13,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "1228": {
+      "Jumpable": null,
+      "MapClassId": 13,
+      "Region": 15,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "1229": {
+      "Jumpable": null,
+      "MapClassId": 13,
+      "Region": 20,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "4139": {
+      "Jumpable": null,
+      "StoryKey": "SecondMeetWeiYang",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4153": {
+      "Jumpable": null,
+      "StoryKey": "WaterShrineAfterBattle",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "1230": {
+      "Jumpable": null,
+      "MapClassId": 13,
+      "Region": 60,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "4157": {
+      "Jumpable": null,
+      "StoryKey": "NarakuFinish",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "1231": {
+      "Jumpable": null,
+      "MapClassId": 13,
+      "Region": 76,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "4160": {
+      "Jumpable": null,
+      "StoryKey": "SecondMeetLanternGhost",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4163": {
+      "Jumpable": null,
+      "StoryKey": "AfterSubmitSeaTears",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4236": {
+      "Jumpable": null,
+      "StoryKey": "HuiAfterBattle",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "1255": {
+      "Jumpable": null,
+      "MapClassId": 14,
+      "Region": 5,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "4229": {
+      "Jumpable": null,
+      "Tag": "混沌群落_惠的盾牌",
+      "_type": "MapLogicEntityEndByTagCondition"
+    },
+    "1256": {
+      "Jumpable": null,
+      "MapClassId": 14,
+      "Region": 15,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "4209": {
+      "Jumpable": null,
+      "StoryKey": "FirstMeetMing",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4210": {
+      "Jumpable": null,
+      "StoryKey": "SuoYaoTowerAfterBattle",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4211": {
+      "Jumpable": null,
+      "StoryKey": "SecondMeetWuJi",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4213": {
+      "Jumpable": null,
+      "Ids": [
+        4211,
+        4212
+      ],
+      "_type": "CompositeAndCondition"
+    },
+    "4212": {
+      "Jumpable": null,
+      "StoryKey": "JiangJunLingAfterBattle",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "1257": {
+      "Jumpable": null,
+      "MapClassId": 14,
+      "Region": 31,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "1258": {
+      "Jumpable": null,
+      "MapClassId": 14,
+      "Region": 56,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "1259": {
+      "Jumpable": null,
+      "MapClassId": 14,
+      "Region": 62,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "1260": {
+      "Jumpable": null,
+      "MapClassId": 14,
+      "Region": 67,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "4228": {
+      "Jumpable": null,
+      "StoryKey": "SuiMoGuideToTongTianTower",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "1261": {
+      "Jumpable": null,
+      "MapClassId": 14,
+      "Region": 78,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "1262": {
+      "Jumpable": null,
+      "MapClassId": 14,
+      "Region": 83,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "4296": {
+      "Jumpable": null,
+      "StoryKey": "CrystalSpiralTreeAfterBattle",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "1273": {
+      "Jumpable": null,
+      "MapClassId": 17,
+      "Region": 13,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "4336": {
+      "Jumpable": null,
+      "StoryKey": "EternalGardenAfterBattle",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4323": {
+      "Jumpable": null,
+      "StoryKey": "FirstMeetFreya",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4300": {
+      "Jumpable": null,
+      "StoryKey": "FreyaAndAstridArgue",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "1274": {
+      "Jumpable": null,
+      "MapClassId": 17,
+      "Region": 43,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "4337": {
+      "Jumpable": null,
+      "StoryKey": "FirstMeetOphelia",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "1275": {
+      "Jumpable": null,
+      "MapClassId": 17,
+      "Region": 54,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "1276": {
+      "Jumpable": null,
+      "MapClassId": 17,
+      "Region": 61,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "4367": {
+      "Jumpable": null,
+      "StoryKey": "FindFeiLe2",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4338": {
+      "Jumpable": null,
+      "StoryKey": "OrderHallAfterBattle",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "1277": {
+      "Jumpable": null,
+      "MapClassId": 17,
+      "Region": 76,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "1278": {
+      "Jumpable": null,
+      "MapClassId": 17,
+      "Region": 88,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "4329": {
+      "Jumpable": null,
+      "StoryKey": "Armageddon",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4370": {
+      "Jumpable": null,
+      "Ids": [
+        4369,
+        4368
+      ],
+      "_type": "CompositeAndCondition"
+    },
+    "4369": {
+      "Jumpable": null,
+      "StoryKey": "PantheonWayAfterBattle2",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4368": {
+      "Jumpable": null,
+      "StoryKey": "AbyssalFortressFinish",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "1605": {
+      "Jumpable": null,
+      "MapClassId": 19,
+      "Region": 0,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "4399": {
+      "Jumpable": null,
+      "StoryKey": "BellTowerAfterBattle",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "1606": {
+      "Jumpable": null,
+      "MapClassId": 19,
+      "Region": 3,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "4380": {
+      "Jumpable": null,
+      "StoryKey": "EnterUndergroundFactory",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4401": {
+      "Jumpable": null,
+      "StoryKey": "HarpadyAct4-4",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "1294": {
+      "Jumpable": null,
+      "MapClassId": 19,
+      "Region": 21,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "1612": {
+      "Jumpable": null,
+      "MapClassId": 19,
+      "Region": 22,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "1295": {
+      "Jumpable": null,
+      "MapClassId": 19,
+      "Region": 26,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "4403": {
+      "Jumpable": null,
+      "Ids": [
+        4440,
+        4402
+      ],
+      "_type": "CompositeAndCondition"
+    },
+    "4440": {
+      "Jumpable": null,
+      "StoryKey": "HarpadyAct6-3",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4402": {
+      "Jumpable": null,
+      "StoryKey": "HarpadyAct6-4",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "1607": {
+      "Jumpable": null,
+      "MapClassId": 19,
+      "Region": 40,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "1297": {
+      "Jumpable": null,
+      "MapClassId": 19,
+      "Region": 45,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "1608": {
+      "Jumpable": null,
+      "MapClassId": 19,
+      "Region": 49,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "4398": {
+      "Jumpable": null,
+      "StoryKey": "HarpadyAct7-7",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4405": {
+      "Jumpable": null,
+      "Ids": [
+        4398,
+        4404
+      ],
+      "_type": "CompositeAndCondition"
+    },
+    "4404": {
+      "Jumpable": null,
+      "StoryKey": "HarpadyAct7-10",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4407": {
+      "Jumpable": null,
+      "Ids": [
+        4405,
+        4406
+      ],
+      "_type": "CompositeAndCondition"
+    },
+    "4406": {
+      "Jumpable": null,
+      "StoryKey": "HarpadyAct8-2",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4409": {
+      "Jumpable": null,
+      "Ids": [
+        4433,
+        4408
+      ],
+      "_type": "CompositeAndCondition"
+    },
+    "4433": {
+      "Jumpable": null,
+      "StoryKey": "HarpadyAct9-2",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4408": {
+      "Jumpable": null,
+      "StoryKey": "HarpadyAct9-4",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "1609": {
+      "Jumpable": null,
+      "MapClassId": 19,
+      "Region": 76,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "4437": {
+      "Jumpable": null,
+      "Ids": [
+        4436,
+        3184
+      ],
+      "_type": "CompositeAndCondition"
+    },
+    "4436": {
+      "Jumpable": null,
+      "StoryKey": "HarpadyAct10-6",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "3184": {
+      "Jumpable": null,
+      "Level": 184,
+      "Op": ">=",
+      "_type": "LevelCondition"
+    },
+    "1602": {
+      "Jumpable": null,
+      "MapClassId": 19,
+      "Region": 88,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "1603": {
+      "Jumpable": null,
+      "MapClassId": 19,
+      "Region": 93,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "4411": {
+      "Jumpable": null,
+      "Ids": [
+        4434,
+        4410
+      ],
+      "_type": "CompositeAndCondition"
+    },
+    "4434": {
+      "Jumpable": null,
+      "StoryKey": "HarpadyAct11-3",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4410": {
+      "Jumpable": null,
+      "StoryKey": "HarpadyAct11-8",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4471": {
+      "Jumpable": null,
+      "Ids": [
+        4483,
+        4465
+      ],
+      "_type": "CompositeAndCondition"
+    },
+    "4483": {
+      "Jumpable": null,
+      "StoryKey": "IgnisAct1-2",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4465": {
+      "Jumpable": null,
+      "StoryKey": "IgnisAct1-4",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "1625": {
+      "Jumpable": null,
+      "MapClassId": 21,
+      "Region": 4,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "1626": {
+      "Jumpable": null,
+      "MapClassId": 21,
+      "Region": 11,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "1627": {
+      "Jumpable": null,
+      "MapClassId": 21,
+      "Region": 16,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "1628": {
+      "Jumpable": null,
+      "MapClassId": 21,
+      "Region": 22,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "4472": {
+      "Jumpable": null,
+      "Ids": [
+        4481,
+        4466
+      ],
+      "_type": "CompositeAndCondition"
+    },
+    "4481": {
+      "Jumpable": null,
+      "StoryKey": "IgnisAct2-5",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4466": {
+      "Jumpable": null,
+      "StoryKey": "IgnisAct3-2",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4467": {
+      "Jumpable": null,
+      "StoryKey": "IgnisAct4-2",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "1630": {
+      "Jumpable": null,
+      "MapClassId": 21,
+      "Region": 35,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "4474": {
+      "Jumpable": null,
+      "Ids": [
+        4484,
+        4468
+      ],
+      "_type": "CompositeAndCondition"
+    },
+    "4484": {
+      "Jumpable": null,
+      "StoryKey": "IgnisAct5-3",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4468": {
+      "Jumpable": null,
+      "StoryKey": "IgnisAct5-7",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4494": {
+      "Jumpable": null,
+      "StoryKey": "IgnisAct6-1",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4485": {
+      "Jumpable": null,
+      "StoryKey": "IgnisAct6-3",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4475": {
+      "Jumpable": null,
+      "Ids": [
+        4485,
+        4469
+      ],
+      "_type": "CompositeAndCondition"
+    },
+    "4469": {
+      "Jumpable": null,
+      "StoryKey": "IgnisAct6-7",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "1634": {
+      "Jumpable": null,
+      "MapClassId": 21,
+      "Region": 60,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "4458": {
+      "Jumpable": null,
+      "StoryKey": "IgnisAct7-7",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4496": {
+      "Jumpable": null,
+      "StoryKey": "IgnisAct8-1",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "1637": {
+      "Jumpable": null,
+      "MapClassId": 21,
+      "Region": 83,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "1638": {
+      "Jumpable": null,
+      "MapClassId": 21,
+      "Region": 89,
+      "Progress": 10000,
+      "_type": "WorldMapProgressCondition"
+    },
+    "4497": {
+      "Jumpable": null,
+      "StoryKey": "IgnisAct8-4",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4460": {
+      "Jumpable": null,
+      "StoryKey": "IgnisAct8-8",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4509": {
+      "Jumpable": null,
+      "StoryKey": "AperixAct2-2",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4511": {
+      "Jumpable": null,
+      "StoryKey": "AperixAct2-5",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4553": {
+      "Jumpable": null,
+      "Ids": [
+        4511,
+        4513
+      ],
+      "_type": "CompositeAndCondition"
+    },
+    "4513": {
+      "Jumpable": null,
+      "StoryKey": "AperixAct2-7",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4514": {
+      "Jumpable": null,
+      "StoryKey": "AperixAct3-1",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4516": {
+      "Jumpable": null,
+      "StoryKey": "AperixAct3-3",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4517": {
+      "Jumpable": null,
+      "StoryKey": "AperixAct4-1",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4552": {
+      "Jumpable": null,
+      "StoryKey": "AperixAct5-1after",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4525": {
+      "Jumpable": null,
+      "StoryKey": "AperixAct5-4",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4528": {
+      "Jumpable": null,
+      "StoryKey": "AperixAct6-3",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4527": {
+      "Jumpable": null,
+      "StoryKey": "AperixAct6-2",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4554": {
+      "Jumpable": null,
+      "Ids": [
+        4528,
+        4531
+      ],
+      "_type": "CompositeAndCondition"
+    },
+    "4531": {
+      "Jumpable": null,
+      "StoryKey": "AperixAct6-6",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4532": {
+      "Jumpable": null,
+      "StoryKey": "AperixAct7-1",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4535": {
+      "Jumpable": null,
+      "StoryKey": "AperixAct7-4",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4556": {
+      "Jumpable": null,
+      "Ids": [
+        4535,
+        4536
+      ],
+      "_type": "CompositeAndCondition"
+    },
+    "4536": {
+      "Jumpable": null,
+      "StoryKey": "AperixAct8-1",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4537": {
+      "Jumpable": null,
+      "StoryKey": "AperixAct8-2",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4538": {
+      "Jumpable": null,
+      "StoryKey": "AperixAct8-3",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4541": {
+      "Jumpable": null,
+      "StoryKey": "AperixAct9-3",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4542": {
+      "Jumpable": null,
+      "StoryKey": "AperixAct10-1",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4557": {
+      "Jumpable": null,
+      "Ids": [
+        4542,
+        4544
+      ],
+      "_type": "CompositeAndCondition"
+    },
+    "4544": {
+      "Jumpable": null,
+      "StoryKey": "AperixAct10-3",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "213": {
+      "Jumpable": null,
+      "SubRank": 14,
+      "Op": ">=",
+      "_type": "SubRankCondition"
+    },
+    "4569": {
+      "Jumpable": null,
+      "StoryKey": "NovaAct2-1",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4571": {
+      "Jumpable": null,
+      "StoryKey": "NovaAct2-3",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4615": {
+      "Jumpable": null,
+      "Ids": [
+        4571,
+        4573
+      ],
+      "_type": "CompositeAndCondition"
+    },
+    "4573": {
+      "Jumpable": null,
+      "StoryKey": "NovaAct2-5",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4574": {
+      "Jumpable": null,
+      "StoryKey": "NovaAct2-6",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4616": {
+      "Jumpable": null,
+      "Ids": [
+        4575,
+        4576
+      ],
+      "_type": "CompositeAndCondition"
+    },
+    "4575": {
+      "Jumpable": null,
+      "StoryKey": "NovaAct3-1",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4576": {
+      "Jumpable": null,
+      "StoryKey": "NovaAct3-3",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4577": {
+      "Jumpable": null,
+      "StoryKey": "NovaAct4-1",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4578": {
+      "Jumpable": null,
+      "StoryKey": "NovaAct4-2",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4583": {
+      "Jumpable": null,
+      "StoryKey": "NovaAct4-7",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4587": {
+      "Jumpable": null,
+      "StoryKey": "NovaAct5-2",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4617": {
+      "Jumpable": null,
+      "Ids": [
+        4587,
+        4591
+      ],
+      "_type": "CompositeAndCondition"
+    },
+    "4591": {
+      "Jumpable": null,
+      "StoryKey": "NovaAct6-4",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4592": {
+      "Jumpable": null,
+      "StoryKey": "NovaAct7-1",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4593": {
+      "Jumpable": null,
+      "StoryKey": "NovaAct7-2",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4596": {
+      "Jumpable": null,
+      "StoryKey": "NovaAct7-5",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4599": {
+      "Jumpable": null,
+      "StoryKey": "NovaAct8-3",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4618": {
+      "Jumpable": null,
+      "Ids": [
+        4599,
+        4602
+      ],
+      "_type": "CompositeAndCondition"
+    },
+    "4602": {
+      "Jumpable": null,
+      "StoryKey": "NovaAct9-3",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4603": {
+      "Jumpable": null,
+      "StoryKey": "NovaAct9-4",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4606": {
+      "Jumpable": null,
+      "StoryKey": "NovaAct10-3",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4619": {
+      "Jumpable": null,
+      "Ids": [
+        4607,
+        4613
+      ],
+      "_type": "CompositeAndCondition"
+    },
+    "4607": {
+      "Jumpable": null,
+      "StoryKey": "NovaAct11-1",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    },
+    "4613": {
+      "Jumpable": null,
+      "StoryKey": "NovaAct11-7",
+      "Count": 1,
+      "Op": ">=",
+      "_type": "StoryCountCondition"
+    }
+  },
   "name_only_sites": [
     {
       "map": 10,
@@ -1004,7 +2439,7 @@
     }
   ],
   "tools": {
-    "scripts/prepare_map_region_content_documentation.py": "b7320cf06d43435352c254032bc987a2831eed33fadd36366f7af4ecea82c46a",
+    "scripts/prepare_map_region_content_documentation.py": "627634135daa5b8f12e18f268264e8d643f227de1da0aa33f6f9b7646c0469f9",
     "scripts/official_map_codec.py": "8d9cf134c73783bd78643361bc4133b747ec77bfabe8278ff78b244f37a684d2",
     "scripts/official_ec_codec.py": "f430b6cc67b49a2b18bf8ee239e43ca3545e162a68841c91712db2f28b155e88",
     "scripts/official_tables.py": "df2b357649272fd7883707e1f490d6e7e98ff664224f2e3fecabfd50ce894372"
@@ -1013,88 +2448,88 @@
     {
       "path": "docs/maps/map-10.md",
       "regions": 5,
-      "selection_sha256": "fe5be7437bca418bd0d8a3ccf849cacdf83173f1e509ca9874037dcd910b4af3"
+      "selection_sha256": "6c4d35ce47837c71c87f5a6213d7ed12f9add5bc5d68bdf5df7717bc01cb511b"
     },
     {
       "path": "docs/maps/map-11.md",
       "regions": 77,
-      "selection_sha256": "efb830975779c84807b1aa1829206067278ac104e2b1318493a08fd856664e95"
+      "selection_sha256": "243dd9d051425fb66320e28b1c789b194b9d3798e56d646bfe5456249df33689"
     },
     {
       "path": "docs/maps/map-12.md",
       "regions": 99,
-      "selection_sha256": "3d84bd81ccf73392178cfdacff7434ca4ed7cfd09d6f5ddd690919f1c24100ec"
+      "selection_sha256": "9af80dbf529d8ff7ccc68fbe9cc371f802dcf4d6cf6f66d0200dfc75e3225290"
     },
     {
       "path": "docs/maps/map-13.md",
       "regions": 106,
-      "selection_sha256": "2dc59332da7f5df0271e00c9c91625aaf3bd884a28956e14e495ef4a93ec6000"
+      "selection_sha256": "463a13199f5a38babe6fe466332782b4274782b820857e48ac0183547f77ea72"
     },
     {
       "path": "docs/maps/map-14.md",
       "regions": 111,
-      "selection_sha256": "3a902796458794ce06550f599db46220be7308608a54b2f0b2b170c56791ee60"
+      "selection_sha256": "7591c7a969e72a32119cdfbd0c4979d817ff5a60339b29b204bb769b671606d5"
     },
     {
       "path": "docs/maps/map-15.md",
       "regions": 1,
-      "selection_sha256": "127c2b33d08477312bec1fb3cdc03c3a62f9472b5e94bc190fcc655cf62b8e26"
+      "selection_sha256": "f0ccf2866892e7b30074720711c36b1911b74156f78741d12044d496da319947"
     },
     {
       "path": "docs/maps/map-16.md",
       "regions": 43,
-      "selection_sha256": "dcb1fbd2239b46fe0136d08923fa78c5abaa3cd52c282a50e8d8e6189c78197b"
+      "selection_sha256": "46a0234036a6878267b1410489296879d4f4efce3627ef90712e87c0638fd898"
     },
     {
       "path": "docs/maps/map-17.md",
       "regions": 112,
-      "selection_sha256": "bf2398d4e331747a1319d3587107f2d2fbda97e6ef44d90bb14c726dfbbef95e"
+      "selection_sha256": "5e98a37c4a2a0d48e816c5e7ad321387b77624fca0f42e3e3331e18332335a0b"
     },
     {
       "path": "docs/maps/map-18.md",
       "regions": 1,
-      "selection_sha256": "b73ba8a67b48e43735889fce580ffc4e42c151a814964eee579bdd27cfe5f913"
+      "selection_sha256": "20bd710c0542d0f628932f74485e5a6f495331e5cf1672cfe2a059aeb5ece061"
     },
     {
       "path": "docs/maps/map-19.md",
       "regions": 112,
-      "selection_sha256": "c877fe141206b2e2e90b12b7db69049e7f41bc498e42ef451c7815435a6758f4"
+      "selection_sha256": "b95ebb88bf27e6d5868999f89806b582726f5c80a0c796d1aa1087b7318dde65"
     },
     {
       "path": "docs/maps/map-20.md",
       "regions": 2,
-      "selection_sha256": "f0aaef0e99061c23246543286f979f8c5b72889fbc59563851b6df0746c19bd7"
+      "selection_sha256": "03be4a9040c78fa6c654ce502f0c4db27c1f8baf7eaa72263f6cdcdb34c14f55"
     },
     {
       "path": "docs/maps/map-21.md",
       "regions": 110,
-      "selection_sha256": "80f9051d9c490eb4bfae98663618758c55e6728bbc6177f39250cffbe621894c"
+      "selection_sha256": "f23d3a41af914350918fb5f374ffc38b9cdd452b7df0a3cf34817e49bc80c598"
     },
     {
       "path": "docs/maps/map-22.md",
       "regions": 3,
-      "selection_sha256": "9e0e81bad3b8bff04b11d74d560429dc813da4011650f7ed593a55473af10608"
+      "selection_sha256": "2be77839387297f3d2e8940a1db37292e2be816ed2217320db7436d12dd80e63"
     },
     {
       "path": "docs/maps/map-23.md",
       "regions": 104,
-      "selection_sha256": "5b4b30e51d4eda6f8a95df8d808bd786ec89a25466d6178dd5acd27803f976eb"
+      "selection_sha256": "73d25326c13a38c67e29c2864ee7160d678e79d5edbb8a1e901a0f6b5064f7fb"
     },
     {
       "path": "docs/maps/map-24.md",
       "regions": 1,
-      "selection_sha256": "b73ba8a67b48e43735889fce580ffc4e42c151a814964eee579bdd27cfe5f913"
+      "selection_sha256": "63b843dde875a3ee5ea3ab0db0f50fd56108c6f1ffd9fc9a9580f6203003b0a0"
     },
     {
       "path": "docs/maps/map-25.md",
       "regions": 105,
-      "selection_sha256": "bc667a733ff62d58cfcafb7bb22548bdecfa2336924c158bef90097769ecb6f5"
+      "selection_sha256": "832138434ecfc3c4ab82bce4d6ca8f871a078bb000acbba88abd32787838f01c"
     },
     {
       "path": "docs/maps/map-26.md",
       "regions": 1,
-      "selection_sha256": "b73ba8a67b48e43735889fce580ffc4e42c151a814964eee579bdd27cfe5f913"
+      "selection_sha256": "dd203b3d74ea9e1dd0822d96537a97c523c1178df6f081032f947edb5e175aa5"
     }
   ],
-  "scope": "Initial MapInfoWrap placements in documented mainline maps; distinct requested content kinds per region, not quantities or live refresh results. Gathering names follow indexed entity reward rules and map group/tag. No runtime assets, single-player decisions or migration completion status are changed."
+  "scope": "Initial MapInfoWrap placements in documented mainline maps; distinct requested content kinds per region, not quantities or live refresh results. Gathering names follow indexed entity reward rules and map group/tag. Region levels and direct access conditions follow MapRegionInfo and recursively referenced conditions. Server-rank/calendar gates are identified as cancelled under the existing offline policy. No runtime assets, single-player decisions or migration completion status are changed."
 }
