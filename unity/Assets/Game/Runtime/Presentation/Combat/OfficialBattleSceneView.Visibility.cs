@@ -75,7 +75,7 @@ namespace Zjcs.Presentation.Combat
                 TextAsset source = Resources.Load<TextAsset>("Combat/character-visibility-bindings");
                 if (source == null) throw new InvalidOperationException("Original character visibility bindings are missing.");
                 var catalog = JsonUtility.FromJson<VisibilityCatalog>(source.text);
-                if (catalog?.manifest != "884_156692" || catalog.roles == null)
+                if (catalog?.manifest != "911_156995" || catalog.roles == null)
                     throw new InvalidOperationException("Original character visibility source differs.");
                 var next = new Dictionary<string, VisibilityRole>(StringComparer.Ordinal);
                 foreach (var role in catalog.roles)
