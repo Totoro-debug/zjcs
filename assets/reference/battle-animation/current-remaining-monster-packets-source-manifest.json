@@ -1,0 +1,2040 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    ".tools/skeltojson-1.0.1/skeltojson-1.0.1-py3-none-any.whl": "e6a0c0c5a38c811c7b23074fb22381615edbbc0be42db2cd12468764228e8897",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/official-code/aot-metadata/source-manifest.json": "0f960d37b49c37022d3220c6d156e513bf428d899cb74336206902f77c375056",
+    ".tools/source-packages/current/official-code/global-metadata.dat": "63bd8bf025bd9be326653d33caddba72ccbd51efe00ce9014801058d877d2831",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/spine-unity.dll": "400bb2920cdbc01a28118a0903aac6d948e2ec753e8f371ca3f203944a8d7570",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/UnityEngine.CoreModule.dll": "d9e6ca208895c1e7807809461e5e7a597b9fcf47eddea7d9419b217b367e2fd4",
+    "assets/reference/battle-animation/demon-result-rt-model-source-manifest.json": "38ecfad8867beb4a8418aae70af1161ee66a1465eb9952150bdc3c655cedcfa8",
+    "unity/Assets/Official/Combat/DemonResultRtModels/3803/model.bytes.meta": "b9f7e63070c0b75b78e0d3ab9d643daf11e11c96f05d9a3ab17502a327d61db4",
+    "assets/reference/battle-animation/embedded-mecanim-source-manifest.json": "f25c91857bc4d8b0f92e4313287795adc58bbb107776183132772be7a5db4969",
+    "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/monster_3205.native.bytes.meta": "1c6dc6bcff0a3b44558a5fc69736103af5b8856cdd2226327329b24bfe918687",
+    "assets/reference/battle-animation/embedded-monster-skeletons-source-manifest.json": "aa9284d85b56ae4b0efcd52ab9b183f1c5e07763beb41a49d7ba198e5a7a4c8e",
+    "unity/Assets/Official/Combat/EmbeddedMonsterSkeletons/Resources/Combat/EmbeddedMonsterSkeletons/monster_3331.bytes.meta": "ae1b00f4d93e7799440ab859e048c9db6d3c1e4235a99a49568968fb90eb2a81",
+    "unity/Assets/Official/Combat/EmbeddedMonsterSkeletons/Resources/Combat/EmbeddedMonsterSkeletons/monster_3481.bytes.meta": "0d6abe655768f51f2d9591097fa5b7f43cda49ad7409734143382491c8fa980e",
+    "unity/Assets/Official/Combat/EmbeddedMonsterSkeletons/Resources/Combat/EmbeddedMonsterSkeletons/monster_3620.bytes.meta": "a6985f9057c9cd3b7db0c5bffc48a7d1a875cc55509f8faa292515c5faf55c61",
+    "unity/Assets/Official/Combat/EmbeddedMonsterSkeletons/Resources/Combat/EmbeddedMonsterSkeletons/monster_3636.bytes.meta": "d9fdd8a7ed1ee0a7f3ce01a28c2c446fea7ef3878b8e154defb0c15900f66877",
+    "assets/reference/daily-challenges/activity-rt-monster-assets-source-manifest.json": "c38af6e634f40e976f1ed277f887ba576539ad7a515c6267817d9b7d4079e508",
+    "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/3706/model.bytes.meta": "34ce8902ce4e4f044036cbaf3c093ad718f653ade1f1f023e3d4bc0a95690dcd",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/current_component_schemas.py": "d424965a22e868c3fdf6c0c5b662ec518f4237374bdbf870ae9c76ba02740573",
+    "scripts/official_apk.py": "4525f07b1ff359fc52d7c33005833985e4210877bb41219ef03314fcf39571fb",
+    "scripts/official_unity_schema.py": "5cafca361f53d5fd56ef6259967c7aae7ff3118675bebb9ec941d41389d93d64",
+    "scripts/official_manifest.py": "1aae5bd86af587511466e17308719c2e6b356be4117942809c7e6ba89e2d7399",
+    "scripts/convert_official_skeletons.py": "0fb0a8a61ff0d8405789aa8ca79c62a39c193ac9506029fe2e4afb65765c4ca6",
+    "scripts/prepare_native_character_geometry.py": "495ca231d89cfc0f04d3244fd554c018a6b35f7c25694a455c0e085e8ce427f6",
+    "scripts/stage_current_npc_skeleton_data.py": "c21964a7493ffe0431c8b4f876e05bec877f53c57cbad0bde1bb079fe8283704",
+    "scripts/bind_current_monster_skeleton_packets.py": "ebd8247e61ac3b3c4e6e3166fb93cd8479aa67947dd03378f59d51faff28086a",
+    "scripts/inventory_resource_source_versions.py": "64ce7cf8ff9700c4421bae653b42ef35a176d311b925ec32f2cc878b3d229918",
+    "scripts/refresh_current_home_tip_source_objects.py": "705f65e38886062061cc575407ed5f25173d27a33ef831fa4daaaddb3184b698",
+    "scripts/bind_current_remaining_monster_packets.py": "1cc150c65067266d8112e512d31bb27e88ba611e7483eac47cac2bd86319669e"
+  },
+  "asset_manifest_sha256": "7d6a0d89a0143a440830ae44d54f24e29575f0d56469813077c96e6065793746",
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Combat/DemonResultRtModels/3803/model.bytes",
+      "previous_sha256": "65888671f6f6b22bb08a4695080a76317c48780a813a9599263ac908e494c39e",
+      "sha256": "65888671f6f6b22bb08a4695080a76317c48780a813a9599263ac908e494c39e",
+      "meta_sha256": "b9f7e63070c0b75b78e0d3ab9d643daf11e11c96f05d9a3ab17502a327d61db4",
+      "model_id": 3803,
+      "consumer_id": 3803,
+      "consumer_manifest": "884_156692",
+      "original_asset": {
+        "address": "",
+        "path": "Assets/AppearanceAssets/Monster/monster_3803/monster_3803_SkeletonData.asset",
+        "guid": "0b34ad6276b50b949b58fdbbd0bfe893",
+        "tags": [],
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3803.bundle"
+      },
+      "source_binding": {
+        "skeleton_data": {
+          "identity": "cab-041162f15216edb5e737573e1e625890:-6001352461539195590",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": -6887505452609033796
+            },
+            "m_Name": "monster_3803_SkeletonData",
+            "atlasAssets": [
+              {
+                "m_FileID": 0,
+                "m_PathID": -1049671081869520308
+              }
+            ],
+            "scale": 0.009999999776482582,
+            "skeletonJSON": {
+              "m_FileID": 0,
+              "m_PathID": 4273474409033535267
+            },
+            "isUpgradingBlendModeMaterials": 0,
+            "blendModeMaterials": {
+              "requiresBlendModeMaterials": 0,
+              "applyAdditiveMaterial": 1,
+              "additiveMaterials": [],
+              "multiplyMaterials": [],
+              "screenMaterials": []
+            },
+            "skeletonDataModifiers": [],
+            "fromAnimation": [],
+            "toAnimation": [],
+            "duration": [],
+            "defaultMix": 0.20000000298023224,
+            "controller": {
+              "m_FileID": 0,
+              "m_PathID": 4703463880165356475
+            },
+            "zSlots": []
+          }
+        },
+        "skeleton": {
+          "identity": "cab-041162f15216edb5e737573e1e625890:4273474409033535267",
+          "payload_sha256": "6c83e0aeb80c864dc0563bbc0bcad907157d5d3603e07bca36ca503ea7509a0b"
+        },
+        "atlas": {
+          "identity": "cab-041162f15216edb5e737573e1e625890:-1049671081869520308",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": -5525067123657202301
+            },
+            "m_Name": "monster_3803_Atlas",
+            "textureLoadingMode": 0,
+            "onDemandTextureLoader": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "atlasFile": {
+              "m_FileID": 0,
+              "m_PathID": -4520690644075499342
+            },
+            "materials": [
+              {
+                "m_FileID": 0,
+                "m_PathID": 1202696956585431886
+              },
+              {
+                "m_FileID": 0,
+                "m_PathID": -5240279462252384908
+              },
+              {
+                "m_FileID": 0,
+                "m_PathID": 4620300794924078102
+              }
+            ]
+          },
+          "text_identity": "cab-041162f15216edb5e737573e1e625890:-4520690644075499342",
+          "payload_sha256": "52853977ac3522acaffe9c7fbf0502661982577c5fa78bc251bdd3d7e4956b98"
+        }
+      },
+      "historical": {
+        "receipt": "assets/reference/battle-animation/demon-result-rt-model-source-manifest.json",
+        "installed_output_pointers": [
+          "/outputs/unity~1Assets~1Official~1Combat~1DemonResultRtModels~13803~1model.bytes"
+        ],
+        "native_objects": [
+          {
+            "source": {
+              "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3803.bundle",
+              "bundle_hash": "61883947f067684d33354150d3e478ff",
+              "path_id": "-6001352461539195590",
+              "origin": "apk_zip",
+              "manifest": "884_156692",
+              "apk_manifest": "881_156673",
+              "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
+              "apk_entry": "assets/yoo/DefaultPackage/61883947f067684d33354150d3e478ff.bundle",
+              "raw_size": 1004535,
+              "raw_sha256": "1933586c257431bc75785e9baec6438db79bfb409e15d8690b2365bab12a67b1"
+            },
+            "object_sha256": "bf7f6b41f589369d24dc15c4e55b0a20c50354c88a3ac8ee34d0630eaac3e160",
+            "pointer": "/source_extraction/sources/CAB-041162f15216edb5e737573e1e625890:-6001352461539195590"
+          }
+        ]
+      },
+      "format_change": false
+    },
+    {
+      "path": "unity/Assets/Official/Combat/EmbeddedMonsterMecanim/monster_3205.native.bytes",
+      "previous_sha256": "25c63019787bf488d699996856aed2df3c7d9a66237a39d030c5b9213c05f6d4",
+      "sha256": "25c63019787bf488d699996856aed2df3c7d9a66237a39d030c5b9213c05f6d4",
+      "meta_sha256": "1c6dc6bcff0a3b44558a5fc69736103af5b8856cdd2226327329b24bfe918687",
+      "model_id": 3205,
+      "consumer_id": 3205,
+      "consumer_manifest": "884_156692",
+      "original_asset": {
+        "address": "",
+        "path": "Assets/AppearanceAssets/Monster/monster_3205/monster_3205_SkeletonData.asset",
+        "guid": "51c0b5a006b5eac439073ec20c77814b",
+        "tags": [],
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3205.bundle"
+      },
+      "source_binding": {
+        "skeleton_data": {
+          "identity": "cab-87834af4ab78d6292a1fdc8b7a54a85d:6573977942531155620",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": -6887505452609033796
+            },
+            "m_Name": "monster_3205_SkeletonData",
+            "atlasAssets": [
+              {
+                "m_FileID": 0,
+                "m_PathID": -7167862597081163931
+              }
+            ],
+            "scale": 0.009999999776482582,
+            "skeletonJSON": {
+              "m_FileID": 0,
+              "m_PathID": -2640405165178551988
+            },
+            "isUpgradingBlendModeMaterials": 0,
+            "blendModeMaterials": {
+              "requiresBlendModeMaterials": 0,
+              "applyAdditiveMaterial": 1,
+              "additiveMaterials": [],
+              "multiplyMaterials": [],
+              "screenMaterials": []
+            },
+            "skeletonDataModifiers": [],
+            "fromAnimation": [],
+            "toAnimation": [],
+            "duration": [],
+            "defaultMix": 0.20000000298023224,
+            "controller": {
+              "m_FileID": 0,
+              "m_PathID": 1267657357278079866
+            },
+            "zSlots": []
+          }
+        },
+        "skeleton": {
+          "identity": "cab-87834af4ab78d6292a1fdc8b7a54a85d:-2640405165178551988",
+          "payload_sha256": "18dcf02ed331cf0491ebd1a8f8a82ea7bdc2e40752625bdd9c2faf20b57f048e"
+        },
+        "atlas": {
+          "identity": "cab-87834af4ab78d6292a1fdc8b7a54a85d:-7167862597081163931",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": -5525067123657202301
+            },
+            "m_Name": "monster_3205_Atlas",
+            "textureLoadingMode": 0,
+            "onDemandTextureLoader": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "atlasFile": {
+              "m_FileID": 0,
+              "m_PathID": 3029459900560795005
+            },
+            "materials": [
+              {
+                "m_FileID": 0,
+                "m_PathID": -7833302864124617417
+              }
+            ]
+          },
+          "text_identity": "cab-87834af4ab78d6292a1fdc8b7a54a85d:3029459900560795005",
+          "payload_sha256": "55fe0bfca804edc5220db676252f79619cebf3342d4437b09ad97a95adeba168"
+        }
+      },
+      "historical": {
+        "receipt": "assets/reference/battle-animation/embedded-mecanim-source-manifest.json",
+        "installed_output_pointers": [
+          "/outputs/unity~1Assets~1Official~1Combat~1EmbeddedMonsterMecanim~1monster_3205.native.bytes"
+        ],
+        "native_objects": [
+          {
+            "source": {
+              "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3205.bundle",
+              "bundle_hash": "12ff0f7dfc86a36cb0cf09b62826cc74",
+              "path_id": "6573977942531155620",
+              "origin": "official_cdn",
+              "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/12ff0f7dfc86a36cb0cf09b62826cc74.bundle",
+              "manifest": "884_156692",
+              "bundle_size": 132733,
+              "bundle_sha256": "7c26cc6babcc5ea958f8e46652545865b53f34722b561a63518c1fafa1569095"
+            },
+            "object_sha256": "bc91c710ac10259e707eeb088c93087b77f5306e240d57787642cfc767176d7f",
+            "pointer": "/source/sources/CAB-87834af4ab78d6292a1fdc8b7a54a85d:6573977942531155620"
+          }
+        ]
+      },
+      "format_change": false
+    },
+    {
+      "path": "unity/Assets/Official/Combat/EmbeddedMonsterSkeletons/Resources/Combat/EmbeddedMonsterSkeletons/monster_3331.bytes",
+      "previous_sha256": "9e72bca0181eabd4dbb8e1da2f8e401d3d7e446468b633baa352948368bfd3c9",
+      "sha256": "9e72bca0181eabd4dbb8e1da2f8e401d3d7e446468b633baa352948368bfd3c9",
+      "meta_sha256": "ae1b00f4d93e7799440ab859e048c9db6d3c1e4235a99a49568968fb90eb2a81",
+      "model_id": 3331,
+      "consumer_id": 59470,
+      "consumer_manifest": "884_156692",
+      "original_asset": {
+        "address": "",
+        "path": "Assets/AppearanceAssets/Monster/monster_3331/monster_3331_SkeletonData.asset",
+        "guid": "f93effab4e1ccc34e9be80c3e9988270",
+        "tags": [],
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3331.bundle"
+      },
+      "source_binding": {
+        "skeleton_data": {
+          "identity": "cab-05df8015d1f8ded8ee8112fdd5f0302a:-6295085477214453484",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": -6887505452609033796
+            },
+            "m_Name": "monster_3331_SkeletonData",
+            "atlasAssets": [
+              {
+                "m_FileID": 0,
+                "m_PathID": 5191137700392004652
+              }
+            ],
+            "scale": 0.009999999776482582,
+            "skeletonJSON": {
+              "m_FileID": 0,
+              "m_PathID": 1627187263866491642
+            },
+            "isUpgradingBlendModeMaterials": 0,
+            "blendModeMaterials": {
+              "requiresBlendModeMaterials": 0,
+              "applyAdditiveMaterial": 1,
+              "additiveMaterials": [],
+              "multiplyMaterials": [],
+              "screenMaterials": []
+            },
+            "skeletonDataModifiers": [],
+            "fromAnimation": [],
+            "toAnimation": [],
+            "duration": [],
+            "defaultMix": 0.20000000298023224,
+            "controller": {
+              "m_FileID": 0,
+              "m_PathID": 7372026838254599457
+            },
+            "zSlots": []
+          }
+        },
+        "skeleton": {
+          "identity": "cab-05df8015d1f8ded8ee8112fdd5f0302a:1627187263866491642",
+          "payload_sha256": "3d7b0a5401ef40eedd66c7a272a6c7d441cce993695dbcabf145c4612e8b0f2d"
+        },
+        "atlas": {
+          "identity": "cab-05df8015d1f8ded8ee8112fdd5f0302a:5191137700392004652",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": -5525067123657202301
+            },
+            "m_Name": "monster_3331_Atlas",
+            "textureLoadingMode": 0,
+            "onDemandTextureLoader": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "atlasFile": {
+              "m_FileID": 0,
+              "m_PathID": -2246309357325307856
+            },
+            "materials": [
+              {
+                "m_FileID": 0,
+                "m_PathID": 7475925397356944735
+              }
+            ]
+          },
+          "text_identity": "cab-05df8015d1f8ded8ee8112fdd5f0302a:-2246309357325307856",
+          "payload_sha256": "535105f3add602b531562967be10f865fdcba63fa6fbbd4d176b88c10785fec6"
+        }
+      },
+      "historical": {
+        "receipt": "assets/reference/battle-animation/embedded-monster-skeletons-source-manifest.json",
+        "installed_output_pointers": [
+          "/outputs/unity~1Assets~1Official~1Combat~1EmbeddedMonsterSkeletons~1Resources~1Combat~1EmbeddedMonsterSkeletons~1monster_3331.bytes"
+        ],
+        "native_objects": [
+          {
+            "source": {
+              "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3331.bundle",
+              "bundle_hash": "0a6ee4d5871e12e90f611f2032f4dfb5",
+              "path_id": "-6295085477214453484",
+              "origin": "official_cdn",
+              "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/0a6ee4d5871e12e90f611f2032f4dfb5.bundle",
+              "manifest": "884_156692",
+              "bundle_size": 200748,
+              "bundle_sha256": "2d71d1614ede3f5f7895d3052d023617ef68e8eb7a0fe8a5a0fc6d7cedcc1503"
+            },
+            "object_sha256": "e388f72b38d672a0489822eedc8e24ab0c5e3bbd3cf2ec69af2ca6acc018e0cd",
+            "pointer": "/sources/CAB-05df8015d1f8ded8ee8112fdd5f0302a:-6295085477214453484"
+          }
+        ]
+      },
+      "format_change": false
+    },
+    {
+      "path": "unity/Assets/Official/Combat/EmbeddedMonsterSkeletons/Resources/Combat/EmbeddedMonsterSkeletons/monster_3481.bytes",
+      "previous_sha256": "4d04c3726f4bc4b19c22c45384f1789d2610457621ae1451af86c5169fd79655",
+      "sha256": "4d04c3726f4bc4b19c22c45384f1789d2610457621ae1451af86c5169fd79655",
+      "meta_sha256": "0d6abe655768f51f2d9591097fa5b7f43cda49ad7409734143382491c8fa980e",
+      "model_id": 3481,
+      "consumer_id": 18160,
+      "consumer_manifest": "884_156692",
+      "original_asset": {
+        "address": "",
+        "path": "Assets/AppearanceAssets/Monster/monster_3481/monster_3481_SkeletonData.asset",
+        "guid": "e58093b20248ede42b153ed9ce04a158",
+        "tags": [],
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3481.bundle"
+      },
+      "source_binding": {
+        "skeleton_data": {
+          "identity": "cab-5cfd718332c41c49b7c1234c25244c35:-1610510695635165167",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": -6887505452609033796
+            },
+            "m_Name": "monster_3481_SkeletonData",
+            "atlasAssets": [
+              {
+                "m_FileID": 0,
+                "m_PathID": -8283867427249087525
+              }
+            ],
+            "scale": 0.009999999776482582,
+            "skeletonJSON": {
+              "m_FileID": 0,
+              "m_PathID": 3732081087112116019
+            },
+            "isUpgradingBlendModeMaterials": 0,
+            "blendModeMaterials": {
+              "requiresBlendModeMaterials": 0,
+              "applyAdditiveMaterial": 1,
+              "additiveMaterials": [],
+              "multiplyMaterials": [],
+              "screenMaterials": []
+            },
+            "skeletonDataModifiers": [],
+            "fromAnimation": [],
+            "toAnimation": [],
+            "duration": [],
+            "defaultMix": 0.20000000298023224,
+            "controller": {
+              "m_FileID": 0,
+              "m_PathID": 7584864435441748039
+            },
+            "zSlots": []
+          }
+        },
+        "skeleton": {
+          "identity": "cab-5cfd718332c41c49b7c1234c25244c35:3732081087112116019",
+          "payload_sha256": "d7e1ce81d44c369f944a32df89189754a809442b7f5cc6172a3c062931a8dbe4"
+        },
+        "atlas": {
+          "identity": "cab-5cfd718332c41c49b7c1234c25244c35:-8283867427249087525",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": -5525067123657202301
+            },
+            "m_Name": "monster_3481_Atlas",
+            "textureLoadingMode": 0,
+            "onDemandTextureLoader": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "atlasFile": {
+              "m_FileID": 0,
+              "m_PathID": -2524155208776273829
+            },
+            "materials": [
+              {
+                "m_FileID": 0,
+                "m_PathID": -5943685323602478373
+              }
+            ]
+          },
+          "text_identity": "cab-5cfd718332c41c49b7c1234c25244c35:-2524155208776273829",
+          "payload_sha256": "1e81de8959d18a57ebede9c7c29b0c1047d6bee125500420eecb10e328925442"
+        }
+      },
+      "historical": {
+        "receipt": "assets/reference/battle-animation/embedded-monster-skeletons-source-manifest.json",
+        "installed_output_pointers": [
+          "/outputs/unity~1Assets~1Official~1Combat~1EmbeddedMonsterSkeletons~1Resources~1Combat~1EmbeddedMonsterSkeletons~1monster_3481.bytes"
+        ],
+        "native_objects": [
+          {
+            "source": {
+              "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3481.bundle",
+              "bundle_hash": "da6026ce1552f2696a27625349b185c2",
+              "path_id": "-1610510695635165167",
+              "origin": "apk_zip",
+              "manifest": "884_156692",
+              "apk_manifest": "881_156673",
+              "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
+              "apk_entry": "assets/yoo/DefaultPackage/da6026ce1552f2696a27625349b185c2.bundle",
+              "raw_size": 218656,
+              "raw_sha256": "73b11f58663562cb587f1254bd4bc86c34c5dc2ba8d078e1d26dc7132c9425be"
+            },
+            "object_sha256": "8e5829b0fdbc721ff77fcbb745034ac9877d96d8e605781cf5ebc8195d9f14f3",
+            "pointer": "/sources/CAB-5cfd718332c41c49b7c1234c25244c35:-1610510695635165167"
+          }
+        ]
+      },
+      "format_change": false
+    },
+    {
+      "path": "unity/Assets/Official/Combat/EmbeddedMonsterSkeletons/Resources/Combat/EmbeddedMonsterSkeletons/monster_3620.bytes",
+      "previous_sha256": "e67d414fbee42430cdf963e7d09013736330aff05391f6236b05e134d7005bd7",
+      "sha256": "e67d414fbee42430cdf963e7d09013736330aff05391f6236b05e134d7005bd7",
+      "meta_sha256": "a6985f9057c9cd3b7db0c5bffc48a7d1a875cc55509f8faa292515c5faf55c61",
+      "model_id": 3620,
+      "consumer_id": 18620,
+      "consumer_manifest": "884_156692",
+      "original_asset": {
+        "address": "",
+        "path": "Assets/AppearanceAssets/Monster/monster_3620/monster_3620_SkeletonData.asset",
+        "guid": "64aff420a4349d94e8c6a7885e7e5f5b",
+        "tags": [],
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3620.bundle"
+      },
+      "source_binding": {
+        "skeleton_data": {
+          "identity": "cab-293c3b8f99a970fcf252d66450023126:4010959690643179568",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": -6887505452609033796
+            },
+            "m_Name": "monster_3620_SkeletonData",
+            "atlasAssets": [
+              {
+                "m_FileID": 0,
+                "m_PathID": -2708421847999045285
+              }
+            ],
+            "scale": 0.009999999776482582,
+            "skeletonJSON": {
+              "m_FileID": 0,
+              "m_PathID": -7803333598279618365
+            },
+            "isUpgradingBlendModeMaterials": 0,
+            "blendModeMaterials": {
+              "requiresBlendModeMaterials": 0,
+              "applyAdditiveMaterial": 1,
+              "additiveMaterials": [],
+              "multiplyMaterials": [],
+              "screenMaterials": []
+            },
+            "skeletonDataModifiers": [],
+            "fromAnimation": [],
+            "toAnimation": [],
+            "duration": [],
+            "defaultMix": 0.20000000298023224,
+            "controller": {
+              "m_FileID": 0,
+              "m_PathID": 2013060115715466498
+            },
+            "zSlots": []
+          }
+        },
+        "skeleton": {
+          "identity": "cab-293c3b8f99a970fcf252d66450023126:-7803333598279618365",
+          "payload_sha256": "7b6d63478bda934cf320e35369894a00634d9636b4d405f32d4f3899a9207a00"
+        },
+        "atlas": {
+          "identity": "cab-293c3b8f99a970fcf252d66450023126:-2708421847999045285",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": -5525067123657202301
+            },
+            "m_Name": "monster_3620_Atlas",
+            "textureLoadingMode": 0,
+            "onDemandTextureLoader": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "atlasFile": {
+              "m_FileID": 0,
+              "m_PathID": -7669665081698200802
+            },
+            "materials": [
+              {
+                "m_FileID": 0,
+                "m_PathID": -3607873184363727468
+              }
+            ]
+          },
+          "text_identity": "cab-293c3b8f99a970fcf252d66450023126:-7669665081698200802",
+          "payload_sha256": "bdd309ac0c1a523cb58d2a67fcd1c18b315a03770bbd5cfb2cab71016822143f"
+        }
+      },
+      "historical": {
+        "receipt": "assets/reference/battle-animation/embedded-monster-skeletons-source-manifest.json",
+        "installed_output_pointers": [
+          "/outputs/unity~1Assets~1Official~1Combat~1EmbeddedMonsterSkeletons~1Resources~1Combat~1EmbeddedMonsterSkeletons~1monster_3620.bytes"
+        ],
+        "native_objects": [
+          {
+            "source": {
+              "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3620.bundle",
+              "bundle_hash": "12d52d74c5ccaec37c05d199bb1267da",
+              "path_id": "4010959690643179568",
+              "origin": "official_cdn",
+              "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/12d52d74c5ccaec37c05d199bb1267da.bundle",
+              "manifest": "884_156692",
+              "bundle_size": 643791,
+              "bundle_sha256": "b47457fd88c1d8a24094cfddde6758af08c0e15d81b5c18c6daea68b1d855ba9"
+            },
+            "object_sha256": "e937b1247b8b856c3dc4512a926e11f2dcb43cd3fb197ff39b16d5344e940470",
+            "pointer": "/sources/CAB-293c3b8f99a970fcf252d66450023126:4010959690643179568"
+          }
+        ]
+      },
+      "format_change": false
+    },
+    {
+      "path": "unity/Assets/Official/Combat/EmbeddedMonsterSkeletons/Resources/Combat/EmbeddedMonsterSkeletons/monster_3636.bytes",
+      "previous_sha256": "841d0161d7bfc9dbed3f8f3abc977b3384d86460a6ccc9e7f1c735c5d51c7912",
+      "sha256": "841d0161d7bfc9dbed3f8f3abc977b3384d86460a6ccc9e7f1c735c5d51c7912",
+      "meta_sha256": "d9fdd8a7ed1ee0a7f3ce01a28c2c446fea7ef3878b8e154defb0c15900f66877",
+      "model_id": 3636,
+      "consumer_id": 59940,
+      "consumer_manifest": "884_156692",
+      "original_asset": {
+        "address": "",
+        "path": "Assets/AppearanceAssets/Monster/monster_3636/monster_3636_SkeletonData.asset",
+        "guid": "1401bb0efeb3c6741a90cd79f6bd0917",
+        "tags": [],
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3636.bundle"
+      },
+      "source_binding": {
+        "skeleton_data": {
+          "identity": "cab-16007b5d6c66095af415f7f4c669f2f4:704963552777718618",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": -6887505452609033796
+            },
+            "m_Name": "monster_3636_SkeletonData",
+            "atlasAssets": [
+              {
+                "m_FileID": 0,
+                "m_PathID": 4579143105713297706
+              }
+            ],
+            "scale": 0.009999999776482582,
+            "skeletonJSON": {
+              "m_FileID": 0,
+              "m_PathID": -8185327230673879574
+            },
+            "isUpgradingBlendModeMaterials": 0,
+            "blendModeMaterials": {
+              "requiresBlendModeMaterials": 0,
+              "applyAdditiveMaterial": 1,
+              "additiveMaterials": [],
+              "multiplyMaterials": [],
+              "screenMaterials": []
+            },
+            "skeletonDataModifiers": [],
+            "fromAnimation": [],
+            "toAnimation": [],
+            "duration": [],
+            "defaultMix": 0.20000000298023224,
+            "controller": {
+              "m_FileID": 0,
+              "m_PathID": 6124379043842604483
+            },
+            "zSlots": []
+          }
+        },
+        "skeleton": {
+          "identity": "cab-16007b5d6c66095af415f7f4c669f2f4:-8185327230673879574",
+          "payload_sha256": "334f47cf7a0519954988b6814cc05d2e717c615440bd8798a6f3e4010efa356e"
+        },
+        "atlas": {
+          "identity": "cab-16007b5d6c66095af415f7f4c669f2f4:4579143105713297706",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": -5525067123657202301
+            },
+            "m_Name": "monster_3636_Atlas",
+            "textureLoadingMode": 0,
+            "onDemandTextureLoader": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "atlasFile": {
+              "m_FileID": 0,
+              "m_PathID": 959171205290189590
+            },
+            "materials": [
+              {
+                "m_FileID": 0,
+                "m_PathID": -6657563876172625545
+              }
+            ]
+          },
+          "text_identity": "cab-16007b5d6c66095af415f7f4c669f2f4:959171205290189590",
+          "payload_sha256": "6622e119e4fa8bc39046777eb772c5103b74d27a95488e26e1429c25f64f63f4"
+        }
+      },
+      "historical": {
+        "receipt": "assets/reference/battle-animation/embedded-monster-skeletons-source-manifest.json",
+        "installed_output_pointers": [
+          "/outputs/unity~1Assets~1Official~1Combat~1EmbeddedMonsterSkeletons~1Resources~1Combat~1EmbeddedMonsterSkeletons~1monster_3636.bytes"
+        ],
+        "native_objects": [
+          {
+            "source": {
+              "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3636.bundle",
+              "bundle_hash": "4677d181d36e24df512827fd94ebaab0",
+              "path_id": "704963552777718618",
+              "origin": "official_cdn",
+              "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/4677d181d36e24df512827fd94ebaab0.bundle",
+              "manifest": "884_156692",
+              "bundle_size": 381737,
+              "bundle_sha256": "dbb4cd526c1aa9d491b204f9b876e2d36d2db84bd135b4a1e9ff5852223f6684"
+            },
+            "object_sha256": "c685c25ad2afb8daf4082c99123cca10861383015ff6d26b7344d89e658ff897",
+            "pointer": "/sources/CAB-16007b5d6c66095af415f7f4c669f2f4:704963552777718618"
+          }
+        ]
+      },
+      "format_change": false
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/3706/model.bytes",
+      "previous_sha256": "26bdc3e6cb16218748d158914f131547867c5f4ea7d9173c4449011ede919ff0",
+      "sha256": "26bdc3e6cb16218748d158914f131547867c5f4ea7d9173c4449011ede919ff0",
+      "meta_sha256": "34ce8902ce4e4f044036cbaf3c093ad718f653ade1f1f023e3d4bc0a95690dcd",
+      "model_id": 3706,
+      "consumer_id": 3706,
+      "consumer_manifest": "884_156692",
+      "original_asset": {
+        "address": "",
+        "path": "Assets/AppearanceAssets/Monster/monster_3706/monster_3706_SkeletonData.asset",
+        "guid": "a91c8f62cacbb55419e4af759412bab8",
+        "tags": [],
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle"
+      },
+      "source_binding": {
+        "skeleton_data": {
+          "identity": "cab-eb574c460f3b68e0c5ed61aa3c9dcc36:2899610540552372505",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": -6887505452609033796
+            },
+            "m_Name": "monster_3706_SkeletonData",
+            "atlasAssets": [
+              {
+                "m_FileID": 0,
+                "m_PathID": -2735926483728125981
+              }
+            ],
+            "scale": 0.009999999776482582,
+            "skeletonJSON": {
+              "m_FileID": 0,
+              "m_PathID": 6439302176240548598
+            },
+            "isUpgradingBlendModeMaterials": 0,
+            "blendModeMaterials": {
+              "requiresBlendModeMaterials": 0,
+              "applyAdditiveMaterial": 1,
+              "additiveMaterials": [],
+              "multiplyMaterials": [],
+              "screenMaterials": []
+            },
+            "skeletonDataModifiers": [],
+            "fromAnimation": [],
+            "toAnimation": [],
+            "duration": [],
+            "defaultMix": 0.20000000298023224,
+            "controller": {
+              "m_FileID": 0,
+              "m_PathID": -7958008082218349318
+            },
+            "zSlots": []
+          }
+        },
+        "skeleton": {
+          "identity": "cab-eb574c460f3b68e0c5ed61aa3c9dcc36:6439302176240548598",
+          "payload_sha256": "b0f1d74ae5804d3397dd381d6fee5939ecf6c08714b47786e39c8ff9cd1a9af4"
+        },
+        "atlas": {
+          "identity": "cab-eb574c460f3b68e0c5ed61aa3c9dcc36:-2735926483728125981",
+          "fields": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 0,
+              "m_PathID": -5525067123657202301
+            },
+            "m_Name": "monster_3706_Atlas",
+            "textureLoadingMode": 0,
+            "onDemandTextureLoader": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "atlasFile": {
+              "m_FileID": 0,
+              "m_PathID": 5909330047432463141
+            },
+            "materials": [
+              {
+                "m_FileID": 0,
+                "m_PathID": 3410592516740603151
+              },
+              {
+                "m_FileID": 0,
+                "m_PathID": 1326906834784342582
+              },
+              {
+                "m_FileID": 0,
+                "m_PathID": 3812318053883969171
+              },
+              {
+                "m_FileID": 0,
+                "m_PathID": -4607191796977491915
+              }
+            ]
+          },
+          "text_identity": "cab-eb574c460f3b68e0c5ed61aa3c9dcc36:5909330047432463141",
+          "payload_sha256": "d6e74be1ebac7b39937fb0e93cd7c7e9d6764f8c5cc3a3d4250ae4a4df1536df"
+        }
+      },
+      "historical": {
+        "receipt": "assets/reference/daily-challenges/activity-rt-monster-assets-source-manifest.json",
+        "installed_output_pointers": [
+          "/outputs/unity~1Assets~1Official~1DailyChallenges~1ActivityRtMonsters~13706~1model.bytes"
+        ],
+        "native_objects": [
+          {
+            "source": {
+              "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+              "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+              "path_id": "2899610540552372505",
+              "origin": "official_cdn",
+              "url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+              "manifest": "884_156692",
+              "bundle_size": 2765571,
+              "bundle_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+            },
+            "object_sha256": "15da1f7969e7c62ed40bd0d974a386a73054d7ab33c0c099523783b611e2b0d9",
+            "pointer": "/source_extraction/sources/CAB-eb574c460f3b68e0c5ed61aa3c9dcc36:2899610540552372505"
+          }
+        ]
+      },
+      "format_change": false
+    }
+  ],
+  "sources": {
+    "cab-041162f15216edb5e737573e1e625890:4273474409033535267": {
+      "type": "TextAsset",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3803.bundle",
+        "bundle_hash": "61883947f067684d33354150d3e478ff",
+        "path_id": "4273474409033535267",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/61883947f067684d33354150d3e478ff.bundle",
+        "raw_size": 1004535,
+        "raw_sha256": "1933586c257431bc75785e9baec6438db79bfb409e15d8690b2365bab12a67b1"
+      },
+      "object_sha256": "c04dea41ab42765d0b7b6f39070d5cb4e53e0b8fd623b57e8a8b6cc01cd8ab85"
+    },
+    "cab-041162f15216edb5e737573e1e625890:-1049671081869520308": {
+      "type": "MonoBehaviour",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3803.bundle",
+        "bundle_hash": "61883947f067684d33354150d3e478ff",
+        "path_id": "-1049671081869520308",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/61883947f067684d33354150d3e478ff.bundle",
+        "raw_size": 1004535,
+        "raw_sha256": "1933586c257431bc75785e9baec6438db79bfb409e15d8690b2365bab12a67b1"
+      },
+      "object_sha256": "3870eaf20447c28154f097fed83734752cc9e4e91c62e9784ec371d314995f45"
+    },
+    "cab-041162f15216edb5e737573e1e625890:-4520690644075499342": {
+      "type": "TextAsset",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3803.bundle",
+        "bundle_hash": "61883947f067684d33354150d3e478ff",
+        "path_id": "-4520690644075499342",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/61883947f067684d33354150d3e478ff.bundle",
+        "raw_size": 1004535,
+        "raw_sha256": "1933586c257431bc75785e9baec6438db79bfb409e15d8690b2365bab12a67b1"
+      },
+      "object_sha256": "711fb2b442225a1850fa7090a76a65853cc01f97a7da8bc2e3200460de155a7c"
+    },
+    "cab-041162f15216edb5e737573e1e625890:-6001352461539195590": {
+      "type": "MonoBehaviour",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3803.bundle",
+        "bundle_hash": "61883947f067684d33354150d3e478ff",
+        "path_id": "-6001352461539195590",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/61883947f067684d33354150d3e478ff.bundle",
+        "raw_size": 1004535,
+        "raw_sha256": "1933586c257431bc75785e9baec6438db79bfb409e15d8690b2365bab12a67b1"
+      },
+      "object_sha256": "bf7f6b41f589369d24dc15c4e55b0a20c50354c88a3ac8ee34d0630eaac3e160"
+    },
+    "cab-87834af4ab78d6292a1fdc8b7a54a85d:-2640405165178551988": {
+      "type": "TextAsset",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3205.bundle",
+        "bundle_hash": "315dc656de5ee8cc104eebe2e69bcf2e",
+        "path_id": "-2640405165178551988",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/315dc656de5ee8cc104eebe2e69bcf2e.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 132690,
+        "bundle_sha256": "1bd3ea8ed68b89863190e8d3568548d14ffc7704a017017f0a49f5e76386f678"
+      },
+      "object_sha256": "d0ce107962e8cd07ba5006dca975d5ccc0a5c26941c830c189ccf99346167fa6"
+    },
+    "cab-87834af4ab78d6292a1fdc8b7a54a85d:-7167862597081163931": {
+      "type": "MonoBehaviour",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3205.bundle",
+        "bundle_hash": "315dc656de5ee8cc104eebe2e69bcf2e",
+        "path_id": "-7167862597081163931",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/315dc656de5ee8cc104eebe2e69bcf2e.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 132690,
+        "bundle_sha256": "1bd3ea8ed68b89863190e8d3568548d14ffc7704a017017f0a49f5e76386f678"
+      },
+      "object_sha256": "f27472a491c3891c6d9ce2daf5d8417df3cbd5a459f691b6952660fe491717bd"
+    },
+    "cab-87834af4ab78d6292a1fdc8b7a54a85d:3029459900560795005": {
+      "type": "TextAsset",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3205.bundle",
+        "bundle_hash": "315dc656de5ee8cc104eebe2e69bcf2e",
+        "path_id": "3029459900560795005",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/315dc656de5ee8cc104eebe2e69bcf2e.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 132690,
+        "bundle_sha256": "1bd3ea8ed68b89863190e8d3568548d14ffc7704a017017f0a49f5e76386f678"
+      },
+      "object_sha256": "28618ef76bdec876a238de5dbd645be53cb08f77ecdf3ca3e26e3618d4416070"
+    },
+    "cab-87834af4ab78d6292a1fdc8b7a54a85d:6573977942531155620": {
+      "type": "MonoBehaviour",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3205.bundle",
+        "bundle_hash": "315dc656de5ee8cc104eebe2e69bcf2e",
+        "path_id": "6573977942531155620",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/315dc656de5ee8cc104eebe2e69bcf2e.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 132690,
+        "bundle_sha256": "1bd3ea8ed68b89863190e8d3568548d14ffc7704a017017f0a49f5e76386f678"
+      },
+      "object_sha256": "bc91c710ac10259e707eeb088c93087b77f5306e240d57787642cfc767176d7f"
+    },
+    "cab-05df8015d1f8ded8ee8112fdd5f0302a:1627187263866491642": {
+      "type": "TextAsset",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3331.bundle",
+        "bundle_hash": "0a6ee4d5871e12e90f611f2032f4dfb5",
+        "path_id": "1627187263866491642",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/0a6ee4d5871e12e90f611f2032f4dfb5.bundle",
+        "raw_size": 200748,
+        "raw_sha256": "2d71d1614ede3f5f7895d3052d023617ef68e8eb7a0fe8a5a0fc6d7cedcc1503"
+      },
+      "object_sha256": "acb573b70a1e1125056a299cf110e587b9ca66dbf1391ff2f5de90f862a38f97"
+    },
+    "cab-05df8015d1f8ded8ee8112fdd5f0302a:5191137700392004652": {
+      "type": "MonoBehaviour",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3331.bundle",
+        "bundle_hash": "0a6ee4d5871e12e90f611f2032f4dfb5",
+        "path_id": "5191137700392004652",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/0a6ee4d5871e12e90f611f2032f4dfb5.bundle",
+        "raw_size": 200748,
+        "raw_sha256": "2d71d1614ede3f5f7895d3052d023617ef68e8eb7a0fe8a5a0fc6d7cedcc1503"
+      },
+      "object_sha256": "cabb6b619f6fdb2b7343638d2d93672fc073a425efb8095de1dce455b6aea8df"
+    },
+    "cab-05df8015d1f8ded8ee8112fdd5f0302a:-2246309357325307856": {
+      "type": "TextAsset",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3331.bundle",
+        "bundle_hash": "0a6ee4d5871e12e90f611f2032f4dfb5",
+        "path_id": "-2246309357325307856",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/0a6ee4d5871e12e90f611f2032f4dfb5.bundle",
+        "raw_size": 200748,
+        "raw_sha256": "2d71d1614ede3f5f7895d3052d023617ef68e8eb7a0fe8a5a0fc6d7cedcc1503"
+      },
+      "object_sha256": "700a600a367effa4db41f4e7e04befb005ee6cc682a7e1093561a48f8942ee82"
+    },
+    "cab-05df8015d1f8ded8ee8112fdd5f0302a:-6295085477214453484": {
+      "type": "MonoBehaviour",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3331.bundle",
+        "bundle_hash": "0a6ee4d5871e12e90f611f2032f4dfb5",
+        "path_id": "-6295085477214453484",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/0a6ee4d5871e12e90f611f2032f4dfb5.bundle",
+        "raw_size": 200748,
+        "raw_sha256": "2d71d1614ede3f5f7895d3052d023617ef68e8eb7a0fe8a5a0fc6d7cedcc1503"
+      },
+      "object_sha256": "e388f72b38d672a0489822eedc8e24ab0c5e3bbd3cf2ec69af2ca6acc018e0cd"
+    },
+    "cab-5cfd718332c41c49b7c1234c25244c35:3732081087112116019": {
+      "type": "TextAsset",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3481.bundle",
+        "bundle_hash": "da6026ce1552f2696a27625349b185c2",
+        "path_id": "3732081087112116019",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/da6026ce1552f2696a27625349b185c2.bundle",
+        "raw_size": 218656,
+        "raw_sha256": "73b11f58663562cb587f1254bd4bc86c34c5dc2ba8d078e1d26dc7132c9425be"
+      },
+      "object_sha256": "8118b2545d57372128e8ad7ce483b4470bd722ce3701fbf4c4d641b2f00e1dce"
+    },
+    "cab-5cfd718332c41c49b7c1234c25244c35:-8283867427249087525": {
+      "type": "MonoBehaviour",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3481.bundle",
+        "bundle_hash": "da6026ce1552f2696a27625349b185c2",
+        "path_id": "-8283867427249087525",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/da6026ce1552f2696a27625349b185c2.bundle",
+        "raw_size": 218656,
+        "raw_sha256": "73b11f58663562cb587f1254bd4bc86c34c5dc2ba8d078e1d26dc7132c9425be"
+      },
+      "object_sha256": "5bc8bb46b8e4744761fc2867ecabfe6b7bb1db91b7f793ee72f210e87da0df63"
+    },
+    "cab-5cfd718332c41c49b7c1234c25244c35:-2524155208776273829": {
+      "type": "TextAsset",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3481.bundle",
+        "bundle_hash": "da6026ce1552f2696a27625349b185c2",
+        "path_id": "-2524155208776273829",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/da6026ce1552f2696a27625349b185c2.bundle",
+        "raw_size": 218656,
+        "raw_sha256": "73b11f58663562cb587f1254bd4bc86c34c5dc2ba8d078e1d26dc7132c9425be"
+      },
+      "object_sha256": "18ea6719785fb0948739276daf7fe00ae5b50bdff9e800a2adfe10274392c189"
+    },
+    "cab-5cfd718332c41c49b7c1234c25244c35:-1610510695635165167": {
+      "type": "MonoBehaviour",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3481.bundle",
+        "bundle_hash": "da6026ce1552f2696a27625349b185c2",
+        "path_id": "-1610510695635165167",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/da6026ce1552f2696a27625349b185c2.bundle",
+        "raw_size": 218656,
+        "raw_sha256": "73b11f58663562cb587f1254bd4bc86c34c5dc2ba8d078e1d26dc7132c9425be"
+      },
+      "object_sha256": "8e5829b0fdbc721ff77fcbb745034ac9877d96d8e605781cf5ebc8195d9f14f3"
+    },
+    "cab-293c3b8f99a970fcf252d66450023126:-7803333598279618365": {
+      "type": "TextAsset",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3620.bundle",
+        "bundle_hash": "12d52d74c5ccaec37c05d199bb1267da",
+        "path_id": "-7803333598279618365",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/12d52d74c5ccaec37c05d199bb1267da.bundle",
+        "raw_size": 643791,
+        "raw_sha256": "b47457fd88c1d8a24094cfddde6758af08c0e15d81b5c18c6daea68b1d855ba9"
+      },
+      "object_sha256": "9098ca5f8e2b6d5963873a0c81d53d3d2ccddbbe733c37255e1b96b685ed6e94"
+    },
+    "cab-293c3b8f99a970fcf252d66450023126:-2708421847999045285": {
+      "type": "MonoBehaviour",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3620.bundle",
+        "bundle_hash": "12d52d74c5ccaec37c05d199bb1267da",
+        "path_id": "-2708421847999045285",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/12d52d74c5ccaec37c05d199bb1267da.bundle",
+        "raw_size": 643791,
+        "raw_sha256": "b47457fd88c1d8a24094cfddde6758af08c0e15d81b5c18c6daea68b1d855ba9"
+      },
+      "object_sha256": "880078b9016d786bb76824bd3f528c92e0974ca76eaf11a3a8951997ddbf6646"
+    },
+    "cab-293c3b8f99a970fcf252d66450023126:-7669665081698200802": {
+      "type": "TextAsset",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3620.bundle",
+        "bundle_hash": "12d52d74c5ccaec37c05d199bb1267da",
+        "path_id": "-7669665081698200802",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/12d52d74c5ccaec37c05d199bb1267da.bundle",
+        "raw_size": 643791,
+        "raw_sha256": "b47457fd88c1d8a24094cfddde6758af08c0e15d81b5c18c6daea68b1d855ba9"
+      },
+      "object_sha256": "cb0707260329d10ad999ab92b9472a4316da47cec4a253b11313f03e619b9eb0"
+    },
+    "cab-293c3b8f99a970fcf252d66450023126:4010959690643179568": {
+      "type": "MonoBehaviour",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3620.bundle",
+        "bundle_hash": "12d52d74c5ccaec37c05d199bb1267da",
+        "path_id": "4010959690643179568",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/12d52d74c5ccaec37c05d199bb1267da.bundle",
+        "raw_size": 643791,
+        "raw_sha256": "b47457fd88c1d8a24094cfddde6758af08c0e15d81b5c18c6daea68b1d855ba9"
+      },
+      "object_sha256": "e937b1247b8b856c3dc4512a926e11f2dcb43cd3fb197ff39b16d5344e940470"
+    },
+    "cab-16007b5d6c66095af415f7f4c669f2f4:-8185327230673879574": {
+      "type": "TextAsset",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3636.bundle",
+        "bundle_hash": "4677d181d36e24df512827fd94ebaab0",
+        "path_id": "-8185327230673879574",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/4677d181d36e24df512827fd94ebaab0.bundle",
+        "raw_size": 381737,
+        "raw_sha256": "dbb4cd526c1aa9d491b204f9b876e2d36d2db84bd135b4a1e9ff5852223f6684"
+      },
+      "object_sha256": "7edd33b4c815b968b2573bdc4c84c5036b559a2b154cf740e324c099edd201a5"
+    },
+    "cab-16007b5d6c66095af415f7f4c669f2f4:4579143105713297706": {
+      "type": "MonoBehaviour",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3636.bundle",
+        "bundle_hash": "4677d181d36e24df512827fd94ebaab0",
+        "path_id": "4579143105713297706",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/4677d181d36e24df512827fd94ebaab0.bundle",
+        "raw_size": 381737,
+        "raw_sha256": "dbb4cd526c1aa9d491b204f9b876e2d36d2db84bd135b4a1e9ff5852223f6684"
+      },
+      "object_sha256": "ea5e108c3efea2e14fc8a053dcb637ee32bdc4b964798aed2c9374d1cf71b600"
+    },
+    "cab-16007b5d6c66095af415f7f4c669f2f4:959171205290189590": {
+      "type": "TextAsset",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3636.bundle",
+        "bundle_hash": "4677d181d36e24df512827fd94ebaab0",
+        "path_id": "959171205290189590",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/4677d181d36e24df512827fd94ebaab0.bundle",
+        "raw_size": 381737,
+        "raw_sha256": "dbb4cd526c1aa9d491b204f9b876e2d36d2db84bd135b4a1e9ff5852223f6684"
+      },
+      "object_sha256": "92f1dcb6e3ae8b9c59d30023ce4e97ed45ad1c2055390c69b6e54c48197f9379"
+    },
+    "cab-16007b5d6c66095af415f7f4c669f2f4:704963552777718618": {
+      "type": "MonoBehaviour",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3636.bundle",
+        "bundle_hash": "4677d181d36e24df512827fd94ebaab0",
+        "path_id": "704963552777718618",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/4677d181d36e24df512827fd94ebaab0.bundle",
+        "raw_size": 381737,
+        "raw_sha256": "dbb4cd526c1aa9d491b204f9b876e2d36d2db84bd135b4a1e9ff5852223f6684"
+      },
+      "object_sha256": "c685c25ad2afb8daf4082c99123cca10861383015ff6d26b7344d89e658ff897"
+    },
+    "cab-eb574c460f3b68e0c5ed61aa3c9dcc36:6439302176240548598": {
+      "type": "TextAsset",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+        "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+        "path_id": "6439302176240548598",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+        "raw_size": 2765571,
+        "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+      },
+      "object_sha256": "7ece156be22c77a861e10d530567e6080732142932234f704ee475b6a138ac3a"
+    },
+    "cab-eb574c460f3b68e0c5ed61aa3c9dcc36:-2735926483728125981": {
+      "type": "MonoBehaviour",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+        "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+        "path_id": "-2735926483728125981",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+        "raw_size": 2765571,
+        "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+      },
+      "object_sha256": "8a7442e941aff6cd253da1c2f762d0287cf36c75fb704e8f91721f4b137370d8"
+    },
+    "cab-eb574c460f3b68e0c5ed61aa3c9dcc36:5909330047432463141": {
+      "type": "TextAsset",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+        "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+        "path_id": "5909330047432463141",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+        "raw_size": 2765571,
+        "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+      },
+      "object_sha256": "712cdae64a3587808648f92ebcc5351bbe01be5330ebf30943f33b1dda9b2870"
+    },
+    "cab-eb574c460f3b68e0c5ed61aa3c9dcc36:2899610540552372505": {
+      "type": "MonoBehaviour",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+        "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+        "path_id": "2899610540552372505",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+        "raw_size": 2765571,
+        "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+      },
+      "object_sha256": "15da1f7969e7c62ed40bd0d974a386a73054d7ab33c0c099523783b611e2b0d9"
+    }
+  },
+  "schemas": {
+    "spine-unity:Spine.Unity.SkeletonDataAsset": [
+      {
+        "level": 0,
+        "type": "SkeletonDataAsset",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "atlasAssets",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "PPtr<$AtlasAssetBase>",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "scale",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$TextAsset>",
+        "name": "skeletonJSON",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "isUpgradingBlendModeMaterials",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "BlendModeMaterials",
+        "name": "blendModeMaterials",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "UInt8",
+        "name": "requiresBlendModeMaterials",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "UInt8",
+        "name": "applyAdditiveMaterial",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "additiveMaterials",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "ReplacementMaterial",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "string",
+        "name": "pageName",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "PPtr<$Material>",
+        "name": "material",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "multiplyMaterials",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "ReplacementMaterial",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "string",
+        "name": "pageName",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "PPtr<$Material>",
+        "name": "material",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "screenMaterials",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "ReplacementMaterial",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "string",
+        "name": "pageName",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "PPtr<$Material>",
+        "name": "material",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "skeletonDataModifiers",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "PPtr<$SkeletonDataModifierAsset>",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "fromAnimation",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "string",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "toAnimation",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "string",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "duration",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "float",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "defaultMix",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$RuntimeAnimatorController>",
+        "name": "controller",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "zSlots",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "string",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      }
+    ],
+    "spine-unity:Spine.Unity.SpineAtlasAsset": [
+      {
+        "level": 0,
+        "type": "SpineAtlasAsset",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "textureLoadingMode",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$OnDemandTextureLoader>",
+        "name": "onDemandTextureLoader",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$TextAsset>",
+        "name": "atlasFile",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "materials",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "PPtr<$Material>",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ]
+  },
+  "operation": "Bind only the seven existing 884 monster packets outside the shared monster inventory. Require authenticated historical installed hashes and recorded native SkeletonDataAsset bundle/object identities, then resolve the exact current official catalog paths and consume every current skeleton byte. Compare both complete packet blocks, including every animation and atlas region, and native scale. Preserve packet bytes, Unity metadata, consumer IDs and reader compatibility tags; current source provenance is recorded separately. Other renderer/controller/material/texture and adapter resources retain separate sources. Same contents and format: no runtime validation, unused conversion or old payload backups."
+}

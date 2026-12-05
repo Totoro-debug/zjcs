@@ -12,6 +12,8 @@
 
 战场状态的文本、缩放状态编号及弹窗设置按[当前复合界面配置来源](../../assets/reference/current-compound-ui-text-catalogs-source-manifest.json)同步；共享遮罩的加载地址、目标路径和 UV 按当前原生节点核对，遮罩素材本身继续按所属来源维护。
 
+技能内嵌和结算界面复用的怪物骨骼包按[当前完整数据来源](../../assets/reference/battle-animation/current-remaining-monster-packets-source-manifest.json)维护，核对全部骨骼、动画、图集区域和缩放，保留相同载荷、消费者编号及读取兼容标签；动画控制器、材质、纹理和适配资产分别迁移。
+
 职业效果见[技能目录](../character/skills.md)。
 
 <a id="自定义实现"></a>

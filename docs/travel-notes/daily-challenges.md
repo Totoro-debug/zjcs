@@ -16,6 +16,8 @@
 
 既有活动页与排行榜文案按[当前文本来源](../../assets/reference/current-existing-fallback-text-catalogs-source-manifest.json)维护；内容相同时保留既有载荷与目录结构，缺省键遵循[共用文字约定](../common/shared-ui.md)。
 
+活动界面已有怪物骨骼包按[当前完整数据来源](../../assets/reference/battle-animation/current-remaining-monster-packets-source-manifest.json)维护，核对原生骨骼、全部动画、图集区域和缩放，保留相同载荷及读取兼容标签，其他显示配置和素材分别维护。
+
 ## 自定义实现
 
 - 期次从首次进入功能起算，最后一小时为结算期；回拨不降低期次或逻辑日。日界见[06:00 约定](../common/refresh-time.md)。
