@@ -33,4 +33,6 @@
 
 原生预制体中的红点链接按图归属绑定：宿主只接管自身实际提供的图，其他模块保留各自的原生资源和待接线状态；已声明的图仍须通过原有资源与配置校验。
 
+既有首充入口及挂机窗口的红点依赖快照按[当前完整对象来源](../../../assets/reference/current-home-tip-source-objects-source-manifest.json)维护，保留已选择的对象、完整字段和图内引用；原本未绑定图的空目录保持原有范围。其他图的节点变更仍须各自迁移。
+
 真人社交、公会与联动内容见[离线范围](../../common/offline-access.md)。设置与拍照见[设置与存档](../../settings/settings-and-save.md)，跨玩法文字、窗口与资源规则见[共用界面](../../common/shared-ui.md)。
