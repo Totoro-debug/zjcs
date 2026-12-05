@@ -14,6 +14,8 @@
 
 既有队伍、血条及选择器的文本按[当前纯文本来源](../../assets/reference/current-existing-pure-texts-source-manifest.json)维护；[倒计时文本](../../assets/reference/daily-challenges/current-activity-countdown-texts-source-manifest.json)保留经当前原生对象确认的格式占位符。仅同步原有键和条目，保留 JSON 结构及加载身份。
 
+既有活动页与排行榜文案按[当前文本来源](../../assets/reference/current-existing-fallback-text-catalogs-source-manifest.json)维护；内容相同时保留既有载荷与目录结构，缺省键遵循[共用文字约定](../common/shared-ui.md)。
+
 ## 自定义实现
 
 - 期次从首次进入功能起算，最后一小时为结算期；回拨不降低期次或逻辑日。日界见[06:00 约定](../common/refresh-time.md)。

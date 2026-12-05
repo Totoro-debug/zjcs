@@ -23,7 +23,34 @@ def entries(value):
     return [(r['key'], r['text' if 'text' in r else 'value']) for r in value]
 
 
-def refresh(work, paths, receipt, literal_prefabs=(), retain_offline_texts=False):
+def current_missing_key_fallback(source):
+    from prepare_mainline_minimap_marker_catalog import method
+
+    root = source.prepared_path / 'official-code'
+    names = ('framework-firstpass-source/Framework/LocalizationTextService.cs',
+        'framework-firstpass-source/Framework/LocalizationBinaryTextService.cs',
+        'launch-source/LaunchLanguageBinaryTextDataProvider.cs', 'launch-source/GameLanguageBinaryTextDataProvider.cs',
+        'launch-source/LaunchContainerInstaller.cs', 'client-source/GameInitializer.cs', 'launch-source/Common/ConfigConst.cs')
+    paths = [root / name for name in names]
+    inputs = source.verify_code_files(paths)
+    code = {name: path.read_text(encoding='utf-8-sig') for name, path in zip(names, paths)}
+    compact = lambda value: re.sub(r'\s+', '', value)
+    service = code[names[1]]
+    assert compact(method(code[names[0]], 'public static string GetMissingKeyText(')) == '{returnkey;}'
+    lookup = compact(method(service, 'public bool TryGetOriginalText('))
+    assert 'mLocalizationBinaryFileReader.TryGetTextByKey(key,outresult)' in lookup
+    assert lookup.endswith('result=key;returnfalse;}')
+    get = compact(method(service, 'public string GetText('))
+    assert 'if(!TryGetOriginalText(key,language,outvarresult)){returnLocalizationTextService.GetMissingKeyText(result,mLanguageTypeService.IsShowMissingKeyText);}' in get
+    assert 'new List<string> { "Config/Binary/Language/{0}/text.g.bytes" }' in code[names[2]]
+    assert 'new List<string> { "Binary/Language/{0}/text.g.bytes" }' in code[names[3]]
+    assert 'new LaunchLanguageBinaryTextDataProvider("Assets/Launch/")' in code[names[4]]
+    assert 'service.AddDataProvider(new GameLanguageBinaryTextDataProvider(ConfigConst.CONFIG_PATH))' in code[names[5]]
+    assert 'CONFIG_PATH = "Assets/Config/"' in code[names[6]]
+    return inputs
+
+
+def refresh(work, paths, receipt, literal_prefabs=(), retain_offline_texts=False, missing_key_fallback=False):
     work = work.resolve()
     assert work.is_relative_to((ROOT / 'output/validation').resolve())
     target = (ROOT / receipt).resolve()
@@ -51,6 +78,18 @@ def refresh(work, paths, receipt, literal_prefabs=(), retain_offline_texts=False
     keys = {key for value in catalogs.values() for key, _ in entries(value['texts'])}
     current, origins = language(keys, source)
     missing = keys - current.keys()
+    if missing and missing_key_fallback:
+        inputs.update(current_missing_key_fallback(source))
+        for value in catalogs.values():
+            for key, text in entries(value['texts']):
+                if key in missing:
+                    assert text == key, ('Review a removed translated text instead of treating it as an existing fallback', key)
+        for key in missing:
+            current[key] = key
+            origins['missing-key:' + key] = dict(manifest=source.version,
+                kind='Current LocalizationBinaryTextService.GetText missing-key branch', key=key,
+                result=key, formatting=False)
+        missing = set()
     if missing and literal_prefabs:
         from home_native_cache_verification import code_receipt_matches
         from prepare_current_partner_native import documents
@@ -136,6 +175,8 @@ def refresh(work, paths, receipt, literal_prefabs=(), retain_offline_texts=False
         operation='Replace only selected installed historical text catalogs with their exact current official Chinese entries. Explicit literal format placeholders require identical myKey and m_text fields on the same GameObject in individually authenticated current native prefabs and unchanged existing literal values. Preserve existing keys, order, JSON schema, line endings, paths and Unity metadata; update the existing source marker when present. No new text keys or unused language exports. Same format: no runtime validation.')
     if retain_offline_texts:
         result['operation'] += ' Preserve the explicitly selected existing offlineTexts adaptation verbatim; the current official source marker applies to the official text projection, not to those user-confirmed offline messages.'
+    if missing_key_fallback:
+        result['operation'] += ' Missing entries are permitted only when the existing value already equals the key and the current authenticated binary lookup, missing-key return method and both registered binary language providers prove that exact fallback. Preserve the key verbatim without formatting or invented translations.'
     (work / 'current-text-catalogs-plan.json').write_bytes(encode(result))
     for row in outputs:
         assert sha((ROOT / row['path']).read_bytes()) == row['previous_sha256']
@@ -151,5 +192,6 @@ if __name__ == '__main__':
     parser.add_argument('--receipt', required=True)
     parser.add_argument('--literal-prefab', action='append', default=[])
     parser.add_argument('--retain-offline-texts', action='store_true')
+    parser.add_argument('--missing-key-fallback', action='store_true')
     args = parser.parse_args()
-    refresh(args.work, args.path, args.receipt, args.literal_prefab, args.retain_offline_texts)
+    refresh(args.work, args.path, args.receipt, args.literal_prefab, args.retain_offline_texts, args.missing_key_fallback)

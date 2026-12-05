@@ -16,6 +16,8 @@
 
 产出加成的已有配置行及挂机增量、容量类型映射按[当前加成配置来源](../../../assets/reference/current-home-output-addition-rules-source-manifest.json)维护，保留原有字段、条目顺序及数据格式，不随配置同步扩展未使用条目。
 
+产出加成说明页的已有文案按[当前文本来源](../../../assets/reference/current-existing-fallback-text-catalogs-source-manifest.json)维护，保留现有目录结构及[共用缺省键约定](../../common/shared-ui.md)。
+
 ## 当前完成详情
 
 - 已接入收益选择、产量与容量公式、普通领取、免费与道具快速挂机、加成读取和领取回执。加速请求可保存并在中断后恢复处理。
