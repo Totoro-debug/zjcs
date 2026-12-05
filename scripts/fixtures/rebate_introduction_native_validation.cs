@@ -176,8 +176,19 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
             runtime.CloseProfile();runtime.OpenProfile(slot,selected);ownerType.GetMethod("Tick").Invoke(owner,null);
             yield return new WaitUntil(()=>!stale);
             IntroductionRequire(windows.WindowCount==0,"Reopening the same actual slot invalidates and closes the old native introduction");
-            ((IDisposable)owner).Dispose();yield return null;
-            IntroductionRequire((bool)ownerType.GetProperty("Released").GetValue(owner),"Real introduction owner releases every original root before external appearance disposal");
+            var closingPage=Show();yield return IntroductionShown(closingPage);
+            Click(Field<Button>(closingPage.GetComponent<TopUpRebatePanel>(),"mOpenRebateDetailBtn"));yield return null;
+            var closingTable=canvas.GetComponentsInChildren<PayInfoTableDialog>(true).Single().gameObject;
+            yield return IntroductionShown(closingTable);
+            IntroductionRequire(windows.WindowCount==2,"Shared rebate group retains its live page and native rule child before disposal");
+            ((IDisposable)owner).Dispose();((IDisposable)owner).Dispose();
+            float closeDeadline=Time.time+5;
+            while(!(bool)ownerType.GetProperty("Released").GetValue(owner)){
+                Require(Time.time<closeDeadline,"Shared rebate group finishes native hide before release");yield return null;
+            }
+            yield return null;
+            IntroductionRequire(!closingPage&&!closingTable&&windows.WindowCount==0&&subscribers==0,
+                "Real introduction owner closes its active native children and releases every root before external appearance disposal");
             parts.Dispose();actors.Dispose();sequences.Dispose();profilePlayer.Dispose();profilePlayer=null;
             runtime.CloseProfile();UnityEngine.Object.Destroy(runtimeRoot);
         }

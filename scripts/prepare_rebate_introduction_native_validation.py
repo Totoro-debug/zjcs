@@ -11,7 +11,8 @@ if __name__=='__main__':
     args=parser.parse_args();runtime=ROOT/'unity/Assets/Game/Runtime'
     sources=[p.relative_to(runtime).as_posix() for p in (runtime/'Official/PayRebatePageUI').iterdir() if p.is_file()]
     sources+=['Official/PayRebatePageUI.meta','Presentation/Home/OfflineHomePayRebateIntroduction.cs',
-        'Presentation/Home/OfflineHomePayRebateIntroduction.cs.meta','Presentation/Home/OfflineNativeItemDetails.cs',
+        'Presentation/Home/OfflineHomePayRebateIntroduction.cs.meta','Presentation/Home/OfflineHomePayRebateWindows.cs',
+        'Presentation/Home/OfflineHomePayRebateWindows.cs.meta','Presentation/Home/OfflineNativeItemDetails.cs',
         'Presentation/Home/OfflineNativeItemDetailWindows.cs','Presentation/Home/Zjcs.Presentation.Home.asmdef',
         'Offline/HomeCurrencyUI/OfflineHomeCurrencyWindows.cs']
     stage(args.work,args.project,fixture_name='rebate_introduction_native_validation.cs',language_folder='native-rebate-introduction',

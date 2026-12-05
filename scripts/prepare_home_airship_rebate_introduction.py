@@ -62,6 +62,8 @@ def record(work):
         'Presentation/Commerce/Zjcs.Presentation.Commerce.asmdef',
         'Presentation/Home/OfflineHomePayRebateIntroduction.cs',
         'Presentation/Home/OfflineHomePayRebateIntroduction.cs.meta',
+        'Presentation/Home/OfflineHomePayRebateWindows.cs',
+        'Presentation/Home/OfflineHomePayRebateWindows.cs.meta',
         'Presentation/Home/Zjcs.Presentation.Home.asmdef',
         'Presentation/Home/OfflineNativeItemDetails.cs',
         'Presentation/Home/OfflineNativeItemDetailWindows.cs',
