@@ -1,0 +1,32 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/MapMyCharacterManager.cs": "538dd669aee71207e2d613523d78ae8f31da819fd6a8ec42ecb4edd2fee1a22e",
+    ".tools/source-packages/current/official-code/client-source/MapMyCharacterManagerProxy.cs": "361f7c69dd8c9bb54c39b8a5c31119bedaaa1b7460e904f554a2c1bf07814aad",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/Framework/GAction.cs": "896ae865897ff6d24e7a98b399964baad789ea14c9a1adb8b7b8f3d81b27da79",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/official-code/managed/decoded/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09",
+    "unity/Assets/Game/Runtime/Official/StoryPlayables/GAction.cs": "e6f508b229c95cda1a87dec0575144d0d9c64f5e54e86aa788c3c83de5c85396",
+    "scripts/prepare_current_map_character_registry.py": "82e01799bd14efd06d717e05c3196916f2e77ce21f6333afe0bcadbf9b8af3f3",
+    "scripts/prepare_current_map_character_registry_validation.py": "2b5dda82358f6bfac14778b97dd5f2b2e9144e956535b1c7d786edb04c139e9d",
+    "scripts/fixtures/map_character_registry_checks.cs": "a757a87acfc0fa79df676fa478d08ce49735ab6bd05fbe43ba904584506e1a6e",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/ProfessionImageResourceBridge.cs": "2969ce4f68f61e9e11e47382629c07e37e2d79bb0ad68468bb33323a5ad8e458"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/MapCharacterRegistry.meta": "d5e6bc2297f70784726cb376cf3ce643499bc8eaf55580fbb4af7287b577a6fd",
+    "unity/Assets/Game/Runtime/Official/MapCharacterRegistry/MapMyCharacterManager.cs": "f45f50c839e8ce0681971be7af2d30697d6658e59527eeb9af6dd354f83e7083",
+    "unity/Assets/Game/Runtime/Official/MapCharacterRegistry/MapMyCharacterManager.cs.meta": "f1730a34f75c7af85204b42f682feb20403593f05bcb4a4b1abb8e68c1a0d5b3",
+    "unity/Assets/Game/Runtime/Official/MapCharacterRegistry/MapMyCharacterManagerProxy.cs": "896431deeaea509c6608b47cbc8bfa2df38afc55de90cee2a6f60cea509f4b46",
+    "unity/Assets/Game/Runtime/Official/MapCharacterRegistry/MapMyCharacterManagerProxy.cs.meta": "1e0c8c2a13785df41ab008e6d26d66d8ac7a3c5967e051ffdbc03b26441793a5",
+    "unity/Assets/Game/Runtime/Official/MapCharacterRegistry/Zjcs.Official.MapCharacterRegistry.asmdef": "6b08549d76a22aa568543f322565b57c88935c953123430560ddc03ecac5bbef",
+    "unity/Assets/Game/Runtime/Official/MapCharacterRegistry/Zjcs.Official.MapCharacterRegistry.asmdef.meta": "fe9f5ff825a8b2a0146d12f79d960f886e724f915b5793e7e0b06e2d6067271f",
+    "unity/Assets/Game/Runtime/Offline/World/NativeMapCharacterRegistry.meta": "5f8fa8e065ee10871d29a0c3a788651b0cb2f1ae68f4c85c03b23a027531a140",
+    "unity/Assets/Game/Runtime/Offline/World/NativeMapCharacterRegistry/NativeMapCharacterManagerBindings.cs": "9df07f8395b6136d7be312c15eda7e26372fd7a144ccc5693e1d53ae3b1aa3ec",
+    "unity/Assets/Game/Runtime/Offline/World/NativeMapCharacterRegistry/NativeMapCharacterManagerBindings.cs.meta": "0fd8f5bc8fb6cbbb53fba94e663e033b24dd4c44ab6e298a25f80c295e008986",
+    "unity/Assets/Game/Runtime/Offline/World/NativeMapCharacterRegistry/Zjcs.Offline.World.NativeMapCharacterRegistry.asmdef": "c42deafcd582fa5e59c11f1b12fcbc56b3d4f9e4bdce1c89f3d9c71022aa584e",
+    "unity/Assets/Game/Runtime/Offline/World/NativeMapCharacterRegistry/Zjcs.Offline.World.NativeMapCharacterRegistry.asmdef.meta": "e16f58786046a7761217f8490b4ce9d4b30abfb213b197cfa0cb5be73a1d5d5a"
+  },
+  "scope": "Complete original map character registry and proxy, preserving nonpositive ID filtering, duplicate rejection, dictionary enumeration, initializing/main-controller state, event order, unconditional remove notification, manager replacement and proxy disposal. Existing current GAction arities are verified against full source. Context is supplied by the owning map; formal scene and dependent manager integration remain required."
+}

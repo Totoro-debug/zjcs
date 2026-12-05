@@ -22,6 +22,8 @@
 
 原生世界角色复用[当前完整视图类](../../assets/reference/official-map/current-map-character-views-source-manifest.json)，保留本机登记、外观初始化、队伍与死亡状态、遮挡淡入、模型层次及方向提示的顺序。[角色状态绑定](../../assets/reference/official-map/current-native-map-character-presentation-source-manifest.json)读取同一个原始角色、网格、容器和队伍查询，结束时解除本次订阅；不可交互区域的解锁仍由所属地图提供实际操作服务。所属角色的完整预制体、图标、方向提示及正式入口须继续接入，不以接口替代原生界面或玩法。
 
+[角色管理器与代理](../../assets/reference/official-map/current-map-character-registry-source-manifest.json)保留原始登记、重复拒绝、初始化状态、主角变更及移除通知顺序；代理切换地图管理器时解除旧订阅。场景绑定让角色视图、雷达和扩展服务读取同一个代理及实际角色对象，地图上下文由所属场景提供。
+
 原生托管视图及其基类按[当前序列化来源](../../assets/reference/official-map/current-ec-view-serialization-source-manifest.json)保留可序列化声明，角色配置、浅水参数和共用动画状态配置通过预制体持久化字段及对象引用。
 
 [本机角色完整原生预制体](../../assets/reference/official-map/current-island-player-prefab-source-manifest.json)保留原始组件、模型与界面层级、托管视图、嵌套演出处理器及对象引用；移动、死亡和进入演出随原生引用绑定。所属地图仍须注入完整服务、绑定实际角色状态并接入正式入口。
