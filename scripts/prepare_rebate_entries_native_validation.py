@@ -1,0 +1,46 @@
+"""Exercise the original activity list and rebate widgets in the full source project."""
+import argparse
+import hashlib
+import json
+import re
+from pathlib import Path
+from official_apk import ROOT
+from prepare_rebate_takeflow_native_validation import stage
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--work', type=Path, required=True)
+    parser.add_argument('--project', type=Path, required=True)
+    args = parser.parse_args()
+    runtime = ROOT / 'unity/Assets/Game/Runtime'
+    sources = []
+    for module in ('Official/HomeActivityEntryUI', 'Offline/HomeActivityEntryUI', 'Offline/HomeRebateEntries'):
+        sources.append(module + '.meta')
+        sources += [path.relative_to(runtime).as_posix() for path in (runtime / module).iterdir() if path.is_file()]
+    sources += ['Offline/Commerce/OfflineCommerceTransaction.cs', 'Presentation/Commerce/CommerceCashRebateAvailability.cs',
+        'Presentation/Commerce/CommerceCashRebateAvailability.cs.meta']
+    proof = json.loads((args.work / 'native-rebate-entries/source-manifest.json').read_bytes())
+    used = set()
+    for row in proof['outputs']:
+        asset = ROOT / row['staged']['path']
+        if asset.suffix != '.meta' and asset.read_bytes().startswith(b'%YAML'):
+            used.update(re.findall(r'm_Script: \{[^\n}]*guid: ([0-9a-f]{32})', asset.read_text('utf8')))
+    for binding in proof['runtime_scripts'].values():
+        if binding['pointer']['guid'] not in used:
+            continue
+        original = ROOT / binding['path']
+        if original.is_relative_to(runtime):
+            relative = original.relative_to(runtime).as_posix()
+            sources += [relative, relative + '.meta']
+    sources = list(dict.fromkeys(sources))
+    stage(args.work, args.project, fixture_name='rebate_entries_native_validation.cs',
+        language_folder='native-rebate-entries', inputs_name='rebate-entries-fixture-inputs.json',
+        additional_runtime=sources, additional_references=['Zjcs.Official.HomeActivityEntryUI', 'Zjcs.Offline.HomeActivityEntryUI',
+            'Zjcs.Offline.HomeRebateEntries', 'Zjcs.Offline.HomeHudUI', 'Zjcs.Official.HomeHudUI',
+            'Zjcs.Official.HomeFunctionMenuUI', 'Zjcs.Official.HomeMainUiControls', 'Zjcs.Official.Partners',
+            'Zjcs.Official.BagTipDots', 'Zjcs.Official.PayRebatePageUI', 'Zjcs.Official.HomeCartWindowsUI',
+            'Zjcs.Official.CombatAppearance', 'Zjcs.Official.PartnerDetailUI', 'Zjcs.Official.TeamUI',
+            'Zjcs.Offline.PartnersNpc', 'Zjcs.Official.World.MainlineMiniMapHud'])
+    path = args.project / 'Assets/HomeCurrencyWindowsNativeValidation/HomeCurrencyWindowsNativeValidation.cs'
+    text = path.read_text('utf8')
+    path.write_text(text.replace('(float)EditorApplication.timeSinceStartup+180', '(float)EditorApplication.timeSinceStartup+600'), 'utf8', newline='\n')
