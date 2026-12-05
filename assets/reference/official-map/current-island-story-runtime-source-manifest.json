@@ -1,0 +1,44 @@
+{
+  "manifest": "911_156995",
+  "inputs": [
+    {
+      "path": "unity/Assets/Official/World/Map/10/Source/island-stories.json",
+      "sha256": "a1aa0f657e6016bb7b788a5bf91b4315d3cae66431e98db2c8830cb0f2a01930"
+    },
+    {
+      "path": "assets/reference/official-map/current-map10-story-source-manifest.json",
+      "sha256": "be1825d65e2d64fd5152f14c0f4d9a2a3889be8beb42ccd97308852205ae1483"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/common-source/Common/DialogType.cs",
+      "sha256": "3208768b8e973a94b5d985577e46615ff8370776de834c1c029a272a82e1849e"
+    }
+  ],
+  "tools": [
+    {
+      "path": "scripts/prepare_current_island_story_runtime.py",
+      "sha256": "31e657e023e03c7cee6bb7ecc759189639285b472f176a22e668de4aea4bc13e"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/World/Map/10/Resources/Map10/current-stories.json",
+      "sha256": "006a9baede2d8b8237259168bb89f952ca0e91ba4b829bebd614b6a0aac0ef26"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/10/Resources/Map10/current-stories.json.meta",
+      "sha256": "823f7edb3ae63f1cb4406f3bbd7852a21bf2f5756dd78866c9bdd209bdbde55b"
+    }
+  ],
+  "bindings": [
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialIslandStoryCatalog.cs",
+      "sha256": "454ad6fec6aac7d6a10a8901888c769e41969f9c9603dcbb867dc6425d0fb23e"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.Data.cs",
+      "sha256": "8a0d17be979e054c97b59fe0e889b6c055fc4a515727db1c41bbbfff75d87bae"
+    }
+  ],
+  "scope": "Only listed stories replace their historical records in the shared map dispatcher. Original node JSON, ports, metadata, dialogue ordering and role identity are retained. Flow and native UI integration require runtime verification."
+}

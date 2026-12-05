@@ -90,6 +90,8 @@ namespace Zjcs.Presentation.World
                     || storyDataValue.witchInfos == null || storyDataValue.witchInfos.Length != 14)))
                 throw new InvalidDataException("Official Map" + mapClassId + " runtime data does not match the pinned source.");
 
+            if (mapClassId == 10) OfficialIslandStoryCatalog.ApplyCurrentStories(storyDataValue);
+
             foreach (Map10RuntimeStage value in battles.stages) stages.Add(value.Id, value);
             foreach (Map10RuntimeEntityTemplate template in storyDataValue.entityTemplates
                          ?? Array.Empty<Map10RuntimeEntityTemplate>())

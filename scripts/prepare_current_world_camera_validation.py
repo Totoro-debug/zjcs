@@ -38,12 +38,17 @@ def prepare(work):
         'Zjcs.Offline.World.NativeCamera', 'Zjcs.Official.World.NativeMap13Labels',
         'AK.Wwise.Unity.API', 'AK.Wwise.Unity.MonoBehaviour', 'Zjcs.Offline.HomeCamera', 'Zjcs.Official.HomeCameraInput'])
     stage_current_shared_resources(project)
-    proof = json.loads((work / 'current-world-camera-source-manifest.json').read_bytes())
-    for relative in proof['outputs']:
+    staged_proof = work / 'current-world-camera-source-manifest.json'
+    proof_path = staged_proof if staged_proof.is_file() else ROOT / 'assets/reference/official-map/current-world-camera-source-manifest.json'
+    proof = json.loads(proof_path.read_bytes())
+    for relative, digest in proof['outputs'].items():
         if relative.startswith('unity/Assets/Game/Runtime/'):
             continue  # Stage current code from its actual assembly closure above.
+        source = work / 'world-camera-current' / relative if proof_path == staged_proof else ROOT / relative
+        if hashlib.sha256(source.read_bytes()).hexdigest() != digest:
+            raise ValueError('Current world-camera validation asset changed: ' + relative)
         target = project / Path(relative).relative_to('unity'); target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(work / 'world-camera-current' / relative, target)
+        shutil.copy2(source, target)
     for relative in ('Assets/Official/Combat/NativeSound/Plugins',
                      'Assets/Official/Combat/NativeSound/Resources/Combat/Wwise',
                      'Assets/Official/World/Map/10/Resources/Map10/Textures'):

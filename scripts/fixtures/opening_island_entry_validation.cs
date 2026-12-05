@@ -36,11 +36,52 @@ public static class OpeningIslandEntryValidation
         if (string.IsNullOrEmpty(work) || !File.Exists(Path.Combine(work, ".zjcs-validation.json"))
             || Path.GetFullPath(Application.dataPath) != Path.GetFullPath(Path.Combine(work, "world-unity/Assets")))
             throw new InvalidOperationException("Use the owned island validation project.");
+        // This process supplies its own entry scene and isolated profile. Use the
+        // existing editor diagnostic gate before AfterSceneLoad can start login.
+        Environment.SetEnvironmentVariable("ZJCS_BATTLE_INPUT_AUTOMATION", "1");
         EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         SessionState.SetBool(Active, true); EditorApplication.EnterPlaymode();
     }
     static object Read(object owner, string name) => owner.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic).GetValue(owner);
     static void Require(bool value, string message) { if (!value) throw new InvalidOperationException(message); }
+
+    static void VerifyCurrentFirstBattle(OfficialMainlineMapRuntime runtime)
+    {
+        var source = Resources.Load<TextAsset>("StoryCameraValidation/island-stories");
+        Require(source, "Original island story source must be staged");
+        var document = JObject.Parse(source.text);
+        var expected = document["graphs"]["FirstBattle"];
+        var actual = (Map10RuntimeStory)((IDictionary)Read(runtime, "stories"))["FirstBattle"];
+        Require(JToken.DeepEquals(JObject.Parse(actual.graphJson), expected), "Formal entry loads the complete current FirstBattle graph");
+        Require(actual.nodes.Length == ((JObject)expected["nodes"]).Count, "No current FirstBattle node is omitted");
+        foreach (var node in actual.nodes)
+        {
+            var original = expected["nodes"][node.id.ToString()];
+            Require(JToken.DeepEquals(JObject.Parse(node.sourceJson), original), "Current node parameters survive runtime parsing: " + node.id);
+            var ports = (JObject)original["ports"];
+            Require(node.ports.Length == ports.Count, "Current node retains all ports: " + node.id);
+            foreach (var port in node.ports)
+            {
+                var links = ports[port.name]["connections"].Where(link => (int?)link["node"] != 0).ToArray();
+                Require(port.connections.Length == links.Length, "Current port retains all links");
+                for (int i = 0; i < links.Length; i++)
+                    Require(port.connections[i].nodeId == (int)links[i]["node"] && port.connections[i].port == (string)links[i]["port"],
+                        "Current port retains authored link order");
+            }
+        }
+        var lines = actual.dialogueGroups.SelectMany(group => group.Lines).ToArray();
+        var originals = document["dialogues"].Where(line => (string)line["StoryName"] == "FirstBattle").ToArray();
+        Require(lines.Length == originals.Length, "Current FirstBattle retains every dialogue line");
+        foreach (var group in actual.dialogueGroups)
+        foreach (var line in group.Lines)
+        {
+            var original = originals.Single(candidate => (int)candidate["Id"] == group.Id && (int)candidate["Order"] == line.Order);
+            string key = "dialog_FirstBattle_" + group.Id + "_" + line.Order;
+            Require(line.Text == (string)document["localization"][key] && line.RoleId == (int)original["RoleId"]
+                && line.VoiceEventKey == (string)original["VoiceEventKey"] && line.PlayablePath == (string)original["PlayablePath"],
+                "Current dialogue retains its localized text, speaker, voice and playable: " + key);
+        }
+    }
 
     public sealed class Runner : MonoBehaviour
     {
@@ -88,6 +129,7 @@ public static class OpeningIslandEntryValidation
                 runtime.KeyDownProvider = _ => false;
                 runtime.MapMusicVolume = runtime.MapVoiceVolume = () => 0;
                 runtime.Begin(10, slot, saves, canvas.transform, model, name, null);
+                VerifyCurrentFirstBattle(runtime);
                 Read(runtime, "navigation").GetType().GetProperty("PointerPressProvider").SetValue(Read(runtime, "navigation"),
                     (Func<Vector2?>)(() => null));
                 var scope = (OfflineWorldCameraSession)Read(runtime, "nativeWorldCamera");
@@ -135,7 +177,9 @@ public static class OpeningIslandEntryValidation
                 if (visit == 0)
                 {
                     var graph = (Map10RuntimeStory)((IDictionary)Read(runtime, "stories"))["SavingChick"];
-                    var raw = JObject.Parse(Resources.Load<TextAsset>("StoryCameraValidation/island-stories").text)["graphs"]["SavingChick"]["nodes"]["53"];
+                    var sourceGraphs = Resources.Load<TextAsset>("StoryCameraValidation/island-stories");
+                    Require(sourceGraphs, "The current original island story graphs must be staged for the entry check");
+                    var raw = JObject.Parse(sourceGraphs.text)["graphs"]["SavingChick"]["nodes"]["53"];
                     var node = new Map10RuntimeStoryNode { id = 53, type = "CameraMoveAndUnlockAreaNode", sourceJson = raw.ToString(),
                         moveTargetX = 34, moveTargetY = 37, ports = new[] { new Map10RuntimeStoryPort {
                             name = "Exit", connections = new[] { new Map10RuntimeStoryConnection { nodeId = 98765, port = "Entry" } } } } };

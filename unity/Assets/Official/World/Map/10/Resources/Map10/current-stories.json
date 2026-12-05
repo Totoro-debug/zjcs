@@ -1,0 +1,1979 @@
+{
+  "manifest": "911_156995",
+  "mapClassId": 10,
+  "sourceSha256": "a1aa0f657e6016bb7b788a5bf91b4315d3cae66431e98db2c8830cb0f2a01930",
+  "storyRows": [
+    {
+      "StoryName": "FirstBattle",
+      "Order": 6,
+      "IsShowSkipBtn": false,
+      "AllowToRunAsTeammate": false,
+      "AllowRunInFight": true,
+      "MaxCount": 1,
+      "AutoRunOnMeetCondition": true,
+      "ResPath": "Map10Story/BasicGuide/FirstBattle"
+    }
+  ],
+  "stories": [
+    {
+      "key": "FirstBattle",
+      "maxCount": 1,
+      "entryNodeId": 1,
+      "graphJson": "{\"nodes\":{\"1\":{\"m_Name\":\"Start Story\",\"NodeId\":1,\"Entry\":{},\"Exit\":{},\"CanStart\":1,\"HideMainUI\":0,\"InStoryMode\":0,\"_type\":\"StartStoryNode\",\"ports\":{\"CanStart\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"27\",\"port\":\"Entry\"}]},\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[]}}},\"2\":{\"m_Name\":\"Wait Start Story\",\"NodeId\":2,\"Entry\":{},\"Exit\":{},\"CanStart\":1,\"ConditionSatisfied\":1,\"NewMode\":0,\"ArrowReplayWhenMetConditions\":0,\"_type\":\"WaitStartStoryNode\",\"ports\":{\"CanStart\":{\"direction\":0,\"flow\":1,\"connections\":[{\"node\":\"6\",\"port\":\"Output\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"14\",\"port\":\"Input\"}]},\"ConditionSatisfied\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[]}}},\"3\":{\"m_Name\":\"Finish Story\",\"NodeId\":3,\"Entry\":{},\"Exit\":{},\"_type\":\"FinishStoryNode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"23\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[]}}},\"4\":{\"m_Name\":\"Finish Story Condition\",\"NodeId\":4,\"Entry\":{},\"Exit\":{},\"_type\":\"FinishStoryConditionNode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"26\",\"port\":\"Output\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[]}}},\"5\":{\"m_Name\":\"Is Story State\",\"NodeId\":5,\"StoryName\":\"FirstBattle\",\"Status\":2,\"Output\":0,\"_type\":\"IsStoryStateNode\",\"ports\":{\"Output\":{\"direction\":1,\"flow\":1,\"connections\":[{\"node\":\"6\",\"port\":\"Input\"}]}}},\"6\":{\"m_Name\":\"Not\",\"NodeId\":6,\"Input\":0,\"Output\":1,\"_type\":\"NotNode\",\"ports\":{\"Input\":{\"direction\":0,\"flow\":1,\"connections\":[{\"node\":\"5\",\"port\":\"Output\"}]},\"Output\":{\"direction\":1,\"flow\":1,\"connections\":[{\"node\":\"2\",\"port\":\"CanStart\"}]}}},\"7\":{\"m_Name\":\"Dialog\",\"NodeId\":7,\"Entry\":{},\"Exit\":{},\"DialogId\":0,\"DialogItems\":[],\"AutoCloseDialog\":1,\"AutoPlayConfig\":{\"IsAutoPlay\":0,\"AutoPlayWaitTime\":0.0,\"AutoPlayDura\":0.0},\"IsHideOtherUI\":1,\"IsNeedMoveCamera\":1,\"DialogVariantType\":0,\"Immediately\":0,\"_type\":\"DialogNode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"60\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"18\",\"port\":\"Entry\"}]},\"DialogItems\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"DialogId\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"Immediately\":{\"direction\":0,\"flow\":1,\"connections\":[]}}},\"8\":{\"m_Name\":\"Click Map Pos\",\"NodeId\":8,\"Entry\":{},\"Exit\":{},\"Pos\":{\"X\":23,\"Y\":22},\"Size\":{\"x\":150.0,\"y\":150.0},\"Offset\":{\"x\":0.0,\"y\":0.0},\"NeedMask\":1,\"_type\":\"ClickMapPosNode\",\"ports\":{\"Pos\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"18\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"10\",\"port\":\"Entry\"}]}}},\"9\":{\"m_Name\":\"Dialog\",\"NodeId\":9,\"Entry\":{},\"Exit\":{},\"DialogId\":1,\"DialogItems\":[],\"AutoCloseDialog\":1,\"AutoPlayConfig\":{\"IsAutoPlay\":0,\"AutoPlayWaitTime\":0.0,\"AutoPlayDura\":0.0},\"IsHideOtherUI\":1,\"IsNeedMoveCamera\":0,\"DialogVariantType\":0,\"Immediately\":0,\"_type\":\"DialogNode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"10\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"25\",\"port\":\"Entry\"}]},\"DialogItems\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"DialogId\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"Immediately\":{\"direction\":0,\"flow\":1,\"connections\":[]}}},\"10\":{\"m_Name\":\"Wait Player Move State\",\"NodeId\":10,\"Entry\":{},\"Exit\":{},\"ActionType\":1,\"Revert\":1,\"NeedMask\":1,\"_type\":\"WaitPlayerMoveStateNode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"8\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"9\",\"port\":\"Entry\"}]}}},\"11\":{\"m_Name\":\"Click Btn\",\"NodeId\":11,\"Entry\":{},\"Exit\":{},\"StoryUIKey\":\"FightMainPanel.StartBtn\",\"WaitRegister\":1,\"EndOnUnregister\":0,\"NeedMask\":1,\"ButtonMaskSet\":{\"Offset\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"Scale\":{\"x\":1.0,\"y\":1.0,\"z\":1.0},\"ShowMask\":1,\"TipUIKeyId\":0},\"ClickTimes\":1,\"_type\":\"ClickBtnNode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"13\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"61\",\"port\":\"Entry\"}]}}},\"12\":{\"m_Name\":\"Dialog\",\"NodeId\":12,\"Entry\":{},\"Exit\":{},\"DialogId\":2,\"DialogItems\":[],\"AutoCloseDialog\":1,\"AutoPlayConfig\":{\"IsAutoPlay\":0,\"AutoPlayWaitTime\":0.0,\"AutoPlayDura\":0.0},\"IsHideOtherUI\":1,\"IsNeedMoveCamera\":0,\"DialogVariantType\":0,\"Immediately\":0,\"_type\":\"DialogNode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"47\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"42\",\"port\":\"Entry\"}]},\"DialogItems\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"DialogId\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"Immediately\":{\"direction\":0,\"flow\":1,\"connections\":[]}}},\"13\":{\"m_Name\":\"Wait Enter Game\",\"NodeId\":13,\"Entry\":{},\"Exit\":{},\"NeedMask\":1,\"_type\":\"WaitEnterGameNode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"17\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"11\",\"port\":\"Entry\"}]}}},\"14\":{\"m_Name\":\"Player On Map Condition\",\"NodeId\":14,\"Input\":{},\"Output\":{},\"MapClassId\":10,\"RegionId\":0,\"mAllowMetSplashHiding\":0,\"_type\":\"PlayerOnMapConditionNode\",\"ports\":{\"Input\":{\"direction\":0,\"flow\":0,\"connections\":[{\"node\":\"2\",\"port\":\"Exit\"}]},\"Output\":{\"direction\":1,\"flow\":0,\"connections\":[{\"node\":\"26\",\"port\":\"Input\"}]}}},\"16\":{\"m_Name\":\"Get Nearest Entity\",\"NodeId\":16,\"MapClassId\":10,\"RegionId\":0,\"EntityType\":101,\"EntityRegionStatus\":1,\"Entity\":{\"m_FileID\":0,\"m_PathID\":0},\"_type\":\"GetNearestEntityNode\",\"ports\":{\"Entity\":{\"direction\":1,\"flow\":1,\"connections\":[{\"node\":\"17\",\"port\":\"Entity\"}]}}},\"17\":{\"m_Name\":\"Click Map Entity\",\"NodeId\":17,\"Entry\":{},\"Exit\":{},\"Entity\":{\"m_FileID\":0,\"m_PathID\":0},\"Offset\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"Scale\":{\"x\":1.0,\"y\":1.0,\"z\":1.0},\"mIsCheckInteractiveRange\":1,\"_type\":\"ClickMapEntityNode\",\"ports\":{\"Entity\":{\"direction\":0,\"flow\":1,\"connections\":[{\"node\":\"16\",\"port\":\"Entity\"}]},\"Offset\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"Scale\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"25\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"13\",\"port\":\"Entry\"}]}}},\"18\":{\"m_Name\":\"Set Story State\",\"NodeId\":18,\"Entry\":{},\"Exit\":{},\"Name\":\"FirstBattle\",\"State\":2,\"IsErrFinishGraph\":0,\"_type\":\"SetStoryStateNode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"7\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"8\",\"port\":\"Entry\"}]}}},\"19\":{\"m_Name\":\"Camera Drag\",\"NodeId\":19,\"Entry\":{},\"Exit\":{},\"CanDrag\":0,\"_type\":\"CameraDragNode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"27\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"59\",\"port\":\"Entry\"}]}}},\"23\":{\"m_Name\":\"Camera Drag\",\"NodeId\":23,\"Entry\":{},\"Exit\":{},\"CanDrag\":1,\"_type\":\"CameraDragNode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"46\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"3\",\"port\":\"Entry\"}]}}},\"25\":{\"m_Name\":\"Wait All No Tip Window Closed\",\"NodeId\":25,\"Entry\":{},\"Exit\":{},\"_type\":\"WaitAllNoTipWindowClosedNode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"9\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"17\",\"port\":\"Entry\"}]}}},\"26\":{\"m_Name\":\"All No Tip Win Closed Condition\",\"NodeId\":26,\"Input\":{},\"Output\":{},\"_type\":\"AllNoTipWinClosedConditionNode\",\"ports\":{\"Input\":{\"direction\":0,\"flow\":0,\"connections\":[{\"node\":\"14\",\"port\":\"Output\"}]},\"Output\":{\"direction\":1,\"flow\":0,\"connections\":[{\"node\":\"4\",\"port\":\"Entry\"}]}}},\"27\":{\"m_Name\":\"Wait All No Tip Window Closed\",\"NodeId\":27,\"Entry\":{},\"Exit\":{},\"_type\":\"WaitAllNoTipWindowClosedNode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"1\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"19\",\"port\":\"Entry\"}]}}},\"42\":{\"m_Name\":\"Wait All No Tip Window Closed\",\"NodeId\":42,\"Entry\":{},\"Exit\":{},\"_type\":\"WaitAllNoTipWindowClosedNode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"12\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"43\",\"port\":\"Entry\"}]}}},\"43\":{\"m_Name\":\"Click Map Entity\",\"NodeId\":43,\"Entry\":{},\"Exit\":{},\"Entity\":{\"m_FileID\":0,\"m_PathID\":0},\"Offset\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"Scale\":{\"x\":1.0,\"y\":1.0,\"z\":1.0},\"mIsCheckInteractiveRange\":0,\"_type\":\"ClickMapEntityNode\",\"ports\":{\"Entity\":{\"direction\":0,\"flow\":1,\"connections\":[{\"node\":\"44\",\"port\":\"Entity\"}]},\"Offset\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"Scale\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"42\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"46\",\"port\":\"Entry\"}]}}},\"44\":{\"m_Name\":\"Get Nearest Entity\",\"NodeId\":44,\"MapClassId\":10,\"RegionId\":0,\"EntityType\":503,\"EntityRegionStatus\":1,\"Entity\":{\"m_FileID\":0,\"m_PathID\":0},\"_type\":\"GetNearestEntityNode\",\"ports\":{\"Entity\":{\"direction\":1,\"flow\":1,\"connections\":[{\"node\":\"43\",\"port\":\"Entity\"}]}}},\"46\":{\"m_Name\":\"Wait For Seconds\",\"NodeId\":46,\"Entry\":{},\"Exit\":{},\"Seconds\":0.800000011920929,\"NeedMask\":1,\"_type\":\"WaitForSecondsNode\",\"ports\":{\"Seconds\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"43\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"23\",\"port\":\"Entry\"}]}}},\"47\":{\"m_Name\":\"Camera Drag\",\"NodeId\":47,\"Entry\":{},\"Exit\":{},\"CanDrag\":0,\"_type\":\"CameraDragNode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"61\",\"port\":\"Exit\"},{\"node\":\"61\",\"port\":\"Win\"},{\"node\":\"61\",\"port\":\"Lost\"},{\"node\":\"61\",\"port\":\"Leave\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"12\",\"port\":\"Entry\"}]}}},\"59\":{\"m_Name\":\"Add Map Exclusive Npc At Pos\",\"NodeId\":59,\"Entry\":{},\"Exit\":{},\"SelfNode\":{\"m_FileID\":0,\"m_PathID\":0},\"ShowMask\":0,\"IsTryGetInMap\":0,\"EntityClassId\":8402,\"PosType\":0,\"Pos\":{\"X\":23,\"Y\":23},\"Direction\":1,\"Movable\":0,\"SourceEntity\":{\"m_FileID\":0,\"m_PathID\":0},\"TargetEntity\":{\"m_FileID\":0,\"m_PathID\":0},\"StoryPlayable\":{\"Type\":2,\"CustomAssetProxy\":{\"mProxyRes\":{\"mAssetGuid\":\"\"},\"mTrans\":{\"m_FileID\":0,\"m_PathID\":0}},\"PreDefineKey\":\"FeiLe_appear\"},\"PlayableDura\":-1.0,\"IsWaitPlayableStop\":0,\"IsRunWhenSkip\":0,\"IsStopAllPlayableWhenStoryFinish\":0,\"Entity\":{\"m_FileID\":0,\"m_PathID\":0},\"_type\":\"AddMapExclusiveNpcAtPosNode\",\"ports\":{\"EntityClassId\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"Pos\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"Direction\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"Movable\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"SourceEntity\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"TargetEntity\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"Entity\":{\"direction\":1,\"flow\":1,\"connections\":[]},\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"19\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"60\",\"port\":\"Entry\"}]},\"SelfNode\":{\"direction\":1,\"flow\":1,\"connections\":[]}}},\"60\":{\"m_Name\":\"World Camera\",\"NodeId\":60,\"Entry\":{},\"Exit\":{},\"IsMoveCamera\":1,\"MoveXCurve\":{\"m_Curve\":[{\"time\":0.0,\"value\":0.0,\"inSlope\":0.0,\"outSlope\":0.0,\"weightedMode\":0,\"inWeight\":0.0,\"outWeight\":0.3333333432674408},{\"time\":1.0,\"value\":0.0,\"inSlope\":0.0,\"outSlope\":0.0,\"weightedMode\":0,\"inWeight\":0.3333333432674408,\"outWeight\":0.0}],\"m_PreInfinity\":2,\"m_PostInfinity\":2,\"m_RotationOrder\":4},\"MoveYCurve\":{\"m_Curve\":[{\"time\":0.0,\"value\":0.0,\"inSlope\":0.0,\"outSlope\":0.0,\"weightedMode\":0,\"inWeight\":0.0,\"outWeight\":0.0},{\"time\":1.0,\"value\":1.0,\"inSlope\":0.0,\"outSlope\":0.0,\"weightedMode\":0,\"inWeight\":0.0,\"outWeight\":0.0}],\"m_PreInfinity\":2,\"m_PostInfinity\":2,\"m_RotationOrder\":4},\"MoveToTargetPos\":{\"x\":24.0,\"y\":22.0},\"ViewSizeOffsetCurve\":{\"m_Curve\":[{\"time\":0.0,\"value\":0.0,\"inSlope\":0.0,\"outSlope\":0.0,\"weightedMode\":0,\"inWeight\":0.0,\"outWeight\":0.0},{\"time\":1.0,\"value\":1.0,\"inSlope\":0.0,\"outSlope\":0.0,\"weightedMode\":0,\"inWeight\":0.0,\"outWeight\":0.0}],\"m_PreInfinity\":2,\"m_PostInfinity\":2,\"m_RotationOrder\":4},\"ViewSizeOffsetType\":1,\"ViewSizeOffset\":-1.0,\"Duration\":0.5,\"SetOnSkip\":0,\"_type\":\"WorldCameraNode\",\"ports\":{\"MoveToTargetPos\":{\"direction\":0,\"flow\":1,\"connections\":[{\"node\":\"62\",\"port\":\"Result\"}]},\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"59\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"7\",\"port\":\"Entry\"}]}}},\"61\":{\"m_Name\":\"Wait Game Result\",\"NodeId\":61,\"Entry\":{},\"Exit\":{},\"StageId\":-1,\"LeaveOnOutsideBattle\":0,\"Win\":{},\"Lost\":{},\"Leave\":{},\"WaitGameDestroy\":1,\"NeedMask\":0,\"_type\":\"WaitGameResultNode\",\"ports\":{\"Win\":{\"direction\":1,\"flow\":1,\"connections\":[{\"node\":\"47\",\"port\":\"Entry\"}]},\"Lost\":{\"direction\":1,\"flow\":1,\"connections\":[{\"node\":\"47\",\"port\":\"Entry\"}]},\"Leave\":{\"direction\":1,\"flow\":1,\"connections\":[{\"node\":\"47\",\"port\":\"Entry\"}]},\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"11\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"47\",\"port\":\"Entry\"}]}}},\"62\":{\"m_Name\":\"Get Entity Pos\",\"NodeId\":62,\"MyEntity\":{\"m_FileID\":0,\"m_PathID\":0},\"SelectGetType\":6,\"EntityClassId\":0,\"SearchRange\":0,\"LoEntityId\":0,\"Tag\":\"\",\"Offset\":{\"x\":0.0,\"y\":0.0},\"Result\":{\"x\":0.0,\"y\":0.0},\"_type\":\"GetEntityPosNode\",\"ports\":{\"MyEntity\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"LoEntityId\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"Tag\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"Result\":{\"direction\":1,\"flow\":1,\"connections\":[{\"node\":\"60\",\"port\":\"MoveToTargetPos\"}]}}},\"63\":{\"m_Name\":\"Story Invoke\",\"NodeId\":63,\"Entry\":{},\"Exit\":{},\"mAllowForceEndToCancel\":1,\"mAllowPlayWhenSwitchMap\":0,\"mAllowClearDialogOnPlay\":0,\"EnableStoryShadyBegin\":0,\"DisableStoryShadyBegin\":1,\"_type\":\"StoryInvokeNode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[]}}}},\"properties\":{\"m_GameObject\":{\"m_FileID\":0,\"m_PathID\":0},\"m_Enabled\":1,\"m_Script\":{\"m_FileID\":1,\"m_PathID\":6672162475386946227},\"m_Name\":\"FirstBattle\",\"NodeIdRecoder\":63}}",
+      "nodes": [
+        {
+          "id": 1,
+          "type": "StartStoryNode",
+          "sourceJson": "{\"m_Name\":\"Start Story\",\"NodeId\":1,\"Entry\":{},\"Exit\":{},\"CanStart\":1,\"HideMainUI\":0,\"InStoryMode\":0,\"_type\":\"StartStoryNode\",\"ports\":{\"CanStart\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"27\",\"port\":\"Entry\"}]},\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[]}}}",
+          "dialogId": -1,
+          "entityClassId": 0,
+          "count": 0,
+          "storyStatus": 0,
+          "storyName": "",
+          "seconds": 0,
+          "duration": 0,
+          "viewSizeOffset": 0,
+          "range": 1,
+          "selectGetType": -1,
+          "loEntityId": 0,
+          "mapClassId": 0,
+          "regionId": 0,
+          "direction": 0,
+          "tag": "",
+          "registerKey": "",
+          "positionX": 0,
+          "positionY": 0,
+          "destinationX": 0,
+          "destinationY": 0,
+          "moveTargetX": 0,
+          "moveTargetY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "moveSpeed": 4,
+          "needHideUi": false,
+          "needShowUi": false,
+          "movable": false,
+          "waitPlayableStop": false,
+          "ports": [
+            {
+              "name": "CanStart",
+              "connections": []
+            },
+            {
+              "name": "Exit",
+              "connections": [
+                {
+                  "nodeId": 27,
+                  "port": "Entry"
+                }
+              ]
+            },
+            {
+              "name": "Entry",
+              "connections": []
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "type": "WaitStartStoryNode",
+          "sourceJson": "{\"m_Name\":\"Wait Start Story\",\"NodeId\":2,\"Entry\":{},\"Exit\":{},\"CanStart\":1,\"ConditionSatisfied\":1,\"NewMode\":0,\"ArrowReplayWhenMetConditions\":0,\"_type\":\"WaitStartStoryNode\",\"ports\":{\"CanStart\":{\"direction\":0,\"flow\":1,\"connections\":[{\"node\":\"6\",\"port\":\"Output\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"14\",\"port\":\"Input\"}]},\"ConditionSatisfied\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[]}}}",
+          "dialogId": -1,
+          "entityClassId": 0,
+          "count": 0,
+          "storyStatus": 0,
+          "storyName": "",
+          "seconds": 0,
+          "duration": 0,
+          "viewSizeOffset": 0,
+          "range": 1,
+          "selectGetType": -1,
+          "loEntityId": 0,
+          "mapClassId": 0,
+          "regionId": 0,
+          "direction": 0,
+          "tag": "",
+          "registerKey": "",
+          "positionX": 0,
+          "positionY": 0,
+          "destinationX": 0,
+          "destinationY": 0,
+          "moveTargetX": 0,
+          "moveTargetY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "moveSpeed": 4,
+          "needHideUi": false,
+          "needShowUi": false,
+          "movable": false,
+          "waitPlayableStop": false,
+          "ports": [
+            {
+              "name": "CanStart",
+              "connections": [
+                {
+                  "nodeId": 6,
+                  "port": "Output"
+                }
+              ]
+            },
+            {
+              "name": "Exit",
+              "connections": [
+                {
+                  "nodeId": 14,
+                  "port": "Input"
+                }
+              ]
+            },
+            {
+              "name": "ConditionSatisfied",
+              "connections": []
+            },
+            {
+              "name": "Entry",
+              "connections": []
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "type": "FinishStoryNode",
+          "sourceJson": "{\"m_Name\":\"Finish Story\",\"NodeId\":3,\"Entry\":{},\"Exit\":{},\"_type\":\"FinishStoryNode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"23\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[]}}}",
+          "dialogId": -1,
+          "entityClassId": 0,
+          "count": 0,
+          "storyStatus": 0,
+          "storyName": "",
+          "seconds": 0,
+          "duration": 0,
+          "viewSizeOffset": 0,
+          "range": 1,
+          "selectGetType": -1,
+          "loEntityId": 0,
+          "mapClassId": 0,
+          "regionId": 0,
+          "direction": 0,
+          "tag": "",
+          "registerKey": "",
+          "positionX": 0,
+          "positionY": 0,
+          "destinationX": 0,
+          "destinationY": 0,
+          "moveTargetX": 0,
+          "moveTargetY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "moveSpeed": 4,
+          "needHideUi": false,
+          "needShowUi": false,
+          "movable": false,
+          "waitPlayableStop": false,
+          "ports": [
+            {
+              "name": "Entry",
+              "connections": [
+                {
+                  "nodeId": 23,
+                  "port": "Exit"
+                }
+              ]
+            },
+            {
+              "name": "Exit",
+              "connections": []
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "type": "FinishStoryConditionNode",
+          "sourceJson": "{\"m_Name\":\"Finish Story Condition\",\"NodeId\":4,\"Entry\":{},\"Exit\":{},\"_type\":\"FinishStoryConditionNode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"26\",\"port\":\"Output\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[]}}}",
+          "dialogId": -1,
+          "entityClassId": 0,
+          "count": 0,
+          "storyStatus": 0,
+          "storyName": "",
+          "seconds": 0,
+          "duration": 0,
+          "viewSizeOffset": 0,
+          "range": 1,
+          "selectGetType": -1,
+          "loEntityId": 0,
+          "mapClassId": 0,
+          "regionId": 0,
+          "direction": 0,
+          "tag": "",
+          "registerKey": "",
+          "positionX": 0,
+          "positionY": 0,
+          "destinationX": 0,
+          "destinationY": 0,
+          "moveTargetX": 0,
+          "moveTargetY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "moveSpeed": 4,
+          "needHideUi": false,
+          "needShowUi": false,
+          "movable": false,
+          "waitPlayableStop": false,
+          "ports": [
+            {
+              "name": "Entry",
+              "connections": [
+                {
+                  "nodeId": 26,
+                  "port": "Output"
+                }
+              ]
+            },
+            {
+              "name": "Exit",
+              "connections": []
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "type": "IsStoryStateNode",
+          "sourceJson": "{\"m_Name\":\"Is Story State\",\"NodeId\":5,\"StoryName\":\"FirstBattle\",\"Status\":2,\"Output\":0,\"_type\":\"IsStoryStateNode\",\"ports\":{\"Output\":{\"direction\":1,\"flow\":1,\"connections\":[{\"node\":\"6\",\"port\":\"Input\"}]}}}",
+          "dialogId": -1,
+          "entityClassId": 0,
+          "count": 0,
+          "storyStatus": 2,
+          "storyName": "FirstBattle",
+          "seconds": 0,
+          "duration": 0,
+          "viewSizeOffset": 0,
+          "range": 1,
+          "selectGetType": -1,
+          "loEntityId": 0,
+          "mapClassId": 0,
+          "regionId": 0,
+          "direction": 0,
+          "tag": "",
+          "registerKey": "",
+          "positionX": 0,
+          "positionY": 0,
+          "destinationX": 0,
+          "destinationY": 0,
+          "moveTargetX": 0,
+          "moveTargetY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "moveSpeed": 4,
+          "needHideUi": false,
+          "needShowUi": false,
+          "movable": false,
+          "waitPlayableStop": false,
+          "ports": [
+            {
+              "name": "Output",
+              "connections": [
+                {
+                  "nodeId": 6,
+                  "port": "Input"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "type": "NotNode",
+          "sourceJson": "{\"m_Name\":\"Not\",\"NodeId\":6,\"Input\":0,\"Output\":1,\"_type\":\"NotNode\",\"ports\":{\"Input\":{\"direction\":0,\"flow\":1,\"connections\":[{\"node\":\"5\",\"port\":\"Output\"}]},\"Output\":{\"direction\":1,\"flow\":1,\"connections\":[{\"node\":\"2\",\"port\":\"CanStart\"}]}}}",
+          "dialogId": -1,
+          "entityClassId": 0,
+          "count": 0,
+          "storyStatus": 0,
+          "storyName": "",
+          "seconds": 0,
+          "duration": 0,
+          "viewSizeOffset": 0,
+          "range": 1,
+          "selectGetType": -1,
+          "loEntityId": 0,
+          "mapClassId": 0,
+          "regionId": 0,
+          "direction": 0,
+          "tag": "",
+          "registerKey": "",
+          "positionX": 0,
+          "positionY": 0,
+          "destinationX": 0,
+          "destinationY": 0,
+          "moveTargetX": 0,
+          "moveTargetY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "moveSpeed": 4,
+          "needHideUi": false,
+          "needShowUi": false,
+          "movable": false,
+          "waitPlayableStop": false,
+          "ports": [
+            {
+              "name": "Input",
+              "connections": [
+                {
+                  "nodeId": 5,
+                  "port": "Output"
+                }
+              ]
+            },
+            {
+              "name": "Output",
+              "connections": [
+                {
+                  "nodeId": 2,
+                  "port": "CanStart"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "type": "DialogNode",
+          "sourceJson": "{\"m_Name\":\"Dialog\",\"NodeId\":7,\"Entry\":{},\"Exit\":{},\"DialogId\":0,\"DialogItems\":[],\"AutoCloseDialog\":1,\"AutoPlayConfig\":{\"IsAutoPlay\":0,\"AutoPlayWaitTime\":0.0,\"AutoPlayDura\":0.0},\"IsHideOtherUI\":1,\"IsNeedMoveCamera\":1,\"DialogVariantType\":0,\"Immediately\":0,\"_type\":\"DialogNode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"60\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"18\",\"port\":\"Entry\"}]},\"DialogItems\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"DialogId\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"Immediately\":{\"direction\":0,\"flow\":1,\"connections\":[]}}}",
+          "dialogId": 0,
+          "entityClassId": 0,
+          "count": 0,
+          "storyStatus": 0,
+          "storyName": "",
+          "seconds": 0,
+          "duration": 0,
+          "viewSizeOffset": 0,
+          "range": 1,
+          "selectGetType": -1,
+          "loEntityId": 0,
+          "mapClassId": 0,
+          "regionId": 0,
+          "direction": 0,
+          "tag": "",
+          "registerKey": "",
+          "positionX": 0,
+          "positionY": 0,
+          "destinationX": 0,
+          "destinationY": 0,
+          "moveTargetX": 0,
+          "moveTargetY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "moveSpeed": 4,
+          "needHideUi": false,
+          "needShowUi": false,
+          "movable": false,
+          "waitPlayableStop": false,
+          "ports": [
+            {
+              "name": "Entry",
+              "connections": [
+                {
+                  "nodeId": 60,
+                  "port": "Exit"
+                }
+              ]
+            },
+            {
+              "name": "Exit",
+              "connections": [
+                {
+                  "nodeId": 18,
+                  "port": "Entry"
+                }
+              ]
+            },
+            {
+              "name": "DialogItems",
+              "connections": []
+            },
+            {
+              "name": "DialogId",
+              "connections": []
+            },
+            {
+              "name": "Immediately",
+              "connections": []
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "type": "ClickMapPosNode",
+          "sourceJson": "{\"m_Name\":\"Click Map Pos\",\"NodeId\":8,\"Entry\":{},\"Exit\":{},\"Pos\":{\"X\":23,\"Y\":22},\"Size\":{\"x\":150.0,\"y\":150.0},\"Offset\":{\"x\":0.0,\"y\":0.0},\"NeedMask\":1,\"_type\":\"ClickMapPosNode\",\"ports\":{\"Pos\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"18\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"10\",\"port\":\"Entry\"}]}}}",
+          "dialogId": -1,
+          "entityClassId": 0,
+          "count": 0,
+          "storyStatus": 0,
+          "storyName": "",
+          "seconds": 0,
+          "duration": 0,
+          "viewSizeOffset": 0,
+          "range": 1,
+          "selectGetType": -1,
+          "loEntityId": 0,
+          "mapClassId": 0,
+          "regionId": 0,
+          "direction": 0,
+          "tag": "",
+          "registerKey": "",
+          "positionX": 23,
+          "positionY": 22,
+          "destinationX": 0,
+          "destinationY": 0,
+          "moveTargetX": 0,
+          "moveTargetY": 0,
+          "offsetX": 0.0,
+          "offsetY": 0.0,
+          "moveSpeed": 4,
+          "needHideUi": false,
+          "needShowUi": false,
+          "movable": false,
+          "waitPlayableStop": false,
+          "ports": [
+            {
+              "name": "Pos",
+              "connections": []
+            },
+            {
+              "name": "Entry",
+              "connections": [
+                {
+                  "nodeId": 18,
+                  "port": "Exit"
+                }
+              ]
+            },
+            {
+              "name": "Exit",
+              "connections": [
+                {
+                  "nodeId": 10,
+                  "port": "Entry"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "type": "DialogNode",
+          "sourceJson": "{\"m_Name\":\"Dialog\",\"NodeId\":9,\"Entry\":{},\"Exit\":{},\"DialogId\":1,\"DialogItems\":[],\"AutoCloseDialog\":1,\"AutoPlayConfig\":{\"IsAutoPlay\":0,\"AutoPlayWaitTime\":0.0,\"AutoPlayDura\":0.0},\"IsHideOtherUI\":1,\"IsNeedMoveCamera\":0,\"DialogVariantType\":0,\"Immediately\":0,\"_type\":\"DialogNode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"10\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"25\",\"port\":\"Entry\"}]},\"DialogItems\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"DialogId\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"Immediately\":{\"direction\":0,\"flow\":1,\"connections\":[]}}}",
+          "dialogId": 1,
+          "entityClassId": 0,
+          "count": 0,
+          "storyStatus": 0,
+          "storyName": "",
+          "seconds": 0,
+          "duration": 0,
+          "viewSizeOffset": 0,
+          "range": 1,
+          "selectGetType": -1,
+          "loEntityId": 0,
+          "mapClassId": 0,
+          "regionId": 0,
+          "direction": 0,
+          "tag": "",
+          "registerKey": "",
+          "positionX": 0,
+          "positionY": 0,
+          "destinationX": 0,
+          "destinationY": 0,
+          "moveTargetX": 0,
+          "moveTargetY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "moveSpeed": 4,
+          "needHideUi": false,
+          "needShowUi": false,
+          "movable": false,
+          "waitPlayableStop": false,
+          "ports": [
+            {
+              "name": "Entry",
+              "connections": [
+                {
+                  "nodeId": 10,
+                  "port": "Exit"
+                }
+              ]
+            },
+            {
+              "name": "Exit",
+              "connections": [
+                {
+                  "nodeId": 25,
+                  "port": "Entry"
+                }
+              ]
+            },
+            {
+              "name": "DialogItems",
+              "connections": []
+            },
+            {
+              "name": "DialogId",
+              "connections": []
+            },
+            {
+              "name": "Immediately",
+              "connections": []
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "type": "WaitPlayerMoveStateNode",
+          "sourceJson": "{\"m_Name\":\"Wait Player Move State\",\"NodeId\":10,\"Entry\":{},\"Exit\":{},\"ActionType\":1,\"Revert\":1,\"NeedMask\":1,\"_type\":\"WaitPlayerMoveStateNode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"8\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"9\",\"port\":\"Entry\"}]}}}",
+          "dialogId": -1,
+          "entityClassId": 0,
+          "count": 0,
+          "storyStatus": 0,
+          "storyName": "",
+          "seconds": 0,
+          "duration": 0,
+          "viewSizeOffset": 0,
+          "range": 1,
+          "selectGetType": -1,
+          "loEntityId": 0,
+          "mapClassId": 0,
+          "regionId": 0,
+          "direction": 0,
+          "tag": "",
+          "registerKey": "",
+          "positionX": 0,
+          "positionY": 0,
+          "destinationX": 0,
+          "destinationY": 0,
+          "moveTargetX": 0,
+          "moveTargetY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "moveSpeed": 4,
+          "needHideUi": false,
+          "needShowUi": false,
+          "movable": false,
+          "waitPlayableStop": false,
+          "ports": [
+            {
+              "name": "Entry",
+              "connections": [
+                {
+                  "nodeId": 8,
+                  "port": "Exit"
+                }
+              ]
+            },
+            {
+              "name": "Exit",
+              "connections": [
+                {
+                  "nodeId": 9,
+                  "port": "Entry"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "type": "ClickBtnNode",
+          "sourceJson": "{\"m_Name\":\"Click Btn\",\"NodeId\":11,\"Entry\":{},\"Exit\":{},\"StoryUIKey\":\"FightMainPanel.StartBtn\",\"WaitRegister\":1,\"EndOnUnregister\":0,\"NeedMask\":1,\"ButtonMaskSet\":{\"Offset\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"Scale\":{\"x\":1.0,\"y\":1.0,\"z\":1.0},\"ShowMask\":1,\"TipUIKeyId\":0},\"ClickTimes\":1,\"_type\":\"ClickBtnNode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"13\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"61\",\"port\":\"Entry\"}]}}}",
+          "dialogId": -1,
+          "entityClassId": 0,
+          "count": 0,
+          "storyStatus": 0,
+          "storyName": "",
+          "seconds": 0,
+          "duration": 0,
+          "viewSizeOffset": 0,
+          "range": 1,
+          "selectGetType": -1,
+          "loEntityId": 0,
+          "mapClassId": 0,
+          "regionId": 0,
+          "direction": 0,
+          "tag": "",
+          "registerKey": "",
+          "positionX": 0,
+          "positionY": 0,
+          "destinationX": 0,
+          "destinationY": 0,
+          "moveTargetX": 0,
+          "moveTargetY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "moveSpeed": 4,
+          "needHideUi": false,
+          "needShowUi": false,
+          "movable": false,
+          "waitPlayableStop": false,
+          "ports": [
+            {
+              "name": "Entry",
+              "connections": [
+                {
+                  "nodeId": 13,
+                  "port": "Exit"
+                }
+              ]
+            },
+            {
+              "name": "Exit",
+              "connections": [
+                {
+                  "nodeId": 61,
+                  "port": "Entry"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "type": "DialogNode",
+          "sourceJson": "{\"m_Name\":\"Dialog\",\"NodeId\":12,\"Entry\":{},\"Exit\":{},\"DialogId\":2,\"DialogItems\":[],\"AutoCloseDialog\":1,\"AutoPlayConfig\":{\"IsAutoPlay\":0,\"AutoPlayWaitTime\":0.0,\"AutoPlayDura\":0.0},\"IsHideOtherUI\":1,\"IsNeedMoveCamera\":0,\"DialogVariantType\":0,\"Immediately\":0,\"_type\":\"DialogNode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"47\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"42\",\"port\":\"Entry\"}]},\"DialogItems\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"DialogId\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"Immediately\":{\"direction\":0,\"flow\":1,\"connections\":[]}}}",
+          "dialogId": 2,
+          "entityClassId": 0,
+          "count": 0,
+          "storyStatus": 0,
+          "storyName": "",
+          "seconds": 0,
+          "duration": 0,
+          "viewSizeOffset": 0,
+          "range": 1,
+          "selectGetType": -1,
+          "loEntityId": 0,
+          "mapClassId": 0,
+          "regionId": 0,
+          "direction": 0,
+          "tag": "",
+          "registerKey": "",
+          "positionX": 0,
+          "positionY": 0,
+          "destinationX": 0,
+          "destinationY": 0,
+          "moveTargetX": 0,
+          "moveTargetY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "moveSpeed": 4,
+          "needHideUi": false,
+          "needShowUi": false,
+          "movable": false,
+          "waitPlayableStop": false,
+          "ports": [
+            {
+              "name": "Entry",
+              "connections": [
+                {
+                  "nodeId": 47,
+                  "port": "Exit"
+                }
+              ]
+            },
+            {
+              "name": "Exit",
+              "connections": [
+                {
+                  "nodeId": 42,
+                  "port": "Entry"
+                }
+              ]
+            },
+            {
+              "name": "DialogItems",
+              "connections": []
+            },
+            {
+              "name": "DialogId",
+              "connections": []
+            },
+            {
+              "name": "Immediately",
+              "connections": []
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "type": "WaitEnterGameNode",
+          "sourceJson": "{\"m_Name\":\"Wait Enter Game\",\"NodeId\":13,\"Entry\":{},\"Exit\":{},\"NeedMask\":1,\"_type\":\"WaitEnterGameNode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"17\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"11\",\"port\":\"Entry\"}]}}}",
+          "dialogId": -1,
+          "entityClassId": 0,
+          "count": 0,
+          "storyStatus": 0,
+          "storyName": "",
+          "seconds": 0,
+          "duration": 0,
+          "viewSizeOffset": 0,
+          "range": 1,
+          "selectGetType": -1,
+          "loEntityId": 0,
+          "mapClassId": 0,
+          "regionId": 0,
+          "direction": 0,
+          "tag": "",
+          "registerKey": "",
+          "positionX": 0,
+          "positionY": 0,
+          "destinationX": 0,
+          "destinationY": 0,
+          "moveTargetX": 0,
+          "moveTargetY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "moveSpeed": 4,
+          "needHideUi": false,
+          "needShowUi": false,
+          "movable": false,
+          "waitPlayableStop": false,
+          "ports": [
+            {
+              "name": "Entry",
+              "connections": [
+                {
+                  "nodeId": 17,
+                  "port": "Exit"
+                }
+              ]
+            },
+            {
+              "name": "Exit",
+              "connections": [
+                {
+                  "nodeId": 11,
+                  "port": "Entry"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "type": "PlayerOnMapConditionNode",
+          "sourceJson": "{\"m_Name\":\"Player On Map Condition\",\"NodeId\":14,\"Input\":{},\"Output\":{},\"MapClassId\":10,\"RegionId\":0,\"mAllowMetSplashHiding\":0,\"_type\":\"PlayerOnMapConditionNode\",\"ports\":{\"Input\":{\"direction\":0,\"flow\":0,\"connections\":[{\"node\":\"2\",\"port\":\"Exit\"}]},\"Output\":{\"direction\":1,\"flow\":0,\"connections\":[{\"node\":\"26\",\"port\":\"Input\"}]}}}",
+          "dialogId": -1,
+          "entityClassId": 0,
+          "count": 0,
+          "storyStatus": 0,
+          "storyName": "",
+          "seconds": 0,
+          "duration": 0,
+          "viewSizeOffset": 0,
+          "range": 1,
+          "selectGetType": -1,
+          "loEntityId": 0,
+          "mapClassId": 10,
+          "regionId": 0,
+          "direction": 0,
+          "tag": "",
+          "registerKey": "",
+          "positionX": 0,
+          "positionY": 0,
+          "destinationX": 0,
+          "destinationY": 0,
+          "moveTargetX": 0,
+          "moveTargetY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "moveSpeed": 4,
+          "needHideUi": false,
+          "needShowUi": false,
+          "movable": false,
+          "waitPlayableStop": false,
+          "ports": [
+            {
+              "name": "Input",
+              "connections": [
+                {
+                  "nodeId": 2,
+                  "port": "Exit"
+                }
+              ]
+            },
+            {
+              "name": "Output",
+              "connections": [
+                {
+                  "nodeId": 26,
+                  "port": "Input"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "type": "GetNearestEntityNode",
+          "sourceJson": "{\"m_Name\":\"Get Nearest Entity\",\"NodeId\":16,\"MapClassId\":10,\"RegionId\":0,\"EntityType\":101,\"EntityRegionStatus\":1,\"Entity\":{\"m_FileID\":0,\"m_PathID\":0},\"_type\":\"GetNearestEntityNode\",\"ports\":{\"Entity\":{\"direction\":1,\"flow\":1,\"connections\":[{\"node\":\"17\",\"port\":\"Entity\"}]}}}",
+          "dialogId": -1,
+          "entityClassId": 0,
+          "count": 0,
+          "storyStatus": 0,
+          "storyName": "",
+          "seconds": 0,
+          "duration": 0,
+          "viewSizeOffset": 0,
+          "range": 1,
+          "selectGetType": -1,
+          "loEntityId": 0,
+          "mapClassId": 10,
+          "regionId": 0,
+          "direction": 0,
+          "tag": "",
+          "registerKey": "",
+          "positionX": 0,
+          "positionY": 0,
+          "destinationX": 0,
+          "destinationY": 0,
+          "moveTargetX": 0,
+          "moveTargetY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "moveSpeed": 4,
+          "needHideUi": false,
+          "needShowUi": false,
+          "movable": false,
+          "waitPlayableStop": false,
+          "ports": [
+            {
+              "name": "Entity",
+              "connections": [
+                {
+                  "nodeId": 17,
+                  "port": "Entity"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "type": "ClickMapEntityNode",
+          "sourceJson": "{\"m_Name\":\"Click Map Entity\",\"NodeId\":17,\"Entry\":{},\"Exit\":{},\"Entity\":{\"m_FileID\":0,\"m_PathID\":0},\"Offset\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"Scale\":{\"x\":1.0,\"y\":1.0,\"z\":1.0},\"mIsCheckInteractiveRange\":1,\"_type\":\"ClickMapEntityNode\",\"ports\":{\"Entity\":{\"direction\":0,\"flow\":1,\"connections\":[{\"node\":\"16\",\"port\":\"Entity\"}]},\"Offset\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"Scale\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"25\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"13\",\"port\":\"Entry\"}]}}}",
+          "dialogId": -1,
+          "entityClassId": 0,
+          "count": 0,
+          "storyStatus": 0,
+          "storyName": "",
+          "seconds": 0,
+          "duration": 0,
+          "viewSizeOffset": 0,
+          "range": 1,
+          "selectGetType": -1,
+          "loEntityId": 0,
+          "mapClassId": 0,
+          "regionId": 0,
+          "direction": 0,
+          "tag": "",
+          "registerKey": "",
+          "positionX": 0,
+          "positionY": 0,
+          "destinationX": 0,
+          "destinationY": 0,
+          "moveTargetX": 0,
+          "moveTargetY": 0,
+          "offsetX": 0.0,
+          "offsetY": 0.0,
+          "moveSpeed": 4,
+          "needHideUi": false,
+          "needShowUi": false,
+          "movable": false,
+          "waitPlayableStop": false,
+          "ports": [
+            {
+              "name": "Entity",
+              "connections": [
+                {
+                  "nodeId": 16,
+                  "port": "Entity"
+                }
+              ]
+            },
+            {
+              "name": "Offset",
+              "connections": []
+            },
+            {
+              "name": "Scale",
+              "connections": []
+            },
+            {
+              "name": "Entry",
+              "connections": [
+                {
+                  "nodeId": 25,
+                  "port": "Exit"
+                }
+              ]
+            },
+            {
+              "name": "Exit",
+              "connections": [
+                {
+                  "nodeId": 13,
+                  "port": "Entry"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 18,
+          "type": "SetStoryStateNode",
+          "sourceJson": "{\"m_Name\":\"Set Story State\",\"NodeId\":18,\"Entry\":{},\"Exit\":{},\"Name\":\"FirstBattle\",\"State\":2,\"IsErrFinishGraph\":0,\"_type\":\"SetStoryStateNode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"7\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"8\",\"port\":\"Entry\"}]}}}",
+          "dialogId": -1,
+          "entityClassId": 0,
+          "count": 0,
+          "storyStatus": 2,
+          "storyName": "FirstBattle",
+          "seconds": 0,
+          "duration": 0,
+          "viewSizeOffset": 0,
+          "range": 1,
+          "selectGetType": -1,
+          "loEntityId": 0,
+          "mapClassId": 0,
+          "regionId": 0,
+          "direction": 0,
+          "tag": "",
+          "registerKey": "",
+          "positionX": 0,
+          "positionY": 0,
+          "destinationX": 0,
+          "destinationY": 0,
+          "moveTargetX": 0,
+          "moveTargetY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "moveSpeed": 4,
+          "needHideUi": false,
+          "needShowUi": false,
+          "movable": false,
+          "waitPlayableStop": false,
+          "ports": [
+            {
+              "name": "Entry",
+              "connections": [
+                {
+                  "nodeId": 7,
+                  "port": "Exit"
+                }
+              ]
+            },
+            {
+              "name": "Exit",
+              "connections": [
+                {
+                  "nodeId": 8,
+                  "port": "Entry"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 19,
+          "type": "CameraDragNode",
+          "sourceJson": "{\"m_Name\":\"Camera Drag\",\"NodeId\":19,\"Entry\":{},\"Exit\":{},\"CanDrag\":0,\"_type\":\"CameraDragNode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"27\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"59\",\"port\":\"Entry\"}]}}}",
+          "dialogId": -1,
+          "entityClassId": 0,
+          "count": 0,
+          "storyStatus": 0,
+          "storyName": "",
+          "seconds": 0,
+          "duration": 0,
+          "viewSizeOffset": 0,
+          "range": 1,
+          "selectGetType": -1,
+          "loEntityId": 0,
+          "mapClassId": 0,
+          "regionId": 0,
+          "direction": 0,
+          "tag": "",
+          "registerKey": "",
+          "positionX": 0,
+          "positionY": 0,
+          "destinationX": 0,
+          "destinationY": 0,
+          "moveTargetX": 0,
+          "moveTargetY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "moveSpeed": 4,
+          "needHideUi": false,
+          "needShowUi": false,
+          "movable": false,
+          "waitPlayableStop": false,
+          "ports": [
+            {
+              "name": "Entry",
+              "connections": [
+                {
+                  "nodeId": 27,
+                  "port": "Exit"
+                }
+              ]
+            },
+            {
+              "name": "Exit",
+              "connections": [
+                {
+                  "nodeId": 59,
+                  "port": "Entry"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 23,
+          "type": "CameraDragNode",
+          "sourceJson": "{\"m_Name\":\"Camera Drag\",\"NodeId\":23,\"Entry\":{},\"Exit\":{},\"CanDrag\":1,\"_type\":\"CameraDragNode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"46\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"3\",\"port\":\"Entry\"}]}}}",
+          "dialogId": -1,
+          "entityClassId": 0,
+          "count": 0,
+          "storyStatus": 0,
+          "storyName": "",
+          "seconds": 0,
+          "duration": 0,
+          "viewSizeOffset": 0,
+          "range": 1,
+          "selectGetType": -1,
+          "loEntityId": 0,
+          "mapClassId": 0,
+          "regionId": 0,
+          "direction": 0,
+          "tag": "",
+          "registerKey": "",
+          "positionX": 0,
+          "positionY": 0,
+          "destinationX": 0,
+          "destinationY": 0,
+          "moveTargetX": 0,
+          "moveTargetY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "moveSpeed": 4,
+          "needHideUi": false,
+          "needShowUi": false,
+          "movable": false,
+          "waitPlayableStop": false,
+          "ports": [
+            {
+              "name": "Entry",
+              "connections": [
+                {
+                  "nodeId": 46,
+                  "port": "Exit"
+                }
+              ]
+            },
+            {
+              "name": "Exit",
+              "connections": [
+                {
+                  "nodeId": 3,
+                  "port": "Entry"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 25,
+          "type": "WaitAllNoTipWindowClosedNode",
+          "sourceJson": "{\"m_Name\":\"Wait All No Tip Window Closed\",\"NodeId\":25,\"Entry\":{},\"Exit\":{},\"_type\":\"WaitAllNoTipWindowClosedNode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"9\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"17\",\"port\":\"Entry\"}]}}}",
+          "dialogId": -1,
+          "entityClassId": 0,
+          "count": 0,
+          "storyStatus": 0,
+          "storyName": "",
+          "seconds": 0,
+          "duration": 0,
+          "viewSizeOffset": 0,
+          "range": 1,
+          "selectGetType": -1,
+          "loEntityId": 0,
+          "mapClassId": 0,
+          "regionId": 0,
+          "direction": 0,
+          "tag": "",
+          "registerKey": "",
+          "positionX": 0,
+          "positionY": 0,
+          "destinationX": 0,
+          "destinationY": 0,
+          "moveTargetX": 0,
+          "moveTargetY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "moveSpeed": 4,
+          "needHideUi": false,
+          "needShowUi": false,
+          "movable": false,
+          "waitPlayableStop": false,
+          "ports": [
+            {
+              "name": "Entry",
+              "connections": [
+                {
+                  "nodeId": 9,
+                  "port": "Exit"
+                }
+              ]
+            },
+            {
+              "name": "Exit",
+              "connections": [
+                {
+                  "nodeId": 17,
+                  "port": "Entry"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 26,
+          "type": "AllNoTipWinClosedConditionNode",
+          "sourceJson": "{\"m_Name\":\"All No Tip Win Closed Condition\",\"NodeId\":26,\"Input\":{},\"Output\":{},\"_type\":\"AllNoTipWinClosedConditionNode\",\"ports\":{\"Input\":{\"direction\":0,\"flow\":0,\"connections\":[{\"node\":\"14\",\"port\":\"Output\"}]},\"Output\":{\"direction\":1,\"flow\":0,\"connections\":[{\"node\":\"4\",\"port\":\"Entry\"}]}}}",
+          "dialogId": -1,
+          "entityClassId": 0,
+          "count": 0,
+          "storyStatus": 0,
+          "storyName": "",
+          "seconds": 0,
+          "duration": 0,
+          "viewSizeOffset": 0,
+          "range": 1,
+          "selectGetType": -1,
+          "loEntityId": 0,
+          "mapClassId": 0,
+          "regionId": 0,
+          "direction": 0,
+          "tag": "",
+          "registerKey": "",
+          "positionX": 0,
+          "positionY": 0,
+          "destinationX": 0,
+          "destinationY": 0,
+          "moveTargetX": 0,
+          "moveTargetY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "moveSpeed": 4,
+          "needHideUi": false,
+          "needShowUi": false,
+          "movable": false,
+          "waitPlayableStop": false,
+          "ports": [
+            {
+              "name": "Input",
+              "connections": [
+                {
+                  "nodeId": 14,
+                  "port": "Output"
+                }
+              ]
+            },
+            {
+              "name": "Output",
+              "connections": [
+                {
+                  "nodeId": 4,
+                  "port": "Entry"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 27,
+          "type": "WaitAllNoTipWindowClosedNode",
+          "sourceJson": "{\"m_Name\":\"Wait All No Tip Window Closed\",\"NodeId\":27,\"Entry\":{},\"Exit\":{},\"_type\":\"WaitAllNoTipWindowClosedNode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"1\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"19\",\"port\":\"Entry\"}]}}}",
+          "dialogId": -1,
+          "entityClassId": 0,
+          "count": 0,
+          "storyStatus": 0,
+          "storyName": "",
+          "seconds": 0,
+          "duration": 0,
+          "viewSizeOffset": 0,
+          "range": 1,
+          "selectGetType": -1,
+          "loEntityId": 0,
+          "mapClassId": 0,
+          "regionId": 0,
+          "direction": 0,
+          "tag": "",
+          "registerKey": "",
+          "positionX": 0,
+          "positionY": 0,
+          "destinationX": 0,
+          "destinationY": 0,
+          "moveTargetX": 0,
+          "moveTargetY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "moveSpeed": 4,
+          "needHideUi": false,
+          "needShowUi": false,
+          "movable": false,
+          "waitPlayableStop": false,
+          "ports": [
+            {
+              "name": "Entry",
+              "connections": [
+                {
+                  "nodeId": 1,
+                  "port": "Exit"
+                }
+              ]
+            },
+            {
+              "name": "Exit",
+              "connections": [
+                {
+                  "nodeId": 19,
+                  "port": "Entry"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 42,
+          "type": "WaitAllNoTipWindowClosedNode",
+          "sourceJson": "{\"m_Name\":\"Wait All No Tip Window Closed\",\"NodeId\":42,\"Entry\":{},\"Exit\":{},\"_type\":\"WaitAllNoTipWindowClosedNode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"12\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"43\",\"port\":\"Entry\"}]}}}",
+          "dialogId": -1,
+          "entityClassId": 0,
+          "count": 0,
+          "storyStatus": 0,
+          "storyName": "",
+          "seconds": 0,
+          "duration": 0,
+          "viewSizeOffset": 0,
+          "range": 1,
+          "selectGetType": -1,
+          "loEntityId": 0,
+          "mapClassId": 0,
+          "regionId": 0,
+          "direction": 0,
+          "tag": "",
+          "registerKey": "",
+          "positionX": 0,
+          "positionY": 0,
+          "destinationX": 0,
+          "destinationY": 0,
+          "moveTargetX": 0,
+          "moveTargetY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "moveSpeed": 4,
+          "needHideUi": false,
+          "needShowUi": false,
+          "movable": false,
+          "waitPlayableStop": false,
+          "ports": [
+            {
+              "name": "Entry",
+              "connections": [
+                {
+                  "nodeId": 12,
+                  "port": "Exit"
+                }
+              ]
+            },
+            {
+              "name": "Exit",
+              "connections": [
+                {
+                  "nodeId": 43,
+                  "port": "Entry"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 43,
+          "type": "ClickMapEntityNode",
+          "sourceJson": "{\"m_Name\":\"Click Map Entity\",\"NodeId\":43,\"Entry\":{},\"Exit\":{},\"Entity\":{\"m_FileID\":0,\"m_PathID\":0},\"Offset\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"Scale\":{\"x\":1.0,\"y\":1.0,\"z\":1.0},\"mIsCheckInteractiveRange\":0,\"_type\":\"ClickMapEntityNode\",\"ports\":{\"Entity\":{\"direction\":0,\"flow\":1,\"connections\":[{\"node\":\"44\",\"port\":\"Entity\"}]},\"Offset\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"Scale\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"42\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"46\",\"port\":\"Entry\"}]}}}",
+          "dialogId": -1,
+          "entityClassId": 0,
+          "count": 0,
+          "storyStatus": 0,
+          "storyName": "",
+          "seconds": 0,
+          "duration": 0,
+          "viewSizeOffset": 0,
+          "range": 1,
+          "selectGetType": -1,
+          "loEntityId": 0,
+          "mapClassId": 0,
+          "regionId": 0,
+          "direction": 0,
+          "tag": "",
+          "registerKey": "",
+          "positionX": 0,
+          "positionY": 0,
+          "destinationX": 0,
+          "destinationY": 0,
+          "moveTargetX": 0,
+          "moveTargetY": 0,
+          "offsetX": 0.0,
+          "offsetY": 0.0,
+          "moveSpeed": 4,
+          "needHideUi": false,
+          "needShowUi": false,
+          "movable": false,
+          "waitPlayableStop": false,
+          "ports": [
+            {
+              "name": "Entity",
+              "connections": [
+                {
+                  "nodeId": 44,
+                  "port": "Entity"
+                }
+              ]
+            },
+            {
+              "name": "Offset",
+              "connections": []
+            },
+            {
+              "name": "Scale",
+              "connections": []
+            },
+            {
+              "name": "Entry",
+              "connections": [
+                {
+                  "nodeId": 42,
+                  "port": "Exit"
+                }
+              ]
+            },
+            {
+              "name": "Exit",
+              "connections": [
+                {
+                  "nodeId": 46,
+                  "port": "Entry"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 44,
+          "type": "GetNearestEntityNode",
+          "sourceJson": "{\"m_Name\":\"Get Nearest Entity\",\"NodeId\":44,\"MapClassId\":10,\"RegionId\":0,\"EntityType\":503,\"EntityRegionStatus\":1,\"Entity\":{\"m_FileID\":0,\"m_PathID\":0},\"_type\":\"GetNearestEntityNode\",\"ports\":{\"Entity\":{\"direction\":1,\"flow\":1,\"connections\":[{\"node\":\"43\",\"port\":\"Entity\"}]}}}",
+          "dialogId": -1,
+          "entityClassId": 0,
+          "count": 0,
+          "storyStatus": 0,
+          "storyName": "",
+          "seconds": 0,
+          "duration": 0,
+          "viewSizeOffset": 0,
+          "range": 1,
+          "selectGetType": -1,
+          "loEntityId": 0,
+          "mapClassId": 10,
+          "regionId": 0,
+          "direction": 0,
+          "tag": "",
+          "registerKey": "",
+          "positionX": 0,
+          "positionY": 0,
+          "destinationX": 0,
+          "destinationY": 0,
+          "moveTargetX": 0,
+          "moveTargetY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "moveSpeed": 4,
+          "needHideUi": false,
+          "needShowUi": false,
+          "movable": false,
+          "waitPlayableStop": false,
+          "ports": [
+            {
+              "name": "Entity",
+              "connections": [
+                {
+                  "nodeId": 43,
+                  "port": "Entity"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 46,
+          "type": "WaitForSecondsNode",
+          "sourceJson": "{\"m_Name\":\"Wait For Seconds\",\"NodeId\":46,\"Entry\":{},\"Exit\":{},\"Seconds\":0.800000011920929,\"NeedMask\":1,\"_type\":\"WaitForSecondsNode\",\"ports\":{\"Seconds\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"43\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"23\",\"port\":\"Entry\"}]}}}",
+          "dialogId": -1,
+          "entityClassId": 0,
+          "count": 0,
+          "storyStatus": 0,
+          "storyName": "",
+          "seconds": 0.800000011920929,
+          "duration": 0,
+          "viewSizeOffset": 0,
+          "range": 1,
+          "selectGetType": -1,
+          "loEntityId": 0,
+          "mapClassId": 0,
+          "regionId": 0,
+          "direction": 0,
+          "tag": "",
+          "registerKey": "",
+          "positionX": 0,
+          "positionY": 0,
+          "destinationX": 0,
+          "destinationY": 0,
+          "moveTargetX": 0,
+          "moveTargetY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "moveSpeed": 4,
+          "needHideUi": false,
+          "needShowUi": false,
+          "movable": false,
+          "waitPlayableStop": false,
+          "ports": [
+            {
+              "name": "Seconds",
+              "connections": []
+            },
+            {
+              "name": "Entry",
+              "connections": [
+                {
+                  "nodeId": 43,
+                  "port": "Exit"
+                }
+              ]
+            },
+            {
+              "name": "Exit",
+              "connections": [
+                {
+                  "nodeId": 23,
+                  "port": "Entry"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 47,
+          "type": "CameraDragNode",
+          "sourceJson": "{\"m_Name\":\"Camera Drag\",\"NodeId\":47,\"Entry\":{},\"Exit\":{},\"CanDrag\":0,\"_type\":\"CameraDragNode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"61\",\"port\":\"Exit\"},{\"node\":\"61\",\"port\":\"Win\"},{\"node\":\"61\",\"port\":\"Lost\"},{\"node\":\"61\",\"port\":\"Leave\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"12\",\"port\":\"Entry\"}]}}}",
+          "dialogId": -1,
+          "entityClassId": 0,
+          "count": 0,
+          "storyStatus": 0,
+          "storyName": "",
+          "seconds": 0,
+          "duration": 0,
+          "viewSizeOffset": 0,
+          "range": 1,
+          "selectGetType": -1,
+          "loEntityId": 0,
+          "mapClassId": 0,
+          "regionId": 0,
+          "direction": 0,
+          "tag": "",
+          "registerKey": "",
+          "positionX": 0,
+          "positionY": 0,
+          "destinationX": 0,
+          "destinationY": 0,
+          "moveTargetX": 0,
+          "moveTargetY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "moveSpeed": 4,
+          "needHideUi": false,
+          "needShowUi": false,
+          "movable": false,
+          "waitPlayableStop": false,
+          "ports": [
+            {
+              "name": "Entry",
+              "connections": [
+                {
+                  "nodeId": 61,
+                  "port": "Exit"
+                },
+                {
+                  "nodeId": 61,
+                  "port": "Win"
+                },
+                {
+                  "nodeId": 61,
+                  "port": "Lost"
+                },
+                {
+                  "nodeId": 61,
+                  "port": "Leave"
+                }
+              ]
+            },
+            {
+              "name": "Exit",
+              "connections": [
+                {
+                  "nodeId": 12,
+                  "port": "Entry"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 59,
+          "type": "AddMapExclusiveNpcAtPosNode",
+          "sourceJson": "{\"m_Name\":\"Add Map Exclusive Npc At Pos\",\"NodeId\":59,\"Entry\":{},\"Exit\":{},\"SelfNode\":{\"m_FileID\":0,\"m_PathID\":0},\"ShowMask\":0,\"IsTryGetInMap\":0,\"EntityClassId\":8402,\"PosType\":0,\"Pos\":{\"X\":23,\"Y\":23},\"Direction\":1,\"Movable\":0,\"SourceEntity\":{\"m_FileID\":0,\"m_PathID\":0},\"TargetEntity\":{\"m_FileID\":0,\"m_PathID\":0},\"StoryPlayable\":{\"Type\":2,\"CustomAssetProxy\":{\"mProxyRes\":{\"mAssetGuid\":\"\"},\"mTrans\":{\"m_FileID\":0,\"m_PathID\":0}},\"PreDefineKey\":\"FeiLe_appear\"},\"PlayableDura\":-1.0,\"IsWaitPlayableStop\":0,\"IsRunWhenSkip\":0,\"IsStopAllPlayableWhenStoryFinish\":0,\"Entity\":{\"m_FileID\":0,\"m_PathID\":0},\"_type\":\"AddMapExclusiveNpcAtPosNode\",\"ports\":{\"EntityClassId\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"Pos\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"Direction\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"Movable\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"SourceEntity\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"TargetEntity\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"Entity\":{\"direction\":1,\"flow\":1,\"connections\":[]},\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"19\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"60\",\"port\":\"Entry\"}]},\"SelfNode\":{\"direction\":1,\"flow\":1,\"connections\":[]}}}",
+          "dialogId": -1,
+          "entityClassId": 8402,
+          "count": 0,
+          "storyStatus": 0,
+          "storyName": "",
+          "seconds": 0,
+          "duration": 0,
+          "viewSizeOffset": 0,
+          "range": 1,
+          "selectGetType": -1,
+          "loEntityId": 0,
+          "mapClassId": 0,
+          "regionId": 0,
+          "direction": 1,
+          "tag": "",
+          "registerKey": "",
+          "positionX": 23,
+          "positionY": 23,
+          "destinationX": 0,
+          "destinationY": 0,
+          "moveTargetX": 0,
+          "moveTargetY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "moveSpeed": 4,
+          "needHideUi": false,
+          "needShowUi": false,
+          "movable": false,
+          "waitPlayableStop": false,
+          "ports": [
+            {
+              "name": "EntityClassId",
+              "connections": []
+            },
+            {
+              "name": "Pos",
+              "connections": []
+            },
+            {
+              "name": "Direction",
+              "connections": []
+            },
+            {
+              "name": "Movable",
+              "connections": []
+            },
+            {
+              "name": "SourceEntity",
+              "connections": []
+            },
+            {
+              "name": "TargetEntity",
+              "connections": []
+            },
+            {
+              "name": "Entity",
+              "connections": []
+            },
+            {
+              "name": "Entry",
+              "connections": [
+                {
+                  "nodeId": 19,
+                  "port": "Exit"
+                }
+              ]
+            },
+            {
+              "name": "Exit",
+              "connections": [
+                {
+                  "nodeId": 60,
+                  "port": "Entry"
+                }
+              ]
+            },
+            {
+              "name": "SelfNode",
+              "connections": []
+            }
+          ]
+        },
+        {
+          "id": 60,
+          "type": "WorldCameraNode",
+          "sourceJson": "{\"m_Name\":\"World Camera\",\"NodeId\":60,\"Entry\":{},\"Exit\":{},\"IsMoveCamera\":1,\"MoveXCurve\":{\"m_Curve\":[{\"time\":0.0,\"value\":0.0,\"inSlope\":0.0,\"outSlope\":0.0,\"weightedMode\":0,\"inWeight\":0.0,\"outWeight\":0.3333333432674408},{\"time\":1.0,\"value\":0.0,\"inSlope\":0.0,\"outSlope\":0.0,\"weightedMode\":0,\"inWeight\":0.3333333432674408,\"outWeight\":0.0}],\"m_PreInfinity\":2,\"m_PostInfinity\":2,\"m_RotationOrder\":4},\"MoveYCurve\":{\"m_Curve\":[{\"time\":0.0,\"value\":0.0,\"inSlope\":0.0,\"outSlope\":0.0,\"weightedMode\":0,\"inWeight\":0.0,\"outWeight\":0.0},{\"time\":1.0,\"value\":1.0,\"inSlope\":0.0,\"outSlope\":0.0,\"weightedMode\":0,\"inWeight\":0.0,\"outWeight\":0.0}],\"m_PreInfinity\":2,\"m_PostInfinity\":2,\"m_RotationOrder\":4},\"MoveToTargetPos\":{\"x\":24.0,\"y\":22.0},\"ViewSizeOffsetCurve\":{\"m_Curve\":[{\"time\":0.0,\"value\":0.0,\"inSlope\":0.0,\"outSlope\":0.0,\"weightedMode\":0,\"inWeight\":0.0,\"outWeight\":0.0},{\"time\":1.0,\"value\":1.0,\"inSlope\":0.0,\"outSlope\":0.0,\"weightedMode\":0,\"inWeight\":0.0,\"outWeight\":0.0}],\"m_PreInfinity\":2,\"m_PostInfinity\":2,\"m_RotationOrder\":4},\"ViewSizeOffsetType\":1,\"ViewSizeOffset\":-1.0,\"Duration\":0.5,\"SetOnSkip\":0,\"_type\":\"WorldCameraNode\",\"ports\":{\"MoveToTargetPos\":{\"direction\":0,\"flow\":1,\"connections\":[{\"node\":\"62\",\"port\":\"Result\"}]},\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"59\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"7\",\"port\":\"Entry\"}]}}}",
+          "dialogId": -1,
+          "entityClassId": 0,
+          "count": 0,
+          "storyStatus": 0,
+          "storyName": "",
+          "seconds": 0,
+          "duration": 0.5,
+          "viewSizeOffset": -1.0,
+          "range": 1,
+          "selectGetType": -1,
+          "loEntityId": 0,
+          "mapClassId": 0,
+          "regionId": 0,
+          "direction": 0,
+          "tag": "",
+          "registerKey": "",
+          "positionX": 0,
+          "positionY": 0,
+          "destinationX": 0,
+          "destinationY": 0,
+          "moveTargetX": 24.0,
+          "moveTargetY": 22.0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "moveSpeed": 4,
+          "needHideUi": false,
+          "needShowUi": false,
+          "movable": false,
+          "waitPlayableStop": false,
+          "ports": [
+            {
+              "name": "MoveToTargetPos",
+              "connections": [
+                {
+                  "nodeId": 62,
+                  "port": "Result"
+                }
+              ]
+            },
+            {
+              "name": "Entry",
+              "connections": [
+                {
+                  "nodeId": 59,
+                  "port": "Exit"
+                }
+              ]
+            },
+            {
+              "name": "Exit",
+              "connections": [
+                {
+                  "nodeId": 7,
+                  "port": "Entry"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 61,
+          "type": "WaitGameResultNode",
+          "sourceJson": "{\"m_Name\":\"Wait Game Result\",\"NodeId\":61,\"Entry\":{},\"Exit\":{},\"StageId\":-1,\"LeaveOnOutsideBattle\":0,\"Win\":{},\"Lost\":{},\"Leave\":{},\"WaitGameDestroy\":1,\"NeedMask\":0,\"_type\":\"WaitGameResultNode\",\"ports\":{\"Win\":{\"direction\":1,\"flow\":1,\"connections\":[{\"node\":\"47\",\"port\":\"Entry\"}]},\"Lost\":{\"direction\":1,\"flow\":1,\"connections\":[{\"node\":\"47\",\"port\":\"Entry\"}]},\"Leave\":{\"direction\":1,\"flow\":1,\"connections\":[{\"node\":\"47\",\"port\":\"Entry\"}]},\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[{\"node\":\"11\",\"port\":\"Exit\"}]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[{\"node\":\"47\",\"port\":\"Entry\"}]}}}",
+          "dialogId": -1,
+          "entityClassId": 0,
+          "count": 0,
+          "storyStatus": 0,
+          "storyName": "",
+          "seconds": 0,
+          "duration": 0,
+          "viewSizeOffset": 0,
+          "range": 1,
+          "selectGetType": -1,
+          "loEntityId": 0,
+          "mapClassId": 0,
+          "regionId": 0,
+          "direction": 0,
+          "tag": "",
+          "registerKey": "",
+          "positionX": 0,
+          "positionY": 0,
+          "destinationX": 0,
+          "destinationY": 0,
+          "moveTargetX": 0,
+          "moveTargetY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "moveSpeed": 4,
+          "needHideUi": false,
+          "needShowUi": false,
+          "movable": false,
+          "waitPlayableStop": false,
+          "ports": [
+            {
+              "name": "Win",
+              "connections": [
+                {
+                  "nodeId": 47,
+                  "port": "Entry"
+                }
+              ]
+            },
+            {
+              "name": "Lost",
+              "connections": [
+                {
+                  "nodeId": 47,
+                  "port": "Entry"
+                }
+              ]
+            },
+            {
+              "name": "Leave",
+              "connections": [
+                {
+                  "nodeId": 47,
+                  "port": "Entry"
+                }
+              ]
+            },
+            {
+              "name": "Entry",
+              "connections": [
+                {
+                  "nodeId": 11,
+                  "port": "Exit"
+                }
+              ]
+            },
+            {
+              "name": "Exit",
+              "connections": [
+                {
+                  "nodeId": 47,
+                  "port": "Entry"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 62,
+          "type": "GetEntityPosNode",
+          "sourceJson": "{\"m_Name\":\"Get Entity Pos\",\"NodeId\":62,\"MyEntity\":{\"m_FileID\":0,\"m_PathID\":0},\"SelectGetType\":6,\"EntityClassId\":0,\"SearchRange\":0,\"LoEntityId\":0,\"Tag\":\"\",\"Offset\":{\"x\":0.0,\"y\":0.0},\"Result\":{\"x\":0.0,\"y\":0.0},\"_type\":\"GetEntityPosNode\",\"ports\":{\"MyEntity\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"LoEntityId\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"Tag\":{\"direction\":0,\"flow\":1,\"connections\":[]},\"Result\":{\"direction\":1,\"flow\":1,\"connections\":[{\"node\":\"60\",\"port\":\"MoveToTargetPos\"}]}}}",
+          "dialogId": -1,
+          "entityClassId": 0,
+          "count": 0,
+          "storyStatus": 0,
+          "storyName": "",
+          "seconds": 0,
+          "duration": 0,
+          "viewSizeOffset": 0,
+          "range": 1,
+          "selectGetType": 6,
+          "loEntityId": 0,
+          "mapClassId": 0,
+          "regionId": 0,
+          "direction": 0,
+          "tag": "",
+          "registerKey": "",
+          "positionX": 0,
+          "positionY": 0,
+          "destinationX": 0,
+          "destinationY": 0,
+          "moveTargetX": 0,
+          "moveTargetY": 0,
+          "offsetX": 0.0,
+          "offsetY": 0.0,
+          "moveSpeed": 4,
+          "needHideUi": false,
+          "needShowUi": false,
+          "movable": false,
+          "waitPlayableStop": false,
+          "ports": [
+            {
+              "name": "MyEntity",
+              "connections": []
+            },
+            {
+              "name": "LoEntityId",
+              "connections": []
+            },
+            {
+              "name": "Tag",
+              "connections": []
+            },
+            {
+              "name": "Result",
+              "connections": [
+                {
+                  "nodeId": 60,
+                  "port": "MoveToTargetPos"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 63,
+          "type": "StoryInvokeNode",
+          "sourceJson": "{\"m_Name\":\"Story Invoke\",\"NodeId\":63,\"Entry\":{},\"Exit\":{},\"mAllowForceEndToCancel\":1,\"mAllowPlayWhenSwitchMap\":0,\"mAllowClearDialogOnPlay\":0,\"EnableStoryShadyBegin\":0,\"DisableStoryShadyBegin\":1,\"_type\":\"StoryInvokeNode\",\"ports\":{\"Entry\":{\"direction\":0,\"flow\":2,\"connections\":[]},\"Exit\":{\"direction\":1,\"flow\":2,\"connections\":[]}}}",
+          "dialogId": -1,
+          "entityClassId": 0,
+          "count": 0,
+          "storyStatus": 0,
+          "storyName": "",
+          "seconds": 0,
+          "duration": 0,
+          "viewSizeOffset": 0,
+          "range": 1,
+          "selectGetType": -1,
+          "loEntityId": 0,
+          "mapClassId": 0,
+          "regionId": 0,
+          "direction": 0,
+          "tag": "",
+          "registerKey": "",
+          "positionX": 0,
+          "positionY": 0,
+          "destinationX": 0,
+          "destinationY": 0,
+          "moveTargetX": 0,
+          "moveTargetY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "moveSpeed": 4,
+          "needHideUi": false,
+          "needShowUi": false,
+          "movable": false,
+          "waitPlayableStop": false,
+          "ports": [
+            {
+              "name": "Entry",
+              "connections": []
+            },
+            {
+              "name": "Exit",
+              "connections": []
+            }
+          ]
+        }
+      ],
+      "dialogueGroups": [
+        {
+          "Id": 0,
+          "Lines": [
+            {
+              "StoryName": "FirstBattle",
+              "Id": 0,
+              "Order": 0,
+              "DialogType": "Voice",
+              "VoiceEventKey": "chapter_1_guide_4_01",
+              "RoleId": 840200,
+              "RoleFaceType": null,
+              "EntityLogicId": 0,
+              "CreateEntityClassId": 0,
+              "PlayablePath": "",
+              "Text": "到啦，一座荒无人烟的小岛~"
+            },
+            {
+              "StoryName": "FirstBattle",
+              "Id": 0,
+              "Order": 1,
+              "DialogType": "Voice",
+              "VoiceEventKey": "chapter_1_guide_4_02",
+              "RoleId": 840200,
+              "RoleFaceType": null,
+              "EntityLogicId": 0,
+              "CreateEntityClassId": 0,
+              "PlayablePath": "",
+              "Text": "这里遍布野猪和变异的植物，偶尔有些豺狼人小兵，拿来练手再适合不过啦！"
+            },
+            {
+              "StoryName": "FirstBattle",
+              "Id": 0,
+              "Order": 2,
+              "DialogType": "Voice",
+              "VoiceEventKey": "chapter_1_guide_4_03",
+              "RoleId": 840200,
+              "RoleFaceType": null,
+              "EntityLogicId": 0,
+              "CreateEntityClassId": 0,
+              "PlayablePath": "Playables/DisplayPackage/Story/NPCAnimator/playable_npc_expect",
+              "Text": "这就开始冒险吧！点击地图中的格子，就能移动到指定的位置~"
+            }
+          ]
+        },
+        {
+          "Id": 1,
+          "Lines": [
+            {
+              "StoryName": "FirstBattle",
+              "Id": 1,
+              "Order": 0,
+              "DialogType": "Voice",
+              "VoiceEventKey": "chapter_1_guide_4_04",
+              "RoleId": 840200,
+              "RoleFaceType": null,
+              "EntityLogicId": 0,
+              "CreateEntityClassId": 0,
+              "PlayablePath": "",
+              "Text": "给这只野猪一点颜色瞧瞧~"
+            }
+          ]
+        },
+        {
+          "Id": 2,
+          "Lines": [
+            {
+              "StoryName": "FirstBattle",
+              "Id": 2,
+              "Order": 0,
+              "DialogType": "Voice",
+              "VoiceEventKey": "chapter_1_guide_4_05",
+              "RoleId": 840200,
+              "RoleFaceType": "happy",
+              "EntityLogicId": 0,
+              "CreateEntityClassId": 0,
+              "PlayablePath": "",
+              "Text": "嘿嘿，赢得很轻松呢！"
+            },
+            {
+              "StoryName": "FirstBattle",
+              "Id": 2,
+              "Order": 1,
+              "DialogType": "Voice",
+              "VoiceEventKey": "chapter_1_guide_4_06",
+              "RoleId": 840200,
+              "RoleFaceType": null,
+              "EntityLogicId": 0,
+              "CreateEntityClassId": 0,
+              "PlayablePath": "",
+              "Text": "再拾取一些地图上的资源吧，感谢自然的恩惠~"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "dialogRoles": [
+    {
+      "RoleId": 840200,
+      "EntityClassId": 8402,
+      "RoleName": "绯乐",
+      "PortraitPath": "UI/Portrait/Npc_Portrait_8402"
+    }
+  ]
+}

@@ -21,6 +21,15 @@ def copy_current(source, target):
     shutil.copy2(source, target)
 
 
+def stage_story_graph(project):
+    relative = 'unity/Assets/Official/World/Map/10/Source/island-stories.json'
+    proof = json.loads((ROOT / 'assets/reference/official-map/current-map10-story-source-manifest.json').read_bytes())
+    source = ROOT / relative
+    if proof['output']['path'] != relative or hashlib.sha256(source.read_bytes()).hexdigest() != proof['output']['sha256']:
+        raise ValueError('Current island story graph differs from its source receipt')
+    copy_current(source, project / 'Assets/Resources/StoryCameraValidation/island-stories.json')
+
+
 def prepare(work, prune_unused_combat=False, resources_only=None):
     work = work.resolve()
     if work.parent != ROOT / 'output/validation' or not (work / '.zjcs-validation.json').is_file():
@@ -171,6 +180,7 @@ def prepare(work, prune_unused_combat=False, resources_only=None):
         if modules - existing: raise ValueError('Stage added entry assemblies first: ' + repr(sorted(modules - existing)))
     else:
         stage_runtime_modules(project, script_root, sorted(modules))
+    stage_story_graph(project)
     folder = project / 'Assets/Editor/OpeningIslandEntryValidation'; folder.mkdir(exist_ok=True)
     shutil.copy2(ROOT / 'scripts/fixtures/opening_island_entry_validation.cs', folder / 'OpeningIslandEntryValidation.cs')
     shutil.copy2(ROOT / 'scripts/fixtures/story_world_camera_motion_validation.cs', project / 'Assets/Editor/StoryWorldCameraMotionValidation.cs')
