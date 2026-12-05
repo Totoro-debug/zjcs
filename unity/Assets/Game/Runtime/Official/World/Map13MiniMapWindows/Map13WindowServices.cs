@@ -9,6 +9,7 @@ namespace Zjcs.Official.World.Map13MiniMapWindows
         GAction<GameObject> OnWindowOpened { get; }
         GAction<GameObject> OnWindowClosing { get; }
         GAction<GameObject> OnWindowClosed { get; }
+        GAction<GameObject> OnWindowFullScreenDisplayChanged { get; }
         void Close(GameObject window,bool instant);
     }
     public static class Map13WindowLanguage

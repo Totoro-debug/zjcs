@@ -50,6 +50,7 @@ namespace Zjcs.Editor.Map13MiniMap
             public GAction<GameObject> OnWindowOpened{get;}=new GAction<GameObject>();
             public GAction<GameObject> OnWindowClosing{get;}=new GAction<GameObject>();
             public GAction<GameObject> OnWindowClosed{get;}=new GAction<GameObject>();
+            public GAction<GameObject> OnWindowFullScreenDisplayChanged{get;}=new GAction<GameObject>();
             public void Close(GameObject window,bool instant)=>CloseWindow(window);
         }
         private sealed class PanelDirection : MiniMapDirectionContext,IMiniMapDirectionGround

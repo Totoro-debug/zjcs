@@ -1,0 +1,119 @@
+{
+  "manifest": "911_156995",
+  "verified_code_inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/PopupWindow.cs": "10b8ac6305f45ec01dc6a0a66bb062cd4ff567d4d3a7b447570a2ca348b7873a",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/PopupWindowFullScreenOverride.cs": "c8fc56064025823f2ddef06d83e375c10822d3ca2b5cad2b288c288f9f9bbd96",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/WindowDependence.cs": "eeb3551e7e40f633f95c2ecfb47a110fa3b47d0438070b6abf8de97305344982",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/WindowType.cs": "e363bed1da7617df4f500e1c3d54171e91fe76702e61eac5698b257e4ed30eb5",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/WindowMaskType.cs": "0c75a88f7b3c296db59cfc279ec21b3da284f212e599e7e91ff5b847882b8baf",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/WindowLifeType.cs": "0add872c7e12974c3fc1dc40bd3a5dae8bf7d5905691b8be73b1430c94ae49e4",
+    ".tools/source-packages/current/official-code/managed/decoded/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09"
+  },
+  "inputs": [
+    {
+      "path": ".tools/source-packages/current/official-code/framework-firstpass-source/PopupWindow.cs",
+      "sha256": "10b8ac6305f45ec01dc6a0a66bb062cd4ff567d4d3a7b447570a2ca348b7873a"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/framework-firstpass-source/PopupWindowFullScreenOverride.cs",
+      "sha256": "c8fc56064025823f2ddef06d83e375c10822d3ca2b5cad2b288c288f9f9bbd96"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/framework-firstpass-source/WindowDependence.cs",
+      "sha256": "eeb3551e7e40f633f95c2ecfb47a110fa3b47d0438070b6abf8de97305344982"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/framework-firstpass-source/WindowType.cs",
+      "sha256": "e363bed1da7617df4f500e1c3d54171e91fe76702e61eac5698b257e4ed30eb5"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/framework-firstpass-source/WindowMaskType.cs",
+      "sha256": "0c75a88f7b3c296db59cfc279ec21b3da284f212e599e7e91ff5b847882b8baf"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/framework-firstpass-source/WindowLifeType.cs",
+      "sha256": "0add872c7e12974c3fc1dc40bd3a5dae8bf7d5905691b8be73b1430c94ae49e4"
+    }
+  ],
+  "tools": [
+    {
+      "path": "scripts/prepare_current_shared_popup.py",
+      "sha256": "adc149cb2253439a68730356f8182721610cd53e3798802d8d73f89dfe263254"
+    },
+    {
+      "path": "scripts/prepare_unity_map13_minimap_window.py",
+      "sha256": "d69a7e9bee13185ad43ff1542cc6cbea4be3742ba21dbb3bddf6d0524b64a835"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Runtime/Official/World/Map13MiniMapWindows/PopupWindow.cs",
+      "sha256": "a54fe660cba3fc8acee229232d1b9b1b7407b9797f6f46ae157f65bc085e354e"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/World/Map13MiniMapWindows/PopupWindow.cs.meta",
+      "sha256": "bf8f04993b1433587e34ae3f45745a779ff62b22ff9a7a0ceb64e53a050ff0af"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/World/Map13MiniMapWindows/PopupWindowFullScreenOverride.cs",
+      "sha256": "22339c2a9c66c162d26b1a45e3575870e98aed8a97a26cf679d1a2dce5e290cd"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/World/Map13MiniMapWindows/PopupWindowFullScreenOverride.cs.meta",
+      "sha256": "3506eb28b4b43f3504ab86142cc63f016ef945b64cfd770fd89703886167a99a"
+    }
+  ],
+  "bindings": [
+    {
+      "path": "unity/Assets/Game/Runtime/Official/World/Map13MiniMapWindows/WindowDependence.cs",
+      "sha256": "9317e848ea654a2ca049ed40428fda66f5b7d485380975233ab5504a2eeb92ed"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/World/Map13MiniMapWindows/WindowDependence.cs.meta",
+      "sha256": "dc4bfa1268c5a6ab29c25d843810787e523a82eb4cf67626c95461cdc2dc1122"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/World/Map13MiniMapWindows/WindowType.cs",
+      "sha256": "b67c17b15e98ce1b1e4d43ce281d62e249debf7980fab24e15732907540212a2"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/World/Map13MiniMapWindows/WindowType.cs.meta",
+      "sha256": "ad8a1cd00e297f935df43ea91ebcef8d5dd4c062b35cd4bf1a1fde70d85a8390"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/World/Map13MiniMapWindows/WindowMaskType.cs",
+      "sha256": "c7ce443f8553028fc3ccc88360e317881133b950ab6de32b2fbcbedcab652d71"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/World/Map13MiniMapWindows/WindowMaskType.cs.meta",
+      "sha256": "7ff223888bba7b2227005fed1bc16af84f640bdc2953e30c39e36b851eeb426a"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/World/Map13MiniMapWindows/WindowLifeType.cs",
+      "sha256": "3ac7838afbf9775e677223ec3e5f4991c283e65884fe70e169b99ab48bc84847"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/World/Map13MiniMapWindows/WindowLifeType.cs.meta",
+      "sha256": "f38066b6d4e7e2bbcf852a59eff666bba64b02166b12f590d9ed23ce69b1656f"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/World/Map13MiniMapWindows/Map13WindowServices.cs",
+      "sha256": "7f713c56aeb000b6218f91a6f88b228d106ac7bf1df2e2811b9f1849271b7aef"
+    },
+    {
+      "path": "unity/Assets/Game/Editor/Map13MiniMap/OfficialMap13MiniMapMarkDialogsAcceptance.cs",
+      "sha256": "94d97e4ab5795a0c2af02c3330c18a0d41d1f412fd4f8e4e4c10e8154b40677d"
+    },
+    {
+      "path": "unity/Assets/Game/Editor/Map13MiniMap/OfficialMainlineMiniMapRootAcceptance.Panel.cs",
+      "sha256": "ab6b6b921422b496e1a5eedd9e8c3b84be7c87b6af178b1fd24b16f8e862a9e7"
+    },
+    {
+      "path": "scripts/fixtures/partner_friendship_dialog_validation.cs",
+      "sha256": "8b13f1fd2237a32fad31bf314c8c1afaa4a4be6932037a209903014460edeff8"
+    }
+  ],
+  "operation": "Reuse the formal-map complete PopupWindow and its existing exact async state-machine translation, replayed against selected current source. Migrate complete FullScreenOverride and current dependence/enums; preserve existing metadata. Keep original override stack/reordering, outermost-parent search, cached owner, enable/disable registration and change-only full-screen notifications. Only missing-owner diagnostic formatting and DI/window-host boundaries differ. Native factories, containers and initial-island entry still require integration."
+}

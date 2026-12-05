@@ -56,6 +56,7 @@ namespace Zjcs.Editor.Map13MiniMap
             public FullScreenAction OnWindowOpened{get;}=new FullScreenAction();
             public FullScreenAction OnWindowClosing{get;}=new FullScreenAction();
             public FullScreenAction OnWindowClosed{get;}=new FullScreenAction();
+            public FullScreenAction OnWindowFullScreenDisplayChanged{get;}=new FullScreenAction();
             internal readonly List<string> Events=new List<string>();
             public WindowHost(){OnWindowsOpening+=_=>Events.Add("opening");OnWindowOpened+=_=>Events.Add("opened");OnWindowClosing+=_=>Events.Add("closing");OnWindowClosed+=_=>Events.Add("closed");}
             public void Close(GameObject window,bool instant){Events.Add("mask-close");window.GetComponent<PopupWindow>().Hide(instant).Forget();}

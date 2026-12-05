@@ -61,6 +61,8 @@ public sealed class PopupWindow : MonoBehaviour, IAnimationClipSource
 	[SerializeField]
 	private bool mFullScreen;
 
+	private readonly List<PopupWindowFullScreenOverride> mFullScreenOverrides = new List<PopupWindowFullScreenOverride>();
+
 	[SerializeField]
 	private bool mCloseByClickMask;
 
@@ -113,6 +115,10 @@ public sealed class PopupWindow : MonoBehaviour, IAnimationClipSource
 	{
 		get
 		{
+			if (mFullScreenOverrides.Count > 0)
+			{
+				return mFullScreenOverrides[mFullScreenOverrides.Count - 1].FullScreen;
+			}
 			if (mFullScreen)
 			{
 				return true;
@@ -426,6 +432,31 @@ public sealed class PopupWindow : MonoBehaviour, IAnimationClipSource
 		mMaskClickAction = action;
 	}
 
+	internal void AddFullScreenOverride(PopupWindowFullScreenOverride fullScreenOverride)
+	{
+		bool fullScreenDisplay = FullScreenDisplay;
+		mFullScreenOverrides.Remove(fullScreenOverride);
+		mFullScreenOverrides.Add(fullScreenOverride);
+		FireOnFullScreenDisplayChangedIfNeeded(fullScreenDisplay);
+	}
+
+	internal void RemoveFullScreenOverride(PopupWindowFullScreenOverride fullScreenOverride)
+	{
+		bool fullScreenDisplay = FullScreenDisplay;
+		if (mFullScreenOverrides.Remove(fullScreenOverride))
+		{
+			FireOnFullScreenDisplayChangedIfNeeded(fullScreenDisplay);
+		}
+	}
+
+	private void FireOnFullScreenDisplayChangedIfNeeded(bool oldValue)
+	{
+		if (oldValue != FullScreenDisplay && WindowManager != null)
+		{
+			WindowManager.OnWindowFullScreenDisplayChanged.SafeInvoke(((Component)this).gameObject);
+		}
+	}
+
 	private bool CanCloseByMask()
 	{
 		if (!CloseByClickMask)
@@ -448,8 +479,8 @@ public sealed class PopupWindow : MonoBehaviour, IAnimationClipSource
 
 	public PopupWindow()
 	{
-		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0075: Expected Obj, but got Unknown
+		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0080: Expected Obj, but got Unknown
 	}
 }
 

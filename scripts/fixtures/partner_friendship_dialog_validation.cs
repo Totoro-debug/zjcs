@@ -77,6 +77,7 @@ public sealed class PartnerFriendshipDialogRunner : MonoBehaviour
         public GAction<GameObject> OnWindowOpened { get; set; } = new GAction<GameObject>();
         public GAction<GameObject> OnWindowClosing { get; set; } = new GAction<GameObject>();
         public GAction<GameObject> OnWindowClosed { get; set; } = new GAction<GameObject>();
+        public GAction<GameObject> OnWindowFullScreenDisplayChanged { get; set; } = new GAction<GameObject>();
         public void Close(GameObject window, bool instant) => window.GetComponent<PopupWindow>().Hide(instant).Forget();
         public IProfessionPropertyBindings Properties => this;
         public List<Prop> TravelNpcPropTypeList { get; } = new List<Prop> { Prop.HangUpExpAdd };

@@ -50,6 +50,8 @@
 
 原生镜头模块按[当前共享镜头来源](../../assets/reference/official-map/current-world-camera-source-manifest.json)保留完整 `WorldCamera` 层级、控制器、视野配置、后处理和音频监听器。地图持有其生命周期，并在启用前绑定实际角色、玩家镜头设置、剧情注册、窗口与场景通知及分区准备服务；跳变镜头须等待分区准备完成。全屏窗口遮挡查询当前实际显示状态，响应打开、关闭和全屏属性变更，避免以通知次数推断遮挡。正式入口的接入范围归所属地图页。
 
+地图弹窗复用[当前完整共用实现](../../assets/reference/official-map/current-shared-popup-source-manifest.json)，全屏覆盖与父子依赖保持官方行为；原生窗口工厂、容器及场景服务的接入范围归所属地图页。
+
 世界镜头输入复用[当前官方输入模块](../../assets/reference/home-camera-input-source-manifest.json)，共享拖拽阈值、UI 射线遮挡、对象物理射线和缩放识别；适配层只转换已有事件类型。输入模块由入口持有并统一更新，镜头离场解除自己的订阅，不停用共享输入。剧情控制器沿原规则禁用拖拽和缩放。
 
 镜头角色绑定借用同一地图的原始玩家、实体及实际显示对象；显示对象就绪后才通知原生初始化器，移除或替换时沿原生命周期重绑。玩家模式读取原始属性与变更事件，队伍身份查询原始动作代理。[当前角色绑定凭据](../../assets/reference/official-map/shared-world-camera-subjects-source-manifest.json)只核对本次借用的接口与方法，不改变共用世界运行库其他内容的历史来源。
