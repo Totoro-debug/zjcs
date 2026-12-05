@@ -1,0 +1,2554 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "assets/reference/npc-assistance/roadblock-supplements-source-manifest.json": "887e6745a1e98b53e497224dbb75906d860a2ccd228a285fa1e8f9cb453b5de1",
+    "unity/Assets/Official/World/Map/14/UI/Roadblock/element-door-graph.json.meta": "b9d00f4c3e732d659be5253c9f0acc620721b3eafb779479de719ea6665c6476",
+    "unity/Assets/Game/Resources/Map14/UI/roadblock-tip-graph.json.meta": "144cef58ec246688a5837b3d56a362d9e15dfca713d75adb49c072cae21fabfe",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/official-code/aot-metadata/source-manifest.json": "0f960d37b49c37022d3220c6d156e513bf428d899cb74336206902f77c375056",
+    ".tools/source-packages/current/official-code/global-metadata.dat": "63bd8bf025bd9be326653d33caddba72ccbd51efe00ce9014801058d877d2831",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/spine-unity.dll": "400bb2920cdbc01a28118a0903aac6d948e2ec753e8f371ca3f203944a8d7570",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/UnityEngine.CoreModule.dll": "d9e6ca208895c1e7807809461e5e7a597b9fcf47eddea7d9419b217b367e2fd4",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/current_component_schemas.py": "d424965a22e868c3fdf6c0c5b662ec518f4237374bdbf870ae9c76ba02740573",
+    "scripts/official_apk.py": "4525f07b1ff359fc52d7c33005833985e4210877bb41219ef03314fcf39571fb",
+    "scripts/official_unity_schema.py": "5cafca361f53d5fd56ef6259967c7aae7ff3118675bebb9ec941d41389d93d64",
+    "scripts/stage_current_npc_skeleton_data.py": "c21964a7493ffe0431c8b4f876e05bec877f53c57cbad0bde1bb079fe8283704",
+    "scripts/refresh_current_home_tip_graph_snapshots.py": "7e5a6579ca63de70d3b8ceecb2580445380888c91aebe19bf5e87333419bb5f5",
+    "scripts/refresh_current_home_tip_source_objects.py": "705f65e38886062061cc575407ed5f25173d27a33ef831fa4daaaddb3184b698",
+    "scripts/inventory_resource_source_versions.py": "64ce7cf8ff9700c4421bae653b42ef35a176d311b925ec32f2cc878b3d229918",
+    "scripts/refresh_current_roadblock_tip_graph.py": "851036a6ee1a22f1c0c5b847892f6c076171abf74ab41726744758593b470626"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/World/Map/14/UI/Roadblock/element-door-graph.json",
+      "previous_sha256": "d9149d8ea76521f68416bdff2e7b8fd42f6e919711ebfc6f2ce3e6900a652bfd",
+      "sha256": "713f0e97ce6cab26b0c3caa09df4897b7c20572ede4ccf0a7ef290a6d4c9427b",
+      "meta_sha256": "b9d00f4c3e732d659be5253c9f0acc620721b3eafb779479de719ea6665c6476",
+      "format_change": false
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Map14/UI/roadblock-tip-graph.json",
+      "previous_sha256": "760b24054f629a5c36968cac0abc5db3993a333ccacc7d8fa1e243aa840e1ef8",
+      "sha256": "e83f1cf34e6f22bbce10a2b796b33bd513963f2077920689fff6a4962d471770",
+      "meta_sha256": "144cef58ec246688a5837b3d56a362d9e15dfca713d75adb49c072cae21fabfe",
+      "format_change": false
+    }
+  ],
+  "graph": {
+    "source": {
+      "bundle": "defaultpackage_assets_scriptableconfig_tipdotgraphassets_map_world.bundle",
+      "bundle_hash": "38ceae0f7ef3090e5fe3f1786967fc85",
+      "path_id": "-7221676844537161820",
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/38ceae0f7ef3090e5fe3f1786967fc85.bundle",
+      "manifest": "911_156995",
+      "bundle_size": 55549,
+      "bundle_sha256": "7d8f39854ce763210fff2067a3e98e4258ad7a4f2b038b25a9ed5769c0783666"
+    },
+    "object_sha256": "0084409542feb140b250897e7fcef70ed9683e8d36152501311e9e7d5d0f637c",
+    "nodes": [
+      {
+        "source": {
+          "bundle": "defaultpackage_assets_scriptableconfig_tipdotgraphassets_map_world.bundle",
+          "bundle_hash": "38ceae0f7ef3090e5fe3f1786967fc85",
+          "path_id": "4566705566908274596",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/38ceae0f7ef3090e5fe3f1786967fc85.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 55549,
+          "bundle_sha256": "7d8f39854ce763210fff2067a3e98e4258ad7a4f2b038b25a9ed5769c0783666"
+        },
+        "payloadSha256": "9f73f323119489089ecd3fbfb0ba86a1b79838a8f91a094129017ad8092783be"
+      },
+      {
+        "source": {
+          "bundle": "defaultpackage_assets_scriptableconfig_tipdotgraphassets_map_world.bundle",
+          "bundle_hash": "38ceae0f7ef3090e5fe3f1786967fc85",
+          "path_id": "-3775851552391440476",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/38ceae0f7ef3090e5fe3f1786967fc85.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 55549,
+          "bundle_sha256": "7d8f39854ce763210fff2067a3e98e4258ad7a4f2b038b25a9ed5769c0783666"
+        },
+        "payloadSha256": "a61d2edd7b69ce697adaa14e844eb110c56a0add1f80e28809af4b540681a91c"
+      },
+      {
+        "source": {
+          "bundle": "defaultpackage_assets_scriptableconfig_tipdotgraphassets_map_world.bundle",
+          "bundle_hash": "38ceae0f7ef3090e5fe3f1786967fc85",
+          "path_id": "5874621817429022628",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/38ceae0f7ef3090e5fe3f1786967fc85.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 55549,
+          "bundle_sha256": "7d8f39854ce763210fff2067a3e98e4258ad7a4f2b038b25a9ed5769c0783666"
+        },
+        "payloadSha256": "b355f65f6678868e11c1cdcc84e9d696ba33e95ca02598fcf52827a987c68b6a"
+      }
+    ]
+  },
+  "schemas": {
+    "Assembly-CSharp:TipDotNodeGraph": [
+      {
+        "level": 0,
+        "type": "TipDotNodeGraph",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "nodes",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "PPtr<$Node>",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "Type",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "Scope",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp:TipDotGraphNode": [
+      {
+        "level": 0,
+        "type": "TipDotGraphNode",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$NodeGraph>",
+        "name": "graph",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Vector2",
+        "name": "position",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "x",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "y",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "NodePortDictionary",
+        "name": "ports",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "keys",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "string",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "values",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "NodePort",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "string",
+        "name": "_fieldName",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "PPtr<$Node>",
+        "name": "_node",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "string",
+        "name": "_typeQualifiedName",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "vector",
+        "name": "connections",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "PortConnection",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "string",
+        "name": "fieldName",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 10,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "PPtr<$Node>",
+        "name": "node",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "vector",
+        "name": "reroutePoints",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 10,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "Vector2",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 11,
+        "type": "float",
+        "name": "x",
+        "flags": 0
+      },
+      {
+        "level": 11,
+        "type": "float",
+        "name": "y",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "_direction",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "_connectionType",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "_typeConstraint",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "_flowConnectionType",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "UInt8",
+        "name": "_dynamic",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "NodeId",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "Mono",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "IsMonoShow",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Node>",
+        "name": "Parents",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Node>",
+        "name": "Childs",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "IsBan",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "NodeDesc",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "SelectedType",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "NodeName",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "TipDotNodeId",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "managedReference",
+        "name": "TipDotNode",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "rid",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "managedReference",
+        "name": "RuntimeTipDotNode",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "rid",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "TipDotNodePresetData",
+        "name": "PresetData",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "Priority",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "PresetTipLevel",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "UInt8",
+        "name": "NeedAllShow",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "UInt8",
+        "name": "IsRoot",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "IgnoreLevels",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "UInt8",
+        "name": "IsReverse",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "ManagedReferencesRegistry",
+        "name": "references",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "version",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "RefIds",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "ReferencedObject",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "SInt64",
+        "name": "rid",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "ReferencedManagedType",
+        "name": "type",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "string",
+        "name": "class",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 8,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "string",
+        "name": "ns",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 8,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "string",
+        "name": "asm",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 8,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "ReferencedObjectData",
+        "name": "data",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp.dll:TipDotCommonNode": [
+      {
+        "level": 0,
+        "type": "TipDotCommonNode",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "Parents",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "TipDotNodeKey",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "string",
+        "name": "GraphName",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "string",
+        "name": "NodeName",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "Childs",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "TipDotNodeKey",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "string",
+        "name": "GraphName",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "string",
+        "name": "NodeName",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "TipDotNodeKey",
+        "name": "NodeKey",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "string",
+        "name": "GraphName",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "string",
+        "name": "NodeName",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "TipDotStateInfo",
+        "name": "TipDotInfo",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "TipLevel",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "string",
+        "name": "Data",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "IsShowTip",
+        "flags": 16384
+      }
+    ],
+    "Assembly-CSharp:TipDotGraphConditionNode": [
+      {
+        "level": 0,
+        "type": "TipDotGraphConditionNode",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$NodeGraph>",
+        "name": "graph",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Vector2",
+        "name": "position",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "x",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "y",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "NodePortDictionary",
+        "name": "ports",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "keys",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "string",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "values",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "NodePort",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "string",
+        "name": "_fieldName",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "PPtr<$Node>",
+        "name": "_node",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "string",
+        "name": "_typeQualifiedName",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "vector",
+        "name": "connections",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "PortConnection",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "string",
+        "name": "fieldName",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 10,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "PPtr<$Node>",
+        "name": "node",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "vector",
+        "name": "reroutePoints",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 10,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "Vector2",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 11,
+        "type": "float",
+        "name": "x",
+        "flags": 0
+      },
+      {
+        "level": 11,
+        "type": "float",
+        "name": "y",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "_direction",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "_connectionType",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "_typeConstraint",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "_flowConnectionType",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "UInt8",
+        "name": "_dynamic",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "NodeId",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "Mono",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "IsMonoShow",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Node>",
+        "name": "Parents",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Node>",
+        "name": "Childs",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "IsBan",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "NodeDesc",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "SelectedType",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "NodeName",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "TipDotNodeId",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "managedReference",
+        "name": "TipDotNode",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "rid",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "managedReference",
+        "name": "RuntimeTipDotNode",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "rid",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "TipDotNodePresetData",
+        "name": "PresetData",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "Priority",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "PresetTipLevel",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "UInt8",
+        "name": "NeedAllShow",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "UInt8",
+        "name": "IsRoot",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "IgnoreLevels",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "UInt8",
+        "name": "IsReverse",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "ManagedReferencesRegistry",
+        "name": "references",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "version",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "RefIds",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "ReferencedObject",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "SInt64",
+        "name": "rid",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "ReferencedManagedType",
+        "name": "type",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "string",
+        "name": "class",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 8,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "string",
+        "name": "ns",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 8,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "string",
+        "name": "asm",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 8,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "ReferencedObjectData",
+        "name": "data",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp.dll:TipDotMapStageConPropStandardCondtionNode": [
+      {
+        "level": 0,
+        "type": "TipDotMapStageConPropStandardCondtionNode",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "Parents",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "TipDotNodeKey",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "string",
+        "name": "GraphName",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "string",
+        "name": "NodeName",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "Childs",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "TipDotNodeKey",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "string",
+        "name": "GraphName",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "string",
+        "name": "NodeName",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "TipDotNodeKey",
+        "name": "NodeKey",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "string",
+        "name": "GraphName",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "string",
+        "name": "NodeName",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "TipDotStateInfo",
+        "name": "TipDotInfo",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "TipLevel",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "string",
+        "name": "Data",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "IsShowTip",
+        "flags": 16384
+      }
+    ],
+    "Assembly-CSharp.dll:TipDotMapWorldStageStateCondtionNode": [
+      {
+        "level": 0,
+        "type": "TipDotMapWorldStageStateCondtionNode",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "Parents",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "TipDotNodeKey",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "string",
+        "name": "GraphName",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "string",
+        "name": "NodeName",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "Childs",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "TipDotNodeKey",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "string",
+        "name": "GraphName",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "string",
+        "name": "NodeName",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "TipDotNodeKey",
+        "name": "NodeKey",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "string",
+        "name": "GraphName",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "string",
+        "name": "NodeName",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "TipDotStateInfo",
+        "name": "TipDotInfo",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "TipLevel",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "string",
+        "name": "Data",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "IsShowTip",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "TargetState",
+        "flags": 0
+      }
+    ]
+  },
+  "operation": "Replace only the existing ElementDoor native JSON snapshot and its existing runtime projection. Decode the actual current graph and its three referenced nodes, retain the root/property/stage connection contract, project every preset and target state, and preserve asset GUIDs. Require unchanged native/managed field formats and unchanged unprojected condition parameters; otherwise require separate runtime review and Unity validation. Same-format direct replacement; no unused graph conversion or old payload backups."
+}
