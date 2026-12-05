@@ -108,10 +108,17 @@ def refresh(work, profile):
     else:
         items = {row['ClassId']: row for row in tables['item']}
         current['item'] = {key: items[old['item']['ClassId']][key] for key in old['item']}
-        current['global_colors'] = {key: native['fields'][key] for key in old['global_colors']}
-        selection = dict(item_id=old['item']['ClassId'], item_fields=list(old['item']), global_color_fields=list(old['global_colors']))
+        # Current GlobalColors removed the unused ChatMentionColor field. Keep
+        # the complete current object projection while requiring the fields
+        # consumed by OfflineHomeBedAwards to remain exactly equal.
+        for key in ('Green', 'White', 'TextColorConfig'):
+            assert canonical(native['fields'][key]) == canonical(old['global_colors'][key]), key
+        current['global_colors'] = native['fields']
+        selection = dict(item_id=old['item']['ClassId'], item_fields=list(old['item']),
+            global_color_fields=list(old['global_colors']), removed_current_fields=sorted(set(old['global_colors']) - set(native['fields'])),
+            consumer_fields=['Green', 'White', 'TextColorConfig'])
     for key in old:
-        if key not in ('manifest', 'texts') and canonical(current[key]) != canonical(old[key]):
+        if key not in ('manifest', 'texts') and canonical(current[key]) != canonical(old[key]) and not (profile == 'awards' and key == 'global_colors'):
             (work / (profile + '-changed-fields.json')).write_text(json.dumps(current, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
             raise ValueError('Review changed home UI field projection: ' + key)
     source_files = []
@@ -126,7 +133,8 @@ def refresh(work, profile):
             'scripts/official_tables.py', 'scripts/npc_travel_language.py'):
         inputs[name] = sha((ROOT / name).read_bytes())
     changed_texts = [key for key in keys if dict((row['key'], row['text']) for row in old['texts'])[key] != texts[key]]
-    if not changed_texts:
+    changed_structure = profile == 'awards' and canonical(current['global_colors']) != canonical(old['global_colors'])
+    if not changed_texts and not changed_structure:
         assert before.count(old['manifest'].encode()) == 1
         payload = before.replace(old['manifest'].encode(), source.version.encode())
     else:
@@ -144,6 +152,7 @@ def refresh(work, profile):
         inputs=inputs, outputs=[dict(path=target, previous_sha256=sha(before), sha256=sha(payload), meta_sha256=sha(meta))],
         native_tables=origins, native_configuration=native, schemas=schemas.records if schemas else {},
         selection=selection, language_inputs=language_sources, changed_texts=changed_texts,
+        changed_fields=['global_colors'] if changed_structure else [], format_change=changed_structure,
         generator=dict(path=Path(__file__).relative_to(ROOT).as_posix(), sha256=sha(Path(__file__).read_bytes())),
         operation='Refresh only installed home window text keys and existing native field/table projections using current authenticated inputs. Require exact typed equality of all nontext fields; preserve native classifications, selected furniture/hangup rows, rule-tip ordering, item data or color fields as applicable. Preserve resource schema, ordering, paths and metadata. No unused resource conversion or same-format runtime validation; window prefabs and runtime implementations retain separate provenance.'),
         ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

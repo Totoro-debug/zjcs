@@ -1,0 +1,5869 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/CustomWater.dll": "82d7bc40445467e8985aabecaa76790656bd3f081b1b76c6d0e163c9f6891779",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.dll": "d6e7c0150c87e4e659ab882444e0be87e38c5cb29e2020c4a19742f2ea23bc13",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GameFramework.Runtime.dll": "dea4118726c8287ac50656ead5c773fb2a95175686fc79363eaea2665bb59941",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GFrameCore.Extensions.Cloneable.dll": "77a823e31a5c84ff805f5659700a91f686345f90c35f6fe8429071615a7e6c58",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Launch.dll": "8c826fe16e65171c236a7ae9bf64680ca0ad703f5d592b5e9a471367e6caf854",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/LoopScrollRect.Runtime.dll": "d34212bce79f99d641f5d00c9c0bfa3a0a288f17cf293efc10ae3ceb2f5eb8fc",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Luban.dll": "de6598af27d573ba225e3d60c57a07034552b2a2b8f399fdead46b0c22b393b2",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    ".tools/source-packages/current/official-code/common-source/Common/Tables.cs": "313a976684183e646240e3e8373ad02ed654db60d8f002a4a300c104c0aef2f8",
+    ".tools/source-packages/current/official-code/common-source/Common/TbItemInfo.cs": "45527afad5dfc59ad9a71e78d3ab1bab5701c0fc621c8d918f61c3bffdc947e3",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemInfo.cs": "c3b71fe9b9ca0f4bbe7cf8913c1b3db52a9b06a7cf6e91a0842ec130fceb7227",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemEffect.cs": "bad642dadc92e47e31a231691b3739dfe066f9cda973432decf492b637c19ea6",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemEffectWrapItem.cs": "b411505be181c04a3c47d309866e28621588fc9f8aaff1a761ff4181f4fe8fc5",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemEffectAutoIncrease.cs": "a13e64a337dac83fd309fc312f58adba1a0f955fc043e97f13b611c661557a8c",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/current_component_schemas.py": "d424965a22e868c3fdf6c0c5b662ec518f4237374bdbf870ae9c76ba02740573",
+    "scripts/official_tables.py": "df2b357649272fd7883707e1f490d6e7e98ff664224f2e3fecabfd50ce894372",
+    "scripts/npc_travel_language.py": "02c527f1c536fa87004f7b4cf5cb475562bc356fd384725ca43f4b52242cc121"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Resources/Home/home-award-queue-data.json",
+      "previous_sha256": "71379ec317a9e7d216bc5d92d17acb9d6e00cb01f755d450e2df56f2c16bda73",
+      "sha256": "87d95f40cbf9ffba4bf1e66edddca4d52367430872632a074ef3b6ff0de1e1fc",
+      "meta_sha256": "0710a05ce3950528aadda13489b49ad5eaf98cd6193524cf31d0225e26c8b1c9"
+    }
+  ],
+  "native_tables": {
+    "item": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "3644532119292667704",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "sha256": "0f777902783fc584a8043fc14a2df8fe0f07bbb3fcd3887e564657c2f17e285d",
+      "constructor": "TbItemInfo"
+    }
+  },
+  "native_configuration": {
+    "source": {
+      "bundle": "defaultpackage_assets_scriptableconfig_modules_systemsetting.bundle",
+      "bundle_hash": "ee4be4d9219c71e423cf0fbca0e39058",
+      "path_id": "3391901052532676998",
+      "origin": "apk_zip",
+      "manifest": "911_156995",
+      "apk_manifest": "895_156822",
+      "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+      "apk_entry": "assets/yoo/DefaultPackage/ee4be4d9219c71e423cf0fbca0e39058.bundle",
+      "raw_size": 2902,
+      "raw_sha256": "b9fb23d097bdb7018146219c2481028bab1a75f25d04eaea9a3ac4c49f189695"
+    },
+    "object_sha256": "e1dc63fe402a48eda0290e83c94654406adfb7ea011d0cca23c7880a888afff6",
+    "fields": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 0,
+        "m_PathID": -5990744966997812662
+      },
+      "m_Name": "GlobalColors",
+      "Types": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "QualityColors": [
+        {
+          "Colors": [
+            {
+              "r": 0.5568627715110779,
+              "g": 0.5568627715110779,
+              "b": 0.5568627715110779,
+              "a": 1.0
+            },
+            {
+              "r": 0.43529412150382996,
+              "g": 0.45490196347236633,
+              "b": 0.46666666865348816,
+              "a": 1.0
+            },
+            {
+              "r": 0.3294117748737335,
+              "g": 0.5058823823928833,
+              "b": 0.6705882549285889,
+              "a": 1.0
+            },
+            {
+              "r": 0.5568627715110779,
+              "g": 0.3294117748737335,
+              "b": 0.6705882549285889,
+              "a": 1.0
+            },
+            {
+              "r": 0.6313725709915161,
+              "g": 0.38823530077934265,
+              "b": 0.2078431397676468,
+              "a": 1.0
+            },
+            {
+              "r": 0.7019608020782471,
+              "g": 0.48627451062202454,
+              "b": 0.06666667014360428,
+              "a": 1.0
+            },
+            {
+              "r": 0.7450980544090271,
+              "g": 0.23529411852359772,
+              "b": 0.250980406999588,
+              "a": 1.0
+            },
+            {
+              "r": 0.4627451002597809,
+              "g": 0.40392157435417175,
+              "b": 0.6745098233222961,
+              "a": 1.0
+            }
+          ]
+        },
+        {
+          "Colors": [
+            {
+              "r": 0.5568627715110779,
+              "g": 0.5568627715110779,
+              "b": 0.5568627715110779,
+              "a": 1.0
+            },
+            {
+              "r": 0.43529412150382996,
+              "g": 0.45490196347236633,
+              "b": 0.46666666865348816,
+              "a": 1.0
+            },
+            {
+              "r": 0.3294117748737335,
+              "g": 0.5058823823928833,
+              "b": 0.6705882549285889,
+              "a": 1.0
+            },
+            {
+              "r": 0.5568627715110779,
+              "g": 0.3294117748737335,
+              "b": 0.6705882549285889,
+              "a": 1.0
+            },
+            {
+              "r": 0.6313725709915161,
+              "g": 0.38823530077934265,
+              "b": 0.2078431397676468,
+              "a": 1.0
+            },
+            {
+              "r": 0.7019608020782471,
+              "g": 0.48627451062202454,
+              "b": 0.06666667014360428,
+              "a": 1.0
+            },
+            {
+              "r": 0.7450980544090271,
+              "g": 0.23529411852359772,
+              "b": 0.250980406999588,
+              "a": 1.0
+            },
+            {
+              "r": 0.4627451002597809,
+              "g": 0.40392157435417175,
+              "b": 0.6745098233222961,
+              "a": 1.0
+            }
+          ]
+        },
+        {
+          "Colors": [
+            {
+              "r": 0.6666666865348816,
+              "g": 0.6666666865348816,
+              "b": 0.6666666865348816,
+              "a": 1.0
+            },
+            {
+              "r": 0.6666666865348816,
+              "g": 0.6666666865348816,
+              "b": 0.6666666865348816,
+              "a": 1.0
+            },
+            {
+              "r": 0.37254902720451355,
+              "g": 0.6274510025978088,
+              "b": 0.9450980424880981,
+              "a": 1.0
+            },
+            {
+              "r": 0.7490196228027344,
+              "g": 0.4745098054409027,
+              "b": 0.9882352948188782,
+              "a": 1.0
+            },
+            {
+              "r": 1.0,
+              "g": 0.5647059082984924,
+              "b": 0.21176470816135406,
+              "a": 1.0
+            },
+            {
+              "r": 0.9333333373069763,
+              "g": 0.8196078538894653,
+              "b": 0.07058823853731155,
+              "a": 1.0
+            },
+            {
+              "r": 1.0,
+              "g": 0.3450980484485626,
+              "b": 0.3450980484485626,
+              "a": 1.0
+            },
+            {
+              "r": 0.6039215922355652,
+              "g": 0.4745098054409027,
+              "b": 1.0,
+              "a": 1.0
+            }
+          ]
+        },
+        {
+          "Colors": [
+            {
+              "r": 0.30980393290519714,
+              "g": 0.30980393290519714,
+              "b": 0.30980393290519714,
+              "a": 1.0
+            },
+            {
+              "r": 0.6666666865348816,
+              "g": 0.6666666865348816,
+              "b": 0.6666666865348816,
+              "a": 1.0
+            },
+            {
+              "r": 0.37254902720451355,
+              "g": 0.6274510025978088,
+              "b": 0.9450980424880981,
+              "a": 1.0
+            },
+            {
+              "r": 0.7490196228027344,
+              "g": 0.4745098054409027,
+              "b": 0.9882352948188782,
+              "a": 1.0
+            },
+            {
+              "r": 1.0,
+              "g": 0.5647059082984924,
+              "b": 0.21176470816135406,
+              "a": 1.0
+            },
+            {
+              "r": 0.8274509906768799,
+              "g": 0.6470588445663452,
+              "b": 0.0117647061124444,
+              "a": 1.0
+            },
+            {
+              "r": 1.0,
+              "g": 0.3450980484485626,
+              "b": 0.3450980484485626,
+              "a": 1.0
+            },
+            {
+              "r": 0.6039215922355652,
+              "g": 0.4745098054409027,
+              "b": 1.0,
+              "a": 1.0
+            }
+          ]
+        }
+      ],
+      "TextColorConfig": {
+        "TextColorLists": [
+          {
+            "ThemeColorType": 0,
+            "TypeList": [
+              0,
+              2,
+              5
+            ],
+            "TextColors": [
+              {
+                "Color": {
+                  "r": 1.0,
+                  "g": 0.9803921580314636,
+                  "b": 0.929411768913269,
+                  "a": 1.0
+                },
+                "EnableGradient": 0,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key1": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key2": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 0,
+                  "ctime1": 65535,
+                  "ctime2": 0,
+                  "ctime3": 0,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": -1,
+                  "m_NumColorKeys": 2,
+                  "m_NumAlphaKeys": 2
+                }
+              },
+              {
+                "Color": {
+                  "r": 1.0,
+                  "g": 1.0,
+                  "b": 1.0,
+                  "a": 1.0
+                },
+                "EnableGradient": 0,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key1": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key2": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 0,
+                  "ctime1": 65535,
+                  "ctime2": 0,
+                  "ctime3": 0,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": -1,
+                  "m_NumColorKeys": 2,
+                  "m_NumAlphaKeys": 2
+                }
+              },
+              {
+                "Color": {
+                  "r": 1.0,
+                  "g": 0.7333333492279053,
+                  "b": 0.21568627655506134,
+                  "a": 1.0
+                },
+                "EnableGradient": 0,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key1": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key2": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 0,
+                  "ctime1": 65535,
+                  "ctime2": 0,
+                  "ctime3": 0,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": -1,
+                  "m_NumColorKeys": 2,
+                  "m_NumAlphaKeys": 2
+                }
+              }
+            ]
+          },
+          {
+            "ThemeColorType": 1,
+            "TypeList": [
+              0,
+              1,
+              3,
+              4,
+              5
+            ],
+            "TextColors": [
+              {
+                "Color": {
+                  "r": 0.13333334028720856,
+                  "g": 0.13333334028720856,
+                  "b": 0.13333334028720856,
+                  "a": 1.0
+                },
+                "EnableGradient": 0,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key1": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key2": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 0,
+                  "ctime1": 65535,
+                  "ctime2": 0,
+                  "ctime3": 0,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": -1,
+                  "m_NumColorKeys": 2,
+                  "m_NumAlphaKeys": 2
+                }
+              },
+              {
+                "Color": {
+                  "r": 0.6196078658103943,
+                  "g": 0.6666666865348816,
+                  "b": 0.7137255072593689,
+                  "a": 1.0
+                },
+                "EnableGradient": 0,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key1": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key2": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 0,
+                  "ctime1": 65535,
+                  "ctime2": 0,
+                  "ctime3": 0,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": -1,
+                  "m_NumColorKeys": 2,
+                  "m_NumAlphaKeys": 2
+                }
+              },
+              {
+                "Color": {
+                  "r": 0.9686274528503418,
+                  "g": 0.32156863808631897,
+                  "b": 0.21568627655506134,
+                  "a": 1.0
+                },
+                "EnableGradient": 0,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key1": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key2": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 0,
+                  "ctime1": 65535,
+                  "ctime2": 0,
+                  "ctime3": 0,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": -1,
+                  "m_NumColorKeys": 2,
+                  "m_NumAlphaKeys": 2
+                }
+              },
+              {
+                "Color": {
+                  "r": 0.29411765933036804,
+                  "g": 0.7490196228027344,
+                  "b": 0.3686274588108063,
+                  "a": 1.0
+                },
+                "EnableGradient": 0,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key1": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key2": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 0,
+                  "ctime1": 65535,
+                  "ctime2": 0,
+                  "ctime3": 0,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": -1,
+                  "m_NumColorKeys": 2,
+                  "m_NumAlphaKeys": 2
+                }
+              },
+              {
+                "Color": {
+                  "r": 0.7137255072593689,
+                  "g": 0.5372549295425415,
+                  "b": 0.3490196168422699,
+                  "a": 1.0
+                },
+                "EnableGradient": 0,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key1": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key2": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 0,
+                  "ctime1": 65535,
+                  "ctime2": 0,
+                  "ctime3": 0,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": -1,
+                  "m_NumColorKeys": 2,
+                  "m_NumAlphaKeys": 2
+                }
+              }
+            ]
+          },
+          {
+            "ThemeColorType": 2,
+            "TypeList": [
+              0,
+              2,
+              5
+            ],
+            "TextColors": [
+              {
+                "Color": {
+                  "r": 1.0,
+                  "g": 1.0,
+                  "b": 1.0,
+                  "a": 1.0
+                },
+                "EnableGradient": 0,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key1": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key2": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 0,
+                  "ctime1": 65535,
+                  "ctime2": 0,
+                  "ctime3": 0,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": -1,
+                  "m_NumColorKeys": 2,
+                  "m_NumAlphaKeys": 2
+                }
+              },
+              {
+                "Color": {
+                  "r": 1.0,
+                  "g": 1.0,
+                  "b": 1.0,
+                  "a": 1.0
+                },
+                "EnableGradient": 0,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key1": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key2": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 0,
+                  "ctime1": 65535,
+                  "ctime2": 0,
+                  "ctime3": 0,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": -1,
+                  "m_NumColorKeys": 2,
+                  "m_NumAlphaKeys": 2
+                }
+              },
+              {
+                "Color": {
+                  "r": 1.0,
+                  "g": 0.7333333492279053,
+                  "b": 0.21568627655506134,
+                  "a": 1.0
+                },
+                "EnableGradient": 0,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key1": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key2": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 0,
+                  "ctime1": 65535,
+                  "ctime2": 0,
+                  "ctime3": 0,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": -1,
+                  "m_NumColorKeys": 2,
+                  "m_NumAlphaKeys": 2
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "QualityColorConfig": {
+        "TextColorLists": [
+          {
+            "ThemeColorType": 0,
+            "TypeList": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "TextColors": [
+              {
+                "Color": {
+                  "r": 0.8078431487083435,
+                  "g": 0.8078431487083435,
+                  "b": 0.8078431487083435,
+                  "a": 1.0
+                },
+                "EnableGradient": 0,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key1": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key2": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 0,
+                  "ctime1": 65535,
+                  "ctime2": 0,
+                  "ctime3": 0,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": -1,
+                  "m_NumColorKeys": 2,
+                  "m_NumAlphaKeys": 2
+                }
+              },
+              {
+                "Color": {
+                  "r": 0.8078431487083435,
+                  "g": 0.8078431487083435,
+                  "b": 0.8078431487083435,
+                  "a": 1.0
+                },
+                "EnableGradient": 0,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key1": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key2": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 0,
+                  "ctime1": 65535,
+                  "ctime2": 0,
+                  "ctime3": 0,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": -1,
+                  "m_NumColorKeys": 2,
+                  "m_NumAlphaKeys": 2
+                }
+              },
+              {
+                "Color": {
+                  "r": 0.4588235318660736,
+                  "g": 0.6666666865348816,
+                  "b": 0.9176470637321472,
+                  "a": 1.0
+                },
+                "EnableGradient": 0,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key1": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key2": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 0,
+                  "ctime1": 65535,
+                  "ctime2": 0,
+                  "ctime3": 0,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": -1,
+                  "m_NumColorKeys": 2,
+                  "m_NumAlphaKeys": 2
+                }
+              },
+              {
+                "Color": {
+                  "r": 0.7137255072593689,
+                  "g": 0.49803921580314636,
+                  "b": 0.9372549057006836,
+                  "a": 1.0
+                },
+                "EnableGradient": 0,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key1": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key2": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 0,
+                  "ctime1": 65535,
+                  "ctime2": 0,
+                  "ctime3": 0,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": -1,
+                  "m_NumColorKeys": 2,
+                  "m_NumAlphaKeys": 2
+                }
+              },
+              {
+                "Color": {
+                  "r": 0.886274516582489,
+                  "g": 0.5490196347236633,
+                  "b": 0.2980392277240753,
+                  "a": 1.0
+                },
+                "EnableGradient": 0,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key1": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key2": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 0,
+                  "ctime1": 65535,
+                  "ctime2": 0,
+                  "ctime3": 0,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": -1,
+                  "m_NumColorKeys": 2,
+                  "m_NumAlphaKeys": 2
+                }
+              },
+              {
+                "Color": {
+                  "r": 0.9333333373069763,
+                  "g": 0.7960784435272217,
+                  "b": 0.3176470696926117,
+                  "a": 1.0
+                },
+                "EnableGradient": 0,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key1": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key2": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 0,
+                  "ctime1": 65535,
+                  "ctime2": 0,
+                  "ctime3": 0,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": -1,
+                  "m_NumColorKeys": 2,
+                  "m_NumAlphaKeys": 2
+                }
+              },
+              {
+                "Color": {
+                  "r": 1.0,
+                  "g": 0.364705890417099,
+                  "b": 0.23137255012989044,
+                  "a": 1.0
+                },
+                "EnableGradient": 0,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key1": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key2": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 0,
+                  "ctime1": 65535,
+                  "ctime2": 0,
+                  "ctime3": 0,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": -1,
+                  "m_NumColorKeys": 2,
+                  "m_NumAlphaKeys": 2
+                }
+              },
+              {
+                "Color": {
+                  "r": 0.6039215922355652,
+                  "g": 0.4745098054409027,
+                  "b": 1.0,
+                  "a": 1.0
+                },
+                "EnableGradient": 1,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.545098066329956,
+                    "g": 0.9176470637321472,
+                    "b": 1.0,
+                    "a": 1.0
+                  },
+                  "key1": {
+                    "r": 1.0,
+                    "g": 0.5568627715110779,
+                    "b": 0.9803921580314636,
+                    "a": 1.0
+                  },
+                  "key2": {
+                    "r": 0.7437180280685425,
+                    "g": 0.503576397895813,
+                    "b": 0.9930793642997742,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.6039215922355652,
+                    "g": 0.4745098054409027,
+                    "b": 1.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 17348,
+                  "ctime1": 23323,
+                  "ctime2": 42791,
+                  "ctime3": 45104,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": 0,
+                  "m_NumColorKeys": 4,
+                  "m_NumAlphaKeys": 2
+                }
+              }
+            ]
+          },
+          {
+            "ThemeColorType": 1,
+            "TypeList": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "TextColors": [
+              {
+                "Color": {
+                  "r": 0.5568627715110779,
+                  "g": 0.5568627715110779,
+                  "b": 0.5568627715110779,
+                  "a": 1.0
+                },
+                "EnableGradient": 0,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key1": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key2": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 0,
+                  "ctime1": 65535,
+                  "ctime2": 0,
+                  "ctime3": 0,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": -1,
+                  "m_NumColorKeys": 2,
+                  "m_NumAlphaKeys": 2
+                }
+              },
+              {
+                "Color": {
+                  "r": 0.8078431487083435,
+                  "g": 0.8666666746139526,
+                  "b": 0.9137254953384399,
+                  "a": 1.0
+                },
+                "EnableGradient": 0,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key1": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key2": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 0,
+                  "ctime1": 65535,
+                  "ctime2": 0,
+                  "ctime3": 0,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": -1,
+                  "m_NumColorKeys": 2,
+                  "m_NumAlphaKeys": 2
+                }
+              },
+              {
+                "Color": {
+                  "r": 0.7882353067398071,
+                  "g": 0.9098039269447327,
+                  "b": 1.0,
+                  "a": 1.0
+                },
+                "EnableGradient": 0,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key1": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key2": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 0,
+                  "ctime1": 65535,
+                  "ctime2": 0,
+                  "ctime3": 0,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": -1,
+                  "m_NumColorKeys": 2,
+                  "m_NumAlphaKeys": 2
+                }
+              },
+              {
+                "Color": {
+                  "r": 0.9803921580314636,
+                  "g": 0.8156862854957581,
+                  "b": 1.0,
+                  "a": 1.0
+                },
+                "EnableGradient": 0,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key1": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key2": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 0,
+                  "ctime1": 65535,
+                  "ctime2": 0,
+                  "ctime3": 0,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": -1,
+                  "m_NumColorKeys": 2,
+                  "m_NumAlphaKeys": 2
+                }
+              },
+              {
+                "Color": {
+                  "r": 1.0,
+                  "g": 0.8823529481887817,
+                  "b": 0.7568627595901489,
+                  "a": 1.0
+                },
+                "EnableGradient": 0,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key1": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key2": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 0,
+                  "ctime1": 65535,
+                  "ctime2": 0,
+                  "ctime3": 0,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": -1,
+                  "m_NumColorKeys": 2,
+                  "m_NumAlphaKeys": 2
+                }
+              },
+              {
+                "Color": {
+                  "r": 1.0,
+                  "g": 0.9725490212440491,
+                  "b": 0.6745098233222961,
+                  "a": 1.0
+                },
+                "EnableGradient": 0,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key1": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key2": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 0,
+                  "ctime1": 65535,
+                  "ctime2": 0,
+                  "ctime3": 0,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": -1,
+                  "m_NumColorKeys": 2,
+                  "m_NumAlphaKeys": 2
+                }
+              },
+              {
+                "Color": {
+                  "r": 1.0,
+                  "g": 0.8392156958580017,
+                  "b": 0.8392156958580017,
+                  "a": 1.0
+                },
+                "EnableGradient": 0,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key1": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key2": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 0,
+                  "ctime1": 65535,
+                  "ctime2": 0,
+                  "ctime3": 0,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": -1,
+                  "m_NumColorKeys": 2,
+                  "m_NumAlphaKeys": 2
+                }
+              },
+              {
+                "Color": {
+                  "r": 0.615686297416687,
+                  "g": 0.9921568632125854,
+                  "b": 0.9882352948188782,
+                  "a": 1.0
+                },
+                "EnableGradient": 1,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.545098066329956,
+                    "g": 0.9176470637321472,
+                    "b": 1.0,
+                    "a": 1.0
+                  },
+                  "key1": {
+                    "r": 1.0,
+                    "g": 0.5568627715110779,
+                    "b": 0.9803921580314636,
+                    "a": 1.0
+                  },
+                  "key2": {
+                    "r": 0.7437180280685425,
+                    "g": 0.503576397895813,
+                    "b": 0.9930793642997742,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.6039215922355652,
+                    "g": 0.4745098054409027,
+                    "b": 1.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 17348,
+                  "ctime1": 23323,
+                  "ctime2": 42791,
+                  "ctime3": 45104,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": 0,
+                  "m_NumColorKeys": 4,
+                  "m_NumAlphaKeys": 2
+                }
+              }
+            ]
+          },
+          {
+            "ThemeColorType": 2,
+            "TypeList": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "TextColors": [
+              {
+                "Color": {
+                  "r": 0.5568627715110779,
+                  "g": 0.5568627715110779,
+                  "b": 0.5568627715110779,
+                  "a": 1.0
+                },
+                "EnableGradient": 0,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key1": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key2": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 0,
+                  "ctime1": 65535,
+                  "ctime2": 0,
+                  "ctime3": 0,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": -1,
+                  "m_NumColorKeys": 2,
+                  "m_NumAlphaKeys": 2
+                }
+              },
+              {
+                "Color": {
+                  "r": 0.6470588445663452,
+                  "g": 0.7098039388656616,
+                  "b": 0.7568627595901489,
+                  "a": 1.0
+                },
+                "EnableGradient": 0,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key1": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key2": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 0,
+                  "ctime1": 65535,
+                  "ctime2": 0,
+                  "ctime3": 0,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": -1,
+                  "m_NumColorKeys": 2,
+                  "m_NumAlphaKeys": 2
+                }
+              },
+              {
+                "Color": {
+                  "r": 0.5137255191802979,
+                  "g": 0.7215686440467834,
+                  "b": 1.0,
+                  "a": 1.0
+                },
+                "EnableGradient": 0,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key1": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key2": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 0,
+                  "ctime1": 65535,
+                  "ctime2": 0,
+                  "ctime3": 0,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": -1,
+                  "m_NumColorKeys": 2,
+                  "m_NumAlphaKeys": 2
+                }
+              },
+              {
+                "Color": {
+                  "r": 0.8588235378265381,
+                  "g": 0.5882353186607361,
+                  "b": 1.0,
+                  "a": 1.0
+                },
+                "EnableGradient": 0,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key1": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key2": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 0,
+                  "ctime1": 65535,
+                  "ctime2": 0,
+                  "ctime3": 0,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": -1,
+                  "m_NumColorKeys": 2,
+                  "m_NumAlphaKeys": 2
+                }
+              },
+              {
+                "Color": {
+                  "r": 1.0,
+                  "g": 0.772549033164978,
+                  "b": 0.4431372582912445,
+                  "a": 1.0
+                },
+                "EnableGradient": 0,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key1": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key2": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 0,
+                  "ctime1": 65535,
+                  "ctime2": 0,
+                  "ctime3": 0,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": -1,
+                  "m_NumColorKeys": 2,
+                  "m_NumAlphaKeys": 2
+                }
+              },
+              {
+                "Color": {
+                  "r": 1.0,
+                  "g": 0.8666666746139526,
+                  "b": 0.4117647111415863,
+                  "a": 1.0
+                },
+                "EnableGradient": 0,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key1": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key2": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 0,
+                  "ctime1": 65535,
+                  "ctime2": 0,
+                  "ctime3": 0,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": -1,
+                  "m_NumColorKeys": 2,
+                  "m_NumAlphaKeys": 2
+                }
+              },
+              {
+                "Color": {
+                  "r": 0.6705882549285889,
+                  "g": 0.27450981736183167,
+                  "b": 0.27450981736183167,
+                  "a": 1.0
+                },
+                "EnableGradient": 0,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key1": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key2": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 0,
+                  "ctime1": 65535,
+                  "ctime2": 0,
+                  "ctime3": 0,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": -1,
+                  "m_NumColorKeys": 2,
+                  "m_NumAlphaKeys": 2
+                }
+              },
+              {
+                "Color": {
+                  "r": 0.615686297416687,
+                  "g": 0.9921568632125854,
+                  "b": 0.9882352948188782,
+                  "a": 1.0
+                },
+                "EnableGradient": 1,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.545098066329956,
+                    "g": 0.9176470637321472,
+                    "b": 1.0,
+                    "a": 1.0
+                  },
+                  "key1": {
+                    "r": 1.0,
+                    "g": 0.5568627715110779,
+                    "b": 0.9803921580314636,
+                    "a": 1.0
+                  },
+                  "key2": {
+                    "r": 0.7437180280685425,
+                    "g": 0.503576397895813,
+                    "b": 0.9930793642997742,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.6039215922355652,
+                    "g": 0.4745098054409027,
+                    "b": 1.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 17348,
+                  "ctime1": 23323,
+                  "ctime2": 42791,
+                  "ctime3": 45104,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": 0,
+                  "m_NumColorKeys": 4,
+                  "m_NumAlphaKeys": 2
+                }
+              }
+            ]
+          },
+          {
+            "ThemeColorType": 3,
+            "TypeList": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "TextColors": [
+              {
+                "Color": {
+                  "r": 0.8078431487083435,
+                  "g": 0.8078431487083435,
+                  "b": 0.8078431487083435,
+                  "a": 1.0
+                },
+                "EnableGradient": 0,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key1": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key2": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 0,
+                  "ctime1": 65535,
+                  "ctime2": 0,
+                  "ctime3": 0,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": -1,
+                  "m_NumColorKeys": 2,
+                  "m_NumAlphaKeys": 2
+                }
+              },
+              {
+                "Color": {
+                  "r": 0.6392157077789307,
+                  "g": 0.6392157077789307,
+                  "b": 0.6392157077789307,
+                  "a": 1.0
+                },
+                "EnableGradient": 0,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key1": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key2": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 0,
+                  "ctime1": 65535,
+                  "ctime2": 0,
+                  "ctime3": 0,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": -1,
+                  "m_NumColorKeys": 2,
+                  "m_NumAlphaKeys": 2
+                }
+              },
+              {
+                "Color": {
+                  "r": 0.3529411852359772,
+                  "g": 0.6039215922355652,
+                  "b": 0.9019607901573181,
+                  "a": 1.0
+                },
+                "EnableGradient": 0,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key1": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key2": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 0,
+                  "ctime1": 65535,
+                  "ctime2": 0,
+                  "ctime3": 0,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": -1,
+                  "m_NumColorKeys": 2,
+                  "m_NumAlphaKeys": 2
+                }
+              },
+              {
+                "Color": {
+                  "r": 0.729411780834198,
+                  "g": 0.47058823704719543,
+                  "b": 0.9490196108818054,
+                  "a": 1.0
+                },
+                "EnableGradient": 0,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key1": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key2": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 0,
+                  "ctime1": 65535,
+                  "ctime2": 0,
+                  "ctime3": 0,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": -1,
+                  "m_NumColorKeys": 2,
+                  "m_NumAlphaKeys": 2
+                }
+              },
+              {
+                "Color": {
+                  "r": 0.8980392217636108,
+                  "g": 0.5176470875740051,
+                  "b": 0.26274511218070984,
+                  "a": 1.0
+                },
+                "EnableGradient": 0,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key1": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key2": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 0,
+                  "ctime1": 65535,
+                  "ctime2": 0,
+                  "ctime3": 0,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": -1,
+                  "m_NumColorKeys": 2,
+                  "m_NumAlphaKeys": 2
+                }
+              },
+              {
+                "Color": {
+                  "r": 0.8627451062202454,
+                  "g": 0.6509804129600525,
+                  "b": 0.0117647061124444,
+                  "a": 1.0
+                },
+                "EnableGradient": 0,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key1": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key2": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 0,
+                  "ctime1": 65535,
+                  "ctime2": 0,
+                  "ctime3": 0,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": -1,
+                  "m_NumColorKeys": 2,
+                  "m_NumAlphaKeys": 2
+                }
+              },
+              {
+                "Color": {
+                  "r": 0.8941176533699036,
+                  "g": 0.3803921639919281,
+                  "b": 0.3137255012989044,
+                  "a": 1.0
+                },
+                "EnableGradient": 0,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key1": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key2": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 0,
+                  "ctime1": 65535,
+                  "ctime2": 0,
+                  "ctime3": 0,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": -1,
+                  "m_NumColorKeys": 2,
+                  "m_NumAlphaKeys": 2
+                }
+              },
+              {
+                "Color": {
+                  "r": 0.6039215922355652,
+                  "g": 0.4745098054409027,
+                  "b": 1.0,
+                  "a": 1.0
+                },
+                "EnableGradient": 1,
+                "GradientColor": {
+                  "key0": {
+                    "r": 0.545098066329956,
+                    "g": 0.9176470637321472,
+                    "b": 1.0,
+                    "a": 1.0
+                  },
+                  "key1": {
+                    "r": 1.0,
+                    "g": 0.5568627715110779,
+                    "b": 0.9803921580314636,
+                    "a": 1.0
+                  },
+                  "key2": {
+                    "r": 0.7437180280685425,
+                    "g": 0.503576397895813,
+                    "b": 0.9930793642997742,
+                    "a": 0.0
+                  },
+                  "key3": {
+                    "r": 0.6039215922355652,
+                    "g": 0.4745098054409027,
+                    "b": 1.0,
+                    "a": 0.0
+                  },
+                  "key4": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key5": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key6": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "key7": {
+                    "r": 0.0,
+                    "g": 0.0,
+                    "b": 0.0,
+                    "a": 0.0
+                  },
+                  "ctime0": 17348,
+                  "ctime1": 23323,
+                  "ctime2": 42791,
+                  "ctime3": 45104,
+                  "ctime4": 0,
+                  "ctime5": 0,
+                  "ctime6": 0,
+                  "ctime7": 0,
+                  "atime0": 0,
+                  "atime1": 65535,
+                  "atime2": 0,
+                  "atime3": 0,
+                  "atime4": 0,
+                  "atime5": 0,
+                  "atime6": 0,
+                  "atime7": 0,
+                  "m_Mode": 0,
+                  "m_ColorSpace": 0,
+                  "m_NumColorKeys": 4,
+                  "m_NumAlphaKeys": 2
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "Difficultys": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "DifficultyColors": [
+        {
+          "r": 0.7381376028060913,
+          "g": 0.7735849022865295,
+          "b": 0.7115521430969238,
+          "a": 1.0
+        },
+        {
+          "r": 0.7381376028060913,
+          "g": 0.7735849022865295,
+          "b": 0.7115521430969238,
+          "a": 1.0
+        },
+        {
+          "r": 0.7381376028060913,
+          "g": 0.7735849022865295,
+          "b": 0.7115521430969238,
+          "a": 1.0
+        },
+        {
+          "r": 0.6769567131996155,
+          "g": 0.8207547068595886,
+          "b": 0.569108247756958,
+          "a": 1.0
+        },
+        {
+          "r": 0.4191312789916992,
+          "g": 0.7641509771347046,
+          "b": 0.1622018814086914,
+          "a": 1.0
+        },
+        {
+          "r": 0.9725490212440491,
+          "g": 0.7270970940589905,
+          "b": 0.21568624675273895,
+          "a": 1.0
+        },
+        {
+          "r": 0.9716981053352356,
+          "g": 0.2899959683418274,
+          "b": 0.21542362868785858,
+          "a": 1.0
+        },
+        {
+          "r": 0.47058823704719543,
+          "g": 0.0,
+          "b": 0.03949086740612984,
+          "a": 1.0
+        }
+      ],
+      "Black": {
+        "r": 0.13333334028720856,
+        "g": 0.13333334028720856,
+        "b": 0.13333334028720856,
+        "a": 1.0
+      },
+      "White": {
+        "r": 0.886274516582489,
+        "g": 0.886274516582489,
+        "b": 0.886274516582489,
+        "a": 1.0
+      },
+      "Green": {
+        "r": 0.7960784435272217,
+        "g": 0.8117647171020508,
+        "b": 0.3803921639919281,
+        "a": 1.0
+      },
+      "Orange": {
+        "r": 0.9098039269447327,
+        "g": 0.5764706134796143,
+        "b": 0.3176470696926117,
+        "a": 1.0
+      },
+      "Red": {
+        "r": 0.9607843160629272,
+        "g": 0.3176470696926117,
+        "b": 0.30980393290519714,
+        "a": 1.0
+      },
+      "Grey": {
+        "r": 0.6549019813537598,
+        "g": 0.6549019813537598,
+        "b": 0.6549019813537598,
+        "a": 1.0
+      },
+      "HpSliderColors": [
+        {
+          "HpPercent": 0.5,
+          "Color": {
+            "r": 0.9607843160629272,
+            "g": 0.3176470696926117,
+            "b": 0.30980393290519714,
+            "a": 1.0
+          }
+        },
+        {
+          "HpPercent": 1.0,
+          "Color": {
+            "r": 0.800000011920929,
+            "g": 0.8117647171020508,
+            "b": 0.40784314274787903,
+            "a": 1.0
+          }
+        }
+      ],
+      "HpTxtColors": [
+        {
+          "HpPercent": 0.5,
+          "Color": {
+            "r": 0.9607843160629272,
+            "g": 0.3176470696926117,
+            "b": 0.30980393290519714,
+            "a": 1.0
+          }
+        },
+        {
+          "HpPercent": 1.0,
+          "Color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          }
+        }
+      ],
+      "PropPlusColor": {
+        "r": 0.6196078658103943,
+        "g": 0.6352941393852234,
+        "b": 0.14509804546833038,
+        "a": 1.0
+      },
+      "EnoughColor": {
+        "r": 0.4627451002597809,
+        "g": 0.4745098054409027,
+        "b": 0.0941176488995552,
+        "a": 1.0
+      },
+      "LackColor": {
+        "r": 0.9254902005195618,
+        "g": 0.33725491166114807,
+        "b": 0.33725491166114807,
+        "a": 1.0
+      },
+      "ServiceLoadFree": {
+        "r": 0.7843137979507446,
+        "g": 0.8980392813682556,
+        "b": 0.34117648005485535,
+        "a": 1.0
+      },
+      "ServiceLoadBusy": {
+        "r": 0.9411765336990356,
+        "g": 0.7411764860153198,
+        "b": 0.34117648005485535,
+        "a": 1.0
+      },
+      "ServiceLoadFull": {
+        "r": 0.8941177129745483,
+        "g": 0.3294117748737335,
+        "b": 0.3294117748737335,
+        "a": 1.0
+      },
+      "ServiceLoadOverLoad": {
+        "r": 0.8941176533699036,
+        "g": 0.3294117748737335,
+        "b": 0.3294117748737335,
+        "a": 1.0
+      },
+      "NormalHyperLinkColor": {
+        "r": 0.7176470756530762,
+        "g": 0.8941176533699036,
+        "b": 0.40784314274787903,
+        "a": 1.0
+      },
+      "ExpiredHyperLinkColor": {
+        "r": 0.4901960790157318,
+        "g": 0.4901960790157318,
+        "b": 0.4901960790157318,
+        "a": 1.0
+      }
+    }
+  },
+  "schemas": {
+    "Console:GlobalColors": [
+      {
+        "level": 0,
+        "type": "GlobalColors",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "Types",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "QualityColors",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "ColorList",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "vector",
+        "name": "Colors",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "Color",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "TextColorConfig`1",
+        "name": "TextColorConfig",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "TextColorLists",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "TextColorList`1",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "ThemeColorType",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "vector",
+        "name": "TypeList",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "vector",
+        "name": "TextColors",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "TextColor",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "Color",
+        "name": "Color",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "UInt8",
+        "name": "EnableGradient",
+        "flags": 16384
+      },
+      {
+        "level": 8,
+        "type": "Gradient",
+        "name": "GradientColor",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "ColorRGBA",
+        "name": "key0",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "ColorRGBA",
+        "name": "key1",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "ColorRGBA",
+        "name": "key2",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "ColorRGBA",
+        "name": "key3",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "ColorRGBA",
+        "name": "key4",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "ColorRGBA",
+        "name": "key5",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "ColorRGBA",
+        "name": "key6",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "ColorRGBA",
+        "name": "key7",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "ctime0",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "ctime1",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "ctime2",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "ctime3",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "ctime4",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "ctime5",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "ctime6",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "ctime7",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "atime0",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "atime1",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "atime2",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "atime3",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "atime4",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "atime5",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "atime6",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "atime7",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt8",
+        "name": "m_Mode",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "SInt8",
+        "name": "m_ColorSpace",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt8",
+        "name": "m_NumColorKeys",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt8",
+        "name": "m_NumAlphaKeys",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "TextColorConfig`1",
+        "name": "QualityColorConfig",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "TextColorLists",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "TextColorList`1",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "ThemeColorType",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "vector",
+        "name": "TypeList",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "vector",
+        "name": "TextColors",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 7,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "TextColor",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "Color",
+        "name": "Color",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "UInt8",
+        "name": "EnableGradient",
+        "flags": 16384
+      },
+      {
+        "level": 8,
+        "type": "Gradient",
+        "name": "GradientColor",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "ColorRGBA",
+        "name": "key0",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "ColorRGBA",
+        "name": "key1",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "ColorRGBA",
+        "name": "key2",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "ColorRGBA",
+        "name": "key3",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "ColorRGBA",
+        "name": "key4",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "ColorRGBA",
+        "name": "key5",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "ColorRGBA",
+        "name": "key6",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "ColorRGBA",
+        "name": "key7",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 10,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "ctime0",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "ctime1",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "ctime2",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "ctime3",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "ctime4",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "ctime5",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "ctime6",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "ctime7",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "atime0",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "atime1",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "atime2",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "atime3",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "atime4",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "atime5",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "atime6",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt16",
+        "name": "atime7",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt8",
+        "name": "m_Mode",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "SInt8",
+        "name": "m_ColorSpace",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt8",
+        "name": "m_NumColorKeys",
+        "flags": 0
+      },
+      {
+        "level": 9,
+        "type": "UInt8",
+        "name": "m_NumAlphaKeys",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "Difficultys",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "DifficultyColors",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Color",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Color",
+        "name": "Black",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Color",
+        "name": "White",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Color",
+        "name": "Green",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Color",
+        "name": "Orange",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Color",
+        "name": "Red",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Color",
+        "name": "Grey",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "HpSliderColors",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "HpColorConfig",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "float",
+        "name": "HpPercent",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "Color",
+        "name": "Color",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "HpTxtColors",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "HpColorConfig",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "float",
+        "name": "HpPercent",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "Color",
+        "name": "Color",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Color",
+        "name": "PropPlusColor",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Color",
+        "name": "EnoughColor",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Color",
+        "name": "LackColor",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Color",
+        "name": "ServiceLoadFree",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Color",
+        "name": "ServiceLoadBusy",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Color",
+        "name": "ServiceLoadFull",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Color",
+        "name": "ServiceLoadOverLoad",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Color",
+        "name": "NormalHyperLinkColor",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "Color",
+        "name": "ExpiredHyperLinkColor",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "r",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "g",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "b",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "float",
+        "name": "a",
+        "flags": 0
+      }
+    ]
+  },
+  "selection": {
+    "item_id": 50,
+    "item_fields": [
+      "ClassId",
+      "Name",
+      "RawIcon",
+      "ShowPieceIcon",
+      "IconEffect",
+      "ItemType",
+      "Rank",
+      "Quality",
+      "ElementType",
+      "Price",
+      "CanRepeat",
+      "AgioItemId",
+      "AgioAmount",
+      "AgioRuleIdList",
+      "CanDrop",
+      "CanDropWhenExist",
+      "ShowInBag",
+      "CanOverlap",
+      "CanUse",
+      "CanUseInBatches",
+      "ItemUseEffectType",
+      "Effects",
+      "ShowUseDetail",
+      "ShowPlayerItemCount",
+      "LimitRank",
+      "RedDotType",
+      "RecycleReward",
+      "IsShowGained",
+      "RecycleGroupCount"
+    ],
+    "global_color_fields": [
+      "m_GameObject",
+      "m_Enabled",
+      "m_Script",
+      "m_Name",
+      "Types",
+      "QualityColors",
+      "TextColorConfig",
+      "QualityColorConfig",
+      "Difficultys",
+      "DifficultyColors",
+      "Black",
+      "White",
+      "Green",
+      "Orange",
+      "Red",
+      "Grey",
+      "HpSliderColors",
+      "HpTxtColors",
+      "PropPlusColor",
+      "EnoughColor",
+      "LackColor",
+      "ServiceLoadFree",
+      "ServiceLoadBusy",
+      "ServiceLoadFull",
+      "ServiceLoadOverLoad",
+      "NormalHyperLinkColor",
+      "ExpiredHyperLinkColor",
+      "ChatMentionColor"
+    ],
+    "removed_current_fields": [
+      "ChatMentionColor"
+    ],
+    "consumer_fields": [
+      "Green",
+      "White",
+      "TextColorConfig"
+    ]
+  },
+  "language_inputs": {
+    "wwisebnk_assets_launch_config_binary_language_zh_cn_text_g_bytes.rawfile": {
+      "origin": "apk_zip",
+      "apk_entry": "assets/yoo/WwiseBnk/495eff606d09ccff377d3b54ba4c1bc4.rawfile",
+      "manifest": "911_156995",
+      "apk_manifest": "895_156822",
+      "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+      "raw_size": 5556,
+      "raw_sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365",
+      "sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365"
+    },
+    "wwisebnk_assets_config_binary_language_zh_cn_text_g_bytes.rawfile": {
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/WwiseBnk/70b7320eb60b7ed662804cf712d4ea53.rawfile",
+      "manifest": "911_156995",
+      "size": 5862572,
+      "sha256": "2c702b912d9a7c18125af79c25a3aa9d28ffe120c1c12a44da80acf570f22e2f"
+    }
+  },
+  "changed_texts": [],
+  "changed_fields": [
+    "global_colors"
+  ],
+  "format_change": true,
+  "generator": {
+    "path": "scripts/refresh_current_home_ui_configurations.py",
+    "sha256": "eebeaf995a50e0883fe2869e76b5f86e3d5ac0e89ecd8a13dc9e69ad47e6b575"
+  },
+  "operation": "Refresh only installed home window text keys and existing native field/table projections using current authenticated inputs. Require exact typed equality of all nontext fields; preserve native classifications, selected furniture/hangup rows, rule-tip ordering, item data or color fields as applicable. Preserve resource schema, ordering, paths and metadata. No unused resource conversion or same-format runtime validation; window prefabs and runtime implementations retain separate provenance.",
+  "format_validation": {
+    "changed_fields": [
+      "global_colors"
+    ],
+    "removed_fields": [
+      "ChatMentionColor"
+    ],
+    "consumer": "unity/Assets/Game/Runtime/Presentation/Home/OfflineHomeBedAwards.cs",
+    "consumer_fields": [
+      "Green",
+      "White",
+      "TextColorConfig"
+    ],
+    "consumer_field_values_equal": true,
+    "validation": "Authenticated current GlobalColors schema compared with the installed projection; every field consumed by OfflineHomeBedAwards is present and typed/value-equal. Removed ChatMentionColor is not referenced by the consumer. JSON projection was reloaded and canonicalized after replacement."
+  }
+}

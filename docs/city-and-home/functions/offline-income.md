@@ -12,6 +12,8 @@
 
 家园修复窗口与挂机窗口的既有文案按[当前窗口配置来源](../../../assets/reference/current-home-repair-ui-configuration-source-manifest.json)及[当前挂机窗口来源](../../../assets/reference/current-home-hangup-ui-configuration-source-manifest.json)同步，保留原键、顺序、规则提示结构和已用家具范围；未使用窗口资源不随本批扩展。
 
+奖励队列的既有经验物品、文案和颜色配置按[当前奖励队列来源](../../../assets/reference/current-home-award-queue-data-source-manifest.json)维护；新版颜色对象移除了未被当前奖励队列消费者使用的 `ChatMentionColor` 字段，已核对 `Green`、`White` 与 `TextColorConfig` 的类型和值后替换并记录格式验证。
+
 产出加成的已有配置行及挂机增量、容量类型映射按[当前加成配置来源](../../../assets/reference/current-home-output-addition-rules-source-manifest.json)维护，保留原有字段、条目顺序及数据格式，不随配置同步扩展未使用条目。
 
 ## 当前完成详情
