@@ -28,7 +28,7 @@
 
 初始岛原始导航与生成器均选择 3001 号玩家模板，地图角色状态与生命周期复用[共用角色模块](world-map.md)。完整玩家层级、图标、外观、原生扩展及正式入口的联合接入仍待完成。
 
-玩家的 `22021_slide_playable`、`22021_run_playable`、`22021_die_playable` 和 `player_enter_playable` 已按官方 CAB 和当前资源转换结果恢复，资源身份及引用见[玩家演出来源](../../assets/reference/official-map/current-island-player-playables-source-manifest.json)。完整 3001 层级及未接入控制器按[玩家预检来源](../../assets/reference/official-map/current-island-player-prefab-preflight-source-manifest.json)继续核对。
+玩家的 `22021_slide_playable`、`22021_run_playable`、`22021_die_playable` 和 `player_enter_playable` 已按官方 CAB 和当前资源转换结果恢复，资源身份及引用见[玩家演出来源](../../assets/reference/official-map/current-island-player-playables-source-manifest.json)。完整 3001 层级复用[共用角色原生预制体](world-map.md)，所属地图的服务、状态及正式入口仍须联合接入。
 
 主角登场按[当前完整处理器来源](../../assets/reference/official-map/current-character-appear-handler-source-manifest.json)保留自身身份与共享阻止器判断、每次初始化只播放一次的标记、加载画面结束前隐藏及原始帧阶段等待；恢复显示时不派发淡入淡出事件，并将同一角色传给原生演出。不可见或卸载时取消等待并释放令牌，取消不会清除已播放标记。加载状态和完整玩家层级仍须由所属场景接入。
 

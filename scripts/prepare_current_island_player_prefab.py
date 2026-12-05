@@ -6,9 +6,10 @@ from official_manifest import read_asset_manifest
 from native_spine_assets import sha, identity
 from prepare_current_island_map_root import IslandRootBinding
 from prepare_current_island_npc_views import IslandNpcRecovery
-from home_native_assets import write_staged_assets, verify_staged_asset_references
+from home_native_assets import write_staged_assets, verify_staged_asset_references, install_staged_assets
 
 RECEIPT = ROOT / 'assets/reference/official-map/current-island-player-prefab-source-manifest.json'
+DEST = ROOT / 'unity/Assets/Official/World/Shared/NativeIslandPlayerCurrent/Resources/IslandPlayer'
 
 class PlayerBinding(IslandRootBinding):
     def register_scripts(self):
@@ -214,10 +215,26 @@ def prepare(work):
         return v
     binding.queue=[(p,remap[t],rewrite(d)) for p,t,d in binding.queue]
     staged=work/'island-player-assets'; outputs=write_staged_assets(binding.queue,staged); refs=verify_staged_asset_references(staged,outputs,binding.script_sources)
-    for p in (Path(__file__),ROOT/'scripts/prepare_current_island_map_root.py',ROOT/'scripts/prepare_current_island_npc_views.py',ROOT/'assets/reference/official-map/current-island-map-root-source-manifest.json'):
+    for p in (Path(__file__),ROOT/'scripts/prepare_current_island_map_root.py',ROOT/'scripts/prepare_current_island_npc_views.py',ROOT/'scripts/prepare_current_island_player_prefab_validation.py',ROOT/'scripts/fixtures/current_island_player_prefab_checks.cs',ROOT/'assets/reference/official-map/current-island-map-root-source-manifest.json'):
         binding.inputs[p.relative_to(ROOT).as_posix()]=sha(p.read_bytes())
     proof=dict(manifest=apk.version,classId=3001,originalPath=path,inputs=binding.inputs,native_scripts=binding.script_sources,managed_bindings=binding.managed_bindings,recovery=recovery.proof,staged_outputs=outputs,references=refs,scope='Exact current Map10 player prefab and source reference closure; formal player presentation and entry still require integration.')
     (work/RECEIPT.name).write_text(json.dumps(proof,ensure_ascii=False,indent=2)+'\n','utf8',newline='\n'); apk.close(); print('Staged exact player prefab',len(outputs),flush=True)
 
+def install(work):
+    work=work.resolve()
+    if work.parent!=ROOT/'output/validation' or not (work/'.zjcs-validation.json').is_file():raise ValueError('Owned validation workspace required')
+    proof=json.loads((work/RECEIPT.name).read_bytes())
+    if proof['manifest']!='911_156995':raise ValueError('Pinned current player source required')
+    for p,h in proof['inputs'].items():
+        if sha((ROOT/p).read_bytes())!=h:raise ValueError('Changed native player source '+p)
+    proof['installed_outputs']=install_staged_assets(work,work/'island-player-assets',proof['staged_outputs'],DEST,'current-island-player')
+    # Include the containing module folders as well as the resource subtree.
+    folder=DEST.parent
+    while folder!=ROOT/'unity/Assets/Official/World/Shared':
+        from prepare_current_map_root_views import meta
+        if not Path(str(folder)+'.meta').exists():meta(folder)
+        p=Path(str(folder)+'.meta');proof['installed_outputs'][p.relative_to(ROOT).as_posix()]=sha(p.read_bytes());folder=folder.parent
+    RECEIPT.write_text(json.dumps(proof,ensure_ascii=False,indent=2)+'\n','utf8',newline='\n');print('Installed complete native player prefab',len(proof['installed_outputs']),flush=True)
+
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--workspace',type=Path,required=True);prepare(p.parse_args().workspace)
+    p=argparse.ArgumentParser();p.add_argument('--workspace',type=Path,required=True);p.add_argument('--install',action='store_true');a=p.parse_args();(install if a.install else prepare)(a.workspace)
