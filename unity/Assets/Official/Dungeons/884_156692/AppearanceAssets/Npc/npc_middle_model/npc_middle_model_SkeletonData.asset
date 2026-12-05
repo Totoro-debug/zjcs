@@ -2,19 +2,13 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!114 &11400000
 MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
-  m_EditorHideFlags: 0
   m_Script: {fileID: 106799970, guid: ebe353a9e51fc6708625f16edcb81e06, type: 3}
   m_Name: npc_middle_model_SkeletonData
-  m_EditorClassIdentifier:
   atlasAssets:
   - {fileID: 11400000, guid: 86358c13e6f28ef4dba85b7b49c37b1e, type: 2}
-  scale: 0.01
+  scale: 0.009999999776482582
   skeletonJSON: {fileID: 4900000, guid: 4fc869fb2eb8b33468ea6a6dd73ebcb4, type: 3}
   isUpgradingBlendModeMaterials: 0
   blendModeMaterials:
@@ -28,6 +22,12 @@ MonoBehaviour:
   fromAnimation: []
   toAnimation: []
   duration: []
-  defaultMix: 0.2
+  defaultMix: 0.20000000298023224
   controller: {fileID: 9100000, guid: 33f1b7d88f3265948ba20f12f46915ed, type: 2}
   zSlots: []
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_EditorHideFlags: 0
+  m_EditorClassIdentifier: null

@@ -51,6 +51,8 @@
 
 旧目录公共按钮沿用当前原生控制器的完整状态、触发条件和过渡，动画按实际片段指针绑定；普通态保留当前完整缩放曲线及循环设置，加载标识保持稳定。[按钮动画来源](../../../assets/reference/dungeon-ui/current-legacy-common-button-source-manifest.json)
 
+中型 NPC 的已有原始骨骼、图集及按需动画索引采用固定来源，保留原有 GUID 和数据格式；原生图集及现有适配器按实际顺序复用已安装材质，保留各界面已有材质实例。未使用的分段动画按所属内容接入，不随索引扩展预先转换。[共享资料来源](../../../assets/reference/dungeon-ui/current-middle-source-carriers-source-manifest.json)
+
 旧目录中与固定来源原生导出完整内容一致的载荷保留原字节、GUID 与导入设置，并逐文件记录当前来源；仅导出 GUID 不同的资源须核对引用映射后确认全部序列化字段一致。该绑定不覆盖内容有差异或来源尚未定位的资源。[相同导出载荷来源](../../../assets/reference/dungeon-ui/current-identical-exported-payloads-source-manifest.json) · [相同引用载荷来源](../../../assets/reference/dungeon-ui/current-identical-exported-reference-payloads-source-manifest.json)
 
 既有序列化来源 DLL 使用固定来源的原生导出，保留文件名、GUID、PE／CLI 格式及禁用导入设置；共用音频引用的脚本编号和字段绑定配套维护，见[来源程序集](../../../assets/reference/dungeon-ui/current-source-assemblies-source-manifest.json)。这些载荷仅供原生序列化来源绑定，游戏逻辑仍由各功能的本地实现提供。

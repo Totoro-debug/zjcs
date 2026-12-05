@@ -20,6 +20,8 @@
 
 活动页与排行榜已有的 NPC、武器骨骼包按[当前界面骨骼来源](../../assets/reference/current-existing-ui-skeleton-packets-source-manifest.json)同步完整主骨骼、图集及既有动画；新增路径约束、点附件与附件切换字段由共用原生解析和渲染模块处理。保留原有 GUID、角色选择及读取兼容标签，不随主骨骼扩展转换未使用的拆分动画或纹理；页面控制和玩法完成范围仍独立维护。
 
+活动页与排行榜的中型 NPC 材质列表按当前原生图集顺序绑定，复用固定来源的共享资料并保留各自既有材质实例。[共享资料来源](../../assets/reference/dungeon-ui/current-middle-source-carriers-source-manifest.json)
+
 ## 自定义实现
 
 - 期次从首次进入功能起算，最后一小时为结算期；回拨不降低期次或逻辑日。日界见[06:00 约定](../common/refresh-time.md)。

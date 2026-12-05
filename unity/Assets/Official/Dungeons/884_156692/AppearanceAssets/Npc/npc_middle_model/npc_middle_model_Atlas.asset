@@ -2,16 +2,10 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!114 &11400000
 MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
-  m_EditorHideFlags: 0
   m_Script: {fileID: 1497261852, guid: ebe353a9e51fc6708625f16edcb81e06, type: 3}
   m_Name: npc_middle_model_Atlas
-  m_EditorClassIdentifier:
   textureLoadingMode: 0
   onDemandTextureLoader: {fileID: 0}
   atlasFile: {fileID: 4900000, guid: 6ddbc3a94a6e0fe47a3081e73b5b55e9, type: 3}
@@ -29,6 +23,7 @@ MonoBehaviour:
   - {fileID: 2100000, guid: c862d10164aa38847a962fafbd1964ba, type: 2}
   - {fileID: 2100000, guid: 92d21d2f59a915744be304fd85884947, type: 2}
   - {fileID: 2100000, guid: e2537e452add961489a070214e3abee2, type: 2}
+  - {fileID: 2100000, guid: 87148426d8d75b1eba1746e28cd08142, type: 2}
   - {fileID: 2100000, guid: 93570ede9b3b35942a723ee44fb6e6cd, type: 2}
   - {fileID: 2100000, guid: b54beb792be58f34f9dd13b44fb80514, type: 2}
   - {fileID: 2100000, guid: 525076419abf1644fb651e36603776ed, type: 2}
@@ -52,7 +47,13 @@ MonoBehaviour:
   - {fileID: 2100000, guid: 380ffb6548cd5b3439677120e740ca76, type: 2}
   - {fileID: 2100000, guid: 9cb958d4d431ee1428897a05e98c0cd9, type: 2}
   - {fileID: 2100000, guid: 23ab3c35f3dc5714fa758280510c05c8, type: 2}
+  - {fileID: 2100000, guid: e8cc48cec0d45212894ffba3e89a6bcf, type: 2}
   - {fileID: 2100000, guid: 5867eaf1781fc0a47a96e497551ffaea, type: 2}
+  - {fileID: 2100000, guid: 9ba1eb2f1cd2517e8ac6d9e12dd48792, type: 2}
+  - {fileID: 2100000, guid: d33578b9b5bb5cbe91a019994ca593f8, type: 2}
+  - {fileID: 2100000, guid: 3fa287effecb54f1a18066e99942c227, type: 2}
+  - {fileID: 2100000, guid: 62d208af39f15bdeac91835c6c2aae30, type: 2}
+  - {fileID: 2100000, guid: 752340c5a98c5a6b908bfbc495a65f96, type: 2}
   - {fileID: 2100000, guid: f95365d761951bc4e95e32feb0291724, type: 2}
   - {fileID: 2100000, guid: cca04bb132074794c84fefc701668d42, type: 2}
   - {fileID: 2100000, guid: 384127037b4bef440ad1e41b51603375, type: 2}
@@ -79,6 +80,7 @@ MonoBehaviour:
   - {fileID: 2100000, guid: 3a7b3043e570d6b45abcc7209d72a142, type: 2}
   - {fileID: 2100000, guid: 3a80327c89bd9b94a8e55499cd3092f6, type: 2}
   - {fileID: 2100000, guid: f28afd075d3138a4eb74886aec37a1d4, type: 2}
+  - {fileID: 2100000, guid: b618c181c5e35b8a8fc431d9229b7759, type: 2}
   - {fileID: 2100000, guid: fdf0a9ad9d7fc664a883fcc4cf6dde84, type: 2}
   - {fileID: 2100000, guid: 4462a5ba11c69b749a593c644649ef50, type: 2}
   - {fileID: 2100000, guid: c9903921714a92a40b1a4231919bb27b, type: 2}
@@ -124,6 +126,9 @@ MonoBehaviour:
   - {fileID: 2100000, guid: 7158ce4f4c8f2df418c302d90c84337b, type: 2}
   - {fileID: 2100000, guid: e8d5780b4cd4b8e4a9baeb39f477fc61, type: 2}
   - {fileID: 2100000, guid: 0ef0b1a7b886e0448a611a029485c2ca, type: 2}
+  - {fileID: 2100000, guid: 42b3b50618325be09539f17fc21428a4, type: 2}
+  - {fileID: 2100000, guid: 72a40a4291da5dcb847a917967f0b37c, type: 2}
+  - {fileID: 2100000, guid: 16b207f37c535ecbba5919333a2ae810, type: 2}
   - {fileID: 2100000, guid: 2691ecc42cf45ae478598eda782f2bfe, type: 2}
   - {fileID: 2100000, guid: ab3d673782a48c74d9eef7513ad69786, type: 2}
   - {fileID: 2100000, guid: c751b94a7dc0ab140a358be0452fa69e, type: 2}
@@ -137,6 +142,7 @@ MonoBehaviour:
   - {fileID: 2100000, guid: cc4325931e52726438102e03f778a4ea, type: 2}
   - {fileID: 2100000, guid: 3adf7641c33792747b8d611f2afb7ba8, type: 2}
   - {fileID: 2100000, guid: 70808cdd2aeb98d46b8206da16c12454, type: 2}
+  - {fileID: 2100000, guid: 5690304232d55002973aaedf29f2a2c9, type: 2}
   - {fileID: 2100000, guid: cb7b63fb13f880f48ae065adcb7803b8, type: 2}
   - {fileID: 2100000, guid: b679593a2a7a8fa4c90631d3fcc6ccc7, type: 2}
   - {fileID: 2100000, guid: ed0595cf2eadf9249a2c1e93ba2a21fe, type: 2}
@@ -169,6 +175,7 @@ MonoBehaviour:
   - {fileID: 2100000, guid: eaa9d8c383df0db42adec2e9fb2a3cce, type: 2}
   - {fileID: 2100000, guid: b2cd3467aaf0c8a4d8d607ef747fa332, type: 2}
   - {fileID: 2100000, guid: 23ab5fc0d885ee4468cf60ec75782724, type: 2}
+  - {fileID: 2100000, guid: 248141f1027452fb962e7a5f3e0da260, type: 2}
   - {fileID: 2100000, guid: f6d75b799156394439644364594c4059, type: 2}
   - {fileID: 2100000, guid: fc038dbbdd776da40a38da7cc3f61191, type: 2}
   - {fileID: 2100000, guid: 6363a6c135663ab439676327913fbcb7, type: 2}
@@ -181,6 +188,14 @@ MonoBehaviour:
   - {fileID: 2100000, guid: fe7419122db7a8943a28957aeb4e50b7, type: 2}
   - {fileID: 2100000, guid: 4b52dc1312615a34bb08a4c99e0980c7, type: 2}
   - {fileID: 2100000, guid: 39c36c05b2b3e7f4e962159554595df5, type: 2}
+  - {fileID: 2100000, guid: cf7a0386080d5b7e95a0e8090b1a421a, type: 2}
+  - {fileID: 2100000, guid: 86d0a87e62565684bbf61b7c34091d04, type: 2}
   - {fileID: 2100000, guid: fb3a3e3ff22d580489f4b28cfd112902, type: 2}
   - {fileID: 2100000, guid: aad1371ae8ea9ff4b92ff65aab27d51a, type: 2}
   - {fileID: 2100000, guid: 487d65d6ffcbb1642bbd2d451744e636, type: 2}
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_EditorHideFlags: 0
+  m_EditorClassIdentifier: null
