@@ -18,6 +18,8 @@
 
 奖励附件的语言分组和既有概率文案采用[当前配置来源](../../assets/reference/current-home-task-attachment-language-source-manifest.json)，完整保留原生配置字段及语言分组顺序，不扩展未使用附件。
 
+已接入地图的任务导航采用[当前入口配置](../../assets/reference/current-home-task-map-entry-configuration-source-manifest.json)，保留既有地图范围、表记录与字段选择，入口列表和周期交互映射读取对应地图的当前原始数据；配置与配套校验值同步更新。
+
 [完整任务窗口与资源](../../assets/reference/home-task-window-native-source-manifest.json)已按固定来源恢复原生层级、分页和任务行引用、动态特效、字体材质及界面原文，并通过 Unity 导入、组件与对象身份核验。任务功能仍需接入真实任务数据和存档事务后运行验证。
 
 完整窗口的[共用宿主](../../assets/reference/home-delegate-task-detail-runtime-source-manifest.json)已完成原生分页、空记录状态、委托次数／卷轴顶栏、嵌套规则弹窗和返回按钮的运行检查；循环列表通过窗口所属工厂，在激活任务行前注入各分页的服务。活动挂槽按原行为预加载特效，分页点击使用原始音效；窗口关闭后释放顶栏绑定、资源句柄和事件订阅，重复打开不累积状态。此处使用受控空记录，正式入口、真实任务行的操作、存档事务和 Windows Player 验证仍未完成，不据此标记任务功能完成。
