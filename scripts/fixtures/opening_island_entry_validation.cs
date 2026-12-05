@@ -46,6 +46,38 @@ public static class OpeningIslandEntryValidation
     static object Read(object owner, string name) => owner.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic).GetValue(owner);
     static void Require(bool value, string message) { if (!value) throw new InvalidOperationException(message); }
 
+    static void VerifyFirstBattleNpcPixels(OfficialMainlineMapRuntime runtime, Camera camera,
+        RenderTexture output, Texture2D pixels)
+    {
+        var npc = (GameObject)Read(runtime, "firstBattleNpc");
+        var native = npc ? npc.GetComponent<OfficialNativeMapNpcModel>() : null;
+        Require(native && native.IsReady && npc.GetComponentsInChildren<OfficialMap10MonsterView>().Length == 0,
+            "The first-battle NPC uses the original native model controllers");
+        var renderers = npc.GetComponentsInChildren<MeshRenderer>();
+        Require(renderers.Length >= 1 && renderers.All(renderer =>
+            !renderer.sharedMaterial.mainTexture.name.Contains("placeholder")),
+            "The native skeleton replaces its preview mesh without a duplicate legacy renderer");
+        var flags = renderers.Select(renderer => renderer.forceRenderingOff).ToArray();
+        camera.Render(); RenderTexture.active = output;
+        pixels.ReadPixels(new Rect(0, 0, 608, 1080), 0, 0); pixels.Apply();
+        var visible = pixels.GetPixels32();
+        try
+        {
+            foreach (var renderer in renderers) renderer.forceRenderingOff = true;
+            camera.Render(); pixels.ReadPixels(new Rect(0, 0, 608, 1080), 0, 0); pixels.Apply();
+            var hidden = pixels.GetPixels32();
+            int colored = visible.Where((color, index) => !color.Equals(hidden[index])
+                && Mathf.Max(color.r, color.g, color.b) - Mathf.Min(color.r, color.g, color.b) > 30).Count();
+            Require(colored > 30, "The actual first-battle NPC contributes colored pixels to the island camera: " + colored);
+            Debug.Log("Opening island NPC colored pixels: " + colored);
+        }
+        finally
+        {
+            for (int i = 0; i < renderers.Length; i++) renderers[i].forceRenderingOff = flags[i];
+            camera.Render();
+        }
+    }
+
     static void VerifyFirstBattleRegionGate(OfficialMainlineMapRuntime runtime)
     {
         var session = (OfficialWorldMapSession)Read(runtime, "session");
@@ -200,6 +232,7 @@ public static class OpeningIslandEntryValidation
                 var output = new RenderTexture(608, 1080, 24); output.Create(); scope.Rig.Camera.targetTexture = output;
                 scope.Rig.Camera.Render();
                 var pixels = new Texture2D(608, 1080, TextureFormat.RGBA32, false); RenderTexture.active = output;
+                VerifyFirstBattleNpcPixels(runtime, scope.Rig.Camera, output, pixels);
                 pixels.ReadPixels(new Rect(0, 0, 608, 1080), 0, 0); pixels.Apply();
                 File.WriteAllBytes(Path.Combine(work, "opening-island-entry-" + visit + ".png"), pixels.EncodeToPNG());
                 var frame = pixels.GetPixels32();
@@ -264,6 +297,20 @@ public static class OpeningIslandEntryValidation
                 }
                 scope.Rig.Camera.targetTexture = null; RenderTexture.active = null;
                 output.Release(); Destroy(output); Destroy(pixels);
+                var nativeNpc = ((GameObject)Read(runtime, "firstBattleNpc")).GetComponent<OfficialNativeMapNpcModel>();
+                var appearance = Read(nativeNpc, "appearance");
+                Require((int)appearance.GetType().GetProperty("OpenTextureHandles").GetValue(appearance) > 0,
+                    "The native NPC owns actual appearance texture leases");
+                var nativeAnimator = nativeNpc.GetComponentInChildren<Animator>();
+                foreach (string animation in new[] { "appear_01", "disappear_01" })
+                {
+                    ((OfficialMap10EntityView)Read(runtime, "entityView")).PlayStoryEntityAnimation(nativeNpc.gameObject, animation);
+                    Require(nativeAnimator.GetCurrentAnimatorStateInfo(0).IsName(animation),
+                        "The shared map animation route drives the original NPC animator: " + animation);
+                    yield return null;
+                    Require(nativeNpc.IsReady && failure == null, "Native NPC animation remains valid: " + animation);
+                }
+                nativeNpc.PlayAnimation("Idle_01");
                 if (visit == 0)
                 {
                     var graph = (Map10RuntimeStory)((IDictionary)Read(runtime, "stories"))["SavingChick"];
@@ -301,6 +348,9 @@ public static class OpeningIslandEntryValidation
                         "Formal reopen restores story-unlocked visibility from the isolated save");
                 }
                 runtime.Close(); yield return null; yield return null;
+                Require((int)appearance.GetType().GetProperty("OpenTextureHandles").GetValue(appearance) == 0
+                    && (int)appearance.GetType().GetProperty("OpenAssetHandles").GetValue(appearance) == 0,
+                    "Formal map exit releases native NPC texture and animation-asset leases before reopening");
                 Debug.Log("Opening island: formal Close " + visit);
                 Require(previous.enabled && previous.orthographicSize == 11 && previous.transform.position == new Vector3(3, 4, -20),
                     "Formal exit preserves the retained entry camera's complete view");

@@ -244,6 +244,8 @@ namespace Zjcs.Presentation.World
                 throw new ArgumentException("Official Map10 story actor is not part of this map.", nameof(entity));
             if (animation != "appear_01" && animation != "disappear_01")
                 throw new ArgumentOutOfRangeException(nameof(animation));
+            var native = entity.GetComponent<OfficialNativeMapNpcModel>();
+            if (native) { native.PlayAnimation(animation); return; }
             TextAsset source = Resources.Load<TextAsset>("Map10/StoryActors/8402-" + animation);
             if (source == null)
                 throw new InvalidOperationException("Official Map10 story actor animation is missing: " + animation);
@@ -298,6 +300,8 @@ namespace Zjcs.Presentation.World
 
         private GeneratedModel BuildModel(EntityModel model)
         {
+            if (!string.IsNullOrEmpty(model.nativeModelResource))
+                return new GeneratedModel { nativeModelResource = model.nativeModelResource };
             if (model.states != null && model.states.Length > 0)
             {
                 var variants = new Dictionary<int, GeneratedModel>();
@@ -416,6 +420,11 @@ namespace Zjcs.Presentation.World
 
         private void CreateModelVisuals(Transform parent, GeneratedModel model, int entityClassId)
         {
+            if (!string.IsNullOrEmpty(model.nativeModelResource))
+            {
+                parent.gameObject.AddComponent<OfficialNativeMapNpcModel>().Initialize(model.nativeModelResource);
+                return;
+            }
             foreach (GeneratedBatch batch in model.batches)
             {
                 var child = new GameObject("Geometry " + batch.sortingOrder);
@@ -601,6 +610,7 @@ namespace Zjcs.Presentation.World
         [Serializable]
         private sealed class EntityModel
         {
+            public string nativeModelResource;
             public string modelPath;
             public string modelId;
             public string geometryResource;
@@ -646,6 +656,7 @@ namespace Zjcs.Presentation.World
 
         private sealed class GeneratedModel
         {
+            public string nativeModelResource;
             public GeneratedBatch[] batches;
             public SpineReference[] spines;
             public Dictionary<int, GeneratedModel> states;

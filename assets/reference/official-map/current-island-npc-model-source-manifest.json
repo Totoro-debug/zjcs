@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "assets/reference/official-map/current-island-npc-views-source-manifest.json": "f8ae30373e33fa0e16d38ec48c34924cd7d0a9de61e2e0fd0622189f4577b71c",
+    "unity/Assets/Official/World/Map/10/NativeNpcViewsCurrent/Resources/Map10/Native/Npcs/8402-view.prefab": "5c5dbe0b477e06d3bacce46fd14538be536154fcb66d645c5f985cc151f4aaf7",
+    "unity/Assets/Official/World/Map/10/NativeNpcViewsCurrent/Resources/Map10/Native/Npcs/8402-view.prefab.meta": "cf5dcf9f870374336943ae0b72ce3ee0a563f554d6785dbd16fcfe0dbe8a5d2f",
+    "unity/Assets/Official/World/Map/10/NativeNpcViewsCurrent/IslandNpcAppearanceCatalog.asset": "1693d61bbabf924f0dc370dee65e56f6d885d1fab750c28e941f4ebadc365a47",
+    "unity/Assets/Official/World/Map/10/NativeNpcViewsCurrent/IslandNpcAppearanceCatalog.asset.meta": "23a9d5297be44ab885d5c07445370e2301d02926d028ffe7896fabaac5f47362",
+    "unity/Assets/Game/Runtime/Offline/NativeSpine/NativeSpinePrefabAssets.cs": "1190b434e98036406d695dc412de234b145fa7355f5d64b39b41264b9929e8ad",
+    "unity/Assets/Game/Runtime/Offline/NativeSpine/NativeSpinePrefabAssets.cs.meta": "5f14ec2cf0df5244e74100e4a7bb7fb4a72b3bb1da71010915d4f4432caa1549",
+    "unity/Assets/Official/World/Map/10/map10-entities.json.meta": "655f7f99eeaf78fe06112891fc9cf55c0ccf4650a976500586761b12763b0209",
+    "unity/Assets/Official/World/Map/10/Resources/Map10/Entities/catalog.json.meta": "156551792edf29b3b8506c33c8bbe1a7b5fdf035cc0ec90e834ec532567ed867",
+    "scripts/prepare_current_island_npc_model.py": "c740882b8fc50974b505e17157dc19f699f6ee9205a67a515234578e638083ff",
+    "unity/Assets/Game/Runtime/Presentation/World/OfficialNativeMapNpcModel.cs": "5ab058d506d38bfb3eb37408cc4583bd725675e502afb6570a37be0c6300cefc"
+  },
+  "outputs": {
+    "unity/Assets/Official/World/Map/10/NativeNpcViewsCurrent/Resources/Map10/Native/Npcs/8402-model.asset": "8540065ddeeeacacc469bbdef8f1198a3056bcee107078abbb50fdf1b4490584",
+    "unity/Assets/Official/World/Map/10/NativeNpcViewsCurrent/Resources/Map10/Native/Npcs/8402-model.asset.meta": "ba69b7b2bd39829635907b4869f8533cf7fe32c74015545674ab89124a8ebe55"
+  },
+  "partial_consumers": [
+    {
+      "path": "unity/Assets/Official/World/Map/10/map10-entities.json",
+      "model_path": "Map/Common/EntityDisplaysWorldNPC/WorldNPC_Common/8402_view",
+      "fields": {
+        "nativeModelResource": "Map10/Native/Npcs/8402-model"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/10/Resources/Map10/Entities/catalog.json",
+      "model_path": "Map/Common/EntityDisplaysWorldNPC/WorldNPC_Common/8402_view",
+      "fields": {
+        "nativeModelResource": "Map10/Native/Npcs/8402-model"
+      }
+    }
+  ],
+  "operation": "Reference the complete current native view and appearance catalog. Mount its authored Model subtree with the shared original Spine/appearance controllers, retaining the independent shadow. The model binding replaces both legacy static preview geometry and legacy baked Spine frames; full entity root, view-driver and story graph lifecycle remain separate integration work."
+}

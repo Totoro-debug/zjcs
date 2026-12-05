@@ -87,6 +87,7 @@ def prepare(work, prune_unused_combat=False, resources_only=None):
         seeds.extend(path for path in folder.rglob('*') if path.is_file() and path.suffix != '.meta')
     # The shared pinned-task mount loads this prefab by string even on Map10.
     seeds.append(ROOT / 'unity/Assets/Game/Resources/Map11/UI/TaskListItem.prefab')
+    seeds.append(ROOT / 'unity/Assets/Official/Partners/Appearance/Resources/Partners/appearance-asset-manager-config.asset')
     if resources_only:
         seeds = [(ROOT / 'unity' / path).resolve() for path in resources_only]
         if any(not path.is_relative_to(ROOT / 'unity/Assets') for path in seeds):
