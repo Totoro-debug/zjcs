@@ -66,4 +66,10 @@ namespace Zjcs.Official.HomeActivityEntryUI
         public static (ActivityEntryType, int) GetKey(this IHomeMenuActivityEntryData data)
             => (data.Type, data.Id);
     }
+
+    public interface IHomeActivityEntryTipServices : IHomeActivityEntryServices
+    {
+        event Action<IHomeActivityEntryData> ActivityAdded;
+        event Action<IHomeActivityEntryData> ActivityRemoved;
+    }
 }

@@ -19,7 +19,7 @@ namespace Zjcs.Offline.HomeActivityEntryUI
 {
     // One native list owner supplies the same records to both original pools.
     // The selected player's existing HUD services retain global dot visibility.
-    public sealed class OfflineHomeRebateActivityWindow : IDisposable, IHomeActivityEntryServices, IHomeActivityEntryButtonServices
+    public sealed class OfflineHomeRebateActivityWindow : IDisposable, IHomeActivityEntryTipServices, IHomeActivityEntryButtonServices
     {
         sealed class Data : IHomeActivityEntryData
         {
@@ -63,6 +63,8 @@ namespace Zjcs.Offline.HomeActivityEntryUI
         public IEnumerable<HomeMenuConfigurationRules.ActivityCategoryType> ActivityCategories
             => ordered.Select(value => (HomeMenuConfigurationRules.ActivityCategoryType)value.Info.ActivityCategoryType).Distinct();
         public event Action ActivitiesUpdated;
+        public event Action<IHomeActivityEntryData> ActivityAdded;
+        public event Action<IHomeActivityEntryData> ActivityRemoved;
         public DateTime Now => DateTime.Now;
         public int TopUpRebateShowTimeBeforeEndDays { get; }
 
@@ -136,11 +138,17 @@ namespace Zjcs.Offline.HomeActivityEntryUI
         {
             var current = state.Records;
             foreach (var old in records.Keys.Where(value => !current.Contains(value)).ToArray()) {
+                ActivityRemoved?.Invoke(records[old]);
                 records[old].Release(); records.Remove(old);
             }
+            var added = new List<Data>();
             foreach (var row in current)
-                if (!records.ContainsKey(row)) records.Add(row, new Data(row, () => state.TryOpen(row.Type, row.Id)));
+                if (!records.ContainsKey(row)) {
+                    var data = new Data(row, () => state.TryOpen(row.Type, row.Id));
+                    records.Add(row, data); added.Add(data);
+                }
             ordered = current.Select(value => (IHomeActivityEntryData)records[value]).ToArray();
+            foreach (var data in added) ActivityAdded?.Invoke(data);
         }
         void Updated() { if (disposed) return; RefreshRecords(); ActivitiesUpdated?.Invoke(); }
         public string GetEntryMainTitleKey(ActivityEntryType type, int id) => $"activity_entry_{type}_{id}_mainTitle";
@@ -170,7 +178,7 @@ namespace Zjcs.Offline.HomeActivityEntryUI
         {
             if (disposed) return; disposed = true;
             state.Changed -= Updated;
-            foreach (var data in records.Values) data.Release();
+            foreach (var data in records.Values) { ActivityRemoved?.Invoke(data); data.Release(); }
             records.Clear(); ordered = Array.Empty<IHomeActivityEntryData>();
             ActivitiesUpdated?.Invoke();
             if (root) windows.Close(root);

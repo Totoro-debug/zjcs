@@ -110,7 +110,8 @@ using StateSwitcherBool = Zjcs.Official.WorldUI.WorldStateSwitcher<bool>;
         text = header + '\nnamespace Zjcs.Official.HomeActivityEntryUI\n{\n' + text + '\n}\n'
         write(name + '.cs', text)
     references = ['Unity.ugui', 'Zjcs.Official.ProfessionUI', 'Zjcs.Official.HomeFunctionMenuUI',
-        'Zjcs.Official.HomeHudUI', 'Zjcs.Official.WorldUI', 'Zjcs.Official.ActivityBattleUI', 'Zjcs.Official.BagTipDots']
+        'Zjcs.Official.HomeHudUI', 'Zjcs.Official.WorldUI', 'Zjcs.Official.ActivityBattleUI', 'Zjcs.Official.BagTipDots',
+        'Zjcs.Official.HomeTipDots']
     write('Zjcs.Official.HomeActivityEntryUI.asmdef', json.dumps(dict(name='Zjcs.Official.HomeActivityEntryUI', references=references), indent=2) + '\n')
     write('HomeActivityEntryServices.cs', (DEST / 'HomeActivityEntryServices.cs').read_text('utf8'))
     print('ORIGINAL_ACTIVITY_ENTRY_CONTROLLERS_PREPARED:', len(names))

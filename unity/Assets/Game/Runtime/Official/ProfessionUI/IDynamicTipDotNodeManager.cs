@@ -9,5 +9,7 @@ namespace Zjcs.Official.ProfessionUI
         Action<TipDotNodeKey> OnAddNode { get; set; }
         Action<TipDotNodeKey> OnReduceNode { get; set; }
         void ConnectNodes(TipDotNodeKey parent, List<TipDotNodeKey> children);
+        void ConnectNode(TipDotNodeKey parent, TipDotNodeKey child);
+        void DisconnectNode(TipDotNodeKey parent, TipDotNodeKey child);
     }
 }

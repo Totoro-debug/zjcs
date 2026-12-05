@@ -1,0 +1,705 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 8e5b2be808a35cf8a8914701067cfea8, type: 3}
+  m_Name: Activity
+  nodes:
+  - {fileID: 404352252392105776}
+  - {fileID: 7186722107874076464}
+  - {fileID: -5500651634933569744}
+  - {fileID: 331726093987800880}
+  - {fileID: 5600092718529767216}
+  - {fileID: 6299972885025515312}
+  - {fileID: -6659197207124176}
+  - {fileID: 4397648332065597232}
+  - {fileID: -2400248664774613200}
+  Type: 0
+  Scope: 0
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_EditorHideFlags: 0
+  m_EditorClassIdentifier: ''
+--- !u!114 &404352252392105776
+MonoBehaviour:
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: a60585f4089d5ba88818d9d94dc296aa, type: 3}
+  m_Name: '[1][State]精彩活动是否有提示'
+  graph: {fileID: 11400000}
+  position: {x: -200.0, y: -40.0}
+  ports:
+    keys:
+    - Parents
+    - Childs
+    values:
+    - _fieldName: Parents
+      _node: {fileID: 404352252392105776}
+      _typeQualifiedName: Zjcs.Official.ProfessionUI.ProfessionGraphAssetNode, Zjcs.Official.ProfessionUI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      connections: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _flowConnectionType: 0
+      _dynamic: 0
+    - _fieldName: Childs
+      _node: {fileID: 404352252392105776}
+      _typeQualifiedName: Zjcs.Official.ProfessionUI.ProfessionGraphAssetNode, Zjcs.Official.ProfessionUI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: Parents
+        node: {fileID: 4397648332065597232}
+        reroutePoints: []
+      - fieldName: Parents
+        node: {fileID: -2400248664774613200}
+        reroutePoints: []
+      _direction: 1
+      _connectionType: 0
+      _typeConstraint: 0
+      _flowConnectionType: 1
+      _dynamic: 0
+  NodeId: -1
+  Mono: ''
+  IsMonoShow: 0
+  Parents: {fileID: 0}
+  Childs: {fileID: 0}
+  IsBan: 0
+  NodeDesc: 精彩活动是否有提示
+  SelectedType: ''
+  NodeName: TradeHasTip
+  TipDotNodeId: 1
+  TipDotNode: {rid: 4800079948099354855}
+  RuntimeTipDotNode: {rid: -2}
+  PresetData:
+    Priority: 1
+    PresetTipLevel: 0
+    NeedAllShow: 0
+    IsRoot: 0
+    IgnoreLevels: []
+    IsReverse: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: '', ns: '', asm: ''}
+    - rid: 4800079948099354855
+      type: {class: TipDotCommonNode, ns: Zjcs.Official.ProfessionUI, asm: Zjcs.Official.ProfessionUI}
+      data:
+        Parents: []
+        Childs: []
+        NodeKey: {GraphName: Activity, NodeName: TradeHasTip}
+        TipDotInfo: {TipLevel: 0, Data: ''}
+        IsShowTip: 0
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_EditorHideFlags: 0
+  m_EditorClassIdentifier: ''
+--- !u!114 &7186722107874076464
+MonoBehaviour:
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: a60585f4089d5ba88818d9d94dc296aa, type: 3}
+  m_Name: '[3][State]活动入口是否有红点'
+  graph: {fileID: 11400000}
+  position: {x: 840.0, y: -840.0}
+  ports:
+    keys:
+    - Parents
+    - Childs
+    values:
+    - _fieldName: Parents
+      _node: {fileID: 7186722107874076464}
+      _typeQualifiedName: Zjcs.Official.ProfessionUI.ProfessionGraphAssetNode, Zjcs.Official.ProfessionUI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: Childs
+        node: {fileID: 4397648332065597232}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _flowConnectionType: 0
+      _dynamic: 0
+    - _fieldName: Childs
+      _node: {fileID: 7186722107874076464}
+      _typeQualifiedName: Zjcs.Official.ProfessionUI.ProfessionGraphAssetNode, Zjcs.Official.ProfessionUI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: Parents
+        node: {fileID: 331726093987800880}
+        reroutePoints: []
+      _direction: 1
+      _connectionType: 0
+      _typeConstraint: 0
+      _flowConnectionType: 1
+      _dynamic: 0
+  NodeId: -1
+  Mono: ''
+  IsMonoShow: 0
+  Parents: {fileID: 0}
+  Childs: {fileID: 0}
+  IsBan: 0
+  NodeDesc: 活动入口是否有红点
+  SelectedType: ''
+  NodeName: ActivityHasRedTip
+  TipDotNodeId: 3
+  TipDotNode: {rid: 4800080078053048488}
+  RuntimeTipDotNode: {rid: -2}
+  PresetData:
+    Priority: 1
+    PresetTipLevel: 4
+    NeedAllShow: 0
+    IsRoot: 0
+    IgnoreLevels: []
+    IsReverse: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: '', ns: '', asm: ''}
+    - rid: 4800080078053048488
+      type: {class: TipDotCommonNode, ns: Zjcs.Official.ProfessionUI, asm: Zjcs.Official.ProfessionUI}
+      data:
+        Parents: []
+        Childs: []
+        NodeKey: {GraphName: Activity, NodeName: ActivityHasRedTip}
+        TipDotInfo: {TipLevel: 0, Data: ''}
+        IsShowTip: 0
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_EditorHideFlags: 0
+  m_EditorClassIdentifier: ''
+--- !u!114 &-5500651634933569744
+MonoBehaviour:
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: a60585f4089d5ba88818d9d94dc296aa, type: 3}
+  m_Name: '[4][State]活动入口是否有新活动提示'
+  graph: {fileID: 11400000}
+  position: {x: 840.0, y: 88.0}
+  ports:
+    keys:
+    - Parents
+    - Childs
+    values:
+    - _fieldName: Parents
+      _node: {fileID: -5500651634933569744}
+      _typeQualifiedName: Zjcs.Official.ProfessionUI.ProfessionGraphAssetNode, Zjcs.Official.ProfessionUI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: Childs
+        node: {fileID: 4397648332065597232}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _flowConnectionType: 0
+      _dynamic: 0
+    - _fieldName: Childs
+      _node: {fileID: -5500651634933569744}
+      _typeQualifiedName: Zjcs.Official.ProfessionUI.ProfessionGraphAssetNode, Zjcs.Official.ProfessionUI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: Parents
+        node: {fileID: 5600092718529767216}
+        reroutePoints: []
+      _direction: 1
+      _connectionType: 0
+      _typeConstraint: 0
+      _flowConnectionType: 1
+      _dynamic: 0
+  NodeId: -1
+  Mono: ''
+  IsMonoShow: 0
+  Parents: {fileID: 0}
+  Childs: {fileID: 0}
+  IsBan: 0
+  NodeDesc: 活动入口是否有新活动提示
+  SelectedType: ''
+  NodeName: AcitivtyHasNewTip
+  TipDotNodeId: 4
+  TipDotNode: {rid: 4800080078053048489}
+  RuntimeTipDotNode: {rid: -2}
+  PresetData:
+    Priority: 1
+    PresetTipLevel: 1
+    NeedAllShow: 0
+    IsRoot: 0
+    IgnoreLevels: []
+    IsReverse: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: '', ns: '', asm: ''}
+    - rid: 4800080078053048489
+      type: {class: TipDotCommonNode, ns: Zjcs.Official.ProfessionUI, asm: Zjcs.Official.ProfessionUI}
+      data:
+        Parents: []
+        Childs: []
+        NodeKey: {GraphName: Activity, NodeName: AcitivtyHasNewTip}
+        TipDotInfo: {TipLevel: 0, Data: ''}
+        IsShowTip: 0
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_EditorHideFlags: 0
+  m_EditorClassIdentifier: ''
+--- !u!114 &331726093987800880
+MonoBehaviour:
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 73d1312f954855f99cd6cbba7a148413, type: 3}
+  m_Name: '[5][Cnd]检查活动入口是否有提示'
+  graph: {fileID: 11400000}
+  position: {x: 1432.0, y: -824.0}
+  ports:
+    keys:
+    - Parents
+    - Childs
+    values:
+    - _fieldName: Parents
+      _node: {fileID: 331726093987800880}
+      _typeQualifiedName: Zjcs.Official.ProfessionUI.ProfessionGraphAssetNode, Zjcs.Official.ProfessionUI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: Childs
+        node: {fileID: 7186722107874076464}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _flowConnectionType: 0
+      _dynamic: 0
+    - _fieldName: Childs
+      _node: {fileID: 331726093987800880}
+      _typeQualifiedName: Zjcs.Official.ProfessionUI.ProfessionGraphAssetNode, Zjcs.Official.ProfessionUI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      connections: []
+      _direction: 1
+      _connectionType: 0
+      _typeConstraint: 0
+      _flowConnectionType: 0
+      _dynamic: 0
+  NodeId: -1
+  Mono: ''
+  IsMonoShow: 0
+  Parents: {fileID: 0}
+  Childs: {fileID: 0}
+  IsBan: 0
+  NodeDesc: ''
+  SelectedType: ''
+  NodeName: ''
+  TipDotNodeId: 5
+  TipDotNode: {rid: 4800080078053048491}
+  RuntimeTipDotNode: {rid: -2}
+  PresetData:
+    Priority: 1
+    PresetTipLevel: 4
+    NeedAllShow: 0
+    IsRoot: 0
+    IgnoreLevels: []
+    IsReverse: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: '', ns: '', asm: ''}
+    - rid: 4800080078053048491
+      type: {class: TipDotActivityEntryHasTipConditionNode, ns: Zjcs.Official.HomeActivityEntryUI, asm: Zjcs.Official.HomeActivityEntryUI}
+      data:
+        Parents: []
+        Childs: []
+        NodeKey: {GraphName: Activity, NodeName: 66d9db32-c99d-47e9-96be-3253e43e5d2c}
+        TipDotInfo: {TipLevel: 0, Data: ''}
+        IsShowTip: 0
+        mRedDotType: 0
+        CategoryType: 0
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_EditorHideFlags: 0
+  m_EditorClassIdentifier: ''
+--- !u!114 &5600092718529767216
+MonoBehaviour:
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 73d1312f954855f99cd6cbba7a148413, type: 3}
+  m_Name: '[6][Cnd]检查活动入口是否有提示'
+  graph: {fileID: 11400000}
+  position: {x: 1432.0, y: 104.0}
+  ports:
+    keys:
+    - Parents
+    - Childs
+    values:
+    - _fieldName: Parents
+      _node: {fileID: 5600092718529767216}
+      _typeQualifiedName: Zjcs.Official.ProfessionUI.ProfessionGraphAssetNode, Zjcs.Official.ProfessionUI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: Childs
+        node: {fileID: -5500651634933569744}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _flowConnectionType: 0
+      _dynamic: 0
+    - _fieldName: Childs
+      _node: {fileID: 5600092718529767216}
+      _typeQualifiedName: Zjcs.Official.ProfessionUI.ProfessionGraphAssetNode, Zjcs.Official.ProfessionUI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      connections: []
+      _direction: 1
+      _connectionType: 0
+      _typeConstraint: 0
+      _flowConnectionType: 0
+      _dynamic: 0
+  NodeId: -1
+  Mono: ''
+  IsMonoShow: 0
+  Parents: {fileID: 0}
+  Childs: {fileID: 0}
+  IsBan: 0
+  NodeDesc: ''
+  SelectedType: ''
+  NodeName: ''
+  TipDotNodeId: 6
+  TipDotNode: {rid: 4800080078053048493}
+  RuntimeTipDotNode: {rid: -2}
+  PresetData:
+    Priority: 1
+    PresetTipLevel: 4
+    NeedAllShow: 0
+    IsRoot: 0
+    IgnoreLevels: []
+    IsReverse: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: '', ns: '', asm: ''}
+    - rid: 4800080078053048493
+      type: {class: TipDotActivityEntryHasTipConditionNode, ns: Zjcs.Official.HomeActivityEntryUI, asm: Zjcs.Official.HomeActivityEntryUI}
+      data:
+        Parents: []
+        Childs: []
+        NodeKey: {GraphName: Activity, NodeName: c29bba87-8346-4f50-b865-dab0932ed743}
+        TipDotInfo: {TipLevel: 0, Data: ''}
+        IsShowTip: 0
+        mRedDotType: 2
+        CategoryType: 0
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_EditorHideFlags: 0
+  m_EditorClassIdentifier: ''
+--- !u!114 &6299972885025515312
+MonoBehaviour:
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: a60585f4089d5ba88818d9d94dc296aa, type: 3}
+  m_Name: '[7][State]活动入口是否有普蓝点'
+  graph: {fileID: 11400000}
+  position: {x: 840.0, y: -376.0}
+  ports:
+    keys:
+    - Parents
+    - Childs
+    values:
+    - _fieldName: Parents
+      _node: {fileID: 6299972885025515312}
+      _typeQualifiedName: Zjcs.Official.ProfessionUI.ProfessionGraphAssetNode, Zjcs.Official.ProfessionUI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: Childs
+        node: {fileID: 4397648332065597232}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _flowConnectionType: 0
+      _dynamic: 0
+    - _fieldName: Childs
+      _node: {fileID: 6299972885025515312}
+      _typeQualifiedName: Zjcs.Official.ProfessionUI.ProfessionGraphAssetNode, Zjcs.Official.ProfessionUI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: Parents
+        node: {fileID: -6659197207124176}
+        reroutePoints: []
+      _direction: 1
+      _connectionType: 0
+      _typeConstraint: 0
+      _flowConnectionType: 1
+      _dynamic: 0
+  NodeId: -1
+  Mono: ''
+  IsMonoShow: 0
+  Parents: {fileID: 0}
+  Childs: {fileID: 0}
+  IsBan: 0
+  NodeDesc: 活动入口是否有普蓝点
+  SelectedType: ''
+  NodeName: ActivityHasBlueTip
+  TipDotNodeId: 7
+  TipDotNode: {rid: 4800080078053048488}
+  RuntimeTipDotNode: {rid: -2}
+  PresetData:
+    Priority: 1
+    PresetTipLevel: 3
+    NeedAllShow: 0
+    IsRoot: 0
+    IgnoreLevels: []
+    IsReverse: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: '', ns: '', asm: ''}
+    - rid: 4800080078053048488
+      type: {class: TipDotCommonNode, ns: Zjcs.Official.ProfessionUI, asm: Zjcs.Official.ProfessionUI}
+      data:
+        Parents: []
+        Childs: []
+        NodeKey: {GraphName: Activity, NodeName: ActivityHasBlueTip}
+        TipDotInfo: {TipLevel: 0, Data: ''}
+        IsShowTip: 0
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_EditorHideFlags: 0
+  m_EditorClassIdentifier: ''
+--- !u!114 &-6659197207124176
+MonoBehaviour:
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 73d1312f954855f99cd6cbba7a148413, type: 3}
+  m_Name: '[8][Cnd]检查活动入口是否有提示'
+  graph: {fileID: 11400000}
+  position: {x: 1448.0, y: -360.0}
+  ports:
+    keys:
+    - Parents
+    - Childs
+    values:
+    - _fieldName: Parents
+      _node: {fileID: -6659197207124176}
+      _typeQualifiedName: Zjcs.Official.ProfessionUI.ProfessionGraphAssetNode, Zjcs.Official.ProfessionUI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: Childs
+        node: {fileID: 6299972885025515312}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _flowConnectionType: 0
+      _dynamic: 0
+    - _fieldName: Childs
+      _node: {fileID: -6659197207124176}
+      _typeQualifiedName: Zjcs.Official.ProfessionUI.ProfessionGraphAssetNode, Zjcs.Official.ProfessionUI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      connections: []
+      _direction: 1
+      _connectionType: 0
+      _typeConstraint: 0
+      _flowConnectionType: 0
+      _dynamic: 0
+  NodeId: -1
+  Mono: ''
+  IsMonoShow: 0
+  Parents: {fileID: 0}
+  Childs: {fileID: 0}
+  IsBan: 0
+  NodeDesc: ''
+  SelectedType: ''
+  NodeName: ''
+  TipDotNodeId: 8
+  TipDotNode: {rid: 4800080078053048491}
+  RuntimeTipDotNode: {rid: -2}
+  PresetData:
+    Priority: 1
+    PresetTipLevel: 4
+    NeedAllShow: 0
+    IsRoot: 0
+    IgnoreLevels: []
+    IsReverse: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: '', ns: '', asm: ''}
+    - rid: 4800080078053048491
+      type: {class: TipDotActivityEntryHasTipConditionNode, ns: Zjcs.Official.HomeActivityEntryUI, asm: Zjcs.Official.HomeActivityEntryUI}
+      data:
+        Parents: []
+        Childs: []
+        NodeKey: {GraphName: Activity, NodeName: 9a5cb6fd-926c-49fb-adae-7373b45d45fd}
+        TipDotInfo: {TipLevel: 0, Data: ''}
+        IsShowTip: 0
+        mRedDotType: 1
+        CategoryType: 0
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_EditorHideFlags: 0
+  m_EditorClassIdentifier: ''
+--- !u!114 &4397648332065597232
+MonoBehaviour:
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: a60585f4089d5ba88818d9d94dc296aa, type: 3}
+  m_Name: '[2][State]旧版活动是否有提示'
+  graph: {fileID: 11400000}
+  position: {x: 312.0, y: -376.0}
+  ports:
+    keys:
+    - Parents
+    - Childs
+    values:
+    - _fieldName: Parents
+      _node: {fileID: 4397648332065597232}
+      _typeQualifiedName: Zjcs.Official.ProfessionUI.ProfessionGraphAssetNode, Zjcs.Official.ProfessionUI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: Childs
+        node: {fileID: 404352252392105776}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _flowConnectionType: 0
+      _dynamic: 0
+    - _fieldName: Childs
+      _node: {fileID: 4397648332065597232}
+      _typeQualifiedName: Zjcs.Official.ProfessionUI.ProfessionGraphAssetNode, Zjcs.Official.ProfessionUI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: Parents
+        node: {fileID: 7186722107874076464}
+        reroutePoints: []
+      - fieldName: Parents
+        node: {fileID: 6299972885025515312}
+        reroutePoints: []
+      - fieldName: Parents
+        node: {fileID: -5500651634933569744}
+        reroutePoints: []
+      _direction: 1
+      _connectionType: 0
+      _typeConstraint: 0
+      _flowConnectionType: 1
+      _dynamic: 0
+  NodeId: -1
+  Mono: ''
+  IsMonoShow: 0
+  Parents: {fileID: 0}
+  Childs: {fileID: 0}
+  IsBan: 0
+  NodeDesc: 旧版活动是否有提示
+  SelectedType: ''
+  NodeName: ''
+  TipDotNodeId: 2
+  TipDotNode: {rid: 6800607014200541244}
+  RuntimeTipDotNode: {rid: -2}
+  PresetData:
+    Priority: 1
+    PresetTipLevel: 0
+    NeedAllShow: 0
+    IsRoot: 0
+    IgnoreLevels: []
+    IsReverse: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: '', ns: '', asm: ''}
+    - rid: 6800607014200541244
+      type: {class: TipDotCommonNode, ns: Zjcs.Official.ProfessionUI, asm: Zjcs.Official.ProfessionUI}
+      data:
+        Parents: []
+        Childs: []
+        NodeKey: {GraphName: Activity, NodeName: ''}
+        TipDotInfo: {TipLevel: 0, Data: ''}
+        IsShowTip: 0
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_EditorHideFlags: 0
+  m_EditorClassIdentifier: ''
+--- !u!114 &-2400248664774613200
+MonoBehaviour:
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 470ff18f5f06dc419f26859ff7e55db7, type: 3}
+  m_Name: '[9][State]新版活动是否有提示'
+  graph: {fileID: 11400000}
+  position: {x: 328.0, y: 488.0}
+  ports:
+    keys:
+    - Parents
+    - Childs
+    values:
+    - _fieldName: Parents
+      _node: {fileID: -2400248664774613200}
+      _typeQualifiedName: Zjcs.Official.ProfessionUI.ProfessionGraphAssetNode, Zjcs.Official.ProfessionUI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: Childs
+        node: {fileID: 404352252392105776}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _flowConnectionType: 0
+      _dynamic: 0
+    - _fieldName: Childs
+      _node: {fileID: -2400248664774613200}
+      _typeQualifiedName: Zjcs.Official.ProfessionUI.ProfessionGraphAssetNode, Zjcs.Official.ProfessionUI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      connections: []
+      _direction: 1
+      _connectionType: 0
+      _typeConstraint: 0
+      _flowConnectionType: 0
+      _dynamic: 0
+  NodeId: -1
+  Mono: ''
+  IsMonoShow: 0
+  Parents: {fileID: 0}
+  Childs: {fileID: 0}
+  IsBan: 0
+  NodeDesc: 新版活动是否有提示
+  SelectedType: ''
+  NodeName: ''
+  TipDotNodeId: 9
+  TipDotNode: {rid: 6800607014200541246}
+  RuntimeTipDotNode: {rid: -2}
+  PresetData:
+    Priority: 1
+    PresetTipLevel: 0
+    NeedAllShow: 0
+    IsRoot: 0
+    IgnoreLevels: []
+    IsReverse: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: '', ns: '', asm: ''}
+    - rid: 6800607014200541246
+      type: {class: TipDotLinkActivityNode, ns: Zjcs.Official.HomeActivityEntryUI, asm: Zjcs.Official.HomeActivityEntryUI}
+      data:
+        Parents: []
+        Childs: []
+        NodeKey: {GraphName: Activity, NodeName: ''}
+        TipDotInfo: {TipLevel: 0, Data: ''}
+        IsShowTip: 0
+        mNodeSelector:
+          GraphNode: {fileID: 0}
+        CategoryType: 0
+        NodeBinder: {fileID: 11400000, guid: 0e94d031eaf8505989a356d877145c03, type: 2}
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_EditorHideFlags: 0
+  m_EditorClassIdentifier: ''

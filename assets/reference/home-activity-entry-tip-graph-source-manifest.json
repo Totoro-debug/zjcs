@@ -1,0 +1,286 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "unity/Assets/Official/Home/UI/ActivityEntry/home-activity-tip-source-objects.json": "28424a577dd12eca2fed3c5ac8e3000edfc0d6c911d158f2d5f10ecc498de082",
+    "assets/reference/current-home-tip-graph-snapshots-source-manifest.json": "c8290985766f85703d50cd53e89faceb57cc168c9cdca37f9752fa4e59c201e6",
+    "assets/reference/home-rebate-entries-native-source-manifest.json": "0bb76c266c86dca7499cd554c09a1aeae5325a040fade93dfb20d561174a7370",
+    "unity/Assets/Official/Home/Activities/Rebate/Data/RebateEntryTipBinder.asset": "2219be2f984e0e69ff772dfda038134093c77195196acbd36e2bc3b6af6d3f20"
+  },
+  "original_graph": "cab-a5793799a60a3d47ab715c21c5c50156:2293856468241540912",
+  "original_nodes": [
+    "cab-a5793799a60a3d47ab715c21c5c50156:404352252392105776",
+    "cab-a5793799a60a3d47ab715c21c5c50156:7186722107874076464",
+    "cab-a5793799a60a3d47ab715c21c5c50156:-5500651634933569744",
+    "cab-a5793799a60a3d47ab715c21c5c50156:331726093987800880",
+    "cab-a5793799a60a3d47ab715c21c5c50156:5600092718529767216",
+    "cab-a5793799a60a3d47ab715c21c5c50156:6299972885025515312",
+    "cab-a5793799a60a3d47ab715c21c5c50156:-6659197207124176",
+    "cab-a5793799a60a3d47ab715c21c5c50156:4397648332065597232",
+    "cab-a5793799a60a3d47ab715c21c5c50156:-2400248664774613200"
+  ],
+  "outputs": {
+    "ActivityTipGraph.asset": "1c1cd4d0c86048dd30d5aef2181b1e665094c588296eab3c1758245041549ead",
+    "ActivityTipGraph.asset.meta": "6bd1a2e37a9ddaf31986a53392ac8ee8ca1a9c65d3bf6b7db694998faffd76f7"
+  },
+  "original_tip_dot_table": {
+    "configuration": {
+      "GraphName": "Activity",
+      "GraphPath": "Home/Activity",
+      "GraphType": 0,
+      "GraphScope": 0
+    },
+    "source": {
+      "bundle": "defaultpackage_assets_config_luban.bundle",
+      "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+      "path_id": "917256892062949517",
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+      "manifest": "911_156995",
+      "bundle_size": 2634707,
+      "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+    },
+    "payload_sha256": "e5b0fcd16e504e81333339cfff48a5ed81c6b4372da04d4173de7ef870d55d4e",
+    "object_sha256": "8b69862d4ebe38bc79e1a15c29e9bed787fc8506033832f92a7487e6f12fa91c"
+  },
+  "original_table_code": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/common-source/Common/TbTipDotInfo.cs": "0e896fa45f33f8c426891c3c8d183c42ac01d02311b710eaadbe91f33bb36e16",
+    ".tools/source-packages/current/official-code/common-source/Common/TipDotInfo.cs": "20b16c3a67f50f765b411b7bfc54970cb36dcd34987fa207dc8d42813e2254e4",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d"
+  },
+  "scope": "Complete original Activity graph and native HUD activity button for the selected rebate entries: actual personal gates, type-2 priority, global visibility, cash/claim/restored differences, native list/page/claim return, graph clear/rebuild and delegate release. Formal home host/menu/billboard wiring and Windows Player remain pending.",
+  "original_code": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/TipDotActivityEntryHasTipConditionNode.cs": "e5a93568737fd2fcebdb4694dcaa84a8fdbeaee615e5fc6edcea0aaba72b8275",
+    ".tools/source-packages/current/official-code/client-source/TipDotLinkActivityNode.cs": "2baac10df95ce1c120599e3205056f5947117f1e0e02f4dc34f98fb37193fd0c",
+    ".tools/source-packages/current/official-code/client-source/TipDotActivityEntryBinderSO.cs": "f070b0ea4a66ab89f20da46273a7c80a4ceb34d4c0f11dcdb71f1c1bccbabbdf",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe"
+  },
+  "installed_outputs": {
+    "unity/Assets/Game/Resources/HomeActivities/Rebate/ActivityTipGraph.asset": "1c1cd4d0c86048dd30d5aef2181b1e665094c588296eab3c1758245041549ead",
+    "unity/Assets/Game/Resources/HomeActivities/Rebate/ActivityTipGraph.asset.meta": "6bd1a2e37a9ddaf31986a53392ac8ee8ca1a9c65d3bf6b7db694998faffd76f7"
+  },
+  "tested_sources": {
+    "unity/Assets/Game/Runtime/Official/PayRebateUI/PayRebateConfirmTakeDialog.cs": "029a395ac6e9895dde8dc8c613a4a60d7ddaacdcd334481e09062dcafd190858",
+    "unity/Assets/Game/Runtime/Official/PayRebateUI/PayRebateConfirmTakeDialog.cs.meta": "0d705cb0967660efbd3374e46355370b06d6a408791a14a052768ad46f14a5a2",
+    "unity/Assets/Game/Runtime/Official/PayRebateUI/TopUpRebateFormulaDialog.cs": "c1384a8c24771b5d11352627c8a72f658c8acb1aca4fbff5f2ab5827036f0a01",
+    "unity/Assets/Game/Runtime/Official/PayRebateUI/TopUpRebateFormulaDialog.cs.meta": "7bfd1a6ccd782745c86894bd860b22a82c88fad2416b9d25423a833357191b38",
+    "unity/Assets/Game/Runtime/Official/PayRebateUI/Zjcs.Official.PayRebateUI.asmdef": "02c3333d69cf89d3bba53de611d3b684b76b2dacb395b8d59b5a0108a9f39f74",
+    "unity/Assets/Game/Runtime/Official/PayRebateUI/Zjcs.Official.PayRebateUI.asmdef.meta": "ec1a51adf62b39223594f95cc3fd044a456d6bad97e16d3d6c6e2e271d3b2a1a",
+    "unity/Assets/Game/Runtime/Offline/Commerce/OfflineCashRebateRules.cs": "0a1eb514bc20016ebb0c68983c541e6f5d1fe872f98dd6cf3c8df6d16c3e88ce",
+    "unity/Assets/Game/Runtime/Offline/Commerce/Zjcs.Offline.Commerce.asmdef": "c54012e5685e79b4b8af239419aeb714e8007190f5a2e8513a0f5ff60a9394e5",
+    "unity/Assets/Game/Runtime/Presentation/Commerce/CommerceFeatureRuntime.cs": "908e26cd4d74a03a84fbe8ae5fae8dfaf245ebb28c453a30601a527577a71bcd",
+    "unity/Assets/Game/Runtime/Presentation/Commerce/CommercePayRebateConfirmationServices.cs": "713c77bdefb422c9f03865f1a63bc36d00d1dc6a8c125a0057648d6824db5f4b",
+    "unity/Assets/Game/Runtime/Presentation/Commerce/CommercePayRebateTakeServices.cs": "1e639f82e936474b7824f5c4772269f374cc1e82e4fcc7bf91fbdbad472458dc",
+    "unity/Assets/Game/Runtime/Presentation/Commerce/CommercePayRebatePageServices.cs": "50903eb6d4448d6e413ea0538819b8273689b260fea913bd198659d371b5da21",
+    "unity/Assets/Game/Runtime/Presentation/Commerce/CommercePayRebatePageServices.cs.meta": "cfd8af66e7c81781a48c8b5d6ff839a3c0346e95bcf8b69bbf9479d177671f01",
+    "unity/Assets/Game/Runtime/Presentation/Commerce/CommercePayRebateIntroductionServices.cs": "3d1b61e7916623b98a4f9d00ebeba2295d623adf518c876b5a97d74090a5d577",
+    "unity/Assets/Game/Runtime/Presentation/Commerce/CommercePayRebateIntroductionServices.cs.meta": "9fa8e2802c96c105a2debeb28071c97f765925966b97e01d3566257168b88a8c",
+    "unity/Assets/Game/Runtime/Presentation/Commerce/CommercePayRebateConfirmationServices.cs.meta": "9371e3b82868a3feff5350459100e5815f97e9683e4047e24b7aa9434555484b",
+    "unity/Assets/Game/Runtime/Presentation/Commerce/CommercePayRebateTakeServices.cs.meta": "a946654b59bd2ba0df76933c6cfc216041de6cbdd003515864a430c0c2f4eee5",
+    "unity/Assets/Game/Runtime/Presentation/Commerce/Zjcs.Presentation.Commerce.asmdef": "2b56475679ebc8109daad71c6a8496ad9edfed873a9502ced38d535a815546ab",
+    "scripts/fixtures/rebate_entries_native_validation.cs": "220efd13f6e5180a266bac4bc6e22def7aad7536a5f89046650490ebb47c2850",
+    "scripts/prepare_rebate_confirmation_native_validation.py": "41722710173c8dfdb2ae04b6dfbd901e26dade00e138b09ff1c3de47c5e43a3f",
+    "scripts/fixtures/home_currency_windows_native_validation.cs": "e66668ade72804918b589ab0631cefc6575713d943a3eef2ff32e8b629d5880e",
+    "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI.meta": "c74cd2844bea675c36a51dee1b247b930c3166c23233ebfd46252ce6f07e7fe8",
+    "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI/ActivityEntryBaseClicker.cs": "e0019c9929cc0cf3407ba7903ab44c7bf65a4f48fc248a0cfa2e6fedc3f67613",
+    "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI/ActivityEntryBaseClicker.cs.meta": "e3cc05bb87855b93c069cc20fc3dc62331127a5259f832ce181114be8029e715",
+    "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI/ActivityEntryBaseHandler.cs": "fcd852a5c1839074af961a39fad98d93798f187f3c051958ea13e8bf00a030d0",
+    "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI/ActivityEntryBaseHandler.cs.meta": "ce75fbbcc3bfe0d80a247bc887d3936ca952b07f4cb2f473beddd715be8fb28a",
+    "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI/ActivityEntryCommonItem.cs": "974a586be47e5a62021362467439656e39e6293bf8576a78d209094ea4eeff43",
+    "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI/ActivityEntryCommonItem.cs.meta": "e7b144b41775072805e284539bfda31630875f1eb8ed8d9f3b7d67e9a84d0907",
+    "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI/ActivityEntryOverview.cs": "40487be3fa67329b3fe03185a4e87701004f9051989055cfecb321a4ae730eb5",
+    "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI/ActivityEntryOverview.cs.meta": "5fd7900c4c7a3e6ae973140a0cd7f41b7f4af4ece7976b917bc07f9f87675803",
+    "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI/ActivityEntryPanel.cs": "d808d8a754bfdb0194ed63bcfd382aa0e7b53dc3f480637b90c19bddd70f2b8a",
+    "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI/ActivityEntryPanel.cs.meta": "74acd6a929a55a37b7c6aedc4eac2371eee1f06b4018407a9e68a075236e4e2e",
+    "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI/ActivityEntryPayRebateClicker.cs": "19168b3ca73edded9ec91c3f520cb0f5fbb0ae7941dce5ca8619cfebca62c65f",
+    "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI/ActivityEntryPayRebateClicker.cs.meta": "aa26cfdb214322bf7508b7dbe3795ba96556f15d489b65d3edce05bb34dcbb75",
+    "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI/ActivityEntryPayRebateRedDotAgent.cs": "c05ae0921bc4efb6e0977b9c5add64de638858188a685a5bb88458953397894c",
+    "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI/ActivityEntryPayRebateRedDotAgent.cs.meta": "d715db65bc23e4b6fbd2376f9e9e2280bb9bf662bff66754a327065edb5c1c4d",
+    "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI/ActivityEntryTopUpRebateClicker.cs": "f6fdb4b52af7cc9999aa0aa4a1b5e0f69df482e29ff6dfac1d2bfa2c41158805",
+    "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI/ActivityEntryTopUpRebateClicker.cs.meta": "da6c09548e08f877f0eb7e8d1fa34943e50a7cd1e8c7e004be1f54300b1172e6",
+    "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI/ActivityEntryTopUpRebateItem.cs": "83b162cf8740456d8a041ddec996f9da606ea085ce8caba45919ddbf7b769108",
+    "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI/ActivityEntryTopUpRebateItem.cs.meta": "3bc9de03af828f973f81a7681fbce406fed1dbadac942adb12721d0427d3808f",
+    "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI/ActivityEntryWrapper.cs": "7fd35fdb496770e8d6915a877fb88fac2c76f25286236d168dc6c2d747ff14da",
+    "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI/ActivityEntryWrapper.cs.meta": "9b96dba7ebb39d1c83dfdd58489a2327b932403e39e422bc24ff0de90e0c9ac9",
+    "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI/ActivitySingerEntryRedDot.cs": "6497c683878ba0cf5b09ee1363d99772748846ddae5db05bf687363ba00cf704",
+    "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI/ActivitySingerEntryRedDot.cs.meta": "6d093ec026570a6e8ea11c29fded78fabce4fdf835ca821bf6b442d50750ad29",
+    "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI/HomeActivityEntryServices.cs": "ead8376aa82467c8d174b86f44b61ca8f1ccd56137fcb34ba513c386ad1076fc",
+    "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI/HomeActivityEntryServices.cs.meta": "3babe7f7621f2c6daceffccff0f1b0dc451d1c9491be164de71b6ce03f13dfbb",
+    "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI/IActivityEntryItemPool.cs": "58e236de2cc90ec6c1ce34e1bb6f2a0b842243f59b05cc449ed4776269f40d38",
+    "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI/IActivityEntryItemPool.cs.meta": "f1a807ac69e89915f5720b24911fd1c14d0db1208447af18ace9bf29a3d3a98d",
+    "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI/RedDotMutexItem.cs": "c2f96596fcda3a54bdedc72280bbd3b306d42615b565faffd9a6f7f8fb1ba0d1",
+    "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI/RedDotMutexItem.cs.meta": "db8b2ab3361fe92aa947b6d8c3c58c75a99827783ee8344462c67d769cb15d1d",
+    "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI/TipDotActivityEntryBinderSO.cs": "03a1c86af5ba0fc9c08c9704f36bafeb0d10cc2912bb6ec7040523f983419ade",
+    "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI/TipDotActivityEntryBinderSO.cs.meta": "3c3e489b32937f17e4af5d081b9a94c0e12d0cc76b46854d932f175c3faebefc",
+    "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI/TipDotActivityEntryHasTipConditionNode.cs": "91d6503a43f03d3517a09b0a524b59e1d556fbf576710c368acf67afa67d1733",
+    "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI/TipDotActivityEntryHasTipConditionNode.cs.meta": "96f118ac8f06ee5c3d6cc32dd0af4626f2077cddb19edaa7a543a6ac2152d656",
+    "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI/TipDotLinkActivityNode.cs": "590404569267f65354b022945cfdf6c2b71ab34ae314a6feb8ab2e75f5112807",
+    "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI/TipDotLinkActivityNode.cs.meta": "3e07610f17267d7ff298e5fc571de1aba3675ce7e7732fb4f101bdb02e75dd9d",
+    "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI/Zjcs.Official.HomeActivityEntryUI.asmdef": "ea5999c20e889e7c5b9b7b55bf74131511c7234c0625f4ed02f7b7b23080496c",
+    "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI/Zjcs.Official.HomeActivityEntryUI.asmdef.meta": "f21e38c742e7d9ab0c999af50be95d0e98e034473b351ee6c5b1df3b4578d6ad",
+    "unity/Assets/Game/Runtime/Offline/HomeActivityEntryUI.meta": "45fa5c35acf0888183ed5ea8d31597f8a45d61be450de0e69c507cfe18eb3ad6",
+    "unity/Assets/Game/Runtime/Offline/HomeActivityEntryUI/OfflineHomeRebateActivityWindow.cs": "d310127ae5ef8ead2014532e8f8125f53c47afba1ad5bab7929f8855458273b6",
+    "unity/Assets/Game/Runtime/Offline/HomeActivityEntryUI/OfflineHomeRebateActivityWindow.cs.meta": "6e1f752465577c033cc624a1440d5d195db1319936b6f6a3c608af466f393124",
+    "unity/Assets/Game/Runtime/Offline/HomeActivityEntryUI/Zjcs.Offline.HomeActivityEntryUI.asmdef": "77e60672f1e6960a24c4af7e124ad7ad9ba3c4fb43b4b44fa75815cf7eefcc58",
+    "unity/Assets/Game/Runtime/Offline/HomeActivityEntryUI/Zjcs.Offline.HomeActivityEntryUI.asmdef.meta": "94eaf8cd9654232f6a6ac77d8c5b416119b426ddf13dce58c7fb6d7f15bb9b23",
+    "unity/Assets/Game/Runtime/Offline/HomeRebateEntries.meta": "512190a8fea76502fb87be3d3cc68517c27ba18f183099dd7c41fcb2d2648d95",
+    "unity/Assets/Game/Runtime/Offline/HomeRebateEntries/OfflineHomeRebateEntryConfiguration.cs": "72aec8b15d08e3a95172910d0a08aecef30649d92cd6a2e5e0cbe78ea635ebd7",
+    "unity/Assets/Game/Runtime/Offline/HomeRebateEntries/OfflineHomeRebateEntryConfiguration.cs.meta": "80fe263eb9712b8c02b266f3cd33783ea12bf5fe2768c26266ec632733012142",
+    "unity/Assets/Game/Runtime/Offline/HomeRebateEntries/OfflineHomeRebateEntryState.cs": "16f6e1f414afb0ce003754da017daa9fcca9695c0640cf54acb275b3689a92cb",
+    "unity/Assets/Game/Runtime/Offline/HomeRebateEntries/OfflineHomeRebateEntryState.cs.meta": "a92c08487caea951a52ae0ecd4966c91570620d23a9cc09fa291956c1bb450e3",
+    "unity/Assets/Game/Runtime/Offline/HomeRebateEntries/Zjcs.Offline.HomeRebateEntries.asmdef": "d20e54391886eab60e7513538a9be4bd59fd1b004d3d5198e975855b9c6fda36",
+    "unity/Assets/Game/Runtime/Offline/HomeRebateEntries/Zjcs.Offline.HomeRebateEntries.asmdef.meta": "3ddfc5a67f435bbd7795fcd1b33a3b03d6e13dee31b87587915bd33c0ae77f67",
+    "unity/Assets/Game/Runtime/Official/HomeHudInfrastructureUI/ActivityEntryBtn.cs": "4394aeaccc69d36e9ded3f88bc068abf14025feabfc8be440b6651b1d043b119",
+    "unity/Assets/Game/Runtime/Official/HomeHudInfrastructureUI/ActivityEntryBtn.cs.meta": "9bf9e32258e1e96b52ed7613ce41b7c1320d10e2351fd38f187fefce8cdf7d8f",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/IDynamicTipDotNodeManager.cs": "ee5ea48650f9fb4ecdfd15da57ae8f16c8b59c0992a9c118867e24b1b0c139d3",
+    "unity/Assets/Game/Runtime/Offline/Commerce/OfflineCommerceTransaction.cs": "e2cedde8f768e92b421e763f3ac79b9fc151e09bd79da641724385ab4adaa69c",
+    "unity/Assets/Game/Runtime/Presentation/Commerce/CommerceCashRebateAvailability.cs": "4eb8e25d3a3ba81007753dcc745e1a1bb520cb5cdb874b16eb18e461d00e18a2",
+    "unity/Assets/Game/Runtime/Presentation/Commerce/CommerceCashRebateAvailability.cs.meta": "0a5308895ffdd9db5c4950eb4c9dcf4f926dd44ab5ba3b428d48315dbe7ab096",
+    "unity/Assets/Game/Runtime/Official/WorldUI/WorldMultiLanguageText.cs": "64bb36a9f1d97f693309d6dc8733e556b97ec5e6e0ba3b40cc6b8e5091a757d7",
+    "unity/Assets/Game/Runtime/Official/WorldUI/WorldMultiLanguageText.cs.meta": "b3800ddfd9284bb2c13282b37175e83c6b21673564bc1683db546fc6cd6e2d38",
+    "unity/Assets/Game/Runtime/Official/WorldUI/WorldMaintainGlobalScaleUI.cs": "898cfa7af3819f05d02c2da1ff02f8ec1de4c5a136bb7b79841e57a471cc1bf9",
+    "unity/Assets/Game/Runtime/Official/WorldUI/WorldMaintainGlobalScaleUI.cs.meta": "e9e17994e7fa84154f4f7f146b7c7e7e68f77c5cedc4cffca1f03e553ee4d384",
+    "unity/Assets/Game/Runtime/Official/WorldUI/NoDrawingRayCast.cs": "4bd9084774d21b8a2b3bcde63358a0f1d4143c719172cf38c508c23d4b00ce57",
+    "unity/Assets/Game/Runtime/Official/WorldUI/NoDrawingRayCast.cs.meta": "5e7d19cee4ab59b784b51609205c2de4b78365584e30f1b8128de85bf5aab8e4",
+    "unity/Assets/Game/Runtime/Official/WorldUI/WorldButtonSound.cs": "7f036dd701cc8f2ecdf9d45c6a14669b2863bb6a80a47bd1ee9efce04838c58e",
+    "unity/Assets/Game/Runtime/Official/WorldUI/WorldButtonSound.cs.meta": "e0206e2f91719f5c462d3975621de510f269a14d6a3d9eacd00d086326933b9a",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/TipDotNodeLinker.cs": "05a706112eaf4395f1ee18b27ad79f10ce6ced2e71ddcc6b04b14fb9c2295613",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/TipDotNodeLinker.cs.meta": "38ff9a6d37e2d547afc66cdcf53b2943f04fca7b4c7a5b8b195c1730d2e23f05",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/TipDotShowImageController.cs": "504e85b15809b637cda19166832f7ed6066fad162859d0b5e9abfd9ed8fa4449",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/TipDotShowImageController.cs.meta": "490a78d838bd36796989308480aae701257dc01502d97e93b43c57aeccf7300b",
+    "unity/Assets/Game/Runtime/Official/World/NativeText/TMPEffect.cs": "a91bca648f40bde3666d2d3f9bacf31edce18055bee1d35f590f27c510bef9da",
+    "unity/Assets/Game/Runtime/Official/World/NativeText/TMPEffect.cs.meta": "af602f224b9bf014dc051480db5d18c7443115793fea4406cb9781abf643fcd3",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/PreviewTool.cs": "aba32596f27851f37fe944a08a93c05b4a00fb65e337a6f1f2bd730400d41ff9",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/PreviewTool.cs.meta": "41fa69f870dcdf211c7ff135cd9814abda78ffaeabd289616db2f78ff2f92c1f",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/CloseWindowBtn.cs": "ef06dd27c0c6ec942b71203c56bfea346cbc54bb1adca0336f4cf2254d04fdc3",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/CloseWindowBtn.cs.meta": "b291d02ed6755f89d4ceeadd553a6c0e818c222fae0c7982d08e60d72dc4ab05",
+    "unity/Assets/Game/Runtime/Official/WorldUI/WorldPopupWindow.cs": "e7f3edfe21a0f35ccd1717dc707ac835c283ef34b9f37768b82f260a301e7d86",
+    "unity/Assets/Game/Runtime/Official/WorldUI/WorldPopupWindow.cs.meta": "611a232d5d05455ec089274856956e29195c4441c91367a6869400b30266921a",
+    "unity/Assets/Game/Runtime/Official/WorldUI/WorldPopupWindowSound.cs": "131ccdec985966688fef6211645706a5509de1798473feb501d9cc5ceb96a732",
+    "unity/Assets/Game/Runtime/Official/WorldUI/WorldPopupWindowSound.cs.meta": "c00bd836f67a69655f43b2228bd75aef83d47482625c3bac2e5ab501667a9467",
+    "unity/Assets/Game/Runtime/Official/WorldUI/WorldSafeArea.cs": "9fcdccf2a4419e05a58333923708951ea8688a507dec09837f7c227b3224324f",
+    "unity/Assets/Game/Runtime/Official/WorldUI/WorldSafeArea.cs.meta": "9932fda5602ab090b04d88b8ab7881a3f4fdb998a5dbc738888d5c373a18bf8b",
+    "unity/Assets/Game/Runtime/Official/WorldUI/HorizontalLayoutGroupJSZX.cs": "3488e11e99414146709ace8186607876e55e1a5b63b0d64c52365ddbe0a07c78",
+    "unity/Assets/Game/Runtime/Official/WorldUI/HorizontalLayoutGroupJSZX.cs.meta": "8f0da7df905d159a3598fbc63dee8f5ad2bfd60a38fe733a71aa4f05ba53f6ab",
+    "unity/Assets/Game/Runtime/Official/WorldUI/LoopScroll/LoopVerticalScrollRect.cs": "018aabd5d9ae3b903dd6248db707742d38522d946d677230f87c56753f3a85fa",
+    "unity/Assets/Game/Runtime/Official/WorldUI/LoopScroll/LoopVerticalScrollRect.cs.meta": "414507773dc7d18d769163ee0efe43b0c656b159f60ca4884b6b40478ef33649",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/TopBarHandler.cs": "d82aaa0bd524d80ce954bbb317266c70d95f34850b2dc8122db636b9d2efe5c8",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/TopBarHandler.cs.meta": "71792468469e070f16811582475eb2c8bef868b51858f9d2b5438460e295b8b0",
+    "unity/Assets/Game/Runtime/Official/WorldUI/MirrorImage.cs": "34f9be3cf447552b0c60c076fd3c67af1d28b7b6f1ad6bdda235d7e374534645",
+    "unity/Assets/Game/Runtime/Official/WorldUI/MirrorImage.cs.meta": "eccc8ce8187fd103e04470e7e90560e47d93d62b02917a916060d71e11f76cfe",
+    "unity/Assets/Game/Runtime/Official/WorldUI/WorldShowRemainTimeInfo.cs": "a72971902197d6413cdabf468b4dac580e68aa3bc9558244d940a9bc9eb64d11",
+    "unity/Assets/Game/Runtime/Official/WorldUI/WorldShowRemainTimeInfo.cs.meta": "65b7bc1479a40b1a5f4bbb9e1563f54acce0dd4ab87d605093e029a53ac08a53",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/PanelTitle.cs": "7ce12c788c36ef3b5ad7154551118059d692261e8983d1e0cb558dc250615858",
+    "unity/Assets/Game/Runtime/Official/ProfessionUI/PanelTitle.cs.meta": "0d7771023dc52550c4d7b417aacfa849dfb2c633e8f6c4edc917217f6662e62c",
+    "unity/Assets/Game/Runtime/Official/ActivityRankUI/RuleBtn.cs": "790036e26b4c90f6b890b6b149746cf38a8d00e89e41cb493e5944793ac39c4e",
+    "unity/Assets/Game/Runtime/Official/ActivityRankUI/RuleBtn.cs.meta": "9404e9e551b13c0cb3821baef4d333d132828427e4e13ed17f81f8eb84cdcd69",
+    "unity/Assets/Game/Runtime/Official/World/MainlineMiniMapHud/MultiLanguageTMPControler.cs": "33aa57d0b38698b40d053c0240e1ded09be62901665b655fa9a63506ffb5b16f",
+    "unity/Assets/Game/Runtime/Official/World/MainlineMiniMapHud/MultiLanguageTMPControler.cs.meta": "dd1802966e11ed8d894936eb42835e8a609df6af29220574a8bbd7599f1e4fee",
+    "unity/Assets/Game/Resources/HomeActivities/Rebate/ActivityTipGraph.asset": "1c1cd4d0c86048dd30d5aef2181b1e665094c588296eab3c1758245041549ead",
+    "unity/Assets/Game/Resources/HomeActivities/Rebate/ActivityTipGraph.asset.meta": "6bd1a2e37a9ddaf31986a53392ac8ee8ca1a9c65d3bf6b7db694998faffd76f7"
+  },
+  "tools": {
+    "scripts/prepare_home_activity_entry_tip_graph.py": "975667b72a1914fb7c604e82b7266af4a906dd242d93ef4d584d811a88fe8efa",
+    "scripts/prepare_home_activity_entry_tip_nodes.py": "869df1eee1b9c4c3ccf81dd67c136eb966dc71df1252a618b9232edc8b818d49",
+    "scripts/prepare_rebate_entries_native_validation.py": "65ea74878169a55b7755218645bec8cf3b0241bd7ae3819c9483e5966d3da5f5",
+    "scripts/fixtures/rebate_entries_native_validation.cs": "220efd13f6e5180a266bac4bc6e22def7aad7536a5f89046650490ebb47c2850"
+  },
+  "adaptations": [
+    "Preserve all nine original nodes, port order, node IDs, managed-reference fields and numeric priority presets.",
+    "Replace injected activity messages and manager access with the actual selected entry owner events and common native graph manager operations.",
+    "Keep the selected rebate binder lookup empty exactly as the complete original binder specifies for types 7 and 17; no activity graph node is pruned.",
+    "Unsubscribe the original condition delegate before clearing it on release, preventing released graph instances from remaining attached to live agents."
+  ],
+  "shared_api_compatibility": {
+    "api": "unity/Assets/Game/Runtime/Official/ProfessionUI/IDynamicTipDotNodeManager.cs",
+    "previous_sha256": "f11684a885f44af84ab2f0e80297d60f346bc847b8a11df8bc37ba769d468c31",
+    "current_sha256": "ee5ea48650f9fb4ecdfd15da57ae8f16c8b59c0992a9c118867e24b1b0c139d3",
+    "validation": "The existing contract and implementations are unchanged. Two already-implemented native operations are now exposed on the shared interface; full source compilation and the actual original Activity graph/native flow passed 30 checks.",
+    "receipts": {
+      "assets/reference/home-tip-dots-source-manifest.json": {
+        "previous_sha256": "67e48177c85c52382adcbf9082d813ad20e16023e7e6e0fd4403c1a54f413d96",
+        "sha256": "19dc46d56702e97cf970cdbd846e3abf84421ab28eaee886f99d4e895f586c7d"
+      },
+      "assets/reference/partner-tip-player-source-manifest.json": {
+        "previous_sha256": "3634137135e3a0206db372b703ab116810458bde0e630a5aceee4ccd950f0ba2",
+        "sha256": "c34e71c8f3e22d474704a6fd206e504f990b93879345714865e75b1bc610e3e1"
+      },
+      "assets/reference/partner-tip-services-source-manifest.json": {
+        "previous_sha256": "21d19ec6429757cac854395fc655868f2d8e8ff864f789916151ef1970569328",
+        "sha256": "06c7243051f92dbb3a381cdbf9dcd2e1084ca07445a64e272bfbf7e86e86a7ca"
+      },
+      "assets/reference/partner-tipdot-source-manifest.json": {
+        "previous_sha256": "59313b65f9351d362ba2eba14f017d20b358570df1045ffcdb1ea83b85289967",
+        "sha256": "7604e0cd43c1ff9be15a06ca2e77e8b9aa38158561857c32e79a5a44712a855c"
+      },
+      "assets/reference/treasure-detail-native-source-manifest.json": {
+        "previous_sha256": "0990c3357f886930fcf9fb25c365de2be1b8fb2b5815718fe4ace0c83fdf8079",
+        "sha256": "ececa2a20316c583c8876aa5a8ad0ac1e6d4751066899fbeecdc3a59ba9874f9"
+      },
+      "assets/reference/treasure-element-native-source-manifest.json": {
+        "previous_sha256": "4b2825e222b69b8003c3c74f244f65435d2fa2e37ece8dd3eee1a2926ae88809",
+        "sha256": "ac878d633e8f1877fd177a75ad9f0b04854a6cc4a3bb34735be270b13ab823ee"
+      },
+      "assets/reference/treasure-icon-native-source-manifest.json": {
+        "previous_sha256": "bd316b516cd0b65f634cf0295accf95d18cd1f4f2676a9b95892af0c04456fcc",
+        "sha256": "be293f48f2c160a0ba0403fbec34fc9f1db8e2cd51d3e932fa758a0c163edc3e"
+      },
+      "assets/reference/treasure-page-native-source-manifest.json": {
+        "previous_sha256": "e00cd844f51ffdb00a4856858c710632ee3ab3b7d7f0ff3d37db547c685a6bf7",
+        "sha256": "aca028c203dcae86a11712a640bb3cfff1e1d2ea4074b2083162e0e4a0f253fb"
+      },
+      "assets/reference/treasure-panel-native-source-manifest.json": {
+        "previous_sha256": "3fd92c92fbe8d2641c92c58e5d191b976add116aaedfca79a7b18de90022b62c",
+        "sha256": "78f22d3320f8965cc1d7dbe34096094b8eab561a6bb1a4115d1e9a01cc159571"
+      },
+      "assets/reference/treasure-piece-native-source-manifest.json": {
+        "previous_sha256": "0c541ee118f72a10e164378708680f770d2efc61d4fd42e702143d4cc92d3db2",
+        "sha256": "7d174a1c62bb2a0d627f1fbed6804f5ba7889ffb9cdefce1e0d906121062d0b3"
+      },
+      "assets/reference/treasure-promote-native-source-manifest.json": {
+        "previous_sha256": "1a9a94cd2ad28962c08d402059b3c1ba3559c642bc723911de281e1cdd4b75ff",
+        "sha256": "353ce81ee9805712bc4a9b4f1d7d46a94085ffe335dbe7f18e7c7834fa26aa4d"
+      },
+      "assets/reference/treasure-slots-native-source-manifest.json": {
+        "previous_sha256": "f778404add32984029fb84b7f91adab372c3e8e291dcfc017634d3e8218b60f7",
+        "sha256": "54cb970c24d4d30686d2763f6936a32716c3f046b9f5ed98e3a67dd066da8359"
+      },
+      "assets/reference/treasure-suit-native-source-manifest.json": {
+        "previous_sha256": "3f8fb5e0314af13d12760b40deebe68d0ce1ddd3e16e585bb70cd66a7984d102",
+        "sha256": "c4853ef2c3499e13c41160bf6fbaf303dc19fdac703da134fd46fd229a945c86"
+      },
+      "assets/reference/treasure-window-native-source-manifest.json": {
+        "previous_sha256": "e01a25ca8095e2acde5f1fcde079c89672d7e6254809a2714fdbcf0eee6d0089",
+        "sha256": "483988962b523bea671285d52a9cb4f9d6baed05ae105678e70173db06ee389b"
+      },
+      "assets/reference/home-treasure-runtime-assets-source-manifest.json": {
+        "previous_sha256": "dbc4088ebc974c6df20591933a97b8b1fa9278a58ab82f4db10eb169a9923b52",
+        "sha256": "478dbf8a00e5ff12bbecb0044a3cf3dfe733c3aacc2639d1703badff6fae724e"
+      },
+      "assets/reference/home-treasure-windows-source-manifest.json": {
+        "previous_sha256": "974f963cb8b8e252cc44004d0a31fa3c0054b3bc773181da303e5b8f471840f5",
+        "sha256": "cd31e0d24849efd2802d78677ad0abd3b3be37693b27ad5a2a13d9da463b2457"
+      },
+      "assets/reference/property-tooltip-runtime-source-manifest.json": {
+        "previous_sha256": "73149540d460a4f8a302e0b8cd74d2182618bd790b49a1744581d5d65caf599a",
+        "sha256": "d510c8bcf1c6b5b0f7e7a3935a37ab2c5570356e87d2173ec9880f4a2dea1ea1"
+      },
+      "assets/reference/treasure-collection-runtime-source-manifest.json": {
+        "previous_sha256": "b9c5a27c2fbc6e1b56d4ec16e6ecbc3e19ae70a3eb0939d3a2c68c11913cc96c",
+        "sha256": "24c9f43c8e078a1e440f74006c6b16f96fc0fc175a62cbd7a7764241794d66dd"
+      },
+      "assets/reference/treasure-family-runtime-source-manifest.json": {
+        "previous_sha256": "43cb091fb2c813649446d2490b96c626dd670c927bb230ee9836189cc753d093",
+        "sha256": "92f0c92836d7d023251741934060b29cef24382b0c6f8355663881aaf9f8f49b"
+      },
+      "assets/reference/treasure-piece-runtime-source-manifest.json": {
+        "previous_sha256": "e9d10a0cb980e967f4f0ff8540c1d2dfd6230ee1eebab2c60419a82d701c6f09",
+        "sha256": "f95ca61081d49811447e4f5c7d366df5d306492329ca6b0e1a6521db27326909"
+      }
+    }
+  }
+}

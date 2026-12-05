@@ -30,6 +30,7 @@ using Zjcs.Official.ProfessionUI;
 using Zjcs.Official.WorldUI;
 using Zjcs.Official.World.NativeLabelUI.Framework;
 using Zjcs.Presentation.Commerce;
+using NativeTip = Zjcs.Official.PartnersUI;
 
 public static partial class HomeCurrencyWindowsNativeValidation
 {
@@ -57,14 +58,15 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
         public bool HasPlayer { get; set; } = true;
         public bool ManagerAvailable => true;
         public UnityEvent OnPlayerUpdate { get; } = new UnityEvent();
-        public IProfessionTipDotSystem TipDotSystem => this;
+        public NativeTip.TipDotSystem GraphSystem;
+        public IProfessionTipDotSystem TipDotSystem => GraphSystem == null ? this : GraphSystem;
         public bool IsShowTipDot { get; private set; } = true;
         public bool TempLimitShowTip => false;
         public Action OnTipDotShowChanged { get; set; }
         public SafeAction OnTipDotSystemInited { get; set; } = new SafeAction();
         public SafeAction OnTipDotSystemPreClear { get; set; } = new SafeAction();
         public TipDotGraphType? GetGraphType(string name) => throw new InvalidOperationException("The original rebate widgets have no selected graph node: " + name);
-        public void SetVisible(bool value) { IsShowTipDot = value; OnTipDotShowChanged?.Invoke(); }
+        public void SetVisible(bool value) { IsShowTipDot = value; OnTipDotShowChanged?.Invoke(); GraphSystem?.SetShowTipDot(value); }
     }
     static Type EntryHomeType(string name) => Type.GetType("Zjcs.Presentation.Home." + name + ", Zjcs.Presentation.Home", true);
     static void EntrySet(object value, string name, object data) => value.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic).SetValue(value, data);
@@ -149,6 +151,29 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
         var groups = (Zjcs.Official.World.Map13MiniMap.LanguageGroupConfig)languageType.GetMethod("CreateGroups").Invoke(null, null);
         using var owner = new OfflineHomeRebateActivityWindow(windows, state, player, language, groups, text, value => { throw new InvalidOperationException(value); });
         EntryRequire(owner.ActivityEntryDatas.Count == 0, "The actual fresh character has no personally unlocked entry");
+        var tipGraph = Resources.Load<TipDotNodeGraph>("HomeActivities/Rebate/ActivityTipGraph");
+        EntryRequire(tipGraph && tipGraph.nodes.Count == 9 && tipGraph.nodes.All(value => value),
+            "All nine original Activity graph nodes load with their actual native relation objects");
+        var graphHandler = new NativeTip.TipDotGraphHandler(name => name == tipGraph.name ? tipGraph : throw new InvalidOperationException(name));
+        var graphBans = new NativeTip.TipDotBanManager(Array.Empty<NativeTip.ITipDotBanStrategy>());
+        NativeTip.TipDotNodeManager graphManager = null;
+        var originalNodes = new List<TipDotNodeBase>();
+        var graphFactory = new NativeTip.TipDotNodeFactory(graphHandler.GetNodeGraph, node => {
+            node.NodeManager = graphManager; node.TipDotBanManager = graphBans; originalNodes.Add(node);
+            if (node is TipDotActivityEntryHasTipConditionNode condition) condition.Services = owner;
+            if (node is TipDotLinkActivityNode link) link.Services = owner;
+        });
+        var graphDefinitions = new[] { new NativeTip.PartnerTipDotGraphInfo {
+            GraphName = tipGraph.name, GraphType = tipGraph.Type, GraphScope = tipGraph.Scope } };
+        var graphBindings = new NativeTip.PartnerTipDotRuntimeBindings(() => player.HasPlayer, () => graphDefinitions,
+            name => name == tipGraph.name ? (TipDotGraphType?)tipGraph.Type : null,
+            (add, remove) => { add?.Invoke(this); return new EntryPointerLease(remove); },
+            callback => new EntryPointerLease(() => { }));
+        using var actualGraph = graphManager = new NativeTip.TipDotNodeManager(new NativeTip.TipDotNodeDataRepository(), graphFactory, graphHandler, graphBindings);
+        using var actualTipSystem = new NativeTip.TipDotSystem(actualGraph, graphBans, graphBindings);
+        var actualTipController = new NativeTip.TipDotSystemController(actualGraph);
+        player.GraphSystem = actualTipSystem;
+        actualTipSystem.Initialize(); actualTipSystem.OnPlayerUpdate();
         var buttonAssets = OfflineHomeActivityEntryAssets.LoadDefault();
         var buttonTexts = JObject.Parse(buttonAssets.Texts.text)["texts"].ToDictionary(row => (string)row["key"], row => (string)row["text"]);
         using var buttonFactory = new Zjcs.Offline.HomeNativeAssets.HomeNativePrefabFactory(value => {
@@ -158,9 +183,9 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
                 label.Localizer = key => buttonTexts.TryGetValue(key, out string valueText) ? valueText : text(key);
             foreach (var sound in value.GetComponentsInChildren<WorldButtonSound>(true)) sound.Post = Post;
             foreach (var item in value.GetComponentsInChildren<HomePlayerUIBase>(true)) item.PlayerServices = player;
-            // This exercise verifies the original button's category/window port.
-            // Its independent Activity graph is not supplied by the isolated
-            // player IO fixture and remains a separate production dependency.
+            foreach (var linker in value.GetComponentsInChildren<TipDotNodeLinker>(true)) {
+                linker.TipDotSystem = actualTipSystem; linker.Controller = actualTipController;
+            }
         });
         // The original button has a zero-size root: its owning HUD layout gives
         // it the authored LayoutElement size. Supply a layout slot for this
@@ -184,6 +209,10 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
         yield return null;
         EntryRequire(activityButton.activeSelf && owner.ActivityCategories.SequenceEqual(new[] { HomeMenuConfigurationRules.ActivityCategoryType.Common }),
             "The same saved condition notification reveals the original button with one shared category");
+        actualGraph.FlushDirtyConditionNodes();
+        var buttonTip = activityButton.GetComponentsInChildren<TipDotNodeLinker>(true).Single();
+        EntryRequire(originalNodes.Count == 9 && !buttonTip.IsShowTip,
+            "The complete original Activity graph executes and the permanent introduction alone has no reward tip");
         Click(EntryField<Button>(activityButton.GetComponent<ActivityEntryBtn>(), "mEntryBtn"));
         var root = owner.Root; yield return EntryShown(root); yield return new WaitForSeconds(.4f);
         ActivityEntryCommonItem[] Rows() => root.GetComponentsInChildren<ActivityEntryCommonItem>(false);
@@ -204,7 +233,9 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
             "Returning from the original introduction preserves the real save and list");
         var product = commerce.Catalog.Data.vouchers.OrderByDescending(value => commerce.Catalog.MoneyCost(value.moneyCostId).currencyCost).First();
         EntryRequire(commerce.Purchase(commerce.Quote("voucher", product.id, 0), CommercePaymentMethod.CashConfirmation).Code == CommerceTransactionCode.Applied,
-            "Commit a real cash order while the native activity list remains open"); owner.Tick(); yield return new WaitForSeconds(.5f);
+            "Commit a real cash order while the native activity list remains open"); owner.Tick(); actualGraph.FlushDirtyConditionNodes(); yield return new WaitForSeconds(.5f);
+        EntryRequire(buttonTip.IsShowTip && buttonTip.StateInfo.TipLevel == ETipDotLevelType.VeryUnImportant,
+            "The real pending difference follows the original type-2 agent branch and its exact HUD priority: " + buttonTip.StateInfo.TipLevel);
         EntryRequire(Rows().Length == 2 && Rows().Select(value => value.ActivityEntryData.Type).SequenceEqual(new[] { ActivityEntryType.TopUpRebate, ActivityEntryType.PayRebate }),
             "The original native overview refills both actual ordered entries after a saved pending difference");
         var takeRow = Rows().Single(value => value.ActivityEntryData.Type == ActivityEntryType.PayRebate);
@@ -213,6 +244,8 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
             "The original three-dot mutex shows only the real take agent's red-dot object");
         player.SetVisible(false); yield return null;
         EntryRequire(dots.All(value => !value.myRedDotObj.activeSelf), "Native red dots obey the selected HUD's global visibility setting");
+        EntryRequire(!EntryField<GameObject>(buttonTip, "mTipDotContent").activeSelf,
+            "The actual graph system global setting also hides the native HUD tip content");
         player.SetVisible(true); yield return null; yield return null;
         Capture("rebate-entries-pending-native.png");
         Click(EntryField<Button>(takeRow, "mEntryBtn")); yield return EntryShown(opened);
@@ -230,9 +263,10 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
         yield return new WaitUntil(() => canvas.GetComponentsInChildren<AwardPanel>(true).Length == 1);
         var award = canvas.GetComponentsInChildren<AwardPanel>(true).Single(); yield return EntryShown(award.gameObject);
         yield return new WaitUntil(() => EntryField<AwardContent>(award, "mAwardContent").ShowItemState == AwardContent.ShowItemStateType.ShowFinished);
-        owner.Tick(); yield return new WaitForSeconds(4f);
+        owner.Tick(); actualGraph.FlushDirtyConditionNodes(); yield return new WaitForSeconds(4f);
         EntryRequire(!availability.HasPending && owner.ActivityEntryDatas.Count == 1 && Rows().Length == 1,
             "The successful native take claim removes only its pending entry while the permanent introduction remains");
+        EntryRequire(!buttonTip.IsShowTip, "The committed claim clears the original HUD aggregate tip without hiding the permanent activity button");
         Capture("rebate-entries-claim-award-native.png");
         // Use the original full-screen award close button and preserve its order.
         active = award.gameObject; popup = award.GetComponent<WorldPopupWindow>();
@@ -241,15 +275,31 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
         yield return new WaitUntil(() => !awardRoot && !opened);
         EntryRequire(windows.WindowCount == 1 && root, "Closing the actual committed award returns through its take owner to the same list");
         EntryRequire(commerce.Purchase(commerce.Quote("voucher", product.id, 0), CommercePaymentMethod.CashConfirmation).Code == CommerceTransactionCode.Applied,
-            "Commit a later real cash difference"); owner.Tick(); yield return new WaitForSeconds(.5f);
+            "Commit a later real cash difference"); owner.Tick(); actualGraph.FlushDirtyConditionNodes(); yield return new WaitForSeconds(.5f);
+        EntryRequire(buttonTip.IsShowTip, "Later saved cash restores the same live original HUD aggregate tip");
         EntryRequire(Rows().Length == 2 && Rows().Single(value => value.ActivityEntryData.Type == ActivityEntryType.PayRebate) == takeRow,
             "The original per-entry pool reuses the same take widget when later cash restores it");
         Capture("rebate-entries-restored-native.png");
+        Click(root.GetComponentsInChildren<CloseWindowBtn>(true).Single().myButton);
+        yield return new WaitUntil(() => !owner.Root); yield return null;
+        EntryRequire(buttonTip.IsShowTip && activityButton.activeInHierarchy && availability.HasPending,
+            "Closing the actual list returns to its still-pending original HUD activity button");
+        Capture("rebate-hud-activity-pending-native.png");
+        var graphAgent = owner.ActivityEntryDatas.Single(value => value.Type == ActivityEntryType.PayRebate)
+            .ActivityEntryRedDotAgents[Zjcs.Official.BagTipDots.RedDotType.RedDot];
+        int AgentListeners() => EntryField<Action>(graphAgent, "OnShowUpdate")?.GetInvocationList().Length ?? 0;
+        int beforeClear = AgentListeners();
+        player.HasPlayer = false; actualTipSystem.OnPlayerUpdate();
+        EntryRequire(beforeClear == 1 && AgentListeners() == 0,
+            "Original graph release removes its subscribed agent delegate before clearing that delegate identity");
+        player.HasPlayer = true; actualTipSystem.OnPlayerUpdate(); actualGraph.FlushDirtyConditionNodes(); yield return null;
+        EntryRequire(AgentListeners() == 1 && buttonTip.IsShowTip,
+            "The actual graph rebuild reconnects the retained native HUD selector and exactly one current agent subscription");
         owner.Dispose(); yield return new WaitUntil(() => owner.Released); yield return null;
         EntryRequire(!activityButton.activeSelf && !owner.ActivityCategories.Any(),
             "Disposing the shared entry owner immediately clears the original HUD button category");
         UnityEngine.Object.Destroy(buttonSlot); yield return null;
-        EntryRequire(windows.WindowCount == 0 && player.OnTipDotShowChanged == null,
+        EntryRequire(windows.WindowCount == 0 && actualTipSystem.OnTipDotShowChanged == null,
             "Closing the native list destroys its borrowed/pooled widgets and releases all original dot subscriptions");
         ((IDisposable)intro).Dispose(); if (takeOwner != null) ((IDisposable)takeOwner).Dispose();
         yield return new WaitUntil(() => (bool)introType.GetProperty("Released").GetValue(intro)
