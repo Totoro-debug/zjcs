@@ -12,6 +12,8 @@
 
 家园修复窗口与挂机窗口的既有文案按[当前窗口配置来源](../../../assets/reference/current-home-repair-ui-configuration-source-manifest.json)及[当前挂机窗口来源](../../../assets/reference/current-home-hangup-ui-configuration-source-manifest.json)同步，目录读取器使用固定来源版本检查，保留原键、顺序、规则提示结构和已用家具范围；未使用窗口资源不随本批扩展。
 
+快速挂机进度窗口的既有气泡骨骼按[当前界面骨骼来源](../../../assets/reference/current-existing-ui-skeleton-packets-source-manifest.json)维护完整骨骼、动画、图集区域及缩放；内容与格式相同时保留原载荷、GUID 和读取兼容标签，实际官方来源单独记录。
+
 奖励队列的既有经验物品、文案和颜色配置按[当前奖励队列来源](../../../assets/reference/current-home-award-queue-data-source-manifest.json)维护；采用新版完整颜色字段，继续复用原生奖励合并、额外收益着色和队列生命周期。
 
 产出加成的已有配置行及挂机增量、容量类型映射按[当前加成配置来源](../../../assets/reference/current-home-output-addition-rules-source-manifest.json)维护，保留原有字段、条目顺序及数据格式，不随配置同步扩展未使用条目。
