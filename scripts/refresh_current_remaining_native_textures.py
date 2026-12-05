@@ -16,6 +16,7 @@ from replace_current_native_images import serialization_format
 from replace_current_texture_assets import retain_editor_defaults, retain_version_layout
 
 RECEIPT = 'assets/reference/current-remaining-native-textures-source-manifest.json'
+EMPTY_FONT_ATLAS = 'unity/Assets/Official/ProfessionUI/Native/TextMesh Pro/Assets/Fonts & Materials/MPLUSRounded1c-Medium Atlas.asset'
 ATLAS = re.compile(r'^sactx-(\d+)-(\d+)x(\d+)-(ASTC \d+x\d+)-(.+)_Atlas-[0-9a-f]{8}$')
 
 
@@ -52,7 +53,7 @@ def native_records(value, location=''):
 
 
 def pixel_buffer(raw):
-    match = re.search(rb'(?m)^  _typelessdata: ([a-fA-F0-9]+)\r?$', raw)
+    match = re.search(rb'(?m)^  _typelessdata: [\'\"]?([a-fA-F0-9]*)[\'\"]?\r?$', raw)
     assert match, 'Require one complete inline native pixel buffer'
     return bytes.fromhex(match[1].decode())
 
@@ -66,7 +67,12 @@ def mip_layout(raw):
 
 
 def check_mips(texture, row, payload):
-    encoded = texture.get_image_data()
+    if texture.m_CompleteImageSize == 0:
+        assert texture.m_Width == texture.m_Height == 0 and texture.image_data == b''
+        assert texture.m_StreamData.size == 0 and not texture.m_StreamData.path
+        encoded = b''
+    else:
+        encoded = texture.get_image_data()
     assert len(encoded) == texture.m_CompleteImageSize * texture.m_ImageCount
     pixels = pixel_buffer(payload)
     assert len(pixels) == row['pixel_bytes'] and sha(pixels) == row['pixels_sha256']
@@ -182,7 +188,7 @@ def stage(work, selection_path, receipt=RECEIPT):
             assert len(roots) == 1 and roots[0][0] == b'28'
             name_match = re.search(rb'(?m)^  m_Name: (.*?)\r?$', before)
             name = str(yaml.safe_load(name_match[1].decode()))
-            if re.search(r'SDF|FZY|MPLUS|GenJyuu|Font', name, re.I):
+            if path != EMPTY_FONT_ATLAS and re.search(r'SDF|FZY|MPLUS|GenJyuu|Font', name, re.I):
                 pending.append(dict(path=path, reason='Derived font atlas belongs to its existing font closure'))
                 continue
             guid = re.search(rb'(?m)^guid: ([a-f0-9]{32})', meta)[1].decode()
@@ -198,6 +204,7 @@ def stage(work, selection_path, receipt=RECEIPT):
                 aliases.add(Path(duplicate['path']).name)
                 alias_evidence.append('/textures/' + str(index))
             candidates = []
+            font_owner = None
             for old in target['historical']:
                 receipt_path = old['receipt']
                 if receipt_path in dirty:
@@ -210,6 +217,34 @@ def stage(work, selection_path, receipt=RECEIPT):
                     and r[1] in {sha(before), sha(before.replace(b'\r\n', b'\n'))}]
                 if not installed:
                     continue
+                if path == EMPTY_FONT_ATLAS:
+                    from current_component_schemas import CurrentSchemas
+                    from UnityPy.classes.PPtr import PPtr
+                    from refresh_current_weapon_meshes import documents as unity_documents
+                    for helper in ('scripts/current_component_schemas.py', 'scripts/refresh_current_weapon_meshes.py', 'scripts/official_apk.py'):
+                        read(helper)
+                    font_path = str(Path(path).with_name('MPLUSRounded1c-Medium SDF.asset')).replace('\\', '/')
+                    font_fields = unity_documents(read(font_path))[11400000]['MonoBehaviour']
+                    font_meta = read(font_path + '.meta')
+                    local_atlas, = font_fields['m_AtlasTextures']
+                    assert local_atlas['guid'] == guid and int(local_atlas['fileID']) == int(roots[0][1])
+                    native_font = apk.asset('textmesh_pro_assets_fonts_&_materials', '/MPLUSRounded1c-Medium SDF.asset')
+                    fields = CurrentSchemas().read(native_font)
+                    assert fields['m_Name'] == font_fields['m_Name']
+                    native_pointer, = fields['m_AtlasTextures']
+                    native_atlas = PPtr(**native_pointer, assetsfile=native_font.assets_file).deref()
+                    texture = native_atlas.read(check_read=True)
+                    assert texture.m_Name == name and texture.m_Width == texture.m_Height == 0
+                    assert texture.m_TextureFormat == 1 and texture.m_IsReadable and texture.image_data == b''
+                    assert texture.m_StreamData.size == 0 and not texture.m_StreamData.path
+                    assert not pixel_buffer(before)
+                    font_owner = dict(path=font_path, sha256=sha(read(font_path)), meta_sha256=sha(font_meta),
+                        source=apk.provenance(native_font), object_sha256=sha(native_font.get_raw_data()),
+                        atlas_pointer=native_pointer, installed_atlas_pointer=local_atlas,
+                        operation='Bind the existing empty dynamic atlas through its current native font owner and installed font GUID; no historical object identity is inferred.')
+                    candidates.append(dict(record=dict(source=apk.provenance(native_atlas)), sha256=None,
+                        pointer=None, receipt=receipt_path, installed_output_pointers=[r[3] for r in installed]))
+                    break
                 matches = [r for r in native if r['record'].get('guid') == guid]
                 matches = matches or [r for r in native if any(Path(p).name in aliases for p in r['paths'])]
                 # Some early atlas receipts identify the decoded full pixel
@@ -274,6 +309,7 @@ def stage(work, selection_path, receipt=RECEIPT):
                     historical_object_sha256=candidate['sha256'], native_name=native_name, installed_loading_alias=name,
                     previous_pixels_sha256=previous_pixels_sha256,
                     historical_shared_texture_pointers=alias_evidence,
+                    font_owner=font_owner,
                     encoded_sha256=verified[key], pixels_sha256=current['pixels_sha256'], mips=current['mips'],
                     cached_output=dict(path=cache_name, sha256=output['sha256']), format_change=False,
                     local_file_id=int(roots[0][1]), native_format=current['native_format'], mip_layout=mip_layout(payload)))

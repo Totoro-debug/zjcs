@@ -80,7 +80,6 @@
     "assets/reference/official-map/map12-team-panel-prefabs-source-manifest.json": "73cef3092b1d8b1c028349ee87a9e389f3eebc8ee6ef0ede6d8407e546cdd65f",
     "assets/reference/profession-ui/detail-resources-source-manifest.json": "9b3dc3f3b16c9aee9a69c7c4aa3369488d494c30d0fb2ba35f7509f56cfcc837",
     "assets/reference/profession-ui/skill-resources-source-manifest.json": "f89f4857e1f58b28d48206f4b5a55f824de47f6100288e3dedcc7556ec49f18c",
-    "unity/Assets/Official/ProfessionUI/Native/TextMesh Pro/Assets/Fonts & Materials/MPLUSRounded1c-Medium Atlas.asset": "af10bde87bc66a1777ceca7d997e15ec25b3b2b9822eb5947fe1c48ac7221e2e",
     "unity/Assets/Official/ProfessionUI/Native/TextMesh Pro/Assets/Fonts & Materials/MPLUSRounded1c-Medium Atlas.asset.meta": "6552cf4b4c8112787ae75569887dfefb465a407bde49300850979db8399e98d1",
     "unity/Assets/Official/World/Map/12/NativeRegionLabels/Texture2D/sactx-0-1024x2048-ASTC 6x6-World_Atlas-68ad306f.texture.asset.meta": "31e2eca7b3b9214fb4916f86549f98bda0f02a845467b4fd8875b11f33f03f36",
     "assets/reference/official-map/map12-native-region-labels-binding-source-manifest.json": "a30e645d3ee28e788fee6d5bfef121dcb2a41c7c03a9e6792cceb9ff6f9f2676",
@@ -121,7 +120,8 @@
     "scripts/refresh_current_home_tip_source_objects.py": "705f65e38886062061cc575407ed5f25173d27a33ef831fa4daaaddb3184b698",
     "assets/reference/current-unused-home-atlas-retirement-source-manifest.json": "2b5b621247216107b69cc75d9d09bddb74f67571166dce7eeb250385dbd5d103",
     "scripts/retire_current_unused_atlas_textures.py": "d03f7fcd36684baf67cb18c260643ea13a8da66daf11e8ef5805a168c0388667",
-    "assets/reference/current-native-texture-projections-source-manifest.json": "e394b48d612ae8bafe25b1d62e9a3dbdc3649144fe3035937f7709cfc1dfe857"
+    "assets/reference/current-native-texture-projections-source-manifest.json": "e394b48d612ae8bafe25b1d62e9a3dbdc3649144fe3035937f7709cfc1dfe857",
+    "assets/reference/current-empty-font-atlas-source-manifest.json": "ab873d7615ed0c2ccfa7066b5a67aef630a79e4be9c03642470e92d196e3d20b"
   },
   "selection_sha256": "a3ce3b59157134ae3875dd489ec9d965734aabfa44e083848b57e001aa5e973e",
   "outputs": [
@@ -1597,10 +1597,6 @@
     {
       "path": "unity/Assets/Official/Combat/ThemeUI/Resources/Combat/Theme/LuoTianYi/Converted/ef8030cc68347acf.asset",
       "reason": "('defaultpackage_assets_image_ui_luotianyi.bundle', '-2877936916775738416')"
-    },
-    {
-      "path": "unity/Assets/Official/ProfessionUI/Native/TextMesh Pro/Assets/Fonts & Materials/MPLUSRounded1c-Medium Atlas.asset",
-      "reason": "Derived font atlas belongs to its existing font closure"
     }
   ],
   "generator": {
@@ -1655,10 +1651,11 @@
     "unity/Assets/Official/World/Map/13/NativePipeline/Textures/16-FalloffLookupTexture.texture.asset": "ab094cdd0bb44f5c9d423cacad34801357e00dc200425161d2b46c653fe74c54",
     "unity/Assets/Official/World/Map/13/NativePipeline/Textures/20-LDR_LLL1_0.texture.asset": "7872d86882803e0d89d66ab8259ee9846c0aab7c86297a09528e14232fb8ecab",
     "unity/Assets/Official/World/Map/13/NativePipeline/Textures/33-AreaTex.texture.asset": "ad05b1cdff26d9dab4d1f94a2dfb6e8dbd26b0a20f8492226731c7ebcee56047",
-    "unity/Assets/Official/World/Map/13/NativePipeline/Textures/40-LDR_LLL1_0.texture.asset": "fe49a466a804d638192b467690ca7fff6d76b44f3239013f9fd8eebaad9510c5"
+    "unity/Assets/Official/World/Map/13/NativePipeline/Textures/40-LDR_LLL1_0.texture.asset": "fe49a466a804d638192b467690ca7fff6d76b44f3239013f9fd8eebaad9510c5",
+    "unity/Assets/Official/ProfessionUI/Native/TextMesh Pro/Assets/Fonts & Materials/MPLUSRounded1c-Medium Atlas.asset": "af10bde87bc66a1777ceca7d997e15ec25b3b2b9822eb5947fe1c48ac7221e2e"
   },
   "additional_texture_source": {
-    "path": "assets/reference/current-native-texture-projections-source-manifest.json",
-    "sha256": "e394b48d612ae8bafe25b1d62e9a3dbdc3649144fe3035937f7709cfc1dfe857"
+    "path": "assets/reference/current-empty-font-atlas-source-manifest.json",
+    "sha256": "ab873d7615ed0c2ccfa7066b5a67aef630a79e4be9c03642470e92d196e3d20b"
   }
 }
