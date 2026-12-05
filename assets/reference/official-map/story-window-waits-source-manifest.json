@@ -1,0 +1,72 @@
+{
+  "manifest": "911_156995",
+  "verified_code_inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/StoryUtils.cs": "5e1c8678cb3b6cc4103dd0809e66e66a5c489e1e5e8903f2e14d3300a7ea62eb",
+    ".tools/source-packages/current/official-code/client-source/WaitAllNoTipWindowClosedNode.cs": "01fe3d81c05d72423e5b1434c3e46dd3a3318fa0c786e450a4d0cadf2ddbbc0f",
+    ".tools/source-packages/current/official-code/client-source/AllNoTipWinClosedConditionNode.cs": "406b2bac1dfdf45e66b955bc87037f39e0231c82e9820fbdd40b3a1fbc57aa7a",
+    ".tools/source-packages/current/official-code/client-source/ConditionNode.cs": "27d73653cf390e6196a8c7184ca7a2900fb383b75fca9dbadea19a78ad6971aa",
+    ".tools/source-packages/current/official-code/client-source/ClientRunNode.cs": "49b715f4d8ab78f7c43a7ecde0506966401f18d2f98149dd312bd3dcf211be35",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/WindowManager.cs": "64894653a1ca9b663d60fd88e33eeccf38665a98eda23a3aabe6849c0e330785",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/Framework.UI/WindowContainer.cs": "634a97487990ed27844d6b6f61287938f642c35a17106f2e433f9b123c4eb5a1",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/WindowType.cs": "e363bed1da7617df4f500e1c3d54171e91fe76702e61eac5698b257e4ed30eb5",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/official-code/managed/decoded/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09"
+  },
+  "inputs": [
+    {
+      "path": ".tools/source-packages/current/official-code/client-source/StoryUtils.cs",
+      "sha256": "5e1c8678cb3b6cc4103dd0809e66e66a5c489e1e5e8903f2e14d3300a7ea62eb"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/client-source/WaitAllNoTipWindowClosedNode.cs",
+      "sha256": "01fe3d81c05d72423e5b1434c3e46dd3a3318fa0c786e450a4d0cadf2ddbbc0f"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/client-source/AllNoTipWinClosedConditionNode.cs",
+      "sha256": "406b2bac1dfdf45e66b955bc87037f39e0231c82e9820fbdd40b3a1fbc57aa7a"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/client-source/ConditionNode.cs",
+      "sha256": "27d73653cf390e6196a8c7184ca7a2900fb383b75fca9dbadea19a78ad6971aa"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/client-source/ClientRunNode.cs",
+      "sha256": "49b715f4d8ab78f7c43a7ecde0506966401f18d2f98149dd312bd3dcf211be35"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/framework-firstpass-source/WindowManager.cs",
+      "sha256": "64894653a1ca9b663d60fd88e33eeccf38665a98eda23a3aabe6849c0e330785"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/framework-firstpass-source/Framework.UI/WindowContainer.cs",
+      "sha256": "634a97487990ed27844d6b6f61287938f642c35a17106f2e433f9b123c4eb5a1"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/framework-firstpass-source/WindowType.cs",
+      "sha256": "e363bed1da7617df4f500e1c3d54171e91fe76702e61eac5698b257e4ed30eb5"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/StoryUI/StoryWindowWait.cs",
+      "sha256": "d7253f4c823e3568b96f56c7f8946541b64e34a5cac5f194729cfe13b92d16ae"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/StoryUI/StoryWindowWait.cs.meta",
+      "sha256": "ea4559cc3a2247464f956f52d3f8e634d741403929cbb7717ea115a1a3c623f4"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/StoryUI/Zjcs.Offline.StoryUI.asmdef",
+      "sha256": "23dcb7b267796cb9ee4e736dacffac29206ba39bd72a789371b2e68e6a544ebc"
+    }
+  ],
+  "tools": [
+    {
+      "path": "scripts/record_story_window_waits.py",
+      "sha256": "0eba85a34ac4389e7de2f5fb8284809cc4e89543f21c689f7f8b0130d448f84d"
+    }
+  ],
+  "operation": "Translate the consumed StoryUtils predicate, full WaitAllNoTipWindowClosedNode async control flow and complete AllNoTipWinClosedConditionNode event lifecycle. Preserve original UniTask.Yield timing, immediate no-reset branch, change-only mask writes, cancellation finally, synchronous condition notifications and explicit OnEnd removal. WindowType.Panel=1, Dialog=2, Tip=3. The host must supply real WindowManager operation state and WindowContainer membership; migration of this adapter does not complete that host integration."
+}
