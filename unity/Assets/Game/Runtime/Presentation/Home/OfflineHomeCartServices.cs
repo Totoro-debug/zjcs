@@ -759,35 +759,7 @@ namespace Zjcs.Presentation.Home
         }
 
         public void MergeAwardData(List<AwardData> awardList)
-        {
-            if (awardList == null || awardList.Count <= 1)
-            {
-                awardList?.Sort();
-                return;
-            }
-
-            var merged = new List<AwardData>(awardList.Count);
-            foreach (AwardData entry in awardList)
-            {
-                if (entry == null || entry.Amount <= 0) continue;
-                bool combined = false;
-                if (entry.IsCanMerge())
-                {
-                    for (int i = 0; i < merged.Count; i++)
-                    {
-                        if (merged[i].TryMerge(entry))
-                        {
-                            combined = true;
-                            break;
-                        }
-                    }
-                }
-                if (!combined) merged.Add(entry);
-            }
-            merged.Sort();
-            awardList.Clear();
-            awardList.AddRange(merged);
-        }
+            => HomeAwardFormula.MergeItemAndSort(awardList);
 
         public void PublishCollected()
         {

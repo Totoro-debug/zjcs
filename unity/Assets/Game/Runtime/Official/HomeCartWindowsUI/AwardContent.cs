@@ -1,35 +1,29 @@
-// Selected 903_156948 client controllers; explicit player/configuration/presentation ports.
+// Fixed official source 911_156995; shared original award presentation.
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
-using Cysharp.Threading.Tasks;
-using Zjcs.Official.HomeUI;
-using Zjcs.Official.HomeFurniture;
-using Zjcs.Official.HomeTipDots;
-using Zjcs.Official.HomeHangUpWindowsUI;
-using Zjcs.Official.HomeAwardUI;
-using Zjcs.Official.HomeSceneUiControls;
-using Zjcs.Official.ProfessionUI;
-using Zjcs.Official.BattleResultUI;
 using Zjcs.Official.WorldUI;
-using Zjcs.Official.World.NativeLabelUI;
 using Zjcs.Official.World.NativeLabelUI.Framework;
-using Zjcs.Official.World.Map13MiniMap;
-using Object = UnityEngine.Object;
-using MultiLanguageText = Zjcs.Official.WorldUI.WorldMultiLanguageText;
-using HangUpInfo = Zjcs.Official.HomeCartWindowsUI.HomeCartHangUpInfo;
-using Player = Zjcs.Official.HomeCartWindowsUI.IHomeCartWindowPlayer;
-using ItemAwardIcon = Zjcs.Official.HomeAwardUI.HomeAwardIcon;
-using ItemInfo = Zjcs.Official.HomeAwardUI.ItemInfo;
-using ItemType = Zjcs.Official.HomeAwardUI.ItemType;
-using AwardData = Zjcs.Official.HomeAwardUI.AwardData;
+using Zjcs.Official.HomeAwardUI;
+using Zjcs.Official.HomeFurniture;
+using Zjcs.Official.ProfessionUI;
+using Object=UnityEngine.Object;
+using MultiLanguageText=Zjcs.Official.WorldUI.WorldMultiLanguageText;
+using ItemAwardIcon=Zjcs.Official.HomeAwardUI.HomeAwardIcon;
+using ItemInfo=Zjcs.Official.HomeAwardUI.ItemInfo;
+using ItemType=Zjcs.Official.HomeAwardUI.ItemType;
 namespace Zjcs.Official.HomeCartWindowsUI
 {
 public class AwardContent : MonoBehaviour, LoopScrollDataSource
 {
-    public IHomeCartWindowServices Services { protected get; set; }
+    public IHomeAwardPanelServices AwardServices { protected get; set; }
+    // Existing cart hosts retain their original binding API.
+    public IHomeCartWindowServices Services {
+        set => AwardServices=value==null?null:new HomeCartAwardPanelServices(value);
+    }
 	public enum ShowItemStateType
 	{
 		WaitingShow,
@@ -56,7 +50,6 @@ public class AwardContent : MonoBehaviour, LoopScrollDataSource
 	private List<AwardData> mAwardList = new List<AwardData>();
 
 	private Action<ItemAwardIcon, AwardData> mInitItemIcon;
-
 
 	private Queue<AwardPanelItemBase> mItemsWaitingShowQueue;
 
@@ -95,12 +88,12 @@ public class AwardContent : MonoBehaviour, LoopScrollDataSource
 		mAwardList.AddRange(awardList);
 		if (needMergeItem)
 		{
-			Services.MergeAwardData(mAwardList);
+			AwardServices.MergeAwardData(mAwardList);
 		}
 		for (int num = mAwardList.Count - 1; num >= 0; num--)
 		{
 			AwardData awardData = mAwardList[num];
-			if (Services.IsIgnoreShowAward((awardData.AgiotageId > 0) ? awardData.AgiotageId : awardData.AwardId))
+			if (AwardServices.IsIgnoreShowAward((awardData.AgiotageId > 0) ? awardData.AgiotageId : awardData.AwardId))
 			{
 				mAwardList.RemoveAt(num);
 			}
@@ -127,7 +120,7 @@ public class AwardContent : MonoBehaviour, LoopScrollDataSource
 		}
 		yield return (object)new WaitForSeconds(mShowItemIconTime);
 		WaitForSeconds intervalSecond = new WaitForSeconds(mPlayIntervalSeconds);
-		if (Services.Player != null)
+		if (AwardServices.HasPlayer)
 		{
 			Refresh();
 			yield return null;

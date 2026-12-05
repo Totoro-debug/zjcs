@@ -1,0 +1,39 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "original_code": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/AwardPanel.cs": "e9bfc8efc7a1540bec0d9324d370dbe928161866f2f3ca43273eb4d403c01ce3",
+    ".tools/source-packages/current/official-code/client-source/AwardContent.cs": "4bd23e66b59ab601a82f6abed395cafe6fad7de53417300abe6724119fb5abd3",
+    ".tools/source-packages/current/official-code/client-source/AwardPanelItemBase.cs": "660f1501c06910011e607d6455ae5ded2c7da3b113f9be3d4675649cab6b6fa1",
+    ".tools/source-packages/current/official-code/client-source/AwardPanelItem.cs": "d8954c37c789e1f7eeaf4653aae2384a20c33311c4659c20607596d2b0b56761",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/official-code/common-source/Common/FormulaHandler.cs": "0560c1005b5aa38b841927e6da6e1e5e445b87d3778d2fd6fa53790b609148b7",
+    ".tools/source-packages/current/official-code/common-source/Common/AwardData.cs": "edff466e9ae8c49e52984d40a9f7c88199d80e95decadaf0575bc62292202993",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d"
+  },
+  "generator": {
+    "path": "scripts/prepare_home_award_panel_runtime.py",
+    "sha256": "d61758495af4db833b738e5ad0066b5e86f8ea9c2c81a86e00babf274620e8d4"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/HomeCartWindowsUI/AwardPanel.cs": "c15fc3539f84d1efe956f5dc09ddc87e4dbdd87359682ff35e0d940fb067f3e5",
+    "unity/Assets/Game/Runtime/Official/HomeCartWindowsUI/AwardPanel.cs.meta": "1b2f31a76c5ead4314dd112879f9b37a0492e8820c167229880bfe7112d401c7",
+    "unity/Assets/Game/Runtime/Official/HomeCartWindowsUI/AwardContent.cs": "a21b7bd4d2805b3ebf326f63e13eb7ae5fca598ff86c85f781c3191053663efa",
+    "unity/Assets/Game/Runtime/Official/HomeCartWindowsUI/AwardContent.cs.meta": "c55954c7799edf2c27b2df83fa1e0cbfe87dea0098a53071e8b7184ba66e510d",
+    "unity/Assets/Game/Runtime/Official/HomeCartWindowsUI/AwardPanelItemBase.cs": "a39dc311d3a7db8b798013a63437da05c5daa27c14b5a9dabac4125501c986a1",
+    "unity/Assets/Game/Runtime/Official/HomeCartWindowsUI/AwardPanelItemBase.cs.meta": "61e49000f7f52e883c4252b42b170b5f16a0d138eda778c3b5decbc1a350cf41",
+    "unity/Assets/Game/Runtime/Official/HomeCartWindowsUI/AwardPanelItem.cs": "1637fc6f3ee25b90cf0ae662d837e3579648a13d51fc388199665eaac657dd82",
+    "unity/Assets/Game/Runtime/Official/HomeCartWindowsUI/AwardPanelItem.cs.meta": "0806cc3c3af203be1a0a0a0952959bb544e92d57845a9e1cb8fc063b0922d91c",
+    "unity/Assets/Game/Runtime/Official/HomeCartWindowsUI/HomeAwardPanelServices.cs": "091cb95251f5172295cf201b2b32e1777d3345bbe45a906e1d7449179be33817",
+    "unity/Assets/Game/Runtime/Official/HomeCartWindowsUI/HomeAwardPanelServices.cs.meta": "3ff29bc13c7a4cd5c884585ec82521f9f44298dacbd76e7622bac698b99212ed",
+    "unity/Assets/Game/Runtime/Official/HomeCartWindowsUI/HomeCartAwardPanelServices.cs": "3b9decc23297c2de9ad57bd0fcc66134842ce6af62fefe6fbc9ad9b16c208035",
+    "unity/Assets/Game/Runtime/Official/HomeCartWindowsUI/HomeCartAwardPanelServices.cs.meta": "d089195126363b18442f703dd50c1e51aebef51cc03065c9884869cc87a3d046"
+  },
+  "shared_dependencies": {
+    "unity/Assets/Game/Runtime/Official/HomeAwardUI/HomeAwardFormula.cs": "9bce221152b596d05de7b5563feee25164665306791bb4c5e03cd336e3e521af",
+    "unity/Assets/Game/Runtime/Official/HomeAwardUI/AwardData.cs": "25259e7b9494429d73c3faaee4725cc657a4aa5a93012cfed0b2bc6d2d7840b3"
+  },
+  "adaptations": "Replace only the player-presence, item/merge/filter, icon factory, use-button and close boundaries. Keep original serialized fields, callback signatures, reward order, delay/animation state, pooling and close sequence. Cart hosts adapt their existing binding API to the same focused service; committed rewards are supplied by the actual owner."
+}

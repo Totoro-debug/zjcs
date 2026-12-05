@@ -1,4 +1,4 @@
-"""Port 903_156948 Cart UI, level-up, reward-preview and AwardPanel controllers."""
+"""Port historical cart-specific controllers and delegate shared awards to the fixed current source."""
 import argparse
 import hashlib
 import json
@@ -363,52 +363,11 @@ def build(source_root=None):
     )
     emit('HangUpLevelUpSwitchItem', text)
 
-    # 11. AwardPanel.cs
-    text = clean(read('AwardPanel'))
-    text = replace(
-        text,
-        'public void Init(PlayerAwardMsg msg, string titleKey = null, bool needMergeItem = true)\n\t{\n\t\tInit(msg.DataList, titleKey, needMergeItem);\n\t}',
-        'public void Init(IHomeHangUpAwardMessage msg, string titleKey = null, bool needMergeItem = true)\n\t{\n\t\tvar list = new List<AwardData>();\n\t\tif (msg?.DataList != null)\n\t\t\tforeach (object entry in msg.DataList)\n\t\t\t\tif (entry is AwardData ad) list.Add(ad);\n\t\tInit(list, titleKey, needMergeItem);\n\t}',
-    )
-    text = replace(
-        text,
-        'ItemInfo itemInfo = Parsers.Instance.ItemInfoParser.Get(data.AwardId);\n\t\tif (data.Agiotage > 0 || mShowEffectItemTypes.Contains(itemInfo.ItemType))\n\t\t{\n\t\t\titemIcon.SetFrameEffect();\n\t\t}\n\t\tif (itemInfo.CanUse)\n\t\t{\n\t\t\titemIcon.ItemIcon.SetClickPopupInfoDialog(PopupItemDetailDialogCallBack);\n\t\t}',
-        'ItemInfo itemInfo = Services.GetAwardItemInfo(data.AwardId);\n\t\tif (itemInfo != null && (data.Agiotage > 0 || mShowEffectItemTypes.Contains(itemInfo.ItemType)))\n\t\t{\n\t\t\titemIcon.SetFrameEffect();\n\t\t}\n\t\tif (Services.CanUseItem(data.AwardId))\n\t\t{\n\t\t\titemIcon.ItemIcon.SetClickPopupInfoDialog(PopupItemDetailDialogCallBack);\n\t\t}',
-    )
-    text = replace(
-        text,
-        'private void PopupItemDetailDialogCallBack(GameObject go)\n\t{\n\t\tgo.GetComponentInChildren<ItemDetailDialogUseContent>(true).ShowUseBtn(isShow: true);\n\t}',
-        'private void PopupItemDetailDialogCallBack(GameObject go)\n\t{\n\t\tServices.EnableAwardItemDetailUseButton(go);\n\t}',
-    )
-    emit('AwardPanel', text)
-
-    # 12. AwardContent.cs
-    text = clean(read('AwardContent'))
-    text = text.replace('private ItemInfoParser mInfoParser;\n', '')
-    text = replace(
-        text,
-        '\t\tif (mInfoParser == null)\n\t\t{\n\t\t\tmInfoParser = Parsers.Instance.ItemInfoParser;\n\t\t}\n',
-        '',
-    )
-    text = replace(
-        text,
-        'if (needMergeItem)\n\t\t{\n\t\t\tFormula.Instance.MergeAward(mAwardList);\n\t\t}\n\t\tfor (int num = mAwardList.Count - 1; num >= 0; num--)\n\t\t{\n\t\t\tAwardData awardData = mAwardList[num];\n\t\t\tif (AwardUtils.IsIgnoreShowAward((awardData.AgiotageId > 0) ? awardData.AgiotageId : awardData.AwardId))\n\t\t\t{\n\t\t\t\tmAwardList.RemoveAt(num);\n\t\t\t}\n\t\t}',
-        'if (needMergeItem)\n\t\t{\n\t\t\tServices.MergeAwardData(mAwardList);\n\t\t}\n\t\tfor (int num = mAwardList.Count - 1; num >= 0; num--)\n\t\t{\n\t\t\tAwardData awardData = mAwardList[num];\n\t\t\tif (Services.IsIgnoreShowAward((awardData.AgiotageId > 0) ? awardData.AgiotageId : awardData.AwardId))\n\t\t\t{\n\t\t\t\tmAwardList.RemoveAt(num);\n\t\t\t}\n\t\t}',
-    )
-    text = text.replace('mItemsWaitingShowQueue.TryDequeue(ref awardItem)', 'mItemsWaitingShowQueue.TryDequeue(out awardItem)')
-    emit('AwardContent', text)
-
-    # 13. AwardPanelItemBase.cs & 14. AwardPanelItem.cs
-    text = clean(read('AwardPanelItemBase'))
-    emit('AwardPanelItemBase', text)
-
-    text = clean(read('AwardPanelItem'), add_services=False)
-    text = replace(
-        text,
-        'mAwardIcon = ItemIconManager.InstantiateAward(mAnchor, awardData, initItemIcon, autoTransition: true, isSelf);',
-        'mAwardIcon = Services.AwardItemServices.InstantiateAward(mAnchor, awardData, initItemIcon, autoTransition: true, isSelf, showOutputAddition: true);',
-    )
-    emit('AwardPanelItem', text)
+    # The shared award controllers now belong to the fixed current source port.
+    from prepare_home_award_panel_runtime import build as build_awards
+    build_awards()
+    shared_awards = ROOT / 'assets/reference/home-award-panel-runtime-source-manifest.json'
+    inputs[shared_awards.relative_to(ROOT).as_posix()] = sha(shared_awards)
 
     # 15. MultiLanguageGroupStateControler.cs
     text = clean(read('MultiLanguageGroupStateControler'), add_services=False)
@@ -482,7 +441,7 @@ def build(source_root=None):
         generator_sha256=sha(Path(__file__)),
         inputs=inputs,
         outputs=outputs,
-        scope='Original 903_156948 Cart window, item, detail, level-up, rule/reward-preview, and AwardPanel UI controllers.',
+        scope='Original 903_156948 cart-specific window, item, detail, level-up and rule/reward-preview controllers. Shared AwardPanel controllers are owned by the fixed current-source award runtime manifest referenced in inputs.',
     )
     receipt_path.write_text(json.dumps(proof, ensure_ascii=False, indent=2) + '\n', 'utf8', newline='\n')
     print(f'Restored Cart UI runtime: {len(outputs)} outputs')

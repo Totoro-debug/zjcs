@@ -1,35 +1,29 @@
-// Selected 903_156948 client controllers; explicit player/configuration/presentation ports.
+// Fixed official source 911_156995; shared original award presentation.
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
-using Cysharp.Threading.Tasks;
-using Zjcs.Official.HomeUI;
-using Zjcs.Official.HomeFurniture;
-using Zjcs.Official.HomeTipDots;
-using Zjcs.Official.HomeHangUpWindowsUI;
-using Zjcs.Official.HomeAwardUI;
-using Zjcs.Official.HomeSceneUiControls;
-using Zjcs.Official.ProfessionUI;
-using Zjcs.Official.BattleResultUI;
 using Zjcs.Official.WorldUI;
-using Zjcs.Official.World.NativeLabelUI;
 using Zjcs.Official.World.NativeLabelUI.Framework;
-using Zjcs.Official.World.Map13MiniMap;
-using Object = UnityEngine.Object;
-using MultiLanguageText = Zjcs.Official.WorldUI.WorldMultiLanguageText;
-using HangUpInfo = Zjcs.Official.HomeCartWindowsUI.HomeCartHangUpInfo;
-using Player = Zjcs.Official.HomeCartWindowsUI.IHomeCartWindowPlayer;
-using ItemAwardIcon = Zjcs.Official.HomeAwardUI.HomeAwardIcon;
-using ItemInfo = Zjcs.Official.HomeAwardUI.ItemInfo;
-using ItemType = Zjcs.Official.HomeAwardUI.ItemType;
-using AwardData = Zjcs.Official.HomeAwardUI.AwardData;
+using Zjcs.Official.HomeAwardUI;
+using Zjcs.Official.HomeFurniture;
+using Zjcs.Official.ProfessionUI;
+using Object=UnityEngine.Object;
+using MultiLanguageText=Zjcs.Official.WorldUI.WorldMultiLanguageText;
+using ItemAwardIcon=Zjcs.Official.HomeAwardUI.HomeAwardIcon;
+using ItemInfo=Zjcs.Official.HomeAwardUI.ItemInfo;
+using ItemType=Zjcs.Official.HomeAwardUI.ItemType;
 namespace Zjcs.Official.HomeCartWindowsUI
 {
 public class AwardPanel : UIBase
 {
-    public IHomeCartWindowServices Services { protected get; set; }
+    public IHomeAwardPanelServices AwardServices { protected get; set; }
+    // Existing cart hosts retain their original binding API.
+    public IHomeCartWindowServices Services {
+        set => AwardServices=value==null?null:new HomeCartAwardPanelServices(value);
+    }
 	[SerializeField]
 	private WorldStateSwitcher<AwardContent.ShowItemStateType> mItemStateSwitcher;
 
@@ -102,18 +96,14 @@ public class AwardPanel : UIBase
 		if (mCanClose)
 		{
 			mCanClose = false;
-			Services.Close(this.gameObject);
+			AwardServices.Close(this.gameObject);
 			mOnCloseClick?.Invoke();
 		}
 	}
 
-	public void Init(IHomeHangUpAwardMessage msg, string titleKey = null, bool needMergeItem = true)
+	public void Init(IHomeHangUpAwardMessage msg, string titleKey = null, bool needMergeItem = true, Action onClose = null)
 	{
-		var list = new List<AwardData>();
-		if (msg?.DataList != null)
-			foreach (object entry in msg.DataList)
-				if (entry is AwardData ad) list.Add(ad);
-		Init(list, titleKey, needMergeItem);
+		Init(msg.DataList.Cast<AwardData>().ToList(), titleKey, needMergeItem, mDefaultInitItemIcon, onClose);
 	}
 
 	public void Init(List<AwardData> awardList, string title, bool needMergeItem = true)
@@ -135,12 +125,12 @@ public class AwardPanel : UIBase
 
 	private void DefaultInit(ItemAwardIcon itemIcon, AwardData data)
 	{
-		ItemInfo itemInfo = Services.GetAwardItemInfo(data.AwardId);
-		if (itemInfo != null && (data.Agiotage > 0 || mShowEffectItemTypes.Contains(itemInfo.ItemType)))
+		ItemInfo itemInfo = AwardServices.GetAwardItemInfo(data.AwardId);
+		if (data.Agiotage > 0 || mShowEffectItemTypes.Contains(itemInfo.ItemType))
 		{
 			itemIcon.SetFrameEffect();
 		}
-		if (Services.CanUseItem(data.AwardId))
+		if (AwardServices.CanUseItem(data.AwardId))
 		{
 			itemIcon.ItemIcon.SetClickPopupInfoDialog(PopupItemDetailDialogCallBack);
 		}
@@ -169,7 +159,7 @@ public class AwardPanel : UIBase
 
 	private void PopupItemDetailDialogCallBack(GameObject go)
 	{
-		Services.EnableAwardItemDetailUseButton(go);
+		AwardServices.EnableAwardItemDetailUseButton(go);
 	}
 }
 }

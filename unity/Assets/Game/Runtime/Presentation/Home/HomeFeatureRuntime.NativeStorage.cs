@@ -234,21 +234,8 @@ namespace Zjcs.Presentation.Home
             private HomeEntityCreationCatalog tables;
             private HomeEntityPrefabPaths paths;
             private FurnitureEntityCreator creator;
-            private sealed class HomeLanguageTypeService : ILanguageTypeService
-            {
-                public Zjcs.Official.World.NativeLabelUI.Framework.LanguageType CurrentLanguage { get; set; }
-                    = Zjcs.Official.World.NativeLabelUI.Framework.LanguageType.zh_CN;
-                public bool IsShowLanguageKey { get; set; }
-                public bool IsShowMissingKeyText { get; set; }
-                public event Action<Zjcs.Official.World.NativeLabelUI.Framework.LanguageType> OnLanguageChanged
-                {
-                    add { }
-                    remove { }
-                }
-            }
-
             private OfflineHomeNativeTime nativeTime;
-            private readonly HomeLanguageTypeService languageService = new HomeLanguageTypeService();
+            private readonly OfflineHomeNativeLanguage languageService = new OfflineHomeNativeLanguage();
             private LanguageGroupConfig languageGroupConfig;
             private GameObject anchor;
             private GameObject fruitTreeInstance;
@@ -348,7 +335,7 @@ namespace Zjcs.Presentation.Home
                     foreach (OfflineHomeIncomeDefinition definition in home.session.Definitions)
                         if (definition.Unlocked) observedUnlockedHangUps.Add(definition.HangUpId);
                 }
-                languageGroupConfig = CreateLanguageGroupConfig();
+                languageGroupConfig = OfflineHomeNativeLanguage.CreateGroups();
                 factory = new HomeNativePrefabFactory(Install);
                 tables = HomeEntityCreationCatalog.Load();
                 paths = new HomeEntityPrefabPaths(tables);
@@ -773,20 +760,6 @@ namespace Zjcs.Presentation.Home
                     languageGroupConfig = null;
                 }
                 loader.Dispose();
-            }
-
-            private static LanguageGroupConfig CreateLanguageGroupConfig()
-            {
-                var config = ScriptableObject.CreateInstance<LanguageGroupConfig>();
-                config.LanguageGroupMappingDict = new Zjcs.Official.World.NativeMap13Labels.MonoDictionary<LanguageGroup, List<Zjcs.Official.World.NativeLabelUI.Framework.LanguageType>>
-                {
-                    { LanguageGroup.Zh, new List<Zjcs.Official.World.NativeLabelUI.Framework.LanguageType> {
-                        Zjcs.Official.World.NativeLabelUI.Framework.LanguageType.zh_CN,
-                        Zjcs.Official.World.NativeLabelUI.Framework.LanguageType.zh_TW } },
-                    { LanguageGroup.West, new List<Zjcs.Official.World.NativeLabelUI.Framework.LanguageType> {
-                        Zjcs.Official.World.NativeLabelUI.Framework.LanguageType.en_US } }
-                };
-                return config;
             }
 
             public IHomeEntityResourceLoader ResourceLoader => loader;

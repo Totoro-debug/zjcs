@@ -479,12 +479,16 @@ public static partial class HomeCartRuntimeValidation
         home = OpenHome("slot-1", root, pointer);
         if (IncomeSourcesProbe) { yield return CheckIncomeSources(); yield break; }
         if (IncomeDetailProbe) { yield return CheckBedIncomeItemDetails(); yield break; }
-        yield return WaitFrames(6); FocusCart(home);
+        yield return WaitFrames(6);
+        yield return DismissAutomaticFurnitureNotices();
+        FocusCart(home);
         home.SetHangUpQuickReceiveState(EFurniture.Cart, false);
         yield return WaitFrames(3);
         pointer.ClickWorldPoint(home, FindTouchCollider(CartController(home)).bounds.center);
         FurnitureCartDialog dialog = null;
         yield return WaitForDialogReady<FurnitureCartDialog>(value => dialog = value);
+        if (!dialog) yield return Capture("cart-detail-management-open-failed.png");
+        Require(dialog != null, "Scene click opens native Cart management for detail verification");
         var row = dialog.GetComponentsInChildren<FurnitureCartHangUpItem>(true).First(item => Field<int>(item, "mHangUpId") == 3);
         ClickUiButton(row.ClickBtn);
         HangUpCartItemDetailDialog detail = null;
@@ -1078,9 +1082,15 @@ public static partial class HomeCartRuntimeValidation
         Invoke(home, "RefreshPartnerDerivedState");
         Require(home.SetHangUpQuickReceiveState(EFurniture.Cart, false), "Open Cart management after reward collection");
         yield return WaitFrames(4);
+        yield return DismissAutomaticFurnitureNotices();
+        if (home.Hud.AnyModalOpen) yield return Capture("cart-resource-modal-remains.png");
+        Require(!home.Hud.AnyModalOpen, "No modal remains before reopening Cart management");
+        FocusCart(home);
         pointer.ClickWorldPoint(home, FindTouchCollider(CartController(home)).bounds.center);
         FurnitureCartDialog cartDialog = null;
         yield return WaitForDialogReady<FurnitureCartDialog>(dialog => cartDialog = dialog);
+        if (!cartDialog) yield return Capture("cart-resource-management-open-failed.png");
+        Require(cartDialog != null, "Scene click opens native Cart management at the last resource unlock level");
         foreach (var definition in home.Rules.HangUpsOf((int)EFurniture.Cart))
         {
             if (home.Session.IsHangUpUnlocked(definition.id)) continue;
@@ -1110,5 +1120,23 @@ public static partial class HomeCartRuntimeValidation
         home.Close();
         home = null;
         yield return WaitFrames(3);
+    }
+
+    private static IEnumerator DismissAutomaticFurnitureNotices()
+    {
+        // A level change may qualify another building. Dismiss its native notice
+        // through the real button so the acknowledgement is committed before a scene click.
+        while (home.Hud.AnyModalOpen)
+        {
+            FurnitureRepairedNotifyDialog notice = null;
+            yield return WaitForDialogReady<FurnitureRepairedNotifyDialog>(value => notice = value);
+            if (!notice) yield return Capture("cart-unexpected-modal.png");
+            Require(notice != null, "The intervening modal is a native automatic furniture unlock notice");
+            EFurniture furniture = Field<EFurniture>(notice, "mFurniture");
+            yield return CloseSourceWindow(notice.gameObject);
+            Require(!home.Session.Furniture.Any(value => value.Type == (int)furniture && value.UnlockNoticePending),
+                "Closing the native unlock notice acknowledges furniture " + furniture);
+            yield return WaitFrames(4);
+        }
     }
 }
