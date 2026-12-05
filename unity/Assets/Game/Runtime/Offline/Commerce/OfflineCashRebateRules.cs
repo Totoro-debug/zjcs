@@ -4,6 +4,7 @@ using System.IO;
 using Newtonsoft.Json.Linq;
 using UnityEngine;
 using Zjcs.Official.PayRebate;
+using Zjcs.Official.ProfessionUI;
 
 namespace Zjcs.Offline.Commerce
 {
@@ -15,6 +16,18 @@ namespace Zjcs.Offline.Commerce
         public int VoucherItemId { get; }
         public string Manifest { get; }
         public IReadOnlyList<TopUpRebateSetting> Bands => bands;
+        public int AppearanceItemId(Sex sex)
+        {
+            int key = (int)sex;
+            foreach (var row in appearances)
+                if (row.Key == key) return row.Value;
+            throw new InvalidOperationException("The selected native rebate appearance is unavailable: " + sex);
+        }
+        public bool HasAppearance(int itemId)
+        {
+            foreach (var row in appearances) if (row.Value == itemId) return true;
+            return false;
+        }
 
         OfflineCashRebateRules(string manifest, IReadOnlyList<TopUpRebateSetting> bands,
             int voucherItemId, IReadOnlyDictionary<int,int> appearances)

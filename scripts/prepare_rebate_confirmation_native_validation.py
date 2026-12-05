@@ -41,7 +41,9 @@ def stage(work, project, *, fixture_name='rebate_confirmation_native_validation.
     shutil.copyfile(language, folder/'rebate-language.json')
     definition = folder/'HomeCurrencyWindowsNativeValidation.asmdef'
     asm = json.loads(definition.read_bytes())
-    asm['references'] += ['Zjcs.Official.PayRebateUI', 'Zjcs.Presentation.Commerce', 'Zjcs.Offline.Commerce']
+    asm['references'] += ['Zjcs.Official.PayRebateUI', 'Zjcs.Official.PayRebatePageUI',
+        'Zjcs.Official.ProfessionUI', 'Zjcs.Presentation.Commerce', 'Zjcs.Offline.Commerce',
+        'Zjcs.Offline.ProfessionUI', 'Zjcs.Offline.PartnersUI']
     asm['references'] += list(additional_references)
     asm['references'] = list(dict.fromkeys(asm['references']))
     definition.write_text(json.dumps(asm, indent=2)+'\n', 'utf8', newline='\n')
@@ -54,8 +56,13 @@ def stage(work, project, *, fixture_name='rebate_confirmation_native_validation.
     rules = ROOT/'unity/Assets/Game/Runtime/Offline/Commerce/OfflineCashRebateRules.cs'
     shutil.copyfile(rules, project/rules.relative_to(ROOT/'unity'))
     inputs[rules.relative_to(ROOT).as_posix()] = hashlib.sha256(rules.read_bytes()).hexdigest()
-    for name in ('CommerceFeatureRuntime.cs', 'CommercePayRebateConfirmationServices.cs',
-                 'CommercePayRebateConfirmationServices.cs.meta', 'Zjcs.Presentation.Commerce.asmdef'):
+    commerce_asmdef = ROOT/'unity/Assets/Game/Runtime/Offline/Commerce/Zjcs.Offline.Commerce.asmdef'
+    commerce_target = project/commerce_asmdef.relative_to(ROOT/'unity')
+    shutil.copyfile(commerce_asmdef, commerce_target)
+    inputs[commerce_asmdef.relative_to(ROOT).as_posix()] = hashlib.sha256(commerce_asmdef.read_bytes()).hexdigest()
+    for name in ('CommerceFeatureRuntime.cs', 'CommercePayRebateConfirmationServices.cs', 'CommercePayRebateTakeServices.cs',
+                 'CommercePayRebateConfirmationServices.cs.meta', 'CommercePayRebateTakeServices.cs.meta',
+                 'Zjcs.Presentation.Commerce.asmdef'):
         original = ROOT/'unity/Assets/Game/Runtime/Presentation/Commerce'/name
         target = project/original.relative_to(ROOT/'unity')
         shutil.copyfile(original, target)
