@@ -106,6 +106,8 @@
 
 既有怪物头像按[当前头像来源](../../assets/reference/battle-hud/current-monster-portraits-source-manifest.json)维护原生 Sprite、图集与纹理引用，保留 PNG 格式和目录中的图标编号；像素一致时保留原载荷，不扩展未使用头像。
 
+技能内嵌补充头像、状态图头像与 NPC 技能贴图按[当前补充位图来源](../../assets/reference/battle-animation/current-remaining-combat-png-inputs-source-manifest.json)维护；完整原始资源包、流式纹理输入及 PNG 像素均一致时，保留原载荷、GUID 和导入配置，其他角色与技能配置继续按各自来源维护。
+
 既有主角、怪物和伙伴的战斗阴影按固定来源 `911_156995` 核对完整原生子树与目录配置，保留原有资源路径、GUID 和骨骼绑定；官方 Sprite 与纹理本体一致时复用已核实的转换结果。[默认阴影来源](../../assets/reference/battle-animation/current-characters-shadows-source-manifest.json) · [怪物阴影来源](../../assets/reference/battle-animation/current-monsters-shadows-source-manifest.json) · [伙伴阴影来源](../../assets/reference/battle-animation/current-partners-shadows-source-manifest.json)
 
 既有地块实体及其状态资源按[当前地块资源来源](../../assets/reference/battle-animation/current-grid-entity-assets-source-manifest.json)维护；当前状态的播放配置使用原生子节点中的 EC 视图，保留已有目录范围、路径、GUID 与共用播放图绑定；[原生结构记录](../../assets/reference/battle-animation/current-grid-item-source-trees-source-manifest.json)同步相同来源。跨模块引用的持续火焰图见[当前火焰图来源](../../assets/reference/battle-animation/current-status-burn-assets-source-manifest.json)。

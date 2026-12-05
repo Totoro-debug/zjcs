@@ -1,0 +1,262 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "assets/reference/battle-animation/embedded-source-actors-source-manifest.json": "ef8e4c1f9ee3420a8d9d118b007ba843a88953667f647993012daea76c45ccf4",
+    "assets/reference/battle-hud/status-graph-portraits-source-manifest.json": "9c2a6e5911b98f49c393027341026def8a9abb44af1ca8d3f0c3e62592ffaed6",
+    "assets/reference/partner-native-skill-skeletons-source-manifest.json": "3bf59311a2b14fc7c43c9dd369a67d06ee6f509c3089c1be4c5a666a8aa1719a",
+    "unity/Assets/Official/Combat/NativePartnerAssets/Resources/Combat/NativePartnerAssets/skill-skeleton-bindings.json": "52233d294a97dfef1599e2878108e84fc59358e4d710f4c38c733bf3537eeffe",
+    "unity/Assets/Official/Combat/EmbeddedSourcePortraits/G_3620.png.meta": "70f9c25898fd564c761dc9770c06dc8bd2645fb497a37a78e44a6fa391e1d946",
+    "unity/Assets/Official/Combat/StatusGraphPortraits/G_3331.png.meta": "616efd3a5a39e0d8f96d4e7c643eb964ba51d602160e394e98da21bacf581527",
+    "unity/Assets/Official/Combat/StatusGraphPortraits/G_3665.png.meta": "40e0c27e535284f3871e5e2976ad06d24e2f9e87bf42f4f745c6a5be4627ed98",
+    "unity/Assets/Official/Combat/NativePartnerAssets/Resources/Combat/NativePartnerAssets/npc-11007-skill-high.png.meta": "ddd3f6ba499dfa8109cc0746d63d2bcb5e90a1db1491ec04b9dbb82bd9910142",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/official_source.py": "4a717ec4d7a868ed9525f078f70dec1b7bdee700f1fd43361cf6d8347b419e53",
+    "scripts/official_apk.py": "4525f07b1ff359fc52d7c33005833985e4210877bb41219ef03314fcf39571fb",
+    "scripts/inventory_resource_source_versions.py": "64ce7cf8ff9700c4421bae653b42ef35a176d311b925ec32f2cc878b3d229918",
+    "scripts/prepare_battle_embedded_source_actors.py": "b799a4bdfdc3cb4175348f0317d1930a126e1437dbb8439ff770e7b091497cf4",
+    "scripts/prepare_battle_status_graph_portraits.py": "29065a0dacc4ca4659375ed6bc10d4323886559af962514b0caeaa5a1fdbfb07",
+    "scripts/prepare_partner_native_skill_skeleton_bindings.py": "4d54e67b5322f0b73ab30329d80c843b9965563567bdb1915b2fb9a178846948",
+    "scripts/bind_current_remaining_combat_png_inputs.py": "99f95dd181000512c00bc26cf68e57abe2db4a89044bee52668c80efd1516116"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Combat/EmbeddedSourcePortraits/G_3620.png",
+      "previous_sha256": "cbe5497df352cc1eafc5bfdf2799c5f78421b135a937ddabb4eec5c9d5c99249",
+      "sha256": "cbe5497df352cc1eafc5bfdf2799c5f78421b135a937ddabb4eec5c9d5c99249",
+      "meta_sha256": "70f9c25898fd564c761dc9770c06dc8bd2645fb497a37a78e44a6fa391e1d946",
+      "format_change": false,
+      "source_binding": {
+        "sprite": {
+          "source": {
+            "bundle": "defaultpackage_assets_image_itemicon_gameheadicon_monster_map4countries_noatlas.bundle",
+            "bundle_hash": "0479892d6d89bf17fd2e592af3f03a49",
+            "path_id": "4556392354998269576",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/0479892d6d89bf17fd2e592af3f03a49.bundle",
+            "raw_size": 993057,
+            "raw_sha256": "b07fe5bd436a230d6c31f8a88a07e6f3cd3cbcee95ebf1aee56cbd763020c10e"
+          },
+          "object_sha256": "c60651d0e948d5c6745b38cae8be64f9c983461898a22ba864fd73c9a65b95d9",
+          "type": "Sprite",
+          "name": "G_3620",
+          "identical_historical_bundle_sha256": "b07fe5bd436a230d6c31f8a88a07e6f3cd3cbcee95ebf1aee56cbd763020c10e"
+        },
+        "texture": {
+          "source": {
+            "bundle": "defaultpackage_assets_image_itemicon_gameheadicon_monster_map4countries_noatlas.bundle",
+            "bundle_hash": "0479892d6d89bf17fd2e592af3f03a49",
+            "path_id": "-4640443632192178552",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/0479892d6d89bf17fd2e592af3f03a49.bundle",
+            "raw_size": 993057,
+            "raw_sha256": "b07fe5bd436a230d6c31f8a88a07e6f3cd3cbcee95ebf1aee56cbd763020c10e"
+          },
+          "object_sha256": "54897e72e4227df73bdd2fd1f34906eb99237b44a7c4daaeda492fc67e35cbff",
+          "type": "Texture2D",
+          "name": "G_3620",
+          "identical_historical_bundle_sha256": "b07fe5bd436a230d6c31f8a88a07e6f3cd3cbcee95ebf1aee56cbd763020c10e"
+        },
+        "encoded_texture_sha256": "45af6d0ba18c8f620c46a4bb25b06aa5e000cbcf6cc48ad4a4493596e9d9d3ae",
+        "texture_stream_size": 16384,
+        "dimensions": [
+          132,
+          133
+        ],
+        "rgba_sha256": "4cd45df29d2b4ce8aefc6aeab6ed0dd6c1ef8ccc7e7a0e0ce80281c5f1821b77",
+        "png_bit_depth": 8,
+        "png_color_type": 6
+      },
+      "historical": {
+        "receipt": "assets/reference/battle-animation/embedded-source-actors-source-manifest.json",
+        "installed_output_pointers": [
+          "/portrait/outputs/unity~1Assets~1Official~1Combat~1EmbeddedSourcePortraits~1G_3620.png"
+        ]
+      },
+      "source_proofs": {}
+    },
+    {
+      "path": "unity/Assets/Official/Combat/StatusGraphPortraits/G_3331.png",
+      "previous_sha256": "819ec1cfe5a4dcf99c49b57dddccb4fe84d1b8bf7981d9e91e0527b9da544413",
+      "sha256": "819ec1cfe5a4dcf99c49b57dddccb4fe84d1b8bf7981d9e91e0527b9da544413",
+      "meta_sha256": "616efd3a5a39e0d8f96d4e7c643eb964ba51d602160e394e98da21bacf581527",
+      "format_change": false,
+      "source_binding": {
+        "sprite": {
+          "source": {
+            "bundle": "defaultpackage_assets_image_itemicon_gameheadicon_monster_map19_noatlas.bundle",
+            "bundle_hash": "57dc0fd80bbfb62f7e68f6ee714fbc81",
+            "path_id": "-9005260263911061004",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/57dc0fd80bbfb62f7e68f6ee714fbc81.bundle",
+            "raw_size": 287114,
+            "raw_sha256": "fb53d43a1ad3ef1e6c780b4da68f1006e6c76f369adc2616cf8834586b4b4563"
+          },
+          "object_sha256": "1cde1c6f7f5f7611b1a19716d88e16cba27b8f3cb6b20585b3ba532688b9c0d3",
+          "type": "Sprite",
+          "name": "G_3331",
+          "identical_historical_bundle_sha256": "fb53d43a1ad3ef1e6c780b4da68f1006e6c76f369adc2616cf8834586b4b4563"
+        },
+        "texture": {
+          "source": {
+            "bundle": "defaultpackage_assets_image_itemicon_gameheadicon_monster_map19_noatlas.bundle",
+            "bundle_hash": "57dc0fd80bbfb62f7e68f6ee714fbc81",
+            "path_id": "1251547863340812788",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/57dc0fd80bbfb62f7e68f6ee714fbc81.bundle",
+            "raw_size": 287114,
+            "raw_sha256": "fb53d43a1ad3ef1e6c780b4da68f1006e6c76f369adc2616cf8834586b4b4563"
+          },
+          "object_sha256": "3167427ecd245e8d9fbd4413b21bc2729597c96c58c67d781a9d8a661582a673",
+          "type": "Texture2D",
+          "name": "G_3331",
+          "identical_historical_bundle_sha256": "fb53d43a1ad3ef1e6c780b4da68f1006e6c76f369adc2616cf8834586b4b4563"
+        },
+        "encoded_texture_sha256": "b08b3596788fdd589c72429be4190e3e60798a4b959d7013536c054b162843fc",
+        "texture_stream_size": 16384,
+        "dimensions": [
+          125,
+          130
+        ],
+        "rgba_sha256": "39580036f1536b84a3b08ce316c5c93bd753ae20d347d5b411bd3a6f1bb75a5b",
+        "png_bit_depth": 8,
+        "png_color_type": 6
+      },
+      "historical": {
+        "receipt": "assets/reference/battle-hud/status-graph-portraits-source-manifest.json",
+        "installed_output_pointers": [
+          "/outputs/unity~1Assets~1Official~1Combat~1StatusGraphPortraits~1G_3331.png",
+          "/portraits/3331/outputs/unity~1Assets~1Official~1Combat~1StatusGraphPortraits~1G_3331.png"
+        ]
+      },
+      "source_proofs": {}
+    },
+    {
+      "path": "unity/Assets/Official/Combat/StatusGraphPortraits/G_3665.png",
+      "previous_sha256": "27fac51ee89a9e2e85f2e8f30aff9e1d689ecf2ff3904623f553040feb688801",
+      "sha256": "27fac51ee89a9e2e85f2e8f30aff9e1d689ecf2ff3904623f553040feb688801",
+      "meta_sha256": "40e0c27e535284f3871e5e2976ad06d24e2f9e87bf42f4f745c6a5be4627ed98",
+      "format_change": false,
+      "source_binding": {
+        "sprite": {
+          "source": {
+            "bundle": "defaultpackage_assets_image_itemicon_gameheadicon_monster_map23_noatlas.bundle",
+            "bundle_hash": "9310dd642f0bef8912da0b2f3035aeda",
+            "path_id": "-808804977780015873",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/9310dd642f0bef8912da0b2f3035aeda.bundle",
+            "raw_size": 256052,
+            "raw_sha256": "5f255ad416f01a1e4357ec92251b8065159b59328c294a71ef0bd3892a722bda"
+          },
+          "object_sha256": "81fd04bbde8a212fb661a668619d91829fdb3899a78a29f0910ac1a630fd9af3",
+          "type": "Sprite",
+          "name": "G_3665",
+          "identical_historical_bundle_sha256": "5f255ad416f01a1e4357ec92251b8065159b59328c294a71ef0bd3892a722bda"
+        },
+        "texture": {
+          "source": {
+            "bundle": "defaultpackage_assets_image_itemicon_gameheadicon_monster_map23_noatlas.bundle",
+            "bundle_hash": "9310dd642f0bef8912da0b2f3035aeda",
+            "path_id": "-4391145930965336833",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/9310dd642f0bef8912da0b2f3035aeda.bundle",
+            "raw_size": 256052,
+            "raw_sha256": "5f255ad416f01a1e4357ec92251b8065159b59328c294a71ef0bd3892a722bda"
+          },
+          "object_sha256": "e51300efb3027a81998382d75a0bf7c859725b3a678d36ec95348404c323afa0",
+          "type": "Texture2D",
+          "name": "G_3665",
+          "identical_historical_bundle_sha256": "5f255ad416f01a1e4357ec92251b8065159b59328c294a71ef0bd3892a722bda"
+        },
+        "encoded_texture_sha256": "588eb0394c7bba6c5c4cb8999ecab54dc7316efa0423e4b61fbc1564a3a54a59",
+        "texture_stream_size": 16384,
+        "dimensions": [
+          123,
+          135
+        ],
+        "rgba_sha256": "eb17a23bb48860de6bd228acdfd863e9d7207ae206bb068384570c3c8e19a65c",
+        "png_bit_depth": 8,
+        "png_color_type": 6
+      },
+      "historical": {
+        "receipt": "assets/reference/battle-hud/status-graph-portraits-source-manifest.json",
+        "installed_output_pointers": [
+          "/outputs/unity~1Assets~1Official~1Combat~1StatusGraphPortraits~1G_3665.png",
+          "/portraits/3665/outputs/unity~1Assets~1Official~1Combat~1StatusGraphPortraits~1G_3665.png"
+        ]
+      },
+      "source_proofs": {}
+    },
+    {
+      "path": "unity/Assets/Official/Combat/NativePartnerAssets/Resources/Combat/NativePartnerAssets/npc-11007-skill-high.png",
+      "previous_sha256": "b6d35769b38bacc2ba0343ebfb7edb82a1e92f6516034ea7fe912703ed680571",
+      "sha256": "b6d35769b38bacc2ba0343ebfb7edb82a1e92f6516034ea7fe912703ed680571",
+      "meta_sha256": "ddd3f6ba499dfa8109cc0746d63d2bcb5e90a1db1491ec04b9dbb82bd9910142",
+      "format_change": false,
+      "source_binding": {
+        "sprite": null,
+        "texture": {
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_npc_npc_11007_atlas_high.bundle",
+            "bundle_hash": "91b844f89f3e0bb80b9c899e24513487",
+            "path_id": "1041984892035217055",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/91b844f89f3e0bb80b9c899e24513487.bundle",
+            "raw_size": 431264,
+            "raw_sha256": "ad081d850c60ea44ccd038790d42219bb712ad2ae9cbb1fb228047494d9e634e"
+          },
+          "object_sha256": "ccd295d4866c2861300d19c42c1c1f0dc4bd2a2e45a947da48bac66557458ad1",
+          "type": "Texture2D",
+          "name": "npc_11007",
+          "identical_historical_bundle_sha256": "ad081d850c60ea44ccd038790d42219bb712ad2ae9cbb1fb228047494d9e634e"
+        },
+        "encoded_texture_sha256": "fa6ad292223df9fb2fa2f07ebcffb967134aba153caa051a9fa23c18c8b3a7da",
+        "texture_stream_size": 1368064,
+        "dimensions": [
+          2048,
+          668
+        ],
+        "rgba_sha256": "b7e87e6e1e7d56afbca2e73d6ece2b4e2fbed45d94567b133b66c661b092462d",
+        "png_bit_depth": 8,
+        "png_color_type": 6
+      },
+      "historical": {
+        "receipt": "assets/reference/partner-native-skill-skeletons-source-manifest.json",
+        "installed_output_pointers": [
+          "/outputs/2"
+        ]
+      },
+      "source_proofs": {
+        "configuration": {
+          "path": "unity/Assets/Official/Combat/NativePartnerAssets/Resources/Combat/NativePartnerAssets/skill-skeleton-bindings.json",
+          "sha256": "52233d294a97dfef1599e2878108e84fc59358e4d710f4c38c733bf3537eeffe"
+        }
+      }
+    }
+  ],
+  "operation": "Bind only three existing monster portrait PNGs and the existing NPC 11007 skill texture. Authenticate each historical installed PNG/importer and its original producer, then require identical complete current official bundles, native Sprite/Texture2D objects and actual streamed texture input. This includes resS bytes rather than only serialized object headers. Keep the identical PNG bytes, GUIDs and import settings; current official provenance is recorded separately. The skill configuration is only a source anchor, not certified as wholly migrated. No runtime validation, new image conversion, unused resource expansion or old payload backup is needed for these identical inputs and formats."
+}
