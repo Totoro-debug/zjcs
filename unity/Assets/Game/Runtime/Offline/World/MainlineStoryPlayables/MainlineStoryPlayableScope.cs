@@ -16,6 +16,7 @@ namespace Zjcs.Offline.World.MainlineStoryPlayables
         private GAction lowMemory;
         private bool disposed;
         public MyPlayableManager Manager => manager;
+        public Action<GameObject> Inject { get; set; }
 
         public static MainlineStoryPlayableScope AttachTo(GameObject owner, string stagingName = "Mainline original playable injection")
         {
@@ -59,6 +60,7 @@ namespace Zjcs.Offline.World.MainlineStoryPlayables
             if (disposed || !staging || center == null) throw new ObjectDisposedException(nameof(MainlineStoryPlayableScope));
             var instance = UnityEngine.Object.Instantiate(prefab, staging.transform, worldPositionStays);
             foreach (var playable in instance.GetComponentsInChildren<MyPlayable>(true)) playable.MyPlayableCenter = center;
+            Inject?.Invoke(instance);
             instance.transform.SetParent(parent, worldPositionStays);
             return instance;
         }
@@ -85,6 +87,7 @@ namespace Zjcs.Offline.World.MainlineStoryPlayables
                 if (slot) Destroy(slot.gameObject);
             }
             if (staging) Destroy(staging);
+            Inject = null;
             center = null;
         }
         private void OnDestroy() => Dispose();

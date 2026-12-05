@@ -4391,8 +4391,12 @@
         "ns": "",
         "asm": "Assembly-CSharp"
       },
-      "target": null,
-      "source": null
+      "target": {
+        "class": "ECHonorTitlePlayableProviderView",
+        "ns": "Zjcs.Official.CharacterHonorPlayables",
+        "asm": "Zjcs.Official.CharacterHonorPlayables"
+      },
+      "source": "unity/Assets/Game/Runtime/Official/CharacterHonorPlayables/ECHonorTitlePlayableProviderView.cs"
     },
     {
       "original": {
@@ -4400,8 +4404,12 @@
         "ns": "",
         "asm": "Assembly-CSharp"
       },
-      "target": null,
-      "source": null
+      "target": {
+        "class": "ECCharacterHonorTitlePlayableHandler",
+        "ns": "Zjcs.Official.CharacterHonorPlayables",
+        "asm": "Zjcs.Official.CharacterHonorPlayables"
+      },
+      "source": "unity/Assets/Game/Runtime/Official/CharacterHonorPlayables/ECCharacterHonorTitlePlayableHandler.cs"
     },
     {
       "original": {
@@ -4659,8 +4667,14 @@
     "unity/Assets/Game/Runtime/Official/MapCharacterActions/ECMapCharacterActionProviderView.cs": "a118fb8363ec1dcf82e51eecb95f83b682ca4ea61b88fafabbb4f7cdbed8a43f",
     "unity/Assets/Game/Runtime/Official/MapCharacterActions/Zjcs.Official.MapCharacterActions.asmdef": "0aebef5af7ce789062359b887ba1a5b9392aa575565735a93cb3b26aa030e155",
     "scripts/prepare_current_map_character_action_provider.py": "a36a94c70a493e35d4f7d5ef559ec6b7ec48de84b9fac313619a0338d000b0eb",
+    ".tools/source-packages/current/official-code/client-source/ECHonorTitlePlayableProviderView.cs": "1f365b3569bacc97972c29a542c46096315b5c63752ddeb1ebf7432cd16ed13a",
+    "unity/Assets/Game/Runtime/Official/CharacterHonorPlayables/ECHonorTitlePlayableProviderView.cs": "611635dd94b62fde3413c25db90d2f854e25aefb71b1762dcd042578a9f0aaae",
+    "unity/Assets/Game/Runtime/Official/CharacterHonorPlayables/Zjcs.Official.CharacterHonorPlayables.asmdef": "66b7a437b30ed23d222667ee616e16a29479dec4e9d89a6daa2386412d4b6bc0",
+    "scripts/prepare_current_character_honor_playables.py": "1bf38893d0791d9fbaa9e626a0399bb9bcf3536a54df06491b054e8565ae18af",
+    ".tools/source-packages/current/official-code/client-source/ECCharacterHonorTitlePlayableHandler.cs": "d7995aa218ef0b62284da21d33e83576113f094296b53024847f92c2b744075a",
+    "unity/Assets/Game/Runtime/Official/CharacterHonorPlayables/ECCharacterHonorTitlePlayableHandler.cs": "0de66e7e4649e643ab3f41ca95b7dea2f0cfe4d9eb5c9ed7cfa4b232bbea4e2e",
     "scripts/record_current_island_player_prefab_preflight.py": "52cc87139bf71d254c04eb55842f208d259a184ffeda643d2ba94246733a33db",
-    "scripts/prepare_current_island_player_prefab.py": "b82ce83ed2347a386afe9e63783c4cb04e437975b59098bf890deeb142a9a969",
+    "scripts/prepare_current_island_player_prefab.py": "91a86fb429b8db518a0acfb9ad92f5899ddbd7a4fc22369b43e28bae2b58e8d8",
     "assets/reference/official-map/current-island-player-playables-source-manifest.json": "96ff46314e9abbfcc0a101f1de9f6392fca4bc11f03d2054ee3871506a07e5ab"
   },
   "scope": "Read-only source preflight of the current complete player hierarchy. Mono and managed-reference availability is derived from the actual recovered documents and current binding registry. Recovered playable identities are matched exactly against verified installed payloads; availability does not prove formal player construction or runtime integration."

@@ -1,23 +1,34 @@
-using UnityEngine;
-
 namespace Zjcs.Official.StoryPlayables
 {
-    [MyPlayableApply(typeof(Animation))]
-    public sealed class MyPlayableAnimation : MyPlayable
-    {
-        [SerializeField]
-        private string mAnimationName;
+using Object=UnityEngine.Object;
+using System;
+using UnityEngine;
 
-        [SerializeField]
-        private float mDuration;
+[MyPlayableApply(new Type[] { typeof(Animation) })]
+public class MyPlayableAnimation : MyPlayable
+{
+	[Header("需要播放的Animation")]
+	[SerializeField]
+	private string mAnimationName;
 
-        protected override void PlayImpl()
-        {
-            base.PlayImpl();
-            if (myApplyComponent is Animation animation)
-                animation.Play(mAnimationName);
-        }
+	[SerializeField]
+	private float mDuration;
 
-        public override float GetDuration() => mDuration;
-    }
+	protected override void PlayImpl()
+	{
+		base.PlayImpl();
+		Component val = myApplyComponent;
+		Animation val2 = (Animation)(object)((val is Animation) ? val : null);
+		if ((Object)(object)val2 != (Object)null)
+		{
+			val2.Play(mAnimationName);
+		}
+	}
+
+	public override float GetDuration()
+	{
+		return mDuration;
+	}
+}
+
 }

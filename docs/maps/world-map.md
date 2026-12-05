@@ -30,6 +30,8 @@
 
 [角色动作提供视图](../../assets/reference/official-map/current-map-character-action-provider-source-manifest.json)从同一个原始动作代理及容器中读取当前动作，保留列表顺序、动作类的正负缓存、重复提供者分支和开始／结束通知。提供者及其更新订阅直接借用原始 Common 对象；卸载解除原始事件与数据订阅，不创建另一套动作状态。
 
+[称号提供视图及演出处理器](../../assets/reference/official-map/current-character-honor-playables-source-manifest.json)保留玩家外观查询、异步取消、资源到达、淡入淡出、普通／快速传送与释放分支。单机查询读取本机原始玩家的实际外观，不生成其他玩家资料。[原生称号配置与演出资源](../../assets/reference/official-map/current-character-honor-assets-source-manifest.json)按原始 GUID 绑定；共用演出工厂在激活前注入语言、字体及字体材质服务。完整主角构建仍须接入所属地图的服务与存档状态。
+
 已使用的地图界面动画按[当前官方片段来源](../../assets/reference/official-map/current-map-ui-animation-inputs-source-manifest.json)核对完整原生数据及有序外部引用表及[历史包恢复后的补充绑定](../../assets/reference/official-map/current-map-ui-animation-recovered-inputs-source-manifest.json)；相同片段保留现有导入格式、消费者名称适配、GUID 和本地编号。其他界面资源及运行代码分别维护。
 
 既有小地图入口的循环片段按[当前原生曲线来源](../../assets/reference/current-existing-ui-clip-weights-source-manifest.json)维护，保持原有轨道、事件及资源身份。
