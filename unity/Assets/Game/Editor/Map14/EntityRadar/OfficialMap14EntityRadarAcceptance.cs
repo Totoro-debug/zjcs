@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Threading;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -15,6 +16,7 @@ using Zjcs.Official.EntityContainers;
 using Zjcs.Official.EntityWorldInput;
 using Zjcs.Official.StoryPlayables;
 using Zjcs.Official.StoryPlayableManager;
+using Zjcs.Official.StorySourceFade;
 using Zjcs.Official.World.NativeTerrain.Common;
 using Zjcs.Offline.World.NativeMap14EntityRadar;
 using Zjcs.Offline.World.NativeMap14SharedEntities;
@@ -144,7 +146,7 @@ namespace Zjcs.Editor.Map14
                     controllerHost.SetActive(true); radar.Begin();
                     Require(radar.Calls.Count == 3 && radar.Calls.All(call => call.StartsWith("enter:")) && removal.ReceiverCount == 3,
                         "original scan did not enter the three adjacent entities");
-                    var offsets = (IList)GetPrivate(typeof(MapControllerEntityRadar), radar, "mAroundPosOffsetList");
+                    var offsets = (IList)GetPrivate(typeof(ECMapControllerEntityRadarView), radar.ManagedView, "mAroundPosOffsetList");
                     Require(offsets.Count == 4, "original Manhattan radius-one offsets differ");
                     var firstSupport = supports[1];
                     dispatcher.GetType().GetMethod("FireEvent").Invoke(dispatcher, new[] { ((NativeMap14SharedViewEntity)entities[2].Entity).Original, null });
@@ -158,6 +160,34 @@ namespace Zjcs.Editor.Map14
                     Require(((NativeMap14SharedViewEntity)entities[0].Entity).Grid.ReceiverCount == 0, "original scan grid subscription leaked");
                     foreach (var support in supports) support.RadarTipProvider.OnDisable();
                     Require(removal.ReceiverCount == 0, "provider disable left native remove receivers");
+                    // Exercise the current managed view directly as well as the
+                    // component adapter, using the same original grid and cells.
+                    var managed = new ManagedRadarProbe { MapMyCharacterManager = manager, MapInput = new ScanQueries(queries), MapRootManagerProxy = new Lookup(entities) };
+                    ((IECView)managed).Init(new RadarBridge(entities[0]));
+                    var originalGrid = ((NativeMap14SharedViewEntity)entities[0].Entity).Grid;
+                    int receiversBefore = originalGrid.ReceiverCount;
+                    ((IECView)managed).Load(entities[0].Entity, false);
+                    Require(managed.Calls.Count == 3 && originalGrid.ReceiverCount == receiversBefore + 1 && manager.ReceiverCount == 1,
+                        "current managed radar registers exactly once on the owning original grid");
+                    manager.SetCurrent(controller);
+                    Require(managed.Calls.Count == 3 && originalGrid.ReceiverCount == receiversBefore + 1,
+                        "repeated main-controller notification does not duplicate registration or scan");
+                    var hideHost = new GameObject("Managed radar unregister ownership fixture");
+                    var hideTip = hideHost.AddComponent<UnregisterTip>();
+                    hideTip.Owner = managed; managed.Own(entities[1], hideTip);
+                    manager.SetCurrent(null);
+                    Require(!managed.Registered && managed.TipCount == 0 && managed.RangeCount == 0 && hideTip.Immediate && hideTip.ClearedBeforeHide
+                        && originalGrid.ReceiverCount == receiversBefore,
+                        "current unregister clears owned tips before immediate hide and releases original grid receiver");
+                    foreach (var support in supports) support.RadarTipProvider.OnDisable();
+                    manager.SetCurrent(controller);
+                    Require(managed.Registered && managed.Calls.Count == 6 && originalGrid.ReceiverCount == receiversBefore + 1,
+                        "main-controller restoration rescans the current original range");
+                    ((IECView)managed).Unload();
+                    Require(manager.ReceiverCount == 0 && originalGrid.ReceiverCount == receiversBefore && !managed.Registered && managed.RangeCount == 0,
+                        "current unload releases controller and grid subscriptions and both range sets");
+                    foreach (var support in supports) support.RadarTipProvider.OnDisable();
+                    UnityEngine.Object.Destroy(hideHost);
                     // A body fixture exercises all anchor branches independently of prefab geometry.
                     var bodyHost = new GameObject("Original radar anchor fixture");
                     var bodyEntity = bodyHost.AddComponent<MyEntity>(); bodyEntity.Entity = new BodyEntity();
@@ -200,7 +230,35 @@ namespace Zjcs.Editor.Map14
         { public MyEntity Entity; public MyEntity MyEntity => Entity; public Pos2d GridPos => Entity.myGridTransform.Pos; }
         private sealed class CharacterManager : IRadarCharacterManager
         { public IRadarCharacterController Current; public IRadarCharacterController MyMeUiCharacter => Current;
-            public event Action<IRadarCharacterController, IRadarCharacterController> OnMeMapControllerUpdated { add { } remove { } } }
+            public event Action<IRadarCharacterController, IRadarCharacterController> OnMeMapControllerUpdated;
+            public int ReceiverCount => OnMeMapControllerUpdated?.GetInvocationList().Length ?? 0;
+            public void SetCurrent(IRadarCharacterController current) { var previous=Current;Current=current;OnMeMapControllerUpdated?.Invoke(previous,current); } }
+        private sealed class ManagedRadarProbe:ECMapControllerEntityRadarView
+        {
+            public readonly List<string> Calls=new List<string>();
+            public int TipCount=>mRadarTipDict.Count;
+            public bool Registered=>(bool)GetPrivate(typeof(ECMapControllerEntityRadarView),this,"mRegistered");
+            public int RangeCount=>((ICollection<EcEntityIdentifier>)GetPrivate(typeof(ECMapControllerEntityRadarView),this,"mRangeEntityIdList")).Count+((ICollection<EcEntityIdentifier>)GetPrivate(typeof(ECMapControllerEntityRadarView),this,"mPreRangeEntityIdList")).Count;
+            public void Own(MyEntity entity,MapControllerEntityRadarTipBase tip)=>mRadarTipDict.Add(entity,tip);
+            public override MapControllerEntityRadarTipBase AddTip(IMapControllerEntityRadarSupport support,MapControllerEntityRadarTipBase prefab){Calls.Add("enter:"+support.MyEntity.ClassId);return null;}
+            public override void RemoveTip(MyEntity entity,bool immidietaly=false){Calls.Add("remove:"+entity.ClassId+":"+immidietaly);}
+        }
+        private sealed class UnregisterTip:MapControllerEntityRadarTipBase
+        {
+            public ManagedRadarProbe Owner;public bool Immediate,ClearedBeforeHide;
+            public override RadarTipType TipType=>RadarTipType.StageCamp;
+            public override bool CanShowTip(MyEntity entity)=>true;
+            public override void Hide(bool immediately,Action<MapControllerEntityRadarTipBase> callback=null){Immediate=immediately;ClearedBeforeHide=Owner.TipCount==0;Require(callback!=null,"current unregister retains its original hide callback");}
+        }
+        private sealed class RadarBridge:IECViewBridge
+        {
+            private readonly MyEntity entity;public RadarBridge(MyEntity entity){this.entity=entity;}
+            public IServiceProvider ServiceProvider=>null;public CancellationToken DestroyCancellationToken=>default;
+            public GameObject GameObject=>entity.gameObject;public IClientVisibilitySupporter ClientVisibilitySupporter=>null;
+            public IEntityFadeAnimationBridge EntityFadeAnimationBridge=>null;
+            public long StartCoroutine(IEnumerator execution)=>throw new NotSupportedException();public void StopCoroutine(long id)=>throw new NotSupportedException();
+            public T GetView<T>() where T:class,IECView=>null;
+        }
         private sealed class RadarProbe : MapControllerEntityRadar
         {
             public readonly List<string> Calls = new List<string>(); protected override void Start() { }
@@ -221,8 +279,8 @@ namespace Zjcs.Editor.Map14
         private sealed class ProviderProbe : MapControllerEntityRadarTipProviderBase
         {
             public bool Entered, Instance; public ProviderProbe(IMapControllerEntityRadarSupport source) : base(source) { }
-            public override void EntityEnter(MapControllerEntityRadar radar, IMapControllerEntityRadarSupport support, bool isInstance = false) { Entered = true; Instance = isInstance; }
-            public override void EntityLeave(MapControllerEntityRadar radar, IMapControllerEntityRadarSupport support) { }
+            public override void EntityEnter(ECMapControllerEntityRadarView radar, IMapControllerEntityRadarSupport support, bool isInstance = false) { Entered = true; Instance = isInstance; }
+            public override void EntityLeave(ECMapControllerEntityRadarView radar, IMapControllerEntityRadarSupport support) { }
         }
         private sealed class ContainerHandler : IMyContainerHandler
         {

@@ -1,24 +1,22 @@
-// Original client radar implementation; see entity radar source receipt.
+// Complete selected current source; see current entity-radar-view receipt.
+namespace Zjcs.Official.EntityRadar
+{
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using Object = UnityEngine.Object;
+using Object=UnityEngine.Object;
 using Zjcs.Official.EntityViews;
 using Zjcs.Official.EntityLifecycle;
 using Zjcs.Official.EntityTransformViews;
 using Zjcs.Official.EntityWorldStages;
 using Zjcs.Official.EntityStageOperations;
 using Zjcs.Official.EntityWorldInput;
-using Zjcs.Official.StoryPlayables;
-using Zjcs.Official.StoryPlayableManager;
-using Zjcs.Official.World.NativeTerrain.Common;
-using Zjcs.Official.World.NativeMap14Labels;
 using Zjcs.Official.EntityContainers;
-using MyContainer = Zjcs.Official.EntityContainers.MyContainer;
-using IEventReceiver = Zjcs.Official.World.Map13EntityEvents.IEventReceiver;
-using IGameObjectPoolItem = Zjcs.Official.StoryPlayables.IGameObjectPoolItem;
-namespace Zjcs.Official.EntityRadar
-{
+using Zjcs.Official.MapCharacterViews;
+using Zjcs.Official.StoryPlayables;
+using Zjcs.Official.World.NativeTerrain.Common;
+using MyContainer=Zjcs.Official.EntityContainers.MyContainer;
+using IEventReceiver=Zjcs.Official.World.Map13EntityEvents.IEventReceiver;
 
 [RequireComponent(typeof(MyEntity))]
 public class MapControllerEntityRadarSupport : MonoBehaviour, IMapControllerEntityRadarSupport
@@ -77,9 +75,9 @@ public class MapControllerEntityRadarSupport : MonoBehaviour, IMapControllerEnti
 
 	public void SetOverriderRadarTipProvider(MapControllerEntityRadarTipProviderBase provider)
 	{
-		MapControllerEntityRadar myOwnerRadar = mRadarTipProvider.MyOwnerRadar;
+		ECMapControllerEntityRadarView myOwnerRadar = mRadarTipProvider.MyOwnerRadar;
 		mOverriderRadarTipProvider = provider;
-		if ((Object)(object)myOwnerRadar != (Object)null)
+		if (myOwnerRadar != null)
 		{
 			mRadarTipProvider.EntityLeave(myOwnerRadar, this);
 			mOverriderRadarTipProvider.EntityEnter(myOwnerRadar, this, isInstance: true);

@@ -1,0 +1,35 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/ECMapControllerEntityRadarView.cs": "9d8a30f15ca469b5e782875f24cf49c16e2303adcb38c287941483b2c8a7b2c6",
+    ".tools/source-packages/current/official-code/client-source/MapControllerEntityRadarTipProvider.cs": "057fcd727f85f2f09cb2f8d32395acbe66f834c3c03063532ef2b54c0fe2645c",
+    ".tools/source-packages/current/official-code/client-source/MapControllerEntityRadarTipProviderBase.cs": "db19c74c8186a7501f8e0a5116291f8ee23840b5079299a034431c337a5665b4",
+    ".tools/source-packages/current/official-code/client-source/ECMapControllerEntityRadarSupportView.cs": "ebe2e2cee99176a29889a6f195bd52e746f471e581f9120e0fea0b60ff25038b",
+    ".tools/source-packages/current/official-code/client-source/MapControllerEntityRadarSupport.cs": "45017029923fab5f91ec17880b53122553423075a113b88902fd6d183d6155a7",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    "scripts/prepare_current_entity_radar_view.py": "c5fd807bdc737619b527c3f3b0da9ac89a970f3f6e33f065cd725b7e1c23d3e3",
+    "scripts/prepare_current_entity_radar_validation.py": "61d791aab04f84e050baeb3c0e718cf3a66fc57c2317a932c9dbbc266a7fb4db",
+    "unity/Assets/Game/Editor/Map14/EntityRadar/OfficialMap14EntityRadarAcceptance.cs": "7d8c064788fb557d1ffa392210f28eefd01cf9469e41b0fcec296ef980f0302d",
+    "unity/Assets/Game/Runtime/Official/EntityRadar/EntityRadarBindings.cs": "9cbdc0f51e0169a1b3967bafade5e664adef9747a8298aff29712f498e97b913",
+    "unity/Assets/Game/Runtime/Offline/World/NativeMap14EntityRadar/NativeMap14RadarWorldQueries.cs": "aa1f4f650dffad8eaf8311cb9c1814dc5182c9142450f1f2c568c4d25a067523",
+    "unity/Assets/Game/Runtime/Offline/World/NativeMap14EntityRadar/NativeMap14RadarRemovalEvents.cs": "7d439ea4793f5584eda475edd3d56a7885c415b553e6dd09f70b9ab3dec2329f"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/EntityRadar/ECMapControllerEntityRadarView.cs": "ef57d97aa086bffbc128cc5dfe7cdae9c19fc7488d7d2e8e84305d88e4b8174e",
+    "unity/Assets/Game/Runtime/Official/EntityRadar/ECMapControllerEntityRadarView.cs.meta": "1df3bb1a4fadcd55c5a70eda2dfa4a31696d0d743e7f289cf1e8ce86604a0438",
+    "unity/Assets/Game/Runtime/Official/EntityRadar/MapControllerEntityRadarTipProvider.cs": "6eb1627220425bdf481a0a5e84ed83d31b092b1627deae255bf056754e0fb29f",
+    "unity/Assets/Game/Runtime/Official/EntityRadar/MapControllerEntityRadarTipProvider.cs.meta": "a54b60691df3721c5ae28237ac016841a8a3e3f015955645aa0464d65aa3ebdf",
+    "unity/Assets/Game/Runtime/Official/EntityRadar/MapControllerEntityRadarTipProviderBase.cs": "804cc66c4acc8e507b6fa9e7bd249fca35bb6ac9b4b463b054a7ffd8ac2ad124",
+    "unity/Assets/Game/Runtime/Official/EntityRadar/MapControllerEntityRadarTipProviderBase.cs.meta": "6a722427a6734dfb07bc86016024ebdbae6800dc8d3acad06b18a0e3f38914d6",
+    "unity/Assets/Game/Runtime/Official/EntityRadar/ECMapControllerEntityRadarSupportView.cs": "d24a18dcd4ca6c7d5e2874b88f653f0408055d8bca174798c9c7974b2f85176e",
+    "unity/Assets/Game/Runtime/Official/EntityRadar/ECMapControllerEntityRadarSupportView.cs.meta": "8f1b4b79ce6409fadcf8e9f5fb06d40535acc1e32f3c954ba5e67b59496e4063",
+    "unity/Assets/Game/Runtime/Official/EntityRadar/MapControllerEntityRadarSupport.cs": "2dd0d7bd103c830b456fe9b0201671197fbcc808b8d2b457dc6f33683161df94",
+    "unity/Assets/Game/Runtime/Official/EntityRadar/MapControllerEntityRadarSupport.cs.meta": "de9c8485c172991182ac6a3ffdc85bbae57a788899f45b18341adea9287ee666",
+    "unity/Assets/Game/Runtime/Official/EntityRadar/MapControllerEntityRadar.cs": "fd4a5b23942f45697ed109a576d36343113d2c8b3a4ab7ebb7ad23773eb10f06",
+    "unity/Assets/Game/Runtime/Official/EntityRadar/MapControllerEntityRadar.cs.meta": "212494a42defbf56ba202c23034681cf5aedf9c3a2330e577975e7945ea28a3d",
+    "unity/Assets/Game/Runtime/Official/EntityRadar/Zjcs.Official.EntityRadar.asmdef": "1ae0ab15ee2c11549a9c7546bc2ca81bf9a057c9e8cc6fcf647788b3dce015af"
+  },
+  "scope": "Complete current managed radar and shared provider/support classes. Preserves controller identity gating, exact configured diamond scan, live grid/container events, leave-before-enter order, tip reuse, stage subscriptions and unregister clearing/recycling. Existing Mono component is an adapter to this same implementation. Native presentation service ownership and complete player construction remain required."
+}

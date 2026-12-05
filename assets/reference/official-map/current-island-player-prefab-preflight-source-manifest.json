@@ -4291,8 +4291,12 @@
         "ns": "",
         "asm": "Assembly-CSharp"
       },
-      "target": null,
-      "source": null
+      "target": {
+        "class": "ECMapControllerEntityRadarView",
+        "ns": "Zjcs.Official.EntityRadar",
+        "asm": "Zjcs.Official.EntityRadar"
+      },
+      "source": "unity/Assets/Game/Runtime/Official/EntityRadar/ECMapControllerEntityRadarView.cs"
     },
     {
       "original": {
@@ -4673,8 +4677,12 @@
     "scripts/prepare_current_character_honor_playables.py": "1bf38893d0791d9fbaa9e626a0399bb9bcf3536a54df06491b054e8565ae18af",
     ".tools/source-packages/current/official-code/client-source/ECCharacterHonorTitlePlayableHandler.cs": "d7995aa218ef0b62284da21d33e83576113f094296b53024847f92c2b744075a",
     "unity/Assets/Game/Runtime/Official/CharacterHonorPlayables/ECCharacterHonorTitlePlayableHandler.cs": "0de66e7e4649e643ab3f41ca95b7dea2f0cfe4d9eb5c9ed7cfa4b232bbea4e2e",
+    ".tools/source-packages/current/official-code/client-source/ECMapControllerEntityRadarView.cs": "9d8a30f15ca469b5e782875f24cf49c16e2303adcb38c287941483b2c8a7b2c6",
+    "unity/Assets/Game/Runtime/Official/EntityRadar/ECMapControllerEntityRadarView.cs": "ef57d97aa086bffbc128cc5dfe7cdae9c19fc7488d7d2e8e84305d88e4b8174e",
+    "unity/Assets/Game/Runtime/Official/EntityRadar/Zjcs.Official.EntityRadar.asmdef": "1ae0ab15ee2c11549a9c7546bc2ca81bf9a057c9e8cc6fcf647788b3dce015af",
+    "scripts/prepare_current_entity_radar_view.py": "c5fd807bdc737619b527c3f3b0da9ac89a970f3f6e33f065cd725b7e1c23d3e3",
     "scripts/record_current_island_player_prefab_preflight.py": "52cc87139bf71d254c04eb55842f208d259a184ffeda643d2ba94246733a33db",
-    "scripts/prepare_current_island_player_prefab.py": "91a86fb429b8db518a0acfb9ad92f5899ddbd7a4fc22369b43e28bae2b58e8d8",
+    "scripts/prepare_current_island_player_prefab.py": "a4e81935606f8a887e87a3d00d610e741eae6cc2c9f0092f39bc25aa0ecbe205",
     "assets/reference/official-map/current-island-player-playables-source-manifest.json": "96ff46314e9abbfcc0a101f1de9f6392fca4bc11f03d2054ee3871506a07e5ab"
   },
   "scope": "Read-only source preflight of the current complete player hierarchy. Mono and managed-reference availability is derived from the actual recovered documents and current binding registry. Recovered playable identities are matched exactly against verified installed payloads; availability does not prove formal player construction or runtime integration."
