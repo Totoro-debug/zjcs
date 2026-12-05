@@ -26,6 +26,8 @@
 
 已使用的地图界面动画按[当前官方片段来源](../../assets/reference/official-map/current-map-ui-animation-inputs-source-manifest.json)核对完整原生数据及有序外部引用表及[历史包恢复后的补充绑定](../../assets/reference/official-map/current-map-ui-animation-recovered-inputs-source-manifest.json)；相同片段保留现有导入格式、消费者名称适配、GUID 和本地编号。其他界面资源及运行代码分别维护。
 
+既有小地图入口的循环片段按[当前原生曲线来源](../../assets/reference/current-existing-ui-clip-weights-source-manifest.json)维护，保持原有轨道、事件及资源身份。
+
 既有交物界面图片按[主线目录来源](../../assets/reference/official-map/current-mainline-handin-ui-images-source-manifest.json)及[龙之国目录来源](../../assets/reference/official-map/current-map14-handin-ui-images-source-manifest.json)维护实际原生引用，保持原有 PNG、资源身份和目录格式，同步图片哈希、Sprite 几何及采样参数。[运行时目录副本](../../assets/reference/official-map/current-handin-ui-image-catalogs-source-manifest.json)同步相同图片记录，其他界面字段继续按各自来源维护。
 
 原生镜头模块按[当前共享镜头来源](../../assets/reference/official-map/current-world-camera-source-manifest.json)保留完整 `WorldCamera` 层级、控制器、视野配置、后处理和音频监听器。地图持有其生命周期，并在启用前绑定实际角色、玩家镜头设置、剧情注册、窗口与场景通知及分区准备服务；跳变镜头须等待分区准备完成。全屏窗口遮挡查询当前实际显示状态，响应打开、关闭和全屏属性变更，避免以通知次数推断遮挡。正式入口的接入范围归所属地图页。

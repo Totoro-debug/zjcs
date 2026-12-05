@@ -10,6 +10,8 @@
 
 既有界面音效按[当前音频来源](../../assets/reference/current-standalone-ui-audio-source-manifest.json)保留 GUID 与导入格式，媒体位置及增益取自当前原生播放图；共用处理约定见[官方来源](../../assets/reference/SOURCES.md)。
 
+职业界面已有的等级提示与选中循环片段按[当前原生片段](../../assets/reference/current-existing-ui-clip-weights-source-manifest.json)维护完整曲线权重，沿用原有字段格式、播放参数与资源身份。
+
 既有职业立绘 PNG 按[当前立绘来源](../../assets/reference/profession-ui/current-existing-portrait-pngs-source-manifest.json)核对原始图片身份、像素、枢轴、边框及 PPU；与当前来源一致时保留原载荷、路径和资源引用。角色目录的其他字段分别维护来源。
 
 职业信息、角色技能与战斗技能栏共用项目固定来源的技能图标，保留原始 Sprite 网格、UV、图集采样和 mip 数据；技能品质取自固定来源配置，品质框共用当前原生 Sprite 和完整图集，保留官方浮点裁剪范围及留白。职业信息的装备类型图标沿同一来源迁移。见[职业图标来源](../../assets/reference/profession-ui/skill-icons-source-manifest.json)及[战斗与角色绑定](../../assets/reference/battle-animation/skill-icons-source-manifest.json)和[品质框来源](../../assets/reference/battle-hud/skill-quality-source-manifest.json)。
