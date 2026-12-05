@@ -1,0 +1,84 @@
+{
+  "manifest": "911_156995",
+  "verified_code_inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/WindowManager.cs": "64894653a1ca9b663d60fd88e33eeccf38665a98eda23a3aabe6849c0e330785",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/IWindowManager.cs": "490fc594443042eaad9093b871e9508c3e7a99eaa1e8c352ed6d1a77729e93cf",
+    ".tools/source-packages/current/official-code/framework-firstpass-source/IWindowOperator.cs": "656338cdd52ec8a5e48c90840136dd9b4536b7547e445628d8e21d0e027fe48e",
+    ".tools/source-packages/current/official-code/managed/decoded/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09"
+  },
+  "inputs": [
+    {
+      "path": ".tools/source-packages/current/official-code/framework-firstpass-source/WindowManager.cs",
+      "sha256": "64894653a1ca9b663d60fd88e33eeccf38665a98eda23a3aabe6849c0e330785"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/framework-firstpass-source/IWindowManager.cs",
+      "sha256": "490fc594443042eaad9093b871e9508c3e7a99eaa1e8c352ed6d1a77729e93cf"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/framework-firstpass-source/IWindowOperator.cs",
+      "sha256": "656338cdd52ec8a5e48c90840136dd9b4536b7547e445628d8e21d0e027fe48e"
+    }
+  ],
+  "tools": [
+    {
+      "path": "scripts/prepare_current_window_manager.py",
+      "sha256": "f4344573b2268b69e54e47d551bd4695c8937f16fc34e00514aaf86f84e2f8fa"
+    },
+    {
+      "path": "scripts/prepare_current_window_container.py",
+      "sha256": "3025a99d21ceac109d810996397dd96865680274eb67796897590d0497eb2a72"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowContainers/WindowManager.cs",
+      "sha256": "716e3fa85826bfcf151067ced19db3eb4c01cef78c2d661f69deef4f60e2a847"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowContainers/WindowManager.cs.meta",
+      "sha256": "ff449261805163d46ef41f3c4ef5facd9968bff7cee3f6de41ef44c6ee1ea718"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowContainers/IWindowManager.cs",
+      "sha256": "8e16261097d8a9b5ef8266ea3e88db51798339b3a8b206b96bc50a221600f1fc"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowContainers/IWindowManager.cs.meta",
+      "sha256": "910c6aca408aceab6bd53d47333d3980b069715690c6a95827f0d7278aaaadf9"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowContainers/IWindowOperator.cs",
+      "sha256": "2c34e8fa5993e667deca9b8dae7ec61f69b60dc3f6c44bba35dceda0a9713653"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowContainers/IWindowOperator.cs.meta",
+      "sha256": "8355a3a3a13102e8e00a76a97972f741fe42949250dfb4f019a972ecde859311"
+    }
+  ],
+  "bindings": [
+    {
+      "path": "unity/Assets/Game/Runtime/Official/WindowOperations/WindowPopupQueue.cs",
+      "sha256": "e87c0b0488a39bf677d67bf9b02db8e64e256aeba23f96785e9360cb1c95206f"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/StoryUI/NativeStoryWindowState.cs",
+      "sha256": "9ecd91934a3cdfd74642d1e5717de30e9a6bc3ffb5e7a891a52e05efcfa8d619"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/StoryUI/NativeStoryWindowState.cs.meta",
+      "sha256": "bc0397933da0dbe7ed44b1f6713635900a7d5b68706b26702a2d36b756f4f74a"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Offline/StoryUI/Zjcs.Offline.StoryUI.asmdef",
+      "sha256": "6f97e223c0239635e36de124c234fe8246b600d0de0cece03d3b8c3cf86b3c42"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/World/NativeStoryMaskHost.cs",
+      "sha256": "a3f72828fed8d9647bd426d62558a7c7eb31c901a72566b7a5a9509046902cac"
+    }
+  ],
+  "operation": "Complete current manager and interfaces, reusing the verified original dual queue and complete native containers. Reconstruct ExecuteWindow; retain container selection, global/local ordering, context lifetime/node inheritance, pause/resume boundaries, removal/close notification distinction, queue locks, cancellation and completion order. Explicit enum conversions bind the shared popup. Only logging/subscription plumbing and additional owned-scope loop shutdown differ. Actual island scene/UI binding remains separate."
+}

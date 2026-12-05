@@ -1,7 +1,7 @@
 // Migrated selected source; see current-window-queue-source-manifest.json.
 using Object = UnityEngine.Object;
 using Zjcs.Official.StoryPlayables;
-using PopupWindow = Zjcs.Official.WorldUI.WorldPopupWindow;
+using PopupWindow = Zjcs.Official.World.Map13MiniMapWindows.PopupWindow;
 
 namespace Zjcs.Official.WindowOperations
 {

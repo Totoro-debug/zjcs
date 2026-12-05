@@ -25,6 +25,7 @@ def prepare(work):
     original.parent.mkdir(parents=True, exist_ok=True)
     original.write_bytes(json.dumps(proof['priority_settings']['fields']).encode())
     folder = project / 'Assets/Editor/StoryWindowWaitValidation'
+    shutil.copy2(ROOT / 'scripts/fixtures/story_window_operation_pump.cs', folder / 'StoryWindowOperationPump.cs')
     shutil.copy2(ROOT / 'scripts/fixtures/current_window_queue_checks.cs', folder / 'CurrentWindowQueueChecks.cs')
     fixture = folder / 'StoryWindowWaitValidation.cs'
     text = fixture.read_text('utf8')

@@ -145,7 +145,7 @@ public IWindowContainerManager WindowManager { get; set; }
 		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00be: Unknown result type (might be due to invalid IL or missing references)
-		PopupWindow popupWindow = operation.GameObject.GetComponent<PopupWindow>();
+		PopupWindow popupWindow = operation.PopupWindow;
 		try
 		{
 			operation.InitMethod?.Invoke(operation.GameObject);

@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using Zjcs.Offline.Story;
 using Zjcs.Official.StoryMasks;
 using Zjcs.Official.WorldUI;
 
@@ -12,11 +13,35 @@ namespace Zjcs.Presentation.World
         private Transform windowsRoot;
         private GameObject lastWindow;
         private bool opening;
+        private NativeStoryWindowState nativeWindows;
         public StoryMaskManager Manager { get; private set; }
         public GameObject LastNonTipWindow => FindLastWindow();
         public event Action<GameObject> OnWindowClosing;
         public event Action<GameObject> OnWindowClosed;
         public event Action<bool> OnOpeningWindowStateChanged;
+
+        public void BindNativeWindows(NativeStoryWindowState windows)
+        {
+            if (nativeWindows != null)
+            {
+                nativeWindows.OnWindowClosing -= NativeWindowClosing;
+                nativeWindows.OnWindowClosed -= NativeWindowClosed;
+                nativeWindows.OnOpeningWindowStateChanged -= NativeOpeningChanged;
+            }
+            nativeWindows = windows;
+            lastWindow = null;
+            opening = false;
+            if (nativeWindows != null)
+            {
+                nativeWindows.OnWindowClosing += NativeWindowClosing;
+                nativeWindows.OnWindowClosed += NativeWindowClosed;
+                nativeWindows.OnOpeningWindowStateChanged += NativeOpeningChanged;
+            }
+        }
+
+        private void NativeWindowClosing(GameObject window) => OnWindowClosing?.Invoke(window);
+        private void NativeWindowClosed(GameObject window) => OnWindowClosed?.Invoke(window);
+        private void NativeOpeningChanged(bool value) => OnOpeningWindowStateChanged?.Invoke(value);
 
         public static NativeStoryMaskHost Create(Transform root, Func<string, string> localize = null)
         {
@@ -63,6 +88,7 @@ namespace Zjcs.Presentation.World
 
         private GameObject FindLastWindow()
         {
+            if (nativeWindows != null) return nativeWindows.LastNonTipWindow;
             if (!windowsRoot) return null;
             WorldPopupWindow last = null;
             foreach (var popup in windowsRoot.GetComponentsInChildren<WorldPopupWindow>(false))
@@ -76,6 +102,7 @@ namespace Zjcs.Presentation.World
 
         private void Update()
         {
+            if (nativeWindows != null) return;
             GameObject current = FindLastWindow();
             if (current != lastWindow)
             {
@@ -89,5 +116,6 @@ namespace Zjcs.Presentation.World
 
         private void OnEnable() => Manager?.Enable();
         private void OnDisable() => Manager?.Disable();
+        private void OnDestroy() => BindNativeWindows(null);
     }
 }

@@ -30,7 +30,8 @@ public static class CurrentSharedPopupValidation
     {
         string failure;
         void Observe(string message, string stack, LogType type)
-        { if (type == LogType.Error || type == LogType.Exception || type == LogType.Assert) failure ??= message; }
+        { if (CurrentWindowManagerChecks.ConsumeExpectedDiagnostic(message)) return;
+          if (type == LogType.Error || type == LogType.Exception || type == LogType.Assert) failure ??= message; }
         async void Start()
         {
             Application.runInBackground = true; AudioListener.volume = 0;
@@ -41,6 +42,7 @@ public static class CurrentSharedPopupValidation
                 await CurrentSharedPopupChecks.Verify(deadline.Token);
                 await CurrentWindowContainerChecks.Verify(deadline.Token);
                 await CurrentWindowFactoryChecks.Verify(deadline.Token);
+                await CurrentWindowManagerChecks.Verify(deadline.Token);
                 if (failure != null) throw new InvalidOperationException("Popup logged an error: " + failure);
                 Debug.Log("CURRENT_SHARED_POPUP_NATIVE_PASSED");
                 SessionState.SetBool(Active, false); EditorApplication.Exit(0);

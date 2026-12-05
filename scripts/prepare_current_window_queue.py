@@ -83,7 +83,7 @@ def build(work):
             text = replace(text, 'WindowQueuePrioritySettings.Value.', 'Settings.')
         elif name == 'PopupWindowOperation.cs':
             imports = ('using Object = UnityEngine.Object;\nusing Zjcs.Official.StoryPlayables;\n'
-                       'using PopupWindow = Zjcs.Official.WorldUI.WorldPopupWindow;\n')
+                       'using PopupWindow = Zjcs.Official.World.Map13MiniMapWindows.PopupWindow;\n')
             text = replace(text, 'public class PopupWindowOperation : CustomYieldInstruction\n{',
                            'public class PopupWindowOperation : CustomYieldInstruction\n{\n\tprivate readonly IWindowQueuePriorityProvider priorityProvider;')
             text = replace(text, 'string node, bool autoAdjustByWindowContext)',
@@ -101,7 +101,7 @@ def build(work):
     outputs[DEST / 'WindowPopupQueue.cs'] = wrap(queue, 'using System.Collections.Generic;\nusing UnityEngine;\nusing Object = UnityEngine.Object;\n')
     outputs[DEST / 'Zjcs.Official.WindowOperations.asmdef'] = (json.dumps(dict(
         name='Zjcs.Official.WindowOperations', rootNamespace=NAMESPACE, autoReferenced=True,
-        references=['Zjcs.Official.StoryPlayables', 'Zjcs.Official.WorldUI']), indent=2) + '\n').encode()
+        references=['Zjcs.Official.StoryPlayables', 'Zjcs.Official.World.Map13MiniMapWindows']), indent=2) + '\n').encode()
     with Apk.current() as apk:
         obj = apk.asset('scriptableconfig_modules_window', 'Assets/ScriptableConfig/Modules/Window/WindowQueuePrioritySettings.asset')
         fields = ScriptSchemas(code_root=code).read(obj)
@@ -141,8 +141,10 @@ def build(work):
     all_paths.update(Path(str(folder) + '.meta') for folder in folders)
     RECEIPT.write_bytes((json.dumps(dict(manifest=source.version, verified_code_inputs=verified,
         inputs=[record(code / path) for path in (*names.values(), *extra)], priority_settings=original,
-        bindings=[record(ROOT / 'unity/Assets/Game/Runtime/Offline/StoryUI' / name)
-            for name in ('StoryWindowOperationPump.cs', 'StoryWindowOperationPump.cs.meta', 'Zjcs.Offline.StoryUI.asmdef')],
+        bindings=[record(ROOT / relative) for relative in (
+            'unity/Assets/Game/Runtime/Official/WindowContainers/WindowManager.cs',
+            'unity/Assets/Game/Runtime/Official/WindowContainers/WindowManager.cs.meta',
+            'unity/Assets/Game/Runtime/Offline/StoryUI/Zjcs.Offline.StoryUI.asmdef')],
         tools=[record(Path(__file__).resolve())], outputs=[record(path) for path in sorted(all_paths)],
         operation='Migrate complete original PriorityQueue, popup operation, priority settings/provider, enums and WaitForPopupData class. Move namespaces and the nested queue declaration; bind original popup component/GAction ports. Priority provider is an explicit constructor dependency; GetUIWindowName retains Path.GetFileName. Only duplicate-Done diagnostic formatting changes. Preserve original constructor assignments, queue comparator/FIFO, active queued-window identity, removal without completion and Clear cancellation behavior. This queue does not itself replace the formal window factory or container.'), ensure_ascii=False, indent=2) + '\n').encode('utf8'))
     print('Current complete window queue migrated; configured queued windows:', len(settings))

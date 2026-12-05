@@ -45,13 +45,13 @@
   "tools": [
     {
       "path": "scripts/prepare_current_window_container.py",
-      "sha256": "352b909f3edbbeae56ee95b66538f9bbe2411d1625b23b8e4501a1e9db8d7bc5"
+      "sha256": "3025a99d21ceac109d810996397dd96865680274eb67796897590d0497eb2a72"
     }
   ],
   "outputs": [
     {
       "path": "unity/Assets/Game/Runtime/Official/WindowContainers/WindowContainer.cs",
-      "sha256": "39bea865a58d2f3e73a9da3c786b2df5e25b5be854d274c982fa5d9a4fc3b047"
+      "sha256": "cd60d573d1173a20f80a6eeb053dfef3776d0cbe169b6d2936a4471a897623d7"
     },
     {
       "path": "unity/Assets/Game/Runtime/Official/WindowContainers/WindowContainer.cs.meta",
@@ -126,5 +126,5 @@
       "sha256": "c94ce1120dbd92c9d6dafbca22b25791b711094f2d70ee1c7326dd1ff9ad7e6a"
     }
   ],
-  "operation": "Complete original container and control strategies. Reconstruct both async state machines; retain mask prepare before duplicate close, removal before hide, parallel dependent closes, 10-step sorting, duplicate lookup quirks, disable/scene/low-memory behavior. Replace only DI/singleton/application subscription and diagnostic formatting with explicit service ports. Resolve the native PopupWindow from the operation GameObject. Resource factory and actual island manager binding remain separate."
+  "operation": "Complete original container and control strategies. Reconstruct both async state machines; retain mask prepare before duplicate close, removal before hide, parallel dependent closes, 10-step sorting, duplicate lookup quirks, disable/scene/low-memory behavior. Replace only DI/singleton/application subscription and diagnostic formatting with explicit service ports. Resource factory and actual island manager binding remain separate."
 }

@@ -15,6 +15,8 @@ def prepare(work):
     if not (project / 'Assets/Resources/StoryCameraValidation/island-stories.json').is_file():
         raise ValueError('Stage the full isolated island entry project first')
     stage_runtime_modules(project, ROOT / 'unity/Assets/Game/Runtime', ['Zjcs.Presentation.World', 'Zjcs.Offline.StoryUI'])
+    for suffix in ('', '.meta'):
+        (project / ('Assets/Game/Runtime/Offline/StoryUI/StoryWindowOperationPump.cs' + suffix)).unlink(missing_ok=True)
     folder = project / 'Assets/Editor/StoryWindowWaitValidation'
     folder.mkdir(exist_ok=True)
     shutil.copy2(ROOT / 'scripts/fixtures/story_window_wait_validation.cs', folder / 'StoryWindowWaitValidation.cs')

@@ -6,6 +6,9 @@ using UnityEngine;
 using Zjcs.Official.StoryPlayables;
 using Zjcs.Official.WindowOperations;
 
+// Controlled operation driver for isolated story-mask cancellation tests.
+// Product window flow uses the complete original WindowManager.
+
 namespace Zjcs.Offline.Story
 {
     // The original WindowContainer owns factory preparation, masks, duplicate

@@ -118,10 +118,6 @@ def build(work):
     text = text.replace('Disposable.AddTo<IDisposable>(ApplicationService.OnLowMemory.Subscribe(OnLowMemory), ref mDisposableBag);',
         'mLowMemorySubscription = ApplicationService.OnLowMemory.Subscribe(OnLowMemory);')
     text = text.replace('mDisposableBag.Dispose();', 'mLowMemorySubscription?.Dispose();')
-    # The operation module still exposes a legacy window getter. The native
-    # container always resolves its actual original component on the same GO.
-    text = text.replace('PopupWindow popupWindow = operation.PopupWindow;',
-        'PopupWindow popupWindow = operation.GameObject.GetComponent<PopupWindow>();')
     text = text.replace('internal void Close(', 'public void Close(')
     text = text.replace('internal void UpdateMaskByWindow(', 'public void UpdateMaskByWindow(')
     text = text.replace('Object.op_Implicit((Object)(object)GetWindow(window.WindowName))',
@@ -154,7 +150,7 @@ def build(work):
     RECEIPT.write_bytes((json.dumps(dict(manifest=source.version, verified_code_inputs=verified,
         inputs=[record(path) for path in inputs], tools=[record(Path(__file__).resolve())],
         outputs=[record(path) for path in paths],
-        operation='Complete original container and control strategies. Reconstruct both async state machines; retain mask prepare before duplicate close, removal before hide, parallel dependent closes, 10-step sorting, duplicate lookup quirks, disable/scene/low-memory behavior. Replace only DI/singleton/application subscription and diagnostic formatting with explicit service ports. Resolve the native PopupWindow from the operation GameObject. Resource factory and actual island manager binding remain separate.'), ensure_ascii=False, indent=2) + '\n').encode())
+        operation='Complete original container and control strategies. Reconstruct both async state machines; retain mask prepare before duplicate close, removal before hide, parallel dependent closes, 10-step sorting, duplicate lookup quirks, disable/scene/low-memory behavior. Replace only DI/singleton/application subscription and diagnostic formatting with explicit service ports. Resource factory and actual island manager binding remain separate.'), ensure_ascii=False, indent=2) + '\n').encode())
 
 
 if __name__ == '__main__':
