@@ -60,6 +60,8 @@ def stage(work, project, *, fixture_name='rebate_confirmation_native_validation.
     shutil.copyfile(commerce_asmdef, commerce_target)
     inputs[commerce_asmdef.relative_to(ROOT).as_posix()] = hashlib.sha256(commerce_asmdef.read_bytes()).hexdigest()
     for name in ('CommerceFeatureRuntime.cs', 'CommercePayRebateConfirmationServices.cs', 'CommercePayRebateTakeServices.cs',
+                 'CommercePayRebatePageServices.cs','CommercePayRebatePageServices.cs.meta',
+                 'CommercePayRebateIntroductionServices.cs','CommercePayRebateIntroductionServices.cs.meta',
                  'CommercePayRebateConfirmationServices.cs.meta', 'CommercePayRebateTakeServices.cs.meta',
                  'Zjcs.Presentation.Commerce.asmdef'):
         original = ROOT/'unity/Assets/Game/Runtime/Presentation/Commerce'/name

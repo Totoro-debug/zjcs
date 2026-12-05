@@ -95,12 +95,7 @@ namespace Zjcs.Official.PayRebatePageUI
             base.OnDisableAndInited();
         }
 
-        void RefreshRuleText()
-        {
-            var currency = new CultureTextArg("UI_" + services.Currency + "_Count", 1);
-            var ratio = CultureNumberArg.Compact(services.CurrencyStarRatio);
-            mRuleText.Format(currency, ratio);
-        }
+        void RefreshRuleText() => PayRebatePageContent.FormatRule(mRuleText,services);
 
         void ShowPayInfo()
         {
@@ -122,51 +117,9 @@ namespace Zjcs.Official.PayRebatePageUI
             }
         }
 
-        void SetRebateItemContent()
-        {
-            var settings = services.Bands;
-            int count = settings.Count, lastMinimum = 0;
-            for (int index = 0; index < count; index++) {
-                var setting = settings[index];
-                TextKeyArgWrap range;
-                if (index == count - 1) {
-                    lastMinimum = setting.MinStarValue[services.Currency];
-                    range = new TextKeyArgWrap("pay_top_up_rebate_level_2", lastMinimum);
-                }
-                else {
-                    int minimum = setting.MinStarValue[services.Currency];
-                    if (minimum != 0) minimum++;
-                    int maximum = settings[index + 1].MinStarValue[services.Currency];
-                    range = new TextKeyArgWrap("pay_top_up_rebate_level_1", minimum, maximum);
-                }
-                var description = new TextKeyArgWrap("pay_top_up_rebate_rule_voucher", setting.VoucherPercent);
-                mTopUpRebateItems[index].SetContent(range, description);
-            }
-            mTopUpRebateItems[count].SetContent(
-                new TextKeyArgWrap("pay_top_up_rebate_level_3_extra_rank", lastMinimum),
-                new TextKeyArgWrap("pay_top_up_rebate_level_3_extra_award"));
-        }
+        void SetRebateItemContent() => PayRebatePageContent.FillBands(services.Bands,services.Currency,mTopUpRebateItems);
 
-        void RefreshAppearance(long playerId, AppearanceData playerAppearance, int profession, Sex sex)
-        {
-            var preview = new AppearanceData {
-                SkinMap = new Dictionary<SkinType, SkinData>(playerAppearance.SkinMap),
-                DyeMap = new Dictionary<DyeType, SkinDyeData>(playerAppearance.DyeMap),
-                AppendAppearanceDict = new Dictionary<SkinType, int>(playerAppearance.AppendAppearanceDict),
-                EquipSkinDict = new Dictionary<EquipPos, int>(playerAppearance.EquipSkinDict),
-                ModifyTimeStamp = playerAppearance.ModifyTimeStamp
-            };
-            preview.SkinMap.Remove(SkinType.sWeapon);
-            preview.AppendAppearanceDict.Remove(SkinType.sWeapon);
-            preview.EquipSkinDict.Remove(EquipPos.SecondWeapon);
-            int itemId = services.AppearanceItemId(services.Sex);
-            if (!services.HasAppearance(itemId)) {
-                Debug.LogError("[Top Up Rebate] can`t find AppendAppearanceInfo by item id:" + itemId);
-                return;
-            }
-            preview.AppendAppearanceDict[SkinType.body] = itemId;
-            mPreviewAppearance.RefreshAppearance(playerId, sex, profession, preview);
-        }
+        void RefreshAppearance(long playerId, AppearanceData playerAppearance, int profession, Sex sex) => PayRebatePageContent.RefreshPreview(mPreviewAppearance,services);
 
         void OnOpenRebateDetailBtnClick() => services.PopupVoucherRuleTable(this);
         void OnOpenRebateFormulaBtnClick() => services.PopupFormula(this, mCurStarValue);

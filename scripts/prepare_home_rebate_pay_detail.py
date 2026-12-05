@@ -64,7 +64,7 @@ def record(work):
     data=dict(manifest=proof['manifest'],apk_sha256=proof['apk_sha256'],original_code=original,original_prefab=selection,
         installed_outputs=outputs,module_sources={row['path']:row['sha256'] for row in map(identity,sources)},
         language=proof['language'],adaptations=proof['native_adaptations'],
-        scope='Original payment detail, source-equivalent corner placement and pointer lifecycle installed and verified in the independent complete Unity project. The fourth corner branch retains its original upward Y offset. Permanent rebate introduction, actual entry-button positioning, building entry and Windows Player remain pending.')
+        scope='Original payment detail, source-equivalent corner placement and pointer lifecycle installed and verified in the independent complete Unity project. The fourth corner branch retains its original upward Y offset. Actual introduction-button composition is verified by the introduction module; building entry and Windows Player remain pending.')
     RECEIPT.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n','utf8',newline='\n')
 
 

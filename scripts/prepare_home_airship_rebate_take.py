@@ -62,6 +62,8 @@ def record(work):
         sources.append(runtime/'Offline/ProfessionUI'/name)
     for relative in ('Presentation/Commerce/CommercePayRebateTakeServices.cs',
                      'Presentation/Commerce/CommercePayRebateTakeServices.cs.meta',
+                     'Presentation/Commerce/CommercePayRebatePageServices.cs',
+                     'Presentation/Commerce/CommercePayRebatePageServices.cs.meta',
                      'Presentation/Commerce/CommerceFeatureRuntime.cs',
                      'Presentation/Commerce/Zjcs.Presentation.Commerce.asmdef',
                      'Offline/Commerce/OfflineCashRebateRules.cs','Offline/Commerce/Zjcs.Offline.Commerce.asmdef'):

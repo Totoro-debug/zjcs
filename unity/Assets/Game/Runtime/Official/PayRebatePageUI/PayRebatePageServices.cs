@@ -32,11 +32,10 @@ namespace Zjcs.Official.PayRebatePageUI
         }
     }
 
-    public interface IPayRebateTakeServices : IFirstPayPreviewServices
+    public interface IPayRebatePageServices : IFirstPayPreviewServices
     {
         int Profession { get; }
         long CashRechargeValue { get; }
-        long ClaimedVoucherValue { get; }
         ECurrencyType Currency { get; }
         IReadOnlyList<TopUpRebateSetting> Bands { get; }
         int CurrencyStarRatio { get; }
@@ -47,11 +46,22 @@ namespace Zjcs.Official.PayRebatePageUI
         void PopupVoucherRuleTable(IWindowOperator owner);
         void PopupFormula(IWindowOperator owner, long starValue);
         void PopupAppearanceItem(IWindowOperator owner, int itemId);
+        event Action Unavailable;
+        void Close(GameObject window);
+    }
+
+    public interface IPayRebateIntroductionServices : IPayRebatePageServices
+    {
+        IDisposable ReadAccountStatistics(Action<long, long> ready);
+        void PopupPayDetail(IWindowOperator owner, long previous, long current, Vector3 targetPoint);
+    }
+
+    public interface IPayRebateTakeServices : IPayRebatePageServices
+    {
+        long ClaimedVoucherValue { get; }
         void PopupConfirmation(IWindowOperator owner);
         GameObject PopupAward(IWindowOperator owner, PayRebateAward award);
         IDisposable SubscribeAwards(Func<PayRebateAward, bool> handler);
         event Action<GameObject> WindowClosed;
-        event Action Unavailable;
-        void Close(GameObject window);
     }
 }
