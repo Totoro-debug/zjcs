@@ -22,7 +22,7 @@ namespace Zjcs.Offline.HomeAppearanceDetails
             windows.WindowClosed += Closed;
         }
         public GameObject Show(int id, long required, IItemDetailBindings details, IAppearanceItemDetailServices services,
-            Func<string, string> text, Canvas stackingOwner = null)
+            Func<string, string> text, Canvas stackingOwner = null, Action<GameObject> initialized = null)
         {
             if (disposed) throw new ObjectDisposedException(nameof(OfflineHomeAppearanceDetailWindow));
             if (details == null || services == null || text == null) throw new ArgumentNullException();
@@ -38,6 +38,7 @@ namespace Zjcs.Offline.HomeAppearanceDetails
             }, root => {
                 if (disposed) { windows.Close(root); return; }
                 root.GetComponent<AppearanceItemDetailDialog>().Init(id, required);
+                initialized?.Invoke(root);
             }, stackingOwner);
         }
         public GameObject Instantiate(GameObject prefab, Transform parent)
