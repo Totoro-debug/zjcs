@@ -14,7 +14,7 @@
 
 `FirstBattle` 的运行图与对白按[当前运行数据来源](../../assets/reference/official-map/current-island-story-runtime-source-manifest.json)替换所属历史记录，共用正式地图调度器；保留完整节点参数、端口连接、剧情表记录、对白顺序及角色身份。数据接入不代表弹窗等待、NPC 演出和完整首战流程已完成还原。
 
-非提示弹窗等待按[当前等待来源](../../assets/reference/official-map/story-window-waits-source-manifest.json)保留原始异步帧阶段、遮罩切换及取消清理；条件节点保留同步通知与显式退订。所属场景仍须接入真实窗口操作队列和容器成员，不能以固定满足条件代替。
+非提示弹窗等待按[当前等待来源](../../assets/reference/official-map/story-window-waits-source-manifest.json)保留原始异步帧阶段、遮罩切换及取消清理；条件节点保留同步通知与显式退订。[当前窗口队列](../../assets/reference/official-map/current-window-queue-source-manifest.json)保留普通队列、通知优先队列、当前排队窗口身份、回调顺序与原始配置。所属场景仍须接入原生窗口工厂、容器成员及关闭事件，不能以固定满足条件代替。
 
 首战入战及移动等待按[当前等待节点来源](../../assets/reference/official-map/story-state-waits-source-manifest.json)接入共用等待模块；入战读取正式战斗控制器的初始化状态，移动读取共用导航的实际移动状态。其他动作类型须接入原始动作代理后使用，不默认满足条件。
 
