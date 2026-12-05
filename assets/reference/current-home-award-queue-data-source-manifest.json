@@ -5849,7 +5849,7 @@
     "path": "scripts/refresh_current_home_ui_configurations.py",
     "sha256": "eebeaf995a50e0883fe2869e76b5f86e3d5ac0e89ecd8a13dc9e69ad47e6b575"
   },
-  "operation": "Refresh only installed home window text keys and existing native field/table projections using current authenticated inputs. Require exact typed equality of all nontext fields; preserve native classifications, selected furniture/hangup rows, rule-tip ordering, item data or color fields as applicable. Preserve resource schema, ordering, paths and metadata. No unused resource conversion or same-format runtime validation; window prefabs and runtime implementations retain separate provenance.",
+  "operation": "Refresh installed award text keys, existing item fields and the complete current GlobalColors object from authenticated current inputs. GlobalColors removes ChatMentionColor; Green, White and TextColorConfig consumed by the existing queue remain exactly equal. This structure change requires graphical consumer verification, recorded separately. Preserve the installed path, resource GUID and selected item/text scope; no unused conversion.",
   "format_validation": {
     "changed_fields": [
       "global_colors"
@@ -5864,6 +5864,31 @@
       "TextColorConfig"
     ],
     "consumer_field_values_equal": true,
-    "validation": "Authenticated current GlobalColors schema compared with the installed projection; every field consumed by OfflineHomeBedAwards is present and typed/value-equal. Removed ChatMentionColor is not referenced by the consumer. JSON projection was reloaded and canonicalized after replacement."
+    "validation": "Authenticated current GlobalColors fields and the installed JSON were exercised through the original graphical reward queue, with original fonts, animations, image references, simulated pointer and muted sound dispatch. Merge, raw/extra reward text and color, queue spacing, timed/fullscreen close and subscription release passed; actual rendered text and extra color were inspected.",
+    "runtime": {
+      "result": {
+        "passed": true
+      },
+      "fixture_sha256": "1056aac7dd4aa21e452cdd035a098af59dfed8d6331195a3a4cfd7ed589f0a93",
+      "inputs": {
+        "unity/Assets/Game/Resources/Home/home-award-queue-data.json": "87d95f40cbf9ffba4bf1e66edddca4d52367430872632a074ef3b6ff0de1e1fc",
+        "scripts/fixtures/home_award_queue_validation.cs": "9cd6e846d1cdce2eb21bbe9ddbcbefc1edd079e40624a0f5e24c207b60f0fe35",
+        "scripts/prepare_current_home_award_data_validation.py": "632f1d86e27983c2bbd7c1d5bdd2f78cd14a39d1c1f9c7f896bb5a50777fae89",
+        "unity/Assets/Game/Runtime/Presentation/Home/OfflineHomeBedAwards.cs": "5feb7b36463a75d7327b8c1db7b5143a49381b3800fe7056a4b2a65a653d0143"
+      },
+      "preparation": {
+        "path": "scripts/prepare_current_home_award_data_validation.py",
+        "sha256": "632f1d86e27983c2bbd7c1d5bdd2f78cd14a39d1c1f9c7f896bb5a50777fae89"
+      },
+      "recording": {
+        "path": "scripts/record_current_home_award_data_validation.py",
+        "sha256": "2596bb5c46c084e9ad6ef709a35eab9d5a8cd3d057964ef7a97d14c9b5ac4e6e"
+      },
+      "font_settings": {
+        "path": "unity/Assets/TextMesh Pro/Resources/TMP Settings.asset",
+        "sha256": "e518a76ec877c9622b792d00667c9095d3aa7fc0fa495d85bff81e055d33e2b0"
+      },
+      "scope": "Installed current JSON, original reward merge, item color and extra split, simulated pointer, queue timing and subscription disposal."
+    }
   }
 }

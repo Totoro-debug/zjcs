@@ -154,7 +154,7 @@ def refresh(work, profile):
         selection=selection, language_inputs=language_sources, changed_texts=changed_texts,
         changed_fields=['global_colors'] if changed_structure else [], format_change=changed_structure,
         generator=dict(path=Path(__file__).relative_to(ROOT).as_posix(), sha256=sha(Path(__file__).read_bytes())),
-        operation='Refresh only installed home window text keys and existing native field/table projections using current authenticated inputs. Require exact typed equality of all nontext fields; preserve native classifications, selected furniture/hangup rows, rule-tip ordering, item data or color fields as applicable. Preserve resource schema, ordering, paths and metadata. No unused resource conversion or same-format runtime validation; window prefabs and runtime implementations retain separate provenance.'),
+        operation='Refresh only installed home window text keys and existing native field/table projections using current authenticated inputs. Require exact typed equality of nontext fields except the explicitly recorded current GlobalColors structure change; its three consumed fields must remain exactly equal. Preserve selected row ordering, paths and Unity metadata. No unused resource conversion. Same-format replacements need no runtime validation; a recorded format change requires a separate run through the affected consumer. Window prefabs and runtime implementations retain separate provenance.'),
         ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print('Updated existing current home UI configuration:', profile, 'texts:', len(keys), 'changed text values:', len(changed_texts), flush=True)
 
