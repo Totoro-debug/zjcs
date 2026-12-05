@@ -10,6 +10,8 @@
 
 既有经验及等级上限按[当前经验配置](../../assets/reference/current-home-experience-rules-source-manifest.json)维护，未赐福计算使用[当前属性配置](../../assets/reference/current-home-no-bless-properties-source-manifest.json)中的已选上限、共鸣和赛季条目；保留原行选择与字段格式，不随本批扩展未使用表行，运行公式来源分别维护。
 
+未赐福的既有属性分块按[当前分块来源](../../assets/reference/current-home-property-chunks-source-manifest.json)维护，保留已选表行及字段投影，嵌套设置采用新版完整内容，补齐这些条目直接引用的必要属性组；资源与校验文件同步更新。
+
 ## 古遗物属性
 
 人物属性计算分别汇总单件古遗物和套装的属性。单件按激活状态、星级、槽位等级和效果计数计算，装配提供额外的槽位加成，赐福等级按世界阶段条件计入。套装读取各成员的激活状态和星级，累加满足条件的档位。战斗方案与完整生效的验证范围见古遗物功能页。[古遗物收藏、任务与培养](../city-and-home/functions/relics.md#完成概要)
