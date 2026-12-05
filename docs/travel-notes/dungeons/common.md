@@ -41,7 +41,7 @@
 
 已有 NPC 占位纹理另按[当前占位图来源](../../../assets/reference/dungeon-ui/current-existing-npc-placeholders-source-manifest.json)维护：保留原有 PNG 通道、单层纹理格式、采样与导入设置，采用当前原生尺寸；既有独立纹理导入不作裁剪或重缩放。
 
-旧导出图集的引用清理按[来源清单](../../../assets/reference/dungeon-ui/current-unused-atlas-carrier-retirement-source-manifest.json)维护，仅移除不再被引用的载荷及其元数据。
+旧导出资源的引用清理按[图集来源清单](../../../assets/reference/dungeon-ui/current-unused-atlas-carrier-retirement-source-manifest.json)和[原生着色器来源清单](../../../assets/reference/dungeon-ui/current-unused-native-shaders-retirement-source-manifest.json)维护，仅移除不再被引用的载荷及其元数据。
 
 旧目录中仍被使用的 Common 图像保留 Sprite 路径、GUID 和本地对象编号，使用固定来源的完整几何与图集区域，复用已安装的 Common／Common2 原生纹理；来源见[共用图像绑定](../../../assets/reference/dungeon-ui/current-legacy-common-sprites-source-manifest.json)。旧 PNG 在所有使用方完成改绑并确认无引用后移除。
 
