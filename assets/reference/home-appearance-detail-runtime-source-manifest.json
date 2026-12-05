@@ -1,0 +1,35 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "original_code": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/AppearanceItemDetailDialog.cs": "e2cc380229becea678bc43e1f51d9b9912721fe0c22dae78f50c1ea3a6f38585",
+    ".tools/source-packages/current/official-code/client-source/ItemDetailDialogSexGo.cs": "61fcac1a558a29884d04127eb7f8b387321f89145378d80e2e8b38f97b697127",
+    ".tools/source-packages/current/official-code/client-source/UIUtils.cs": "b6a88b20df5a8222afafd086f2ae949a5dc661380901bfed6f92449802f57fcf",
+    ".tools/source-packages/current/official-code/client-source/IItemDetailDialog.cs": "50915c2e519984a539ec313e2af6f20ddec9d56fd65565e2e2daff1788375490",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe"
+  },
+  "generator": {
+    "path": "scripts/prepare_home_appearance_detail_runtime.py",
+    "sha256": "d6d115bceceb56545f49448d250797f86146d91368704dd22fa725459e9112cb"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/AppearanceDetailUI.meta": "f7a34c372c720df304b14875858ff0e5e7331b112a233b61d30da4ca8438ef17",
+    "unity/Assets/Game/Runtime/Official/AppearanceDetailUI/AppearanceItemDetailDialog.cs": "34ca6865df0dde43734aad48d785f7c924925baa4180d5cc59689fdd0c755c40",
+    "unity/Assets/Game/Runtime/Official/AppearanceDetailUI/AppearanceItemDetailDialog.cs.meta": "8f5f48fffdb17dc124e0bc1ca054177d5ebdf34e7a7c57457ae46fcb3fd5248c",
+    "unity/Assets/Game/Runtime/Official/AppearanceDetailUI/ItemDetailDialogSexGo.cs": "bc81da1f814d44afd77d4b9fa440fdf9d6dd04566c5ed4a2baa484d80a49e8b4",
+    "unity/Assets/Game/Runtime/Official/AppearanceDetailUI/ItemDetailDialogSexGo.cs.meta": "2a7e1f35005ed02b3fd2d3d51440ad1051c92980b28e11cf119634c056aa713e",
+    "unity/Assets/Game/Runtime/Official/AppearanceDetailUI/AppearanceItemDetailServices.cs": "17b7007d37ba302877a9fd671d6ed3ebbfa80a4d555940ace01e96fe1cd1b730",
+    "unity/Assets/Game/Runtime/Official/AppearanceDetailUI/AppearanceItemDetailServices.cs.meta": "b1f2d3a5fe1e2ae888a0d7d2bc783c649d400a57a6f26464db0de06195b30fcc",
+    "unity/Assets/Game/Runtime/Official/AppearanceDetailUI/OfficialAppearanceDetailAssets.cs": "108225c6aee8b126cf113c93c432923451fdd747603963ed950d8cf1c6bba542",
+    "unity/Assets/Game/Runtime/Official/AppearanceDetailUI/OfficialAppearanceDetailAssets.cs.meta": "3c7f0852c8635597af6821a990295510b790a4e58a0712a8548d0b72f6e7aefe",
+    "unity/Assets/Game/Runtime/Official/AppearanceDetailUI/Zjcs.Official.AppearanceDetailUI.asmdef": "8747f9bb905703e8e6e289ab5575bccdbd961899dae92be152f3e6075c5dcbab",
+    "unity/Assets/Game/Runtime/Official/AppearanceDetailUI/Zjcs.Official.AppearanceDetailUI.asmdef.meta": "c3dc1b43fbe582c01946b3899dee7e182585af67e36c31f478c9e8042888dd30"
+  },
+  "shared_gray": {
+    "path": "unity/Assets/Game/Runtime/Official/ItemDetailUI/ItemDetailUiGray.cs",
+    "sha256": "976027b96bffca324e3933141e4a526fd689069f7700fb7bd134ece196e5546c"
+  },
+  "adaptations": "Preserve original serialized fields, detail initialization order, fashion-value conditions, sex conflict iteration and try-dress branch. Supply actual selected item/fashion/sex, window and message owners explicitly. Reuse formal ItemDetailUiGray, whose TMP effect, separate legacy text/image materials and restoration branches match current UIUtils."
+}
