@@ -1,0 +1,674 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "assets/reference/current-remaining-animation-inputs-source-manifest.json": "2973d9fcf8cf43e1ad4378ca0aa8440d3d38c4bf13664c89d241d75c70221c98",
+    "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Animations/GameEndPanelBase_Show.anim": "f69321443567ea265bdd116be15c4bd7f257f9d0c8fc7ce5eb904f76624a9577",
+    "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Animations/GameEndPanelBase_Show.anim.meta": "332a261e878f38af707105b2f455584cb519b5a3b7530d37934d66d4273f8cd4",
+    "assets/reference/dungeon-ui/884_156692/daily-dungeon-result-bindings-source-manifest.json": "0ec334349db8c0719ba2c2215ffaeaea103d6a5ecf2e6b06ab0f60d0b0d9c7bb",
+    "assets/reference/dungeon-ui/daily-dungeon-result-bindings-source-manifest.json": "5d477025d36f6e64283816d3c228ed54fd5feba7c07ef999dad21f48be4811d1",
+    "unity/Assets/Game/Resources/Map14/UI/RoadblockAnimations/UIDialog_Hide.anim.meta": "3c18e4874dd6b1c43b984c85f9798368bdb8385382b107f66dd2b9a005747bab",
+    "assets/reference/npc-assistance/roadblock-source-manifest.json": "32e47a796a188efdf1b9a5074f69daa151541fdea78030465e5b517f1ce7fb44",
+    "unity/Assets/Game/Resources/Map14/UI/roadblock-texts.json": "9952a331a1cb0078d2ec67cba1bb724d9c80cbda889b8619189989d409678d7f",
+    "unity/Assets/Game/Resources/Map14/UI/roadblock-tip-graph.json": "760b24054f629a5c36968cac0abc5db3993a333ccacc7d8fa1e243aa840e1ef8",
+    "unity/Assets/Official/World/Map/14/UI/Roadblock/element-door-graph.json": "d9149d8ea76521f68416bdff2e7b8fd42f6e919711ebfc6f2ce3e6900a652bfd",
+    "assets/reference/official-map/map14-entity-catalog-source-manifest.json": "f2c240c00a4176b9465962b361a3c7c26c0ef6e4166b758499b5ac50d8dde93b",
+    "unity/Assets/Game/Resources/Map14/Entities/catalog.json": "bb82bb674c2aeae981ccaa2a17ca5dbb1877569f370d206a433f48c29af971f8",
+    "unity/Assets/Official/World/Map/14/map14.json": "7acb3d00fbfa754569138253b08c86d0a43f8c1f9667c8bb1e1511ac46ed1897",
+    "unity/Assets/Official/World/Map/14/source-manifest.json": "a8d74b108891d31a16fa071962255fca19de626b722e0bdf4c06f2b0f93f4267",
+    "unity/Assets/Official/World/Map/14/Source/entities.json": "68ca0a9513a2036b725cb7bf585d3b95211b4fb34d34ff8372966303afa25e8b",
+    "assets/reference/official-map/map14-source-manifest.json": "04a160772dd26a9d367858ab8e9eac6a82f1886d02248d27a0d403804d5c8a2e",
+    "unity/Assets/Official/World/Map/14/Source/navigation.json": "1f0170fb765db2fcb109e9f6d6afc5d2a9ad135fbc54b9cf0ced3a1bfcced531",
+    "unity/Assets/Official/World/Map/14/Source/placement.json": "fe9488706b4b423f985a35d0f52402323741b084755676edf50dd7072829b9c4",
+    "unity/Assets/Official/World/Map/14/Source/templates.json": "0c4c5ad2cf9a3fa54ce290993e85a5bc8c81b390bfaee3a723f2a7e18396d824",
+    "unity/Assets/Official/World/Map/14/Source/tables.json": "e54c871ff3f6dbbb1e0a5a9cb0891153824e280442424760ad2523bbddbcc09c",
+    "unity/Assets/Official/World/Map/14/Source/stories.json": "d318d0a4ba0b8bbd2abf4b196e9c3ecb8dc5c394d866c72b27a436a63703ca2e",
+    "unity/Assets/Official/World/Map/14/Source/cannon-terminals.json": "b08e20411186f6aa4564a1207652d465c0590f76c24bee7fecaabe041aa1d04d",
+    "unity/Assets/Official/World/Map/14/Source/dialogues.json": "c6dcda6c65ffd3191c824fc53c121c4275b0f5629f56fc1abf94e1d0fb456d43",
+    "unity/Assets/Official/World/Map/14/Source/server-story-records.json": "7d4f54c9890cf452485afbd05642f486a0be6e23fc91ef51d6f60b3d71b453d3",
+    "unity/Assets/Official/World/Map/14/Source/localization.json": "5100699319c8070751702c7811e4e1b42c136dfcd39a180843c18c819c3e356d",
+    "unity/Assets/Official/World/Map/14/Source/entries.json": "12926115967eddddcab94e06c1b3903c0aeb82e8ac2b4d3dfa4af3a97fbc25a3",
+    "unity/Assets/Official/World/Map/14/Source/transports.json": "8b36d4b24ca64b5b85e26f6edd559e32202ef1b4e537af5a6892e2bec74d9c2c",
+    "unity/Assets/Official/World/Shared/SharedMapConfiguration/Resources/MainlineSharedWorld/MapConfiguration/placement-expected.json": "8a6c51c9142059ca8f8057b8b0bf475e1b80f06ef75cb699f0c43dd8fbf0201d",
+    "unity/Assets/Official/Combat/rules-source-manifest.json": "fbe2d8b778cc089d851f9eef60efa6e12842b42732627c14e20e167b746942a2",
+    "assets/reference/battle-hud/assist-selection-source-manifest.json": "8bffbec184fa0acbf458df9bdddeb14001f1d0d110b539bcbf60bc3c6badb5c5",
+    "assets/reference/npc-assistance/roadblock-ui-source-manifest.json": "6db28b1ab4e883b785244ce3241e9bd7f64f6db6af6e90227144f98ade87d20d",
+    "assets/reference/npc-assistance/roadblock-native-source-manifest.json": "2cd498c2617d56acbd5d08ea1b6d3d7b2594eca4c94cb5b211d67e7a785d1692",
+    "unity/Assets/Official/World/Map/14/Source/native-entity-object-graph.json": "6b830d2aaefb9ab01b51216e8c2e6af804ebdb2bc735838e078fc546cebfaf30",
+    "assets/reference/npc-assistance/roadblock-supplements-source-manifest.json": "887e6745a1e98b53e497224dbb75906d860a2ccd228a285fa1e8f9cb453b5de1",
+    "unity/Assets/Game/Resources/Map14/UI/RoadblockAnimations/UIDialog_Show.anim.meta": "70011a8cde1dbd7ec994b13f714eec0969fc91d09f86a33caa02e365d554119a",
+    "unity/Assets/Game/Resources/World/Mainline/HandIn/Normal.anim": "4dd795bea32dfbcfc1e82ead0098f004f2d9ba93010e9022fb2ce328e2187952",
+    "unity/Assets/Game/Resources/World/Mainline/HandIn/Normal.anim.meta": "d430ee55f9ac6996af8116bab76487ca54dc0bcfc7fd1eef7c2f932ee53ac5d0",
+    "assets/reference/official-map/mainline-handin-ui-bindings-source-manifest.json": "fa965cbf655f9c9f7883af7166bab970ae7a1e9601dd8cd17814fe52cdc56337",
+    "assets/reference/official-map/mainline-handin-ui-source-manifest.json": "92ffa601051da043b53ea2293731dab01dcef7e5950d543ea468bd60ecda8ad7",
+    "unity/Assets/Game/Resources/World/Mainline/HandIn/UIDialog_Hide.anim.meta": "2db6d5eecb86a2df234aa57b0f3fdbd273bb2b0a88dc1ec9ed2d4222ce5eded2",
+    "unity/Assets/Game/Resources/World/Mainline/HandIn/UIDialog_Show.anim.meta": "aa74bccf9663574540eb8dd7079d007f97d72ca4d94ebc435f55fe501b48b0ca",
+    "unity/Assets/Official/Dungeons/884/Animation/UI/Common/Normal_0.anim": "4dd795bea32dfbcfc1e82ead0098f004f2d9ba93010e9022fb2ce328e2187952",
+    "unity/Assets/Official/Dungeons/884/Animation/UI/Common/Normal_0.anim.meta": "4b7dbf99b49b0087862ee2b6037bf739dd0c25f5dac55f0113982189c572a756",
+    "assets/reference/dungeon-ui/884_156692/prefab-binding-source-manifest.json": "82089db3a207c4e687aff43fe58ceb2e292cf8dc82387c0c22fa809c03df4e8f",
+    "unity/Assets/Official/World/Map/12/Source/templates.json": "fe5c8ece6925a1eb80dc1bfea8da8064398337fd44b147788a2d1ffa12c32f4e",
+    "unity/Assets/Official/Dungeons/Animation/UI/Public/TabBottomBarCell_Off 15.anim": "963c6bb7fee7173638b77fc360320c0ff997598694f1ba984c1992ace8dc7ab8",
+    "unity/Assets/Official/Dungeons/Animation/UI/Public/TabBottomBarCell_Off 15.anim.meta": "34720c26032eb414084a85455b0502a86f8ab1826d69469ac45932dd43209cb7",
+    "assets/reference/dungeon-ui/prefab-binding-source-manifest.json": "abc9f87c50d4f1ebd0c15cf1176bf27f91d8ed8b23f67c95e600613c4317728d",
+    "unity/Assets/Official/Dungeons/Animation/UI/Public/TabBottomBarCell_On 15.anim": "608b2d275a789c88d0115935a2ea8ab08db961a333dfd2a120a7e05c01c26d9f",
+    "unity/Assets/Official/Dungeons/Animation/UI/Public/TabBottomBarCell_On 15.anim.meta": "65fafe9db9375759310f2e675a8d51c5d1298e3aa667bc4d7cb5d1ceb7cfbf29",
+    "unity/Assets/Official/Dungeons/AnimationClip/DailyDungeonBigMapRoomItem_Sel.anim": "58321b91ec43a09b70014a2337d8be1a53f1aba15816ac1a791eaa08c5025903",
+    "unity/Assets/Official/Dungeons/AnimationClip/DailyDungeonBigMapRoomItem_Sel.anim.meta": "5215b05dde829db2d25df391c0a16f2df05fc4b569311fcde0bc6d92d5801efd",
+    "unity/Assets/Official/Dungeons/Prefabs/UI/Common/Button/CommonBtn_OutputAdditionDetail_Loop.anim": "b6b68c105b8786b851e2eb5a34403b63176935814e57ca2bc21ef16dcb126939",
+    "unity/Assets/Official/Dungeons/Prefabs/UI/Common/Button/CommonBtn_OutputAdditionDetail_Loop.anim.meta": "670ed4c46de8a5df6033d92175030398b5c85795973b2837ef2bbdf9fe77c2b2",
+    "unity/Assets/Official/Dungeons/Prefabs/UI/DailyDungeon/DailyDungeonDetailContent_GameMatch_Show.anim": "39f8b83690136b649d2bd1830bb1112b76e476a80c29739e42bb3da504e95b99",
+    "unity/Assets/Official/Dungeons/Prefabs/UI/DailyDungeon/DailyDungeonDetailContent_GameMatch_Show.anim.meta": "c62658e4d2a6202ac846a0ab571954e88436b6c6a96c85ad5b8d6f3970f70192",
+    "assets/reference/official-map/map12-matching-animation-source-manifest.json": "627a148b6520d6b85279d673fa1baafdf74a2eba615cb373f79ef841f75af594",
+    "unity/Assets/Official/World/Map/14/NativeRadarTips/Animation/UI/MapRadarTipFade/StageCostTipFadeIn.anim": "668a328a2af4a176fc8332c354b901fe582e7f7386462df7a398fdfaeb339ad6",
+    "unity/Assets/Official/World/Map/14/NativeRadarTips/Animation/UI/MapRadarTipFade/StageCostTipFadeIn.anim.meta": "6c384dd02bd1efc38837308e7e918d33a6a6fee3c7d254bdf91d780d59ba959b",
+    "assets/reference/official-map/mainline-fast-kill-tip-source-manifest.json": "0db62ac3f5ed5c287df63a4d6530befceb59c88a972865477c832cb79ddcc118",
+    "assets/reference/official-map/map14-native-radar-tips-source-manifest.json": "73407b7e7b34091fc3014d8fecb73585e6779e2b2ec957c113947312d584a0cd",
+    "unity/Assets/Official/World/Map/14/NativeRoadblocks/Prefabs/Map/Common/EntityAnim/8623/8623_active.anim": "554c23a3ce6074af8b9de4145e3c8124f39c65afea5d13fbe2af23f04c897840",
+    "unity/Assets/Official/World/Map/14/NativeRoadblocks/Prefabs/Map/Common/EntityAnim/8623/8623_active.anim.meta": "dae759376308c968f7b71b5c0715dbf91368cd46bfa5e5b7766d021ae36a3a7b",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Animation/UI/Common/Normal_0.anim": "4dd795bea32dfbcfc1e82ead0098f004f2d9ba93010e9022fb2ce328e2187952",
+    "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Animation/UI/Common/Normal_0.anim.meta": "587ed8e17adcd9a1d8a47c2b33e2f4863bcab64522e89e9b0f335bbff327c8c4",
+    "assets/reference/official-map/mainline-current-minimap-panel-source-manifest.json": "5b619053d5611b5391a9c486e0763d39f377d4d3550b8845d12598e04fc7a26c",
+    "unity/Assets/Game/Resources/Map11/UI/Native-28c549da7122732ed16f07feff0094c4/ToggleOff.anim": "4755deba14113c79e72c9d39c964bdb86e4873da6352e00c2df155333dcd57fa",
+    "unity/Assets/Game/Resources/Map11/UI/Native-28c549da7122732ed16f07feff0094c4/ToggleOff.anim.meta": "f9d31ba7eea96e969337cc64ececedd3071487ab079fbc7adb4d41fb8110f03f",
+    "assets/reference/official-map/mainline-modules-source-manifest.json": "2859025e710c8f57d8302dc0da3a7d3c30afc9d1713f9b12990da1085785c34d",
+    "unity/Assets/Game/Resources/Map11/UI/Native-a790a792c99636f51a49d9128aa20a6a/ToggleOff.anim": "4755deba14113c79e72c9d39c964bdb86e4873da6352e00c2df155333dcd57fa",
+    "unity/Assets/Game/Resources/Map11/UI/Native-a790a792c99636f51a49d9128aa20a6a/ToggleOff.anim.meta": "aa32a3de3c27877dce6f5a2a9a0eb3e69bfb7e4b4414b5422489ad4694751684",
+    "unity/Assets/Game/Resources/Map11/UI/Native-ae98a3566bcf478b9daab6626c1e109b/ToggleOn.anim": "fb34d1cd2083b6ed3af3d6c2c2a918708429f63bc99c8fd5c94ea796d3fcda0c",
+    "unity/Assets/Game/Resources/Map11/UI/Native-ae98a3566bcf478b9daab6626c1e109b/ToggleOn.anim.meta": "aa33c472e66c633d187ecc60a2df853a1075326d689be76409de6c649288d2e9",
+    "unity/Assets/Game/Resources/Map11/UI/Native-e4364bbece8ce603cda28f074517fd0d/ToggleOn.anim": "fb34d1cd2083b6ed3af3d6c2c2a918708429f63bc99c8fd5c94ea796d3fcda0c",
+    "unity/Assets/Game/Resources/Map11/UI/Native-e4364bbece8ce603cda28f074517fd0d/ToggleOn.anim.meta": "da124f5030084ca0b3211de8de883228dd08853f8508f56c0e8eb6f1bb2790e0",
+    "unity/Assets/Game/Resources/Map14/UI/HandIn/Normal.anim": "4dd795bea32dfbcfc1e82ead0098f004f2d9ba93010e9022fb2ce328e2187952",
+    "unity/Assets/Game/Resources/Map14/UI/HandIn/Normal.anim.meta": "bd708eba8fc50cebc6d481dc99c7ccffc3e4cd7d2dcc64ed33d1ec7c8efbd9bd",
+    "assets/reference/official-map/map14-handin-ui-bindings-source-manifest.json": "4a4886f86d2311fb101faa68eda4d232520eb5c839d5a17303fbcbbc6043d3e2",
+    "assets/reference/official-map/map14-handin-ui-source-manifest.json": "bb4664d9d59f21955744f131628d0ef3317a657ba9dda86c31f14e674e221074",
+    "unity/Assets/Game/Resources/Map14/UI/HandIn/UIDialog_Hide.anim.meta": "bfdc40860b6c0b1111cf9b5e1954a1cc1580436d8a8d532a22bac0c56a84c547",
+    "unity/Assets/Game/Resources/Map14/UI/HandIn/UIDialog_Show.anim.meta": "f2f1544de55a312d217e6c92c8b045ee6527a23a4c1ac52ada531f8a6812a554",
+    "unity/Assets/Official/Combat/BattleReport/Animation/UI/Public/TabBottomBarCell_Off 3.anim": "f3e971917f072012911850851f4e6cbcb92480983e64e9fc9b81ee8b397c9795",
+    "unity/Assets/Official/Combat/BattleReport/Animation/UI/Public/TabBottomBarCell_Off 3.anim.meta": "c21e123a544d627220ff457a48cd6b4cffd082179d8e2f172c2aefc9ac44205f",
+    "assets/reference/battle-hud/report-panels-source-manifest.json": "47b3f1fe94a3097d4382af32591501421e5b0095d52a3f8884af285fca3e4191",
+    "unity/Assets/Official/Combat/BattleReport/Animation/UI/Public/TabBottomBarCell_Off.anim": "146a0661f9ede1aac168fe3139cef82a8cbc8e24bb8f19caae47034eceda46b3",
+    "unity/Assets/Official/Combat/BattleReport/Animation/UI/Public/TabBottomBarCell_Off.anim.meta": "ebc4707765b4d48ee50a812b0debb1052d9d833433accf6538ac8ac4f8fee34e",
+    "unity/Assets/Official/Combat/BattleReport/Animation/UI/Public/TabBottomBarCell_On 3.anim": "77613ff2ccfd3e9fe47fd14ae99bcdb09bf09d58980395f2b538781ae11edde1",
+    "unity/Assets/Official/Combat/BattleReport/Animation/UI/Public/TabBottomBarCell_On 3.anim.meta": "796ec9db48fcd14b3188eea2eeda846bde1522cf3f4f4f4ec66030155f3ea383",
+    "unity/Assets/Official/Combat/BattleReport/Animation/UI/Public/TabBottomBarCell_On.anim": "7835c2a39d862f03ee01fd0f9c1e7405ed45726cb93759e47888f7a9507ea529",
+    "unity/Assets/Official/Combat/BattleReport/Animation/UI/Public/TabBottomBarCell_On.anim.meta": "2286b4ce97d23958dac0a958f064aff66f5b0f38afcd67ba59c012d11202f5c8",
+    "unity/Assets/Official/Combat/BattleReport/Animation/UI/UIDropDown_Hide.anim": "6c23e377fa93c621934b2ee695c28d7f7fbb238ec534e6dde65f0711c18dd4cd",
+    "unity/Assets/Official/Combat/BattleReport/Animation/UI/UIDropDown_Hide.anim.meta": "4d8bc770b21a6fc0817d0ee7ac8825bd8891b38ff8f05591db45f9be0e3058a2",
+    "assets/reference/battle-hud/report-dropdown-source-manifest.json": "eeeda0e41df86f323ade27eec49c18f94c4abb7042c058266f7de919d95f24ec",
+    "unity/Assets/Official/Combat/BattleReport/Animation/UI/UIDropDown_Show.anim": "c77d160c31357172e5d7b53fc5a48cce432cb85f4af6aee60e1c00f80aadec94",
+    "unity/Assets/Official/Combat/BattleReport/Animation/UI/UIDropDown_Show.anim.meta": "a147cefe0c12e5bb4ad01d1f71e269276f3335de05b55fb25b8de3fdabdf3053",
+    "unity/Assets/Official/Combat/HUD/Resources/Combat/FunctionEntrysUI_Expand.anim": "bb8ccd96def362d058937ab445c91701e416f96aa0ffdbb19d987e496a00825b",
+    "unity/Assets/Official/Combat/HUD/Resources/Combat/FunctionEntrysUI_Expand.anim.meta": "038f0557ff5ac2614d1976fa4b56ad75a0a12e37f933a8d48c2696198fa67115",
+    "assets/reference/battle-hud/function-entry-native-source-manifest.json": "83e3d0ef8008f43879798921af00c33164c2b80271ff8a650ebed72785358745",
+    "unity/Assets/Official/Combat/HUD/Resources/Combat/FunctionEntrysUI_Fold.anim": "73dbe805bb1ca50616b7a81f33e95b8fe3711c84ee02ed2337d8e7249d483edf",
+    "unity/Assets/Official/Combat/HUD/Resources/Combat/FunctionEntrysUI_Fold.anim.meta": "cc3b4768f2692af1eff8f46e82ade1619a0e44bcc4bc0516bfed9cc59d08d1b5",
+    "unity/Assets/Official/Combat/HUD/Resources/Combat/FunctionEntrysUI_Folded.anim": "83808b94f4b45fecda9d8b93cd7dafe29ed516834be39f19c8d9a6e8bfebaa79",
+    "unity/Assets/Official/Combat/HUD/Resources/Combat/FunctionEntrysUI_Folded.anim.meta": "f6f9d3af914c2cad3b74b9dcff5bfbaecc5993c18c60f233c9e32bcd3b10a91f",
+    "unity/Assets/Official/Combat/Timeline/Native/Animations/UIGameRound_Acting_Scene.anim": "4287151e74ed6b3bbb69c96c7698e75a1276041877e5e54814c3f0837706bf09",
+    "unity/Assets/Official/Combat/Timeline/Native/Animations/UIGameRound_Acting_Scene.anim.meta": "a0290fb5e68337b98a16a72ef64385903f98d9de4d0be82c6c26a8577ff4a7db",
+    "assets/reference/battle-hud/timeline-native-source-manifest.json": "ccaa54b772d4b175c4fc84f879033698f2ec48c5bbf52f2a85f428d094984bfd",
+    "unity/Assets/Official/Combat/Timeline/Native/Animations/UIGameRound_Dead_Scene.anim": "aef1d03e065fbd796ffc8cb7638f0fdb55f6d36a2b19830e8ffade346e72adf2",
+    "unity/Assets/Official/Combat/Timeline/Native/Animations/UIGameRound_Dead_Scene.anim.meta": "3e6df18b6b883caaf76a6274cae325cc47809e319f3a196ae75c1815301c864c",
+    "unity/Assets/Official/Combat/Timeline/Native/Animations/UIGameRound_Hurt_Scene.anim": "8fb50e423855f5ea1e7506572a94480db065f891b91502f387fa85134c212d1c",
+    "unity/Assets/Official/Combat/Timeline/Native/Animations/UIGameRound_Hurt_Scene.anim.meta": "0eb56f8a337b7705da1b0a82b58085bc2e9bebb98b8b3e0aa223e8ae372c4e48",
+    "unity/Assets/Official/Combat/Timeline/Native/Animations/UIGameRound_Idle_Scene.anim": "a2438f6d9a1c695d99aa399256929b2120e3ba65bb5ec22a8e52207f5faa6855",
+    "unity/Assets/Official/Combat/Timeline/Native/Animations/UIGameRound_Idle_Scene.anim.meta": "a311562cb10b94f61c56103fc8074702d60fa3377f2560c4ce52697b8ee8e2b2",
+    "unity/Assets/Official/Commerce/Art/animations/AccumulatedPayPanel_Show.anim": "87adfe7189418e1145d476a107c320935e57b17a287071fa11bc9ca4b198167b",
+    "unity/Assets/Official/Commerce/Art/animations/AccumulatedPayPanel_Show.anim.meta": "be5024808204f21024e877ad07021f7438e4f0aab764230692ebeda285bb7f7d",
+    "assets/reference/commerce-components/accumulated-panel-animation-source-manifest.json": "83c8e876169fcb291f5b5762103ebcf509c728c716fbe0f9f90bf7eb5b631197",
+    "unity/Assets/Official/Dungeons/Animation/UI/Cooking/HpSlider.anim": "5e02113857798cd2bb79d347aa58aef4c1bb5156e3b47a88ce4b47b40345ab98",
+    "unity/Assets/Official/Dungeons/Animation/UI/Cooking/HpSlider.anim.meta": "89b4503d89ff9b731fbfe1b76b6685b080da5f92a1c15001169cdcbdbed9c5cf",
+    "assets/reference/npc-assistance/team-ui-source-manifest.json": "e6d2464746a6580bf1cf5f95590665e3d8f9b35194dba62dd9cf5f3c92eaa4fd",
+    "unity/Assets/Official/Dungeons/Animation/UI/Public/TabBottomBarCell_Off.anim": "146a0661f9ede1aac168fe3139cef82a8cbc8e24bb8f19caae47034eceda46b3",
+    "unity/Assets/Official/Dungeons/Animation/UI/Public/TabBottomBarCell_Off.anim.meta": "f304613177dcb219aa6fd8b04dd8f564a74aa07600797be1c7e9ffacdfb53c30",
+    "unity/Assets/Official/Dungeons/Animation/UI/Public/TabBottomBarCell_On.anim": "7835c2a39d862f03ee01fd0f9c1e7405ed45726cb93759e47888f7a9507ea529",
+    "unity/Assets/Official/Dungeons/Animation/UI/Public/TabBottomBarCell_On.anim.meta": "50b873e4202d2ca2ec23b97c4d765f1baa9834afcb685bbd1ccedaf1d47e9d08",
+    "unity/Assets/Official/Dungeons/Animation/UI/UIDropDown_Hide.anim": "6c23e377fa93c621934b2ee695c28d7f7fbb238ec534e6dde65f0711c18dd4cd",
+    "unity/Assets/Official/Dungeons/Animation/UI/UIDropDown_Hide.anim.meta": "e7c2ce2dc845521e40c9ab339fda677ab92a8df3353772220ad537a2a5630ef1",
+    "unity/Assets/Official/Dungeons/Animation/UI/UIDropDown_Show.anim": "c77d160c31357172e5d7b53fc5a48cce432cb85f4af6aee60e1c00f80aadec94",
+    "unity/Assets/Official/Dungeons/Animation/UI/UIDropDown_Show.anim.meta": "cef1fb821e933a9eb54bb380746b50d1adf9e17e50e6736233fdf16a6806ce4f",
+    "unity/Assets/Official/ProfessionUI/Native/Animation/UI/Common/Normal.anim": "4dd795bea32dfbcfc1e82ead0098f004f2d9ba93010e9022fb2ce328e2187952",
+    "unity/Assets/Official/ProfessionUI/Native/Animation/UI/Common/Normal.anim.meta": "799e57abb64dffd3b8b862ddacf1df0a9fe37725eb8383c7c2b16cf7d5cbbf51",
+    "assets/reference/profession-ui/detail-resources-source-manifest.json": "9b3dc3f3b16c9aee9a69c7c4aa3369488d494c30d0fb2ba35f7509f56cfcc837",
+    "unity/Assets/Official/ProfessionUI/Fonts/MultiLanguageFontConfig.json": "99f1706629e9ec57ffdd8b1faf638127f609948ad57fb61e851c7c2c028aaa0c",
+    "unity/Assets/Official/ProfessionUI/Native/Animation/UI/Public/TabBottomBarCell_Off.anim": "46309870064a363f1c59eb33bffb90d0b5b65b96030d810f40c5a6ed9cd6c54a",
+    "unity/Assets/Official/ProfessionUI/Native/Animation/UI/Public/TabBottomBarCell_Off.anim.meta": "e171041de9befa658114f9d1302a6ebdd99a5a67f62f05488815965c2a6b2a4b",
+    "unity/Assets/Official/ProfessionUI/Native/Animation/UI/Public/TabBottomBarCell_On.anim": "331beee268410b63be11785ef5cf3bff41c7fa75323756411fc997920e176cd4",
+    "unity/Assets/Official/ProfessionUI/Native/Animation/UI/Public/TabBottomBarCell_On.anim.meta": "52cd9adf6d7216f0e88c1e2b73963511f4e8fada04003fdf6fb67f95f5e33393",
+    "unity/Assets/Official/ProfessionUI/Native/Animation/UI/Star_Twinkle_Off.anim": "ccce278cb84d96ff2ff301b48deecd55e9e8086fa04353ad1a9751c9e0225848",
+    "unity/Assets/Official/ProfessionUI/Native/Animation/UI/Star_Twinkle_Off.anim.meta": "1a1d4462777a222d8ba30022756a9f6acfe3aaad618aec0225d64b2eb86f476a",
+    "assets/reference/profession-ui/skill-resources-source-manifest.json": "f89f4857e1f58b28d48206f4b5a55f824de47f6100288e3dedcc7556ec49f18c",
+    "unity/Assets/Official/ProfessionUI/Native/Animation/UI/Star_Twinkle_On.anim": "32ae233d48913c2341d64321997637a3912cf80791aed1c7195b9d01ba3252c5",
+    "unity/Assets/Official/ProfessionUI/Native/Animation/UI/Star_Twinkle_On.anim.meta": "58a27d5f55ecf96098bf7a481886cbb3bd92532b1f6fd46d91dc618be8ea3f24",
+    "unity/Assets/Official/ProfessionUI/Native/AnimationClip/ProfessionPanel_Show.anim": "b309bd449fc4351a9299e7900869819e5b8023a73da3ab2024f0e51a72962075",
+    "unity/Assets/Official/ProfessionUI/Native/AnimationClip/ProfessionPanel_Show.anim.meta": "8b506768c7c892517134d809dfb6bb6cd9fd7a968f9c129b0d67cc4e5ddecc7e",
+    "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Animation/Map/map_region_active_anim.anim": "a3cc53a690e72c0548402aab1eef1390b2634d72b022c1ea108ef44e06a6db06",
+    "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Animation/Map/map_region_active_anim.anim.meta": "b53f6cf8d396fa1c8cddfb63e65aadd51ed081e252f60aec0ad93252872f50ac",
+    "assets/reference/official-map/map12-native-environment-scene-binding-source-manifest.json": "dd53b74bd07f2e3c36299b11468ecd05bc4763cebf273941b14d33c300313549",
+    "assets/reference/official-map/map12-native-environment-scene-source-manifest.json": "4082421ed00d88935d983662f1cba4edd4e751199ccf09e1f3b54a58d92ed15f",
+    "assets/reference/official-map/map12-native-region-labels-source-manifest.json": "e8b93d065d9a8a04ca5354ff2b0dd44cd02d84603c8ec57c36d326e897118ac0",
+    "unity/Assets/Official/World/Map/12/Resources/Map12/Matching/DailyDungeonDetailContent_GameMatch_Show.anim": "271e705a7561815739e5bcd16c39ae1d960332067419d6620fe1a7ecdaa15ae4",
+    "unity/Assets/Official/World/Map/12/Resources/Map12/Matching/DailyDungeonDetailContent_GameMatch_Show.anim.meta": "902aab15f1c8e5d9b87f03cc422e5e191e254cc044a45dc32c9b0a847f0f5e38",
+    "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Animation/Map/map_region_active_anim.anim": "a3cc53a690e72c0548402aab1eef1390b2634d72b022c1ea108ef44e06a6db06",
+    "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Animation/Map/map_region_active_anim.anim.meta": "3800c1f81c75bf752ff7b7eafb8b605ecdb4efd7c6cc793aede89c23c379c795",
+    "assets/reference/official-map/map13-native-environment-scene-binding-source-manifest.json": "4eebffb3f3de4e0ea9f30f997947b1f5ff6d91160ef11dbc6422827d7ae10f13",
+    "assets/reference/official-map/map13-native-environment-scene-source-manifest.json": "6095f5c6d967d22ea2aa040adb9574a6b78f9a0c7d6329054e8f489fd1b2d8fa",
+    "assets/reference/official-map/map13-native-region-labels-source-manifest.json": "ca6afdfb757daf4e1fbbf23de81e96a6530309ac5d37f61f2446ea7556feb852",
+    "unity/Assets/Official/World/Map/13/NativeFlags/map_yuanShuiShenShe_Piaodai_01-loop.anim": "548c7d2e8725e0a49de06e13cdd883e25beb8526b90a42ba9afa032dfb10e3f9",
+    "unity/Assets/Official/World/Map/13/NativeFlags/map_yuanShuiShenShe_Piaodai_01-loop.anim.meta": "9cc57ba7ba79b70c426359b46d61a34516078a1821ed10e80612fbb0e2497dd4",
+    "assets/reference/official-map/map13-native-flags-binding-source-manifest.json": "bc1679ead82f16827e069e6faef63821048fab98f8c25044fba101df1a590bd6",
+    "unity/Assets/Official/World/Map/13/NativeFlags/map_yuanShuiShenShe_Piaodai_02-loop.anim": "b4f4c636e545c9c92822a316ffaa74d4f7f5b914c84b87839648a2502085ae96",
+    "unity/Assets/Official/World/Map/13/NativeFlags/map_yuanShuiShenShe_Piaodai_02-loop.anim.meta": "284e56c2d777e735a34ac677556f78f93bcd19e7777090fe9c1bf4f548e31bb7",
+    "unity/Assets/Official/World/Map/13/NativeFlags/map_yuanShuiShenShe_Piaodai_03-loop.anim": "6f00d57638cc9eac207c02d790c7f7f8f7fa9b4b76a1e407f7a55043ad41ecab",
+    "unity/Assets/Official/World/Map/13/NativeFlags/map_yuanShuiShenShe_Piaodai_03-loop.anim.meta": "c7c1b0a85035e770907733db238b76976a1a1d4feebf7603d10b59bbb1411b6d",
+    "unity/Assets/Official/World/Map/13/NativeMiniMapMarkDialogs/Animation/UI/Common/Normal.anim": "4dd795bea32dfbcfc1e82ead0098f004f2d9ba93010e9022fb2ce328e2187952",
+    "unity/Assets/Official/World/Map/13/NativeMiniMapMarkDialogs/Animation/UI/Common/Normal.anim.meta": "3937ea4820f50407880eb3603c3526dd2027e22f88cbd4f92a0e7940853d5886",
+    "assets/reference/official-map/map13-native-minimap-mark-dialogs-source-manifest.json": "013803703a930f3cb05100eda84f1f245a3dfb42fd7daaff1272cf7c2b96c5fe",
+    "unity/Assets/Official/World/Map/14/NativeEntityTimelines/Timeline/Recorded (1).anim": "f26d88939cd050b6a538d9a7ebd849e5f118f7e6b2954e31d113238ca8798aa3",
+    "unity/Assets/Official/World/Map/14/NativeEntityTimelines/Timeline/Recorded (1).anim.meta": "3735ec6758ebef18e9261cb4b134060b9451369695b537c46b5ec311de438bc4",
+    "assets/reference/official-map/map14-native-entity-timelines-source-manifest.json": "394086b6da45d9cb5a86ba91312b9cd7b2ff0e928ebe43a21bdc516c2fc4d892",
+    "unity/Assets/Official/World/Map/14/NativeEntityTimelines/Timeline/Recorded.anim": "db71686157e80b2e427c89c09ca3811c2ab3fa38812dc713e4f3b8dd75c9c9fa",
+    "unity/Assets/Official/World/Map/14/NativeEntityTimelines/Timeline/Recorded.anim.meta": "c39fb54bbd06f697f13faf8a427ab3151d04c8ba365cfb7576ee301e830aa73a",
+    "unity/Assets/Official/World/Map/14/NativeEntityTimelines/Timeline/Recorded_0.anim": "64df167792bb59ab95638113ab35c928a93c1ff491b307e7574291fc25c73faf",
+    "unity/Assets/Official/World/Map/14/NativeEntityTimelines/Timeline/Recorded_0.anim.meta": "3c93c1390b3aba10061a3f398f4be87fed04a4e1abc3ae5064e0a7f207e7ab02",
+    "unity/Assets/Official/World/Map/14/NativeEntityTimelines/Timeline/Recorded_1.anim": "b100703e4eb0e9349e3bb371e79bb0ebb6dec3149d8578139b374b629bbd3496",
+    "unity/Assets/Official/World/Map/14/NativeEntityTimelines/Timeline/Recorded_1.anim.meta": "dd0956df3693200173aaccdc76349bd5373c484ed5207c642dcf61d9479be39e",
+    "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Animation/Map/map_region_active_anim.anim": "5dda253faf9951ffa6c94c77eb1ca0d718cba49a508151b77448cb3d24530de3",
+    "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Animation/Map/map_region_active_anim.anim.meta": "c7b29400016072f78554fec7886dfd5fffdadb27d9150dc296673fbf99de0ec9",
+    "assets/reference/official-map/map14-native-environment-scene-binding-source-manifest.json": "07b9bf13362b151b08f0fdc3b9bd79d1c061e31aab141af93dbc1776d8926c3a",
+    "assets/reference/official-map/map14-native-environment-scene-source-manifest.json": "520c75f342fa9e4382573ad503d3a8c541275b3c682517b472b8146fa4a37d04",
+    "assets/reference/official-map/map14-native-region-labels-source-manifest.json": "4b113f9d23032529cba0cc5cf98f61ef33e219345e6639d2497b3c99eb78bde8",
+    "unity/Assets/Official/World/Map/14/NativeRadarTips/Animation/UI/MapRadarTipFade/StageCostTipFadeOut.anim": "6af8be5e4e3483417efd40438138a0053bf8c80ecf93c58d3bfaed63943a7360",
+    "unity/Assets/Official/World/Map/14/NativeRadarTips/Animation/UI/MapRadarTipFade/StageCostTipFadeOut.anim.meta": "fb1bbc6eba924f24c0ee20c5b9f8de14d42ecaab3adc5b96b31ca558c978f2d2",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/official_bundle_reader.py": "29e0015bcef7317e220159e0be13aeed990f94d09397b1ac7814131dc343e477",
+    "scripts/inventory_resource_source_versions.py": "5810fae2beece9394611aadeee4c95c5fe7311e1961cd89ea9757606c4af42b0",
+    "scripts/prepare_current_partner_native.py": "c86142bb09026db20096625a4f366dc36c9dbb4368793e0bbb33609d087675d4",
+    "scripts/bind_current_materials.py": "328880db10f73dac64c11f6c109f8b3f6f533447ee2af5d472e2e05dd0da190d"
+  },
+  "receipt_path": "assets/reference/current-remaining-animation-recovered-inputs-source-manifest.json",
+  "selection_sha256": "f50f49140d307eaa9a5247804c1fb6e7683a3043c665e0c322aee6c7424638d1",
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Resources/Map14/UI/RoadblockAnimations/UIDialog_Hide.anim",
+      "sha256": "b33632f2a57479faaa25304b8665de570e204dfc5d4bba573bcfbf72df6f41d8",
+      "previous_sha256": "b33632f2a57479faaa25304b8665de570e204dfc5d4bba573bcfbf72df6f41d8",
+      "meta_sha256": "3c18e4874dd6b1c43b984c85f9798368bdb8385382b107f66dd2b9a005747bab",
+      "guid": "1a86a0350a023464aaf9dd4cc670156c",
+      "format_change": false,
+      "native_inputs": [
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui.bundle",
+            "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+            "path_id": "-4017949286549292378",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+            "raw_size": 7330,
+            "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+          },
+          "object_sha256": "c9c6c1d42a56df576b6d2db8da08a5ef83e96ff0ab8a2745561e8e8df9cf2e0e",
+          "name": "UIDialog_Hide",
+          "script_references": [],
+          "historical_receipt": "assets/reference/npc-assistance/roadblock-source-manifest.json",
+          "historical_object_pointer": "/components/266/fields/clips/1",
+          "installed_output_pointers": [
+            "/outputs/20"
+          ],
+          "historical_snapshot": {
+            "path": "unity/Assets/Official/World/Map/14/UI/Roadblock/roadblock-ui.json",
+            "revision": "b62c8ea747d062ddcb5268cf0b28211b0f212044",
+            "sha256": "d7402e63a2e1b5358b6e2aed6eb6caf878da1f801c1482995a204040cffd54e3",
+            "owner_receipt": "assets/reference/npc-assistance/roadblock-source-manifest.json"
+          }
+        }
+      ],
+      "operation": "Complete current native input is identical and all used script references retain their authenticated installed bindings; preserve the existing projection, consumer mode, local IDs, path and metadata bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Map14/UI/RoadblockAnimations/UIDialog_Show.anim",
+      "sha256": "45193a2a93ce79c89989b8a3fdde951f06fa408eb5f48859890c54c059614fcb",
+      "previous_sha256": "45193a2a93ce79c89989b8a3fdde951f06fa408eb5f48859890c54c059614fcb",
+      "meta_sha256": "70011a8cde1dbd7ec994b13f714eec0969fc91d09f86a33caa02e365d554119a",
+      "guid": "fabb8e84f2252294c8b19277108a2018",
+      "format_change": false,
+      "native_inputs": [
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui.bundle",
+            "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+            "path_id": "-1795106007289147885",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+            "raw_size": 7330,
+            "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+          },
+          "object_sha256": "4b34a5b1a8ec3d37f2529d954ae6d3a19f0cf52d3d86806a885f29c7afcd6e90",
+          "name": "UIDialog_Show",
+          "script_references": [],
+          "historical_receipt": "assets/reference/npc-assistance/roadblock-source-manifest.json",
+          "historical_object_pointer": "/components/266/fields/clips/0",
+          "installed_output_pointers": [
+            "/outputs/22"
+          ],
+          "historical_snapshot": {
+            "path": "unity/Assets/Official/World/Map/14/UI/Roadblock/roadblock-ui.json",
+            "revision": "b62c8ea747d062ddcb5268cf0b28211b0f212044",
+            "sha256": "d7402e63a2e1b5358b6e2aed6eb6caf878da1f801c1482995a204040cffd54e3",
+            "owner_receipt": "assets/reference/npc-assistance/roadblock-source-manifest.json"
+          }
+        }
+      ],
+      "operation": "Complete current native input is identical and all used script references retain their authenticated installed bindings; preserve the existing projection, consumer mode, local IDs, path and metadata bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Resources/World/Mainline/HandIn/UIDialog_Hide.anim",
+      "sha256": "d5dade41b7eb6c1d14c9abf1c32ba580f88cf1e1577c504ff0dc7ef5183d0680",
+      "previous_sha256": "d5dade41b7eb6c1d14c9abf1c32ba580f88cf1e1577c504ff0dc7ef5183d0680",
+      "meta_sha256": "2db6d5eecb86a2df234aa57b0f3fdbd273bb2b0a88dc1ec9ed2d4222ce5eded2",
+      "guid": "df781dcd0ab012a4f957dd0b1ab0d93e",
+      "format_change": false,
+      "native_inputs": [
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui.bundle",
+            "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+            "path_id": "-4017949286549292378",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+            "raw_size": 7330,
+            "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+          },
+          "object_sha256": "c9c6c1d42a56df576b6d2db8da08a5ef83e96ff0ab8a2745561e8e8df9cf2e0e",
+          "name": "UIDialog_Hide",
+          "script_references": [],
+          "historical_receipt": "assets/reference/official-map/mainline-handin-ui-bindings-source-manifest.json",
+          "historical_object_pointer": "/components/57/fields/clips/1",
+          "installed_output_pointers": [
+            "/outputs/18"
+          ],
+          "historical_snapshot": {
+            "path": "unity/Assets/Game/Resources/World/Mainline/HandIn/catalog.json",
+            "revision": "a4423728e7a11b2a6e3891aea9293df47b7011fe",
+            "sha256": "7350396e84fcf0ee0deb9159842f7af0cf8a251d7cea6714ae858a5e7cc65dbb",
+            "owner_receipt": "assets/reference/official-map/mainline-handin-ui-bindings-source-manifest.json"
+          }
+        }
+      ],
+      "operation": "Complete current native input is identical and all used script references retain their authenticated installed bindings; preserve the existing projection, consumer mode, local IDs, path and metadata bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Resources/World/Mainline/HandIn/UIDialog_Show.anim",
+      "sha256": "4b4896bc31189ce284cbe77ecda8403540938262a124d9b9a18f413d0b7e3c87",
+      "previous_sha256": "4b4896bc31189ce284cbe77ecda8403540938262a124d9b9a18f413d0b7e3c87",
+      "meta_sha256": "aa74bccf9663574540eb8dd7079d007f97d72ca4d94ebc435f55fe501b48b0ca",
+      "guid": "6c31645e79004fa45abf0fadf00de53b",
+      "format_change": false,
+      "native_inputs": [
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui.bundle",
+            "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+            "path_id": "-1795106007289147885",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+            "raw_size": 7330,
+            "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+          },
+          "object_sha256": "4b34a5b1a8ec3d37f2529d954ae6d3a19f0cf52d3d86806a885f29c7afcd6e90",
+          "name": "UIDialog_Show",
+          "script_references": [],
+          "historical_receipt": "assets/reference/official-map/mainline-handin-ui-bindings-source-manifest.json",
+          "historical_object_pointer": "/components/57/fields/clips/0",
+          "installed_output_pointers": [
+            "/outputs/20"
+          ],
+          "historical_snapshot": {
+            "path": "unity/Assets/Game/Resources/World/Mainline/HandIn/catalog.json",
+            "revision": "a4423728e7a11b2a6e3891aea9293df47b7011fe",
+            "sha256": "7350396e84fcf0ee0deb9159842f7af0cf8a251d7cea6714ae858a5e7cc65dbb",
+            "owner_receipt": "assets/reference/official-map/mainline-handin-ui-bindings-source-manifest.json"
+          }
+        }
+      ],
+      "operation": "Complete current native input is identical and all used script references retain their authenticated installed bindings; preserve the existing projection, consumer mode, local IDs, path and metadata bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Map14/UI/HandIn/UIDialog_Hide.anim",
+      "sha256": "b33632f2a57479faaa25304b8665de570e204dfc5d4bba573bcfbf72df6f41d8",
+      "previous_sha256": "b33632f2a57479faaa25304b8665de570e204dfc5d4bba573bcfbf72df6f41d8",
+      "meta_sha256": "bfdc40860b6c0b1111cf9b5e1954a1cc1580436d8a8d532a22bac0c56a84c547",
+      "guid": "3fd2385192e34c94a8354517a656d74c",
+      "format_change": false,
+      "native_inputs": [
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui.bundle",
+            "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+            "path_id": "-4017949286549292378",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+            "raw_size": 7330,
+            "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+          },
+          "object_sha256": "c9c6c1d42a56df576b6d2db8da08a5ef83e96ff0ab8a2745561e8e8df9cf2e0e",
+          "name": "UIDialog_Hide",
+          "script_references": [],
+          "historical_receipt": "assets/reference/official-map/map14-handin-ui-bindings-source-manifest.json",
+          "historical_object_pointer": "/components/50/fields/clips/1",
+          "installed_output_pointers": [
+            "/outputs/18"
+          ],
+          "historical_snapshot": {
+            "path": "unity/Assets/Game/Resources/Map14/UI/HandIn/catalog.json",
+            "revision": "a3d306f0f0960f90d0f0d71ddefe5064c017d137",
+            "sha256": "22df53194d942c5b71684aa6aa8209d7366042d2b541921d5d477c1cf97c7313",
+            "owner_receipt": "assets/reference/official-map/map14-handin-ui-bindings-source-manifest.json"
+          }
+        }
+      ],
+      "operation": "Complete current native input is identical and all used script references retain their authenticated installed bindings; preserve the existing projection, consumer mode, local IDs, path and metadata bytes."
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Map14/UI/HandIn/UIDialog_Show.anim",
+      "sha256": "45193a2a93ce79c89989b8a3fdde951f06fa408eb5f48859890c54c059614fcb",
+      "previous_sha256": "45193a2a93ce79c89989b8a3fdde951f06fa408eb5f48859890c54c059614fcb",
+      "meta_sha256": "f2f1544de55a312d217e6c92c8b045ee6527a23a4c1ac52ada531f8a6812a554",
+      "guid": "f5a3e106f75f7314290189fc56785ee7",
+      "format_change": false,
+      "native_inputs": [
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_animation_ui.bundle",
+            "bundle_hash": "e64ddd2905926d89597e6ebd4f0178fd",
+            "path_id": "-1795106007289147885",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/e64ddd2905926d89597e6ebd4f0178fd.bundle",
+            "raw_size": 7330,
+            "raw_sha256": "1c77e30ceb3f2e0120d428888f2a51f0b7dcc6edfcdc034615a2588061ce48ff"
+          },
+          "object_sha256": "4b34a5b1a8ec3d37f2529d954ae6d3a19f0cf52d3d86806a885f29c7afcd6e90",
+          "name": "UIDialog_Show",
+          "script_references": [],
+          "historical_receipt": "assets/reference/official-map/map14-handin-ui-bindings-source-manifest.json",
+          "historical_object_pointer": "/components/50/fields/clips/0",
+          "installed_output_pointers": [
+            "/outputs/20"
+          ],
+          "historical_snapshot": {
+            "path": "unity/Assets/Game/Resources/Map14/UI/HandIn/catalog.json",
+            "revision": "a3d306f0f0960f90d0f0d71ddefe5064c017d137",
+            "sha256": "22df53194d942c5b71684aa6aa8209d7366042d2b541921d5d477c1cf97c7313",
+            "owner_receipt": "assets/reference/official-map/map14-handin-ui-bindings-source-manifest.json"
+          }
+        }
+      ],
+      "operation": "Complete current native input is identical and all used script references retain their authenticated installed bindings; preserve the existing projection, consumer mode, local IDs, path and metadata bytes."
+    }
+  ],
+  "pending": [
+    {
+      "path": "unity/Assets/Game/Resources/Dungeons/UI/884_156692/Animations/GameEndPanelBase_Show.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/World/Mainline/HandIn/Normal.anim",
+      "reason": "Native identity, content or reference adaptation requires migration",
+      "candidates": [
+        {
+          "bundle": "defaultpackage_assets_animation_ui_common.bundle",
+          "path_id": "4450864898414448759",
+          "reason": "Complete current animation bytes changed"
+        }
+      ]
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/884/Animation/UI/Common/Normal_0.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/Animation/UI/Public/TabBottomBarCell_Off 15.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/Animation/UI/Public/TabBottomBarCell_On 15.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/AnimationClip/DailyDungeonBigMapRoomItem_Sel.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/Prefabs/UI/Common/Button/CommonBtn_OutputAdditionDetail_Loop.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/Prefabs/UI/DailyDungeon/DailyDungeonDetailContent_GameMatch_Show.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeRadarTips/Animation/UI/MapRadarTipFade/StageCostTipFadeIn.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeRoadblocks/Prefabs/Map/Common/EntityAnim/8623/8623_active.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/World/Shared/NativeMiniMapPanelCurrent/Animation/UI/Common/Normal_0.anim",
+      "reason": "Native identity, content or reference adaptation requires migration",
+      "candidates": [
+        {
+          "bundle": "defaultpackage_assets_animation_ui_common.bundle",
+          "path_id": "4450864898414448759",
+          "reason": "Complete current animation bytes changed"
+        }
+      ]
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Map11/UI/Native-28c549da7122732ed16f07feff0094c4/ToggleOff.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Map11/UI/Native-a790a792c99636f51a49d9128aa20a6a/ToggleOff.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Map11/UI/Native-ae98a3566bcf478b9daab6626c1e109b/ToggleOn.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Map11/UI/Native-e4364bbece8ce603cda28f074517fd0d/ToggleOn.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Map14/UI/HandIn/Normal.anim",
+      "reason": "Native identity, content or reference adaptation requires migration",
+      "candidates": [
+        {
+          "bundle": "defaultpackage_assets_animation_ui_common.bundle",
+          "path_id": "4450864898414448759",
+          "reason": "Complete current animation bytes changed"
+        }
+      ]
+    },
+    {
+      "path": "unity/Assets/Official/Combat/BattleReport/Animation/UI/Public/TabBottomBarCell_Off 3.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/BattleReport/Animation/UI/Public/TabBottomBarCell_Off.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/BattleReport/Animation/UI/Public/TabBottomBarCell_On 3.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/BattleReport/Animation/UI/Public/TabBottomBarCell_On.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/BattleReport/Animation/UI/UIDropDown_Hide.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/BattleReport/Animation/UI/UIDropDown_Show.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/HUD/Resources/Combat/FunctionEntrysUI_Expand.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/HUD/Resources/Combat/FunctionEntrysUI_Fold.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/HUD/Resources/Combat/FunctionEntrysUI_Folded.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Timeline/Native/Animations/UIGameRound_Acting_Scene.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Timeline/Native/Animations/UIGameRound_Dead_Scene.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Timeline/Native/Animations/UIGameRound_Hurt_Scene.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/Timeline/Native/Animations/UIGameRound_Idle_Scene.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/Commerce/Art/animations/AccumulatedPayPanel_Show.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/Animation/UI/Cooking/HpSlider.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/Animation/UI/Public/TabBottomBarCell_Off.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/Animation/UI/Public/TabBottomBarCell_On.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/Animation/UI/UIDropDown_Hide.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/Dungeons/Animation/UI/UIDropDown_Show.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/Native/Animation/UI/Common/Normal.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/Native/Animation/UI/Public/TabBottomBarCell_Off.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/Native/Animation/UI/Public/TabBottomBarCell_On.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/Native/Animation/UI/Star_Twinkle_Off.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/Native/Animation/UI/Star_Twinkle_On.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/ProfessionUI/Native/AnimationClip/ProfessionPanel_Show.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/NativeEnvironmentScene/Animation/Map/map_region_active_anim.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/12/Resources/Map12/Matching/DailyDungeonDetailContent_GameMatch_Show.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeEnvironmentScene/Animation/Map/map_region_active_anim.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeFlags/map_yuanShuiShenShe_Piaodai_01-loop.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeFlags/map_yuanShuiShenShe_Piaodai_02-loop.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeFlags/map_yuanShuiShenShe_Piaodai_03-loop.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/13/NativeMiniMapMarkDialogs/Animation/UI/Common/Normal.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEntityTimelines/Timeline/Recorded (1).anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEntityTimelines/Timeline/Recorded.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEntityTimelines/Timeline/Recorded_0.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEntityTimelines/Timeline/Recorded_1.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeEnvironmentScene/Animation/Map/map_region_active_anim.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    },
+    {
+      "path": "unity/Assets/Official/World/Map/14/NativeRadarTips/Animation/UI/MapRadarTipFade/StageCostTipFadeOut.anim",
+      "reason": "Recover the historical native clip-to-installed projection mapping"
+    }
+  ],
+  "generator": {
+    "path": "scripts/bind_current_remaining_animation_inputs.py",
+    "sha256": "cfe4448669d5a8281e2fe4834875556d99a3a9f4bd93458774f444d3030ef541"
+  },
+  "operation": "Bind only remaining already installed clips with matching recorded historical projections, GUID/output filename mapping or named native object inputs from the same historical importer. Require identical complete current native bytes and verify every script pointer against its historical installed binding and unchanged script/meta bytes. Require all candidate native inputs to pass. Preserve all existing imported clip data and consumer adaptations. Same input contents and resource format require no runtime validation. Changed, relocated or unsupported references remain pending; no unused animation conversion."
+}

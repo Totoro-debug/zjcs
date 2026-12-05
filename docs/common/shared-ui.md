@@ -38,6 +38,8 @@
 
 完整原生输入及已用脚本绑定保持一致的既有动画沿用原导入适配、播放模式和资源身份；原生对象、脚本与元数据引用按[当前完整输入来源](../../assets/reference/current-remaining-animation-inputs-source-manifest.json)逐项记录。
 
+经界面字段导入的片段按[历史快照映射来源](../../assets/reference/current-remaining-animation-recovered-inputs-source-manifest.json)核对原始对象；界面资料后续更新时，使用与原来源哈希一致的 Git 快照保留其导入关系。
+
 ## 本地窗口与滚动池
 
 窗口及其滚动列表项在激活前绑定所属本地会话的文字、资源、计时与功能服务。共用滚动池允许窗口提供实例化入口，复用同一绑定链路；行对象回收、借出和官方列表刷新顺序沿用原实现。加成来源等只读窗口使用实际保存的数据，不为展示补造记录。
