@@ -9,6 +9,7 @@ using Zjcs.Offline.HomeRebateEntries;
 using Zjcs.Official.HomeActivityEntryUI;
 using Zjcs.Official.HomeFunctionMenuUI;
 using Zjcs.Official.HomeHudUI;
+using Zjcs.Official.HomeHudInfrastructureUI;
 using Zjcs.Official.ProfessionUI;
 using Zjcs.Official.World.Map13MiniMap;
 using Zjcs.Official.World.NativeLabelUI.Framework;
@@ -18,7 +19,7 @@ namespace Zjcs.Offline.HomeActivityEntryUI
 {
     // One native list owner supplies the same records to both original pools.
     // The selected player's existing HUD services retain global dot visibility.
-    public sealed class OfflineHomeRebateActivityWindow : IDisposable, IHomeActivityEntryServices
+    public sealed class OfflineHomeRebateActivityWindow : IDisposable, IHomeActivityEntryServices, IHomeActivityEntryButtonServices
     {
         sealed class Data : IHomeActivityEntryData
         {
@@ -59,6 +60,8 @@ namespace Zjcs.Offline.HomeActivityEntryUI
         public bool Released => disposed && !root;
         public bool HasPlayer => !disposed && player.HasPlayer;
         public IReadOnlyList<IHomeActivityEntryData> ActivityEntryDatas => Array.AsReadOnly(ordered);
+        public IEnumerable<HomeMenuConfigurationRules.ActivityCategoryType> ActivityCategories
+            => ordered.Select(value => (HomeMenuConfigurationRules.ActivityCategoryType)value.Info.ActivityCategoryType).Distinct();
         public event Action ActivitiesUpdated;
         public DateTime Now => DateTime.Now;
         public int TopUpRebateShowTimeBeforeEndDays { get; }
@@ -87,6 +90,7 @@ namespace Zjcs.Offline.HomeActivityEntryUI
         }
 
         public string Text(string key) => texts.TryGetValue(key, out string value) ? value : fallback(key);
+        public void OpenActivityEntryPanel() => Show();
         public void Tick() { if (!disposed) state.Refresh(); }
         public GameObject Show()
         {
@@ -168,6 +172,7 @@ namespace Zjcs.Offline.HomeActivityEntryUI
             state.Changed -= Updated;
             foreach (var data in records.Values) data.Release();
             records.Clear(); ordered = Array.Empty<IHomeActivityEntryData>();
+            ActivitiesUpdated?.Invoke();
             if (root) windows.Close(root);
             ReleaseSubscription();
         }

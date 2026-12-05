@@ -19,6 +19,7 @@
     ".tools/source-packages/current/official-code/client-source/ActivityEntryWrapper.cs": "28ec2d87feaa75d99127f54b0e24dba6683963e8cb7ec0e620bf075efeb2e15d",
     ".tools/source-packages/current/official-code/client-source/IActivityEntryItemPool.cs": "d166cadde4f7ea5854b67aa2f0f80384da936e57ae72d1781cc8c039de345e33",
     ".tools/source-packages/current/official-code/client-source/ActivityEntryPanel.cs": "d81cbf89a0facd9083729f8cafedd204809efc52ed524c0fbf6f447a8a51332f",
+    ".tools/source-packages/current/official-code/client-source/ActivityEntryBtn.cs": "cd838a8de98fb43efdb8a4fc3a7b30771d2af7a559cea88ddc2e379c0628742d",
     ".tools/source-packages/current/official-code/common-source/Common/LanguageUtils.cs": "9247a48d4b6bc6616ca676576ffdc7898e4c74b44aace89fb36f000a910d24b3",
     ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
     ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d"
@@ -158,7 +159,7 @@
     "unity/Assets/Game/Runtime/Presentation/Commerce/CommercePayRebateConfirmationServices.cs.meta": "9371e3b82868a3feff5350459100e5815f97e9683e4047e24b7aa9434555484b",
     "unity/Assets/Game/Runtime/Presentation/Commerce/CommercePayRebateTakeServices.cs.meta": "a946654b59bd2ba0df76933c6cfc216041de6cbdd003515864a430c0c2f4eee5",
     "unity/Assets/Game/Runtime/Presentation/Commerce/Zjcs.Presentation.Commerce.asmdef": "2b56475679ebc8109daad71c6a8496ad9edfed873a9502ced38d535a815546ab",
-    "scripts/fixtures/rebate_entries_native_validation.cs": "8338fca109018abea0732c3a72879aef12b00c91eb89cf9a8718908af7598bfd",
+    "scripts/fixtures/rebate_entries_native_validation.cs": "982818fc54ac18d317c0d6cbc68cc84d3294f9318a95c60bcde248759f035a2c",
     "scripts/prepare_rebate_confirmation_native_validation.py": "41722710173c8dfdb2ae04b6dfbd901e26dade00e138b09ff1c3de47c5e43a3f",
     "scripts/fixtures/home_currency_windows_native_validation.cs": "e66668ade72804918b589ab0631cefc6575713d943a3eef2ff32e8b629d5880e",
     "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI.meta": "c74cd2844bea675c36a51dee1b247b930c3166c23233ebfd46252ce6f07e7fe8",
@@ -195,9 +196,9 @@
     "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI/Zjcs.Official.HomeActivityEntryUI.asmdef": "4183b39a25cf8f993010ce5f50caacdced06a15c3b65727d14d32e84a9a8410c",
     "unity/Assets/Game/Runtime/Official/HomeActivityEntryUI/Zjcs.Official.HomeActivityEntryUI.asmdef.meta": "f21e38c742e7d9ab0c999af50be95d0e98e034473b351ee6c5b1df3b4578d6ad",
     "unity/Assets/Game/Runtime/Offline/HomeActivityEntryUI.meta": "45fa5c35acf0888183ed5ea8d31597f8a45d61be450de0e69c507cfe18eb3ad6",
-    "unity/Assets/Game/Runtime/Offline/HomeActivityEntryUI/OfflineHomeRebateActivityWindow.cs": "a6608c567c96494156187cfc4ee1ea918befe7db8fc528c2ca021d3c16808c0a",
+    "unity/Assets/Game/Runtime/Offline/HomeActivityEntryUI/OfflineHomeRebateActivityWindow.cs": "ddfd837ccfc8a54c67ec8a02cd3200f4a05e1d636a868802a5fc26d85b9cd875",
     "unity/Assets/Game/Runtime/Offline/HomeActivityEntryUI/OfflineHomeRebateActivityWindow.cs.meta": "6e1f752465577c033cc624a1440d5d195db1319936b6f6a3c608af466f393124",
-    "unity/Assets/Game/Runtime/Offline/HomeActivityEntryUI/Zjcs.Offline.HomeActivityEntryUI.asmdef": "7cfcc0bf62e96579b345f81aef0e587a20a6ff798923d232691ea721d53a4580",
+    "unity/Assets/Game/Runtime/Offline/HomeActivityEntryUI/Zjcs.Offline.HomeActivityEntryUI.asmdef": "77e60672f1e6960a24c4af7e124ad7ad9ba3c4fb43b4b44fa75815cf7eefcc58",
     "unity/Assets/Game/Runtime/Offline/HomeActivityEntryUI/Zjcs.Offline.HomeActivityEntryUI.asmdef.meta": "94eaf8cd9654232f6a6ac77d8c5b416119b426ddf13dce58c7fb6d7f15bb9b23",
     "unity/Assets/Game/Runtime/Offline/HomeRebateEntries.meta": "512190a8fea76502fb87be3d3cc68517c27ba18f183099dd7c41fcb2d2648d95",
     "unity/Assets/Game/Runtime/Offline/HomeRebateEntries/OfflineHomeRebateEntryConfiguration.cs": "72aec8b15d08e3a95172910d0a08aecef30649d92cd6a2e5e0cbe78ea635ebd7",
@@ -206,6 +207,8 @@
     "unity/Assets/Game/Runtime/Offline/HomeRebateEntries/OfflineHomeRebateEntryState.cs.meta": "a92c08487caea951a52ae0ecd4966c91570620d23a9cc09fa291956c1bb450e3",
     "unity/Assets/Game/Runtime/Offline/HomeRebateEntries/Zjcs.Offline.HomeRebateEntries.asmdef": "d20e54391886eab60e7513538a9be4bd59fd1b004d3d5198e975855b9c6fda36",
     "unity/Assets/Game/Runtime/Offline/HomeRebateEntries/Zjcs.Offline.HomeRebateEntries.asmdef.meta": "3ddfc5a67f435bbd7795fcd1b33a3b03d6e13dee31b87587915bd33c0ae77f67",
+    "unity/Assets/Game/Runtime/Official/HomeHudInfrastructureUI/ActivityEntryBtn.cs": "4394aeaccc69d36e9ded3f88bc068abf14025feabfc8be440b6651b1d043b119",
+    "unity/Assets/Game/Runtime/Official/HomeHudInfrastructureUI/ActivityEntryBtn.cs.meta": "9bf9e32258e1e96b52ed7613ce41b7c1320d10e2351fd38f187fefce8cdf7d8f",
     "unity/Assets/Game/Runtime/Offline/Commerce/OfflineCommerceTransaction.cs": "e2cedde8f768e92b421e763f3ac79b9fc151e09bd79da641724385ab4adaa69c",
     "unity/Assets/Game/Runtime/Presentation/Commerce/CommerceCashRebateAvailability.cs": "4eb8e25d3a3ba81007753dcc745e1a1bb520cb5cdb874b16eb18e461d00e18a2",
     "unity/Assets/Game/Runtime/Presentation/Commerce/CommerceCashRebateAvailability.cs.meta": "0a5308895ffdd9db5c4950eb4c9dcf4f926dd44ab5ba3b428d48315dbe7ab096",
@@ -250,8 +253,8 @@
     "unity/Assets/Game/Runtime/Official/World/MainlineMiniMapHud/MultiLanguageTMPControler.cs": "33aa57d0b38698b40d053c0240e1ded09be62901665b655fa9a63506ffb5b16f",
     "unity/Assets/Game/Runtime/Official/World/MainlineMiniMapHud/MultiLanguageTMPControler.cs.meta": "dd1802966e11ed8d894936eb42835e8a609df6af29220574a8bbd7599f1e4fee",
     "scripts/prepare_home_activity_entry_controllers.py": "205bcd9dfd4c38038c6fef152c1405cfb42c8466e756fa45a65eb4d7e2815ed9",
-    "scripts/prepare_home_rebate_entry_resources.py": "e0c4504d2ecddb1a1861747b4b422763ea0314de49019ddd1026f2422cad3be8",
-    "scripts/prepare_rebate_entries_native_validation.py": "5ad3071d62863f6694afd1474700ec74108b8e7d73c9c9408dc020d6cc50c53a",
+    "scripts/prepare_home_rebate_entry_resources.py": "7341ce2d06b4ff26f8141cd8ab0fad7ee710d63a3f42884436af4546901fbe25",
+    "scripts/prepare_rebate_entries_native_validation.py": "a58454634efe8966a2ff6e6ea8f239dc03267d0a11a7089f3a6b7f437f752ec6",
     "scripts/test_rebate_confirmation_native.ps1": "828ed82f8d865d81de4a474bdf28c4cafcf6ab44f0c4bbb7fd5b781aa4fffc95"
   },
   "installed_outputs": {
@@ -3620,7 +3623,15 @@
     {
       "path": "assets/reference/home-airship-rebate-takeflow-source-manifest.json",
       "sha256": "8927d740fe503065f9ba8e2727c9d5fc70691a692d96f34071b1dc546afd85dd"
+    },
+    {
+      "path": "assets/reference/home-activity-entry-native-source-manifest.json",
+      "sha256": "624606ae89e46d91038e1ffac4d6f99a187a8ef87e210d35ced7ef7d0829aa49"
+    },
+    {
+      "path": "assets/reference/current-home-activity-entry-images-source-manifest.json",
+      "sha256": "acc801a1bd0da97a91e0632e8438125c4ec869d3426a7f50a37fbb3be5e2d56e"
     }
   ],
-  "scope": "Original activity list, wrapper and rebate entry widgets installed and verified in the full independent Unity source project. Real personal unlock records, cash/pending state, native title/countdown visibility, red-dot priority/global visibility, original two-tier pools, actual intro/take/confirmation/award opening and return, and subscription disposal. Formal home menu/billboard wiring and Windows Player remain pending."
+  "scope": "Original activity list, wrapper and rebate entry widgets installed and verified in the full independent Unity source project. Real personal unlock records, cash/pending state, native title/countdown visibility, red-dot priority/global visibility, original two-tier pools, actual intro/take/confirmation/award opening and return, and subscription disposal. The original HUD activity button category/window port uses the same records; its separate Activity graph is not part of this fixture. Formal home menu/billboard wiring, the HUD Activity graph and Windows Player remain pending."
 }

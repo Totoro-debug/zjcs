@@ -17,7 +17,8 @@ if __name__ == '__main__':
     for module in ('Official/HomeActivityEntryUI', 'Offline/HomeActivityEntryUI', 'Offline/HomeRebateEntries'):
         sources.append(module + '.meta')
         sources += [path.relative_to(runtime).as_posix() for path in (runtime / module).iterdir() if path.is_file()]
-    sources += ['Offline/Commerce/OfflineCommerceTransaction.cs', 'Presentation/Commerce/CommerceCashRebateAvailability.cs',
+    sources += ['Official/HomeHudInfrastructureUI/ActivityEntryBtn.cs', 'Official/HomeHudInfrastructureUI/ActivityEntryBtn.cs.meta',
+        'Offline/Commerce/OfflineCommerceTransaction.cs', 'Presentation/Commerce/CommerceCashRebateAvailability.cs',
         'Presentation/Commerce/CommerceCashRebateAvailability.cs.meta']
     proof = json.loads((args.work / 'native-rebate-entries/source-manifest.json').read_bytes())
     used = set()
@@ -37,7 +38,8 @@ if __name__ == '__main__':
         language_folder='native-rebate-entries', inputs_name='rebate-entries-fixture-inputs.json',
         additional_runtime=sources, additional_references=['Zjcs.Official.HomeActivityEntryUI', 'Zjcs.Offline.HomeActivityEntryUI',
             'Zjcs.Offline.HomeRebateEntries', 'Zjcs.Offline.HomeHudUI', 'Zjcs.Official.HomeHudUI',
-            'Zjcs.Official.HomeFunctionMenuUI', 'Zjcs.Official.HomeMainUiControls', 'Zjcs.Official.Partners',
+            'Zjcs.Official.HomeFunctionMenuUI', 'Zjcs.Official.HomeMainUiControls', 'Zjcs.Official.HomeHudInfrastructureUI',
+            'Zjcs.Offline.HomeNativeAssets', 'Zjcs.Official.Partners',
             'Zjcs.Official.BagTipDots', 'Zjcs.Official.PayRebatePageUI', 'Zjcs.Official.HomeCartWindowsUI',
             'Zjcs.Official.CombatAppearance', 'Zjcs.Official.PartnerDetailUI', 'Zjcs.Official.TeamUI',
             'Zjcs.Offline.PartnersNpc', 'Zjcs.Official.World.MainlineMiniMapHud'])

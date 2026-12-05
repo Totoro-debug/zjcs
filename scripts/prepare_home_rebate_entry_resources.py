@@ -259,7 +259,7 @@ def record(work):
         'ActivityEntryBaseClicker', 'ActivityEntryBaseHandler', 'ActivityEntryCommonItem', 'ActivityEntryTopUpRebateItem',
         'ActivityEntryTopUpRebateClicker', 'ActivityEntryPayRebateClicker', 'ActivitySingerEntryRedDot',
         'ActivityEntryPayRebateRedDotAgent', 'IActivityEntryRedDotBaseAgent', 'RedDotMutexItem',
-        'TipDotActivityEntryBinderSO', 'ActivityEntryOverview', 'ActivityEntryWrapper', 'IActivityEntryItemPool', 'ActivityEntryPanel')]
+        'TipDotActivityEntryBinderSO', 'ActivityEntryOverview', 'ActivityEntryWrapper', 'IActivityEntryItemPool', 'ActivityEntryPanel', 'ActivityEntryBtn')]
         + [code / 'common-source/Common/LanguageUtils.cs'])
     tools = [identity(ROOT / path) for path in ('scripts/prepare_home_activity_entry_controllers.py',
         'scripts/prepare_home_rebate_entry_resources.py', 'scripts/prepare_rebate_entries_native_validation.py',
@@ -275,8 +275,9 @@ def record(work):
         runtime_scripts=proof['runtime_scripts'], native_dependencies=proof['dependencies'],
         native_adaptations=proof['native_adaptations'], audio=proof['audio'], language_font=proof['language_font'],
         shared_sources=[identity(ROOT / ('assets/reference/' + name + '-source-manifest.json')) for name in (
-            'home-rebate-entry-state', 'home-airship-rebate-introduction', 'home-airship-rebate-takeflow')],
-        scope='Original activity list, wrapper and rebate entry widgets installed and verified in the full independent Unity source project. Real personal unlock records, cash/pending state, native title/countdown visibility, red-dot priority/global visibility, original two-tier pools, actual intro/take/confirmation/award opening and return, and subscription disposal. Formal home menu/billboard wiring and Windows Player remain pending.')
+            'home-rebate-entry-state', 'home-airship-rebate-introduction', 'home-airship-rebate-takeflow',
+            'home-activity-entry-native', 'current-home-activity-entry-images')],
+        scope='Original activity list, wrapper and rebate entry widgets installed and verified in the full independent Unity source project. Real personal unlock records, cash/pending state, native title/countdown visibility, red-dot priority/global visibility, original two-tier pools, actual intro/take/confirmation/award opening and return, and subscription disposal. The original HUD activity button category/window port uses the same records; its separate Activity graph is not part of this fixture. Formal home menu/billboard wiring, the HUD Activity graph and Windows Player remain pending.')
     RECEIPT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', 'utf8', newline='\n')
     (folder / 'installed-outputs.json').write_text(json.dumps(outputs, indent=2) + '\n', 'utf8', newline='\n')
     print('ORIGINAL_REBATE_ENTRIES_RECORDED', flush=True)

@@ -22,6 +22,7 @@ using Zjcs.Offline.State;
 using Zjcs.Official.HomeActivityEntryUI;
 using Zjcs.Official.HomeFunctionMenuUI;
 using Zjcs.Official.HomeHudUI;
+using Zjcs.Official.HomeHudInfrastructureUI;
 using Zjcs.Official.HomeCartWindowsUI;
 using Zjcs.Official.PayRebatePageUI;
 using Zjcs.Official.PayRebateUI;
@@ -148,11 +149,43 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
         var groups = (Zjcs.Official.World.Map13MiniMap.LanguageGroupConfig)languageType.GetMethod("CreateGroups").Invoke(null, null);
         using var owner = new OfflineHomeRebateActivityWindow(windows, state, player, language, groups, text, value => { throw new InvalidOperationException(value); });
         EntryRequire(owner.ActivityEntryDatas.Count == 0, "The actual fresh character has no personally unlocked entry");
+        var buttonAssets = OfflineHomeActivityEntryAssets.LoadDefault();
+        var buttonTexts = JObject.Parse(buttonAssets.Texts.text)["texts"].ToDictionary(row => (string)row["key"], row => (string)row["text"]);
+        using var buttonFactory = new Zjcs.Offline.HomeNativeAssets.HomeNativePrefabFactory(value => {
+            value.GetComponent<ActivityEntryBtn>().Services = owner;
+            foreach (var label in value.GetComponentsInChildren<TMPro.TMP_Text>(true)) if (label.font) fonts.SetupFont(label.font);
+            foreach (var label in value.GetComponentsInChildren<WorldMultiLanguageText>(true))
+                label.Localizer = key => buttonTexts.TryGetValue(key, out string valueText) ? valueText : text(key);
+            foreach (var sound in value.GetComponentsInChildren<WorldButtonSound>(true)) sound.Post = Post;
+            foreach (var item in value.GetComponentsInChildren<HomePlayerUIBase>(true)) item.PlayerServices = player;
+            // This exercise verifies the original button's category/window port.
+            // Its independent Activity graph is not supplied by the isolated
+            // player IO fixture and remains a separate production dependency.
+        });
+        // The original button has a zero-size root: its owning HUD layout gives
+        // it the authored LayoutElement size. Supply a layout slot for this
+        // isolated button-port exercise, without editing the prefab rectangle.
+        var buttonSlot = new GameObject("IsolatedNativeActivityButtonSlot", typeof(RectTransform), typeof(VerticalLayoutGroup));
+        buttonSlot.transform.SetParent(canvas.transform, false);
+        var buttonSlotRect = (RectTransform)buttonSlot.transform;
+        buttonSlotRect.anchorMin = buttonSlotRect.anchorMax = new Vector2(.5f, .5f);
+        buttonSlotRect.sizeDelta = new Vector2(176, 180);
+        var buttonLayout = buttonSlot.GetComponent<VerticalLayoutGroup>();
+        buttonLayout.childControlWidth = buttonLayout.childControlHeight = true;
+        buttonLayout.childForceExpandWidth = buttonLayout.childForceExpandHeight = false;
+        var activityButton = buttonFactory.Instantiate(buttonAssets.EntryPrefab, buttonSlot.transform, false);
+        activityButton.SetActive(true); yield return null;
+        EntryRequire(!activityButton.activeSelf && !owner.ActivityCategories.Any(),
+            "The actual original activity button hides before the selected character meets its personal conditions");
         EntryRequire(selected.ApplyInventoryTransaction("entry-native-unlock-fixture", save => {
             save.Player.Level = 10; save.Player.UnlockedMapClassIds.Add(11);
         }).IsApplied, "Persist isolated personal conditions through the real profile transaction");
         conditions.NotifyLevelUpdate(); conditions.NotifyMapDataAdd();
-        var root = owner.Show(); yield return EntryShown(root); yield return new WaitForSeconds(.4f);
+        yield return null;
+        EntryRequire(activityButton.activeSelf && owner.ActivityCategories.SequenceEqual(new[] { HomeMenuConfigurationRules.ActivityCategoryType.Common }),
+            "The same saved condition notification reveals the original button with one shared category");
+        Click(EntryField<Button>(activityButton.GetComponent<ActivityEntryBtn>(), "mEntryBtn"));
+        var root = owner.Root; yield return EntryShown(root); yield return new WaitForSeconds(.4f);
         ActivityEntryCommonItem[] Rows() => root.GetComponentsInChildren<ActivityEntryCommonItem>(false);
         EntryRequire(Rows().Length == 1 && Rows()[0].ActivityEntryData.Type == ActivityEntryType.TopUpRebate,
             "The original native overview instantiates the permanent introduction through its real wrapper pool");
@@ -213,6 +246,9 @@ public sealed partial class HomeCurrencyWindowsNativeRunner
             "The original per-entry pool reuses the same take widget when later cash restores it");
         Capture("rebate-entries-restored-native.png");
         owner.Dispose(); yield return new WaitUntil(() => owner.Released); yield return null;
+        EntryRequire(!activityButton.activeSelf && !owner.ActivityCategories.Any(),
+            "Disposing the shared entry owner immediately clears the original HUD button category");
+        UnityEngine.Object.Destroy(buttonSlot); yield return null;
         EntryRequire(windows.WindowCount == 0 && player.OnTipDotShowChanged == null,
             "Closing the native list destroys its borrowed/pooled widgets and releases all original dot subscriptions");
         ((IDisposable)intro).Dispose(); if (takeOwner != null) ((IDisposable)takeOwner).Dispose();
