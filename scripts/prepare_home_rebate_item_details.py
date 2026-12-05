@@ -96,7 +96,7 @@ def configuration():
         data=dict(manifest=source.version,Items=definitions,VerifiedSources=sources,
                   VerifiedSourceFreeItems=sorted(wanted),Texts=[dict(Key=key,Value=texts[key]) for key in sorted(texts)])
         proof=dict(manifest=source.version,apk_sha256=source.apk_sha256,tables=proofs,original_code=originals,append_appearances=appearances,
-                   inputs={row['path']:row['sha256'] for row in map(identity,set(paths))},language=language_inputs)
+                   inputs={row['path']:row['sha256'] for row in map(identity,sorted(set(paths)))},language=language_inputs)
         return data,proof,qualities
 
 

@@ -1,7 +1,7 @@
 param(
     [Parameter(Mandatory)][string]$ProjectPath,
     [string]$Editor='D:/Tool/Unity/Editor/Unity.exe',
-    [ValidateSet('Confirmation','Formula','Rig','Table','Items')][string]$Feature='Confirmation'
+    [ValidatePattern('^[A-Za-z]+$')][string]$Feature='Confirmation'
 )
 $ErrorActionPreference='Stop'
 $repository=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
@@ -12,12 +12,13 @@ if ($project -ne (Join-Path $work 'source/unity') -or -not (Test-Path -LiteralPa
 }
 . (Join-Path $PSScriptRoot 'unity_internal_display.ps1')
 $fixtureScript='prepare_rebate_'+$Feature.ToLowerInvariant()+'_native_validation.py'
+if(-not (Test-Path -LiteralPath (Join-Path $PSScriptRoot $fixtureScript) -PathType Leaf)){throw "Unknown native rebate exercise: $Feature"}
 python (Join-Path $PSScriptRoot $fixtureScript) --work $work --project $project
 if ($LASTEXITCODE -ne 0) {throw 'Native fixture staging failed.'}
 $previous=[Environment]::GetEnvironmentVariable('ZJCS_VALIDATION_DIR')
 try {
     $env:ZJCS_VALIDATION_DIR=$work
-    $prefix=switch($Feature){'Formula'{'rebate-formula'} 'Rig'{'rebate-rig'} 'Table'{'rebate-table'} 'Items'{'rebate-items'} default{'rebate-native'}}
+    $prefix=if($Feature -eq 'Confirmation'){'rebate-native'}else{'rebate-'+$Feature.ToLowerInvariant()}
     $log=Join-Path $work ($prefix+'-'+[guid]::NewGuid().ToString('N')+'.log')
     $resultPath=Join-Path $work ($prefix+'-result.json')
     if(Test-Path -LiteralPath $resultPath){Remove-Item -LiteralPath $resultPath}

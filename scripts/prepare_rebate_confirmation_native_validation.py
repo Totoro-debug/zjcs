@@ -22,15 +22,14 @@ def stage(work, project, *, fixture_name='rebate_confirmation_native_validation.
                     work/'home-currency-windows-native-source-manifest.json')
     stage_fixture(work, project)
     folder = project/'Assets/HomeCurrencyWindowsNativeValidation'
-    for old_name in ('rebate_confirmation_native_validation.cs', 'rebate_formula_native_validation.cs', 'rebate_rig_native_validation.cs', 'rebate_table_native_validation.cs', 'rebate_items_native_validation.cs'):
-        old = folder/old_name
-        if old_name == fixture_name or not old.is_file(): continue
-        known = {hashlib.sha256((ROOT/'scripts/fixtures'/old_name).read_bytes()).hexdigest()}
-        for receipt_name in ('rebate-native-fixture-inputs.json', 'rebate-formula-fixture-inputs.json', 'rebate-rig-fixture-inputs.json', 'rebate-table-fixture-inputs.json', 'rebate-items-fixture-inputs.json'):
-            receipt = work/receipt_name
-            if receipt.is_file():
-                prior = json.loads(receipt.read_bytes())['inputs'].get('scripts/fixtures/'+old_name)
-                if prior: known.add(prior)
+    for old in folder.glob('rebate_*_native_validation.cs'):
+        if old.name == fixture_name: continue
+        original=ROOT/'scripts/fixtures'/old.name
+        if not original.is_file():raise ValueError('Preserve an unexpected validation partial: '+str(old))
+        known = {hashlib.sha256(original.read_bytes()).hexdigest()}
+        for receipt in work.glob('rebate-*-fixture-inputs.json'):
+            prior = json.loads(receipt.read_bytes())['inputs'].get('scripts/fixtures/'+old.name)
+            if prior: known.add(prior)
         if hashlib.sha256(old.read_bytes()).hexdigest() not in known:
             raise ValueError('Preserve an unexpected validation partial: '+str(old))
         old.unlink()
