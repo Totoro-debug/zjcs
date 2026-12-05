@@ -104,11 +104,16 @@ def install_staged_assets(work, folder, outputs, destination, prefix, *, previou
         candidates = list((ROOT / 'unity/Assets').rglob('*.meta'))
     matched_metas = []
     for meta in candidates:
-        with meta.open('rb') as stream:
-            header = stream.read(256)
-            match = re.search(rb'(?:^|\n)guid: ([a-f0-9]{32})(?:\r?\n|$)', header)
-            if match is None:
-                match = re.search(rb'(?:^|\n)guid: ([a-f0-9]{32})(?:\r?\n|$)', header + stream.read())
+        # The index retains tracked deletions until their commit. Another
+        # session may also remove an enumerated file before we open it.
+        try:
+            with meta.open('rb') as stream:
+                header = stream.read(256)
+                match = re.search(rb'(?:^|\n)guid: ([a-f0-9]{32})(?:\r?\n|$)', header)
+                if match is None:
+                    match = re.search(rb'(?:^|\n)guid: ([a-f0-9]{32})(?:\r?\n|$)', header + stream.read())
+        except FileNotFoundError:
+            continue
         if match is not None and match[1].decode('ascii') in wanted_set:
             matched_metas.append(meta)
     for meta in matched_metas:
