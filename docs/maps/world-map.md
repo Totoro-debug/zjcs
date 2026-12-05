@@ -26,6 +26,8 @@
 
 [本机角色完整原生预制体](../../assets/reference/official-map/current-island-player-prefab-source-manifest.json)保留原始组件、模型与界面层级、托管视图、嵌套演出处理器及对象引用；移动、死亡和进入演出随原生引用绑定。所属地图仍须注入完整服务、绑定实际角色状态并接入正式入口。
 
+共享玩家在客户端初始化前按[存档外观绑定](../../assets/reference/official-map/current-shared-player-appearance-source-manifest.json)恢复衣橱，复用正式玩家界面的同一投影，将皮肤、装备外观、附加外观、染色、称号、穿戴时间和外观等级写入原始共享数据。恢复保留原生字典及包装器身份，不派发实时外观变更；角色显示仍由所属场景绑定原生资源。
+
 世界角色的[移动与地形效果](../../assets/reference/official-map/current-map-character-effects-source-manifest.json)保留角色状态、移动类型、地形、方向与滑行区域的原始选择，以及显示恢复后的重播、覆盖对象归属和 GUID 请求缓存释放。浅水视图复用实际外观材质事件与共用浅水控制器；变换锁保留原始旋转和缩放通知。各地图仍须绑定完整效果配置、原生演出资源与实际滑行锁定服务。
 
 角色的[扩展提示视图](../../assets/reference/official-map/current-map-character-extenders-source-manifest.json)按原始类型和 GUID 延迟加载、缓存并释放资源句柄。滑行箭头使用[原生层级及素材](../../assets/reference/official-map/current-map-character-extender-assets-source-manifest.json)，由实际主角网格、原始站立查询、移动通知和所属地图的滑行区域服务共同控制；保留订阅、取消订阅及方向判断顺序，完整主角构建仍须接入这些服务。

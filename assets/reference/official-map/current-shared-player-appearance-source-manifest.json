@@ -1,0 +1,29 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/common-source/Common/Player.cs": "e96ddc2bb91a1d310f847ff51c93966d119ac3045db9cd191455fbeda3f983f6",
+    ".tools/source-packages/current/official-code/common-source/Common/PlayerAppearanceDataWrap.cs": "e91089e055ca347c495b56e2d7573d0c4e5aa727bc8cf9bc86fd45127168c7c3",
+    ".tools/source-packages/current/official-code/common-source/Common/AppearanceData.cs": "a9195bfeb1ef2e65e6e0dd24baede61718fea23e87cc66446034aea5b1582823",
+    ".tools/source-packages/current/official-code/common-source/Common/SkinData.cs": "5ff299e76e61047a6d76cafb01a7153027ac779274285d59283f343d384f4920",
+    ".tools/source-packages/current/official-code/common-source/Common/SkinDyeData.cs": "c41931f877b44fefcaa057cd34bc5a61bf5eae3e643cbc16dd1aee8b6f6ebb7b",
+    ".tools/source-packages/current/official-code/common-source/Common/SkinType.cs": "07fdd3de21d475829211d1456854822e4fa51ec03a1ef8ade6731ffaf85d0611",
+    ".tools/source-packages/current/official-code/common-source/Common/DyeType.cs": "0c10eb95d81642353a936303c43a8595cb0efb827d27482c9aed4e6bf768b253",
+    ".tools/source-packages/current/official-code/common-source/Common/EquipPos.cs": "676871f4c5841fcedd1f85fe58a0806b31214eecb268eaa57875b788504f453a",
+    ".tools/source-packages/current/official-code/common-source/Common/HonorType.cs": "e9662249bf6a277f4982f0d1778c20b1ab47eabd3f32eabde6a1a088b1326626",
+    ".tools/source-packages/current/official-code/common-source/Common/Hsv.cs": "0c4780492aec8b3a442c276b99b893ceb4bbca1e82c2fcf9f413251585a4de4d",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    "scripts/record_current_shared_player_appearance.py": "3897e6b8cd96ea9f7a13989d03655fa0926c984d8d10ba6c9b594bfef25b036a",
+    "scripts/prepare_current_shared_player_appearance_validation.py": "7cf6eff6de05b07716605c0af4d05da10a9975eb7e3aea2e60dc372934c89461",
+    "scripts/fixtures/shared_player_appearance_checks.cs": "c8a4f7590307b4e68c530e224dcd91cacbcf8648317dc82152afd68fcc987e01",
+    "unity/Assets/Game/Runtime/Offline/ProfessionUI/OfflineProfessionAppearanceBindings.cs": "08381c007a36d24adc417d7391545a4587d7ad4393301eac5943e165715ab410"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Offline/World/MainlinePlayerState/MainlineSharedAppearanceProjection.cs": "e4f8d087594a65de3bf3a4e0ee48c24919f856f4b9f3b6de750e00289d0b121d",
+    "unity/Assets/Game/Runtime/Offline/World/MainlinePlayerState/MainlineSharedAppearanceProjection.cs.meta": "37cd55e441423c0873c2518e9aa542fb04cb6d6fc0cb1de31a5596aeec294407",
+    "unity/Assets/Game/Runtime/Offline/World/MainlinePlayerState/MainlineSharedPlayerProjection.cs": "e388d02f61388e2825a5d5877609b002866c0d9504b3cd2c2e3636f83d8c13c5",
+    "unity/Assets/Game/Runtime/Offline/World/MainlinePlayerState/Zjcs.Offline.World.MainlinePlayerState.asmdef": "5f21a054fcbf6a3fe5508a370bc51d3661f1890f291d933cc9f8199165c7e6af"
+  },
+  "scope": "Detached shared-player creation restores the existing local wardrobe projection into the original Common AppearanceData protocol, including base/worn skins, equipment skins, append items, dyes/HSV, title, wear times and appearance level. Original wrapper/dictionary identities remain intact; no live event, new transaction timestamp or unsupported save field is fabricated. Native appearance resources and complete character presentation remain separate integration requirements."
+}

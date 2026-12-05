@@ -8,9 +8,9 @@ using Zjcs.Offline.World.NativeMap14SharedEntities;
 
 namespace Zjcs.Offline.World.MainlinePlayerState
 {
-    // Builds a detached original player before its real ClientInit. This ports
-    // the local condition inputs only; it does not fabricate inventory, equipment,
-    // server timestamps or a replacement property calculation.
+    // Builds a detached original player before its real ClientInit. Restore
+    // local identity, saved wardrobe and map condition inputs before the
+    // original client components register their listeners.
     public static class MainlineSharedPlayerProjection
     {
         public static object Create(MainlineSharedWorld world, OfflineMainlineSave save, long playerId,
@@ -37,6 +37,7 @@ namespace Zjcs.Offline.World.MainlinePlayerState
             var unlocked = (IDictionary)Get(Get(profession, "UnlockedData"), "RawData");
             foreach (var value in source.ProfessionLevels)
                 unlocked.Add(Enum.ToObject(professionType, value.Profession), value.Level);
+            MainlineSharedAppearanceProjection.Restore(shared, player, source.Wardrobe);
             Set(player, "ActiveableEntityDataDict", ReadActivations(world, player, save));
 
             var stories = Get(player, "StoryManager");
