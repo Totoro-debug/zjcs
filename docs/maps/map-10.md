@@ -10,6 +10,8 @@
 
 岛内剧情及配套引导的原始图、对白、选项、固定奖励和客户端导出的服务端节点记录按[当前剧情来源](../../assets/reference/official-map/current-map10-story-source-manifest.json)核对。来源数据与运行适配分开保存；取得完整输入不代表旧有手写流程已完成迁移。`ChickChat2` 的原始对白节点在当前对白表中没有对应记录，保留原图及缺口，不补写对白。
 
+`FirstEnterMap` 在家园场景触发并引导进入地图，所属引导负责自己的完成记录；初始岛入口不重播或代为完成它。岛内首战按 `FirstBattle` 的地图 10、区域 0 条件衔接，完整运行图与入口边界见[当前运行数据来源](../../assets/reference/official-map/current-island-story-runtime-source-manifest.json)。
+
 首战所需的战斗结果等待复用[当前官方节点来源](../../assets/reference/official-map/story-battle-result-wait-source-manifest.json)核实的公共适配器；首战点击引导、演出和整条流程的接入及游玩验证仍未完成。
 
 `FirstBattle` 的运行图与对白按[当前运行数据来源](../../assets/reference/official-map/current-island-story-runtime-source-manifest.json)替换所属历史记录，共用正式地图调度器；保留完整节点参数、端口连接、剧情表记录、对白顺序及角色身份。数据接入不代表弹窗等待、NPC 演出和完整首战流程已完成还原。

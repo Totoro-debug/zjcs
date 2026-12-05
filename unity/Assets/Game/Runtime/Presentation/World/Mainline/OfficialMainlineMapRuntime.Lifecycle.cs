@@ -68,17 +68,9 @@ namespace Zjcs.Presentation.World
 
             protected override void OnEntryReady()
             {
-                if (Host.HasStory("FirstEnterMap"))
-                {
-                    Host.StartFirstBattleIntroduction();
-                    return;
-                }
-                Host.PlayStory("FirstEnterMap", 0, () =>
-                {
-                    Host.CompleteStory("FirstEnterMap");
-                    Host.SaveLocalProgress();
-                    Host.StartFirstBattleIntroduction();
-                });
+                // FirstEnterMap belongs to the home scene and owns its HomeToMap
+                // transition. Entering the island must not replay or finish it.
+                Host.StartFirstBattleIntroduction();
             }
         }
 

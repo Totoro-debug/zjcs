@@ -12,12 +12,16 @@
     {
       "path": ".tools/source-packages/current/official-code/common-source/Common/DialogType.cs",
       "sha256": "3208768b8e973a94b5d985577e46615ff8370776de834c1c029a272a82e1849e"
+    },
+    {
+      "path": ".tools/source-packages/current/official-code/game-framework-source/GameFramework/SceneType.cs",
+      "sha256": "e610e9865619a3e6df0fba67eaaae06ce359a3c14d961d66847a16b089efdf04"
     }
   ],
   "tools": [
     {
       "path": "scripts/prepare_current_island_story_runtime.py",
-      "sha256": "31e657e023e03c7cee6bb7ecc759189639285b472f176a22e668de4aea4bc13e"
+      "sha256": "7e3b12f16535fc2ff2212f00e0bfaddd0c97f606510313d621cc1ad026e87f4a"
     }
   ],
   "outputs": [
@@ -38,7 +42,141 @@
     {
       "path": "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.Data.cs",
       "sha256": "8a0d17be979e054c97b59fe0e889b6c055fc4a515727db1c41bbbfff75d87bae"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.Lifecycle.cs",
+      "sha256": "c6298d2e2a278f7b8d9ba4afc009fb51f87b82ba621f68fdece8d0b7de78a35c"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/World/Mainline/OfficialMainlineMapRuntime.Map10.cs",
+      "sha256": "ef938748bbfdccf55546d50dc3a0d815c79967d51cbee5a880d3ea864c366e3a"
     }
   ],
+  "entry_route": {
+    "home_condition": {
+      "m_Name": "Player On Scene Condition",
+      "NodeId": 12,
+      "Input": {},
+      "Output": {},
+      "SceneType": 2,
+      "_type": "PlayerOnSceneConditionNode",
+      "ports": {
+        "Input": {
+          "direction": 0,
+          "flow": 0,
+          "connections": [
+            {
+              "node": "6",
+              "port": "Exit"
+            }
+          ]
+        },
+        "Output": {
+          "direction": 1,
+          "flow": 0,
+          "connections": [
+            {
+              "node": "23",
+              "port": "Input"
+            }
+          ]
+        }
+      }
+    },
+    "home_transition": {
+      "m_Name": "Home To Map",
+      "NodeId": 2,
+      "Entry": {},
+      "Exit": {},
+      "DefaultMapClassId": 10,
+      "HomeMapToggleKey": "PublicBottomBar.MapTabItem",
+      "MainlandPanelKey": "MainlandPanel",
+      "MainlandMapEntryWaitTime": 1.0,
+      "MainlandMapEntryKey": "MainlandPanel_Entry_10",
+      "ToggleMaskSet": {
+        "Offset": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "ShowMask": 1,
+        "TipUIKeyId": 0
+      },
+      "PanelSelectItemMaskSet": {
+        "Offset": {
+          "x": -50.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Scale": {
+          "x": 1.2000000476837158,
+          "y": 1.5,
+          "z": 1.0
+        },
+        "ShowMask": 1,
+        "TipUIKeyId": 0
+      },
+      "_type": "HomeToMapNode",
+      "ports": {
+        "Entry": {
+          "direction": 0,
+          "flow": 2,
+          "connections": [
+            {
+              "node": "14",
+              "port": "Exit"
+            }
+          ]
+        },
+        "Exit": {
+          "direction": 1,
+          "flow": 2,
+          "connections": [
+            {
+              "node": "7",
+              "port": "Entry"
+            }
+          ]
+        }
+      }
+    },
+    "island_condition": {
+      "m_Name": "Player On Map Condition",
+      "NodeId": 14,
+      "Input": {},
+      "Output": {},
+      "MapClassId": 10,
+      "RegionId": 0,
+      "mAllowMetSplashHiding": 0,
+      "_type": "PlayerOnMapConditionNode",
+      "ports": {
+        "Input": {
+          "direction": 0,
+          "flow": 0,
+          "connections": [
+            {
+              "node": "2",
+              "port": "Exit"
+            }
+          ]
+        },
+        "Output": {
+          "direction": 1,
+          "flow": 0,
+          "connections": [
+            {
+              "node": "26",
+              "port": "Input"
+            }
+          ]
+        }
+      }
+    }
+  },
   "scope": "Only listed stories replace their historical records in the shared map dispatcher. Original node JSON, ports, metadata, dialogue ordering and role identity are retained. Flow and native UI integration require runtime verification."
 }

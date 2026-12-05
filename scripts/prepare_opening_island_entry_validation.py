@@ -62,6 +62,8 @@ def prepare(work, prune_unused_combat=False, resources_only=None):
             if path.suffix == '.shader' and path.is_file():
                 shader_name = re.search(r'\bShader\s+"([^"]+)"', path.read_text('utf8'))
                 if shader_name: shaders.setdefault(shader_name[1], []).append(path)
+            if resources_only:
+                continue
             relative = path.relative_to(ROOT / 'unity')
             if 'Resources' in relative.parts:
                 at = relative.parts.index('Resources')
@@ -78,9 +80,13 @@ def prepare(work, prune_unused_combat=False, resources_only=None):
                      'Assets/Game/Resources/ProfessionUI', 'Assets/Game/Resources/Combat',
                      'Assets/Official/World/Map/10/Resources', 'Assets/StreamingAssets',
                      'Assets/Official/Combat/NativeSound/Packages'):
+        if resources_only:
+            break
         folder = ROOT / 'unity' / relative
         if not folder.is_dir(): continue
         seeds.extend(path for path in folder.rglob('*') if path.is_file() and path.suffix != '.meta')
+    # The shared pinned-task mount loads this prefab by string even on Map10.
+    seeds.append(ROOT / 'unity/Assets/Game/Resources/Map11/UI/TaskListItem.prefab')
     if resources_only:
         seeds = [(ROOT / 'unity' / path).resolve() for path in resources_only]
         if any(not path.is_relative_to(ROOT / 'unity/Assets') for path in seeds):
@@ -187,7 +193,7 @@ def prepare(work, prune_unused_combat=False, resources_only=None):
     (folder / 'OpeningIslandEntryValidation.asmdef').write_text(json.dumps(dict(
         name='Zjcs.Validation.OpeningIslandEntry', includePlatforms=['Editor'], references=[
             'Zjcs.Presentation.World', 'Zjcs.Presentation.Character', 'Zjcs.Offline.CharacterCreation',
-            'Zjcs.Offline.Progression', 'Zjcs.Offline.State', 'Zjcs.Offline.World.NativeCamera',
+            'Zjcs.Offline.Progression', 'Zjcs.Offline.State', 'Zjcs.Offline.World', 'Zjcs.Official.World', 'Zjcs.Offline.World.NativeCamera',
             'Zjcs.Offline.World.MapGridVisibility', 'Zjcs.Official.World.NativeTerrain', 'Unity.Newtonsoft.Json',
             'Zjcs.Official.HomeCameraInput',
             'Zjcs.Official.World.NativeCamera', 'Zjcs.Official.WorldUI', 'Unity.ugui', 'Unity.TextMeshPro', 'Cinemachine'])), 'utf8')

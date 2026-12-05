@@ -26,7 +26,7 @@ namespace Zjcs.Presentation.World
     {
         private void StartFirstBattleIntroduction()
         {
-            if (HasStory("FirstBattle") || localSave.firstBattleIntroShown || dialogueWaiting
+            if (!IsPlayerInStoryMap(10, 0) || HasStory("FirstBattle") || localSave.firstBattleIntroShown || dialogueWaiting
                 || navigation.movementPath != null || battleController != null)
                 return;
             if (firstBattleNpc == null)

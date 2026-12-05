@@ -57,6 +57,14 @@ def build():
     if proof['manifest'] != OfficialSource().version or proof['output'] != identity:
         raise ValueError('Current island graph source receipt differs')
     data = json.loads(SOURCE.read_bytes())
+    home_condition = data['graphs']['FirstEnterMap']['nodes']['12']
+    home_transition = data['graphs']['FirstEnterMap']['nodes']['2']
+    island_condition = data['graphs']['FirstBattle']['nodes']['14']
+    if (home_condition['_type'], home_condition['SceneType'],
+        home_transition['_type'], home_transition['DefaultMapClassId'],
+        island_condition['_type'], island_condition['MapClassId'], island_condition['RegionId']) != (
+        'PlayerOnSceneConditionNode', 2, 'HomeToMapNode', 10, 'PlayerOnMapConditionNode', 10, 0):
+        raise ValueError('Review the original home-to-island story entry boundary')
     rows = {row['StoryName']: row for row in data['storyRows']}
     stories, roles = [], set()
     for name in INTEGRATED:
@@ -85,17 +93,24 @@ def build():
         dialogRoles=[dict(role, RoleName=data['localization'][f"dialog_role_{role['RoleId']}_name"])
             for role in data['dialogRoles'] if role['RoleId'] in roles])
     enum = OfficialSource().prepared_path / 'official-code/common-source/Common/DialogType.cs'
-    OfficialSource().verify_code_files([enum])
+    scene_enum = OfficialSource().prepared_path / 'official-code/game-framework-source/GameFramework/SceneType.cs'
+    OfficialSource().verify_code_files([enum, scene_enum])
     if [line.strip().rstrip(',') for line in enum.read_text('utf8').splitlines() if line.strip().rstrip(',') in ('None', 'Voice', 'Text')] != ['None', 'Voice', 'Text']:
         raise ValueError('Current dialogue enum differs')
+    scene_names = ('None', 'Login', 'Home', 'Map', 'Fight', 'Loading', 'Test')
+    if tuple(line.strip().rstrip(',') for line in scene_enum.read_text('utf8').splitlines()
+             if line.strip().rstrip(',') in scene_names) != scene_names:
+        raise ValueError('Current scene enum differs; review the story entry boundary')
     OUTPUT.write_bytes(encode(output))
     metadata = Path(str(OUTPUT) + '.meta')
     if not metadata.exists():
         metadata.write_bytes(('fileFormatVersion: 2\nguid: ' + hashlib.md5(b'zjcs/current-island-story-runtime').hexdigest() + '\n').encode('utf8'))
-    RECEIPT.write_bytes(encode(dict(manifest=proof['manifest'], inputs=[record(SOURCE), record(SOURCE_RECEIPT), record(enum)],
+    RECEIPT.write_bytes(encode(dict(manifest=proof['manifest'], inputs=[record(SOURCE), record(SOURCE_RECEIPT), record(enum), record(scene_enum)],
         tools=[record(Path(__file__).resolve())], outputs=[record(OUTPUT), record(metadata)],
         bindings=[record(ROOT / 'unity/Assets/Game/Runtime/Presentation/World/Mainline' / name)
-            for name in ('OfficialIslandStoryCatalog.cs', 'OfficialMainlineMapRuntime.Data.cs')],
+            for name in ('OfficialIslandStoryCatalog.cs', 'OfficialMainlineMapRuntime.Data.cs',
+                         'OfficialMainlineMapRuntime.Lifecycle.cs', 'OfficialMainlineMapRuntime.Map10.cs')],
+        entry_route=dict(home_condition=home_condition, home_transition=home_transition, island_condition=island_condition),
         scope='Only listed stories replace their historical records in the shared map dispatcher. Original node JSON, ports, metadata, dialogue ordering and role identity are retained. Flow and native UI integration require runtime verification.')))
     print('Current island runtime stories:', ', '.join(INTEGRATED))
 

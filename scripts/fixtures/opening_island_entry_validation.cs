@@ -11,6 +11,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using Zjcs.Offline.CharacterCreation;
 using Zjcs.Offline.State;
+using Zjcs.Offline.World;
 using Zjcs.Offline.World.NativeCamera;
 using Zjcs.Presentation.CharacterCreation;
 using Zjcs.Presentation.World;
@@ -44,6 +45,37 @@ public static class OpeningIslandEntryValidation
     }
     static object Read(object owner, string name) => owner.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic).GetValue(owner);
     static void Require(bool value, string message) { if (!value) throw new InvalidOperationException(message); }
+
+    static void VerifyFirstBattleRegionGate(OfficialMainlineMapRuntime runtime)
+    {
+        var session = (OfficialWorldMapSession)Read(runtime, "session");
+        var navigation = Read(runtime, "navigation");
+        var grid = navigation.GetType().GetField("currentGrid", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+        object originalGrid = grid.GetValue(navigation);
+        bool originalWaiting = (bool)Read(runtime, "dialogueWaiting");
+        object originalLines = Read(runtime, "dialogueLines");
+        MapGridPoint? outside = null;
+        for (int y = 0; y < session.Definition.Navigation.Height && outside == null; y++)
+        for (int x = 0; x < session.Definition.Navigation.Width && outside == null; x++)
+            if (OfficialMapNavigationView.TryGetCell(session.Definition.Navigation, x, y, out int area, out _) && area == 1)
+                outside = new MapGridPoint(x, y);
+        Require(outside.HasValue, "The original navigation supplies a cell outside FirstBattle region 0");
+        try
+        {
+            // Change only the owned test process's navigation snapshot for this
+            // synchronous trigger check, before any update or persistence runs.
+            grid.SetValue(navigation, outside.Value);
+            typeof(OfficialMainlineMapRuntime).GetField("dialogueWaiting", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(runtime, false);
+            typeof(OfficialMainlineMapRuntime).GetMethod("StartFirstBattleIntroduction", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(runtime, null);
+            Require(!(bool)Read(runtime, "dialogueWaiting") && ReferenceEquals(originalLines, Read(runtime, "dialogueLines")),
+                "FirstBattle does not restart from another original island region");
+        }
+        finally
+        {
+            grid.SetValue(navigation, originalGrid);
+            typeof(OfficialMainlineMapRuntime).GetField("dialogueWaiting", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(runtime, originalWaiting);
+        }
+    }
 
     static void VerifyCurrentFirstBattle(OfficialMainlineMapRuntime runtime)
     {
@@ -144,6 +176,17 @@ public static class OpeningIslandEntryValidation
                 yield return null; yield return null;
                 Debug.Log("Opening island: native subjects ready " + visit);
                 Require(failure == null, "Original entry logged an error: " + failure);
+                var currentStory = (Map10RuntimeStory)((IDictionary)Read(runtime, "stories"))["FirstBattle"];
+                var openingDialogue = (IList)Read(runtime, "dialogueLines");
+                Require((bool)Read(runtime, "dialogueWaiting") && openingDialogue.Count > 0
+                    && ReferenceEquals(openingDialogue[0], currentStory.dialogueGroups.Single(group => group.Id == 0).Lines.OrderBy(line => line.Order).First()),
+                    "Island entry begins the current FirstBattle dialogue rather than replaying the home-scene FirstEnterMap graph");
+                Require(!(bool)typeof(OfficialMainlineMapRuntime).GetMethod("HasStory", BindingFlags.Instance | BindingFlags.NonPublic)
+                        .Invoke(runtime, new object[] { "FirstEnterMap" })
+                    && (int)typeof(OfficialMainlineMapRuntime).GetMethod("GetStoryPlayCount", BindingFlags.Instance | BindingFlags.NonPublic)
+                        .Invoke(runtime, new object[] { "FirstEnterMap" }) == 0,
+                    "Entering and reopening the island must not fabricate completion or play count for the home tutorial");
+                VerifyFirstBattleRegionGate(runtime);
                 Require(scope.CameraControlBrain.CameraController != null && model.GetComponentsInChildren<Renderer>().Length > 0,
                     "Formal entry binds the original controller and actual authored character model");
                 int mask = scope.Rig.Camera.cullingMask;
@@ -172,6 +215,53 @@ public static class OpeningIslandEntryValidation
                         "The actual character contributes visible pixels to the island camera output");
                 }
                 finally { for (int i = 0; i < renderers.Length; i++) renderers[i].forceRenderingOff = flags[i]; }
+                var overlayCanvases = canvas.GetComponentsInChildren<Canvas>(true)
+                    .Where(value => value.renderMode == RenderMode.ScreenSpaceOverlay)
+                    .Select(value => (Canvas: value, Mode: value.renderMode, Camera: value.worldCamera, Distance: value.planeDistance)).ToArray();
+                int originalMask = scope.Rig.Camera.cullingMask;
+                var pipeline = UnityEngine.Rendering.GraphicsSettings.defaultRenderPipeline;
+                var qualityPipeline = QualitySettings.renderPipeline;
+                var sceneRenderers = UnityEngine.Object.FindObjectsOfType<Renderer>(true)
+                    .Where(value => !value.transform.IsChildOf(canvas.transform))
+                    .Select(value => (Renderer: value, Hidden: value.forceRenderingOff)).ToArray();
+                var uiCamera = new GameObject("Owned entry UI capture camera").AddComponent<Camera>();
+                try
+                {
+                    // Keep the actual URP world render, then draw the scene's
+                    // overlay through a UI camera. The 2D world renderer does
+                    // not include screen overlays in Camera.Render in batch mode.
+                    scope.Rig.Camera.Render(); RenderTexture.active = output;
+                    pixels.ReadPixels(new Rect(0, 0, 608, 1080), 0, 0); pixels.Apply();
+                    var beforeUi = pixels.GetPixels32();
+                    foreach (var item in sceneRenderers) item.Renderer.forceRenderingOff = true;
+                    UnityEngine.Rendering.GraphicsSettings.defaultRenderPipeline = null; QualitySettings.renderPipeline = null;
+                    uiCamera.orthographic = true; uiCamera.clearFlags = CameraClearFlags.Depth;
+                    uiCamera.targetTexture = output; uiCamera.cullingMask = 0;
+                    foreach (var overlay in overlayCanvases)
+                    {
+                        overlay.Canvas.renderMode = RenderMode.ScreenSpaceCamera; overlay.Canvas.worldCamera = uiCamera;
+                        overlay.Canvas.planeDistance = 1f;
+                    }
+                    foreach (var graphic in canvas.GetComponentsInChildren<Graphic>(false))
+                        uiCamera.cullingMask |= 1 << graphic.gameObject.layer;
+                    Canvas.ForceUpdateCanvases(); uiCamera.Render();
+                    RenderTexture.active = output; pixels.ReadPixels(new Rect(0, 0, 608, 1080), 0, 0); pixels.Apply();
+                    File.WriteAllBytes(Path.Combine(work, "opening-island-entry-ui-" + visit + ".png"), pixels.EncodeToPNG());
+                    Require(pixels.GetPixels32().Where((color, index) => !color.Equals(beforeUi[index])).Count() > 1000,
+                        "The actual running overlay contributes visible UI pixels to the entry capture");
+                }
+                finally
+                {
+                    foreach (var overlay in overlayCanvases.Reverse())
+                    {
+                        overlay.Canvas.renderMode = overlay.Mode; overlay.Canvas.worldCamera = overlay.Camera;
+                        overlay.Canvas.planeDistance = overlay.Distance;
+                    }
+                    scope.Rig.Camera.cullingMask = originalMask; Canvas.ForceUpdateCanvases();
+                    foreach (var item in sceneRenderers) if (item.Renderer) item.Renderer.forceRenderingOff = item.Hidden;
+                    UnityEngine.Rendering.GraphicsSettings.defaultRenderPipeline = pipeline; QualitySettings.renderPipeline = qualityPipeline;
+                    uiCamera.targetTexture = null; Destroy(uiCamera.gameObject);
+                }
                 scope.Rig.Camera.targetTexture = null; RenderTexture.active = null;
                 output.Release(); Destroy(output); Destroy(pixels);
                 if (visit == 0)
