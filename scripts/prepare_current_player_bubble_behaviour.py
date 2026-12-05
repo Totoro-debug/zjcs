@@ -91,13 +91,16 @@ using PlayerEatCookingStatusData=Zjcs.Official.PlayerBubbles.IPlayerBubbleEatCoo
     contract=DEST/'PlayerBubbleBehaviourServices.cs';meta(contract);files.extend((contract,Path(str(contract)+'.meta')))
     platform=ROOT/'unity/Assets/Game/Runtime/Offline/World/NativePlayerBubbles';meta(platform)
     assembly=platform/'Zjcs.Offline.World.NativePlayerBubbles.asmdef'
-    assembly.write_text(json.dumps(dict(name='Zjcs.Offline.World.NativePlayerBubbles',references=['Zjcs.Official.PlayerBubbles','Zjcs.Official.PartnersUI','Zjcs.Official.PartnerDetailUI','Zjcs.Offline.World.NativeMap14SharedEntities','spine-unity','spine-csharp','Unity.ugui'],autoReferenced=False),indent=2)+'\n','utf8',newline='\n');meta(assembly)
+    assembly.write_text(json.dumps(dict(name='Zjcs.Offline.World.NativePlayerBubbles',references=['Zjcs.Official.PlayerBubbles','Zjcs.Official.ProfessionUI','Zjcs.Official.PartnersUI','Zjcs.Official.PartnerDetailUI','Zjcs.Offline.Cooking','Zjcs.Offline.ProfessionUI','Zjcs.Offline.World.NativeMap14SharedEntities','spine-unity','spine-csharp','Unity.ugui'],autoReferenced=False),indent=2)+'\n','utf8',newline='\n');meta(assembly)
     files.append(Path(str(platform)+'.meta'))
-    for p in (assembly,platform/'NativePlayerBubbleBehaviourData.cs',platform/'NativePlayerBubbleSequenceBindings.cs'):
+    for p in (assembly,platform/'NativePlayerBubbleBehaviourData.cs',platform/'NativePlayerBubbleSequenceBindings.cs',platform/'NativePlayerBubbleCookingResources.cs'):
         meta(p);files.extend((p,Path(str(p)+'.meta')))
     for p in (Path(__file__),ROOT/'scripts/fixtures/player_bubble_behaviour_checks.cs',ROOT/'scripts/prepare_current_player_bubble_behaviour_validation.py',
         DEST/'Zjcs.Official.PlayerBubbles.asmdef',ROOT/'unity/Assets/Game/Runtime/Official/WorldUI/WorldStatusSpriteServices.cs',
-        ROOT/'unity/Assets/Game/Runtime/Official/ProfessionUI/OfficialWwiseEvent.cs'):
+        ROOT/'unity/Assets/Game/Runtime/Official/ProfessionUI/OfficialWwiseEvent.cs',
+        ROOT/'unity/Assets/Game/Runtime/Offline/Cooking/OfficialCookingCatalog.cs',
+        ROOT/'unity/Assets/Game/Runtime/Offline/ProfessionUI/OfflineProfessionImageCatalog.cs',
+        ROOT/'unity/Assets/Game/Runtime/Offline/ProfessionUI/OfflineProfessionImageResourceLoader.cs'):
         inputs[p.relative_to(ROOT).as_posix()]=sha(p.read_bytes())
     RECEIPT.write_text(json.dumps(dict(manifest=source.version,inputs=inputs,outputs={p.relative_to(ROOT).as_posix():sha(p.read_bytes()) for p in files},shared_sequence=shared_sequence,
         scope='Complete current status bubble, duration component, cooking helper and behaviour enum. Retains original show/hide animation, scaled coroutine timing, trigger/nontrigger pause/stop paths, retained status objects, resource leases, follow binding, sounds, cooking sprite identity cache and delayed effects. Uses the actual shared status through a typed projection and existing Wwise, dictionary, resource disposal and world-to-UI modules. Native assets, source status handlers and full player integration are separate required work.'),ensure_ascii=False,indent=2)+'\n','utf8',newline='\n')

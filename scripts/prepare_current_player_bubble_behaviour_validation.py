@@ -10,6 +10,8 @@ def prepare(work):
     prepare_followers(work)
     project=work.resolve()/'world-unity'
     modules=stage_runtime_modules(project,ROOT/'unity/Assets/Game/Runtime',{'Zjcs.Official.PlayerBubbles','Zjcs.Offline.World.NativePlayerBubbles'})
+    source=ROOT/'unity/Assets/StreamingAssets/Cooking/cooking.json'
+    target=project/'Assets/StreamingAssets/Cooking/cooking.json';target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(source,target)
     proof=json.loads((work/'current-player-bubble-behaviour-assets-source-manifest.json').read_text('utf8'))
     if proof['manifest']!='911_156995':raise ValueError('Pinned current native status assets required')
     for relative,digest in proof['staged_outputs'].items():

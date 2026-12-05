@@ -5,11 +5,16 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using UnityEngine;
+using UnityEditor;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using Zjcs.Official.PlayerBubbles;
 using Zjcs.Official.WorldToUI;
 using Zjcs.Official.ProfessionUI;
 using Zjcs.Offline.World.NativeMap14SharedEntities;
 using Zjcs.Offline.World.NativePlayerBubbles;
+using Zjcs.Offline.Cooking;
+using Zjcs.Offline.ProfessionUI;
 using Object=UnityEngine.Object;
 
 public static class PlayerBubbleBehaviourChecks
@@ -47,13 +52,31 @@ public static class PlayerBubbleBehaviourChecks
         public void RegisterUpdater(WorldToUIFollowerBatchUpdater item){}public void UnregisterUpdater(WorldToUIFollowerBatchUpdater item){}
         public void ShowAll(){}public void HideAll(){}
     }
+    sealed class CookingResources:IPlayerBubbleCookingResources
+    {
+        readonly NativePlayerBubbleCookingResources real;
+        public readonly List<SpriteLease> Leases=new List<SpriteLease>();
+        public CookingResources(NativePlayerBubbleCookingResources real){this.real=real;}
+        public string ItemIcon(int itemId)=>real.ItemIcon(itemId);
+        public IPlayerBubbleSpriteHandle LoadSprite(string path)
+        {var lease=new SpriteLease(real.LoadSprite(path));Leases.Add(lease);return lease;}
+        public sealed class SpriteLease:IPlayerBubbleSpriteHandle
+        {
+            readonly IPlayerBubbleSpriteHandle original;public bool Disposed;
+            public SpriteLease(IPlayerBubbleSpriteHandle original){this.original=original;}
+            public Sprite Result=>original.Result;
+            public void Dispose(){original.Dispose();Disposed=true;}
+        }
+    }
     public static IEnumerator Verify(NativeMap14SharedAssemblies shared)
     {
         var original=Activator.CreateInstance(shared.CommonType("PlayerBehaviourStatusData"));
         NativeMap14SharedPrefabs.Set(original,"Status",Enum.ToObject(shared.CommonType("PlayerBehaviourStatus"),(int)PlayerBehaviourStatus.Battle));
         var data=NativePlayerBubbleBehaviourData.Create(shared,original);Need(ReferenceEquals(data.Original,original)&&data.Status==PlayerBehaviourStatus.Battle,"same original shared status data");
-        var cooking=Activator.CreateInstance(shared.CommonType("PlayerEatCookingStatusData"));NativeMap14SharedPrefabs.Set(cooking,"UseItemId",123);
-        Need(NativePlayerBubbleBehaviourData.Create(shared,cooking) is IPlayerBubbleEatCookingData eat&&eat.UseItemId==123,"actual original derived cooking data projects the item identity");
+        var cooking=Activator.CreateInstance(shared.CommonType("PlayerEatCookingStatusData"));NativeMap14SharedPrefabs.Set(cooking,"UseItemId",7500);
+        NativeMap14SharedPrefabs.Set(cooking,"Status",Enum.ToObject(shared.CommonType("PlayerBehaviourStatus"),(int)PlayerBehaviourStatus.EatCooking));
+        var cookingData=NativePlayerBubbleBehaviourData.Create(shared,cooking);
+        Need(cookingData is IPlayerBubbleEatCookingData eat&&eat.UseItemId==7500,"actual original derived cooking data projects the item identity");
         bool rejected=false;try{NativePlayerBubbleBehaviourData.Create(shared,new object());}catch(ArgumentException){rejected=true;}
         Need(rejected,"lookalike status cannot replace actual shared data");
         // The source updater is exercised independently by WorldToUiFollowersChecks.
@@ -76,8 +99,15 @@ public static class PlayerBubbleBehaviourChecks
         var followers=new Followers(updater);updater.Configure(followers);bubble.Configure(resources,followers);
         var target=new GameObject("Actual status bubble target");bubble.Init(PlayerBubbleType.Behaviour,PlayerBubblePriority.Low,false,target);
         var injectionSlot=new GameObject("Inactive original status injection");injectionSlot.SetActive(false);var sequences=new NativePlayerBubbleSequenceBindings();
+        var cookingCatalog=OfficialCookingCatalog.LoadDefault();var icons=Resources.Load<OfflineProfessionImageCatalog>("PlayerBubbles/Behaviour/CookingIcons");Need(icons,"exact original native food Sprite catalog");
+        var cookingReal=new NativePlayerBubbleCookingResources(cookingCatalog,new OfflineProfessionImageResourceLoader(icons));
+        foreach(var recipe in cookingCatalog.Recipes)
+        {using(var icon=cookingReal.LoadSprite(cookingReal.ItemIcon(recipe.id)))Need(icon.Result,"every current food has its actual native Sprite: "+recipe.id);}
+        var cookingResources=new CookingResources(cookingReal);
         var prior=ProfessionGameObjectPoolBridge.Provider;ProfessionGameObjectPoolBridge.Provider=(scope,source,parent,keep)=>{
-            var instance=Object.Instantiate(source,injectionSlot.transform,false);sequences.BindTree(instance);instance.transform.SetParent(parent,keep);return instance;
+            var instance=Object.Instantiate(source,injectionSlot.transform,false);sequences.BindTree(instance);
+            foreach(var helper in instance.GetComponentsInChildren<PlayerBubbleEatCookingHelper>(true))helper.Configure(cookingResources);
+            instance.transform.SetParent(parent,keep);return instance;
         };
         owner.SetActive(true);yield return null;Canvas.ForceUpdateCanvases();
         int stops=0;bubble.OnStop+=_=>stops++;
@@ -107,8 +137,37 @@ public static class PlayerBubbleBehaviourChecks
             Need(data.Status==status&&cache[status].activeSelf,"same live shared data drives the original "+status+" state");Capture(camera,status.ToString());bubble.Stop(true);
         }
         Need(cache.Count==4&&resources.Paths.Count==4,"each actual native status is cached once with its own retained resource");
-        Object.Destroy(owner);yield return null;Need(resources.Leases.TrueForAll(h=>h.Disposed),"source destroy disposes retained status resources");
+        var pipeline=AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>("Assets/Official/World/Map/13/NativePipeline/UniversalRenderPipeline.asset");Need(pipeline,"shared original native render pipeline");
+        var post=AssetDatabase.LoadAssetAtPath<PostProcessData>("Assets/Official/World/Map/13/NativePipeline/PostProcessData.asset");ResourceReloader.ReloadAllNullIn(post,"Packages/com.unity.render-pipelines.universal");
+        var previousPipeline=GraphicsSettings.defaultRenderPipeline;var previousQuality=QualitySettings.renderPipeline;
+        GraphicsSettings.defaultRenderPipeline=pipeline;QualitySettings.renderPipeline=pipeline;cameraObject.AddComponent<UniversalAdditionalCameraData>();
+        yield return null;
+        bubble.OnGameObjectPoolReset();bubble.Init(PlayerBubbleType.Behaviour,PlayerBubblePriority.Low,true,target);bubble.SetData(cookingData).Play();
+        var food=cache[PlayerBehaviourStatus.EatCooking];var effect=food.GetComponentInChildren<EatCookingBehaviourEffect>(true);var helper=effect.EatCookingEffectContent;
+        Need(helper.transform.parent==target.transform&&helper.transform.localPosition==effect.PlayerEatEffectLocalPos&&helper.transform.localScale==Vector3.one,"source attaches native food performance to its actual player target");
+        Need(helper.CookingIcon.sprite&&helper.CookingIcon.sprite==cookingResources.Leases[0].Result&&cookingResources.Leases.Count==1,"original item config loads its exact Sprite through retained operation");
+        Need(!helper.CookingDisappearEffect.activeSelf&&!helper.PlayerEatEffect.activeSelf,"source starts before both timed effects");
+        Time.timeScale=0;yield return new WaitForSecondsRealtime(.65f);
+        Need(!helper.CookingDisappearEffect.activeSelf&&!helper.PlayerEatEffect.activeSelf,"original food delays use scaled game time");Time.timeScale=1;
+        yield return new WaitForSeconds(.2f);
+        Capture(camera,"EatCooking-Food");
+        yield return new WaitForSeconds(.4f);Need(helper.CookingDisappearEffect.activeSelf&&!helper.PlayerEatEffect.activeSelf,"source first delay enables original disappear effect before eating effect");Capture(camera,"EatCooking-Disappear");
+        yield return new WaitForSeconds(.5f);Need(helper.PlayerEatEffect.activeSelf,"source second delay enables original player effect");Capture(camera,"EatCooking-Player");
+        int before=stops;deadline=Time.realtimeSinceStartup+6;
+        while(stops==before&&Time.realtimeSinceStartup<deadline)yield return null;
+        Need(stops==before+1&&!helper.gameObject.activeSelf&&!helper.CookingDisappearEffect.activeSelf&&!helper.PlayerEatEffect.activeSelf,"trigger duration, hide animation and delayed callback deactivate native helper and both effects");
+        bubble.OnGameObjectPoolReset();bubble.Init(PlayerBubbleType.Behaviour,PlayerBubblePriority.Low,true,target);bubble.Play();
+        Need(cookingResources.Leases.Count==1,"same source cooking ID reuses Sprite operation");before=stops;bubble.Pause();
+        Need(stops==before+1&&!helper.gameObject.activeSelf&&bubble.State==PlayerBubbleState.Show,"source trigger pause completes immediately without mutating its show state");
+        yield return new WaitForSeconds(1.1f);Need(!helper.CookingDisappearEffect.activeSelf&&!helper.PlayerEatEffect.activeSelf,"disable cancels both pending food coroutines");
+        NativeMap14SharedPrefabs.Set(cooking,"UseItemId",7501);bubble.OnGameObjectPoolReset();bubble.Init(PlayerBubbleType.Behaviour,PlayerBubblePriority.Low,true,target);bubble.Play();
+        Need(cookingResources.Leases.Count==2&&helper.CookingIcon.sprite==cookingResources.Leases[1].Result&&cookingResources.Leases.All(l=>!l.Disposed),"changed live source item loads new Sprite and retains both source operations");
+        before=stops;bubble.Stop(true);Need(stops==before+1&&!helper.gameObject.activeSelf,"instant trigger stop disables food helper immediately");
+        Object.Destroy(food);yield return null;
+        Object.Destroy(owner);yield return null;yield return null;Need(resources.Leases.TrueForAll(h=>h.Disposed),"source destroy disposes retained status resources");
         sequences.Dispose();ProfessionGameObjectPoolBridge.Provider=prior;Object.Destroy(injectionSlot);Object.Destroy(target);Object.Destroy(cameraObject);Object.Destroy(rt);yield return null;
+        cookingReal.Dispose();Need(cookingReal.OpenSpriteHandles==0,"scene resource owner releases every Sprite operation, including source Awake-before-enable ordering");
+        GraphicsSettings.defaultRenderPipeline=previousPipeline;QualitySettings.renderPipeline=previousQuality;
         Debug.Log("PLAYER_BUBBLE_BEHAVIOUR_CHECKS_PASSED");
     }
 }
