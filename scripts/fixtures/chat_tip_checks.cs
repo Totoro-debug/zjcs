@@ -23,7 +23,7 @@ using Zjcs.Offline.World.NativeChatEmoji;
 using Zjcs.Offline.World.NativeMap14SharedEntities;
 using Object=UnityEngine.Object;
 
-public static class ChatTipChecks
+public static partial class ChatTipChecks
 {
     static void Need(bool value,string reason){if(!value)throw new InvalidOperationException("Original chat tip: "+reason);}
     static object HandlerGet(object owner,string name)

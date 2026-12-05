@@ -56,7 +56,9 @@
 
 聊天[表情组件](../../assets/reference/official-map/current-chat-emoji-source-manifest.json)保留原始初始化、重新初始化、锁定遮罩、语言布局及停用清理。四种渲染器使用[原生资源绑定](../../assets/reference/official-map/current-chat-emoji-assets-source-manifest.json)，中文复用正式字体服务，TMP 精灵由场景资源加载器接入；未解析的联动地址保留在来源清单中，开放范围遵循共用离线约定。
 
-聊天提示与玩家聊天气泡按[完整类来源](../../assets/reference/official-map/current-chat-tips-source-manifest.json)读取同一共享消息，保留四种内容策略、系统规则分支、文字／表情显隐、跟随偏移、完成回调及暂停／停止顺序；[原生层级](../../assets/reference/official-map/current-chat-tip-assets-source-manifest.json)保留背景、文字、表情插槽、链接监听和动画。具体链接与系统详情业务由场景端口承担并遵守离线范围；原始聊天处理器和完整玩家挂载仍待接入。公共文本刷新保留原始安全回调的去重和快照派发。
+聊天提示与玩家聊天气泡按[完整类来源](../../assets/reference/official-map/current-chat-tips-source-manifest.json)读取同一共享消息，保留四种内容策略、系统规则分支、文字／表情显隐、跟随偏移、完成回调及暂停／停止顺序；[原生层级](../../assets/reference/official-map/current-chat-tip-assets-source-manifest.json)保留背景、文字、表情插槽、链接监听和动画。具体链接与系统详情业务由场景端口承担并遵守离线范围。公共文本刷新保留原始安全回调的去重和快照派发。
+
+原始[地图聊天处理器](../../assets/reference/official-map/current-player-bubble-chat-handlers-source-manifest.json)保留发送者、频道、机器人、格子距离与系统规则的筛选顺序，通过同一共享玩家的接收回调驱动提示；场景停用、提示完成和实体移除沿用原始停止、回收与退订顺序。主角控制器及共享格子由所属场景提供，完整玩家挂载仍待接入。
 
 NPC 登场、退场演出按[当前原生演出来源](../../assets/reference/official-map/current-island-npc-playables-source-manifest.json)读取官方注册表，保留对应预制体、粒子、材质和声音事件，复用经当前代码核对的公共演出类。退场按[当前删除处理器来源](../../assets/reference/official-map/current-story-npc-removal-source-manifest.json)并行等待各实体的演出停止，保留超时及跳过时直接删除的分支。原始 NPC 视图、容器与正式剧情调度的完整接入仍待完成。
 
