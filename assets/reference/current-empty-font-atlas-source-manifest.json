@@ -31,6 +31,11 @@
       "path": "assets/reference/current-remaining-native-textures-source-manifest.json",
       "sha256": "ce370a19428d3050874652372f8e4a6cdbb377efc9cbfce1c30f9a3a4f17d964",
       "commit": "03200015663403bb4fcbab16b93b60ebce560155"
+    },
+    "font_owner_record_basis": {
+      "path": "assets/reference/current-empty-font-atlas-source-manifest.json",
+      "sha256": "ab873d7615ed0c2ccfa7066b5a67aef630a79e4be9c03642470e92d196e3d20b",
+      "commit": "01b0a6b92c444c028f9fb9fc8059f6794bc9229d"
     }
   },
   "selection_sha256": "3cf4b18c0f1948005f397d06a67be429342f54d8ebae9dec3fe1e08c3fd1fe11",
@@ -62,32 +67,6 @@
       "installed_loading_alias": "MPLUSRounded1c-Medium Atlas",
       "previous_pixels_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "historical_shared_texture_pointers": [],
-      "font_owner": {
-        "path": "unity/Assets/Official/ProfessionUI/Native/TextMesh Pro/Assets/Fonts & Materials/MPLUSRounded1c-Medium SDF.asset",
-        "sha256": "1415096520251f98ebc3b2932403bb5657f1455b0ccae809c0da21897f4d61dc",
-        "meta_sha256": "4510acf3fbeb1e5dd55aadfa2eaaa9562e319fac4160c57048d737a392d8fabd",
-        "source": {
-          "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
-          "bundle_hash": "b1e5db39fe5aaac57bdb73ee09395051",
-          "path_id": "-1377676961714441466",
-          "origin": "official_cdn",
-          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b1e5db39fe5aaac57bdb73ee09395051.bundle",
-          "manifest": "911_156995",
-          "bundle_size": 409847,
-          "bundle_sha256": "e9ae57151af00ec7351d388073647428805b4be8e5535cc2d015563bd4ad69cf"
-        },
-        "object_sha256": "330c55d759bc348731e22e0653a7c7f47e6db1ad6f173408febfd489a0610e04",
-        "atlas_pointer": {
-          "m_FileID": 0,
-          "m_PathID": 2618528568938885894
-        },
-        "installed_atlas_pointer": {
-          "fileID": 2800000,
-          "guid": "56c5f5bb57059c240871beea1bbc41ef",
-          "type": "3"
-        },
-        "operation": "Bind the existing empty dynamic atlas through its current native font owner and installed font GUID; no historical object identity is inferred."
-      },
       "encoded_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "pixels_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "mips": [],
@@ -103,7 +82,35 @@
         1,
         2,
         0
-      ]
+      ],
+      "source_proofs": {
+        "font_owner": {
+          "path": "unity/Assets/Official/ProfessionUI/Native/TextMesh Pro/Assets/Fonts & Materials/MPLUSRounded1c-Medium SDF.asset",
+          "sha256": "1415096520251f98ebc3b2932403bb5657f1455b0ccae809c0da21897f4d61dc",
+          "meta_sha256": "4510acf3fbeb1e5dd55aadfa2eaaa9562e319fac4160c57048d737a392d8fabd",
+          "source": {
+            "bundle": "defaultpackage_assets_textmesh_pro_assets_fonts_&_materials.bundle",
+            "bundle_hash": "b1e5db39fe5aaac57bdb73ee09395051",
+            "path_id": "-1377676961714441466",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b1e5db39fe5aaac57bdb73ee09395051.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 409847,
+            "bundle_sha256": "e9ae57151af00ec7351d388073647428805b4be8e5535cc2d015563bd4ad69cf"
+          },
+          "object_sha256": "330c55d759bc348731e22e0653a7c7f47e6db1ad6f173408febfd489a0610e04",
+          "atlas_pointer": {
+            "m_FileID": 0,
+            "m_PathID": 2618528568938885894
+          },
+          "installed_atlas_pointer": {
+            "fileID": 2800000,
+            "guid": "56c5f5bb57059c240871beea1bbc41ef",
+            "type": "3"
+          },
+          "operation": "Bind the existing empty dynamic atlas through its current native font owner and installed font GUID; no historical object identity is inferred."
+        }
+      }
     }
   ],
   "pending": [
@@ -116,5 +123,10 @@
     "path": "scripts/refresh_current_remaining_native_textures.py",
     "sha256": "53354a21071f2e570c5fb6ab91f503f11c0324723e661363d7b27a0af23c5d6c"
   },
-  "operation": "Replace only installed historical native Texture2D files. Require an authenticated historical output and a unique recorded bundle/Path ID, identified by GUID, recorded output filename or complete historical decoded pixel SHA256; keep that exact current bundle/object and verify its complete native bytes, encoded mip blocks and complete cached Windows mip/pixel payload. Generated atlas packing-name changes retain the existing loading alias while recording the actual current official name. Preserve installed local IDs, GUID/importer bytes, known zero editor defaults and serialization layout/texture format. Reuse existing current conversions only; no unused conversion or same-format runtime validation. Derived font atlases and unresolved/changed formats remain pending."
+  "operation": "Replace only installed historical native Texture2D files. Require an authenticated historical output and a unique recorded bundle/Path ID, identified by GUID, recorded output filename or complete historical decoded pixel SHA256; keep that exact current bundle/object and verify its complete native bytes, encoded mip blocks and complete cached Windows mip/pixel payload. Generated atlas packing-name changes retain the existing loading alias while recording the actual current official name. Preserve installed local IDs, GUID/importer bytes, known zero editor defaults and serialization layout/texture format. Reuse existing current conversions only; no unused conversion or same-format runtime validation. Derived font atlases and unresolved/changed formats remain pending.",
+  "source_record_maintenance": {
+    "generator": "scripts/refresh_current_remaining_native_textures.py",
+    "generator_sha256": "815e629415bb9a452c20ec15424786974d68680bbff1de5716a79672276f851c",
+    "operation": "Move atlas-locating font evidence into source_proofs without changing installed assets or claiming the whole font has been migrated."
+  }
 }

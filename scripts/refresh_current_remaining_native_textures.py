@@ -309,7 +309,7 @@ def stage(work, selection_path, receipt=RECEIPT):
                     historical_object_sha256=candidate['sha256'], native_name=native_name, installed_loading_alias=name,
                     previous_pixels_sha256=previous_pixels_sha256,
                     historical_shared_texture_pointers=alias_evidence,
-                    font_owner=font_owner,
+                    source_proofs=dict(font_owner=font_owner) if font_owner is not None else {},
                     encoded_sha256=verified[key], pixels_sha256=current['pixels_sha256'], mips=current['mips'],
                     cached_output=dict(path=cache_name, sha256=output['sha256']), format_change=False,
                     local_file_id=int(roots[0][1]), native_format=current['native_format'], mip_layout=mip_layout(payload)))
@@ -376,14 +376,56 @@ def install(work):
     print('Installed current native textures:', len(proof['outputs']), flush=True)
 
 
+def repair_font_owner_evidence(work):
+    """Keep the font used to locate an atlas outside the completed output set."""
+    assert work.parent == ROOT / 'output/validation'
+    assert Path(json.loads((work / '.zjcs-validation.json').read_bytes())['repository']).resolve() == ROOT
+    receipt = 'assets/reference/current-empty-font-atlas-source-manifest.json'
+    dirty = set(subprocess.check_output(['git', 'diff', 'HEAD', '--name-only', '-z'], cwd=ROOT).decode().split('\0'))
+    assert receipt not in dirty and RECEIPT not in dirty
+    before = (ROOT / receipt).read_bytes()
+    proof = json.loads(before)
+    source = OfficialSource()
+    assert proof['manifest'] == source.version and proof['apk_sha256'] == source.apk_sha256
+    output, = proof['outputs']
+    assert output['path'] == EMPTY_FONT_ATLAS and output['font_owner']
+    for row in proof['outputs']:
+        assert sha((ROOT / row['path']).read_bytes()) == row['sha256']
+        assert sha((ROOT / (row['path'] + '.meta')).read_bytes()) == row['meta_sha256']
+    revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT).decode().strip()
+    assert sha(subprocess.check_output(['git', 'show', revision + ':' + receipt], cwd=ROOT)) == sha(before)
+    owner = output.pop('font_owner')
+    output['source_proofs'] = dict(font_owner=owner)
+    assert {r[0] for r in records(proof)} == {EMPTY_FONT_ATLAS}
+    proof['historical']['font_owner_record_basis'] = dict(path=receipt, sha256=sha(before), commit=revision)
+    proof['source_record_maintenance'] = dict(generator=Path(__file__).relative_to(ROOT).as_posix(),
+        generator_sha256=sha(Path(__file__).read_bytes()),
+        operation='Move atlas-locating font evidence into source_proofs without changing installed assets or claiming the whole font has been migrated.')
+    parent_raw = (ROOT / RECEIPT).read_bytes()
+    parent = json.loads(parent_raw)
+    assert parent['inputs'][receipt] == sha(before)
+    assert parent['additional_texture_source'] == dict(path=receipt, sha256=sha(before))
+    after = encode(proof)
+    parent['inputs'][receipt] = sha(after)
+    parent['additional_texture_source']['sha256'] = sha(after)
+    assert (ROOT / receipt).read_bytes() == before and (ROOT / RECEIPT).read_bytes() == parent_raw
+    (ROOT / receipt).write_bytes(after)
+    (ROOT / RECEIPT).write_bytes(encode(parent))
+    print('Repaired atlas owner evidence; completed resources:', len(list(records(proof))), flush=True)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--work', required=True, type=Path)
     parser.add_argument('--selection', type=Path)
-    parser.add_argument('--install', action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--install', action='store_true')
+    mode.add_argument('--repair-font-owner-evidence', action='store_true')
     parser.add_argument('--receipt', default=RECEIPT)
     args = parser.parse_args()
-    if args.install:
+    if args.repair_font_owner_evidence:
+        repair_font_owner_evidence(args.work.resolve())
+    elif args.install:
         install(args.work.resolve())
     else:
         stage(args.work.resolve(), args.selection.resolve(), args.receipt)

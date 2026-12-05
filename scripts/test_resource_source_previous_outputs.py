@@ -30,6 +30,17 @@ class PreviousOutputSourceTests(unittest.TestCase):
         self.assertEqual(list(records(source)), [
             (path, '7' * 64, '911_156995', '/replacements/outputs/0', '8' * 64)])
 
+    def test_atlas_owner_evidence_does_not_certify_the_whole_font(self):
+        source = {
+            'manifest': '911_156995',
+            'outputs': [{'path': 'unity/Assets/Official/Atlas.asset', 'sha256': '1' * 64,
+                'source_proofs': {'font_owner': {
+                    'path': 'unity/Assets/Official/Font.asset', 'sha256': '2' * 64,
+                    'source': {'manifest': '911_156995'}, 'object_sha256': '3' * 64}}}],
+        }
+        self.assertEqual(list(records(source)), [
+            ('unity/Assets/Official/Atlas.asset', '1' * 64, '911_156995', '/outputs/0', None)])
+
 
 if __name__ == '__main__':
     unittest.main()

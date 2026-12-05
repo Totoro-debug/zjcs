@@ -58,7 +58,7 @@ APK 内置资源与在线更新资源分别使用对应的程序集解析；在�
 
 既有独立 SDF 字体按[当前完整字体与图集载荷](../assets/reference/current-existing-sdf-fonts-source-manifest.json)迁移初始字段及字形表，沿用经当前完整 TTF 字节核实的本地引用。字体与材质须继续指向同一本地图集实例；对象引用沿用 Unity 可识别的序列化形式，并核对实际导入类型及依赖绑定；相同序列化布局和纹理格式直接替换，含嵌入对象及已有扩展字形缓存的字体分别处理。
 
-空动态字体图集按[字体所有者的实际原生指针](../assets/reference/current-empty-font-atlas-source-manifest.json)定位，保留官方空缓存状态、Alpha8 格式和已有字体引用，不预生成项目未使用的字形。
+空动态字体图集按[字体所有者的实际原生指针](../assets/reference/current-empty-font-atlas-source-manifest.json)定位，保留官方空缓存状态、Alpha8 格式和已有字体引用，不预生成项目未使用的字形。定位用的字体记录归入来源证据，字体整体迁移仍按其所属凭据单独维护。
 
 材质参数与关键字按[当前属性表替换](../assets/reference/current-material-property-maps-source-manifest.json)维护。格式比较保留 Material 版本、顶层字段、属性表版本及字典／数组容器；动态参数名、标签名和数组长度属于内容。替换后仍须完整对应当前字段及实际依赖，不能只追加新参数而保留已失效内容。
 
