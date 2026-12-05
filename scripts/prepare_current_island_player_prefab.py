@@ -26,6 +26,7 @@ class PlayerBinding(IslandRootBinding):
         for file in (path,assembly):self.inputs[file.relative_to(ROOT).as_posix()]=sha(file.read_bytes())
         scripts = {
             'PlayerBubbleController': 'PlayerBubbles',
+            'PlayerBubbleHandlerBehaviour': 'PlayerBubbles',
             'MapMePlayerLowHpShowHpSlider': 'HomePlayerPanelUI',
             'PlayerIconMeHpSliderEffect': 'HomePlayerPanelUI',
             'HpSliderEffectMap': 'BattleUnitUI',

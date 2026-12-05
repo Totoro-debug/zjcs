@@ -17,7 +17,7 @@ using Zjcs.Offline.Cooking;
 using Zjcs.Offline.ProfessionUI;
 using Object=UnityEngine.Object;
 
-public static class PlayerBubbleBehaviourChecks
+public static partial class PlayerBubbleBehaviourChecks
 {
     static void Need(bool ok,string message){if(!ok)throw new InvalidOperationException("Current status bubble: "+message);}
     static object Get(object owner,string name)=>owner.GetType().GetField(name,BindingFlags.NonPublic|BindingFlags.Instance).GetValue(owner);

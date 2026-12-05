@@ -91,7 +91,7 @@ using PlayerEatCookingStatusData=Zjcs.Official.PlayerBubbles.IPlayerBubbleEatCoo
     contract=DEST/'PlayerBubbleBehaviourServices.cs';meta(contract);files.extend((contract,Path(str(contract)+'.meta')))
     platform=ROOT/'unity/Assets/Game/Runtime/Offline/World/NativePlayerBubbles';meta(platform)
     assembly=platform/'Zjcs.Offline.World.NativePlayerBubbles.asmdef'
-    assembly.write_text(json.dumps(dict(name='Zjcs.Offline.World.NativePlayerBubbles',references=['Zjcs.Official.PlayerBubbles','Zjcs.Official.ProfessionUI','Zjcs.Official.PartnersUI','Zjcs.Official.PartnerDetailUI','Zjcs.Offline.Cooking','Zjcs.Offline.ProfessionUI','Zjcs.Offline.World.NativeMap14SharedEntities','spine-unity','spine-csharp','Unity.ugui'],autoReferenced=False),indent=2)+'\n','utf8',newline='\n');meta(assembly)
+    assembly.write_text(json.dumps(dict(name='Zjcs.Offline.World.NativePlayerBubbles',references=['Zjcs.Official.PlayerBubbles','Zjcs.Official.ProfessionUI','Zjcs.Official.PartnersUI','Zjcs.Official.PartnerDetailUI','Zjcs.Offline.Cooking','Zjcs.Offline.ProfessionUI','Zjcs.Offline.World.NativeMap14SharedEntities','Config','spine-unity','spine-csharp','Unity.ugui'],autoReferenced=False),indent=2)+'\n','utf8',newline='\n');meta(assembly)
     files.append(Path(str(platform)+'.meta'))
     for p in (assembly,platform/'NativePlayerBubbleBehaviourData.cs',platform/'NativePlayerBubbleSequenceBindings.cs',platform/'NativePlayerBubbleCookingResources.cs'):
         meta(p);files.extend((p,Path(str(p)+'.meta')))
