@@ -7,7 +7,7 @@
 ## 地图公共模块
 
 - [世界地图与主线公共模块](world-map.md)
-- [主线地图分章详情（逐区域与逐剧情）](mainline.md)
+- [主线地图分章详情（区域内容、地图专属采集物与剧情）](mainline.md)
 - [世界阶段手动推进](manual-world-stage.md)
 - [主线剧情公共模块](story.md)
 - [主线任务进度](tasks.md)
