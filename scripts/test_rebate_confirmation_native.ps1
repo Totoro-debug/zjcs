@@ -1,7 +1,7 @@
 param(
     [Parameter(Mandatory)][string]$ProjectPath,
     [string]$Editor='D:/Tool/Unity/Editor/Unity.exe',
-    [ValidateSet('Confirmation','Formula','Rig','Table')][string]$Feature='Confirmation'
+    [ValidateSet('Confirmation','Formula','Rig','Table','Items')][string]$Feature='Confirmation'
 )
 $ErrorActionPreference='Stop'
 $repository=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
@@ -17,7 +17,7 @@ if ($LASTEXITCODE -ne 0) {throw 'Native fixture staging failed.'}
 $previous=[Environment]::GetEnvironmentVariable('ZJCS_VALIDATION_DIR')
 try {
     $env:ZJCS_VALIDATION_DIR=$work
-    $prefix=switch($Feature){'Formula'{'rebate-formula'} 'Rig'{'rebate-rig'} 'Table'{'rebate-table'} default{'rebate-native'}}
+    $prefix=switch($Feature){'Formula'{'rebate-formula'} 'Rig'{'rebate-rig'} 'Table'{'rebate-table'} 'Items'{'rebate-items'} default{'rebate-native'}}
     $log=Join-Path $work ($prefix+'-'+[guid]::NewGuid().ToString('N')+'.log')
     $resultPath=Join-Path $work ($prefix+'-result.json')
     if(Test-Path -LiteralPath $resultPath){Remove-Item -LiteralPath $resultPath}
