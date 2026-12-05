@@ -47,7 +47,7 @@
     "unity/Assets/Game/Runtime/Official/EntityViewPlayables/ECPlayableSupporterView.cs": "08ffc2f6fc5671940c7701811821a0bddc130a03fce1ef7022ba70b857612b60",
     "unity/Assets/Game/Runtime/Official/EntityViewPlayables/Zjcs.Official.EntityViewPlayables.asmdef": "9cf638670380308bad930e8385c937707ce279dfdd62a547b68ec9714056cf90",
     "unity/Assets/Game/Runtime/Official/WorldUI/WorldStateSwitcher.cs": "e2fd20a63aa5e3b82ab98ec3d17cc8c973c3558bb0b2083ef54a2bf80188a2dc",
-    "unity/Assets/Game/Runtime/Official/WorldUI/Zjcs.Official.WorldUI.asmdef": "fa8568f8e7a954c652c2fc023bfc9333e67683ab51a9ad4fee17bbff2b8568a3",
+    "unity/Assets/Game/Runtime/Official/WorldUI/Zjcs.Official.WorldUI.asmdef": "f869a980bbbff656559500734c5479c4f3dc8948d8605a07bcf33d9cb31c0c1a",
     "unity/Assets/Game/Runtime/Official/MapRootViews/ECMapView.cs": "5536bc68a05e23f3aea2ab77743101acef24a46bfeda26811b82546b0a84aca7",
     "unity/Assets/Game/Runtime/Official/MapRootViews/Zjcs.Official.MapRootViews.asmdef": "4a4c34a61a936c967307132b78ea46806171ec3d44fa73e077d45a931812d37c",
     "unity/Assets/Game/Runtime/Official/MapRootViews/ECGridVisibilityAgentView.cs": "5781b7425b9515f340f63c8101aa22c95f91769d9bcfc6ae6ce625f6dc38dc75",
@@ -63,6 +63,8 @@
     "unity/Assets/Game/Runtime/Official/MapCharacterEffects/MoveEffectProviderForMoveType.cs": "4924aaf995940057dfb760a4f05d7ce1d5c6309fe0c4e090a0d93681c2ccb4e8",
     "unity/Assets/Game/Runtime/Official/MapUniformFloat/ECCharacterUniformFloatMovementTargetView.cs": "9159360d9171e5f3b7f3f8ba37b377c75486deaf670e752430eb123ac6061fa2",
     "unity/Assets/Game/Runtime/Official/MapUniformFloat/Zjcs.Official.MapUniformFloat.asmdef": "855caa5c5cfadb0e3e7eb97a5d6c2769aca89fb97391843d13d432344c01fc74",
+    "unity/Assets/Game/Runtime/Official/CharacterAppearPlayables/ECCharacterAppearPlayableHandler.cs": "b6f6c3e6d1826ee6c3080eedcd9f44395f96c48617ff6a7f0f18bd98900788bf",
+    "unity/Assets/Game/Runtime/Official/CharacterAppearPlayables/Zjcs.Official.CharacterAppearPlayables.asmdef": "508af860e3c5dbbbe6309db14bf2855e7bb0ade07b873c2dd16c5d60c3c8172f",
     ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Effect/Materials/Fx_Yan_81.mat": "d1511e782e16c809c172a857eb314842559d7ff167322daf8c41f17262dc059e",
     ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Wwise/ScriptableObjects/Event/6CDBEF76-DE9C-4D4C-BEF1-0CBAA146F5EE.asset": "08a9339c9ec6e0b5070881a15d4c1aa2fc40f37f79086527a48765e512d4ae45",
     ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Wwise/ScriptableObjects/Event/2CA7B521-E117-4998-A876-7D6D83AE188A.asset": "27ec7a28449579816ab11be8a1758b8d2aded43e15c2389ac8bc926c1c36502f",
@@ -75,7 +77,7 @@
     ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Effect/Materials/Fx_GuangDian_22_0.mat": "e2bccae9770de0139d4de72826d1d9b8f29453945d5f8707ae9d8f8788847ce1",
     ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Effect/Materials/Fx_GuangQuan_59_1.mat": "577c2027d8fa1e5e4a3864e5298edc349fd464b71eaa482ee7fcc55d3830daa1",
     "scripts/prepare_current_island_player_playables.py": "f212bbfc0c72543c35682872b02e18528b36fe37d55eca3545eddcbf66f34538",
-    "scripts/prepare_current_island_player_prefab.py": "e832c61b98d8c4e435fe26ce9b274b91fd26c59c55ef64c61274d64c9444b455",
+    "scripts/prepare_current_island_player_prefab.py": "2e855ad6690ca939c360accd93fa722990024e958fa76506d1a2aef815f2a64d",
     "scripts/native_spine_assets.py": "a0f2b200957fb0c73f1948387c98ca49b8c4eeea6ad27dc43c8526ecb0045b85"
   },
   "native_scripts": {
@@ -2818,6 +2820,16 @@
       },
       "sha256": "f90e0ed3d229ea5f75157c22ae95f6b7e0e690f396e8e3678d2dd196c8573001",
       "meta_sha256": "75d056eda7dc85706864dd44da0a273604d73cf341379b7b6e9860912b5c466c"
+    },
+    "PlayerBubbleHandlerChatMap": {
+      "path": "unity/Assets/Game/Runtime/Official/PlayerBubbles/PlayerBubbleHandlerChatMap.cs",
+      "pointer": {
+        "fileID": 11500000,
+        "guid": "8e0a649f6e41e58bfbbabd3de6f04bcf",
+        "type": 3
+      },
+      "sha256": "4db3d66d14893ec62d884edefa9e5c898df6ea3bf8f9fe68ec916ff454a6fe41",
+      "meta_sha256": "094ceeb1bb09eb7570153444fa2ac7b5dabd826926122bc1e8aaae6ff53384ff"
     },
     "MapMePlayerLowHpShowHpSlider": {
       "path": "unity/Assets/Game/Runtime/Official/HomePlayerPanelUI/MapMePlayerLowHpShowHpSlider.cs",

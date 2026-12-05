@@ -24,9 +24,15 @@ class PlayerBinding(IslandRootBinding):
         self.managed_types['ECCharacterUniformFloatMovementTargetView']=dict(target=dict(
             **{'class':'ECCharacterUniformFloatMovementTargetView'},ns='Zjcs.Official.MapUniformFloat',asm='Zjcs.Official.MapUniformFloat'),source=path)
         for file in (path,assembly):self.inputs[file.relative_to(ROOT).as_posix()]=sha(file.read_bytes())
+        path=official/'CharacterAppearPlayables/ECCharacterAppearPlayableHandler.cs'
+        assembly=official/'CharacterAppearPlayables/Zjcs.Official.CharacterAppearPlayables.asmdef'
+        self.managed_types['ECCharacterAppearPlayableHandler']=dict(target=dict(
+            **{'class':'ECCharacterAppearPlayableHandler'},ns='Zjcs.Official.CharacterAppearPlayables',asm='Zjcs.Official.CharacterAppearPlayables'),source=path)
+        for file in (path,assembly):self.inputs[file.relative_to(ROOT).as_posix()]=sha(file.read_bytes())
         scripts = {
             'PlayerBubbleController': 'PlayerBubbles',
             'PlayerBubbleHandlerBehaviour': 'PlayerBubbles',
+            'PlayerBubbleHandlerChatMap': 'PlayerBubbles',
             'MapMePlayerLowHpShowHpSlider': 'HomePlayerPanelUI',
             'PlayerIconMeHpSliderEffect': 'HomePlayerPanelUI',
             'HpSliderEffectMap': 'BattleUnitUI',
