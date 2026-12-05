@@ -17,7 +17,7 @@ def prepare():
     inputs=source.verify_code_files([code/(n+'.cs') for n in NAMES])
     DEST.mkdir(parents=True,exist_ok=True);meta(DEST)
     assembly=DEST/'Zjcs.Official.PlayerBubbles.asmdef'
-    assembly.write_text(json.dumps(dict(name='Zjcs.Official.PlayerBubbles',references=['Zjcs.Official.ProfessionUI','Zjcs.Official.WorldUI','Zjcs.Official.WorldToUI','Zjcs.Official.HomeCamera','Zjcs.Official.EntityLifecycle','Zjcs.Official.EntityClientComponents','Zjcs.Official.World.Map13EntityEvents'],autoReferenced=False),indent=2)+'\n','utf8',newline='\n');meta(assembly)
+    assembly.write_text(json.dumps(dict(name='Zjcs.Official.PlayerBubbles',references=sorted(['Zjcs.Official.ProfessionUI','Zjcs.Official.WorldUI','Zjcs.Official.WorldToUI','Zjcs.Official.HomeCamera','Zjcs.Official.EntityLifecycle','Zjcs.Official.EntityClientComponents','Zjcs.Official.World.Map13EntityEvents','Zjcs.Official.ChatTips','Zjcs.Official.UiTips']),autoReferenced=False),indent=2)+'\n','utf8',newline='\n');meta(assembly)
     files=[Path(str(DEST)+'.meta'),assembly,Path(str(assembly)+'.meta')]
     for name in NAMES:
         text=(code/(name+'.cs')).read_text('utf-8-sig')
