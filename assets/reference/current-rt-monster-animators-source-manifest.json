@@ -1,0 +1,1580 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "assets/reference/battle-animation/demon-result-rt-model-source-manifest.json": "38ecfad8867beb4a8418aae70af1161ee66a1465eb9952150bdc3c655cedcfa8",
+    "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/skill_05.anim.meta": "0919e9b7749213ffda21294d78720498188d055f10f4281967f2f69064ae599f",
+    "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/idle_01.anim.meta": "d1c5e54caa52e0b565ae2cf3018d16dd9d54a06335ec056db0d873099248e0e2",
+    "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/skill_04.anim.meta": "d7131f7fe5cd632142fcb9d705b48a3d89bcebb5357bbb0957c27742088ebb7e",
+    "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/run_01.anim.meta": "d0421e55a407e68e98a65a393b12b8d7aefabe822ffa5a7b00b8c55e26f64276",
+    "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/skill_02_01.anim.meta": "655b531b038c40a7caf20b19d6ac68e310d28897ec249e1d5e5c7fddc0621a3e",
+    "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/die_01.anim.meta": "c21984a4005755a193c995eec2f52ac7e8d337501f82a7d14a4a632a49742125",
+    "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/monster_3803_Controller.controller.meta": "1651edaf502edde3bbf12241d4283e8b5341cd5f2468988d4defe3e15024d6ee",
+    "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/hit_01.anim.meta": "188472c62671139288a7bbe5c2297c67f024cbd8ec5e7d3c4b8cc44cfae4173b",
+    "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/skill_01.anim.meta": "dd78ab96c3c1a681381bcee5f62b4fa1e0564bd7404a31d4d3793e032cd3b956",
+    "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/stun_01.anim.meta": "a2e39bb6bab4122028377e6cd44c95066113a7e749302c65cbc9e3519219c94c",
+    "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/generate_01.anim.meta": "d22ee2127fb56dc5232f007ff33f8d0697c22ef1cd695d4fdc75e4f215abd89e",
+    "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/skill_03.anim.meta": "fd4f1f0777e604c1743f17019da5cfd02d91c25a16beb749ed8c595d22c47128",
+    "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/skill_02_02.anim.meta": "e9069ba82575f91d6c2c007d5c38b978a22bf553c8ffeea7a076fe323f4472af",
+    "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/hit_02.anim.meta": "68355e49297686a438aeb97dd35106191273badaa75d187e836157c5d322c216",
+    "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/block_01.anim.meta": "e5eb1fb57fb8da3500f3f5b6bf14bd178d0f5ab391c6dc079dcb75ee373a4b60",
+    "assets/reference/daily-challenges/activity-rt-monster-assets-source-manifest.json": "c38af6e634f40e976f1ed277f887ba576539ad7a515c6267817d9b7d4079e508",
+    "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/skill_03.anim.meta": "b488ebdb22ffeab06dae806697d244e41955c3cbc9828ea1b96c59bee429f52a",
+    "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/stun_01.anim.meta": "ec30a389a592f1d33635f2f7c67c3dd53eedb77685c3533fb324f7caeed521e7",
+    "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/die_01.anim.meta": "5222e9cd793d37ca380f6c4a1cf7044236d4bde5ca93208e293a19457232a3f9",
+    "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/skill_07.anim.meta": "c9ad44a6cf58ccb07cd6587f828dd16e546204c512b05085bda5293905e34d8b",
+    "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/skill_04.anim.meta": "eaa41b2acd9cb734f4c20159de5c1e2b04e67d77bdea10eb2dc226855a47b4a5",
+    "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/skill_06.anim.meta": "8826cd2e1a046effa4dbae7c44420340ae8a09817a4407f9017f3c16237f3366",
+    "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/block_01.anim.meta": "d91a4816895d71b51ee1b1fe85e89baf5247e098453ac4a37520ffe3ea33b644",
+    "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/generate_01.anim.meta": "2db54a54d5b9c3e0a7e8034efb8de7b60f53014f8e3a0c5b094cf4c6c71d7fb6",
+    "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AnimationClip/idle_01_21.anim.meta": "562511b7c16bbeb07463f8be021922d9aba56225bd9b0c905d6c89f6b010733e",
+    "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/hit_01.anim.meta": "357763e85d43ef56bd8f7c640f7673a86006d13408da8d4523b9d828c12da153",
+    "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/skill_04_1.anim.meta": "a2d27ecc7d764a998315b44665f41667f98f45a3d278d6c4c3a0adbadc84999a",
+    "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/monster_3706_Controller.controller.meta": "2102f26e90c3cf2413dfe1ce6676dd4454a6b7473e112ee64e89f5665ccc07fa",
+    "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/skill_04_3.anim.meta": "fbecd36a439b2033aa3309907ce1ee5f919915b84cb269e547cbe603104b02af",
+    "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/generate_03.anim.meta": "cbc1034de6fb76f421e34582cb4073285bb249dd729958f80fbf88623087d9bc",
+    "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/skill_02.anim.meta": "707c8735fe813e48f218e8dd0ac9836219a5ba9ea3b23166f3e19ae02420eb0e",
+    "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/run_01.anim.meta": "5a085afab6a1a1b418e377418e95943f9cff988f9eb27ff44cb381e8f4cf523b",
+    "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/skill_01.anim.meta": "102282535a6c335bee51b0d4a0e3c3d211ce7ebe1cd7f104d29ea71c5f61e6e4",
+    "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/hit_02.anim.meta": "ea95c82801e9079d14637783a89936834d753ce3c8dabf3118de98af41549a24",
+    "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/skill_04_2.anim.meta": "165ca40b59b9992534acddcb373d938b02a8887f5dcc8e7bbbb4a528719589af",
+    "scripts/bind_current_rt_monster_animators.py": "3ca1a0a3f1588f09e28293ce107e0ffcd14767e3efd4b751e7d41e7642d4078e",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/home_bottom_bar_animator_binding.py": "25a67ef289022976808a1d0215b4db2e4e3bbe8532637ec1b2b68463fbf0e703",
+    "scripts/prepare_current_partner_native.py": "c86142bb09026db20096625a4f366dc36c9dbb4368793e0bbb33609d087675d4"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/skill_05.anim",
+      "sha256": "6705871e32b0e829054f8738d54a523e687906db20ac5a253c7478052ed10c5d",
+      "meta_sha256": "0919e9b7749213ffda21294d78720498188d055f10f4281967f2f69064ae599f",
+      "guid": "351495c667e097449e01de4492ef542b",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3803.bundle",
+        "bundle_hash": "61883947f067684d33354150d3e478ff",
+        "path_id": "1016009969338610619",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/61883947f067684d33354150d3e478ff.bundle",
+        "raw_size": 1004535,
+        "raw_sha256": "1933586c257431bc75785e9baec6438db79bfb409e15d8690b2365bab12a67b1"
+      },
+      "object_sha256": "0cedcb3d18ad23b0f58ce378752faacf7c4c47e4fbdb5c3bc9b1897d05f8a694",
+      "format_change": false,
+      "historical": {
+        "receipt": "assets/reference/battle-animation/demon-result-rt-model-source-manifest.json",
+        "native_projection": "ExportedProject/Assets/AppearanceAssets/Monster/monster_3803/skill_05.anim",
+        "native_identity": "CAB-041162f15216edb5e737573e1e625890:1016009969338610619",
+        "object_sha256": "0cedcb3d18ad23b0f58ce378752faacf7c4c47e4fbdb5c3bc9b1897d05f8a694"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/idle_01.anim",
+      "sha256": "b51e735c3b704959948cea6efd9667bde6b7c3d83bd9c8d7b036033dbbdb55ce",
+      "meta_sha256": "d1c5e54caa52e0b565ae2cf3018d16dd9d54a06335ec056db0d873099248e0e2",
+      "guid": "d71313de6804379110571430a0efa62c",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3803.bundle",
+        "bundle_hash": "61883947f067684d33354150d3e478ff",
+        "path_id": "-4319436290415070277",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/61883947f067684d33354150d3e478ff.bundle",
+        "raw_size": 1004535,
+        "raw_sha256": "1933586c257431bc75785e9baec6438db79bfb409e15d8690b2365bab12a67b1"
+      },
+      "object_sha256": "df26b5d9c100fa94e2c92753c37295f4e515fe5512e7c98a66745a632aade3f6",
+      "format_change": false,
+      "historical": {
+        "receipt": "assets/reference/battle-animation/demon-result-rt-model-source-manifest.json",
+        "native_projection": "ExportedProject/Assets/AppearanceAssets/Monster/monster_3803/idle_01.anim",
+        "native_identity": "CAB-041162f15216edb5e737573e1e625890:-4319436290415070277",
+        "object_sha256": "df26b5d9c100fa94e2c92753c37295f4e515fe5512e7c98a66745a632aade3f6"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/skill_04.anim",
+      "sha256": "d13da488d47b75aa5533e94d9fe48e7bfeb0b3f595c3ccdb4eb3fdc01d71daf8",
+      "meta_sha256": "d7131f7fe5cd632142fcb9d705b48a3d89bcebb5357bbb0957c27742088ebb7e",
+      "guid": "58f90037bb29a7f769e4198f8e694f22",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3803.bundle",
+        "bundle_hash": "61883947f067684d33354150d3e478ff",
+        "path_id": "-4409203365486857285",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/61883947f067684d33354150d3e478ff.bundle",
+        "raw_size": 1004535,
+        "raw_sha256": "1933586c257431bc75785e9baec6438db79bfb409e15d8690b2365bab12a67b1"
+      },
+      "object_sha256": "0e5d2124dbc20a7ba952f93b93770bab733318492773154a7a77c53fdc2371af",
+      "format_change": false,
+      "historical": {
+        "receipt": "assets/reference/battle-animation/demon-result-rt-model-source-manifest.json",
+        "native_projection": "ExportedProject/Assets/AppearanceAssets/Monster/monster_3803/skill_04.anim",
+        "native_identity": "CAB-041162f15216edb5e737573e1e625890:-4409203365486857285",
+        "object_sha256": "0e5d2124dbc20a7ba952f93b93770bab733318492773154a7a77c53fdc2371af"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/run_01.anim",
+      "sha256": "2ea84c8cde4172f95c5f9cf2fdd8a7e31cf2ada459a8f7f4a6394757d98623e1",
+      "meta_sha256": "d0421e55a407e68e98a65a393b12b8d7aefabe822ffa5a7b00b8c55e26f64276",
+      "guid": "e6ca3334b7aec9cd508325f744551e6b",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3803.bundle",
+        "bundle_hash": "61883947f067684d33354150d3e478ff",
+        "path_id": "7520091589603947451",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/61883947f067684d33354150d3e478ff.bundle",
+        "raw_size": 1004535,
+        "raw_sha256": "1933586c257431bc75785e9baec6438db79bfb409e15d8690b2365bab12a67b1"
+      },
+      "object_sha256": "c002edf7ae0bd3cee0143d75d090a8fe6a81fdb9097e59399cf0de03131194c7",
+      "format_change": false,
+      "historical": {
+        "receipt": "assets/reference/battle-animation/demon-result-rt-model-source-manifest.json",
+        "native_projection": "ExportedProject/Assets/AppearanceAssets/Monster/monster_3803/run_01.anim",
+        "native_identity": "CAB-041162f15216edb5e737573e1e625890:7520091589603947451",
+        "object_sha256": "c002edf7ae0bd3cee0143d75d090a8fe6a81fdb9097e59399cf0de03131194c7"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/skill_02_01.anim",
+      "sha256": "05ba73e0de72227866df497c049af8e37887728e03e1479694d90fddb485fb27",
+      "meta_sha256": "655b531b038c40a7caf20b19d6ac68e310d28897ec249e1d5e5c7fddc0621a3e",
+      "guid": "1102e03117aad4f50653376ef1af90bf",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3803.bundle",
+        "bundle_hash": "61883947f067684d33354150d3e478ff",
+        "path_id": "-8951022545492642885",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/61883947f067684d33354150d3e478ff.bundle",
+        "raw_size": 1004535,
+        "raw_sha256": "1933586c257431bc75785e9baec6438db79bfb409e15d8690b2365bab12a67b1"
+      },
+      "object_sha256": "2e33f16b3cb6d03ef66cf891f0255a6a813165d00be5c00e3b8f2e476ab0c696",
+      "format_change": false,
+      "historical": {
+        "receipt": "assets/reference/battle-animation/demon-result-rt-model-source-manifest.json",
+        "native_projection": "ExportedProject/Assets/AppearanceAssets/Monster/monster_3803/skill_02_01.anim",
+        "native_identity": "CAB-041162f15216edb5e737573e1e625890:-8951022545492642885",
+        "object_sha256": "2e33f16b3cb6d03ef66cf891f0255a6a813165d00be5c00e3b8f2e476ab0c696"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/die_01.anim",
+      "sha256": "88dcf103381d25eafebb2565392fe0b73ed628b377c466539207f0576eb6e9fa",
+      "meta_sha256": "c21984a4005755a193c995eec2f52ac7e8d337501f82a7d14a4a632a49742125",
+      "guid": "83d2720f994dd3c93b26c3c62a607231",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3803.bundle",
+        "bundle_hash": "61883947f067684d33354150d3e478ff",
+        "path_id": "2338455349622535099",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/61883947f067684d33354150d3e478ff.bundle",
+        "raw_size": 1004535,
+        "raw_sha256": "1933586c257431bc75785e9baec6438db79bfb409e15d8690b2365bab12a67b1"
+      },
+      "object_sha256": "05d8a1445e8dfe491c817ea53065521121c3ad42e7460cce27b08682d5242cfc",
+      "format_change": false,
+      "historical": {
+        "receipt": "assets/reference/battle-animation/demon-result-rt-model-source-manifest.json",
+        "native_projection": "ExportedProject/Assets/AppearanceAssets/Monster/monster_3803/die_01.anim",
+        "native_identity": "CAB-041162f15216edb5e737573e1e625890:2338455349622535099",
+        "object_sha256": "05d8a1445e8dfe491c817ea53065521121c3ad42e7460cce27b08682d5242cfc"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/monster_3803_Controller.controller",
+      "sha256": "b0f5d3a8b382e91a7165fe42f8384276b546a1726d1b7ece522851b0b2415095",
+      "meta_sha256": "1651edaf502edde3bbf12241d4283e8b5341cd5f2468988d4defe3e15024d6ee",
+      "guid": "eb68db7e4441798ce4242a1c0244476f",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3803.bundle",
+        "bundle_hash": "61883947f067684d33354150d3e478ff",
+        "path_id": "4703463880165356475",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/61883947f067684d33354150d3e478ff.bundle",
+        "raw_size": 1004535,
+        "raw_sha256": "1933586c257431bc75785e9baec6438db79bfb409e15d8690b2365bab12a67b1"
+      },
+      "object_sha256": "a9d9ae5db44db022787ad4907d1c2b77836455812b9e1022f2192e1f3a55d081",
+      "format_change": false,
+      "historical": {
+        "receipt": "assets/reference/battle-animation/demon-result-rt-model-source-manifest.json",
+        "native_projection": "ExportedProject/Assets/AppearanceAssets/Monster/monster_3803/monster_3803_Controller.controller",
+        "native_identity": "CAB-041162f15216edb5e737573e1e625890:4703463880165356475",
+        "object_sha256": "a9d9ae5db44db022787ad4907d1c2b77836455812b9e1022f2192e1f3a55d081"
+      },
+      "native_subassets": {
+        "9100000": "controller",
+        "1107709254077376921": "state-machine",
+        "1101025901758691103": "transition:Idle -> Stun",
+        "1102372920208702427": "state:Idle",
+        "1101705390221481576": "transition:skill_01 -> Idle",
+        "1102985305603660343": "state:skill_01",
+        "1101336590748365959": "transition:Run -> Idle",
+        "1102977153420339851": "state:Run",
+        "1101161607090078389": "transition:Knock_Back -> Idle",
+        "1102256069497284392": "state:Knock_Back",
+        "1101470112387431263": "transition:Damage -> Idle",
+        "1102002669891404536": "state:Damage",
+        "1101621510681728303": "transition:Die -> Idle",
+        "1102313026266067498": "state:Die",
+        "1101634108722742392": "transition:Stun -> Idle",
+        "1102632457200066912": "state:Stun",
+        "1101969106005120503": "transition:skill_02_01 -> Idle",
+        "1102302127217294661": "state:skill_02_01",
+        "1101946936116752871": "transition:skill_03 -> Idle",
+        "1102642988549198181": "state:skill_03",
+        "1101918264173551851": "transition:skill_04 -> Idle",
+        "1102711914853252429": "state:skill_04",
+        "1101875609422105747": "transition:generate_01 -> Idle",
+        "1102587397909062814": "state:generate_01",
+        "1101694121525821480": "transition:block_01 -> Idle",
+        "1102371939378208658": "state:block_01",
+        "1101017697238300914": "transition:skill_02_02 -> Idle",
+        "1102320256170494724": "state:skill_02_02",
+        "1101217368724061974": "transition:skill_05 -> Idle",
+        "1102733206282342372": "state:skill_05",
+        "1101730242686860875": "transition:AnyState -> Die",
+        "1101724804207875695": "transition:AnyState -> Damage",
+        "1101618682377417806": "transition:AnyState -> skill_01",
+        "1101703437598541787": "transition:AnyState -> Knock_Back",
+        "1101884547391421755": "transition:AnyState -> Run",
+        "1101099118695303065": "transition:AnyState -> skill_02_01",
+        "1101243736805655561": "transition:AnyState -> skill_03",
+        "1101061268324235159": "transition:AnyState -> skill_04",
+        "1101587765826080250": "transition:AnyState -> block_01",
+        "1101709867586078768": "transition:AnyState -> skill_02_02",
+        "1101044625135789424": "transition:AnyState -> generate_01",
+        "1101589667821646929": "transition:AnyState -> skill_05"
+      },
+      "motion_bindings": [
+        {
+          "path": "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/idle_01.anim",
+          "guid": "d71313de6804379110571430a0efa62c",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3803.bundle",
+            "bundle_hash": "61883947f067684d33354150d3e478ff",
+            "path_id": "-4319436290415070277",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/61883947f067684d33354150d3e478ff.bundle",
+            "raw_size": 1004535,
+            "raw_sha256": "1933586c257431bc75785e9baec6438db79bfb409e15d8690b2365bab12a67b1"
+          },
+          "object_sha256": "df26b5d9c100fa94e2c92753c37295f4e515fe5512e7c98a66745a632aade3f6"
+        },
+        {
+          "path": "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/skill_01.anim",
+          "guid": "4a88f1c7f15a98be4a65c082f4b18329",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3803.bundle",
+            "bundle_hash": "61883947f067684d33354150d3e478ff",
+            "path_id": "-2872595469492882501",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/61883947f067684d33354150d3e478ff.bundle",
+            "raw_size": 1004535,
+            "raw_sha256": "1933586c257431bc75785e9baec6438db79bfb409e15d8690b2365bab12a67b1"
+          },
+          "object_sha256": "3a4f275f6650afc8d08270b92d0f9f4569430ffcf384c170c0f06ed6df71c34b"
+        },
+        {
+          "path": "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/run_01.anim",
+          "guid": "e6ca3334b7aec9cd508325f744551e6b",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3803.bundle",
+            "bundle_hash": "61883947f067684d33354150d3e478ff",
+            "path_id": "7520091589603947451",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/61883947f067684d33354150d3e478ff.bundle",
+            "raw_size": 1004535,
+            "raw_sha256": "1933586c257431bc75785e9baec6438db79bfb409e15d8690b2365bab12a67b1"
+          },
+          "object_sha256": "c002edf7ae0bd3cee0143d75d090a8fe6a81fdb9097e59399cf0de03131194c7"
+        },
+        {
+          "path": "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/hit_02.anim",
+          "guid": "a53dc0b11a607344bdb91940a8d17248",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3803.bundle",
+            "bundle_hash": "61883947f067684d33354150d3e478ff",
+            "path_id": "-1194296197823663173",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/61883947f067684d33354150d3e478ff.bundle",
+            "raw_size": 1004535,
+            "raw_sha256": "1933586c257431bc75785e9baec6438db79bfb409e15d8690b2365bab12a67b1"
+          },
+          "object_sha256": "5fc559bb88e10d5ab20b9d74713e9032f83b929d132128a638ba460d0e42f9e3"
+        },
+        {
+          "path": "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/hit_01.anim",
+          "guid": "8c34b7a43257eabda38374180d6f0af7",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3803.bundle",
+            "bundle_hash": "61883947f067684d33354150d3e478ff",
+            "path_id": "5283097598671451067",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/61883947f067684d33354150d3e478ff.bundle",
+            "raw_size": 1004535,
+            "raw_sha256": "1933586c257431bc75785e9baec6438db79bfb409e15d8690b2365bab12a67b1"
+          },
+          "object_sha256": "0724113e2b82d9eea9dc82c3755fb53266e296a97310988362e5cc96fef8b972"
+        },
+        {
+          "path": "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/die_01.anim",
+          "guid": "83d2720f994dd3c93b26c3c62a607231",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3803.bundle",
+            "bundle_hash": "61883947f067684d33354150d3e478ff",
+            "path_id": "2338455349622535099",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/61883947f067684d33354150d3e478ff.bundle",
+            "raw_size": 1004535,
+            "raw_sha256": "1933586c257431bc75785e9baec6438db79bfb409e15d8690b2365bab12a67b1"
+          },
+          "object_sha256": "05d8a1445e8dfe491c817ea53065521121c3ad42e7460cce27b08682d5242cfc"
+        },
+        {
+          "path": "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/stun_01.anim",
+          "guid": "088b5e4bd1f48483a15d792938de6186",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3803.bundle",
+            "bundle_hash": "61883947f067684d33354150d3e478ff",
+            "path_id": "5350870520030294971",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/61883947f067684d33354150d3e478ff.bundle",
+            "raw_size": 1004535,
+            "raw_sha256": "1933586c257431bc75785e9baec6438db79bfb409e15d8690b2365bab12a67b1"
+          },
+          "object_sha256": "b1773069a1cc2f008d0868687ac257349e8366df8c5a8b16ac475b222d0af823"
+        },
+        {
+          "path": "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/skill_02_01.anim",
+          "guid": "1102e03117aad4f50653376ef1af90bf",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3803.bundle",
+            "bundle_hash": "61883947f067684d33354150d3e478ff",
+            "path_id": "-8951022545492642885",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/61883947f067684d33354150d3e478ff.bundle",
+            "raw_size": 1004535,
+            "raw_sha256": "1933586c257431bc75785e9baec6438db79bfb409e15d8690b2365bab12a67b1"
+          },
+          "object_sha256": "2e33f16b3cb6d03ef66cf891f0255a6a813165d00be5c00e3b8f2e476ab0c696"
+        },
+        {
+          "path": "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/skill_03.anim",
+          "guid": "9dfa03a1896771822ac68345bb424170",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3803.bundle",
+            "bundle_hash": "61883947f067684d33354150d3e478ff",
+            "path_id": "-5715784347233815621",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/61883947f067684d33354150d3e478ff.bundle",
+            "raw_size": 1004535,
+            "raw_sha256": "1933586c257431bc75785e9baec6438db79bfb409e15d8690b2365bab12a67b1"
+          },
+          "object_sha256": "a2ad73d3f804cf700e8869bc67e4b84f8a93f99cdd87b01e7d3060a764f7d163"
+        },
+        {
+          "path": "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/skill_04.anim",
+          "guid": "58f90037bb29a7f769e4198f8e694f22",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3803.bundle",
+            "bundle_hash": "61883947f067684d33354150d3e478ff",
+            "path_id": "-4409203365486857285",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/61883947f067684d33354150d3e478ff.bundle",
+            "raw_size": 1004535,
+            "raw_sha256": "1933586c257431bc75785e9baec6438db79bfb409e15d8690b2365bab12a67b1"
+          },
+          "object_sha256": "0e5d2124dbc20a7ba952f93b93770bab733318492773154a7a77c53fdc2371af"
+        },
+        {
+          "path": "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/generate_01.anim",
+          "guid": "7756dd372484e5018287bb1d7f4bc0d2",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3803.bundle",
+            "bundle_hash": "61883947f067684d33354150d3e478ff",
+            "path_id": "-9127623060398017605",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/61883947f067684d33354150d3e478ff.bundle",
+            "raw_size": 1004535,
+            "raw_sha256": "1933586c257431bc75785e9baec6438db79bfb409e15d8690b2365bab12a67b1"
+          },
+          "object_sha256": "be2547d92149c8770fb7519c709d27ab52705a68929da0164866531975f1b3dc"
+        },
+        {
+          "path": "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/block_01.anim",
+          "guid": "d5eb1b57137a6e7dd0185a09727c1f25",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3803.bundle",
+            "bundle_hash": "61883947f067684d33354150d3e478ff",
+            "path_id": "350555367949333435",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/61883947f067684d33354150d3e478ff.bundle",
+            "raw_size": 1004535,
+            "raw_sha256": "1933586c257431bc75785e9baec6438db79bfb409e15d8690b2365bab12a67b1"
+          },
+          "object_sha256": "0bfd28ffaa82d34a40a9912fbaafde1043c52586ab316d1e1137aa76d5510452"
+        },
+        {
+          "path": "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/skill_02_02.anim",
+          "guid": "1919990e0b33454a0b23a1d928ddac10",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3803.bundle",
+            "bundle_hash": "61883947f067684d33354150d3e478ff",
+            "path_id": "-1391224442743426117",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/61883947f067684d33354150d3e478ff.bundle",
+            "raw_size": 1004535,
+            "raw_sha256": "1933586c257431bc75785e9baec6438db79bfb409e15d8690b2365bab12a67b1"
+          },
+          "object_sha256": "851629033797d60e297ffcec25d1f1ae4ac7cda35a060b2c29b1869b989f713d"
+        },
+        {
+          "path": "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/skill_05.anim",
+          "guid": "351495c667e097449e01de4492ef542b",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3803.bundle",
+            "bundle_hash": "61883947f067684d33354150d3e478ff",
+            "path_id": "1016009969338610619",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/61883947f067684d33354150d3e478ff.bundle",
+            "raw_size": 1004535,
+            "raw_sha256": "1933586c257431bc75785e9baec6438db79bfb409e15d8690b2365bab12a67b1"
+          },
+          "object_sha256": "0cedcb3d18ad23b0f58ce378752faacf7c4c47e4fbdb5c3bc9b1897d05f8a694"
+        }
+      ]
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/hit_01.anim",
+      "sha256": "1f485f3591698ae06e98abe925c16e9da176c37dc9f8844a7a3fcb8bdaf980c9",
+      "meta_sha256": "188472c62671139288a7bbe5c2297c67f024cbd8ec5e7d3c4b8cc44cfae4173b",
+      "guid": "8c34b7a43257eabda38374180d6f0af7",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3803.bundle",
+        "bundle_hash": "61883947f067684d33354150d3e478ff",
+        "path_id": "5283097598671451067",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/61883947f067684d33354150d3e478ff.bundle",
+        "raw_size": 1004535,
+        "raw_sha256": "1933586c257431bc75785e9baec6438db79bfb409e15d8690b2365bab12a67b1"
+      },
+      "object_sha256": "0724113e2b82d9eea9dc82c3755fb53266e296a97310988362e5cc96fef8b972",
+      "format_change": false,
+      "historical": {
+        "receipt": "assets/reference/battle-animation/demon-result-rt-model-source-manifest.json",
+        "native_projection": "ExportedProject/Assets/AppearanceAssets/Monster/monster_3803/hit_01.anim",
+        "native_identity": "CAB-041162f15216edb5e737573e1e625890:5283097598671451067",
+        "object_sha256": "0724113e2b82d9eea9dc82c3755fb53266e296a97310988362e5cc96fef8b972"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/skill_01.anim",
+      "sha256": "ce6dbbed118cadb9d396576d5b185b33a2a8d78cb9dfbb1379aa7a5bafc24c12",
+      "meta_sha256": "dd78ab96c3c1a681381bcee5f62b4fa1e0564bd7404a31d4d3793e032cd3b956",
+      "guid": "4a88f1c7f15a98be4a65c082f4b18329",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3803.bundle",
+        "bundle_hash": "61883947f067684d33354150d3e478ff",
+        "path_id": "-2872595469492882501",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/61883947f067684d33354150d3e478ff.bundle",
+        "raw_size": 1004535,
+        "raw_sha256": "1933586c257431bc75785e9baec6438db79bfb409e15d8690b2365bab12a67b1"
+      },
+      "object_sha256": "3a4f275f6650afc8d08270b92d0f9f4569430ffcf384c170c0f06ed6df71c34b",
+      "format_change": false,
+      "historical": {
+        "receipt": "assets/reference/battle-animation/demon-result-rt-model-source-manifest.json",
+        "native_projection": "ExportedProject/Assets/AppearanceAssets/Monster/monster_3803/skill_01.anim",
+        "native_identity": "CAB-041162f15216edb5e737573e1e625890:-2872595469492882501",
+        "object_sha256": "3a4f275f6650afc8d08270b92d0f9f4569430ffcf384c170c0f06ed6df71c34b"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/stun_01.anim",
+      "sha256": "b3d4283bb1ef9b74ef8c784d4854255113f59b27b6af56925800a75cf57e78f3",
+      "meta_sha256": "a2e39bb6bab4122028377e6cd44c95066113a7e749302c65cbc9e3519219c94c",
+      "guid": "088b5e4bd1f48483a15d792938de6186",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3803.bundle",
+        "bundle_hash": "61883947f067684d33354150d3e478ff",
+        "path_id": "5350870520030294971",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/61883947f067684d33354150d3e478ff.bundle",
+        "raw_size": 1004535,
+        "raw_sha256": "1933586c257431bc75785e9baec6438db79bfb409e15d8690b2365bab12a67b1"
+      },
+      "object_sha256": "b1773069a1cc2f008d0868687ac257349e8366df8c5a8b16ac475b222d0af823",
+      "format_change": false,
+      "historical": {
+        "receipt": "assets/reference/battle-animation/demon-result-rt-model-source-manifest.json",
+        "native_projection": "ExportedProject/Assets/AppearanceAssets/Monster/monster_3803/stun_01.anim",
+        "native_identity": "CAB-041162f15216edb5e737573e1e625890:5350870520030294971",
+        "object_sha256": "b1773069a1cc2f008d0868687ac257349e8366df8c5a8b16ac475b222d0af823"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/generate_01.anim",
+      "sha256": "1b677c59752c84622cfb9a1ca9940073122ebc8afcd815364c896646ee657ef1",
+      "meta_sha256": "d22ee2127fb56dc5232f007ff33f8d0697c22ef1cd695d4fdc75e4f215abd89e",
+      "guid": "7756dd372484e5018287bb1d7f4bc0d2",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3803.bundle",
+        "bundle_hash": "61883947f067684d33354150d3e478ff",
+        "path_id": "-9127623060398017605",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/61883947f067684d33354150d3e478ff.bundle",
+        "raw_size": 1004535,
+        "raw_sha256": "1933586c257431bc75785e9baec6438db79bfb409e15d8690b2365bab12a67b1"
+      },
+      "object_sha256": "be2547d92149c8770fb7519c709d27ab52705a68929da0164866531975f1b3dc",
+      "format_change": false,
+      "historical": {
+        "receipt": "assets/reference/battle-animation/demon-result-rt-model-source-manifest.json",
+        "native_projection": "ExportedProject/Assets/AppearanceAssets/Monster/monster_3803/generate_01.anim",
+        "native_identity": "CAB-041162f15216edb5e737573e1e625890:-9127623060398017605",
+        "object_sha256": "be2547d92149c8770fb7519c709d27ab52705a68929da0164866531975f1b3dc"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/skill_03.anim",
+      "sha256": "db09df5e0a1f22babf7495bcf950d2df814b32ae40ba11d437903cd2941cf5d6",
+      "meta_sha256": "fd4f1f0777e604c1743f17019da5cfd02d91c25a16beb749ed8c595d22c47128",
+      "guid": "9dfa03a1896771822ac68345bb424170",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3803.bundle",
+        "bundle_hash": "61883947f067684d33354150d3e478ff",
+        "path_id": "-5715784347233815621",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/61883947f067684d33354150d3e478ff.bundle",
+        "raw_size": 1004535,
+        "raw_sha256": "1933586c257431bc75785e9baec6438db79bfb409e15d8690b2365bab12a67b1"
+      },
+      "object_sha256": "a2ad73d3f804cf700e8869bc67e4b84f8a93f99cdd87b01e7d3060a764f7d163",
+      "format_change": false,
+      "historical": {
+        "receipt": "assets/reference/battle-animation/demon-result-rt-model-source-manifest.json",
+        "native_projection": "ExportedProject/Assets/AppearanceAssets/Monster/monster_3803/skill_03.anim",
+        "native_identity": "CAB-041162f15216edb5e737573e1e625890:-5715784347233815621",
+        "object_sha256": "a2ad73d3f804cf700e8869bc67e4b84f8a93f99cdd87b01e7d3060a764f7d163"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/skill_02_02.anim",
+      "sha256": "25728aef5dee0de367f5b73fab732b040278694354c36a6241602f586707b72d",
+      "meta_sha256": "e9069ba82575f91d6c2c007d5c38b978a22bf553c8ffeea7a076fe323f4472af",
+      "guid": "1919990e0b33454a0b23a1d928ddac10",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3803.bundle",
+        "bundle_hash": "61883947f067684d33354150d3e478ff",
+        "path_id": "-1391224442743426117",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/61883947f067684d33354150d3e478ff.bundle",
+        "raw_size": 1004535,
+        "raw_sha256": "1933586c257431bc75785e9baec6438db79bfb409e15d8690b2365bab12a67b1"
+      },
+      "object_sha256": "851629033797d60e297ffcec25d1f1ae4ac7cda35a060b2c29b1869b989f713d",
+      "format_change": false,
+      "historical": {
+        "receipt": "assets/reference/battle-animation/demon-result-rt-model-source-manifest.json",
+        "native_projection": "ExportedProject/Assets/AppearanceAssets/Monster/monster_3803/skill_02_02.anim",
+        "native_identity": "CAB-041162f15216edb5e737573e1e625890:-1391224442743426117",
+        "object_sha256": "851629033797d60e297ffcec25d1f1ae4ac7cda35a060b2c29b1869b989f713d"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/hit_02.anim",
+      "sha256": "4a555834163b74f414dde7c688f3e093d98394546fb6b0c152911e71c773fb9e",
+      "meta_sha256": "68355e49297686a438aeb97dd35106191273badaa75d187e836157c5d322c216",
+      "guid": "a53dc0b11a607344bdb91940a8d17248",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3803.bundle",
+        "bundle_hash": "61883947f067684d33354150d3e478ff",
+        "path_id": "-1194296197823663173",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/61883947f067684d33354150d3e478ff.bundle",
+        "raw_size": 1004535,
+        "raw_sha256": "1933586c257431bc75785e9baec6438db79bfb409e15d8690b2365bab12a67b1"
+      },
+      "object_sha256": "5fc559bb88e10d5ab20b9d74713e9032f83b929d132128a638ba460d0e42f9e3",
+      "format_change": false,
+      "historical": {
+        "receipt": "assets/reference/battle-animation/demon-result-rt-model-source-manifest.json",
+        "native_projection": "ExportedProject/Assets/AppearanceAssets/Monster/monster_3803/hit_02.anim",
+        "native_identity": "CAB-041162f15216edb5e737573e1e625890:-1194296197823663173",
+        "object_sha256": "5fc559bb88e10d5ab20b9d74713e9032f83b929d132128a638ba460d0e42f9e3"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/Combat/DemonResultRtModels/animators/AppearanceAssets/Monster/monster_3803/block_01.anim",
+      "sha256": "29ed1c5d6e39b29c0a728ff35071c5d1e4281f6911a7fb1ba3abbe605610cbca",
+      "meta_sha256": "e5eb1fb57fb8da3500f3f5b6bf14bd178d0f5ab391c6dc079dcb75ee373a4b60",
+      "guid": "d5eb1b57137a6e7dd0185a09727c1f25",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3803.bundle",
+        "bundle_hash": "61883947f067684d33354150d3e478ff",
+        "path_id": "350555367949333435",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/61883947f067684d33354150d3e478ff.bundle",
+        "raw_size": 1004535,
+        "raw_sha256": "1933586c257431bc75785e9baec6438db79bfb409e15d8690b2365bab12a67b1"
+      },
+      "object_sha256": "0bfd28ffaa82d34a40a9912fbaafde1043c52586ab316d1e1137aa76d5510452",
+      "format_change": false,
+      "historical": {
+        "receipt": "assets/reference/battle-animation/demon-result-rt-model-source-manifest.json",
+        "native_projection": "ExportedProject/Assets/AppearanceAssets/Monster/monster_3803/block_01.anim",
+        "native_identity": "CAB-041162f15216edb5e737573e1e625890:350555367949333435",
+        "object_sha256": "0bfd28ffaa82d34a40a9912fbaafde1043c52586ab316d1e1137aa76d5510452"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/skill_03.anim",
+      "sha256": "8194e32fba67e828aad61f907d95fe997bcf9a12c6d0d500431ed9e628389999",
+      "meta_sha256": "b488ebdb22ffeab06dae806697d244e41955c3cbc9828ea1b96c59bee429f52a",
+      "guid": "867a014e633679dc503e4458a405c7d2",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+        "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+        "path_id": "41654044765654266",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+        "raw_size": 2765571,
+        "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+      },
+      "object_sha256": "b22d5565f2e27c77de2a9b49d718330d99724151203987bf4e6b5c06ee3f4840",
+      "format_change": false,
+      "historical": {
+        "receipt": "assets/reference/daily-challenges/activity-rt-monster-assets-source-manifest.json",
+        "native_projection": "ExportedProject/Assets/AppearanceAssets/Monster/monster_3706/skill_03.anim",
+        "native_identity": "CAB-eb574c460f3b68e0c5ed61aa3c9dcc36:41654044765654266",
+        "object_sha256": "b22d5565f2e27c77de2a9b49d718330d99724151203987bf4e6b5c06ee3f4840"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/stun_01.anim",
+      "sha256": "c2f73ba082a76f8fc6a0f3e5a89626f3e15aa7fc4c030f36aa66774718e36a19",
+      "meta_sha256": "ec30a389a592f1d33635f2f7c67c3dd53eedb77685c3533fb324f7caeed521e7",
+      "guid": "3ecd2e8c1146ac6053461e79e1ccd3bb",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+        "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+        "path_id": "-11486519233344262",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+        "raw_size": 2765571,
+        "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+      },
+      "object_sha256": "43ba4217d8e3b355d1ce5b9b376739481eaf940b2265f8aa4657e4e7cad66056",
+      "format_change": false,
+      "historical": {
+        "receipt": "assets/reference/daily-challenges/activity-rt-monster-assets-source-manifest.json",
+        "native_projection": "ExportedProject/Assets/AppearanceAssets/Monster/monster_3706/stun_01.anim",
+        "native_identity": "CAB-eb574c460f3b68e0c5ed61aa3c9dcc36:-11486519233344262",
+        "object_sha256": "43ba4217d8e3b355d1ce5b9b376739481eaf940b2265f8aa4657e4e7cad66056"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/die_01.anim",
+      "sha256": "b9131c0fea043adaf4868cf4d7f3fe9a75b785b47c5ad69e6b43246dc6be319d",
+      "meta_sha256": "5222e9cd793d37ca380f6c4a1cf7044236d4bde5ca93208e293a19457232a3f9",
+      "guid": "8ef305a481f0ec31d187e668387ef97e",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+        "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+        "path_id": "4225240695250685178",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+        "raw_size": 2765571,
+        "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+      },
+      "object_sha256": "de5493f57ecbc22ebe1e4773b278e6a11e9bb6fa15a8885f44de8b5038703e4a",
+      "format_change": false,
+      "historical": {
+        "receipt": "assets/reference/daily-challenges/activity-rt-monster-assets-source-manifest.json",
+        "native_projection": "ExportedProject/Assets/AppearanceAssets/Monster/monster_3706/die_01.anim",
+        "native_identity": "CAB-eb574c460f3b68e0c5ed61aa3c9dcc36:4225240695250685178",
+        "object_sha256": "de5493f57ecbc22ebe1e4773b278e6a11e9bb6fa15a8885f44de8b5038703e4a"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/skill_07.anim",
+      "sha256": "d32dfea97fac709bfdf670d5fdc1cb49bc0dd1c830729dcf3ca4931c6300f834",
+      "meta_sha256": "c9ad44a6cf58ccb07cd6587f828dd16e546204c512b05085bda5293905e34d8b",
+      "guid": "15e4d1b5cc345384e7793469355b9296",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+        "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+        "path_id": "7713838276571761914",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+        "raw_size": 2765571,
+        "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+      },
+      "object_sha256": "8d2ea780b05cc2773a8708dd107ddd25874f3470b19b6b39d06a5ea609e20d8e",
+      "format_change": false,
+      "historical": {
+        "receipt": "assets/reference/daily-challenges/activity-rt-monster-assets-source-manifest.json",
+        "native_projection": "ExportedProject/Assets/AppearanceAssets/Monster/monster_3706/skill_07.anim",
+        "native_identity": "CAB-eb574c460f3b68e0c5ed61aa3c9dcc36:7713838276571761914",
+        "object_sha256": "8d2ea780b05cc2773a8708dd107ddd25874f3470b19b6b39d06a5ea609e20d8e"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/skill_04.anim",
+      "sha256": "3adddd3794469cbad15e0e7e38c2827586307510e5e2e7d9ce5f553111cb95a3",
+      "meta_sha256": "eaa41b2acd9cb734f4c20159de5c1e2b04e67d77bdea10eb2dc226855a47b4a5",
+      "guid": "02ac3147dfecdfe52621b3b390471059",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+        "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+        "path_id": "-7923807954044646150",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+        "raw_size": 2765571,
+        "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+      },
+      "object_sha256": "7a256c3356a4ee2c8b2f01e2c5e4891745ac35e6a16736cf945e821cc05e0e8f",
+      "format_change": false,
+      "historical": {
+        "receipt": "assets/reference/daily-challenges/activity-rt-monster-assets-source-manifest.json",
+        "native_projection": "ExportedProject/Assets/AppearanceAssets/Monster/monster_3706/skill_04.anim",
+        "native_identity": "CAB-eb574c460f3b68e0c5ed61aa3c9dcc36:-7923807954044646150",
+        "object_sha256": "7a256c3356a4ee2c8b2f01e2c5e4891745ac35e6a16736cf945e821cc05e0e8f"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/skill_06.anim",
+      "sha256": "c2c0795b8cb1498fe54b2e9d8ea2e07590b63c00e6de94fd6fc4f4b9a989b2e3",
+      "meta_sha256": "8826cd2e1a046effa4dbae7c44420340ae8a09817a4407f9017f3c16237f3366",
+      "guid": "ac6d7bc40981c6f87636deb334a4585f",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+        "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+        "path_id": "1997216140124884218",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+        "raw_size": 2765571,
+        "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+      },
+      "object_sha256": "0c95ead76792599e5adb7e9f43f6ffd5a5cef839f53ebb680d55b3180ab97892",
+      "format_change": false,
+      "historical": {
+        "receipt": "assets/reference/daily-challenges/activity-rt-monster-assets-source-manifest.json",
+        "native_projection": "ExportedProject/Assets/AppearanceAssets/Monster/monster_3706/skill_06.anim",
+        "native_identity": "CAB-eb574c460f3b68e0c5ed61aa3c9dcc36:1997216140124884218",
+        "object_sha256": "0c95ead76792599e5adb7e9f43f6ffd5a5cef839f53ebb680d55b3180ab97892"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/block_01.anim",
+      "sha256": "29ed1c5d6e39b29c0a728ff35071c5d1e4281f6911a7fb1ba3abbe605610cbca",
+      "meta_sha256": "d91a4816895d71b51ee1b1fe85e89baf5247e098453ac4a37520ffe3ea33b644",
+      "guid": "26f4ef8fdaaaa1151a76397b2b493b2e",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+        "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+        "path_id": "-1956114797998633734",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+        "raw_size": 2765571,
+        "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+      },
+      "object_sha256": "0bfd28ffaa82d34a40a9912fbaafde1043c52586ab316d1e1137aa76d5510452",
+      "format_change": false,
+      "historical": {
+        "receipt": "assets/reference/daily-challenges/activity-rt-monster-assets-source-manifest.json",
+        "native_projection": "ExportedProject/Assets/AppearanceAssets/Monster/monster_3706/block_01.anim",
+        "native_identity": "CAB-eb574c460f3b68e0c5ed61aa3c9dcc36:-1956114797998633734",
+        "object_sha256": "0bfd28ffaa82d34a40a9912fbaafde1043c52586ab316d1e1137aa76d5510452"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/generate_01.anim",
+      "sha256": "a8ebffa91b02ff70fcac3b178c3da5766381501bdb8bf9403b2f9651ada29a1e",
+      "meta_sha256": "2db54a54d5b9c3e0a7e8034efb8de7b60f53014f8e3a0c5b094cf4c6c71d7fb6",
+      "guid": "9f61d71a1298b81176f6e3313e854fc0",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+        "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+        "path_id": "-7144466823669609222",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+        "raw_size": 2765571,
+        "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+      },
+      "object_sha256": "ef3c9edf0e1335a9fc26ff5b3704b078a6918c9d85af5772e1975dd4e5737d31",
+      "format_change": false,
+      "historical": {
+        "receipt": "assets/reference/daily-challenges/activity-rt-monster-assets-source-manifest.json",
+        "native_projection": "ExportedProject/Assets/AppearanceAssets/Monster/monster_3706/generate_01.anim",
+        "native_identity": "CAB-eb574c460f3b68e0c5ed61aa3c9dcc36:-7144466823669609222",
+        "object_sha256": "ef3c9edf0e1335a9fc26ff5b3704b078a6918c9d85af5772e1975dd4e5737d31"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AnimationClip/idle_01_21.anim",
+      "sha256": "b9eb5102fe6b4b73e4984d9ea3eeca4a698c5b7e50f6c2a970834e8869dc0b0c",
+      "meta_sha256": "562511b7c16bbeb07463f8be021922d9aba56225bd9b0c905d6c89f6b010733e",
+      "guid": "7b01dc554166b8103f02bcf90fc284b9",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+        "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+        "path_id": "-3472710325146022662",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+        "raw_size": 2765571,
+        "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+      },
+      "object_sha256": "4ee6726e3917da6e3148ed5ac66c457c6d8ecd15a6f72f93eadf9c1725fa2499",
+      "format_change": false,
+      "historical": {
+        "receipt": "assets/reference/daily-challenges/activity-rt-monster-assets-source-manifest.json",
+        "native_projection": "ExportedProject/Assets/AnimationClip/idle_01_21.anim",
+        "native_identity": "CAB-eb574c460f3b68e0c5ed61aa3c9dcc36:-3472710325146022662",
+        "object_sha256": "4ee6726e3917da6e3148ed5ac66c457c6d8ecd15a6f72f93eadf9c1725fa2499"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/hit_01.anim",
+      "sha256": "1f485f3591698ae06e98abe925c16e9da176c37dc9f8844a7a3fcb8bdaf980c9",
+      "meta_sha256": "357763e85d43ef56bd8f7c640f7673a86006d13408da8d4523b9d828c12da153",
+      "guid": "11bd05d022dd6d1661b59eaaf2f61bb6",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+        "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+        "path_id": "-4030022292033696518",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+        "raw_size": 2765571,
+        "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+      },
+      "object_sha256": "0724113e2b82d9eea9dc82c3755fb53266e296a97310988362e5cc96fef8b972",
+      "format_change": false,
+      "historical": {
+        "receipt": "assets/reference/daily-challenges/activity-rt-monster-assets-source-manifest.json",
+        "native_projection": "ExportedProject/Assets/AppearanceAssets/Monster/monster_3706/hit_01.anim",
+        "native_identity": "CAB-eb574c460f3b68e0c5ed61aa3c9dcc36:-4030022292033696518",
+        "object_sha256": "0724113e2b82d9eea9dc82c3755fb53266e296a97310988362e5cc96fef8b972"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/skill_04_1.anim",
+      "sha256": "c543bdc619de5d8bf0b0c0d0ce9c3a10a0f2be4ca564fb053339d2576ad9c494",
+      "meta_sha256": "a2d27ecc7d764a998315b44665f41667f98f45a3d278d6c4c3a0adbadc84999a",
+      "guid": "74fb1a68643b3197c67204095bb3a1f7",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+        "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+        "path_id": "7371165468967767290",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+        "raw_size": 2765571,
+        "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+      },
+      "object_sha256": "b7ee0f607cba26a60d743a96a22c3e19c16452902b6f405ef51b8bd0f1f5c41a",
+      "format_change": false,
+      "historical": {
+        "receipt": "assets/reference/daily-challenges/activity-rt-monster-assets-source-manifest.json",
+        "native_projection": "ExportedProject/Assets/AppearanceAssets/Monster/monster_3706/skill_04_1.anim",
+        "native_identity": "CAB-eb574c460f3b68e0c5ed61aa3c9dcc36:7371165468967767290",
+        "object_sha256": "b7ee0f607cba26a60d743a96a22c3e19c16452902b6f405ef51b8bd0f1f5c41a"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/monster_3706_Controller.controller",
+      "sha256": "7e30c21027923c9be6b96c86257fe46807e8c23ec79bd9a18e9840ea037b64b7",
+      "meta_sha256": "2102f26e90c3cf2413dfe1ce6676dd4454a6b7473e112ee64e89f5665ccc07fa",
+      "guid": "207151e3692643b447425997b2cd4876",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+        "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+        "path_id": "-7958008082218349318",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+        "raw_size": 2765571,
+        "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+      },
+      "object_sha256": "200236510c853fe7a0f40440420c01a1920a8e8d7f358c4afb4e13db636822ab",
+      "format_change": false,
+      "historical": {
+        "receipt": "assets/reference/daily-challenges/activity-rt-monster-assets-source-manifest.json",
+        "native_projection": "ExportedProject/Assets/AppearanceAssets/Monster/monster_3706/monster_3706_Controller.controller",
+        "native_identity": "CAB-eb574c460f3b68e0c5ed61aa3c9dcc36:-7958008082218349318",
+        "object_sha256": "200236510c853fe7a0f40440420c01a1920a8e8d7f358c4afb4e13db636822ab"
+      },
+      "native_subassets": {
+        "9100000": "controller",
+        "1107709254077376921": "state-machine",
+        "1101705390221481576": "transition:Idle -> Stun",
+        "1102985305603660343": "state:Idle",
+        "1101336590748365959": "transition:skill_01 -> Idle",
+        "1102977153420339851": "state:skill_01",
+        "1101161607090078389": "transition:Run -> Idle",
+        "1102256069497284392": "state:Run",
+        "1101470112387431263": "transition:Knock_Back -> Idle",
+        "1102002669891404536": "state:Knock_Back",
+        "1101621510681728303": "transition:Damage -> Idle",
+        "1102313026266067498": "state:Damage",
+        "1101634108722742392": "transition:Die -> Idle",
+        "1102632457200066912": "state:Die",
+        "1101969106005120503": "transition:Stun -> Idle",
+        "1102302127217294661": "state:Stun",
+        "1101946936116752871": "transition:skill_02 -> Idle",
+        "1102642988549198181": "state:skill_02",
+        "1101918264173551851": "transition:skill_03 -> Idle",
+        "1102711914853252429": "state:skill_03",
+        "1102587397909062814": "state:skill_04",
+        "1101371939378208658": "transition:generate_01 -> Idle",
+        "1102875609422105747": "state:generate_01",
+        "1101320256170494724": "transition:block_01 -> Idle",
+        "1102694121525821480": "state:block_01",
+        "1101733206282342372": "transition:generate_03 -> Idle",
+        "1102017697238300914": "state:generate_03",
+        "1101089843903986396": "transition:skill_07 -> Idle",
+        "1102217368724061974": "state:skill_07",
+        "1101808113985169905": "transition:skill_06 -> Idle",
+        "1102672306508523268": "state:skill_06",
+        "1101900271049623953": "transition:skill_04_1 -> skill_04_2",
+        "1102060945828524476": "state:skill_04_1",
+        "1101518489005915545": "transition:skill_04_2 -> Idle",
+        "1102472185465350827": "state:skill_04_2",
+        "1101841364053301648": "transition:skill_04_3 -> Idle",
+        "1102220653531496868": "state:skill_04_3",
+        "1101730242686860875": "transition:AnyState -> Die",
+        "1101724804207875695": "transition:AnyState -> Damage",
+        "1101618682377417806": "transition:AnyState -> skill_01",
+        "1101703437598541787": "transition:AnyState -> Knock_Back",
+        "1101884547391421755": "transition:AnyState -> Run",
+        "1101099118695303065": "transition:AnyState -> skill_02",
+        "1101243736805655561": "transition:AnyState -> skill_03",
+        "1101061268324235159": "transition:AnyState -> block_01",
+        "1101587765826080250": "transition:AnyState -> generate_01",
+        "1101709867586078768": "transition:AnyState -> generate_03",
+        "1101044625135789424": "transition:AnyState -> skill_07",
+        "1101589667821646929": "transition:AnyState -> skill_06",
+        "1101372920208702427": "transition:AnyState -> skill_04_1",
+        "1101025901758691103": "transition:AnyState -> skill_04_3"
+      },
+      "motion_bindings": [
+        {
+          "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AnimationClip/idle_01_21.anim",
+          "guid": "7b01dc554166b8103f02bcf90fc284b9",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+            "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+            "path_id": "-3472710325146022662",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+            "raw_size": 2765571,
+            "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+          },
+          "object_sha256": "4ee6726e3917da6e3148ed5ac66c457c6d8ecd15a6f72f93eadf9c1725fa2499"
+        },
+        {
+          "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/skill_01.anim",
+          "guid": "95f5079d33b93639525135bc086cf883",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+            "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+            "path_id": "-1118243054118695686",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+            "raw_size": 2765571,
+            "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+          },
+          "object_sha256": "6ea916a0c34f02192192662c50c0886f5ad2e265bf159cac4437b25a2dec0842"
+        },
+        {
+          "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/run_01.anim",
+          "guid": "c26a20522e7b83585c814b19f33cffe3",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+            "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+            "path_id": "700650726227643642",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+            "raw_size": 2765571,
+            "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+          },
+          "object_sha256": "379b2f9d167c802009abd2b5c188cd1c7f3a61391601940e8c5d383ab911fc62"
+        },
+        {
+          "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/hit_02.anim",
+          "guid": "0fd57fcb474e8dab1411feba8baf90a2",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+            "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+            "path_id": "-2741621715922252550",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+            "raw_size": 2765571,
+            "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+          },
+          "object_sha256": "5fc559bb88e10d5ab20b9d74713e9032f83b929d132128a638ba460d0e42f9e3"
+        },
+        {
+          "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/hit_01.anim",
+          "guid": "11bd05d022dd6d1661b59eaaf2f61bb6",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+            "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+            "path_id": "-4030022292033696518",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+            "raw_size": 2765571,
+            "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+          },
+          "object_sha256": "0724113e2b82d9eea9dc82c3755fb53266e296a97310988362e5cc96fef8b972"
+        },
+        {
+          "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/die_01.anim",
+          "guid": "8ef305a481f0ec31d187e668387ef97e",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+            "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+            "path_id": "4225240695250685178",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+            "raw_size": 2765571,
+            "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+          },
+          "object_sha256": "de5493f57ecbc22ebe1e4773b278e6a11e9bb6fa15a8885f44de8b5038703e4a"
+        },
+        {
+          "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/stun_01.anim",
+          "guid": "3ecd2e8c1146ac6053461e79e1ccd3bb",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+            "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+            "path_id": "-11486519233344262",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+            "raw_size": 2765571,
+            "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+          },
+          "object_sha256": "43ba4217d8e3b355d1ce5b9b376739481eaf940b2265f8aa4657e4e7cad66056"
+        },
+        {
+          "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/skill_02.anim",
+          "guid": "7f7c90977eca49a2b8135d9f1dc74929",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+            "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+            "path_id": "-7146452648790782726",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+            "raw_size": 2765571,
+            "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+          },
+          "object_sha256": "0afab04b35c3e3ed3ce957c8439c2792e581038d5eec8c1dda03f3510591ce8b"
+        },
+        {
+          "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/skill_03.anim",
+          "guid": "867a014e633679dc503e4458a405c7d2",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+            "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+            "path_id": "41654044765654266",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+            "raw_size": 2765571,
+            "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+          },
+          "object_sha256": "b22d5565f2e27c77de2a9b49d718330d99724151203987bf4e6b5c06ee3f4840"
+        },
+        {
+          "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/skill_04.anim",
+          "guid": "02ac3147dfecdfe52621b3b390471059",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+            "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+            "path_id": "-7923807954044646150",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+            "raw_size": 2765571,
+            "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+          },
+          "object_sha256": "7a256c3356a4ee2c8b2f01e2c5e4891745ac35e6a16736cf945e821cc05e0e8f"
+        },
+        {
+          "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/generate_01.anim",
+          "guid": "9f61d71a1298b81176f6e3313e854fc0",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+            "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+            "path_id": "-7144466823669609222",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+            "raw_size": 2765571,
+            "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+          },
+          "object_sha256": "ef3c9edf0e1335a9fc26ff5b3704b078a6918c9d85af5772e1975dd4e5737d31"
+        },
+        {
+          "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/block_01.anim",
+          "guid": "26f4ef8fdaaaa1151a76397b2b493b2e",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+            "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+            "path_id": "-1956114797998633734",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+            "raw_size": 2765571,
+            "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+          },
+          "object_sha256": "0bfd28ffaa82d34a40a9912fbaafde1043c52586ab316d1e1137aa76d5510452"
+        },
+        {
+          "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/generate_03.anim",
+          "guid": "d7a59e1441fce1a0a23b21c8e04a62b3",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+            "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+            "path_id": "-6692700573113971462",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+            "raw_size": 2765571,
+            "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+          },
+          "object_sha256": "4591ae4cdfc455b1940ac698d84478db21b3cbda899f65a665421825d63c1cd9"
+        },
+        {
+          "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/skill_07.anim",
+          "guid": "15e4d1b5cc345384e7793469355b9296",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+            "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+            "path_id": "7713838276571761914",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+            "raw_size": 2765571,
+            "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+          },
+          "object_sha256": "8d2ea780b05cc2773a8708dd107ddd25874f3470b19b6b39d06a5ea609e20d8e"
+        },
+        {
+          "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/skill_06.anim",
+          "guid": "ac6d7bc40981c6f87636deb334a4585f",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+            "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+            "path_id": "1997216140124884218",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+            "raw_size": 2765571,
+            "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+          },
+          "object_sha256": "0c95ead76792599e5adb7e9f43f6ffd5a5cef839f53ebb680d55b3180ab97892"
+        },
+        {
+          "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/skill_04_1.anim",
+          "guid": "74fb1a68643b3197c67204095bb3a1f7",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+            "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+            "path_id": "7371165468967767290",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+            "raw_size": 2765571,
+            "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+          },
+          "object_sha256": "b7ee0f607cba26a60d743a96a22c3e19c16452902b6f405ef51b8bd0f1f5c41a"
+        },
+        {
+          "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/skill_04_2.anim",
+          "guid": "7d23a4370a3065274d2b181206685c4d",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+            "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+            "path_id": "2007701008608267514",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+            "raw_size": 2765571,
+            "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+          },
+          "object_sha256": "3b3a1617b0f172dc09eb375eafd6fc10ea541889f73e9e9aad062c849e9d3693"
+        },
+        {
+          "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/skill_04_3.anim",
+          "guid": "b8b828b8b2a47c0274c558122dbf8743",
+          "source": {
+            "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+            "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+            "path_id": "-727450289477448454",
+            "origin": "apk_zip",
+            "manifest": "911_156995",
+            "apk_manifest": "895_156822",
+            "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+            "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+            "raw_size": 2765571,
+            "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+          },
+          "object_sha256": "858d1f6610df73fc81ac91d64f9299cafb21f8a37a2915c5c386ef54a8a0156c"
+        }
+      ]
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/skill_04_3.anim",
+      "sha256": "0bf83f16d2163a96c2ad20381f12e544f531297c445f375642a82b4b207b9ba3",
+      "meta_sha256": "fbecd36a439b2033aa3309907ce1ee5f919915b84cb269e547cbe603104b02af",
+      "guid": "b8b828b8b2a47c0274c558122dbf8743",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+        "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+        "path_id": "-727450289477448454",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+        "raw_size": 2765571,
+        "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+      },
+      "object_sha256": "858d1f6610df73fc81ac91d64f9299cafb21f8a37a2915c5c386ef54a8a0156c",
+      "format_change": false,
+      "historical": {
+        "receipt": "assets/reference/daily-challenges/activity-rt-monster-assets-source-manifest.json",
+        "native_projection": "ExportedProject/Assets/AppearanceAssets/Monster/monster_3706/skill_04_3.anim",
+        "native_identity": "CAB-eb574c460f3b68e0c5ed61aa3c9dcc36:-727450289477448454",
+        "object_sha256": "858d1f6610df73fc81ac91d64f9299cafb21f8a37a2915c5c386ef54a8a0156c"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/generate_03.anim",
+      "sha256": "430e0d4baada2bf6cddeca5f95754924d08ca04374ed7e344bb8fa18aeecedbf",
+      "meta_sha256": "cbc1034de6fb76f421e34582cb4073285bb249dd729958f80fbf88623087d9bc",
+      "guid": "d7a59e1441fce1a0a23b21c8e04a62b3",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+        "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+        "path_id": "-6692700573113971462",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+        "raw_size": 2765571,
+        "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+      },
+      "object_sha256": "4591ae4cdfc455b1940ac698d84478db21b3cbda899f65a665421825d63c1cd9",
+      "format_change": false,
+      "historical": {
+        "receipt": "assets/reference/daily-challenges/activity-rt-monster-assets-source-manifest.json",
+        "native_projection": "ExportedProject/Assets/AppearanceAssets/Monster/monster_3706/generate_03.anim",
+        "native_identity": "CAB-eb574c460f3b68e0c5ed61aa3c9dcc36:-6692700573113971462",
+        "object_sha256": "4591ae4cdfc455b1940ac698d84478db21b3cbda899f65a665421825d63c1cd9"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/skill_02.anim",
+      "sha256": "74f74b679022ef423441c2fe614fd4e8c47ae354bfcbd71d1030eb39436088f7",
+      "meta_sha256": "707c8735fe813e48f218e8dd0ac9836219a5ba9ea3b23166f3e19ae02420eb0e",
+      "guid": "7f7c90977eca49a2b8135d9f1dc74929",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+        "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+        "path_id": "-7146452648790782726",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+        "raw_size": 2765571,
+        "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+      },
+      "object_sha256": "0afab04b35c3e3ed3ce957c8439c2792e581038d5eec8c1dda03f3510591ce8b",
+      "format_change": false,
+      "historical": {
+        "receipt": "assets/reference/daily-challenges/activity-rt-monster-assets-source-manifest.json",
+        "native_projection": "ExportedProject/Assets/AppearanceAssets/Monster/monster_3706/skill_02.anim",
+        "native_identity": "CAB-eb574c460f3b68e0c5ed61aa3c9dcc36:-7146452648790782726",
+        "object_sha256": "0afab04b35c3e3ed3ce957c8439c2792e581038d5eec8c1dda03f3510591ce8b"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/run_01.anim",
+      "sha256": "5cbd4a0321835d02c8605079ae0ef627ab6d1b4631685050a441cb04857f1bac",
+      "meta_sha256": "5a085afab6a1a1b418e377418e95943f9cff988f9eb27ff44cb381e8f4cf523b",
+      "guid": "c26a20522e7b83585c814b19f33cffe3",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+        "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+        "path_id": "700650726227643642",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+        "raw_size": 2765571,
+        "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+      },
+      "object_sha256": "379b2f9d167c802009abd2b5c188cd1c7f3a61391601940e8c5d383ab911fc62",
+      "format_change": false,
+      "historical": {
+        "receipt": "assets/reference/daily-challenges/activity-rt-monster-assets-source-manifest.json",
+        "native_projection": "ExportedProject/Assets/AppearanceAssets/Monster/monster_3706/run_01.anim",
+        "native_identity": "CAB-eb574c460f3b68e0c5ed61aa3c9dcc36:700650726227643642",
+        "object_sha256": "379b2f9d167c802009abd2b5c188cd1c7f3a61391601940e8c5d383ab911fc62"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/skill_01.anim",
+      "sha256": "e36f8852cd894a8a0fe5b67a550972951794225e5f7ef84fb9b8a26a88b6e4ab",
+      "meta_sha256": "102282535a6c335bee51b0d4a0e3c3d211ce7ebe1cd7f104d29ea71c5f61e6e4",
+      "guid": "95f5079d33b93639525135bc086cf883",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+        "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+        "path_id": "-1118243054118695686",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+        "raw_size": 2765571,
+        "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+      },
+      "object_sha256": "6ea916a0c34f02192192662c50c0886f5ad2e265bf159cac4437b25a2dec0842",
+      "format_change": false,
+      "historical": {
+        "receipt": "assets/reference/daily-challenges/activity-rt-monster-assets-source-manifest.json",
+        "native_projection": "ExportedProject/Assets/AppearanceAssets/Monster/monster_3706/skill_01.anim",
+        "native_identity": "CAB-eb574c460f3b68e0c5ed61aa3c9dcc36:-1118243054118695686",
+        "object_sha256": "6ea916a0c34f02192192662c50c0886f5ad2e265bf159cac4437b25a2dec0842"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/hit_02.anim",
+      "sha256": "4a555834163b74f414dde7c688f3e093d98394546fb6b0c152911e71c773fb9e",
+      "meta_sha256": "ea95c82801e9079d14637783a89936834d753ce3c8dabf3118de98af41549a24",
+      "guid": "0fd57fcb474e8dab1411feba8baf90a2",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+        "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+        "path_id": "-2741621715922252550",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+        "raw_size": 2765571,
+        "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+      },
+      "object_sha256": "5fc559bb88e10d5ab20b9d74713e9032f83b929d132128a638ba460d0e42f9e3",
+      "format_change": false,
+      "historical": {
+        "receipt": "assets/reference/daily-challenges/activity-rt-monster-assets-source-manifest.json",
+        "native_projection": "ExportedProject/Assets/AppearanceAssets/Monster/monster_3706/hit_02.anim",
+        "native_identity": "CAB-eb574c460f3b68e0c5ed61aa3c9dcc36:-2741621715922252550",
+        "object_sha256": "5fc559bb88e10d5ab20b9d74713e9032f83b929d132128a638ba460d0e42f9e3"
+      }
+    },
+    {
+      "path": "unity/Assets/Official/DailyChallenges/ActivityRtMonsters/animators/AppearanceAssets/Monster/monster_3706/skill_04_2.anim",
+      "sha256": "cb310060eaa8379352cc6a9724d520b468bcfdc8363435d6168e8cadfb503674",
+      "meta_sha256": "165ca40b59b9992534acddcb373d938b02a8887f5dcc8e7bbbb4a528719589af",
+      "guid": "7d23a4370a3065274d2b181206685c4d",
+      "source": {
+        "bundle": "defaultpackage_assets_appearanceassets_monster_monster_3706.bundle",
+        "bundle_hash": "69ab36037fdfe0e4277c0b2d6c1df0a3",
+        "path_id": "2007701008608267514",
+        "origin": "apk_zip",
+        "manifest": "911_156995",
+        "apk_manifest": "895_156822",
+        "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+        "apk_entry": "assets/yoo/DefaultPackage/69ab36037fdfe0e4277c0b2d6c1df0a3.bundle",
+        "raw_size": 2765571,
+        "raw_sha256": "123da00adab8498acd9c1117a24b1e3f50ed6da933a07b0bf5eef543a1d399ad"
+      },
+      "object_sha256": "3b3a1617b0f172dc09eb375eafd6fc10ea541889f73e9e9aad062c849e9d3693",
+      "format_change": false,
+      "historical": {
+        "receipt": "assets/reference/daily-challenges/activity-rt-monster-assets-source-manifest.json",
+        "native_projection": "ExportedProject/Assets/AppearanceAssets/Monster/monster_3706/skill_04_2.anim",
+        "native_identity": "CAB-eb574c460f3b68e0c5ed61aa3c9dcc36:2007701008608267514",
+        "object_sha256": "3b3a1617b0f172dc09eb375eafd6fc10ea541889f73e9e9aad062c849e9d3693"
+      }
+    }
+  ],
+  "operation": "Bind existing monster preview controllers and every actual motion to complete identical current native inputs. Authenticate historical native-to-installed path and payload mappings, full controller states/transitions/conditions/parameters, exact clip identities and absence of external clip references. Preserve existing converted animation bytes, controller bindings, GUIDs and formats; no unused conversion or same-format runtime validation."
+}
