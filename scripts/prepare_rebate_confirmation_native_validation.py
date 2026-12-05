@@ -11,7 +11,8 @@ from validation_workspace import validation_directory
 
 
 def stage(work, project, *, fixture_name='rebate_confirmation_native_validation.cs',
-          language_folder='native-rebate-confirmation', inputs_name='rebate-native-fixture-inputs.json'):
+          language_folder='native-rebate-confirmation', inputs_name='rebate-native-fixture-inputs.json',
+          additional_runtime=(), additional_references=()):
     work, project = work.resolve(), project.resolve()
     if not work.is_relative_to(validation_directory().resolve()) or project != work/'source/unity':
         raise ValueError('Use the owned complete independent source project')
@@ -21,11 +22,11 @@ def stage(work, project, *, fixture_name='rebate_confirmation_native_validation.
                     work/'home-currency-windows-native-source-manifest.json')
     stage_fixture(work, project)
     folder = project/'Assets/HomeCurrencyWindowsNativeValidation'
-    for old_name in ('rebate_confirmation_native_validation.cs', 'rebate_formula_native_validation.cs'):
+    for old_name in ('rebate_confirmation_native_validation.cs', 'rebate_formula_native_validation.cs', 'rebate_rig_native_validation.cs'):
         old = folder/old_name
         if old_name == fixture_name or not old.is_file(): continue
         known = {hashlib.sha256((ROOT/'scripts/fixtures'/old_name).read_bytes()).hexdigest()}
-        for receipt_name in ('rebate-native-fixture-inputs.json', 'rebate-formula-fixture-inputs.json'):
+        for receipt_name in ('rebate-native-fixture-inputs.json', 'rebate-formula-fixture-inputs.json', 'rebate-rig-fixture-inputs.json'):
             receipt = work/receipt_name
             if receipt.is_file():
                 prior = json.loads(receipt.read_bytes())['inputs'].get('scripts/fixtures/'+old_name)
@@ -41,6 +42,8 @@ def stage(work, project, *, fixture_name='rebate_confirmation_native_validation.
     definition = folder/'HomeCurrencyWindowsNativeValidation.asmdef'
     asm = json.loads(definition.read_bytes())
     asm['references'] += ['Zjcs.Official.PayRebateUI', 'Zjcs.Presentation.Commerce', 'Zjcs.Offline.Commerce']
+    asm['references'] += list(additional_references)
+    asm['references'] = list(dict.fromkeys(asm['references']))
     definition.write_text(json.dumps(asm, indent=2)+'\n', 'utf8', newline='\n')
     inputs = {}
     official = ROOT/'unity/Assets/Game/Runtime/Official/PayRebateUI'
@@ -58,6 +61,12 @@ def stage(work, project, *, fixture_name='rebate_confirmation_native_validation.
         shutil.copyfile(original, target)
         inputs[original.relative_to(ROOT).as_posix()] = hashlib.sha256(original.read_bytes()).hexdigest()
     for original in (source, Path(__file__), ROOT/'scripts/fixtures/home_currency_windows_native_validation.cs'):
+        inputs[original.relative_to(ROOT).as_posix()] = hashlib.sha256(original.read_bytes()).hexdigest()
+    for relative in additional_runtime:
+        original = ROOT/'unity/Assets/Game/Runtime'/relative
+        target = project/original.relative_to(ROOT/'unity')
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(original, target)
         inputs[original.relative_to(ROOT).as_posix()] = hashlib.sha256(original.read_bytes()).hexdigest()
     (work/inputs_name).write_text(json.dumps(dict(inputs=inputs,
         scope='Actual original confirmation in the complete independent source project; real local profile and commerce transactions.'),

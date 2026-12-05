@@ -22,6 +22,7 @@ RECEIPT = ROOT/'assets/reference/home-airship-rebate-confirmation-source-manifes
 
 class RebateConfirmationResources(controls.ControlResources):
     output_folder = 'native-rebate-confirmation'
+    extra_text_keys = ()
     def register_scripts(self):
         super().register_scripts()
         for name, path in {
@@ -48,8 +49,9 @@ class RebateConfirmationResources(controls.ControlResources):
             for field in sound_fields:
                 docs[str(row['nativeFileID'])]['MonoBehaviour'][field] = self.sound(
                     self.recovery.fields(original)[field], original)
-        keys = {docs[str(row['nativeFileID'])]['MonoBehaviour']['myKey']
-                for row in data['scripts'] if row['type'] == 'MultiLanguageText'} - {'', None, '{0}'}
+        keys = ({docs[str(row['nativeFileID'])]['MonoBehaviour']['myKey']
+                 for row in data['scripts'] if row['type'] == 'MultiLanguageText'}
+                | set(self.extra_text_keys)) - {'', None, '{0}'}
         texts, inputs = language(keys, self.recovery.apk.source)
         if keys != texts.keys():
             raise ValueError('Recover the original rebate confirmation text: '+str(keys-texts.keys()))
@@ -59,13 +61,11 @@ class RebateConfirmationResources(controls.ControlResources):
         (folder/'language-source.json').write_text(json.dumps(inputs, ensure_ascii=False, indent=2)+'\n', 'utf8', newline='\n')
 
 
-def stage(work, *, name='PayRebateConfirmTakeDialog', folder_name='native-rebate-confirmation',
-          resources=RebateConfirmationResources, text_asset='pay-rebate-confirmation-texts.json',
-          native_adaptations=None):
+def open_selected_recovery(work, recovered_folder='native-rebate-windows'):
     work = controls.work_directory(work)
     source = OfficialSource()
     cache = source.prepared_path/'native-conversion'
-    selected = json.loads((work/'native-rebate-windows/component-index.json').read_bytes())
+    selected = json.loads((work/recovered_folder/'component-index.json').read_bytes())
     if selected['source'] != identity(cache/'component-fields-all/source-manifest.json'):
         raise ValueError('Use the selected component-field recovery')
     recovery = object.__new__(PartnerNativeRecovery)
@@ -77,7 +77,16 @@ def stage(work, *, name='PayRebateConfirmTakeDialog', folder_name='native-rebate
     recovery.schema_managed = cache/'inputs/Managed'
     recovery.cached = {row['cab'].lower()+':'+row['path_id']: row for row in selected['records']}
     recovery.typed, recovery.schemas = {}, None
-    recovered = json.loads((work/'native-rebate-windows/source-manifest.json').read_bytes())
+    recovered = json.loads((work/recovered_folder/'source-manifest.json').read_bytes())
+    return recovery, recovered
+
+
+def stage(work, *, name='PayRebateConfirmTakeDialog', folder_name='native-rebate-confirmation',
+          resources=RebateConfirmationResources, text_asset='pay-rebate-confirmation-texts.json',
+          native_adaptations=None):
+    work = controls.work_directory(work)
+    source = OfficialSource()
+    recovery, recovered = open_selected_recovery(work)
     controls.open_current_recovery = lambda _: (recovery, recovered)
     font_proof = json.loads((ROOT/'assets/reference/dungeon-ui/current-leave-source-manifest.json').read_bytes())
     row, = [row for row in font_proof['installed_outputs'] if row['path'].endswith('/Confirmation/LanguageFont.asset')]

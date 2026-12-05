@@ -1,7 +1,7 @@
 param(
     [Parameter(Mandatory)][string]$ProjectPath,
     [string]$Editor='D:/Tool/Unity/Editor/Unity.exe',
-    [ValidateSet('Confirmation','Formula')][string]$Feature='Confirmation'
+    [ValidateSet('Confirmation','Formula','Rig')][string]$Feature='Confirmation'
 )
 $ErrorActionPreference='Stop'
 $repository=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
@@ -17,7 +17,7 @@ if ($LASTEXITCODE -ne 0) {throw 'Native fixture staging failed.'}
 $previous=[Environment]::GetEnvironmentVariable('ZJCS_VALIDATION_DIR')
 try {
     $env:ZJCS_VALIDATION_DIR=$work
-    $prefix=if($Feature -eq 'Formula'){'rebate-formula'}else{'rebate-native'}
+    $prefix=switch($Feature){'Formula'{'rebate-formula'} 'Rig'{'rebate-rig'} default{'rebate-native'}}
     $log=Join-Path $work ($prefix+'-'+[guid]::NewGuid().ToString('N')+'.log')
     $resultPath=Join-Path $work ($prefix+'-result.json')
     if(Test-Path -LiteralPath $resultPath){Remove-Item -LiteralPath $resultPath}
@@ -30,7 +30,7 @@ try {
     $timer=[Diagnostics.Stopwatch]::StartNew()
     while(-not $process.WaitForExit(10000)) {
         if($timer.Elapsed.TotalMinutes -gt 20 -or
-           ((Test-Path -LiteralPath $log) -and (Select-String -LiteralPath $log -Pattern 'error CS\d+|Scripts have compiler errors' -Quiet))) {
+           ((Test-Path -LiteralPath $log) -and (Select-String -LiteralPath $log -Pattern 'error CS\d+|Scripts have compiler errors|Assembly has duplicate references' -Quiet))) {
             Stop-Process -Id $process.Id
             throw "Native confirmation stopped after timeout or compiler failure: $log"
         }

@@ -44,7 +44,7 @@ public static class NativeUiAnimationPoseValidation
         typeof(CanvasRenderer), typeof(ProfessionNativeUiGraphic)).GetComponent<ProfessionNativeUiGraphic>();
     static void Check()
     {
-        Partner(); Player("male"); Player("female");
+        Partner(); Player("male"); Player("female"); Weapon();
     }
     static void Partner()
     {
@@ -101,6 +101,27 @@ public static class NativeUiAnimationPoseValidation
                 float dt = frame % 13 == 0 ? 0 : 1f / 60;
                 pose.Apply(skeleton, dt); old.Apply(baseline, dt); Compare(skeleton, baseline, sex + " " + clip + " " + frame, asset.Data.BoneCount);
             }
+        }
+        UnityEngine.Object.DestroyImmediate(graphic.gameObject);
+    }
+    static void Weapon()
+    {
+        var asset=AssetDatabase.LoadAssetAtPath<ProfessionNativeSkeletonAsset>(
+            "Assets/Official/ProfessionUI/WeaponResources/primary-weapon-skeleton.asset");
+        Require(asset&&asset.SourceManifest=="911_156995","Verified fixed-source shared weapon model");
+        var graphic=Graphic("native-ui-weapon");
+        using var pose=new NativeUiAnimationPose(asset,graphic,(p,b)=>null,p=>null);
+        var skeleton=pose.CreateSkeleton("pWeapon_100_G_007");
+        var baseline=new ProfessionNativeAppearanceSkeleton(asset.Data);
+        baseline.SetSkin(baseline.Data.FindSkin("pWeapon_100_G_007"));baseline.SetToSetupPose();baseline.UpdateCache();
+        var old=new ProfessionNativeSceneWeaponPlayback();
+        foreach(var clip in new[]{"100/100_loop","200/200_loop"}) {
+            pose.Play(skeleton,clip,true);pose.Apply(skeleton,0);old.Play(baseline,clip,true);
+            for(int frame=0;frame<240;frame++) {
+                float dt=frame%13==0?0:1f/60;
+                pose.Apply(skeleton,dt);old.Advance(dt);Compare(skeleton,baseline,"Weapon "+clip+" "+frame,asset.Data.BoneCount);
+            }
+            Require(Math.Abs(pose.PhysicsTime-old.PhysicsTime)<.00001f,"UI weapon retains the formal physical clock");
         }
         UnityEngine.Object.DestroyImmediate(graphic.gameObject);
     }

@@ -32,13 +32,15 @@ namespace Zjcs.Offline.PartnersUI
         private bool disposed;
 
         public IProfessionPlayerInfoBindings PlayerInfo => npcIcons.PlayerInfo;
+        public IProfessionPlayerAppearanceBindings PlayerAppearance { get; }
         public ITeamIconServices TeamIcons => npcIcons;
         public OfflinePartnerNpcRuntime NpcRuntime => npcRuntime;
 
         public OfflinePartnerActorUiRuntime(OfflineMainlineProgressSession session,
             OfflineCharacterProgressionService progression, OfficialPartnerCatalog partners,
             IProfessionImageResourceLoader images, Func<string, string> localize,
-            Action<int> openNpc, Action openPlayer, IProfessionAppearancePartBindings partBindings = null)
+            Action<int> openNpc, Action openPlayer, IProfessionAppearancePartBindings partBindings = null,
+            Func<ProfessionNativeUiGraphic, ProfessionNativeSceneCharacterAsset, IProfessionNativeUiPoseSource> createPose = null)
         {
             this.session = session ?? throw new ArgumentNullException(nameof(session));
             this.progression = progression ?? throw new ArgumentNullException(nameof(progression));
@@ -70,6 +72,7 @@ namespace Zjcs.Offline.PartnersUI
                 var playerAppearance = new OfflineProfessionAppearanceBindings(playerIdentities.PlayerId,
                     () => progression.Player, itemId => progression.Catalog.ItemType(itemId), tables,
                     portrait.AppearanceConfig, animationRules, defaults);
+                PlayerAppearance = playerAppearance;
                 playerSource = new OfflinePartnerPlayerInfoSource(session, progression, playerAppearance,
                     () => DateTimeOffset.UtcNow.ToUnixTimeSeconds(), _ => null, _ => null, (_, __) => false);
 
@@ -83,7 +86,7 @@ namespace Zjcs.Offline.PartnersUI
                 var parts = partBindings ?? new OfflineProfessionAppearancePartBindings(portrait.AppearanceConfig,
                     tables.SpineSkinInfoParser, partImages);
                 appearanceUi = new OfflineProfessionUiPlayerBindings(appearanceResources, appearanceManager,
-                    parts, playerAppearance);
+                    parts, playerAppearance, createPose);
 
                 var oldTextureBindings = ProfessionAppearanceTextureBindings.Current;
                 textureRegistration = new TextureRegistration(oldTextureBindings);

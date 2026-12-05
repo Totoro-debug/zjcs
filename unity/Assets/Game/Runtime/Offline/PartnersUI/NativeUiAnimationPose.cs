@@ -56,6 +56,17 @@ namespace Zjcs.Offline.PartnersUI
         public NativeUiAnimationPose(ProfessionNativeSceneCharacterAsset asset, ProfessionNativeUiGraphic graphic,
             Func<string, int, Material> material, Func<string, Texture> texture)
             : this(asset, asset ? asset.Data : null, 0, graphic, material, texture) { }
+        public NativeUiAnimationPose(ProfessionNativeSkeletonAsset asset, ProfessionNativeUiGraphic graphic,
+            Func<string, int, Material> material, Func<string, Texture> texture)
+            : this(asset, WeaponData(asset), 0, graphic, material, texture) { }
+        private static ProfessionNativeSkeletonData WeaponData(ProfessionNativeSkeletonAsset asset)
+        {
+            if (!asset) throw new ArgumentNullException(nameof(asset));
+            var data = asset.Data;
+            if (data.Sex != "primary-weapon")
+                throw new ArgumentException("Bind the selected original primary weapon UI model.", nameof(asset));
+            return data;
+        }
         private NativeUiAnimationPose(ScriptableObject asset, ProfessionNativeSkeletonData data, float defaultMix,
             ProfessionNativeUiGraphic graphic, Func<string, int, Material> material, Func<string, Texture> texture)
         {
@@ -83,7 +94,7 @@ namespace Zjcs.Offline.PartnersUI
             if (skin == null) throw new InvalidOperationException("Original partner UI initial skin is unavailable: " + initialSkin);
             owned.SetSkin(skin); owned.SetToSetupPose(); owned.UpdateCache();
             current = null; unanimatedTime = 0;
-            if (asset is ProfessionNativeSceneCharacterAsset) {
+            if (asset is ProfessionNativeSceneCharacterAsset || data.Sex == "primary-weapon") {
                 playerPhysics = new ProfessionNativePlayerPhysicsPose(data); physics = null;
             }
             else { physics = new ProfessionNativeOrderedPhysicsPose(data); playerPhysics = null; }
