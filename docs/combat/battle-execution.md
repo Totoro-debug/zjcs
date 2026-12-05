@@ -87,6 +87,7 @@
 - 位移保留原生路径、逐段计时、碰撞和恢复，由同一演出时钟驱动。EC 视图承接当前原生配置的技能、命中、伤害和状态演出。
 - 已安装的移动特效图按[当前移动特效来源](../../assets/reference/battle-animation/current-movement-effects-source-manifest.json)同步十个已有技能与行动图及实际材质、纹理、着色器依赖，保留原嵌套序列和资源身份；未使用的技能图不随本批转换。
 - 既有地面烟尘与波纹图按[当前地面特效来源](../../assets/reference/battle-animation/current-ground-effects-source-manifest.json)维护完整原生图和实际依赖，按官方地址及对象编号区分同名根节点；复用已安装当前纹理和对应 Windows 着色器，保留目录、GUID 与格式，触发规则分别维护来源。
+- 既有角色材质属性的启用状态、渲染器及外观对象路径按[当前材质绑定来源](../../assets/reference/battle-animation/current-actor-material-bindings-source-manifest.json)维护，沿实际原生对象层级核对，保留原角色范围、空引用和资源格式；材质载荷与外观运行模块分别维护来源。
 - 已安装的三个施法特效图按[当前施法图来源](../../assets/reference/battle-animation/current-cast-graphs-source-manifest.json)维护完整原生图及实际依赖，保留原目录条目、路径和 GUID；内容与格式一致的载荷保留原字节，运行时代码及音频路由分别维护来源。
 - 已安装的三组轨迹图按[当前轨迹图来源](../../assets/reference/battle-animation/current-track-graphs-source-manifest.json)维护完整原生序列、曲线及已有依赖，保留原路径、GUID 与格式；相同载荷保留原字节，不扩展未使用轨迹。
 - 既有独立状态演出图的[材质效果](../../assets/reference/battle-animation/current-status-materials-source-manifest.json)、[骨骼附着](../../assets/reference/battle-animation/current-status-spine-followers-source-manifest.json)及[动画暂停](../../assets/reference/battle-animation/current-status-animations-source-manifest.json)按当前完整原生图维护，保留已有条目、加载身份及相同格式；状态实体、运行时代码和角色渲染器分别维护来源。
