@@ -57,7 +57,7 @@ namespace Zjcs.Presentation.Home
             var asset = Resources.Load<TextAsset>("HomeAirship/Rebate/" + resource);
             if (!asset) throw new InvalidOperationException("Original rebate texts are unavailable: " + resource);
             var texts = JObject.Parse(asset.text).Properties().ToDictionary(row => row.Name, row => (string)row.Value);
-            if (resource == "pay-rebate-introduction-texts") {
+            if (resource == "pay-rebate-introduction-texts" || resource == "pay-rebate-take-texts") {
                 const string rule = "pay_top_up_rebate_write_to_player";
                 texts[rule] = "【单机返利规则】\n本存档成功的模拟现金订单持续累计充值积分，购买代金券计入，消费代金券不重复累计；历史账号额为0。返利按累计应得奖励扣除已领取部分后补领，新增消费可再次补领，限定幻装仅发放一次。介绍页永久保留，有未领取差额时显示领取入口。\n\n【原始活动说明】\n" + texts[rule];
             }
@@ -93,9 +93,12 @@ namespace Zjcs.Presentation.Home
 
         internal void ShowAppearance(IWindowOperator owner, int id)
         {
-            if (!itemWindows.TryOpen(itemDetails, id, owner, 0, null))
+            if (!TryOpenItem(id, owner, 0, null))
                 throw new InvalidOperationException("The original rebate item detail has an unbound source: " + id);
         }
+
+        internal bool TryOpenItem(int id, IWindowOperator owner, long required, Action<GameObject> initialized)
+            => itemWindows.TryOpen(itemDetails, id, owner, required, initialized);
 
         internal void ShowPayDetail(IWindowOperator owner, long previous, long current, Vector3 target,
             Func<Action<Vector2>,IDisposable> subscribePointer, Camera camera)
