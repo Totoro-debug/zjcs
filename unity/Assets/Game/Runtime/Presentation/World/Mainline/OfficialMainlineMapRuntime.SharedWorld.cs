@@ -6,6 +6,7 @@ using Zjcs.Offline.State;
 using Zjcs.Offline.World;
 using Zjcs.Offline.World.MainlinePlayerState;
 using Zjcs.Offline.World.NativeMap14SharedEntities;
+using Zjcs.Offline.World.NativeMapRootPresentation;
 
 namespace Zjcs.Presentation.World
 {
@@ -58,6 +59,8 @@ namespace Zjcs.Presentation.World
                     map => map == mapClassId ? regions.regionPoints : miniMapSnapshots.ReadRegionPoints(map));
                 mainlineSharedPlayer = mainlineSharedState.Player;
                 SynchronizeOriginalMapEntities();
+                if (mapGridVisibility != null)
+                    NativeMapRootVisibilitySnapshot.Restore(mainlineSharedWorld, mapGridVisibility.Snapshot());
                 mainlineSharedState.StartClient(navigation.currentGrid.X, navigation.currentGrid.Y);
                 groundLifecycle.SharedWorldReady();
                 BindOpeningIslandCamera();

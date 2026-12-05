@@ -3,22 +3,11 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Zjcs.Official.World;
-using Zjcs.Official.World.Map13Navigation;
-using Zjcs.Official.World.NativeTerrain.Common;
 
 namespace Zjcs.Offline.World.Map13Navigation
 {
     public sealed class OfflineMap13NavigationSession
     {
-        private sealed class Handler : IAStarMovableHandler
-        {
-            private readonly OfficialMapGroundRules ground;
-            public Handler(OfficialMapGroundRules ground) { this.ground = ground; }
-            public bool IsFit(Pos2d position, IAStarMoveCustomContext context) =>
-                context is DefaultAStarMoveCustomContext && ground.IsFit(Grid(position));
-            public bool CanMoveToNext(Pos2d from, Pos2d to) => ground.CanMoveToNext(Grid(from), Grid(to));
-        }
-
         private readonly Dictionary<int, Map13WaterRule> waterRules;
         private readonly Dictionary<int, OfficialMapCharacterMover> movers;
         public OfficialMapDefinition Definition { get; }
@@ -78,15 +67,13 @@ namespace Zjcs.Offline.World.Map13Navigation
         {
             if (request == null) throw new ArgumentNullException(nameof(request));
             if (request.BodyOffsets == null) throw new ArgumentException("Original player body offsets are required.", nameof(request));
-            var builder = new FindPathArgContext.Builder(Position(request.Start), Position(request.End))
-                .WithPreferDist(request.PreferDistance).WithPreciseTarget(request.PreciseTarget)
-                .WithMaxStep(Definition.Navigation.MaxSteps)
-                .WithBodyRanges(request.BodyOffsets.Select(Position).ToList())
-                .WithCustomContext(new DefaultAStarMoveCustomContext(Definition.CharacterMover.MoveMask));
-            if (request.FirstSteps != null) builder.WithFirstStepPosList(request.FirstSteps.Select(Position).ToList());
-            if (request.CanEnd != null) builder.WithCheckEndDel(position => request.CanEnd(Grid(position)));
-            return AStarUtils.FindPath(new Handler(CreateGround(Definition.CharacterMover.MoveMask, bindWorldOccupancy)),
-                builder.Build())?.Select(Grid).ToList();
+            return OfficialMapPathfinder.FindPath(CreateGround(Definition.CharacterMover.MoveMask, bindWorldOccupancy),
+                new OfficialMapPathRequest
+                {
+                    Start = request.Start, End = request.End, PreferDistance = request.PreferDistance,
+                    PreciseTarget = request.PreciseTarget, MaxSteps = Definition.Navigation.MaxSteps,
+                    BodyOffsets = request.BodyOffsets, FirstSteps = request.FirstSteps, CanEnd = request.CanEnd
+                });
         }
 
         public bool ContainsClickableWaterBody(int id, MapGridPoint point)
@@ -116,7 +103,5 @@ namespace Zjcs.Offline.World.Map13Navigation
             });
         }
 
-        private static Pos2d Position(MapGridPoint point) => new Pos2d(point.X, point.Y);
-        private static MapGridPoint Grid(Pos2d point) => new MapGridPoint(point.X, point.Y);
     }
 }

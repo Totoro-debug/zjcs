@@ -30,6 +30,9 @@ namespace Zjcs.Presentation.World
             public Map10RuntimeEntity pendingInteraction;
             public List<MapGridPoint> movementPath;
             private int movementIndex;
+            private MapGridPoint movementTarget;
+            private MapGridPoint interactionTargetGrid;
+            private bool segmentChecked;
             public bool IsMoving => movementPath != null;
             public Action movementCompletion;
             public MapGridPoint currentGrid;

@@ -47,7 +47,7 @@ namespace Zjcs.Presentation.World
                         if (hits.Count > 0) return;
                     }
                 }
-                if (storyMovementLocked) return;
+                if (storyMovementLocked || host.storyRunning && !host.storyWaitingForMapClick) return;
                 if (host.entityView == null || !host.entityView.TrySelectScreenPosition(press.Value))
                     TryMoveToPointer(press.Value);
             }
@@ -58,7 +58,7 @@ namespace Zjcs.Presentation.World
 
             private void TryMoveToPointer(Vector2 pointer)
             {
-                if (movementPath != null || host.battleController != null) return;
+                if (host.battleController != null) return;
                 if (!host.mapGridProjection.TryScreenToWorld(host.worldCamera, pointer, out Vector3 world)) return;
                 Vector2Int cell = host.mapGridProjection.WorldToGrid(world);
                 if (TryStartMovement(new MapGridPoint(cell.x, cell.y), null)) MoveClickSucceeded?.Invoke();
@@ -101,43 +101,49 @@ namespace Zjcs.Presentation.World
                 }
             }
 
-            public void StartMovement(MapGridPoint target, Map10RuntimeEntity interact)
+            public bool StartMovement(MapGridPoint target, Map10RuntimeEntity interact)
                 => TryStartMovement(target, interact);
 
             private bool TryStartMovement(MapGridPoint target, Map10RuntimeEntity interact)
             {
-                if (movementPath != null || host.battleController != null) return false;
-                bool originalRange = host.puzzleModule.UsesConfiguredInteractionRange && interact != null;
+                if (host.battleController != null) return false;
+                if (interact != null && !CanTrackEntity(interact)) return false;
+                // Finish the current segment when replacing a route. Starting
+                // from its predicted cell preserves continuous movement.
+                MapGridPoint start = movementPath != null && movementIndex < movementPath.Count
+                    ? movementPath[movementIndex] : currentGrid;
                 Func<MapGridPoint, bool> canInteract = interact == null ? null
-                    : originalRange ? point => InOriginalInteractionRange(interact, point)
-                    : point => Manhattan(point, target) <= 1;
-                if (originalRange && canInteract(currentGrid))
+                    : point => InOriginalInteractionRange(interact, point);
+                if (movementPath == null && canInteract != null && canInteract(currentGrid))
                 {
+                    pendingInteraction = null;
                     host.Interact(interact);
                     return true;
                 }
-                bool preciseTarget = interact == null || originalRange;
-                List<MapGridPoint> path = FindPath(currentGrid, target, preciseTarget,
-                    preciseTarget ? 0 : 1, canInteract);
-                if (path == null)
+                List<MapGridPoint> path = canInteract != null && canInteract(start)
+                    ? new List<MapGridPoint> { start } : FindPath(start, target, true, 0, canInteract);
+                if (path == null) return false;
+                if (path.Count == 0 || path.Count == 1 && path[0].Equals(start))
                 {
-                    movementCompletion = null;
-                    return false;
-                }
-                if (path.Count == 0)
-                {
-                    if (canInteract != null && canInteract(currentGrid)) host.Interact(interact);
-                    if (currentGrid.Equals(target))
+                    bool arrived = canInteract != null ? canInteract(start) : start.Equals(target);
+                    if (!arrived) return false;
+                    if (!start.Equals(currentGrid)) path = new List<MapGridPoint> { start };
+                    else
                     {
                         Action complete = movementCompletion;
                         movementCompletion = null;
+                        if (canInteract != null) host.Interact(interact);
                         complete?.Invoke();
+                        return true;
                     }
-                    return true;
                 }
+                if (movementPath != null) movementCompletion = null;
                 pendingInteraction = interact;
+                movementTarget = target;
+                interactionTargetGrid = interact?.Grid ?? target;
                 movementPath = path;
                 movementIndex = path[0].Equals(currentGrid) ? 1 : 0;
+                segmentChecked = false;
                 if (movementIndex >= movementPath.Count) FinishMovement();
                 return true;
             }
@@ -175,6 +181,8 @@ namespace Zjcs.Presentation.World
                 pendingInteraction = null;
                 movementCompletion = null;
                 storyTransferActive = false;
+                segmentChecked = false;
+                if (host.avatar != null) host.avatar.transform.position = GridToWorld(currentGrid);
             }
 
             private static readonly IReadOnlyList<MapGridPoint> SingleCellBody =
@@ -182,7 +190,15 @@ namespace Zjcs.Presentation.World
 
             public List<MapGridPoint> FindPath(MapGridPoint start, MapGridPoint target,
                 bool preciseTarget = true, int preferDistance = 0, Func<MapGridPoint, bool> canEnd = null)
-                => FindGridPath(host.puzzleModule.FindPath, start, target, preciseTarget, preferDistance, canEnd);
+            {
+                // Puzzle maps retain their water/box overlays; other maps use
+                // the same live original mover as the character and map root.
+                if (host.mainlineSharedWorld?.IsReady == true && host.mapClassId != 12 && host.mapClassId != 13)
+                    return host.mainlineSharedWorld.FindCharacterPath(start.X, start.Y, target.X, target.Y,
+                        canEnd == null ? null : (Func<int, int, bool>)((x, y) => canEnd(new MapGridPoint(x, y))),
+                        preferDistance, preciseTarget)?.Select(point => new MapGridPoint(point[0], point[1])).ToList();
+                return FindGridPath(host.puzzleModule.FindPath, start, target, preciseTarget, preferDistance, canEnd);
+            }
 
             private static List<MapGridPoint> FindGridPath(Func<OfficialMapPathRequest, List<MapGridPoint>> find,
                 MapGridPoint start, MapGridPoint target, bool preciseTarget = true, int preferDistance = 0,
@@ -252,7 +268,9 @@ namespace Zjcs.Presentation.World
                 movementPath = path;
                 movementIndex = path[0].Equals(currentGrid) ? 1 : 0;
                 movementCompletion = complete;
+                movementTarget = destination;
                 storyTransferActive = true;
+                segmentChecked = false;
                 if (movementIndex >= movementPath.Count) FinishMovement();
             }
 
@@ -263,6 +281,30 @@ namespace Zjcs.Presentation.World
                     FinishMovement();
                     return;
                 }
+                if (!segmentChecked)
+                {
+                    if (pendingInteraction != null && !CanTrackEntity(pendingInteraction))
+                    {
+                        StopMovement();
+                        return;
+                    }
+                    MapGridPoint next = movementPath[movementIndex];
+                    var step = FindPath(currentGrid, next);
+                    bool changed = pendingInteraction != null && !pendingInteraction.Grid.Equals(interactionTargetGrid);
+                    if (changed || step == null || step.Count != 2 || !step[1].Equals(next))
+                    {
+                        Map10RuntimeEntity selected = pendingInteraction;
+                        MapGridPoint destination = selected?.Grid ?? movementTarget;
+                        Action complete = movementCompletion;
+                        bool storyTransfer = storyTransferActive;
+                        StopMovement();
+                        movementCompletion = complete;
+                        storyTransferActive = storyTransfer;
+                        if (!TryStartMovement(destination, selected)) StopMovement();
+                        return;
+                    }
+                    segmentChecked = true;
+                }
                 MapGridPoint point = movementPath[movementIndex];
                 Vector3 target = GridToWorld(point);
                 host.avatar.transform.position = Vector3.MoveTowards(host.avatar.transform.position, target,
@@ -271,37 +313,48 @@ namespace Zjcs.Presentation.World
                 {
                     if (!host.puzzleModule.MovePlayer(point))
                     {
-                        movementPath = null;
-                        movementIndex = 0;
-                        pendingInteraction = null;
-                        movementCompletion = null;
+                        StopMovement();
                         return;
                     }
                     movementIndex++;
+                    segmentChecked = false;
                     if (movementIndex >= movementPath.Count) FinishMovement();
                 }
             }
 
             private void FinishMovement()
             {
-                if (movementPath != null && movementPath.Count > 0)
-                    currentGrid = movementPath[movementPath.Count - 1];
+                if (movementPath == null) return;
+                if (pendingInteraction != null && CanTrackEntity(pendingInteraction)
+                    && !pendingInteraction.Grid.Equals(interactionTargetGrid)
+                    && !InOriginalInteractionRange(pendingInteraction, currentGrid))
+                {
+                    var movedTarget = pendingInteraction;
+                    movementPath = null;
+                    if (!TryStartMovement(movedTarget.Grid, movedTarget)) StopMovement();
+                    return;
+                }
                 movementPath = null;
                 movementIndex = 0;
-                if (!host.puzzleModule.UsesConfiguredInteractionRange) host.SaveLocalProgress();
+                segmentChecked = false;
                 Map10RuntimeEntity selected = pendingInteraction;
                 pendingInteraction = null;
-                if (selected != null && (!host.puzzleModule.UsesConfiguredInteractionRange || InOriginalInteractionRange(selected, currentGrid)))
-                    host.Interact(selected);
                 Action complete = movementCompletion;
                 movementCompletion = null;
                 storyTransferActive = false;
+                if (selected != null && CanTrackEntity(selected) && InOriginalInteractionRange(selected, currentGrid))
+                    host.Interact(selected);
                 complete?.Invoke();
             }
+
+            private bool CanTrackEntity(Map10RuntimeEntity entity) =>
+                host.ReadLiveEntityPresentation(host.CreateEntityPresentation(), entity, out _).Active;
 
             private bool InOriginalInteractionRange(Map10RuntimeEntity entity, MapGridPoint point)
             {
                 if (host.puzzleModule.HasInteractionRangeOverride(entity, point)) return true;
+                if (host.mainlineSharedWorld?.IsReady == true && host.mapClassId != 12 && host.mapClassId != 13)
+                    return host.mainlineSharedWorld.IsInStageInteractionRange(entity.PlacementId, point.X, point.Y);
                 // WorldStageComponent.InInteractiveRange uses the configured offsets from GridTransform.Pos.
                 var range = host.puzzleModule.InteractionRange(entity.PlacementId);
                 return range != null && range.Any(offset =>

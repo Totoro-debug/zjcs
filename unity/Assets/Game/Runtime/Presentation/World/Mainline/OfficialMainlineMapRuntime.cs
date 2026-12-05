@@ -195,17 +195,27 @@ namespace Zjcs.Presentation.World
 
         public bool TryMove(MapGridPoint target)
         {
-            if (!IsOpen || navigation.movementPath != null || battleController != null) return false;
-            navigation.StartMovement(target, null);
-            return navigation.movementPath != null || navigation.currentGrid.Equals(target);
+            if (!CanRequestMapNavigation) return false;
+            return navigation.StartMovement(target, null);
         }
 
         public bool TryInteract(int placementId)
         {
-            if (!IsOpen || navigation.movementPath != null || battleController != null
+            if (!CanRequestMapNavigation
                 || !mapEntities.TryGetValue(placementId, out Map10RuntimeEntity entity)) return false;
-            navigation.StartMovement(entity.Grid, entity);
-            return navigation.movementPath != null || navigation.pendingInteraction == null;
+            return navigation.StartMovement(entity.Grid, entity);
+        }
+
+        private bool CanRequestMapNavigation => IsOpen && battleController == null
+            && !navigation.storyMovementLocked && !storyRunning && !dialogueWaiting
+            && !mapLifecycle.HasExclusiveBattle && !mapLifecycle.HasInteractionOverlay;
+
+        public int? TrackedPlacementId => navigation?.pendingInteraction?.PlacementId;
+
+        public void CancelMapNavigation()
+        {
+            if (!CanRequestMapNavigation) return;
+            navigation.StopMovement();
         }
 
         public MainlineMapStateSnapshot ReadState()
@@ -325,14 +335,14 @@ namespace Zjcs.Presentation.World
 
             if (statues.TryStartWitchSpawnBattle()) return;
 
+            navigation.ProcessMapPointerPress(escapePressed || mapLifecycle.HasInteractionOverlay || mainlineAssistView != null
+                || nativeStoryClickBlock?.InputBlockRequestDict.ContainsKey(Zjcs.Official.HomeCamera.InputOperationLayer.GameObjectInput) == true);
             if (navigation.movementPath != null)
             {
                 navigation.AdvanceMovement(Time.deltaTime);
                 return;
             }
 
-            navigation.ProcessMapPointerPress(escapePressed || mapLifecycle.HasInteractionOverlay || mainlineAssistView != null
-                || nativeStoryClickBlock?.InputBlockRequestDict.ContainsKey(Zjcs.Official.HomeCamera.InputOperationLayer.GameObjectInput) == true);
         }
 
         private void HandleMapEscape()
@@ -602,6 +612,7 @@ namespace Zjcs.Presentation.World
 
         private void DisposeRuntime()
         {
+            navigation?.StopMovement();
             DisposeOpeningIslandCamera();
             nativeDialogModule?.Cancel();
             nativeDialogResume = null;

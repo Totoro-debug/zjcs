@@ -104,10 +104,7 @@ namespace Zjcs.Presentation.World
 
             public bool MovePlayer(MapGridPoint point)
             {
-                if (UsesConfiguredInteractionRange) return SavePuzzleMutation(() => MoveAndSynchronize(point));
-                MoveAndSynchronize(point);
-                host.SaveLocalProgress();
-                return true;
+                return SavePuzzleMutation(() => MoveAndSynchronize(point));
             }
 
             private void MoveAndSynchronize(MapGridPoint point)
@@ -224,7 +221,7 @@ namespace Zjcs.Presentation.World
             {
                 if (host.mapGridVisibility != null) host.localSave.exploredEntityPlacements = host.mapGridVisibility.ExploredEntityIds;
                 string before = JsonUtility.ToJson(host.localSave);
-                MapPuzzleEntityState[] states = RulesSession.Save();
+                MapPuzzleEntityState[] states = RulesSession?.Save();
                 Action restoreAdditionalState = CaptureAdditionalStateRollback();
                 MapGridPoint player = host.navigation.currentGrid;
                 byte[] visibilityBefore = host.mapGridVisibility?.Snapshot();
@@ -234,10 +231,10 @@ namespace Zjcs.Presentation.World
                 catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
                 {
                     host.localSave = JsonUtility.FromJson<Map10LocalSave>(before);
-                    RestoreSession(states);
+                    if (states != null) RestoreSession(states);
                     restoreAdditionalState?.Invoke();
                     host.navigation.SetAvatarPosition(player);
-                    SynchronizePuzzleEntities();
+                    if (RulesSession != null) SynchronizePuzzleEntities();
                     if (visibilityBefore != null) host.RestoreMapVisibility(visibilityBefore);
                     RegionProgressPending = progressPendingBefore;
                     if (host.hud.ui != null) host.hud.ShowOfficialNotice("保存失败，请稍后重试");
