@@ -29,6 +29,7 @@ class PlayerBinding(IslandRootBinding):
         self.managed_types['ECCharacterAppearPlayableHandler']=dict(target=dict(
             **{'class':'ECCharacterAppearPlayableHandler'},ns='Zjcs.Official.CharacterAppearPlayables',asm='Zjcs.Official.CharacterAppearPlayables'),source=path)
         for file in (path,assembly):self.inputs[file.relative_to(ROOT).as_posix()]=sha(file.read_bytes())
+        self.register_current_shared_views(official)
         scripts = {
             'PlayerBubbleController': 'PlayerBubbles',
             'PlayerBubbleHandlerBehaviour': 'PlayerBubbles',
@@ -87,6 +88,33 @@ class PlayerBinding(IslandRootBinding):
             if path.is_file():
                 from home_native_prefab import register_script
                 register_script(self, name, path)
+
+    def register_current_shared_views(self, official):
+        from prepare_current_map_character_views import convert as character
+        from prepare_current_map_character_effects import convert as effects
+        from prepare_unity_story_playable_requests import method
+        import re
+        source=self.recovery.apk.source;code=source.prepared_path/'official-code'
+        for name,folder,convert in (('ECWorldMapCharacterView','MapCharacterViews',character),('ECCharacterShallowEffectView','MapCharacterEffects',effects)):
+            original=code/'client-source'/(name+'.cs');path=official/folder/(name+'.cs')
+            self.inputs.update(source.verify_code_files([original]))
+            if convert(name,original.read_text('utf-8-sig'))!=path.read_text('utf8'):raise ValueError('Reused complete current player view differs: '+name)
+            assembly=official/folder/('Zjcs.Official.'+folder+'.asmdef')
+            self.managed_types[name]=dict(target=dict(**{'class':name},ns='Zjcs.Official.'+folder,asm='Zjcs.Official.'+folder),source=path)
+            for file in (path,assembly):self.inputs[file.relative_to(ROOT).as_posix()]=sha(file.read_bytes())
+        for name in ('StateAnimatorConfig','StateAnimatorData'):
+            original=code/'framework-source'/(name+'.cs');path=official/'PartnersUI'/(name+'.cs')
+            self.inputs.update(source.verify_code_files([original]))
+            expected=re.sub(r'(?m)^\s*//IL_[^\n]*\n','',original.read_text('utf-8-sig')).replace('StateConfigValue','WorldStateConfigValue').replace('IStateConfig','IWorldStateConfig').replace('switch (parameterType - 1)','switch ((int)parameterType - 1)')
+            norm=lambda v:re.sub(r'\s+','',v)
+            signature='public class '+name
+            if norm(method(expected,signature))!=norm(method(path.read_text('utf8'),signature)):raise ValueError('Reused complete current animator configuration differs: '+name)
+            self.inputs[path.relative_to(ROOT).as_posix()]=sha(path.read_bytes())
+        path=official/'PartnersUI/StateAnimatorConfig.cs';assembly=official/'PartnersUI/Zjcs.Official.PartnersUI.asmdef'
+        self.inputs[assembly.relative_to(ROOT).as_posix()]=sha(assembly.read_bytes())
+        self.managed_types['StateAnimatorConfig']=dict(target=dict(**{'class':'StateAnimatorConfig'},ns='Zjcs.Official.PartnersUI',asm='Zjcs.Official.PartnersUI'),source=path)
+        for module in ('prepare_current_map_character_views.py','prepare_current_map_character_effects.py'):
+            p=ROOT/'scripts'/module;self.inputs[p.relative_to(ROOT).as_posix()]=sha(p.read_bytes())
 
 def prepare(work):
     work=work.resolve()

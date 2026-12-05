@@ -16,6 +16,7 @@ using UnityEngine;
 
 namespace Zjcs.Official.MapCharacterViews
 {
+[System.Serializable]
 public abstract class ECMapCharacterBaseView : ECViewBase, IMyMapController
 {
 	[SerializeField]

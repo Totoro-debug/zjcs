@@ -148,6 +148,7 @@ def build():
                 'namespace ' + NAMESPACE + '\n{\n' + text[start.start():] + '\n}\n')
         target = OUTPUT / path.name
         text = re.sub(r'(?m)^\s*//IL_[^\n]*\n', '', text)
+        if path.stem=='ECViewBase':text=text.replace('public abstract class ECViewBase','[System.Serializable]\npublic abstract class ECViewBase')
         write(target, text.encode())
         if path.stem == 'ECViewDriver':
             metadata = Path(str(target) + '.meta')

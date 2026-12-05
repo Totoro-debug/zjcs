@@ -23,6 +23,8 @@ NAMES = ('ECMapCharacterBaseView', 'ECWorldMapCharacterView', 'MyMapCharacterDat
 
 def convert(name, raw):
     text, _ = logging_adapter(raw)
+    if name in ('ECMapCharacterBaseView','ECWorldMapCharacterView'):
+        text=re.sub(r'(public (?:abstract )?class '+name+r'\b)',r'[System.Serializable]\n\1',text)
     text = re.sub(r'(?m)^using (?:Common|AppearanceSystem|Framework[^;]*);\n', '', text)
     text = re.sub(r'(?m)^\s*//IL_[^\n]*\n', '', text)
     text = text.replace('[Inject]\n\tprivate ', 'public ').replace('[Inject]\n\tpublic ', 'public ')

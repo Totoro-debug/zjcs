@@ -1,0 +1,21 @@
+{
+  "manifest": "911_156995",
+  "inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/ECViewBase.cs": "82927b53ca2fe9b202ae1f2dfe68cc88d88015d8b3f690c1d6880b5a1baf32ce",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    "scripts/prepare_current_map_character_views.py": "382b13c2ef2d94bee170e8b1a82f6a4435c057d3ce3b7f791e45882fe0ea7ecf",
+    "scripts/prepare_current_map_character_effects.py": "0b265a65b9bbd43aaf5d64629546aedae5073e1524846a1d4873f6dcbb7ecb2e",
+    "scripts/prepare_unity_entity_view_runtime.py": "e300a799e9320d047fbe45b9be4e9139dac42618f2f5c17e36df5a0d7b1356ec",
+    "scripts/fixtures/island_player_managed_serialization_probe.cs": "95f239feed2b1426f9d29c3b40dcce119398bce5594c435ac7bc33e68a23ba89",
+    "scripts/fixtures/island_player_managed_serialization_validation.cs": "50dbf42fb143f2c67e5cd8778c17031391c390b305d0e52e551ec42d332ef4db",
+    "scripts/fixtures/native_map_character_validation.cs": "70b40036f164b25cf7c5c716b56cab997e390ca5bd31dcc2b1ae946c00aa7ba6",
+    "scripts/prepare_current_island_player_managed_validation.py": "f9394dda06d8ba95c76d508e06d344fc07e655fa7e809f9eeebc90d7930d2fab",
+    "scripts/prepare_current_ec_view_serialization.py": "9bcd418e97d4ee49f52edc04258d9de48f641515994757f61218e63c4c40a901"
+  },
+  "outputs": {
+    "unity/Assets/Game/Runtime/Official/EntityViews/ECViewBase.cs": "bd966b389ae51d2fdbc72077c20074778643ddabf8a4d43679860c4a13eb2811"
+  },
+  "scope": "Complete current ECViewBase checked against the reused entity and frame-stream ports. Explicit serializable metadata allows concrete-base managed-reference fields to persist in native prefab serialization; current player view producers retain the same metadata on their types. No lifecycle, frame scheduling or game rule changes."
+}

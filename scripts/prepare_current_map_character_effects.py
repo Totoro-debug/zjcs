@@ -18,6 +18,7 @@ NAMES = ('MapCharacterMoveEffectSupport', 'IMoveEffectProvider', 'MoveEffectProv
 
 def convert(name, raw):
     text, _ = logging_adapter(raw)
+    if name=='ECCharacterShallowEffectView':text=text.replace('public class ECCharacterShallowEffectView','[System.Serializable]\npublic class ECCharacterShallowEffectView')
     text = re.sub(r'(?m)^using (?:Common|AppearanceSystem[^;]*|Framework[^;]*|GameFramework);\n', '', text)
     text = re.sub(r'(?m)^\s*//IL_[^\n]*\n', '', text)
     text = text.replace('[Inject]\n\tprivate ', 'public ')

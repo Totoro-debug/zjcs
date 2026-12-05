@@ -17,6 +17,7 @@ using UnityEngine;
 
 namespace Zjcs.Official.MapCharacterViews
 {
+[System.Serializable]
 public class ECWorldMapCharacterView : ECMapCharacterBaseView
 {
 	public static readonly int sMapCharacterStatusKeyHash = Animator.StringToHash("alive_status");

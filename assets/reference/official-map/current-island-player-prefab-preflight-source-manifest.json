@@ -4321,8 +4321,12 @@
         "ns": "",
         "asm": "Assembly-CSharp"
       },
-      "target": null,
-      "source": null
+      "target": {
+        "class": "ECWorldMapCharacterView",
+        "ns": "Zjcs.Official.MapCharacterViews",
+        "asm": "Zjcs.Official.MapCharacterViews"
+      },
+      "source": "unity/Assets/Game/Runtime/Official/MapCharacterViews/ECWorldMapCharacterView.cs"
     },
     {
       "original": {
@@ -4330,8 +4334,12 @@
         "ns": "",
         "asm": "Assembly-CSharp"
       },
-      "target": null,
-      "source": null
+      "target": {
+        "class": "ECCharacterShallowEffectView",
+        "ns": "Zjcs.Official.MapCharacterEffects",
+        "asm": "Zjcs.Official.MapCharacterEffects"
+      },
+      "source": "unity/Assets/Game/Runtime/Official/MapCharacterEffects/ECCharacterShallowEffectView.cs"
     },
     {
       "original": {
@@ -4405,8 +4413,12 @@
         "ns": "",
         "asm": "Framework"
       },
-      "target": null,
-      "source": null
+      "target": {
+        "class": "StateAnimatorConfig",
+        "ns": "Zjcs.Official.PartnersUI",
+        "asm": "Zjcs.Official.PartnersUI"
+      },
+      "source": "unity/Assets/Game/Runtime/Official/PartnersUI/StateAnimatorConfig.cs"
     }
   ],
   "resolvedPlayables": {
@@ -4608,8 +4620,21 @@
     "unity/Assets/Game/Runtime/Official/MapUniformFloat/Zjcs.Official.MapUniformFloat.asmdef": "855caa5c5cfadb0e3e7eb97a5d6c2769aca89fb97391843d13d432344c01fc74",
     "unity/Assets/Game/Runtime/Official/CharacterAppearPlayables/ECCharacterAppearPlayableHandler.cs": "b6f6c3e6d1826ee6c3080eedcd9f44395f96c48617ff6a7f0f18bd98900788bf",
     "unity/Assets/Game/Runtime/Official/CharacterAppearPlayables/Zjcs.Official.CharacterAppearPlayables.asmdef": "508af860e3c5dbbbe6309db14bf2855e7bb0ade07b873c2dd16c5d60c3c8172f",
+    ".tools/source-packages/current/official-code/client-source/ECWorldMapCharacterView.cs": "4adea7a08bef6a03ec2303bf5ea05a19d4134a0fd70c8d4d61ae983f924b3965",
+    "unity/Assets/Game/Runtime/Official/MapCharacterViews/ECWorldMapCharacterView.cs": "129caeda31111bed52d73a094b4cfa5eae7c94f004c995c0139786643f22b6d0",
+    "unity/Assets/Game/Runtime/Official/MapCharacterViews/Zjcs.Official.MapCharacterViews.asmdef": "92c7f4eff2ff532ab0409589c7586b5a15c7724dac33efcbf0398c9ca477faaf",
+    ".tools/source-packages/current/official-code/client-source/ECCharacterShallowEffectView.cs": "e4774d4d01e6e0f0eebf238d13e2d2c16794b989f5afcc540f66bc497e7e1319",
+    "unity/Assets/Game/Runtime/Official/MapCharacterEffects/ECCharacterShallowEffectView.cs": "714d07c5ab00ef17704868405142caa6604ba20c45d19ef9fd086eeb8be88a2a",
+    ".tools/source-packages/current/official-code/framework-source/StateAnimatorConfig.cs": "435db91f1ea3c70be295404b2270d4914352ff7a4a4a8a308e2aa31ccc530305",
+    ".tools/source-packages/current/official-code/managed/decoded/Framework.dll": "d6e7c0150c87e4e659ab882444e0be87e38c5cb29e2020c4a19742f2ea23bc13",
+    "unity/Assets/Game/Runtime/Official/PartnersUI/StateAnimatorConfig.cs": "cef10f3aca7071f07ebd200ac851e44a9b4922d121bf2f6938a32a73abacc624",
+    ".tools/source-packages/current/official-code/framework-source/StateAnimatorData.cs": "356e4d314dba1e05d7f3da43d2b33b046e7b9cb6755b00ee8c3298240b688c14",
+    "unity/Assets/Game/Runtime/Official/PartnersUI/StateAnimatorData.cs": "d43668859f4deb03ab38e5e1a638c1474b8217394df65ead899b9a2f4cedf5b3",
+    "unity/Assets/Game/Runtime/Official/PartnersUI/Zjcs.Official.PartnersUI.asmdef": "632ccfd70a0f111fe47f639cc1fa9e6e1e474de0e2c9dac87b013b607940e5ed",
+    "scripts/prepare_current_map_character_views.py": "382b13c2ef2d94bee170e8b1a82f6a4435c057d3ce3b7f791e45882fe0ea7ecf",
+    "scripts/prepare_current_map_character_effects.py": "0b265a65b9bbd43aaf5d64629546aedae5073e1524846a1d4873f6dcbb7ecb2e",
     "scripts/record_current_island_player_prefab_preflight.py": "52cc87139bf71d254c04eb55842f208d259a184ffeda643d2ba94246733a33db",
-    "scripts/prepare_current_island_player_prefab.py": "2e855ad6690ca939c360accd93fa722990024e958fa76506d1a2aef815f2a64d",
+    "scripts/prepare_current_island_player_prefab.py": "39abddeea0de44295b8dc55c729564728c3a8705924dd92848e8e40d51775b4e",
     "assets/reference/official-map/current-island-player-playables-source-manifest.json": "96ff46314e9abbfcc0a101f1de9f6392fca4bc11f03d2054ee3871506a07e5ab"
   },
   "scope": "Read-only source preflight of the current complete player hierarchy. Mono and managed-reference availability is derived from the actual recovered documents and current binding registry. Recovered playable identities are matched exactly against verified installed payloads; availability does not prove formal player construction or runtime integration."

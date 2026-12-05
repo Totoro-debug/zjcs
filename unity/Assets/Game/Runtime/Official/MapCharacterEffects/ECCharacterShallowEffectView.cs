@@ -17,6 +17,7 @@ using UnityEngine;
 
 namespace Zjcs.Official.MapCharacterEffects
 {
+[System.Serializable]
 public class ECCharacterShallowEffectView : ECViewBase, IUpdatable
 {
 	[SerializeField]

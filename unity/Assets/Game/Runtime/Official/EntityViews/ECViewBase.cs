@@ -10,6 +10,7 @@ using UnityEngine;
 
 namespace Zjcs.Official.EntityViews
 {
+[System.Serializable]
 public abstract class ECViewBase : IECView
 {
 	protected ECViewEntityData mEntity;
