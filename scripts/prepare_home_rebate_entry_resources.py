@@ -220,6 +220,14 @@ def check_tested(work):
     return tested
 
 
+def include_parent_metadata(outputs):
+    # The shared installer also creates the two missing parent directories.
+    # Their metadata belongs to this installed closure, outside its leaf roots.
+    for path in ('unity/Assets/Official/Home/Activities.meta',
+                 'unity/Assets/Game/Resources/HomeActivities.meta'):
+        outputs[path] = identity(ROOT / path)['sha256']
+
+
 def install(work):
     check_tested(work)
     folder = work / FOLDER; proof = json.loads((folder / 'source-manifest.json').read_bytes())
@@ -233,6 +241,7 @@ def install(work):
                 raise ValueError('The staged native entry resource changed')
             selected[Path(row['path']).relative_to(prefix).as_posix()] = row['staged']['sha256']
         installed.update(install_staged_assets(work, folder / 'staged' / prefix, selected, ROOT / prefix, 'home-rebate-entries'))
+    include_parent_metadata(installed)
     (folder / 'installed-outputs.json').write_text(json.dumps(installed, indent=2) + '\n', 'utf8', newline='\n')
     print('ORIGINAL_REBATE_ENTRIES_INSTALLED:', len(installed), 'outputs', flush=True)
 
@@ -241,6 +250,7 @@ def record(work):
     tested = check_tested(work)
     folder = work / FOLDER; proof = json.loads((folder / 'source-manifest.json').read_bytes())
     outputs = json.loads((folder / 'installed-outputs.json').read_bytes())
+    include_parent_metadata(outputs)
     for path, digest in outputs.items():
         if identity(ROOT / path)['sha256'] != digest:
             raise ValueError('The installed original entry resource changed: ' + path)
@@ -268,6 +278,7 @@ def record(work):
             'home-rebate-entry-state', 'home-airship-rebate-introduction', 'home-airship-rebate-takeflow')],
         scope='Original activity list, wrapper and rebate entry widgets installed and verified in the full independent Unity source project. Real personal unlock records, cash/pending state, native title/countdown visibility, red-dot priority/global visibility, original two-tier pools, actual intro/take/confirmation/award opening and return, and subscription disposal. Formal home menu/billboard wiring and Windows Player remain pending.')
     RECEIPT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', 'utf8', newline='\n')
+    (folder / 'installed-outputs.json').write_text(json.dumps(outputs, indent=2) + '\n', 'utf8', newline='\n')
     print('ORIGINAL_REBATE_ENTRIES_RECORDED', flush=True)
 
 
