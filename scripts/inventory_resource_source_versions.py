@@ -20,7 +20,9 @@ VERSION = re.compile(r'^\d+_\d+$')
 SHA = re.compile(r'^[a-f0-9]{64}$')
 SKIP = {'inputs','input','source_inputs','native_inputs','converted_inputs','source_proofs',
         'historical','history','original','originals','previous_receipt','previous','preserved',
-        'validation','schemas','historical_compatible_schemas','prior_outputs','previous_outputs','pending','template','templates','references','source'}
+        'validation','schemas','historical_compatible_schemas','prior_outputs','previous_outputs',
+        'retained_previous_outputs','retired_previous_outputs','reused_previous_outputs','previous_output_references',
+        'pending','template','templates','references','source'}
 EXTENSIONS = {'.asset','.prefab','.png','.jpg','.jpeg','.webp','.tga','.psd','.fbx','.mesh',
     '.mat','.controller','.overridecontroller','.anim','.playable','.spriteatlas','.shader',
     '.shadervariants','.compute','.bytes','.bin','.json','.txt','.xml','.wav','.ogg','.mp3',
