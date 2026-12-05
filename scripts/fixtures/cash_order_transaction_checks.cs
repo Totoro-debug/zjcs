@@ -47,10 +47,14 @@ public static class CashOrderTransactionChecks
         var negative=quote(new OfflineCommerceState());negative.CashRechargeValue=-1;
         require(!negative.IsValid(),"negative cash prices are invalid");
         var rebate=new OfflineCommerceState();
+        require(!OfflineCommerceTransaction.HasPendingCashRebate(rebate,voucher,new Dictionary<int,long>{{voucher,0}}),"zero cumulative entitlement does not create a native take entry");
+        require(OfflineCommerceTransaction.HasPendingCashRebate(rebate,voucher,new Dictionary<int,long>{{voucher,120}})
+            &&rebate.Inventory.Count==0&&rebate.RebateClaimedVoucherValue==0,"pending-entry query reads the actual difference without claiming or persisting");
         var claim=OfflineCommerceTransaction.ClaimCashRebate(rebate,voucher,120,_=>true);
         require(claim.Code==CommerceTransactionCode.Applied&&rebate.Inventory.Single(row=>row.ItemId==voucher).Count==120&&rebate.RebateClaimedVoucherValue==120,"first rebate claim grants the cumulative entitlement atomically");
         var noDifference=OfflineCommerceTransaction.ClaimCashRebate(rebate,voucher,120,_=>throw new Exception("duplicate rebate persisted"));
         require(noDifference.Code==CommerceTransactionCode.SoldOut&&rebate.Inventory.Single(row=>row.ItemId==voucher).Count==120,"repeated rebate confirmation is idempotent");
+        require(!OfflineCommerceTransaction.HasPendingCashRebate(rebate,voucher,new Dictionary<int,long>{{voucher,120}}),"a completed entitlement removes the native take entry");
         var later=OfflineCommerceTransaction.ClaimCashRebate(rebate,voucher,175,_=>true);
         require(later.Code==CommerceTransactionCode.Applied&&rebate.Inventory.Single(row=>row.ItemId==voucher).Count==175,"new cash entitlement grants only the later difference");
         var failedClaim=OfflineCommerceTransaction.ClaimCashRebate(rebate,voucher,200,_=>false);
@@ -70,6 +74,9 @@ public static class CashOrderTransactionChecks
         require(!OfflineCommerceState.IsValid(new OfflineCommerceState{RebateClaimedItems=new List<CommerceAmount>{new CommerceAmount{ItemId=36000,Count=-1}}}),"negative extra-item claim history is invalid");
         require(!OfflineCommerceState.IsValid(new OfflineCommerceState{RebateClaimedItems=new List<CommerceAmount>{new CommerceAmount{ItemId=36000,Count=1},new CommerceAmount{ItemId=36000,Count=1}}}),"duplicate extra-item claim identities are invalid");
         var awards=new Dictionary<int,long>{{voucher,1200},{36000,1},{36100,1}};
+        var legacyVoucherClaim=new OfflineCommerceState{RebateClaimedVoucherValue=1200,RebateClaimedItems=null};
+        require(OfflineCommerceTransaction.HasPendingCashRebate(legacyVoucherClaim,voucher,awards)
+            &&legacyVoucherClaim.RebateClaimedItems==null,"unclaimed legacy costumes keep the take entry even with no voucher difference and do not rewrite history");
         var extra=new OfflineCommerceState();
         var extraFailed=OfflineCommerceTransaction.ClaimCashRebate(extra,voucher,awards,candidate=>{
             require(candidate.RebateClaimedItems.Count==2&&candidate.Inventory.Count==3,"voucher and both appearance claim records share one save candidate");return false;});
@@ -77,6 +84,7 @@ public static class CashOrderTransactionChecks
         var extraSuccess=OfflineCommerceTransaction.ClaimCashRebate(extra,voucher,awards,_=>true);
         require(extraSuccess.Code==CommerceTransactionCode.Applied&&extraSuccess.Rewards.Count==3&&extra.RebateClaimedItems.Count==2
             &&extra.Inventory.Single(row=>row.ItemId==36000).Count==1&&extra.Inventory.Single(row=>row.ItemId==36100).Count==1,"both native appearance items are delivered exactly once");
+        require(!OfflineCommerceTransaction.HasPendingCashRebate(extra,voucher,awards),"fully claimed vouchers and both costumes have no pending native entry");
         require(OfflineCommerceTransaction.ClaimCashRebate(extra,voucher,awards,_=>throw new Exception("duplicate extra awards persisted")).Code==CommerceTransactionCode.SoldOut,"repeated native cumulative award cannot reissue appearances");
         awards[voucher]=1250;
         var extraLater=OfflineCommerceTransaction.ClaimCashRebate(extra,voucher,awards,_=>true);

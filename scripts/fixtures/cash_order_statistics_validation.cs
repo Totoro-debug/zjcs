@@ -77,7 +77,7 @@ public static class CashOrderStatisticsValidation
     }
     static void Check()
     {
-        Require(CashOrderTransactionChecks.Run()=="CASH_ORDER_TRANSACTIONS_PASSED: 52","Common cash transaction checks pass in actual Unity");
+        Require(CashOrderTransactionChecks.Run()=="CASH_ORDER_TRANSACTIONS_PASSED: 57","Common cash transaction checks pass in actual Unity");
         CheckRules();
         string saves=Path.Combine(Environment.GetEnvironmentVariable("ZJCS_VALIDATION_DIR"),"saves");
         var creation=Zjcs.Offline.CharacterCreation.CharacterCreationOfflineService.OpenDefault(saves);

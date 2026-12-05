@@ -347,14 +347,42 @@ namespace Zjcs.Offline.Commerce
         public static CommerceTransactionResult ClaimCashRebate(OfflineCommerceState state,
             int voucherItemId, IReadOnlyDictionary<int,long> cumulativeAwards, Func<OfflineCommerceState, bool> persist)
         {
+            if (persist == null) return Result(CommerceTransactionCode.InvalidRequest, "返利领取请求无效。");
+            var error = CashRebateDifference(state, voucherItemId, cumulativeAwards, out long cumulativeVoucherValue, out var differences);
+            if (error != null) return error;
+            OfflineCommerceState candidate = state.Clone();
+            foreach (var award in cumulativeAwards)
+                if (award.Key != voucherItemId && award.Value > 0)
+                    SetAmount(candidate.RebateClaimedItems, award.Key, award.Value);
+            if (!AddRewards(candidate, differences))
+                return Result(CommerceTransactionCode.InvalidRewards, "返利奖励超出有效范围。");
+            candidate.RebateClaimedVoucherValue = cumulativeVoucherValue;
+            bool saved;
+            try { saved = OfflineCommerceState.IsValid(candidate) && persist(candidate); }
+            catch { saved = false; }
+            if (!saved) return Result(CommerceTransactionCode.PersistenceFailed, "返利领取未保存，奖励已回滚。");
+            CopyState(candidate, state);
+            return Result(CommerceTransactionCode.Applied, "返利差额已领取并保存。", differences);
+        }
+
+        // The native entry asks whether any entitlement remains, including an
+        // old save's unclaimed costumes when its voucher balance is fully taken.
+        public static bool HasPendingCashRebate(OfflineCommerceState state, int voucherItemId,
+            IReadOnlyDictionary<int,long> cumulativeAwards)
+            => CashRebateDifference(state, voucherItemId, cumulativeAwards, out _, out _) == null;
+
+        private static CommerceTransactionResult CashRebateDifference(OfflineCommerceState state,
+            int voucherItemId, IReadOnlyDictionary<int,long> cumulativeAwards,
+            out long cumulativeVoucherValue, out Dictionary<int,long> differences)
+        {
+            cumulativeVoucherValue = 0; differences = null;
             if (!OfflineCommerceState.IsValid(state) || voucherItemId <= 0
-                || cumulativeAwards == null || !cumulativeAwards.TryGetValue(voucherItemId, out long cumulativeVoucherValue)
-                || cumulativeVoucherValue < 0 || persist == null)
+                || cumulativeAwards == null || !cumulativeAwards.TryGetValue(voucherItemId, out cumulativeVoucherValue)
+                || cumulativeVoucherValue < 0)
                 return Result(CommerceTransactionCode.InvalidRequest, "返利领取请求无效。");
             if (cumulativeVoucherValue < state.RebateClaimedVoucherValue)
                 return Result(CommerceTransactionCode.StaleQuote, "返利累计值已回退，请重新读取。");
-            OfflineCommerceState candidate = state.Clone();
-            var differences = new Dictionary<int,long>();
+            differences = new Dictionary<int,long>();
             foreach (var award in cumulativeAwards)
             {
                 if (award.Key <= 0 || award.Value < 0)
@@ -365,20 +393,10 @@ namespace Zjcs.Offline.Commerce
                     return Result(CommerceTransactionCode.StaleQuote, "返利累计值已回退，请重新读取。");
                 long difference = award.Value - claimed;
                 if (difference > 0) differences.Add(award.Key, difference);
-                if (award.Key != voucherItemId && award.Value > 0)
-                    SetAmount(candidate.RebateClaimedItems, award.Key, award.Value);
             }
             if (differences.Count == 0)
                 return Result(CommerceTransactionCode.SoldOut, "当前没有新的返利可领取。");
-            if (!AddRewards(candidate, differences))
-                return Result(CommerceTransactionCode.InvalidRewards, "返利奖励超出有效范围。");
-            candidate.RebateClaimedVoucherValue = cumulativeVoucherValue;
-            bool saved;
-            try { saved = OfflineCommerceState.IsValid(candidate) && persist(candidate); }
-            catch { saved = false; }
-            if (!saved) return Result(CommerceTransactionCode.PersistenceFailed, "返利领取未保存，奖励已回滚。");
-            CopyState(candidate, state);
-            return Result(CommerceTransactionCode.Applied, "返利差额已领取并保存。", differences);
+            return null;
         }
 
         // The durable profile owner calls this inside its inventory transaction.

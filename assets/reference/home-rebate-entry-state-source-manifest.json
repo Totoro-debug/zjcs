@@ -1,0 +1,145 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "tables": {
+    "function_limit": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "-5263075563552482356",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "sha256": "773d7455945ad850a6ff1b9f567316c63dd04b525e5a1cc8bfc533dd23fb46e0",
+      "constructor": "TbFunctionLimitInfo"
+    },
+    "conditions": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "2135504609496173008",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "sha256": "33153380ba779b1a207c3e140df5e51fb8ebc4f5959076997d2a060ebe5598c9",
+      "constructor": "TbConditionInfo"
+    },
+    "activity_entry": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "8639733676864949146",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "sha256": "4fc23adba3b915fad0989adca39e22c4be34b95ff7fcd3e888ccaa7fe9e299b0",
+      "constructor": "TbActivityEntryInfo"
+    },
+    "activity_recommend": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "2156688189281158709",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "sha256": "68039a2a9f4b3cd46871ffcfca7d4fd7eff337cff58d822b6b8172cfafd26d3d",
+      "constructor": "TbActivityRecommendInfo"
+    },
+    "activity_airship_banner": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "4091730377821365720",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "sha256": "a577cd19713ea1129405bf11183e51bcb12f9965d5fa216ebd8c63d29bf80b1e",
+      "constructor": "TbActivityAirshipBannerInfo"
+    }
+  },
+  "original_code": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/ActivityEntryTopUpRebateHandler.cs": "47e898cf345b732a7a8920468d38bfb7408b85362cc2af53eb38383974f3b5f8",
+    ".tools/source-packages/current/official-code/client-source/ActivityEntryTopUpRebateClicker.cs": "8aabcdddcbcfffc52b1b7f3fe2d2a9d9b98f3e5fe49ca948d548ff53457d5610",
+    ".tools/source-packages/current/official-code/client-source/ActivityEntryTopUpRebateItem.cs": "51279f290952d1a6f759a8937e0c56c550543ccccb22e8aeae046fc7f9f94fe5",
+    ".tools/source-packages/current/official-code/client-source/ActivityEntryPayRebateHandler.cs": "a0038b03071b57b03067b06f1d90639403d91f872d243260bf1cdc4eb62f214a",
+    ".tools/source-packages/current/official-code/client-source/ActivityEntryPayRebateClicker.cs": "905b4c89397f693d9e050288a434b862adcd59e958ece215c36367d024482f67",
+    ".tools/source-packages/current/official-code/client-source/ActivityEntryPayRebateRedDotAgent.cs": "a091f100f1ee006a88b77944695c4297050aaca25755e37fb5a6a6b6811395fd",
+    ".tools/source-packages/current/official-code/common-source/Common/ReleaseTypeCondition.cs": "1de588d2bacd8ff7f5a7de8b72739b256aeb4518f071cd2e9fa68987eb9a533c",
+    ".tools/source-packages/current/official-code/common-source/Common/ReleaseType.cs": "e6a00be3e964a56290dee143e3090bd31f4f7cafcb78e057aa9071c1eb70a51f",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d"
+  },
+  "adaptations": [
+    "Keep the original personal condition IDs, entry order/category, native paths and banner membership.",
+    "The confirmed permanent local introduction replaces its former regional/AdvanceTest distribution filter and region deadlines. Preserve the complete original gate in the payload; leave the shared global condition catalog unchanged.",
+    "Take availability and its original always-on red dot follow actual unclaimed voucher or appearance differences; both entries have no server end date."
+  ],
+  "configuration": [
+    {
+      "path": "unity/Assets/Game/Resources/HomeAirship/Rebate/rebate-entry-config.json",
+      "sha256": "78b327e43be5d45d5e383200aaa60a93ae3f4ad1ca0a7c28acaa117d0f9856d4"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/HomeAirship/Rebate/rebate-entry-config.json.meta",
+      "sha256": "6cd3f0dab9a0e0add8ebb6d750754578ea77ccfccf6e489cd18f72738b070647"
+    }
+  ],
+  "module_sources": {
+    "unity/Assets/Game/Runtime/Official/PayRebateUI/PayRebateConfirmTakeDialog.cs": "029a395ac6e9895dde8dc8c613a4a60d7ddaacdcd334481e09062dcafd190858",
+    "unity/Assets/Game/Runtime/Official/PayRebateUI/PayRebateConfirmTakeDialog.cs.meta": "0d705cb0967660efbd3374e46355370b06d6a408791a14a052768ad46f14a5a2",
+    "unity/Assets/Game/Runtime/Official/PayRebateUI/TopUpRebateFormulaDialog.cs": "c1384a8c24771b5d11352627c8a72f658c8acb1aca4fbff5f2ab5827036f0a01",
+    "unity/Assets/Game/Runtime/Official/PayRebateUI/TopUpRebateFormulaDialog.cs.meta": "7bfd1a6ccd782745c86894bd860b22a82c88fad2416b9d25423a833357191b38",
+    "unity/Assets/Game/Runtime/Official/PayRebateUI/Zjcs.Official.PayRebateUI.asmdef": "02c3333d69cf89d3bba53de611d3b684b76b2dacb395b8d59b5a0108a9f39f74",
+    "unity/Assets/Game/Runtime/Official/PayRebateUI/Zjcs.Official.PayRebateUI.asmdef.meta": "ec1a51adf62b39223594f95cc3fd044a456d6bad97e16d3d6c6e2e271d3b2a1a",
+    "unity/Assets/Game/Runtime/Offline/Commerce/OfflineCashRebateRules.cs": "0a1eb514bc20016ebb0c68983c541e6f5d1fe872f98dd6cf3c8df6d16c3e88ce",
+    "unity/Assets/Game/Runtime/Offline/Commerce/Zjcs.Offline.Commerce.asmdef": "c54012e5685e79b4b8af239419aeb714e8007190f5a2e8513a0f5ff60a9394e5",
+    "unity/Assets/Game/Runtime/Presentation/Commerce/CommerceFeatureRuntime.cs": "908e26cd4d74a03a84fbe8ae5fae8dfaf245ebb28c453a30601a527577a71bcd",
+    "unity/Assets/Game/Runtime/Presentation/Commerce/CommercePayRebateConfirmationServices.cs": "713c77bdefb422c9f03865f1a63bc36d00d1dc6a8c125a0057648d6824db5f4b",
+    "unity/Assets/Game/Runtime/Presentation/Commerce/CommercePayRebateTakeServices.cs": "1e639f82e936474b7824f5c4772269f374cc1e82e4fcc7bf91fbdbad472458dc",
+    "unity/Assets/Game/Runtime/Presentation/Commerce/CommercePayRebatePageServices.cs": "50903eb6d4448d6e413ea0538819b8273689b260fea913bd198659d371b5da21",
+    "unity/Assets/Game/Runtime/Presentation/Commerce/CommercePayRebatePageServices.cs.meta": "cfd8af66e7c81781a48c8b5d6ff839a3c0346e95bcf8b69bbf9479d177671f01",
+    "unity/Assets/Game/Runtime/Presentation/Commerce/CommercePayRebateIntroductionServices.cs": "3d1b61e7916623b98a4f9d00ebeba2295d623adf518c876b5a97d74090a5d577",
+    "unity/Assets/Game/Runtime/Presentation/Commerce/CommercePayRebateIntroductionServices.cs.meta": "9fa8e2802c96c105a2debeb28071c97f765925966b97e01d3566257168b88a8c",
+    "unity/Assets/Game/Runtime/Presentation/Commerce/CommercePayRebateConfirmationServices.cs.meta": "9371e3b82868a3feff5350459100e5815f97e9683e4047e24b7aa9434555484b",
+    "unity/Assets/Game/Runtime/Presentation/Commerce/CommercePayRebateTakeServices.cs.meta": "a946654b59bd2ba0df76933c6cfc216041de6cbdd003515864a430c0c2f4eee5",
+    "unity/Assets/Game/Runtime/Presentation/Commerce/Zjcs.Presentation.Commerce.asmdef": "2b56475679ebc8109daad71c6a8496ad9edfed873a9502ced38d535a815546ab",
+    "scripts/fixtures/rebate_entrystate_native_validation.cs": "1fb11872bf0b547f54a5d80585e23750a07eb5d31658e9d0f602d9f4947b1d7a",
+    "scripts/prepare_rebate_confirmation_native_validation.py": "41722710173c8dfdb2ae04b6dfbd901e26dade00e138b09ff1c3de47c5e43a3f",
+    "scripts/fixtures/home_currency_windows_native_validation.cs": "e66668ade72804918b589ab0631cefc6575713d943a3eef2ff32e8b629d5880e",
+    "unity/Assets/Game/Runtime/Offline/HomeRebateEntries.meta": "512190a8fea76502fb87be3d3cc68517c27ba18f183099dd7c41fcb2d2648d95",
+    "unity/Assets/Game/Runtime/Offline/HomeRebateEntries/OfflineHomeRebateEntryConfiguration.cs": "72aec8b15d08e3a95172910d0a08aecef30649d92cd6a2e5e0cbe78ea635ebd7",
+    "unity/Assets/Game/Runtime/Offline/HomeRebateEntries/OfflineHomeRebateEntryConfiguration.cs.meta": "80fe263eb9712b8c02b266f3cd33783ea12bf5fe2768c26266ec632733012142",
+    "unity/Assets/Game/Runtime/Offline/HomeRebateEntries/OfflineHomeRebateEntryState.cs": "16f6e1f414afb0ce003754da017daa9fcca9695c0640cf54acb275b3689a92cb",
+    "unity/Assets/Game/Runtime/Offline/HomeRebateEntries/OfflineHomeRebateEntryState.cs.meta": "a92c08487caea951a52ae0ecd4966c91570620d23a9cc09fa291956c1bb450e3",
+    "unity/Assets/Game/Runtime/Offline/HomeRebateEntries/Zjcs.Offline.HomeRebateEntries.asmdef": "d20e54391886eab60e7513538a9be4bd59fd1b004d3d5198e975855b9c6fda36",
+    "unity/Assets/Game/Runtime/Offline/HomeRebateEntries/Zjcs.Offline.HomeRebateEntries.asmdef.meta": "3ddfc5a67f435bbd7795fcd1b33a3b03d6e13dee31b87587915bd33c0ae77f67",
+    "unity/Assets/Game/Runtime/Offline/Commerce/OfflineCommerceTransaction.cs": "e2cedde8f768e92b421e763f3ac79b9fc151e09bd79da641724385ab4adaa69c",
+    "unity/Assets/Game/Runtime/Presentation/Commerce/CommerceCashRebateAvailability.cs": "4eb8e25d3a3ba81007753dcc745e1a1bb520cb5cdb874b16eb18e461d00e18a2",
+    "unity/Assets/Game/Runtime/Presentation/Commerce/CommerceCashRebateAvailability.cs.meta": "0a5308895ffdd9db5c4950eb4c9dcf4f926dd44ab5ba3b428d48315dbe7ab096",
+    "unity/Assets/Game/Resources/HomeAirship/Rebate/rebate-entry-config.json": "78b327e43be5d45d5e383200aaa60a93ae3f4ad1ca0a7c28acaa117d0f9856d4",
+    "unity/Assets/Game/Resources/HomeAirship/Rebate/rebate-entry-config.json.meta": "6cd3f0dab9a0e0add8ebb6d750754578ea77ccfccf6e489cd18f72738b070647",
+    "unity/Assets/Official/Home/home-rules-current.json": "75263bf1eaa4a98deb923ce306c757b842be24df806cd9b4099e727bb285ca0c",
+    "unity/Assets/Official/Home/home-rules-current.json.meta": "c3271345d0156aecf93edbf9a525f2653ad4e3e5ff4a3954729f0d767f21dfd9",
+    "scripts/prepare_home_rebate_entry_state.py": "cdd5a6020d9e254ad7e2efe59bfee72996366e6cdbf718eb64542d424c6f894f",
+    "scripts/prepare_rebate_entrystate_native_validation.py": "da769e81082559dcbb238ff393921b202432ef222f6403850eb4cc26fc639938"
+  },
+  "scope": "Original rebate entry configuration and shared live personal/pending state verified against actual isolated profiles and cash transactions. Native entry/panel assets, production menu/billboard wiring and Windows Player remain pending."
+}

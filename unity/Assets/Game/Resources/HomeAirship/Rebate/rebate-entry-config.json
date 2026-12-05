@@ -1,0 +1,124 @@
+{
+  "manifest": "911_156995",
+  "Entries": [
+    {
+      "ActivityType": 7,
+      "Id": 0,
+      "Order": 1,
+      "ActivityCategoryType": 0,
+      "EntryPrefabPath": "UI/ActivityEntry/EntryItem/ActivityEntryTopUpRebateItem",
+      "IsShow": true,
+      "FunctionType": 74,
+      "PersonalConditionIds": [
+        111,
+        3010
+      ],
+      "OriginalFunctionLimit": {
+        "Type": 74,
+        "Key0": 0,
+        "Key1": 0,
+        "Condition": {
+          "Jumpable": null,
+          "Ids": [
+            111,
+            3010,
+            20114
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      "EnvironmentConditionIds": [
+        20114
+      ],
+      "HasBanner": true
+    },
+    {
+      "ActivityType": 17,
+      "Id": 0,
+      "Order": 2,
+      "ActivityCategoryType": 0,
+      "EntryPrefabPath": "UI/ActivityEntry/EntryItem/ActivityEntryPayRebateItem",
+      "IsShow": true,
+      "FunctionType": 103,
+      "PersonalConditionIds": [
+        111,
+        3010
+      ],
+      "OriginalFunctionLimit": {
+        "Type": 103,
+        "Key0": 0,
+        "Key1": 0,
+        "Condition": {
+          "Jumpable": null,
+          "Ids": [
+            111,
+            3010
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      "EnvironmentConditionIds": [],
+      "HasBanner": false
+    }
+  ],
+  "Conditions": [
+    {
+      "ClassId": 111,
+      "Condition": {
+        "Jumpable": null,
+        "MapClassId": 11,
+        "_type": "MapUnlockCondition"
+      }
+    },
+    {
+      "ClassId": 3010,
+      "Condition": {
+        "Jumpable": null,
+        "Level": 10,
+        "Op": ">=",
+        "_type": "LevelCondition"
+      }
+    },
+    {
+      "ClassId": 20114,
+      "Condition": {
+        "Jumpable": null,
+        "Ids": [
+          20091,
+          20071
+        ],
+        "_type": "CompositeAndCondition"
+      }
+    },
+    {
+      "ClassId": 20091,
+      "Condition": {
+        "Jumpable": null,
+        "RegionCodes": [
+          0
+        ],
+        "Not": false,
+        "_type": "RegionCodeCondition"
+      }
+    },
+    {
+      "ClassId": 20071,
+      "Condition": {
+        "Jumpable": null,
+        "ReleaseTypes": [
+          1
+        ],
+        "Not": false,
+        "_type": "ReleaseTypeCondition"
+      }
+    }
+  ],
+  "Recommendations": [
+    {
+      "ActivityEntryType": 7,
+      "Id": 0,
+      "Order": 1,
+      "ShowInMap": true
+    }
+  ]
+}
