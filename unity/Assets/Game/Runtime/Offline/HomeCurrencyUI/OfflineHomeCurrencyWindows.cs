@@ -40,6 +40,7 @@ namespace Zjcs.Offline.HomeCurrencyUI
             public Coroutine Preparation;
             public Action<GameObject> InitializeAfterActivation;
             public FontAssetFontService Fonts;
+            public Func<string, string> Localize;
             public Canvas StackingOwner;
             public bool Closing;
         }
@@ -146,7 +147,7 @@ namespace Zjcs.Offline.HomeCurrencyUI
                 if (localize != null)
                     foreach (var text in root.GetComponentsInChildren<WorldMultiLanguageText>(true)) text.Localizer = localize;
                 bindBeforeActivation?.Invoke(root);
-            }, initialize ?? throw new ArgumentNullException(nameof(initialize)), true, stackingOwner);
+            }, initialize ?? throw new ArgumentNullException(nameof(initialize)), true, stackingOwner, localize: localize);
 
         public GameObject PopupWithoutMask(GameObject prefab, Func<string, string> localize,
             Action<GameObject> bindBeforeActivation, Action<GameObject> initialize, Canvas stackingOwner = null)
@@ -158,7 +159,7 @@ namespace Zjcs.Offline.HomeCurrencyUI
                 if (localize != null)
                     foreach (var text in root.GetComponentsInChildren<WorldMultiLanguageText>(true)) text.Localizer = localize;
                 bindBeforeActivation?.Invoke(root);
-            }, initialize ?? throw new ArgumentNullException(nameof(initialize)), true, stackingOwner, withoutMask: true);
+            }, initialize ?? throw new ArgumentNullException(nameof(initialize)), true, stackingOwner, withoutMask: true, localize: localize);
         }
 
         // Native loop lists borrow inactive content and inject its task/profile
@@ -175,6 +176,7 @@ namespace Zjcs.Offline.HomeCurrencyUI
             if (!parent || (parent != windowRoot.transform && !parent.IsChildOf(windowRoot.transform)))
                 throw new ArgumentException("Original content must remain under its owning popup.", nameof(parent));
             var root = InstantiateBound(prefab, parent, keepWorld, window.Fonts);
+            foreach (var text in root.GetComponentsInChildren<WorldMultiLanguageText>(true)) text.Localizer = window.Localize;
             try { bindBeforeActivation(root); return root; }
             catch { Object.Destroy(root); throw; }
         }
@@ -221,10 +223,10 @@ namespace Zjcs.Offline.HomeCurrencyUI
             foreach (var pay in root.GetComponentsInChildren<PayMoneyChangeDialog>(true)) pay.Services = services;
         }
 
-        private GameObject Create(GameObject prefab, Action<GameObject> initialize, Action<GameObject> afterActivation = null, bool isolatedFonts = false, Canvas stackingOwner = null, bool withoutMask = false)
+        private GameObject Create(GameObject prefab, Action<GameObject> initialize, Action<GameObject> afterActivation = null, bool isolatedFonts = false, Canvas stackingOwner = null, bool withoutMask = false, Func<string, string> localize = null)
         {
             if (disposed) throw new ObjectDisposedException(nameof(OfflineHomeCurrencyWindows));
-            var window = new Window { InitializeAfterActivation = afterActivation, StackingOwner = stackingOwner };
+            var window = new Window { InitializeAfterActivation = afterActivation, StackingOwner = stackingOwner, Localize = localize ?? assets.Text };
             windows.Add(window);
             try
             {

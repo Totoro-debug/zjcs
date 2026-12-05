@@ -1,0 +1,174 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "original_code": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/PayInfoTableDialog.cs": "bd8aecd0e5f03ed2f8643c099c912193e68be1330c8e46d0b0e4e24363e4969c",
+    ".tools/source-packages/current/official-code/client-source/PayInfoTableRowItem.cs": "193b2f6d7ee2d446c221779a09b6ced350d56f98bf21a750025ba115b553c2fe",
+    ".tools/source-packages/current/official-code/client-source/PayInfoTableUtils.cs": "017ad98397821149ca4dfe6880635d7d0df469a5c15a5a9229fe48580bbda32f",
+    ".tools/source-packages/current/official-code/client-source/MainlandPayHandle.cs": "7e4ddb3b77fa3407235af0464ede1126de237440135ee3858d0d5dffa8456692",
+    ".tools/source-packages/current/official-code/client-source/TipInfo.cs": "96ea936a1d6b259a60942b726935f2103e94e6ded1e895c12c396f1c50e443a3",
+    ".tools/source-packages/current/official-code/client-source/RuleTipNumer.cs": "40e4fac30b0614af11f50ad7872a4a1e1097ae59a7ea6793fe741837fd9bcb06",
+    ".tools/source-packages/current/official-code/common-source/Common/MoneyCostInfoParser.cs": "ae6a5ee6427b0594ba40767dc4f8d3318350cb948a22685ad1a40cb5fc65c270",
+    ".tools/source-packages/current/official-code/common-source/Common/RuleTipInfoParser.cs": "87dd718acfa774b8435246a598d206ab4c6e6de75d5787a21ea1fe1ed6fb9a80",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d"
+  },
+  "original_prefabs": [
+    {
+      "name": "PayInfoTableDialog",
+      "originalRoot": "cab-660db6d3bfe5d7a3228d52a107896927:2531341979382586449",
+      "originalSource": {
+        "bundle": "defaultpackage_assets_prefabs_ui_pay.bundle",
+        "bundle_hash": "305dbabc9c626c19f776f56c6475dc19",
+        "path_id": "2531341979382586449",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/305dbabc9c626c19f776f56c6475dc19.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 139564,
+        "bundle_sha256": "190090522086215e985a055e09017c97460497a39022fbdfe0e685e7a15b8054"
+      },
+      "nativeSource": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/Pay/PayInfoTableDialog.prefab",
+      "native_sha256": "9674e67edbd5d8caf20cd92cc84d72fd3a7456a38f5e1c1dceaf89048f7ad912",
+      "mapped_objects": 220,
+      "recovered_components": 91,
+      "unresolved": 0,
+      "pendingBindings": {},
+      "nativeMeta_sha256": "bb57bc8b51485e5a0693617d641128612cb10f1d9376e5bba39cdc7774a9d273",
+      "output_sha256": "9166058c0d6fbd4e3c3d5915ee1b29841b679e284c23c3319c4d7190354a1573"
+    },
+    {
+      "name": "PayInfoTableRowItem",
+      "originalRoot": "cab-660db6d3bfe5d7a3228d52a107896927:5418775180911967141",
+      "originalSource": {
+        "bundle": "defaultpackage_assets_prefabs_ui_pay.bundle",
+        "bundle_hash": "305dbabc9c626c19f776f56c6475dc19",
+        "path_id": "5418775180911967141",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/305dbabc9c626c19f776f56c6475dc19.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 139564,
+        "bundle_sha256": "190090522086215e985a055e09017c97460497a39022fbdfe0e685e7a15b8054"
+      },
+      "nativeSource": ".tools/source-packages/current/native-conversion/native-export/ExportedProject/Assets/Prefabs/UI/Pay/PayInfoTableRowItem.prefab",
+      "native_sha256": "3324497d8de7c9a3fbc5760a9ccc5f17f425f16ee52a9f5d4e056f00016d3905",
+      "mapped_objects": 19,
+      "recovered_components": 8,
+      "unresolved": 0,
+      "pendingBindings": {},
+      "nativeMeta_sha256": "fcb298686105a27ea145756bd13a879ae51c1849d573d197829e5193d0cec1ca",
+      "output_sha256": "5197a2736c969070197fce839f7966b33b6c26681e1ca94fbaef23a98944e19d"
+    }
+  ],
+  "configuration_inputs": {
+    "money_cost": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "5307120996320529575",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "sha256": "622b1032c149394484635d0ddd6b43d2da3ae8f2c76bc5653db61557b7df9036",
+      "constructor": "TbMoneyCostInfo",
+      "constructor_code": {
+        ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+        ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+        ".tools/source-packages/current/official-code/common-source/Common/TbMoneyCostInfo.cs": "4e420c18b30faa8b3d8fb9e8fd5b52c4e35c14b3058a27efb013647772ca9784",
+        ".tools/source-packages/current/official-code/common-source/Common/MoneyCostInfo.cs": "4c64cf870b4b35c9101a6be0690c43017b6ff94e943fe197b7c9c56d472eca4f",
+        ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d"
+      }
+    },
+    "rule_tip": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "-6894107096465166770",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "sha256": "d7ce629b0eb5089da483de566d9b6b85cd45ef277676cec1409723e5fa5944d8",
+      "constructor": "TbRuleTipInfo",
+      "constructor_code": {
+        ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+        ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+        ".tools/source-packages/current/official-code/common-source/Common/TbRuleTipInfo.cs": "18b28758aff08a9427ac821801834c2046c0fff8ff8dcff893a905d2f3cd5c00",
+        ".tools/source-packages/current/official-code/common-source/Common/RuleTipInfo.cs": "a0169f98480cb7472962f6d8976c277385ab083182567d58247692469177434c",
+        ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d"
+      }
+    }
+  },
+  "language": {
+    "wwisebnk_assets_launch_config_binary_language_zh_cn_text_g_bytes.rawfile": {
+      "origin": "apk_zip",
+      "apk_entry": "assets/yoo/WwiseBnk/495eff606d09ccff377d3b54ba4c1bc4.rawfile",
+      "manifest": "911_156995",
+      "apk_manifest": "895_156822",
+      "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+      "raw_size": 5556,
+      "raw_sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365",
+      "sha256": "05d44c577bc0b5f8614bba477d9fde839fab4084e45a3d2bcc1651aa83b74365"
+    },
+    "wwisebnk_assets_config_binary_language_zh_cn_text_g_bytes.rawfile": {
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/WwiseBnk/70b7320eb60b7ed662804cf712d4ea53.rawfile",
+      "manifest": "911_156995",
+      "size": 5862572,
+      "sha256": "2c702b912d9a7c18125af79c25a3aa9d28ffe120c1c12a44da80acf570f22e2f"
+    }
+  },
+  "installed_outputs": {
+    "unity/Assets/Official/Dungeons/Window/Animation/UI/UIDialog_Show_0.anim": "019f0e2950cbcde2110facf6b683b264c7dffb3ff7cd8af1a025f88e426985d4",
+    "unity/Assets/Official/Dungeons/Window/Animation/UI/UIDialog_Show_0.anim.meta": "5f008451eba4abaf3ed5327693dfbbb749ce466b97c3b69f50f59509805d0ffe",
+    "unity/Assets/Official/Dungeons/Window/Animation/UI/UIDialog_Hide_0.anim": "32da5cc4c6bc58d5e64f1ac091f5a4e5087bc3cbf92cd13d21f7b97b5ab73ac0",
+    "unity/Assets/Official/Dungeons/Window/Animation/UI/UIDialog_Hide_0.anim.meta": "a433ffc8a2faa7eb6de7389951ef6fdd2bfcaa1186da11d34cdead13140c84ff",
+    "unity/Assets/Official/Home/Airship/Rebate/PayInfoTable/Image/UI/Common/Repeat/ImgLine_MapSmall.asset": "b3525e80ec9f98f17a8cf1f96b5245b63f889084886f3fc6c967e68a105f4fb5",
+    "unity/Assets/Official/Home/Airship/Rebate/PayInfoTable/Image/UI/Common/Repeat/ImgLine_MapSmall.asset.meta": "a7309807bfd77863e33992d62362afb6afa37b80d23a71708b9b76241c5666e5",
+    "unity/Assets/Official/Home/Airship/Rebate/PayInfoTable/Image/UI/Common/Repeat.meta": "52128cc1105215c13ae98c7a0f356342416090e3eb6f833deefc4e0bba24c01e",
+    "unity/Assets/Official/Home/Airship/Rebate/PayInfoTable/Image/UI/Common.meta": "ba3c5caaa922bd5138664b733d5d072132b3bd59bc935f67f14b1f841d62b9fb",
+    "unity/Assets/Official/Home/Airship/Rebate/PayInfoTable/Image/UI.meta": "44976c2056a648ac693ad1c1ea8b213052dd03bef9ce6ea2ca331f7c6a55f338",
+    "unity/Assets/Official/Home/Airship/Rebate/PayInfoTable/Image.meta": "a0143c92850c6d55a4cf70f182e90f3ea0418a63eacb75627371785a5ab0a906",
+    "unity/Assets/Official/Home/Airship/Rebate/PayInfoTable.meta": "406caa40323c0b391b2bbbcda9d07ac1a3d9077285fe92feb878a47f4d043167",
+    "unity/Assets/Official/Home/Airship/Rebate.meta": "5b7dc3e47a4fce8daa53244bc93f7356bef08319c0e31d41e9a0d4243398a4b4",
+    "unity/Assets/Official/Home/Airship/Rebate/PayInfoTable/Converted/150573f41cfa3466.asset": "1d94e736a3fd9e3fead7e2bc5544649faa8f5f4e27624bf9590303644dac61e3",
+    "unity/Assets/Official/Home/Airship/Rebate/PayInfoTable/Converted/150573f41cfa3466.asset.meta": "53f34b442a30f0b7012b760bcfb1eb0253eddee4e6884cc210eb1ee180a3083b",
+    "unity/Assets/Official/Home/Airship/Rebate/PayInfoTable/Converted.meta": "cc5619569b5d79a2186a7d3315f080e915a35e7c05d894fb332e8b5707ac21e8",
+    "unity/Assets/Official/UI/Confirmation/Audio/Main_Cursor_Back.wav": "2ad53c943b98c5d0d6d8d0e83a96667b8f13835a6869f321d6ee8e001b522194",
+    "unity/Assets/Official/UI/Confirmation/Audio/Main_Cursor_Back.wav.meta": "a80926b92bdd7b62add326e568e6ccc2166cb45d41ed8c445840b1a8605b0546",
+    "unity/Assets/Game/Resources/HomeAirship/Rebate/PayInfoTable/PayInfoTableDialog.prefab": "bf21dfd498dd10f26d11a6cba0f413b10da7219bb4ebc3d6b9d853e501feb855",
+    "unity/Assets/Game/Resources/HomeAirship/Rebate/PayInfoTable/PayInfoTableDialog.prefab.meta": "98abd47698ccd1649a7079680dcf22d0dbb0a6f9104e8c35bd7d5d65f0a7dd20",
+    "unity/Assets/Game/Resources/HomeAirship/Rebate/PayInfoTable.meta": "cfba0b8c40cdfddf5e86899d5d55a419c0c89532ab4daf2213cf0a380860bb80",
+    "unity/Assets/Game/Resources/HomeAirship/Rebate.meta": "032febf799bd3f59972a059bf3eee61b6d0da4837838b389e8141447aeb2f7b8",
+    "unity/Assets/Game/Resources/HomeAirship/Rebate/PayInfoTable/PayInfoTableRowItem.prefab": "f87afb0f64fb63a784a295bc22cdec1692cc4cdc09a5defc1786cb0b1eab344e",
+    "unity/Assets/Game/Resources/HomeAirship/Rebate/PayInfoTable/PayInfoTableRowItem.prefab.meta": "8f426fae2c1264822a9e3f4f82894116920ebc0a8c1bebe5a69b3c9a9a0f3078",
+    "unity/Assets/Game/Resources/HomeAirship/Rebate/pay-info-table-data.json": "30015ee7b4b7fba98e43d6ce6b0fa826e1292a8e5f9e5e63b9a2e7035ace830c",
+    "unity/Assets/Game/Resources/HomeAirship/Rebate/pay-info-table-data.json.meta": "070bebcef3c1e800b5a9d92de520876ebad03a213e7d66a454424be4248d837f",
+    "unity/Assets/Game/Resources/HomeAirship/Rebate/pay-info-table-texts.json": "9ddea8d699e3fb6df9712336e71379908970aef3b011f1a57dd552274d26210e",
+    "unity/Assets/Game/Resources/HomeAirship/Rebate/pay-info-table-texts.json.meta": "d2cae9b3ca401bb775c89f17b897d5987554cebc2a8918d23a74907e4692e998"
+  },
+  "module_sources": {
+    "scripts/prepare_home_pay_info_table.py": "c42224528e9fff8c6b2f30819c3b85884b2bb88d0b1f80fa0e656a9cf5d359d3",
+    "scripts/prepare_rebate_table_native_validation.py": "55f1b702ad8e13a1df538dba308c2b0c158e10ebcc36dee2baafa48f1295862c",
+    "scripts/prepare_rebate_confirmation_native_validation.py": "6031444ae1a126729a47ecbaf74ed51661f29a572a6902c1f8aa2e20e01c532f",
+    "scripts/test_rebate_confirmation_native.ps1": "22f49d9135c9f948abb1a5b6778abf5128cca6e9a24127b939830420febb7462",
+    "scripts/fixtures/rebate_table_native_validation.cs": "252bddad692c2ca94d12a314de04b1c8a727a15ead7d3fce9c5b16a5f0adff73",
+    "unity/Assets/Game/Runtime/Official/PayInfoTableUI.meta": "5797e25086692d6bc56216bb5c978bc03bc1995f284078e02a30d9310435a13f",
+    "unity/Assets/Game/Runtime/Official/PayInfoTableUI/PayInfoTableDialog.cs": "c0b31589fdaf68596dcec454e483c5512018c12f33ee376c2e52e7e743e50768",
+    "unity/Assets/Game/Runtime/Official/PayInfoTableUI/PayInfoTableDialog.cs.meta": "42364692afab347a08c66e24392485f2b50ca39182af17bffba33b92782ccfa5",
+    "unity/Assets/Game/Runtime/Official/PayInfoTableUI/PayInfoTableRowItem.cs": "0533a3cd895117e8445650f618bc77477ad1392d278875b69442e29217f84812",
+    "unity/Assets/Game/Runtime/Official/PayInfoTableUI/PayInfoTableRowItem.cs.meta": "e408e260d9a20b12b178e0acde6c64146579e385cd3335ef8d09f3c340b9ee0c",
+    "unity/Assets/Game/Runtime/Official/PayInfoTableUI/Zjcs.Official.PayInfoTableUI.asmdef": "87a1c7098632b38a20ebb10c066ba8367a5320ad84b34deb0e9a7ef4149cadb2",
+    "unity/Assets/Game/Runtime/Official/PayInfoTableUI/Zjcs.Official.PayInfoTableUI.asmdef.meta": "ef33989ec68bd459c5473a071053c45e54447ac9578773b4a05d3c595d1fa201",
+    "unity/Assets/Game/Runtime/Offline/Commerce/OfflinePayInfoTableData.cs": "83a718c2027c2cee525a530a70e9b646dbb21047ef3b9538bec74b9185013490",
+    "unity/Assets/Game/Runtime/Offline/Commerce/OfflinePayInfoTableData.cs.meta": "4ad7fd77e7480410eda31562a528b4194232dffb61b0fbd05d89a79c4a1ef531",
+    "unity/Assets/Game/Runtime/Offline/HomeCurrencyUI/OfflineHomeCurrencyWindows.cs": "dad3b474aa75482aeef7d39b11ac64d1f09d8640408a4aac5d1af6035fd6219f"
+  },
+  "scope": "Complete original reusable payment table and rows installed. Independent complete Unity project verifies native row values/order, description templates, alternating colors, scrolling, closing, repeated openings and unchanged real save. Rebate page integration and Player remain pending."
+}
