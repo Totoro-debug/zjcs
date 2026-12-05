@@ -26,7 +26,7 @@ namespace Zjcs.Presentation.Combat
             if (!input || !graphInput) throw new InvalidOperationException("Original battle pet followers are unavailable.");
             var data = JsonUtility.FromJson<Configuration>(input.text);
             var graphs = JsonUtility.FromJson<Graphs>(graphInput.text);
-            if (data?.manifest != "884_156692" || data.models?.Length != 21 || graphs?.manifest != "911_156995")
+            if (data?.manifest != "911_156995" || data.models?.Length != 21 || graphs?.manifest != "911_156995")
                 throw new InvalidOperationException("Original battle pet follower versions differ.");
             var prefabs = new Dictionary<string, GameObject>();
             foreach (var row in graphs.graphs)

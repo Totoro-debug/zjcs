@@ -18,6 +18,8 @@
 
 演出图与模型视图配置按各自已迁移来源独立校验版本，[图加载绑定](../../assets/reference/battle-animation/current-pet-graph-loader-bindings-source-manifest.json)同步当前图的来源门禁；不因图已更新而改写尚未迁移的视图配置来源。
 
+既有幼年幻兽的跟随参数、模型路径、收回分组及播放引用按[当前视图字段来源](../../assets/reference/battle-animation/current-pet-view-configurations-source-manifest.json)维护，从实际组件和已注册视图读取，与当前幻兽表及演出图对象对应核对；保持原模型选择、字段、格式和资源身份，运行实现分别维护来源。
+
 ## 自定义实现
 
 - 本地保存各项培养及赛季祝福；切季冻结历史，不编造官方未配置的赛季曲线。取得见[幻兽结缘](../city-and-home/functions/pet-gacha.md)。

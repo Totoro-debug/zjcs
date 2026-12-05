@@ -1,0 +1,4901 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "unity/Assets/Game/Resources/Combat/pet-followers.json": "2924fa6b1f010fdb4983e7084697012ce58ddb169d8c78a8fd79027a5ebf3bf2",
+    "unity/Assets/Game/Resources/Combat/pet-follower-graphs.json": "894526b9cf5d609ad4114613433bcb6cbd0131a3e502fbfd7048866e0d9ffb9a",
+    "assets/reference/battle-animation/current-pet-follower-graphs-source-manifest.json": "9ca7b15cc41598cfd4c8c7509fb45003ab8e9767b7a1144d4b578e3ae490be9e",
+    "unity/Assets/Game/Resources/Combat/pet-transfers.json": "3497fcc002691fb8ee72fac482b7833e6f5fc2d3ef36af075f02058d76d3f5bf",
+    "unity/Assets/Game/Resources/Combat/pet-transfer-graphs.json": "624d7f41a663d3aeada76651d2306356384c74d6f9fafa23e089152616e14d91",
+    "assets/reference/battle-animation/current-pet-transfer-graphs-source-manifest.json": "9f69f303632316458e2f048111904f8fd62e3b1b6f6fd301e2f1c5a22ae20446",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/CustomWater.dll": "82d7bc40445467e8985aabecaa76790656bd3f081b1b76c6d0e163c9f6891779",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.dll": "d6e7c0150c87e4e659ab882444e0be87e38c5cb29e2020c4a19742f2ea23bc13",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GameFramework.Runtime.dll": "dea4118726c8287ac50656ead5c773fb2a95175686fc79363eaea2665bb59941",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GFrameCore.Extensions.Cloneable.dll": "77a823e31a5c84ff805f5659700a91f686345f90c35f6fe8429071615a7e6c58",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Launch.dll": "8c826fe16e65171c236a7ae9bf64680ca0ad703f5d592b5e9a471367e6caf854",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/LoopScrollRect.Runtime.dll": "d34212bce79f99d641f5d00c9c0bfa3a0a288f17cf293efc10ae3ceb2f5eb8fc",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Luban.dll": "de6598af27d573ba225e3d60c57a07034552b2a2b8f399fdead46b0c22b393b2",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    ".tools/source-packages/current/official-code/common-source/Common/Tables.cs": "313a976684183e646240e3e8373ad02ed654db60d8f002a4a300c104c0aef2f8",
+    ".tools/source-packages/current/official-code/common-source/Common/TbPetInfo.cs": "ab97f7c00e00cf2023dd6e5973122493bfdaac525a881daae6c84d4d396fc1db",
+    ".tools/source-packages/current/official-code/common-source/Common/PetInfo.cs": "edf403c81e92f5125bf1031a2618f9873aedf334a4c61365183cc21e3c2eb866",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemPartInfo.cs": "685012dc0b4db06adf6b1b5f4d37e04ac1197b2391763694badfdbf1ae278cea",
+    "unity/Assets/Game/Resources/Combat/pet-followers.json.meta": "4508507374aad0f57fe4f48fddc1f549659b8e73d51714f22ce4b7220a24aab3",
+    "unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattlePetFollowerCatalog.cs": "fde921ef6e111b8116a1733dfcea16a75a6a60a546134da7d88b2ec69a788f8c",
+    "unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattlePetFollowerCatalog.cs.meta": "9596077b0536896bc578171708de5be032d0d71a34983f26dd8b0410567bacfa",
+    "unity/Assets/Game/Resources/Combat/pet-transfers.json.meta": "f87c720b87c83e55682c452df086e033405b7bfaa0f5789f44a525251d89ab35",
+    "unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattlePetTransferCatalog.cs": "760627fb00c1145dd6a14a4acbb5cf660a207072032c6279e680ee22d00d75ee",
+    "unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattlePetTransferCatalog.cs.meta": "d116f2d05bfdf2d0b4915d081b1c133bd4b1f3eabb7cd5ae2480ca22af5bae42",
+    "official-source.json": "1453d1efd0d407301a247637e18ead3f0425fac9edb21520bd91327ce4358499",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/current_component_schemas.py": "d424965a22e868c3fdf6c0c5b662ec518f4237374bdbf870ae9c76ba02740573",
+    "scripts/official_tables.py": "df2b357649272fd7883707e1f490d6e7e98ff664224f2e3fecabfd50ce894372"
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Game/Resources/Combat/pet-followers.json",
+      "previous_sha256": "2924fa6b1f010fdb4983e7084697012ce58ddb169d8c78a8fd79027a5ebf3bf2",
+      "sha256": "9acbd9d229767b448dbda42bc56c0c029b189e2b588db74ba4718d94c26cce08",
+      "meta_sha256": "4508507374aad0f57fe4f48fddc1f549659b8e73d51714f22ce4b7220a24aab3"
+    },
+    {
+      "path": "unity/Assets/Game/Resources/Combat/pet-transfers.json",
+      "previous_sha256": "3497fcc002691fb8ee72fac482b7833e6f5fc2d3ef36af075f02058d76d3f5bf",
+      "sha256": "12183f77418dc7a72ca3186e665e5fb6df01ef306558a1b2eca79c835e1d102b",
+      "meta_sha256": "f87c720b87c83e55682c452df086e033405b7bfaa0f5789f44a525251d89ab35"
+    }
+  ],
+  "loader_markers": [
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattlePetFollowerCatalog.cs",
+      "previous_sha256": "fde921ef6e111b8116a1733dfcea16a75a6a60a546134da7d88b2ec69a788f8c",
+      "sha256": "3d2e84ecb85d8ac78bb6942bd92757304539f2d25f65cf04c61efb19123e989c",
+      "meta_sha256": "9596077b0536896bc578171708de5be032d0d71a34983f26dd8b0410567bacfa",
+      "scope": "Only the accepted view configuration source marker"
+    },
+    {
+      "path": "unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattlePetTransferCatalog.cs",
+      "previous_sha256": "760627fb00c1145dd6a14a4acbb5cf660a207072032c6279e680ee22d00d75ee",
+      "sha256": "3dc2bd31dbb5bddd55d9109720367bd5fd4709f126c855df6ca514ea60c77af8",
+      "meta_sha256": "d116f2d05bfdf2d0b4915d081b1c133bd4b1f3eabb7cd5ae2480ca22af5bae42",
+      "scope": "Only the accepted view configuration source marker"
+    }
+  ],
+  "original_views": [
+    {
+      "entity_id": 9201,
+      "follower": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9201.bundle",
+          "bundle_hash": "505caa8cf24cdaa71208ff24534e268f",
+          "path_id": "-1739949377194467274",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/505caa8cf24cdaa71208ff24534e268f.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 13391,
+          "bundle_sha256": "5ef2091cef1041fe6bc89649f4f18ac922c24a88969977e887aa3b7ed5104b7a"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "d8c9dabedd999fa465816a00936acf62560c4563004a6a6e854cb38d41f81085"
+      },
+      "follower_fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": -7624446960975781834
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": 4898996608772622675
+        },
+        "m_Name": "",
+        "mMoveGridTime": 0.2199999988079071,
+        "mMyTransform": {
+          "m_FileID": 0,
+          "m_PathID": -2830464930381144010
+        },
+        "mModelTransform": {
+          "m_FileID": 0,
+          "m_PathID": -1354844826178658250
+        },
+        "mMoveAnimPlayable": {
+          "m_FileID": 7,
+          "m_PathID": -3532280150990133271
+        },
+        "mStartMovingDelay": 0.10000000149011612,
+        "mTeleportDistance": -1,
+        "mFollowPosZ": 0,
+        "mUseLastMovingData": 1
+      },
+      "model_transform": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9201.bundle",
+          "bundle_hash": "505caa8cf24cdaa71208ff24534e268f",
+          "path_id": "-1354844826178658250",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/505caa8cf24cdaa71208ff24534e268f.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 13391,
+          "bundle_sha256": "5ef2091cef1041fe6bc89649f4f18ac922c24a88969977e887aa3b7ed5104b7a"
+        },
+        "type": "Transform",
+        "object_sha256": "dd4cc4270abbc612037b39bff25905bcad2e46fcefa776d1d781dcae31d5aced"
+      },
+      "move_graph": {
+        "source": {
+          "bundle": "defaultpackage_share_e80258fa9dbb7f62767ace220b4e65b7.bundle",
+          "bundle_hash": "5caa4b15125ba8e48b11c0357298b99b",
+          "path_id": "-3532280150990133271",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/5caa4b15125ba8e48b11c0357298b99b.bundle",
+          "raw_size": 2558,
+          "raw_sha256": "9f65c50eed4d3ed3b6b4c23bb7cca5c558fee25c46ca4adfad4083dca51c7ea0"
+        },
+        "type": "GameObject",
+        "object_sha256": "fd3bcb7b944561da78a0f4cb77535813b2a84800e5206950c24fbc2466fc17ef"
+      },
+      "transfer_driver": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9201.bundle",
+          "bundle_hash": "505caa8cf24cdaa71208ff24534e268f",
+          "path_id": "-1758445318269280202",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/505caa8cf24cdaa71208ff24534e268f.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 13391,
+          "bundle_sha256": "5ef2091cef1041fe6bc89649f4f18ac922c24a88969977e887aa3b7ed5104b7a"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "5dbfcd3f6560b3a4a29d518a892efd3ae63b9b5cffba7e4da67916af966f1d5c"
+      },
+      "transfer_view": {
+        "rid": 3986547923078610944,
+        "type": {
+          "class": "ECFightRolePetTransferView",
+          "ns": "",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "mGraphGroups": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 9112443157314822198
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": -304865807218089930
+            }
+          ],
+          "mTransferTime": 0.15000000596046448,
+          "mHidePlayable": {
+            "m_FileID": 0,
+            "m_PathID": 4914958389716767836
+          },
+          "mShowPlayable": {
+            "m_FileID": 0,
+            "m_PathID": 4914958389716767836
+          }
+        }
+      },
+      "graph_groups": [
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9201.bundle",
+            "bundle_hash": "505caa8cf24cdaa71208ff24534e268f",
+            "path_id": "9112443157314822198",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/505caa8cf24cdaa71208ff24534e268f.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 13391,
+            "bundle_sha256": "5ef2091cef1041fe6bc89649f4f18ac922c24a88969977e887aa3b7ed5104b7a"
+          },
+          "type": "GameObject",
+          "object_sha256": "fe9725c15a3f81eaf583facaac444dd9dcf5b4f3299ab9bd987b2aa910ac01da"
+        },
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9201.bundle",
+            "bundle_hash": "505caa8cf24cdaa71208ff24534e268f",
+            "path_id": "-304865807218089930",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/505caa8cf24cdaa71208ff24534e268f.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 13391,
+            "bundle_sha256": "5ef2091cef1041fe6bc89649f4f18ac922c24a88969977e887aa3b7ed5104b7a"
+          },
+          "type": "GameObject",
+          "object_sha256": "9c2e34e8790637d9d1ca15fca2f5bd03308ca79f1666f11eed571657bff43c82"
+        }
+      ],
+      "hide": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9201.bundle",
+          "bundle_hash": "505caa8cf24cdaa71208ff24534e268f",
+          "path_id": "4914958389716767836",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/505caa8cf24cdaa71208ff24534e268f.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 13391,
+          "bundle_sha256": "5ef2091cef1041fe6bc89649f4f18ac922c24a88969977e887aa3b7ed5104b7a"
+        },
+        "type": "GameObject",
+        "object_sha256": "8001fa07cbb1353334c8c7e783e4918e0ec9ebabd8ced6c4981be8e5df3e932d"
+      },
+      "show": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9201.bundle",
+          "bundle_hash": "505caa8cf24cdaa71208ff24534e268f",
+          "path_id": "4914958389716767836",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/505caa8cf24cdaa71208ff24534e268f.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 13391,
+          "bundle_sha256": "5ef2091cef1041fe6bc89649f4f18ac922c24a88969977e887aa3b7ed5104b7a"
+        },
+        "type": "GameObject",
+        "object_sha256": "8001fa07cbb1353334c8c7e783e4918e0ec9ebabd8ced6c4981be8e5df3e932d"
+      }
+    },
+    {
+      "entity_id": 9202,
+      "follower": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9202.bundle",
+          "bundle_hash": "00e5ec9c8e3c9ad992550ce88596340c",
+          "path_id": "-5986586811134497498",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/00e5ec9c8e3c9ad992550ce88596340c.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 10520,
+          "bundle_sha256": "feaf744032503ef0e0dd9b14f28f9434905b035514ac75790bc91a4cd738167a"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "1ff584b6cbaaa009c5e9401c516fd7364c3fc27529ddb9f0406339e53c4114b7"
+      },
+      "follower_fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": -3947696422944559834
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": 4898996608772622675
+        },
+        "m_Name": "",
+        "mMoveGridTime": 0.2199999988079071,
+        "mMyTransform": {
+          "m_FileID": 0,
+          "m_PathID": -2444782485898384090
+        },
+        "mModelTransform": {
+          "m_FileID": 0,
+          "m_PathID": -335918174725460698
+        },
+        "mMoveAnimPlayable": {
+          "m_FileID": 3,
+          "m_PathID": -3532280150990133271
+        },
+        "mStartMovingDelay": 0.10000000149011612,
+        "mTeleportDistance": -1,
+        "mFollowPosZ": 0,
+        "mUseLastMovingData": 1
+      },
+      "model_transform": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9202.bundle",
+          "bundle_hash": "00e5ec9c8e3c9ad992550ce88596340c",
+          "path_id": "-335918174725460698",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/00e5ec9c8e3c9ad992550ce88596340c.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 10520,
+          "bundle_sha256": "feaf744032503ef0e0dd9b14f28f9434905b035514ac75790bc91a4cd738167a"
+        },
+        "type": "Transform",
+        "object_sha256": "eb9d7e5bbdd55d6a4e46cf7467687f03e249ff4355cf5e94d18aa26f73e79368"
+      },
+      "move_graph": {
+        "source": {
+          "bundle": "defaultpackage_share_e80258fa9dbb7f62767ace220b4e65b7.bundle",
+          "bundle_hash": "5caa4b15125ba8e48b11c0357298b99b",
+          "path_id": "-3532280150990133271",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/5caa4b15125ba8e48b11c0357298b99b.bundle",
+          "raw_size": 2558,
+          "raw_sha256": "9f65c50eed4d3ed3b6b4c23bb7cca5c558fee25c46ca4adfad4083dca51c7ea0"
+        },
+        "type": "GameObject",
+        "object_sha256": "fd3bcb7b944561da78a0f4cb77535813b2a84800e5206950c24fbc2466fc17ef"
+      },
+      "transfer_driver": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9202.bundle",
+          "bundle_hash": "00e5ec9c8e3c9ad992550ce88596340c",
+          "path_id": "3416352450636492070",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/00e5ec9c8e3c9ad992550ce88596340c.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 10520,
+          "bundle_sha256": "feaf744032503ef0e0dd9b14f28f9434905b035514ac75790bc91a4cd738167a"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "80d52bf2c52c9ae313b37d786a45aaca74d9090468c02848c4526ba0368fb65a"
+      },
+      "transfer_view": {
+        "rid": 3986547923078610944,
+        "type": {
+          "class": "ECFightRolePetTransferView",
+          "ns": "",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "mGraphGroups": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 4516051643695705382
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 2110692968948903206
+            }
+          ],
+          "mTransferTime": 0.15000000596046448,
+          "mHidePlayable": {
+            "m_FileID": 6,
+            "m_PathID": 1301453727255208296
+          },
+          "mShowPlayable": {
+            "m_FileID": 6,
+            "m_PathID": 1301453727255208296
+          }
+        }
+      },
+      "graph_groups": [
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9202.bundle",
+            "bundle_hash": "00e5ec9c8e3c9ad992550ce88596340c",
+            "path_id": "4516051643695705382",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/00e5ec9c8e3c9ad992550ce88596340c.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 10520,
+            "bundle_sha256": "feaf744032503ef0e0dd9b14f28f9434905b035514ac75790bc91a4cd738167a"
+          },
+          "type": "GameObject",
+          "object_sha256": "e3f880a47ed1c51e10322aab209901fc1c39473a5dfc8de64749db23b219e165"
+        },
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9202.bundle",
+            "bundle_hash": "00e5ec9c8e3c9ad992550ce88596340c",
+            "path_id": "2110692968948903206",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/00e5ec9c8e3c9ad992550ce88596340c.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 10520,
+            "bundle_sha256": "feaf744032503ef0e0dd9b14f28f9434905b035514ac75790bc91a4cd738167a"
+          },
+          "type": "GameObject",
+          "object_sha256": "fa7f1952e7f39159be7bd7e8806ce8027866df15fc71d2f330e5d09414b5472c"
+        }
+      ],
+      "hide": {
+        "source": {
+          "bundle": "defaultpackage_share_0b6e3eb1e9d7f4e89f485935f2718c98.bundle",
+          "bundle_hash": "87eed181e748863ff96503df84105a14",
+          "path_id": "1301453727255208296",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/87eed181e748863ff96503df84105a14.bundle",
+          "raw_size": 4218,
+          "raw_sha256": "a10919773f6049fe38a7cf21ff2c683b02488107ea1dab41f668f350b53fc5a2"
+        },
+        "type": "GameObject",
+        "object_sha256": "9c3a0d07c63f43a0ad3d4757c2735e0b0a53736f76ad60b823b794e22ee3c350"
+      },
+      "show": {
+        "source": {
+          "bundle": "defaultpackage_share_0b6e3eb1e9d7f4e89f485935f2718c98.bundle",
+          "bundle_hash": "87eed181e748863ff96503df84105a14",
+          "path_id": "1301453727255208296",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/87eed181e748863ff96503df84105a14.bundle",
+          "raw_size": 4218,
+          "raw_sha256": "a10919773f6049fe38a7cf21ff2c683b02488107ea1dab41f668f350b53fc5a2"
+        },
+        "type": "GameObject",
+        "object_sha256": "9c3a0d07c63f43a0ad3d4757c2735e0b0a53736f76ad60b823b794e22ee3c350"
+      }
+    },
+    {
+      "entity_id": 9203,
+      "follower": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9203.bundle",
+          "bundle_hash": "0ab4f9f1c7ce0ae9d127c74eac1a7c39",
+          "path_id": "-1980209574513473420",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/0ab4f9f1c7ce0ae9d127c74eac1a7c39.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 10140,
+          "bundle_sha256": "d0c941c331f55f5d14afc3613a3299f47f8b7c6c6813afda1de559c5b1d34759"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "66fa69183f61023c880989ed135c5e69b0463d3179cc70151a6a0942c4ac944f"
+      },
+      "follower_fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": -222099484517660556
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": 4898996608772622675
+        },
+        "m_Name": "",
+        "mMoveGridTime": 0.2199999988079071,
+        "mMyTransform": {
+          "m_FileID": 0,
+          "m_PathID": 4754287469278464116
+        },
+        "mModelTransform": {
+          "m_FileID": 0,
+          "m_PathID": -3930474982583302028
+        },
+        "mMoveAnimPlayable": {
+          "m_FileID": 4,
+          "m_PathID": -3532280150990133271
+        },
+        "mStartMovingDelay": 0.10000000149011612,
+        "mTeleportDistance": -1,
+        "mFollowPosZ": 0,
+        "mUseLastMovingData": 1
+      },
+      "model_transform": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9203.bundle",
+          "bundle_hash": "0ab4f9f1c7ce0ae9d127c74eac1a7c39",
+          "path_id": "-3930474982583302028",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/0ab4f9f1c7ce0ae9d127c74eac1a7c39.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 10140,
+          "bundle_sha256": "d0c941c331f55f5d14afc3613a3299f47f8b7c6c6813afda1de559c5b1d34759"
+        },
+        "type": "Transform",
+        "object_sha256": "1f209e73494a83633cf3fcbde20793f385dfc151b838af6caf6bcd5dde56fb0c"
+      },
+      "move_graph": {
+        "source": {
+          "bundle": "defaultpackage_share_e80258fa9dbb7f62767ace220b4e65b7.bundle",
+          "bundle_hash": "5caa4b15125ba8e48b11c0357298b99b",
+          "path_id": "-3532280150990133271",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/5caa4b15125ba8e48b11c0357298b99b.bundle",
+          "raw_size": 2558,
+          "raw_sha256": "9f65c50eed4d3ed3b6b4c23bb7cca5c558fee25c46ca4adfad4083dca51c7ea0"
+        },
+        "type": "GameObject",
+        "object_sha256": "fd3bcb7b944561da78a0f4cb77535813b2a84800e5206950c24fbc2466fc17ef"
+      },
+      "transfer_driver": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9203.bundle",
+          "bundle_hash": "0ab4f9f1c7ce0ae9d127c74eac1a7c39",
+          "path_id": "-4546373685102901132",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/0ab4f9f1c7ce0ae9d127c74eac1a7c39.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 10140,
+          "bundle_sha256": "d0c941c331f55f5d14afc3613a3299f47f8b7c6c6813afda1de559c5b1d34759"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "4a36b9148cc7678090387efb1d92107bc34cc2a5e8ffd5850b5173dab3dfa782"
+      },
+      "transfer_view": {
+        "rid": 3986547923078610944,
+        "type": {
+          "class": "ECFightRolePetTransferView",
+          "ns": "",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "mGraphGroups": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 4422275624080967796
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 1354193989064722548
+            }
+          ],
+          "mTransferTime": 0.15000000596046448,
+          "mHidePlayable": {
+            "m_FileID": 3,
+            "m_PathID": 1301453727255208296
+          },
+          "mShowPlayable": {
+            "m_FileID": 3,
+            "m_PathID": 1301453727255208296
+          }
+        }
+      },
+      "graph_groups": [
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9203.bundle",
+            "bundle_hash": "0ab4f9f1c7ce0ae9d127c74eac1a7c39",
+            "path_id": "4422275624080967796",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/0ab4f9f1c7ce0ae9d127c74eac1a7c39.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 10140,
+            "bundle_sha256": "d0c941c331f55f5d14afc3613a3299f47f8b7c6c6813afda1de559c5b1d34759"
+          },
+          "type": "GameObject",
+          "object_sha256": "27a4323056bd20e81a4722414b84c606ec0b14c3f9e1efa2776672631fb9a492"
+        },
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9203.bundle",
+            "bundle_hash": "0ab4f9f1c7ce0ae9d127c74eac1a7c39",
+            "path_id": "1354193989064722548",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/0ab4f9f1c7ce0ae9d127c74eac1a7c39.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 10140,
+            "bundle_sha256": "d0c941c331f55f5d14afc3613a3299f47f8b7c6c6813afda1de559c5b1d34759"
+          },
+          "type": "GameObject",
+          "object_sha256": "4a08a45c9ca574de7f9154ed5905d3a8e528ad6381b59f34ea3d26732f4af8bb"
+        }
+      ],
+      "hide": {
+        "source": {
+          "bundle": "defaultpackage_share_0b6e3eb1e9d7f4e89f485935f2718c98.bundle",
+          "bundle_hash": "87eed181e748863ff96503df84105a14",
+          "path_id": "1301453727255208296",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/87eed181e748863ff96503df84105a14.bundle",
+          "raw_size": 4218,
+          "raw_sha256": "a10919773f6049fe38a7cf21ff2c683b02488107ea1dab41f668f350b53fc5a2"
+        },
+        "type": "GameObject",
+        "object_sha256": "9c3a0d07c63f43a0ad3d4757c2735e0b0a53736f76ad60b823b794e22ee3c350"
+      },
+      "show": {
+        "source": {
+          "bundle": "defaultpackage_share_0b6e3eb1e9d7f4e89f485935f2718c98.bundle",
+          "bundle_hash": "87eed181e748863ff96503df84105a14",
+          "path_id": "1301453727255208296",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/87eed181e748863ff96503df84105a14.bundle",
+          "raw_size": 4218,
+          "raw_sha256": "a10919773f6049fe38a7cf21ff2c683b02488107ea1dab41f668f350b53fc5a2"
+        },
+        "type": "GameObject",
+        "object_sha256": "9c3a0d07c63f43a0ad3d4757c2735e0b0a53736f76ad60b823b794e22ee3c350"
+      }
+    },
+    {
+      "entity_id": 9204,
+      "follower": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9204.bundle",
+          "bundle_hash": "c806fe725215bd8ed948c04bc80e1175",
+          "path_id": "-3437889412231526433",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/c806fe725215bd8ed948c04bc80e1175.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 11782,
+          "bundle_sha256": "37f2568dddbee15906813510c8026db92c3d61a18e8a8dfab9def76cdbac3821"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "4341f28880ff1b997bd25c3b2981454eaf23251d98d86741bf260ecd0900b014"
+      },
+      "follower_fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": -8577551342985017377
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": 4898996608772622675
+        },
+        "m_Name": "",
+        "mMoveGridTime": 0.2199999988079071,
+        "mMyTransform": {
+          "m_FileID": 0,
+          "m_PathID": 10015653504485343
+        },
+        "mModelTransform": {
+          "m_FileID": 0,
+          "m_PathID": 6066827769728993247
+        },
+        "mMoveAnimPlayable": {
+          "m_FileID": 1,
+          "m_PathID": -3532280150990133271
+        },
+        "mStartMovingDelay": 0.10000000149011612,
+        "mTeleportDistance": -1,
+        "mFollowPosZ": 0,
+        "mUseLastMovingData": 1
+      },
+      "model_transform": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9204.bundle",
+          "bundle_hash": "c806fe725215bd8ed948c04bc80e1175",
+          "path_id": "6066827769728993247",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/c806fe725215bd8ed948c04bc80e1175.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 11782,
+          "bundle_sha256": "37f2568dddbee15906813510c8026db92c3d61a18e8a8dfab9def76cdbac3821"
+        },
+        "type": "Transform",
+        "object_sha256": "de414cf7f270e0a5e6c29553febd3cf8cb5101225c952004c4349a768b6b96e4"
+      },
+      "move_graph": {
+        "source": {
+          "bundle": "defaultpackage_share_e80258fa9dbb7f62767ace220b4e65b7.bundle",
+          "bundle_hash": "5caa4b15125ba8e48b11c0357298b99b",
+          "path_id": "-3532280150990133271",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/5caa4b15125ba8e48b11c0357298b99b.bundle",
+          "raw_size": 2558,
+          "raw_sha256": "9f65c50eed4d3ed3b6b4c23bb7cca5c558fee25c46ca4adfad4083dca51c7ea0"
+        },
+        "type": "GameObject",
+        "object_sha256": "fd3bcb7b944561da78a0f4cb77535813b2a84800e5206950c24fbc2466fc17ef"
+      },
+      "transfer_driver": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9204.bundle",
+          "bundle_hash": "c806fe725215bd8ed948c04bc80e1175",
+          "path_id": "-796309715836336161",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/c806fe725215bd8ed948c04bc80e1175.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 11782,
+          "bundle_sha256": "37f2568dddbee15906813510c8026db92c3d61a18e8a8dfab9def76cdbac3821"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "9bfaebf1aedf88f30c6ce505c65ceaa0fef8f20f09de774b2f8599326f85489a"
+      },
+      "transfer_view": {
+        "rid": 3986547923078610944,
+        "type": {
+          "class": "ECFightRolePetTransferView",
+          "ns": "",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "mGraphGroups": [
+            {
+              "m_FileID": 0,
+              "m_PathID": -5592154333944608801
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 5711086357597325279
+            }
+          ],
+          "mTransferTime": 0.15000000596046448,
+          "mHidePlayable": {
+            "m_FileID": 6,
+            "m_PathID": 1301453727255208296
+          },
+          "mShowPlayable": {
+            "m_FileID": 6,
+            "m_PathID": 1301453727255208296
+          }
+        }
+      },
+      "graph_groups": [
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9204.bundle",
+            "bundle_hash": "c806fe725215bd8ed948c04bc80e1175",
+            "path_id": "-5592154333944608801",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/c806fe725215bd8ed948c04bc80e1175.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 11782,
+            "bundle_sha256": "37f2568dddbee15906813510c8026db92c3d61a18e8a8dfab9def76cdbac3821"
+          },
+          "type": "GameObject",
+          "object_sha256": "b9cbf21ac580e4e828436531ca9a31de0c5131f2ea0b103e617d9705488145f7"
+        },
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9204.bundle",
+            "bundle_hash": "c806fe725215bd8ed948c04bc80e1175",
+            "path_id": "5711086357597325279",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/c806fe725215bd8ed948c04bc80e1175.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 11782,
+            "bundle_sha256": "37f2568dddbee15906813510c8026db92c3d61a18e8a8dfab9def76cdbac3821"
+          },
+          "type": "GameObject",
+          "object_sha256": "6e52f112e290947f4bb239f77ea19de43820a21057023b13b02a51d621c4a94c"
+        }
+      ],
+      "hide": {
+        "source": {
+          "bundle": "defaultpackage_share_0b6e3eb1e9d7f4e89f485935f2718c98.bundle",
+          "bundle_hash": "87eed181e748863ff96503df84105a14",
+          "path_id": "1301453727255208296",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/87eed181e748863ff96503df84105a14.bundle",
+          "raw_size": 4218,
+          "raw_sha256": "a10919773f6049fe38a7cf21ff2c683b02488107ea1dab41f668f350b53fc5a2"
+        },
+        "type": "GameObject",
+        "object_sha256": "9c3a0d07c63f43a0ad3d4757c2735e0b0a53736f76ad60b823b794e22ee3c350"
+      },
+      "show": {
+        "source": {
+          "bundle": "defaultpackage_share_0b6e3eb1e9d7f4e89f485935f2718c98.bundle",
+          "bundle_hash": "87eed181e748863ff96503df84105a14",
+          "path_id": "1301453727255208296",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/87eed181e748863ff96503df84105a14.bundle",
+          "raw_size": 4218,
+          "raw_sha256": "a10919773f6049fe38a7cf21ff2c683b02488107ea1dab41f668f350b53fc5a2"
+        },
+        "type": "GameObject",
+        "object_sha256": "9c3a0d07c63f43a0ad3d4757c2735e0b0a53736f76ad60b823b794e22ee3c350"
+      }
+    },
+    {
+      "entity_id": 9205,
+      "follower": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9205.bundle",
+          "bundle_hash": "7b31e463aa0c80f0bdbd7f16fe1339b2",
+          "path_id": "874945903465100761",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7b31e463aa0c80f0bdbd7f16fe1339b2.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 11556,
+          "bundle_sha256": "658736d8a3cc3d767756291ab0acf9b7cc9900b13e03d1751e129b98a36bdfb7"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "b12ee2e7597b8b7ebc18c87dc285fec293f879fa1d4a1c61823bf182c294e270"
+      },
+      "follower_fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": -5946636233322433063
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": 4898996608772622675
+        },
+        "m_Name": "",
+        "mMoveGridTime": 0.2199999988079071,
+        "mMyTransform": {
+          "m_FileID": 0,
+          "m_PathID": -2983894582913108519
+        },
+        "mModelTransform": {
+          "m_FileID": 0,
+          "m_PathID": 4267861039931815385
+        },
+        "mMoveAnimPlayable": {
+          "m_FileID": 7,
+          "m_PathID": -3532280150990133271
+        },
+        "mStartMovingDelay": 0.10000000149011612,
+        "mTeleportDistance": -1,
+        "mFollowPosZ": 0,
+        "mUseLastMovingData": 1
+      },
+      "model_transform": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9205.bundle",
+          "bundle_hash": "7b31e463aa0c80f0bdbd7f16fe1339b2",
+          "path_id": "4267861039931815385",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7b31e463aa0c80f0bdbd7f16fe1339b2.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 11556,
+          "bundle_sha256": "658736d8a3cc3d767756291ab0acf9b7cc9900b13e03d1751e129b98a36bdfb7"
+        },
+        "type": "Transform",
+        "object_sha256": "f8ab10a72f195945b76a85aa0758b84003b300f2e0f9d86bc9faca4a858e8c92"
+      },
+      "move_graph": {
+        "source": {
+          "bundle": "defaultpackage_share_e80258fa9dbb7f62767ace220b4e65b7.bundle",
+          "bundle_hash": "5caa4b15125ba8e48b11c0357298b99b",
+          "path_id": "-3532280150990133271",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/5caa4b15125ba8e48b11c0357298b99b.bundle",
+          "raw_size": 2558,
+          "raw_sha256": "9f65c50eed4d3ed3b6b4c23bb7cca5c558fee25c46ca4adfad4083dca51c7ea0"
+        },
+        "type": "GameObject",
+        "object_sha256": "fd3bcb7b944561da78a0f4cb77535813b2a84800e5206950c24fbc2466fc17ef"
+      },
+      "transfer_driver": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9205.bundle",
+          "bundle_hash": "7b31e463aa0c80f0bdbd7f16fe1339b2",
+          "path_id": "-8843364380681275943",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7b31e463aa0c80f0bdbd7f16fe1339b2.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 11556,
+          "bundle_sha256": "658736d8a3cc3d767756291ab0acf9b7cc9900b13e03d1751e129b98a36bdfb7"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "a0ad07badfb2a323e105b0c748de0410fc3199b147a03bf9ea9af1da223f32eb"
+      },
+      "transfer_view": {
+        "rid": 3986547923078610944,
+        "type": {
+          "class": "ECFightRolePetTransferView",
+          "ns": "",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "mGraphGroups": [
+            {
+              "m_FileID": 0,
+              "m_PathID": -3118440292345219623
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": -8952604969916140071
+            }
+          ],
+          "mTransferTime": 0.15000000596046448,
+          "mHidePlayable": {
+            "m_FileID": 3,
+            "m_PathID": 1301453727255208296
+          },
+          "mShowPlayable": {
+            "m_FileID": 3,
+            "m_PathID": 1301453727255208296
+          }
+        }
+      },
+      "graph_groups": [
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9205.bundle",
+            "bundle_hash": "7b31e463aa0c80f0bdbd7f16fe1339b2",
+            "path_id": "-3118440292345219623",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7b31e463aa0c80f0bdbd7f16fe1339b2.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 11556,
+            "bundle_sha256": "658736d8a3cc3d767756291ab0acf9b7cc9900b13e03d1751e129b98a36bdfb7"
+          },
+          "type": "GameObject",
+          "object_sha256": "894f946983f7bdd10b927bd4bd8ef6b2218239c0137ae38b188e003a5afde03a"
+        },
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9205.bundle",
+            "bundle_hash": "7b31e463aa0c80f0bdbd7f16fe1339b2",
+            "path_id": "-8952604969916140071",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/7b31e463aa0c80f0bdbd7f16fe1339b2.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 11556,
+            "bundle_sha256": "658736d8a3cc3d767756291ab0acf9b7cc9900b13e03d1751e129b98a36bdfb7"
+          },
+          "type": "GameObject",
+          "object_sha256": "d0cd4aa81ddee4f0e8b8189e2e58ef1e1249ec18b576af44468ff40e68bebc23"
+        }
+      ],
+      "hide": {
+        "source": {
+          "bundle": "defaultpackage_share_0b6e3eb1e9d7f4e89f485935f2718c98.bundle",
+          "bundle_hash": "87eed181e748863ff96503df84105a14",
+          "path_id": "1301453727255208296",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/87eed181e748863ff96503df84105a14.bundle",
+          "raw_size": 4218,
+          "raw_sha256": "a10919773f6049fe38a7cf21ff2c683b02488107ea1dab41f668f350b53fc5a2"
+        },
+        "type": "GameObject",
+        "object_sha256": "9c3a0d07c63f43a0ad3d4757c2735e0b0a53736f76ad60b823b794e22ee3c350"
+      },
+      "show": {
+        "source": {
+          "bundle": "defaultpackage_share_0b6e3eb1e9d7f4e89f485935f2718c98.bundle",
+          "bundle_hash": "87eed181e748863ff96503df84105a14",
+          "path_id": "1301453727255208296",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/87eed181e748863ff96503df84105a14.bundle",
+          "raw_size": 4218,
+          "raw_sha256": "a10919773f6049fe38a7cf21ff2c683b02488107ea1dab41f668f350b53fc5a2"
+        },
+        "type": "GameObject",
+        "object_sha256": "9c3a0d07c63f43a0ad3d4757c2735e0b0a53736f76ad60b823b794e22ee3c350"
+      }
+    },
+    {
+      "entity_id": 9206,
+      "follower": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9206.bundle",
+          "bundle_hash": "dcb6709097e9f75f65c4caf4a5e8f5e3",
+          "path_id": "6697314442811879222",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/dcb6709097e9f75f65c4caf4a5e8f5e3.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 8911,
+          "bundle_sha256": "5ef54ce8b6c170332c64035a1718fd2c58cd969dcc8ccc71376d2f8bddebc94a"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "fbefb0b1d71e24e52840bb6ae1033ad5fcd7fdcfa47f13e38a723d4476c05177"
+      },
+      "follower_fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 2077423112644407094
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": 4898996608772622675
+        },
+        "m_Name": "",
+        "mMoveGridTime": 0.2199999988079071,
+        "mMyTransform": {
+          "m_FileID": 0,
+          "m_PathID": -8829159705682432202
+        },
+        "mModelTransform": {
+          "m_FileID": 0,
+          "m_PathID": -5999220317919760586
+        },
+        "mMoveAnimPlayable": {
+          "m_FileID": 5,
+          "m_PathID": -3532280150990133271
+        },
+        "mStartMovingDelay": 0.10000000149011612,
+        "mTeleportDistance": -1,
+        "mFollowPosZ": 0,
+        "mUseLastMovingData": 1
+      },
+      "model_transform": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9206.bundle",
+          "bundle_hash": "dcb6709097e9f75f65c4caf4a5e8f5e3",
+          "path_id": "-5999220317919760586",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/dcb6709097e9f75f65c4caf4a5e8f5e3.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 8911,
+          "bundle_sha256": "5ef54ce8b6c170332c64035a1718fd2c58cd969dcc8ccc71376d2f8bddebc94a"
+        },
+        "type": "Transform",
+        "object_sha256": "c0c1ee94f69e507cd4d2863c0b18b886e2738ef5c45ba0c723fd4da0f66e2c44"
+      },
+      "move_graph": {
+        "source": {
+          "bundle": "defaultpackage_share_e80258fa9dbb7f62767ace220b4e65b7.bundle",
+          "bundle_hash": "5caa4b15125ba8e48b11c0357298b99b",
+          "path_id": "-3532280150990133271",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/5caa4b15125ba8e48b11c0357298b99b.bundle",
+          "raw_size": 2558,
+          "raw_sha256": "9f65c50eed4d3ed3b6b4c23bb7cca5c558fee25c46ca4adfad4083dca51c7ea0"
+        },
+        "type": "GameObject",
+        "object_sha256": "fd3bcb7b944561da78a0f4cb77535813b2a84800e5206950c24fbc2466fc17ef"
+      },
+      "transfer_driver": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9206.bundle",
+          "bundle_hash": "dcb6709097e9f75f65c4caf4a5e8f5e3",
+          "path_id": "7862226572840808246",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/dcb6709097e9f75f65c4caf4a5e8f5e3.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 8911,
+          "bundle_sha256": "5ef54ce8b6c170332c64035a1718fd2c58cd969dcc8ccc71376d2f8bddebc94a"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "32d853c4ba6a3b446f4668ef8364bc5e06887585bacdaf4a5f6088f0913c3268"
+      },
+      "transfer_view": {
+        "rid": 3986547923078610944,
+        "type": {
+          "class": "ECFightRolePetTransferView",
+          "ns": "",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "mGraphGroups": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 1822070788412223286
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 6818937123980586806
+            }
+          ],
+          "mTransferTime": 0.15000000596046448,
+          "mHidePlayable": {
+            "m_FileID": 4,
+            "m_PathID": 1301453727255208296
+          },
+          "mShowPlayable": {
+            "m_FileID": 4,
+            "m_PathID": 1301453727255208296
+          }
+        }
+      },
+      "graph_groups": [
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9206.bundle",
+            "bundle_hash": "dcb6709097e9f75f65c4caf4a5e8f5e3",
+            "path_id": "1822070788412223286",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/dcb6709097e9f75f65c4caf4a5e8f5e3.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 8911,
+            "bundle_sha256": "5ef54ce8b6c170332c64035a1718fd2c58cd969dcc8ccc71376d2f8bddebc94a"
+          },
+          "type": "GameObject",
+          "object_sha256": "4ab8d90c1fd41c68b3ecdaf98e3cb3dadf6b47c1ceb30fd81493e76af9cea6e6"
+        },
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9206.bundle",
+            "bundle_hash": "dcb6709097e9f75f65c4caf4a5e8f5e3",
+            "path_id": "6818937123980586806",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/dcb6709097e9f75f65c4caf4a5e8f5e3.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 8911,
+            "bundle_sha256": "5ef54ce8b6c170332c64035a1718fd2c58cd969dcc8ccc71376d2f8bddebc94a"
+          },
+          "type": "GameObject",
+          "object_sha256": "1dc38b60f1505d1033f75e420f8a559275ce2692a94f0222ef3da88e41e3c779"
+        }
+      ],
+      "hide": {
+        "source": {
+          "bundle": "defaultpackage_share_0b6e3eb1e9d7f4e89f485935f2718c98.bundle",
+          "bundle_hash": "87eed181e748863ff96503df84105a14",
+          "path_id": "1301453727255208296",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/87eed181e748863ff96503df84105a14.bundle",
+          "raw_size": 4218,
+          "raw_sha256": "a10919773f6049fe38a7cf21ff2c683b02488107ea1dab41f668f350b53fc5a2"
+        },
+        "type": "GameObject",
+        "object_sha256": "9c3a0d07c63f43a0ad3d4757c2735e0b0a53736f76ad60b823b794e22ee3c350"
+      },
+      "show": {
+        "source": {
+          "bundle": "defaultpackage_share_0b6e3eb1e9d7f4e89f485935f2718c98.bundle",
+          "bundle_hash": "87eed181e748863ff96503df84105a14",
+          "path_id": "1301453727255208296",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/87eed181e748863ff96503df84105a14.bundle",
+          "raw_size": 4218,
+          "raw_sha256": "a10919773f6049fe38a7cf21ff2c683b02488107ea1dab41f668f350b53fc5a2"
+        },
+        "type": "GameObject",
+        "object_sha256": "9c3a0d07c63f43a0ad3d4757c2735e0b0a53736f76ad60b823b794e22ee3c350"
+      }
+    },
+    {
+      "entity_id": 9207,
+      "follower": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9207.bundle",
+          "bundle_hash": "9b65ebbd6325ac1aae708fd53c0eae49",
+          "path_id": "1521060494278738132",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9b65ebbd6325ac1aae708fd53c0eae49.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 12355,
+          "bundle_sha256": "044106f367bd2c83dd9c4937dd3e50ec29f9cea7d5869149e00cd618063b5829"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "54ad3e6e0ea966f7d1977c2781f6cf567fddc63c1ed28f7521e04e4939c2f121"
+      },
+      "follower_fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 8893205877214298324
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": 4898996608772622675
+        },
+        "m_Name": "",
+        "mMoveGridTime": 0.2199999988079071,
+        "mMyTransform": {
+          "m_FileID": 0,
+          "m_PathID": -336360170606018348
+        },
+        "mModelTransform": {
+          "m_FileID": 0,
+          "m_PathID": -1276946081780186924
+        },
+        "mMoveAnimPlayable": {
+          "m_FileID": 7,
+          "m_PathID": -3532280150990133271
+        },
+        "mStartMovingDelay": 0.10000000149011612,
+        "mTeleportDistance": -1,
+        "mFollowPosZ": 0,
+        "mUseLastMovingData": 1
+      },
+      "model_transform": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9207.bundle",
+          "bundle_hash": "9b65ebbd6325ac1aae708fd53c0eae49",
+          "path_id": "-1276946081780186924",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9b65ebbd6325ac1aae708fd53c0eae49.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 12355,
+          "bundle_sha256": "044106f367bd2c83dd9c4937dd3e50ec29f9cea7d5869149e00cd618063b5829"
+        },
+        "type": "Transform",
+        "object_sha256": "9170fc15633ce3c38690e0088ef049eee7095f4cadf18e7bf8494b032f5d1d36"
+      },
+      "move_graph": {
+        "source": {
+          "bundle": "defaultpackage_share_e80258fa9dbb7f62767ace220b4e65b7.bundle",
+          "bundle_hash": "5caa4b15125ba8e48b11c0357298b99b",
+          "path_id": "-3532280150990133271",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/5caa4b15125ba8e48b11c0357298b99b.bundle",
+          "raw_size": 2558,
+          "raw_sha256": "9f65c50eed4d3ed3b6b4c23bb7cca5c558fee25c46ca4adfad4083dca51c7ea0"
+        },
+        "type": "GameObject",
+        "object_sha256": "fd3bcb7b944561da78a0f4cb77535813b2a84800e5206950c24fbc2466fc17ef"
+      },
+      "transfer_driver": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9207.bundle",
+          "bundle_hash": "9b65ebbd6325ac1aae708fd53c0eae49",
+          "path_id": "-6310114244148379436",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9b65ebbd6325ac1aae708fd53c0eae49.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 12355,
+          "bundle_sha256": "044106f367bd2c83dd9c4937dd3e50ec29f9cea7d5869149e00cd618063b5829"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "bf9b727ea640dab8b32268816853486c43a70fc622822b8856519bdc19e18039"
+      },
+      "transfer_view": {
+        "rid": 3986547923078610944,
+        "type": {
+          "class": "ECFightRolePetTransferView",
+          "ns": "",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "mGraphGroups": [
+            {
+              "m_FileID": 0,
+              "m_PathID": -1697825927967522604
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 7240470374023774420
+            }
+          ],
+          "mTransferTime": 0.15000000596046448,
+          "mHidePlayable": {
+            "m_FileID": 6,
+            "m_PathID": 1301453727255208296
+          },
+          "mShowPlayable": {
+            "m_FileID": 6,
+            "m_PathID": 1301453727255208296
+          }
+        }
+      },
+      "graph_groups": [
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9207.bundle",
+            "bundle_hash": "9b65ebbd6325ac1aae708fd53c0eae49",
+            "path_id": "-1697825927967522604",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9b65ebbd6325ac1aae708fd53c0eae49.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 12355,
+            "bundle_sha256": "044106f367bd2c83dd9c4937dd3e50ec29f9cea7d5869149e00cd618063b5829"
+          },
+          "type": "GameObject",
+          "object_sha256": "c48a089216e2fb1ae13aa644323743304481b3d30f69d1e4f52a210f890b8e23"
+        },
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9207.bundle",
+            "bundle_hash": "9b65ebbd6325ac1aae708fd53c0eae49",
+            "path_id": "7240470374023774420",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/9b65ebbd6325ac1aae708fd53c0eae49.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 12355,
+            "bundle_sha256": "044106f367bd2c83dd9c4937dd3e50ec29f9cea7d5869149e00cd618063b5829"
+          },
+          "type": "GameObject",
+          "object_sha256": "e969119e40fea5d938c2125fa04783690c24c4dd0c0262657e02524971fc908d"
+        }
+      ],
+      "hide": {
+        "source": {
+          "bundle": "defaultpackage_share_0b6e3eb1e9d7f4e89f485935f2718c98.bundle",
+          "bundle_hash": "87eed181e748863ff96503df84105a14",
+          "path_id": "1301453727255208296",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/87eed181e748863ff96503df84105a14.bundle",
+          "raw_size": 4218,
+          "raw_sha256": "a10919773f6049fe38a7cf21ff2c683b02488107ea1dab41f668f350b53fc5a2"
+        },
+        "type": "GameObject",
+        "object_sha256": "9c3a0d07c63f43a0ad3d4757c2735e0b0a53736f76ad60b823b794e22ee3c350"
+      },
+      "show": {
+        "source": {
+          "bundle": "defaultpackage_share_0b6e3eb1e9d7f4e89f485935f2718c98.bundle",
+          "bundle_hash": "87eed181e748863ff96503df84105a14",
+          "path_id": "1301453727255208296",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/87eed181e748863ff96503df84105a14.bundle",
+          "raw_size": 4218,
+          "raw_sha256": "a10919773f6049fe38a7cf21ff2c683b02488107ea1dab41f668f350b53fc5a2"
+        },
+        "type": "GameObject",
+        "object_sha256": "9c3a0d07c63f43a0ad3d4757c2735e0b0a53736f76ad60b823b794e22ee3c350"
+      }
+    },
+    {
+      "entity_id": 9208,
+      "follower": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9208.bundle",
+          "bundle_hash": "fbb0877a3caad1c5441745ec8b8c9747",
+          "path_id": "619665397727618007",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/fbb0877a3caad1c5441745ec8b8c9747.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 10332,
+          "bundle_sha256": "9b4ef045f5039e9f757ac666fc2b5ca3123451d27ab4a691e1e62462e37b120d"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "f0b43c68e93d4d3f99741ca32186c55d7c0c326e30c282f02928e01c33fa9321"
+      },
+      "follower_fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 5008421359998395351
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": 4898996608772622675
+        },
+        "m_Name": "",
+        "mMoveGridTime": 0.2199999988079071,
+        "mMyTransform": {
+          "m_FileID": 0,
+          "m_PathID": -2946726518088539177
+        },
+        "mModelTransform": {
+          "m_FileID": 0,
+          "m_PathID": -9072341998450449449
+        },
+        "mMoveAnimPlayable": {
+          "m_FileID": 6,
+          "m_PathID": -3532280150990133271
+        },
+        "mStartMovingDelay": 0.10000000149011612,
+        "mTeleportDistance": -1,
+        "mFollowPosZ": 0,
+        "mUseLastMovingData": 1
+      },
+      "model_transform": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9208.bundle",
+          "bundle_hash": "fbb0877a3caad1c5441745ec8b8c9747",
+          "path_id": "-9072341998450449449",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/fbb0877a3caad1c5441745ec8b8c9747.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 10332,
+          "bundle_sha256": "9b4ef045f5039e9f757ac666fc2b5ca3123451d27ab4a691e1e62462e37b120d"
+        },
+        "type": "Transform",
+        "object_sha256": "aefca9792787dfa82e82c211efa3b607ab725f1a9d389b735508a40960d6c335"
+      },
+      "move_graph": {
+        "source": {
+          "bundle": "defaultpackage_share_e80258fa9dbb7f62767ace220b4e65b7.bundle",
+          "bundle_hash": "5caa4b15125ba8e48b11c0357298b99b",
+          "path_id": "-3532280150990133271",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/5caa4b15125ba8e48b11c0357298b99b.bundle",
+          "raw_size": 2558,
+          "raw_sha256": "9f65c50eed4d3ed3b6b4c23bb7cca5c558fee25c46ca4adfad4083dca51c7ea0"
+        },
+        "type": "GameObject",
+        "object_sha256": "fd3bcb7b944561da78a0f4cb77535813b2a84800e5206950c24fbc2466fc17ef"
+      },
+      "transfer_driver": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9208.bundle",
+          "bundle_hash": "fbb0877a3caad1c5441745ec8b8c9747",
+          "path_id": "-8885914346103577641",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/fbb0877a3caad1c5441745ec8b8c9747.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 10332,
+          "bundle_sha256": "9b4ef045f5039e9f757ac666fc2b5ca3123451d27ab4a691e1e62462e37b120d"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "f1e596014f89ce5f4fc49952557ae68db12b9c43f7f74f91b7d9f2624281e9d9"
+      },
+      "transfer_view": {
+        "rid": 3986547923078610944,
+        "type": {
+          "class": "ECFightRolePetTransferView",
+          "ns": "",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "mGraphGroups": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 8722721686223119319
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": -1835163988569431081
+            }
+          ],
+          "mTransferTime": 0.15000000596046448,
+          "mHidePlayable": {
+            "m_FileID": 3,
+            "m_PathID": 1301453727255208296
+          },
+          "mShowPlayable": {
+            "m_FileID": 3,
+            "m_PathID": 1301453727255208296
+          }
+        }
+      },
+      "graph_groups": [
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9208.bundle",
+            "bundle_hash": "fbb0877a3caad1c5441745ec8b8c9747",
+            "path_id": "8722721686223119319",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/fbb0877a3caad1c5441745ec8b8c9747.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 10332,
+            "bundle_sha256": "9b4ef045f5039e9f757ac666fc2b5ca3123451d27ab4a691e1e62462e37b120d"
+          },
+          "type": "GameObject",
+          "object_sha256": "47bbc1bdec9dfaa723147e7dfb8ca22a35fafe890966ae9d04069090692747a1"
+        },
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9208.bundle",
+            "bundle_hash": "fbb0877a3caad1c5441745ec8b8c9747",
+            "path_id": "-1835163988569431081",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/fbb0877a3caad1c5441745ec8b8c9747.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 10332,
+            "bundle_sha256": "9b4ef045f5039e9f757ac666fc2b5ca3123451d27ab4a691e1e62462e37b120d"
+          },
+          "type": "GameObject",
+          "object_sha256": "985adf37d229c61439a6e64af9940156e5e9e90876c79ca1434f1bc6112e64f1"
+        }
+      ],
+      "hide": {
+        "source": {
+          "bundle": "defaultpackage_share_0b6e3eb1e9d7f4e89f485935f2718c98.bundle",
+          "bundle_hash": "87eed181e748863ff96503df84105a14",
+          "path_id": "1301453727255208296",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/87eed181e748863ff96503df84105a14.bundle",
+          "raw_size": 4218,
+          "raw_sha256": "a10919773f6049fe38a7cf21ff2c683b02488107ea1dab41f668f350b53fc5a2"
+        },
+        "type": "GameObject",
+        "object_sha256": "9c3a0d07c63f43a0ad3d4757c2735e0b0a53736f76ad60b823b794e22ee3c350"
+      },
+      "show": {
+        "source": {
+          "bundle": "defaultpackage_share_0b6e3eb1e9d7f4e89f485935f2718c98.bundle",
+          "bundle_hash": "87eed181e748863ff96503df84105a14",
+          "path_id": "1301453727255208296",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/87eed181e748863ff96503df84105a14.bundle",
+          "raw_size": 4218,
+          "raw_sha256": "a10919773f6049fe38a7cf21ff2c683b02488107ea1dab41f668f350b53fc5a2"
+        },
+        "type": "GameObject",
+        "object_sha256": "9c3a0d07c63f43a0ad3d4757c2735e0b0a53736f76ad60b823b794e22ee3c350"
+      }
+    },
+    {
+      "entity_id": 9209,
+      "follower": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9209.bundle",
+          "bundle_hash": "981921f0b92c9f8a859c4dcc3aa1ab92",
+          "path_id": "558418123335825640",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/981921f0b92c9f8a859c4dcc3aa1ab92.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 13346,
+          "bundle_sha256": "e95e8e064f91b101f74e5e21641d7a6a0b3cbce44b148c24a2e5163fbcaaeca6"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "004ead4cd18b68377563da5518b37c7543780fe6374457cafbd1fe02c3e73f24"
+      },
+      "follower_fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 4780004540352461032
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": 4898996608772622675
+        },
+        "m_Name": "",
+        "mMoveGridTime": 0.2199999988079071,
+        "mMyTransform": {
+          "m_FileID": 0,
+          "m_PathID": 435550975117654248
+        },
+        "mModelTransform": {
+          "m_FileID": 0,
+          "m_PathID": -5705402319994259224
+        },
+        "mMoveAnimPlayable": {
+          "m_FileID": 7,
+          "m_PathID": -3532280150990133271
+        },
+        "mStartMovingDelay": 0.10000000149011612,
+        "mTeleportDistance": -1,
+        "mFollowPosZ": 0,
+        "mUseLastMovingData": 1
+      },
+      "model_transform": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9209.bundle",
+          "bundle_hash": "981921f0b92c9f8a859c4dcc3aa1ab92",
+          "path_id": "-5705402319994259224",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/981921f0b92c9f8a859c4dcc3aa1ab92.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 13346,
+          "bundle_sha256": "e95e8e064f91b101f74e5e21641d7a6a0b3cbce44b148c24a2e5163fbcaaeca6"
+        },
+        "type": "Transform",
+        "object_sha256": "624c3db051ecfce0336a7f36bad7c9dea4c4ce1e6d94e8a513385268821efbee"
+      },
+      "move_graph": {
+        "source": {
+          "bundle": "defaultpackage_share_e80258fa9dbb7f62767ace220b4e65b7.bundle",
+          "bundle_hash": "5caa4b15125ba8e48b11c0357298b99b",
+          "path_id": "-3532280150990133271",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/5caa4b15125ba8e48b11c0357298b99b.bundle",
+          "raw_size": 2558,
+          "raw_sha256": "9f65c50eed4d3ed3b6b4c23bb7cca5c558fee25c46ca4adfad4083dca51c7ea0"
+        },
+        "type": "GameObject",
+        "object_sha256": "fd3bcb7b944561da78a0f4cb77535813b2a84800e5206950c24fbc2466fc17ef"
+      },
+      "transfer_driver": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9209.bundle",
+          "bundle_hash": "981921f0b92c9f8a859c4dcc3aa1ab92",
+          "path_id": "-3010528853488731928",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/981921f0b92c9f8a859c4dcc3aa1ab92.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 13346,
+          "bundle_sha256": "e95e8e064f91b101f74e5e21641d7a6a0b3cbce44b148c24a2e5163fbcaaeca6"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "d19c4d137b81724ad9da7f62b5231181a6bd30c99cb0f36c0da166a9aa79d092"
+      },
+      "transfer_view": {
+        "rid": 3986547923078610944,
+        "type": {
+          "class": "ECFightRolePetTransferView",
+          "ns": "",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "mGraphGroups": [
+            {
+              "m_FileID": 0,
+              "m_PathID": -2772617196683298584
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 3619966533588121832
+            }
+          ],
+          "mTransferTime": 0.15000000596046448,
+          "mHidePlayable": {
+            "m_FileID": 6,
+            "m_PathID": 1301453727255208296
+          },
+          "mShowPlayable": {
+            "m_FileID": 6,
+            "m_PathID": 1301453727255208296
+          }
+        }
+      },
+      "graph_groups": [
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9209.bundle",
+            "bundle_hash": "981921f0b92c9f8a859c4dcc3aa1ab92",
+            "path_id": "-2772617196683298584",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/981921f0b92c9f8a859c4dcc3aa1ab92.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 13346,
+            "bundle_sha256": "e95e8e064f91b101f74e5e21641d7a6a0b3cbce44b148c24a2e5163fbcaaeca6"
+          },
+          "type": "GameObject",
+          "object_sha256": "7be36afd15f53d77c46c551b628c27d4fc583d9783d1341b4a206de7ccb39f5f"
+        },
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9209.bundle",
+            "bundle_hash": "981921f0b92c9f8a859c4dcc3aa1ab92",
+            "path_id": "3619966533588121832",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/981921f0b92c9f8a859c4dcc3aa1ab92.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 13346,
+            "bundle_sha256": "e95e8e064f91b101f74e5e21641d7a6a0b3cbce44b148c24a2e5163fbcaaeca6"
+          },
+          "type": "GameObject",
+          "object_sha256": "6531ed31c45c1b3085d6a9e55ca6aa3c36f355012a1c0581832f1ccc9a097663"
+        }
+      ],
+      "hide": {
+        "source": {
+          "bundle": "defaultpackage_share_0b6e3eb1e9d7f4e89f485935f2718c98.bundle",
+          "bundle_hash": "87eed181e748863ff96503df84105a14",
+          "path_id": "1301453727255208296",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/87eed181e748863ff96503df84105a14.bundle",
+          "raw_size": 4218,
+          "raw_sha256": "a10919773f6049fe38a7cf21ff2c683b02488107ea1dab41f668f350b53fc5a2"
+        },
+        "type": "GameObject",
+        "object_sha256": "9c3a0d07c63f43a0ad3d4757c2735e0b0a53736f76ad60b823b794e22ee3c350"
+      },
+      "show": {
+        "source": {
+          "bundle": "defaultpackage_share_0b6e3eb1e9d7f4e89f485935f2718c98.bundle",
+          "bundle_hash": "87eed181e748863ff96503df84105a14",
+          "path_id": "1301453727255208296",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/87eed181e748863ff96503df84105a14.bundle",
+          "raw_size": 4218,
+          "raw_sha256": "a10919773f6049fe38a7cf21ff2c683b02488107ea1dab41f668f350b53fc5a2"
+        },
+        "type": "GameObject",
+        "object_sha256": "9c3a0d07c63f43a0ad3d4757c2735e0b0a53736f76ad60b823b794e22ee3c350"
+      }
+    },
+    {
+      "entity_id": 9210,
+      "follower": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9210.bundle",
+          "bundle_hash": "e2571a7a2a14b1566d3119e038201c63",
+          "path_id": "-1332121225959395294",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/e2571a7a2a14b1566d3119e038201c63.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 13274,
+          "bundle_sha256": "3882c5e6e44cebc76a796f41cc8d5710eae773922667140bf9bac2ed686aabe4"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "0ba777db41a97cabd615d4a6dceb6a9288297b95f7e3e174e06254d1f1a9299b"
+      },
+      "follower_fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 4129100627886387234
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": 4898996608772622675
+        },
+        "m_Name": "",
+        "mMoveGridTime": 0.2199999988079071,
+        "mMyTransform": {
+          "m_FileID": 0,
+          "m_PathID": -2038946284874846174
+        },
+        "mModelTransform": {
+          "m_FileID": 0,
+          "m_PathID": -4709128598857338846
+        },
+        "mMoveAnimPlayable": {
+          "m_FileID": 7,
+          "m_PathID": -3532280150990133271
+        },
+        "mStartMovingDelay": 0.10000000149011612,
+        "mTeleportDistance": -1,
+        "mFollowPosZ": 0,
+        "mUseLastMovingData": 1
+      },
+      "model_transform": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9210.bundle",
+          "bundle_hash": "e2571a7a2a14b1566d3119e038201c63",
+          "path_id": "-4709128598857338846",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/e2571a7a2a14b1566d3119e038201c63.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 13274,
+          "bundle_sha256": "3882c5e6e44cebc76a796f41cc8d5710eae773922667140bf9bac2ed686aabe4"
+        },
+        "type": "Transform",
+        "object_sha256": "f65346bdd27342295b637f61d0107543a4ede308225de0b2d6f6571a6e86a285"
+      },
+      "move_graph": {
+        "source": {
+          "bundle": "defaultpackage_share_e80258fa9dbb7f62767ace220b4e65b7.bundle",
+          "bundle_hash": "5caa4b15125ba8e48b11c0357298b99b",
+          "path_id": "-3532280150990133271",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/5caa4b15125ba8e48b11c0357298b99b.bundle",
+          "raw_size": 2558,
+          "raw_sha256": "9f65c50eed4d3ed3b6b4c23bb7cca5c558fee25c46ca4adfad4083dca51c7ea0"
+        },
+        "type": "GameObject",
+        "object_sha256": "fd3bcb7b944561da78a0f4cb77535813b2a84800e5206950c24fbc2466fc17ef"
+      },
+      "transfer_driver": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9210.bundle",
+          "bundle_hash": "e2571a7a2a14b1566d3119e038201c63",
+          "path_id": "-1466376987912654814",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/e2571a7a2a14b1566d3119e038201c63.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 13274,
+          "bundle_sha256": "3882c5e6e44cebc76a796f41cc8d5710eae773922667140bf9bac2ed686aabe4"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "a4f219dc6f4a56eb742694c5abfd401a602bb4d5dcf0edb668c25892b536ce70"
+      },
+      "transfer_view": {
+        "rid": 3986547923078610944,
+        "type": {
+          "class": "ECFightRolePetTransferView",
+          "ns": "",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "mGraphGroups": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 5708271014887993378
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": -148748236639391710
+            }
+          ],
+          "mTransferTime": 0.15000000596046448,
+          "mHidePlayable": {
+            "m_FileID": 6,
+            "m_PathID": 2105701826456483659
+          },
+          "mShowPlayable": {
+            "m_FileID": 6,
+            "m_PathID": 2105701826456483659
+          }
+        }
+      },
+      "graph_groups": [
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9210.bundle",
+            "bundle_hash": "e2571a7a2a14b1566d3119e038201c63",
+            "path_id": "5708271014887993378",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/e2571a7a2a14b1566d3119e038201c63.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 13274,
+            "bundle_sha256": "3882c5e6e44cebc76a796f41cc8d5710eae773922667140bf9bac2ed686aabe4"
+          },
+          "type": "GameObject",
+          "object_sha256": "9e640346f86bd90b1238629af742e490c3afaf04ab547a518310e8377bad1907"
+        },
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9210.bundle",
+            "bundle_hash": "e2571a7a2a14b1566d3119e038201c63",
+            "path_id": "-148748236639391710",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/e2571a7a2a14b1566d3119e038201c63.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 13274,
+            "bundle_sha256": "3882c5e6e44cebc76a796f41cc8d5710eae773922667140bf9bac2ed686aabe4"
+          },
+          "type": "GameObject",
+          "object_sha256": "7422f09af54ce825e3dbeeac5b2bde463b371625a443dc0299012be6ac0a1ad0"
+        }
+      ],
+      "hide": {
+        "source": {
+          "bundle": "defaultpackage_share_076f83d00e0daeec38bc046479f4475d.bundle",
+          "bundle_hash": "1f687489e2021790a9cba1d9a978fb9d",
+          "path_id": "2105701826456483659",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/1f687489e2021790a9cba1d9a978fb9d.bundle",
+          "raw_size": 18046,
+          "raw_sha256": "6a7831e93d0fa8e010573a93d1ffb730af0fccf3ae7b29599cf0acb82b3036b3"
+        },
+        "type": "GameObject",
+        "object_sha256": "667219a2d0f49ee3c0560a266bafa3192d51bed84e47eee33ff6b361316bebd2"
+      },
+      "show": {
+        "source": {
+          "bundle": "defaultpackage_share_076f83d00e0daeec38bc046479f4475d.bundle",
+          "bundle_hash": "1f687489e2021790a9cba1d9a978fb9d",
+          "path_id": "2105701826456483659",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/1f687489e2021790a9cba1d9a978fb9d.bundle",
+          "raw_size": 18046,
+          "raw_sha256": "6a7831e93d0fa8e010573a93d1ffb730af0fccf3ae7b29599cf0acb82b3036b3"
+        },
+        "type": "GameObject",
+        "object_sha256": "667219a2d0f49ee3c0560a266bafa3192d51bed84e47eee33ff6b361316bebd2"
+      }
+    },
+    {
+      "entity_id": 9211,
+      "follower": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9211.bundle",
+          "bundle_hash": "22dd152b1bb9925daf77e1e0e93f21c8",
+          "path_id": "4729131147221882300",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/22dd152b1bb9925daf77e1e0e93f21c8.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 17415,
+          "bundle_sha256": "9958098a3840e9d5e6e545f4d762bd097b74622e0e971138d923eef6499cb8c0"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "9f9a0a05f57dda56d8768d8d3381da217f6572031addd0278284bb79ad651e82"
+      },
+      "follower_fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 5081379571875730876
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": 4898996608772622675
+        },
+        "m_Name": "",
+        "mMoveGridTime": 0.2199999988079071,
+        "mMyTransform": {
+          "m_FileID": 0,
+          "m_PathID": 7845407530020984252
+        },
+        "mModelTransform": {
+          "m_FileID": 0,
+          "m_PathID": -5464468994761599556
+        },
+        "mMoveAnimPlayable": {
+          "m_FileID": 5,
+          "m_PathID": -3532280150990133271
+        },
+        "mStartMovingDelay": 0.10000000149011612,
+        "mTeleportDistance": -1,
+        "mFollowPosZ": 0,
+        "mUseLastMovingData": 1
+      },
+      "model_transform": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9211.bundle",
+          "bundle_hash": "22dd152b1bb9925daf77e1e0e93f21c8",
+          "path_id": "-5464468994761599556",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/22dd152b1bb9925daf77e1e0e93f21c8.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 17415,
+          "bundle_sha256": "9958098a3840e9d5e6e545f4d762bd097b74622e0e971138d923eef6499cb8c0"
+        },
+        "type": "Transform",
+        "object_sha256": "b770110bd7740e55f3625df0c85241741f75ba421fc170b879af1245b9e9c09e"
+      },
+      "move_graph": {
+        "source": {
+          "bundle": "defaultpackage_share_e80258fa9dbb7f62767ace220b4e65b7.bundle",
+          "bundle_hash": "5caa4b15125ba8e48b11c0357298b99b",
+          "path_id": "-3532280150990133271",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/5caa4b15125ba8e48b11c0357298b99b.bundle",
+          "raw_size": 2558,
+          "raw_sha256": "9f65c50eed4d3ed3b6b4c23bb7cca5c558fee25c46ca4adfad4083dca51c7ea0"
+        },
+        "type": "GameObject",
+        "object_sha256": "fd3bcb7b944561da78a0f4cb77535813b2a84800e5206950c24fbc2466fc17ef"
+      },
+      "transfer_driver": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9211.bundle",
+          "bundle_hash": "22dd152b1bb9925daf77e1e0e93f21c8",
+          "path_id": "1314462192867300796",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/22dd152b1bb9925daf77e1e0e93f21c8.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 17415,
+          "bundle_sha256": "9958098a3840e9d5e6e545f4d762bd097b74622e0e971138d923eef6499cb8c0"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "0deb90f4b4de6b4e18a2940a77fc8d08c8e3c31053b01f7fd1240ef6268c693d"
+      },
+      "transfer_view": {
+        "rid": 3986547923078610944,
+        "type": {
+          "class": "ECFightRolePetTransferView",
+          "ns": "",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "mGraphGroups": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 8986656866979632572
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": -3112605031389178436
+            }
+          ],
+          "mTransferTime": 0.15000000596046448,
+          "mHidePlayable": {
+            "m_FileID": 4,
+            "m_PathID": 2105701826456483659
+          },
+          "mShowPlayable": {
+            "m_FileID": 4,
+            "m_PathID": 2105701826456483659
+          }
+        }
+      },
+      "graph_groups": [
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9211.bundle",
+            "bundle_hash": "22dd152b1bb9925daf77e1e0e93f21c8",
+            "path_id": "8986656866979632572",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/22dd152b1bb9925daf77e1e0e93f21c8.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 17415,
+            "bundle_sha256": "9958098a3840e9d5e6e545f4d762bd097b74622e0e971138d923eef6499cb8c0"
+          },
+          "type": "GameObject",
+          "object_sha256": "0b3e34f6d494c22c659b9c8bafb4a51604e1d271c1b9696cada56e81b43db267"
+        },
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9211.bundle",
+            "bundle_hash": "22dd152b1bb9925daf77e1e0e93f21c8",
+            "path_id": "-3112605031389178436",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/22dd152b1bb9925daf77e1e0e93f21c8.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 17415,
+            "bundle_sha256": "9958098a3840e9d5e6e545f4d762bd097b74622e0e971138d923eef6499cb8c0"
+          },
+          "type": "GameObject",
+          "object_sha256": "821e51772e423d1b1becd9835c305a698ea7f7f27301add13845bce6ca1e5474"
+        }
+      ],
+      "hide": {
+        "source": {
+          "bundle": "defaultpackage_share_076f83d00e0daeec38bc046479f4475d.bundle",
+          "bundle_hash": "1f687489e2021790a9cba1d9a978fb9d",
+          "path_id": "2105701826456483659",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/1f687489e2021790a9cba1d9a978fb9d.bundle",
+          "raw_size": 18046,
+          "raw_sha256": "6a7831e93d0fa8e010573a93d1ffb730af0fccf3ae7b29599cf0acb82b3036b3"
+        },
+        "type": "GameObject",
+        "object_sha256": "667219a2d0f49ee3c0560a266bafa3192d51bed84e47eee33ff6b361316bebd2"
+      },
+      "show": {
+        "source": {
+          "bundle": "defaultpackage_share_076f83d00e0daeec38bc046479f4475d.bundle",
+          "bundle_hash": "1f687489e2021790a9cba1d9a978fb9d",
+          "path_id": "2105701826456483659",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/1f687489e2021790a9cba1d9a978fb9d.bundle",
+          "raw_size": 18046,
+          "raw_sha256": "6a7831e93d0fa8e010573a93d1ffb730af0fccf3ae7b29599cf0acb82b3036b3"
+        },
+        "type": "GameObject",
+        "object_sha256": "667219a2d0f49ee3c0560a266bafa3192d51bed84e47eee33ff6b361316bebd2"
+      }
+    },
+    {
+      "entity_id": 9212,
+      "follower": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9212.bundle",
+          "bundle_hash": "66dfb45bb9f05faf4e15840af2485e76",
+          "path_id": "2474659192877995648",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/66dfb45bb9f05faf4e15840af2485e76.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 12486,
+          "bundle_sha256": "02aee0077f392fe8339f34cd11733fc7f9eed02b107293bc1e39afd5a18bc863"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "3744b257784d20bbbe90c45779380deb59e902686731023befe9053c03374d57"
+      },
+      "follower_fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 1949940264008865408
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": 4898996608772622675
+        },
+        "m_Name": "",
+        "mMoveGridTime": 0.2199999988079071,
+        "mMyTransform": {
+          "m_FileID": 0,
+          "m_PathID": 8725227997279803008
+        },
+        "mModelTransform": {
+          "m_FileID": 0,
+          "m_PathID": 454295873668503168
+        },
+        "mMoveAnimPlayable": {
+          "m_FileID": 6,
+          "m_PathID": -3532280150990133271
+        },
+        "mStartMovingDelay": 0.10000000149011612,
+        "mTeleportDistance": -1,
+        "mFollowPosZ": 0,
+        "mUseLastMovingData": 1
+      },
+      "model_transform": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9212.bundle",
+          "bundle_hash": "66dfb45bb9f05faf4e15840af2485e76",
+          "path_id": "454295873668503168",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/66dfb45bb9f05faf4e15840af2485e76.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 12486,
+          "bundle_sha256": "02aee0077f392fe8339f34cd11733fc7f9eed02b107293bc1e39afd5a18bc863"
+        },
+        "type": "Transform",
+        "object_sha256": "fd221cb976eb4a9280576eb3c1f3e30ebb0f72dda9b536240eae36050c20076f"
+      },
+      "move_graph": {
+        "source": {
+          "bundle": "defaultpackage_share_e80258fa9dbb7f62767ace220b4e65b7.bundle",
+          "bundle_hash": "5caa4b15125ba8e48b11c0357298b99b",
+          "path_id": "-3532280150990133271",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/5caa4b15125ba8e48b11c0357298b99b.bundle",
+          "raw_size": 2558,
+          "raw_sha256": "9f65c50eed4d3ed3b6b4c23bb7cca5c558fee25c46ca4adfad4083dca51c7ea0"
+        },
+        "type": "GameObject",
+        "object_sha256": "fd3bcb7b944561da78a0f4cb77535813b2a84800e5206950c24fbc2466fc17ef"
+      },
+      "transfer_driver": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9212.bundle",
+          "bundle_hash": "66dfb45bb9f05faf4e15840af2485e76",
+          "path_id": "8480121809162655360",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/66dfb45bb9f05faf4e15840af2485e76.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 12486,
+          "bundle_sha256": "02aee0077f392fe8339f34cd11733fc7f9eed02b107293bc1e39afd5a18bc863"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "b4930052a8809d6487f5c82074daee3b9d6bea62e45ed2cfde9942cb864d0542"
+      },
+      "transfer_view": {
+        "rid": 3986547923078610944,
+        "type": {
+          "class": "ECFightRolePetTransferView",
+          "ns": "",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "mGraphGroups": [
+            {
+              "m_FileID": 0,
+              "m_PathID": -7167831040023210368
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": -4806755185737804160
+            }
+          ],
+          "mTransferTime": 0.15000000596046448,
+          "mHidePlayable": {
+            "m_FileID": 5,
+            "m_PathID": 2105701826456483659
+          },
+          "mShowPlayable": {
+            "m_FileID": 5,
+            "m_PathID": 2105701826456483659
+          }
+        }
+      },
+      "graph_groups": [
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9212.bundle",
+            "bundle_hash": "66dfb45bb9f05faf4e15840af2485e76",
+            "path_id": "-7167831040023210368",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/66dfb45bb9f05faf4e15840af2485e76.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 12486,
+            "bundle_sha256": "02aee0077f392fe8339f34cd11733fc7f9eed02b107293bc1e39afd5a18bc863"
+          },
+          "type": "GameObject",
+          "object_sha256": "4be88815a766a0ac1d72d215d2de33fa58a3b386fdd91d6ec6ddbff1efeb13b8"
+        },
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9212.bundle",
+            "bundle_hash": "66dfb45bb9f05faf4e15840af2485e76",
+            "path_id": "-4806755185737804160",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/66dfb45bb9f05faf4e15840af2485e76.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 12486,
+            "bundle_sha256": "02aee0077f392fe8339f34cd11733fc7f9eed02b107293bc1e39afd5a18bc863"
+          },
+          "type": "GameObject",
+          "object_sha256": "feb984a38163d4a0162b25bf92cc78db1236fdeca5fb694ac95464f747f77042"
+        }
+      ],
+      "hide": {
+        "source": {
+          "bundle": "defaultpackage_share_076f83d00e0daeec38bc046479f4475d.bundle",
+          "bundle_hash": "1f687489e2021790a9cba1d9a978fb9d",
+          "path_id": "2105701826456483659",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/1f687489e2021790a9cba1d9a978fb9d.bundle",
+          "raw_size": 18046,
+          "raw_sha256": "6a7831e93d0fa8e010573a93d1ffb730af0fccf3ae7b29599cf0acb82b3036b3"
+        },
+        "type": "GameObject",
+        "object_sha256": "667219a2d0f49ee3c0560a266bafa3192d51bed84e47eee33ff6b361316bebd2"
+      },
+      "show": {
+        "source": {
+          "bundle": "defaultpackage_share_076f83d00e0daeec38bc046479f4475d.bundle",
+          "bundle_hash": "1f687489e2021790a9cba1d9a978fb9d",
+          "path_id": "2105701826456483659",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/1f687489e2021790a9cba1d9a978fb9d.bundle",
+          "raw_size": 18046,
+          "raw_sha256": "6a7831e93d0fa8e010573a93d1ffb730af0fccf3ae7b29599cf0acb82b3036b3"
+        },
+        "type": "GameObject",
+        "object_sha256": "667219a2d0f49ee3c0560a266bafa3192d51bed84e47eee33ff6b361316bebd2"
+      }
+    },
+    {
+      "entity_id": 9213,
+      "follower": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9213.bundle",
+          "bundle_hash": "989cee4a0be217ebc9d1ce6545cf97b0",
+          "path_id": "9184122959480259961",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/989cee4a0be217ebc9d1ce6545cf97b0.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 12112,
+          "bundle_sha256": "dbb8e8b0b8e0bb13431a6013584c56a4526f3678e5d3cb22b5950bd35207731d"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "d49ccfb6da8107a9445583ac11bad0b2bc50c20fb74a94f12805b7212c5b5f44"
+      },
+      "follower_fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 8856515427685533049
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": 4898996608772622675
+        },
+        "m_Name": "",
+        "mMoveGridTime": 0.2199999988079071,
+        "mMyTransform": {
+          "m_FileID": 0,
+          "m_PathID": -4076884911189359239
+        },
+        "mModelTransform": {
+          "m_FileID": 0,
+          "m_PathID": 4107263964637136249
+        },
+        "mMoveAnimPlayable": {
+          "m_FileID": 7,
+          "m_PathID": -3532280150990133271
+        },
+        "mStartMovingDelay": 0.10000000149011612,
+        "mTeleportDistance": -1,
+        "mFollowPosZ": 0,
+        "mUseLastMovingData": 1
+      },
+      "model_transform": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9213.bundle",
+          "bundle_hash": "989cee4a0be217ebc9d1ce6545cf97b0",
+          "path_id": "4107263964637136249",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/989cee4a0be217ebc9d1ce6545cf97b0.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 12112,
+          "bundle_sha256": "dbb8e8b0b8e0bb13431a6013584c56a4526f3678e5d3cb22b5950bd35207731d"
+        },
+        "type": "Transform",
+        "object_sha256": "134b9a1b46034ed85546244c80ced9f80d80ea93526708c6280cf5a92d05649c"
+      },
+      "move_graph": {
+        "source": {
+          "bundle": "defaultpackage_share_e80258fa9dbb7f62767ace220b4e65b7.bundle",
+          "bundle_hash": "5caa4b15125ba8e48b11c0357298b99b",
+          "path_id": "-3532280150990133271",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/5caa4b15125ba8e48b11c0357298b99b.bundle",
+          "raw_size": 2558,
+          "raw_sha256": "9f65c50eed4d3ed3b6b4c23bb7cca5c558fee25c46ca4adfad4083dca51c7ea0"
+        },
+        "type": "GameObject",
+        "object_sha256": "fd3bcb7b944561da78a0f4cb77535813b2a84800e5206950c24fbc2466fc17ef"
+      },
+      "transfer_driver": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9213.bundle",
+          "bundle_hash": "989cee4a0be217ebc9d1ce6545cf97b0",
+          "path_id": "-4936601373203462791",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/989cee4a0be217ebc9d1ce6545cf97b0.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 12112,
+          "bundle_sha256": "dbb8e8b0b8e0bb13431a6013584c56a4526f3678e5d3cb22b5950bd35207731d"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "24fcb1abf66c936e778d5106eca7bf47f53dc08c9dd1552ed3a45ef443c01bb6"
+      },
+      "transfer_view": {
+        "rid": 3986547923078610944,
+        "type": {
+          "class": "ECFightRolePetTransferView",
+          "ns": "",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "mGraphGroups": [
+            {
+              "m_FileID": 0,
+              "m_PathID": -7055316992917273223
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 7708746514526209401
+            }
+          ],
+          "mTransferTime": 0.15000000596046448,
+          "mHidePlayable": {
+            "m_FileID": 5,
+            "m_PathID": 1301453727255208296
+          },
+          "mShowPlayable": {
+            "m_FileID": 5,
+            "m_PathID": 1301453727255208296
+          }
+        }
+      },
+      "graph_groups": [
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9213.bundle",
+            "bundle_hash": "989cee4a0be217ebc9d1ce6545cf97b0",
+            "path_id": "-7055316992917273223",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/989cee4a0be217ebc9d1ce6545cf97b0.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 12112,
+            "bundle_sha256": "dbb8e8b0b8e0bb13431a6013584c56a4526f3678e5d3cb22b5950bd35207731d"
+          },
+          "type": "GameObject",
+          "object_sha256": "49ab3a6c08ff5d51b60f297ca4751ff271f17ea4946f16383576cc330fd04b29"
+        },
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9213.bundle",
+            "bundle_hash": "989cee4a0be217ebc9d1ce6545cf97b0",
+            "path_id": "7708746514526209401",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/989cee4a0be217ebc9d1ce6545cf97b0.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 12112,
+            "bundle_sha256": "dbb8e8b0b8e0bb13431a6013584c56a4526f3678e5d3cb22b5950bd35207731d"
+          },
+          "type": "GameObject",
+          "object_sha256": "d218c4075a6120376b1431e2f8f4f5c4f5242b3a70c3fde109a48ffc6ab77d8e"
+        }
+      ],
+      "hide": {
+        "source": {
+          "bundle": "defaultpackage_share_0b6e3eb1e9d7f4e89f485935f2718c98.bundle",
+          "bundle_hash": "87eed181e748863ff96503df84105a14",
+          "path_id": "1301453727255208296",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/87eed181e748863ff96503df84105a14.bundle",
+          "raw_size": 4218,
+          "raw_sha256": "a10919773f6049fe38a7cf21ff2c683b02488107ea1dab41f668f350b53fc5a2"
+        },
+        "type": "GameObject",
+        "object_sha256": "9c3a0d07c63f43a0ad3d4757c2735e0b0a53736f76ad60b823b794e22ee3c350"
+      },
+      "show": {
+        "source": {
+          "bundle": "defaultpackage_share_0b6e3eb1e9d7f4e89f485935f2718c98.bundle",
+          "bundle_hash": "87eed181e748863ff96503df84105a14",
+          "path_id": "1301453727255208296",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/87eed181e748863ff96503df84105a14.bundle",
+          "raw_size": 4218,
+          "raw_sha256": "a10919773f6049fe38a7cf21ff2c683b02488107ea1dab41f668f350b53fc5a2"
+        },
+        "type": "GameObject",
+        "object_sha256": "9c3a0d07c63f43a0ad3d4757c2735e0b0a53736f76ad60b823b794e22ee3c350"
+      }
+    },
+    {
+      "entity_id": 9214,
+      "follower": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9214.bundle",
+          "bundle_hash": "2b071bd31e52c446567c5aa5243c68ec",
+          "path_id": "4930665888927690546",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/2b071bd31e52c446567c5aa5243c68ec.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 14421,
+          "bundle_sha256": "023561efd46c581287a1681caf591ab5d6421a791f1be7abfc8585abcfe5d474"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "cf3abf6e1993b0d001e768c2f77978d61277562b7bbf4255faad0aa5eb0bdc8e"
+      },
+      "follower_fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": -8149345840300118222
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": 4898996608772622675
+        },
+        "m_Name": "",
+        "mMoveGridTime": 0.2199999988079071,
+        "mMyTransform": {
+          "m_FileID": 0,
+          "m_PathID": 1292624576400371506
+        },
+        "mModelTransform": {
+          "m_FileID": 0,
+          "m_PathID": -2954452445340782798
+        },
+        "mMoveAnimPlayable": {
+          "m_FileID": 5,
+          "m_PathID": -3532280150990133271
+        },
+        "mStartMovingDelay": 0.10000000149011612,
+        "mTeleportDistance": -1,
+        "mFollowPosZ": 0,
+        "mUseLastMovingData": 1
+      },
+      "model_transform": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9214.bundle",
+          "bundle_hash": "2b071bd31e52c446567c5aa5243c68ec",
+          "path_id": "-2954452445340782798",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/2b071bd31e52c446567c5aa5243c68ec.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 14421,
+          "bundle_sha256": "023561efd46c581287a1681caf591ab5d6421a791f1be7abfc8585abcfe5d474"
+        },
+        "type": "Transform",
+        "object_sha256": "b35463483510bb5d67f836487c7b659f8c7f78646c4fbad0ff11a7edc4c7ff37"
+      },
+      "move_graph": {
+        "source": {
+          "bundle": "defaultpackage_share_e80258fa9dbb7f62767ace220b4e65b7.bundle",
+          "bundle_hash": "5caa4b15125ba8e48b11c0357298b99b",
+          "path_id": "-3532280150990133271",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/5caa4b15125ba8e48b11c0357298b99b.bundle",
+          "raw_size": 2558,
+          "raw_sha256": "9f65c50eed4d3ed3b6b4c23bb7cca5c558fee25c46ca4adfad4083dca51c7ea0"
+        },
+        "type": "GameObject",
+        "object_sha256": "fd3bcb7b944561da78a0f4cb77535813b2a84800e5206950c24fbc2466fc17ef"
+      },
+      "transfer_driver": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9214.bundle",
+          "bundle_hash": "2b071bd31e52c446567c5aa5243c68ec",
+          "path_id": "6634244172721794866",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/2b071bd31e52c446567c5aa5243c68ec.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 14421,
+          "bundle_sha256": "023561efd46c581287a1681caf591ab5d6421a791f1be7abfc8585abcfe5d474"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "47b27ae67116a00bf38840af109fbe6b4f5e2bc89f14951fa703e0a3191581f0"
+      },
+      "transfer_view": {
+        "rid": 3986547923078610944,
+        "type": {
+          "class": "ECFightRolePetTransferView",
+          "ns": "",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "mGraphGroups": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 523720501471719218
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": -5510085223665258702
+            }
+          ],
+          "mTransferTime": 0.15000000596046448,
+          "mHidePlayable": {
+            "m_FileID": 4,
+            "m_PathID": 1301453727255208296
+          },
+          "mShowPlayable": {
+            "m_FileID": 4,
+            "m_PathID": 1301453727255208296
+          }
+        }
+      },
+      "graph_groups": [
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9214.bundle",
+            "bundle_hash": "2b071bd31e52c446567c5aa5243c68ec",
+            "path_id": "523720501471719218",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/2b071bd31e52c446567c5aa5243c68ec.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 14421,
+            "bundle_sha256": "023561efd46c581287a1681caf591ab5d6421a791f1be7abfc8585abcfe5d474"
+          },
+          "type": "GameObject",
+          "object_sha256": "0e2958cdce856e181dec48c0b120be39d3aaa82586f39b2c4b7c8286f46d4c1e"
+        },
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9214.bundle",
+            "bundle_hash": "2b071bd31e52c446567c5aa5243c68ec",
+            "path_id": "-5510085223665258702",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/2b071bd31e52c446567c5aa5243c68ec.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 14421,
+            "bundle_sha256": "023561efd46c581287a1681caf591ab5d6421a791f1be7abfc8585abcfe5d474"
+          },
+          "type": "GameObject",
+          "object_sha256": "aa3eb0d5b12b954585aef299424fb7fcd997490880e3f479dd56c33bafa6dbcb"
+        }
+      ],
+      "hide": {
+        "source": {
+          "bundle": "defaultpackage_share_0b6e3eb1e9d7f4e89f485935f2718c98.bundle",
+          "bundle_hash": "87eed181e748863ff96503df84105a14",
+          "path_id": "1301453727255208296",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/87eed181e748863ff96503df84105a14.bundle",
+          "raw_size": 4218,
+          "raw_sha256": "a10919773f6049fe38a7cf21ff2c683b02488107ea1dab41f668f350b53fc5a2"
+        },
+        "type": "GameObject",
+        "object_sha256": "9c3a0d07c63f43a0ad3d4757c2735e0b0a53736f76ad60b823b794e22ee3c350"
+      },
+      "show": {
+        "source": {
+          "bundle": "defaultpackage_share_0b6e3eb1e9d7f4e89f485935f2718c98.bundle",
+          "bundle_hash": "87eed181e748863ff96503df84105a14",
+          "path_id": "1301453727255208296",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/87eed181e748863ff96503df84105a14.bundle",
+          "raw_size": 4218,
+          "raw_sha256": "a10919773f6049fe38a7cf21ff2c683b02488107ea1dab41f668f350b53fc5a2"
+        },
+        "type": "GameObject",
+        "object_sha256": "9c3a0d07c63f43a0ad3d4757c2735e0b0a53736f76ad60b823b794e22ee3c350"
+      }
+    },
+    {
+      "entity_id": 9215,
+      "follower": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9215.bundle",
+          "bundle_hash": "20683e604a93cbc59129f7c3fe7f6f3b",
+          "path_id": "8033004685870533820",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/20683e604a93cbc59129f7c3fe7f6f3b.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 9838,
+          "bundle_sha256": "3931b344fd6720d5b014d400619abb028d1ad60e6433fd4474ea502326e325fc"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "794efdb05f26a4eded2bd5e0b39841234f0f09b7722afe81cc2a15cc732555be"
+      },
+      "follower_fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 5098354528900910268
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": 4898996608772622675
+        },
+        "m_Name": "",
+        "mMoveGridTime": 0.2199999988079071,
+        "mMyTransform": {
+          "m_FileID": 0,
+          "m_PathID": 8887447321942002876
+        },
+        "mModelTransform": {
+          "m_FileID": 0,
+          "m_PathID": 1035141970701683900
+        },
+        "mMoveAnimPlayable": {
+          "m_FileID": 5,
+          "m_PathID": -3532280150990133271
+        },
+        "mStartMovingDelay": 0.10000000149011612,
+        "mTeleportDistance": -1,
+        "mFollowPosZ": 0,
+        "mUseLastMovingData": 1
+      },
+      "model_transform": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9215.bundle",
+          "bundle_hash": "20683e604a93cbc59129f7c3fe7f6f3b",
+          "path_id": "1035141970701683900",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/20683e604a93cbc59129f7c3fe7f6f3b.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 9838,
+          "bundle_sha256": "3931b344fd6720d5b014d400619abb028d1ad60e6433fd4474ea502326e325fc"
+        },
+        "type": "Transform",
+        "object_sha256": "1595c4cb5fd31d19734f23e37af650b267935bc59a91a7c06552c19d794fca13"
+      },
+      "move_graph": {
+        "source": {
+          "bundle": "defaultpackage_share_e80258fa9dbb7f62767ace220b4e65b7.bundle",
+          "bundle_hash": "5caa4b15125ba8e48b11c0357298b99b",
+          "path_id": "-3532280150990133271",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/5caa4b15125ba8e48b11c0357298b99b.bundle",
+          "raw_size": 2558,
+          "raw_sha256": "9f65c50eed4d3ed3b6b4c23bb7cca5c558fee25c46ca4adfad4083dca51c7ea0"
+        },
+        "type": "GameObject",
+        "object_sha256": "fd3bcb7b944561da78a0f4cb77535813b2a84800e5206950c24fbc2466fc17ef"
+      },
+      "transfer_driver": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9215.bundle",
+          "bundle_hash": "20683e604a93cbc59129f7c3fe7f6f3b",
+          "path_id": "1918422102764850364",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/20683e604a93cbc59129f7c3fe7f6f3b.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 9838,
+          "bundle_sha256": "3931b344fd6720d5b014d400619abb028d1ad60e6433fd4474ea502326e325fc"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "df7857491c68e9421e8e068fa99506dc2c505052584fa15b6e6c803662b5c118"
+      },
+      "transfer_view": {
+        "rid": 3986547923078610944,
+        "type": {
+          "class": "ECFightRolePetTransferView",
+          "ns": "",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "mGraphGroups": [
+            {
+              "m_FileID": 0,
+              "m_PathID": -3943372650568708932
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": -3650221089130312516
+            }
+          ],
+          "mTransferTime": 0.15000000596046448,
+          "mHidePlayable": {
+            "m_FileID": 4,
+            "m_PathID": 1301453727255208296
+          },
+          "mShowPlayable": {
+            "m_FileID": 4,
+            "m_PathID": 1301453727255208296
+          }
+        }
+      },
+      "graph_groups": [
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9215.bundle",
+            "bundle_hash": "20683e604a93cbc59129f7c3fe7f6f3b",
+            "path_id": "-3943372650568708932",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/20683e604a93cbc59129f7c3fe7f6f3b.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 9838,
+            "bundle_sha256": "3931b344fd6720d5b014d400619abb028d1ad60e6433fd4474ea502326e325fc"
+          },
+          "type": "GameObject",
+          "object_sha256": "6b9129b25037a6b74f417dbd66881cd97f03146adc321a03bc9b3dbdd8f36b0e"
+        },
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9215.bundle",
+            "bundle_hash": "20683e604a93cbc59129f7c3fe7f6f3b",
+            "path_id": "-3650221089130312516",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/20683e604a93cbc59129f7c3fe7f6f3b.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 9838,
+            "bundle_sha256": "3931b344fd6720d5b014d400619abb028d1ad60e6433fd4474ea502326e325fc"
+          },
+          "type": "GameObject",
+          "object_sha256": "2b9c6dfc6b2f4fc9e81c519659816715eeb1dcbf03772c5fcd6ea75296b3fc79"
+        }
+      ],
+      "hide": {
+        "source": {
+          "bundle": "defaultpackage_share_0b6e3eb1e9d7f4e89f485935f2718c98.bundle",
+          "bundle_hash": "87eed181e748863ff96503df84105a14",
+          "path_id": "1301453727255208296",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/87eed181e748863ff96503df84105a14.bundle",
+          "raw_size": 4218,
+          "raw_sha256": "a10919773f6049fe38a7cf21ff2c683b02488107ea1dab41f668f350b53fc5a2"
+        },
+        "type": "GameObject",
+        "object_sha256": "9c3a0d07c63f43a0ad3d4757c2735e0b0a53736f76ad60b823b794e22ee3c350"
+      },
+      "show": {
+        "source": {
+          "bundle": "defaultpackage_share_0b6e3eb1e9d7f4e89f485935f2718c98.bundle",
+          "bundle_hash": "87eed181e748863ff96503df84105a14",
+          "path_id": "1301453727255208296",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/87eed181e748863ff96503df84105a14.bundle",
+          "raw_size": 4218,
+          "raw_sha256": "a10919773f6049fe38a7cf21ff2c683b02488107ea1dab41f668f350b53fc5a2"
+        },
+        "type": "GameObject",
+        "object_sha256": "9c3a0d07c63f43a0ad3d4757c2735e0b0a53736f76ad60b823b794e22ee3c350"
+      }
+    },
+    {
+      "entity_id": 9216,
+      "follower": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9216.bundle",
+          "bundle_hash": "348f698bb1c1964bc08a30525b80a799",
+          "path_id": "-4975474684727092356",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/348f698bb1c1964bc08a30525b80a799.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 14322,
+          "bundle_sha256": "eae96d0e45aa42c763069670d7e79fc8f24e9ffe76405ebad165b99092714ae3"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "d76a776ff9fb74dd5559abd14f50710173140e35b5c507e95aa11768705d8ba6"
+      },
+      "follower_fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 7697701255263067004
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": 4898996608772622675
+        },
+        "m_Name": "",
+        "mMoveGridTime": 0.2199999988079071,
+        "mMyTransform": {
+          "m_FileID": 0,
+          "m_PathID": -7498298710613255300
+        },
+        "mModelTransform": {
+          "m_FileID": 0,
+          "m_PathID": -4177742329571861636
+        },
+        "mMoveAnimPlayable": {
+          "m_FileID": 1,
+          "m_PathID": -3532280150990133271
+        },
+        "mStartMovingDelay": 0.10000000149011612,
+        "mTeleportDistance": -1,
+        "mFollowPosZ": 0,
+        "mUseLastMovingData": 1
+      },
+      "model_transform": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9216.bundle",
+          "bundle_hash": "348f698bb1c1964bc08a30525b80a799",
+          "path_id": "-4177742329571861636",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/348f698bb1c1964bc08a30525b80a799.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 14322,
+          "bundle_sha256": "eae96d0e45aa42c763069670d7e79fc8f24e9ffe76405ebad165b99092714ae3"
+        },
+        "type": "Transform",
+        "object_sha256": "64ba92aaba5c767d963352d62ec35b6eaf9c8b30e384dbe4062bca333d1b0e0a"
+      },
+      "move_graph": {
+        "source": {
+          "bundle": "defaultpackage_share_e80258fa9dbb7f62767ace220b4e65b7.bundle",
+          "bundle_hash": "5caa4b15125ba8e48b11c0357298b99b",
+          "path_id": "-3532280150990133271",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/5caa4b15125ba8e48b11c0357298b99b.bundle",
+          "raw_size": 2558,
+          "raw_sha256": "9f65c50eed4d3ed3b6b4c23bb7cca5c558fee25c46ca4adfad4083dca51c7ea0"
+        },
+        "type": "GameObject",
+        "object_sha256": "fd3bcb7b944561da78a0f4cb77535813b2a84800e5206950c24fbc2466fc17ef"
+      },
+      "transfer_driver": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9216.bundle",
+          "bundle_hash": "348f698bb1c1964bc08a30525b80a799",
+          "path_id": "7085528845219437436",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/348f698bb1c1964bc08a30525b80a799.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 14322,
+          "bundle_sha256": "eae96d0e45aa42c763069670d7e79fc8f24e9ffe76405ebad165b99092714ae3"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "265ae24e2fe6c2ba64860463bac9d48499224b16e44a2f552a85fa0d30d60b08"
+      },
+      "transfer_view": {
+        "rid": 3986547923078610944,
+        "type": {
+          "class": "ECFightRolePetTransferView",
+          "ns": "",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "mGraphGroups": [
+            {
+              "m_FileID": 0,
+              "m_PathID": -3036703229610583172
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 2883190561801673596
+            }
+          ],
+          "mTransferTime": 0.15000000596046448,
+          "mHidePlayable": {
+            "m_FileID": 5,
+            "m_PathID": 1301453727255208296
+          },
+          "mShowPlayable": {
+            "m_FileID": 5,
+            "m_PathID": 1301453727255208296
+          }
+        }
+      },
+      "graph_groups": [
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9216.bundle",
+            "bundle_hash": "348f698bb1c1964bc08a30525b80a799",
+            "path_id": "-3036703229610583172",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/348f698bb1c1964bc08a30525b80a799.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 14322,
+            "bundle_sha256": "eae96d0e45aa42c763069670d7e79fc8f24e9ffe76405ebad165b99092714ae3"
+          },
+          "type": "GameObject",
+          "object_sha256": "47a6b209d10af7bf847bf31145d722236fb6ed03e2d77caeb4800c01b0443362"
+        },
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9216.bundle",
+            "bundle_hash": "348f698bb1c1964bc08a30525b80a799",
+            "path_id": "2883190561801673596",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/348f698bb1c1964bc08a30525b80a799.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 14322,
+            "bundle_sha256": "eae96d0e45aa42c763069670d7e79fc8f24e9ffe76405ebad165b99092714ae3"
+          },
+          "type": "GameObject",
+          "object_sha256": "ee0d42d3b216af640d18e03da600fddbb18e78ece79e50382bb0b09f64b22945"
+        }
+      ],
+      "hide": {
+        "source": {
+          "bundle": "defaultpackage_share_0b6e3eb1e9d7f4e89f485935f2718c98.bundle",
+          "bundle_hash": "87eed181e748863ff96503df84105a14",
+          "path_id": "1301453727255208296",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/87eed181e748863ff96503df84105a14.bundle",
+          "raw_size": 4218,
+          "raw_sha256": "a10919773f6049fe38a7cf21ff2c683b02488107ea1dab41f668f350b53fc5a2"
+        },
+        "type": "GameObject",
+        "object_sha256": "9c3a0d07c63f43a0ad3d4757c2735e0b0a53736f76ad60b823b794e22ee3c350"
+      },
+      "show": {
+        "source": {
+          "bundle": "defaultpackage_share_0b6e3eb1e9d7f4e89f485935f2718c98.bundle",
+          "bundle_hash": "87eed181e748863ff96503df84105a14",
+          "path_id": "1301453727255208296",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/87eed181e748863ff96503df84105a14.bundle",
+          "raw_size": 4218,
+          "raw_sha256": "a10919773f6049fe38a7cf21ff2c683b02488107ea1dab41f668f350b53fc5a2"
+        },
+        "type": "GameObject",
+        "object_sha256": "9c3a0d07c63f43a0ad3d4757c2735e0b0a53736f76ad60b823b794e22ee3c350"
+      }
+    },
+    {
+      "entity_id": 9217,
+      "follower": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9217.bundle",
+          "bundle_hash": "441ece0fd1ace5d8f90baffc6e0c03d3",
+          "path_id": "8650992295855497289",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/441ece0fd1ace5d8f90baffc6e0c03d3.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 8448,
+          "bundle_sha256": "de28668f148666d310896f4906698b3bf041eb0459fecfb37682ce111a9268e1"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "f8bdcb8e4773174d18cea82698e4639ccb337e287fcf14603cb8707044cf3a16"
+      },
+      "follower_fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": -7756945651890413495
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": 4898996608772622675
+        },
+        "m_Name": "",
+        "mMoveGridTime": 0.2199999988079071,
+        "mMyTransform": {
+          "m_FileID": 0,
+          "m_PathID": 7483296343842660425
+        },
+        "mModelTransform": {
+          "m_FileID": 0,
+          "m_PathID": -826447578504847287
+        },
+        "mMoveAnimPlayable": {
+          "m_FileID": 7,
+          "m_PathID": -3532280150990133271
+        },
+        "mStartMovingDelay": 0.10000000149011612,
+        "mTeleportDistance": -1,
+        "mFollowPosZ": 0,
+        "mUseLastMovingData": 1
+      },
+      "model_transform": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9217.bundle",
+          "bundle_hash": "441ece0fd1ace5d8f90baffc6e0c03d3",
+          "path_id": "-826447578504847287",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/441ece0fd1ace5d8f90baffc6e0c03d3.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 8448,
+          "bundle_sha256": "de28668f148666d310896f4906698b3bf041eb0459fecfb37682ce111a9268e1"
+        },
+        "type": "Transform",
+        "object_sha256": "edc2a4ddfb7de42d4f88c9281f87314fda6971d66498f5c72b32e378a18c030c"
+      },
+      "move_graph": {
+        "source": {
+          "bundle": "defaultpackage_share_e80258fa9dbb7f62767ace220b4e65b7.bundle",
+          "bundle_hash": "5caa4b15125ba8e48b11c0357298b99b",
+          "path_id": "-3532280150990133271",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/5caa4b15125ba8e48b11c0357298b99b.bundle",
+          "raw_size": 2558,
+          "raw_sha256": "9f65c50eed4d3ed3b6b4c23bb7cca5c558fee25c46ca4adfad4083dca51c7ea0"
+        },
+        "type": "GameObject",
+        "object_sha256": "fd3bcb7b944561da78a0f4cb77535813b2a84800e5206950c24fbc2466fc17ef"
+      },
+      "transfer_driver": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9217.bundle",
+          "bundle_hash": "441ece0fd1ace5d8f90baffc6e0c03d3",
+          "path_id": "-6064522926205788087",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/441ece0fd1ace5d8f90baffc6e0c03d3.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 8448,
+          "bundle_sha256": "de28668f148666d310896f4906698b3bf041eb0459fecfb37682ce111a9268e1"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "f006c75a69fc094dfb7c4db6428f6e2364970dc1146052eb12329fd66ad67528"
+      },
+      "transfer_view": {
+        "rid": 3986547923078610944,
+        "type": {
+          "class": "ECFightRolePetTransferView",
+          "ns": "",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "mGraphGroups": [
+            {
+              "m_FileID": 0,
+              "m_PathID": -5308540003256852407
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 8741555614382596169
+            }
+          ],
+          "mTransferTime": 0.15000000596046448,
+          "mHidePlayable": {
+            "m_FileID": 4,
+            "m_PathID": 1301453727255208296
+          },
+          "mShowPlayable": {
+            "m_FileID": 4,
+            "m_PathID": 1301453727255208296
+          }
+        }
+      },
+      "graph_groups": [
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9217.bundle",
+            "bundle_hash": "441ece0fd1ace5d8f90baffc6e0c03d3",
+            "path_id": "-5308540003256852407",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/441ece0fd1ace5d8f90baffc6e0c03d3.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 8448,
+            "bundle_sha256": "de28668f148666d310896f4906698b3bf041eb0459fecfb37682ce111a9268e1"
+          },
+          "type": "GameObject",
+          "object_sha256": "cd83f6889934803b2e44ea38478888dfddad5846c366f1a8afbbfcb35f3dd01e"
+        },
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9217.bundle",
+            "bundle_hash": "441ece0fd1ace5d8f90baffc6e0c03d3",
+            "path_id": "8741555614382596169",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/441ece0fd1ace5d8f90baffc6e0c03d3.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 8448,
+            "bundle_sha256": "de28668f148666d310896f4906698b3bf041eb0459fecfb37682ce111a9268e1"
+          },
+          "type": "GameObject",
+          "object_sha256": "2398f49433d3ece303e755f375ad11fb52c0250969623f85c9fdf93f1d72cfd3"
+        }
+      ],
+      "hide": {
+        "source": {
+          "bundle": "defaultpackage_share_0b6e3eb1e9d7f4e89f485935f2718c98.bundle",
+          "bundle_hash": "87eed181e748863ff96503df84105a14",
+          "path_id": "1301453727255208296",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/87eed181e748863ff96503df84105a14.bundle",
+          "raw_size": 4218,
+          "raw_sha256": "a10919773f6049fe38a7cf21ff2c683b02488107ea1dab41f668f350b53fc5a2"
+        },
+        "type": "GameObject",
+        "object_sha256": "9c3a0d07c63f43a0ad3d4757c2735e0b0a53736f76ad60b823b794e22ee3c350"
+      },
+      "show": {
+        "source": {
+          "bundle": "defaultpackage_share_0b6e3eb1e9d7f4e89f485935f2718c98.bundle",
+          "bundle_hash": "87eed181e748863ff96503df84105a14",
+          "path_id": "1301453727255208296",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/87eed181e748863ff96503df84105a14.bundle",
+          "raw_size": 4218,
+          "raw_sha256": "a10919773f6049fe38a7cf21ff2c683b02488107ea1dab41f668f350b53fc5a2"
+        },
+        "type": "GameObject",
+        "object_sha256": "9c3a0d07c63f43a0ad3d4757c2735e0b0a53736f76ad60b823b794e22ee3c350"
+      }
+    },
+    {
+      "entity_id": 9218,
+      "follower": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9218.bundle",
+          "bundle_hash": "f6043c0d4f552aa0689acf343694e770",
+          "path_id": "7178641985336459535",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/f6043c0d4f552aa0689acf343694e770.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 7351,
+          "bundle_sha256": "1f4d91466c130d1d3cd337e2a6c72bc43f488f4b8377293116d322279dd5aabd"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "491b3a31ba5ad13d259d4396d769a2f49ef5eff54934859314752bd0984c8dc8"
+      },
+      "follower_fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 4624288039998079247
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": 4898996608772622675
+        },
+        "m_Name": "",
+        "mMoveGridTime": 0.2199999988079071,
+        "mMyTransform": {
+          "m_FileID": 0,
+          "m_PathID": 1486858861659242767
+        },
+        "mModelTransform": {
+          "m_FileID": 0,
+          "m_PathID": 2681984965632934159
+        },
+        "mMoveAnimPlayable": {
+          "m_FileID": 6,
+          "m_PathID": -3532280150990133271
+        },
+        "mStartMovingDelay": 0.10000000149011612,
+        "mTeleportDistance": -1,
+        "mFollowPosZ": 0,
+        "mUseLastMovingData": 1
+      },
+      "model_transform": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9218.bundle",
+          "bundle_hash": "f6043c0d4f552aa0689acf343694e770",
+          "path_id": "2681984965632934159",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/f6043c0d4f552aa0689acf343694e770.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 7351,
+          "bundle_sha256": "1f4d91466c130d1d3cd337e2a6c72bc43f488f4b8377293116d322279dd5aabd"
+        },
+        "type": "Transform",
+        "object_sha256": "c7174ac1c6334cbc97fccaa97d59e3ce4a276ca6391c8406667fdfde22f8f4b2"
+      },
+      "move_graph": {
+        "source": {
+          "bundle": "defaultpackage_share_e80258fa9dbb7f62767ace220b4e65b7.bundle",
+          "bundle_hash": "5caa4b15125ba8e48b11c0357298b99b",
+          "path_id": "-3532280150990133271",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/5caa4b15125ba8e48b11c0357298b99b.bundle",
+          "raw_size": 2558,
+          "raw_sha256": "9f65c50eed4d3ed3b6b4c23bb7cca5c558fee25c46ca4adfad4083dca51c7ea0"
+        },
+        "type": "GameObject",
+        "object_sha256": "fd3bcb7b944561da78a0f4cb77535813b2a84800e5206950c24fbc2466fc17ef"
+      },
+      "transfer_driver": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9218.bundle",
+          "bundle_hash": "f6043c0d4f552aa0689acf343694e770",
+          "path_id": "8133805993879683343",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/f6043c0d4f552aa0689acf343694e770.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 7351,
+          "bundle_sha256": "1f4d91466c130d1d3cd337e2a6c72bc43f488f4b8377293116d322279dd5aabd"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "3c6d68f8b978a702df3eb7125694178a2ff43d6afe2433eacb0ead7d65cb0456"
+      },
+      "transfer_view": {
+        "rid": 3986547923078610944,
+        "type": {
+          "class": "ECFightRolePetTransferView",
+          "ns": "",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "mGraphGroups": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 8862465863626146063
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": -5898490014922555121
+            }
+          ],
+          "mTransferTime": 0.15000000596046448,
+          "mHidePlayable": {
+            "m_FileID": 5,
+            "m_PathID": 1301453727255208296
+          },
+          "mShowPlayable": {
+            "m_FileID": 5,
+            "m_PathID": 1301453727255208296
+          }
+        }
+      },
+      "graph_groups": [
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9218.bundle",
+            "bundle_hash": "f6043c0d4f552aa0689acf343694e770",
+            "path_id": "8862465863626146063",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/f6043c0d4f552aa0689acf343694e770.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 7351,
+            "bundle_sha256": "1f4d91466c130d1d3cd337e2a6c72bc43f488f4b8377293116d322279dd5aabd"
+          },
+          "type": "GameObject",
+          "object_sha256": "d3ee9ce867b10b7e55387eb0f2311d41eff508e0267aa43a5f910a0a5782c106"
+        },
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9218.bundle",
+            "bundle_hash": "f6043c0d4f552aa0689acf343694e770",
+            "path_id": "-5898490014922555121",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/f6043c0d4f552aa0689acf343694e770.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 7351,
+            "bundle_sha256": "1f4d91466c130d1d3cd337e2a6c72bc43f488f4b8377293116d322279dd5aabd"
+          },
+          "type": "GameObject",
+          "object_sha256": "8b57744303673d8cf67e7932e7984d25ea7e4c4e581ba458e348241f07ea00bd"
+        }
+      ],
+      "hide": {
+        "source": {
+          "bundle": "defaultpackage_share_0b6e3eb1e9d7f4e89f485935f2718c98.bundle",
+          "bundle_hash": "87eed181e748863ff96503df84105a14",
+          "path_id": "1301453727255208296",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/87eed181e748863ff96503df84105a14.bundle",
+          "raw_size": 4218,
+          "raw_sha256": "a10919773f6049fe38a7cf21ff2c683b02488107ea1dab41f668f350b53fc5a2"
+        },
+        "type": "GameObject",
+        "object_sha256": "9c3a0d07c63f43a0ad3d4757c2735e0b0a53736f76ad60b823b794e22ee3c350"
+      },
+      "show": {
+        "source": {
+          "bundle": "defaultpackage_share_0b6e3eb1e9d7f4e89f485935f2718c98.bundle",
+          "bundle_hash": "87eed181e748863ff96503df84105a14",
+          "path_id": "1301453727255208296",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/87eed181e748863ff96503df84105a14.bundle",
+          "raw_size": 4218,
+          "raw_sha256": "a10919773f6049fe38a7cf21ff2c683b02488107ea1dab41f668f350b53fc5a2"
+        },
+        "type": "GameObject",
+        "object_sha256": "9c3a0d07c63f43a0ad3d4757c2735e0b0a53736f76ad60b823b794e22ee3c350"
+      }
+    },
+    {
+      "entity_id": 9219,
+      "follower": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9219.bundle",
+          "bundle_hash": "a41c525ae060c071f82d9c68e7b0d7f9",
+          "path_id": "1546222040295480141",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/a41c525ae060c071f82d9c68e7b0d7f9.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 16140,
+          "bundle_sha256": "c39225227011d417ac85555d0a0f32672c0d9a491dcf1f6afc88b1c68a8956b4"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "276ce998c00b6f96d621fd553d4f944fe1204104e02d33a94114a6f034ebb71c"
+      },
+      "follower_fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": -8245383099792549043
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": 4898996608772622675
+        },
+        "m_Name": "",
+        "mMoveGridTime": 0.2199999988079071,
+        "mMyTransform": {
+          "m_FileID": 0,
+          "m_PathID": 2614211152757660493
+        },
+        "mModelTransform": {
+          "m_FileID": 0,
+          "m_PathID": 1065641723382405965
+        },
+        "mMoveAnimPlayable": {
+          "m_FileID": 6,
+          "m_PathID": -3532280150990133271
+        },
+        "mStartMovingDelay": 0.10000000149011612,
+        "mTeleportDistance": -1,
+        "mFollowPosZ": 0,
+        "mUseLastMovingData": 1
+      },
+      "model_transform": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9219.bundle",
+          "bundle_hash": "a41c525ae060c071f82d9c68e7b0d7f9",
+          "path_id": "1065641723382405965",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/a41c525ae060c071f82d9c68e7b0d7f9.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 16140,
+          "bundle_sha256": "c39225227011d417ac85555d0a0f32672c0d9a491dcf1f6afc88b1c68a8956b4"
+        },
+        "type": "Transform",
+        "object_sha256": "4865e22b8cbc2df5c4d53fb0bbbd86c9abc442877d1c2c9ae2c092d933ac45ed"
+      },
+      "move_graph": {
+        "source": {
+          "bundle": "defaultpackage_share_e80258fa9dbb7f62767ace220b4e65b7.bundle",
+          "bundle_hash": "5caa4b15125ba8e48b11c0357298b99b",
+          "path_id": "-3532280150990133271",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/5caa4b15125ba8e48b11c0357298b99b.bundle",
+          "raw_size": 2558,
+          "raw_sha256": "9f65c50eed4d3ed3b6b4c23bb7cca5c558fee25c46ca4adfad4083dca51c7ea0"
+        },
+        "type": "GameObject",
+        "object_sha256": "fd3bcb7b944561da78a0f4cb77535813b2a84800e5206950c24fbc2466fc17ef"
+      },
+      "transfer_driver": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9219.bundle",
+          "bundle_hash": "a41c525ae060c071f82d9c68e7b0d7f9",
+          "path_id": "-2725413272484046003",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/a41c525ae060c071f82d9c68e7b0d7f9.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 16140,
+          "bundle_sha256": "c39225227011d417ac85555d0a0f32672c0d9a491dcf1f6afc88b1c68a8956b4"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "48d00095fb769a1fa8d2c7143b0d75b6f98316e4933ef34e3ad3ff71d717d51e"
+      },
+      "transfer_view": {
+        "rid": 3986547923078610944,
+        "type": {
+          "class": "ECFightRolePetTransferView",
+          "ns": "",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "mGraphGroups": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 35902619662359373
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": -5696358548475274419
+            }
+          ],
+          "mTransferTime": 0.15000000596046448,
+          "mHidePlayable": {
+            "m_FileID": 4,
+            "m_PathID": 1301453727255208296
+          },
+          "mShowPlayable": {
+            "m_FileID": 4,
+            "m_PathID": 1301453727255208296
+          }
+        }
+      },
+      "graph_groups": [
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9219.bundle",
+            "bundle_hash": "a41c525ae060c071f82d9c68e7b0d7f9",
+            "path_id": "35902619662359373",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/a41c525ae060c071f82d9c68e7b0d7f9.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 16140,
+            "bundle_sha256": "c39225227011d417ac85555d0a0f32672c0d9a491dcf1f6afc88b1c68a8956b4"
+          },
+          "type": "GameObject",
+          "object_sha256": "367a10215486dfef6cb043579e9974ae065e971bf4034ead2ed3f68476e2c456"
+        },
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9219.bundle",
+            "bundle_hash": "a41c525ae060c071f82d9c68e7b0d7f9",
+            "path_id": "-5696358548475274419",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/a41c525ae060c071f82d9c68e7b0d7f9.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 16140,
+            "bundle_sha256": "c39225227011d417ac85555d0a0f32672c0d9a491dcf1f6afc88b1c68a8956b4"
+          },
+          "type": "GameObject",
+          "object_sha256": "3cfd421a9bf4d728270dc7466ce565e6bdc7a2bb93127c0e477ce7468949a01f"
+        }
+      ],
+      "hide": {
+        "source": {
+          "bundle": "defaultpackage_share_0b6e3eb1e9d7f4e89f485935f2718c98.bundle",
+          "bundle_hash": "87eed181e748863ff96503df84105a14",
+          "path_id": "1301453727255208296",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/87eed181e748863ff96503df84105a14.bundle",
+          "raw_size": 4218,
+          "raw_sha256": "a10919773f6049fe38a7cf21ff2c683b02488107ea1dab41f668f350b53fc5a2"
+        },
+        "type": "GameObject",
+        "object_sha256": "9c3a0d07c63f43a0ad3d4757c2735e0b0a53736f76ad60b823b794e22ee3c350"
+      },
+      "show": {
+        "source": {
+          "bundle": "defaultpackage_share_0b6e3eb1e9d7f4e89f485935f2718c98.bundle",
+          "bundle_hash": "87eed181e748863ff96503df84105a14",
+          "path_id": "1301453727255208296",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/87eed181e748863ff96503df84105a14.bundle",
+          "raw_size": 4218,
+          "raw_sha256": "a10919773f6049fe38a7cf21ff2c683b02488107ea1dab41f668f350b53fc5a2"
+        },
+        "type": "GameObject",
+        "object_sha256": "9c3a0d07c63f43a0ad3d4757c2735e0b0a53736f76ad60b823b794e22ee3c350"
+      }
+    },
+    {
+      "entity_id": 9220,
+      "follower": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9220.bundle",
+          "bundle_hash": "b283fb304623410bb80fd0924651c26b",
+          "path_id": "4853835879235159232",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b283fb304623410bb80fd0924651c26b.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 13491,
+          "bundle_sha256": "e5863b6dd9e5fe8fe7adce3045a2f88053404842e06f9b62801072e9c8e2a86f"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "b44e5fb30ae089b67a01defee2424dda1ff71bdc57153a0e41bd3852102b665b"
+      },
+      "follower_fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 4907001820378858688
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": 4898996608772622675
+        },
+        "m_Name": "",
+        "mMoveGridTime": 0.2199999988079071,
+        "mMyTransform": {
+          "m_FileID": 0,
+          "m_PathID": -4303686099160300352
+        },
+        "mModelTransform": {
+          "m_FileID": 0,
+          "m_PathID": -6291894655359679296
+        },
+        "mMoveAnimPlayable": {
+          "m_FileID": 7,
+          "m_PathID": -3532280150990133271
+        },
+        "mStartMovingDelay": 0.10000000149011612,
+        "mTeleportDistance": -1,
+        "mFollowPosZ": 0,
+        "mUseLastMovingData": 1
+      },
+      "model_transform": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9220.bundle",
+          "bundle_hash": "b283fb304623410bb80fd0924651c26b",
+          "path_id": "-6291894655359679296",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b283fb304623410bb80fd0924651c26b.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 13491,
+          "bundle_sha256": "e5863b6dd9e5fe8fe7adce3045a2f88053404842e06f9b62801072e9c8e2a86f"
+        },
+        "type": "Transform",
+        "object_sha256": "73beb22fb8233f46c29c2e7ebf1820fc745494073c2ed699cb2b96c812e76f00"
+      },
+      "move_graph": {
+        "source": {
+          "bundle": "defaultpackage_share_e80258fa9dbb7f62767ace220b4e65b7.bundle",
+          "bundle_hash": "5caa4b15125ba8e48b11c0357298b99b",
+          "path_id": "-3532280150990133271",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/5caa4b15125ba8e48b11c0357298b99b.bundle",
+          "raw_size": 2558,
+          "raw_sha256": "9f65c50eed4d3ed3b6b4c23bb7cca5c558fee25c46ca4adfad4083dca51c7ea0"
+        },
+        "type": "GameObject",
+        "object_sha256": "fd3bcb7b944561da78a0f4cb77535813b2a84800e5206950c24fbc2466fc17ef"
+      },
+      "transfer_driver": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9220.bundle",
+          "bundle_hash": "b283fb304623410bb80fd0924651c26b",
+          "path_id": "-7432714240247167808",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b283fb304623410bb80fd0924651c26b.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 13491,
+          "bundle_sha256": "e5863b6dd9e5fe8fe7adce3045a2f88053404842e06f9b62801072e9c8e2a86f"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "fb77454dae2e9cefe4dade9fcc0266766c9967ff234a431dc39d67d092ac442d"
+      },
+      "transfer_view": {
+        "rid": 3986547923078610944,
+        "type": {
+          "class": "ECFightRolePetTransferView",
+          "ns": "",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "mGraphGroups": [
+            {
+              "m_FileID": 0,
+              "m_PathID": 1817819546754385088
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": -2170177311783811904
+            }
+          ],
+          "mTransferTime": 0.15000000596046448,
+          "mHidePlayable": {
+            "m_FileID": 6,
+            "m_PathID": 1301453727255208296
+          },
+          "mShowPlayable": {
+            "m_FileID": 6,
+            "m_PathID": 1301453727255208296
+          }
+        }
+      },
+      "graph_groups": [
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9220.bundle",
+            "bundle_hash": "b283fb304623410bb80fd0924651c26b",
+            "path_id": "1817819546754385088",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b283fb304623410bb80fd0924651c26b.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 13491,
+            "bundle_sha256": "e5863b6dd9e5fe8fe7adce3045a2f88053404842e06f9b62801072e9c8e2a86f"
+          },
+          "type": "GameObject",
+          "object_sha256": "cb09187ab2f2f26408c00e15dcf871d6df11b2336d78e7fecb77215c13e6b682"
+        },
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9220.bundle",
+            "bundle_hash": "b283fb304623410bb80fd0924651c26b",
+            "path_id": "-2170177311783811904",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/b283fb304623410bb80fd0924651c26b.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 13491,
+            "bundle_sha256": "e5863b6dd9e5fe8fe7adce3045a2f88053404842e06f9b62801072e9c8e2a86f"
+          },
+          "type": "GameObject",
+          "object_sha256": "6be5ed1b2b02772c768418700ba1e39c5b76ba5747ef41843982b658b1b16629"
+        }
+      ],
+      "hide": {
+        "source": {
+          "bundle": "defaultpackage_share_0b6e3eb1e9d7f4e89f485935f2718c98.bundle",
+          "bundle_hash": "87eed181e748863ff96503df84105a14",
+          "path_id": "1301453727255208296",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/87eed181e748863ff96503df84105a14.bundle",
+          "raw_size": 4218,
+          "raw_sha256": "a10919773f6049fe38a7cf21ff2c683b02488107ea1dab41f668f350b53fc5a2"
+        },
+        "type": "GameObject",
+        "object_sha256": "9c3a0d07c63f43a0ad3d4757c2735e0b0a53736f76ad60b823b794e22ee3c350"
+      },
+      "show": {
+        "source": {
+          "bundle": "defaultpackage_share_0b6e3eb1e9d7f4e89f485935f2718c98.bundle",
+          "bundle_hash": "87eed181e748863ff96503df84105a14",
+          "path_id": "1301453727255208296",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/87eed181e748863ff96503df84105a14.bundle",
+          "raw_size": 4218,
+          "raw_sha256": "a10919773f6049fe38a7cf21ff2c683b02488107ea1dab41f668f350b53fc5a2"
+        },
+        "type": "GameObject",
+        "object_sha256": "9c3a0d07c63f43a0ad3d4757c2735e0b0a53736f76ad60b823b794e22ee3c350"
+      }
+    },
+    {
+      "entity_id": 9222,
+      "follower": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9222.bundle",
+          "bundle_hash": "38fe5758a940eb9be8830ca140fba9f6",
+          "path_id": "1720402354206898281",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/38fe5758a940eb9be8830ca140fba9f6.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 13834,
+          "bundle_sha256": "98fb482403b03bffd68c9e52f74d19b2477a6541b1e45689bbbd955df4d85fd4"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "b4e4df54d524e914a17bca7d3c6146452f1230988f96881d30012ca76d6cab32"
+      },
+      "follower_fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 9082324044753238121
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 0,
+          "m_PathID": 4898996608772622675
+        },
+        "m_Name": "",
+        "mMoveGridTime": 0.2199999988079071,
+        "mMyTransform": {
+          "m_FileID": 0,
+          "m_PathID": -5952647037173467031
+        },
+        "mModelTransform": {
+          "m_FileID": 0,
+          "m_PathID": 2719083752408184937
+        },
+        "mMoveAnimPlayable": {
+          "m_FileID": 6,
+          "m_PathID": -3532280150990133271
+        },
+        "mStartMovingDelay": 0.10000000149011612,
+        "mTeleportDistance": -1,
+        "mFollowPosZ": 0,
+        "mUseLastMovingData": 1
+      },
+      "model_transform": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9222.bundle",
+          "bundle_hash": "38fe5758a940eb9be8830ca140fba9f6",
+          "path_id": "2719083752408184937",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/38fe5758a940eb9be8830ca140fba9f6.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 13834,
+          "bundle_sha256": "98fb482403b03bffd68c9e52f74d19b2477a6541b1e45689bbbd955df4d85fd4"
+        },
+        "type": "Transform",
+        "object_sha256": "8c2d07c06c8fc5e8637c3dea80c4523ead567d2c45cdca85fa668b569fc1114c"
+      },
+      "move_graph": {
+        "source": {
+          "bundle": "defaultpackage_share_e80258fa9dbb7f62767ace220b4e65b7.bundle",
+          "bundle_hash": "5caa4b15125ba8e48b11c0357298b99b",
+          "path_id": "-3532280150990133271",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/5caa4b15125ba8e48b11c0357298b99b.bundle",
+          "raw_size": 2558,
+          "raw_sha256": "9f65c50eed4d3ed3b6b4c23bb7cca5c558fee25c46ca4adfad4083dca51c7ea0"
+        },
+        "type": "GameObject",
+        "object_sha256": "fd3bcb7b944561da78a0f4cb77535813b2a84800e5206950c24fbc2466fc17ef"
+      },
+      "transfer_driver": {
+        "source": {
+          "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9222.bundle",
+          "bundle_hash": "38fe5758a940eb9be8830ca140fba9f6",
+          "path_id": "6658836941690599529",
+          "origin": "official_cdn",
+          "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/38fe5758a940eb9be8830ca140fba9f6.bundle",
+          "manifest": "911_156995",
+          "bundle_size": 13834,
+          "bundle_sha256": "98fb482403b03bffd68c9e52f74d19b2477a6541b1e45689bbbd955df4d85fd4"
+        },
+        "type": "MonoBehaviour",
+        "object_sha256": "d49627b7473a89c89be857d085dc794b1bc82122d73dba1fabf4de509982fb23"
+      },
+      "transfer_view": {
+        "rid": 3986547923078610944,
+        "type": {
+          "class": "ECFightRolePetTransferView",
+          "ns": "",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "mGraphGroups": [
+            {
+              "m_FileID": 0,
+              "m_PathID": -8532695556702570391
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": 826792834280224873
+            }
+          ],
+          "mTransferTime": 0.15000000596046448,
+          "mHidePlayable": {
+            "m_FileID": 5,
+            "m_PathID": 1301453727255208296
+          },
+          "mShowPlayable": {
+            "m_FileID": 5,
+            "m_PathID": 1301453727255208296
+          }
+        }
+      },
+      "graph_groups": [
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9222.bundle",
+            "bundle_hash": "38fe5758a940eb9be8830ca140fba9f6",
+            "path_id": "-8532695556702570391",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/38fe5758a940eb9be8830ca140fba9f6.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 13834,
+            "bundle_sha256": "98fb482403b03bffd68c9e52f74d19b2477a6541b1e45689bbbd955df4d85fd4"
+          },
+          "type": "GameObject",
+          "object_sha256": "f8d12e51dff6d54bff857bbe70bc51fbf219af6ace28a4ad207e176e092c6d70"
+        },
+        {
+          "source": {
+            "bundle": "defaultpackage_assets_prefabs_ecentity_fight_fightpet_9222.bundle",
+            "bundle_hash": "38fe5758a940eb9be8830ca140fba9f6",
+            "path_id": "826792834280224873",
+            "origin": "official_cdn",
+            "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/38fe5758a940eb9be8830ca140fba9f6.bundle",
+            "manifest": "911_156995",
+            "bundle_size": 13834,
+            "bundle_sha256": "98fb482403b03bffd68c9e52f74d19b2477a6541b1e45689bbbd955df4d85fd4"
+          },
+          "type": "GameObject",
+          "object_sha256": "20ff3105dc3a1478f32d07b4ff03808fbe37e3e4340bcfc3e10488bee6c105db"
+        }
+      ],
+      "hide": {
+        "source": {
+          "bundle": "defaultpackage_share_0b6e3eb1e9d7f4e89f485935f2718c98.bundle",
+          "bundle_hash": "87eed181e748863ff96503df84105a14",
+          "path_id": "1301453727255208296",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/87eed181e748863ff96503df84105a14.bundle",
+          "raw_size": 4218,
+          "raw_sha256": "a10919773f6049fe38a7cf21ff2c683b02488107ea1dab41f668f350b53fc5a2"
+        },
+        "type": "GameObject",
+        "object_sha256": "9c3a0d07c63f43a0ad3d4757c2735e0b0a53736f76ad60b823b794e22ee3c350"
+      },
+      "show": {
+        "source": {
+          "bundle": "defaultpackage_share_0b6e3eb1e9d7f4e89f485935f2718c98.bundle",
+          "bundle_hash": "87eed181e748863ff96503df84105a14",
+          "path_id": "1301453727255208296",
+          "origin": "apk_zip",
+          "manifest": "911_156995",
+          "apk_manifest": "895_156822",
+          "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+          "apk_entry": "assets/yoo/DefaultPackage/87eed181e748863ff96503df84105a14.bundle",
+          "raw_size": 4218,
+          "raw_sha256": "a10919773f6049fe38a7cf21ff2c683b02488107ea1dab41f668f350b53fc5a2"
+        },
+        "type": "GameObject",
+        "object_sha256": "9c3a0d07c63f43a0ad3d4757c2735e0b0a53736f76ad60b823b794e22ee3c350"
+      }
+    }
+  ],
+  "pet_table": {
+    "source": {
+      "bundle": "defaultpackage_assets_config_luban.bundle",
+      "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+      "path_id": "4316317137983404343",
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+      "manifest": "911_156995",
+      "bundle_size": 2634707,
+      "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+    },
+    "type": "TextAsset",
+    "object_sha256": "acd6685d26dcab5473cde3827ba773603ee3ff8a8bded7af8149bd17a9690ac2",
+    "payload_sha256": "ce050310edf7892975d232e6de2d0281cb348f1c76a92cfe75a4f8f0284c8de9",
+    "constructor": "TbPetInfo"
+  },
+  "schemas": {
+    "Assembly-CSharp:GridTransformFollower": [
+      {
+        "level": 0,
+        "type": "GridTransformFollower",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "mMoveGridTime",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$MyTransform>",
+        "name": "mMyTransform",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Transform>",
+        "name": "mModelTransform",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$GameObject>",
+        "name": "mMoveAnimPlayable",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "mStartMovingDelay",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "mTeleportDistance",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "mFollowPosZ",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "mUseLastMovingData",
+        "flags": 16384
+      }
+    ],
+    "Assembly-CSharp:ECViewDriver": [
+      {
+        "level": 0,
+        "type": "ECViewDriver",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "mECViews",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "managedReference",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "SInt64",
+        "name": "rid",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "ManagedReferencesRegistry",
+        "name": "references",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "version",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "vector",
+        "name": "RefIds",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "ReferencedObject",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "SInt64",
+        "name": "rid",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "ReferencedManagedType",
+        "name": "type",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "string",
+        "name": "class",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 8,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "string",
+        "name": "ns",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 8,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "string",
+        "name": "asm",
+        "flags": 0
+      },
+      {
+        "level": 7,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 8,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 8,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "ReferencedObjectData",
+        "name": "data",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp.dll:ECFightRoleCharacterView": [
+      {
+        "level": 0,
+        "type": "ECFightRoleCharacterView",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$SpriteRendererList>",
+        "name": "mSpriteList",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$GamePlayerHUD>",
+        "name": "mPlayerHUD",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$PlayerAnimatorAppearance>",
+        "name": "mPlayerAppearance",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$GameObject>",
+        "name": "mDieOnStartPlayable",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$GameObject>",
+        "name": "mDiePlayable",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "mTryDiePlayableOnStart",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$GameObject>",
+        "name": "mGeneratePlayable",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "mGenerateDelayTime",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "mGeneratePlayableNeedDelay",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "mDelayVisibilityParts",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "PPtr<$GameObject>",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp.dll:ECFightRoleHpView": [
+      {
+        "level": 0,
+        "type": "ECFightRoleHpView",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$BattleHpSpriteSlider>",
+        "name": "mHpSlider",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp.dll:ECFightRoleStatusDisplayView": [
+      {
+        "level": 0,
+        "type": "ECFightRoleStatusDisplayView",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$FightStatusItem>",
+        "name": "mStatusItem",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$Transform>",
+        "name": "mStatusItemSlot",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "mMaxCountOfRow",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "mMaxRowCount",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp.dll:ECActionAgentPlayableView": [
+      {
+        "level": 0,
+        "type": "ECActionAgentPlayableView",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "mActionTypePlayables",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "ActionTypePlayable",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "ActionType",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "PPtr<$GameObject>",
+        "name": "Playable",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "UInt8",
+        "name": "StopOnActionEnd",
+        "flags": 16384
+      },
+      {
+        "level": 4,
+        "type": "PPtr<$GameObject>",
+        "name": "EndPlayable",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ],
+    "Assembly-CSharp.dll:ECFightRolePetTransferView": [
+      {
+        "level": 0,
+        "type": "ECFightRolePetTransferView",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "mGraphGroups",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "PPtr<$GameObject>",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "mTransferTime",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$GameObject>",
+        "name": "mHidePlayable",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<$GameObject>",
+        "name": "mShowPlayable",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      }
+    ]
+  },
+  "generator": {
+    "path": "scripts/refresh_current_pet_view_configurations.py",
+    "sha256": "4a0d7108497746ae508df8df2db107ed5b5e52906ad947a944a9d51d6b2e765e"
+  },
+  "operation": "Read only the installed pet entities and existing follower/transfer field projections from their actual current native components and active managed references. Resolve hierarchy paths and graph PPtrs against authenticated current graph receipts, and verify pet-class/entity mapping in the current table. Require exact complete typed equality of every existing ordered projection; update only resource and matching loader source markers. Preserve metadata, paths, fields and selected entities. No unused conversion or runtime code migration. Same formats require no runtime validation."
+}

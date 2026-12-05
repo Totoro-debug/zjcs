@@ -26,7 +26,7 @@ namespace Zjcs.Presentation.Combat
             if (!data || !graphData) throw new InvalidOperationException("Original pet transfer bindings are unavailable.");
             var configuration = JsonUtility.FromJson<Configuration>(data.text);
             var graphs = JsonUtility.FromJson<Graphs>(graphData.text);
-            if (configuration?.manifest != "884_156692" || configuration.models?.Length != 21 || graphs?.manifest != "911_156995")
+            if (configuration?.manifest != "911_156995" || configuration.models?.Length != 21 || graphs?.manifest != "911_156995")
                 throw new InvalidOperationException("Original pet transfer source versions differ.");
             var prefabs = new Dictionary<string, GameObject>();
             foreach (var row in graphs.graphs)
