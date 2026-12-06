@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "generator": {
+    "path": "scripts/bind_current_map12_default_portrait.py",
+    "sha256": "52632c94688f7db69101916b2810a27ac1d242316a043e379e22176b6110f335"
+  },
+  "inputs": {
+    "assets/reference/official-map/map12-team-panel-prefabs-source-manifest.json": "73cef3092b1d8b1c028349ee87a9e389f3eebc8ee6ef0ede6d8407e546cdd65f",
+    "unity/Assets/Official/World/Map/12/Source/native-team-ui-prefabs.json": "ef54582f790fcfe364e1105da388dbd6707bfac0a2c9a7954efd681662090aaa",
+    "unity/Assets/Official/World/Map/12/UI/Team/Sprites/DefaultPortrait-679de31627.png": "f47ea1d0954459790aae293eeb7563941646a506564bf5f947c1312fc34761c6",
+    "unity/Assets/Official/World/Map/12/UI/Team/Sprites/DefaultPortrait-679de31627.png.meta": "c1d384e0c0497d6f5d2f59592df2c0a1425493513f72ee4fb1c753017435ed6f"
+  },
+  "source": {
+    "source": {
+      "bundle": "defaultpackage_assets_image_ui_portrait.bundle",
+      "bundle_hash": "b205bc1f1618a18ee23a313c861cffec",
+      "path_id": "-315167730358365888",
+      "origin": "apk_zip",
+      "manifest": "911_156995",
+      "apk_manifest": "895_156822",
+      "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+      "apk_entry": "assets/yoo/DefaultPackage/b205bc1f1618a18ee23a313c861cffec.bundle",
+      "raw_size": 4302,
+      "raw_sha256": "d549f47577084b6def5df39f011c749c0ca1869174310b848e9d51c2e6075287"
+    },
+    "object_sha256": "6963fd7eeb190a847f8a192e5ca1ff64cc786a102de072e7cb2bf8ae719c41cc",
+    "pixels_sha256": "31ba604794e03c0611958d880985546da3420b774556e2d6206d0abf6189ce88",
+    "mode": "RGBA",
+    "size": [
+      100,
+      120
+    ],
+    "sampler": {
+      "m_FilterMode": 1,
+      "m_Aniso": 1,
+      "m_MipBias": 0.0,
+      "m_WrapU": 1,
+      "m_WrapV": 1,
+      "m_WrapW": 1
+    }
+  },
+  "outputs": [
+    {
+      "path": "unity/Assets/Official/World/Map/12/UI/Team/Sprites/DefaultPortrait-679de31627.png",
+      "sha256": "f47ea1d0954459790aae293eeb7563941646a506564bf5f947c1312fc34761c6",
+      "meta_sha256": "c1d384e0c0497d6f5d2f59592df2c0a1425493513f72ee4fb1c753017435ed6f"
+    }
+  ],
+  "operation": "Bind the existing team portrait to the byte-identical current APK bundle and native texture; preserve the installed RGBA PNG and importer after comparing complete pixels and sampler. Other team UI resources are sourced independently."
+}
