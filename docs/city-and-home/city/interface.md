@@ -8,6 +8,8 @@
 
 维护主城顶栏、玩家信息、底栏、功能菜单、任务追踪和入口分发。
 
+玩家信息、状态、顶栏父节点及部分菜单、任务控件的既有预制体按[当前原生对象来源](../../../assets/reference/current-884-additional-ui-prefabs-source-manifest.json)维护，保留资源标识和原生绑定。
+
 货币窗口沿用[当前官方购买配置](../../../assets/reference/home-currency-current-rules-source-manifest.json)中的既有物品范围；新版复合条件由共用家园条件模块求值，罗拉及既有部分材料快捷购买同时检查地图 11 解锁与等级 10。新增且原窗口未使用的购买条目不随资源更新导入。
 
 既有主城文案取[当前官方中文目录](../../../assets/reference/current-home-text-catalogs-source-manifest.json)，按各自原有的列表或字典格式同步，保留文本键、顺序、资源 GUID 与预制体绑定；底栏目录读取器的版本检查与文案来源一致。

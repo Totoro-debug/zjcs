@@ -22,6 +22,8 @@
 
 [完整原生对象未变化的独立资源](current-unchanged-native-objects-source-manifest.json)逐字节比较历史与当前对象，并核对有序外部引用表及实际安装输出；一致时保留原载荷、GUID 和本地编号。外部素材内容、运行代码及含嵌入对象的载体分别维护来源。
 
+[战斗、主城和伙伴的既有预制体](current-884-additional-ui-prefabs-source-manifest.json)对比固定来源与历史完整原生对象图，并核对变化的外部引用是否被对象使用；对象一致时保留原载荷和 GUID，引用素材分别维护来源。
+
 [当前导出载荷完全相同的既有资源](current-identical-native-payloads-source-manifest.json)按完整文件字节关联当前已认证导出；Unity YAML 仅允许换行差异，保留已有 GUID 和导入设置。此类相同格式载荷直接复用，外部依赖与所属模块的其他内容分别维护来源。
 
 [既有纯文本目录](current-existing-pure-texts-source-manifest.json)仅同步已经安装的键及当前官方简中条目，保留原有 JSON 结构；没有版本字段的目录不额外添加字段，来源由对应凭据维护。包含其他配置的文件与缺少官方条目或原生占位符依据的目录分别处理。
