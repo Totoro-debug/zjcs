@@ -10,6 +10,8 @@
 
 原生场景点击复用同一输入宿主。所属功能通过只读边界取得已序列化的触摸目标，保留原碰撞体形状、命中顺序与窗口遮挡；原生节点的本地可交互条件归所属功能约定。
 
+较早的世界界面目录缺少图片命中与裁切标记时，按[当前同名原生节点](../../assets/reference/official-map/current-world-canvas-graphics-source-manifest.json)补全，保留装饰图片及交互图片各自的原始标记；其他层级与窗口功能仍由所属模块维护。
+
 共用中文语言数据使用固定来源，并通过统一入口从通用目录加载；官方逻辑地址和原有读取顺序保持一致。
 
 已保留在文本目录中的缺省键按[当前二进制语言服务](../../assets/reference/current-existing-fallback-text-catalogs-source-manifest.json)的缺键分支原样返回；该分支不替换格式参数，也不补写译文。

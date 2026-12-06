@@ -252,6 +252,7 @@ namespace Zjcs.Presentation.World
                     || !string.Equals(parsed.sourceManifestSha256, manifest.source.uiSourceManifestSha256, StringComparison.OrdinalIgnoreCase))
                     throw new InvalidDataException("Official Map10 UI data or source hashes are invalid.");
 
+                RestoreCurrentWorldGraphicFlags(parsed);
                 panelByKey = new Dictionary<string, OfficialMap10UiPanel>(StringComparer.Ordinal);
                 foreach (OfficialMap10UiPanel panel in parsed.panels)
                     if (panel == null || string.IsNullOrEmpty(panel.key) || panel.nodes == null || panel.nodes.Length == 0
@@ -272,6 +273,37 @@ namespace Zjcs.Presentation.World
                 payload = parsed;
             }
             return payload;
+        }
+
+        [Serializable] private sealed class WorldGraphicFlags
+        { public string Manifest, Panel; public WorldGraphicFlag[] Entries; }
+        [Serializable] private sealed class WorldGraphicFlag
+        { public string Path; public bool RaycastTarget, Maskable; }
+
+        private static void RestoreCurrentWorldGraphicFlags(OfficialMap10UiPayload parsed)
+        {
+            var asset = Resources.Load<TextAsset>("World/current-world-canvas-graphics");
+            if (!asset) throw new InvalidDataException("Current original WorldCanvas graphic flags are missing.");
+            var data = JsonUtility.FromJson<WorldGraphicFlags>(asset.text);
+            if (data == null || data.Manifest != "911_156995" || data.Panel != "WorldCanvas" || data.Entries == null)
+                throw new InvalidDataException("Current original WorldCanvas graphic source differs.");
+            var flags = new Dictionary<string, WorldGraphicFlag>(StringComparer.Ordinal);
+            foreach (var entry in data.Entries)
+                if (entry == null || string.IsNullOrEmpty(entry.Path) || !entry.Path.StartsWith("/WorldCanvas/", StringComparison.Ordinal)
+                    || !flags.TryAdd(entry.Path, entry))
+                    throw new InvalidDataException("Current original WorldCanvas graphic hierarchy differs.");
+            int restored = 0;
+            foreach (var panel in parsed.panels)
+                if (panel?.key == data.Panel)
+                    foreach (var node in panel.nodes)
+                        if (node != null && node.has_image && flags.TryGetValue(node.path, out var flag))
+                        {
+                            node.image_graphic_flags = true;
+                            node.image_raycast_target = flag.RaycastTarget;
+                            node.image_maskable = flag.Maskable;
+                            restored++;
+                        }
+            if (restored == 0) throw new InvalidDataException("Current original WorldCanvas graphics do not match the legacy hierarchy.");
         }
 
         private OfficialMap10UiSpriteBinding FindBinding(OfficialMap10UiSpriteRecord record)

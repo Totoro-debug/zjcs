@@ -362,8 +362,17 @@ public static class OpeningIslandEntryValidation
                         uiHits.Clear();
                         EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current) { position = click }, uiHits);
                     }
+                    if (uiHits.Count != 0)
+                    {
+                        Debug.Log("FIRST_BATTLE_MAP_CLICK_BLOCKED pointer=" + click + " screen=" + Screen.width + "x" + Screen.height
+                            + " objects=" + string.Join(";", uiHits.Select(hit => AnimationUtility.CalculateTransformPath(hit.gameObject.transform, null)
+                                + " rect=" + (hit.gameObject.GetComponent<RectTransform>()?.rect.ToString() ?? "none")
+                                + " graphic=" + hit.gameObject.GetComponent<Graphic>()?.GetType().Name)));
+                        ScreenCapture.CaptureScreenshot(Path.Combine(work, "first-battle-map-click-blocked.png"));
+                        yield return new WaitForEndOfFrame(); yield return null;
+                    }
                     Require(uiHits.Count == 0, "The authored target is inside the actual mask opening: "
-                        + string.Join(",", uiHits.Select(hit => hit.gameObject.name)));
+                        + string.Join(",", uiHits.Select(hit => AnimationUtility.CalculateTransformPath(hit.gameObject.transform, null))));
                     ScreenCapture.CaptureScreenshot(Path.Combine(work, "first-battle-map-click.png"));
                     yield return new WaitForEndOfFrame();
                     Debug.Log("FirstBattle target pointer " + click + " screen=" + Screen.width + "x" + Screen.height
