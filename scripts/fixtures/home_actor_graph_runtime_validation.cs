@@ -70,7 +70,9 @@ public static class HomeActorGraphRuntimeValidation
         public void Publish(ActionEventData value) { Events.Add(value); }
         public HomeServiceResult<HomeActorRenderState> ResolvePresetState(string presetId)
             =>HomeServiceResult<HomeActorRenderState>.Success(new HomeActorRenderState { SortingLayerName="HomeMid",SortingOrder=5 });
-        public Object Play(GameObject prefab,GameObject target,object onEnd)=>target;
+        public GameObject PlayedPrefab,PlayedSource,PlayedTarget;
+        public Object Play(GameObject prefab,GameObject source,GameObject target)
+        { PlayedPrefab=prefab;PlayedSource=source;PlayedTarget=target;return source; }
     }
     sealed class Host : IHomeActorExecutionHost,IHomeActorPlayClipExecutionHost,IHomeActorSleepExecutionHost,
         IHomeActorExecutionRuntimeContext,IHomeActorGraphLoader,IDisposable
@@ -165,6 +167,7 @@ public static class HomeActorGraphRuntimeValidation
                 Need(count==68 && nodes==740 && links==1334,"All original graph nodes and ordered connections are restored");
                 CheckNativeClips(clipCatalog);
                 CheckControlRules();
+                CheckRenderStateRules();
                 CheckMovementRules();
                 CheckSleep(catalog);
                 Need(errors.Count==0,"Unexpected graph diagnostics: "+string.Join(";",errors));
@@ -207,9 +210,15 @@ public static class HomeActorGraphRuntimeValidation
         var board=new HomeActorBlackboard { ActorId=10001,ActorType=HomeCharacterType.Player };
         var store=new HomeGraphNodeRuntimeStateStore();
         var context=HomeGraphExecutionContext.CreateActionContext(board,services,store);
+        var playablePrefab=new GameObject("OriginalPlayableBoundaryFixture");
         using(var host=new Host()) {
             services.Registry.RegisterHost(host);
             try {
+                var playable=graph.AddNode<ActionPlayableNode>();
+                playable.PlayablePrefab=playablePrefab;
+                Need(playable.Tick(context)==HomeGraphNodeStatus.Success && services.PlayedPrefab==playablePrefab
+                    && services.PlayedSource==host.Root && services.PlayedTarget==null,
+                    "Original playable node binds the actor as source and keeps its absent target");
                 var wait=graph.AddNode<ActionWaitNode>();wait.DurationSeconds=0;
                 Need(wait.Tick(context)==HomeGraphNodeStatus.Running && wait.Tick(context)==HomeGraphNodeStatus.Success,"Zero wait enters Running before completing");
                 wait.DurationSeconds=3;context.CurrentRuntimeTime=5;
@@ -239,8 +248,27 @@ public static class HomeActorGraphRuntimeValidation
                 Need(!board.HasCurrentTemporaryRouteEdgePosition && board.CurrentPointId=="point","Stable target clears temporary route-edge state");
                 var frequency=board.GetOrCreateFrequencyData();
                 Need(ReferenceEquals(frequency,board.GetOrCreateFrequencyData()),"Actor frequency owner keeps its original daily cache");
-            } finally { foreach(var node in graph.nodes) Object.DestroyImmediate(node);Object.DestroyImmediate(graph); }
+            } finally { foreach(var node in graph.nodes) Object.DestroyImmediate(node);Object.DestroyImmediate(graph);Object.DestroyImmediate(playablePrefab); }
         }
+    }
+    static void CheckRenderStateRules()
+    {
+        var root=new GameObject("OriginalActorRenderStateFixture");
+        try {
+            var renderer=root.AddComponent<MeshRenderer>();renderer.sortingOrder=3;
+            var group=root.AddComponent<UnityEngine.Rendering.SortingGroup>();group.sortingOrder=9;
+            var controller=new HomeActorRenderStateController(group,renderer);
+            Need(controller.TryApply(new HomeActorRenderState { SortingLayerName="Default",SortingOrder=17 })
+                && group.sortingOrder==17 && renderer.sortingOrder==3,"Original actor sorting prefers its SortingGroup");
+            Need(!controller.TryApply(default) && group.sortingOrder==17,"Invalid actor sorting preserves the current override");
+            Need(controller.TryApply(new HomeActorRenderState { SortingLayerName="Default",SortingOrder=21 }),"Actor sorting may replace an active override");
+            controller.Clear();controller.Clear();
+            Need(group.sortingOrder==9 && renderer.sortingOrder==3,"Repeated overrides restore the original sorting rather than the previous override");
+            controller=new HomeActorRenderStateController(null,renderer);
+            Need(controller.TryApply(new HomeActorRenderState { SortingLayerName="Default",SortingOrder=12 })
+                && renderer.sortingOrder==12,"Original actor sorting falls back to its Renderer");
+            controller.Clear();Need(renderer.sortingOrder==3,"Renderer sorting restores its captured original state");
+        } finally { Object.DestroyImmediate(root); }
     }
     static void CheckMovementRules()
     {

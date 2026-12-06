@@ -1,8 +1,8 @@
 {
   "manifest": "911_156995",
   "inputs": {
-    ".tools/source-packages/current/code-manifest.json": "a47317188c8d1f947b56ff1af73b4cd811a079860799915cf9103603afc200e9",
-    ".tools/source-packages/current/client-decompilation-manifest.json": "d18ccfe361df375cbea9f8e44a40f67e76bf0b0af3e49533376b21d6aa95e9d5",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
     ".tools/source-packages/current/official-code/client-source/Home.ActorBehaviour/ActionApplyRenderPresetNode.cs": "cbe476407c9f8b926956ceed7e6f362c710e33cf60905833c9107ceddf60be8d",
     ".tools/source-packages/current/official-code/client-source/Home.ActorBehaviour/ActionEventNode.cs": "357fe46601223a900b237d8aab456fd2ffebcd7663014a69603c69cedc0e4520",
     ".tools/source-packages/current/official-code/client-source/Home.ActorBehaviour/ActionFadeNode.cs": "ea13a0cf261cd0422bfb21d8db8c4e141e4fd719230397daa0685e721ff87f93",
@@ -45,6 +45,7 @@
     ".tools/source-packages/current/official-code/client-source/Home.ActorBehaviour/HomeActorHostRegistry.cs": "80d76d3ffa309504d54be841dc40fbae939f9a0b46b74dc96d3503b9e22e58e8",
     ".tools/source-packages/current/official-code/client-source/Home.ActorBehaviour/HomeActorMoveRequest.cs": "1e26d2823d8ef056b90de785b90ede53c215793de299635f0f2fa6dc0adf09b2",
     ".tools/source-packages/current/official-code/client-source/Home.ActorBehaviour/HomeActorMoveRuntime.cs": "7c0a166bbb3da4d58126927b329b863405b057371abe1765d4f2534d51c816e9",
+    ".tools/source-packages/current/official-code/client-source/Home.ActorBehaviour/HomeActorRenderStateController.cs": "98b2934d1ccd4a9cdbd5d8bc6e42e42f66dcb9466503ace608bee25382384886",
     ".tools/source-packages/current/official-code/client-source/Home.ActorBehaviour/HomeBaseGraphRunner.cs": "d20723acdc6459507a77a0a0e300a2059a089a26c459659a79c744365cae78f2",
     ".tools/source-packages/current/official-code/client-source/Home.ActorBehaviour/HomeBehaviourGraphBase.cs": "efe71b8fbd074654b525b8ee0f8003844a24114a4dbd3b04e79a7800c9ee7ef3",
     ".tools/source-packages/current/official-code/client-source/Home.ActorBehaviour/HomeBehaviourGraphOrchestrator.cs": "9dfd569225df4435ce58c61a47bd3f52bfa3050e2ce00f73e51812196a674cd4",
@@ -91,10 +92,12 @@
     ".tools/source-packages/current/official-code/common-source/Common/Sex.cs": "721cc2dac07d1f838cbb2cd9d3553d5f5d971245d9ad56ddc4afae00892ae893",
     ".tools/source-packages/current/official-code/client-source/BehaviourActTiming.cs": "f1c3533a4267ff7beda8f96943f86c9aaad17112a939d4244bc7001f9f64946f",
     ".tools/source-packages/current/official-code/client-source/Home/HomePlayerBehaviour.cs": "bbe5af5f70f8ca56a52e07a5fd75b3b5fc8e2db871b536aa46efa4f4193e63f4",
+    ".tools/source-packages/current/official-code/game-framework-source/GameFramework/IMyPlayableManager.cs": "6124b4fd64af5de4a31bcbcbafd2f5df5db4186607b0d6296193cdaf9e874c82",
     ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
     ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
-    "scripts/prepare_home_actor_graph_runtime.py": "d6fa70f869abd87d9ff47c0614ab3b7618f3a81b83f6d913188a4fb0b256651d",
-    "scripts/templates/home_actor_graphs/HomeGraphServices.cs": "8f5f35a451d34c6b4ac7517b998efb4e76455828389aac31463fde3fa49b10f4",
+    ".tools/source-packages/current/official-code/managed/decoded/GameFramework.Runtime.dll": "dea4118726c8287ac50656ead5c773fb2a95175686fc79363eaea2665bb59941",
+    "scripts/prepare_home_actor_graph_runtime.py": "d882a2b4fa5899925f235b51bc37e4f292ab24c91f48d6fb5fc6333c53acad8e",
+    "scripts/templates/home_actor_graphs/HomeGraphServices.cs": "168f37431e808938bc3134de4beb9061c6fd8bbc81a66dd582fa2a6770a507d3",
     "scripts/templates/home_actor_graphs/HomeActorGraphCatalog.cs": "a5e112f43abbbf049bff3498a68dfbb58d2f3b4e3885950158480fb0fe5ef135",
     "scripts/templates/home_actor_graphs/HomeActorAnimationClipCatalog.cs": "d5125071cfc4202d951b2ebf1cdec5348ed1f5eb6be5f6b2744175ac4c81a899",
     "scripts/prepare_home_entity_bindings.py": "8cf6ace0460596bb91fd78648238ddc942fde3e5b12e220738c4c207b4021ba0",
@@ -205,6 +208,8 @@
     "unity/Assets/Game/Runtime/Official/HomeActorGraphs/HomeActorMoveRequest.cs.meta": "81d98417dacb2c9cfc472ca39c46b73e330069fc2dca9668e20e6646251bb538",
     "unity/Assets/Game/Runtime/Official/HomeActorGraphs/HomeActorMoveRuntime.cs": "3a4e44901f067eec649ade9f24e5407e67898c0520a280e547cd962747a3876c",
     "unity/Assets/Game/Runtime/Official/HomeActorGraphs/HomeActorMoveRuntime.cs.meta": "582e92d66f7e95d72ac31edc5fc5a596213ff3367e89300847fa205f589695c9",
+    "unity/Assets/Game/Runtime/Official/HomeActorGraphs/HomeActorRenderStateController.cs": "395d7205d231a41564d8e549eb900ab8a4ae6fe9a36c8baac0e15fc92dc4de29",
+    "unity/Assets/Game/Runtime/Official/HomeActorGraphs/HomeActorRenderStateController.cs.meta": "2c9d6109fe8060a83601476d13684b0f3de717f1f2947381945753dec49ea251",
     "unity/Assets/Game/Runtime/Official/HomeActorGraphs/HomeBaseGraphRunner.cs": "d9c6ee9579c921b23058025a722d45cdcbbb1c12c5dafef31ae3f97a70c468f9",
     "unity/Assets/Game/Runtime/Official/HomeActorGraphs/HomeBaseGraphRunner.cs.meta": "62aa7ee732f23519b3065557d3cf3e6e87d80abb47752c7670734702ddf4bd9d",
     "unity/Assets/Game/Runtime/Official/HomeActorGraphs/HomeBehaviourGraphBase.cs": "873674dd4c6f61ed13fec8389225c2d3b536e5ba65ffd8a103db2da2d1d52eba",
@@ -269,7 +274,7 @@
     "unity/Assets/Game/Runtime/Official/HomeActorGraphs/IHomeNavigatorService.cs.meta": "6dd1a426dc89a5e9b866400c21efec29e9705a39d2edd4c8f44c8205aa587c5e",
     "unity/Assets/Game/Runtime/Official/HomeActorGraphs/NodeCommonUtils.cs": "80d12516eb86b417c4ba499f1329b4d09efade04279f6173904a24df5592dd36",
     "unity/Assets/Game/Runtime/Official/HomeActorGraphs/NodeCommonUtils.cs.meta": "e3861b15e9bd94b0ed51b47be6325a387d32f81dd4266b02ba1c42f601d9f539",
-    "unity/Assets/Game/Runtime/Official/HomeActorGraphs/HomeGraphServices.cs": "5e3bc99189fe88fa13c98ef5e52edb9e894ca93f0a540251d8d6f569938fbe07",
+    "unity/Assets/Game/Runtime/Official/HomeActorGraphs/HomeGraphServices.cs": "b0c8bc7580964f9dce94fe7e51f0f218a517111535511a85c841eea30b332ef0",
     "unity/Assets/Game/Runtime/Official/HomeActorGraphs/HomeGraphServices.cs.meta": "ce1d780097c3960dcefb86ca0a7658a883b4c4acdcd8d7ab6b65796d7501a9c1",
     "unity/Assets/Game/Runtime/Official/HomeActorGraphs/HomeActorGraphCatalog.cs": "4c7d489e2a5984c106adff7da61701638c2266538ed2d3a80cbecdaa2f3a1cf1",
     "unity/Assets/Game/Runtime/Official/HomeActorGraphs/HomeActorGraphCatalog.cs.meta": "dfe1d8afadcea584bb77d849ae6e3b79eecde9d670664b9680b21f3a574ec688",
@@ -285,16 +290,20 @@
     "unity/Assets/Game/Runtime/Official/HomeActorGraphs/link.xml.meta": "6d65c591e11219f6ac892ada6cdab3cd897babd5aff3ab219d98ea35bcd676e3"
   },
   "validation_inputs": {
-    "scripts/fixtures/home_actor_graph_runtime_validation.cs": "3b01285faa9fe8c0e610c4d6e74f09ef133e7f268a7c4a894787e0029751262e",
-    "scripts/test_home_actor_graph_runtime.ps1": "9d193940f01a21f4ddcf591b3bc27fd6b83458a0f1c0627f7a1343eace66843a",
+    "scripts/fixtures/home_actor_graph_runtime_validation.cs": "4f4effd2a3c09a062e36599ea513ef0872937f955cda7dcf84056894c4a775a3",
+    "scripts/test_home_actor_graph_runtime.ps1": "dc509e6b31054baf9a8864c117b43e8f3e4ed14f9a70c4868b57a9f6d94abc77",
+    "scripts/unity_isolated_desktop.ps1": "43a8a9abf5a410344064f3a83300f609c456f22f5c46cf0fe15ca2fcd005d4f2",
+    "scripts/unity_internal_display.ps1": "220fba8bcbb802d63e891aec7059729562a904af060c714846f69f0e6fe92887",
+    "scripts/validation_workspace.ps1": "9e6bbe59f06dc23128371969bd310b09e50b14a4589211419d25efdb85b4e480",
     "scripts/prepare_home_navigation_validation.py": "ef8f063914855e314443baac3ccccb1243c121a43aa8d506398a4d66edcf71b9",
-    "assets/reference/home-actor-graphs-source-manifest.json": "2b9e65503d67779be22dab2463ad63611f727a80904f14dbee31c7dcf6581cda",
-    "assets/reference/home-actor-animation-clips-source-manifest.json": "3396a8adfda4926843215d7a96cc48de2bfa658fae6692a8197426132653128a"
+    "assets/reference/home-actor-graphs-source-manifest.json": "e7d8abebc5b4f9e5f62325b6bde9406f8d54ec460834b8794c7bde8fdc2070db",
+    "assets/reference/home-actor-animation-clips-source-manifest.json": "570c144c98dd0baa2936ebb3fa8a8c75e42357ce4d3c130328227b7524710b4a"
   },
-  "scope": "Original complete node control flow, shared state, runners, orchestrator, navigation, local movement and channel-action runtime; explicit host/resource bindings and formal scene integration remain pending.",
+  "scope": "Original complete node control flow, shared state, runners, orchestrator, navigation, local movement, channel actions and render-state restoration; explicit host/resource bindings and formal scene integration remain pending.",
   "adaptations": [
     "Shared binding, schedule and navigation types are reused; action graph descriptors retain the original GUID.",
     "Scene time, player data, random source, playables and events cross explicit mandatory host interfaces.",
+    "The playable boundary retains the original prefab/source/target argument order and GameObject types.",
     "Current official default reflection provider discovers migrated node types; the unrelated server-story editor validation helper is excluded after verifying no actor caller.",
     "Original logging is mapped to Unity diagnostics; primary constructors and decompiler syntax are lowered for Unity."
   ]

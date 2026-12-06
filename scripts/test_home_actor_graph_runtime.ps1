@@ -5,6 +5,7 @@ param(
 )
 $ErrorActionPreference='Stop'
 $repository=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+. (Join-Path $PSScriptRoot 'validation_workspace.ps1')
 $project=[IO.Path]::GetFullPath($ProjectPath)
 $validation=[IO.Path]::GetFullPath((Join-Path $repository 'output/validation'))
 if (-not $project.StartsWith($validation+[IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase) -or
@@ -39,20 +40,19 @@ Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/home_actor_graph_runti
     'Zjcs.Official.HomeFurniture','Zjcs.Official.HomeModelEnvironment','Zjcs.Official.ProfessionUI',
     'Zjcs.Official.HomeEntityRuntime','Zjcs.Official.HomeUI','Unity.Newtonsoft.Json'
 ) } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $fixture 'HomeActorGraphRuntimeValidation.asmdef') -Encoding utf8
-$work=Join-Path $validation ('home-actor-graph-runtime-'+[Guid]::NewGuid().ToString('N'))
-[void](New-Item -ItemType Directory -Path $work)
+$work=New-ZjcsValidationWorkspace -Name 'home-actor-graph-runtime'
 & $Python (Join-Path $PSScriptRoot 'prepare_home_navigation_validation.py') --stage $work
 if ($LASTEXITCODE -ne 0) { throw 'Cannot extract original scene/bed binding inputs.' }
 $env:ZJCS_HOME_ACTOR_GRAPH_BINDINGS=Join-Path $work 'native-bindings.json'
 $env:ZJCS_BATTLE_INPUT_AUTOMATION='1'
-. (Join-Path $PSScriptRoot 'unity_internal_display.ps1')
+. (Join-Path $PSScriptRoot 'unity_isolated_desktop.ps1')
 $log=Join-Path $work 'unity.log'
-$process=Start-UnityOnInternalDisplay -Editor $Editor -ArgumentList @(
+$launch=Start-UnityOnIsolatedDesktop -Workspace $work -Editor $Editor -ArgumentList @(
     '-batchmode','-quit','-muteAudio','-job-worker-count','2','-gc-helper-count','2',
     '-projectPath',('"'+$project+'"'),'-executeMethod','HomeActorGraphRuntimeValidation.Run','-logFile',('"'+$log+'"'))
 Write-Output ('Actor graph runtime log: '+$log)
-$process.WaitForExit()
-if ($process.ExitCode -ne 0 -or -not (Select-String -LiteralPath $log -Pattern '^HOME_ACTOR_GRAPH_RUNTIME_PASSED:' -Quiet)) {
+$state=Wait-UnityOnIsolatedDesktop $launch $log
+if ($state.ExitCode -ne 0 -or -not (Select-String -LiteralPath $log -Pattern '^HOME_ACTOR_GRAPH_RUNTIME_PASSED:' -Quiet)) {
     throw ('Original actor graph runtime validation failed: '+$log)
 }
 Write-Output 'HOME_ACTOR_GRAPH_RUNTIME_PASSED'

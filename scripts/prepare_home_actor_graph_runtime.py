@@ -23,7 +23,7 @@ CORE = ('HomeActionGraph', 'HomeDecisionGraph', 'HomeBehaviourGraphBase', 'HomeG
     'HomeActorMoveRequest', 'HorizontalDir', 'IHomeActorRenderStateService', 'IHomeNavigatorService',
     'HomeNavigatorService', 'HomeNavigatorTickResult', 'HomeBehaviourGraphOrchestrator',
     'HomeBehaviourGraphPhase', 'HomeForceSwitchMode', 'HomeActorMoveRuntime',
-    'HomeActorChannelActionRuntime', 'IHomeActorExecutionRuntimeContext')
+    'HomeActorChannelActionRuntime', 'IHomeActorExecutionRuntimeContext', 'HomeActorRenderStateController')
 NODE_NAMES = ('Node', 'NodeGraph', 'NodePort', 'NodeDataCache', 'SceneGraph',
     'IXNodeReflectionProvider', 'DefaultXNodeReflectionProvider', 'XNodeReflectionHelper')
 
@@ -75,7 +75,11 @@ def prepare():
     paths += [code/'XNode'/(name+'.cs') for name in NODE_NAMES]
     paths += [code/'XNode/XNodeReflectionProvider.cs',code/'Home.ActorBehaviour/IHomeBehaviourServiceCenter.cs',code/'NodeGraphWindowAttribute.cs']
     paths += [code.parent/'common-source/Common/Sex.cs',code/'BehaviourActTiming.cs',code/'Home/HomePlayerBehaviour.cs']
+    playable_contract=code.parent/'game-framework-source/GameFramework/IMyPlayableManager.cs'
+    paths.append(playable_contract)
     inputs=source.verify_code_files(paths)
+    if 'MyPlayable Play(GameObject prefab, GameObject source, GameObject target,' not in playable_contract.read_text('utf-8-sig'):
+        raise ValueError('Verify the original playable source/target contract before adapting it')
     sex=(code.parent/'common-source/Common/Sex.cs').read_text('utf-8-sig')
     shared_sex=(ROOT/'unity/Assets/Game/Runtime/Official/ProfessionUI/Sex.cs').read_text('utf8')
     definition=re.search(r'public enum Sex\s*\{[^}]+\}',sex)[0]
@@ -109,6 +113,7 @@ def prepare():
         header+='using Object = UnityEngine.Object;\nusing Random = UnityEngine.Random;\n'
         namespace='Zjcs.Official.NodeGraph' if folder==NODE else 'Zjcs.Official.HomeActorGraphs'
         if folder==GRAPH:
+            if name=='HomeActorRenderStateController': header+='using UnityEngine.Rendering;\n'
             header+='using System.Diagnostics;\nusing Debug = UnityEngine.Debug;\nusing Zjcs.Official.NodeGraph;\n'
             header+='using Zjcs.Official.HomeEntityBindings;\nusing Zjcs.Official.HomeNavigation;\n'
             header+='using Zjcs.Official.HomeActorSchedule;\nusing Zjcs.Official.HomeEnvironmentTime;\n'
@@ -200,12 +205,14 @@ def prepare():
         inputs[path.relative_to(ROOT).as_posix()]=sha(path.read_bytes())
     validation_inputs={path.relative_to(ROOT).as_posix():sha(path.read_bytes()) for path in (
         ROOT/'scripts/fixtures/home_actor_graph_runtime_validation.cs',ROOT/'scripts/test_home_actor_graph_runtime.ps1',
+        ROOT/'scripts/unity_isolated_desktop.ps1',ROOT/'scripts/unity_internal_display.ps1',ROOT/'scripts/validation_workspace.ps1',
         ROOT/'scripts/prepare_home_navigation_validation.py',ROOT/'assets/reference/home-actor-graphs-source-manifest.json',
         ROOT/'assets/reference/home-actor-animation-clips-source-manifest.json')}
     proof=dict(manifest=source.version,inputs=inputs,outputs=outputs,validation_inputs=validation_inputs,
-        scope='Original complete node control flow, shared state, runners, orchestrator, navigation, local movement and channel-action runtime; explicit host/resource bindings and formal scene integration remain pending.',
+        scope='Original complete node control flow, shared state, runners, orchestrator, navigation, local movement, channel actions and render-state restoration; explicit host/resource bindings and formal scene integration remain pending.',
         adaptations=['Shared binding, schedule and navigation types are reused; action graph descriptors retain the original GUID.',
             'Scene time, player data, random source, playables and events cross explicit mandatory host interfaces.',
+            'The playable boundary retains the original prefab/source/target argument order and GameObject types.',
             'Current official default reflection provider discovers migrated node types; the unrelated server-story editor validation helper is excluded after verifying no actor caller.',
             'Original logging is mapped to Unity diagnostics; primary constructors and decompiler syntax are lowered for Unity.'])
     RECEIPT.write_bytes((json.dumps(proof,ensure_ascii=False,indent=2)+'\n').encode())

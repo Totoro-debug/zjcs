@@ -33,7 +33,7 @@ public interface IHomeActorGraphLoader
 {
     IHomeActionGraphOperationHandle LoadActionGraph(string guid);
 }
-public interface IHomeGraphPlayableManager { UnityEngine.Object Play(GameObject prefab, GameObject target, object onEnd); }
+public interface IHomeGraphPlayableManager { UnityEngine.Object Play(GameObject prefab, GameObject source, GameObject target); }
 public interface IHomeBehaviourServiceCenter
 {
     IHomeActorHostRegistry ActorHostRegistry { get; }
