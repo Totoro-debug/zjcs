@@ -14,7 +14,7 @@
 
 快速挂机的既有收益、物品和奖励规则按[当前配置来源](../../../assets/reference/home-fast-hangup-current-rules-source-manifest.json)维护；奖励规则以组和条件对应新版行，采用当前字段及顺序，保留原有选择范围和图片绑定，新增未使用的奖励与物品不随配置导入。
 
-快速挂机窗口使用[当前原生预制体](../../../assets/reference/current-home-fast-hangup-window-prefab-source-manifest.json)，保留原有数量控件和奖励预览；新版组件结构已在独立 Unity 工程中验证。
+快速挂机窗口及[数量条目](../../../assets/reference/current-home-fast-hangup-item-prefab-source-manifest.json)使用[当前原生预制体](../../../assets/reference/current-home-fast-hangup-window-prefab-source-manifest.json)，保留原有数量控件和奖励预览；新版组件与字段已在独立 Unity 工程中验证。
 
 快速挂机进度窗口的既有气泡骨骼按[当前界面骨骼来源](../../../assets/reference/current-existing-ui-skeleton-packets-source-manifest.json)维护完整骨骼、动画、图集区域及缩放；内容与格式相同时保留原载荷、GUID 和读取兼容标签，实际官方来源单独记录。
 

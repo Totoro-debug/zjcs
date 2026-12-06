@@ -1,0 +1,1017 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "assets/reference/home-fast-hangup-native-source-manifest.json": "f692921f85908531ded8d2479f4a9f513931fd93e56e4044b0d812377a7eab6d",
+    "unity/Assets/Official/Home/UI/FastHangUp/FurnitureSpeedUsedItem.prefab": "1bb41c644c36867c7a10ac9a4f0db398441613b6bb47027abad1f16a74aac5e9",
+    "unity/Assets/Official/Home/UI/FastHangUp/FurnitureSpeedUsedItem.prefab.meta": "832ae2e80eb73d88a90f73779e4e9d02f7e170a933c180bd46e35b19cc6106a5",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/CustomWater.dll": "82d7bc40445467e8985aabecaa76790656bd3f081b1b76c6d0e163c9f6891779",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.dll": "d6e7c0150c87e4e659ab882444e0be87e38c5cb29e2020c4a19742f2ea23bc13",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GameFramework.Runtime.dll": "dea4118726c8287ac50656ead5c773fb2a95175686fc79363eaea2665bb59941",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GFrameCore.Extensions.Cloneable.dll": "77a823e31a5c84ff805f5659700a91f686345f90c35f6fe8429071615a7e6c58",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Launch.dll": "8c826fe16e65171c236a7ae9bf64680ca0ad703f5d592b5e9a471367e6caf854",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/LoopScrollRect.Runtime.dll": "d34212bce79f99d641f5d00c9c0bfa3a0a288f17cf293efc10ae3ceb2f5eb8fc",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Luban.dll": "de6598af27d573ba225e3d60c57a07034552b2a2b8f399fdead46b0c22b393b2",
+    ".tools/source-packages/current/official-code/global-metadata.dat": "63bd8bf025bd9be326653d33caddba72ccbd51efe00ce9014801058d877d2831",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/SetCountSlider.cs": "87a05dfeb7e916ea1762f888b600c0b7fb5fc9cc335f5cc4b6b9c8541d0c5a43",
+    ".tools/source-packages/current/official-code/client-source/SetUseCountSlider.cs": "8489b35549ac87998e92390fd985cd0bcd301d7e93d4d6350222711c59f2f3d9",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    "scripts/stage_current_fast_hangup_item_prefab.py": "01976b417afe34b4981957b5490304649dac5f7fb55b67a7b01022a51c4be6bc",
+    "scripts/bind_current_region_label_graphs.py": "73c9562f4ee5cfddb166a0814024dd02ca2fe94fb3ea67d1c952e91db70bdd66",
+    "scripts/bind_current_unchanged_map14_prefab_graphs.py": "01156171c0333ccda13c8564fc5fe9ab8d31bda74941e737b483909bec375f60",
+    "scripts/current_component_schemas.py": "d424965a22e868c3fdf6c0c5b662ec518f4237374bdbf870ae9c76ba02740573",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/official_apk.py": "4525f07b1ff359fc52d7c33005833985e4210877bb41219ef03314fcf39571fb",
+    "scripts/prepare_current_partner_native.py": "c86142bb09026db20096625a4f366dc36c9dbb4368793e0bbb33609d087675d4"
+  },
+  "historical_source": {
+    "bundle": "defaultpackage_assets_prefabs_ui_furniture.bundle",
+    "bundle_hash": "67cdb3dd55bf0d922dc6f4eefe6642d2",
+    "path_id": "1691031572760046413",
+    "origin": "apk_zip",
+    "manifest": "884_156692",
+    "apk_manifest": "881_156673",
+    "apk_sha256": "f8f54a38ec74b6ea09f39109282e23671fd91bf704e7802063cfcdba21c5c431",
+    "apk_entry": "assets/yoo/DefaultPackage/67cdb3dd55bf0d922dc6f4eefe6642d2.bundle",
+    "raw_size": 341110,
+    "raw_sha256": "c26ea173550f195ae1edf1c3291fc3c47ae8d3773d7f3f6a56cc87ec37072acc"
+  },
+  "current_source": {
+    "bundle": "defaultpackage_assets_prefabs_ui_furniture.bundle",
+    "bundle_hash": "c3d9e3297cdd09b9aeff9c36462d2dbe",
+    "path_id": "1691031572760046413",
+    "origin": "official_cdn",
+    "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/c3d9e3297cdd09b9aeff9c36462d2dbe.bundle",
+    "manifest": "911_156995",
+    "bundle_size": 339973,
+    "bundle_sha256": "e5f8c03b448344dd1c486bb660a5035e0a232a225926508b7d7edb2552dc753d"
+  },
+  "old_graph": {
+    "1691031572760046413": {
+      "type": "GameObject",
+      "sha256": "1798deccb3a97d8057f5a5e5bd1d421ee726c30e89f3d2c59ffef9ba03abc7b9"
+    },
+    "-7010363854511920307": {
+      "type": "RectTransform",
+      "sha256": "dc14662e4329e2611020662146875df94221610dec0d4bdf1d2cc6e612afbf55"
+    },
+    "-1612381225843676339": {
+      "type": "MonoBehaviour",
+      "sha256": "255296713a0e5ccbe41b9e4be7749d30a17aec3002e2574daca8cba6ff39daca"
+    },
+    "-5657679939209843891": {
+      "type": "MonoBehaviour",
+      "sha256": "62e90c6050fa592fb89b910052f9a8b5b0bb9dcc6c98760e9207cbab5f3f0b21"
+    },
+    "-7912344320582735027": {
+      "type": "MonoBehaviour",
+      "sha256": "f71f9ec2308722027d4ecb7963e1d2350a74efa11b04b1220f7fc113c46e2b4c"
+    },
+    "-1276271149568873651": {
+      "type": "GameObject",
+      "sha256": "6196430c88f0f23d3583d6f7afa4039c0bc4ff1a182ef719c320840a2c49a4d4"
+    },
+    "-8384582549867386035": {
+      "type": "RectTransform",
+      "sha256": "c0571f8c31ffab5022d34152138c8fde7999add6b3b588fff218343d1f0fd844"
+    },
+    "-7897873359227049139": {
+      "type": "MonoBehaviour",
+      "sha256": "4cbfa7222a9d7e95ee9fb53d86cad44e088310d81843853eedc0567ce12f5b73"
+    },
+    "4437580846020766541": {
+      "type": "GameObject",
+      "sha256": "700817119578dca48250c7ffe462044ee4ca1eb9263149664956d21a6f26531b"
+    },
+    "6616285069587786573": {
+      "type": "RectTransform",
+      "sha256": "edc67bb4c4e5cdb57f70942a0e637a504efca42d5c92ad351054a0cbbc152798"
+    },
+    "3435669248735390541": {
+      "type": "MonoBehaviour",
+      "sha256": "2cb7765123e3a42a95b057d675ae50e536ac8abf162e329d6a988c1dc59eed09"
+    },
+    "-2311408339469128883": {
+      "type": "MonoBehaviour",
+      "sha256": "32e0962b055887c54de185a043f67a654ca4e5e7a422aa0511c4a7a9f151bb1e"
+    },
+    "3781693178954394445": {
+      "type": "GameObject",
+      "sha256": "e111e466c3eeae35797aa3cb930b4f7bd85ed7e87062f3d8dad03ab16d4f8fa3"
+    },
+    "-6154206711485158579": {
+      "type": "RectTransform",
+      "sha256": "9159d5f395b06a43e5477668a99ee7b8e4af575d1464a9467f543833caaaca81"
+    },
+    "5488352585796234061": {
+      "type": "GameObject",
+      "sha256": "4363414c26a88c933f099ec85bcce84bc668331121d360a5d27cd825504565be"
+    },
+    "-370886514652533939": {
+      "type": "RectTransform",
+      "sha256": "f6c8f1b4b98a9b5a50c2b9c5dd086a1d52ddc1edae08e54bd4e89c0a4811e230"
+    },
+    "5417521588244851533": {
+      "type": "CanvasRenderer",
+      "sha256": "480f0b891e937d208120b590ccf94756aaceb9c3e5603f4876d0efee1b14f26c"
+    },
+    "-2252355299507098803": {
+      "type": "MonoBehaviour",
+      "sha256": "611c29b3b64b681574db5d9b0bc7227c3b905f1d05e1567afbac928e684cf424"
+    },
+    "-4407788478581888179": {
+      "type": "MonoBehaviour",
+      "sha256": "9fcc5b20a572fa88081b11891c007f2ca1dd419aeedf2f7884da9efb6baabf4f"
+    },
+    "-9014642743767061683": {
+      "type": "Animator",
+      "sha256": "8f9dede34a7c259f4ebdd14f0511ec9d497ffd4a97f4dd2f60672875d5ffa3e7"
+    },
+    "-232703982775424179": {
+      "type": "GameObject",
+      "sha256": "48d64fd2e28ecec8f98e798ef488becfef36ae84e70b5a6354d8cfe244866894"
+    },
+    "750217174262491981": {
+      "type": "RectTransform",
+      "sha256": "876e5b6b4e793f4068a25f3d60c090a48ba27fe510eae64b026493369968f6c9"
+    },
+    "-6803100455713297587": {
+      "type": "CanvasRenderer",
+      "sha256": "9c4a9afde0e8361231e7df8d4e67baec76b85c848f2bc695b3cb55c67d35a700"
+    },
+    "5973037393503333197": {
+      "type": "GameObject",
+      "sha256": "6a48e68667524edefe5c32a3db5430c26879546e4c8035ac2c26d985cc7ed5e8"
+    },
+    "-2668944811095807155": {
+      "type": "RectTransform",
+      "sha256": "7a5354235c8557a5284b0cd9121e65985377e730420497830e8ed4ff2b8e1f61"
+    },
+    "-5905912527923369139": {
+      "type": "CanvasRenderer",
+      "sha256": "710846d5bea7c892e5d4c50ab1af90f593eca75b1dbab09226f8c45eebc39ce7"
+    },
+    "4955688517610646349": {
+      "type": "MonoBehaviour",
+      "sha256": "486e2e31d05d299fb46cec73a7b17c1628188e7510b669449e05cdd655fd821e"
+    },
+    "-6768838184591283379": {
+      "type": "MonoBehaviour",
+      "sha256": "6e73204eb6e6d063e1d773e5553a0350a4a8b2d2ac423a19d9fcb533da6cd7d8"
+    },
+    "471638628620708685": {
+      "type": "GameObject",
+      "sha256": "8d9dce295c71577680c6911c8808b3226de7519a568dae5f50458680739dee1e"
+    },
+    "-1734184989387379891": {
+      "type": "RectTransform",
+      "sha256": "68a38f52bac8d8c3f5a15260758c7566b8fd376514e572001991ddb555c39838"
+    },
+    "754819090892532557": {
+      "type": "CanvasRenderer",
+      "sha256": "3fd65cdfc49d1f3431a8058def8fcd9048b6cfd5aab22c8262292efb2328a001"
+    },
+    "-3070681097405912243": {
+      "type": "MonoBehaviour",
+      "sha256": "83456cafe2b54c8fa047d602b14100d44535d6a1c0547ae9e0dcc1775ba205c0"
+    },
+    "-5044748122820105395": {
+      "type": "GameObject",
+      "sha256": "e43b87c4eeb8d127c88cb523a64345e70ce72126377ffef5bac5986923d0b8ca"
+    },
+    "1941231040472623949": {
+      "type": "RectTransform",
+      "sha256": "6eadeaf501eb497f60baeb50dc5ed6e291f8aeab765c186979b3afb63896e92d"
+    },
+    "-3517254793195803827": {
+      "type": "CanvasRenderer",
+      "sha256": "4ae3b90243494a9a2ebe44a0d3f4c43d640793d138a5bba45b8438b5dff7651d"
+    },
+    "-9667359137060019": {
+      "type": "MonoBehaviour",
+      "sha256": "d54316de9f5ccd9abd4491e5dc4ccb4b1afca6eb9bee2dbe11b4659f5233a5b1"
+    },
+    "-3017636654111380659": {
+      "type": "MonoBehaviour",
+      "sha256": "7a83bb11970fcfd6f007fe89dce16c227077da57e906f296fe393061d71e2a3a"
+    },
+    "-1917036542913926323": {
+      "type": "GameObject",
+      "sha256": "02f2353ff053d90f873d3b1c7cb78717e15b1dc1ab1b4639c1b4ff82a35f6c46"
+    },
+    "-3713441351614780595": {
+      "type": "RectTransform",
+      "sha256": "d9d878c3e1ef832dfb14255f39ba8764de8d693588f346fe38f7114ba23b588c"
+    },
+    "-1722366034703340723": {
+      "type": "GameObject",
+      "sha256": "8450c2eebd0bd2aa71b949fe31d3b65b052e0557e9b4f4e80bdf40c2a66f46e6"
+    },
+    "8604140957722291021": {
+      "type": "RectTransform",
+      "sha256": "3d6622c0dd0ff904efc93cad97c64833c3d081e448337e3cb50219c3d43c9936"
+    },
+    "4250880830981352269": {
+      "type": "CanvasRenderer",
+      "sha256": "b99fa80b0375d5485ba15793d668eaa9254554cb214790fe0951b16c82191972"
+    },
+    "-4690978440157451443": {
+      "type": "MonoBehaviour",
+      "sha256": "3d332eede4bd0ed9f92e4ea04016d5afda0fe27410a08fb141411e4532620f6a"
+    },
+    "-5184638790774150323": {
+      "type": "GameObject",
+      "sha256": "dc438c035c740b7b71b8d256ba44a4dbedb6c3e8dc54c964b0511fa41d7eb836"
+    },
+    "7462664591454645069": {
+      "type": "RectTransform",
+      "sha256": "4b88ca3c7da037fc074c41b6d38139e28c4c7da12475327ccaf5768e2e93840b"
+    },
+    "369232450087430989": {
+      "type": "CanvasRenderer",
+      "sha256": "1969727d6b3d2c65ec815f07aa294381fb2cea29b02d4862c93437df740675e2"
+    },
+    "7428019880689740621": {
+      "type": "MonoBehaviour",
+      "sha256": "d9e8d9d695206955ee97392a1787d2c6629af30bc7e0993002f62f3ab5fdb1a7"
+    },
+    "8673213588074801997": {
+      "type": "GameObject",
+      "sha256": "61518ee0c739d540ff1bb6176292d644691aa03d4ceb2aeafb30b8184cbd8250"
+    },
+    "5607075110009908045": {
+      "type": "RectTransform",
+      "sha256": "a05727b630cffd95891af89197fc89978c06d7c5685cf342a93390213a56d947"
+    },
+    "-1971624669266629811": {
+      "type": "CanvasRenderer",
+      "sha256": "50d5341ed991e14d58460e328768e8c7bc7b29c6fd4131273b413a77ec75f1b5"
+    },
+    "-7198640127418356915": {
+      "type": "MonoBehaviour",
+      "sha256": "40049be3e79c6a7130c394d6e603df51a99288753e9f3701d8cf400c55800278"
+    },
+    "290184972808235853": {
+      "type": "MonoBehaviour",
+      "sha256": "5ce05ef99a094088de73a0078a3cc1aa91317ebd4e64ad40e060b52f9cdbd9aa"
+    },
+    "8108538862968056653": {
+      "type": "Animator",
+      "sha256": "b76f73a0d034586c2bb74de40574df1afc947fcbb97321580fb6a4e3e31849c7"
+    },
+    "4757288285285919565": {
+      "type": "MonoBehaviour",
+      "sha256": "1211696b7362d2e532018d2167a14ec0aad9213ceb7aad043c13af604a21b346"
+    },
+    "-6321277834594473139": {
+      "type": "GameObject",
+      "sha256": "349b72f95ea77690de46ac5c727d4b70a24abc81e489183ed00a47b33b7043d7"
+    },
+    "8231555028458744653": {
+      "type": "RectTransform",
+      "sha256": "b9653c338264ceaac21f1eb5788e632ec07c560e9d9414d9403851bac37232b2"
+    },
+    "-2948089914898175155": {
+      "type": "GameObject",
+      "sha256": "6fd7d99b3707672031059d47bc72f784d1cb0b651f632f8f478d1b2bd8f76e66"
+    },
+    "-6255791903587030195": {
+      "type": "RectTransform",
+      "sha256": "3f75eada39ba28dba70ee465f363932c2a47aaa14fd96c59f0c53084fe513439"
+    },
+    "-2298300232458556595": {
+      "type": "CanvasRenderer",
+      "sha256": "6f51c3e049c8c1d6d07aaedfa7fdd4373256ca502f8ad6171c941620bcd76ee2"
+    },
+    "-4713418018756678835": {
+      "type": "MonoBehaviour",
+      "sha256": "d80cfbfd16f00be0f427fc2021954472d8b3ac0485cadfdb65e6c853671ed709"
+    },
+    "-6862393119069295795": {
+      "type": "GameObject",
+      "sha256": "863d285b8e16a8c7f9cc02e1358e736725835e77153936ad086e10fb9c281e51"
+    },
+    "-6777570858261468339": {
+      "type": "RectTransform",
+      "sha256": "b15fb85715c3150da7fe7b51b5a9f1fb0dd843b7ea8916f9decaf0b61328789b"
+    },
+    "1440826281873648461": {
+      "type": "CanvasRenderer",
+      "sha256": "8a3dc1670fe2c36e8a2c8d2030a0d92b78d843e80923d1eab440a6d49f951bf6"
+    },
+    "-5196888229180200115": {
+      "type": "MonoBehaviour",
+      "sha256": "ddffcb8da3d65fa5e00b7ccf2cdf779bcd53365485f41d5a6f0ef4a5b1b6277e"
+    },
+    "4510802973319441229": {
+      "type": "MonoBehaviour",
+      "sha256": "926c05104c11cec1f197e11a1e63836c8fd054102eaf78e7a89f6aa2de9e3314"
+    },
+    "-4580056691731256499": {
+      "type": "Animator",
+      "sha256": "c2bff0385a30e5b3368056f68a1786c8b0eb2a7f9c29ca30bab4694bd1828e5a"
+    },
+    "8294216329468914509": {
+      "type": "MonoBehaviour",
+      "sha256": "3a67bc778d23807cc042625fc58e1f7ecc76bc62e9a1245a288ee428bcc50483"
+    },
+    "1805318814843218765": {
+      "type": "GameObject",
+      "sha256": "11f461440ae6f7500bb45892bca229eb361f1bd248d56a0ad3b26c75dad9e0bb"
+    },
+    "8907685781353999181": {
+      "type": "RectTransform",
+      "sha256": "7d2bd987154bcd37e32fd9c7656a185f35c25ab955887d62197dfe797eceb4b4"
+    },
+    "-762025330251453619": {
+      "type": "GameObject",
+      "sha256": "1c80782b6f2cfeae410d2fd43af4224fd02beb8bb391c61b1275614ddc4a7838"
+    },
+    "-4862949094150624435": {
+      "type": "RectTransform",
+      "sha256": "b47148056cd138883adda6fbe3eac44f413ada1896f21c73bfdf513c8502f03d"
+    },
+    "5274780393305221965": {
+      "type": "CanvasRenderer",
+      "sha256": "94d2f015ff4c9722db5baf5eeae34ff24b90ba00beda33eede29b1030765a13b"
+    },
+    "243538040859667277": {
+      "type": "MonoBehaviour",
+      "sha256": "c8cb91798cc525bc07bb99bcd8e029da1e61f0775a46ee3074e584f344a37041"
+    },
+    "2941153443221154637": {
+      "type": "GameObject",
+      "sha256": "39a500533f95acc5c0df06d6476ff45e048f71061fd7ef21677e000104065cae"
+    },
+    "-3411552585650394291": {
+      "type": "RectTransform",
+      "sha256": "7f5edf3ea5ccdb83fa3c417121573f77e668f069017a4830e4297460a3b94974"
+    },
+    "1735204124148378445": {
+      "type": "MonoBehaviour",
+      "sha256": "7a58e3d26f5d2ea6c3cdb346f2928165a0989d2d84647a0d31644172822dc686"
+    },
+    "-8815461520793261235": {
+      "type": "GameObject",
+      "sha256": "a072d081ec3cc1e669fe731c50bc976bb2c6685162b335543961e5316396f761"
+    },
+    "-7666266969605592243": {
+      "type": "RectTransform",
+      "sha256": "5cdd7bef47ba9389a39a09851ec29f5cfded5b528829238a0a3d2ec6e034d1f3"
+    },
+    "-578394729395901619": {
+      "type": "CanvasRenderer",
+      "sha256": "49c76c8494f2377e57dcdb3acef3d5c9e6a87ec59715d7f8b7ef8e6fc9e75cf9"
+    },
+    "-9044848774532551859": {
+      "type": "MonoBehaviour",
+      "sha256": "d8f547fae3625bb0ecdf598e296a922d6a6dbbc350a6aaea93cebe1cf64ca5da"
+    },
+    "-4846742615602418867": {
+      "type": "MonoBehaviour",
+      "sha256": "05a17e4a38bbbba9a92d46b5c78d4d427ca1b7929b55542186a2e4a5d0cf6412"
+    },
+    "-4895071935138682035": {
+      "type": "MonoBehaviour",
+      "sha256": "0b8c7fcbca6b27bfa9262fdfda849f57d025d70f37a6c7c8d47f754c5b02204b"
+    },
+    "2943648217939192653": {
+      "type": "GameObject",
+      "sha256": "3a8642aa80415d0600d876bf9810701917d11697b5b4ed83bab005fec1b17a1a"
+    },
+    "-7186766839377351859": {
+      "type": "RectTransform",
+      "sha256": "e3d366e8ef37f24f28572f2456a94b130128276d066eb575938fe44d94a2f464"
+    },
+    "2696173792881617741": {
+      "type": "CanvasRenderer",
+      "sha256": "866fb1b45a82f198f522e01ff73bb329b4b676370b4cac929d1a7652f1f095bd"
+    },
+    "6221446571199572813": {
+      "type": "MonoBehaviour",
+      "sha256": "624b8266590b2697e5c285860b4483a3d74db22ff15c0630a53a676a67741d2d"
+    },
+    "8706980128469625677": {
+      "type": "MonoBehaviour",
+      "sha256": "8e6f346095507ff9a3ae1f92226c9e24a88120603a35feed367ad34570ed1dac"
+    },
+    "-4048931692989830323": {
+      "type": "MonoBehaviour",
+      "sha256": "86b8261768c545ad2e1671118933712cf8e94b0019011e54041a91c7005a970b"
+    },
+    "2515372997018987341": {
+      "type": "GameObject",
+      "sha256": "e2d9627c88cc67c00c22bd4890c39d3bd893399655f15370614d1c3969d66030"
+    },
+    "-483597991864358067": {
+      "type": "RectTransform",
+      "sha256": "2b20af0869fe23ac30ff6443010038cb42b8c85eefe295707d348c3e34ccc96e"
+    },
+    "-5507822865993422003": {
+      "type": "MonoBehaviour",
+      "sha256": "46495d36a2eb2459e8d89bfb9ff6ad129dee347ad52887459dd24d2c36c149a1"
+    },
+    "2310565488295291725": {
+      "type": "MonoBehaviour",
+      "sha256": "d7d7679ab90481f36a507ba4b7f92dc0f14f26fc4283477e8fb5c177f1d67733"
+    },
+    "-5362176846421677235": {
+      "type": "GameObject",
+      "sha256": "1e4655ed80cd75d4d375978eb2863aa07cd73a9fe1865b4c5a9fc97544e15036"
+    },
+    "3008921530937322317": {
+      "type": "RectTransform",
+      "sha256": "e3a7a926f16d8fa6d2b4d5e70442ff9df72ea07cd34900dc6b8abc19b937475f"
+    },
+    "-3363890797325833395": {
+      "type": "CanvasRenderer",
+      "sha256": "6b1de3d0ad78ed648c9e2ff11816ddef0dcb0a8e6850425ad3d15d4a5aa951e2"
+    },
+    "5646111919788469069": {
+      "type": "MonoBehaviour",
+      "sha256": "04784eb7c2e3ca4bd7e3c43e8e11ef782420ff7a606b33446e533155f11e5454"
+    },
+    "7436113908373597005": {
+      "type": "MonoBehaviour",
+      "sha256": "4f11d8394739e035f4839839362c9972589dfb61cead759fb205260a6e400b58"
+    }
+  },
+  "current_graph": {
+    "1691031572760046413": {
+      "type": "GameObject",
+      "sha256": "1798deccb3a97d8057f5a5e5bd1d421ee726c30e89f3d2c59ffef9ba03abc7b9"
+    },
+    "-7010363854511920307": {
+      "type": "RectTransform",
+      "sha256": "dc14662e4329e2611020662146875df94221610dec0d4bdf1d2cc6e612afbf55"
+    },
+    "-1612381225843676339": {
+      "type": "MonoBehaviour",
+      "sha256": "255296713a0e5ccbe41b9e4be7749d30a17aec3002e2574daca8cba6ff39daca"
+    },
+    "-5657679939209843891": {
+      "type": "MonoBehaviour",
+      "sha256": "62e90c6050fa592fb89b910052f9a8b5b0bb9dcc6c98760e9207cbab5f3f0b21"
+    },
+    "-7912344320582735027": {
+      "type": "MonoBehaviour",
+      "sha256": "f71f9ec2308722027d4ecb7963e1d2350a74efa11b04b1220f7fc113c46e2b4c"
+    },
+    "-1276271149568873651": {
+      "type": "GameObject",
+      "sha256": "6196430c88f0f23d3583d6f7afa4039c0bc4ff1a182ef719c320840a2c49a4d4"
+    },
+    "-8384582549867386035": {
+      "type": "RectTransform",
+      "sha256": "c0571f8c31ffab5022d34152138c8fde7999add6b3b588fff218343d1f0fd844"
+    },
+    "-7897873359227049139": {
+      "type": "MonoBehaviour",
+      "sha256": "4cbfa7222a9d7e95ee9fb53d86cad44e088310d81843853eedc0567ce12f5b73"
+    },
+    "4437580846020766541": {
+      "type": "GameObject",
+      "sha256": "700817119578dca48250c7ffe462044ee4ca1eb9263149664956d21a6f26531b"
+    },
+    "6616285069587786573": {
+      "type": "RectTransform",
+      "sha256": "edc67bb4c4e5cdb57f70942a0e637a504efca42d5c92ad351054a0cbbc152798"
+    },
+    "3435669248735390541": {
+      "type": "MonoBehaviour",
+      "sha256": "8ceb4977e4c2bf064fb6f5482d8bfe4ca8a35d31a84f952fc4e9203c649be0c1"
+    },
+    "-2311408339469128883": {
+      "type": "MonoBehaviour",
+      "sha256": "32e0962b055887c54de185a043f67a654ca4e5e7a422aa0511c4a7a9f151bb1e"
+    },
+    "3781693178954394445": {
+      "type": "GameObject",
+      "sha256": "e111e466c3eeae35797aa3cb930b4f7bd85ed7e87062f3d8dad03ab16d4f8fa3"
+    },
+    "-6154206711485158579": {
+      "type": "RectTransform",
+      "sha256": "9159d5f395b06a43e5477668a99ee7b8e4af575d1464a9467f543833caaaca81"
+    },
+    "5488352585796234061": {
+      "type": "GameObject",
+      "sha256": "4363414c26a88c933f099ec85bcce84bc668331121d360a5d27cd825504565be"
+    },
+    "-370886514652533939": {
+      "type": "RectTransform",
+      "sha256": "f6c8f1b4b98a9b5a50c2b9c5dd086a1d52ddc1edae08e54bd4e89c0a4811e230"
+    },
+    "5417521588244851533": {
+      "type": "CanvasRenderer",
+      "sha256": "480f0b891e937d208120b590ccf94756aaceb9c3e5603f4876d0efee1b14f26c"
+    },
+    "-2252355299507098803": {
+      "type": "MonoBehaviour",
+      "sha256": "611c29b3b64b681574db5d9b0bc7227c3b905f1d05e1567afbac928e684cf424"
+    },
+    "-4407788478581888179": {
+      "type": "MonoBehaviour",
+      "sha256": "9fcc5b20a572fa88081b11891c007f2ca1dd419aeedf2f7884da9efb6baabf4f"
+    },
+    "-9014642743767061683": {
+      "type": "Animator",
+      "sha256": "8f9dede34a7c259f4ebdd14f0511ec9d497ffd4a97f4dd2f60672875d5ffa3e7"
+    },
+    "-232703982775424179": {
+      "type": "GameObject",
+      "sha256": "48d64fd2e28ecec8f98e798ef488becfef36ae84e70b5a6354d8cfe244866894"
+    },
+    "750217174262491981": {
+      "type": "RectTransform",
+      "sha256": "876e5b6b4e793f4068a25f3d60c090a48ba27fe510eae64b026493369968f6c9"
+    },
+    "-6803100455713297587": {
+      "type": "CanvasRenderer",
+      "sha256": "9c4a9afde0e8361231e7df8d4e67baec76b85c848f2bc695b3cb55c67d35a700"
+    },
+    "5973037393503333197": {
+      "type": "GameObject",
+      "sha256": "6a48e68667524edefe5c32a3db5430c26879546e4c8035ac2c26d985cc7ed5e8"
+    },
+    "-2668944811095807155": {
+      "type": "RectTransform",
+      "sha256": "7a5354235c8557a5284b0cd9121e65985377e730420497830e8ed4ff2b8e1f61"
+    },
+    "-5905912527923369139": {
+      "type": "CanvasRenderer",
+      "sha256": "710846d5bea7c892e5d4c50ab1af90f593eca75b1dbab09226f8c45eebc39ce7"
+    },
+    "4955688517610646349": {
+      "type": "MonoBehaviour",
+      "sha256": "486e2e31d05d299fb46cec73a7b17c1628188e7510b669449e05cdd655fd821e"
+    },
+    "-6768838184591283379": {
+      "type": "MonoBehaviour",
+      "sha256": "6e73204eb6e6d063e1d773e5553a0350a4a8b2d2ac423a19d9fcb533da6cd7d8"
+    },
+    "471638628620708685": {
+      "type": "GameObject",
+      "sha256": "8d9dce295c71577680c6911c8808b3226de7519a568dae5f50458680739dee1e"
+    },
+    "-1734184989387379891": {
+      "type": "RectTransform",
+      "sha256": "68a38f52bac8d8c3f5a15260758c7566b8fd376514e572001991ddb555c39838"
+    },
+    "754819090892532557": {
+      "type": "CanvasRenderer",
+      "sha256": "3fd65cdfc49d1f3431a8058def8fcd9048b6cfd5aab22c8262292efb2328a001"
+    },
+    "-3070681097405912243": {
+      "type": "MonoBehaviour",
+      "sha256": "83456cafe2b54c8fa047d602b14100d44535d6a1c0547ae9e0dcc1775ba205c0"
+    },
+    "-5044748122820105395": {
+      "type": "GameObject",
+      "sha256": "e43b87c4eeb8d127c88cb523a64345e70ce72126377ffef5bac5986923d0b8ca"
+    },
+    "1941231040472623949": {
+      "type": "RectTransform",
+      "sha256": "6eadeaf501eb497f60baeb50dc5ed6e291f8aeab765c186979b3afb63896e92d"
+    },
+    "-3517254793195803827": {
+      "type": "CanvasRenderer",
+      "sha256": "4ae3b90243494a9a2ebe44a0d3f4c43d640793d138a5bba45b8438b5dff7651d"
+    },
+    "-9667359137060019": {
+      "type": "MonoBehaviour",
+      "sha256": "d54316de9f5ccd9abd4491e5dc4ccb4b1afca6eb9bee2dbe11b4659f5233a5b1"
+    },
+    "-3017636654111380659": {
+      "type": "MonoBehaviour",
+      "sha256": "7a83bb11970fcfd6f007fe89dce16c227077da57e906f296fe393061d71e2a3a"
+    },
+    "-1917036542913926323": {
+      "type": "GameObject",
+      "sha256": "02f2353ff053d90f873d3b1c7cb78717e15b1dc1ab1b4639c1b4ff82a35f6c46"
+    },
+    "-3713441351614780595": {
+      "type": "RectTransform",
+      "sha256": "d9d878c3e1ef832dfb14255f39ba8764de8d693588f346fe38f7114ba23b588c"
+    },
+    "-1722366034703340723": {
+      "type": "GameObject",
+      "sha256": "8450c2eebd0bd2aa71b949fe31d3b65b052e0557e9b4f4e80bdf40c2a66f46e6"
+    },
+    "8604140957722291021": {
+      "type": "RectTransform",
+      "sha256": "3d6622c0dd0ff904efc93cad97c64833c3d081e448337e3cb50219c3d43c9936"
+    },
+    "4250880830981352269": {
+      "type": "CanvasRenderer",
+      "sha256": "b99fa80b0375d5485ba15793d668eaa9254554cb214790fe0951b16c82191972"
+    },
+    "-4690978440157451443": {
+      "type": "MonoBehaviour",
+      "sha256": "3d332eede4bd0ed9f92e4ea04016d5afda0fe27410a08fb141411e4532620f6a"
+    },
+    "-5184638790774150323": {
+      "type": "GameObject",
+      "sha256": "dc438c035c740b7b71b8d256ba44a4dbedb6c3e8dc54c964b0511fa41d7eb836"
+    },
+    "7462664591454645069": {
+      "type": "RectTransform",
+      "sha256": "4b88ca3c7da037fc074c41b6d38139e28c4c7da12475327ccaf5768e2e93840b"
+    },
+    "369232450087430989": {
+      "type": "CanvasRenderer",
+      "sha256": "1969727d6b3d2c65ec815f07aa294381fb2cea29b02d4862c93437df740675e2"
+    },
+    "7428019880689740621": {
+      "type": "MonoBehaviour",
+      "sha256": "d9e8d9d695206955ee97392a1787d2c6629af30bc7e0993002f62f3ab5fdb1a7"
+    },
+    "8673213588074801997": {
+      "type": "GameObject",
+      "sha256": "61518ee0c739d540ff1bb6176292d644691aa03d4ceb2aeafb30b8184cbd8250"
+    },
+    "5607075110009908045": {
+      "type": "RectTransform",
+      "sha256": "a05727b630cffd95891af89197fc89978c06d7c5685cf342a93390213a56d947"
+    },
+    "-1971624669266629811": {
+      "type": "CanvasRenderer",
+      "sha256": "50d5341ed991e14d58460e328768e8c7bc7b29c6fd4131273b413a77ec75f1b5"
+    },
+    "-7198640127418356915": {
+      "type": "MonoBehaviour",
+      "sha256": "40049be3e79c6a7130c394d6e603df51a99288753e9f3701d8cf400c55800278"
+    },
+    "290184972808235853": {
+      "type": "MonoBehaviour",
+      "sha256": "5ce05ef99a094088de73a0078a3cc1aa91317ebd4e64ad40e060b52f9cdbd9aa"
+    },
+    "8108538862968056653": {
+      "type": "Animator",
+      "sha256": "b76f73a0d034586c2bb74de40574df1afc947fcbb97321580fb6a4e3e31849c7"
+    },
+    "4757288285285919565": {
+      "type": "MonoBehaviour",
+      "sha256": "1211696b7362d2e532018d2167a14ec0aad9213ceb7aad043c13af604a21b346"
+    },
+    "-6321277834594473139": {
+      "type": "GameObject",
+      "sha256": "349b72f95ea77690de46ac5c727d4b70a24abc81e489183ed00a47b33b7043d7"
+    },
+    "8231555028458744653": {
+      "type": "RectTransform",
+      "sha256": "b9653c338264ceaac21f1eb5788e632ec07c560e9d9414d9403851bac37232b2"
+    },
+    "-2948089914898175155": {
+      "type": "GameObject",
+      "sha256": "6fd7d99b3707672031059d47bc72f784d1cb0b651f632f8f478d1b2bd8f76e66"
+    },
+    "-6255791903587030195": {
+      "type": "RectTransform",
+      "sha256": "3f75eada39ba28dba70ee465f363932c2a47aaa14fd96c59f0c53084fe513439"
+    },
+    "-2298300232458556595": {
+      "type": "CanvasRenderer",
+      "sha256": "6f51c3e049c8c1d6d07aaedfa7fdd4373256ca502f8ad6171c941620bcd76ee2"
+    },
+    "-4713418018756678835": {
+      "type": "MonoBehaviour",
+      "sha256": "d80cfbfd16f00be0f427fc2021954472d8b3ac0485cadfdb65e6c853671ed709"
+    },
+    "-6862393119069295795": {
+      "type": "GameObject",
+      "sha256": "863d285b8e16a8c7f9cc02e1358e736725835e77153936ad086e10fb9c281e51"
+    },
+    "-6777570858261468339": {
+      "type": "RectTransform",
+      "sha256": "b15fb85715c3150da7fe7b51b5a9f1fb0dd843b7ea8916f9decaf0b61328789b"
+    },
+    "1440826281873648461": {
+      "type": "CanvasRenderer",
+      "sha256": "8a3dc1670fe2c36e8a2c8d2030a0d92b78d843e80923d1eab440a6d49f951bf6"
+    },
+    "-5196888229180200115": {
+      "type": "MonoBehaviour",
+      "sha256": "ddffcb8da3d65fa5e00b7ccf2cdf779bcd53365485f41d5a6f0ef4a5b1b6277e"
+    },
+    "4510802973319441229": {
+      "type": "MonoBehaviour",
+      "sha256": "926c05104c11cec1f197e11a1e63836c8fd054102eaf78e7a89f6aa2de9e3314"
+    },
+    "-4580056691731256499": {
+      "type": "Animator",
+      "sha256": "c2bff0385a30e5b3368056f68a1786c8b0eb2a7f9c29ca30bab4694bd1828e5a"
+    },
+    "8294216329468914509": {
+      "type": "MonoBehaviour",
+      "sha256": "3a67bc778d23807cc042625fc58e1f7ecc76bc62e9a1245a288ee428bcc50483"
+    },
+    "1805318814843218765": {
+      "type": "GameObject",
+      "sha256": "11f461440ae6f7500bb45892bca229eb361f1bd248d56a0ad3b26c75dad9e0bb"
+    },
+    "8907685781353999181": {
+      "type": "RectTransform",
+      "sha256": "7d2bd987154bcd37e32fd9c7656a185f35c25ab955887d62197dfe797eceb4b4"
+    },
+    "-762025330251453619": {
+      "type": "GameObject",
+      "sha256": "1c80782b6f2cfeae410d2fd43af4224fd02beb8bb391c61b1275614ddc4a7838"
+    },
+    "-4862949094150624435": {
+      "type": "RectTransform",
+      "sha256": "b47148056cd138883adda6fbe3eac44f413ada1896f21c73bfdf513c8502f03d"
+    },
+    "5274780393305221965": {
+      "type": "CanvasRenderer",
+      "sha256": "94d2f015ff4c9722db5baf5eeae34ff24b90ba00beda33eede29b1030765a13b"
+    },
+    "243538040859667277": {
+      "type": "MonoBehaviour",
+      "sha256": "c8cb91798cc525bc07bb99bcd8e029da1e61f0775a46ee3074e584f344a37041"
+    },
+    "2941153443221154637": {
+      "type": "GameObject",
+      "sha256": "39a500533f95acc5c0df06d6476ff45e048f71061fd7ef21677e000104065cae"
+    },
+    "-3411552585650394291": {
+      "type": "RectTransform",
+      "sha256": "7f5edf3ea5ccdb83fa3c417121573f77e668f069017a4830e4297460a3b94974"
+    },
+    "1735204124148378445": {
+      "type": "MonoBehaviour",
+      "sha256": "7a58e3d26f5d2ea6c3cdb346f2928165a0989d2d84647a0d31644172822dc686"
+    },
+    "-8815461520793261235": {
+      "type": "GameObject",
+      "sha256": "a072d081ec3cc1e669fe731c50bc976bb2c6685162b335543961e5316396f761"
+    },
+    "-7666266969605592243": {
+      "type": "RectTransform",
+      "sha256": "5cdd7bef47ba9389a39a09851ec29f5cfded5b528829238a0a3d2ec6e034d1f3"
+    },
+    "-578394729395901619": {
+      "type": "CanvasRenderer",
+      "sha256": "49c76c8494f2377e57dcdb3acef3d5c9e6a87ec59715d7f8b7ef8e6fc9e75cf9"
+    },
+    "-9044848774532551859": {
+      "type": "MonoBehaviour",
+      "sha256": "d8f547fae3625bb0ecdf598e296a922d6a6dbbc350a6aaea93cebe1cf64ca5da"
+    },
+    "-4846742615602418867": {
+      "type": "MonoBehaviour",
+      "sha256": "05a17e4a38bbbba9a92d46b5c78d4d427ca1b7929b55542186a2e4a5d0cf6412"
+    },
+    "-4895071935138682035": {
+      "type": "MonoBehaviour",
+      "sha256": "0b8c7fcbca6b27bfa9262fdfda849f57d025d70f37a6c7c8d47f754c5b02204b"
+    },
+    "2943648217939192653": {
+      "type": "GameObject",
+      "sha256": "3a8642aa80415d0600d876bf9810701917d11697b5b4ed83bab005fec1b17a1a"
+    },
+    "-7186766839377351859": {
+      "type": "RectTransform",
+      "sha256": "e3d366e8ef37f24f28572f2456a94b130128276d066eb575938fe44d94a2f464"
+    },
+    "2696173792881617741": {
+      "type": "CanvasRenderer",
+      "sha256": "866fb1b45a82f198f522e01ff73bb329b4b676370b4cac929d1a7652f1f095bd"
+    },
+    "6221446571199572813": {
+      "type": "MonoBehaviour",
+      "sha256": "624b8266590b2697e5c285860b4483a3d74db22ff15c0630a53a676a67741d2d"
+    },
+    "8706980128469625677": {
+      "type": "MonoBehaviour",
+      "sha256": "8e6f346095507ff9a3ae1f92226c9e24a88120603a35feed367ad34570ed1dac"
+    },
+    "-4048931692989830323": {
+      "type": "MonoBehaviour",
+      "sha256": "86b8261768c545ad2e1671118933712cf8e94b0019011e54041a91c7005a970b"
+    },
+    "2515372997018987341": {
+      "type": "GameObject",
+      "sha256": "e2d9627c88cc67c00c22bd4890c39d3bd893399655f15370614d1c3969d66030"
+    },
+    "-483597991864358067": {
+      "type": "RectTransform",
+      "sha256": "2b20af0869fe23ac30ff6443010038cb42b8c85eefe295707d348c3e34ccc96e"
+    },
+    "-5507822865993422003": {
+      "type": "MonoBehaviour",
+      "sha256": "46495d36a2eb2459e8d89bfb9ff6ad129dee347ad52887459dd24d2c36c149a1"
+    },
+    "2310565488295291725": {
+      "type": "MonoBehaviour",
+      "sha256": "d7d7679ab90481f36a507ba4b7f92dc0f14f26fc4283477e8fb5c177f1d67733"
+    },
+    "-5362176846421677235": {
+      "type": "GameObject",
+      "sha256": "1e4655ed80cd75d4d375978eb2863aa07cd73a9fe1865b4c5a9fc97544e15036"
+    },
+    "3008921530937322317": {
+      "type": "RectTransform",
+      "sha256": "e3a7a926f16d8fa6d2b4d5e70442ff9df72ea07cd34900dc6b8abc19b937475f"
+    },
+    "-3363890797325833395": {
+      "type": "CanvasRenderer",
+      "sha256": "6b1de3d0ad78ed648c9e2ff11816ddef0dcb0a8e6850425ad3d15d4a5aa951e2"
+    },
+    "5646111919788469069": {
+      "type": "MonoBehaviour",
+      "sha256": "04784eb7c2e3ca4bd7e3c43e8e11ef782420ff7a606b33446e533155f11e5454"
+    },
+    "7436113908373597005": {
+      "type": "MonoBehaviour",
+      "sha256": "4f11d8394739e035f4839839362c9972589dfb61cead759fb205260a6e400b58"
+    }
+  },
+  "historical_external": [
+    "archive:/CAB-2538855a8b209d16a9e30f95648a0b6a/CAB-2538855a8b209d16a9e30f95648a0b6a",
+    "archive:/CAB-8ede2c00df79c3aff9bab2859b047085/CAB-8ede2c00df79c3aff9bab2859b047085",
+    "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
+    "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
+    "archive:/CAB-c7fb6f6fa5e12c6915469bf220c6cfff/CAB-c7fb6f6fa5e12c6915469bf220c6cfff",
+    "archive:/CAB-e7f9beabec2f42c12744d3d750a28005/CAB-e7f9beabec2f42c12744d3d750a28005",
+    "archive:/CAB-f1e6985da900706f2fd708db42f2af2a/CAB-f1e6985da900706f2fd708db42f2af2a",
+    "archive:/CAB-ca3b0062853f1d85f69b9fc476db4e84/CAB-ca3b0062853f1d85f69b9fc476db4e84",
+    "archive:/CAB-9806202f310a581dd3f224b597febb4d/CAB-9806202f310a581dd3f224b597febb4d",
+    "archive:/CAB-3b19d27510ac9719827f2c51d7396efa/CAB-3b19d27510ac9719827f2c51d7396efa",
+    "archive:/CAB-acb89e46c0e3f584025132259703b7fd/CAB-acb89e46c0e3f584025132259703b7fd",
+    "archive:/CAB-c3302b62e74a830ef3dd1c4fceb8cf9b/CAB-c3302b62e74a830ef3dd1c4fceb8cf9b",
+    "archive:/CAB-1e64c633f0874687b4b3a704e21164e1/CAB-1e64c633f0874687b4b3a704e21164e1",
+    "archive:/CAB-e68cb7ebdee8f28d1b622e6c24a687db/CAB-e68cb7ebdee8f28d1b622e6c24a687db",
+    "archive:/CAB-c037f5cb39504272a2fa71070ca18542/CAB-c037f5cb39504272a2fa71070ca18542",
+    "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
+    "archive:/CAB-0837bee6db07d9ca1c996b8c443b49c0/CAB-0837bee6db07d9ca1c996b8c443b49c0",
+    "archive:/CAB-919f7bfeb57d2ef24dceebf11e1b4624/CAB-919f7bfeb57d2ef24dceebf11e1b4624",
+    "archive:/CAB-bbd295de05bf96a7bef8af1466ce6e0f/CAB-bbd295de05bf96a7bef8af1466ce6e0f",
+    "archive:/CAB-b3d4c273c014f70d0733efbc64a8d4be/CAB-b3d4c273c014f70d0733efbc64a8d4be",
+    "archive:/CAB-b5a2329109d335362da2fa10810f72cc/CAB-b5a2329109d335362da2fa10810f72cc",
+    "archive:/CAB-b86334206074c05c5f108b0feabf2c88/CAB-b86334206074c05c5f108b0feabf2c88",
+    "archive:/CAB-a9693326322de2597c5328bcb6f83ae5/CAB-a9693326322de2597c5328bcb6f83ae5",
+    "archive:/CAB-a5793799a60a3d47ab715c21c5c50156/CAB-a5793799a60a3d47ab715c21c5c50156",
+    "archive:/CAB-3b85065bb3e5f09017a98fedbe937cf2/CAB-3b85065bb3e5f09017a98fedbe937cf2",
+    "archive:/CAB-3d88073744f865feec0a5d04d16415cf/CAB-3d88073744f865feec0a5d04d16415cf",
+    "archive:/CAB-13b88e39d7f75454aba1e674d23487b1/CAB-13b88e39d7f75454aba1e674d23487b1",
+    "archive:/CAB-42a14b0b6c33aaea5ab90bda9d132eab/CAB-42a14b0b6c33aaea5ab90bda9d132eab",
+    "archive:/CAB-93a9905a7bd47bfb2aa1d6b5b4bc21f4/CAB-93a9905a7bd47bfb2aa1d6b5b4bc21f4",
+    "archive:/CAB-c1e5e2eacb6e4d0b243976bc4245f1a4/CAB-c1e5e2eacb6e4d0b243976bc4245f1a4",
+    "archive:/CAB-c75e73ee08e85cc2de3fa155ea413a6e/CAB-c75e73ee08e85cc2de3fa155ea413a6e",
+    "archive:/CAB-c2f7fdf449f109a79532348b6fe94235/CAB-c2f7fdf449f109a79532348b6fe94235"
+  ],
+  "current_external": [
+    "archive:/CAB-2538855a8b209d16a9e30f95648a0b6a/CAB-2538855a8b209d16a9e30f95648a0b6a",
+    "archive:/CAB-8ede2c00df79c3aff9bab2859b047085/CAB-8ede2c00df79c3aff9bab2859b047085",
+    "archive:/CAB-b162472e6e43e3e3d8cef5582d2f004d/CAB-b162472e6e43e3e3d8cef5582d2f004d",
+    "archive:/CAB-43221b4d126447a2b398f3477e814a2c/CAB-43221b4d126447a2b398f3477e814a2c",
+    "archive:/CAB-c7fb6f6fa5e12c6915469bf220c6cfff/CAB-c7fb6f6fa5e12c6915469bf220c6cfff",
+    "archive:/CAB-e7f9beabec2f42c12744d3d750a28005/CAB-e7f9beabec2f42c12744d3d750a28005",
+    "archive:/CAB-f1e6985da900706f2fd708db42f2af2a/CAB-f1e6985da900706f2fd708db42f2af2a",
+    "archive:/CAB-ca3b0062853f1d85f69b9fc476db4e84/CAB-ca3b0062853f1d85f69b9fc476db4e84",
+    "archive:/CAB-9806202f310a581dd3f224b597febb4d/CAB-9806202f310a581dd3f224b597febb4d",
+    "archive:/CAB-3b19d27510ac9719827f2c51d7396efa/CAB-3b19d27510ac9719827f2c51d7396efa",
+    "archive:/CAB-acb89e46c0e3f584025132259703b7fd/CAB-acb89e46c0e3f584025132259703b7fd",
+    "archive:/CAB-c3302b62e74a830ef3dd1c4fceb8cf9b/CAB-c3302b62e74a830ef3dd1c4fceb8cf9b",
+    "archive:/CAB-1e64c633f0874687b4b3a704e21164e1/CAB-1e64c633f0874687b4b3a704e21164e1",
+    "archive:/CAB-e68cb7ebdee8f28d1b622e6c24a687db/CAB-e68cb7ebdee8f28d1b622e6c24a687db",
+    "archive:/CAB-c037f5cb39504272a2fa71070ca18542/CAB-c037f5cb39504272a2fa71070ca18542",
+    "archive:/CAB-014000ed2538cb87d1aa4612be612002/CAB-014000ed2538cb87d1aa4612be612002",
+    "archive:/CAB-0837bee6db07d9ca1c996b8c443b49c0/CAB-0837bee6db07d9ca1c996b8c443b49c0",
+    "archive:/CAB-919f7bfeb57d2ef24dceebf11e1b4624/CAB-919f7bfeb57d2ef24dceebf11e1b4624",
+    "archive:/CAB-bbd295de05bf96a7bef8af1466ce6e0f/CAB-bbd295de05bf96a7bef8af1466ce6e0f",
+    "archive:/CAB-b3d4c273c014f70d0733efbc64a8d4be/CAB-b3d4c273c014f70d0733efbc64a8d4be",
+    "archive:/CAB-b5a2329109d335362da2fa10810f72cc/CAB-b5a2329109d335362da2fa10810f72cc",
+    "archive:/CAB-b86334206074c05c5f108b0feabf2c88/CAB-b86334206074c05c5f108b0feabf2c88",
+    "archive:/CAB-a9693326322de2597c5328bcb6f83ae5/CAB-a9693326322de2597c5328bcb6f83ae5",
+    "archive:/CAB-a5793799a60a3d47ab715c21c5c50156/CAB-a5793799a60a3d47ab715c21c5c50156",
+    "archive:/CAB-3b85065bb3e5f09017a98fedbe937cf2/CAB-3b85065bb3e5f09017a98fedbe937cf2",
+    "archive:/CAB-3d88073744f865feec0a5d04d16415cf/CAB-3d88073744f865feec0a5d04d16415cf",
+    "archive:/CAB-13b88e39d7f75454aba1e674d23487b1/CAB-13b88e39d7f75454aba1e674d23487b1",
+    "archive:/CAB-42a14b0b6c33aaea5ab90bda9d132eab/CAB-42a14b0b6c33aaea5ab90bda9d132eab",
+    "archive:/CAB-93a9905a7bd47bfb2aa1d6b5b4bc21f4/CAB-93a9905a7bd47bfb2aa1d6b5b4bc21f4",
+    "archive:/CAB-c1e5e2eacb6e4d0b243976bc4245f1a4/CAB-c1e5e2eacb6e4d0b243976bc4245f1a4",
+    "archive:/CAB-c75e73ee08e85cc2de3fa155ea413a6e/CAB-c75e73ee08e85cc2de3fa155ea413a6e",
+    "archive:/CAB-c2f7fdf449f109a79532348b6fe94235/CAB-c2f7fdf449f109a79532348b6fe94235"
+  ],
+  "changed_external_indices": [],
+  "changed_native": {
+    "path_id": "3435669248735390541",
+    "type": "SetUseCountSlider",
+    "previous_sha256": "2cb7765123e3a42a95b057d675ae50e536ac8abf162e329d6a988c1dc59eed09",
+    "sha256": "8ceb4977e4c2bf064fb6f5482d8bfe4ca8a35d31a84f952fc4e9203c649be0c1",
+    "added_fields": {
+      "mCountFormatKey": "ui_common_contrast_1",
+      "mZeroCountFormatKey": ""
+    }
+  },
+  "changed_local_file_id": 114320256170494724,
+  "output": {
+    "path": "unity/Assets/Official/Home/UI/FastHangUp/FurnitureSpeedUsedItem.prefab",
+    "previous_sha256": "1bb41c644c36867c7a10ac9a4f0db398441613b6bb47027abad1f16a74aac5e9",
+    "sha256": "d24144d463fc1a057d1dc028f5440089f2de937a7e5cce7a04852520ab0a18d1",
+    "meta_sha256": "832ae2e80eb73d88a90f73779e4e9d02f7e170a933c180bd46e35b19cc6106a5"
+  },
+  "format_changed": true,
+  "installed": true,
+  "historical_bundle_url": "https://zhangjcsdl.leiting.com/patch/202610291150884/Android/DefaultPackage/67cdb3dd55bf0d922dc6f4eefe6642d2.bundle",
+  "validation": {
+    "mode": "Isolated Unity native Play Mode",
+    "visual_inspected": true,
+    "scope": "Serialized quantity format fields, native item selection, quantity controls, preview, confirmations, input, result presentation and lifecycle.",
+    "limits": "Requests, rewards and confirmations use controlled ports; production profile and Windows Player are separate.",
+    "fixture_sha256": "2ed6ed93fb78875a8f1f17327cbb1d88ac20597db146da975a65656ace8d83d2",
+    "rule_receipt": "assets/reference/home-fast-hangup-current-rules-source-manifest.json",
+    "rule_receipt_sha256": "ce454f9594f8215dd5a7a05756658ed3a546036b3d99ca10b2ab2c5fc6e99bba",
+    "runtime_inputs": {
+      "unity/Assets/Game/Runtime/Official/HomeFastHangUpUI/FurnitureFastHangUpDialog.cs": "47ce06ca3bd55aec0f36bda64df2d3bc6b11c4f151c560341b71a7d29361531d",
+      "unity/Assets/Game/Runtime/Official/HomeFastHangUpUI/FurnitureUseItemSliderGroup.cs": "10ec72e02543caeaf2ed49aff43890dd4c04746deddcf9e292683e5bf389465f",
+      "unity/Assets/Game/Runtime/Official/HomeFastHangUpUI/HangUpUIUtils.cs": "41abd80a55991d617fa95747441cedb2f3b96483e1300a0e864444c26a46e6b8",
+      "unity/Assets/Game/Runtime/Official/HomeFastHangUpUI/HomeFastHangUpMath.cs": "3b1993a98f65d4dd316b4ec9700246a44c65a0c7cf93bc3ed26f4b7ba6e53f73",
+      "unity/Assets/Game/Runtime/Official/HomeFastHangUpUI/HomeFastHangUpServices.cs": "6a4993512944c0bd1be81b477578313e71ae06a3030ac9691210bb33418be7c4",
+      "unity/Assets/Game/Runtime/Official/HomeFastHangUpUI/OfficialHomeFastHangUpAssetCatalog.cs": "9d17cc2d09aaa0c97ac63e72bbbe879843d6758e872d5ea0353c45d19873a6c7",
+      "unity/Assets/Game/Runtime/Official/HomeFastHangUpUI/SetUseCountSlider.cs": "0688bcd3c8b429bf36392c05acbf658d9a84468dad05b1851c654223b9789d7b",
+      "unity/Assets/Game/Runtime/Official/HomeHangUpWindowsUI/BlessingLevelRuleDialog.cs": "11d7a723f8d7a7e3046390d75b9e2b49389e05e9022c5a3a78baf445ceff0588",
+      "unity/Assets/Game/Runtime/Official/HomeHangUpWindowsUI/BlessingLevelRuleItem.cs": "59db319180a48cbb1d6cf09be521295f38eb97e936527b73bd93ff15f15464d7",
+      "unity/Assets/Game/Runtime/Official/HomeHangUpWindowsUI/BlessingRuleBtn.cs": "8c5c920ac7e4f8a07e7e329775e648189f5a052d2d8fe6f55cc1cb89e38b29be",
+      "unity/Assets/Game/Runtime/Official/HomeHangUpWindowsUI/EPropHandleType.cs": "b4e79b319d8e4778703450ae4af177ca507b197304b162eb2bd597fbc4309e16",
+      "unity/Assets/Game/Runtime/Official/HomeHangUpWindowsUI/FurnitureBedDialog.cs": "8e9dae4beb2364b86e6caf61d8703e4d2a05774902b1271f2ee759a394484cd6",
+      "unity/Assets/Game/Runtime/Official/HomeHangUpWindowsUI/FurnitureHangUpQuickReceive.cs": "34ab0943f488b0f871a97b7a7d243ab1a72d216b25691eab5211b423f2ea5003",
+      "unity/Assets/Game/Runtime/Official/HomeHangUpWindowsUI/FurnitureOutputInfo.cs": "b21de571742c276d692b2b31a22eb8f2de882f9ed7294199bfa9bab27086c77e",
+      "unity/Assets/Game/Runtime/Official/HomeHangUpWindowsUI/HomeBlessingRuleServices.cs": "1d82f8e820af0000aff027c28221ce327c7b12e49166ad76d2f512dd3b430232",
+      "unity/Assets/Game/Runtime/Official/HomeHangUpWindowsUI/HomeHangUpWindowServices.cs": "71390947e261a802e7fdd5d6635f8f1cfe61b6c654bcfdde60ec15d6ebeebb8e",
+      "unity/Assets/Game/Runtime/Official/HomeHangUpWindowsUI/IHomeFurnitureOutputServices.cs": "f735f5abb1de6431e184cfef7a0632002b0da3aeebcadaea7d36616f3616ae29",
+      "unity/Assets/Game/Runtime/Official/HomeHangUpWindowsUI/IHomeIncomeWindowPreview.cs": "0049c53e81111d2f4341dc961d6114c43baa7444cfa20e342eba68d580c3085a",
+      "unity/Assets/Game/Runtime/Official/HomeHangUpWindowsUI/OfficialHomeHangUpWindowAssetCatalog.cs": "8215e669a70a03035acdb5aea4d2682fcee62902618b29508fedb00b8c776ef3",
+      "unity/Assets/Game/Runtime/Official/HomeHangUpWindowsUI/OutputAdditionDetailButton.cs": "f894c6d09ce84d56905e37a94a7941320f73689a75ed4b89ef2f826cd0852a3f",
+      "unity/Assets/Game/Runtime/Official/HomeHangUpWindowsUI/OutputGroupType.cs": "4ef2800841214c42e7e84153ad2614c58cadf326b78e33b0ebac675f6281d1dd",
+      "unity/Assets/Game/Runtime/Official/HomeHangUpWindowsUI/RuleTipNumer.cs": "209fda99847350431121022250be65996cc430d67b7881ec6bc39f02fe658056",
+      "unity/Assets/Game/Runtime/Official/HomeHangUpTips/HomeHangUpTipController.cs": "4e8ebef551a317725221d2b5da4db62716f1e964a9e7179134369291862d4041",
+      "unity/Assets/Game/Runtime/Official/HomeHangUpTips/HomeHangUpTipServices.cs": "d8ffbc24f7405e6b6581722d6dd9e5224f2dadf6ebc4bdf1b2c996e269021a3e",
+      "unity/Assets/Game/Runtime/Official/HomeHangUpTips/HomeHangUpTipSettings.cs": "819063a765abd4f368d41994abd701975533c06f25d6731724ada483bdc5705a",
+      "unity/Assets/Game/Runtime/Official/HomeCountControlsUI/IHomeCountColors.cs": "c1f9c04f1be97e8166de36601725b1c9b29095acb437f5fe25f6f72f94c318b4",
+      "unity/Assets/Game/Runtime/Official/HomeCountControlsUI/LongTouch.cs": "ed0726a8e06938cc5309939ad016584cec0b52166ff75cf732872a734ab6d06d",
+      "unity/Assets/Game/Runtime/Official/HomeCountControlsUI/MathUtils.cs": "c23cb565718b43f34c3e8b526a1b60f9652cbf614812e8234ca2762ad0f01b4a",
+      "unity/Assets/Game/Runtime/Official/HomeCountControlsUI/SetCountButtonGroup.cs": "f58bce0d880d8a1c55b9e336fdf8837e28e0415c31f040c8acc3141be27ceb39",
+      "unity/Assets/Game/Runtime/Official/HomeCountControlsUI/SetCountSlider.cs": "ebe0fd23723af97aafa79ae771bdb23354c414cba7c9878ab5a5d8ca809c6012",
+      "unity/Assets/Game/Runtime/Official/HomeCountControlsUI/SetUseCountSlider.cs": "95bfc0686817e92fd48adab9b2190e7945dd0e2f9a58472a9862951e5c5d1363",
+      "unity/Assets/Game/Runtime/Official/HomeScreenUI/CanvasWidthAdjuster.cs": "c7db4821b74de53f30f2a87a0dd770bba2bd762fc0b3df48b3843835c3abdee9",
+      "unity/Assets/Game/Runtime/Official/HomeScreenUI/IScreenAdaptService.cs": "4d28f40d4f2896f0d975454ee09b792b7cb3c8eacc06626cd09b14feef415617",
+      "unity/Assets/Game/Runtime/Official/HomeScreenUI/OfficialHomeScreenAssetCatalog.cs": "522b4bdf4065881b7461b2cf6131223ebf731157c6cf92a64c52275116c894a0",
+      "unity/Assets/Game/Runtime/Official/HomeScreenUI/SafeArea.cs": "49150d82f5564bbcc6345544021cccbacf3b8f2211dbdb06d165bf48b81cb29a",
+      "unity/Assets/Game/Runtime/Official/HomeScreenUI/ScreenAdaptService.cs": "7462e9099e504f9b84fbfab336281a7a8c6d063d0bd6db1d9a44c3ca044fd1db",
+      "unity/Assets/Game/Runtime/Official/HomeScreenUI/ScreenMetrics.cs": "b1139f773863682d41386482b627e57b20903fb8e3334468622f1fe6c7f1d420",
+      "unity/Assets/Game/Runtime/Official/HomeScreenUI/ScreenWidthAdapterUtils.cs": "53d68908a3f5db93e9d75f829c3399051068e2e1987761fb10ae7ed755d8e05c",
+      "unity/Assets/Game/Runtime/Official/HomeScreenUI/StencilMask.cs": "2a6a2ad0cef84d396c6346c942f1345948d7ae91850765cd05d2c003951bc0c3",
+      "unity/Assets/Game/Runtime/Official/HomeSceneUiControls/AHomeDirectionGuider.cs": "85bdc67f9cc419076219742d3d751dcde5b415cbb5ea74ab7ac03518ab74b66e",
+      "unity/Assets/Game/Runtime/Official/HomeSceneUiControls/AUIDirectionGuider.cs": "bfa70dd6dfd10bcd75e9b13cd0f25d1c28900235fa7f8308ffe2a0b9b97bb35f",
+      "unity/Assets/Game/Runtime/Official/HomeSceneUiControls/AwardRetrieveNpcDirectionGuider.cs": "b703bdd45eeb4de62a9746b4a292948fba272526f135759f91b3be2aef02ed51",
+      "unity/Assets/Game/Runtime/Official/HomeSceneUiControls/CustomRenderer.cs": "d733b70c798148a379a86cca0859289958348b540fbb414270725647a213560a",
+      "unity/Assets/Game/Runtime/Official/HomeSceneUiControls/DirectionGuiderUtils.cs": "918047ef6341d3042e4c8ca2889b3e9cb6915185cf662a3409f1ab1e8d6128d4",
+      "unity/Assets/Game/Runtime/Official/HomeSceneUiControls/HangUpTipLevelChangeData.cs": "d0452bc13a945c46b38c84d74dae07a79eb14d17963d548c9539e2208ca7883d",
+      "unity/Assets/Game/Runtime/Official/HomeSceneUiControls/HomeCameraFollower.cs": "b01d4b57eebe55b290fa725bfe9233d8b07ae53aed8ffc4ff73afd33e49396d6",
+      "unity/Assets/Game/Runtime/Official/HomeSceneUiControls/HomeFadeCancellationTokenDisposable.cs": "7e0a5815882af230c62cbe435ab40f0492dcdc196b132f0306c9b4f538e2fb80",
+      "unity/Assets/Game/Runtime/Official/HomeSceneUiControls/HomeFadeList.cs": "7193cf3b530190f46ffffa73dd593f3a2c2853c4cfec67cdce7b412ed696cd4e",
+      "unity/Assets/Game/Runtime/Official/HomeSceneUiControls/HomeFadeProxy.cs": "5978e7b2f469faca9b9781b2210d3b7b6f43ef0be08b1e721973139e7ec4748c",
+      "unity/Assets/Game/Runtime/Official/HomeSceneUiControls/HomeHangUpDirectionGuider.cs": "7c9b29eb4910658bc68cb054e83ec24c05dfc8977045e82892e80795673bf3f3",
+      "unity/Assets/Game/Runtime/Official/HomeSceneUiControls/HomeSceneUiServices.cs": "a3ee1253cf5fe8e30ceefd4a3cdc7c11c9f1d434aeb1ae5c57105c08cd875c59",
+      "unity/Assets/Game/Runtime/Official/HomeSceneUiControls/HomeScreenShootActive.cs": "933bf894c0dd3260b30c0cf05d96725c73cd46f99a7216a68aa1ecf51cb5dbf8",
+      "unity/Assets/Game/Runtime/Official/HomeSceneUiControls/HomeViewMode.cs": "1e59be4828c91a774256d5472e8dc6b1ed9b324cfda679cc251f5e8190c70ed3",
+      "unity/Assets/Game/Runtime/Official/HomeSceneUiControls/NpcType.cs": "918f909ce516635055b8224fb954fff753e2b6b118d9844ee29c54b57d227e96",
+      "unity/Assets/Game/Runtime/Official/HomeSceneUiControls/SetHomeSceneUIActiveData.cs": "a9f76743dce0098154e0104919e8851f256c8aa8066d735710a4fdc203663eed",
+      "unity/Assets/Game/Runtime/Official/HomeSceneUiControls/SpriteRendererGroup.cs": "43543403f448eede5c3a1b73ac20e25f2af1300fd6e2e33064e271979144e671",
+      "unity/Assets/Game/Runtime/Official/HomeUI/EFurniture.cs": "24a4692b1ff6b0fe40cab77181d96e7004324ccb681741c83a0fc3436b059043",
+      "unity/Assets/Game/Runtime/Official/HomeUI/FurnitureIconWidget.cs": "8f06a4107f853e4112a333c895b117e11c01fba8be4c96b937ba0bb713848d41",
+      "unity/Assets/Game/Runtime/Official/HomeUI/FurnitureRepairDialog.cs": "87efd3772f3ec0514f80c3d4710daac351d1729ec29763cb7cc44316658a1af9",
+      "unity/Assets/Game/Runtime/Official/HomeUI/FurnitureRepairedNotifyDialog.cs": "c52d74cd52a2616e2b52712b27ffe919aa14910d2ac09fde6037a3a3afa71462",
+      "unity/Assets/Game/Runtime/Official/HomeUI/OfficialHomeRepairAssetCatalog.cs": "a3d5b92d6c8a69b4d2ff513251ea30bd2b7670a6f953f4090131d2fe7fb798f5",
+      "unity/Assets/Game/Runtime/Offline/HomeCurrencyUI/HomeNativeWindowOrder.cs": "fbdc7263997beef904d51e6cb55663487990a9adf551e1602522ee1711e60a06",
+      "unity/Assets/Game/Runtime/Offline/HomeCurrencyUI/OfflineHomeCurrencyActions.cs": "7ebb7a925903317e11b9921ec4791ecb29cbb64636467f2ee10cb961b1fd94ae",
+      "unity/Assets/Game/Runtime/Offline/HomeCurrencyUI/OfflineHomeCurrencyAssets.cs": "aab65b51734e538452a282a6eb070aa91193d98971dc50d79df86d2691f8585b",
+      "unity/Assets/Game/Runtime/Offline/HomeCurrencyUI/OfflineHomeCurrencyExchange.cs": "fec4c6fa02bef26a1d8ea63c21a7710fd0176a10ed5aac781ff1fef51543106f",
+      "unity/Assets/Game/Runtime/Offline/HomeCurrencyUI/OfflineHomeCurrencyImageServices.cs": "6e21003811ad31ea641c08a970a11c979b343f3b019f017939c544f585692393",
+      "unity/Assets/Game/Runtime/Offline/HomeCurrencyUI/OfflineHomeCurrencyTopBarHost.cs": "fea9cbe0925c5ea769772409a08c28306583ccc4e6552654f6b1f81ebed9633a",
+      "unity/Assets/Game/Runtime/Offline/HomeCurrencyUI/OfflineHomeCurrencyWindowPlayer.cs": "f4cf2a6b9401af51f92038d54205ba2cb345dd1e581d3403191ef83b61048b97",
+      "unity/Assets/Game/Runtime/Offline/HomeCurrencyUI/OfflineHomeCurrencyWindows.cs": "dad3b474aa75482aeef7d39b11ac64d1f09d8640408a4aac5d1af6035fd6219f",
+      "unity/Assets/Game/Runtime/Offline/HomeCurrencyUI/OfflineHomeCurrencyWindowServices.cs": "b2beddbe23eb86a26bde1b19c218fa09df6fe9a387086d38300b82d67ea9e21f",
+      "unity/Assets/Game/Runtime/Offline/HomeCurrencyUI/OfflineHomeLocalQuickBuyCalendar.cs": "145c5ff6fd0ed7096d5a57d40d5cc81f9f46f7eec66da2a46ebd5b6438a94fbb",
+      "unity/Assets/Game/Runtime/Offline/HomeCurrencyUI/OfflineHomeMoneyQuickBuy.cs": "d7180ae13feef2013237198e04de82d250b5c9919173845c31611a1453ca56df",
+      "unity/Assets/Game/Runtime/Offline/HomeCurrencyUI/OfflineHomePeriodicEvents.cs": "493a9ae8d2013fac418d42fdee042998c4366a7e0556cc150d36d68f4b3a46b0",
+      "unity/Assets/Game/Runtime/Offline/HomeCurrencyUI/OfflineHomeQuickBuyCounters.cs": "293f68959758e43ca6eb4a61dbde349d9613ae2d477a52e049b9344e3440a9cf"
+    },
+    "tools": {
+      "scripts/stage_current_fast_hangup_item_prefab.py": "01976b417afe34b4981957b5490304649dac5f7fb55b67a7b01022a51c4be6bc",
+      "scripts/prepare_current_fast_hangup_item_validation.py": "b9428d066536166ac9ad0a8a6f25efe389d1b02d7dbb22051d12c86356c44b67",
+      "scripts/test_current_884_home_fast_hangup_unity.ps1": "eb37bd22386556612716b73bc6c72ebf849f7220886d9ab38120b2dd466922f7",
+      "scripts/run_on_validation_desktop.py": "f96bd982278e8c52853bad5217670ea04d01ca14ca52360aa9923257cb22df0c",
+      "scripts/install_current_fast_hangup_item_prefab.py": "df7b23a6108dd963fffb7da10dd4fcfe4380a69b41dea07653f3b3d183344005",
+      "scripts/fixtures/home_fast_hangup_native_validation.cs": "d4fa8cfc0daadf8c64122bdbcdaf7b2d6d6fd66d9a0ce277f9b8796e604e00d9"
+    }
+  }
+}
