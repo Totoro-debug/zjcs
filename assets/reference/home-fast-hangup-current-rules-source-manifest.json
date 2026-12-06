@@ -1,0 +1,2596 @@
+{
+  "format": 1,
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "inputs": {
+    "assets/reference/home-fast-hangup-native-source-manifest.json": "f692921f85908531ded8d2479f4a9f513931fd93e56e4044b0d812377a7eab6d",
+    "assets/reference/home-currency-current-rules-source-manifest.json": "7e8027a27386d11b1154c9f2d2cda262a0e7ba9f0fef34e9b5f68176b93f1535",
+    "assets/reference/current-home-text-catalogs-source-manifest.json": "daab73aab56867828bafab088737630cc544dc30c7ef40983e47b0e969a32f55",
+    "unity/Assets/Official/Home/UI/FastHangUp/home-fast-hangup-rules.json": "2a952857448a3347d94c6832f1c86c6acf48131cb306f00b5a65e64ec61eb6cb",
+    "unity/Assets/Official/Home/UI/FastHangUp/home-fast-hangup-rules.json.meta": "0c0fdeb4092cd6571971a34bb29e6a1be9c9625fa2b92e8d521495dbe6b13402",
+    "unity/Assets/Official/Home/UI/CurrencyWindows/home-currency-windows-rules.json": "762478fee133d76ba6b1c7c3772747ebc1324c4fd65fc004996efca9252f8aad",
+    "unity/Assets/Official/Home/UI/FastHangUp/home-fast-hangup-texts.json": "cbce96ed5b25819291ab735adf5546dfbb3689c84c54afb2eb834687c1ef6cb5",
+    ".tools/source-packages/current/native-conversion/source-manifest.json": "32715d1621129d510d416078f5c0946954e47d73bf4c22ce9fe463b8953cdb76",
+    ".tools/source-packages/current/official-data/hang_up_reward.g.bytes": "526b88dbd4622339910f39526a0d356c871ec2049c9d8c00e1726afc12406d0c",
+    ".tools/source-packages/current/official-data/fast_hang_up.g.bytes": "59517d092fa90432e7464d423cfd675e6235649e388cebaf2c045a27ada42c4f",
+    ".tools/source-packages/current/official-data/item.g.bytes": "0f777902783fc584a8043fc14a2df8fe0f07bbb3fcd3887e564657c2f17e285d",
+    ".tools/source-packages/current/official-data/reward_rule.g.bytes": "7a2da753b8d9ad1e6c39a1349a5a322b15fa878fbf535c8ad2114363a815826d",
+    ".tools/source-packages/current/official-data/hang_up.g.bytes": "47db25bbd2689ebfe604f89f48f85753c23a70d2f02bf767684fad0587fd7cae",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/CustomWater.dll": "82d7bc40445467e8985aabecaa76790656bd3f081b1b76c6d0e163c9f6891779",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.dll": "d6e7c0150c87e4e659ab882444e0be87e38c5cb29e2020c4a19742f2ea23bc13",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Framework.FirstPass.Runtime.dll": "83726b46a0dd9720f06a83258e5462979f9e0da8c09365495a1966f7c22caf09",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GameFramework.Runtime.dll": "dea4118726c8287ac50656ead5c773fb2a95175686fc79363eaea2665bb59941",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/GFrameCore.Extensions.Cloneable.dll": "77a823e31a5c84ff805f5659700a91f686345f90c35f6fe8429071615a7e6c58",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Launch.dll": "8c826fe16e65171c236a7ae9bf64680ca0ad703f5d592b5e9a471367e6caf854",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/LoopScrollRect.Runtime.dll": "d34212bce79f99d641f5d00c9c0bfa3a0a288f17cf293efc10ae3ceb2f5eb8fc",
+    ".tools/source-packages/current/native-conversion/inputs/Managed/Luban.dll": "de6598af27d573ba225e3d60c57a07034552b2a2b8f399fdead46b0c22b393b2",
+    ".tools/source-packages/current/official-code/global-metadata.dat": "63bd8bf025bd9be326653d33caddba72ccbd51efe00ce9014801058d877d2831",
+    "scripts/stage_current_884_home_fast_hangup_rules.py": "e6b4cbc92fe6f85e1fb93cb1fc28cd600746a80ace5885be08ff0d12018c83ea",
+    "scripts/official_tables.py": "df2b357649272fd7883707e1f490d6e7e98ff664224f2e3fecabfd50ce894372",
+    "scripts/current_component_schemas.py": "d424965a22e868c3fdf6c0c5b662ec518f4237374bdbf870ae9c76ba02740573",
+    "scripts/current_native_apk.py": "af6cebd1bec40f5e77c539d0b1802280b5e4e069d9f07e0160d229c9f9d2f447",
+    "scripts/official_apk.py": "4525f07b1ff359fc52d7c33005833985e4210877bb41219ef03314fcf39571fb"
+  },
+  "code_inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/common-source/Common/Tables.cs": "313a976684183e646240e3e8373ad02ed654db60d8f002a4a300c104c0aef2f8",
+    ".tools/source-packages/current/official-code/common-source/Common/TbHangUpRewardInfo.cs": "7ec456af218abc803c9f63dfa402ed9e43c8e2a3ff50848e3cfeb3675a9e8632",
+    ".tools/source-packages/current/official-code/common-source/Common/HangUpRewardInfo.cs": "38721e4f338dce69a944e34017275ddab5fab91687362448d7f1ce01845951d6",
+    ".tools/source-packages/current/official-code/common-source/Common/TbFastHangUpInfo.cs": "53b3a5c3f5f6f018b04f78cd99389a7a31519073e5fbf910e98f625346c8222a",
+    ".tools/source-packages/current/official-code/common-source/Common/FastHangUpInfo.cs": "f9bd0da8e1b47a3625bed037e005752a2a7990c6a092b547cf82e8875266bb33",
+    ".tools/source-packages/current/official-code/common-source/Common/TbItemInfo.cs": "45527afad5dfc59ad9a71e78d3ab1bab5701c0fc621c8d918f61c3bffdc947e3",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemInfo.cs": "c3b71fe9b9ca0f4bbe7cf8913c1b3db52a9b06a7cf6e91a0842ec130fceb7227",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemEffect.cs": "bad642dadc92e47e31a231691b3739dfe066f9cda973432decf492b637c19ea6",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemEffectWrapItem.cs": "b411505be181c04a3c47d309866e28621588fc9f8aaff1a761ff4181f4fe8fc5",
+    ".tools/source-packages/current/official-code/common-source/Common/ItemEffectAutoIncrease.cs": "a13e64a337dac83fd309fc312f58adba1a0f955fc043e97f13b611c661557a8c",
+    ".tools/source-packages/current/official-code/common-source/Common/TbRewardRuleInfo.cs": "ba5603824d4c87642cf1f950379df87ebc84d05ca64fbd17bc1467646fe504c1",
+    ".tools/source-packages/current/official-code/common-source/Common/ICondition.cs": "60fa9a7988cc1b976cef01d606f36bacd936d7879949dae145f3674ae5e749cd",
+    ".tools/source-packages/current/official-code/common-source/Common/MapGroupLocationCondition.cs": "d51e568d8474f1ac04ca1c2181f4f25197cc03c71ffd077854b92314658dc899",
+    ".tools/source-packages/current/official-code/common-source/Common/SubRankCondition.cs": "26102d5eb5f05f137079b8b888fd3b236b42992124147d927e4197a553f3856c",
+    ".tools/source-packages/current/official-code/common-source/Common/CompositeAndCondition.cs": "1a7d5ccf8f1dcf8401e1a46aeb4596bd464f5c8774edc50adcdb4d55b111571c",
+    ".tools/source-packages/current/official-code/common-source/Common/CompositeCondition.cs": "7de24926c7cea6aae865e15c8876195bc06e198f3fee2049ec0be8da7db3da6b",
+    ".tools/source-packages/current/official-code/common-source/Common/MapLocationCondition.cs": "def782b1f2b231ae5557c7e4328d353deb8a4906fabcc3f1db56cadd3c2d27a5",
+    ".tools/source-packages/current/official-code/common-source/Common/PlayerProfessionCondition.cs": "aab00582befdfa0170aaaadc7b94fff520a3e7a297778ed094f1d6a207c41655",
+    ".tools/source-packages/current/official-code/common-source/Common/PlayerProfessionFactionCondition.cs": "bbdc25a4f79632e1cdc03418324198387dc20994772e5ea79dcc94c158ff3eeb",
+    ".tools/source-packages/current/official-code/common-source/Common/CompositeOrCondition.cs": "b4d4f14990bcc59bb196a4bfcc360df4d38f1142e040ec9015c14211b6530aca",
+    ".tools/source-packages/current/official-code/common-source/Common/RegionCodeCondition.cs": "4d1f14fd4fd30a44f59d0b6ac7eebcd704bdb990e054c34bd800820c7c0f0e21",
+    ".tools/source-packages/current/official-code/common-source/Common/RewardRuleInfo.cs": "9c3443e9edd071a49b15691f6eca8acb509fda1ec1bb05c1ce0fcec02cc6c49f",
+    ".tools/source-packages/current/official-code/common-source/Common/TbHangUpInfo.cs": "4bee5b0ae29100563affab36380af00197d9dd05dede271daa5fa17aaadabf66",
+    ".tools/source-packages/current/official-code/common-source/Common/HangUpInfo.cs": "fd0269ee95686c102bd4fe593acd5ec4832f598789105f6da19c4843134c5a93",
+    ".tools/source-packages/current/official-code/common-source/Common/NoneCondition.cs": "f52b9e5e8f51ffec64b2781a9a0395ca38f6032ed367960a6198fdd803ad586f",
+    ".tools/source-packages/current/official-code/common-source/Common/LevelCondition.cs": "99f8200bc30dcb941fadd301f0d192ef8417955f9db82db309be9542372ca5cf",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d"
+  },
+  "native_tables": {
+    "hang_up_reward": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "-5690485468856212544",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "object_sha256": "6e642b9cb754c4b9f87986855641da8c3134efd2a9b1dd747a2bfd0f32512383",
+      "payload_sha256": "526b88dbd4622339910f39526a0d356c871ec2049c9d8c00e1726afc12406d0c",
+      "constructor": "TbHangUpRewardInfo"
+    },
+    "fast_hang_up": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "-2571939012062396339",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "object_sha256": "b8a888fc33796bf71df6f02b167836b2a70721f13179671150550a928296012a",
+      "payload_sha256": "59517d092fa90432e7464d423cfd675e6235649e388cebaf2c045a27ada42c4f",
+      "constructor": "TbFastHangUpInfo"
+    },
+    "item": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "3644532119292667704",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "object_sha256": "e2af079f692787fe422024ce53e26bf3766a4d9f07a77c828561c7841a91d3f2",
+      "payload_sha256": "0f777902783fc584a8043fc14a2df8fe0f07bbb3fcd3887e564657c2f17e285d",
+      "constructor": "TbItemInfo"
+    },
+    "reward_rule": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "7169546492845704538",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "object_sha256": "58d4f80fb74803e514db696b0dc3d893a940395756510ed45afac4e16e144150",
+      "payload_sha256": "7a2da753b8d9ad1e6c39a1349a5a322b15fa878fbf535c8ad2114363a815826d",
+      "constructor": "TbRewardRuleInfo"
+    },
+    "hang_up": {
+      "source": {
+        "bundle": "defaultpackage_assets_config_luban.bundle",
+        "bundle_hash": "91d1d216b8937bf6389542ff89cd5d3f",
+        "path_id": "8283290296433365553",
+        "origin": "official_cdn",
+        "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/91d1d216b8937bf6389542ff89cd5d3f.bundle",
+        "manifest": "911_156995",
+        "bundle_size": 2634707,
+        "bundle_sha256": "0fccef621786ed9a8349664658739eb05d9721c7b838680b425e9989eea46aef"
+      },
+      "object_sha256": "d78b702b9ff6ed772f35abfb46ae1095d231727f3b710bc4c363d2eef7b9c00e",
+      "payload_sha256": "47db25bbd2689ebfe604f89f48f85753c23a70d2f02bf767684fad0587fd7cae",
+      "constructor": "TbHangUpInfo"
+    }
+  },
+  "native_home_settings": {
+    "source": {
+      "bundle": "defaultpackage_assets_scriptableconfig_modules_home.bundle",
+      "bundle_hash": "c240e1d1765498178678731287af2860",
+      "path_id": "6995884856671275369",
+      "origin": "official_cdn",
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/DefaultPackage/c240e1d1765498178678731287af2860.bundle",
+      "manifest": "911_156995",
+      "bundle_size": 8492,
+      "bundle_sha256": "4d595fc4f522bfddd31c19444b8a35c78d80a17213352818dec0b9dc031e5c95"
+    },
+    "object_sha256": "9788d42d11b84d1d51488dca19eb68f32f3b34a41e11d34f33b1be5657c6d150"
+  },
+  "schemas": {
+    "Console:HomeSettings": [
+      {
+        "level": 0,
+        "type": "HomeSettings",
+        "name": "Base",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "PPtr<GameObject>",
+        "name": "m_GameObject",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "UInt8",
+        "name": "m_Enabled",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "PPtr<MonoScript>",
+        "name": "m_Script",
+        "flags": 16384
+      },
+      {
+        "level": 2,
+        "type": "int",
+        "name": "m_FileID",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "SInt64",
+        "name": "m_PathID",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "string",
+        "name": "m_Name",
+        "flags": 16384
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "mFurnitureClassifications",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "FurnitureClassification",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "string",
+        "name": "TypeNameKey",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "char",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "vector",
+        "name": "FurnitureList",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "mHangUpTipSettings",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "HangUpTipSetting",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "vector",
+        "name": "TipLevelList",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "float",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 4,
+        "type": "vector",
+        "name": "FurnitureList",
+        "flags": 0
+      },
+      {
+        "level": 5,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 6,
+        "type": "int",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "mExpForLevelUpPercentTip",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "vector",
+        "name": "mHomeNoticeSortList",
+        "flags": 0
+      },
+      {
+        "level": 2,
+        "type": "Array",
+        "name": "Array",
+        "flags": 16384
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "size",
+        "flags": 0
+      },
+      {
+        "level": 3,
+        "type": "int",
+        "name": "data",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "float",
+        "name": "mDirectionGuideFocusDuration",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "mDefaultFastItemUseCount",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "mFastItemMaxCountMessageColdDown",
+        "flags": 0
+      },
+      {
+        "level": 1,
+        "type": "int",
+        "name": "mMaxDisplayVisitorCount",
+        "flags": 0
+      }
+    ]
+  },
+  "current_currency_receipt": "assets/reference/home-currency-current-rules-source-manifest.json",
+  "current_text_receipt": "assets/reference/current-home-text-catalogs-source-manifest.json",
+  "selection": {
+    "fast_hang_up": [
+      1
+    ],
+    "hang_up": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      100,
+      101,
+      102
+    ],
+    "hang_up_reward": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      100,
+      101
+    ],
+    "item": [
+      1,
+      50,
+      56,
+      57,
+      120,
+      1500,
+      41300,
+      41400,
+      42000,
+      42001,
+      42200,
+      50400,
+      50401,
+      50404,
+      50407,
+      50410,
+      50413,
+      50414,
+      50415,
+      50418,
+      50421,
+      50424,
+      50427,
+      50428,
+      50429,
+      50432,
+      50435,
+      50438,
+      50441,
+      50442,
+      50443,
+      50446,
+      50449,
+      50452,
+      50455,
+      50456,
+      50457,
+      50460,
+      50463,
+      50466,
+      50469,
+      50470,
+      50471,
+      50474,
+      50477,
+      50480,
+      50483,
+      50484,
+      50485,
+      50488,
+      50491,
+      50494,
+      50497,
+      50500,
+      50501,
+      50504,
+      50507,
+      50510,
+      50513,
+      50514,
+      50515,
+      50518,
+      50521,
+      50524,
+      50527,
+      50528,
+      50529,
+      50532,
+      50535,
+      50538,
+      50541,
+      50542,
+      50543,
+      50546,
+      50549,
+      50552,
+      50555,
+      50556,
+      50557,
+      50560,
+      50563,
+      50566,
+      50569,
+      50570,
+      50571,
+      50574,
+      50577,
+      50580,
+      50583,
+      50584,
+      50585,
+      50588,
+      50591,
+      50594,
+      50597,
+      50600,
+      50601,
+      50604,
+      50607,
+      50610,
+      50613,
+      50614,
+      50615,
+      50618,
+      50621,
+      50624,
+      50627,
+      50628,
+      50629,
+      50632,
+      50635,
+      50638,
+      50641,
+      50642,
+      50643,
+      50646,
+      50649,
+      50652,
+      50655,
+      50656,
+      50657,
+      50660,
+      50663,
+      50666,
+      50669,
+      50670,
+      50671,
+      50674,
+      50677,
+      50680,
+      50683,
+      50684,
+      50685,
+      50688,
+      50691,
+      50694,
+      50697,
+      50700,
+      50701,
+      50704,
+      50707,
+      50710,
+      50713,
+      50714,
+      50715,
+      50718,
+      50721,
+      50724,
+      50727,
+      50728,
+      50729,
+      50732,
+      50735,
+      50738,
+      50741,
+      50742,
+      50743,
+      50746,
+      50749,
+      50752,
+      50755,
+      50756,
+      50757,
+      50760,
+      50763,
+      50766,
+      50769,
+      50770,
+      50771,
+      50774,
+      50777,
+      50780,
+      50783,
+      50784,
+      50785,
+      50788,
+      50791,
+      50794,
+      50797,
+      90650,
+      90651,
+      90652,
+      90653,
+      90700,
+      90701,
+      90702,
+      90703,
+      90750,
+      90751,
+      90752,
+      90753,
+      90800,
+      90801,
+      90802,
+      90803,
+      90850,
+      90851,
+      90852,
+      90853,
+      90900,
+      90901,
+      90902,
+      90903,
+      90950,
+      90951,
+      90952,
+      90953,
+      91300,
+      91301,
+      91302,
+      91303,
+      91350,
+      91351,
+      91352,
+      91353,
+      91400,
+      91401,
+      91402,
+      91403,
+      91450,
+      91451,
+      91452,
+      91453,
+      91500,
+      91501,
+      91502,
+      91503,
+      91550,
+      91551,
+      91552,
+      91553,
+      91600,
+      91601,
+      91602,
+      91603,
+      92000,
+      92001,
+      92002,
+      92003,
+      92050,
+      92051,
+      92052,
+      92053,
+      92100,
+      92101,
+      92102,
+      92103,
+      92150,
+      92151,
+      92152,
+      92153,
+      92200,
+      92201,
+      92202,
+      92203,
+      92250,
+      92251,
+      92252,
+      92253
+    ]
+  },
+  "selected_reward_rows": 182,
+  "omitted_new_reward_rows": 18,
+  "changed_records": {
+    "fast_hang_up": [],
+    "hang_up": [],
+    "hang_up_reward": [],
+    "item": [],
+    "reward_rule": [
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "SubRank": 1,
+          "Op": ">=",
+          "_type": "SubRankCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "SubRank": 2,
+          "Op": ">=",
+          "_type": "SubRankCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "SubRank": 3,
+          "Op": ">=",
+          "_type": "SubRankCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "SubRank": 4,
+          "Op": ">=",
+          "_type": "SubRankCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "SubRank": 5,
+          "Op": ">=",
+          "_type": "SubRankCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "SubRank": 6,
+          "Op": ">=",
+          "_type": "SubRankCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "SubRank": 7,
+          "Op": ">=",
+          "_type": "SubRankCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "SubRank": 8,
+          "Op": ">=",
+          "_type": "SubRankCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "SubRank": 9,
+          "Op": ">=",
+          "_type": "SubRankCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "SubRank": 10,
+          "Op": ">=",
+          "_type": "SubRankCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "SubRank": 11,
+          "Op": ">=",
+          "_type": "SubRankCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "SubRank": 12,
+          "Op": ">=",
+          "_type": "SubRankCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "SubRank": 13,
+          "Op": ">=",
+          "_type": "SubRankCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "SubRank": 14,
+          "Op": ">=",
+          "_type": "SubRankCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "SubRank": 15,
+          "Op": ">=",
+          "_type": "SubRankCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "SubRank": 16,
+          "Op": ">=",
+          "_type": "SubRankCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "SubRank": 17,
+          "Op": ">=",
+          "_type": "SubRankCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "SubRank": 18,
+          "Op": ">=",
+          "_type": "SubRankCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "SubRank": 19,
+          "Op": ">=",
+          "_type": "SubRankCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "SubRank": 20,
+          "Op": ">=",
+          "_type": "SubRankCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "SubRank": 21,
+          "Op": ">=",
+          "_type": "SubRankCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "SubRank": 22,
+          "Op": ">=",
+          "_type": "SubRankCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            200,
+            300
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            201,
+            300
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            202,
+            300
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            203,
+            300
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            204,
+            300
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            205,
+            300
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            206,
+            300
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            207,
+            300
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            208,
+            300
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            209,
+            300
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            210,
+            300
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            211,
+            300
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            212,
+            300
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            213,
+            300
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            214,
+            300
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            215,
+            300
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            216,
+            300
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            217,
+            300
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            218,
+            300
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            230,
+            300
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            231,
+            300
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            232,
+            300
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            233,
+            300
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            234,
+            300
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            235,
+            300
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            200,
+            301
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            201,
+            301
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            202,
+            301
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            203,
+            301
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            204,
+            301
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            205,
+            301
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            206,
+            301
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            207,
+            301
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            208,
+            301
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            209,
+            301
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            210,
+            301
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            211,
+            301
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            212,
+            301
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            213,
+            301
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            214,
+            301
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            215,
+            301
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            216,
+            301
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            217,
+            301
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            218,
+            301
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            230,
+            301
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            231,
+            301
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            232,
+            301
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            233,
+            301
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            234,
+            301
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            235,
+            301
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            200,
+            250
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            201,
+            250
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            202,
+            250
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            203,
+            250
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            204,
+            250
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            205,
+            250
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            206,
+            250
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            207,
+            250
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            208,
+            250
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            209,
+            250
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            210,
+            250
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            211,
+            250
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            212,
+            250
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            213,
+            250
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            214,
+            250
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            215,
+            250
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            216,
+            250
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            217,
+            250
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            218,
+            250
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            230,
+            250
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            231,
+            250
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            232,
+            250
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            233,
+            250
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            234,
+            250
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            235,
+            250
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            200,
+            251
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            201,
+            251
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            202,
+            251
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            203,
+            251
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            204,
+            251
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            205,
+            251
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            206,
+            251
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            207,
+            251
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            208,
+            251
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            209,
+            251
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            210,
+            251
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            211,
+            251
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            212,
+            251
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            213,
+            251
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            214,
+            251
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            215,
+            251
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            216,
+            251
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            217,
+            251
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            218,
+            251
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            230,
+            251
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            231,
+            251
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            232,
+            251
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            233,
+            251
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            234,
+            251
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            235,
+            251
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            200,
+            252
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            201,
+            252
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            202,
+            252
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            203,
+            252
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            204,
+            252
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            205,
+            252
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            206,
+            252
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            207,
+            252
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            208,
+            252
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            209,
+            252
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            210,
+            252
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            211,
+            252
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            212,
+            252
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            213,
+            252
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            214,
+            252
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            215,
+            252
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            216,
+            252
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            217,
+            252
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            218,
+            252
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            230,
+            252
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            231,
+            252
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            232,
+            252
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            233,
+            252
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            234,
+            252
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            235,
+            252
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            200,
+            253
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            201,
+            253
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            202,
+            253
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            203,
+            253
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            204,
+            253
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            205,
+            253
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            206,
+            253
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            207,
+            253
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            208,
+            253
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            209,
+            253
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            210,
+            253
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            211,
+            253
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            212,
+            253
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            213,
+            253
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            214,
+            253
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            215,
+            253
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            216,
+            253
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            217,
+            253
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            218,
+            253
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            230,
+            253
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            231,
+            253
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            232,
+            253
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            233,
+            253
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            234,
+            253
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      },
+      {
+        "id": 11100,
+        "condition": {
+          "Jumpable": null,
+          "Ids": [
+            235,
+            253
+          ],
+          "_type": "CompositeAndCondition"
+        }
+      }
+    ]
+  },
+  "output": {
+    "path": "unity/Assets/Official/Home/UI/FastHangUp/home-fast-hangup-rules.json",
+    "previous_sha256": "2a952857448a3347d94c6832f1c86c6acf48131cb306f00b5a65e64ec61eb6cb",
+    "sha256": "ce25fe1b1c5e40df7cce4ae6e6f177a6f60abad772df29187cb31a0bf8680360",
+    "meta_sha256": "0c0fdeb4092cd6571971a34bb29e6a1be9c9625fa2b92e8d521495dbe6b13402"
+  },
+  "fixture": {
+    "path": "scripts/fixtures/home_fast_hangup_native_validation.cs",
+    "previous_sha256": "ed70b5715792b7148b87a9df9a3eed94655ab22a69256d5b1a4491a7f390fdb6",
+    "sha256": "d4fa8cfc0daadf8c64122bdbcdaf7b2d6d6fd66d9a0ce277f9b8796e604e00d9"
+  },
+  "tools": {
+    "scripts/stage_current_884_home_fast_hangup_rules.py": "e6b4cbc92fe6f85e1fb93cb1fc28cd600746a80ace5885be08ff0d12018c83ea",
+    "scripts/prepare_current_884_fast_hangup_validation.py": "1098b635582582e04773447e60a4066f3b7ee03f5363340ae9fd108a6f850941",
+    "scripts/test_current_884_fast_hangup_bindings.py": "02c2868efc64cab7fd7c5b62e0b0c956b4439e0b5fcefd13f9343a6f48172993",
+    "scripts/test_current_884_home_fast_hangup_unity.ps1": "eb37bd22386556612716b73bc6c72ebf849f7220886d9ab38120b2dd466922f7",
+    "scripts/run_on_validation_desktop.py": "f96bd982278e8c52853bad5217670ea04d01ca14ca52360aa9923257cb22df0c",
+    "scripts/install_current_884_home_fast_hangup_rules.py": "e92de2f0753a2e85b81779801701003fdbfa7fb6c87bc19a8c4c6e3b377e7ab1"
+  },
+  "validation": {
+    "required": true,
+    "completed": true,
+    "unity": "Original acceleration window, pointer controls, previews and controlled request branches",
+    "bindings": "Existing item images, names, experience definition and shared reward text",
+    "snapshot_commit": "07a81bdf807d3941f4f9d88d5979cab943b33c09",
+    "visual_reviewed": true,
+    "limitations": "Native window exercise uses controlled request, progress and reward services; production profile flow retains its separate existing validation."
+  },
+  "operation": "Stage only the already installed quick-buy, income, item and reward-rule identities. Match each reward row by its unchanged group and condition, use current official order and fields, and exclude newly added reward rows and items. Keep current separately migrated text and image bindings. Validate changed layouts and native fast-hang-up flow before installation."
+}

@@ -28,6 +28,7 @@ using Zjcs.Offline.PartnersUI;
 using Zjcs.Offline.ProfessionUI;
 using Object = UnityEngine.Object;
 using PropType = Zjcs.Official.ProfessionUI.ProfessionPropertyType;
+using SetUseCountSlider = Zjcs.Official.HomeFastHangUpUI.SetUseCountSlider;
 
 [InitializeOnLoad]
 public static class HomeFastHangUpNativeValidation
