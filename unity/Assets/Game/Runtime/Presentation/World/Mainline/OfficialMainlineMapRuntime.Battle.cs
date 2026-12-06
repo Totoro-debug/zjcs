@@ -311,8 +311,10 @@ namespace Zjcs.Presentation.World
                     PlayerAppearance = new OfficialBattlePlayerAppearanceSource(1, 1,
                         () => progressionSave.Save.Player, id => progression.Catalog.ItemType(id)),
                     HudParent = uiParent,
+                    StoryNodes = storyUiNodes,
                     HostPresentation = new OfficialBattleHostPresentation(worldCamera, null, hud.ui.OverlayRoot,
-                        additionalHudRoots: new[] { hud.ui.Find("WorldCanvas", "/WorldCanvas").transform }),
+                        additionalHudRoots: new[] { hud.ui.Find("WorldCanvas", "/WorldCanvas").transform })
+                        .RetainHudRoot(storyMasks ? storyMasks.transform : null),
                     ModeAdapter = this,
                     SpeedConditionMet = IsBattleSpeedConditionMet,
                     SkillIcon = skillIconResolver,

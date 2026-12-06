@@ -85,6 +85,7 @@
 
 - 格心和指针以地形局部坐标为准。读档用原场景校正原点，保留逻辑格坐标。入场格锚定玩家位置，开场旧地形的偏移由开场场景转换。
 - 战斗界面保留原生控件、动画、浮字、字体、血条、状态图标、回合条和官方装配顺序。角色按各单位真实外观档案加载本地原生模型。共用图像和资源生命周期见[共用界面](../common/shared-ui.md)。[界面来源](../../assets/reference/battle-hud/current-panel-source-manifest.json) · [浮字来源](../../assets/reference/battle-hud/damage-ui-native-source-manifest.json) · [角色绑定](../../assets/reference/battle-animation/player-model-prefab-source-manifest.json)
+- 剧情战斗通过调用方的节点管理器注册原始面板上的剧情目标，随面板启用与关闭注册、注销；开战引导指向实际准备界面的按钮，全局剧情遮罩在地图窗口暂时隐藏期间继续保留。[当前节点绑定来源](../../assets/reference/battle-hud/current-story-nodes-source-manifest.json)
 - 首领只显示顶部血条及其头像，保留单位状态图标。分层持久护盾读取实际状态。行动动画先显示本次行动时间，切换后显示下次时间。
 - 倍速档位、提示及可用条件沿官方玩法规则。成功切换时保存已点击及历史最高实际倍率，解锁更高倍率重新提示。[倍速来源](../../assets/reference/battle-hud/current-speed-settings-source-manifest.json)
 - 普通存档按普通位面处理。洛天依主题继续沿原类型筛选与概率，既有提示文本取固定来源的官方简中条目。[主题 NPC 原生实现](../../assets/reference/battle-animation/theme-ui-runtime-source-manifest.json) · [提示文本来源](../../assets/reference/battle-animation/current-theme-npc-texts-source-manifest.json)

@@ -1,0 +1,31 @@
+{
+  "manifest": "911_156995",
+  "apk_sha256": "1d43825452decf0f14e7f8a72fc88d2782a4defb85a11f134b638f9ef018c0fb",
+  "source": {
+    "path": "assets/reference/battle-hud/current-panel-source-manifest.json",
+    "sha256": "613bd4ae0e1d7983493799046bb0d9da1c42c242ccfedb2f0663d110aef7da17"
+  },
+  "native": {
+    "path": ".tools/source-packages/current/battle-hud-native/recovered-hud/FightMainPanel-b0782cd8a31176fce424ae3a98f96c7656a6048bdd2a31997f075140aaadf90a.json",
+    "sha256": "b0782cd8a31176fce424ae3a98f96c7656a6048bdd2a31997f075140aaadf90a"
+  },
+  "code_inputs": {
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/official-code/client-source/StoryNodeRegister.cs": "d9d2962f28780506e846013a93225a9ca7d6a0e286ea8d4b661ff9e13a646155",
+    ".tools/source-packages/current/official-code/client-source/FightMainPanel.cs": "1484145d56766efbd9115ab1d66a644e160825e710a6cc698bf402fd68fa2468",
+    ".tools/source-packages/current/official-code/managed/decoded/Assembly-CSharp.dll": "1e7eb15a1cead0c2e618e307a367119908485a5a658815a0fe39d98c0d3f31fe"
+  },
+  "generator": {
+    "path": "scripts/prepare_current_battle_hud_story_nodes.py",
+    "sha256": "0c94a72b0547727155fa31c1c1d0295379ff04a3634f1587f8b8607453dcac60"
+  },
+  "binding": {
+    "path": "unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattleHudView.StoryNodes.cs",
+    "sha256": "5d7b610a35f4f0372de3a2b9bb8fb033036c9d2b9ca19c6ecbabde58c8e08320"
+  },
+  "output": {
+    "path": "unity/Assets/Game/Resources/Combat/current-hud-story-nodes.json",
+    "sha256": "2444117f1c6a1da01fda8f6c2ce6cb32610d4ca1f2136ac1b3b527b6703398e0"
+  }
+}

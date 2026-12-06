@@ -12,6 +12,13 @@ namespace Zjcs.Presentation.Combat
         private readonly Transform worldRoot, hudRoot;
         private readonly Action<bool> suspendHost;
         private readonly Transform[] additionalHudRoots;
+        private readonly List<Transform> retainedHudRoots = new List<Transform>();
+
+        public OfficialBattleHostPresentation RetainHudRoot(Transform root)
+        {
+            if (root != null) retainedHudRoots.Add(root);
+            return this;
+        }
 
         public OfficialBattleHostPresentation(Camera camera, Transform worldRoot, Transform hudRoot,
             Action<bool> suspendHost = null, params Transform[] additionalHudRoots)
@@ -25,7 +32,7 @@ namespace Zjcs.Presentation.Combat
 
         internal Scope Capture(Transform battleRoot)
         {
-            return new Scope(camera, worldRoot, hudRoot, battleRoot, suspendHost, additionalHudRoots);
+            return new Scope(camera, worldRoot, hudRoot, battleRoot, suspendHost, additionalHudRoots, retainedHudRoots);
         }
 
         internal sealed class Scope : IDisposable
@@ -33,6 +40,7 @@ namespace Zjcs.Presentation.Combat
             private readonly Camera camera;
             private readonly Action<bool> suspendHost;
             private readonly List<GameObject> suspended = new List<GameObject>();
+            private readonly List<Transform> retainedHudRoots;
             private readonly Vector3 previousPosition;
             private readonly Quaternion previousRotation;
             private readonly float previousSize;
@@ -46,8 +54,9 @@ namespace Zjcs.Presentation.Combat
             internal Camera Camera => camera;
 
             internal Scope(Camera camera, Transform worldRoot, Transform hudRoot, Transform battleRoot,
-                Action<bool> suspendHost, Transform[] additionalHudRoots)
+                Action<bool> suspendHost, Transform[] additionalHudRoots, List<Transform> retainedHudRoots)
             {
+                this.retainedHudRoots = retainedHudRoots;
                 this.camera = camera;
                 this.suspendHost = suspendHost;
                 if (camera != null)
@@ -77,7 +86,8 @@ namespace Zjcs.Presentation.Combat
                 {
                     if (!child.gameObject.activeSelf || suspended.Contains(child.gameObject)
                         || (camera != null && camera.transform.IsChildOf(child))
-                        || (battleRoot != null && battleRoot.IsChildOf(child))) continue;
+                        || (battleRoot != null && battleRoot.IsChildOf(child))
+                        || retainedHudRoots.Exists(retained => retained != null && (retained == child || retained.IsChildOf(child)))) continue;
                     suspended.Add(child.gameObject);
                 }
             }

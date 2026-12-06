@@ -387,6 +387,104 @@ public static class OpeningIslandEntryValidation
                         && ReferenceEquals(secondGroup[0], currentGraph.dialogueGroups.Single(group => group.Id == 1).Lines.OrderBy(line => line.Order).First()),
                         "Arrival at the source-authored target advances the graph to dialogue group 1");
                     Debug.Log("FIRST_BATTLE_GRAPH_MAP_CLICK_PASSED");
+                    deadline = Time.realtimeSinceStartup + 10;
+                    while ((bool)Read(runtime, "dialogueWaiting"))
+                    {
+                        Require(Time.realtimeSinceStartup < deadline && failure == null, "Second dialogue advances through its actual UI button");
+                        NextButton().onClick.Invoke(); yield return null;
+                    }
+                    deadline = Time.realtimeSinceStartup + 10;
+                    while (!(bool)Read(runtime, "storyWaitingForMapClick"))
+                    {
+                        Require(Time.realtimeSinceStartup < deadline && failure == null, "The graph reaches its original monster-click guide");
+                        yield return null;
+                    }
+                    var monster = typeof(OfficialMainlineMapRuntime).GetMethod("ResolveStoryEntityPort", BindingFlags.Instance | BindingFlags.NonPublic)
+                        .Invoke(runtime, new object[] { currentGraph, currentGraph.nodes.Single(node => node.id == 17), "Entity" });
+                    int monsterPlacement = (int)Read(monster, "PlacementId");
+                    var monsterView = ((OfficialMap10EntityView)Read(runtime, "entityView")).FindEntityObject(monsterPlacement);
+                    Require(monsterView, "The source-selected nearest monster has an actual map display");
+                    yield return new WaitForEndOfFrame(); yield return null;
+                    click = scope.Rig.Camera.WorldToScreenPoint(monsterView.transform.position);
+                    uiHits.Clear(); EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current) { position = click }, uiHits);
+                    deadline = Time.realtimeSinceStartup + 5;
+                    while (uiHits.Count > 0)
+                    {
+                        Require(Time.realtimeSinceStartup < deadline, "The source-selected monster aligns with the actual mask after the camera update: "
+                            + string.Join(",", uiHits.Select(hit => hit.gameObject.name)));
+                        yield return null;
+                        click = scope.Rig.Camera.WorldToScreenPoint(monsterView.transform.position);
+                        uiHits.Clear();
+                        EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current) { position = click }, uiHits);
+                    }
+                    ScreenCapture.CaptureScreenshot(Path.Combine(work, "first-battle-monster-click.png"));
+                    yield return new WaitForEndOfFrame();
+                    yield return null; yield return null;
+                    Require(uiHits.Count == 0, "The source-selected monster is inside the actual mask opening: "
+                        + string.Join(",", uiHits.Select(hit => hit.gameObject.name)) + " pointer=" + click + " placement=" + monsterPlacement);
+                    delivered = false;
+                    pointerProperty.SetValue(navigation, (Func<Vector2?>)(() => {
+                        if (delivered) return null; delivered = true;
+                        return (Vector2)scope.Rig.Camera.WorldToScreenPoint(monsterView.transform.position);
+                    }));
+                    deadline = Time.realtimeSinceStartup + 60;
+                    while (Read(runtime, "battleController") is not object currentBattle
+                        || !(bool)currentBattle.GetType().GetProperty("IsInitialized").GetValue(currentBattle))
+                    {
+                        Require(Time.realtimeSinceStartup < deadline && failure == null,
+                            "The original monster click enters the actual battle: " + failure);
+                        yield return null;
+                    }
+                    pointerProperty.SetValue(navigation, (Func<Vector2?>)(() => null));
+                    Debug.Log("FIRST_BATTLE_GRAPH_MONSTER_CLICK_PASSED placement=" + monsterPlacement);
+                    var battle = Read(runtime, "battleController");
+                    string BattlePhase() => battle.GetType().GetProperty("Phase").GetValue(battle).ToString();
+                    var storyNodes = Read(runtime, "storyUiNodes");
+                    deadline = Time.realtimeSinceStartup + 15;
+                    GameObject startNode;
+                    while ((startNode = (GameObject)storyNodes.GetType().GetMethods().Single(method => method.Name == "GetNode" && !method.IsGenericMethod)
+                        .Invoke(storyNodes, new object[] { "FightMainPanel.StartBtn" })) == null || !startNode.activeInHierarchy)
+                    {
+                        Require(Time.realtimeSinceStartup < deadline && failure == null, "The actual battle HUD registers the authored start button: " + failure);
+                        yield return null;
+                    }
+                    yield return new WaitForEndOfFrame();
+                    yield return null;
+                    var startButton = startNode.GetComponent<Button>();
+                    Require(((NativeStoryMaskHost)Read(runtime, "storyMasks")).isActiveAndEnabled,
+                        "The native global story mask remains active while the battle hides map windows");
+                    Require(startButton && startButton.interactable && BattlePhase() == "Preparing",
+                        "The official battle awaits the actual guided start button");
+                    var startCanvas = startNode.GetComponentInParent<Canvas>();
+                    var startCamera = startCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : startCanvas.worldCamera;
+                    deadline = Time.realtimeSinceStartup + 10;
+                    while (true)
+                    {
+                        click = RectTransformUtility.WorldToScreenPoint(startCamera, ((RectTransform)startNode.transform).TransformPoint(((RectTransform)startNode.transform).rect.center));
+                        uiHits.Clear();
+                        EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current) { position = click }, uiHits);
+                        if (uiHits.Count > 0 && (uiHits[0].gameObject == startNode || uiHits[0].gameObject.transform.IsChildOf(startNode.transform))) break;
+                        Require(Time.realtimeSinceStartup < deadline && failure == null, "The actual start button is inside the original guide opening: " + string.Join(",", uiHits.Select(hit => hit.gameObject.name)));
+                        yield return null;
+                    }
+                    ScreenCapture.CaptureScreenshot(Path.Combine(work, "first-battle-start-button.png"));
+                    yield return new WaitForEndOfFrame(); yield return null; yield return null;
+                    startButton.onClick.Invoke();
+                    yield return null; yield return null;
+                    deadline = Time.realtimeSinceStartup + 15;
+                    while (BattlePhase() == "Preparing")
+                    {
+                        Require(Time.realtimeSinceStartup < deadline && failure == null, "The authored start button begins the actual battle: " + failure);
+                        yield return null;
+                    }
+                    while (Read(runtime, "storyBattleResultWait") == null)
+                    {
+                        Require(Time.realtimeSinceStartup < deadline && failure == null, "The actual button click resumes the source graph into its battle-result wait: " + failure);
+                        yield return null;
+                    }
+                    Require((bool)Read(runtime, "storyRunning") && !(bool)Read(runtime, "dialogueWaiting"),
+                        "The source graph waits for the battle result after its actual start-button click");
+                    Debug.Log("FIRST_BATTLE_GRAPH_START_BUTTON_PASSED");
                 }
                 if (visit == 0)
                 {
@@ -425,6 +523,10 @@ public static class OpeningIslandEntryValidation
                         "Formal reopen restores story-unlocked visibility from the isolated save");
                 }
                 runtime.Close(); yield return null; yield return null;
+                var closedStoryNodes = Read(runtime, "storyUiNodes");
+                Require(closedStoryNodes.GetType().GetMethods().Single(method => method.Name == "GetNode" && !method.IsGenericMethod)
+                    .Invoke(closedStoryNodes, new object[] { "FightMainPanel.StartBtn" }) == null,
+                    "Closing the real battle unregisters its source-authored story button");
                 Require((int)appearance.GetType().GetProperty("OpenTextureHandles").GetValue(appearance) == 0
                     && (int)appearance.GetType().GetProperty("OpenAssetHandles").GetValue(appearance) == 0,
                     "Formal map exit releases native NPC texture and animation-asset leases before reopening");

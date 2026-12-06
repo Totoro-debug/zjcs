@@ -98,6 +98,7 @@ namespace Zjcs.Presentation.Combat
             if (bossParent == null)
                 throw new InvalidOperationException("Official boss HUD parent is missing.");
             MountBoss(bossParent.transform);
+            MountStoryNodes();
             return root;
         }
 

@@ -261,6 +261,7 @@ namespace Zjcs.Presentation.Combat
                 if(request.SpeedModeType!=0 && request.SpeedModeType!=(int)nativeSpeed.Mode)
                     throw new InvalidOperationException("The requested speed mode differs from the original stage mapping.");
                 nextHud.BindNativeSpeed(nativeSpeed);
+                nextHud.BindStoryNodes(request.StoryNodes);
                 nextHud.ControlClicked += OnHudControlClicked;
                 if (sessionOptions.ShowMainPanelDelay <= 0)
                 {

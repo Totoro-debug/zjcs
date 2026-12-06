@@ -12,7 +12,7 @@
 
 `FirstEnterMap` 在家园场景触发并引导进入地图，所属引导负责自己的完成记录；初始岛入口不重播或代为完成它。岛内首战按 `FirstBattle` 的地图 10、区域 0 条件衔接，完整运行图与入口边界见[当前运行数据来源](../../assets/reference/official-map/current-island-story-runtime-source-manifest.json)。
 
-首战入口启动当前 `FirstBattle` 剧情图，按原始 `CanStart` 输入判断是否运行；首组对话后的状态提前写入也由原始节点执行。旧自动移动和阶段 1001 的手写后置对话分支已移除。战斗结果等待复用[当前官方节点来源](../../assets/reference/official-map/story-battle-result-wait-source-manifest.json)核实的公共适配器；弹窗等待、NPC 演出与首战整条流程仍须继续接入并完整游玩验证。
+首战入口启动当前 `FirstBattle` 剧情图，按原始 `CanStart` 输入判断是否运行；首组对话后的状态提前写入也由原始节点执行。旧自动移动和阶段 1001 的手写后置对话分支已移除。运行中的剧情负责自己的入战与准备引导，入战前不插入额外助战选择弹窗；开战按钮接入[共用战斗界面](../combat/battle-execution.md)的原始剧情注册。战斗结果等待复用[当前官方节点来源](../../assets/reference/official-map/story-battle-result-wait-source-manifest.json)核实的公共适配器；弹窗等待、NPC 演出、战斗画面与首战整条流程仍须继续接入并完整游玩验证。
 
 `FirstBattle` 的运行图与对白按[当前运行数据来源](../../assets/reference/official-map/current-island-story-runtime-source-manifest.json)替换所属历史记录，共用正式地图调度器；保留完整节点参数、端口连接、剧情表记录、对白顺序及角色身份。数据接入不代表弹窗等待、NPC 演出和完整首战流程已完成还原。
 

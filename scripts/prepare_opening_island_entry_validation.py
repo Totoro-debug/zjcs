@@ -12,6 +12,27 @@ from official_apk import ROOT
 from prepare_current_world_camera_validation import prepare as prepare_camera
 from validation_assemblies import stage_runtime_modules, resolve_runtime_modules
 
+COMMON_COMBAT_RESOURCES = (
+    'Boss/Resources/Combat/Boss/HpAndShieldBar.prefab',
+    'NpcMecanim/Resources/Combat/NpcMecanim/catalog.asset',
+    'Timeline/Resources/Combat/OfficialBattleTimelineAssets.asset',
+    'PartnerHpBars/Resources/Combat/PartnerHpBars/ScriptableConfig/Modules/Fight/GamePlayManagerConfig.asset',
+    'RoundUI/Resources/Combat/RoundUI/GameRoundScene.prefab',
+    'RoundUI/Resources/Combat/RoundUI/PortraitAssets.asset',
+    'RoundUI/Resources/Combat/RoundUI/RoundUI.prefab',
+    'SceneCharacterAppearance/Resources/Combat/SceneAppearance/AppearanceConfig.asset',
+    'SceneCharacterAppearance/Resources/Combat/SceneAppearance/AppearanceAnimNameCombineRule.asset',
+    'SceneCharacterAppearance/Resources/Combat/SceneAppearance/PlayerModel_Game.prefab',
+    'SceneCharacterAppearance/Resources/Combat/SceneAppearance/player-animators.asset',
+    'WeaponTextures/Resources/Combat/Weapons/texture-resources.asset',
+    'PlayerEffects/Resources/Combat/PlayerEffects/catalog.asset',
+    'Speed/Resources/Combat/Speed/FightMainPanelSpeedUI.prefab',
+    'StageStatusUI/Resources/Combat/StageStatusUI/FightStageStatusDialog.prefab',
+    'StageStatusUI/Resources/Combat/StageStatusUI/StageStatus.prefab',
+    'Status/Resources/Combat/Status/BattleStatusItem.prefab',
+    'SummonRoleViews/Resources/Combat/SummonRoleViews/Graphs/Prefabs/Playables/playable_die_1.prefab',
+)
+
 
 def copy_current(source, target):
     target = Path(target)
@@ -28,6 +49,48 @@ def stage_story_graph(project):
     if proof['output']['path'] != relative or hashlib.sha256(source.read_bytes()).hexdigest() != proof['output']['sha256']:
         raise ValueError('Current island story graph differs from its source receipt')
     copy_current(source, project / 'Assets/Resources/StoryCameraValidation/island-stories.json')
+
+
+def island_battle_scene_resources():
+    catalog_path = ROOT / 'unity/Assets/Official/Combat/Scenes/Resources/BattleScenes/catalog.json'
+    scenes = json.loads(catalog_path.read_bytes())['scenes']
+    battles = json.loads((ROOT / 'unity/Assets/Official/World/Map/10/Resources/Map10/battle-runtime.json').read_bytes())
+    resource_root = catalog_path.parent.parent
+    result = {catalog_path}
+    for battle in battles['battleScenes']:
+        scene, = [row for row in scenes if row['gameId'] == battle['GameId']]
+        if scene['sceneName'] != battle['FightComponent']['SceneName']:
+            raise ValueError('The island battle scene and environment binding differ')
+        result.add(resource_root / (scene['geometryResource'] + '.bytes'))
+        for key in ('dayLayers', 'nightLayers'):
+            result.update(resource_root / (row['geometryResource'] + '.bytes') for row in scene[key])
+        result.update(resource_root / (row['resource'] + '.png') for row in scene['textures'])
+    return sorted(result)
+
+
+def shared_battle_graph_resources(playback_source=None):
+    source = playback_source or ROOT / 'unity/Assets/Game/Runtime/Presentation/Combat/OfficialBattleSkillGraphPlayback.cs'
+    body = source.read_text('utf-8-sig').split('public void BindGridEntities(', 1)[1].split('public void BindPlayerClonePrefabs(', 1)[0]
+    catalogs = {'Combat/grid-entities', 'Combat/air-combo', *re.findall(r'"(Combat/[^"\n]+)"', body)}
+    files = subprocess.run(['rg', '--files', 'unity/Assets', '-g', '*.prefab'], cwd=ROOT,
+                           check=True, capture_output=True, text=True, encoding='utf8').stdout.splitlines()
+    prefabs = {}
+    for name in files:
+        path = ROOT / name
+        if 'Resources' not in path.parts: continue
+        key = Path(*path.parts[path.parts.index('Resources') + 1:]).with_suffix('').as_posix()
+        prefabs.setdefault(key, []).append(path)
+    result = set()
+    for catalog in sorted(catalogs):
+        path = ROOT / 'unity/Assets/Game/Resources' / (catalog + '.json')
+        data = json.loads(path.read_bytes())
+        result.add(path)
+        for graph in data['graphs']:
+            if 'resource' not in graph: continue
+            matches = prefabs.get(graph['resource'], [])
+            if len(matches) != 1: raise ValueError('Resolve original battle graph resource: ' + graph['resource'])
+            result.add(matches[0])
+    return sorted(result)
 
 
 def prepare(work, prune_unused_combat=False, resources_only=None):
@@ -76,6 +139,7 @@ def prepare(work, prune_unused_combat=False, resources_only=None):
                 if path.suffix == '.json' and path.is_file(): seeds.append(path)
     for relative in ('Assets/Game/Resources/Character', 'Assets/Game/Resources/CharacterCreation',
                      'Assets/Game/Resources/Equipment', 'Assets/Game/Resources/Partners',
+                     'Assets/Game/Resources/Skills',
                      'Assets/Game/Resources/World', 'Assets/Game/Resources/Commerce',
                      'Assets/Game/Resources/ProfessionUI', 'Assets/Game/Resources/Combat',
                      'Assets/Official/World/Map/10/Resources', 'Assets/StreamingAssets',
@@ -88,10 +152,29 @@ def prepare(work, prune_unused_combat=False, resources_only=None):
     # The shared pinned-task mount loads this prefab by string even on Map10.
     seeds.append(ROOT / 'unity/Assets/Game/Resources/Map11/UI/TaskListItem.prefab')
     seeds.append(ROOT / 'unity/Assets/Official/Partners/Appearance/Resources/Partners/appearance-asset-manager-config.asset')
+    seeds.append(ROOT / 'unity/Assets/Official/Combat/NpcPortraits/Resources/Combat/OfficialBattleNpcPortraitCatalog.asset')
+    seeds.append(ROOT / 'unity/Assets/Official/Shared/SystemMessages/Resources/UI/SystemMessages/SystemMsgPanel.prefab')
+    seeds.append(ROOT / 'unity/Assets/Official/Combat/EmbeddedMonsterMecanim/Resources/Combat/EmbeddedMonsterMecanim/catalog.asset')
+    seeds.extend(path for path in (ROOT / 'unity/Assets/Official/Combat/DamageUI/Resources').rglob('*')
+                 if path.is_file() and path.suffix != '.meta')
+    seeds.extend(path for path in (ROOT / 'unity/Assets/Official/Combat/HUD/Resources').rglob('*')
+                 if path.is_file() and path.suffix != '.meta')
+    seeds.extend(path for path in (ROOT / 'unity/Assets/Official/Combat/SceneCharacterTextures/Resources').rglob('*')
+                 if path.is_file() and path.suffix != '.meta')
+    seeds.extend(path for folder in ('WeaponTextures/Resources', 'CharacterShadows/Resources', 'CharacterDeath/Resources')
+                 for path in (ROOT / 'unity/Assets/Official/Combat' / folder).rglob('*')
+                 if path.is_file() and path.suffix != '.meta')
+    seeds.extend(ROOT / 'unity/Assets/Official/Combat' / path for path in COMMON_COMBAT_RESOURCES)
+    if not resources_only: seeds.extend(island_battle_scene_resources())
+    if not resources_only: seeds.extend(shared_battle_graph_resources())
     if resources_only:
         seeds = [(ROOT / 'unity' / path).resolve() for path in resources_only]
         if any(not path.is_relative_to(ROOT / 'unity/Assets') for path in seeds):
             raise ValueError('Additional validation resources must come from repository Unity assets')
+        if any(not path.exists() or path.is_symlink() for path in seeds):
+            raise ValueError('Additional validation resource paths must exist and must not be links')
+        seeds = [file for path in seeds for file in (path.rglob('*') if path.is_dir() else [path])
+                 if file.is_file() and file.suffix != '.meta']
     pending = deque(seeds); seen = set(); modules = {'Zjcs.Presentation.World'}
     cache_path = work / 'opening-island-entry-dependencies.json'
     cache_key = hashlib.sha256(json.dumps({key: [p.relative_to(ROOT).as_posix() for p in paths]
@@ -184,7 +267,9 @@ def prepare(work, prune_unused_combat=False, resources_only=None):
         if metadata.exists(): copy_current(metadata, str(destination) + '.meta')
     if resources_only:
         _, existing, _ = resolve_runtime_modules(script_root, ['Zjcs.Presentation.World'])
-        if modules - existing: raise ValueError('Stage added entry assemblies first: ' + repr(sorted(modules - existing)))
+        installed = {json.loads(path.read_bytes())['name'] for path in (project / 'Assets/Game/Runtime').rglob('*.asmdef')}
+        if modules - existing - installed:
+            raise ValueError('Stage added entry assemblies first: ' + repr(sorted(modules - existing - installed)))
     else:
         stage_runtime_modules(project, script_root, sorted(modules))
     stage_story_graph(project)
@@ -204,7 +289,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--workspace', type=Path, required=True)
     parser.add_argument('--prune-unused-combat', action='store_true')
-    parser.add_argument('--resource', action='append', help='Add only this Unity-relative resource and its dependencies')
+    parser.add_argument('--resource', action='append', help='Add only this Unity-relative resource or folder and its dependencies')
     args = parser.parse_args()
     if args.resource and args.prune_unused_combat: parser.error('Resource-only staging cannot prune the entry closure')
     prepare(args.workspace, args.prune_unused_combat, args.resource)

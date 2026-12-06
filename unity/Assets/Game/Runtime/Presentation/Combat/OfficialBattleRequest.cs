@@ -34,6 +34,7 @@ namespace Zjcs.Presentation.Combat
         public FightBattleCheckpoint Checkpoint;
         public Transform WorldRoot;
         public Transform HudParent;
+        public IProfessionStoryNodeRegister StoryNodes;
         public OfficialBattleHostPresentation HostPresentation;
         // Optional mode adapter. The controller invokes it at the same completion boundaries
         // exposed by its public events, so mode runners do not need to subscribe manually.

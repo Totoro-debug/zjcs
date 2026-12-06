@@ -28,7 +28,9 @@ namespace Zjcs.Presentation.World
 
         private bool ShouldOfferMainlineAssist(Map10RuntimeEntity entity, Action completed)
         {
-            return completed == null && entity != null && Preparation.UsesStandardAssist(entity);
+            // A running graph owns entry and preparation through its authored
+            // waits and button guides. Do not insert an extra entry dialog.
+            return completed == null && !storyRunning && entity != null && Preparation.UsesStandardAssist(entity);
         }
 
         private void OpenMainlineBattleAssistPicker(Map10RuntimeEntity entity, Map10RuntimeStage stage,
