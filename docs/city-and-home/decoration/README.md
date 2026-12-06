@@ -34,6 +34,8 @@
 
 天气按当前天气与所选装潢查找原始覆写，没有对应覆写时沿用通常造型。生产树与结缘树共用命运之树外观，修复资格和玩法分别核验。[主城场景](../city/scene.md) · [生产果树](../buildings/fruit-tree.md) · [结缘果树](../buildings/pet-tree.md)
 
+家园外观共用配置已按固定来源完整迁移，保留拍照尺寸、编辑动作、天气月相、永夜设置及落叶外观映射，并复用原有资源标识、序列化字典和家园时间类型。落叶按果树外观、天气与序号查找；天气未匹配时取该组首个天气，果树外观未匹配时取首组首个天气，保留原始顺序。配置已通过 Unity 的完整字段导入、原始引用和查找边界检查；原生落叶模型与正式场景接线仍待完成。[共用外观配置来源](../../../assets/reference/home-skin-configuration-source-manifest.json)
+
 官方阶梯礼包每档有独立次数上限，领完或购完前一档才开放下一档。各装潢页标明免费档、签到累计天数、战令等级或兑换条件；获取入口沿各自已确认的单机规则处理。[活动索引](../../activities/README.md) · [主题签到](../../settings/sign-ins.md) · [赛季商店](../../character/seasons.md#season-shop) · [商城与礼包](../../settings/commerce/commerce.md) · [离线开放条件](../../common/offline-access.md)
 
 ## 完成口径
