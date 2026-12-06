@@ -1,0 +1,123 @@
+"""Bind existing dungeon UI prefabs to byte-identical current official object graphs."""
+import argparse
+import hashlib
+import json
+import re
+import struct
+import subprocess
+from pathlib import Path
+
+from bind_current_region_label_graphs import pointers
+from bind_current_unchanged_map14_prefab_graphs import graph
+from current_component_schemas import CurrentSchemas
+from current_native_apk import CurrentNativeApk
+from official_apk import ROOT, UnityPy
+from official_source import OfficialSource
+
+HISTORY = 'assets/reference/dungeon-ui/884_156692/source-manifest.json'
+RECEIPT = 'assets/reference/dungeon-ui/current-identical-prefab-graphs-source-manifest.json'
+NAMES = ('ArenaRuleAwardGo', 'DailyDungeonCostMoneyContent',
+         'DailyDungeonEntryPanelTabGroupItem_14', 'DailyDungeonMiniMap', 'TopLimitTime')
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def bind(work):
+    work = work.resolve()
+    assert work.parent == (ROOT / 'output/validation').resolve()
+    marker = json.loads((work / '.zjcs-validation.json').read_text(encoding='utf-8-sig'))
+    assert marker['format'] == 1 and Path(marker['repository']).resolve() == ROOT
+    assert not (ROOT / RECEIPT).exists()
+    dirty = set(subprocess.check_output(['git', 'diff', 'HEAD', '--name-only', '-z'], cwd=ROOT).decode().split('\0'))
+    inputs = {}
+
+    def read(path):
+        assert path not in dirty, ('Concurrent edit', path)
+        raw = (ROOT / path).read_bytes()
+        inputs[path] = sha(raw)
+        return raw
+
+    history = json.loads(read(HISTORY))
+    assert history['manifest'] == '884_156692'
+    rows = [r for r in history['runtime_prefabs'] if Path(r['path']).stem in NAMES]
+    assert {Path(r['path']).stem for r in rows} == set(NAMES) and len(rows) == len(NAMES)
+    wanted = {('Assets/' + r['source']).lower(): r for r in rows}
+    loaded, old = {}, {}
+    for bundle in history['bundle_inputs']:
+        if bundle['name'] not in ('defaultpackage_assets_prefabs_ui_arena.bundle',
+                                  'defaultpackage_assets_prefabs_ui_dailydungeon.bundle'):
+            continue
+        raw = read(bundle['path'])
+        assert sha(raw) == bundle['sha256']
+        env = UnityPy.load(raw)
+        loaded[bundle['name']] = env
+        for obj in env.objects:
+            if obj.type.name != 'AssetBundle':
+                continue
+            for name, info in obj.read().m_Container:
+                if name.lower() in wanted:
+                    path = wanted[name.lower()]['path']
+                    assert path not in old
+                    old[path] = (bundle, info.asset.deref())
+    assert set(old) == {r['path'] for r in rows}
+    source = OfficialSource()
+    cache = source.prepared_path / 'native-conversion'
+    code_path = (source.prepared_path / 'code-manifest.json').relative_to(ROOT).as_posix()
+    code = json.loads(read(code_path))
+    assert code['manifest'] == source.version and code['apk_sha256'] == source.apk_sha256
+    managed = cache / 'inputs/Managed'
+    for name, record in code['assemblies'].items():
+        assert sha(read((managed / name).relative_to(ROOT).as_posix())) == record['decoded_sha256']
+    metadata = (source.prepared_path / 'official-code/global-metadata.dat').relative_to(ROOT).as_posix()
+    assert sha(read(metadata)) == code['metadata_sha256']
+    schemas, outputs = CurrentSchemas(managed), []
+    with CurrentNativeApk(cache, source.version) as apk:
+        union = apk.native_union_identity
+        assert sha(read(union['path'])) == union['sha256']
+        for row in rows:
+            path = row['path']
+            payload, meta = read(path), read(path + '.meta')
+            assert row['sha256'] in (sha(payload), sha(payload.replace(b'\r\n', b'\n')))
+            guid = re.search(rb'(?m)^guid: ([a-f0-9]{32})', meta)[1].decode()
+            assert guid == row['guid']
+            bundle, before = old[path]
+            after, = [o for o in apk.objects(bundle['name']) if o.path_id == before.path_id]
+            assert before.assets_file.name.lower() == after.assets_file.name.lower()
+            old_graph, new_graph = graph(before), graph(after)
+            assert old_graph == new_graph, path
+            a = [e.path for e in before.assets_file.externals]
+            b = [e.path for e in after.assets_file.externals]
+            changed = [i + 1 for i in range(max(len(a), len(b)))
+                       if (a[i] if i < len(a) else None) != (b[i] if i < len(b) else None)]
+            decoded = []
+            for pid in new_graph:
+                obj = after.assets_file.objects[int(pid)]
+                if not any(struct.pack('<i', i) in obj.get_raw_data() for i in changed):
+                    continue
+                fields = schemas.read(obj) if obj.type.name == 'MonoBehaviour' else obj.read_typetree(check_read=True)
+                assert not [p for p in pointers(fields) if p['m_PathID'] and p['m_FileID'] in changed], (path, pid)
+                decoded.append(dict(path_id=pid, type=obj.type.name))
+            outputs.append(dict(path=path, sha256=sha(payload), meta_sha256=sha(meta), guid=guid,
+                                historical_source=dict(bundle=bundle, source=row['source'],
+                                                       cab=before.assets_file.name, path_id=str(before.path_id)),
+                                source=apk.provenance(after), native_objects=new_graph,
+                                previous_external=a, current_external=b, changed_external_indices=changed,
+                                fully_decoded_candidates=decoded))
+    for name in ('scripts/bind_current_identical_dungeon_ui_prefabs.py', 'scripts/bind_current_region_label_graphs.py',
+                 'scripts/bind_current_unchanged_map14_prefab_graphs.py', 'scripts/current_component_schemas.py',
+                 'scripts/current_native_apk.py', 'scripts/official_apk.py'):
+        read(name)
+    for path, digest in inputs.items():
+        assert sha((ROOT / path).read_bytes()) == digest, path
+    result = dict(manifest=source.version, apk_sha256=source.apk_sha256, inputs=inputs, outputs=outputs,
+                  operation='Bind the installed same-format dungeon UI prefabs to identical current official native graphs; preserve installed payloads and metadata. Referenced assets retain separate provenance.')
+    (ROOT / RECEIPT).write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf8', newline='\n')
+    print('Bound', len(outputs), 'unchanged dungeon UI prefab graphs.', flush=True)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--work', type=Path, required=True)
+    bind(parser.parse_args().work)

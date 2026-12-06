@@ -442,3 +442,5 @@
 [既有透明对话背景](official-map/current-dialogue-transparent-background-source-manifest.json)核对当前官方精灵及完整原始包，保留用户要求的去阴影处理、现有 PNG 和导入设置；其他对话界面素材分别维护来源。
 
 [既有伙伴动态立绘数据包的当前来源](current-partner-portrait-resources-source-manifest.json)沿当前数据资产、图集、材质与纹理的实际引用绑定已安装选择；相同原生载荷保留既有 Windows 纹理和资源身份。骨骼与图集继续使用既有数据包结构及 Spine 4.2.28 数据格式，版本标识在数据包和延迟加载入口中配套同步；材质配置写入当前完整属性表与着色器描述。Android 编译着色器载荷不作为 Windows 立绘数据包的替代资源，不扩展未使用的伙伴、皮肤或动画。
+
+[既有副本与竞技场控件](dungeon-ui/current-identical-prefab-graphs-source-manifest.json)按历史资源地址、原始包和对象编号对照当前完整原生层级，并核对引用表变化；原始对象一致的控件保留已有载荷、GUID 和节点编号。依赖素材及其他预制体继续分别核实。
