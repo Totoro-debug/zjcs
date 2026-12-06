@@ -1,10 +1,7 @@
 using System;
-using Cysharp.Threading.Tasks;
 using Spine.Unity;
 using UnityEngine;
 using Zjcs.Offline.NativeSpine;
-using Zjcs.Offline.ProfessionUI;
-using Zjcs.Official.ProfessionUI;
 
 namespace Zjcs.Presentation.World
 {
@@ -13,7 +10,7 @@ namespace Zjcs.Presentation.World
     public sealed class OfficialNativeMapNpcModel : MonoBehaviour
     {
         GameObject modelRoot;
-        AppearanceAssetManager materials;
+        NativeMapModelLease lease;
         NativeSpineAppearanceBindings appearance;
         Animator animator;
         SkeletonMecanim skeleton;
@@ -27,17 +24,13 @@ namespace Zjcs.Presentation.World
             var source = assets && assets.Prefab ? assets.Prefab.transform.Find("Model") : null;
             if (!source || !assets.Appearance)
                 throw new InvalidOperationException("The original map NPC model binding is missing: " + resource);
-            var config = Resources.Load<AppearanceAssetManagerConfig>("Partners/appearance-asset-manager-config");
-            if (!config) throw new InvalidOperationException("The shared original appearance manager configuration is missing.");
-            materials = new AppearanceAssetManager(config, OfflineProfessionApplicationEvents.SubscribeLowMemory);
-            appearance = new NativeSpineAppearanceBindings(assets.Appearance, materials);
             // Configure before Awake/OnEnable, retaining every authored model
             // child, transform, controller and dependency.
             modelRoot = new GameObject("Native NPC model scope");
             modelRoot.transform.SetParent(transform, false); modelRoot.SetActive(false);
-            var instance = Instantiate(source.gameObject, modelRoot.transform, false);
-            instance.name = source.name;
-            foreach (var lite in instance.GetComponentsInChildren<AppearanceRendererLite>(true)) lite.Configure(appearance);
+            var instance = NativeMapModelLease.InstantiateActive(assets, modelRoot.transform, "Model");
+            lease = instance.GetComponent<NativeMapModelLease>();
+            appearance = lease.Appearance;
             animator = instance.GetComponentInChildren<Animator>(true);
             skeleton = instance.GetComponentInChildren<SkeletonMecanim>(true);
             bridge = instance.GetComponentInChildren<NativeSpineAppearanceAdapter>(true);
@@ -52,17 +45,10 @@ namespace Zjcs.Presentation.World
             animator.Play(name, 0, 0); animator.Update(0); bridge.UpdateAnimationAndMesh();
         }
 
-        void Update() => materials?.Update();
         void OnDestroy()
         {
             if (modelRoot) { modelRoot.SetActive(false); Destroy(modelRoot); }
-            ReleaseAfterModel(modelRoot).Forget();
-        }
-        async UniTask ReleaseAfterModel(GameObject owner)
-        {
-            while (owner) await UniTask.NextFrame();
-            appearance?.Dispose(); appearance = null;
-            materials?.Dispose(); materials = null;
+            if (lease) lease.ReleaseAfterDestroy();
         }
     }
 }

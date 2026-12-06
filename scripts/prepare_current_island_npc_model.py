@@ -70,6 +70,8 @@ def prepare(write=False):
         read(path + '.meta')
     read('scripts/prepare_current_island_npc_model.py')
     read('unity/Assets/Game/Runtime/Presentation/World/OfficialNativeMapNpcModel.cs')
+    read('unity/Assets/Game/Runtime/Presentation/World/NativeMapModelLease.cs')
+    read('unity/Assets/Game/Runtime/Presentation/World/NativeMapModelLease.cs.meta')
     plan = dict(format=1, manifest=source.version, apk_sha256=source.apk_sha256, inputs=inputs,
         outputs={path: sha(raw) for path, raw in generated.items() if path not in originals},
         partial_consumers=consumers,

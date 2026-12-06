@@ -20,6 +20,8 @@
 
 地图怪物复用[当前原始模型加载器](../../assets/reference/official-map/current-map-monster-loader-source-manifest.json)，保持动画器、阴影、外观材质和骨骼跟随器的绑定顺序。卸载先通知消费者，再移除阴影精灵、清除跟随器，并依次归还模型与阴影；共用淡入淡出直接控制借出模型的实际骨骼颜色。怪物身份由原始关卡视图确定，所属场景提供原生预制体、槽位和对象池借还服务；各地图仍须把完整显示层级与这些场景服务接入正式入口。
 
+原生怪物与 NPC 模型共用外观资源持有者，在组件启用前配置原始按需纹理加载，保留预制体变换及动画控制器，销毁后释放纹理和材质请求。[当前野猪模型](../../assets/reference/official-map/current-world-monster-3206-source-manifest.json)按 `MonsterInfo.TempEntityId` 选取原始资源；其材质沿用原生 URP 2D 管线与地图灯光，完整实体及对象池仍须接入所属场景。
+
 当前原生根对象复用[地图根视图](../../assets/reference/official-map/current-map-root-views-source-manifest.json)，保留输入挂钩、角色登记、解锁通知与暂停揭云顺序。启动前经[根对象平台绑定](../../assets/reference/official-map/current-native-map-root-presentation-source-manifest.json)向同一个原始根组件恢复所属地图已有的可见性快照，不另设探索初始规则；云层材质与临时渲染资源归当前地图实例。角色扩展的[原始提示条件](../../assets/reference/official-map/current-map-player-tip-nodes-source-manifest.json)保留装备、技能与血量判断，正式激活提示图前须绑定实际玩家、配置和事件服务。
 
 原生世界角色复用[当前完整视图类](../../assets/reference/official-map/current-map-character-views-source-manifest.json)，保留本机登记、外观初始化、队伍与死亡状态、遮挡淡入、模型层次及方向提示的顺序。[角色状态绑定](../../assets/reference/official-map/current-native-map-character-presentation-source-manifest.json)读取同一个原始角色、网格、容器和队伍查询，结束时解除本次订阅；不可交互区域的解锁仍由所属地图提供实际操作服务。所属角色的完整预制体、图标、方向提示及正式入口须继续接入，不以接口替代原生界面或玩法。
