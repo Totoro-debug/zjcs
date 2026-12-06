@@ -56,7 +56,7 @@
 
 镜头角色绑定借用同一地图的原始玩家、实体及实际显示对象；显示对象就绪后才通知原生初始化器，移除或替换时沿原生命周期重绑。玩家模式读取原始属性与变更事件，队伍身份查询原始动作代理。[当前角色绑定凭据](../../assets/reference/official-map/shared-world-camera-subjects-source-manifest.json)只核对本次借用的接口与方法，不改变共用世界运行库其他内容的历史来源。
 
-剧情镜头复用[原始环境参数与引用规则](../../assets/reference/official-map/story-camera-environment-source-manifest.json)，保留强制操作、节点引用与重置的区别；输入阻断按请求所有权解除。地图与战斗共用本地 Wwise 引擎，场景持有自己的监听器。战斗或演出接管地图输出时暂停世界控制器、拖拽与 Cinemachine 输出，交还后恢复原启用状态。
+剧情镜头复用[原始环境参数与引用规则](../../assets/reference/official-map/story-camera-environment-source-manifest.json)，保留强制操作、节点引用与重置的区别；输入阻断按请求所有权解除。地图与战斗共用本地 Wwise 引擎，场景持有自己的监听器。战斗或演出接管地图输出时暂停世界控制器、拖拽与 Cinemachine 输出，交还后恢复原启用状态。复用同一台输出相机时保留其画面输出，只有独立战斗相机才能替代并关闭地图相机。
 
 既有小地图标记与资源点预制体按[当前原生层级来源](../../assets/reference/official-map/current-minimap-marker-resource-graphs-source-manifest.json)维护完整对象、实际引用和托管字段布局；内容相同则保留原载荷。入口标记的官方状态条目按当前配置接入既有节点，保持注册表类型与字段格式。[根节点与管理器](../../assets/reference/official-map/current-minimap-root-manager-graphs-source-manifest.json)保留既有界面适配，按当前官方层级移除已删除的组件并同步粒子参数；[区域与依赖预制体](../../assets/reference/official-map/current-minimap-region-dependency-graphs-source-manifest.json)分别核对完整层级。[资源点配置](../../assets/reference/official-map/current-minimap-resource-configuration-source-manifest.json)沿已有管理器选择更新当前表数据，保持字段格式、图标选择和加载标识。依赖素材和运行代码分别维护来源。
 

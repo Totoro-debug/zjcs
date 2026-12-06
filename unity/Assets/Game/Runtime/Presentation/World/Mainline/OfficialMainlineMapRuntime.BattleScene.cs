@@ -15,7 +15,10 @@ namespace Zjcs.Presentation.World
         {
             if (battleHiddenWorldObjects.Count > 0) return;
             nativeWorldCameraEvents?.EnterBattle();
-            nativeWorldCamera?.SetBattlePresentation(true, battleController != null && battleController.OwnsPresentationCamera);
+            // This host gives the common battle the current output camera. Only
+            // a distinct battle output can replace and disable the island output.
+            nativeWorldCamera?.SetBattlePresentation(true, battleController != null && battleController.OwnsPresentationCamera
+                && worldCamera != nativeWorldCamera.Rig.Camera);
             foreach (Transform child in mapRoot)
             {
                 if (child == battleRoot) continue;
