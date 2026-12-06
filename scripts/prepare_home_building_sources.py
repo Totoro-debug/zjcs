@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 
 from official_apk import Apk, ROOT
+from official_source import OfficialSource
 from official_tables import Constructors
 from prepare_map16_story_source import decode_localization
 
@@ -38,11 +39,17 @@ def encode(value):
 
 
 def recover():
+    source = OfficialSource()
     apk = Apk.current()
     try:
-        code = ROOT / '.tools/source-packages/current' / apk.version / 'official-code'
+        if apk.version != source.version or source.version != '911_156995':
+            raise ValueError('Building reference inputs must use the selected 911_156995 source')
+        code = source.prepared_path / 'official-code'
         code_manifest = code.parent / 'code-manifest.json'
-        if json.loads(code_manifest.read_bytes())['manifest'] != apk.version:
+        code_receipt = json.loads(code_manifest.read_bytes())
+        if (code_receipt['manifest'] != apk.version
+                or code_receipt['apk_sha256'] != source.apk_sha256
+                or sha((code / 'global-metadata.dat').read_bytes()) != code_receipt['metadata_sha256']):
             raise ValueError('Selected building code and resource sources differ')
         constructors = Constructors(code)
         tables, inputs = {}, []
@@ -83,6 +90,7 @@ def recover():
         keys = set()
         for row in furniture:
             keys.update(f"item_{row['ClassId']}_{suffix}" for suffix in ('name', 'desc'))
+            keys.add('item_unrepair_desc_' + enum_names[row['FurnitureType']])
             for field in ('UnlockCondition', 'RepairNoticeCondition', 'AutoRepairCondition'):
                 visit(row[field])
         texts, language_inputs = decode_localization(apk, keys,
@@ -90,7 +98,9 @@ def recover():
         data = dict(buildings=[dict(enum=enum_names[row['FurnitureType']],
             name=texts[f"item_{row['ClassId']}_name"],
             description=texts.get(f"item_{row['ClassId']}_desc"),
-            description_key=f"item_{row['ClassId']}_desc", furniture=row,
+            description_key=f"item_{row['ClassId']}_desc",
+            repair_description=texts.get('item_unrepair_desc_' + enum_names[row['FurnitureType']]),
+            repair_description_key='item_unrepair_desc_' + enum_names[row['FurnitureType']], furniture=row,
             hang_ups=[item for item in tables['hang_up'] if item['BindFurniture'] == row['FurnitureType']])
             for row in sorted(furniture, key=lambda row: row['FurnitureType'])],
             enum_without_furniture=[dict(type=key, enum=value) for key, value in sorted(enum_names.items())
@@ -99,10 +109,11 @@ def recover():
         sources = {}
         paths = [enum, code_manifest, Path(__file__), ROOT / 'official-source.json',
             ROOT / 'scripts/official_apk.py', ROOT / 'scripts/official_tables.py',
-            ROOT / 'scripts/prepare_map16_story_source.py']
+            ROOT / 'scripts/official_source.py', ROOT / 'scripts/prepare_map16_story_source.py',
+            code / 'global-metadata.dat']
         paths.extend(code / 'client-source' / (name + '.cs') for name in CONTROLLERS)
-        for name, source in constructors.sources.items():
-            if not source:
+        for name, constructor_source in constructors.sources.items():
+            if not constructor_source:
                 continue
             path = code / 'common-source/Common' / (name + '.cs')
             if not path.is_file():
@@ -110,8 +121,9 @@ def recover():
             paths.append(path)
         for path in paths:
             sources[path.relative_to(ROOT).as_posix()] = sha(path.read_bytes())
+        sources.update(source.verify_code_files(path for path in paths if path.suffix == '.cs'))
         payload = encode(data)
-        proof = dict(manifest=apk.version, sources=sources, tables=inputs,
+        proof = dict(manifest=apk.version, apk_sha256=source.apk_sha256, sources=sources, tables=inputs,
             language=language_inputs,
             output=dict(path=(DEST / 'original-functions.json').relative_to(ROOT).as_posix(),
                 bytes=len(payload), sha256=sha(payload)),
