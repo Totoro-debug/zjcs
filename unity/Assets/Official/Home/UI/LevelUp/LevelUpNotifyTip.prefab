@@ -15,7 +15,6 @@ GameObject:
   - component: {fileID: 114431740505123533}
   - component: {fileID: 95356319167443197}
   - component: {fileID: 114976365255789935}
-  - component: {fileID: 114699617135816954}
   m_Layer: 5
   m_Name: LevelUpNotifyTip
   m_TagString: Untagged
@@ -1856,22 +1855,6 @@ MonoBehaviour:
   - PropType: 53
     PropImage: {fileID: 114517377532936435}
     PropItem: {fileID: 114743905223825669}
---- !u!114 &114699617135816954
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1709254077376921}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fb27b7f468f97a461e99ee6fa0af5ba, type: 3}
-  m_Name: ''
-  m_EditorClassIdentifier: null
-  Masks:
-  - {fileID: 114085275382694935}
-  IsOverrideMask: 1
-  OccluderCount: 0
 --- !u!224 &224264357844037074
 RectTransform:
   serializedVersion: 2
