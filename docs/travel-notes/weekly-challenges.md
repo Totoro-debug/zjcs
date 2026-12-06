@@ -8,6 +8,8 @@
 
 维护虚空裂隙与混沌侵袭；魔王属于混沌战斗阶段。
 
+既有周常关卡战斗数据按[当前来源](../../assets/reference/weekly-challenges/current-battle-stages-source-manifest.json)维护，保留原有关卡选择和格式。
+
 魔王挑战奖励的已有配置按[当前奖励来源](../../assets/reference/battle-rules/current-demon-challenge-award-source-manifest.json)维护，核对当前官方资格次数与固定单物品奖励规则，保留原字段、数据格式和资源身份；加载版本门禁与配置同步，结算及存档规则沿下述单机约定。
 
 ## 自定义实现

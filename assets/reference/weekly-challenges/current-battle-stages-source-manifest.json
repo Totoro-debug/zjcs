@@ -1,0 +1,275 @@
+{
+  "counts": {
+    "demonBattlefieldStages": 589,
+    "monsterArrays": 21,
+    "monsterRosters": 201,
+    "scenes": 3,
+    "selectedStages": 201,
+    "voidFissureStages": 225
+  },
+  "format": 1,
+  "formatter_sources": {
+    ".tools/source-packages/current/client-decompilation-manifest.json": "25374db6d98784bc77d303e5ea4f8c0d783ad9979d61928ba167fafdf5e34e85",
+    ".tools/source-packages/current/code-manifest.json": "3fc8958a6f5b4bc523d7205af510ae36f9f904c849033fe5757849ee830b9284",
+    ".tools/source-packages/current/official-code/common-source/Common/FightComponent.cs": "a11a02f4b62422bc42760bd9ab4e751b6b2f1795ae819729eb2a349332c731dc",
+    ".tools/source-packages/current/official-code/common-source/Common/FightGridGroundComponent.cs": "176cb02a705693062e6906da23a6a0962bf848b9a59eae9202c1ff47cf7d2285",
+    ".tools/source-packages/current/official-code/common-source/Common/FightRoleGuardSpawnerComponent.cs": "c4d5494f840b14c6281c5166345cc85b8862a4585b8cfda3b37b7fd755f82db2",
+    ".tools/source-packages/current/official-code/common-source/Common/FightRoleMonsterNormalComponent.cs": "6c8c4886b94e933d45af6a52b62e0524916e79c68872301781f37d8d64de7eb6",
+    ".tools/source-packages/current/official-code/common-source/Common/FightRolePlayerSpawnerComponent.cs": "c18158640c0c052f052bf6d31dfba4b5289a966a06e8e79061af62206be202aa",
+    ".tools/source-packages/current/official-code/common-source/Common/GridGroundComponent.cs": "a8e44045530a11a6ede8b42e8eb70657faa5fb608ddef66cb685506601580af8",
+    ".tools/source-packages/current/official-code/common-source/Common/PropType.cs": "265a81dbeab87b90e3a1c1423884610ed43ea9b535e488e20de0e0c41f9831b0",
+    ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/DirectionFormatter.cs": "baeb424b8215f6df8d00696f458eb6622fa91b8ef4bc5d15ab5b190dddfe7982",
+    ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/FactionInfoFormatter.cs": "81e0cb512beb1ac03e00121f68e684bb010444b4b0953e6c3b754871ae1c0d94",
+    ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/FightComponentInfoFormatter.cs": "1e46e3bd11afca400e917d5c0e5dbcfb446893eba974c7e1ea2b559378dba735",
+    ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/FightRoleGuardSpawnerComponentInfoFormatter.cs": "454f638d364dc225140152c94f35a8959513bbdbf71e03f405e16661ac660251",
+    ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/FightRoleMonsterNormalComponentInfoFormatter.cs": "67143448e1a4a3f3769028699e2747d96cb55b1e3f2bc6dfb8d03a4e28f69097",
+    ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/FightRolePlayerSpawnerComponentInfoFormatter.cs": "a4c853fbf77ec6e09a8cb0c5592013a9a5e364bcc94d07eb1f7ab2033244eb08",
+    ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/GamePosInfoFormatter.cs": "d00695ddabfd64ef1de8a2ddf27ad845916a69b8238758eb4498129f9bbd1fcd",
+    ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/GridGroundComponentInfoFormatter.cs": "ec595fa82c5fffc7b669c45390ab5684ad2c4fbcc80dd99c586271ff5550eaf6",
+    ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/GroundTypeFormatter.cs": "48f32fbc167d3a9f69f0824c14d864bc77ee00abfc9e44cb1b05100077a4ae20",
+    ".tools/source-packages/current/official-code/common-source/MessagePack.Formatters.Common/Pos2dFormatter.cs": "7625a36013d02ba1732aa27c15ad8b131f41b56ffff72095b93781fe47d3fd4c",
+    ".tools/source-packages/current/official-code/common-source/MessagePack.Resolvers/GeneratedStaticGSerializableFormatterResolver.cs": "f4106eeb910ca03d659b985445b03bbe4025e18516b348d110743aca6fdf4286",
+    ".tools/source-packages/current/official-code/common-source/Properties/AssemblyInfo.cs": "38a3b839a5cfa40b8edb9557d4a3eb719f92d30235d8ff287936261127bb189d",
+    ".tools/source-packages/current/official-code/managed/decoded/Console.dll": "5ff2019c868764f8e6afa6a5ff3bd569d4e3d39365a39dc0327a738391e8b64d"
+  },
+  "generator": {
+    "path": "scripts/prepare_unity_weekly_battle_data.py",
+    "sha256": "a3c7d3a436928ffb48db029e1fa6e7e48a64db4c5be19d2079913fb5b7cfdc92"
+  },
+  "inputs": [
+    {
+      "path": ".tools/source-packages/current/official-data/tables.json",
+      "sha256": "570e9ad783c50535e2a8bcfc8843e55fef6785ba980e21a1bf6d4bc182da542e"
+    },
+    {
+      "path": "assets/reference/official-map/current-resource-preparation-source-manifest.json",
+      "sha256": "2d39087a3abdd2c6314781215da5d6164debcad90ab10a1f32572cf293381da0"
+    },
+    {
+      "asset": "stage_voidfissure.g.bytes",
+      "decoded_table": ".tools/source-packages/current/official-data/tables.json",
+      "manifest": "911_156995",
+      "path": ".tools/source-packages/current/official-data/stage_voidfissure.g.bytes",
+      "sha256": "965c60ba836e1ab372e2b724212c93e04995699be0671bd58a014a33d2b56194"
+    },
+    {
+      "asset": "stage_demon_battlefield.g.bytes",
+      "decoded_table": ".tools/source-packages/current/official-data/tables.json",
+      "manifest": "911_156995",
+      "path": ".tools/source-packages/current/official-data/stage_demon_battlefield.g.bytes",
+      "sha256": "7458f2eba649e0bc722f3f982e8b0e5e2babca6911370859e3b34bcb597c3004"
+    },
+    {
+      "asset": "stage.g.bytes",
+      "decoded_table": ".tools/source-packages/current/official-data/tables.json",
+      "manifest": "911_156995",
+      "path": ".tools/source-packages/current/official-data/stage.g.bytes",
+      "sha256": "89afeea754f7c66e526931af6cc27836b20fb59b6aa7bd420ce3b83ee8c0f5c2"
+    },
+    {
+      "asset": "stage_monster_array.g.bytes",
+      "decoded_table": ".tools/source-packages/current/official-data/tables.json",
+      "manifest": "911_156995",
+      "path": ".tools/source-packages/current/official-data/stage_monster_array.g.bytes",
+      "sha256": "d55afa7dc69899f769ec78e6050f4b3e575b6591f41cedaffc1068444aea3f96"
+    },
+    {
+      "asset": "skill.g.bytes",
+      "decoded_table": ".tools/source-packages/current/official-data/tables.json",
+      "manifest": "911_156995",
+      "path": ".tools/source-packages/current/official-data/skill.g.bytes",
+      "sha256": "f25b5c0da3cd438c9b6f7d02b9e253fc053cee85ad6e298ab13a17b99b0d6ca9"
+    },
+    {
+      "asset": "item.g.bytes",
+      "decoded_table": ".tools/source-packages/current/official-data/tables.json",
+      "manifest": "911_156995",
+      "path": ".tools/source-packages/current/official-data/item.g.bytes",
+      "sha256": "0f777902783fc584a8043fc14a2df8fe0f07bbb3fcd3887e564657c2f17e285d"
+    },
+    {
+      "asset": "monster_group.g.bytes",
+      "decoded_table": ".tools/source-packages/current/official-data/tables.json",
+      "manifest": "911_156995",
+      "path": ".tools/source-packages/current/official-data/monster_group.g.bytes",
+      "sha256": "8766de12ebb59d4717a7ab331cfe817bef3a3a2b91a9b65c0eb9fcbf300c051a"
+    },
+    {
+      "asset": "role_prop_group.g.bytes",
+      "decoded_table": ".tools/source-packages/current/official-data/tables.json",
+      "manifest": "911_156995",
+      "path": ".tools/source-packages/current/official-data/role_prop_group.g.bytes",
+      "sha256": "ffdb14069a3ae89578e5b3831421b74b5dbae407f963afbcbd113c166325b53c"
+    },
+    {
+      "bundle": {
+        "dependencies": [],
+        "encrypted": false,
+        "file": "71e7118d15c56b242497d4476e1c94c3.rawfile",
+        "file_crc": 3003187198,
+        "hash": "71e7118d15c56b242497d4476e1c94c3",
+        "name": "wwisebnk_assets_config_binary_level_prop_g_bytes.rawfile",
+        "record_offset": 19478,
+        "size": 11712354,
+        "tags": [
+          "Payd_Base"
+        ],
+        "unity_crc": 0
+      },
+      "manifest": "911_156995",
+      "origin": "official_cdn",
+      "sha256": "b14c8b0f7d39840ae8a32ef64f1058f2e4d2e9b539a8281811b89c697785c77d",
+      "size": 11712354,
+      "url": "https://zhangjcsdl.leiting.com/patch/202611252124911/Android/WwiseBnk/71e7118d15c56b242497d4476e1c94c3.rawfile"
+    },
+    {
+      "asset": "Assets/Config/EC/FightStage_part1.g.bytes",
+      "bundle": "defaultpackage_assets_config_ec.bundle",
+      "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+      "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+      "manifest": "911_156995",
+      "payload_sha256": "9043ab31f7bbaf7b9faedd6b4946f80ef496308ef21171b8ba6a87e7926a36eb"
+    },
+    {
+      "asset": "Assets/Config/EC/FightStage_part10.g.bytes",
+      "bundle": "defaultpackage_assets_config_ec.bundle",
+      "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+      "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+      "manifest": "911_156995",
+      "payload_sha256": "b4947c15ff6f2a32a06a1ab910676045c23f1785bac8fa3c04899bb08eed58b8"
+    },
+    {
+      "asset": "Assets/Config/EC/FightStage_part11.g.bytes",
+      "bundle": "defaultpackage_assets_config_ec.bundle",
+      "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+      "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+      "manifest": "911_156995",
+      "payload_sha256": "92820b55e79f8ff40f2013c24771ed05dfaf4d9af3efeab3dc822eb6d0bd9406"
+    },
+    {
+      "asset": "Assets/Config/EC/FightStage_part12.g.bytes",
+      "bundle": "defaultpackage_assets_config_ec.bundle",
+      "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+      "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+      "manifest": "911_156995",
+      "payload_sha256": "d007a9cbd5f9bb03e0fabfa63b7a585d191912303420ec3c8bf6d71307f860d0"
+    },
+    {
+      "asset": "Assets/Config/EC/FightStage_part13.g.bytes",
+      "bundle": "defaultpackage_assets_config_ec.bundle",
+      "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+      "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+      "manifest": "911_156995",
+      "payload_sha256": "28ec7a173bddfc515690365425bbadd586a584deebcd7068e035cec9472272f6"
+    },
+    {
+      "asset": "Assets/Config/EC/FightStage_part14.g.bytes",
+      "bundle": "defaultpackage_assets_config_ec.bundle",
+      "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+      "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+      "manifest": "911_156995",
+      "payload_sha256": "1beff289c00052288396136953d6814b91e6086ba903e037c5c2caea41e632c7"
+    },
+    {
+      "asset": "Assets/Config/EC/FightStage_part15.g.bytes",
+      "bundle": "defaultpackage_assets_config_ec.bundle",
+      "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+      "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+      "manifest": "911_156995",
+      "payload_sha256": "64ba05f25412b167eab756720debd5f540f5b74c1aa31247526c3d8a60929000"
+    },
+    {
+      "asset": "Assets/Config/EC/FightStage_part2.g.bytes",
+      "bundle": "defaultpackage_assets_config_ec.bundle",
+      "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+      "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+      "manifest": "911_156995",
+      "payload_sha256": "de21dc425ffb41a498623996511058e9403d6caf37f24840b46de5c22b2e719a"
+    },
+    {
+      "asset": "Assets/Config/EC/FightStage_part3.g.bytes",
+      "bundle": "defaultpackage_assets_config_ec.bundle",
+      "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+      "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+      "manifest": "911_156995",
+      "payload_sha256": "c89f6a7ad1a714ddee3e2c8bdde69f420f913b1c0fb4fb11d7aedfa702e1b8e0"
+    },
+    {
+      "asset": "Assets/Config/EC/FightStage_part4.g.bytes",
+      "bundle": "defaultpackage_assets_config_ec.bundle",
+      "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+      "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+      "manifest": "911_156995",
+      "payload_sha256": "7b0ae4001114f70df614c8740e1e2c17212cb09ce1038ec144c9f871b7afdf61"
+    },
+    {
+      "asset": "Assets/Config/EC/FightStage_part5.g.bytes",
+      "bundle": "defaultpackage_assets_config_ec.bundle",
+      "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+      "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+      "manifest": "911_156995",
+      "payload_sha256": "fd3ee1ac92e17e025f809327ae2028142776ecb7c46e4fea4d77e1708d2fd23e"
+    },
+    {
+      "asset": "Assets/Config/EC/FightStage_part6.g.bytes",
+      "bundle": "defaultpackage_assets_config_ec.bundle",
+      "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+      "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+      "manifest": "911_156995",
+      "payload_sha256": "707172cf262a44bfd0a9a364ed31dd2048c3e18b75b96bc4c31f00d1ce41a294"
+    },
+    {
+      "asset": "Assets/Config/EC/FightStage_part7.g.bytes",
+      "bundle": "defaultpackage_assets_config_ec.bundle",
+      "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+      "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+      "manifest": "911_156995",
+      "payload_sha256": "81c9252eb3a90dc3e70d776d3bc4660811840fc026e5360a045724cb8e1f4da4"
+    },
+    {
+      "asset": "Assets/Config/EC/FightStage_part8.g.bytes",
+      "bundle": "defaultpackage_assets_config_ec.bundle",
+      "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+      "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+      "manifest": "911_156995",
+      "payload_sha256": "42cab3101238014c061f54602692cb0d43e344716425e36b759bf269b2057390"
+    },
+    {
+      "asset": "Assets/Config/EC/FightStage_part9.g.bytes",
+      "bundle": "defaultpackage_assets_config_ec.bundle",
+      "bundle_hash": "73b8316b014264c1939ea3f03dc83f43",
+      "bundle_sha256": "a9d66a942e8ea6e92500c14cae4d03749f9180692efc77bee01aa31e6d45c6e7",
+      "manifest": "911_156995",
+      "payload_sha256": "7feb368aceddeefc1fefd647344a627ab00eaaa21ceb453810d945c0f5a7fc7a"
+    },
+    {
+      "path": "unity/Assets/Official/Combat/skill-rules.json",
+      "sha256": "560f556ee615125f17c7ced02f0197442d2b5c5f3dfbcf6c2d398f84e0dbfac8",
+      "usage": "Verify original active skill entities against the migrated combat catalog"
+    }
+  ],
+  "manifest": "911_156995",
+  "operation": "Reconstruct only the existing weekly stage selection from the current source; all data fields match the installed data, retaining its format, scope and metadata.",
+  "output": {
+    "path": "unity/Assets/Game/Resources/WeeklyChallenges/battle-stages.json",
+    "sha256": "c5922de6f0857ef7925caed07a2ceeafa76d3e59bc1fb424823ef18c826237e5",
+    "size": 4012971,
+    "previous_sha256": "492ab605cd6d10a81245dc9a8bb591d458450e0a45b53345489ba123e3d0006c",
+    "meta_sha256": "3a7e2a96d47ee755fba8f7ee69dcc9409c5bb0cafe4f70a45d3f37e705dc4517"
+  },
+  "propertyTypeSourceSha256": "265a81dbeab87b90e3a1c1423884610ed43ea9b535e488e20de0e0c41f9831b0",
+  "tableProofSha256": "2d39087a3abdd2c6314781215da5d6164debcad90ab10a1f32572cf293381da0",
+  "historical_receipt": {
+    "path": "assets/reference/weekly-challenges/battle-stages-source-manifest.json",
+    "sha256": "8661d0951d87e56266b2330d8b905b8b7719c308d61e9fe6236eab4aeb4d0b8b"
+  },
+  "binding_tool": {
+    "path": "scripts/bind_current_weekly_battle_data.py",
+    "sha256": "55babad2951d6b986f303e319e93c9dc3ccc81a04060bf095216a4941899bd48"
+  },
+  "loader": {
+    "path": "unity/Assets/Game/Runtime/Presentation/World/OfflineWeeklyChallengeBattleCatalog.cs",
+    "previous_sha256": "c692dfc0b89191acb9d8311e53638408c85033fcb7dbe443c9510c79036d7f06",
+    "sha256": "1145312c638a0e03dc41b74e290c1ad2d8f66f7aebdb07cec60a34e31a6b5d80"
+  }
+}

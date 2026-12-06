@@ -54,6 +54,8 @@
 
 [羁绊冒险既有关卡](npc-adventure/current-battle-stages-source-manifest.json)从固定来源重建已确认范围内的战斗、怪物、场景及奖励配置，保留既有结构和关卡选择。
 
+[周常挑战既有关卡](weekly-challenges/current-battle-stages-source-manifest.json)按固定来源重建并核对现有关卡、怪物、场景和阵型，保留原有数据格式与选择范围。
+
 [既有独立界面音效](current-standalone-ui-audio-source-manifest.json)按当前原生播放图及增益恢复解码载荷，保持已有音效选择、GUID 和导入设置；不将音频库内的子曲目序号视为跨版本稳定身份。
 
 [既有战斗 PCM 音频](battle-animation/current-existing-battle-audio-source-manifest.json)按当前事件、动作、声音对象与媒体编号关联原始 WEM；完整媒体字节一致时沿用历史未归一化 PCM 转换并同步音频配置版本。音频载荷绑定不替代玩法演出图或混音规则的独立来源。
