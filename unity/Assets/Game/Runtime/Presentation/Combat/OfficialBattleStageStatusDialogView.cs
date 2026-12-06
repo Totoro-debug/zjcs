@@ -54,7 +54,7 @@ namespace Zjcs.Presentation.Combat
                 var view = instance.AddComponent<OfficialBattleStageStatusDialogView>();
                 view.catalog = catalog;
                 view.bindings = JsonUtility.FromJson<Bindings>(source.text);
-                if (view.bindings.manifest != "884_156692" || view.bindings.popup.maskType != 3)
+                if (view.bindings.manifest != "911_156995" || view.bindings.popup.maskType != 3)
                     throw new InvalidOperationException("Unpinned original stage-status dialog bindings.");
                 view.preparing = checkpoint != null && checkpoint.PreparationPending;
                 view.presentation = new FightStageStatusPresentation(view.Resolve, view.Bind);
