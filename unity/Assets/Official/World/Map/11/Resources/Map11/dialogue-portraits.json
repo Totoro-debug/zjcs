@@ -13,7 +13,7 @@
       "uri": "UI/Dialogue/Iconarrow_1"
     }
   ],
-  "manifest": "854_156383",
+  "manifest": "911_156995",
   "mapClassId": 11,
   "portraits": [
     {
@@ -138,6 +138,43 @@
             ],
             "resource": "Map11/Dialogue/npc_portrait_8402_baozi",
             "type": "baozi"
+          },
+          {
+            "type": "doubt",
+            "resource": "Map11/Dialogue/npc_portrait_8402_doubt",
+            "rightResource": "Map11/Dialogue/npc_portrait_8402_doubt_right",
+            "position": [
+              -42.900001525878906,
+              178.5
+            ],
+            "nativeSize": [
+              204,
+              152
+            ]
+          },
+          {
+            "type": "expectation",
+            "resource": "Map11/Dialogue/npc_portrait_8402_expectation",
+            "position": [
+              -15.899999618530273,
+              164.5
+            ],
+            "nativeSize": [
+              148,
+              124
+            ]
+          },
+          {
+            "type": "happy",
+            "resource": "Map11/Dialogue/npc_portrait_8402_happy",
+            "position": [
+              -15.899999618530273,
+              164.5
+            ],
+            "nativeSize": [
+              148,
+              124
+            ]
           },
           {
             "nativeSize": [
@@ -676,6 +713,46 @@
       },
       "needFlipOnRight": true,
       "portraitPath": "UI/Portrait/Npc_Portrait_8411b"
+    },
+    {
+      "portraitPath": "UI/Portrait/Npc_Portrait_8416",
+      "needFlipOnRight": true,
+      "main": {
+        "resource": "Map11/Dialogue/npc_portrait_8416",
+        "nodeName": "Main",
+        "position": [
+          27.600000381469727,
+          3.0999999046325684
+        ],
+        "nativeSize": [
+          616,
+          737
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ]
+      },
+      "face": {
+        "nodeName": "Brow",
+        "position": [
+          43.099998474121094,
+          57.70000076293945
+        ],
+        "nativeSize": [
+          128.0,
+          128.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "commonOffset": [
+          43.099998474121094,
+          57.70000076293945
+        ],
+        "expressions": []
+      }
     },
     {
       "face": {

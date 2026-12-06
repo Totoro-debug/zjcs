@@ -384,6 +384,7 @@ namespace Zjcs.Presentation.World
     {
         public int id;
         public string type;
+        public bool endOnUnregister;
         public string sourceJson;
         public int dialogId;
         public int awardId;
@@ -462,8 +463,8 @@ namespace Zjcs.Presentation.World
     {
         public string _type;
         public int[] Ids;
-        public int ItemId, Count, StageId, MapClassId, Region, Progress;
-        public string Op, StoryKey, Status, Tag;
+        public int ItemId, ClassId, Count, StageId, MapClassId, Region, Progress, EntryIndex, TargetLayer, Level;
+        public string Op, StoryKey, Status, Tag, SubRank, ItemType;
     }
 
     [Serializable]
@@ -654,6 +655,8 @@ namespace Zjcs.Presentation.World
     {
         public string key;
         public int maxCount;
+        public int order;
+        public bool autoRunOnMeetCondition;
         public int entryNodeId;
         public string graphJson;
         public Map10RuntimeStoryNode[] nodes;

@@ -33,7 +33,8 @@ namespace Zjcs.Presentation.Combat
         public Transform ModelTransform => Transform;
         public bool IsAnimationFinished { get; private set; }
 
-        public static bool HasBinding(int id) => id == 8402 || id == 8440 || id == 8441 || id == 8442;
+        public static bool HasBinding(int id) =>
+            id == 8402 || id == 8406 || id == 8408 || id == 8409 || id == 8411 || id == 8440 || id == 8441 || id == 8442;
 
         public OfficialNativeNpcModelView(int id, Transform parent, string name, int layer = 0, int order = 0)
         {
@@ -86,15 +87,29 @@ namespace Zjcs.Presentation.Combat
                 string model = classId == 8440 ? "npc_big_model" : "npc_middle_model";
                 string materialKey = SourceMaterialKey(classId, page);
                 Material original = originals.Load<Material>(materialKey);
-                Texture2D texture = textures.Load<Texture2D>("Assets/AppearanceAssets/Npc/" + model + "/Atlas/High/" + page + ".png");
+                Texture2D texture = IsMap11Follower(classId) && page != "map"
+                    ? Resources.Load<Texture2D>("Map11/FollowerTextures/" + page)
+                    : textures.Load<Texture2D>("Assets/AppearanceAssets/Npc/" + model + "/Atlas/High/" + page + ".png");
+                if (texture == null)
+                    throw new InvalidDataException("Original NPC follower texture is missing: " + classId + "/" + page);
                 var material = new Material(original) { name = "Official NPC " + classId + " " + page };
                 material.mainTexture = texture;
                 materials.Add(key, material);
             }
         }
 
+        private static bool IsMap11Follower(int id) => id == 8406 || id == 8408 || id == 8409 || id == 8411;
+
         private static string SourceMaterialKey(int id, string page)
         {
+            if (IsMap11Follower(id))
+            {
+                if (page == "map") return "CAB-b9b1514d5b015c219a6e35eb0745556e:Material:-2812753711028434485";
+                bool map11Weapon = id == 8408 && page == "pWeapon_100_8408";
+                if (page != "npc_" + id && !map11Weapon)
+                    throw new InvalidDataException("Original NPC skin references an unexpected atlas page: " + page);
+                return "CAB-b9b1514d5b015c219a6e35eb0745556e:Material:1601366034732659983";
+            }
             bool weapon = id == 8440 && page == "pWeapon_100_8440";
             bool map = id == 8402 && page == "map";
             if (page != "npc_" + id && !weapon && !map)

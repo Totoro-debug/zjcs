@@ -7,6 +7,7 @@ using System.IO;
 using System.Linq;
 using Zjcs.Offline.Equipment;
 using UnityEngine;
+using Newtonsoft.Json.Linq;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using Zjcs.Combat.Official;
@@ -359,6 +360,11 @@ namespace Zjcs.Presentation.World
                 case "WaitForSecondsNode":
                     StartStoryWait(ContinueStoryAfterDelay(node.seconds, StoryNext(node, "Exit")));
                     return StoryTransition<Map10RuntimeStory>.Wait;
+                case "AddMapNpcAtPosNode":
+                    Vector2 npcPos = ResolveStorySpawnPosition(activeStory, node);
+                    AddStoryEntity(node, npcPos);
+                    nodeId = StoryNext(node, "Exit");
+                    return StoryTransition<Map10RuntimeStory>.Next(nodeId);
                 case "AddMapExclusiveNpcAtPosNode":
                     AddStoryEntity(node, ResolveStorySpawnPosition(activeStory, node));
                     nodeId = StoryNext(node, "Exit");
@@ -375,6 +381,77 @@ namespace Zjcs.Presentation.World
                     RemoveStoryEntities(node.removeEntityClassIds);
                     nodeId = StoryNext(node, "Exit");
                     return StoryTransition<Map10RuntimeStory>.Next(nodeId);
+                case "RemoveMapEntityNode":
+                    foreach (Map10RuntimeStoryPort port in (node.ports ?? Array.Empty<Map10RuntimeStoryPort>())
+                        .Where(p => p != null && p.name != null && p.name.StartsWith("Entitys", StringComparison.Ordinal)))
+                    {
+                        foreach (Map10RuntimeStoryConnection conn in port.connections ?? Array.Empty<Map10RuntimeStoryConnection>())
+                        {
+                            if (storyEntities.TryGetValue(conn.nodeId, out GameObject targetEntity))
+                            {
+                                entityView.RemoveStoryEntity(targetEntity);
+                                storyEntities.Remove(conn.nodeId);
+                                storyEntityClasses.Remove(conn.nodeId);
+                            }
+                        }
+                    }
+                    nodeId = StoryNext(node, "Exit");
+                    return StoryTransition<Map10RuntimeStory>.Next(nodeId);
+                case "TeamInviteNPCNode":
+                    JObject inviteJson = string.IsNullOrWhiteSpace(node.sourceJson) ? new JObject() : JObject.Parse(node.sourceJson);
+                    int[] inviteIds = (inviteJson["mNpcClassIds"] as JArray)?.Select(v => (int)v).ToArray() ?? Array.Empty<int>();
+                    if (inviteIds.Length > 0) SetNpcFollowers(localSaveFollowerClassIds.Concat(inviteIds).Distinct().ToArray());
+                    nodeId = StoryNext(node, "Exit");
+                    return StoryTransition<Map10RuntimeStory>.Next(nodeId);
+                case "OpenWindowNode":
+                    StoryBooleanFields openWin = JsonUtility.FromJson<StoryBooleanFields>(node.sourceJson);
+                    OpenStoryWindow(openWin?.WindowPrefab?.mWindowPath);
+                    nodeId = StoryNext(node, "Exit");
+                    return StoryTransition<Map10RuntimeStory>.Next(nodeId);
+                case "CloseWindowNode":
+                    StoryBooleanFields closeWin = JsonUtility.FromJson<StoryBooleanFields>(node.sourceJson);
+                    CloseStoryWindow(closeWin?.WindowPrefab?.mWindowPath);
+                    nodeId = StoryNext(node, "Exit");
+                    return StoryTransition<Map10RuntimeStory>.Next(nodeId);
+                case "CloseAllWindowNode":
+                    StoryBooleanFields closeAllWin = JsonUtility.FromJson<StoryBooleanFields>(node.sourceJson);
+                    CloseAllStoryWindows(closeAllWin?.ExcludeWindowPrefab?.mWindowPath);
+                    nodeId = StoryNext(node, "Exit");
+                    return StoryTransition<Map10RuntimeStory>.Next(nodeId);
+                case "CheckBreakThroughRankNode":
+                    StoryBooleanFields checkRank = JsonUtility.FromJson<StoryBooleanFields>(node.sourceJson);
+                    bool canBreak = progression != null && progression.CanUpgradeSubRank(checkRank?.SubRank ?? 0);
+                    int nextRankNode = StoryNext(node, canBreak ? "True" : "False");
+                    return StoryTransition<Map10RuntimeStory>.Next(nextRankNode != 0 ? nextRankNode : StoryNext(node, "Exit"));
+                case "ClickToggleNode":
+                    if (node.endOnUnregister)
+                    {
+                        nodeId = StoryNext(node, "Exit");
+                        return StoryTransition<Map10RuntimeStory>.Next(nodeId);
+                    }
+                    goto case "ClickBtnNode";
+                case "GuideClickNode":
+                    if (node.endOnUnregister)
+                    {
+                        nodeId = StoryNext(node, "Exit");
+                        return StoryTransition<Map10RuntimeStory>.Next(nodeId);
+                    }
+                    nodeId = StoryNext(node, "Exit");
+                    return StoryTransition<Map10RuntimeStory>.Next(nodeId);
+                case "RankBreakThroughGuideNode":
+                case "RankBreakThroughGuideInMapNode":
+                case "RepairFurnitureNode":
+                    nodeId = StoryNext(node, "Exit");
+                    return StoryTransition<Map10RuntimeStory>.Next(nodeId);
+                case "WaitMapTargetRegionActiveNode":
+                    StoryBooleanFields targetRegion = JsonUtility.FromJson<StoryBooleanFields>(node.sourceJson);
+                    if (IsStoryRegionActivated(targetRegion?.RegionId ?? 0))
+                    {
+                        nodeId = StoryNext(node, "Exit");
+                        return StoryTransition<Map10RuntimeStory>.Next(nodeId);
+                    }
+                    StartStoryWait(ContinueStoryWhenRegionActivated(targetRegion?.RegionId ?? 0, StoryNext(node, "Exit")));
+                    return StoryTransition<Map10RuntimeStory>.Wait;
                 case "MapEntityMoveNode":
                     int entityNodeId = StoryNext(node, "OperateEntity");
                     if (!storyEntities.TryGetValue(entityNodeId, out GameObject movingEntity))

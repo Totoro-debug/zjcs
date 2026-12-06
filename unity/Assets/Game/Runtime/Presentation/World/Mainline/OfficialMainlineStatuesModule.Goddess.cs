@@ -156,6 +156,7 @@ namespace Zjcs.Presentation.World
                 if (host.regions.regionFog != null) host.mapGridVisibility?.UnlockRegion(entity.Region);
                 host.UnlockNativeGroundRegion(worldPosition);
                 host.SaveLocalProgress();
+                host.EvaluateAutoStartStories();
             }
 
             private void TransferToGoddess(Map10RuntimeEntity entity)

@@ -4,6 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using UnityEngine;
+using Newtonsoft.Json.Linq;
 using Zjcs.Offline.World;
 using Zjcs.Official.World.NativeLabelUI;
 
@@ -32,7 +33,13 @@ namespace Zjcs.Presentation.World
         }
         [Serializable] private sealed class StoryItemRequirement { public int ItemId; public long ItemCount; }
         [Serializable] private sealed class StoryDialogFields { public int DialogId, Order; }
-        [Serializable] private sealed class StoryBooleanFields { public int Input, MapClassId, RegionId, State, LoEntityId, SceneType, Target; public string Tag; }
+        [Serializable] private sealed class StoryWindowPrefabFields { public string mWindowPath, mPrefabGUID; }
+        [Serializable] private sealed class StoryBooleanFields
+        {
+            public int Input, MapClassId, RegionId, State, LoEntityId, SceneType, Target, SubRank, Furniture, Type, IsOn;
+            public string Tag, StoryUIKey, StoryNodeKey;
+            public StoryWindowPrefabFields WindowPrefab, ExcludeWindowPrefab;
+        }
         [Serializable] private sealed class StoryTransferFields
         {
             public string LoEntityTag;
@@ -142,11 +149,45 @@ namespace Zjcs.Presentation.World
             if (input == null || depth > 64) throw new InvalidDataException("Invalid official story condition graph.");
             switch (input.type)
             {
+                case "QueryPlayerConditionNode":
                 case "PlayerConditionNode":
-                    if ((mapClassId != 13 && mapClassId != 16) || playerConditionEvaluator == null)
+                    if ((mapClassId != 11 && mapClassId != 13 && mapClassId != 16) || playerConditionEvaluator == null)
                         throw new InvalidDataException("Official player conditions are not loaded for Map" + mapClassId + ".");
-                    return playerConditionEvaluator.Evaluate(input.playerConditionType,
-                        input.playerConditionParam, input.playerConditionIds, input.playerConditionNot);
+                    if (!string.IsNullOrEmpty(input.playerConditionType))
+                    {
+                        return playerConditionEvaluator.Evaluate(input.playerConditionType,
+                            input.playerConditionParam, input.playerConditionIds, input.playerConditionNot);
+                    }
+                    JObject nodeJson = string.IsNullOrWhiteSpace(input.sourceJson)
+                        ? new JObject()
+                        : JObject.Parse(input.sourceJson);
+                    string condType = (string)nodeJson["Type"];
+                    int notFlag = (int?)nodeJson["Not"] ?? 0;
+                    string paramRaw = (string)nodeJson["Param"];
+                    JObject paramObj = string.IsNullOrWhiteSpace(paramRaw) ? new JObject() : JObject.Parse(paramRaw);
+                    int[] compositeIds = paramObj["ids"] is JArray idArray
+                        ? idArray.Select(token => (int)token).ToArray()
+                        : null;
+                    var parsedParams = new Map13RuntimePlayerConditionData
+                    {
+                        ItemId = (int?)paramObj["ItemId"] ?? 0,
+                        ClassId = (int?)paramObj["ClassId"] ?? 0,
+                        Count = (int?)paramObj["Count"] ?? 0,
+                        StageId = (int?)paramObj["StageId"] ?? 0,
+                        MapClassId = (int?)paramObj["MapClassId"] ?? 0,
+                        Region = (int?)paramObj["Region"] ?? 0,
+                        Progress = (int?)paramObj["Progress"] ?? 0,
+                        EntryIndex = (int?)paramObj["EntryIndex"] ?? 0,
+                        TargetLayer = (int?)paramObj["TargetLayer"] ?? 0,
+                        Level = (int?)paramObj["Level"] ?? 0,
+                        Op = (string)paramObj["Op"],
+                        StoryKey = (string)paramObj["StoryKey"],
+                        Status = (string)paramObj["Status"],
+                        Tag = (string)paramObj["Tag"],
+                        SubRank = (string)paramObj["SubRank"],
+                        ItemType = (string)paramObj["ItemType"]
+                    };
+                    return playerConditionEvaluator.Evaluate(condType, parsedParams, compositeIds, notFlag);
                 case "AndNode":
                     Map10RuntimeStoryConnection[] connections = input.ports?.FirstOrDefault(value => value.name == "Input")?.connections;
                     return OfficialStoryAll(connections?.Select(value => EvaluateStoryBoolean(story,
@@ -208,8 +249,37 @@ namespace Zjcs.Presentation.World
                     return battleController == null && IsPlayerInStoryMap(playerMap.MapClassId, playerMap.RegionId);
                 case "PlayerOnSceneConditionNode":
                     StoryBooleanFields playerScene = JsonUtility.FromJson<StoryBooleanFields>(input.sourceJson);
-                    return (mapClassId == 13 || mapClassId == 14) && session != null && battleController == null
+                    return (mapClassId == 11 || mapClassId == 13 || mapClassId == 14) && session != null && battleController == null
                         && playerScene.SceneType == 3;
+                case "ActiveGoddessConditionNode":
+                    StoryBooleanFields activeGoddess = JsonUtility.FromJson<StoryBooleanFields>(input.sourceJson);
+                    int targetGoddessMap = activeGoddess != null && activeGoddess.MapClassId > 0
+                        ? activeGoddess.MapClassId : mapClassId;
+                    return progressionSave?.Save?.World?.ActivatedWitches?.Any(value =>
+                        value != null && value.MapClassId == targetGoddessMap) ?? false;
+                case "CanBreakThroughRankConditionNode":
+                    StoryBooleanFields rankBreak = JsonUtility.FromJson<StoryBooleanFields>(input.sourceJson);
+                    return progression != null && progression.CanUpgradeSubRank(rankBreak?.SubRank ?? 0);
+                case "CanRepaireFurnitureConditionNode":
+                case "PublicBottomBarActiveConditionNode":
+                    return false;
+                case "FunctionLimitConditionNode":
+                    return session != null && progressionSave != null;
+                case "TabItemActiveConditionNode":
+                case "IsUITabItemStateNode":
+                    StoryBooleanFields tabFields = JsonUtility.FromJson<StoryBooleanFields>(input.sourceJson);
+                    string tabKey = !string.IsNullOrEmpty(tabFields?.StoryUIKey) ? tabFields.StoryUIKey : tabFields?.StoryNodeKey;
+                    GameObject tabObj = string.IsNullOrEmpty(tabKey) || hud?.ui == null ? null : hud.ui.Find("MainWindow", tabKey);
+                    bool tabActive = tabObj != null && tabObj.activeInHierarchy;
+                    return tabActive == ((tabFields?.IsOn ?? 1) != 0);
+                case "WaitWindowOpenConditionNode":
+                    StoryBooleanFields windowFields = JsonUtility.FromJson<StoryBooleanFields>(input.sourceJson);
+                    string winPath = windowFields?.WindowPrefab?.mWindowPath;
+                    return !string.IsNullOrEmpty(winPath) && IsStoryWindowOpen(winPath);
+                case "MapRegionLeaveConditionNode":
+                    StoryBooleanFields leaveFields = JsonUtility.FromJson<StoryBooleanFields>(input.sourceJson);
+                    return storyAutoTriggerLastRegion == leaveFields.RegionId
+                        && QueryStoryMapRegion(navigation.currentGrid) != leaveFields.RegionId;
                 case "AllNoTipWinClosedConditionNode":
                     // The offline HUD has no server tip-window queue; once the
                     // current story callback is running this condition is met.

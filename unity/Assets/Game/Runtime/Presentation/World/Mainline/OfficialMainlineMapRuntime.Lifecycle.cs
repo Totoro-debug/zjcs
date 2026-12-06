@@ -177,6 +177,16 @@ namespace Zjcs.Presentation.World
                 return true;
             }
 
+            public override void RefreshFollowers() => Host.RefreshMap13FollowerObjects();
+            public override void UpdateFollowers() => Host.UpdateMap13FollowerObjects();
+
+            protected override MapEntryPhase EntryPhase => MapEntryPhase.ViewReady;
+
+            protected override void OnEntryReady()
+            {
+                Host.storyAutoTriggerLastRegion = Host.QueryStoryMapRegion(Host.navigation.currentGrid);
+                Host.EvaluateAutoStartStories();
+            }
             public override void RestoreEntityOverrides()
             {
                 Host.ApplyCompletedRoadblockOverlays();

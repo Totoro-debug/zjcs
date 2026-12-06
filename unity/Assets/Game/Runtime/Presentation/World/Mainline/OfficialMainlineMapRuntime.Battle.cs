@@ -649,6 +649,7 @@ namespace Zjcs.Presentation.World
             if (entityRoot != null) entityRoot.gameObject.SetActive(true);
             navigation.SetAvatarPosition(navigation.currentGrid);
             navigation.pendingInteraction = null;
+            EvaluateAutoStartStories();
             return callback;
         }
 

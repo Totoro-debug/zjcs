@@ -40,7 +40,7 @@ namespace Zjcs.Presentation.World
             TextAsset dataAsset = Resources.Load<TextAsset>("Map" + mapClassId + "/dialogue-portraits");
             Map10RuntimeDialogPortraitData data = dataAsset == null ? null
                 : JsonUtility.FromJson<Map10RuntimeDialogPortraitData>(dataAsset.text);
-            if (data == null || data.manifest != (mapClassId == 12 ? "871_156598" : "854_156383") || data.mapClassId != mapClassId
+            if (data == null || data.manifest != (mapClassId == 12 ? "871_156598" : mapClassId == 11 ? "911_156995" : "854_156383") || data.mapClassId != mapClassId
                 || data.portraits == null || data.speakerStyle == null
                 || data.speakerStyle.left == null || data.speakerStyle.right == null || data.icons == null)
                 throw new InvalidDataException("Official Map10 dialogue portrait data is missing or malformed.");
@@ -73,7 +73,7 @@ namespace Zjcs.Presentation.World
                     throw new InvalidDataException("Official Map10 dialogue icon binding is malformed.");
                 RequireSprite(icon.resource);
             }
-            if ((mapClassId == 10 && portraits.Count != 3) || (mapClassId == 11 && portraits.Count != 11)
+            if ((mapClassId == 10 && portraits.Count != 3) || (mapClassId == 11 && portraits.Count != 12)
                 || !portraits.ContainsKey("UI/Portrait/Npc_Portrait_8402")
                 || (mapClassId == 12 ? portraits.Count != 8
                     : !portraits.ContainsKey("UI/Portrait/Npc_Portrait_8404") || !portraits.ContainsKey("UI/Portrait/Npc_Portrait_8417")))

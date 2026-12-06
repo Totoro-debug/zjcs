@@ -540,6 +540,8 @@ namespace Zjcs.Presentation.World
             string modelPath = node.entityClassId == 8402
                 ? "Map/Common/EntityDisplaysWorldNPC/WorldNPC_Common/8402_view"
                 : mapEntities.Values.FirstOrDefault(value => value.EntityClassId == node.entityClassId)?.ModelPath;
+            if (string.IsNullOrWhiteSpace(modelPath) && node.entityClassId >= 8400 && node.entityClassId < 8500)
+                modelPath = "Map/Common/EntityDisplaysWorldNPC/WorldNPC_Common/" + node.entityClassId + "_view";
             if (string.IsNullOrWhiteSpace(modelPath))
                 throw new InvalidDataException("Official Map10 story NPC model is missing: " + node.entityClassId);
             GameObject entity = entityView.SpawnStoryEntity(node.entityClassId, modelPath, grid);
@@ -593,7 +595,7 @@ namespace Zjcs.Presentation.World
 
         private void UpdateMap13FollowerObjects()
         {
-            if (mapClassId != 13 || avatar == null) return;
+            if ((mapClassId != 11 && mapClassId != 13) || avatar == null) return;
             int index = 0;
             foreach (int classId in progressionSave?.Save?.Player?.NpcFollowerClassIds ?? new System.Collections.Generic.List<int>())
             {
@@ -913,6 +915,120 @@ namespace Zjcs.Presentation.World
             storyOptionSelected = null;
             activeStoryRootKey = string.Empty;
             completed?.Invoke();
+            if (invokeCompletion) EvaluateAutoStartStories();
+        }
+
+        private int storyAutoTriggerLastRegion = -1;
+        internal string LastOpenedStoryWindowPath { get; private set; }
+        internal bool AutoStartPaused { get; set; }
+
+        private int QueryStoryMapRegion(MapGridPoint position) => QueryMap13StoryRegion(position);
+
+        private bool IsStoryRegionActivated(int regionId)
+        {
+            if (regionId < 0 || progressionSave == null) return false;
+            return regions != null && regions.IsPublicRegion(regionId);
+        }
+
+        private IEnumerator ContinueStoryWhenRegionActivated(int regionId, int nextNodeId)
+        {
+            Action<int> resume = storyResume;
+            while (storyRunning && !IsStoryRegionActivated(regionId)) yield return null;
+            if (storyRunning) resume(nextNodeId);
+        }
+
+        private bool IsStoryWindowOpen(string windowPath)
+        {
+            if (string.IsNullOrEmpty(windowPath) || hud?.ui == null) return false;
+            if (windowPath.EndsWith("OptionTalkDialog", StringComparison.Ordinal))
+                return hud.ui.Find("OptionTalkDialog", "/OptionTalkDialog")?.activeInHierarchy ?? false;
+            return string.Equals(LastOpenedStoryWindowPath, windowPath, StringComparison.Ordinal);
+        }
+
+        private void OpenStoryWindow(string windowPath)
+        {
+            LastOpenedStoryWindowPath = windowPath;
+        }
+
+        private void CloseStoryWindow(string windowPath)
+        {
+            if (string.IsNullOrEmpty(windowPath)) return;
+            if (string.Equals(LastOpenedStoryWindowPath, windowPath, StringComparison.Ordinal))
+                LastOpenedStoryWindowPath = null;
+            if (windowPath.EndsWith("OptionTalkDialog", StringComparison.Ordinal) && hud?.ui != null)
+            {
+                storyOptionsWaiting = false;
+                storyOptionSelected = null;
+                hud.ui.SetOptionChoicesVisible(false);
+                hud.ui.SetPanelActive("OptionTalkDialog", false);
+                optionDialoguePortraits?.Clear();
+            }
+        }
+
+        private void CloseAllStoryWindows(string excludeWindowPath)
+        {
+            if (!string.IsNullOrEmpty(LastOpenedStoryWindowPath)
+                && !string.Equals(LastOpenedStoryWindowPath, excludeWindowPath, StringComparison.Ordinal))
+                LastOpenedStoryWindowPath = null;
+            if (string.IsNullOrEmpty(excludeWindowPath)
+                || !excludeWindowPath.EndsWith("OptionTalkDialog", StringComparison.Ordinal))
+                CloseStoryWindow("Story/OptionTalkDialog");
+            hud?.CloseNativeWorldFunctions();
+            miniMap?.CloseNativeFullMiniMap();
+        }
+
+        private void EvaluateAutoStartStories()
+        {
+            if (AutoStartPaused || session == null || closed || storyRunning || dialogueWaiting
+                || battleController != null || mapClassId != 11)
+                return;
+            int currentRegion = QueryStoryMapRegion(navigation.currentGrid);
+            try
+            {
+                foreach (Map10RuntimeStory candidate in stories.Values
+                    .Where(story => story != null && story.autoRunOnMeetCondition)
+                    .OrderBy(story => story.order)
+                    .ThenBy(story => story.key, StringComparer.Ordinal))
+                {
+                    if (candidate.maxCount >= 0 && GetStoryPlayCount(candidate.key) >= candidate.maxCount) continue;
+                    if (!CanAutoStartStory(candidate)) continue;
+                    StartStoryGraph(candidate.key, null, null);
+                    break;
+                }
+            }
+            finally
+            {
+                if (currentRegion >= 0) storyAutoTriggerLastRegion = currentRegion;
+            }
+        }
+
+        private bool CanAutoStartStory(Map10RuntimeStory story)
+        {
+            Map10RuntimeStoryNode startNode = FindStoryNode(story, story.entryNodeId);
+            if (startNode != null)
+            {
+                int startCanStart = StoryNext(startNode, "CanStart");
+                if (startCanStart > 0 && !EvaluateStoryBoolean(story, FindStoryNode(story, startCanStart)))
+                    return false;
+            }
+            Map10RuntimeStoryNode waitNode = story.nodes?.FirstOrDefault(node =>
+                node != null && node.type == "WaitStartStoryNode");
+            if (waitNode == null) return false;
+            int waitCanStart = StoryNext(waitNode, "CanStart");
+            if (waitCanStart > 0 && !EvaluateStoryBoolean(story, FindStoryNode(story, waitCanStart)))
+                return false;
+            int currentId = StoryNext(waitNode, "Exit");
+            int guard = 0;
+            while (currentId > 0 && guard++ < 64)
+            {
+                Map10RuntimeStoryNode condNode = FindStoryNode(story, currentId);
+                if (condNode == null) return false;
+                if (condNode.type == "FinishStoryConditionNode") return true;
+                if (!EvaluateStoryBoolean(story, condNode)) return false;
+                int nextId = StoryNext(condNode, "Output");
+                currentId = nextId > 0 ? nextId : StoryNext(condNode, "Exit");
+            }
+            return true;
         }
 
         private void AbortStoryGraph()

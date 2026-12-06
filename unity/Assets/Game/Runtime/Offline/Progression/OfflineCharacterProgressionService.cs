@@ -913,6 +913,26 @@ namespace Zjcs.Offline.Progression
             }, eventId);
         }
 
+        public bool CanUpgradeSubRank(int targetSubRank = 0)
+        {
+            if (targetSubRank > 0 && Player.SubRank + 1 != targetSubRank) return false;
+            Dictionary<string, object> nextRank = catalog.Find("player_subrank", Player.SubRank + 1, "SubRank");
+            if (nextRank == null) return false;
+            int requiredLevel = OfflineCharacterExperience.BaseLevelLimit(Player.SubRank, catalog.LevelLimits);
+            if (Player.Level < requiredLevel) return false;
+            Dictionary<string, object> costs = nextRank.TryGetValue("Items", out object value)
+                && value is Dictionary<string, object> map ? map : null;
+            if (costs == null) return true;
+            foreach (KeyValuePair<string, object> cost in costs)
+            {
+                int itemId = int.Parse(cost.Key, CultureInfo.InvariantCulture);
+                long count = Convert.ToInt64(cost.Value, CultureInfo.InvariantCulture);
+                OfflineItemStack stack = Player.Inventory.FirstOrDefault(item => item.ItemId == itemId);
+                if (count > 0 && (stack == null || stack.Count < count)) return false;
+            }
+            return true;
+        }
+
         public ProgressionResult UpgradeSubRank(string eventId)
         {
             if (string.IsNullOrWhiteSpace(eventId)) return Invalid("A rank-up event ID is required.");

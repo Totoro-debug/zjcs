@@ -123,7 +123,7 @@ namespace Zjcs.Presentation.World
                 stories.Add(value.key, value);
             }
             Map10RuntimeStory[] subgraphs = storyDataValue.subgraphs ?? Array.Empty<Map10RuntimeStory>();
-            if ((mapClassId == 10 && subgraphs.Length != 0) || (mapClassId == 11 && subgraphs.Length != 4)
+            if ((mapClassId == 10 && subgraphs.Length != 0) || (mapClassId == 11 && subgraphs.Length != 5)
                 || (mapClassId == 12 && subgraphs.Length != 17) || (mapClassId == 14 && subgraphs.Length != 21))
                 throw new InvalidDataException("Official Map" + mapClassId + " story subgraph closure is incomplete.");
             foreach (Map10RuntimeStory value in subgraphs)
@@ -233,13 +233,17 @@ namespace Zjcs.Presentation.World
                     throw new InvalidDataException("Official Map" + mapClassId + " logic entity tag is malformed.");
                 mapLogicTags.Add(value.LogicId, value);
             }
-            if (mapClassId == 13 || mapClassId == 16)
+            if (mapClassId == 11 || mapClassId == 13 || mapClassId == 16)
             {
-                Map13RuntimePlayerCondition[] conditions = mapClassId == 13
+                Map13RuntimePlayerCondition[] conditions = mapClassId == 11 || mapClassId == 13
                     ? storyDataValue.playerConditions : Array.Empty<Map13RuntimePlayerCondition>();
                 playerConditionEvaluator = new Map13OfflinePlayerConditionEvaluator(conditions,
                     StoryItemCount, GetStoryPlayCount, key => progressionSave.StoryStatus(key),
-                    id => progressionSave.StageWinCount(id), Map13RegionProgress, IsStoryTagCompleted);
+                    id => progressionSave.StageWinCount(id), Map13RegionProgress, IsStoryTagCompleted,
+                    entryIndex => QueryDemonBattleLayer(entryIndex),
+                    () => progressionSave.Save.Player.Level,
+                    () => progressionSave.Save.Player.SubRank,
+                    QueryStoryItemTypeCount);
             }
             foreach (Map10RuntimeTalkConditionInfo value in storyDataValue.mapTalkConditions)
             {
@@ -284,11 +288,32 @@ namespace Zjcs.Presentation.World
                 throw new InvalidDataException("Official Map14 story support data is incomplete.");
             if (mapClassId == 11 && (!storySubgraphs.ContainsKey("FangjianbeiActive")
                 || !storySubgraphs.ContainsKey("GriffonTeamUp") || !storySubgraphs.ContainsKey("CombatAssistance")
-                || !storySubgraphs.ContainsKey("HolyMonsterActive") || fixedRewards.Count != 8))
+                || !storySubgraphs.ContainsKey("CureWorldTree") || !storySubgraphs.ContainsKey("HolyMonsterActive")
+                || fixedRewards.Count != 9))
                 throw new InvalidDataException("Official Map11 story support data is incomplete.");
         }
 
-        private int Map13RegionProgress(int map, int region) => map == 13
+        private int QueryDemonBattleLayer(int entryIndex) => entryIndex > 0
+            ? OfflineFantasyTowerSession.ReadClearedLayer(
+                Path.Combine(new ProfileSlotCatalog(persistentDataPath).GetSlotDirectory(slotId),
+                    "fantasy-tower-save.json"),
+                entryIndex)
+            : 0;
+
+        private long QueryStoryItemTypeCount(string itemTypeName)
+        {
+            if (string.IsNullOrWhiteSpace(itemTypeName) || progressionSave?.Save?.Player == null) return 0;
+            if (string.Equals(itemTypeName.Trim(), "Treasure", StringComparison.OrdinalIgnoreCase))
+            {
+                long equipped = progressionSave.Save.Player.CharacterProperties?.Treasures?.Count ?? 0;
+                long bagged = progressionSave.Save.Player.Inventory?
+                    .Count(row => row != null && row.Count > 0 && (row.ItemId / 1000) == 4) ?? 0;
+                return equipped + bagged;
+            }
+            return 0;
+        }
+
+        private int Map13RegionProgress(int map, int region) => map == 11 || map == 13
             ? progressionSave.Save.World.Maps.FirstOrDefault(value => value.MapClassId == map)?.Regions
                 .FirstOrDefault(value => value.Region == region)?.Progress ?? 0
             : 0;

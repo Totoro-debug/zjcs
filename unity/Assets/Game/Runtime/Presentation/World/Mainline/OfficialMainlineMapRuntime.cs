@@ -340,6 +340,7 @@ namespace Zjcs.Presentation.World
             if (navigation.movementPath != null)
             {
                 navigation.AdvanceMovement(Time.deltaTime);
+                if (navigation.movementPath == null) EvaluateAutoStartStories();
                 return;
             }
 
