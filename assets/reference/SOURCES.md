@@ -319,6 +319,8 @@
 
 [家园奖励既有预制体](home-award-queue-current-prefabs-source-manifest.json)核对历史和当前完整原生层级，对外部引用表变化的对象逐项解析并排除实际引用，沿用内容相同的既有预制体和 GUID；奖励列表、贴图与材质分别维护来源。
 
+[结算、家园和伙伴既有预制体](current-884-shared-ui-prefabs-source-manifest.json)核对历史和当前完整原生层级，并逐项解析变化的外部引用，沿用内容相同的预制体投影与 GUID；其引用的资源各自维护来源。
+
 [已有 GLSL 归档文本的当前内容](current-existing-identical-glsl-texts-source-manifest.json)按完整文本核对当前官方着色器程序，先选择实际图形 API、通道及可执行记录，再认证完整程序字节。内容相同时保留原文本、换行、路径及元数据；旧归档文件名和程序编号不作为当前通道或关键词身份，运行用 Windows 着色器与材质引用继续沿各自来源维护。
 
 [地图既有 Windows 精灵资源包](official-map/current-identical-map-sprite-bundles-source-manifest.json)仅在当前官方完整输入包的 MD5、SHA256 和大小与历史转换输入一致时保留原 Windows 载荷，包含原始对象与全部纹理流字节的核对。原有类型树、对象身份、纹理 mip、加载别名及本地 GUID 保持原绑定；输入变化的包与目录、实体消费图另行迁移，不转换未使用的资源。
