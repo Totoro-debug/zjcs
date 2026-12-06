@@ -32,10 +32,14 @@ namespace Zjcs.Presentation.World
         private readonly Dictionary<int, Dictionary<int, long>> roadblockNpcPropertyCache =
             new Dictionary<int, Dictionary<int, long>>();
 
+        private string RoadblockAssistEntryKey(int placementId) =>
+            "map" + mapClassId.ToString(CultureInfo.InvariantCulture)
+            + ":roadblock:" + placementId.ToString(CultureInfo.InvariantCulture);
+
         private bool TryInteractRoadblock(Map10RuntimeEntity entity)
         {
-            if (mapClassId != 14 || entity == null) return false;
-            OfficialMainlineRoadblockRule rule = OfficialMainlineRoadblockRules.Find(entity.PlacementId);
+            if ((mapClassId != 11 && mapClassId != 14) || entity == null) return false;
+            OfficialMainlineRoadblockRule rule = OfficialMainlineRoadblockRules.Find(mapClassId, entity.PlacementId);
             if (rule == null) return false;
             ValidateRoadblockEntity(rule, entity);
             if (entity.State != 0 || localSave.completedRoadblockPlacements.Contains(entity.PlacementId))
@@ -46,26 +50,27 @@ namespace Zjcs.Presentation.World
 
         private void ApplyCompletedRoadblockOverlays()
         {
-            if (mapClassId != 14 || localSave == null) return;
+            if ((mapClassId != 11 && mapClassId != 14) || localSave == null) return;
             mainlineAssistProgress ??= OfflineNpcAssistanceProgress.Open(
                 new ProfileSlotCatalog(persistentDataPath), slotId);
             // The usage receipt is durable before the map file is written. Recover
             // an interrupted gate commit without charging the invitation twice.
             localSave.completedRoadblockPlacements = localSave.completedRoadblockPlacements
-                .Concat(OfficialMainlineRoadblockRules.All.Where(rule => mainlineAssistProgress.HasRecordedUsage(
-                    RoadblockAssistPlayType, "map14:roadblock:" + rule.PlacementId.ToString(CultureInfo.InvariantCulture)))
+                .Concat(OfficialMainlineRoadblockRules.AllForMap(mapClassId).Where(rule => mainlineAssistProgress.HasRecordedUsage(
+                    RoadblockAssistPlayType, RoadblockAssistEntryKey(rule.PlacementId)))
                     .Select(rule => rule.PlacementId)).Distinct().OrderBy(value => value).ToArray();
             if (!(session?.Movement is OfficialMapGroundRules movement))
-                throw new InvalidOperationException("Map14 roadblock movement rules are unavailable.");
+                throw new InvalidOperationException("Roadblock movement rules are unavailable.");
 
-            foreach (int placementId in OfficialMainlineRoadblockRules.All.Select(rule => rule.PlacementId))
+            foreach (int placementId in OfficialMainlineRoadblockRules.AllForMap(mapClassId).Select(rule => rule.PlacementId))
             {
-                OfficialMainlineRoadblockRule rule = OfficialMainlineRoadblockRules.Find(placementId);
+                OfficialMainlineRoadblockRule rule = OfficialMainlineRoadblockRules.Find(mapClassId, placementId);
                 if (rule == null || !mapEntities.TryGetValue(placementId, out Map10RuntimeEntity entity))
-                    throw new InvalidDataException("Saved Map14 roadblock does not exist: " + placementId);
+                    throw new InvalidDataException("Saved roadblock does not exist: " + placementId);
                 ValidateRoadblockEntity(rule, entity);
                 if (localSave.completedRoadblockPlacements.Contains(placementId)) entity.State = 1;
-                AddRoadblockOverlays(movement, entity, rule);
+                if (mapClassId == 14)
+                    AddRoadblockOverlays(movement, entity, rule);
             }
         }
 
@@ -79,6 +84,21 @@ namespace Zjcs.Presentation.World
 
         private void ValidateRoadblocksAgainstOriginalMapData()
         {
+            if (mapClassId == 11)
+            {
+                OfficialMap11GateCatalog gateCatalog = LoadMap11GateCatalog();
+                foreach (OfficialMainlineRoadblockRule rule in OfficialMainlineRoadblockRules.AllForMap(11))
+                {
+                    if (!mapEntities.TryGetValue(rule.PlacementId, out Map10RuntimeEntity entity))
+                        throw new InvalidDataException("Map11 roadblock placement is missing: " + rule.PlacementId);
+                    ValidateRoadblockEntity(rule, entity);
+                    OfficialMap11GateCatalog.GateRule catalogRule = gateCatalog.FindRule(rule.PlacementId);
+                    if (catalogRule == null || catalogRule.entityClassId != entity.EntityClassId
+                        || catalogRule.region != entity.Region || catalogRule.gridX != entity.Grid.X || catalogRule.gridY != entity.Grid.Y)
+                        throw new InvalidDataException("Selected 911 Map11 placement differs from roadblock " + rule.PlacementId + ".");
+                }
+                return;
+            }
             if (mainlineSharedWorld?.IsLoaded != true || mainlineSharedWorld.Data.MapClassId != 14)
                 throw new InvalidOperationException("The selected original Map14 metadata is not loaded.");
 
@@ -121,9 +141,9 @@ namespace Zjcs.Presentation.World
             roadblockNpcPropertyCache.Clear();
             roadblockEntity = entity;
             roadblockRule = rule;
-            roadblockAssistEntryId = "map14:roadblock:" + rule.PlacementId.ToString(CultureInfo.InvariantCulture);
+            roadblockAssistEntryId = RoadblockAssistEntryKey(rule.PlacementId);
             roadblockDialogView = new OfficialMap14RoadblockDialogView(hud.ui.OverlayRoot,
-                NativeUi.Text, OpenRoadblockAssistPicker, RemoveRoadblockAssist,
+                RoadblockText, OpenRoadblockAssistPicker, RemoveRoadblockAssist,
                 CompleteRoadblock, CloseRoadblockDialog, RoadblockStageContext(entity), hud.playerHeadTexture, progressionSave.Save.Player.CharacterName);
             RefreshRoadblockDialog();
         }
@@ -326,9 +346,17 @@ namespace Zjcs.Presentation.World
             localSave.completedRoadblockPlacements = localSave.completedRoadblockPlacements
                 .Append(roadblockRule.PlacementId).Distinct().OrderBy(value => value).ToArray();
             roadblockEntity.State = 1;
-            AddRoadblockOverlays((OfficialMapGroundRules)session.Movement, roadblockEntity, roadblockRule);
-            RefreshEntityActivity();
-            SaveLocalProgress();
+            if (mapClassId == 11)
+            {
+                CompleteEntity(roadblockEntity);
+                ApplyMap11GateOverlayForPlacement((OfficialMapGroundRules)session.Movement, roadblockEntity);
+            }
+            else
+            {
+                AddRoadblockOverlays((OfficialMapGroundRules)session.Movement, roadblockEntity, roadblockRule);
+                RefreshEntityActivity();
+                SaveLocalProgress();
+            }
             CloseRoadblockDialog();
         }
 
@@ -397,6 +425,19 @@ namespace Zjcs.Presentation.World
 
         private WorldStageUiContext RoadblockStageContext(Map10RuntimeEntity entity)
         {
+            if (mapClassId == 11)
+            {
+                OfficialMap11GateCatalog gateCatalog = LoadMap11GateCatalog();
+                return new WorldStageUiContext
+                {
+                    NameKey = "entity_" + entity.EntityClassId + "_name",
+                    DescriptionKey = "entity_" + entity.EntityClassId + "_desc",
+                    Background = gateCatalog.mapBackgroundSprite,
+                    DialogIconPrefab = gateCatalog.FindDialogIcon(entity.EntityClassId),
+                    IsActive = () => entity.State == 0,
+                    Close = CloseRoadblockDialog,
+                };
+            }
             var catalog = Resources.Load<OfficialRoadblockDisplayCatalog>("Map14/Native/roadblock-display-catalog");
             int area = session.Definition.Navigation.Rows[entity.Grid.Y].Cells[entity.Grid.X].RawValues[0];
             string tag = catalog.areas.Single(r => r.area == area).areaTag;
@@ -410,6 +451,11 @@ namespace Zjcs.Presentation.World
 
         private string RoadblockText(string key)
         {
+            if (mapClassId == 11)
+            {
+                string map11Value = LoadMap11GateCatalog().Localize(key);
+                if (map11Value != key) return map11Value;
+            }
             string value = OfficialRoadblockUiData.Load().Localize(key);
             if (value != key) return value;
             try
@@ -422,13 +468,13 @@ namespace Zjcs.Presentation.World
             }
         }
 
-        private static void AddRoadblockOverlays(OfficialMapGroundRules movement,
+        private void AddRoadblockOverlays(OfficialMapGroundRules movement,
             Map10RuntimeEntity entity, OfficialMainlineRoadblockRule rule)
         {
             for (int index = 0; index < rule.BodyOffsets.Count; index++)
             {
                 Vector2Int offset = rule.BodyOffsets[index];
-                long overlayId = (14L << 56) | ((long)rule.PlacementId << 16) | (uint)index;
+                long overlayId = ((long)mapClassId << 56) | ((long)rule.PlacementId << 16) | (uint)index;
                 movement.RemoveOverlay(overlayId);
                 // Original StageResultOverrideBodyGroundType applies Block to
                 // all three body cells in stage 0, then reverts to the original

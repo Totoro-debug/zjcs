@@ -42,6 +42,7 @@ namespace Zjcs.Presentation.World
             public static EntityInteractionFlow Create(OfficialMainlineMapRuntime host) => host.mapClassId switch
             {
                 10 => new OpeningIslandInteraction(host),
+                11 => new ForestInteraction(host),
                 12 => new MountainInteraction(host),
                 14 => new DragonInteraction(host),
                 _ => new EntityInteractionFlow(host)
@@ -154,6 +155,17 @@ namespace Zjcs.Presentation.World
                     return true;
                 }
                 return Host.TryCollectMap12Chest(entity) || Host.TryMap12BuildingInteraction(entity);
+            }
+        }
+
+        private sealed class ForestInteraction : EntityInteractionFlow
+        {
+            public ForestInteraction(OfficialMainlineMapRuntime host) : base(host) { }
+
+            protected override bool TryBeforeCommonInteraction(Map10RuntimeEntity entity)
+            {
+                if (Host.TryInteractRoadblock(entity)) return true;
+                return Host.TryInteractMap11Gate(entity);
             }
         }
 

@@ -32,6 +32,7 @@ namespace Zjcs.Editor
         {
             SessionState.SetBool(Key + ".audioOnly", false);
             SessionState.SetBool(Key + ".treasureOnly", false);
+            SessionState.SetBool(Key + ".gatesOnly", false);
             SessionState.SetBool(Key + ".ui", false);
             try { SessionState.SetBool(Key + ".background", true); RunCore(); }
             catch (Exception error) { Debug.LogException(error); EditorApplication.Exit(1); }
@@ -41,6 +42,7 @@ namespace Zjcs.Editor
         {
             SessionState.SetBool(Key + ".audioOnly", false);
             SessionState.SetBool(Key + ".treasureOnly", true);
+            SessionState.SetBool(Key + ".gatesOnly", false);
             SessionState.SetBool(Key + ".ui", false);
             try { SessionState.SetBool(Key + ".background", true); RunCore(); }
             catch (Exception error) { Debug.LogException(error); EditorApplication.Exit(1); }
@@ -49,6 +51,7 @@ namespace Zjcs.Editor
         public static void RunAudioRegression()
         {
             SessionState.SetBool(Key + ".ui", false);
+            SessionState.SetBool(Key + ".gatesOnly", false);
             SessionState.SetBool(Key + ".audioOnly", true);
             try { SessionState.SetBool(Key + ".background", true); RunCore(); }
             catch (Exception error) { Debug.LogException(error); EditorApplication.Exit(1); }
@@ -59,6 +62,18 @@ namespace Zjcs.Editor
             SessionState.SetBool(Key + ".audioOnly", false);
             SessionState.SetBool(Key + ".treasureOnly", false);
             SessionState.SetBool(Key + ".goddessBlessingOnly", true);
+            SessionState.SetBool(Key + ".gatesOnly", false);
+            SessionState.SetBool(Key + ".ui", false);
+            try { SessionState.SetBool(Key + ".background", true); RunCore(); }
+            catch (Exception error) { Debug.LogException(error); EditorApplication.Exit(1); }
+        }
+
+        public static void RunGates()
+        {
+            SessionState.SetBool(Key + ".audioOnly", false);
+            SessionState.SetBool(Key + ".treasureOnly", false);
+            SessionState.SetBool(Key + ".goddessBlessingOnly", false);
+            SessionState.SetBool(Key + ".gatesOnly", true);
             SessionState.SetBool(Key + ".ui", false);
             try { SessionState.SetBool(Key + ".background", true); RunCore(); }
             catch (Exception error) { Debug.LogException(error); EditorApplication.Exit(1); }
@@ -68,7 +83,8 @@ namespace Zjcs.Editor
         {
             yield return new WaitForSecondsRealtime(1);
             bool treasureOnly = SessionState.GetBool(Key + ".treasureOnly", false);
-            if (!treasureOnly)
+            bool gatesOnly = SessionState.GetBool(Key + ".gatesOnly", false);
+            if (!treasureOnly && !gatesOnly)
             {
                 yield return VerifyMapMusic();
                 yield return VerifyDialogueAudio();
@@ -85,6 +101,14 @@ namespace Zjcs.Editor
             var save = Field<OfflineMainlineProgressSession>("progressionSave");
             foreach (var region in save.Save.World.Maps.Single(value => value.MapClassId == 11).Regions.ToArray())
                 save.SetMapRegionProgress(11, region.Region, 10000);
+            if (gatesOnly)
+            {
+                yield return VerifyMap11Gates(canvas);
+                SessionState.SetInt(Key + ".result", 0);
+                Debug.Log("Map11 4-gate acceptance passed: all 4 gate types, ground overlays, cold load, and screenshots verified.");
+                EditorApplication.isPlaying = false;
+                yield break;
+            }
             if (SessionState.GetBool(Key + ".goddessBlessingOnly", false))
             {
                 IDictionary goddessEntities = Field<IDictionary>("mapEntities");

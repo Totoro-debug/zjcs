@@ -18,6 +18,7 @@ namespace Zjcs.Presentation.World
             public static MapLifecycle Create(OfficialMainlineMapRuntime host) => host.mapClassId switch
             {
                 10 => new OpeningIslandLifecycle(host),
+                11 => new ForestLifecycle(host),
                 12 => new MountainLifecycle(host),
                 13 => new MarshLifecycle(host),
                 14 => new DragonLifecycle(host),
@@ -155,6 +156,35 @@ namespace Zjcs.Presentation.World
                 Host.QueryMap14StoryRegion(Host.avatar.transform.position) == regionId;
             public override void UpdateMapState() => Host.RefreshNativeMap14State();
             public override void DisposeInteractions() => Host.DisposeRoadblockDialog();
+        }
+
+        private sealed class ForestLifecycle : MapLifecycle
+        {
+            public ForestLifecycle(OfficialMainlineMapRuntime host) : base(host) { }
+
+            public override bool HasInteractionOverlay => Host.roadblockAssistView != null
+                || Host.roadblockDialogView != null || Host.map11GateDialogRoot != null;
+
+            public override bool TryCloseInteractionOverlay()
+            {
+                if (Host.roadblockAssistView != null) Host.CloseRoadblockAssistPicker();
+                else if (Host.roadblockDialogView != null) Host.CloseRoadblockDialog();
+                else if (Host.map11GateDialogRoot != null) Host.CloseMap11GateDialog();
+                else return false;
+                return true;
+            }
+
+            public override void RestoreEntityOverrides()
+            {
+                Host.ApplyCompletedRoadblockOverlays();
+                Host.ApplyMap11GateGroundOverlays();
+            }
+
+            public override void DisposeInteractions()
+            {
+                Host.DisposeRoadblockDialog();
+                Host.CloseMap11GateDialog();
+            }
         }
     }
 }

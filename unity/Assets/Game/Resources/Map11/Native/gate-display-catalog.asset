@@ -1,0 +1,1868 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed00fb92f39ddb44d95109b0a5a83480, type: 3}
+  m_Name: gate-display-catalog
+  m_EditorClassIdentifier: 
+  manifest: 911_156995
+  mapBackgroundSprite: {fileID: 21300000, guid: 5174fd979b017df719e88bcfc20191ff, type: 3}
+  item320Sprite: {fileID: 21300000, guid: 4e1061c015c49e99212d876a39087e6f, type: 3}
+  rules:
+  - placementId: 501
+    entityClassId: 8622
+    region: 4
+    regionLevel: 16
+    regionSubRank: 3
+    gridX: 184
+    gridY: 83
+    gateKind: 1
+    targetLevel: 0
+    targetSubRank: 0
+    levelNumberId: 310
+    targetCombatRating: 15500
+    propType: 0
+    propertyStandard: 0
+    costItemId: 0
+    costItemAmount: 0
+    baseBodyCells:
+    - x: 0
+      y: 1
+      groundType: 0
+    - x: 1
+      y: 1
+      groundType: 0
+    - x: 1
+      y: 0
+      groundType: 0
+    - x: 0
+      y: 0
+      groundType: 0
+    - x: 0
+      y: 2
+      groundType: 0
+    - x: 1
+      y: 2
+      groundType: 0
+    blockedBodyCells:
+    - x: 0
+      y: 1
+      groundType: 2
+    - x: 0
+      y: 0
+      groundType: 2
+    - x: 1
+      y: 1
+      groundType: 2
+    - x: 1
+      y: 0
+      groundType: 2
+    - x: 0
+      y: 2
+      groundType: 2
+    - x: 1
+      y: 2
+      groundType: 2
+  - placementId: 1001
+    entityClassId: 8635
+    region: 9
+    regionLevel: 17
+    regionSubRank: 2
+    gridX: 154
+    gridY: 109
+    gateKind: 2
+    targetLevel: 0
+    targetSubRank: 0
+    levelNumberId: 330
+    targetCombatRating: 0
+    propType: 410
+    propertyStandard: 1
+    costItemId: 0
+    costItemAmount: 0
+    baseBodyCells:
+    - x: 0
+      y: 0
+      groundType: 0
+    - x: 0
+      y: 1
+      groundType: 2
+    - x: 0
+      y: -1
+      groundType: 2
+    blockedBodyCells:
+    - x: 0
+      y: 0
+      groundType: 2
+    - x: 0
+      y: 1
+      groundType: 2
+    - x: 0
+      y: -1
+      groundType: 2
+  - placementId: 1704
+    entityClassId: 8620
+    region: 15
+    regionLevel: 20
+    regionSubRank: 3
+    gridX: 135
+    gridY: 127
+    gateKind: 0
+    targetLevel: 20
+    targetSubRank: 3
+    levelNumberId: 0
+    targetCombatRating: 0
+    propType: 0
+    propertyStandard: 0
+    costItemId: 0
+    costItemAmount: 0
+    baseBodyCells:
+    - x: -1
+      y: 0
+      groundType: 2
+    - x: 1
+      y: 0
+      groundType: 2
+    - x: -1
+      y: 1
+      groundType: 0
+    - x: 1
+      y: 1
+      groundType: 0
+    - x: 1
+      y: 2
+      groundType: 0
+    - x: -1
+      y: 2
+      groundType: 0
+    - x: 0
+      y: 0
+      groundType: 0
+    - x: 0
+      y: 1
+      groundType: 0
+    - x: 0
+      y: 2
+      groundType: 0
+    blockedBodyCells:
+    - x: 0
+      y: 0
+      groundType: 2
+    - x: 0
+      y: 1
+      groundType: 2
+    - x: 0
+      y: 2
+      groundType: 2
+    - x: -1
+      y: 1
+      groundType: 2
+    - x: 1
+      y: 1
+      groundType: 2
+    - x: 1
+      y: 2
+      groundType: 2
+    - x: -1
+      y: 2
+      groundType: 2
+    - x: -1
+      y: 0
+      groundType: 2
+    - x: 1
+      y: 0
+      groundType: 2
+  - placementId: 2101
+    entityClassId: 8638
+    region: 19
+    regionLevel: 26
+    regionSubRank: 3
+    gridX: 126
+    gridY: 141
+    gateKind: 3
+    targetLevel: 0
+    targetSubRank: 0
+    levelNumberId: 0
+    targetCombatRating: 0
+    propType: 0
+    propertyStandard: 0
+    costItemId: 320
+    costItemAmount: 1
+    baseBodyCells:
+    - x: 0
+      y: 1
+      groundType: 0
+    - x: 1
+      y: 1
+      groundType: 0
+    - x: 1
+      y: 0
+      groundType: 0
+    - x: 0
+      y: 0
+      groundType: 0
+    - x: 0
+      y: 2
+      groundType: 0
+    - x: 1
+      y: 2
+      groundType: 0
+    blockedBodyCells:
+    - x: 0
+      y: 1
+      groundType: 2
+    - x: 0
+      y: 0
+      groundType: 2
+    - x: 1
+      y: 1
+      groundType: 2
+    - x: 1
+      y: 0
+      groundType: 2
+    - x: 0
+      y: 2
+      groundType: 2
+    - x: 1
+      y: 2
+      groundType: 2
+  - placementId: 2802
+    entityClassId: 8622
+    region: 26
+    regionLevel: 26
+    regionSubRank: 3
+    gridX: 107
+    gridY: 81
+    gateKind: 1
+    targetLevel: 0
+    targetSubRank: 0
+    levelNumberId: 310
+    targetCombatRating: 30500
+    propType: 0
+    propertyStandard: 0
+    costItemId: 0
+    costItemAmount: 0
+    baseBodyCells:
+    - x: 0
+      y: 1
+      groundType: 0
+    - x: 1
+      y: 1
+      groundType: 0
+    - x: 1
+      y: 0
+      groundType: 0
+    - x: 0
+      y: 0
+      groundType: 0
+    - x: 0
+      y: 2
+      groundType: 0
+    - x: 1
+      y: 2
+      groundType: 0
+    blockedBodyCells:
+    - x: 0
+      y: 1
+      groundType: 2
+    - x: 0
+      y: 0
+      groundType: 2
+    - x: 1
+      y: 1
+      groundType: 2
+    - x: 1
+      y: 0
+      groundType: 2
+    - x: 0
+      y: 2
+      groundType: 2
+    - x: 1
+      y: 2
+      groundType: 2
+  - placementId: 3701
+    entityClassId: 8626
+    region: 34
+    regionLevel: 30
+    regionSubRank: 3
+    gridX: 95
+    gridY: 47
+    gateKind: 2
+    targetLevel: 0
+    targetSubRank: 0
+    levelNumberId: 330
+    targetCombatRating: 0
+    propType: 411
+    propertyStandard: 195
+    costItemId: 0
+    costItemAmount: 0
+    baseBodyCells:
+    - x: 0
+      y: 0
+      groundType: 0
+    - x: 1
+      y: 0
+      groundType: 2
+    - x: -1
+      y: 0
+      groundType: 2
+    blockedBodyCells:
+    - x: 0
+      y: 0
+      groundType: 2
+    - x: 1
+      y: 0
+      groundType: 2
+    - x: -1
+      y: 0
+      groundType: 2
+  - placementId: 3901
+    entityClassId: 8638
+    region: 36
+    regionLevel: 36
+    regionSubRank: 3
+    gridX: 81
+    gridY: 79
+    gateKind: 3
+    targetLevel: 0
+    targetSubRank: 0
+    levelNumberId: 0
+    targetCombatRating: 0
+    propType: 0
+    propertyStandard: 0
+    costItemId: 320
+    costItemAmount: 1
+    baseBodyCells:
+    - x: 0
+      y: 1
+      groundType: 0
+    - x: 1
+      y: 1
+      groundType: 0
+    - x: 1
+      y: 0
+      groundType: 0
+    - x: 0
+      y: 0
+      groundType: 0
+    - x: 0
+      y: 2
+      groundType: 0
+    - x: 1
+      y: 2
+      groundType: 0
+    blockedBodyCells:
+    - x: 0
+      y: 1
+      groundType: 2
+    - x: 0
+      y: 0
+      groundType: 2
+    - x: 1
+      y: 1
+      groundType: 2
+    - x: 1
+      y: 0
+      groundType: 2
+    - x: 0
+      y: 2
+      groundType: 2
+    - x: 1
+      y: 2
+      groundType: 2
+  - placementId: 4104
+    entityClassId: 8620
+    region: 38
+    regionLevel: 30
+    regionSubRank: 4
+    gridX: 74
+    gridY: 61
+    gateKind: 0
+    targetLevel: 30
+    targetSubRank: 4
+    levelNumberId: 0
+    targetCombatRating: 0
+    propType: 0
+    propertyStandard: 0
+    costItemId: 0
+    costItemAmount: 0
+    baseBodyCells:
+    - x: -1
+      y: 0
+      groundType: 2
+    - x: 1
+      y: 0
+      groundType: 2
+    - x: -1
+      y: 1
+      groundType: 0
+    - x: 1
+      y: 1
+      groundType: 0
+    - x: 1
+      y: 2
+      groundType: 0
+    - x: -1
+      y: 2
+      groundType: 0
+    - x: 0
+      y: 0
+      groundType: 0
+    - x: 0
+      y: 1
+      groundType: 0
+    - x: 0
+      y: 2
+      groundType: 0
+    blockedBodyCells:
+    - x: 0
+      y: 0
+      groundType: 2
+    - x: 0
+      y: 1
+      groundType: 2
+    - x: 0
+      y: 2
+      groundType: 2
+    - x: -1
+      y: 1
+      groundType: 2
+    - x: 1
+      y: 1
+      groundType: 2
+    - x: 1
+      y: 2
+      groundType: 2
+    - x: -1
+      y: 2
+      groundType: 2
+    - x: -1
+      y: 0
+      groundType: 2
+    - x: 1
+      y: 0
+      groundType: 2
+  - placementId: 4401
+    entityClassId: 8622
+    region: 41
+    regionLevel: 33
+    regionSubRank: 4
+    gridX: 67
+    gridY: 45
+    gateKind: 1
+    targetLevel: 0
+    targetSubRank: 0
+    levelNumberId: 310
+    targetCombatRating: 44500
+    propType: 0
+    propertyStandard: 0
+    costItemId: 0
+    costItemAmount: 0
+    baseBodyCells:
+    - x: 0
+      y: 1
+      groundType: 0
+    - x: 1
+      y: 1
+      groundType: 0
+    - x: 1
+      y: 0
+      groundType: 0
+    - x: 0
+      y: 0
+      groundType: 0
+    - x: 0
+      y: 2
+      groundType: 0
+    - x: 1
+      y: 2
+      groundType: 0
+    blockedBodyCells:
+    - x: 0
+      y: 1
+      groundType: 2
+    - x: 0
+      y: 0
+      groundType: 2
+    - x: 1
+      y: 1
+      groundType: 2
+    - x: 1
+      y: 0
+      groundType: 2
+    - x: 0
+      y: 2
+      groundType: 2
+    - x: 1
+      y: 2
+      groundType: 2
+  - placementId: 4601
+    entityClassId: 8634
+    region: 43
+    regionLevel: 32
+    regionSubRank: 4
+    gridX: 40
+    gridY: 72
+    gateKind: 2
+    targetLevel: 0
+    targetSubRank: 0
+    levelNumberId: 330
+    targetCombatRating: 0
+    propType: 419
+    propertyStandard: 270
+    costItemId: 0
+    costItemAmount: 0
+    baseBodyCells:
+    - x: 0
+      y: 0
+      groundType: 0
+    - x: 0
+      y: 1
+      groundType: 2
+    - x: 0
+      y: -1
+      groundType: 2
+    blockedBodyCells:
+    - x: 0
+      y: 0
+      groundType: 2
+    - x: 0
+      y: 1
+      groundType: 2
+    - x: 0
+      y: -1
+      groundType: 2
+  - placementId: 4801
+    entityClassId: 8638
+    region: 45
+    regionLevel: 40
+    regionSubRank: 4
+    gridX: 31
+    gridY: 105
+    gateKind: 3
+    targetLevel: 0
+    targetSubRank: 0
+    levelNumberId: 0
+    targetCombatRating: 0
+    propType: 0
+    propertyStandard: 0
+    costItemId: 320
+    costItemAmount: 1
+    baseBodyCells:
+    - x: 0
+      y: 1
+      groundType: 0
+    - x: 1
+      y: 1
+      groundType: 0
+    - x: 1
+      y: 0
+      groundType: 0
+    - x: 0
+      y: 0
+      groundType: 0
+    - x: 0
+      y: 2
+      groundType: 0
+    - x: 1
+      y: 2
+      groundType: 0
+    blockedBodyCells:
+    - x: 0
+      y: 1
+      groundType: 2
+    - x: 0
+      y: 0
+      groundType: 2
+    - x: 1
+      y: 1
+      groundType: 2
+    - x: 1
+      y: 0
+      groundType: 2
+    - x: 0
+      y: 2
+      groundType: 2
+    - x: 1
+      y: 2
+      groundType: 2
+  - placementId: 6201
+    entityClassId: 8622
+    region: 58
+    regionLevel: 40
+    regionSubRank: 4
+    gridX: 21
+    gridY: 122
+    gateKind: 1
+    targetLevel: 0
+    targetSubRank: 0
+    levelNumberId: 310
+    targetCombatRating: 70000
+    propType: 0
+    propertyStandard: 0
+    costItemId: 0
+    costItemAmount: 0
+    baseBodyCells:
+    - x: 0
+      y: 1
+      groundType: 0
+    - x: 1
+      y: 1
+      groundType: 0
+    - x: 1
+      y: 0
+      groundType: 0
+    - x: 0
+      y: 0
+      groundType: 0
+    - x: 0
+      y: 2
+      groundType: 0
+    - x: 1
+      y: 2
+      groundType: 0
+    blockedBodyCells:
+    - x: 0
+      y: 1
+      groundType: 2
+    - x: 0
+      y: 0
+      groundType: 2
+    - x: 1
+      y: 1
+      groundType: 2
+    - x: 1
+      y: 0
+      groundType: 2
+    - x: 0
+      y: 2
+      groundType: 2
+    - x: 1
+      y: 2
+      groundType: 2
+  - placementId: 6603
+    entityClassId: 8623
+    region: 65
+    regionLevel: 42
+    regionSubRank: 4
+    gridX: 76
+    gridY: 127
+    gateKind: 2
+    targetLevel: 0
+    targetSubRank: 0
+    levelNumberId: 330
+    targetCombatRating: 0
+    propType: 413
+    propertyStandard: 675
+    costItemId: 0
+    costItemAmount: 0
+    baseBodyCells:
+    - x: 0
+      y: 0
+      groundType: 0
+    - x: 1
+      y: 0
+      groundType: 2
+    - x: -1
+      y: 0
+      groundType: 2
+    blockedBodyCells:
+    - x: 0
+      y: 0
+      groundType: 2
+    - x: 1
+      y: 0
+      groundType: 2
+    - x: -1
+      y: 0
+      groundType: 2
+  dialogIcons:
+  - entityClassId: 8620
+    dialogIcon: {fileID: 4367110456915922061, guid: fbcff245cafc3ba44b501ca55be6e5f5, type: 3}
+  - entityClassId: 8622
+    dialogIcon: {fileID: 2418604460845705942, guid: cc64fda7c1d161946af14edadb5c90db, type: 3}
+  - entityClassId: 8623
+    dialogIcon: {fileID: 7280217264941659681, guid: e352d72b2d48eeb45ba1245ad3b5d645, type: 3}
+  - entityClassId: 8626
+    dialogIcon: {fileID: 2321152270288928917, guid: 2bb27083d93f891459ab1119f3ed8ab7, type: 3}
+  - entityClassId: 8634
+    dialogIcon: {fileID: 4462086645059747247, guid: 4a5ed5dce49a46249afd33aa49fdbf8c, type: 3}
+  - entityClassId: 8635
+    dialogIcon: {fileID: 123965107851853532, guid: 43ecfa4df0975a041986f2145a9b04cc, type: 3}
+  - entityClassId: 8638
+    dialogIcon: {fileID: 2882985352664694868, guid: 24bccadd43578ab4fbf8530baa7ab80f, type: 3}
+  texts:
+  - key: +{0}
+    value: +{0}
+  - key: NormalMaterial.Info1
+    value: NormalMaterial.Info1
+  - key: PropType.AbnormalDebuffRateScale
+    value: PropType.AbnormalDebuffRateScale
+  - key: PropType.AddFinallyAwardExpPercent
+    value: "\u7ECF\u9A8C\u83B7\u53D6\u52A0\u6210"
+  - key: PropType.AllMopUpOutputAddRate
+    value: "\u7D20\u6750\u79D8\u5883\u4EA7\u91CF\u63D0\u9AD8"
+  - key: PropType.Attack
+    value: "\u653B\u51FB"
+  - key: PropType.AttackByAttack
+    value: PropType.AttackByAttack
+  - key: PropType.AttackPercent
+    value: "\u6700\u7EC8\u653B\u51FB"
+  - key: PropType.AttackScale
+    value: "\u653B\u51FB\u52A0\u6210"
+  - key: PropType.BaseAttack
+    value: "\u57FA\u7840\u653B\u51FB"
+  - key: PropType.BaseAttackPercent
+    value: "\u653B\u51FB"
+  - key: PropType.BaseAttackRate
+    value: "\u57FA\u7840\u653B\u51FB"
+  - key: PropType.BaseBeCureAdd
+    value: PropType.BaseBeCureAdd
+  - key: PropType.BaseBlockAvoidPercentValue
+    value: "\u57FA\u7840\u7CBE\u51C6\u503C"
+  - key: PropType.BaseBlockPercentValue
+    value: "\u57FA\u7840\u683C\u6321\u503C"
+  - key: PropType.BaseCritAvoidPercentValue
+    value: "\u57FA\u7840\u4F1A\u5FC3\u62B5\u6297\u503C"
+  - key: PropType.BaseCritRatePercentValue
+    value: "\u57FA\u7840\u4F1A\u5FC3\u503C"
+  - key: PropType.BaseCureAdd
+    value: PropType.BaseCureAdd
+  - key: PropType.BaseDefence
+    value: "\u57FA\u7840\u9632\u5FA1"
+  - key: PropType.BaseDefencePercent
+    value: "\u9632\u5FA1"
+  - key: PropType.BaseDefenceRate
+    value: "\u57FA\u7840\u9632\u5FA1"
+  - key: PropType.BaseEffectDodge
+    value: "\u57FA\u7840\u6548\u679C\u62B5\u6297"
+  - key: PropType.BaseEffectRate
+    value: PropType.BaseEffectRate
+  - key: PropType.BaseElementAdd
+    value: PropType.BaseElementAdd
+  - key: PropType.BaseElementMaster
+    value: PropType.BaseElementMaster
+  - key: PropType.BaseElementReduce
+    value: PropType.BaseElementReduce
+  - key: PropType.BaseElementResistance
+    value: PropType.BaseElementResistance
+  - key: PropType.BaseKongFuMaster
+    value: PropType.BaseKongFuMaster
+  - key: PropType.BaseKongFuResistance
+    value: PropType.BaseKongFuResistance
+  - key: PropType.BaseMaxHp
+    value: "\u57FA\u7840\u751F\u547D"
+  - key: PropType.BaseMaxHpPercent
+    value: "\u751F\u547D"
+  - key: PropType.BaseMaxHpRate
+    value: "\u57FA\u7840\u751F\u547D"
+  - key: PropType.BaseSpeed
+    value: "\u57FA\u7840\u901F\u5EA6"
+  - key: PropType.BaseSpeedPercent
+    value: "\u901F\u5EA6"
+  - key: PropType.BaseSpeedRate
+    value: "\u57FA\u7840\u901F\u5EA6"
+  - key: PropType.BeCureAdd
+    value: PropType.BeCureAdd
+  - key: PropType.BeCureAddPercent
+    value: PropType.BeCureAddPercent
+  - key: PropType.BlindingPercent
+    value: PropType.BlindingPercent
+  - key: PropType.BlockAvoidPercent
+    value: "\u7CBE\u51C6"
+  - key: PropType.BlockAvoidPercentValue
+    value: "\u7CBE\u51C6"
+  - key: PropType.BlockPenetratePercent
+    value: "\u7CBE\u51C6\u7A7F\u900F"
+  - key: PropType.BlockPercent
+    value: "\u683C\u6321\u7387"
+  - key: PropType.BlockPercentValue
+    value: "\u683C\u6321"
+  - key: PropType.BlockValue
+    value: "\u683C\u6321\u51CF\u4F24"
+  - key: PropType.BlockValuePercent
+    value: "\u683C\u6321\u4F24\u5BB3\u62B5\u6297"
+  - key: PropType.BlueStrengthenMatAdditionPercentOnMapGame
+    value: PropType.BlueStrengthenMatAdditionPercentOnMapGame
+  - key: PropType.BlueStrengthenMatAdditionPercentSplit
+    value: "\u7CBE\u953B\u77F3"
+  - key: PropType.BreakResilience
+    value: PropType.BreakResilience
+  - key: PropType.BreakResiliencePercent
+    value: "\u7834\u97E7\u6548\u7387"
+  - key: PropType.CD
+    value: "\u51B7\u5374\u65F6\u95F4"
+  - key: PropType.ConvertedCurHpShield
+    value: PropType.ConvertedCurHpShield
+  - key: PropType.CookFinalDarkDmgAddPercent
+    value: "\u6599\u7406\u6697\u5143\u7D20\u4F24\u5BB3\u52A0\u6210"
+  - key: PropType.CookFinalDarkDmgReducePercent
+    value: "\u6599\u7406\u6697\u5143\u7D20\u4F24\u5BB3\u62B5\u6297"
+  - key: PropType.CookFinalDarkDmgVulnerablePercent
+    value: PropType.CookFinalDarkDmgVulnerablePercent
+  - key: PropType.CookFinalDmgAddPercent
+    value: "\u6599\u7406\u4F24\u5BB3\u52A0\u6210"
+  - key: PropType.CookFinalDmgReducePercent
+    value: "\u6599\u7406\u4F24\u5BB3\u62B5\u6297"
+  - key: PropType.CookFinalFireDmgAddPercent
+    value: "\u6599\u7406\u706B\u5143\u7D20\u4F24\u5BB3\u52A0\u6210"
+  - key: PropType.CookFinalFireDmgReducePercent
+    value: "\u6599\u7406\u706B\u5143\u7D20\u4F24\u5BB3\u62B5\u6297"
+  - key: PropType.CookFinalFireDmgVulnerablePercent
+    value: PropType.CookFinalFireDmgVulnerablePercent
+  - key: PropType.CookFinalLightDmgAddPercent
+    value: "\u6599\u7406\u5149\u5143\u7D20\u4F24\u5BB3\u52A0\u6210"
+  - key: PropType.CookFinalLightDmgReducePercent
+    value: "\u6599\u7406\u5149\u5143\u7D20\u4F24\u5BB3\u62B5\u6297"
+  - key: PropType.CookFinalLightDmgVulnerablePercent
+    value: PropType.CookFinalLightDmgVulnerablePercent
+  - key: PropType.CookFinalWaterDmgAddPercent
+    value: "\u6599\u7406\u6C34\u5143\u7D20\u4F24\u5BB3\u52A0\u6210"
+  - key: PropType.CookFinalWaterDmgReducePercent
+    value: "\u6599\u7406\u6C34\u5143\u7D20\u4F24\u5BB3\u62B5\u6297"
+  - key: PropType.CookFinalWaterDmgVulnerablePercent
+    value: PropType.CookFinalWaterDmgVulnerablePercent
+  - key: PropType.CookFinalWindDmgAddPercent
+    value: "\u6599\u7406\u98CE\u5143\u7D20\u4F24\u5BB3\u52A0\u6210"
+  - key: PropType.CookFinalWindDmgReducePercent
+    value: "\u6599\u7406\u98CE\u5143\u7D20\u4F24\u5BB3\u62B5\u6297"
+  - key: PropType.CookFinalWindDmgVulnerablePercent
+    value: PropType.CookFinalWindDmgVulnerablePercent
+  - key: PropType.CritAvoidPercent
+    value: "\u4F1A\u5FC3\u62B5\u6297"
+  - key: PropType.CritAvoidPercentValue
+    value: "\u4F1A\u5FC3\u62B5\u6297"
+  - key: PropType.CritDefPercent
+    value: "\u6297\u7206\u5EA6"
+  - key: PropType.CritPower
+    value: "\u4F1A\u5FC3\u4F24\u5BB3"
+  - key: PropType.CritPowerPercent
+    value: "\u4F1A\u5FC3\u4F24\u5BB3"
+  - key: PropType.CritRatePercent
+    value: "\u4F1A\u5FC3\u7387"
+  - key: PropType.CritRatePercentValue
+    value: "\u4F1A\u5FC3"
+  - key: PropType.CureAdd
+    value: "\u6CBB\u7597\u589E\u52A0"
+  - key: PropType.CureAddPercent
+    value: "\u6CBB\u7597\u52A0\u6210"
+  - key: PropType.DailyDungeonDropAwardProp
+    value: "\u526F\u672C\u6389\u843D\u88C5\u5907\u5347\u534E\u6982\u7387"
+  - key: PropType.DailyDungeonDropAwardProp1
+    value: "\u68EE\u4E4B\u56FD\u526F\u672C\u6389\u843D\u88C5\u5907\u5347\u534E\u6982\u7387"
+  - key: PropType.DailyDungeonDropAwardProp10
+    value: PropType.DailyDungeonDropAwardProp10
+  - key: PropType.DailyDungeonDropAwardProp11
+    value: PropType.DailyDungeonDropAwardProp11
+  - key: PropType.DailyDungeonDropAwardProp12
+    value: PropType.DailyDungeonDropAwardProp12
+  - key: PropType.DailyDungeonDropAwardProp13
+    value: PropType.DailyDungeonDropAwardProp13
+  - key: PropType.DailyDungeonDropAwardProp2
+    value: "\u5C71\u4E4B\u56FD\u526F\u672C\u6389\u843D\u88C5\u5907\u5347\u534E\u6982\u7387"
+  - key: PropType.DailyDungeonDropAwardProp3
+    value: "\u6CFD\u4E4B\u56FD\u526F\u672C\u6389\u843D\u88C5\u5907\u5347\u534E\u6982\u7387"
+  - key: PropType.DailyDungeonDropAwardProp4
+    value: "\u9F99\u4E4B\u56FD\u526F\u672C\u6389\u843D\u88C5\u5907\u5347\u534E\u6982\u7387"
+  - key: PropType.DailyDungeonDropAwardProp5
+    value: "\u7FBD\u4E4B\u56FD\u526F\u672C\u6389\u843D\u88C5\u5907\u5347\u534E\u6982\u7387"
+  - key: PropType.DailyDungeonDropAwardProp6
+    value: "\u54C8\u5E15\u8FEA\u526F\u672C\u6389\u843D\u88C5\u5907\u5347\u534E\u6982\u7387"
+  - key: PropType.DailyDungeonDropAwardProp7
+    value: "\u4F0A\u683C\u5C3C\u65AF\u526F\u672C\u6389\u843D\u88C5\u5907\u5347\u534E\u6982\u7387"
+  - key: PropType.DailyDungeonDropAwardProp8
+    value: "\u827E\u73C0\u5E0C\u526F\u672C\u6389\u843D\u88C5\u5907\u5347\u534E\u6982\u7387"
+  - key: PropType.DailyDungeonDropAwardProp9
+    value: "\u8BFA\u74E6\u526F\u672C\u6389\u843D\u88C5\u5907\u5347\u534E\u6982\u7387"
+  - key: PropType.DailyDungeonFinalyAwardProp
+    value: "\u526F\u672C\u8BC4\u7EA7\u5956\u52B1\u7FFB\u500D\u6982\u7387"
+  - key: PropType.DailyDungeonFinalyAwardProp1
+    value: "\u68EE\u4E4B\u56FD\u526F\u672C\u6700\u7EC8\u5956\u52B1\u7FFB\u500D\u6982\u7387"
+  - key: PropType.DailyDungeonFinalyAwardProp10
+    value: PropType.DailyDungeonFinalyAwardProp10
+  - key: PropType.DailyDungeonFinalyAwardProp11
+    value: PropType.DailyDungeonFinalyAwardProp11
+  - key: PropType.DailyDungeonFinalyAwardProp12
+    value: PropType.DailyDungeonFinalyAwardProp12
+  - key: PropType.DailyDungeonFinalyAwardProp13
+    value: PropType.DailyDungeonFinalyAwardProp13
+  - key: PropType.DailyDungeonFinalyAwardProp2
+    value: "\u5C71\u4E4B\u56FD\u526F\u672C\u6700\u7EC8\u5956\u52B1\u7FFB\u500D\u6982\u7387"
+  - key: PropType.DailyDungeonFinalyAwardProp3
+    value: "\u6CFD\u4E4B\u56FD\u526F\u672C\u6700\u7EC8\u5956\u52B1\u7FFB\u500D\u6982\u7387"
+  - key: PropType.DailyDungeonFinalyAwardProp4
+    value: "\u9F99\u4E4B\u56FD\u526F\u672C\u6700\u7EC8\u5956\u52B1\u7FFB\u500D\u6982\u7387"
+  - key: PropType.DailyDungeonFinalyAwardProp5
+    value: "\u7FBD\u4E4B\u56FD\u526F\u672C\u6700\u7EC8\u5956\u52B1\u7FFB\u500D\u6982\u7387"
+  - key: PropType.DailyDungeonFinalyAwardProp6
+    value: "\u54C8\u5E15\u8FEA\u526F\u672C\u6700\u7EC8\u5956\u52B1\u7FFB\u500D\u6982\u7387"
+  - key: PropType.DailyDungeonFinalyAwardProp7
+    value: "\u4F0A\u683C\u5C3C\u65AF\u526F\u672C\u6700\u7EC8\u5956\u52B1\u7FFB\u500D\u6982\u7387"
+  - key: PropType.DailyDungeonFinalyAwardProp8
+    value: "\u827E\u73C0\u5E0C\u526F\u672C\u6700\u7EC8\u5956\u52B1\u7FFB\u500D\u6982\u7387"
+  - key: PropType.DailyDungeonFinalyAwardProp9
+    value: "\u8BFA\u74E6\u526F\u672C\u6700\u7EC8\u5956\u52B1\u7FFB\u500D\u6982\u7387"
+  - key: PropType.DamageByDamage
+    value: "\u4F24\u5BB3\u767E\u5206\u6BD4"
+  - key: PropType.DamageByMaxHp
+    value: PropType.DamageByMaxHp
+  - key: PropType.DarkDamageAdd
+    value: "\u6697\u5143\u7D20\u4EB2\u548C"
+  - key: PropType.DarkDamageAddPercent
+    value: "\u6697\u5143\u7D20\u4F24\u5BB3"
+  - key: PropType.DarkDamageReduce
+    value: "\u6697\u5143\u7D20\u5E87\u62A4"
+  - key: PropType.DarkDamageReducePercent
+    value: "\u6697\u5143\u7D20\u62B5\u6297"
+  - key: PropType.DebuffRateScale
+    value: PropType.DebuffRateScale
+  - key: PropType.Defence
+    value: "\u9632\u5FA1"
+  - key: PropType.DefencePercent
+    value: "\u6700\u7EC8\u9632\u5FA1"
+  - key: PropType.DefenceScale
+    value: "\u9632\u5FA1\u52A0\u6210"
+  - key: PropType.DistanceAddDmg
+    value: PropType.DistanceAddDmg
+  - key: PropType.DistanceAddDmgPercent
+    value: PropType.DistanceAddDmgPercent
+  - key: PropType.DmgAdd
+    value: "\u4F24\u5BB3\u589E\u52A0"
+  - key: PropType.DmgAddPercent
+    value: "\u4F24\u5BB3\u52A0\u6210"
+  - key: PropType.DmgReduce
+    value: "\u4F24\u5BB3\u51CF\u514D"
+  - key: PropType.DmgReducePercent
+    value: "\u4F24\u5BB3\u62B5\u6297"
+  - key: PropType.DmgVulnerable
+    value: PropType.DmgVulnerable
+  - key: PropType.DodgePercent
+    value: "\u56DE\u907F\u7387"
+  - key: PropType.DoushiDmgAddScale
+    value: "\u5BF9\u6597\u58EB\u7CFB\u589E\u4F24"
+  - key: PropType.DoushiDmgReduceScale
+    value: "\u5BF9\u6597\u58EB\u7CFB\u62B5\u6297"
+  - key: PropType.EffectDodge
+    value: "\u6548\u679C\u62B5\u6297"
+  - key: PropType.EffectDodgePercent
+    value: "\u6548\u679C\u62B5\u6297"
+  - key: PropType.EffectDodgeScale
+    value: PropType.EffectDodgeScale
+  - key: PropType.EffectDodgeValue
+    value: PropType.EffectDodgeValue
+  - key: PropType.EffectRate
+    value: "\u6548\u679C\u547D\u4E2D"
+  - key: PropType.EffectRatePercent
+    value: "\u6548\u679C\u547D\u4E2D"
+  - key: PropType.EffectRateScale
+    value: PropType.EffectRateScale
+  - key: PropType.EffectRateValue
+    value: PropType.EffectRateValue
+  - key: PropType.ElementMaster
+    value: "\u5143\u7D20\u7CBE\u901A"
+  - key: PropType.ElementMasterPercent
+    value: "\u57FA\u7840\u5143\u7D20\u7CBE\u901A"
+  - key: PropType.ElementResistance
+    value: "\u5143\u7D20\u6297\u6027"
+  - key: PropType.ElementResistancePercent
+    value: "\u57FA\u7840\u5143\u7D20\u6297\u6027"
+  - key: PropType.EquipSpecialParam1
+    value: PropType.EquipSpecialParam1
+  - key: PropType.EquipSpecialParam2
+    value: PropType.EquipSpecialParam2
+  - key: PropType.EquipSpecialParam3
+    value: PropType.EquipSpecialParam3
+  - key: PropType.EquipSpecialParam4
+    value: PropType.EquipSpecialParam4
+  - key: PropType.EquipSpecialParam5
+    value: PropType.EquipSpecialParam5
+  - key: PropType.ExpAdditionAwardPercent
+    value: "\u7ECF\u9A8C\u5956\u52B1\u52A0\u6210"
+  - key: PropType.FashiDmgAddScale
+    value: "\u5BF9\u6CD5\u5E08\u7CFB\u589E\u4F24"
+  - key: PropType.FashiDmgReduceScale
+    value: "\u5BF9\u6CD5\u5E08\u7CFB\u62B5\u6297"
+  - key: PropType.FinalCharacterDamageScale
+    value: PropType.FinalCharacterDamageScale
+  - key: PropType.FinalCureScale
+    value: PropType.FinalCureScale
+  - key: PropType.FinalDamageReducePercent
+    value: "\u4F24\u5BB3\u51CF\u514D"
+  - key: PropType.FinalDamageScale
+    value: "\u4F24\u5BB3"
+  - key: PropType.FinalHpScale
+    value: "\u751F\u547D"
+  - key: PropType.FinalPetEntityDamageScale
+    value: PropType.FinalPetEntityDamageScale
+  - key: PropType.FinalShieldScale
+    value: PropType.FinalShieldScale
+  - key: PropType.FinalSummonDamageScale
+    value: PropType.FinalSummonDamageScale
+  - key: PropType.FireDamageAdd
+    value: "\u706B\u5143\u7D20\u4EB2\u548C"
+  - key: PropType.FireDamageAddPercent
+    value: "\u706B\u5143\u7D20\u4F24\u5BB3"
+  - key: PropType.FireDamageReduce
+    value: "\u706B\u5143\u7D20\u5E87\u62A4"
+  - key: PropType.FireDamageReducePercent
+    value: "\u706B\u5143\u7D20\u62B5\u6297"
+  - key: PropType.FixedAttack
+    value: "\u653B\u51FB"
+  - key: PropType.FixedBlockValue
+    value: "\u683C\u6321\u4F24\u5BB3\u62B5\u6297"
+  - key: PropType.FixedCritPower
+    value: "\u4F1A\u5FC3\u4F24\u5BB3"
+  - key: PropType.FixedDamageByDamage
+    value: PropType.FixedDamageByDamage
+  - key: PropType.FixedDamageByMaxHp
+    value: PropType.FixedDamageByMaxHp
+  - key: PropType.FixedDefence
+    value: "\u9632\u5FA1"
+  - key: PropType.FixedDmgAdd
+    value: "\u4F24\u5BB3\u589E\u52A0"
+  - key: PropType.FixedDmgReduce
+    value: "\u4F24\u5BB3\u51CF\u514D"
+  - key: PropType.FixedDmgVulnerable
+    value: PropType.FixedDmgVulnerable
+  - key: PropType.FixedFinalDamageReduce
+    value: "\u4F24\u5BB3\u51CF\u514D"
+  - key: PropType.FixedMaxHp
+    value: "\u751F\u547D"
+  - key: PropType.FixedMoveDist
+    value: PropType.FixedMoveDist
+  - key: PropType.FixedSpeed
+    value: "\u901F\u5EA6"
+  - key: PropType.FixedStatusDmgAdd
+    value: PropType.FixedStatusDmgAdd
+  - key: PropType.FixedStatusDmgReduce
+    value: PropType.FixedStatusDmgReduce
+  - key: PropType.FixedStatusIgnoreDefence
+    value: PropType.FixedStatusIgnoreDefence
+  - key: PropType.FixedStatusTypeDmgAdd
+    value: "\u4F24\u5BB3\u52A0\u6210"
+  - key: PropType.FixedSuckHp
+    value: PropType.FixedSuckHp
+  - key: PropType.FixedstatusDmgVulnerable
+    value: PropType.FixedstatusDmgVulnerable
+  - key: PropType.FreeFastHangUpAmount
+    value: PropType.FreeFastHangUpAmount
+  - key: PropType.GemAwardProp
+    value: "\u5B9D\u77F3\u83B7\u53D6\u7387"
+  - key: PropType.HangUpCartAllPercent
+    value: "\u5C0F\u63A8\u8F66\u4EA7\u51FA\u52A0\u6210"
+  - key: PropType.HangUpEquipAdd
+    value: "\u88C5\u5907\u6BCF\u5C0F\u65F6\u4EA7\u91CF"
+  - key: PropType.HangUpEquipAddPercent
+    value: "\u5BB6\u56ED\u88C5\u5907\u4EA7\u51FA\u901F\u5EA6"
+  - key: PropType.HangUpEquipMaxStore
+    value: "\u88C5\u5907\u50A8\u91CF"
+  - key: PropType.HangUpExpAdd
+    value: "\u7ECF\u9A8C\u6BCF\u5C0F\u65F6\u4EA7\u91CF"
+  - key: PropType.HangUpExpAddPercent
+    value: "\u5BB6\u56ED\u7ECF\u9A8C\u4EA7\u51FA\u52A0\u6210"
+  - key: PropType.HangUpExpMaxStore
+    value: "\u7ECF\u9A8C\u50A8\u91CF"
+  - key: PropType.HangUpFateFruitAdd
+    value: "\u547D\u8FD0\u679C\u5B9E\u6210\u957F\u901F\u5EA6"
+  - key: PropType.HangUpFateFruitAddPercent
+    value: "\u547D\u8FD0\u679C\u5B9E\u6210\u957F\u901F\u5EA6"
+  - key: PropType.HangUpGanwuAdd
+    value: "\u5386\u6218\u7CBE\u534E\u6BCF\u5C0F\u65F6\u4EA7\u91CF"
+  - key: PropType.HangUpGanwuAddPercent
+    value: "\u5BB6\u56ED\u5386\u6218\u7CBE\u534E\u4EA7\u51FA\u52A0\u6210"
+  - key: PropType.HangUpGanwuMaxStore
+    value: "\u5386\u6218\u7CBE\u534E\u50A8\u91CF"
+  - key: PropType.HangUpHpAdd
+    value: "\u5BB6\u56ED\u751F\u547D\u56DE\u590D\u589E\u52A0"
+  - key: PropType.HangUpHpAddPercent
+    value: "\u5BB6\u56ED\u751F\u547D\u56DE\u590D\u52A0\u6210"
+  - key: PropType.HangUpMoneyAdd
+    value: "\u7F57\u62C9\u6BCF\u5C0F\u65F6\u4EA7\u91CF"
+  - key: PropType.HangUpMoneyAddPercent
+    value: "\u5BB6\u56ED{item_1_name}\u4EA7\u51FA\u52A0\u6210"
+  - key: PropType.HangUpMoneyMaxStore
+    value: "{item_1_name}\u50A8\u91CF"
+  - key: PropType.HangUpPetFoodAdd
+    value: "\u51BB\u5E72\u6BCF\u5C0F\u65F6\u4EA7\u91CF"
+  - key: PropType.HangUpPetFoodAddPercent
+    value: "\u5BB6\u56ED\u51BB\u5E72\u4EA7\u51FA\u52A0\u6210"
+  - key: PropType.HangUpPetFoodMaxStore
+    value: "\u51BB\u5E72\u50A8\u91CF"
+  - key: PropType.HangUpRoughStoneAdd
+    value: "\u7C97\u70BC\u77F3\u6BCF\u5C0F\u65F6\u4EA7\u91CF"
+  - key: PropType.HangUpRoughStoneAddPercent
+    value: "\u5BB6\u56ED\u7C97\u70BC\u77F3\u4EA7\u51FA\u52A0\u6210"
+  - key: PropType.HangUpRoughStoneMaxStore
+    value: "\u7C97\u70BC\u77F3\u50A8\u91CF"
+  - key: PropType.HangUpSandAdd
+    value: "\u65F6\u4E4B\u7802\u6BCF\u5C0F\u65F6\u4EA7\u91CF"
+  - key: PropType.HangUpSandAddPercent
+    value: "\u5BB6\u56ED\u65F6\u4E4B\u7802\u4EA7\u51FA\u52A0\u6210"
+  - key: PropType.HangUpSandMaxStore
+    value: "\u65F6\u4E4B\u7802\u50A8\u91CF"
+  - key: PropType.HangUpStoneAdd
+    value: "\u77F3\u5757\u6BCF\u5C0F\u65F6\u4EA7\u91CF"
+  - key: PropType.HangUpStoneAddPercent
+    value: "\u5BB6\u56ED\u77F3\u5757\u4EA7\u51FA\u52A0\u6210"
+  - key: PropType.HangUpStoneMaxStore
+    value: "\u77F3\u5757\u50A8\u91CF"
+  - key: PropType.HangUpTiliAdd
+    value: "\u4F53\u529B\u6062\u590D"
+  - key: PropType.HangUpTiliAddPercent
+    value: "\u5BB6\u56ED\u4F53\u529B\u56DE\u590D\u901F\u5EA6"
+  - key: PropType.HangUpTiliMaxStore
+    value: "\u4F53\u529B\u50A8\u91CF"
+  - key: PropType.HangUpWoodAdd
+    value: "\u6728\u5934\u6BCF\u5C0F\u65F6\u4EA7\u91CF"
+  - key: PropType.HangUpWoodAddPercent
+    value: "\u5BB6\u56ED\u6728\u6750\u4EA7\u51FA\u52A0\u6210"
+  - key: PropType.HangUpWoodMaxStore
+    value: "\u6728\u6750\u50A8\u91CF"
+  - key: PropType.HuweiDmgAddScale
+    value: "\u5BF9\u9A91\u58EB\u7CFB\u589E\u4F24"
+  - key: PropType.HuweiDmgReduceScale
+    value: "\u5BF9\u9A91\u58EB\u7CFB\u62B5\u6297"
+  - key: PropType.KongFuMaster
+    value: "\u7269\u7406\u7CBE\u901A"
+  - key: PropType.KongFuMasterPercent
+    value: "\u57FA\u7840\u7269\u7406\u7CBE\u901A"
+  - key: PropType.KongFuResistance
+    value: "\u7269\u7406\u6297\u6027"
+  - key: PropType.KongFuResistancePercent
+    value: "\u57FA\u7840\u7269\u7406\u6297\u6027"
+  - key: PropType.LightDamageAdd
+    value: "\u5149\u5143\u7D20\u4EB2\u548C"
+  - key: PropType.LightDamageAddPercent
+    value: "\u5149\u5143\u7D20\u4F24\u5BB3"
+  - key: PropType.LightDamageReduce
+    value: "\u5149\u5143\u7D20\u5E87\u62A4"
+  - key: PropType.LightDamageReducePercent
+    value: "\u5149\u5143\u7D20\u62B5\u6297"
+  - key: PropType.LingShiAdditionAwardPercent
+    value: "{item_1_name}\u5956\u52B1\u52A0\u6210"
+  - key: PropType.MaxHp
+    value: "\u751F\u547D"
+  - key: PropType.MaxHpPercent
+    value: "\u6700\u7EC8\u751F\u547D"
+  - key: PropType.MaxHpScale
+    value: "\u751F\u547D\u52A0\u6210"
+  - key: PropType.MaxMp
+    value: "\u6C14\u91CF"
+  - key: PropType.MonsterDmgAddScale
+    value: "\u5BF9\u602A\u7269\u4F24\u5BB3\u589E\u52A0"
+  - key: PropType.MonsterDmgReduceScale
+    value: "\u53D7\u602A\u7269\u4F24\u5BB3\u62B5\u6297"
+  - key: PropType.MonsterSpecialProp1
+    value: "\u5BF9\u98D3\u98CE\u72EE\u9E6B\u4F24\u5BB3\u589E\u52A0"
+  - key: PropType.MonsterSpecialProp10
+    value: "\u602A\u7269\u7279\u6709\u52A0\u6210\u5C5E\u6027"
+  - key: PropType.MonsterSpecialProp11
+    value: "\u602A\u7269\u7279\u6709\u52A0\u6210\u5C5E\u6027"
+  - key: PropType.MonsterSpecialProp12
+    value: "\u602A\u7269\u7279\u6709\u52A0\u6210\u5C5E\u6027"
+  - key: PropType.MonsterSpecialProp13
+    value: "\u602A\u7269\u7279\u6709\u52A0\u6210\u5C5E\u6027"
+  - key: PropType.MonsterSpecialProp14
+    value: "\u602A\u7269\u7279\u6709\u52A0\u6210\u5C5E\u6027"
+  - key: PropType.MonsterSpecialProp15
+    value: "\u602A\u7269\u7279\u6709\u52A0\u6210\u5C5E\u6027"
+  - key: PropType.MonsterSpecialProp16
+    value: "\u602A\u7269\u7279\u6709\u52A0\u6210\u5C5E\u6027"
+  - key: PropType.MonsterSpecialProp17
+    value: "\u602A\u7269\u7279\u6709\u52A0\u6210\u5C5E\u6027"
+  - key: PropType.MonsterSpecialProp18
+    value: "\u602A\u7269\u7279\u6709\u52A0\u6210\u5C5E\u6027"
+  - key: PropType.MonsterSpecialProp19
+    value: "\u602A\u7269\u7279\u6709\u52A0\u6210\u5C5E\u6027"
+  - key: PropType.MonsterSpecialProp2
+    value: "\u5BF9\u70C8\u7130\u51E4\u51F0\u4F24\u5BB3\u589E\u52A0"
+  - key: PropType.MonsterSpecialProp20
+    value: "\u602A\u7269\u7279\u6709\u52A0\u6210\u5C5E\u6027"
+  - key: PropType.MonsterSpecialProp3
+    value: "\u5BF9\u516B\u5C90\u5927\u86C7\u4F24\u5BB3\u589E\u52A0"
+  - key: PropType.MonsterSpecialProp4
+    value: "\u5BF9\u59CB\u7956\u9F99\u795E\u4F24\u5BB3\u589E\u52A0"
+  - key: PropType.MonsterSpecialProp5
+    value: "\u602A\u7269\u7279\u6709\u52A0\u6210\u5C5E\u6027"
+  - key: PropType.MonsterSpecialProp6
+    value: "\u602A\u7269\u7279\u6709\u52A0\u6210\u5C5E\u6027"
+  - key: PropType.MonsterSpecialProp7
+    value: "\u602A\u7269\u7279\u6709\u52A0\u6210\u5C5E\u6027"
+  - key: PropType.MonsterSpecialProp8
+    value: "\u602A\u7269\u7279\u6709\u52A0\u6210\u5C5E\u6027"
+  - key: PropType.MonsterSpecialProp9
+    value: "\u602A\u7269\u7279\u6709\u52A0\u6210\u5C5E\u6027"
+  - key: PropType.MoveDist
+    value: "\u79FB\u52A8\u529B"
+  - key: PropType.MoveDistPercent
+    value: PropType.MoveDistPercent
+  - key: PropType.None
+    value: PropType.None
+  - key: PropType.OnceHitHemophagiaPer
+    value: "\u5438\u8840"
+  - key: PropType.PetInitEnergy
+    value: PropType.PetInitEnergy
+  - key: PropType.PetSkillDmgReduceScale
+    value: PropType.PetSkillDmgReduceScale
+  - key: PropType.PlayerDmgAddScale
+    value: "\u5BF9\u73A9\u5BB6\u4F24\u5BB3\u589E\u52A0"
+  - key: PropType.PlayerDmgReduceScale
+    value: "\u53D7\u73A9\u5BB6\u4F24\u5BB3\u62B5\u6297"
+  - key: PropType.PlayerLevelLimit
+    value: "\u89D2\u8272\u7B49\u7EA7\u4E0A\u9650"
+  - key: PropType.PlayerSkillDmgReduceScale
+    value: PropType.PlayerSkillDmgReduceScale
+  - key: PropType.ProSkillDmgReduceScale
+    value: PropType.ProSkillDmgReduceScale
+  - key: PropType.RecoverHp
+    value: "\u56DE\u8840"
+  - key: PropType.Reflect
+    value: "\u53CD\u5F39"
+  - key: PropType.Resilience
+    value: "\u97E7\u6027"
+  - key: PropType.RoughRefineStoneMopUpAttack
+    value: PropType.RoughRefineStoneMopUpAttack
+  - key: PropType.RoughRefineStoneMopUpCritPowerPercent
+    value: PropType.RoughRefineStoneMopUpCritPowerPercent
+  - key: PropType.RoughRefineStoneMopUpCritRatePercent
+    value: PropType.RoughRefineStoneMopUpCritRatePercent
+  - key: PropType.RoughRefineStoneOutputAddRate
+    value: "\u94C1\u77F3\u77FF\u6D1E\u4EA7\u91CF\u63D0\u9AD8"
+  - key: PropType.SandsOfTimeMopUpAttack
+    value: PropType.SandsOfTimeMopUpAttack
+  - key: PropType.SandsOfTimeMopUpCritPowerPercent
+    value: PropType.SandsOfTimeMopUpCritPowerPercent
+  - key: PropType.SandsOfTimeMopUpCritRatePercent
+    value: PropType.SandsOfTimeMopUpCritRatePercent
+  - key: PropType.SandsOfTimeMopUpOutputAddRate
+    value: "\u7802\u77F3\u77FF\u6D1E\u4EA7\u91CF\u63D0\u9AD8"
+  - key: PropType.Shield
+    value: "\u62A4\u76FE"
+  - key: PropType.ShieldByAttack
+    value: PropType.ShieldByAttack
+  - key: PropType.ShieldByConvertedCurHp
+    value: "\u62A4\u76FE\u91CF"
+  - key: PropType.ShieldByDefence
+    value: "\u62A4\u76FE\u91CF"
+  - key: PropType.ShieldByHp
+    value: PropType.ShieldByHp
+  - key: PropType.ShieldByTargetHp
+    value: "\u62A4\u76FE\u91CF"
+  - key: PropType.ShushiDmgAddScale
+    value: "\u5BF9\u672F\u58EB\u7CFB\u589E\u4F24"
+  - key: PropType.ShushiDmgReduceScale
+    value: "\u5BF9\u672F\u58EB\u7CFB\u62B5\u6297"
+  - key: PropType.SilverCoinMopUpAttack
+    value: PropType.SilverCoinMopUpAttack
+  - key: PropType.SilverCoinMopUpCritPowerPercent
+    value: PropType.SilverCoinMopUpCritPowerPercent
+  - key: PropType.SilverCoinMopUpCritRatePercent
+    value: PropType.SilverCoinMopUpCritRatePercent
+  - key: PropType.SilverCoinMopUpOutputAddRate
+    value: "\u9EC4\u91D1\u77FF\u6D1E\u4EA7\u91CF\u63D0\u9AD8"
+  - key: PropType.SkillAttack1
+    value: "\u4F24\u5BB3"
+  - key: PropType.SkillAttack2
+    value: "\u4F24\u5BB3"
+  - key: PropType.SkillAttack3
+    value: "\u4F24\u5BB3"
+  - key: PropType.SkillAttack4
+    value: "\u4F24\u5BB3"
+  - key: PropType.SkillCostByCurHp
+    value: PropType.SkillCostByCurHp
+  - key: PropType.SkillCostByMaxHp
+    value: PropType.SkillCostByMaxHp
+  - key: PropType.SkillCureByAttack
+    value: "\u6CBB\u7597\u91CF"
+  - key: PropType.SkillCureByHp
+    value: "\u6CBB\u7597\u91CF"
+  - key: PropType.SkillCureByTargetHp
+    value: PropType.SkillCureByTargetHp
+  - key: PropType.SkillDmgAddPerByLargeTarget
+    value: PropType.SkillDmgAddPerByLargeTarget
+  - key: PropType.SkillDmgAddPerByTargetHp
+    value: PropType.SkillDmgAddPerByTargetHp
+  - key: PropType.SkillDmgMaxAddPer
+    value: PropType.SkillDmgMaxAddPer
+  - key: PropType.SkillDmgUnitAddPer
+    value: PropType.SkillDmgUnitAddPer
+  - key: PropType.SkillFixedAttack1
+    value: PropType.SkillFixedAttack1
+  - key: PropType.SkillFixedAttack2
+    value: PropType.SkillFixedAttack2
+  - key: PropType.SkillFixedAttack3
+    value: PropType.SkillFixedAttack3
+  - key: PropType.SkillFixedAttack4
+    value: PropType.SkillFixedAttack4
+  - key: PropType.SkillFixedCure
+    value: PropType.SkillFixedCure
+  - key: PropType.SkillFixedShield
+    value: PropType.SkillFixedShield
+  - key: PropType.SkillMaterialMopUpAttack
+    value: PropType.SkillMaterialMopUpAttack
+  - key: PropType.SkillMaterialMopUpCritPowerPercent
+    value: PropType.SkillMaterialMopUpCritPowerPercent
+  - key: PropType.SkillMaterialMopUpCritRatePercent
+    value: PropType.SkillMaterialMopUpCritRatePercent
+  - key: PropType.SkillMaterialOutputAddRate
+    value: "\u602A\u517D\u6D1E\u7A9F\u4EA7\u91CF\u63D0\u9AD8"
+  - key: PropType.SkillTargetReduceHpPer
+    value: PropType.SkillTargetReduceHpPer
+  - key: PropType.Speed
+    value: "\u901F\u5EA6"
+  - key: PropType.SpeedPercent
+    value: "\u6700\u7EC8\u901F\u5EA6"
+  - key: PropType.SpeedScale
+    value: "\u901F\u5EA6\u52A0\u6210"
+  - key: PropType.StatusAdd1
+    value: "\u72B6\u6001\u9644\u52A0"
+  - key: PropType.StatusAdd2
+    value: PropType.StatusAdd2
+  - key: PropType.StatusAdd3
+    value: PropType.StatusAdd3
+  - key: PropType.StatusAdd4
+    value: PropType.StatusAdd4
+  - key: PropType.StatusDmgAddPer
+    value: "\u4F24\u5BB3\u63D0\u5347"
+  - key: PropType.StatusDmgReducePer
+    value: "\u4F24\u5BB3\u51CF\u514D"
+  - key: PropType.StatusDmgVulnerablePer
+    value: "\u53D7\u5230\u4F24\u5BB3\u589E\u52A0"
+  - key: PropType.StatusFixedAdd1
+    value: PropType.StatusFixedAdd1
+  - key: PropType.StatusFixedAdd2
+    value: PropType.StatusFixedAdd2
+  - key: PropType.StatusFixedAdd3
+    value: PropType.StatusFixedAdd3
+  - key: PropType.StatusFixedAdd4
+    value: PropType.StatusFixedAdd4
+  - key: PropType.StatusFixedShieldAdd
+    value: "\u62A4\u76FE\u91CF\u589E\u52A0"
+  - key: PropType.StatusIgnoreDefence
+    value: "\u65E0\u89C6\u9632\u5FA1"
+  - key: PropType.StatusShieldAddPercent
+    value: "\u62A4\u76FE\u91CF\u589E\u52A0"
+  - key: PropType.StatusTypeDmgAddPer
+    value: "\u4F24\u5BB3\u52A0\u6210"
+  - key: PropType.SuckHp
+    value: "\u5438\u8840"
+  - key: PropType.SuckHpByDamage
+    value: PropType.SuckHpByDamage
+  - key: PropType.SystemAttackPercent
+    value: "\u653B\u51FB"
+  - key: PropType.SystemDefencePercent
+    value: "\u9632\u5FA1"
+  - key: PropType.SystemMaxHpPercent
+    value: "\u751F\u547D"
+  - key: PropType.SystemSpeedPercent
+    value: "\u901F\u5EA6"
+  - key: PropType.TravelNodeBaseRewardAddCount
+    value: "\u59D4\u6D3E\u5956\u52B1+{0}"
+  - key: PropType.TravelNodeBaseRewardAddPercent
+    value: "\u59D4\u6D3E\u5956\u52B1+{0}"
+  - key: PropType.TravelNodeExtraRewardAddProbability
+    value: "\u5927\u6210\u529F+{0}"
+  - key: PropType.TravelNpcBaseRewardAddCount
+    value: "\u59D4\u6D3E\u65F6\u59D4\u6D3E\u5956\u52B1"
+  - key: PropType.TravelNpcBaseRewardAddPercent
+    value: "\u59D4\u6D3E\u65F6\u59D4\u6D3E\u5956\u52B1"
+  - key: PropType.TravelNpcExtraRewardAddProbability
+    value: "\u59D4\u6D3E\u65F6\u5927\u6210\u529F"
+  - key: PropType.TravelTreasureBaseRewardAddCount
+    value: "\u57FA\u7840\u59D4\u6D3E\u5956\u52B1"
+  - key: PropType.TravelTreasureBaseRewardAddPercent
+    value: "\u57FA\u7840\u59D4\u6D3E\u5956\u52B1"
+  - key: PropType.TravelTreasureExtraRewardAddProbability
+    value: "\u5947\u666F\u521D\u59CB\u5927\u6210\u529F"
+  - key: PropType.WaterDamageAdd
+    value: "\u6C34\u5143\u7D20\u4EB2\u548C"
+  - key: PropType.WaterDamageAddPercent
+    value: "\u6C34\u5143\u7D20\u4F24\u5BB3"
+  - key: PropType.WaterDamageReduce
+    value: "\u6C34\u5143\u7D20\u5E87\u62A4"
+  - key: PropType.WaterDamageReducePercent
+    value: "\u6C34\u5143\u7D20\u62B5\u6297"
+  - key: PropType.WhiteStrengthenMatAdditionPercentOnMapGame
+    value: PropType.WhiteStrengthenMatAdditionPercentOnMapGame
+  - key: PropType.WhiteStrengthenMatAdditionPercentSplit
+    value: "\u7C97\u70BC\u77F3"
+  - key: PropType.WindDamageAdd
+    value: "\u98CE\u5143\u7D20\u4EB2\u548C"
+  - key: PropType.WindDamageAddPercent
+    value: "\u98CE\u5143\u7D20\u4F24\u5BB3"
+  - key: PropType.WindDamageReduce
+    value: "\u98CE\u5143\u7D20\u5E87\u62A4"
+  - key: PropType.WindDamageReducePercent
+    value: "\u98CE\u5143\u7D20\u62B5\u6297"
+  - key: PropType.XianzheDmgAddScale
+    value: "\u5BF9\u8D24\u8005\u7CFB\u589E\u4F24"
+  - key: PropType.XianzheDmgReduceScale
+    value: "\u5BF9\u8D24\u8005\u7CFB\u62B5\u6297"
+  - key: PropType.ZhanshiDmgAddScale
+    value: "\u5BF9\u6218\u58EB\u7CFB\u589E\u4F24"
+  - key: PropType.ZhanshiDmgReduceScale
+    value: "\u5BF9\u6218\u58EB\u7CFB\u62B5\u6297"
+  - key: SubRank.Angel1
+    value: "\u5929\u4F7F\u4E0B\u4F4D"
+  - key: SubRank.Angel2
+    value: "\u5929\u4F7F\u4E2D\u4F4D"
+  - key: SubRank.Angel3
+    value: "\u5929\u4F7F\u4E0A\u4F4D"
+  - key: SubRank.Blackiron1
+    value: "\u521D\u5FC3\u4E0B\u4F4D"
+  - key: SubRank.Blackiron2
+    value: "\u521D\u5FC3\u4E2D\u4F4D"
+  - key: SubRank.Blackiron3
+    value: "\u521D\u5FC3\u4E0A\u4F4D"
+  - key: SubRank.Bronze1
+    value: "\u52C7\u8005\u4E0B\u4F4D"
+  - key: SubRank.Bronze2
+    value: "\u52C7\u8005\u4E2D\u4F4D"
+  - key: SubRank.Bronze3
+    value: "\u52C7\u8005\u4E0A\u4F4D"
+  - key: SubRank.Chaos1_1
+    value: "\u6DF7\u6C8C\u4E00\u9636"
+  - key: SubRank.Chaos1_2
+    value: "\u6DF7\u6C8C\u4E8C\u9636"
+  - key: SubRank.Chaos1_3
+    value: "\u6DF7\u6C8C\u4E09\u9636"
+  - key: SubRank.Chaos2_1
+    value: "\u6DF7\u6C8C\u56DB\u9636"
+  - key: SubRank.Chaos2_2
+    value: "\u6DF7\u6C8C\u4E94\u9636"
+  - key: SubRank.Chaos2_3
+    value: "\u6DF7\u6C8C\u516D\u9636"
+  - key: SubRank.Chaos3_1
+    value: "\u6DF7\u6C8C\u4E03\u9636"
+  - key: SubRank.Chaos3_2
+    value: "\u6DF7\u6C8C\u516B\u9636"
+  - key: SubRank.Chaos3_3
+    value: "\u6DF7\u6C8C\u4E5D\u9636"
+  - key: SubRank.Demigod1_1
+    value: "\u534A\u795E\u4E00\u9636"
+  - key: SubRank.Demigod1_2
+    value: "\u534A\u795E\u4E8C\u9636"
+  - key: SubRank.Demigod1_3
+    value: "\u534A\u795E\u4E09\u9636"
+  - key: SubRank.Demigod2_1
+    value: "\u534A\u795E\u56DB\u9636"
+  - key: SubRank.Demigod2_2
+    value: "\u534A\u795E\u4E94\u9636"
+  - key: SubRank.Demigod2_3
+    value: "\u534A\u795E\u516D\u9636"
+  - key: SubRank.Demigod3_1
+    value: "\u534A\u795E\u4E03\u9636"
+  - key: SubRank.Demigod3_2
+    value: "\u534A\u795E\u516B\u9636"
+  - key: SubRank.Demigod3_3
+    value: "\u534A\u795E\u4E5D\u9636"
+  - key: SubRank.Eternal1_1
+    value: "\u6C38\u6052\u4E00\u9636"
+  - key: SubRank.Eternal1_2
+    value: "\u6C38\u6052\u4E8C\u9636"
+  - key: SubRank.Eternal1_3
+    value: "\u6C38\u6052\u4E09\u9636"
+  - key: SubRank.Eternal2_1
+    value: "\u6C38\u6052\u56DB\u9636"
+  - key: SubRank.Eternal2_2
+    value: "\u6C38\u6052\u4E94\u9636"
+  - key: SubRank.Eternal2_3
+    value: "\u6C38\u6052\u516D\u9636"
+  - key: SubRank.Eternal3_1
+    value: "\u6C38\u6052\u4E03\u9636"
+  - key: SubRank.Eternal3_2
+    value: "\u6C38\u6052\u516B\u9636"
+  - key: SubRank.Eternal3_3
+    value: "\u6C38\u6052\u4E5D\u9636"
+  - key: SubRank.Godtouched1_1
+    value: "\u795E\u88D4\u4E00\u9636"
+  - key: SubRank.Godtouched1_2
+    value: "\u795E\u88D4\u4E8C\u9636"
+  - key: SubRank.Godtouched1_3
+    value: "\u795E\u88D4\u4E09\u9636"
+  - key: SubRank.Godtouched2_1
+    value: "\u795E\u88D4\u56DB\u9636"
+  - key: SubRank.Godtouched2_2
+    value: "\u795E\u88D4\u4E94\u9636"
+  - key: SubRank.Godtouched2_3
+    value: "\u795E\u88D4\u516D\u9636"
+  - key: SubRank.Godtouched3_1
+    value: "\u795E\u88D4\u4E03\u9636"
+  - key: SubRank.Godtouched3_2
+    value: "\u795E\u88D4\u516B\u9636"
+  - key: SubRank.Godtouched3_3
+    value: "\u795E\u88D4\u4E5D\u9636"
+  - key: SubRank.Gold1
+    value: "\u8D85\u51E1\u4E0B\u4F4D"
+  - key: SubRank.Gold2
+    value: "\u8D85\u51E1\u4E2D\u4F4D"
+  - key: SubRank.Gold3
+    value: "\u8D85\u51E1\u4E0A\u4F4D"
+  - key: SubRank.Legend1
+    value: "\u4F20\u5947\u4E0B\u4F4D"
+  - key: SubRank.Legend2
+    value: "\u4F20\u5947\u4E2D\u4F4D"
+  - key: SubRank.Legend3
+    value: "\u4F20\u5947\u4E0A\u4F4D"
+  - key: SubRank.Lordgod1_1
+    value: "\u4E3B\u5BB0\u4E00\u9636"
+  - key: SubRank.Lordgod1_2
+    value: "\u4E3B\u5BB0\u4E8C\u9636"
+  - key: SubRank.Lordgod1_3
+    value: "\u4E3B\u5BB0\u4E09\u9636"
+  - key: SubRank.Lordgod2_1
+    value: "\u4E3B\u5BB0\u56DB\u9636"
+  - key: SubRank.Lordgod2_2
+    value: "\u4E3B\u5BB0\u4E94\u9636"
+  - key: SubRank.Lordgod2_3
+    value: "\u4E3B\u5BB0\u516D\u9636"
+  - key: SubRank.Lordgod3_1
+    value: "\u4E3B\u5BB0\u4E03\u9636"
+  - key: SubRank.Lordgod3_2
+    value: "\u4E3B\u5BB0\u516B\u9636"
+  - key: SubRank.Lordgod3_3
+    value: "\u4E3B\u5BB0\u4E5D\u9636"
+  - key: SubRank.Nihility1_1
+    value: "\u865A\u65E0\u4E00\u9636"
+  - key: SubRank.Nihility1_2
+    value: "\u865A\u65E0\u4E8C\u9636"
+  - key: SubRank.Nihility1_3
+    value: "\u865A\u65E0\u4E09\u9636"
+  - key: SubRank.Nihility2_1
+    value: "\u865A\u65E0\u56DB\u9636"
+  - key: SubRank.Nihility2_2
+    value: "\u865A\u65E0\u4E94\u9636"
+  - key: SubRank.Nihility2_3
+    value: "\u865A\u65E0\u516D\u9636"
+  - key: SubRank.Nihility3_1
+    value: "\u865A\u65E0\u4E03\u9636"
+  - key: SubRank.Nihility3_2
+    value: "\u865A\u65E0\u516B\u9636"
+  - key: SubRank.Nihility3_3
+    value: "\u865A\u65E0\u4E5D\u9636"
+  - key: SubRank.None
+    value: SubRank.None
+  - key: SubRank.Norank
+    value: "\u65E0\u4F4D\u9636"
+  - key: SubRank.Saint1
+    value: "\u5723\u57DF\u4E0B\u4F4D"
+  - key: SubRank.Saint2
+    value: "\u5723\u57DF\u4E2D\u4F4D"
+  - key: SubRank.Saint3
+    value: "\u5723\u57DF\u4E0A\u4F4D"
+  - key: SubRank.Silver1
+    value: "\u82F1\u96C4\u4E0B\u4F4D"
+  - key: SubRank.Silver2
+    value: "\u82F1\u96C4\u4E2D\u4F4D"
+  - key: SubRank.Silver3
+    value: "\u82F1\u96C4\u4E0A\u4F4D"
+  - key: SubRank.Stargod1_1
+    value: "\u661F\u795E\u4E00\u9636"
+  - key: SubRank.Stargod1_2
+    value: "\u661F\u795E\u4E8C\u9636"
+  - key: SubRank.Stargod1_3
+    value: "\u661F\u795E\u4E09\u9636"
+  - key: SubRank.Stargod2_1
+    value: "\u661F\u795E\u56DB\u9636"
+  - key: SubRank.Stargod2_2
+    value: "\u661F\u795E\u4E94\u9636"
+  - key: SubRank.Stargod2_3
+    value: "\u661F\u795E\u516D\u9636"
+  - key: SubRank.Stargod3_1
+    value: "\u661F\u795E\u4E03\u9636"
+  - key: SubRank.Stargod3_2
+    value: "\u661F\u795E\u516B\u9636"
+  - key: SubRank.Stargod3_3
+    value: "\u661F\u795E\u4E5D\u9636"
+  - key: confirm
+    value: "\u786E\u5B9A"
+  - key: entity_8620_desc
+    value: "\u5C01\u5370\u77F3\u95E8"
+  - key: entity_8620_end_tip
+    value: entity_8620_end_tip
+  - key: entity_8620_funcdesc
+    value: "\u77F3\u95E8\u88AB\u5C01\u5370\u4E86\uFF0C\u89E3\u9501\u9700\u8981\u4E0B\u5217\u6761\u4EF6\uFF1A"
+  - key: entity_8620_group
+    value: "\u4F4D\u9636\u4E4B\u95E8"
+  - key: entity_8620_name
+    value: "\u5C01\u5370\u77F3\u95E8"
+  - key: entity_8622_desc
+    value: "\u6218\u529B\u8FBE\u5230"
+  - key: entity_8622_end_tip
+    value: entity_8622_end_tip
+  - key: entity_8622_funcdesc
+    value: "\u539A\u91CD\u7684\u77F3\u67F1\u5C01\u9501\u4E86\u9053\u8DEF\uFF0C\u89E3\u9501\u9700\u8981\u4E0B\u5217\u6761\u4EF6\uFF1A"
+  - key: entity_8622_group
+    value: "\u6218\u529B\u4E4B\u95E8"
+  - key: entity_8622_name
+    value: "\u6218\u529B\u4E4B\u95E8"
+  - key: entity_8623_desc
+    value: "\u5149\u5143\u7D20\u7684\u80FD\u91CF\u6D8C\u52A8\u7740\uFF0C\u5C01\u5370\u4F4F\u4E86\u524D\u8FDB\u7684\u9053\u8DEF\u2026\u2026"
+  - key: entity_8623_end_tip
+    value: entity_8623_end_tip
+  - key: entity_8623_funcdesc
+    value: "\u5149\u5143\u7D20\u7684\u80FD\u91CF\u6D8C\u52A8\u7740\uFF0C\u5C01\u5370\u4F4F\u4E86\u524D\u8FDB\u7684\u9053\u8DEF\u2026\u2026"
+  - key: entity_8623_group
+    value: "\u5143\u7D20\u4E4B\u95E8"
+  - key: entity_8623_name
+    value: "\u5149\u5143\u7D20\u4E4B\u95E8"
+  - key: entity_8626_desc
+    value: "\u6C34\u5143\u7D20\u7684\u80FD\u91CF\u6D8C\u52A8\u7740\uFF0C\u5C01\u5370\u4F4F\u4E86\u524D\u8FDB\u7684\u9053\u8DEF\u2026\u2026"
+  - key: entity_8626_end_tip
+    value: entity_8626_end_tip
+  - key: entity_8626_funcdesc
+    value: "\u6C34\u5143\u7D20\u7684\u80FD\u91CF\u6D8C\u52A8\u7740\uFF0C\u5C01\u5370\u4F4F\u4E86\u524D\u8FDB\u7684\u9053\u8DEF\u2026\u2026"
+  - key: entity_8626_group
+    value: "\u5143\u7D20\u4E4B\u95E8"
+  - key: entity_8626_name
+    value: "\u6C34\u5143\u7D20\u4E4B\u95E8"
+  - key: entity_8634_desc
+    value: "\u6697\u5143\u7D20\u7684\u80FD\u91CF\u6D8C\u52A8\u7740\uFF0C\u5C01\u5370\u4F4F\u4E86\u524D\u8FDB\u7684\u9053\u8DEF\u2026\u2026"
+  - key: entity_8634_end_tip
+    value: entity_8634_end_tip
+  - key: entity_8634_funcdesc
+    value: "\u6697\u5143\u7D20\u7684\u80FD\u91CF\u6D8C\u52A8\u7740\uFF0C\u5C01\u5370\u4F4F\u4E86\u524D\u8FDB\u7684\u9053\u8DEF\u2026\u2026"
+  - key: entity_8634_group
+    value: "\u5143\u7D20\u4E4B\u95E8"
+  - key: entity_8634_name
+    value: "\u6697\u5143\u7D20\u4E4B\u95E8"
+  - key: entity_8635_desc
+    value: "\u98CE\u5143\u7D20\u7684\u80FD\u91CF\u6D8C\u52A8\u7740\uFF0C\u5C01\u5370\u4F4F\u4E86\u524D\u8FDB\u7684\u9053\u8DEF\u2026\u2026"
+  - key: entity_8635_end_tip
+    value: entity_8635_end_tip
+  - key: entity_8635_funcdesc
+    value: "\u98CE\u5143\u7D20\u7684\u80FD\u91CF\u6D8C\u52A8\u7740\uFF0C\u5C01\u5370\u4F4F\u4E86\u524D\u8FDB\u7684\u9053\u8DEF\u2026\u2026"
+  - key: entity_8635_group
+    value: "\u5143\u7D20\u4E4B\u95E8"
+  - key: entity_8635_name
+    value: "\u98CE\u5143\u7D20\u4E4B\u95E8"
+  - key: entity_8638_desc
+    value: "\u5C01\u9501\u77F3\u67F1"
+  - key: entity_8638_end_tip
+    value: entity_8638_end_tip
+  - key: entity_8638_funcdesc
+    value: "\u539A\u91CD\u7684\u77F3\u67F1\u5C01\u9501\u4E86\u9053\u8DEF\uFF0C\u89E3\u9501\u9700\u8981\u4E0B\u5217\u6761\u4EF6\uFF1A"
+  - key: entity_8638_group
+    value: "\u5C01\u9501\u77F3\u67F1"
+  - key: entity_8638_name
+    value: "\u5C01\u9501\u77F3\u67F1"
+  - key: entity_func_rank
+    value: "\u4F4D\u9636\u8FBE\u5230{0}\uFF08\u5F53\u524D<color=#{1}>{2}</color>\uFF09"
+  - key: task_panel_delegate_rules_title
+    value: "\u59D4\u6258\u4EFB\u52A1\u89C4\u5219"
+  - key: ui_active_text
+    value: "\u6FC0\u6D3B"
+  - key: ui_award_preview_text
+    value: "\u6389\u843D\u9884\u89C8"
+  - key: ui_daily_dungeon_detail_content_award_cost_text
+    value: "\u9886\u53D6\u5956\u52B1\u6D88\u8017:"
+  - key: ui_daily_dungeon_detail_content_count_limit_text
+    value: "\u4ECA\u65E5\u9886\u5956\u6B21\u6570\u5DF2\u8017\u5C3D"
+  - key: ui_daily_dungeon_dialog_equip_drop_level_range
+    value: <gradient=GreenRainbow>{0}-{1}</gradient>
+  - key: ui_daily_dungeon_dialog_grade_range_text
+    value: '{0} - {1}'
+  - key: ui_daily_dungeon_dialog_remain_free_count_tip
+    value: "\u6BCF\u65E5\u9886\u5956\u6B21\u6570\uFF1A{0}/{1}"
+  - key: ui_daily_dungeon_dialog_team_invite_text
+    value: "\u7EC4\u961F {0}/{1}"
+  - key: ui_daily_dungeon_difficulty_combat_rating_limit_text
+    value: "\u6218\u529B\u8FBE\u5230{0}"
+  - key: ui_new_mark_text
+    value: "\u65B0"
+  - key: ui_npc_11001
+    value: "\u548C\u771F"
+  - key: ui_npc_11002
+    value: "\u963F\u514B\u5A05"
+  - key: ui_npc_11003
+    value: "\u8FBE\u514B\u59AE\u65AF"
+  - key: ui_npc_11004
+    value: "\u60E0\u60E0"
+  - key: ui_npc_11005
+    value: "\u6D1B\u5929\u4F9D"
+  - key: ui_npc_11006
+    value: "\u8A00\u548C"
+  - key: ui_npc_11007
+    value: "\u5C0F\u9ED1"
+  - key: ui_npc_11008
+    value: "\u65E0\u9650"
+  - key: ui_npc_11009
+    value: "\u9E7F\u91CE"
+  - key: ui_npc_11010
+    value: "\u54EA\u5412"
+  - key: ui_npc_11011
+    value: "\u4F0D\u516D\u4E03"
+  - key: ui_npc_11012
+    value: "\u6885\u82B1\u5341\u4E09"
+  - key: ui_npc_11013
+    value: "\u9E21\u5927\u4FDD"
+  - key: ui_npc_11014
+    value: "\u4F55\u5927\u6625"
+  - key: ui_npc_11015
+    value: "\u5229\u59C6\u9C81"
+  - key: ui_npc_11016
+    value: "\u7C73\u8389\u59C6"
+  - key: ui_npc_11017
+    value: "\u6731\u83DC"
+  - key: ui_npc_11018
+    value: "\u7EA2\u4E38"
+  - key: ui_npc_11019
+    value: "\u540E\u85E4\u72EC"
+  - key: ui_npc_11020
+    value: "\u4F0A\u5730\u77E5\u8679\u590F"
+  - key: ui_npc_11021
+    value: "\u5C71\u7530\u51C9"
+  - key: ui_npc_11022
+    value: "\u559C\u591A\u90C1\u4EE3"
+  - key: ui_npc_11024
+    value: "\u81F3\u5C0A\u5B9D"
+  - key: ui_npc_11025
+    value: "\u7D2B\u971E\u4ED9\u5B50"
+  - key: ui_npc_11026
+    value: "\u5B59\u609F\u7A7A"
+  - key: ui_npc_11027
+    value: "\u5510\u4E09\u85CF"
+  - key: ui_npc_11033
+    value: "\u4FE1\u53F7\u5458\xB7\u6D1B\u5929\u4F9D"
+  - key: ui_npc_11038
+    value: "\u4E5D\u6708"
+  - key: ui_npc_11039
+    value: "\u6556\u70C8"
+  - key: ui_npc_11040
+    value: "\u5C0F\u7389"
+  - key: ui_npc_11041
+    value: "\u54EA\u5412"
+  - key: ui_npc_11042
+    value: "\u5B99\u65AF"
+  - key: ui_npc_name_10109
+    value: "\u5E7B\u68A6\u9B54\u5973\xB7\u514B\u841D\u5C14"
+  - key: ui_npc_name_10110
+    value: "\u661F\u971C\u8001\u4EBA\xB7\u6751\u957F"
+  - key: ui_npc_name_10111
+    value: "\u661F\u971C\u4E4B\u613F\xB7\u68EE\u68EE"
+  - key: ui_npc_name_10112
+    value: "\u7EEE\u68A6\u5DE1\u793C\xB7\u7EEF\u4E50"
+  - key: ui_npc_name_10113
+    value: "\u82CD\u8F89\u5E7B\u4E50\xB7\u8587\u5170"
+  - key: ui_npc_name_10114
+    value: "\u4F69\u841D"
+  - key: ui_npc_name_10206
+    value: "\u5236\u80DC\xB7\u5361\u5C14"
+  - key: ui_npc_name_10408
+    value: "\u88C1\u7EA2\u8D3A\u65B0\xB7\u8317"
+  - key: ui_npc_name_10409
+    value: "\u71C3\u706F\u798F\u4F7F\xB7\u5C81\u672B"
+  - key: ui_npc_name_10410
+    value: "\u5343\u706F\u798F\u613F\xB7\u59DC\u65FA"
+  - key: ui_npc_name_10411
+    value: "\u6843\u592D"
+  - key: ui_npc_name_10412
+    value: "\u8DC3\u52A8\xB7\u79E6"
+  - key: ui_npc_name_10501
+    value: "\u683C\u9C81\u5FB7"
+  - key: ui_npc_name_10503
+    value: "\u897F\u5C14\u7EF4\u5A05"
+  - key: ui_npc_name_10504
+    value: "\u4F0A\u4E1D\u5A1C"
+  - key: ui_npc_name_10506
+    value: "\u5965\u83F2\u8389\u5A05"
+  - key: ui_npc_name_10507
+    value: "\u7EF4\u8FE6\u5C14"
+  - key: ui_npc_name_10601
+    value: "\u8389\u8389"
+  - key: ui_npc_name_10602
+    value: "\u8FF7\u56E0"
+  - key: ui_npc_name_10603
+    value: "\u6BD4\u5C14"
+  - key: ui_npc_name_10604
+    value: "\u5362\u745F"
+  - key: ui_npc_name_10605
+    value: "\u7231\u4E3D\u4E1D"
+  - key: ui_npc_name_10606
+    value: "\u5FB7\u96F7\u514B"
+  - key: ui_npc_name_10607
+    value: "\u745E\u6587"
+  - key: ui_npc_name_10608
+    value: "\u6735\u83C8"
+  - key: ui_npc_name_10701
+    value: "\u4F0A\u7C73\u5C14"
+  - key: ui_npc_name_10702
+    value: "\u65AF\u5361\u8482"
+  - key: ui_npc_name_10703
+    value: "\u82CF\u5C14\u7279"
+  - key: ui_npc_name_10704
+    value: "\u590F\u5C14"
+  - key: ui_npc_name_10706
+    value: "\u83B1\u514B\u65AF"
+  - key: ui_npc_name_10707
+    value: "\u72FC\u7130"
+  - key: ui_npc_name_10708
+    value: "\u4F0A\u7C73\u5C14"
+  - key: ui_npc_name_10802
+    value: "\u7EA2\u7389"
+  - key: ui_npc_name_10803
+    value: "\u6C50\u6C50"
+  - key: ui_npc_name_10804
+    value: "\u51C9"
+  - key: ui_npc_name_10805
+    value: "\u5343\u590F"
+  - key: ui_npc_name_10806
+    value: "\u9732\u5E0C\u5C14"
+  - key: ui_npc_name_8401
+    value: "\u8587\u5170"
+  - key: ui_npc_name_8402
+    value: "\u7EEF\u4E50"
+  - key: ui_npc_name_8406
+    value: "\u8D6B\u5BC6\u65AF"
+  - key: ui_npc_name_8408
+    value: "\u79E6"
+  - key: ui_npc_name_8409
+    value: "\u57FA\u5229\u5B89"
+  - key: ui_npc_name_8421
+    value: "\u5361\u5C14"
+  - key: ui_npc_name_8422
+    value: "\u6885\u514B\u5A1C"
+  - key: ui_npc_name_8424
+    value: "\u7C73\u7279"
+  - key: ui_npc_name_8427
+    value: "\u5E15\u9C81"
+  - key: ui_npc_name_8438
+    value: "\u5927\u6CFD\u8363\u4E00"
+  - key: ui_npc_name_8439
+    value: "\u82B1\u5C71\u94C3"
+  - key: ui_npc_name_8440
+    value: "\u5341\u5175\u536B"
+  - key: ui_npc_name_8451
+    value: "\u60E0"
+  - key: ui_npc_name_8453
+    value: "\u5C81\u672B"
+  - key: ui_npc_name_8454
+    value: "\u65E0\u5FCC"
+  - key: ui_npc_name_8455
+    value: "\u59DC\u65FA"
+  - key: ui_roadblock_combat_rating_describe
+    value: "\u6218\u529B\u8FBE\u5230{0}\uFF08\u5F53\u524D<color=#{1}>{2}</color>\uFF09"
+  - key: ui_roadblock_combat_rating_rank_suppression_describe
+    value: "<s>\u6218\u529B\u8FBE\u5230{0}</s><color=#4F4F4F>\uFF08\u4F4D\u9636\u538B\u5236\uFF09</color>"
+  - key: ui_roadblock_stage_team_prop_describe
+    value: "\u603B{0}\u8FBE\u5230{1}\uFF08\u5F53\u524D<color=#{2}>{3}</color>\uFF09"
+  - key: ui_subrank_limit
+    value: "\u5F53\u524D\u4F4D\u9636\u4E0D\u8DB3"
+  - key: ui_team_invite_helper
+    value: "\u9009\u62E9\u597D\u53CB"
+  - key: ui_unlock
+    value: "\u89E3\u9501"
+  - key: ui_unlock_condition
+    value: "\u89E3\u9501\u6761\u4EF6"
+  - key: ui_unlock_condition_limit_tip
+    value: "\u89E3\u9501\u6761\u4EF6\u672A\u8FBE\u6210"
+  - key: ui_unlock_item
+    value: "\u89E3\u9501\u9053\u5177"
+  - key: ui_unlock_item_limit_tip
+    value: "\u89E3\u9501\u9053\u5177\u4E0D\u8DB3"

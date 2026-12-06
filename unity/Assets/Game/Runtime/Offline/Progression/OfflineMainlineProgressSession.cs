@@ -476,6 +476,21 @@ namespace Zjcs.Offline.Progression
             });
         }
 
+        public ProgressionResult ConsumeItemForMapGate(int itemId, int amount, long nowUnixSeconds, string eventId)
+        {
+            if (itemId <= 0 || amount <= 0 || nowUnixSeconds < 0 || string.IsNullOrWhiteSpace(eventId))
+                return Result(ProgressionResultStatus.InvalidState, message: "Gate item cost or event is invalid.");
+            if (Save.Player.AppliedInventoryEventIds.Contains(eventId))
+                return Result(ProgressionResultStatus.Unchanged);
+            return ApplyInventoryTransaction(eventId, save =>
+            {
+                InventoryOperationResult consumed = OfflineInventoryOperations.Consume(
+                    save.Player, itemId, amount, nowUnixSeconds);
+                if (!consumed.IsApplied)
+                    throw new InvalidOperationException("Required gate item is unavailable: " + itemId);
+            });
+        }
+
         public ProgressionResult SetStoryProgress(string key, int count, int status, string eventId = null)
         {
             if (string.IsNullOrWhiteSpace(key) || key.Length > 256 || count < 0)
